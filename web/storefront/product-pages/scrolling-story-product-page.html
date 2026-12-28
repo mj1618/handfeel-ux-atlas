@@ -22,7 +22,8 @@ html { scroll-padding: 72px 0 24px; } .hero__text, .rise__stage .read { color: v
 .woods { display: flex; gap: 12px; margin-top: 4px; }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
 .end { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 400px); gap: 64px; align-items: center; margin-top: 56px; } .buy { display: grid; gap: 20px; }
-.buy .ui-btn--primary { width: 100%; } .buy > :empty { display: none; }
+.buy .ui-btn--primary { width: 100%; } .buy > :empty { display: none; } .buy__pic { height: 168px; border-radius: var(--r-md); background: var(--tile); }
+@media (min-width: 641px) { #sheet { margin: max(24px, calc(50dvh - 390px)) auto auto; } } @media (max-width: 640px) { .buy__pic { height: 128px; } #buy-sheet { gap: 16px; } }
 @media (max-width: 900px) { .pbar nav { display: none; } .pbar b { flex: 1; } .hero h1 { font-size: 40px; line-height: 44px; } .chap { padding-block: 56px; } .pair, .end { grid-template-columns: minmax(0, 1fr); gap: 28px; } .pair--flip > :first-child { order: 0; } .facts { grid-template-columns: 1fr 1fr; } .chap h2 { font-size: 26px; line-height: 32px; }
   .bar { position: static; } .hero { height: 600px; } .hero__text { padding: 28px 16px 0; } .rise__stage { z-index: 2; height: 56vh; min-height: 300px; } .rise__steps { margin-top: 0; background: var(--surface); } .rise__steps > div { align-items: flex-start; min-height: 58vh; } .rise__steps > div:last-child { min-height: 50vh; } .rise__card { max-width: none; padding: 24px 0; border-radius: 0; } .rise__stage .read { top: 16px; right: 16px; bottom: auto; } .read b { font-size: 40px; line-height: 44px; } .loud li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .loud i { grid-column: 1 / -1; grid-row: 2; } }
 @media (max-width: 720px) { .pbar .wrap { gap: 12px; } }
@@ -43,7 +44,8 @@ main:focus { outline: none; }
 .say { display: flex; gap: 8px; align-items: flex-start; } .say > .ui-icon { flex: none; } .say--good > .ui-icon { color: var(--good); } .say--warn > .ui-icon { color: var(--warn); } .say--bad > .ui-icon { color: var(--bad); }
 a.ui-link, button.ui-link { min-height: 24px; } .ui-crumbs a { display: inline-block; padding-block: 2px; } button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
 @media (max-width: 900px) { .bar { gap: 4px; height: 56px; padding: 0 8px; } .bar nav { display: none; } .bar__menu { display: inline-flex; } }
-@media (max-width: 720px) { .wrap { padding-inline: 16px; } .foot { margin-top: 48px; } button.ui-link, a.ui-link { min-height: 32px; } }
+.say .ui-link { display: inline-block; min-height: 0; padding-block: 4px; margin-block: -4px; }
+@media (max-width: 720px) { .wrap { padding-inline: 16px; } .foot { margin-top: 48px; } button.ui-link, a.ui-link { min-height: 32px; } .say .ui-link { min-height: 0; padding-block: 8px; margin-block: -8px; } }
 
 /* ---- Choosing a version ---- */
 .pick { display: grid; gap: 20px; }
@@ -245,18 +247,18 @@ $$('[data-toast]').forEach((b) => b.addEventListener('click', () => ui.toast('Th
 const sel = { s: '140', t: 'oak', f: 'black' }; let v = version('140', 'oak', 'black'); const picks = [];
 /* The same small buying form twice: at the end of the story, and in the sheet behind the button that never leaves. */
 for (const [host, key] of [['#buy-end', 'e'], ['#buy-sheet', 's']]) {
-  $(host).innerHTML = '<p class="price" data-price></p><div data-pick></div><div data-stand aria-live="polite"></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-add>Add to basket</button><div data-have></div><p class="ui-small ui-muted">Try it for 60 days. We collect it free.</p>';
+  $(host).innerHTML = (key === 's' ? '<div class="buy__pic" id="s-sheet"></div>' : '') + '<p class="price" data-price></p><div data-pick></div><div data-stand aria-live="polite"></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-add>Add to basket</button><div data-have></div>';
   picks.push(picker($('[data-pick]', $(host)), sel, show, key));
   $(host).addEventListener('click', (e) => { const k = e.target.closest('[data-take]'), a = e.target.closest('[data-add]'); if (k) { picks[0].set(fromKey(k.dataset.take)); $('[data-add]', $(host)).focus(); } if (a) { addWith(a, () => basket.add(lineOf(v))); ui.say(`Added. ${basket.n()} in your basket`); } });
 }
 function show(x) {
   v = x; picks.forEach((p) => p.paint()); $$('[data-price]').forEach((e) => { e.textContent = cash(v.price); }); $('#bar-price').textContent = cash(v.price); $$('[data-stand]').forEach((e) => { e.innerHTML = standing(v); }); $$('[data-add]').forEach((b) => { b.disabled = !can(v); });
-  $('#s-end').innerHTML = SHOTS[0].draw(v, `${NAME}, ${v.words}`); $('#s-under').innerHTML = SHOTS[5].draw(v, 'Cable tray under the top, one cable down the leg'); $('#s-top').innerHTML = SHOTS[3].draw(v, `Close view of the ${v.top.name.toLowerCase()} top`);
+  $('#s-sheet').innerHTML = pic(v, '-120 -134 240 150'); $('#s-end').innerHTML = SHOTS[0].draw(v, `${NAME}, ${v.words}`); $('#s-under').innerHTML = SHOTS[5].draw(v, 'Cable tray under the top, one cable down the leg'); $('#s-top').innerHTML = SHOTS[3].draw(v, `Close view of the ${v.top.name.toLowerCase()} top`);
   $('#hero').innerHTML = cover('-250 -270 500 300', `<path class="floor" d="M-900 -30H900V200H-900z"/>${desk({ w: +v.s, d: v.size.d, h: 98, top: v.t, frame: v.f, some: 'screen lamp plant mug', floor: 'on-floor' })}`, `${NAME}, ${v.words}`).replace('xMidYMid', 'xMidYMax');
   $$('#woods input').forEach((i) => { i.checked = i.value === v.t; }); $('#wood-say').textContent = { oak: 'Oak is solid all the way through, oiled by hand. A scratch sands out, and it gets warmer with the years.', walnut: 'Walnut is solid and dark, with a deep grain. Each top is cut to order, so it takes three weeks and costs $120 more.', white: 'White is a hard laminate with a soft edge. Coffee, ink and marker wipe off with a damp cloth.', black: 'Black is a hard laminate without shine. It looks calm behind screens, and shows fingerprints more than the others.' }[v.t]; have(); scene(true);
 }
 $('#woods').innerHTML = TOPS.map((x) => `<label class="opt"><input type="radio" name="wood" value="${x.id}"><span class="sw ${x.wood ? 'sw--wood' : ''}" style="${swatch('top', x.id)}"></span><span class="ui-sr">${x.name}</span></label>`).join(''); $('#woods').onchange = (e) => { sel.t = e.target.value; show(version(sel.s, sel.t, sel.f)); };
-function have() { const n = basket.n(); $$('[data-have]').forEach((e) => { e.innerHTML = n ? `<p class="say say--good">${ui.icon('check')}<span>${n} in your basket. <button class="ui-link" data-basket>See basket</button></span></p>` : ''; }); }
+function have() { const n = basket.n(); $$('[data-have]').forEach((e) => { e.innerHTML = n ? `<p class="say say--good">${ui.icon('check')}<span>${n} in your basket. <button class="ui-link" data-basket>See basket</button></span></p>` : '<p class="ui-muted">Try it for 60 days. We collect it free.</p>'; }); }
 document.addEventListener('basket', have); document.addEventListener('click', (e) => { if (e.target.closest('[data-basket]')) { ui.close('sheet'); ui.open('basket'); } });
 
 /* The height follows the scroll: it never takes over the wheel, and scrolling back lowers the desk. */

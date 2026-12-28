@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. Title, one line, emergency strip.
 2. Left, 380 px: "What is it about?" with eight rows. Each has a name in the customer’s words and examples in small type. The urgent ones first, Something else last.
 3. Right, before a choice: "Not sure? Start with a person" with the main number, open or closed, week hours, Request a callback, Start a chat and the email address.
-4. Right, after a choice: topic as heading; the team with its hours, wait and number; an answer of two or three sentences with one action; Write to the team, Request a callback.
+4. Right, after a choice: topic as heading; the team with its hours, wait, next closed day and number; an answer of two or three sentences with one action; Write to the team, Request a callback.
 5. The three branches below.
 
 ## Flow
@@ -93,8 +93,9 @@ The list fills the screen, with the main number below it. A topic replaces title
 
 ## Tested by agents, not by people
 
-- Feel: Like a good receptionist: it asks one thing, then says who, how long, and often the answer.
+- Feel: A good receptionist: one question, then the name of the team, the wait and often the answer.
 - Reached 8 of 10 goals, 1.4 presses on average, ease 4.9 of 7
-- Easy: Reaching the right team and being told its name; Getting an answer without writing; Changing the topic without losing what was typed
-- Hard: One more press than a plain form; A visit in person has no topic of its own; Getting a call on a later day
+- Easy: Reaching the right team, and seeing its name before and after sending; Getting an answer about payments without writing; Changing the topic without losing what was typed
+- Hard: One more press than a plain form; Getting a call later than tomorrow; A visit in person has no topic. The branches are only at the end of the page
+- Still open: On a computer the browser’s Back leaves the page and does not go to the topic before. On a phone it returns to the list.
 - Verdict: ship

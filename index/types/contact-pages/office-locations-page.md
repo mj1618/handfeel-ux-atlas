@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 
 - Sorted by distance only. A closed place is not moved down, the line above says what is open.
 - Distances are by road, with one decimal under 20 miles.
-- The first half of a postcode is enough. Capitals and spaces do not matter.
+- The first half of a postcode is enough. Capitals and spaces do not matter, and the field shows the tidy form ("wt35qd" becomes "WT3 5QD").
 - Use my location asks for the location when it is pressed, never when the page opens. The demo answers with a fixed place. If it is refused, the postcode field stays as the way.
 - A postcode outside the area says so and keeps the usual order. It does not show an empty page.
 - A holiday shows in the hours of every place it concerns from two weeks before, and disappears the day after.
@@ -93,9 +93,9 @@ The list alone, with Show the map above it. The map opens in place, square, with
 
 ## Tested by agents, not by people
 
-- Feel: Sure-footed for a visit, a detour for everything else.
+- Feel: Quick and certain for a visit. Everything else waits at the end of a long page.
 - Reached 8 of 10 goals, 1.6 presses on average, ease 4.6 of 7
-- Easy: Finding the closest place and when it opens; Learning that the closest one is shut and which one is not; Matching list and map: the numbers stay with their places
-- Hard: Finding where to write; The page is long although there are only three places
+- Easy: Finding the closest place, how far it is and when it opens; Learning that the closest one is shut now and which one is not; Matching list and map: the numbers stay with their places
+- Hard: Finding where to write: it is below all branches; Learning the phone hours of another day: only the next closed day is named; Getting a call later than tomorrow
 - Still open: Good as a page of its own, weak as the only contact page.
 - Verdict: ship

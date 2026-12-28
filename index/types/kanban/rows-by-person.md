@@ -87,6 +87,7 @@ The table turns into one list of people. Unassigned is open and everybody else i
 ## Also consider
 
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md): One column per status, one card per task. Drag a card to move it on.
+- [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
 - [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md): Show who somebody is, and let people get to them.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 

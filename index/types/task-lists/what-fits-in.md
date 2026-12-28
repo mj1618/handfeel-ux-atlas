@@ -79,6 +79,7 @@ One list at a time with a switch for Backlog and Sprint. The bar stays at the bo
 ## Also consider
 
 - [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- [Workload heatmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
 - [Grouped issue list](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/issue-list.md): One line per task, grouped by status, with every field changed in the row.
 
 ## Tested by agents, not by people

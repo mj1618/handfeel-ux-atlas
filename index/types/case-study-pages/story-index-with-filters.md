@@ -86,6 +86,7 @@ Trades scroll sideways and show a cut-off word at the edge. Search takes the ful
 ## Also consider
 
 - [Problem, solution, result case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
+- [Testimonial wall with topic filter](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/many-voices.md) in Testimonials and social proof: Many short quotes in columns; press a topic to read only those, problems included.
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
 - [Filter dropdown bar](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/row-of-dropdowns.md) in Filters: The usual filters sit in a row above the list; each button shows what is chosen.

@@ -90,7 +90,7 @@ One row with the state, then the files in rows of two lines with the date at the
 ## Tested by agents, not by people
 
 - Feel: Like opening a well kept folder. Good for finding things, poor for hearing how it goes.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 5.2 of 7
-- Easy: The right version is named and one press away on a desktop; The readme says who to ask
-- Hard: The state sits at the lower edge of a desktop screen; On a phone the purpose is below all files
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.3 of 7
+- Easy: The right version is named, and one press away on a desktop; The readme says who to ask
+- Hard: The state sits at the lower edge of a desktop screen; On a phone purpose and checks are below all the files
 - Verdict: ship

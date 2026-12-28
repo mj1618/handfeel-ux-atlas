@@ -4,12 +4,12 @@
 Pick the next stage and fill in only what it needs. Losing a deal asks why.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams of more than about five who rely on their figures, or sales with contracts and approvals.
 - Avoid when: One or two people sell, or nobody uses the details that are asked for.
 - Gains: Details are complete when a report needs them; Shows what is missing before anybody tries to move; Asks for little at a time
-- Costs: Slows down every move; Somebody has to keep the rules short; Strict rules invite made-up answers
+- Costs: Slows down every move; Somebody has to keep the rules short; Strict rules invite made-up answers, and the list does not say which deals were forgotten
 - Seen in: Pipedrive, HubSpot
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/asks-at-the-door.html (add `?state=skipping-ahead`, `?state=ready`, `?state=won`, `?state=lost`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/asks-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/asks-at-the-door-phone.jpg)
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Answers typed so far stay when another stage is chosen
 - An error goes away while the field is being filled, not on leaving it, so nothing shifts under the pointer
 - The stage cannot be changed anywhere that avoids the rules: from a board or by import the same panel opens as a dialog
+- The message about the last move goes away when another deal or stage is opened, so it never covers the next form
 
 ## States
 
@@ -85,3 +86,12 @@ The list and the deal are two pages with a way back. The path becomes a line in 
 - [Save as draft, required to send](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
 - [Pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md): One column per stage with its total. Drag a deal to the next column.
+
+## Tested by agents, not by people
+
+- Feel: Calm and clear for one deal: it says what is missing and moves on. For questions about all deals it is the wrong place.
+- Reached 4 of 10 goals, 3.8 presses on average, ease 3.7 of 7
+- Easy: The next stage and what it needs are open as soon as the deal is; Losing a deal asks one question, and which supplier won
+- Hard: Finding deals nobody follows up means opening them one by one; The close date is behind Edit
+- Still open: The list of deals does not mark deals without a next activity. Pair it with a board or a list by next activity.
+- Verdict: ship-with-caveats

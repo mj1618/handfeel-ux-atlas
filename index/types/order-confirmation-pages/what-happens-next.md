@@ -3,7 +3,7 @@
 
 A dated list shows every step after the order, and marks the ones you have to do.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Bookings, applications, made-to-order goods and anything that takes days and has more than one step
@@ -41,10 +41,11 @@ Rebuild it with the product's own components.
 - Every step of the shop that can go wrong has a fallback with a day: "Not there by Mon 11 January? Tell us and we send a new set, free."
 - What is needed from the customer has a deadline and a default: "Without an answer we cook the normal menu". So a missed answer never stops the order
 - Buttons vanish when their time is over: cancelling goes when the parcel is packed
-- Cancelling the mugs works at once, with Undo in a toast. Their steps leave the list, the sums change and the line at the top says what goes back and by when
+- Cancelling the mugs works at once. "Put them back" stands in the line at the top until packing starts, not in a message that goes away. Their steps leave the list, the sums change and the line at the top says what goes back and by when
 - If a date slips, the heading gives the new date first, the broken step says what happened, and waiting or money back are both offered
 - Moving the class lists the next Saturdays with free places; those with too few are shown but closed, with the reason
 - The page has its own lasting address. The payment answer redirects to it, so reloading, Back and a bookmark only read the order and never place it again
+- Help in the header goes to the contact line at the end of the page. The phone number and the email there are links
 
 ## States
 
@@ -52,7 +53,7 @@ Rebuild it with the product's own components.
 - Something needed: box above the list, the class step points up to it. The button says what it sends: "We eat everything" while no box is ticked, then "Send to the kitchen"
 - Later: done steps folded, today marked, parcel number with a button to follow it
 - Slipped: new dates, an apology in one sentence, a way out
-- Mail sent again: the line changes to when it was sent. Change the address stays, and gets the focus
+- Mail sent again: the line changes to when it was sent. The button stays in its place as "Sent again" and does nothing more, so a second press cannot hit something else. Change the email stands beside it
 - One part cancelled: its steps are gone and the refund stands under the heading
 
 ## Keyboard
@@ -78,6 +79,7 @@ One column. The date moves above each title, on one line with the time, and the 
 - Titles are short sentences with a person in front: "The courier collects the parcel"
 - Fallback pattern: question with a day, then the act: "No email that evening? Write to us."
 - Bad news: what is new, then why, then the choice
+- "Change the email", not "Change the address": people with a wrong street press it too
 
 ## The same job elsewhere
 
@@ -97,9 +99,9 @@ One column. The date moves above each title, on one line with the time, and the 
 
 ## Tested by agents, not by people
 
-- Feel: Like a friend with a calendar: who does what, when, and what if not. Long on a phone.
-- Reached 10 of 10 goals, 0.6 presses on average, ease 6 of 7
-- Easy: Knowing at once whether anything is asked of me; Moving the class or cancelling the mugs right at its step, with Undo; A slipped date is told first, with a way out
-- Hard: Finding the receipt on a phone; Six steps to read when only one is mine
+- Feel: A calendar that says who does what and when. The heading alone told me I can relax.
+- Reached 10 of 14 goals, 0.6 presses on average, ease 4.9 of 7
+- Easy: Knowing at once whether anything is asked of me; Cancelling the mugs or moving the class at its own step; A slipped date is told first, with a way out
+- Hard: The receipt on a phone: about 1,600 px down, after all the steps; A wrong house number: the page shows it and cannot change it
 - Still open: Every date must be kept true by somebody
 - Verdict: ship

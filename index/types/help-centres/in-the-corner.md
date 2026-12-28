@@ -4,7 +4,7 @@
 A Help button in the corner opens answers for this page, and a person if they fail.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products and shops where questions come up in the middle of something, with staff to answer.
 - Avoid when: Nobody can answer within a day, or the corner already holds an important button.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Button “Help” with its word, 48 px high, 24 px from the lower right corner
-2. Panel, 384 by 624 px at most, in the same corner in place of the button
+2. Panel, 384 by 584 px at most, in the same corner in place of the button. It must stay clear of the main button of the page
 3. Head: title, Back when there is a way back, Close
 4. Home: search field, “For this page:” with four articles
 5. Article: title, first sentence, steps, “Did this help?”, a link to the full page
@@ -90,3 +90,12 @@ No floating button, because it covers other buttons. “Help” stands in the to
 - [Chat widgets and live chat](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md): Let a visitor ask for help from any page and get an answer, now or later.
 - [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
 - [Help popover](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+
+## Tested by agents, not by people
+
+- Feel: Help beside the work. No leads straight to a person who already knows the page and the article.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.8 of 7
+- Easy: A person answered after two presses and one line; The article stayed open when the page behind it changed; A dot on the button showed an answer that came while it was closed
+- Hard: Covers the end of the table; Everything not suggested has to be typed
+- Still open: Whether a chat of this kind works depends on people who answer within minutes
+- Verdict: ship

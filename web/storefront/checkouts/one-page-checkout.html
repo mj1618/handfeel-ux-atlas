@@ -72,7 +72,7 @@
     <h1>Checkout</h1>
     <section class="part"><h2>Contact</h2><div id="contact"></div></section>
     <section class="part"><h2>Delivery address</h2><div id="address"></div></section>
-    <section class="part"><h2>Delivery</h2><div id="ways"></div></section>
+    <section class="part"><h2>Delivery day</h2><div id="ways"></div></section>
     <section class="part"><h2>Payment</h2><div id="refused"></div><div id="pays"></div></section>
     <div class="go"><div id="fix"></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-pay></button>
       <p class="fine">You are buying as a guest. By paying you accept the <a class="ui-link" href="#terms" data-away="the terms of sale">terms of sale</a>. Return anything within 30 days.</p></div>
@@ -92,7 +92,7 @@
   const pic = (name) => `<svg class="ui-art pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-${name}"/></svg>`;
   const lineList = () => `<ul class="lines">${ITEMS.map((i) => `<li>${pic(i.pic)}<div><b>${i.name}</b><small>${i.note}${i.qty > 1 ? `, ${i.qty} of them` : ''}</small></div><span class="ui-num">${money(i.qty * i.each)}</span></li>`).join('')}</ul>`;
   const goods = () => ITEMS.reduce((n, i) => n + i.qty * i.each, 0);
-  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}.${byId('ok') ? '' : ' What you typed is kept.'}`); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}.${byId('ok') ? '' : ' What you typed is kept.'}`, { kind: 'info' }); });
   /* A message that appears while the mouse button is down would move the button away from under it, so it waits for the click */
   let pressed = false; const settled = (fn) => { if (pressed) addEventListener('pointerup', () => setTimeout(fn, 30), { once: true }); else fn(); };
   addEventListener('pointerdown', () => { pressed = true; }, true); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { pressed = false; }, true);
@@ -243,7 +243,7 @@
       <dl class="ui-dl ui-dl--rows">${bank ? '<div><dt>Account name</dt><dd>Northgate Kitchen</dd></div><div><dt>BSB and account</dt><dd class="ui-num">063-000 1284 5570</dd></div>' : `<div><dt>Arrives</dt><dd>${way()[1]}</dd></div>`}
         <div><dt>Goes to</dt><dd>${esc(addressLine())}</dd></div><div><dt>${bank ? 'To transfer' : 'Paid'}</dt><dd class="ui-num">${money(s.due)}${bank || s.due <= 0 ? '' : `, card ending ${digits(o.number).slice(-4)}`}</dd></div></dl>
       <p><a class="ui-btn" href="#order" data-away="the order page">Follow this order</a></p></div>`;
-    document.querySelectorAll('[data-gone]').forEach((x) => { x.hidden = true; }); drawSum(); byId('sum').querySelector('.cut')?.remove(); byId('ok').focus(); scrollTo(0, 0);
+    document.querySelectorAll('[data-gone]').forEach((x) => { x.hidden = true; }); if (!matchMedia('(min-width: 861px)').matches) byId('sum').querySelector('details').open = false; drawSum(); byId('sum').querySelector('.cut')?.remove(); byId('ok').focus(); scrollTo(0, 0);
   }
   const addressLine = () => [o.unit, o.street, `${o.suburb}${o.country === 'AU' ? ` ${o.region}` : ''} ${o.postcode}`, o.country === 'AU' ? '' : COUNTRY[o.country]].filter((x) => x.trim()).join(', ');
   const REFUSED_CARD = { number: '4000 0000 0000 0002', exp: '04 / 28', cvc: '310', holder: 'Noor Abernathy' };

@@ -83,7 +83,7 @@ The two figures stand side by side, then the boxes, the table as cards, and the 
 
 - phone: The wallet of the phone pays, and the face or finger confirms. See [Single-Line Card Field](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/component.json): Enter card number, expiry, security code and postcode in one field that slides on as each part checks out. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/single-line-card-field/)
 - email: Quote or invoice with its total and one button that opens this box. Approving never happens in the email itself.
-- kiosk: At the counter: the open sum on the terminal, the client taps a card.
+- kiosk: At the counter: the open sum on the terminal, the client taps a card. See [Point of sale and till screens](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale.md): Ring up a sale for the person at the counter, take the money, and close the cash drawer.
 - watch: "Invoice of $8,400 due Friday", with a reminder. No approval on the wrist.
 
 ## Also consider

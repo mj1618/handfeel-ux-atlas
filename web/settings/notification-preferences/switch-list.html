@@ -24,7 +24,7 @@
   .row__e { grid-column: 1 / -1; margin: 0 0 10px; } .rows .ui-error { margin: -4px 0 12px; align-items: center; } .rows .ui-error .ui-btn { margin-left: 4px; }
   .rows .row--to { min-height: 56px; } #to-e .ui-error { margin: 8px 0 0; }
   .off { margin-top: var(--sp-6); padding: var(--sp-5); border-radius: var(--r-lg); background: var(--bg); } .off p { margin: 0; } .off p + p { margin-top: 4px; color: var(--text-muted); }
-  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } }
+  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } label.row { position: relative; grid-template-columns: minmax(0, 1fr) auto; } label.row .row__s { position: absolute; right: 44px; top: 10px; line-height: 20px; } } /* on the line of the name, so the example does not wrap again */
 </style>
 </head>
 <body>
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function draw() {
     $('all').checked = master;
     $('view').innerHTML = !master ? `<div class="off"><p><b>Off since today, 10:40 am</b></p><p>Your choices are kept and come back when you turn this on. Security alerts and receipts still go to kate@marlow.example.</p></div>` : `
-      <h2 id="to-h">Send them to</h2><ul class="rows" aria-labelledby="to-h">${[['email', 'Email', 'kate@marlow.example'], ['phone', 'Phone', 'Kate’s phone']].map(([k, n, where]) => `<li><label class="row row--to"><span class="row__t"><span id="t-${k}">${n}</span><small id="w-${k}">${where}</small></span><span></span><input class="ui-switch" type="checkbox" role="switch" data-to="${k}" aria-labelledby="t-${k}" aria-describedby="w-${k}" ${to.has(k) ? 'checked' : ''}></label></li>`).join('')}</ul><div id="to-e" role="alert"></div>
+      <h2 id="to-h">Send them to</h2><ul class="rows" aria-labelledby="to-h">${[['email', 'Email', 'kate@marlow.example'], ['phone', 'Phone', 'Kate’s phone']].map(([k, n, where]) => `<li><label class="row row--to"><span class="row__t"><span id="t-${k}">${n}</span><small id="w-${k}">${where}</small></span><span class="row__s" id="s-${k}"></span><input class="ui-switch" type="checkbox" role="switch" data-to="${k}" aria-labelledby="t-${k}" aria-describedby="w-${k}" ${to.has(k) ? 'checked' : ''}></label></li>`).join('')}</ul><div id="to-e" role="alert"></div>
       ${GROUPS.map(([name, list]) => `<h2>${name}</h2><ul class="rows">${list.map(row).join('')}</ul>`).join('')}`;
     ui.enhance($('view'));
   }
@@ -80,8 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (d.id) set(d.id, b.checked);
     if (d.to) {
       if (!b.checked && to.size === 1) { b.checked = true; $('to-e').innerHTML = `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Keep at least one, or turn off all notifications at the top.</span></p>`; return; }
-      to[b.checked ? 'add' : 'delete'](d.to); $('to-e').innerHTML = ''; ui.say('Saved');
-      ui.toast(to.size === 2 ? 'Notifications go to your email and your phone' : `Notifications go to your ${[...to][0]} only`);
+      to[b.checked ? 'add' : 'delete'](d.to); $('to-e').innerHTML = ''; saved(d.to); ui.say(`Saved. Notifications go to your ${to.size === 2 ? 'email and your phone' : `${[...to][0]} only`}`);
     }
   });
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-again]'); if (b) { const { again, want } = b.dataset; set(again, !!want); document.querySelector(`[data-id="${again}"]`).focus(); } });

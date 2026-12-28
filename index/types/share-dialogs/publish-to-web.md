@@ -4,7 +4,7 @@
 Make a public page from a private document, with a preview of what everybody will see.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Help pages, price lists, job adverts, reports and notes that start as an internal document.
 - Avoid when: A few known people should read it. Use a link or an invitation.
@@ -18,9 +18,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title: Publish “Website proposal” to the web. Close cross.
 2. Left: what this does, or since when it is public and how often it was opened.
-3. Left, when public and changed: Not on the public page yet, with a list of what differs.
-4. Left: the web address with the fixed beginning, and a copy button once it is public.
-5. Left: Show on the page (Prices, Who wrote it, and when), and Let people find it by searching the web.
+3. Left: the web address with the fixed beginning, and a copy button once it is public.
+4. Left: Show on the page (Prices, Who wrote it, and when), and Let people find it by searching the web.
+5. Left, last, when public and changed: Not on the public page yet, with a list of what differs. It stands at the end, so the address field does not move while you type.
 6. Right: the page as everybody will see it, labelled After you publish, Now or After you update.
 7. Footer: Unpublish on the left, one main button on the right: Publish, Update page or Done.
 
@@ -87,3 +87,11 @@ A tall sheet with two tabs, Settings and Preview. The main button stays at the b
 - [General access selector](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/audience-first.md): One sentence says who can open it. Choose a wider or narrower audience below.
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
 - [Wizard dialog with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/preview-then-act.md) in Dialogs: A large window with a few steps on the left and the result on the right.
+
+## Tested by agents, not by people
+
+- Feel: Reassuring: the page strangers get is on screen before anything is public.
+- Reached 4 of 10 goals, 1 presses on average, ease 2.8 of 7
+- Easy: Private parts are left out until ticked, and the gap is visible; What is not public yet is listed next to the update button
+- Hard: Too much machinery for one reader; On a phone the page and its settings are never seen together
+- Verdict: ship

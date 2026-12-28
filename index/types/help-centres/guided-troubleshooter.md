@@ -4,12 +4,12 @@
 One question at a time leads to the likely cause and its cure, or to a person.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A fault with 5 to 15 known causes that people cannot tell apart by themselves.
 - Avoid when: General questions, or a fault with one usual cure. Then say the cure.
 - Gains: Nothing to read and nothing to know: only look and answer; Everybody gets the cures in the best order; Support receives the answers and what was tried
-- Costs: Every path has to be written, tested and kept right; Slow for people who already know the cause; One wrong answer leads down the wrong path, so answers must be easy to change
+- Costs: Every path has to be written, tested and kept right; Slow for people who already know the cause; One wrong answer leads down the wrong path, so answers must be easy to change; Helps with one fault only: a return or a plain task has no path in it
 - Seen in: GOV.UK visa check, Stonly guides
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/guided-troubleshooter.html (add `?state=third-question`, `?state=cure`, `?state=to-person`, `?state=fixed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/guided-troubleshooter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/guided-troubleshooter-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. One question about something people can see
 4. A picture and a line on where to look, if it is not obvious
 5. 2 to 4 answers as full-width buttons
-6. Back and “I cannot tell”
+6. Back, “I cannot tell” and “Ask a person”
 7. At the right “Your answers”, each with Change, and later “Already tried”
 8. Cause: “Most likely cause”, its name, one line why, 2 or 3 steps, then “Does it print now?”
 
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. After 1 to 4 answers the most likely cause appears with its cure
 3. Try it. Yes: done, with the cause named
 4. No: the next likely cause
-5. After three cures, or at any time from a cure, a person takes over. The message holds all answers and everything tried
+5. After three cures, or at any time from a question or a cure, a person takes over. The message holds all answers and everything tried
 
 ## Behaviour
 
@@ -88,3 +88,12 @@ One column with answers of 56 px. “Your answers” stands below the question, 
 - [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
+
+## Tested by agents, not by people
+
+- Feel: Only looking and answering. A person who takes over gets everything you said.
+- Reached 4 of 10 goals, 2.6 presses on average, ease 3.8 of 7
+- Easy: Four presses to the likely cause; Nothing had to be typed to reach a person; Back shows the earlier answer in a frame
+- Hard: No use for a task or a return; Four questions for a fault that search finds at once
+- Still open: Every path has to be tested with real cases before launch
+- Verdict: ship

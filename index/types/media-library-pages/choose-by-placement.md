@@ -4,14 +4,14 @@
 First say where the picture will go; then see only those that fit, as they will be cut.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other libraries ask what the picture shows and let people find out later that it is too small, cut badly or no longer allowed. This one asks where it will go and for how long, then shows each picture as it will be cut. The closest things are filters for smallest size or for shape. It could fail if a team has no fixed places, if the place list is out of date, or if people only want to browse.
 
 - Best for: Shops, newsletters and catalogues with fixed picture places and several people who fill them
 - Avoid when: Pictures are used at any size, or the page crops by itself around the subject
-- Gains: No picture turns out too small or badly cut after it has been placed; Rights are checked against the days it will be shown, not only today; The cut is made in the same step, and the original stays whole
-- Costs: One question before the first answer; Somebody has to keep the list of places right; Pictures that would work with a little editing are left out
+- Gains: No picture turns out too small or badly cut after it has been placed; Licences are checked against the days it will be shown, not only today; The cut is made in the same step, and the original stays whole
+- Costs: One question before the first answer; Somebody has to keep the list of places right; Pictures that would work with a little editing are left out; A known picture that does not fit is only found behind the reasons at the end
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/choose-by-placement.html (add `?state=print`, `?state=left-out`, `?state=nothing-fits`, `?state=one-open`, `?state=first-use`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/choose-by-placement.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/choose-by-placement-phone.jpg)
 
@@ -20,7 +20,7 @@ A new idea of this library, not seen in a product yet. Other libraries ask what 
 1. Head: Media, number of files, Upload
 2. "Where will the picture go?" with a card for each place: its outline to scale, name and size in pixels. The last is Another size
 3. Below: In the picture (a search, optional) and On show (from and to)
-4. Results in up to three groups: Fits as it is, Loses up to a quarter, Loses up to half
+4. Results in up to three groups: Fits as it is, Up to a quarter cut off, Up to half cut off
 5. Each picture is whole, with the part that would be cut off in a pale tone and a line at the cut. Below: name, and "20% cut off"
 6. At the end: "8,359 left out" and the reasons as buttons, each with its number
 7. One file large: the same frame, now to be moved, and beside it the checks and "Use as homepage banner"
@@ -31,12 +31,12 @@ A new idea of this library, not seen in a product yet. Other libraries ask what 
 2. Press another place: groups and cuts are worked out again.
 3. Type "lamp" if you know what it should show.
 4. Press a picture: it opens large with the frame on it. Drag the frame to choose what stays; the tile behind follows.
-5. Read the checks: large enough, what is lost, right until when, web or print.
+5. Read the checks: large enough, what is lost, allowed until when, web or print.
 6. Press Use as homepage banner, or Download at 2400 × 1000.
 
 ## Behaviour
 
-- A picture is left out for the first of these: not a photo; the right ends before the last day on show; web only, and the place is print; fewer pixels than the place needs after the cut; more than half would be lost.
+- A picture is left out for the first of these: not a photo; the licence ends before the last day on show; web only, and the place is print; fewer pixels than the place needs after the cut; more than half would be lost.
 - Large enough is measured after the cut, not before.
 - The frame is always as large as it can be. It only moves along the long side, so there is one thing to decide.
 - It starts in the middle. When the cut is above and below, it starts a little lower, where things stand on a table.
@@ -45,7 +45,7 @@ A new idea of this library, not seen in a product yet. Other libraries ask what 
 - The reasons for leaving out are buttons: press one to see those pictures. Nobody has to wonder where a file has gone.
 - A change of place, dates or words starts at the top.
 - Another size takes width, height and For print, between 50 and 20,000 pixels.
-- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular.
+- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, cup finds mug.
 - Choose several: press the circle in the corner of a picture, or Shift and press for a stretch. A bar then says "3 chosen" with Album, Download, Bin and Choose nothing.
 - May it be used is one line in words: "Free to use", "Web only", "Until 14 Jan 2027, 17 more days" or "Do not use: ended 30 Nov 2026". From 60 days before the end the tile shows "Ends 14 Jan"; after it, "Ended 30 Nov" in the bad colour. Both then offer Mark as renewed and Take off 2 pages.
 - Move to bin: a file that is on no page goes at once, with Undo for the time of the message, and stays in the bin for 30 days. If it is on a page, ask first, name the pages, and offer to move only the ones not in use.
@@ -59,7 +59,7 @@ A new idea of this library, not seen in a product yet. Other libraries ask what 
 - Left out: the pictures behind one reason
 - Nothing fits: "No picture with “lamp” fits 9,000 × 3,000", the size of the largest picture there is, and Any picture that fits
 - One open: the frame and the checks
-- First use: "No pictures yet. Photos, films and logos for your pages, newsletters and posts are kept here." with one button, Upload the first ones. Search, filters and counts are hidden until there is a file.
+- First use: "No pictures yet. Photos, videos and logos for your pages, newsletters and posts are kept here." with one button, Upload the first ones. Search, filters and counts are hidden until there is a file.
 
 ## Keyboard
 
@@ -82,7 +82,7 @@ The places scroll sideways as cards. Search and dates are below each other. Bann
 
 ## Accessibility
 
-- The pictures are a listbox with several choices. Each is an option named with its name, kind, right and "no description"
+- The pictures are a listbox with several choices. Each is an option named with its name, kind, licence and "no description"
 - The thumbnail itself has an empty alt text, because the option already has a name; the large picture uses the description
 - The places are a radio group; the outline is decoration, and name and size are the label
 - The name of each picture includes how much is lost and on which side
@@ -93,7 +93,7 @@ The places scroll sideways as cards. Search and dates are below each other. Bann
 
 - Name places as people do: Homepage banner, Social story. The pixels are the small print.
 - "20% cut off", not "aspect ratio mismatch".
-- A reason is a full thought: "8 have a right that ends before then".
+- A reason is a full thought: "8 have a licence that ends before then".
 
 ## The same job elsewhere
 
@@ -104,6 +104,15 @@ The places scroll sideways as cards. Search and dates are below each other. Bann
 
 ## Also consider
 
-- [Faceted media search](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/faceted-media-search.md): Search on top, ticks at the side for subject, shape, colour and right, each with a count.
+- [Faceted media search](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/faceted-media-search.md): Search on top, ticks at the side for subject, shape, colour and licence, each with a count.
 - [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md) in File uploads: Named places show which photos you need; crop, swap or replace each in place.
 - [File picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
+
+## Tested by agents, not by people
+
+- Feel: Like asking a careful colleague: it only shows what will work, and says why the rest is missing.
+- Reached 8 of 10 goals, 4.4 presses on average, ease 4.1 of 7
+- Easy: Being sure that a banner is large enough and allowed for all its days; Seeing the cut before anything is placed; Moving the frame, also with the arrow keys
+- Hard: Finding a known picture that does not fit; Anything that is not about a place
+- Still open: The new idea held up: the hard goal was answered with proof only here. For everyday finding it is the weakest, so it suits a second way in; No search over all files whatever the place
+- Verdict: ship-with-caveats

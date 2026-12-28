@@ -89,6 +89,8 @@ One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. T
 ## Also consider
 
 - [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
+- [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md): Plan work over weeks and months, see what a change does, and tell people honestly where it stands.
+- [Leave and absence](https://mj1618.github.io/handfeel-ui-library/index/types/leave.md): Ask for time off, answer requests, and see who is away.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
 
 The page is the receipt: number, items, tax and address on one sheet you can print.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops, donations, fees and paid bookings where people need proof for themselves, a partner or an employer
@@ -48,6 +48,7 @@ Rebuild it with the product's own components.
 - The best alternative for the lost part is one button with day and price. Taking it puts the line back and stops the refund
 - The account offer needs only a password of 12 characters or more; address and order are taken over. It is never a condition for seeing the order
 - Printing leaves out header, buttons, notices and footer, and never breaks a table row
+- Help in the header goes to the contact line at the end of the page. The phone number and the email there are links
 
 ## States
 
@@ -100,11 +101,12 @@ The sheet keeps its order in one column at 16 px from the edge. Quantity and pri
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md): The thank-you page later shows packing, shipping and delivery at the same address.
 - [Invoice editors](https://mj1618.github.io/handfeel-ui-library/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
 - [Order cards by date](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/order-cards-by-date.md) in Order history pages: One card per order, newest first, with pictures, arrival day and its next action.
+- [Confirmation with order editing](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
 
 ## Tested by agents, not by people
 
-- Feel: Calm and finished. It answers what I bought and paid, and nothing about what comes now.
-- Reached 8 of 10 goals, 0.6 presses on average, ease 5.2 of 7
-- Easy: Proof in one press, at both widths; The wrong address can be put right in the second line; When a part fails, the heading, the struck line and the refund agree
-- Hard: Learning whether anything is expected of me; Learning how the order is going a week later
+- Feel: Calm and complete. It proves what I paid, and leaves everything that comes next to me.
+- Reached 8 of 14 goals, 0.6 presses on average, ease 4.2 of 7
+- Easy: Proof in one press at both widths, and a copy straight to the bookkeeper; The printed sheet is the same as the one on screen; When a part fails, the heading, the struck line and the refund agree
+- Hard: Finding the arrival days: they stand at the foot of the sheet; A wrong house number: only the phone or an email helps; A later visit brings no news
 - Verdict: ship

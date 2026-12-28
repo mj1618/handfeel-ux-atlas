@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Goals and OKR tracker</title>
+<style>
+/* ---- The same in every option ---- */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+.desk { display: flex; flex-direction: column; min-height: 100dvh; min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 20px 24px 16px; }
+.top__t { flex: 1 1 260px; min-width: 0; }
+.top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+.top p { margin: 0; color: var(--text-muted); line-height: 20px; }
+.top p b { color: var(--text); font-weight: var(--fw-strong); }
+.nobody { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+@media (max-width: 860px) { .top { padding: 16px 16px 12px; } }
+
+.wrap { display: grid; gap: 32px; padding: 0 24px 48px; }
+.goal { min-width: 0; } .goal__h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .goal__h h2 { flex: 1 1 300px; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .goal__h span { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+.kr { border-bottom: 1px solid var(--line); } .kr__r { position: relative; display: grid; grid-template-columns: 24px minmax(180px, 1.5fr) 96px minmax(160px, 1.3fr) 112px 140px; gap: 4px 16px; align-items: center; width: 100%; min-height: 60px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .kr__r:hover { background: var(--wash-1); }
+.kr__r > .ui-icon { color: var(--text-muted); justify-self: center; transition: rotate var(--dur-2) var(--ease-out); } .kr__r[aria-expanded="true"] > .ui-icon { rotate: 90deg; }
+.nm { min-width: 0; line-height: 20px; } .nm b { display: block; font-weight: var(--fw-medium); } .nm small { color: var(--text-muted); font-size: var(--fs-13); }
+.val { font-size: var(--fs-16); font-weight: var(--fw-strong); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.way { min-width: 0; } .track { position: relative; display: block; height: 8px; border-radius: 4px; background: var(--surface-2); } .track i { position: absolute; inset: 0 auto 0 0; min-width: 4px; border-radius: 4px; background: var(--accent); } .track.is-warn i { background: var(--warn); } .track.is-bad i { background: var(--bad); } .track.is-off i { background: none; } .track u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); } .way small { display: block; margin-top: 5px; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.last { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-align: right; } .last b { display: block; color: var(--text); font-weight: var(--fw-medium); } .last.is-old { color: var(--warn); }
+.more { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px 40px; padding: 8px 0 24px 40px; } .more h3 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); } .more .ui-chart { margin: 0; }
+.words { display: grid; gap: 14px; margin: 0 0 16px; padding: 0; list-style: none; } .words p { margin: 2px 0 0; line-height: 20px; } .words span { color: var(--text-muted); font-size: var(--fs-13); } .words .ui-badge { margin-left: 4px; } .words .ui-status { margin-left: 8px; }
+.kr.is-new { animation: lit 1.6s var(--ease-out); } @keyframes lit { from { background: var(--wash-accent); } }
+.learn { margin: 12px 0 0; padding: 12px 16px; border-radius: var(--r-md); background: var(--bg); line-height: 20px; } .learn b { font-weight: var(--fw-strong); }
+.none { padding: 40px 0; }
+
+#in .ui-dialog__body { display: grid; gap: 20px; align-content: start; } #in p { margin: 0; line-height: 20px; } #in .track { margin: 10px 0 8px; } #in .sure { display: grid; gap: 8px; } #in legend { margin-bottom: 8px; } #in form { display: contents; } .now { padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); } .now b { font-weight: var(--fw-strong); }
+
+@media (max-width: 860px) {
+  .wrap { padding: 0 16px 40px; } .top .ui-segment { flex: 1 1 100%; order: 3; } .top .ui-segment button { flex: 1; } .top > .ui-btn { flex: 1; } .goal__h h2 { flex-basis: 100%; }
+  .kr__r { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0; gap: 6px 12px; } .kr__r > .ui-icon { display: none; } .kr__r .way { grid-column: 1 / -1; order: 3; } .kr__r .st { order: 4; } .kr__r .last { order: 5; } .last b { display: inline; }
+  .more { grid-template-columns: minmax(0, 1fr); padding: 0 0 20px; gap: 20px; }
+}
+</style>
+</head>
+<body>
+<main class="desk">
+  <header class="top">
+    <div class="top__t"><h1 id="h1">Goals</h1><p id="sum" role="status"></p></div>
+    <span class="ui-segment" role="group" aria-label="Which results" id="which"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="risk">At risk</button><button aria-pressed="false" data-value="mine">Mine</button></span>
+    <button class="ui-btn" data-ui-menu="when"><span id="when-l">Oct to Mar</span><i data-ui-icon="chevron-down sm"></i></button>
+    <button class="ui-btn ui-btn--primary" id="due"></button>
+  </header>
+  <div class="ui-menu" id="when" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-when="now"><i data-ui-icon="check"></i><span>October 2026 to March 2027</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-when="old"><i data-ui-icon="check"></i><span>April to September 2026, closed</span></button></div>
+  <div class="wrap" id="wrap"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="in" data-ui-strict aria-labelledby="in-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="in-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="in-f" novalidate><div class="ui-dialog__body" id="in-b"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="in-s">Save check-in</button></div></form></dialog>
+<script>
+/* ---- Larkfield sells office furniture to companies. The same people and projects in every option. Today is Monday 28 December 2026 ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+const PEOPLE = {
+  an: ['Amara Nwosu', 'Project lead', 3], bh: ['Ben Hartley', 'Designer', 2], cm: ['Chloe Martin', 'Developer', 5], dp: ['Dev Patel', 'Developer', 1],
+  er: ['Elena Rossi', 'Writer', 4], fh: ['Farid Haddad', 'Tester', 6], gk: ['Grace Kim', 'Support lead', 2], hl: ['Hugo Lindqvist', 'Developer', 3],
+};
+const nameOf = (p) => PEOPLE[p]?.[0] ?? 'Nobody yet', first = (p) => nameOf(p).split(' ')[0];
+const face = (p, size = 'sm') => PEOPLE[p] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${nameOf(p).split(' ').map((w) => w[0]).join('')}</span>` : `<span class="nobody" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+Object.assign(PEOPLE, { jw: ['Jonas Weber', 'Warehouse lead', 1], km: ['Kofi Mensah', 'Accountant', 5] });
+const day = ui.date.fromIso, NOW = ui.date.today(), dm = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`, wdm = (d) => `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${dm(d)}`;
+const FROM = day('2026-10-01'), TO = day('2027-03-31'), GONE = Math.round((NOW - FROM) / (TO - FROM) * 100), WEEKS = ['1 Oct', '16 Oct', '30 Oct', '13 Nov', '27 Nov', '14 Dec'];
+const SAY = { ok: 'On track', risk: 'At risk', bad: 'Off track', wait: 'Not started', done: 'Reached' };
+const K = (id, name, who, from, to, unit, hist, sure, notes, o = {}) => ({ id, name, who, from, to, unit, hist, sure, notes: notes.map(([d, s, t]) => ({ d: day(d), s, t })), ...o });
+const ALL = () => [
+  { title: 'Customers look after their orders themselves', who: 'an', krs: [
+    K('online', 'Orders placed online', 'an', 22, 45, '%', [22, 23, 25, 27, 30, 34], 'ok', [['2026-12-14', 'ok', 'The new order form brought most of this. In January we ask the 40 largest customers to switch.']], { due: 1 }),
+    K('calls', 'Calls about orders, each week', 'an', 340, 150, '', [340, 335, 322, 310, 288, 270], 'ok', [['2026-12-14', 'ok', 'The delivery email with the truck’s time works. The big step comes with the portal.']], { due: 1 }),
+    K('users', 'Companies that use the portal', 'cm', 0, 600, '', [0], 'wait', [], { starts: 'Starts with the launch on 26 Feb' })] },
+  { title: 'Every delivery arrives on the day we promised', who: 'gk', krs: [
+    K('day', 'Deliveries on the promised day', 'jw', 86, 95, '%', [86, 87, 88, 90, 91, 92], 'ok', [['2026-12-14', 'ok', 'Routes are fixed at 3 pm the day before now.']]),
+    K('damage', 'Furniture damaged on arrival', 'jw', 3.1, 1.5, '%', [3.1, 3.1, 3.0, 3.0, 2.8, 2.9], 'bad', [['2026-12-14', 'bad', 'Most damage happens when the load changes trucks. From 11 January we put corner boards on every desk, and Grace talks to the carrier.'], ['2026-11-27', 'risk', 'Better, but only on our own trucks.']]),
+    K('back', 'Old furniture taken back, pieces', 'gk', 0, 400, '', [0, 20, 55, 90], 'risk', [['2026-11-13', 'risk', 'We ask too late, when the truck is already full.']])] },
+  { title: 'We get paid sooner', who: 'km', krs: [
+    K('days', 'Days until an invoice is paid', 'km', 41, 30, '', [41, 40, 39, 38, 37, 36], 'ok', [['2026-12-14', 'ok', 'Reminders go out on day 3 and not on day 14.']]),
+    K('old', 'Overdue by more than 60 days', 'km', 84000, 30000, '$', [84000, 80500, 71000, 60200, 46000, 38000], 'ok', [['2026-12-14', 'ok', 'Two councils paid. One large customer is left, $21,400.']]),
+    K('same', 'Invoices sent on the day of delivery', 'km', 40, 100, '%', [40, 44, 52, 60, 66, 71], 'ok', [['2026-12-14', 'ok', 'Only deliveries by the outside carrier are late now.']])] },
+];
+const OLD = () => [
+  { title: 'The shop shows the right stock', who: 'gk', learn: 'Counting every Friday did more than the new software. We keep it.', krs: [K('o1', 'Orders we had to cancel', 'jw', 6.2, 2, '%', [6.2, 5, 3.8, 2.6, 1.8], 'done', [['2026-09-30', 'done', 'Reached in the last week of September.']]), K('o2', 'Products with the right number in stock', 'jw', 81, 98, '%', [81, 84, 90, 93, 95], 'ok', [['2026-09-30', 'ok', 'Chairs are at 99%, spare parts at 88%.']])] },
+  { title: 'New people feel at home in a month', who: 'an', learn: 'It had an owner only from August on. Next time every result has one on the first day.', krs: [K('o3', 'New people with a mentor on day one', 'an', 30, 100, '%', [30, 40, 45, 52], 'bad', [['2026-09-30', 'bad', 'Only two teams took part.']])] },
+];
+let goals = [], which = 'all', when = 'now', openId = null, cur = null, queue = [], fresh = null, touched = false;
+const all = () => goals.flatMap((g) => g.krs), get = (id) => all().find((k) => k.id === id), val = (k, v = k.hist.at(-1)) => k.unit === '$' ? `$${v.toLocaleString('en-AU')}` : `${v.toLocaleString('en-AU')}${k.unit}`;
+const pct = (k, v = k.hist.at(-1)) => Math.max(0, Math.min(100, Math.round((v - k.from) / (k.to - k.from) * 100))), old = (k) => when === 'now' && k.notes[0] && NOW - k.notes[0].d > 30 * 864e5;
+const guess = (p) => p >= 100 ? 'done' : GONE - p <= 10 ? 'ok' : GONE - p <= 25 ? 'risk' : 'bad'; // behind by more than 10 points: at risk. More than 25: off track
+const badge = (s) => s === 'ok' || s === 'wait' ? `<span class="ui-status${s === 'ok' ? ' ui-status--part' : ''}">${SAY[s]}</span>` : s === 'done' ? `<span class="ui-status ui-status--done">${SAY[s]}</span>` : `<span class="ui-badge ui-badge--${s === 'bad' ? 'bad' : 'warn'}">${SAY[s]}</span>`;
+const track = (k, p, s) => `<span class="track${s === 'risk' ? ' is-warn' : s === 'bad' ? ' is-bad' : s === 'wait' ? ' is-off' : ''}" aria-hidden="true"><i style="width:${p}%"></i>${when === 'now' && s !== 'wait' ? `<u style="left:${GONE}%"></u>` : ''}</span>`;
+
+function draw() {
+  const l = all(), closed = when === 'old', risk = l.filter((k) => k.sure === 'risk' || k.sure === 'bad'), due = l.filter((k) => k.due), was = document.activeElement?.dataset?.kr;
+  by('h1').textContent = closed ? 'Goals, closed' : 'Goals'; by('when-l').textContent = closed ? 'Apr to Sep' : 'Oct to Mar'; by('which').hidden = closed;
+  by('sum').innerHTML = closed ? `${l.filter((k) => pct(k) >= 100).length} of ${l.length} results reached. Closed on 2 October.` : `${GONE}% of the time is gone, that is the line on each bar. ${risk.length ? `<b>${some(risk.length, 'result')}</b> of ${l.length} ${risk.length === 1 ? 'is' : 'are'} at risk or off track.` : `All ${l.length} results are on track.`}`;
+  by('due').hidden = closed || !due.length; by('due').innerHTML = `Check in <span class="ui-count" style="background:none;box-shadow:inset 0 0 0 1px color-mix(in oklab, currentColor 55%, transparent);color:inherit">${due.length} due</span>`; by('due').setAttribute('aria-label', `Check in, ${due.length} due today`);
+  const show = (k) => closed || which === 'all' || (which === 'risk' ? risk.includes(k) : k.who === 'an'), list = goals.map((g) => ({ ...g, krs: g.krs.filter(show) })).filter((g) => g.krs.length);
+  by('wrap').innerHTML = list.map((g) => `<section class="goal"><div class="goal__h"><h2>${esc(g.title)}</h2><span>${face(g.who)}${nameOf(g.who)}</span></div>${g.krs.map((k) => row(k, closed)).join('')}${g.learn ? `<p class="learn"><b>What we learned.</b> ${esc(g.learn)}</p>` : ''}</section>`).join('') || `<div class="none ui-muted">Nothing is at risk. <button class="ui-link" id="all">Show all results</button></div>`;
+  const k = openId && get(openId), f = k && $('.ui-chart', by('wrap')); if (f) ui.chart(f, { type: 'line', format: k.unit === '$' ? 'money' : 'number', zero: false, height: 180, labels: WEEKS.slice(0, Math.max(k.hist.length, 2)).concat(k.hist.length > 6 ? ['28 Dec'] : []), series: [{ name: 'So far', values: k.hist, colour: 1 }, { name: 'Needed to get there', values: k.hist.map((_, i) => +(k.from + (k.to - k.from) * [0, 8, 16, 24, 31, 41, GONE][i] / 100).toFixed(1)), colour: 4 }] });
+  if (was) $(`[data-kr="${was}"]`)?.focus({ preventScroll: true });
+}
+function row(k, closed) {
+  const p = pct(k), wait = k.sure === 'wait', on = openId === k.id, n = k.notes[0], s = closed && p >= 100 ? 'done' : k.sure;
+  return `<div class="kr${fresh === k.id ? ' is-new' : ''}"><button class="kr__r" data-kr="${k.id}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span class="nm"><b>${esc(k.name)}</b><small>${wait ? k.starts : `From ${val(k, k.from)} to ${val(k, k.to)}`}</small></span><span class="val">${wait ? '' : val(k)}</span><span class="way">${track(k, p, s)}<small>${wait ? `Goal: ${val(k, k.to)}` : `${p}% of the way`}</small></span><span class="st">${closed && s !== 'done' ? `<span class="ui-status ui-status--stopped">Not reached</span>` : badge(s)}</span><span class="last${old(k) ? ' is-old' : ''}">${n && !closed ? (k.due ? '<b>Check in today</b>' : old(k) ? `No word since ${dm(n.d)}` : `${first(k.who)}, ${dm(n.d)}`) : `${first(k.who)}`}</span></button>${on ? `<div class="more"><div>${k.hist.length > 1 && !closed ? '<h3>How it went so far</h3><figure class="ui-chart"></figure>' : `<p class="ui-muted" style="margin:0">${wait ? 'Nobody has to check in before then.' : `From ${val(k, k.from)} to ${val(k)}. The goal was ${val(k, k.to)}.`}</p>`}</div><div>${k.notes.length ? `<h3>What people said</h3><ul class="words">${k.notes.map((x) => `<li><span>${nameOf(k.who)}, ${wdm(x.d)}</span>${badge(x.s).replace('ui-status"', 'ui-status" style="display:none"').replace('ui-status ui-status--part"', 'ui-status ui-status--part" style="display:none"')}<p>${esc(x.t)}</p></li>`).join('')}</ul>` : ''}${closed || wait ? '' : k.who === 'an' ? `<button class="ui-btn" data-check="${k.id}">Check in</button>` : old(k) ? `<button class="ui-btn" data-ask="${k.id}">Ask ${first(k.who)} for a word</button>` : `<p class="ui-small ui-muted" style="margin:0">Next check-in ${dm(ui.date.addDays(k.notes[0].d, 28))}, from ${first(k.who)}</p>`}</div></div>` : ''}</div>`;
+}
+
+/* ---- Check-in: the number, how sure you are, one line ---- */
+function checkIn(id) {
+  cur = get(id); touched = false; const k = cur; by('in-t').textContent = k.name;
+  by('in-b').innerHTML = `<p class="ui-muted">From ${val(k, k.from)} to ${val(k, k.to)} by 31 March. Last time, on ${dm(k.notes[0]?.d ?? FROM)}: <b style="color:var(--text)">${val(k)}</b></p><div class="ui-field"><label class="ui-label" for="c-v">What is it now?</label><div class="ui-control" style="max-width:180px">${k.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" id="c-v" inputmode="decimal" value="${k.hist.at(-1)}" autocomplete="off" aria-describedby="c-e">${k.unit === '%' ? '<span class="ui-control__affix">%</span>' : ''}</div><p class="ui-error" id="c-e" hidden><i data-ui-icon="alert sm"></i><span>Write a number, such as ${k.hist.at(-1)}.</span></p></div><div class="now" id="c-now" role="status"></div><fieldset class="ui-choices"><legend>Will you get there?</legend><div class="sure">${[['ok', 'On track', 'What we do is working'], ['risk', 'At risk', 'We have to change something'], ['bad', 'Off track', 'Not without help']].map(([v, a, b]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="c-s" value="${v}"><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div></fieldset><div class="ui-field"><label class="ui-label" for="c-t">What changed, and what comes next? <span class="ui-label__hint" id="c-o">Optional</span></label><textarea class="ui-textarea" id="c-t" rows="3" aria-describedby="c-te"></textarea><p class="ui-error" id="c-te" hidden><i data-ui-icon="alert sm"></i><span>One line, so that others know how to help.</span></p></div>`;
+  by('in-s').textContent = queue.length > 1 ? 'Save, then the next one' : 'Save check-in'; live(true); ui.open('in'); requestAnimationFrame(() => { by('c-v').focus(); by('c-v').select(); });
+}
+const num = () => { const v = by('c-v').value.replace(/[,$%\s]/g, ''); return v === '' || Number.isNaN(+v) ? null : +v; }, sure = () => $('[name="c-s"]:checked')?.value;
+function live(first0) { const v = num(), k = cur; if (v == null) { by('c-now').innerHTML = 'The bar follows the number.'; return; } const p = pct(k, v), g = guess(p); if (!touched || first0) { const r = $(`[name="c-s"][value="${g === 'done' ? 'ok' : g}"]`); if (r) r.checked = true; } by('c-now').innerHTML = `<b>${p}% of the way</b>, ${GONE}% of the time is gone.${track(k, p, g === 'done' ? 'ok' : g)}<span class="ui-small ui-muted">${touched ? 'You chose the answer below yourself.' : `The numbers say “${SAY[g === 'done' ? 'ok' : g].toLowerCase()}”. You know more than they do.`}</span>`; by('c-o').hidden = sure() !== 'ok'; }
+by('in').addEventListener('input', (e) => { if (e.target.id === 'c-v') { by('c-e').hidden = true; e.target.removeAttribute('aria-invalid'); live(); } if (e.target.id === 'c-t') { by('c-te').hidden = true; e.target.removeAttribute('aria-invalid'); } if (e.target.name === 'c-s') { touched = true; live(); } });
+by('in-f').addEventListener('submit', (e) => {
+  e.preventDefault(); const v = num(), s = sure(), t = by('c-t').value.trim(); if (v == null) { by('c-e').hidden = false; by('c-v').setAttribute('aria-invalid', 'true'); by('c-v').focus(); return by('c-v').select(); }
+  if (s !== 'ok' && !t) { by('c-te').hidden = false; by('c-t').setAttribute('aria-invalid', 'true'); return by('c-t').focus(); }
+  const before = structuredClone(goals), k = cur, p = pct(k, v); if (k.hist.length < 7) k.hist.push(v); else k.hist[6] = v; k.sure = p >= 100 ? 'done' : s; k.due = 0; k.notes.unshift({ d: NOW, s: k.sure, t: t || `Now ${val(k, v)}.` }); fresh = k.id; queue = queue.filter((x) => x !== k.id);
+  const undo = { action: 'Undo', ms: 9000, onAction() { goals = before; queue = []; fresh = null; draw(); } }; draw();
+  if (queue.length) { checkIn(queue[0]); by('in').querySelector('.ui-dialog__body').scrollTop = 0; ui.say('Saved. Next one'); } else { ui.close('in'); ui.toast('Saved. The next check-in is on 11 January.', undo); setTimeout(() => $(`[data-kr="${k.id}"]`)?.focus({ preventScroll: true }), 40); }
+});
+by('in').addEventListener('close', () => { queue = []; fresh = null; });
+
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s), r = q('[data-kr]'), c = q('[data-check]'), a = q('[data-ask]'), w = q('[data-when]');
+  if (r) { openId = openId === r.dataset.kr ? null : r.dataset.kr; draw(); } else if (c) { queue = []; checkIn(c.dataset.check); } else if (a) { const k = get(a.dataset.ask); a.outerHTML = `<p class="ui-muted" style="margin:0" role="status">${first(k.who)} was asked just now.</p>`; }
+  else if (q('#due')) { queue = all().filter((k) => k.due).map((k) => k.id); checkIn(queue[0]); } else if (q('#all')) { which = 'all'; press(); draw(); } else if (w) { when = w.dataset.when; goals = when === 'old' ? OLD() : ALL(); openId = null; $$('[data-when]').forEach((b) => b.setAttribute('aria-checked', b === w)); draw(); }
+});
+const press = () => $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === which));
+by('which').addEventListener('ui:change', (e) => { which = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; when = s === 'closed' ? 'old' : 'now'; goals = when === 'old' ? OLD() : ALL(); which = 'all'; openId = s === 'at-risk' ? 'damage' : null; queue = []; press(); $$('[data-when]').forEach((b) => b.setAttribute('aria-checked', b.dataset.when === when)); draw(); if (s === 'at-risk') queueMicrotask(() => $('[data-kr="damage"]').closest('.goal').scrollIntoView({ block: 'start' })); if (s === 'update') queueMicrotask(() => { queue = ['online', 'calls']; checkIn('online'); }); });
+</script>
+</body>
+</html>

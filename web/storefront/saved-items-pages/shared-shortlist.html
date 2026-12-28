@@ -49,7 +49,8 @@ h1:focus, h2:focus, h3:focus { outline: none; }
 .rest { border-top: 1px solid var(--line); } .rest summary { min-height: 48px; display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; font-weight: var(--fw-medium); } .rest .cand:last-child { border-bottom: 0; }
 .rest summary::-webkit-details-marker { display: none; } .rest[open] summary svg { transform: rotate(90deg); }
 .plus { justify-self: start; margin-top: 16px; } #ask { width: 340px; } .ui-crumbs a { display: inline-block; padding-block: 3px; } #plus { width: 340px; } #plus h2 { margin-bottom: 8px; font-size: var(--fs-14); } #plus .row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-bottom: 12px; } #plus .pic { width: 56px; }
-@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: static; } .side:has(.team) { order: 0; } }
+.lead-s { display: none; }
+@media (max-width: 960px) { .lead-s { display: block; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: static; } .side:has(.team) { order: 0; } }
 @media (max-width: 640px) { .cand { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; } .cand .pic { width: 88px; } .cand__b { display: contents; } .cand__h { grid-template-columns: minmax(0, 1fr); align-content: start; } .cand__b > :not(.cand__h) { grid-column: 1 / -1; } .votes { padding-top: 8px; } .votes .ui-btn:not(.choose) { flex: 1; } .votes .choose { width: 100%; margin: 0; } .chosen { grid-template-columns: minmax(0, 1fr); padding: 16px; } .chosen .pic { width: 100%; aspect-ratio: 1.7; } .chosen .ui-btn { width: 100%; } .chosen__t { justify-items: stretch; } }
 </style>
 </head>
@@ -138,11 +139,11 @@ const variant = (p) => (p.size ? `${p.colour}, ${p.size}` : p.colour);
 /* the one button of a product: buy, choose, be told, see something similar */
 const buyBtn = (p, cls = '') => {
   const b = (act, icon, text, more = '') => `<button class="ui-btn ${cls}" data-do="${act}" data-id="${p.id}" data-f="buy-${p.id}" ${more}>${icon ? ui.icon(icon, 'sm') : ''}<span>${text}</span></button>`;
-  if (inBag(p.id)) return b('basket', 'check', 'In your basket', `aria-label="${esc(p.name)} is in your basket. Open basket"`);
-  if (p.stock[0] === 'gone') return b('similar', '', 'See similar', `aria-label="See something similar to ${esc(p.name)}"`);
-  if (p.stock[0] === 'out') return BELL.has(p.id) ? b('bell', 'check', 'You will hear', `aria-pressed="true" aria-label="You will get an email when ${esc(p.name)} is back. Press to stop"`) : b('bell', '', 'Tell me when back', `aria-label="Tell me when ${esc(p.name)} is back"`);
+  if (inBag(p.id)) return b('basket', 'check', 'In your basket', `aria-label="In your basket: ${esc(p.name)}. Open basket"`);
+  if (p.stock[0] === 'gone') return b('similar', '', 'See similar', `aria-label="See similar to ${esc(p.name)}"`);
+  if (p.stock[0] === 'out') return BELL.has(p.id) ? b('bell', 'check', 'You will hear', `aria-pressed="true" aria-label="You will hear when ${esc(p.name)} is back. Press to stop"`) : b('bell', '', 'Tell me when back', `aria-label="Tell me when back: ${esc(p.name)}"`);
   if (p.needs) return b('open', '', 'Choose a size', `aria-label="Choose a size for ${esc(p.name)}"`);
-  return b('add', '', 'Add to basket', `aria-label="Add ${esc(p.name)} to basket"`);
+  return b('add', '', 'Add to basket', `aria-label="Add to basket: ${esc(p.name)}"`);
 };
 /* draw again without losing the focus: controls carry data-f */
 const paint = (el, html) => { const a = document.activeElement, key = a && el.contains(a) && a.dataset.f; el.innerHTML = html; if (key) { const n = $(`[data-f="${key}"]`, el); n && n.focus({ preventScroll: true }); } };
@@ -152,6 +153,9 @@ const redraw = () => { draw(); count(); };
 const toBag = (ids) => { ids.forEach((id) => { const l = BAG.find((x) => x.id === id); l ? l.q++ : BAG.push({ id, q: 1 }); }); redraw(); };
 const offBag = (ids) => { ids.forEach((id) => { const i = BAG.findIndex((x) => x.id === id); if (i > -1 && !--BAG[i].q) BAG.splice(i, 1); }); redraw(); };
 function add(id) { toBag([id]); ui.toast(`${G[id].name.split(',')[0]} added to your basket`, { action: 'Undo', onAction: () => offBag([id]) }); }
+/* told when it is back: one press on, one press off */
+let hears = (id) => BELL.has(id);
+let ring = (id) => { const on = !BELL.has(id); on ? BELL.add(id) : BELL.delete(id); redraw(); ui.toast(on ? `We will email you when ${G[id].name.split(',')[0]} is back` : 'You will not get an email'); };
 let onRemove = null;
 function unsave(ids, text) {
   const before = [...SAVED]; SAVED = SAVED.filter((x) => !ids.includes(x)); const back = onRemove && onRemove(ids); redraw();
@@ -163,10 +167,12 @@ function openOne(id) {
   d.innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t">${esc(p.name)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
   <div class="ui-dialog__body">${pic(p)}<div class="ui-stack ui-stack--sm"><p>${price(p)}</p>${say(change(p))}${say(st)}${p.until && p.now < p.was ? `<p class="say">This price ends on ${wday(p.until)} ${day(p.until)}</p>` : ''}</div><p>${esc(p.about)}</p>${pick('Colour', p.colours, p.colour)}${p.sizes ? pick('Size', p.sizes.map((s) => s[0]), p.size) : ''}
   <dl class="ui-dl ui-dl--rows">${Object.entries(p.facts).map(([k, v]) => `<div><dt>${k}</dt><dd>${v || 'Not given'}</dd></div>`).join('')}</dl></div>
-  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-one="save">${ui.icon(saved ? 'check' : 'heart', 'sm')}<span>${saved ? 'Saved' : 'Save'}</span></button><button class="ui-btn ui-btn--primary" data-one="buy" ${canBuy(p) ? '' : 'disabled'}>${canBuy(p) ? 'Add to basket' : p.stock[0] === 'gone' ? 'No longer sold' : 'Sold out'}</button></div>`;
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-one="save">${ui.icon(saved ? 'check' : 'heart', 'sm')}<span>${saved ? 'Saved' : 'Save'}</span></button>${canBuy(p) ? '<button class="ui-btn ui-btn--primary" data-one="buy">Add to basket</button>' : p.stock[0] === 'gone' ? '<button class="ui-btn" data-one="like">See similar</button>' : `<button class="ui-btn ${hears(id) ? '' : 'ui-btn--primary'}" data-one="bell">${hears(id) ? ui.icon('check', 'sm') : ''}<span>${hears(id) ? 'You will hear' : 'Tell me when back'}</span></button>`}</div>`;
   d.onchange = (e) => { if (e.target.name === 'one-Colour') { p.colour = e.target.value; $('.pic svg', d).style.setProperty('--t', tone(p.colour)); } if (e.target.name === 'one-Size') { p.size = e.target.value; p.now = p.was = p.sizes.find((s) => s[0] === p.size)[1]; p.needs = ''; $('.price', d).outerHTML = price(p); $('.miss', d)?.remove(); } redraw(); };
   d.onclick = (e) => {
-    const b = e.target.closest('[data-one]'); if (!b) return;
+    const b = e.target.closest('[data-one]'); if (!b || e.detail > 1) return;
+    if (b.dataset.one === 'like') { openOne(p.like || 'tarn'); return $('[data-ui-close]', d).focus(); }
+    if (b.dataset.one === 'bell') { ui.close('one'); return ring(id); }
     if (b.dataset.one === 'save') { if (SAVED.includes(id)) { ui.close('one'); unsave([id]); } else { ui.close('one'); saveNew(id); } }
     else if (p.needs) { if (!$('.miss', d)) $$('fieldset', d)[1].insertAdjacentHTML('beforeend', `<p class="ui-error miss" role="alert" style="margin-top:8px">${ui.icon('alert', 'sm')}<span>Choose a size first</span></p>`); $('[name="one-Size"]', d).focus(); }
     else { ui.close('one'); add(id); }
@@ -176,15 +182,16 @@ function openOne(id) {
 let saveNew = (id) => { SAVED.unshift(id); G[id].saved = '2026-12-28'; G[id].was = G[id].now; redraw(); ui.toast(`${G[id].name.split(',')[0]} saved`, { action: 'Undo', onAction: () => { SAVED = SAVED.filter((x) => x !== id); redraw(); } }); };
 function drawBag() {
   const total = BAG.reduce((a, l) => a + l.q * G[l.id].now, 0);
-  paint($('#bag'), `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bag-t">Your basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body">${BAG.length ? `<ul class="lines">${BAG.map((l) => { const p = G[l.id]; return `<li>${pic(p)}<span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${esc(variant(p))}, ${stock(p)[1]}</small></span><span class="ui-two" style="justify-items:end"><span class="ui-num">${l.q > 1 ? l.q + ' x ' : ''}${cash(p.now)}</span><button class="linkish ui-small" data-do="unbag" data-id="${p.id}" aria-label="Take ${esc(p.name)} out">Remove</button></span></li>`; }).join('')}</ul>` : '<p class="ui-muted">Your basket is empty. Saved items stay on this page until you add them.</p>'}</div>${BAG.length ? `<div class="ui-dialog__foot"><div class="sum"><p><span>Total</span><span class="ui-num">${cash(total)}</span></p><button class="ui-btn ui-btn--primary ui-btn--block" data-do="shop" data-to="Checkout">Go to checkout</button></div></div>` : ''}`);
+  paint($('#bag'), `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bag-t">Your basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body">${BAG.length ? `<ul class="lines">${BAG.map((l) => { const p = G[l.id]; return `<li>${pic(p)}<span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${esc(variant(p))}, ${stock(p)[1]}</small></span><span class="ui-two" style="justify-items:end"><span class="ui-num">${l.q > 1 ? l.q + ' x ' : ''}${cash(p.now)}</span><button class="linkish ui-small" data-do="unbag" data-id="${p.id}" aria-label="Remove ${esc(p.name)} from basket">Remove</button></span></li>`; }).join('')}</ul>` : '<p class="ui-muted">Your basket is empty. Saved items stay on this page until you add them.</p>'}</div>${BAG.length ? `<div class="ui-dialog__foot"><div class="sum"><p><span>Total</span><span class="ui-num">${cash(total)}</span></p><button class="ui-btn ui-btn--primary ui-btn--block" data-do="shop" data-to="Checkout">Go to checkout</button></div></div>` : ''}`);
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return; const { do: act, id } = b.dataset;
+  if (e.detail > 1) return act === 'shop' && e.preventDefault(); // a double press counts once: the row that moves up is not pressed too
   if (act === 'shop') { e.preventDefault(); ui.toast(`${b.dataset.to || (b.innerText.trim() || 'That page')} is not part of this example`); }
   if (act === 'open') openOne(id);
   if (act === 'add') add(id);
   if (act === 'similar') openOne(G[id].like || 'tarn');
-  if (act === 'bell') { const on = !BELL.has(id); on ? BELL.add(id) : BELL.delete(id); redraw(); ui.toast(on ? `We will email you when ${G[id].name.split(',')[0]} is back` : 'You will not get an email'); }
+  if (act === 'bell') ring(id);
   if (act === 'remove') unsave([id]);
   if (act === 'basket') { drawBag(); ui.open('bag'); }
   if (act === 'unbag') { const i = BAG.findIndex((l) => l.id === id); BAG.splice(i, 1); redraw(); drawBag(); $('#bag [data-ui-close]').focus(); }
@@ -208,28 +215,30 @@ const cand = (id) => {
   const p = G[id], mine = V[id][me], hide = guest && !mine, y = yes(id), n = no(id), t = T[id];
   const vote = (v, icon, text, l) => `<button class="ui-btn" data-vote="${v}" data-id="${id}" data-f="${v}-${id}" aria-pressed="${mine === v}" aria-label="${text}: ${esc(p.name)}${hide ? '' : `, ${l.length} so far`}">${ui.icon(icon, 'sm')}<span>${text}</span>${hide ? '' : `<b>${l.length}</b>`}</button>`;
   return `<li class="cand">${pic(p)}<div class="cand__b"><div class="cand__h"><h3 style="display:contents"><button class="name" data-do="open" data-id="${id}" data-f="name-${id}">${esc(p.name)}</button></h3>${price(p)}<p class="say">${esc(p.facts.Back)}. Armrests: ${esc(p.facts.Armrests.toLowerCase())}. ${esc(p.facts.Guarantee.replace(' years', '-year'))} guarantee</p><p class="say ${stock(p)[0] ? 'say--' + stock(p)[0] : ''}">${stock(p)[1]}. Added by ${who(BY[id])}</p></div>
-  <div class="votes">${vote('yes', 'thumb-up', 'Yes', y)}${vote('no', 'thumb-down', 'No', n)}${guest || chosen ? '' : `<button class="ui-btn choose" data-choose="${id}" data-f="choose-${id}" aria-label="Choose ${esc(p.name)}">Choose this one</button>`}</div>
+  <div class="votes">${vote('yes', 'thumb-up', 'Yes', y)}${vote('no', 'thumb-down', 'No', n)}${guest || chosen ? '' : `<button class="ui-btn choose" data-choose="${id}" data-f="choose-${id}" aria-label="Choose this one: ${esc(p.name)}">Choose this one</button>`}</div>
   ${hide ? '<p class="say">You see the other votes after yours.</p>' : y.length + n.length ? `<p class="who">${y.length ? `<span>${y.map((k) => av(k)).join('')} ${names(y)} said yes</span>` : ''}${n.length ? `<span>${n.map((k) => av(k)).join('')} ${names(n)} said no</span>` : ''}</p>` : ''}
   ${!hide && t.length ? `<ul class="talk">${t.map(([k, x]) => `<li>${av(k)}<span><b>${who(k) === 'you' ? 'You' : TEAM[k][0]}</b> ${esc(x)}</span></li>`).join('')}</ul>` : ''}
-  ${writing === id ? `<form class="say-it" data-form="${id}"><input class="ui-input" aria-label="Comment on ${esc(p.name)}" maxlength="280" data-f="in-${id}"><button class="ui-btn">Post</button></form>` : `<button class="linkish say" style="justify-self:start" data-write="${id}" data-f="write-${id}" aria-label="Comment on ${esc(p.name)}">Add a comment</button>`}</div></li>`;
+  ${writing === id ? `<form class="say-it" data-form="${id}"><input class="ui-input" aria-label="Comment on ${esc(p.name)}" maxlength="280" data-f="in-${id}"><button class="ui-btn">Post</button></form>` : `<button class="linkish say" style="justify-self:start" data-write="${id}" data-f="write-${id}" aria-label="Add a comment on ${esc(p.name)}">Add a comment</button>`}</div></li>`;
 };
 draw = () => {
   const left = (k) => CANDS.filter((id) => !V[id][k]).length, top2 = sorted()[0], tie = CANDS.filter((id) => yes(id).length === yes(top2).length).length > 1, waiting = team.filter((k) => k !== me && left(k) === CANDS.length);
   const c = chosen && G[chosen], list = order.filter((id) => id !== chosen);
-  paint($('#page'), `<header class="head"><div class="head__t"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-do="shop" data-to="The full list of saved items">${guest ? 'Fernhill Home' : 'Saved items'}</a></li><li aria-current="page">Shared list</li></ol></nav><h1 tabindex="-1">Desk chair for the office</h1><p>${guest ? 'Nina Marsh asks which one you would pick. Say yes or no to each, no account needed.' : c ? `Chosen today by ${who('me')}` : team.length > 1 ? `Decide by Thursday 31 December` : 'Ask others which one they would pick'}</p></div>${guest || c ? '' : `<div class="head__a"><button class="ui-btn ${team.length > 1 ? '' : 'ui-btn--primary'}" data-ui-popover="ask" data-ui-align="end" data-f="invite">${ui.icon('user-plus', 'sm')}Invite</button></div>`}</header>
-  ${c ? `<section class="chosen" aria-labelledby="ch">${pic(c)}<div class="chosen__t"><h2 id="ch" tabindex="-1">${esc(c.name)}</h2><p>${price(c)}</p>${say(stock(c))}<p class="ui-muted">${yes(chosen).length ? `${names(yes(chosen))} said yes.` : 'Nobody has said yes to it.'} Everybody on the list got a message.</p><div class="ui-row ui-row--wrap">${buyBtn(c, inBag(chosen) ? '' : 'ui-btn--primary')}<button class="ui-btn" id="undo-choose">Choose again</button></div></div></section>` : ''}
+  const typed = writing && $(`[data-f="in-${writing}"]`)?.value;
+  paint($('#page'), `<header class="head"><div class="head__t"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-do="shop" data-to="The full list of saved items">${guest ? 'Fernhill Home' : 'Saved items'}</a></li><li aria-current="page">Shared list</li></ol></nav><h1 tabindex="-1">Desk chair for the office</h1><p>${guest ? 'Nina Marsh asks which one you would pick. Say yes or no to each, no account needed.' : c ? `Chosen today by ${who('me')}` : team.length > 1 ? `Decide by Thursday 31 December<span class="lead-s">${tie ? 'It is a tie at the top' : `${G[top2].short} leads with ${yes(top2).length} yes`}</span>` : 'Ask others which one they would pick'}</p></div>${guest || c ? '' : `<div class="head__a"><button class="ui-btn ${team.length > 1 ? '' : 'ui-btn--primary'}" data-ui-popover="ask" data-ui-align="end" data-f="invite">${ui.icon('user-plus', 'sm')}Invite</button></div>`}</header>
+  ${c ? `<section class="chosen" aria-labelledby="ch">${pic(c)}<div class="chosen__t"><h2 id="ch" tabindex="-1">${esc(c.name)}</h2><p>${price(c)}</p>${say(stock(c))}<p class="ui-muted">${yes(chosen).length ? `${names(yes(chosen))} said yes.` : 'Nobody has said yes to it.'} Everybody on the list gets a message.</p><div class="ui-row ui-row--wrap">${buyBtn(c, inBag(chosen) ? '' : 'ui-btn--primary')}<button class="ui-btn" id="undo-choose">Choose again</button></div></div></section>` : ''}
   <div class="two">${c ? `<details class="rest"><summary>${ui.icon('chevron-right', 'sm')}${many(list.length, 'chair')} not chosen</summary><ul>${list.map(cand).join('')}</ul></details>` : `<div class="ui-stack"><ol class="cands" aria-label="Desk chairs">${list.map(cand).join('')}</ol>${guest ? '' : `<button class="ui-btn plus" data-ui-popover="plus" data-f="plus">${ui.icon('plus', 'sm')}Add another chair</button>`}</div>`}
   <aside class="side"><section aria-labelledby="st"><h2 id="st">${guest ? 'Your answers' : c ? 'Votes' : 'So far'}</h2><p class="lead" role="status">${guest ? (left(me) ? `${CANDS.length - left(me)} of ${CANDS.length} answered. Nina gets each one at once.` : `All ${CANDS.length} answered, thank you. You can change them until Nina decides.`) : team.length < 2 ? 'Nobody has been asked yet. Votes show here as they come in.' : c ? 'Voting is closed.' : `${tie ? 'It is a tie at the top' : `${G[top2].short} leads with ${yes(top2).length} yes`}.${waiting.length ? ` ${names(waiting)} ${waiting.length === 1 ? 'has' : 'have'} not voted.` : ''} You decide, votes are advice.`}</p>
-  ${guest || team.length < 2 ? '' : `<ul class="team">${team.map((k) => `<li>${av(k, 'sm')}<span class="ui-two"><span>${k === me ? 'You' : esc(TEAM[k][0])}</span><small>${role[k] === 'sent' ? 'Invited just now' : left(k) === 0 ? 'Voted on all' : left(k) === CANDS.length ? 'Not voted yet' : `Voted on ${CANDS.length - left(k)} of ${CANDS.length}`}</small></span>${k !== me && !role[k] && left(k) && !c ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-nudge="${k}" data-f="nudge-${k}" aria-label="Remind ${esc(TEAM[k][0])}">Remind</button>` : ''}</li>`).join('')}</ul>`}</section></aside></div>`);
+  ${guest || team.length < 2 ? '' : `<ul class="team">${team.map((k) => `<li>${av(k, 'sm')}<span class="ui-two"><span>${k === me ? 'You' : esc(TEAM[k][0])}</span><small>${role[k] === 'sent' ? 'Invited just now' : role[k] === 'told' ? 'Reminded just now' : left(k) === 0 ? 'Voted on all' : left(k) === CANDS.length ? 'Not voted yet' : `Voted on ${CANDS.length - left(k)} of ${CANDS.length}`}</small></span>${k !== me && !role[k] && left(k) && !c ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-nudge="${k}" data-f="nudge-${k}" aria-label="Remind ${esc(TEAM[k][0])}">Remind</button>` : ''}</li>`).join('')}</ul>`}</section></aside></div>`);
   if (c) $('#undo-choose').onclick = () => { chosen = ''; order = sorted(); redraw(); $('h1').focus(); };
-  const inp = writing && $(`[data-f="in-${writing}"]`); if (inp && document.activeElement !== inp) inp.focus();
+  const inp = writing && $(`[data-f="in-${writing}"]`); if (inp && typed) inp.value = typed; if (inp && !typed && document.activeElement !== inp) inp.focus();
 };
 onRemove = (ids) => { const was = [...CANDS], o = [...order]; CANDS = CANDS.filter((x) => !ids.includes(x)); order = order.filter((x) => !ids.includes(x)); return () => { CANDS = was; order = o; }; };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-vote],[data-choose],[data-write],[data-nudge]'); if (!b) return; const d = b.dataset;
+  if (d.vote && e.detail > 1) return; // a double press is one vote, not a vote taken back
   if (d.vote) { if (V[d.id][me] === d.vote) delete V[d.id][me]; else V[d.id][me] = d.vote; draw(); ui.say(V[d.id][me] ? `You said ${d.vote} to ${G[d.id].short}. ${yes(d.id).length} yes, ${no(d.id).length} no` : 'Vote taken back'); }
   if (d.write) { writing = d.write; draw(); }
-  if (d.nudge) { role[d.nudge] = 'told'; draw(); const s = $$('.team small')[team.indexOf(d.nudge)]; s.textContent = 'Reminded just now'; ui.toast(`Reminder sent to ${TEAM[d.nudge][0]}`); $('h1').focus(); }
+  if (d.nudge) { role[d.nudge] = 'told'; draw(); ui.toast(`Reminder sent to ${TEAM[d.nudge][0]}`); $('h1').focus(); }
   if (d.choose) { chosen = d.choose; redraw(); $('#ch').focus(); scrollTo(0, 0); ui.toast(`${G[chosen].short} chosen`, { action: 'Undo', onAction: () => { chosen = ''; redraw(); } }); }
 });
 document.addEventListener('submit', (e) => { const f = e.target.dataset.form; if (!f) return; e.preventDefault(); const t = $('input', e.target).value.trim(); writing = ''; if (t) T[f].push([me, t]); draw(); $(`[data-f="write-${f}"]`).focus(); });

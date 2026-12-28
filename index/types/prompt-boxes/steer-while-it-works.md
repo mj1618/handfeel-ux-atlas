@@ -4,14 +4,14 @@
 Type while it works to change what comes next, or stop it and keep what is done.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work of one minute or more, in steps whose results are useful one by one
 - Avoid when: Answers of a few seconds, or a step that cannot be changed once it has begun
 - Gains: A forgotten detail costs nothing; Stopping is safe, because finished parts are kept; You see when a message is read, and what it changed
 - Costs: The work must be split into small steps; Two ways to send (now, after this job) need a moment of thought; Earlier results no longer match later ones until they are redone
 - Seen in: Replit (steer by default, a queue above the box), GitHub Copilot SDK (steering read at the next step), FlutterFlow (stop keeps the queue)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/steer-while-it-works.html (add `?state=redirected`, `?state=stopped`, `?state=finished`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/steer-while-it-works.html (add `?state=message-waiting`, `?state=redirected`, `?state=stopped`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/steer-while-it-works.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/steer-while-it-works-phone.jpg)
 
 ## Anatomy
@@ -89,3 +89,11 @@ The box stays at the bottom while the list scrolls. Stop keeps its place at the 
 
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
+
+## Tested by agents, not by people
+
+- Feel: Correcting work that has already begun feels safe: you see when it was read and what it changed.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5 of 7
+- Easy: One line, sent while it worked, changed everything after it, with an offer to redo the four before; “Only Kestrel please” left out the other four at once; A question in the middle of the job is answered in the list and disturbs nothing
+- Hard: “After this job” and the arrow are two ways to send, and it takes a moment to see which is which; A message it does not understand changes nothing; it says so, but the work goes on meanwhile; No way to say what it should read
+- Verdict: ship

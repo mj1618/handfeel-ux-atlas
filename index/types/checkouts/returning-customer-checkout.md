@@ -4,7 +4,7 @@
 Address, delivery and card are filled in from last time. Check three lines and pay.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Signed-in customers who have bought before: food, supplies, office and pet shops.
 - Avoid when: It is a first order, or a shared account where a wrong address is likely. Then ask.
@@ -88,3 +88,11 @@ Fits one screen without scrolling, Pay included. Change stands beside the name o
 - [Saved address picker](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
 - [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md): Let customers track orders, change their details and manage a subscription.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to do but read three lines and press.
+- Reached 8 of 8 goals, 2.3 presses on average, ease 6.8 of 7
+- Easy: One press to paid, the fewest of all; Work was one of the saved addresses: two presses and the line closed by itself; The Pay button is on the first phone screen
+- Hard: After a refused card the only other saved one had expired, so a new card had to be typed; One press pays, so a wrong old address is easy to miss
+- Verdict: ship

@@ -4,23 +4,23 @@
 Saved things sort themselves by need; pick one of each and see the total.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Wish lists keep rivals and real needs in one heap: five saved chairs look like five things to buy, and no page says what the room will cost. Here each need holds its rivals, asks for one pick and adds up the picks, with the cheapest of what is still open. Closest thing found: part lists for computers, with one slot per part and a total, but without rivals waiting in the slot. It fails if the automatic sorting is wrong too often, or if people do not think in needs. Then it is only an accordion.
 
 - Best for: Furnishing, equipping, renovating, packing: several needs with several candidates each
 - Avoid when: People save things they love, not things they need, or buy one thing at a time
 - Gains: Shows what is still open, not only what is saved; The price of the whole plan before anything is bought; Clears out what lost, so the heap stays small
-- Costs: Feels like work when somebody only wants to look; Relies on good product categories; Two of the same kind need a need of their own
+- Costs: More presses than a list when somebody wants just one thing; Relies on good product categories; Two of the same kind need a need of their own
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/one-pick-per-need.html (add `?state=all-chosen`, `?state=over-budget`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/one-pick-per-need.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/one-pick-per-need-phone.jpg)
 
 ## Anatomy
 
 1. Title "Saved items", under it "14 items for 7 needs. Pick one of each."
-2. Needs as rows of 60 px: name, "Pick 1 of 5" or the name of the pick, and at the right the pick with its price, or "from $219".
+2. Needs as rows of 60 px: name, "Pick 1 of 5" or the name of the pick, "1 cheaper now" when one of them costs less than when saved, and at the right the pick with its price, or "from $219".
 3. An open need: its candidates as cards with a radio button, picture, name, price, change or stock, Details and Move. Under them "Take my pick back" and "Not now, leave out of the total".
-4. Side column 312 px, stays in view: every need with its pick or "from", "2 picks of 6" with the total, the total with the cheapest of the rest, what is left of the budget, the budget field, and "Add 2 picks to basket".
+4. Side column 312 px, stays in view: every need with the short name of its pick and the price, or "from", "2 picks of 6" with the total, the total with the cheapest of the rest, what is left of the budget, the budget field, and "Add 2 picks to basket".
 
 ## Flow
 
@@ -42,6 +42,7 @@ A new idea of this library, not seen in a product yet. Wish lists keep rivals an
 - A pick without a size shows "choose a size first" and stays out of the basket until then.
 - Removing what was not picked happens only when asked, with Undo.
 - Saving works before signing in and is kept on the device. After signing in the two sets are joined and doubles are dropped.
+- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button.
 
 ## States
 
@@ -90,3 +91,12 @@ Candidates are rows with radio button, picture and facts. The total and the butt
 - [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md): Saved things of one kind stand side by side, with the facts that decide in rows.
 - [Shop the look page](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
 - [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md) in Pricing and plan pickers: Tick the features you want and watch the total add up.
+
+## Tested by agents, not by people
+
+- Feel: Turns a heap into a plan: one glance says what is chosen, what is open and what it comes to.
+- Reached 10 of 12 goals, 3.3 presses on average, ease 4.2 of 7
+- Easy: The total before anything is bought; Changing a pick and seeing the total move; Leaving a need out for now
+- Hard: Buying just one thing without the other picks; Facts of rivals beyond picture, price and arrival
+- Still open: A present for somebody else becomes a need and is counted in the plan until it is set to Not now
+- Verdict: ship-with-caveats

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Weekly date check-in</title>
+<style>
+/* ---- The same in every option ---- */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+.desk { display: flex; flex-direction: column; min-height: 100dvh; min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 20px 24px 16px; }
+.top__t { flex: 1 1 260px; min-width: 0; }
+.top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+.top p { margin: 0; color: var(--text-muted); line-height: 20px; }
+.top p b { color: var(--text); font-weight: var(--fw-strong); }
+.nobody { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+@media (max-width: 860px) { .top { padding: 16px 16px 12px; } }
+
+.top { width: 100%; max-width: 1080px; margin: 0 auto; box-sizing: border-box; padding-top: 28px; } .top h1 { font-size: var(--fs-24); line-height: 32px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 40px; align-items: start; width: 100%; max-width: 1080px; margin: 0 auto; padding: 8px 24px 40px; box-sizing: border-box; }
+.qs { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.q { padding: 18px 20px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .q h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .q p { margin: 2px 0 0; color: var(--text-muted); line-height: 20px; } .q .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.q.is-said { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; border-color: var(--line); } .q.is-said > div { flex: 1; min-width: 0; } .q.is-said h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .q.is-said > .ui-icon { flex: none; color: var(--text-muted); }
+.when { display: grid; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); } .when h3 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); } .pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .pick .ui-control { width: 170px; }
+.pick .ui-btn[aria-pressed="true"] { border-color: var(--accent); }
+.effect { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-md); background: var(--bg); line-height: 20px; } .effect .ui-icon { flex: none; color: var(--text-muted); } .effect.is-bad .ui-icon { color: var(--bad); } .effect p { margin: 0; color: var(--text); } .effect p + p { color: var(--text-muted); }
+.done { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; padding: 16px 20px; border-radius: var(--r-lg); background: var(--bg); line-height: 20px; } .done b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .done .ui-icon { color: var(--good); }
+
+.plan h2, .sec h2 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); } .plan .big { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .plan .big.is-bad { color: var(--bad); } .plan > p { margin: 0; color: var(--text-muted); line-height: 20px; }
+.next { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); } .next li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .next li > span:nth-child(2) { flex: 1; min-width: 0; } .next time { flex: none; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; text-align: right; } .next time s { display: block; } .next time b { color: var(--text); font-weight: var(--fw-strong); }
+
+.lead { width: 100%; max-width: 1080px; margin: 0 auto; padding: 8px 24px 40px; box-sizing: border-box; display: grid; gap: 28px; }
+.sec h2 { display: flex; align-items: center; gap: 8px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-16); line-height: 24px; } .rows { margin: 0; padding: 0; list-style: none; } .rows > li { display: grid; grid-template-columns: 24px minmax(0, 1.3fr) minmax(0, 1fr) 96px; gap: 4px 14px; align-items: center; min-height: 52px; padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .rows .d { font-variant-numeric: tabular-nums; } .rows .old { color: var(--warn); }
+.offer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); } .offer p { flex: 1 1 260px; margin: 0; line-height: 20px; } .offer b { font-weight: var(--fw-strong); }
+@media (max-width: 860px) {
+  .top { padding-top: 16px; } .top .ui-segment { flex: 1 1 100%; } .top .ui-segment button { flex: 1; } .two { grid-template-columns: minmax(0, 1fr); padding: 4px 16px 40px; } .q { padding: 16px; } .q .acts .ui-btn { flex: 1 1 auto; height: 44px; } .q.is-said { padding: 10px 6px 10px 14px; } .plan { padding-top: 20px; border-top: 1px solid var(--line-press); } .lead { padding: 4px 16px 40px; }
+  .rows > li { grid-template-columns: 24px minmax(0, 1fr); } .rows > li > :nth-child(n + 3) { grid-column: 2; } .rows > li > .ui-btn { justify-self: start; } .offer .ui-btn { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="desk">
+  <header class="top"><div class="top__t"><h1 id="h1"></h1><p id="sum" role="status"></p></div><span class="ui-segment" role="group" aria-label="Seen by" id="side"><button aria-pressed="true" data-value="me">Chloe answers</button><button aria-pressed="false" data-value="lead">Amara sees</button></span></header>
+  <div id="body"></div>
+</main>
+<script>
+/* ---- Larkfield sells office furniture to companies. The same people and projects in every option. Today is Monday 28 December 2026 ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+const PEOPLE = {
+  an: ['Amara Nwosu', 'Project lead', 3], bh: ['Ben Hartley', 'Designer', 2], cm: ['Chloe Martin', 'Developer', 5], dp: ['Dev Patel', 'Developer', 1],
+  er: ['Elena Rossi', 'Writer', 4], fh: ['Farid Haddad', 'Tester', 6], gk: ['Grace Kim', 'Support lead', 2], hl: ['Hugo Lindqvist', 'Developer', 3],
+};
+const nameOf = (p) => PEOPLE[p]?.[0] ?? 'Nobody yet', first = (p) => nameOf(p).split(' ')[0];
+const face = (p, size = 'sm') => PEOPLE[p] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${nameOf(p).split(' ').map((w) => w[0]).join('')}</span>` : `<span class="nobody" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/* Days are whole numbers from 1 Jan 2026, and working days are counted, so weekends and holidays take care of themselves */
+const D0 = ui.date.fromIso('2026-01-01'), OFF = new Set(['2026-12-25', '2027-01-01', '2027-01-26', '2027-03-26', '2027-03-29', '2027-12-27', '2027-12-28']);
+const dt = (n) => ui.date.addDays(D0, n), N = (iso) => Math.round((ui.date.fromIso(iso) - D0) / 864e5), isoOf = (n) => ui.date.iso(dt(n));
+const WORK = [], AT = []; for (let n = 0, k = 0; n < 1460; n++) { const d = dt(n), off = d.getDay() % 6 === 0 || OFF.has(ui.date.iso(d)); if (!off) { AT[++k] = n; } WORK.push([k, off]); }
+const isOff = (n) => WORK[n][1], wk = (n) => WORK[n][0], workOn = (n) => isOff(n) ? AT[wk(n) + 1] : n, workBack = (n) => AT[wk(n)];
+const addWork = (n, k) => AT[wk(n) + k], span = (a, b) => wk(b) - wk(a) + 1; // working days from a to b, both counted
+const dm = (n) => `${dt(n).getDate()} ${ui.date.MONTHS[dt(n).getMonth()].slice(0, 3)}`, wdm = (n) => `${ui.date.DAYS[dt(n).getDay()].slice(0, 3)} ${dm(n)}`;
+const NOW = N(ui.date.iso(ui.date.today()));
+const T = (id, title, phase, who, a, b, needs = [], done = 0, o = {}) => ({ id, title, phase, who, a: a && N(a), b: b && N(b), needs, done, ...o });
+const PLAN = () => [
+  T('talk', 'Talk to 12 customers', 'Plan', 'an', '2026-11-23', '2026-12-02', [], 100),
+  T('scope', 'Agree what the first version does', 'Plan', 'an', '2026-12-03', '2026-12-04', ['talk'], 100),
+  T('d-orders', 'Design order list and order page', 'Design', 'bh', '2026-12-07', '2026-12-16', ['scope'], 100),
+  T('d-pay', 'Design paying an invoice', 'Design', 'bh', '2026-12-17', '2026-12-31', ['d-orders'], 60),
+  T('d-mail', 'Design the emails', 'Design', 'bh', '2027-01-04', '2027-01-08', ['d-pay']),
+  T('login', 'Customer sign-in', 'Build', 'dp', '2026-12-14', '2026-12-30', ['scope'], 70),
+  T('b-orders', 'Build order list and order page', 'Build', 'cm', '2026-12-17', '2027-01-08', ['d-orders'], 40),
+  T('import', 'Move 4,200 customer accounts', 'Build', 'hl', '2027-01-04', '2027-01-15', ['login']),
+  T('b-pay', 'Build paying an invoice by card', 'Build', 'cm', '2027-01-11', '2027-01-22', ['d-pay', 'b-orders']),
+  T('b-mail', 'Build the emails', 'Build', 'dp', '2027-01-11', '2027-01-15', ['d-mail', 'login']),
+  T('test', 'Test on phones and computers', 'Test', 'fh', '2027-01-25', '2027-02-03', ['b-pay', 'import', 'b-mail']),
+  T('fix', 'Fix what the test finds', 'Test', 'cm', '2027-02-04', '2027-02-09', ['test']),
+  T('pilot', 'Try it with 10 customers', 'Test', 'an', '2027-02-10', '2027-02-19', ['fix', 'help']),
+  T('help', 'Write 14 help articles', 'Launch', 'er', '2027-01-18', '2027-02-03', ['b-orders']),
+  T('train', 'Train the support team', 'Launch', 'gk', '2027-02-15', '2027-02-16', ['help']),
+  T('last', 'Last corrections', 'Launch', 'cm', '2027-02-22', '2027-02-24', ['pilot']),
+  T('live', 'Launch', 'Launch', 'an', '2027-02-26', '2027-02-26', ['last', 'train'], 0, { mile: true }),
+];
+/* A task starts after the last thing it needs. What is pushed keeps its length in working days. Nothing moves earlier by itself */
+function flow(list, edits = {}, push = true) {
+  const out = list.map((t) => ({ ...t, ...edits[t.id] })), map = new Map(out.map((t) => [t.id, t])), seen = new Set();
+  const visit = (t) => {
+    if (seen.has(t.id)) return; seen.add(t.id);
+    const need = t.needs.map((n) => map.get(n)).filter((n) => n); need.forEach(visit);
+    if (!push || t.done === 100 || t.a == null) return;
+    const free = Math.max(...need.map((n) => n.b == null ? 0 : addWork(n.b, 1)), 0);
+    if (t.a < free) { const len = span(t.a, t.b); t.a = free; t.b = addWork(free, len - 1); }
+  };
+  out.forEach(visit); return out;
+}
+/* Working days each task can end later before the last day of the plan moves */
+function room(list) {
+  const last = Math.max(...list.map((t) => t.b ?? 0)), after = new Map(list.map((t) => [t.id, []])), end = new Map(), map = new Map(list.map((t) => [t.id, t]));
+  list.forEach((t) => t.needs.forEach((n) => after.get(n)?.push(t.id)));
+  const latest = (id) => { if (end.has(id)) return end.get(id); end.set(id, last); const v = Math.min(last, ...after.get(id).filter((x) => map.get(x).b != null).map((x) => addWork(latest(x), -span(map.get(x).a, map.get(x).b)))); end.set(id, v); return v; };
+  return new Map(list.filter((t) => t.b != null && t.done < 100).map((t) => [t.id, wk(latest(t.id)) - wk(t.b)]));
+}
+/* Asked on Monday: tasks that run now, or start within two weeks. Nobody gets more than five questions */
+const TITLE = { 'b-orders': 'Order list and order page', 'b-pay': 'Paying an invoice by card', search: 'Search by size and colour' }, MINE = ['b-orders', 'search', 'b-pay'], WHY = ['More work than I thought', 'I wait for somebody', 'Other work came first', 'I was away'];
+const PLANNED = [...PLAN().slice(0, 16), T('search', 'Search by size and colour', 'Build', 'cm', '2027-01-04', '2027-01-29'), PLAN()[16]];
+let base = [], said = {}, open = null, pick = null, why = null, side = 'me', others = {}, taken = false;
+const and = (a) => a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a.join('');
+const get = (l, id) => l.find((t) => t.id === id), nm = (t) => TITLE[t.id] ?? t.title, starts = (t) => t.a > NOW;
+const edit = (extra) => { const e = {}; for (const [id, s] of Object.entries({ ...others, ...said, ...extra })) if (s.to) { const t = get(base, id); e[id] = s.start ? { a: s.to, b: addWork(s.to, span(t.a, t.b) - 1) } : { b: s.to }; } return e; };
+const plan = (extra = {}) => flow(base, edit(extra)), launch = (l) => get(l, 'live').b, moved = (l, not) => l.filter((t) => { const b = get(base, t.id); return (b.a !== t.a || b.b !== t.b) && t.id !== not; });
+const left = () => MINE.filter((id) => !said[id]);
+
+function effect(id, to, start) {
+  const l = plan({ [id]: { to, start } }), after = moved(l, id).filter((t) => !said[t.id]?.to && t.id !== 'live'), a = launch(base), b = launch(l);
+  const direct = after.filter((t) => t.needs.includes(id)), who = [...new Set(after.map((t) => t.who).filter((w) => w !== 'cm'))];
+  return `<div class="effect${b > a ? ' is-bad' : ''}">${ui.icon(b > a ? 'alert' : 'check-circle')}<div><p>${b > a ? `The launch would move from ${wdm(a)} to ${wdm(b)}.` : 'The launch stays where it is.'}</p><p>${after.length ? `${direct.length ? `${nm(direct[0])} starts ${wdm(direct[0].a)}. ` : ''}${after.length > 1 ? `${after.length} later tasks move${who.length ? `, also for ${and(who.map(first))}` : ''}.` : ''}` : 'Nothing else has to move.'}</p></div></div>`;
+}
+function question(id) {
+  const t = get(plan(), id), was = get(base, id), st = starts(was), s = said[id], on = open === id, d = s?.to ? (st ? was.a : was.b) : st ? t.a : t.b, late = !s && t.b > was.b;
+  if (s) return `<li class="q is-said" data-q="${id}">${ui.icon(s.to ? 'clock' : 'check')}<div><h2 tabindex="-1">${nm(t)}</h2><p>${s.done ? 'Done' : s.to ? `${st ? 'Starts' : 'Ends'} ${wdm(s.to)}, not ${wdm(d)}${s.why ? `. ${s.why}` : ''}` : `Yes, ${wdm(d)}`}</p></div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-redo="${id}">Change</button></li>`;
+  const quick = [2, 3, 5, 10].map((n) => addWork(d, n));
+  return `<li class="q" data-q="${id}"><h2 tabindex="-1">${st ? `Can “${nm(t)}” start on ${wdm(d)}?` : `Will “${nm(t)}” be done by ${wdm(d)}?`}</h2><p>${st ? `Then it ends ${wdm(t.b)}.` : `Since ${dm(t.a)}. ${some(span(NOW, t.b), 'working day')} left.`} ${late ? `It was ${wdm(st ? was.a : was.b)}, before your new date above.` : `You last said so on ${id === 'search' ? 'Mon 14 Dec' : 'Mon 21 Dec'}.`}</p><div class="acts"><button class="ui-btn ui-btn--lg" data-yes="${id}"><i data-ui-icon="check"></i>Yes</button><button class="ui-btn ui-btn--lg" data-later="${id}" aria-expanded="${on}"><i data-ui-icon="clock"></i>Later</button>${st ? '' : `<button class="ui-btn ui-btn--lg" data-done="${id}">Done already</button>`}</div>${on ? `<div class="when"><div><h3 id="wh">${st ? 'When can it start?' : 'When will it be done?'}</h3><div class="pick" role="group" aria-labelledby="wh">${quick.map((n) => `<button class="ui-btn" data-pick="${n}" aria-pressed="${pick === n}">${wdm(n)}</button>`).join('')}<div class="ui-control" data-ui-date><input class="ui-input" id="other" aria-label="Another date" placeholder="Another date" data-min="${isoOf(addWork(d, 1))}"${pick && !quick.includes(pick) ? ` data-value="${isoOf(pick)}"` : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>${pick ? `${effect(id, pick, st)}<div><h3 id="wy">Why? <span class="ui-muted" style="font-weight:400">Optional</span></h3><div class="pick" role="group" aria-labelledby="wy">${WHY.map((w, i) => `<button class="ui-btn ui-btn--sm" data-why="${i}" aria-pressed="${why === i}">${w}</button>`).join('')}</div></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" data-send="${id}">Tell Amara: ${wdm(pick)}</button></div>` : ''}</div>` : ''}</li>`;
+}
+function draw() {
+  $$('#side button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === side)); if (side === 'lead') return leadView();
+  const n = left().length, l = plan(open && pick ? { [open]: { to: pick, start: starts(get(base, open)) } } : {}), a = launch(base), b = launch(l), mv = moved(l).filter((t) => t.id !== 'live');
+  by('h1').textContent = n ? 'Are your dates still right?' : 'Your dates are up to date'; by('sum').textContent = `Monday 28 December. ${n ? `${some(n, 'question')} left, about ${n > 1 ? 'a minute' : 'half a minute'}.` : 'We ask again next Monday.'}`;
+  by('body').innerHTML = `<div class="two"><div>${n ? '' : `<div class="done">${ui.icon('check-circle')}<div><b>Thank you, Chloe</b>${Object.values(said).some((s) => s.to) ? 'Amara sees the new date and decides what moves.' : 'The plan needs no change.'}</div></div>`}<ul class="qs">${MINE.map(question).join('')}</ul></div>
+    <aside class="plan" aria-label="What it does to the plan"><h2>Launch of the customer portal</h2><p class="big${b > a ? ' is-bad' : ''}">${wdm(b)}</p><p>${b > a ? `${some(wk(b) - wk(a), 'working day')} later than planned` : `As planned, ${some(Math.min(...[...room(l).entries()].filter(([id]) => id !== 'live').map(([, v]) => v)), 'day')} to spare`}</p>${mv.length ? `<ul class="next" aria-label="New dates">${mv.map((t) => `<li>${face(t.who)}<span>${nm(t)}</span><time><s>${dm(get(base, t.id).b)}</s><b>${dm(t.b)}</b></time></li>`).join('')}</ul>` : `<ul class="next" aria-label="What comes after your tasks">${['test', 'fix', 'pilot', 'live'].map((id) => get(l, id)).map((t) => `<li>${face(t.who)}<span>${nm(t)}</span><time>${dm(t.b)}</time></li>`).join('')}</ul>`}</aside></div>`;
+}
+function leadView() {
+  const asked = base.filter((t) => t.done < 100 && t.a <= addWork(NOW, 9) && !t.mile), all = { ...others, ...said }, l = plan(), a = launch(base), b = launch(l), ch = asked.filter((t) => all[t.id]?.to), ok = asked.filter((t) => all[t.id] && !all[t.id].to), no = asked.filter((t) => !all[t.id]), mv = moved(l);
+  by('h1').textContent = 'Customer portal'; by('sum').innerHTML = `Launch ${b > a && !taken ? `would be <b>${wdm(b)}</b>, not ${wdm(a)}` : `on <b>${wdm(taken ? b : a)}</b>`}. ${asked.length - no.length} of ${asked.length} dates have an answer today.`;
+  const row = (t, mid, btn = '') => `<li>${face(t.who)}<span>${nm(t)}<small>${nameOf(t.who)}</small></span><span class="d">${mid}</span>${btn || '<span></span>'}</li>`, end = ({ id }, t = get(l, id)) => starts(t) ? `Starts ${wdm(t.a)}` : `Ends ${wdm(t.b)}`;
+  by('body').innerHTML = `<div class="lead">${ch.length ? `<section class="sec"><h2>New dates <span class="ui-count">${ch.length}</span></h2><ul class="rows">${ch.map((t) => row(t, `${starts(t) ? 'Starts' : 'Ends'} <b>${wdm(all[t.id].to)}</b>, was ${wdm(starts(t) ? t.a : t.b)}<small>${all[t.id].why ?? 'No reason given'}</small>`)).join('')}</ul>${taken ? '' : `<div class="offer"><p><b>${b > a ? `The launch moves to ${wdm(b)}` : 'The launch stays'}</b> if you take ${ch.length > 1 ? 'these dates' : 'this date'}. ${some(mv.length, 'task')} ${mv.length === 1 ? 'gets' : 'get'} a new date, and ${and([...new Set(mv.map((t) => t.who))].filter((w) => w !== 'an').map(first))} will be told.</p><button class="ui-btn" id="talk">Ask Chloe first</button><button class="ui-btn ui-btn--primary" id="take">Take new dates</button></div>`}</section>` : ''}${no.length ? `<section class="sec"><h2>No answer yet <span class="ui-count">${no.length}</span></h2><ul class="rows">${no.map((t) => row(t, `${end(t)}<small class="${t.who === 'cm' ? '' : 'old'}">Last confirmed ${t.who === 'cm' ? 'Mon 21 Dec' : 'Mon 7 Dec'}</small>`, `<button class="ui-btn ui-btn--sm" data-ask="${t.who}">Ask again</button>`)).join('')}</ul></section>` : ''}<section class="sec"><h2>Confirmed today <span class="ui-count">${ok.length}</span></h2>${ok.length ? `<ul class="rows">${ok.map((t) => row(t, all[t.id].done ? 'Done' : end(t))).join('')}</ul>` : '<p class="ui-muted">Nobody has answered yet.</p>'}</section></div>`;
+}
+const focusOn = (sel) => $(sel)?.focus({ preventScroll: true });
+function say(id, s, words) { said[id] = s; open = pick = why = null; draw(); const n = left()[0]; focusOn(n ? `[data-q="${n}"] h2` : '.q.is-said h2'); ui.say(`${words}${n ? '' : '. All answered'}`); }
+document.addEventListener('click', (e) => {
+  const q = (k) => e.target.closest(`[data-${k}]`), v = (k) => q(k)?.dataset[k];
+  if (q('yes')) say(v('yes'), {}, 'Confirmed'); else if (q('done')) say(v('done'), { done: true }, 'Marked as done');
+  else if (q('later')) { const id = v('later'); open = open === id ? null : id; pick = why = null; draw(); focusOn(`[data-later="${id}"]`); }
+  else if (q('pick')) { pick = +v('pick'); draw(); focusOn(`[data-pick="${pick}"]`); const l = plan({ [open]: { to: pick, start: starts(get(base, open)) } }); ui.say(launch(l) > launch(base) ? `The launch would move to ${wdm(launch(l))}` : 'The launch stays'); }
+  else if (q('why')) { const w = +v('why'); why = why === w ? null : w; draw(); focusOn(`[data-why="${w}"]`); }
+  else if (q('send')) { const id = v('send'); say(id, { to: pick, start: starts(get(base, id)), why: why == null ? undefined : WHY[why] }, 'Amara is told'); }
+  else if (q('redo')) { const id = v('redo'); delete said[id]; taken = false; open = null; draw(); focusOn(`[data-q="${id}"] h2`); }
+  else if (q('ask')) { const b = q('ask'); b.outerHTML = `<span class="ui-small ui-muted" role="status">${first(b.dataset.ask)} was asked</span>`; }
+  else if (e.target.closest('#talk')) e.target.closest('#talk').outerHTML = '<span class="ui-muted" role="status">Chloe gets a message</span>';
+  else if (e.target.closest('#take')) { taken = true; draw(); ui.toast(`Dates taken. Launch ${wdm(launch(plan()))}.`, { action: 'Undo', ms: 10000, onAction() { taken = false; draw(); } }); }
+});
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#side')) { side = e.detail.value; draw(); focusOn(`#side [data-value="${side}"]`); } else if (e.target.closest('[data-ui-date]') && e.detail.value) { pick = workOn(N(e.detail.value)); draw(); focusOn('#other'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; base = structuredClone(PLANNED); said = {}; open = pick = why = null; side = 'me'; taken = false; others = { 'd-pay': {}, 'd-mail': {}, login: {} }; if (s === 'later') { open = 'b-orders'; pick = addWork(get(base, open).b, 3); } if (s === 'all-answered') said = { 'b-orders': {}, search: {}, 'b-pay': {} }; if (s === 'lead-view') { side = 'lead'; said = { 'b-orders': { to: addWork(get(base, 'b-orders').b, 3), why: WHY[0] }, search: {}, 'b-pay': {} }; } draw(); });
+</script>
+</body>
+</html>

@@ -23,7 +23,7 @@
   .pane h3 { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); line-height: 24px; }
   #asks { margin: 0; padding: 0; list-style: none; display: grid; } .ask { display: grid; gap: var(--sp-3); padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .ask:first-child { padding-top: 0; border: 0; } .ask:last-child { padding-bottom: 0; }
   .ask .name { display: flex; align-items: center; gap: 6px; } .ask .acts { align-items: center; } .ask .ui-select { width: 138px; } .ask .done { display: flex; align-items: center; gap: 8px; } .ask .done > span { flex: 1; } .ask .done > .ui-icon { flex: none; color: var(--text-muted); }
-  .is-new { animation: arrived 3s var(--ease-out); } @keyframes arrived { 0%, 50% { background: color-mix(in srgb, var(--accent) 12%, transparent); } }
+  .is-new { animation: arrived 3s var(--ease-out); } @keyframes arrived { 0%, 50% { background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 12%, transparent); } }
   @media (max-width: 860px) { .sides { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); max-width: 560px; } .pane { min-height: 0; padding: var(--sp-4); } }
   @media (max-width: 640px) { .want > .ui-segment { justify-self: stretch; } .want > .ui-segment > button { flex: 1; min-height: 44px; } .ask .acts > .ui-btn { flex: 1; } .ask .acts > .ui-select { flex: 1 0 100%; } }
 </style>
@@ -82,7 +82,7 @@
     $('asks').innerHTML = asks.map((a) => `<li class="ask ${a.fresh ? 'is-new' : ''}" data-id="${a.id}"><div class="ui-person">${face(a.name)}<span class="ui-two"><span class="name"><b>${esc(a.name)}</b>${a.out ? '<span class="ui-badge ui-badge--warn">Outside</span>' : ''}</span><small>${esc(a.about)}</small></span>${a.done ? '' : `<span class="ui-small ui-muted">${a.when}</span>`}</div>${
       a.done ? `<div class="done">${ui.icon(a.done === 'no' ? 'x' : 'check', 'sm')}<span>${a.done === 'no' ? `You said no${a.line ? `: “${esc(a.line)}”` : ''}` : `${esc(a.name.split(' ')[0])} can ${DO[a.done]} this now`}</span><button class="ui-btn ui-btn--sm" type="button" data-do="undo">Undo</button></div>`
       : `<p class="quote"><b>Wants to ${DO[a.want]}.</b> ${esc(a.note || 'No reason given.')}</p>${a.saying
-        ? `<div class="ui-field"><label class="ui-label" for="line-${a.id}">Say why <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="line-${a.id}" maxlength="140" placeholder="Like: the final version comes on Friday"></div><div class="acts"><button class="ui-btn" type="button" data-do="keep">Back</button><button class="ui-btn ui-btn--primary" type="button" data-do="send-no">Send no</button></div>`
+        ? `<div class="ui-field"><label class="ui-label" for="line-${a.id}">Say why <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="line-${a.id}" maxlength="140" value="${esc(a.line ?? '')}" placeholder="Like: the final version comes on Friday"></div><div class="acts"><button class="ui-btn" type="button" data-do="keep">Back</button><button class="ui-btn ui-btn--primary" type="button" data-do="send-no">Send no</button></div>`
         : `<div class="acts"><span class="ui-select"><select aria-label="${esc(a.name)} gets">${Object.entries(CAN).map(([k, t]) => `<option value="${k}" ${(a.pick ?? a.want) === k ? 'selected' : ''}>${t}</option>`).join('')}</select></span><button class="ui-btn ui-btn--primary" type="button" data-do="yes">Let ${esc(a.name.split(' ')[0])} in</button><button class="ui-btn" type="button" data-do="no">Say no</button></div>`}`}</li>`).join('');
     asks.forEach((a) => { a.fresh = false; });
     // One filled button per side: only the first request that waits has it
@@ -90,7 +90,8 @@
   }
   const mine = (a) => a.id === 'daniel';
   $('asks').addEventListener('change', (e) => { if (e.target.matches('select')) asks.find((a) => a.id === e.target.closest('li').dataset.id).pick = e.target.value; });
-  $('asks').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.closest('li').querySelector('[data-do="send-no"]').click(); } });
+  $('asks').addEventListener('input', (e) => { if (e.target.id.startsWith('line-')) asks.find((a) => a.id === e.target.closest('li').dataset.id).line = e.target.value; });
+  $('asks').addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.matches('input')) e.target.closest('li').querySelector('[data-do="keep"]').click(); if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); e.target.closest('li').querySelector('[data-do="send-no"]').click(); } });
   $('asks').addEventListener('click', (e) => {
     const b = e.target.closest('[data-do]'); if (!b) return; const li = b.closest('li'), a = asks.find((x) => x.id === li.dataset.id), k = b.dataset.do;
     if (k === 'yes') { a.done = li.querySelector('select').value; if (mine(a)) { me.step = 'in'; me.got = a.done; left(); } ui.say(`${a.name} can ${DO[a.done]} this now`); }
@@ -103,7 +104,7 @@
 
   addEventListener('DOMContentLoaded', () => {
     const s = ui.state, sent = { id: 'daniel', name: 'Daniel Okafor', about: 'Sales, Northfield Studio', want: 'edit', note: 'I am writing the offer for March and need the prices.', when: '2:41 pm' };
-    if (s !== 'default') { Object.assign(me, { step: 'waiting', want: 'edit', note: sent.note }); asks.unshift(sent); }
+    if (s !== 'default' && s !== 'asking') { Object.assign(me, { step: 'waiting', want: 'edit', note: sent.note }); asks.unshift(sent); }
     if (s === 'granted') { sent.done = me.got = 'view'; me.step = 'in'; }
     if (s === 'refused') { sent.done = 'no'; sent.line = me.line = 'The final version comes on Friday. I will send it to you then.'; me.step = 'no'; }
     if (s === 'saying-no') sent.saying = true;

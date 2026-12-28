@@ -4,12 +4,12 @@
 Every step has a picture; the current one is marked and a bar takes you to the next.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Something done with the hands or in another window, in 3 to 12 steps.
 - Avoid when: The article explains or compares, or the whole task is a single press.
-- Gains: Nobody loses the place after looking away; The button stays in one spot, so it works with full hands; Says what to do when it did not work, cause by cause
-- Costs: A good picture for every step is real work, and again after every change of the product; Long: five steps fill two screens, and five on a phone; Experts want to skim, so all steps must stay readable
+- Gains: Nobody loses the place after looking away; The button stays in one spot, so it works with full hands; Says what to do when it did not work, at any step and cause by cause
+- Costs: A good picture for every step is real work, and again after every change of the product; Long: five steps fill two screens, and five on a phone; Experts want to skim, so all steps must stay readable; One task only: whoever wanted something else has to go back to the start
 - Seen in: iFixit
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/steps-to-follow.html (add `?state=step-3`, `?state=worked`, `?state=did-not-work`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/steps-to-follow.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/steps-to-follow-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title that names the result, then for which models, how long it takes, when it was checked
 2. What you need, and a link for people with another model
 3. Steps, each with a picture of 296 px at the left, number, what to do, one line of detail, and one line that says how to know it worked
-4. The current step in a frame with a filled number
+4. The current step in a frame with a filled number and a quiet link “I am stuck here”
 5. Bar at the bottom of the window: “Step 2 of 5”, name of the step, Back, Done, next
 6. At the end: “Does the printer print again?” with Yes and No
 
@@ -27,9 +27,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read what is needed, then do step 1
 2. Press Done, next. The step gets a check mark, the next one is framed and moves to the top
-3. After the last one say whether it worked
-4. Yes: what to do with what is left over
-5. No: “What do you see?” with four usual causes and a cure for each, and “None of these”, which opens a message with the steps and causes already in it
+3. Stuck in the middle: press “I am stuck here”. It shows one thing to try for this step, a button back to it, and a message that already says where it stopped
+4. After the last one say whether it worked
+5. Yes: what to do with what is left over
+6. No: “What do you see?” with four usual causes and a cure for each, and “None of these, ask a person”, which opens a message with the steps and causes already in it
 
 ## Behaviour
 
@@ -39,12 +40,13 @@ Rebuild it with the product's own components. Not tested yet.
 - A second press within half a second is ignored: it is a double-click, not another step
 - The screen stays on after the first Done, where the browser allows it
 - Printing leaves out the bar and the questions at the end
-- The bar goes away at the question at the end. Going back brings it back
+- The bar goes away at the question at the end and while somebody is stuck. Going back brings it back
 
 ## States
 
 - Start: step 1 is current
 - In the middle
+- Stuck at a step: what to try, back to the step, or a message
 - It worked
 - It did not work: causes, then the message
 
@@ -84,3 +86,12 @@ The picture stands above its text at full width. The bar sits at the lower edge 
 - [Guided troubleshooter](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/guided-troubleshooter.md): One question at a time leads to the likely cause and its cure, or to a person.
 - [How-to page (task recipe)](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/task-recipe-page.md) in Documentation pages: One question per page: the working answer first, the explanation below it.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+
+## Tested by agents, not by people
+
+- Feel: You never lose your place: one button, always in the same spot, and one framed step.
+- Reached 4 of 10 goals, 2.7 presses on average, ease 3.2 of 7
+- Easy: Each step says how to know that it worked; A fast double press did not skip a step; Stuck at a step gives one thing to try, then a person
+- Hard: Useless for anything but this one task; On a phone one step fills the screen
+- Still open: Real pictures for every step are needed. The drawings here show one task only
+- Verdict: ship

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write with AI button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the writing field: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { box-sizing: border-box; max-width: 768px; margin: 0 auto; padding: 40px 24px; }
+  .wf { border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); }
+  .wf:has(> .wf__text > textarea:focus) { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .wf__text { position: relative; min-width: 0; }
+  .wf__text > textarea, .wf__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 16px 20px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wf__text > textarea { position: absolute; inset: 0; height: 100%; resize: none; overflow: hidden; outline: 0; border-radius: 12px; background: none; color: var(--text); }
+  .wf__text > textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wf__back { min-height: var(--min, 140px); color: transparent; }
+  .wf__back mark { padding: 3px 0; margin: 0; border-radius: 3px; font: inherit; color: transparent; background: none; box-shadow: none; text-decoration: none; }
+  .wf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; box-sizing: border-box; padding: 7px 8px; border-top: 1px solid var(--line); }
+  .wf__foot p { margin: 0; min-width: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .wf__foot > p:first-child, .wf__foot > [hidden] + p { padding-left: 12px; } .wf__foot .is-end { margin-left: auto; }
+  .steps { display: inline-flex; align-items: center; gap: 0; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .steps[hidden] { display: none; }
+  @media (pointer: coarse), (max-width: 640px) { .wf__foot .ui-kbd { display: none; } }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } .wf__text > textarea, .wf__back { padding: 14px 16px; line-height: 26px; } }
+  /* ---- this option ---- */
+  .wf__back .is-gap { background: color-mix(in oklab, var(--warn) 24%, var(--surface)); }
+  .ask { border-top: 1px solid var(--line); background: var(--bg); border-radius: 0 0 11px 11px; } .ask[hidden] { display: none; }
+  .ask__part { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 20px; } .ask__part[hidden] { display: none; }
+  .ask .ui-input { background: var(--surface); } .two { display: flex; flex-wrap: wrap; gap: 16px 24px; } .two > div { min-width: 0; }
+  .use { margin: 0; padding: 0; border: 0; min-width: 0; } .use legend { padding: 0; margin-bottom: 8px; } .use > div { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .acts .steps { margin-left: auto; }
+  .draft { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); font-size: var(--fs-16); line-height: 27px; overflow-wrap: anywhere; white-space: pre-wrap; min-height: 27px; }
+  .draft mark { padding: 3px 0; border-radius: 3px; color: var(--text); box-shadow: none; text-decoration: none; font-weight: inherit; background: color-mix(in oklab, var(--warn) 24%, var(--surface)); }
+  .draft__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 32px; margin: -4px 0 -8px; } .draft__head b { font-weight: var(--fw-strong); } .draft__head span { color: var(--text-muted); font-size: var(--fs-13); } .draft__head .steps { margin-left: auto; }
+  .open { display: flex; gap: 8px; margin: 0; line-height: 20px; } .open .ui-icon { flex: none; color: var(--warn); }
+  @media (max-width: 640px) { .ask__part { padding: 16px; } .acts > .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="stage">
+  <div class="ui-field">
+    <label class="ui-label" for="text">Description <span class="ui-label__hint">Flat 5, 14 Alder Street</span></label>
+    <div class="wf" style="--min:92px">
+      <div class="wf__text"><div class="wf__back" id="back" aria-hidden="true"></div><textarea id="text" placeholder="Describe the flat, or let AI write a first draft"></textarea></div>
+      <div class="wf__foot"><button class="ui-btn ui-btn--ghost" type="button" id="open" aria-expanded="false" aria-controls="ask"><i data-ui-icon="sparkle"></i>Write with AI</button><p id="tip" role="status"></p></div>
+      <section class="ask" id="ask" aria-label="Write with AI" hidden>
+        <form class="ask__part" id="form">
+          <div class="ui-field"><label class="ui-label" for="points">What should it say?</label><input class="ui-input" id="points" autocomplete="off" maxlength="300" aria-describedby="points-h"><p class="ui-help" id="points-h">A few words are enough. End one with a question mark if you do not know yet.</p><p class="ui-error" id="points-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words, such as sunny, quiet, near the tram</span></p></div>
+          <fieldset class="use"><legend class="ui-label">Use from this listing</legend><div id="facts"></div></fieldset>
+          <div class="two"><div class="ui-field"><span class="ui-label" id="tone-l">Tone</span><span class="ui-segment" role="group" aria-labelledby="tone-l" id="tone"><button type="button" aria-pressed="true" data-value="friendly">Friendly</button><button type="button" aria-pressed="false" data-value="plain">Plain</button></span></div><div class="ui-field"><span class="ui-label" id="len-l">Length</span><span class="ui-segment" role="group" aria-labelledby="len-l" id="len"><button type="button" aria-pressed="true" data-value="short">Short</button><button type="button" aria-pressed="false" data-value="long">Longer</button></span></div></div>
+          <div class="acts"><button class="ui-btn ui-btn--primary" type="submit">Write draft</button><button class="ui-btn" type="button" data-do="close">Cancel</button></div>
+        </form>
+        <div class="ask__part" id="result" hidden></div>
+      </section>
+    </div>
+  </div>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* ---- the writing field: a real text area, with a copy of its words behind it that carries the marks. Your typing and its undo are never touched. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const text = $('#text'), back = $('#back');
+let marks = []; // [{ from, to, cls, id }]
+function paint() {
+  const t = text.value; let at = 0, h = '';
+  for (const m of [...marks].sort((a, b) => a.from - b.from)) { if (m.from < at || m.to > t.length || m.from >= m.to) continue; h += `${esc(t.slice(at, m.from))}<mark class="${m.cls}" data-m="${m.id ?? ''}">${esc(t.slice(m.from, m.to))}</mark>`; at = m.to; }
+  back.innerHTML = `${h}${esc(t.slice(at))}\u200b`;
+}
+/* Puts words in as if they were typed, so one undo takes them out again. */
+let byMe = false;
+function put(from, to, words) {
+  byMe = true; text.focus({ preventScroll: true }); text.setSelectionRange(from, to);
+  if (!document.execCommand(words ? 'insertText' : 'delete', false, words)) { text.setRangeText(words, from, to, 'end'); text.dispatchEvent(new Event('input', { bubbles: true })); }
+  byMe = false;
+}
+const words = (s) => (s.match(/\S+/g) ?? []).length;
+
+/* ---- this option: a few words in, a draft out, and nothing in the field until you say so ---- */
+const FACTS = [['beds', '2 bedrooms'], ['floor', 'Second floor'], ['rent', '$560 a week'], ['view', 'Viewings on Thursdays from 4 pm']];
+const OWN = 'Two-bedroom flat in a brick building. Trams stop at the corner.';
+$('#facts').innerHTML = FACTS.map(([id, name]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${id}" checked><span>${esc(name)}</span></label>`).join('');
+const ask = $('#ask'), form = $('#form'), result = $('#result'), tip = $('#tip'), openBtn = $('#open'), points = $('#points');
+let tries = [], at = 0, timer = 0, busy = false;
+const chosen = (id) => $(`#${id} [aria-pressed="true"]`).dataset.value;
+const cap = (s) => s && s[0].toUpperCase() + s.slice(1);
+/* What the AI answers. It uses your words and the ticked facts. What you marked with ? stays open. */
+function compose(turn) {
+  const has = new Set($$('#facts :checked').map((c) => c.value)), friendly = chosen('tone') === 'friendly', long = chosen('len') === 'long';
+  const all = points.value.split(/[,;\n]+/).map((s) => s.trim().replace(/[.!]+$/, '')).filter(Boolean), open = all.filter((s) => s.endsWith('?')), said = all.filter((s) => !s.endsWith('?'));
+  const pull = (re) => { const i = said.findIndex((s) => re.test(s)); return i < 0 ? '' : said.splice(i, 1)[0]; };
+  const sunny = pull(/sun|bright|light/i), quiet = pull(/quiet|calm/i), tram = pull(/tram/i), balcony = pull(/balcon/i), kitchen = pull(/kitchen/i), out = [], t = turn % 2;
+  const home = `${[sunny && 'sunny', quiet && 'quiet'].filter(Boolean).join(', ')}${sunny || quiet ? ' ' : ''}${has.has('beds') ? 'two-bedroom ' : ''}flat${has.has('floor') ? ' on the second floor' : ''}`;
+  out.push(friendly ? (t ? `Looking for a ${home}? This is it.` : `Come home to this ${home}.`) : t ? `For rent: ${home}.` : `${cap(home)}.`);
+  if (tram) out.push(friendly ? (t ? 'The tram is just around the corner.' : 'With the tram close by, getting around is easy.') : 'There is a tram stop nearby.');
+  if (balcony) out.push(friendly ? 'Take your coffee out on the balcony.' : 'The flat has a balcony.'); if (kitchen) out.push(`${/^the /i.test(kitchen) ? cap(kitchen) : `There is a ${kitchen.replace(/^an? /i, '')}`}.`);
+  if (said.length) out.push(`${friendly ? 'What else you should know' : 'Also'}: ${said.join(', ')}.`);
+  if (long && sunny) out.push(friendly ? 'The light makes every room feel welcoming.' : 'The rooms get plenty of light.');
+  if (long && quiet) out.push(friendly ? 'It is a good place to come back to after a long day.' : 'It suits people who work from home.');
+  open.forEach((q) => out.push(`[${cap(q)}]`));
+  const end = [has.has('rent') && 'The rent is $560 a week.', has.has('view') && (friendly ? 'Come and see it on a Thursday from 4 pm.' : 'Viewings are on Thursdays from 4 pm.')].filter(Boolean);
+  return out.join(' ') + (end.length ? `\n\n${end.join(' ')}` : '');
+}
+const gaps = (t) => [...t.matchAll(/\[[^\]\n]+\?\]/g)];
+const dress = (t) => esc(t).replace(/\[[^\]\n]+\?\]/g, '<mark>$&</mark>');
+function setOpen(on, quiet) { ask.hidden = !on; openBtn.setAttribute('aria-expanded', String(on)); if (on) { form.hidden = false; result.hidden = true; } else { clearInterval(timer); busy = false; } if (!quiet) (on ? points : text).focus({ preventScroll: true }); }
+function show(kind, words_ = tries[at], focus) {
+  form.hidden = true; result.hidden = false; const n = gaps(words_ ?? '').length, own = text.value.trim();
+  if (kind === 'failed') result.innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">No draft came back</p><p>Your words are still here. Try again, or write it yourself.</p></div></div><div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-do="more">Try again</button><button class="ui-btn" type="button" data-do="words">Change my words</button><button class="ui-btn" type="button" data-do="close">Close</button></div>`;
+  else if (kind === 'busy') result.innerHTML = `<div class="draft__head"><b>Writing</b><span class="ui-spinner" aria-hidden="true"></span></div><div class="draft" aria-hidden="true">${dress(words_)}</div><div class="acts"><button class="ui-btn" type="button" data-do="stop">Stop</button></div>`;
+  else result.innerHTML = `<div class="draft__head"><b>Draft</b><span>Not in your description yet</span>${tries.length > 1 ? `<span class="steps"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-do="prev" aria-label="Draft before"${at ? '' : ' disabled'}>${icon('chevron-left', 'sm')}</button>${at + 1} of ${tries.length}<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-do="next" aria-label="Next draft"${at < tries.length - 1 ? '' : ' disabled'}>${icon('chevron-right', 'sm')}</button></span>` : ''}</div>
+    <div class="draft" id="draft">${dress(words_)}</div>${n ? `<p class="open">${icon('alert')}<span>${n === 1 ? '1 question is' : `${n} questions are`} marked for you to answer. AI did not guess.</span></p>` : ''}
+    <div class="acts">${own ? '<button class="ui-btn ui-btn--primary" type="button" data-do="add">Add below mine</button><button class="ui-btn" type="button" data-do="use">Replace mine</button>' : '<button class="ui-btn ui-btn--primary" type="button" data-do="use">Use this draft</button>'}<button class="ui-btn" type="button" data-do="more">Write another</button><button class="ui-btn" type="button" data-do="words">Change my words</button><button class="ui-btn" type="button" data-do="close">Discard</button></div>`;
+  if (focus) (typeof focus === 'string' ? $(`[data-do="${focus}"]:not(:disabled)`, result) ?? $('.ui-btn--primary', result) : $('.ui-btn--primary', result) ?? $('.ui-btn', result)).focus({ preventScroll: true });
+}
+function write(quick) {
+  const full = compose(tries.length); const done = (t) => { clearInterval(timer); busy = false; const i = tries.indexOf(t); if (i < 0) tries.push(t); at = i < 0 ? tries.length - 1 : i; show('', tries[at], !quick); if (!quick) ui.say(`Draft ready. ${tries[at]}`); };
+  if (quick) return done(full);
+  const parts = full.split(/(?<=\s)/); let n = 0; busy = () => { if (n) done(parts.slice(0, n).join('').trim()); else { clearInterval(timer); setOpen(true); } }; show('busy', '', true); const step = matchMedia('(prefers-reduced-motion: reduce)').matches ? parts.length : 1;
+  clearInterval(timer); let wait = 8; timer = setInterval(() => { if (wait-- > 0) return; n = Math.min(parts.length, n + step); $('.draft', result).innerHTML = dress(parts.slice(0, n).join('')); if (n >= parts.length) done(full); }, 45);
+}
+function left() { const open = gaps(text.value); marks = open.map((m, i) => ({ from: m.index, to: m.index + m[0].length, cls: 'is-gap', id: `g${i}` })); paint(); return open; }
+function tell(say = '') { const open = left(); tip.innerHTML = open.length ? `${say}${open.length === 1 ? '1 question' : `${open.length} questions`} left: <button class="ui-btn ui-btn--link" type="button" id="gap">${esc(open[0][0].slice(1, -1))}</button>` : say; }
+function use(add) { const t = tries[at], v = text.value.trimEnd(); setOpen(false, true); add ? put(v.length, text.value.length, `\n\n${t}`) : put(0, text.value.length, t); tell('Draft is in. '); tries = []; }
+form.addEventListener('submit', (e) => { e.preventDefault(); const none = !points.value.trim(); $('#points-e').hidden = !none; $('#points-h').hidden = none; points.toggleAttribute('aria-invalid', none); if (none) points.setAttribute('aria-invalid', 'true'); points.setAttribute('aria-describedby', none ? 'points-e' : 'points-h'); if (none) return points.focus(); tries = []; write(); });
+ask.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'close') setOpen(false); if (d === 'words') setOpen(true); if (d === 'more') write(); if (d === 'stop') busy(); if (d === 'use') use(false); if (d === 'add') use(true);
+  if (d === 'prev' || d === 'next') { at += d === 'next' ? 1 : -1; show('', tries[at], d); }
+});
+tip.addEventListener('click', (e) => { if (e.target.id !== 'gap') return; const [m] = gaps(text.value); text.focus({ preventScroll: true }); text.setSelectionRange(m.index, m.index + m[0].length); });
+openBtn.onclick = () => setOpen(ask.hidden);
+ask.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; e.preventDefault(); if (busy) busy(); else setOpen(false); });
+text.addEventListener('input', () => { if (!byMe) tell(); });
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; points.value = 'sunny, quiet, near the tram, pets allowed?'; tries = []; text.value = s === 'over-your-own-text' ? OWN : ''; marks = []; paint(); tip.textContent = '';
+  if (s === 'closed') { points.value = ''; return setOpen(false, true); } setOpen(true, true);
+  if (s === 'writing') { const t = compose(0).split(' ').slice(0, 14).join(' '); busy = () => { tries = [t]; at = 0; busy = false; show('', t, true); }; show('busy', t); }
+  if (s === 'draft' || s === 'over-your-own-text') write(true); if (s === 'failed') show('failed');
+  if (s === 'used') { write(true); const t = tries[at]; setOpen(false, true); text.value = t; tell('Draft is in. '); tries = []; }
+});
+</script>
+</body>
+</html>

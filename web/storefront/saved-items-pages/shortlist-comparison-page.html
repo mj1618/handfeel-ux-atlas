@@ -142,11 +142,11 @@ const variant = (p) => (p.size ? `${p.colour}, ${p.size}` : p.colour);
 /* the one button of a product: buy, choose, be told, see something similar */
 const buyBtn = (p, cls = '') => {
   const b = (act, icon, text, more = '') => `<button class="ui-btn ${cls}" data-do="${act}" data-id="${p.id}" data-f="buy-${p.id}" ${more}>${icon ? ui.icon(icon, 'sm') : ''}<span>${text}</span></button>`;
-  if (inBag(p.id)) return b('basket', 'check', 'In your basket', `aria-label="${esc(p.name)} is in your basket. Open basket"`);
-  if (p.stock[0] === 'gone') return b('similar', '', 'See similar', `aria-label="See something similar to ${esc(p.name)}"`);
-  if (p.stock[0] === 'out') return BELL.has(p.id) ? b('bell', 'check', 'You will hear', `aria-pressed="true" aria-label="You will get an email when ${esc(p.name)} is back. Press to stop"`) : b('bell', '', 'Tell me when back', `aria-label="Tell me when ${esc(p.name)} is back"`);
+  if (inBag(p.id)) return b('basket', 'check', 'In your basket', `aria-label="In your basket: ${esc(p.name)}. Open basket"`);
+  if (p.stock[0] === 'gone') return b('similar', '', 'See similar', `aria-label="See similar to ${esc(p.name)}"`);
+  if (p.stock[0] === 'out') return BELL.has(p.id) ? b('bell', 'check', 'You will hear', `aria-pressed="true" aria-label="You will hear when ${esc(p.name)} is back. Press to stop"`) : b('bell', '', 'Tell me when back', `aria-label="Tell me when back: ${esc(p.name)}"`);
   if (p.needs) return b('open', '', 'Choose a size', `aria-label="Choose a size for ${esc(p.name)}"`);
-  return b('add', '', 'Add to basket', `aria-label="Add ${esc(p.name)} to basket"`);
+  return b('add', '', 'Add to basket', `aria-label="Add to basket: ${esc(p.name)}"`);
 };
 /* draw again without losing the focus: controls carry data-f */
 const paint = (el, html) => { const a = document.activeElement, key = a && el.contains(a) && a.dataset.f; el.innerHTML = html; if (key) { const n = $(`[data-f="${key}"]`, el); n && n.focus({ preventScroll: true }); } };
@@ -156,6 +156,9 @@ const redraw = () => { draw(); count(); };
 const toBag = (ids) => { ids.forEach((id) => { const l = BAG.find((x) => x.id === id); l ? l.q++ : BAG.push({ id, q: 1 }); }); redraw(); };
 const offBag = (ids) => { ids.forEach((id) => { const i = BAG.findIndex((x) => x.id === id); if (i > -1 && !--BAG[i].q) BAG.splice(i, 1); }); redraw(); };
 function add(id) { toBag([id]); ui.toast(`${G[id].name.split(',')[0]} added to your basket`, { action: 'Undo', onAction: () => offBag([id]) }); }
+/* told when it is back: one press on, one press off */
+let hears = (id) => BELL.has(id);
+let ring = (id) => { const on = !BELL.has(id); on ? BELL.add(id) : BELL.delete(id); redraw(); ui.toast(on ? `We will email you when ${G[id].name.split(',')[0]} is back` : 'You will not get an email'); };
 let onRemove = null;
 function unsave(ids, text) {
   const before = [...SAVED]; SAVED = SAVED.filter((x) => !ids.includes(x)); const back = onRemove && onRemove(ids); redraw();
@@ -167,10 +170,12 @@ function openOne(id) {
   d.innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t">${esc(p.name)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
   <div class="ui-dialog__body">${pic(p)}<div class="ui-stack ui-stack--sm"><p>${price(p)}</p>${say(change(p))}${say(st)}${p.until && p.now < p.was ? `<p class="say">This price ends on ${wday(p.until)} ${day(p.until)}</p>` : ''}</div><p>${esc(p.about)}</p>${pick('Colour', p.colours, p.colour)}${p.sizes ? pick('Size', p.sizes.map((s) => s[0]), p.size) : ''}
   <dl class="ui-dl ui-dl--rows">${Object.entries(p.facts).map(([k, v]) => `<div><dt>${k}</dt><dd>${v || 'Not given'}</dd></div>`).join('')}</dl></div>
-  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-one="save">${ui.icon(saved ? 'check' : 'heart', 'sm')}<span>${saved ? 'Saved' : 'Save'}</span></button><button class="ui-btn ui-btn--primary" data-one="buy" ${canBuy(p) ? '' : 'disabled'}>${canBuy(p) ? 'Add to basket' : p.stock[0] === 'gone' ? 'No longer sold' : 'Sold out'}</button></div>`;
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-one="save">${ui.icon(saved ? 'check' : 'heart', 'sm')}<span>${saved ? 'Saved' : 'Save'}</span></button>${canBuy(p) ? '<button class="ui-btn ui-btn--primary" data-one="buy">Add to basket</button>' : p.stock[0] === 'gone' ? '<button class="ui-btn" data-one="like">See similar</button>' : `<button class="ui-btn ${hears(id) ? '' : 'ui-btn--primary'}" data-one="bell">${hears(id) ? ui.icon('check', 'sm') : ''}<span>${hears(id) ? 'You will hear' : 'Tell me when back'}</span></button>`}</div>`;
   d.onchange = (e) => { if (e.target.name === 'one-Colour') { p.colour = e.target.value; $('.pic svg', d).style.setProperty('--t', tone(p.colour)); } if (e.target.name === 'one-Size') { p.size = e.target.value; p.now = p.was = p.sizes.find((s) => s[0] === p.size)[1]; p.needs = ''; $('.price', d).outerHTML = price(p); $('.miss', d)?.remove(); } redraw(); };
   d.onclick = (e) => {
-    const b = e.target.closest('[data-one]'); if (!b) return;
+    const b = e.target.closest('[data-one]'); if (!b || e.detail > 1) return;
+    if (b.dataset.one === 'like') { openOne(p.like || 'tarn'); return $('[data-ui-close]', d).focus(); }
+    if (b.dataset.one === 'bell') { ui.close('one'); return ring(id); }
     if (b.dataset.one === 'save') { if (SAVED.includes(id)) { ui.close('one'); unsave([id]); } else { ui.close('one'); saveNew(id); } }
     else if (p.needs) { if (!$('.miss', d)) $$('fieldset', d)[1].insertAdjacentHTML('beforeend', `<p class="ui-error miss" role="alert" style="margin-top:8px">${ui.icon('alert', 'sm')}<span>Choose a size first</span></p>`); $('[name="one-Size"]', d).focus(); }
     else { ui.close('one'); add(id); }
@@ -180,15 +185,16 @@ function openOne(id) {
 let saveNew = (id) => { SAVED.unshift(id); G[id].saved = '2026-12-28'; G[id].was = G[id].now; redraw(); ui.toast(`${G[id].name.split(',')[0]} saved`, { action: 'Undo', onAction: () => { SAVED = SAVED.filter((x) => x !== id); redraw(); } }); };
 function drawBag() {
   const total = BAG.reduce((a, l) => a + l.q * G[l.id].now, 0);
-  paint($('#bag'), `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bag-t">Your basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body">${BAG.length ? `<ul class="lines">${BAG.map((l) => { const p = G[l.id]; return `<li>${pic(p)}<span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${esc(variant(p))}, ${stock(p)[1]}</small></span><span class="ui-two" style="justify-items:end"><span class="ui-num">${l.q > 1 ? l.q + ' x ' : ''}${cash(p.now)}</span><button class="linkish ui-small" data-do="unbag" data-id="${p.id}" aria-label="Take ${esc(p.name)} out">Remove</button></span></li>`; }).join('')}</ul>` : '<p class="ui-muted">Your basket is empty. Saved items stay on this page until you add them.</p>'}</div>${BAG.length ? `<div class="ui-dialog__foot"><div class="sum"><p><span>Total</span><span class="ui-num">${cash(total)}</span></p><button class="ui-btn ui-btn--primary ui-btn--block" data-do="shop" data-to="Checkout">Go to checkout</button></div></div>` : ''}`);
+  paint($('#bag'), `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bag-t">Your basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body">${BAG.length ? `<ul class="lines">${BAG.map((l) => { const p = G[l.id]; return `<li>${pic(p)}<span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${esc(variant(p))}, ${stock(p)[1]}</small></span><span class="ui-two" style="justify-items:end"><span class="ui-num">${l.q > 1 ? l.q + ' x ' : ''}${cash(p.now)}</span><button class="linkish ui-small" data-do="unbag" data-id="${p.id}" aria-label="Remove ${esc(p.name)} from basket">Remove</button></span></li>`; }).join('')}</ul>` : '<p class="ui-muted">Your basket is empty. Saved items stay on this page until you add them.</p>'}</div>${BAG.length ? `<div class="ui-dialog__foot"><div class="sum"><p><span>Total</span><span class="ui-num">${cash(total)}</span></p><button class="ui-btn ui-btn--primary ui-btn--block" data-do="shop" data-to="Checkout">Go to checkout</button></div></div>` : ''}`);
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return; const { do: act, id } = b.dataset;
+  if (e.detail > 1) return act === 'shop' && e.preventDefault(); // a double press counts once: the row that moves up is not pressed too
   if (act === 'shop') { e.preventDefault(); ui.toast(`${b.dataset.to || (b.innerText.trim() || 'That page')} is not part of this example`); }
   if (act === 'open') openOne(id);
   if (act === 'add') add(id);
   if (act === 'similar') openOne(G[id].like || 'tarn');
-  if (act === 'bell') { const on = !BELL.has(id); on ? BELL.add(id) : BELL.delete(id); redraw(); ui.toast(on ? `We will email you when ${G[id].name.split(',')[0]} is back` : 'You will not get an email'); }
+  if (act === 'bell') ring(id);
   if (act === 'remove') unsave([id]);
   if (act === 'basket') { drawBag(); ui.open('bag'); }
   if (act === 'unbag') { const i = BAG.findIndex((l) => l.id === id); BAG.splice(i, 1); redraw(); drawBag(); $('#bag [data-ui-close]').focus(); }
@@ -196,7 +202,7 @@ document.addEventListener('click', (e) => {
 
 /* ==== This layout ==== */
 let kind = 'Desk chairs', onlyDiff = ui.state === 'differences-only', two = [0, 1], asked = ''; const left = new Set(), pins = ['Price'];
-if (ui.state === 'two') kind = 'Desks'; if (ui.state === 'nothing-to-compare') kind = 'One of a kind';
+if (ui.state === 'two') kind = 'Desks'; if (ui.state === 'nothing-to-compare') kind = 'Only one saved';
 const narrow = matchMedia('(max-width: 720px)'), kinds = () => { const n = {}; SAVED.forEach((id) => (n[G[id].kind] = n[G[id].kind] || []).push(id)); return n; };
 /* rows where one end is plainly better: pick the winner and say in what */
 const BEST = { 'Price': ['min', 'lowest'], 'Carries up to': ['max', 'most'], 'Guarantee': ['max', 'longest'], 'Rating': ['max', 'best rated'], 'Assembly': ['min', 'quickest'] };
@@ -206,20 +212,20 @@ function column(p) { return `<td><div class="it ${p.stock[0] === 'gone' ? 'is-go
 const names = (p) => `<th scope="col"><div class="it"><button class="name" data-do="open" data-id="${p.id}" data-f="name-${p.id}">${esc(p.name)}</button>${buyBtn(p)}</div></th>`;
 draw = () => {
   const by = kinds(), many2 = Object.keys(by).filter((k) => by[k].length > 1), lone = Object.keys(by).filter((k) => by[k].length === 1).flatMap((k) => by[k]);
-  if (!by[kind] && kind !== 'One of a kind') kind = many2[0] || 'One of a kind'; if (by[kind]?.length === 1) kind = 'One of a kind';
+  if (!by[kind] && kind !== 'Only one saved') kind = many2[0] || 'Only one saved'; if (by[kind]?.length === 1) kind = 'Only one saved';
   $('#lead').textContent = `${many(SAVED.length, 'item')}. Things of the same kind stand side by side.`;
-  paint($('#kinds'), [...many2, ...(lone.length ? ['One of a kind'] : [])].map((k) => `<button class="ui-tab" role="tab" data-kind="${k}" data-f="k-${k}" aria-selected="${k === kind}" tabindex="${k === kind ? 0 : -1}">${k} <span class="ui-tab__n">${k === 'One of a kind' ? lone.length : by[k].length}</span></button>`).join(''));
+  paint($('#kinds'), [...many2, ...(lone.length ? ['Only one saved'] : [])].map((k) => `<button class="ui-tab" role="tab" data-kind="${k}" data-f="k-${k}" aria-selected="${k === kind}" tabindex="${k === kind ? 0 : -1}">${k} <span class="ui-tab__n">${k === 'Only one saved' ? lone.length : by[k].length}</span></button>`).join(''));
   const out = $('#out');
-  if (kind === 'One of a kind') { $('#diffw').hidden = true; return paint(out, `<p class="ui-muted">Only one of each is saved, so there is nothing to compare it with yet. Save a second one and it gets its own tab.</p><ul class="lone">${lone.map((id) => { const p = G[id]; return `<li>${pic(p)}<div><button class="name" data-do="open" data-id="${id}" data-f="name-${id}">${esc(p.name)}</button>${say(change(p) || stock(p))}</div>${price(p)}<div>${buyBtn(p, 'ui-btn--block')}</div></li>`; }).join('')}</ul>`); }
+  if (kind === 'Only one saved') { $('#diffw').hidden = true; return paint(out, `<p class="ui-muted">Only one of each is saved, so there is nothing to compare it with yet. Save a second one and it gets its own tab.</p><ul class="lone">${lone.map((id) => { const p = G[id]; return `<li>${pic(p)}<div><button class="name" data-do="open" data-id="${id}" data-f="name-${id}">${esc(p.name)}</button>${say(change(p) || stock(p))}</div>${price(p)}<div>${buyBtn(p, 'ui-btn--block')}</div></li>`; }).join('')}</ul>`); }
   const all = by[kind], ids = all.filter((id) => !left.has(id)).slice(0, 5), off = all.filter((id) => !ids.includes(id));
   if (two[0] >= ids.length || two[1] >= ids.length) two = [0, Math.min(1, ids.length - 1)];
   const cols = narrow.matches ? two.map((i) => ids[i]).filter((x, i, a) => x && a.indexOf(x) === i) : ids, ps = cols.map((id) => G[id]), F = ps.map(factsOf);
   let keys = Object.keys(F[0] || {}); const same = (k) => F.length > 1 && F.every((f) => f[k] === F[0][k]), nSame = keys.filter(same).length;
   keys = [...pins.filter((k) => keys.includes(k)), ...keys.filter((k) => !pins.includes(k))]; const lastPin = keys.filter((k) => pins.includes(k)).pop();
   $('#diffw').hidden = ps.length < 2; $('#diff').checked = onlyDiff; $('#difft').textContent = onlyDiff && nSame ? `Only differences, ${many(nSame, 'equal row')} hidden` : 'Only differences';
-  const cell = (k, i) => { const v = F[i][k], b = BEST[k]; const p = ps[i], old = k === 'Price' && p.now !== p.was ? `<small class="${p.now < p.was ? 'say--good' : ''}">${cash(p.was - p.now)} ${p.now < p.was ? 'less' : 'more'} than when saved</small>` : ''; if (!v) return `<td class="ui-muted">${k === 'Price' ? 'None' : 'Not given'}</td>`; if (b && F.length > 1 && !same(k)) { const ns = F.map((f) => num(f[k])), ok = ns.filter((n) => n !== null), top = Math[b[0]](...ok); if (ns[i] === top && ok.filter((n) => n === top).length < F.length) return `<td><b>${esc(v)}</b><small>${b[1]}</small>${old}</td>`; } return `<td>${esc(v)}${old}</td>`; };
+  const cell = (k, i) => { const v = F[i][k], b = BEST[k]; const p = ps[i], old = k === 'Price' && p.now !== p.was ? `<small class="${p.now < p.was ? 'say--good' : ''}">${cash(p.was - p.now)} ${p.now < p.was ? 'less' : 'more'} than when saved</small>` : ''; if (!v) return `<td class="ui-muted">${k === 'Price' ? `Was ${cash(p.now)}` : 'Not given'}</td>`; if (b && F.length > 1 && !same(k)) { const ns = F.map((f) => num(f[k])), ok = ns.filter((n) => n !== null), top = Math[b[0]](...ok); if (ns[i] === top && ok.filter((n) => n === top).length < F.length) return `<td><b>${esc(v)}</b><small>${b[1]}</small>${old}</td>`; } return `<td>${esc(v)}${old}</td>`; };
   const done = asked && all.includes(asked) && all.length > 1 && inBag(asked), rest = all.filter((id) => id !== asked);
-  const sel = (n) => `<span class="ui-select"><select data-two="${n}" data-f="two-${n}" aria-label="${n ? 'Right' : 'Left'} side">${ids.map((id, i) => `<option value="${i}" ${i === two[n] ? 'selected' : ''} ${i === two[1 - n] ? 'disabled' : ''}>${esc(G[id].short)}</option>`).join('')}</select></span>`;
+  const sel = (n) => `<span class="ui-select"><select data-two="${n}" data-f="two-${n}" aria-label="${n ? 'Right' : 'Left'} side">${ids.map((id, i) => `<option value="${i}" ${i === two[n] ? 'selected' : ''} ${i === two[1 - n] ? 'disabled' : ''}>${esc(G[id].short)}, ${G[id].colour.toLowerCase()}</option>`).join('')}</select></span>`;
   paint(out, `${narrow.matches && ids.length > 2 ? `<div class="swap">${sel(0)}${sel(1)}</div>` : ''}
   <div class="cmp" style="--n:${ps.length}" tabindex="0" role="region" aria-label="${kind} side by side"><table><caption class="ui-sr">${kind} you saved, side by side</caption><colgroup><col>${ps.map(() => '<col>').join('')}</colgroup><thead><tr><td></td>${ps.map(column).join('')}</tr><tr class="stay"><td>${many(ps.length, kind.slice(0, -1).toLowerCase())}</td>${ps.map(names).join('')}</tr></thead>
   <tbody>${keys.filter((k) => !(onlyDiff && same(k))).map((k) => `<tr class="${same(k) ? 'same' : ''} ${k === lastPin ? 'cut' : ''}"><th scope="row"><span class="lab"><span>${k}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-pin="${k}" data-f="pin-${k}" aria-pressed="${pins.includes(k)}" aria-label="${pins.includes(k) ? `${k} is at the top` : `Move ${k} to the top`}" title="${pins.includes(k) ? 'Take off the top' : 'Move to the top'}">${ui.icon('pin', 'sm')}</button></span></th>${ps.map((_, i) => cell(k, i)).join('')}</tr>`).join('')}</tbody></table></div>
@@ -230,6 +236,7 @@ draw = () => {
 const setKind = (k) => { kind = k; asked = ''; two = [0, 1]; draw(); $(`[data-kind="${k}"]`).focus(); };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-out],[data-in],[data-pin],[data-kind],[data-do="add"]'); if (!b) return; const d = b.dataset;
+  if (d.out && e.detail > 1) return;
   if (d.out) { const by = kinds()[kind].filter((id) => !left.has(id)); if (by.length < 3) return ui.toast('Two have to stay, or there is nothing to compare'); left.add(d.out); draw(); $(`[data-f="in-${d.out}"]`).focus(); ui.say(`${G[d.out].name} left out`); }
   if (d.in) { left.delete(d.in); draw(); $(`[data-f="name-${d.in}"]`)?.focus(); }
   if (d.pin) { const i = pins.indexOf(d.pin); i > -1 ? pins.splice(i, 1) : pins.push(d.pin); draw(); }

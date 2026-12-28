@@ -4,7 +4,7 @@
 The page title is a button that opens all views, with search and who made each.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Many views made by many people, and products where every list needs views but space is short.
 - Avoid when: There are three views used all day: tabs save a press each time.
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Search looks at names and makers; matching letters are marked
 - A favourite stands only under Favourites, not twice
 - The first match is marked while typing, so two letters and Enter are often enough
+- The Columns button here only shows and hides: a new column goes to the end. Add the column chooser panel or the column header menu when the order matters
 
 ## States
 
@@ -91,3 +92,12 @@ The menu comes up from the bottom with the same search and groups. Rows are at l
 - [Saved views sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-the-sidebar.md): All views are listed on the left with live counts: favourites, mine and shared.
 - [Recent views history](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/recent-views.md): Every filter and layout you use is kept by itself. Pick one to go back, or pin it.
 - [Command palette](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/command-palette.md) in Launchers and command menus: Press Cmd+K, type a few letters, and open a page or start an action.
+
+## Tested by agents, not by people
+
+- Feel: Quiet page, and twenty views are as easy to reach as three once you know the title opens.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.6 of 7
+- Easy: Typing a few letters left one view of 21; Typing a person's name found what that person made; The line under each name says what it filters and how it is sorted; The menu, V and the arrow keys worked without a mouse; The same two presses on a phone as on a wide screen
+- Hard: Always two presses, also for the view used all day; Nothing on the page shows that other views exist, except the arrow beside the title; Columns can be shown and hidden, but not put in order
+- Still open: Demo: views are forgotten when the page is loaded again
+- Verdict: ship

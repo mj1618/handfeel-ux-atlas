@@ -3,7 +3,7 @@
 
 Pay for an order with as few questions as possible, and be sure it worked.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: checkout page, payment form, payment page, one page checkout, guest checkout, express checkout, one-click checkout, shipping options, delivery method, click and collect, store pickup, multi-page checkout, buy on account, B2B checkout, net 30, order review.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -11,7 +11,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If you run an ordinary shop: one parcel, one address, card payment: **One-page checkout** (`one-page-checkout`). Everything is in view and only one press is needed. The safe default.
 - If many buy on a phone or for the first time: **Express wallet checkout** (`express-wallet-checkout`). Address and card come from the wallet. Put it on top, with a form below.
-- If each part has several decisions, such as gifts or time slots: **Multi-step checkout** (`multi-step-checkout`). Each page has room, and mistakes stay close. To keep it on one page, use the accordion checkout.
+- If each part has several decisions, such as gifts or time slots: **Multi-step checkout** (`multi-step-checkout`). Each page has room, and mistakes stay close.
+- If you want steps, but without a new page for each one: **Accordion checkout** (`accordion-checkout`). What is done and what is left stay in view. In the test it took one press more than separate steps, and three more than one page.
 - If you offer three or more ways to get it, or collecting: **Delivery and pickup options** (`delivery-and-pickup-options`). Days and prices side by side. Use it as the delivery part of any checkout here.
 - If signed-in customers buy again and again: **Returning customer checkout** (`returning-customer-checkout`). Three lines to check and one press. Everybody else gets one page.
 - If companies buy and pay by invoice: **Purchase order checkout** (`on-account`). The order number, the credit and the approval are what their purchase depends on.
@@ -23,7 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | One-page checkout | Everything, on one page | Four parts in view | 1: Pay | All together, at the end | Long scroll, then Pay |
 | Multi-step checkout | Everything, over three pages | One page of three | 3: two Continue, Pay | On the step it belongs to | Short screens, more waiting |
 | Express wallet checkout | Nothing, the wallet knows | Two buttons, then a form | 2: wallet, approve | Inside the wallet sheet | Best: made for it |
-| Delivery and pickup options | Postcode, then one choice | All ways, day and price | 2: choose, continue | At the place or slot | Good: rows stack |
+| Delivery and pickup options | Postcode, then one choice | All ways, day and price | 3: choose, continue, Pay | At the place or slot | Good: rows stack |
 | Accordion checkout | Everything, in four parts | One open part, answers above | 4: three Continue, Pay | In the open part | Good: open part fills screen |
 | Returning customer checkout | Nothing, from last order | Three lines to check | 1: Pay | On the line it belongs to | Best: fits one screen |
 | Purchase order checkout | Order number and cost centre | Company form, no card | 1: Send, then wait | At the field, before sending | Good, above all to approve |
@@ -32,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. One-page checkout (`one-page-checkout`)
 
-Contact, address, delivery and payment on one page, with one Pay button. Best for: Most shops: guests who send one parcel to one address and pay by card. Avoid when: A part has many choices of its own, such as time slots, several addresses or gift options. Then give each part its page.
+Contact, address, delivery and payment on one page, with one Pay button. Best for: Most shops: guests who send one parcel to one address and pay by card. Avoid when: A part has many choices of its own, such as time slots, several addresses or gift options. Then give each part its page. In the test: Long but honest: you see all of it, fill it in and press once.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/one-page-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/one-page-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/one-page-checkout.html)
 
 ### 2. Multi-step checkout (`multi-step-checkout`)
 
-Details, delivery and payment are separate pages, with the steps shown on top. Best for: Orders with more to decide: gifts, time slots, long addresses, large sums, first purchases. Avoid when: A few fields would do. Three pages for a download or a single small item feel like work.
+Details, delivery and payment are separate pages, with the steps shown on top. Best for: Orders with more to decide: gifts, time slots, long addresses, large sums, first purchases. Avoid when: A few fields would do. Three pages for a download or a single small item feel like work. In the test: Calm: one question per page, and what you answered stays readable above it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/multi-step-checkout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/multi-step-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/multi-step-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/multi-step-checkout.html)
 
 ### 3. Express wallet checkout (`express-wallet-checkout`)
 
-A wallet button on top fills in address and card, so there is no form. Best for: Phones, small baskets and first-time buyers in a hurry. Put it above any other checkout. Avoid when: You must ask for something the wallet does not know, such as a time slot, an engraving or an order number. Ask before the button, or leave it out.
+A wallet button on top fills in address and card, so there is no form. Best for: Phones, small baskets and first-time buyers in a hurry. Put it above any other checkout. Avoid when: You must ask for something the wallet does not know, such as a time slot, an engraving or an order number. Ask before the button, or leave it out. In the test: By far the shortest: two presses and it is paid, nothing typed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/express-wallet-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/express-wallet-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/express-wallet-checkout.html)
 
 ### 4. Delivery and pickup options (`delivery-and-pickup-options`)
 
-One list of all ways to get it, each with its day and price, collecting included. Best for: Shops with three or more ways: own shop, pickup points, couriers, time slots. It is one part of any checkout. Avoid when: There is one way. Then write the day and the price in one line and ask nothing.
+One list of all ways to get it, each with its day and price, collecting included. Best for: Shops with three or more ways: own shop, pickup points, couriers, time slots. It is one part of any checkout. Avoid when: There is one way. Then write the day and the price in one line and ask nothing. In the test: The clearest answer to "when can I have it, and what does it cost?".
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/delivery-and-pickup-options.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/delivery-and-pickup-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/delivery-and-pickup-options-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/delivery-and-pickup-options.html)
 
 ### 5. Accordion checkout (`accordion-checkout`)
 
-All steps on one page, one open at a time. Finished ones fold to a line. Best for: Three to five short parts, often on a phone, when you want steps without new pages. Avoid when: People want to look over everything at once, or parts depend on each other a lot. Folding hides the fields.
+All steps on one page, one open at a time. Finished ones fold to a line. Best for: Three to five short parts, often on a phone, when you want steps without new pages. Avoid when: People want to look over everything at once, or parts depend on each other a lot. Folding hides the fields. In the test: Like steps, but you always see where you are and what is left.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/accordion-checkout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/accordion-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/accordion-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/accordion-checkout.html)
 
 ### 6. Returning customer checkout (`returning-customer-checkout`)
 
-Address, delivery and card are filled in from last time. Check three lines and pay. Best for: Signed-in customers who have bought before: food, supplies, office and pet shops. Avoid when: It is a first order, or a shared account where a wrong address is likely. Then ask.
+Address, delivery and card are filled in from last time. Check three lines and pay. Best for: Signed-in customers who have bought before: food, supplies, office and pet shops. Avoid when: It is a first order, or a shared account where a wrong address is likely. Then ask. In the test: Nothing to do but read three lines and press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/returning-customer-checkout.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/returning-customer-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/returning-customer-checkout-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/returning-customer-checkout.html)
 
 ### 7. Purchase order checkout (`on-account`)
 
-Companies give an order number instead of a card, and a manager approves. Best for: Selling to companies, schools and councils that are invoiced and have rules on who may spend what. Avoid when: Buyers pay for themselves, or small firms without order numbers. Offer cards beside it.
+Companies give an order number instead of a card, and a manager approves. Best for: Selling to companies, schools and councils that are invoiced and have rules on who may spend what. Avoid when: Buyers pay for themselves, or small firms without order numbers. Offer cards beside it. In the test: A proper company order: you know before sending who has to say yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/on-account.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/on-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/on-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/on-account.html)
 
 ## Pitfalls
@@ -79,6 +80,34 @@ Companies give an order number instead of a card, and a manager approves. Best f
 - A large empty box for discount codes. It sends people away to look for one; a small link is enough.
 - Pickup hidden in the basket, so people at the delivery step never learn of it.
 - Showing a wallet button on a device that has no wallet.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for An ordinary shop, first-time guests, one parcel: **One-page checkout**. Ten fields and one button: paid in 4 presses, against 6 on separate steps and 7 in the accordion.
+- Best for Phones and people in a hurry: **Express wallet checkout**. Paid in 2 presses with nothing typed, at both widths. Put it on top of any other checkout and keep a form below.
+- Best for Signed-in customers who buy again: **Returning customer checkout**. 1 press to paid, and 3 presses to send it to work instead.
+- Best for More to decide per part, such as gifts or days: **Multi-step checkout**. On a phone the days and the button fit one screen, and a changed address led straight back to payment.
+- Best for Steps without new pages: **Accordion checkout**. Same goals as separate steps for one press more. In return the done and the coming parts are always in view.
+- Best for Several couriers, pickup or time slots: **Delivery and pickup options**. The only one with a free way before New Year. Collecting then asks for no address.
+- Best for Companies that pay by invoice: **Purchase order checkout**. Two fields and no card. After a refusal by the manager, 2 presses sent it again.
+
+Goals:
+1. I am new here. Get these three things and know for sure that it went through.
+2. I need them before New Year, and I will pay extra for it.
+3. Not to my place after all: have it brought to where I work.
+4. Hard case: the bank says no. Still get it bought, without doing everything again. (Counted from the refusal on.)
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| One-page checkout | 4/4 | 2.5 | 4/4 | 5.5 | 4/4 | 2.5 | 4/4 | 4.8 | 0 |
+| Multi-step checkout | 4/4 | 3.5 | 4/4 | 6 | 4/4 | 3.5 | 4/4 | 6 | 0 |
+| Express wallet checkout | 4/4 | 2.8 | 4/4 | 6.8 | 4/4 | 2.8 | 4/4 | 6.8 | 0 |
+| Delivery and pickup options | 4/4 | 3 | 4/4 | 6 | 4/4 | 3 | 4/4 | 5.5 | 0 |
+| Accordion checkout | 4/4 | 3.8 | 4/4 | 5.8 | 4/4 | 3.8 | 4/4 | 6 | 0 |
+| Returning customer checkout | 4/4 | 2.3 | 4/4 | 6.8 | 4/4 | 2.3 | 4/4 | 6.8 | 0 |
+| Purchase order checkout | 3/4 | 1.3 | 3/4 | 5 | 3/4 | 1.3 | 3/4 | 5 | 0 |
 
 ## Often used with it
 

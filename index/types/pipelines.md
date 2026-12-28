@@ -3,60 +3,60 @@
 
 See every open deal, what it needs next, and what will come in.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: deal board, sales kanban, opportunity pipeline, sales funnel, crm pipeline, deal tracker, opportunities list, sales forecast, revenue projection, lead board, recruiting pipeline, pipeline review, pipeline waterfall, lost reasons, stage gates.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If you build one view of deals and nothing else yet: **Pipeline board** (`board-by-stage`). Everybody in sales knows it, and dragging a card is the update.
-- If there are more than about 60 open deals, or many get tidied at once: **Deal table by stage** (`table-by-stage`). Rows are short, sort by any column, and change in place or in groups.
+- If you build one view of deals and nothing else yet: **Pipeline board** (`board-by-stage`). Everybody in sales knows it, one drag is the update, and cards show which deals nobody follows up.
+- If there are more than about 60 open deals, or many get tidied at once: **Deal table by stage** (`table-by-stage`). Stage, value and date change in the row, and ticked deals are added up and changed together.
 - If sellers call and write all day: **Deal list by next activity** (`list-by-next-step`). It answers what to do now and does not let a deal go without a next step.
 - If reports are wrong because deals move on with half the details: **Required fields per stage** (`asks-at-the-door`). Each stage asks for its own two or three details, on the deal itself.
-- If somebody has to say what will come in, month by month: **Forecast by close date** (`what-will-come-in`). It holds dated deals against a goal, and a new date changes the sum at once.
-- If a team meets every week to go through the pipeline: **Pipeline changes this week** (`what-changed`). It shows what moved since last time, and which deals did not.
+- If somebody has to say what will come in, month by month: **Forecast by close date** (`what-will-come-in`). Moving a deal to another month changes both totals at once and says by how much.
+- If a team meets every week to go through the pipeline: **Pipeline changes this week** (`what-changed`). The two totals and every step between them are on the first screen, with the deals behind each.
 
 ## Compare
 
 | Option | Answers best | Deals in view at 1280 px | Change a deal | Stops deals being forgotten | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Pipeline board | How much is in each stage? | About 18 | Drag, menu or keys | Marks them on the card | Works, one column plus an edge | Medium: dragging, sums, long columns |
-| Deal table by stage | Which deals need correcting? | About 13, grouped | Type or choose in the cell | Marks them in a column | Works, fewer columns | Medium to high: editing in cells |
+| Deal table by stage | Which deals need correcting? | About 13, grouped | Type or choose in the cell | Marks them in a column | Works, sort is in a menu | Medium to high: editing in cells |
 | Deal list by next activity | What do I do now? | About 10, by day | Log it, plan the next | Yes, a next step is required | Made for it | Medium: grouping and logging |
-| Required fields per stage | What does this deal lack? | One, beside a list | Fill in, then move | Only when somebody moves it | Good, a form on one page | Medium: rules for each stage |
-| Forecast by close date | What comes in, and when? | About 25, small cards | Drag to another month | Marks close dates that passed | Good, months fold open | High: sums, goals, dates |
+| Required fields per stage | What does this deal lack? | One, beside a list | Fill in, then move | No, only says so in the deal | Good, a form on one page | Medium: rules for each stage |
+| Forecast by close date | What comes in, and when? | About 25, small cards | Drag to another month | Only close dates that passed | Good, months fold open | High: sums, goals, dates |
 | Pipeline changes this week | What moved since last week? | Only those that changed | Open the deal | Lists deals that stood still | Good, bars lie flat | High: needs a history |
 
 ## Options
 
 ### 1. Pipeline board (`board-by-stage`)
 
-One column per stage with its total. Drag a deal to the next column. Best for: Teams with three to six clear stages and up to about 60 open deals, who want to see the whole pipeline together. Avoid when: There are hundreds of small deals, or the question is what to do today or what comes in this month.
+One column per stage with its total. Drag a deal to the next column. Best for: Teams with three to six clear stages and up to about 60 open deals, who want to see the whole pipeline together. Avoid when: There are hundreds of small deals, or the question is what to do today or what comes in this month. In the test: Quick for moving and closing deals, and forgotten ones stand out. It has no answer about months or about last week.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/board-by-stage.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/board-by-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/board-by-stage.html)
 
 ### 2. Deal table by stage (`table-by-stage`)
 
-Deals as rows under each stage. Change stage, value or date in the row. Best for: Long pipelines, sales managers, and anybody who corrects many deals in one go. Avoid when: People want a feel for the whole at a glance, or mostly work on a phone.
+Deals as rows under each stage. Change stage, value or date in the row. Best for: Long pipelines, sales managers, and anybody who corrects many deals in one go. Avoid when: People want a feel for the whole at a glance, or mostly work on a phone. In the test: The fastest for corrections: most changes are two or three presses in the row. A month's total can be had, but you build it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/table-by-stage.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/table-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/table-by-stage-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/table-by-stage.html)
 
 ### 3. Deal list by next activity (`list-by-next-step`)
 
-Deals listed by what to do next and when: overdue, today, nothing planned, later. Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day. Avoid when: Managers want totals, or the team does not write down its next steps.
+Deals listed by what to do next and when: overdue, today, nothing planned, later. Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day. Avoid when: Managers want totals, or the team does not write down its next steps. In the test: The best at forgotten customers, equally good on a phone. Anything else about a deal goes through the opened deal.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/list-by-next-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/list-by-next-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/list-by-next-step.html)
 
 ### 4. Required fields per stage (`asks-at-the-door`)
 
-Pick the next stage and fill in only what it needs. Losing a deal asks why. Best for: Teams of more than about five who rely on their figures, or sales with contracts and approvals. Avoid when: One or two people sell, or nobody uses the details that are asked for.
+Pick the next stage and fill in only what it needs. Losing a deal asks why. Best for: Teams of more than about five who rely on their figures, or sales with contracts and approvals. Avoid when: One or two people sell, or nobody uses the details that are asked for. In the test: Calm and clear for one deal: it says what is missing and moves on. For questions about all deals it is the wrong place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/asks-at-the-door.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/asks-at-the-door.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/asks-at-the-door-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/asks-at-the-door.html)
 
 ### 5. Forecast by close date (`what-will-come-in`)
 
-One column per month against its goal. Drag a deal to the month it will close. Best for: Sales leads and owners who plan money, stock or staff on what will be signed. Avoid when: Close dates are guesses nobody keeps up to date, or there are only a handful of deals.
+One column per month against its goal. Drag a deal to the month it will close. Best for: Sales leads and owners who plan money, stock or staff on what will be signed. Avoid when: Close dates are guesses nobody keeps up to date, or there are only a handful of deals. In the test: One move answers what a later signature costs the month. Stages and next activities are not on the cards.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-will-come-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-will-come-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/what-will-come-in.html)
 
 ### 6. Pipeline changes this week (`what-changed`)
 
-A chart from last week's total to today's. Press a step to see its deals. Best for: Weekly sales meetings and managers who look after several sellers. Avoid when: One person sells, or the product keeps no history of changes.
+A chart from last week's total to today's. Press a step to see its deals. Best for: Weekly sales meetings and managers who look after several sellers. Avoid when: One person sells, or the product keeps no history of changes. In the test: The only one that knows last week. The answer is there before the first press, and one press shows the deals behind it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-changed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/what-changed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/what-changed.html)
 
 ## Pitfalls
@@ -72,8 +72,35 @@ A chart from last week's total to today's. Press a step to see its deals. Best f
 - Free text as the only answer to why a deal was lost. Nobody can count it.
 - A forecast that mixes signed deals and hopes in one number.
 
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One view for a sales team: **Pipeline board**. Three of five goals reached at both widths in one to five presses, and moving a deal was one drag.
+- Best for Never forgetting a customer: **Deal list by next activity**. Four presses at both widths, and the filter names exactly those deals. Ease 7 of 7.
+- Best for Correcting many deals: **Deal table by stage**. The only one to reach four of five goals; next activity took three presses and stage two, in the row.
+- Best for What a month will bring: **Forecast by close date**. The late signature took one drag, and the page wrote out what both months lost and gained. The table needed nine presses.
+- Best for A weekly look at what moved: **Pipeline changes this week**. The only one that could compare with a week ago, without a press for the totals.
+- Best for Complete details at every stage: **Required fields per stage**. Closing a lost deal scored 7 of 7 and also asked which supplier won. It needs another view beside it to find deals.
+
+Goals:
+1. Some customers have been forgotten: nobody has arranged to contact them. Find them and arrange to ring one on Thursday.
+2. The dentists at Harbour View are serious now. Put them one step further along.
+3. Tamar Cycles went to a cheaper rival. Close it off so we can learn from it later.
+4. The city library will sign in March, not January. Write that down, then say what January is now worth to us.
+5. Is there more on the books than a week ago, and what made the difference?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Pipeline board | 3/5 | 2.8 | 4/5 | 4.6 | 3/5 | 3.2 | 4/5 | 4 | 0 |
+| Deal table by stage | 4/5 | 3.6 | 4/5 | 5 | 4/5 | 4.8 | 4/5 | 4.4 | 0 |
+| Deal list by next activity | 3/5 | 4 | 2/5 | 3.8 | 3/5 | 4 | 2/5 | 3.8 | 4 |
+| Required fields per stage | 2/5 | 3.4 | 3/5 | 4 | 2/5 | 4.2 | 3/5 | 3.4 | 0 |
+| Forecast by close date | 3/5 | 2.4 | 3/5 | 4.2 | 3/5 | 3.2 | 3/5 | 3.8 | 0 |
+| Pipeline changes this week | 4/5 | 3.8 | 5/5 | 4.8 | 4/5 | 3.8 | 5/5 | 4.8 | 0 |
+
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md)
+[CRM screens](https://mj1618.github.io/handfeel-ui-library/index/types/crm-screen.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=pipelines. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.json

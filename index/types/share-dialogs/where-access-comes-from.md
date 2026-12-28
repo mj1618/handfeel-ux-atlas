@@ -4,12 +4,12 @@
 Shows how each person gets in: added, through the project, or by working here.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Files and records in folders, projects or teams, where people get access without being invited to the item.
 - Avoid when: Access is only given person by person. A plain list says it all.
 - Gains: Answers why can she still see this; Closing one way shows what is left; Check any person by name
-- Costs: More to understand than a list; Needs rights to be worked out on the server; Rarely opened by most people
+- Costs: More to understand than a list; Needs rights to be worked out on the server; Rarely opened by most people; Closes ways in, but does not change one person’s role
 - Seen in: OneDrive and SharePoint (people, groups and links), Google Drive (access from the folder), Notion (access from the page above)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/where-access-comes-from.html (add `?state=project`, `?state=person`, `?state=still-in`, `?state=closed`, `?state=project-off`, `?state=searching`, `?state=nobody`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/where-access-comes-from.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/where-access-comes-from-phone.jpg)
@@ -43,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The owner cannot be removed or blocked.
 - One section is open at a time. The people who were added are open first.
 - The search covers the whole company, so it can also answer no. A person without access can be let in from there.
-- A project with more than 50 people shows the first 20 and Show all.
+- A project with more than 50 people shows the first 20 and Show all (not in the demo).
 
 ## States
 
@@ -58,6 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
+- Enter in the search: opens the first person found
 - Enter or Space on a section: opens it
 - Tab: through the people. Enter opens one
 - After going back the focus is on the same person
@@ -65,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A sheet from the bottom. A person opens as the next page in the same sheet, with an arrow back.
+A sheet from the bottom that keeps its height while you search. A person opens as the next page in the same sheet, with an arrow back.
 
 ## Accessibility
 
@@ -91,3 +92,11 @@ A sheet from the bottom. A person opens as the next page in the same sheet, with
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md) in Team members and invitations: Give each company directory group a role. People come, change and go with the group.
 - [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md) in Team members and invitations: Open one person, set what they may do in each location, then save.
+
+## Tested by agents, not by people
+
+- Feel: The only one that ends the doubt. It says why somebody is in and what is left after each press.
+- Reached 6 of 10 goals, 1.8 presses on average, ease 5 of 7
+- Easy: Shutting one person out is certain, whatever groups they are in; Any name can be checked, also of people without access
+- Hard: More to read than a list of names; It checks and closes, it does not invite or change a role
+- Verdict: ship

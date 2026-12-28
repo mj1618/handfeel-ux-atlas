@@ -55,13 +55,13 @@
   <div class="two" id="two">
     <div class="set">
       <div class="live" id="live" role="status"></div>
-      <div id="changes" hidden></div>
       <div class="ui-field"><label class="ui-label" for="slug">Web address</label><div class="addr"><div class="ui-control" style="flex:1"><span class="ui-control__addon">northfield.example/</span><input class="ui-input" id="slug" autocapitalize="none" spellcheck="false" maxlength="60" aria-describedby="slug-e"></div><button class="ui-btn ui-btn--icon" type="button" id="copy" aria-label="Copy address" hidden><i data-ui-icon="copy"></i></button></div><p class="ui-error" id="slug-e" hidden></p></div>
       <fieldset id="parts"><legend>Show on the page</legend>
         <label class="ui-choice"><input class="ui-check" type="checkbox" value="price"><span>Prices</span></label>
         <label class="ui-choice"><input class="ui-check" type="checkbox" value="by"><span>Who wrote it, and when</span></label>
         <p class="ui-help">Comments and earlier versions are never shown.</p></fieldset>
       <fieldset><legend>Search engines</legend><label class="ui-choice"><input class="ui-check" type="checkbox" id="index"><span class="ui-choice__text"><span>Let people find it by searching the web</span><span class="ui-small ui-muted">Off: only people who have the address</span></span></label></fieldset>
+      <div id="changes" hidden></div>
       <div class="ui-alert ui-alert--bad" id="failed" role="alert" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">The page was not published</p><p>We could not reach the server. Nobody can see it yet.</p></div></div>
     </div>
     <section class="pre" aria-label="Preview"><p><span>What everybody will see</span><span id="when"></span></p><div class="sheet" id="sheet" tabindex="0" role="region" aria-label="Page preview"></div></section>
@@ -96,7 +96,7 @@
   }
   const fault = (t) => { $('slug-e').hidden = !t; if (t) $('slug').setAttribute('aria-invalid', true); else $('slug').removeAttribute('aria-invalid'); draw(); };
   $('slug').oninput = () => { set.slug = $('slug').value.trim(); if (!$('slug-e').hidden) fault(bad()); else draw(); };
-  $('slug').onchange = () => { $('slug').value = set.slug = $('slug').value.trim().toLowerCase().replace(/[\s_]+/g, '-'); fault(bad()); };
+  $('slug').onchange = () => { $('slug').value = set.slug = $('slug').value.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[\s_]+/g, '-'); fault(bad()); };
   $('parts').onchange = (e) => { set[e.target.value] = e.target.checked; draw(); ui.say(`${e.target.nextElementSibling.textContent} ${e.target.checked ? 'shown' : 'left out'}`); if (e.target.value === 'price') $('sheet').scrollTop = 1e4; };
   $('index').onchange = (e) => { set.index = e.target.checked; draw(); };
   $('way').addEventListener('ui:change', (e) => $('two').classList.toggle('is-pre', e.detail.value === 'pre'));

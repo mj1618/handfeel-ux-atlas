@@ -96,7 +96,8 @@ The update comes first and reads like a message. Replies and earlier updates fol
 ## Tested by agents, not by people
 
 - Feel: Like reading a short, honest message from the lead. For anything but the state you go somewhere else.
-- Reached 10 of 10 goals, 1.3 presses on average, ease 5.4 of 7
-- Easy: Day, slip and reason without a press at both widths; Comparing with earlier updates
-- Hard: Files and own tasks are low in the side column; Three presses to your own task on a phone
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.6 of 7
+- Easy: State, day and reason without a press at both widths; Earlier updates open in place to compare
+- Hard: The budget tab is off the screen on a phone. The press at the edge hit Calendar; Files and overdue work took two presses
+- Still open: On a phone the last tab, Budget, is out of sight until the row is scrolled.
 - Verdict: ship

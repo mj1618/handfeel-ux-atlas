@@ -143,11 +143,11 @@ const variant = (p) => (p.size ? `${p.colour}, ${p.size}` : p.colour);
 /* the one button of a product: buy, choose, be told, see something similar */
 const buyBtn = (p, cls = '') => {
   const b = (act, icon, text, more = '') => `<button class="ui-btn ${cls}" data-do="${act}" data-id="${p.id}" data-f="buy-${p.id}" ${more}>${icon ? ui.icon(icon, 'sm') : ''}<span>${text}</span></button>`;
-  if (inBag(p.id)) return b('basket', 'check', 'In your basket', `aria-label="${esc(p.name)} is in your basket. Open basket"`);
-  if (p.stock[0] === 'gone') return b('similar', '', 'See similar', `aria-label="See something similar to ${esc(p.name)}"`);
-  if (p.stock[0] === 'out') return BELL.has(p.id) ? b('bell', 'check', 'You will hear', `aria-pressed="true" aria-label="You will get an email when ${esc(p.name)} is back. Press to stop"`) : b('bell', '', 'Tell me when back', `aria-label="Tell me when ${esc(p.name)} is back"`);
+  if (inBag(p.id)) return b('basket', 'check', 'In your basket', `aria-label="In your basket: ${esc(p.name)}. Open basket"`);
+  if (p.stock[0] === 'gone') return b('similar', '', 'See similar', `aria-label="See similar to ${esc(p.name)}"`);
+  if (p.stock[0] === 'out') return BELL.has(p.id) ? b('bell', 'check', 'You will hear', `aria-pressed="true" aria-label="You will hear when ${esc(p.name)} is back. Press to stop"`) : b('bell', '', 'Tell me when back', `aria-label="Tell me when back: ${esc(p.name)}"`);
   if (p.needs) return b('open', '', 'Choose a size', `aria-label="Choose a size for ${esc(p.name)}"`);
-  return b('add', '', 'Add to basket', `aria-label="Add ${esc(p.name)} to basket"`);
+  return b('add', '', 'Add to basket', `aria-label="Add to basket: ${esc(p.name)}"`);
 };
 /* draw again without losing the focus: controls carry data-f */
 const paint = (el, html) => { const a = document.activeElement, key = a && el.contains(a) && a.dataset.f; el.innerHTML = html; if (key) { const n = $(`[data-f="${key}"]`, el); n && n.focus({ preventScroll: true }); } };
@@ -157,6 +157,9 @@ const redraw = () => { draw(); count(); };
 const toBag = (ids) => { ids.forEach((id) => { const l = BAG.find((x) => x.id === id); l ? l.q++ : BAG.push({ id, q: 1 }); }); redraw(); };
 const offBag = (ids) => { ids.forEach((id) => { const i = BAG.findIndex((x) => x.id === id); if (i > -1 && !--BAG[i].q) BAG.splice(i, 1); }); redraw(); };
 function add(id) { toBag([id]); ui.toast(`${G[id].name.split(',')[0]} added to your basket`, { action: 'Undo', onAction: () => offBag([id]) }); }
+/* told when it is back: one press on, one press off */
+let hears = (id) => BELL.has(id);
+let ring = (id) => { const on = !BELL.has(id); on ? BELL.add(id) : BELL.delete(id); redraw(); ui.toast(on ? `We will email you when ${G[id].name.split(',')[0]} is back` : 'You will not get an email'); };
 let onRemove = null;
 function unsave(ids, text) {
   const before = [...SAVED]; SAVED = SAVED.filter((x) => !ids.includes(x)); const back = onRemove && onRemove(ids); redraw();
@@ -168,10 +171,12 @@ function openOne(id) {
   d.innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t">${esc(p.name)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
   <div class="ui-dialog__body">${pic(p)}<div class="ui-stack ui-stack--sm"><p>${price(p)}</p>${say(change(p))}${say(st)}${p.until && p.now < p.was ? `<p class="say">This price ends on ${wday(p.until)} ${day(p.until)}</p>` : ''}</div><p>${esc(p.about)}</p>${pick('Colour', p.colours, p.colour)}${p.sizes ? pick('Size', p.sizes.map((s) => s[0]), p.size) : ''}
   <dl class="ui-dl ui-dl--rows">${Object.entries(p.facts).map(([k, v]) => `<div><dt>${k}</dt><dd>${v || 'Not given'}</dd></div>`).join('')}</dl></div>
-  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-one="save">${ui.icon(saved ? 'check' : 'heart', 'sm')}<span>${saved ? 'Saved' : 'Save'}</span></button><button class="ui-btn ui-btn--primary" data-one="buy" ${canBuy(p) ? '' : 'disabled'}>${canBuy(p) ? 'Add to basket' : p.stock[0] === 'gone' ? 'No longer sold' : 'Sold out'}</button></div>`;
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" data-one="save">${ui.icon(saved ? 'check' : 'heart', 'sm')}<span>${saved ? 'Saved' : 'Save'}</span></button>${canBuy(p) ? '<button class="ui-btn ui-btn--primary" data-one="buy">Add to basket</button>' : p.stock[0] === 'gone' ? '<button class="ui-btn" data-one="like">See similar</button>' : `<button class="ui-btn ${hears(id) ? '' : 'ui-btn--primary'}" data-one="bell">${hears(id) ? ui.icon('check', 'sm') : ''}<span>${hears(id) ? 'You will hear' : 'Tell me when back'}</span></button>`}</div>`;
   d.onchange = (e) => { if (e.target.name === 'one-Colour') { p.colour = e.target.value; $('.pic svg', d).style.setProperty('--t', tone(p.colour)); } if (e.target.name === 'one-Size') { p.size = e.target.value; p.now = p.was = p.sizes.find((s) => s[0] === p.size)[1]; p.needs = ''; $('.price', d).outerHTML = price(p); $('.miss', d)?.remove(); } redraw(); };
   d.onclick = (e) => {
-    const b = e.target.closest('[data-one]'); if (!b) return;
+    const b = e.target.closest('[data-one]'); if (!b || e.detail > 1) return;
+    if (b.dataset.one === 'like') { openOne(p.like || 'tarn'); return $('[data-ui-close]', d).focus(); }
+    if (b.dataset.one === 'bell') { ui.close('one'); return ring(id); }
     if (b.dataset.one === 'save') { if (SAVED.includes(id)) { ui.close('one'); unsave([id]); } else { ui.close('one'); saveNew(id); } }
     else if (p.needs) { if (!$('.miss', d)) $$('fieldset', d)[1].insertAdjacentHTML('beforeend', `<p class="ui-error miss" role="alert" style="margin-top:8px">${ui.icon('alert', 'sm')}<span>Choose a size first</span></p>`); $('[name="one-Size"]', d).focus(); }
     else { ui.close('one'); add(id); }
@@ -181,15 +186,16 @@ function openOne(id) {
 let saveNew = (id) => { SAVED.unshift(id); G[id].saved = '2026-12-28'; G[id].was = G[id].now; redraw(); ui.toast(`${G[id].name.split(',')[0]} saved`, { action: 'Undo', onAction: () => { SAVED = SAVED.filter((x) => x !== id); redraw(); } }); };
 function drawBag() {
   const total = BAG.reduce((a, l) => a + l.q * G[l.id].now, 0);
-  paint($('#bag'), `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bag-t">Your basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body">${BAG.length ? `<ul class="lines">${BAG.map((l) => { const p = G[l.id]; return `<li>${pic(p)}<span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${esc(variant(p))}, ${stock(p)[1]}</small></span><span class="ui-two" style="justify-items:end"><span class="ui-num">${l.q > 1 ? l.q + ' x ' : ''}${cash(p.now)}</span><button class="linkish ui-small" data-do="unbag" data-id="${p.id}" aria-label="Take ${esc(p.name)} out">Remove</button></span></li>`; }).join('')}</ul>` : '<p class="ui-muted">Your basket is empty. Saved items stay on this page until you add them.</p>'}</div>${BAG.length ? `<div class="ui-dialog__foot"><div class="sum"><p><span>Total</span><span class="ui-num">${cash(total)}</span></p><button class="ui-btn ui-btn--primary ui-btn--block" data-do="shop" data-to="Checkout">Go to checkout</button></div></div>` : ''}`);
+  paint($('#bag'), `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bag-t">Your basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div><div class="ui-dialog__body">${BAG.length ? `<ul class="lines">${BAG.map((l) => { const p = G[l.id]; return `<li>${pic(p)}<span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${esc(variant(p))}, ${stock(p)[1]}</small></span><span class="ui-two" style="justify-items:end"><span class="ui-num">${l.q > 1 ? l.q + ' x ' : ''}${cash(p.now)}</span><button class="linkish ui-small" data-do="unbag" data-id="${p.id}" aria-label="Remove ${esc(p.name)} from basket">Remove</button></span></li>`; }).join('')}</ul>` : '<p class="ui-muted">Your basket is empty. Saved items stay on this page until you add them.</p>'}</div>${BAG.length ? `<div class="ui-dialog__foot"><div class="sum"><p><span>Total</span><span class="ui-num">${cash(total)}</span></p><button class="ui-btn ui-btn--primary ui-btn--block" data-do="shop" data-to="Checkout">Go to checkout</button></div></div>` : ''}`);
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do]'); if (!b) return; const { do: act, id } = b.dataset;
+  if (e.detail > 1) return act === 'shop' && e.preventDefault(); // a double press counts once: the row that moves up is not pressed too
   if (act === 'shop') { e.preventDefault(); ui.toast(`${b.dataset.to || (b.innerText.trim() || 'That page')} is not part of this example`); }
   if (act === 'open') openOne(id);
   if (act === 'add') add(id);
   if (act === 'similar') openOne(G[id].like || 'tarn');
-  if (act === 'bell') { const on = !BELL.has(id); on ? BELL.add(id) : BELL.delete(id); redraw(); ui.toast(on ? `We will email you when ${G[id].name.split(',')[0]} is back` : 'You will not get an email'); }
+  if (act === 'bell') ring(id);
   if (act === 'remove') unsave([id]);
   if (act === 'basket') { drawBag(); ui.open('bag'); }
   if (act === 'unbag') { const i = BAG.findIndex((l) => l.id === id); BAG.splice(i, 1); redraw(); drawBag(); $('#bag [data-ui-close]').focus(); }
@@ -197,12 +203,13 @@ document.addEventListener('click', (e) => {
 
 /* ==== This layout ==== */
 /* price steps over the last 90 days: [days ago, price] */
-const PAST = { halden: [[90, 349], [34, 329], [27, 349], [2, 289]], linde: [[90, 265], [7, 285]], otto: [[90, 239], [40, 219]], merrin: [[90, 179]], varga: [[90, 520], [61, 495]], sitka: [[90, 780], [33, 700], [26, 780]], bryne: [[90, 640], [2, 560]], arc: [[90, 89]], pell: [[90, 145]], drawers: [[90, 165]], tove: [[90, 295], [70, 310]], marlo: [[90, 1290]], rug: [[90, 420], [18, 378]], planter: [[90, 38]] };
+const PAST = { halden: [[90, 349], [34, 329], [27, 349], [2, 289]], linde: [[90, 265], [7, 285]], otto: [[90, 239], [40, 219]], merrin: [[90, 179]], varga: [[90, 520], [61, 495]], sitka: [[90, 780], [33, 700], [26, 780]], bryne: [[90, 640], [2, 560]], arc: [[90, 89]], pell: [[90, 145]], drawers: [[90, 165]], tove: [[90, 295], [70, 310]], marlo: [[90, 1290]], rug: [[90, 420], [18, 378]], planter: [[90, 26]] }; G.planter.now = G.planter.was = 26;
 /* what to tell: drop, under a price, back in stock, nothing */
 const RULE = { halden: ['under', 300], bryne: ['drop'], rug: ['under', 350], merrin: ['back'], sitka: ['under', 700], tove: ['back'], varga: ['drop'], otto: ['drop'], linde: ['off'], marlo: ['off'], arc: ['off'], drawers: ['off'], planter: ['off'], pell: ['off'] };
 let show = 'all', mail = 'day', hot = ui.state === 'dropped' ? 'halden' : ui.state === 'back-again' ? 'merrin' : '';
 if (ui.state === 'back-again') { G.merrin.stock = ['few', 6, '2026-12-31']; G.merrin.back = true; }
 if (ui.state === 'nothing-changed') SAVED.forEach((id) => { const p = G[id]; p.was = p.now; p.back = false; if (p.stock[0] === 'few') p.stock = ['in', '2026-12-30']; if (p.stock[0] !== 'gone' && p.stock[0] !== 'out') PAST[id] = [[90, p.now]]; });
+hears = (id) => RULE[id]?.[0] === 'back'; ring = (id) => { RULE[id] = [hears(id) ? 'off' : 'back']; redraw(); ui.toast(hears(id) ? `You will hear when the ${G[id].short} is back` : `No alerts for the ${G[id].short}`); };
 const low = (id) => Math.min(...PAST[id].map((x) => x[1]));
 const kindOf = (p) => (p.stock[0] === 'gone' || p.stock[0] === 'out' ? 'cannot' : p.back ? 'back' : p.now < p.was ? 'less' : p.stock[0] === 'few' ? 'few' : p.now > p.was ? 'more' : '');
 const met = (p) => RULE[p.id]?.[0] === 'under' && p.now <= RULE[p.id][1] && canBuy(p);
@@ -212,7 +219,7 @@ const path = (id, w, h, pad = 3) => { const s = PAST[id], v = s.map((x) => x[1])
 const spark = (p) => { const g = path(p.id, 92, 24), l = low(p.id), flat = PAST[p.id].length === 1; return `<button class="spark" data-hist="${p.id}" data-f="hist-${p.id}" aria-label="Price of ${esc(p.name)} in the last 90 days, ${flat ? 'always the same' : `lowest ${cash(l)}`}"><svg viewBox="0 0 92 24" aria-hidden="true"><path class="line" d="${g.d}"/><circle class="dot" cx="92" cy="${g.end.toFixed(1)}" r="2.6"/></svg>${flat ? 'Always the same' : l === p.now ? 'Lowest now' : `Lowest ${cash(l)}`}</button>`; };
 const ruleText = (id) => { const r = RULE[id] || ['off']; return { drop: 'Any price drop', under: `${cash(r[1] || 0)} or less`, back: 'Back in stock', off: 'Do not tell me' }[r[0]]; };
 const row = (p) => { const d = p.was - p.now; return `<tr class="${p.stock[0] === 'gone' ? 'is-gone' : ''}" data-row="${p.id}"><td><div class="prod">${pic(p)}<div><button class="name" data-do="open" data-id="${p.id}" data-f="name-${p.id}">${esc(p.name)}</button>${say(words(p))}</div></div></td>
-  <td class="is-num c-was"><span class="ui-two"><span>${cash(p.was)}</span><small>${short(p.saved)}</small></span></td><td class="is-num c-now"><b>${p.stock[0] === 'gone' ? '' : cash(p.now)}</b></td><td class="c-diff">${d && p.stock[0] !== 'gone' ? `<span class="diff ${d > 0 ? 'say--good' : 'ui-muted'}">${cash(d)} ${d > 0 ? 'less' : 'more'}</span>` : ''}</td>
+  <td class="is-num c-was"><span class="ui-two"><span>${p.needs ? 'from $26' : cash(p.was)}</span><small>${short(p.saved)}</small></span></td><td class="is-num c-now">${p.stock[0] === 'gone' ? '' : p.needs ? '<span class="ui-muted">from</span> <b>$26</b>' : `<b>${cash(p.now)}</b>`}</td><td class="c-diff">${d && p.stock[0] !== 'gone' ? `<span class="diff ${d > 0 ? 'say--good' : 'ui-muted'}">${cash(d)} ${d > 0 ? 'less' : 'more'}</span>` : ''}</td>
   <td class="c-hist">${p.stock[0] === 'gone' ? '' : spark(p)}</td><td class="c-rule">${p.stock[0] === 'gone' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-rule="${p.id}" data-f="rule-${p.id}" aria-haspopup="dialog" aria-label="Tell me about ${esc(p.name)}: ${ruleText(p.id)}">${ui.icon((RULE[p.id] || ['off'])[0] === 'off' ? 'plus' : 'bell', 'sm')}<span class="${(RULE[p.id] || ['off'])[0] === 'off' ? 'ui-muted' : ''}">${(RULE[p.id] || ['off'])[0] === 'off' ? 'Set an alert' : ruleText(p.id)}</span></button>`}</td>
   <td class="is-end c-buy">${p.stock[0] === 'out' ? `<button class="ui-btn ui-btn--sm buy" data-do="remove" data-id="${p.id}" data-f="buy-${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button>` : buyBtn(p, 'ui-btn--sm buy')}</td></tr>`; };
 draw = () => {
@@ -225,13 +232,14 @@ draw = () => {
   if (t) $('#wait').onclick = () => { const id = hot; hot = ''; RULE[id] = id === 'halden' ? ['under', 275] : ['drop']; redraw(); $('h1').focus(); ui.toast(id === 'halden' ? 'You will hear again at $275 or less' : 'You will hear if the price drops'); };
   const sorted = list.filter((p) => show === 'all' || kindOf(p) === show).sort((a, b) => rank(a) - rank(b) || (b.was - b.now) / b.was - (a.was - a.now) / a.was);
   const isNew = (p) => ['back', 'less', 'few', 'more'].includes(kindOf(p)), a = sorted.filter(isNew), b = sorted.filter((p) => !isNew(p)), g = (t, l) => (l.length ? (show === 'all' ? `<tr class="ui-table__group"><td colspan="7"><b>${t}</b> ${l.length}</td></tr>` : '') + l.map(row).join('') : '');
-  paint($('#out'), sorted.length ? `${show === 'all' && !a.length ? '<div class="ui-alert" style="margin-bottom:8px"><div class="ui-alert__body"><p class="ui-alert__title">Nothing has changed since your last visit</p><p>Prices and stock were checked today at 6 am.</p></div></div>' : ''}<div class="ui-tablewrap"><table class="ui-table ui-table--roomy w"><thead><tr><th>Item</th><th class="is-num">When saved</th><th class="is-num">Now</th><th>Difference</th><th>Last 90 days</th><th>Tell me at</th><th><span class="ui-sr">Buy</span></th></tr></thead><tbody>${g('Changed since you saved it', a)}${g('No change', b.filter(canBuy))}${g('Not available now', b.filter((p) => !canBuy(p)))}</tbody></table></div>` : `<div class="ui-empty">${ui.icon('check')}<h3>Nothing here right now</h3><p>None of your ${list.length} saved items fits.</p><div class="ui-empty__actions"><button class="ui-btn" data-show="all">Show all</button></div></div>`);
+  paint($('#out'), sorted.length ? `${show === 'all' && !a.length ? '<div class="ui-alert" style="margin-bottom:8px"><div class="ui-alert__body"><p class="ui-alert__title">Nothing has changed since your last visit</p><p>Prices and stock were checked today at 6 am.</p></div></div>' : ''}<div class="ui-tablewrap"><table class="ui-table ui-table--roomy w"><thead><tr><th>Item</th><th class="is-num">When saved</th><th class="is-num">Now</th><th>Difference</th><th>Last 90 days</th><th>Alert</th><th><span class="ui-sr">Buy</span></th></tr></thead><tbody>${g('Changed since you saved it', a)}${g('No change', b.filter(canBuy))}${g('Not available now', b.filter((p) => !canBuy(p)))}</tbody></table></div>` : `<div class="ui-empty">${ui.icon('check')}<h3>Nothing here right now</h3><p>None of your ${list.length} saved items fits.</p><div class="ui-empty__actions"><button class="ui-btn" data-show="all">Show all</button></div></div>`);
 };
 function openRule(id, by) {
   const p = G[id], r = RULE[id] || ['off'], box = $('#rule'), out = !canBuy(p), sug = r[1] || Math.round(p.now * .9 / 5) * 5;
   const opt = (v, t, h) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="rule" value="${v}" ${r[0] === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${h ? `<span class="ui-small ui-muted">${h}</span>` : ''}</span></label>`;
   box.innerHTML = `<form class="ui-stack" novalidate><fieldset class="ui-choices"><legend>Tell me about the ${esc(p.short)}</legend>${out ? opt('back', 'When it is back in stock', `Expected around ${day(p.stock[1])}`) : RULE[id][0] === 'back' ? opt('back', 'When it is back in stock', 'It is back now') : ''}${opt('drop', 'At any price drop')}${opt('under', 'When it costs this or less')}<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rule-n" inputmode="numeric" value="${sug}" aria-label="Price in dollars" aria-describedby="rule-h"></div><p class="ui-help hint" id="rule-h">Now ${cash(p.now)}. Lowest in 90 days ${cash(low(id))}.</p>${opt('off', 'Do not tell me')}</fieldset><button class="ui-btn ui-btn--primary">Save alert</button></form>`;
   const num = $('#rule-n', box), hint = $('#rule-h', box); num.onfocus = () => { $('[value="under"]', box).checked = true; };
+  $('[value="under"]', box).onclick = (e) => { if (e.detail) { num.focus(); num.select(); } }; // pressed, not reached with the arrow keys
   $('form', box).onsubmit = (e) => {
     e.preventDefault(); const v = $('[name="rule"]:checked', box)?.value || 'off', n = parseFloat(num.value.replace(/[^\d.]/g, ''));
     if (v === 'under' && !(n > 0 && n < p.now)) { hint.className = 'ui-error hint'; hint.textContent = n >= p.now ? `It costs ${cash(p.now)} now. Choose a lower price.` : 'Type a price, such as 250'; num.setAttribute('aria-invalid', 'true'); return num.focus(); }

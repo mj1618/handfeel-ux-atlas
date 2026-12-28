@@ -84,6 +84,7 @@ The plan keeps six columns with "Week 1" to "Week 6" without dates; the name of 
 
 - [Problem, solution, result case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/problem-solution-result-story.md): Tells one customer’s story in three parts, with a box of facts at the side.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
 - [Company history timeline](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-history-timeline.md) in About pages: The years run down the page, each with a title, a short text and often a picture.
 
 ## Tested by agents, not by people

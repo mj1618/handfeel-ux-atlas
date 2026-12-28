@@ -4,7 +4,7 @@
 Saved things sit in lists you name, each shown as a card with four pictures.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Trips, rooms, projects, presents: saving for more than one purpose
 - Avoid when: People save three things a year. Then every list holds one item
@@ -20,12 +20,12 @@ Rebuild it with the product's own components. Not tested yet.
 2. Cards four in a row: a square of the four pictures saved last, name, number of items, and what changed: "1 cheaper now, 1 back in stock".
 3. The last card is always "All saved items".
 4. "Seen today": products looked at with an empty heart each, to save from here.
-5. Inside a list: "All lists" as the way back, the name as title, "Add all 8 to basket, $2,882", a menu (Rename, Copy link to share, Delete list), then product cards with picture, price, one line of stock or change, a button and the filled heart.
+5. Inside a list: "All lists" as the way back, the name as title, "Add all 8 to basket, $2,882", a menu (Rename, Copy link to share or Stop sharing, Delete list), then product cards with picture, price, one line of stock or change, a button and the filled heart.
 
 ## Flow
 
 1. Press an empty heart: it fills at once and the item goes to the list used last. A message says "Saved to Home office" with Change.
-2. Change, or a second press on the heart, opens a small panel at the heart: all lists with a tick box, New list, Remove from saved items.
+2. Change, or a second press on the heart, opens a small panel at the heart: all lists with a tick box, New list, Remove from saved items, and a cross to close.
 3. Ticks work at once. Closing the panel redraws the page.
 4. New list asks only for a name. From the panel it says "Create and save" and puts the item in it.
 5. Open a list with its name or picture. Add all puts in everything that can be bought and offers Undo.
@@ -41,7 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Lists stand in the order they were made, newest first. Items newest first.
 - Add all leaves out what is sold out, already in the basket, or needs a size, and the number on the button is without them.
 - The buy button says what is possible: Add to basket, Choose a size (saved without one), Tell me when back (sold out), See similar (no longer sold), In your basket (opens the basket).
-- Lists are private until shared. A link shows that one list only.
+- Lists are private until a link is copied. A link shows that one list only. From then on its card says "shared by link", the list says "Anyone with the link can see it", and the menu has Stop sharing.
+- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button.
 
 ## States
 
@@ -89,3 +90,12 @@ Cards two in a row, New list full width under the title. The panel opens at the 
 - [One pick per need, with total](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/one-pick-per-need.md): Saved things sort themselves by need; pick one of each and see the total.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [General access selector](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/audience-first.md) in Sharing and access: One sentence says who can open it. Choose a wider or narrower audience below.
+
+## Tested by agents, not by people
+
+- Feel: Tidy and personal: the names say what each thing is for before a single product shows.
+- Reached 10 of 12 goals, 4 presses on average, ease 4.3 of 7
+- Easy: Saving is one press, and the list can be changed after it; Moving a thing to another list; Buying a whole list with one button that has the total
+- Hard: Finding what got cheaper takes a look into the lists; Facts of rivals are not on the cards
+- Still open: The message after saving can cover part of the lists behind it for some seconds
+- Verdict: ship

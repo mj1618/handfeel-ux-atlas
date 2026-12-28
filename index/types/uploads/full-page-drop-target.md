@@ -3,7 +3,7 @@
 
 Drag files anywhere over the page; a frame and one line say where they will go.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: File lists, folders, boards and chats: pages that are about one place.
@@ -89,8 +89,8 @@ There is no dragging. A full-width "Upload files" button sticks to the bottom, a
 
 ## Tested by agents, not by people
 
-- Feel: With a mouse the fastest way in: let go anywhere. On a phone it is just a list with an upload button.
-- Reached 8 of 10 goals, 1.9 presses on average, ease 6 of 7
-- Easy: One drag for any number of files, also straight into a folder; Always knowing where they go: the line names the place; Taking back a wrong drop with Undo
+- Feel: With a mouse the fastest way in: let go anywhere. On a phone it is a list with an upload button.
+- Reached 8 of 10 goals, 4.4 presses on average, ease 5.7 of 7
+- Easy: One drag for any number of files, also straight into a folder; Knowing where they go: the line names the place; Taking back a wrong drop
 - Hard: Going to another page while files go up; On a phone nothing of the idea is left
 - Verdict: ship

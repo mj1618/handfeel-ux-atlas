@@ -4,7 +4,7 @@
 Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who know spreadsheets and change one column at a time.
 - Avoid when: People must find columns they have never seen, or mostly use a phone.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Heading: name, sort arrow if sorted, small menu arrow on hover and focus, a thin line at the right edge
-2. Menu: two sort directions; Move left, Move right, Keep on the left, Fit width to content; Add a column after this, Hide column
+2. Menu: two sort directions; Move left, Move right, Pin to the left (or Unpin), Fit width to content; Add a column after this, Hide column
 3. "+2" mark in the heading after which columns were hidden
 4. Reset columns above the table, only after a change
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Hiding shows a toast with Undo and leaves the mark. A column brought back from the mark stands where it was
 - Add a column after this lists all columns not shown, with search
 - Widths go from 72 to 480 px. Columns do not share space: widening one makes the table wider
-- At most three columns stay on the left; moving a column in among them fixes it, moving it out lets it scroll
+- At most three columns are pinned to the left, one on a phone. Moving a column in among them pins it, moving it out unpins it
 - The naming column cannot be hidden: its entry says Always shown
 - Reset columns brings back order, columns and widths, with Undo
 
@@ -68,7 +68,7 @@ The table stays a table: the first column is fixed and the rest scrolls sideways
 
 ## Wording
 
-- "Keep on the left" and "Let it scroll"
+- "Pin to the left" and "Unpin"
 - "Hide column", never "Delete" or "Remove"
 - "Fit width to content"
 
@@ -83,3 +83,12 @@ The table stays a table: the first column is fixed and the rest scrolls sideways
 - [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md): A panel beside the table lists every column: tick, drag into order, pin to the left.
 - [Column header filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/in-the-column-heads.md) in Filters: Press a column heading to sort or filter that column, as in a spreadsheet.
 - [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
+
+## Tested by agents, not by people
+
+- Feel: Like a spreadsheet: you point at the column you mean. Exact, but one column at a time.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 3.3 of 7
+- Easy: Add a column after this put State beside the name with no moving afterwards; A hidden column left a "+1" where it had been, and the message had Undo; Dragging a heading, pulling its edge and a double press to fit all worked; Alt and Shift with the arrow keys moved and resized a column
+- Hard: Five presses for what took four in the panel; each further column costs two or three more; Nothing shows which 14 columns exist until the second menu opens; On a phone headings must be scrolled into view first, and only one column can be pinned
+- Still open: Demo: the layout is forgotten when the page is loaded again
+- Verdict: ship

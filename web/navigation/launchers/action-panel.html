@@ -17,7 +17,8 @@
   .launch kbd { margin-left: auto; }
   .page h1:focus { outline: 0; }
   .page td .ui-link { display: inline-block; padding-block: 4px; margin-block: -4px; }
-  .page .is-new td { background: var(--wash-accent); }
+  .page .is-new { background: var(--wash-accent); }
+  @media (max-width: 640px) { .page .ui-pagehead__actions:not(:empty) { flex: 1 0 100%; order: 3; } }
   .page .ui-table td:first-child { white-space: nowrap; }
   .only-phone { display: none; }
   @media (max-width: 860px) { .only-phone { display: inline-flex; } .not-phone { display: none !important; } }
@@ -59,10 +60,10 @@
 <dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="drawer" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Mistral Street Clinic</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><nav aria-label="Main, in the drawer"><ul class="ui-nav" data-nav></ul></nav></div></dialog>
 <dialog class="ui-dialog ui-dialog--command" id="finder" aria-label="Search">
   <div class="ui-command">
-    <div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="ask" type="search" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" aria-label="Find a patient, invoice or letter" placeholder="Find a patient, invoice or letter" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+    <div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="ask" type="search" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list" aria-label="Find a patient, invoice, letter or page" placeholder="Find a patient, invoice or page" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
       <button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
     <div class="ui-listbox" id="hits" role="listbox" aria-label="Results"></div>
-    <div class="ui-command__foot"><span class="not-phone"><kbd class="ui-kbd" data-ui-kbd="enter"></kbd><span class="ui-truncate" id="verb"></span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="more" aria-haspopup="dialog" aria-expanded="false">Actions<kbd class="ui-kbd not-phone" data-ui-kbd="mod+k"></kbd></button></div>
+    <div class="ui-command__foot" data-ui-foot><span class="not-phone"><kbd class="ui-kbd" data-ui-kbd="enter"></kbd><span class="ui-truncate" id="verb"></span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="more" aria-haspopup="dialog" aria-expanded="false">Actions<kbd class="ui-kbd not-phone" data-ui-kbd="mod+k"></kbd></button></div>
     <div class="veil" id="veil" hidden></div>
     <div class="panel" id="panel" role="dialog" aria-labelledby="panel-name" hidden>
       <div class="panel__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back to all actions" hidden><i data-ui-icon="chevron-left sm"></i></button><span class="ui-truncate" id="panel-name"></span><button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" id="shut" aria-label="Close actions"><i data-ui-icon="x"></i></button></div>
@@ -121,6 +122,12 @@ function score(t, query) {
 }
 const find = (list, query, boost = () => 0) => list.map((t) => [score(t, query), t]).filter(([n]) => n).sort((a, b) => b[0] + boost(b[1]) - a[0] - boost(a[1])).map(([, t]) => t);
 
+/* Nothing fits: names that look or sound close, so a name that was only heard still finds the person (ondeen, marketi) */
+const sound = (w) => w[0] + w.slice(1).replace(/[aeiouy]/g, '').replace(/(.)\1+/g, '$1');
+function apart(a, b) { let row = [...b, 0].map((_, i) => i); for (let i = 1; i <= a.length; i++) { const now = [i]; for (let j = 1; j <= b.length; j++) now[j] = Math.min(row[j] + 1, now[j - 1] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = now; } return row[b.length]; }
+const alike = (w, n) => w.length > 3 && w[0] === n[0] && ((sound(w).length > 2 && sound(w) === sound(n)) || apart(w, n) <= Math.round(Math.max(w.length, n.length) / 3));
+const near = (list, query) => { const ws = fold(query.trim()).split(/\s+/); return list.filter((t) => { const parts = fold(t.name).split(/[\s-]+/); return ws.some((w) => parts.some((n) => alike(w, n))) && ws.every((w) => parts.some((n) => alike(w, n) || (w.length > 1 && n.startsWith(w)))); }).slice(0, 4); };
+
 /* ---- the screens: go(thing) opens any patient, invoice, letter or page ---- */
 let view = place('today'), fresh = null; const trail = [];
 const rowsFor = (list, day) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>${day ? 'When' : 'Time'}</th><th>Patient</th><th>With</th><th>Progress</th></tr></thead><tbody>${list.map((a) => `<tr class="${a.id === fresh ? 'is-new' : ''}"><td data-m="end" class="ui-num">${day ? when(a) : clock(a.at)}</td><td data-m="title"><a class="ui-link ui-link--quiet" href="#${a.who}" data-go="patient:${a.who}">${esc(patient(a.who).name)}</a></td><td data-m="meta">${a.with}, room ${a.room}</td><td data-m="status"><span class="ui-status${{ Finished: ' ui-status--done', Arrived: ' ui-status--part', Cancelled: ' ui-status--stopped' }[a.state] ?? ''}">${a.state}</span></td></tr>`).join('')}</tbody></table></div>`;
@@ -136,28 +143,49 @@ const SCREENS = {
   team: () => head('Team') + '<dl class="ui-dl ui-dl--rows"><div><dt>Hana Field</dt><dd>Room 1, until 4:00 pm</dd></div><div><dt>Jonas Reeve</dt><dd>Room 2, until 5:30 pm</dd></div><div><dt>Bea Toomey</dt><dd>Front desk</dd></div></dl>',
   settings: () => head('Settings') + '<dl class="ui-dl ui-dl--rows"><div><dt>Clinic</dt><dd>Mistral Street Clinic</dd></div><div><dt>Opening hours</dt><dd>Monday to Friday, 8:30 am to 5:30 pm</dd></div></dl>',
 };
+const here = (id) => { const a = next(id); return a?.iso === D.iso(TODAY) && a.state === 'Booked' ? a : null; };
+/* A form checks itself: check(values) gives [which field, what is wrong], or does the work */
+const minutes = (s) => { const m = /^(\d{1,2})(?:[:.]?(\d{2}))?\s*(am|pm)?$/i.exec(s.trim()); if (!m || +m[1] > 23 || +(m[2] ?? 0) > 59) return null; let h = +m[1]; if (m[3]) h = h % 12 + (/pm/i.test(m[3]) ? 12 : 0); else if (h < 7) h += 12; return h * 60 + +(m[2] ?? 0); };
+const booking = (p) => ({ kind: 'form', id: 'appointment', name: 'New appointment', save: 'Book it', fields: [['Patient', p?.name], ['Day', 'Tue 29 Dec'], ['Time', '10:00 am']], check([name, day, time]) {
+  const who = p && name === p.name ? [p] : find(PATIENTS, name), d = D.parse(day), at = minutes(time);
+  if (!who.length) { const n = near(PATIENTS, name)[0]; return [0, `No patient called “${name}”.${n ? ` Did you mean ${n.name}?` : ''}`]; }
+  if (who.length > 1) return [0, new Set(who.map((x) => x.name)).size > 1 ? 'Several patients fit. Write the full name.' : 'Two patients have this name. Add the year of birth.'];
+  if (!d) return [1, 'Write a day, such as Tue 29 Dec']; if (at === null) return [2, 'Write a time, such as 10:30 am'];
+  const iso = D.iso(d), busy = APPTS.find((a) => a.iso === iso && a.at === at && a.with === 'Hana Field'); if (busy) return [2, `${clock(at)} is taken by ${patient(busy.who).name}`];
+  const a = { id: `a${++serial}`, iso, at, who: who[0].id, with: 'Hana Field', room: 1, what: 'Follow-up', state: 'Booked' }; APPTS.push(a); go(who[0]); fresh = a.id; draw(true);
+  ui.toast(`Booked for ${whenIn(a)}`, { action: 'Undo', onAction() { APPTS.splice(APPTS.indexOf(a), 1); draw(); } });
+} });
 const RECORDS = {
   place: (v) => SCREENS[v.id](),
-  patient: (p) => head(p.name, '', `Born ${p.born}`) + `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd>${p.phone}</dd></div><div><dt>Next appointment</dt><dd>${next(p.id) ? when(next(p.id)) : 'None booked'}</dd></div></dl>` + (APPTS.some((a) => a.who === p.id) ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Appointments</h2></div>${rowsFor(APPTS.filter((a) => a.who === p.id), true)}</section>` : '') + listOf([...INVOICES, ...LETTERS].filter((x) => x.who === p.id)),
+  patient: (p) => head(p.name, `${here(p.id) ? `<button class="ui-btn" type="button" data-arrive="${p.id}">Check in</button>` : ''}<button class="ui-btn" type="button" data-book="${p.id}">New appointment</button>`, `Born ${p.born}`) + `<dl class="ui-dl ui-dl--rows"><div><dt>Phone</dt><dd>${p.phone}</dd></div><div><dt>Next appointment</dt><dd>${next(p.id) ? when(next(p.id)) : 'None booked'}</dd></div></dl>` + (APPTS.some((a) => a.who === p.id) ? `<section class="ui-stack ui-stack--sm"><div class="ui-heading"><h2>Appointments</h2></div>${rowsFor(APPTS.filter((a) => a.who === p.id).sort((a, b) => a.iso.localeCompare(b.iso) || a.at - b.at), true)}</section>` : '') + listOf([...INVOICES, ...LETTERS].filter((x) => x.who === p.id)),
   invoice: (v) => head(v.name, '', v.sub) + `<dl class="ui-dl ui-dl--rows"><div><dt>Patient</dt><dd><a class="ui-link" href="#${v.who}" data-go="patient:${v.who}">${esc(patient(v.who).name)}</a></dd></div><div><dt>Amount</dt><dd class="ui-num">${money(v.sum)}</dd></div><div><dt>Progress</dt><dd>${v.state}</dd></div></dl>`,
   letter: (v) => head(v.name, '', v.sub) + `<p>${esc(v.text)}</p>`,
-  form: (v) => head(v.name) + `<form class="ui-form" data-form>${v.fields.map(([l, val], i) => `<div class="ui-field"><label class="ui-label" for="nf${i}">${l}</label><input class="ui-input" id="nf${i}" value="${esc(val ?? '')}"></div>`).join('')}<div class="ui-form__actions"><button class="ui-btn ui-btn--primary">${v.save}</button><button class="ui-btn" type="button" data-go="place:today">Cancel</button></div></form>`,
+  form: (v) => head(v.name) + `<form class="ui-form" data-form>${v.fields.map(([l, val], i) => `<div class="ui-field"><label class="ui-label" for="nf${i}">${l}</label><input class="ui-input" id="nf${i}" value="${esc(val ?? '')}" autocomplete="off"></div>`).join('')}<div class="ui-form__actions"><button class="ui-btn ui-btn--primary">${v.save}</button><button class="ui-btn" type="button" data-go="place:today">Cancel</button></div></form>`,
 };
 function draw(focus) {
   $('#page').innerHTML = (view.screen ?? RECORDS[view.kind])(view); const title = $('#place'); if (title) title.textContent = view.name;
   $$('[data-nav] a').forEach((a) => (a.dataset.go === `${view.kind}:${view.id}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-  if (focus) { scrollTo(0, 0); $('#page h1')?.focus({ focusVisible: false }); }
+  if (focus) { scrollTo(0, 0); ($$('[data-form] input').find((x) => !x.value) ?? $$('[data-form] input')[1] ?? $('#page h1'))?.focus({ focusVisible: false }); }
 }
 function go(thing) { if (view !== thing && view.kind !== 'form') { trail.unshift(view); } view = thing; fresh = null; draw(true); }
 const thing = (ref) => { const [kind, id] = ref.split(':'); return { place: PLACES, patient: PATIENTS, invoice: INVOICES, letter: LETTERS }[kind].find((t) => t.id === id); };
 $$('[data-nav]').forEach((n) => { n.innerHTML = PLACES.map((p) => `<li><a class="ui-nav__item" href="#${p.id}" data-go="place:${p.id}">${icon(p.icon)}<span>${p.name}</span></a></li>`).join(''); });
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault(); a.closest('dialog')?.close(); go(thing(a.dataset.go)); });
-document.addEventListener('submit', (e) => { if (!e.target.matches('[data-form]')) return; e.preventDefault(); const said = view.done; go(place('today')); ui.toast(said); });
+document.addEventListener('submit', (e) => {
+  if (!e.target.matches('[data-form]')) return; e.preventDefault(); const form = view, inputs = $$('input', e.target), v = inputs.map((x) => x.value.trim()), empty = v.findIndex((x, i) => !x && (i === 0 || form.check));
+  $$('.ui-error', e.target).forEach((x) => x.remove()); inputs.forEach((x) => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
+  const bad = empty >= 0 ? [empty, `Enter the ${form.fields[empty][0].toLowerCase()}`] : form.check?.(v); if (bad) { const x = inputs[bad[0]]; x.setAttribute('aria-invalid', true); x.setAttribute('aria-describedby', 'nf-bad'); x.insertAdjacentHTML('afterend', `<p class="ui-error" id="nf-bad">${icon('alert', 'sm')}<span>${esc(bad[1])}</span></p>`); return x.focus(); }
+  if (!form.check) { go(place('today')); ui.toast(form.done); }
+});
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-book], [data-arrive]'); if (!b) return; if (b.dataset.book) return go(booking(patient(b.dataset.book)));
+  const a = here(b.dataset.arrive); a.state = 'Arrived'; draw(true); ui.toast(`${patient(a.who).name} checked in`, { action: 'Undo', onAction() { a.state = 'Booked'; draw(); } });
+});
 
 /* ---- This option ---- */
 const box = $('#ask'), hits = $('#hits'), finder = $('#finder'), panel = $('#panel'), which = $('#which'), acts = $('#acts');
-const KIND = { patient: 'Patient', invoice: 'Invoice', letter: 'Letter' }, first = (p) => p.name.split(' ')[0], all = [...PATIENTS, ...INVOICES, ...LETTERS];
-const did = (text, undo, key) => { list(); draw(); ui.toast(key && !direct ? `${text}. ${ui.keyText(`alt+${key}`)} does it without the panel` : text, undo && { action: 'Undo', onAction() { undo(); list(); draw(); box.focus(); } }); };
+const KIND = { patient: 'Patient', invoice: 'Invoice', letter: 'Letter', place: 'Page' }, first = (p) => p.name.split(' ')[0], all = [...PATIENTS, ...INVOICES, ...LETTERS, ...PLACES];
+const did = (text, undo, key) => { list(); draw(); ui.toast(key && !direct && matchMedia('(min-width: 861px) and (hover: hover)').matches ? `${text}. ${ui.keyText(`alt+${key}`)} does it without the panel` : text, undo && { action: 'Undo', onAction() { undo(); list(); draw(); box.focus(); } }); };
 /* Take something away, and be able to put it back in the same place */
 const drop = (from, t, text, key) => { const i = from.indexOf(t), j = all.indexOf(t); from.splice(i, 1); all.splice(j, 1); did(text, () => { from.splice(i, 0, t); all.splice(j, 0, t); }, key); };
 const free = (from) => { const out = []; for (let d = 0; out.length < 4 && d < 9; d++) { const day = D.addDays(TODAY, d), iso = D.iso(day); if ([0, 6].includes(day.getDay()) || iso === '2027-01-01') continue; for (const at of d ? [600, 870] : [930]) if (iso !== from?.iso || at !== from.at) out.push({ iso, at }); } return out.slice(0, 5); };
@@ -174,6 +202,7 @@ function actions(t) {
       a && { name: 'Move appointment', icon: 'refresh', key: 'm', end: when(a), title: `Move ${whenIn(a)} to`, items: () => free(a).map((s) => at(s, when(s), (x) => { const old = { iso: a.iso, at: a.at }; Object.assign(a, x); did(`${first(t)} moved to ${whenIn(a)}`, () => Object.assign(a, old)); })) }, '-',
       a && { name: 'Cancel appointment', icon: 'x-circle', key: 'x', risky: true, end: when(a), run() { const i = APPTS.indexOf(a); APPTS.splice(i, 1); did(`${first(t)}’s appointment cancelled`, () => APPTS.splice(i, 0, a), 'x'); } }].filter(Boolean);
   }
+  if (t.kind === 'place') return [open, { name: 'Copy link', icon: 'link', key: 'l', run() { navigator.clipboard?.writeText(`https://mistral.example/${t.id}`).catch(() => {}); did(`Link to ${t.name} copied`, null, 'l'); } }];
   if (t.kind === 'invoice') return [open, t.state !== 'Paid' && { name: 'Record a payment', icon: 'cash', key: 'p', end: money(t.sum), run() { const was = t.state; t.state = 'Paid'; did(`${t.name} paid`, () => { t.state = was; }, 'p'); } }, /Overdue/.test(t.state) && { name: 'Send a reminder', icon: 'mail', key: 'r', run() { did(`Reminder sent to ${patient(t.who).name}`, null, 'r'); } }, { name: `Open ${patient(t.who).name}`, icon: 'user', run() { finder.close(); go(patient(t.who)); } }, '-', { name: 'Delete invoice', icon: 'trash', key: 'x', risky: true, run() { drop(INVOICES, t, `${t.name} deleted`, 'x'); } }].filter(Boolean);
   return [open, { name: 'Send', icon: 'send', key: 's', run() { did(`${t.name} sent`, null, 's'); } }, { name: 'Print', icon: 'printer', key: 'p', run() { did('Sent to the front desk printer', null, 'p'); } }, '-', { name: 'Delete letter', icon: 'trash', key: 'x', risky: true, run() { drop(LETTERS, t, 'Letter deleted', 'x'); } }];
 }
@@ -183,8 +212,8 @@ const nav = ui.listbox(box, hits, { pick(o, e) { if (e.target.closest?.('.tick')
 let shown = [], keep = null, direct = false; // direct: run by its key, so there is no need to tell that key
 const chosen = () => shown[nav.active?.dataset.i];
 function list() {
-  const q = box.value.trim(), was = keep ?? chosen(); keep = null; shown = q ? find(all, q).slice(0, 12) : [patient('ondine'), patient('theo'), thing('invoice:2041'), thing('letter:l1'), patient('anneliese'), thing('invoice:2032')].filter((t) => all.includes(t));
-  hits.innerHTML = (q ? '' : '<div class="ui-listbox__label">Recent</div>') + (shown.map((t, i) => `<div class="ui-option" role="option" data-i="${i}">${t.kind === 'patient' ? face(t, 'ui-avatar--sm') : icon(t.icon)}<span class="ui-two"><span>${ui.mark(t.name, q)}</span><small>${esc(t.sub)}</small></span><span class="ui-option__end"><span class="find__kind">${t.state ?? (t.kind === 'patient' && next(t.id) ? when(next(t.id)) : KIND[t.kind])}</span><span class="tick" aria-hidden="true">${icon('more')}</span></span></div>`).join('') || `<p class="ui-listbox__none">Nothing called “${esc(q)}”. Try a name, a phone number or an invoice number.</p>`);
+  const q = box.value.trim(), was = keep ?? chosen(); keep = null; const hit = q ? find(all, q).slice(0, 12) : [], close = q && !hit.length; shown = q ? (close ? near(all, q) : hit) : [patient('ondine'), patient('theo'), thing('invoice:2041'), thing('letter:l1'), patient('anneliese'), thing('invoice:2032')].filter((t) => all.includes(t));
+  hits.innerHTML = (q ? '' : '<div class="ui-listbox__label">Recent</div>') + (close && shown.length ? `<p class="ui-listbox__none">Nothing called “${esc(q)}”.</p><div class="ui-listbox__label">Did you mean</div>` : '') + (shown.map((t, i) => `<div class="ui-option" role="option" data-i="${i}">${t.kind === 'patient' ? face(t, 'ui-avatar--sm') : icon(t.icon)}<span class="ui-two"><span>${ui.mark(t.name, q)}</span>${t.kind === 'place' ? '' : `<small>${esc(t.sub)}</small>`}</span><span class="ui-option__end"><span class="find__kind">${t.state ?? (t.kind === 'patient' && next(t.id) ? when(next(t.id)) : KIND[t.kind])}</span><span class="tick" aria-hidden="true">${icon('more')}</span></span></div>`).join('') || `<p class="ui-listbox__none">Nothing called “${esc(q)}”. Try a name, a phone number or an invoice number.</p>`);
   const i = shown.indexOf(was); if (i >= 0 && !box.dirty) nav.set($(`[data-i="${i}"]`, hits)); else nav.refresh(); box.dirty = false; $('#more').disabled = !shown.length;
 }
 hits.addEventListener('ui:active', () => { const t = chosen(); $('#verb').textContent = t ? `Open ${t.name}` : 'Nothing to open'; });
@@ -197,9 +226,9 @@ function openPanel() { const t = chosen(); if (!t) return; level = [{ title: t.n
 const behind = (off) => $$('.ui-command__head, #hits, .ui-command__foot').forEach((x) => { x.inert = off; });
 function shutPanel() { panel.hidden = $('#veil').hidden = true; behind(false); $('#more').setAttribute('aria-expanded', false); box.focus(); }
 function paint() {
-  const now = level.at(-1), q = which.value.trim(), items = now.items(); $('#panel-name').textContent = now.title; $('#back').hidden = level.length < 2; options = items.filter((x) => x !== '-');
+  const now = level.at(-1), q = which.value.trim(), items = now.items(); $('#panel-name').textContent = now.title; $('#back').hidden = level.length < 2; const what = level.length < 2 ? 'an action' : 'a time'; which.placeholder = `Find ${what}`; which.setAttribute('aria-label', which.placeholder); options = items.filter((x) => x !== '-');
   const row = (x) => `<div class="ui-option ${x.risky ? 'is-risky' : ''}" role="option" data-i="${options.indexOf(x)}">${icon(x.icon)}<span class="ui-option__text">${ui.mark(x.name, q)}</span><span class="ui-option__end">${x.enter || x.key ? `<kbd class="ui-kbd not-phone">${ui.keyText(x.enter ? 'enter' : `alt+${x.key}`)}</kbd>` : ''}${x.items ? icon('chevron-right', 'sm') : ''}</span></div>`;
-  acts.innerHTML = (q ? find(options, q).map(row).join('') : items.map((x) => (x === '-' ? '<hr role="none">' : row(x))).join('')) || `<p class="ui-listbox__none">No action called “${esc(q)}”</p>`; inner.refresh();
+  acts.innerHTML = (q ? find(options, q).map(row).join('') : items.map((x) => (x === '-' ? '<hr role="none">' : row(x))).join('')) || `<p class="ui-listbox__none">No ${level.length < 2 ? 'action' : 'free time'} called “${esc(q)}”</p>`; inner.refresh();
 }
 function run(x, byKey) { if (!x) return; direct = !!byKey; if (x.items) { level.push(x); which.value = ''; paint(); ui.say(x.title); return; } keep = chosen(); shutPanel(); x.run(); }
 const back = () => { if (which.value) { which.value = ''; paint(); } else if (level.length > 1) { const from = level.pop(); paint(); inner.set($$('[role=option]', acts).find((o) => options[o.dataset.i].name === from.name)); } else shutPanel(); };

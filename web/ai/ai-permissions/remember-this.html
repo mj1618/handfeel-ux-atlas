@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory approval prompt</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus, h3:focus, .was:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .facts { display: grid; } .facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 2px var(--sp-3); padding: 5px 0; line-height: 20px; } .facts dt { color: var(--text-muted); } .facts dd { overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .letter { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 22px; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  /* ---- the chat ---- */
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+  .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was.is-read { color: var(--text-muted); font-size: var(--fs-13); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); cursor: text; } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .box--line { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  /* ---- this option ---- */
+  main { max-width: 720px; margin: 0 auto; padding: 24px; min-height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--sp-6); }
+  .dock { position: sticky; bottom: 0; background: var(--surface); padding-bottom: 20px; } .talk { align-self: start; }
+  .mem { display: grid; gap: var(--sp-3); padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .mem h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .mem h3:focus { outline: 0; }
+  .fact { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .old { color: var(--text-muted); line-height: 20px; } .mem .ui-textarea { min-height: 72px; font-size: var(--fs-16); line-height: 24px; field-sizing: content; }
+  .whom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .whom > .ui-label { margin: 0; } .mem .btns { margin-top: 4px; }
+  .cites { font-size: var(--fs-13); color: var(--text-muted); margin-top: 6px; }
+  .mlist { margin-top: var(--sp-3); } .mlist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .mlist small { display: block; margin-top: 2px; font-size: var(--fs-13); color: var(--text-muted); } .mlist .is-new { background: var(--wash-accent); margin-inline: -10px; padding-inline: 10px; } .mlist form { grid-column: 1 / -1; display: grid; gap: 8px; } .mlist textarea { field-sizing: content; min-height: 60px; }
+  #all .ui-dialog__body { padding-bottom: 24px; }
+  @media (max-width: 640px) { main { padding: 20px 16px 0; } .dock { padding-bottom: 12px; } .mem .btns .ui-btn { flex: 1 1 auto; justify-content: center; min-height: 44px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="talk" id="talk" role="log" aria-label="Chat with the assistant"></div>
+  <div class="dock"><form class="box box--line" id="box"><textarea id="say" rows="1" aria-label="Message to the assistant" placeholder="Message the assistant"></textarea><button class="ui-btn ui-btn--icon ui-btn--soft" aria-label="Send message"><i data-ui-icon="arrow-up"></i></button></form></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="all" aria-labelledby="all-h">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="all-h">What the assistant remembers</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a customer or a word" aria-label="Find in what it remembers"></div><p class="fine" id="n" role="status" style="margin-top:12px"></p><ul class="mlist" id="mlist"></ul></div>
+</dialog>
+<script>
+  /* ---- the business: Marlowe Office Supply, with 14 overdue invoices. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+  const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  const CUSTOMERS = [
+    { id: 2031, name: 'Fernhill Dental', who: 'Dana Whitlock', mail: 'accounts@fernhilldental.example', sum: 1240, late: 12 },
+    { id: 2018, name: 'Cooper & Lane Architects', who: 'Ruben Cooper', mail: 'office@cooperlane.example', sum: 3480, late: 21 },
+    { id: 2022, name: 'Ashgrove Primary School', who: 'Helen Marsh', mail: 'office@ashgrove.example', sum: 2150, late: 18 },
+    { id: 2027, name: 'Oakfield Veterinary Clinic', who: 'Tom Oakley', mail: 'accounts@oakfieldvet.example', sum: 1095, late: 15 },
+    { id: 2029, name: 'Baxter Plumbing', who: 'Lee Baxter', mail: 'lee@baxterplumbing.example', sum: 965, late: 14 },
+    { id: 2033, name: 'St Mary’s Primary School Parents and Friends Association', who: 'Joanne Petrou', mail: 'treasurer@stmarys-pfa.example', sum: 324, late: 10 },
+    { id: 2034, name: 'Lindqvist Legal', who: 'Maja Lindqvist', mail: 'maja@lindqvistlegal.example', sum: 780, late: 9 },
+    { id: 2035, name: 'Tran Family Bakery', who: 'Kim Tran', mail: 'hello@tranbakery.example', sum: 268.75, late: 9 },
+    { id: 2036, name: 'Riverside Physiotherapy', who: 'Amir Sadeghi', mail: 'billing@riversidephysio.example', sum: 412.5, late: 8 },
+    { id: 2039, name: 'Meridian Travel', who: 'Grace Okoro', mail: 'accounts@meridiantravel.example', sum: 540, late: 7 },
+    { id: 2040, name: 'Harbour Cafe', who: 'Nina Rossi', mail: 'nina@harbourcafe.example', sum: 186.4, late: 8 },
+    { id: 2009, name: 'Kestrel Print Studio', who: 'Paul Hendry', mail: 'paul@kestrelprint.example', sum: 4920, late: 34 },
+    { id: 2015, name: 'Brightwater Gym', who: 'Sofia Lang', mail: 'accounts@brightwatergym.example', sum: 1610, late: 26 },
+    { id: 2012, name: 'Holt & Daughters Builders', who: 'Erin Holt', mail: '', sum: 2875, late: 30 },
+  ];
+  const cust = (id) => CUSTOMERS.find((c) => c.id === id), first = (c) => c.who.split(' ')[0];
+  const subject = (c) => `Invoice INV-${c.id} is ${c.late} days overdue`;
+  const letter = (c) => `Hello ${first(c)},\n\nInvoice INV-${c.id} for ${money(c.sum)} was due on ${day(-c.late)} and is still open. Could you pay it by Monday 4 January? If your payment is already on its way, please ignore this email.\n\nThank you,\nPriya Nair\nMarlowe Office Supply`;
+
+  /* ---- this option ---- */
+  const talk = $('#talk'), T1 = 'Fernhill Dental never answers emails. Dana is only there on Mondays, so we have to call. Can you put a call in for next Monday?';
+  const FACT = 'Call Fernhill Dental on Mondays. Dana Whitlock does not answer emails.', OLD = 'Fernhill Dental: email Dana Whitlock, she answers the same day.';
+  const ALL = [['Send first reminders after 7 days, not earlier.', '3 August', 41], ['Schools pay after the holidays. Do not remind them in January.', '14 October', 2], ['Kestrel Print Studio wants invoices as one PDF per month.', '2 September', 4], ['Sign emails with “Thank you”, not “Kind regards”.', '3 August', 63], ['Round nothing. Always write amounts with cents.', '5 August', 58], ['Meridian Travel: the accounts person is Grace Okoro, not Ben.', '21 September', 3], ['Payment by credit card costs 1.5% extra for amounts over $2,000.00.', '30 September', 6], ['Marcus Bell approves refunds over $500.00.', '12 August', 5], ['Harbour Cafe is closed on Tuesdays and Wednesdays.', '9 November', 1], ['Write “purchase order”, never “PO”, to customers.', '17 August', 22], ['Tran Family Bakery pays in cash at the counter.', '28 October', 2], ['Do not send emails after 5:00 pm.', '3 August', 37], ['Weekly summary on Monday, at most five lines.', '4 August', 20], ['Oakfield Veterinary Clinic gets 5% off since July.', '6 August', 3]].map(([t, from, used], i) => ({ id: i + 1, t, from, used, who: i % 5 === 3 ? 'you' : 'accounts' }));
+  let mem, card, st, fact, who, born = 0, edit = 0, timer, replaces = false;
+  const add = (h) => { talk.insertAdjacentHTML('beforeend', h); const el = talk.lastElementChild; if (ui.state !== 'offered' && ui.state !== 'default' || talk.dataset.used) el.scrollIntoView({ block: 'nearest' }); return el; };
+  const said = (t) => add(`<p class="said">${esc(t)}</p>`), reply = (t) => add(`<div class="reply">${t}</div>`), all = (n) => `<button class="words" type="button" data-all>${n}</button>`;
+  const doing = (t, f) => { const el = add(`<p class="doing"><span class="ui-spinner" role="img" aria-label="Working"></span>${t}</p>`); timer = setTimeout(() => { el.remove(); f(); }, 1000); };
+  const whoText = () => who === 'you' ? 'only for you' : 'for everyone in Accounts';
+  function draw(focus) {
+    const line = (m, t, s) => `<div class="was" tabindex="-1">${icon(m)}<div>${t}<small>${s}</small></div></div>`;
+    card.innerHTML = st === 'offered' || st === 'editing' ? `<section class="mem" aria-labelledby="mh"><h3 id="mh" tabindex="-1">${replaces ? 'Remember this instead?' : 'Remember this for next time?'}</h3>${replaces ? `<p class="old"><del>${esc(OLD)}</del><br><span class="fine">Remembered since 4 August</span></p>` : ''}
+        ${st === 'editing' ? `<textarea class="ui-textarea" id="ft" aria-label="What to remember">${esc(fact)}</textarea>` : `<p class="fact">${esc(fact)}</p>`}
+        <div class="whom"><label class="ui-label" for="fw">Used for</label><span class="ui-select ui-select--sm"><select id="fw"><option value="accounts"${who === 'accounts' ? ' selected' : ''}>Everyone in Accounts</option><option value="you"${who === 'you' ? ' selected' : ''}>Only me</option></select></span></div>
+        <div class="btns"><button class="ui-btn ui-btn--primary" type="button" data-a="keep">${replaces ? 'Replace' : 'Remember'}</button>${st === 'editing' ? '' : '<button class="ui-btn" type="button" data-a="edit">Edit</button>'}<button class="ui-btn ui-btn--ghost" type="button" data-a="no">${replaces ? 'Keep the old one' : 'Don’t remember'}</button></div></section>`
+      : st === 'kept' ? line('check', `Remembered ${whoText()}: ${esc(fact)}`, `<span class="btns" style="gap:0 16px"><button class="words" type="button" data-a="undo">Undo</button>${all(`See all ${mem.length}`)}</span>`)
+      : st === 'no' ? line('x', replaces ? 'The old one stays' : 'Not remembered', `<span class="btns" style="gap:0 16px"><span>It will not offer this again.</span><button class="words" type="button" data-a="undo">Undo</button></span>`)
+      : line('minus', 'Not remembered, because you did not answer', `<button class="words" type="button" data-a="undo">Offer it again</button>`);
+    if (focus) (card.querySelector(focus) || card.querySelector('.was, h3'))?.focus({ preventScroll: true });
+  }
+  const set = (s, focus = '.was') => { st = s; if (s !== 'editing') born = performance.now(); draw(focus); ui.say(card.innerText); };
+  const NEW = 99, forget = () => { mem = mem.filter((m) => m.id !== NEW); if (replaces && !mem.some((m) => m.id === 98)) mem.unshift({ id: 98, t: OLD, from: '4 August', used: 5, who: 'accounts' }); };
+  talk.addEventListener('click', (e) => { if (e.target.closest('[data-all]')) { listAll(); return ui.open('all', e.target.closest('button')); } const b = e.target.closest('[data-a]'); if (!b || (e.detail && performance.now() - born < 300)) return; const a = b.dataset.a;
+    if (a === 'edit') { set('editing', '#ft'); const f = $('#ft'); f.setSelectionRange(f.value.length, f.value.length); }
+    if (a === 'keep') { const f = $('#ft'); if (f) { if (!f.value.trim()) return f.focus(); fact = f.value.trim(); } if (replaces) mem = mem.filter((m) => m.id !== 98); mem.unshift({ id: NEW, t: fact, from: 'Today', used: 0, who }); set('kept'); after(); } if (a === 'no') set('no'); if (a === 'undo') { forget(); set('offered', 'h3'); } });
+  talk.addEventListener('change', (e) => { if (e.target.id === 'fw') who = e.target.value; });
+  talk.addEventListener('keydown', (e) => { if (e.target.id === 'ft') { if (e.key === 'Escape') { e.stopPropagation(); set('offered', '[data-a=edit]'); } if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('[data-a=keep]').click(); } });
+  let told = false; const after = () => { if (told) return; told = true; timer = setTimeout(() => { $('#say').placeholder = 'Try: remind everyone who is late'; }, 300); };
+  /* The pay-off: the next time, it uses the fact and says so */
+  $('#box').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#say'), t = f.value.trim(); if (!t) return f.focus(); f.value = ''; talk.dataset.used = 1; if (st === 'offered' || st === 'editing') { st = 'left'; draw(); } said(t); const kept = mem.find((m) => m.id === NEW);
+    doing('Reading 14 overdue invoices', () => { if (/late|overdue|remind|every/i.test(t)) reply(kept ? `<p>I wrote 10 reminders for you to check. I left out Fernhill Dental, because Dana does not answer emails. The call is on Monday 4 January.</p><p class="cites">Used: “${esc(kept.t)}” ${all('Change')}</p>` : '<p>I wrote 11 reminders for you to check, one of them to Fernhill Dental.</p>'); else reply('<p>I can help with invoices, reminders and calls. Try “remind everyone who is late”.</p>'); }); });
+  $('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#box').requestSubmit(); } });
+  $('.box').addEventListener('click', (e) => { if (!e.target.closest('button')) $('#say').focus(); });
+  /* The list of everything */
+  function listAll() { const q = $('#find').value.trim(), l = mem.filter((m) => !q || ui.matches(m.t, q)); $('#n').textContent = q ? `${l.length} of ${mem.length}` : `${mem.length} sentences. Delete one and it is forgotten at once.`; if (q && !l.length) $('#n').textContent = `Nothing about “${q}”.`;
+    $('#mlist').innerHTML = l.map((m) => `<li${m.id === NEW ? ' class="is-new"' : ''}>${edit === m.id ? `<form data-save="${m.id}"><textarea class="ui-textarea" aria-label="What to remember">${esc(m.t)}</textarea><div class="btns"><button class="ui-btn ui-btn--primary">Save</button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>` : `<div>${q ? ui.mark(m.t, q) : esc(m.t)}<small>${m.from === 'Today' ? 'You said so today' : `You said so on ${m.from}`}. ${m.used ? `Used ${m.used} ${m.used === 1 ? 'time' : 'times'}` : 'Not used yet'}. ${m.who === 'you' ? 'Only you' : 'Everyone in Accounts'}</small></div><span class="ui-row" style="gap:0;align-self:start"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-edit="${m.id}" aria-label="Edit: ${esc(m.t)}">${icon('edit')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${m.id}" aria-label="Forget: ${esc(m.t)}">${icon('trash')}</button></span>`}</li>`).join(''); }
+  $('#find').addEventListener('input', listAll);
+  const gone = (id) => { if (id === NEW && st === 'kept') { st = 'no'; draw(); } };
+  $('#mlist').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.edit) { edit = +b.dataset.edit; listAll(); const f = $('#mlist textarea'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); } if (b.dataset.cancel !== undefined) { const id = edit; edit = 0; listAll(); $(`[data-edit="${id}"]`)?.focus(); }
+    if (b.dataset.del) { const id = +b.dataset.del, i = mem.findIndex((m) => m.id === id), [m] = mem.splice(i, 1), li = [...$('#mlist').children].indexOf(b.closest('li')); listAll(); gone(id); ($$('[data-del]', $('#mlist'))[Math.min(li, $('#mlist').children.length - 1)] || $('#find')).focus({ preventScroll: true }); ui.toast('Forgotten', { action: 'Undo', onAction() { mem.splice(i, 0, m); if (id === NEW) { st = 'kept'; draw(); } listAll(); $(`[data-del="${id}"]`)?.focus({ preventScroll: true }); } }); } });
+  $('#mlist').addEventListener('submit', (e) => { e.preventDefault(); const id = +e.target.dataset.save, v = e.target.querySelector('textarea').value.trim(); if (!v) return; const m = mem.find((x) => x.id === id); m.t = v; if (id === NEW) { fact = v; draw(); } edit = 0; listAll(); $(`[data-edit="${id}"]`)?.focus(); ui.say('Saved'); });
+  $('#all').addEventListener('close', () => { edit = 0; $('#find').value = ''; });
+  function load() { clearTimeout(timer); const s = ui.state; talk.innerHTML = ''; delete talk.dataset.used; mem = ALL.map((m) => ({ ...m })); fact = FACT; who = 'accounts'; edit = 0; told = false; replaces = s === 'replaces-old'; if (replaces) forget(); said(T1); reply('<p>Done. “Call Dana Whitlock, Fernhill Dental” is in your tasks for Monday 4 January at 10:00&nbsp;am.</p>'); card = add('<div></div>'); st = 'offered';
+    if (s === 'reworded') { st = 'editing'; fact = 'Call Fernhill Dental on Mondays before noon. Dana Whitlock does not answer emails.'; } if (s === 'refused') st = 'no'; if (s === 'kept' || s === 'used' || s === 'list') { st = 'kept'; mem.unshift({ id: NEW, t: FACT, from: 'Today', used: s === 'used' ? 1 : 0, who }); } draw();
+    if (s === 'used') { said('Remind everyone who is late'); reply(`<p>I wrote 10 reminders for you to check. I left out Fernhill Dental, because Dana does not answer emails. The call is on Monday 4 January.</p><p class="cites">Used: “${esc(FACT)}” ${all('Change')}</p>`); }
+    listAll(); if (s === 'list') requestAnimationFrame(() => ui.open('all')); else if ($('#all').open) ui.close('all'); }
+  document.addEventListener('ui:state', load);
+</script>
+</body>
+</html>

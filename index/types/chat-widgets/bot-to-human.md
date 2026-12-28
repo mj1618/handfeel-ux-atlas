@@ -4,7 +4,7 @@
 A bot asks short questions, looks things up, then passes it all to a person.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Hundreds of chats a day, where most are the same few lookups: where is it, how do I return it.
 - Avoid when: Problems are sensitive, rare or upsetting, or the bot cannot look anything up and would only delay people.
@@ -31,11 +31,12 @@ Rebuild it with the product's own components. Not tested yet.
 3. The bot asks at most two more questions, shows what it is looking up and gives the result
 4. If that is not enough, or as soon as you ask for a person, the handover card appears with everything known
 5. The card counts down: "2 people are before you, about 4 minutes". Leave if you like, or add something
-6. "Malik, a person, has joined. The assistant has stopped." The first message repeats the case in one sentence
+6. "Malik, a person, has joined. The assistant has stopped." The first message repeats the case in one sentence, or asks what it is about if nothing was said
 
 ## Behaviour
 
 - "Talk to a person" works at every step, and so do the words person, human or agent
+- Opened on the page of an order, it looks up that order and does not ask which one. "It is another order" is one of the answers
 - Change beside your last answer takes one step back, until a person has it
 - Typed text is accepted everywhere. If the bot does not understand once, it offers its topics. The second time it passes on
 - Refunds, complaints and anything it cannot do go to a person without more questions
@@ -50,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Looking up: a small line with what it reads, then dots
 - Not understood: "I did not understand that. Is it one of these?"
 - In the queue: card with place, wait and facts
-- Handed over: "Passed on to Malik. He has read all of this."
+- Handed over: "Passed on to Malik. He has read all of this. If you leave, his answer goes to" your email. Never say he has read something when nothing was written
 - Closed: "Leave a message" instead of "Talk to a person", with the hour of the answer
 
 ## Keyboard
@@ -89,3 +90,11 @@ Almost full screen. Answers are at least 44 px high and wrap. They sit right abo
 - [Contextual help on an order](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md): Press Get help on the order itself, pick the problem and choose a solution there.
 - [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
 - [Assistant side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
+
+## Tested by agents, not by people
+
+- Feel: Pressing answers is quick, and the person starts with the facts, but a promise takes the longest here.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.8 of 7
+- Easy: On an order page one press on Where is my order? looks up the right one; Talk to a person is always there, and the queue shows place, wait and email; The card lists what was passed on, so nothing has to be repeated
+- Hard: The bot only estimates: a promise needs two more answers and a wait for the person; The place in the queue shows only after asking for a person
+- Verdict: ship

@@ -4,13 +4,14 @@
 Let someone add files, see that they arrived, and fix the ones that did not.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-6 options, most useful first. Usefulness 75 of 100, which is how likely a normal product needs this. Also called: file upload, upload, dropzone, drop zone, file input, file uploader, file picker, image upload, photo upload, document upload, attachment, attach a file, drag and drop upload, upload progress, upload queue, bulk upload, resumable upload, image crop, avatar upload.
+7 options, most useful first. Usefulness 75 of 100, which is how likely a normal product needs this. Also called: file upload, upload, dropzone, drop zone, file input, file uploader, file picker, image upload, photo upload, document upload, attachment, attach a file, drag and drop upload, upload progress, upload queue, bulk upload, resumable upload, image crop, avatar upload, upload from phone, QR code upload, mobile upload, send photos from phone to computer, continue on phone.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If a form needs one file, or two or three: **File upload button** (`file-upload-button`). It takes one line and works the same everywhere.
 - If people add several files to one record: **Dropzone with file list** (`dropzone-with-file-list`). They can drop them together, and each file reports for itself.
+- If the form is on a computer, but the photos or papers are on the phone: **Upload from phone by QR code** (`upload-from-phone-by-qr-code`). Nobody has to mail files to themselves. Add it beside Choose files, not instead.
 - If you need specific papers and somebody checks them: **Document checklist** (`document-checklist`). It shows what is missing and sends back only the wrong one.
 - If you need a set of pictures in a fixed shape: **Image slots with crop** (`image-slots-with-crop`). Every place says which picture belongs there.
 - If the whole page is one folder, board or chat: **Full-page drop target** (`full-page-drop-target`). Nobody has to aim. Keep an Upload button beside it.
@@ -20,8 +21,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | How many files | Ways to add | Who decides what goes in | Space it takes | If something fails | On a phone |
 |---|---|---|---|---|---|---|
-| File upload button | One, up to five | Button | The form asks for it | One line | Error in the field | The same |
+| File upload button | One, up to five | Button, or drop on it | The form asks for it | One line | Error in the field | The same |
 | Dropzone with file list | Two to twenty at once | Drop, press, paste | The person | 150 px and a row each | Reason and retry per file | Area becomes a button |
+| Upload from phone by QR code | One to ten photos | Phone camera or gallery | The person | A button, then a panel | Phone goes on, or new code | A Take photo button instead |
 | Document checklist | One at a time, per item | Button or drop, per item | You: a fixed list | A row per document | Sent back with a reason | Good, camera first |
 | Image slots with crop | Fixed places, about five | Press or drop on a place | You: named places | Large | Sentence under the place | Good, sheet instead of dragging |
 | Full-page drop target | Any, usually under fifty | Drop anywhere, button, paste | The person | None until dragging | Reason and retry in its row | Only the button is left |
@@ -31,41 +33,46 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. File upload button (`file-upload-button`)
 
-Press "Choose file"; the file and its actions take the button's place. Best for: Forms that need one known file, or a few: a logo, a guide, a receipt, an attachment. Avoid when: People bring many files, or already have them open in a folder next to the browser. In the test: Nothing to learn. The field says what it wants, the file sits where the button was, and Replace is right there.
+Press "Choose file"; the file and its actions take the button's place. Best for: Forms that need one known file, or a few: a logo, a guide, a receipt, an attachment. Avoid when: People bring many files, or already have them open in a folder next to the browser. In the test: Nothing to learn. The field says what it wants, the file takes the place of the button, and Replace sits right under it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/file-upload-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/file-upload-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/file-upload-button.html)
 
 ### 2. Dropzone with file list (`dropzone-with-file-list`)
 
-Drop files on one area or press it; each file gets its own row below. Best for: Forms and records that take a handful of files, up to about 20, of the same kinds. Avoid when: One small file in a long form, or hundreds of files. In the test: The most forgiving of the six for a handful of files: everything lands in the list, also what was refused.
+Drop files on one area or press it; each file gets its own row below. Best for: Forms and records that take a handful of files, up to about 20, of the same kinds. Avoid when: One small file in a long form, or hundreds of files. In the test: Forgiving. Everything lands in the list, refused files too, and the foot always says where you stand.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/dropzone-with-file-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/dropzone-with-file-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/dropzone-with-file-list.html)
 
-### 3. Document checklist (`document-checklist`)
+### 3. Upload from phone by QR code (`upload-from-phone-by-qr-code`)
 
-A list of the documents you need, each with its own upload button and status. Best for: Asking somebody for specific papers: opening an account, a loan, a new supplier or a new employee. Avoid when: You do not know beforehand which files will come, or nobody checks them. In the test: Calm and very clear. It says what is missing, what is wrong with a paper, and when you are done.
+Scan a code with your phone, take a photo there, and it appears in the form on your computer. Best for: Forms filled in on a computer that need photos from a phone: receipts, ID, product photos, damage. Avoid when: The files are already on the computer, or most people fill in the form on their phone anyway. In the test: The photo you just took turns up in the form beside what you were typing. Clear on both screens.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/upload-from-phone-by-qr-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/upload-from-phone-by-qr-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/upload-from-phone-by-qr-code.html)
+
+### 4. Document checklist (`document-checklist`)
+
+A list of the documents you need, each with its own upload button and status. Best for: Asking somebody for specific papers: opening an account, a loan, a new supplier or a new employee. Avoid when: You do not know beforehand which files will come, or nobody checks them. In the test: Calm. It says what is missing, what is wrong with a paper, and when you are done.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/document-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/document-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/document-checklist.html)
 
-### 4. Image slots with crop (`image-slots-with-crop`)
+### 5. Image slots with crop (`image-slots-with-crop`)
 
-Named places show which photos you need; crop, swap or replace each in place. Best for: Products, homes, menus and profiles, where a known set of pictures is shown in a fixed shape. Avoid when: Files of any kind, or an open number of photos without roles. In the test: You see the shop page fill up. Swapping and cropping feel direct, and Undo makes both safe.
+Named places show which photos you need; crop, swap or replace each in place. Best for: Products, homes, menus and profiles, where a known set of pictures is shown in a fixed shape. Avoid when: Files of any kind, or an open number of photos without roles. In the test: You see the shop page fill up. Swap, crop and replace feel direct, and Undo makes them safe.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/image-slots-with-crop.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/image-slots-with-crop-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/image-slots-with-crop.html)
 
-### 5. Full-page drop target (`full-page-drop-target`)
+### 6. Full-page drop target (`full-page-drop-target`)
 
-Drag files anywhere over the page; a frame and one line say where they will go. Best for: File lists, folders, boards and chats: pages that are about one place. Avoid when: A page has several fields that take files, or most people are on phones. In the test: With a mouse the fastest way in: let go anywhere. On a phone it is just a list with an upload button.
+Drag files anywhere over the page; a frame and one line say where they will go. Best for: File lists, folders, boards and chats: pages that are about one place. Avoid when: A page has several fields that take files, or most people are on phones. In the test: With a mouse the fastest way in: let go anywhere. On a phone it is a list with an upload button.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/full-page-drop-target.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/full-page-drop-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/full-page-drop-target-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/full-page-drop-target.html)
 
-### 6. Background upload queue (`background-upload-queue`)
+### 7. Background upload queue (`background-upload-queue`)
 
-Uploads run in a small corner panel while you keep working on other pages. Best for: Dozens to thousands of files, or large ones such as video, that take minutes. Avoid when: One or two files that belong to a form: show them in the form. In the test: You forget about it, which is the point. Problems wait politely in the panel while the rest goes on.
+Uploads run in a small corner panel while you keep working on other pages. Best for: Dozens to thousands of files, or large ones such as video, that take minutes. Avoid when: One or two files that belong to a form: show them in the form. In the test: You forget about it, which is the point. Problems wait in the panel while the rest goes on.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/background-upload-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/background-upload-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/background-upload-queue.html)
 
 ## Pitfalls
 
 - Telling the rules only after a file was refused. Write kinds and size next to the button.
 - Dragging as the only way. There must always be a button.
-- A file that misses the area and opens in place of the page. Catch drops on the whole window.
+- A file that misses the area and opens in place of the page. Catch drops on the whole window, also where there is only a button.
 - "Upload failed" without the file, the reason and a way out.
-- Throwing away the good file when its replacement is refused.
+- Throwing away the good file when its replacement is refused or cancelled.
 - Losing uploaded files because another field of the form has an error.
 - A green "6 files added" while they are still going up. Say "Uploading" first, and "uploaded" only when it is true.
 - Showing 100% while the server still works on the file. Say "Checking" or "Preparing".
@@ -73,33 +80,40 @@ Uploads run in a small corner panel while you keep working on other pages. Best 
 - Listing 400 rows with 400 bars.
 - Shortening names at the end, so contract-v1.pdf and contract-v2.pdf look the same.
 - Letting Save run while uploads are unfinished, without saying so.
+- Assuming the file is on this computer. Receipts, IDs and product photos are often on the phone.
+- A phone link that stays open, works twice or shows more than the upload.
+- Drawing a moving list again between press and release: the press is lost.
+- A double press on a remove button that takes the next file as well.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for One known file in a form: **File upload button**. 2 presses to add and 2 to swap a wrong one, the same at 1280 and 390 px. No other option was as short for both.
-- Best for A handful of files for one record: **Dropzone with file list**. Ten files went in with one drop, and refused ones stayed in the list with a reason. Swapping one file costs 4 presses, so choose the button field when that is common.
-- Best for Papers that somebody checks: **Document checklist**. The only one that says what is still missing. The paper that was sent back was put right in 2 presses.
-- Best for A fixed set of photos: **Image slots with crop**. Missing pictures are visible as named places; replace took 3 presses and crop and swap happen in place.
-- Best for A folder or file list, mostly used with a mouse: **Full-page drop target**. Six files with one drag and no aiming. At 390 px only the button is left, 3 presses for one file.
-- Best for A whole pile while other work goes on: **Background upload queue**. The only option that reached the hard goal: 40 photos went on uploading on another page, after 4 presses at 1280 and 5 at 390 px.
+- Best for One known file in a form: **File upload button**. 2 presses to add and 2 to swap, the same at 1280 and 390 px. No other option was as short for both without a drag.
+- Best for A handful of files for one record: **Dropzone with file list**. Six files went in at once; the bad one stayed in the list with its reason until Save and was then counted as left out.
+- Best for The photo is on the phone, the form on the computer: **Upload from phone by QR code**. 5 presses from the open form to the photo in it. The upload button and the dropzone had no way to do it at 1280 px.
+- Best for Papers that somebody checks: **Document checklist**. The only one that says what is still missing. The paper that came back was put right in 2 presses. Six papers took 12.
+- Best for A fixed set of photos: **Image slots with crop**. Missing pictures show as named places. Five photos filled them in one go; replace takes 3 presses and has Undo.
+- Best for A folder or file list, mostly used with a mouse: **Full-page drop target**. One drag with no aiming, for one file or six. At 390 px only the button is left, 3 presses for one file.
+- Best for A whole pile while other work goes on: **Background upload queue**. The only one that reached the hard goal: 40 photos, a cut connection and another page, 4 presses at 1280 and 5 at 390 px.
 
 Goals:
-1. Get one picture or paper from my computer in.
-2. Be certain it got there.
-3. One of mine broke off or was turned down: make it right.
-4. I sent the wrong one: put the right one there instead.
-5. Send a whole pile at once and get on with other work.
+1. Hand over the paper I have here, and be sure it got there.
+2. I gave the wrong one. Swap it for the right one.
+3. One did not get through. Find out why and put it right.
+4. Hand over six things at once, one of them no good, without losing track.
+5. The line goes dead halfway through a big pile. Carry on with my other work and end with all of it there.
+6. I need a picture of the thing in front of me in here, and only my mobile can take it.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| File upload button | 4/5 | 2 | 5/5 | 5.8 | 4/5 | 2 | 5/5 | 5.8 | 0 |
-| Dropzone with file list | 4/5 | 1.6 | 5/5 | 5.4 | 4/5 | 3.2 | 5/5 | 5 | 0 |
-| Document checklist | 4/5 | 2.2 | 5/5 | 6.2 | 4/5 | 2.2 | 5/5 | 6.2 | 0 |
-| Image slots with crop | 4/5 | 2.8 | 5/5 | 5.4 | 4/5 | 2.8 | 5/5 | 5.4 | 0 |
-| Full-page drop target | 4/5 | 1.2 | 5/5 | 6.2 | 4/5 | 2.6 | 5/5 | 5.8 | 0 |
-| Background upload queue | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 5.8 | 0 |
+| File upload button | 3/6 | 3.7 | 6/6 | 4.5 | 3/5 | 4.2 | 5/5 | 5.2 | 0 |
+| Dropzone with file list | 4/6 | 4 | 6/6 | 5 | 4/5 | 5.4 | 5/5 | 5.4 | 0 |
+| Upload from phone by QR code | 5/6 | 5.7 | 6/6 | 5.7 | 5/6 | 5 | 6/6 | 5.7 | 0 |
+| Document checklist | 4/5 | 6 | 5/5 | 5.4 | 4/5 | 6 | 5/5 | 5.4 | 0 |
+| Image slots with crop | 4/5 | 4.6 | 5/5 | 5.4 | 4/5 | 5 | 5/5 | 5.4 | 0 |
+| Full-page drop target | 4/5 | 4.2 | 5/5 | 5.8 | 4/5 | 4.6 | 5/5 | 5.6 | 0 |
+| Background upload queue | 5/5 | 4.2 | 5/5 | 6.2 | 5/5 | 4.4 | 5/5 | 6 | 0 |
 
 ## Often used with it
 

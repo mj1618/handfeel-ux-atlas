@@ -4,11 +4,11 @@
 Deals as rows under each stage. Change stage, value or date in the row.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long pipelines, sales managers, and anybody who corrects many deals in one go.
 - Avoid when: People want a feel for the whole at a glance, or mostly work on a phone.
-- Gains: More details per deal than any other view; Sorts by any column, so odd values show; Changes many deals together
+- Gains: More details per deal than any other view; Sorts by any column, so odd values show; Changes many deals together, and adds up the ticked ones
 - Costs: Totals are less visible than on a board; A deal jumps to another group when its stage changes; Editing in cells takes care to build well
 - Seen in: Pipedrive, Attio, Salesforce
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/table-by-stage.html (add `?state=editing`, `?state=selected`, `?state=many`)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Head: title, number and total, search, whose deals, how it is grouped, and Add deal
 2. Columns: tick box, deal (company, with what they want below), stage, value, expected close, next activity, owner
 3. A row per stage above its deals: fold arrow, name, number, and the total at the right
-4. Dark bar above the table while deals are ticked: number and total, Change stage, Change owner, Mark as lost, Clear
+4. Dark bar floating at the bottom while deals are ticked: number and total, Change stage, Change owner, Mark as lost, Clear. No row moves when it appears
 
 ## Flow
 
@@ -61,14 +61,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each deal is a three-line row: tick box, company and what they want, value at the right, next activity below. Stage, owner and close date are changed in the opened deal; ticking and changing several works as on a computer.
+Each deal is a short row: tick box, company and what they want, value at the right, next activity and close date below. Both can be changed there; stage and owner in the opened deal. Sorting is in the same menu as grouping, because there are no column heads. The bar takes two lines.
 
 ## Accessibility
 
 - A real table with sortable heads (aria-sort)
 - Every cell button names the field, its value and that it can be changed
 - Fold buttons have aria-expanded
-- The bar comes before the table, so Shift + Tab reaches it
+- Clear puts the focus back on the tick boxes
 - A pressed change is announced together with its Undo, and the focus stays on the deal that was changed
 
 ## Wording
@@ -89,3 +89,12 @@ Each deal is a three-line row: tick box, company and what they want, value at th
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [Bulk action bar](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar with the count and the actions.
+
+## Tested by agents, not by people
+
+- Feel: The fastest for corrections: most changes are two or three presses in the row. A month's total can be had, but you build it.
+- Reached 8 of 10 goals, 4.2 presses on average, ease 4.7 of 7
+- Easy: Next activity, stage and date change in the row itself; Ticked deals are added up in the bar
+- Hard: The total of a month takes sorting and ticking; On a phone the stage is only in the opened deal
+- Still open: Ticking a range with one press needs Shift and a mouse. On a phone every deal is ticked one by one.
+- Verdict: ship

@@ -4,11 +4,11 @@
 Pictures on the left; press one and the panel on the right says all about it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The media page of a shop or website: up to a few thousand files, one to ten people, newest files used most
 - Avoid when: There are tens of thousands of files and people look for old ones. Use filters at the side
-- Gains: Rights, places and description can be read without leaving the grid; Looking after files is quick: press, write the description, press the next; Everybody knows it, and it works from the first file
+- Gains: Licence, places and description can be read without leaving the grid; Looking after files is quick: press, write the description, press the next; Everybody knows it, and it works from the first file
 - Costs: The panel takes more than a quarter of the width, so fewer pictures fit; Only one menu of filters: "green, wide, for print" is not possible; Old files are far down unless the search finds them
 - Seen in: WordPress, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/thumbnail-grid-with-details-panel.html (add `?state=none-chosen`, `?state=many-chosen`, `?state=uploading`, `?state=no-match`, `?state=first-use`)
@@ -17,9 +17,9 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Page head: Media, the number of files, Upload on the right as the only filled button
-2. Tools: search; a menu Everything with Photos, Films, Logos and graphics, then Not used yet, No description, Right ending or ended; on the right a menu for the order
+2. Tools: search; a menu Everything with Photos, Videos, Logos and graphics, then Not used yet, No description, Licence ending or ended; on the right a menu for the order
 3. Grid: tiles of at least 168 px, picture frame 4 by 3 with the whole picture inside on a quiet ground, name, and one line below
-4. That one line shows the most urgent fact only: right ended or ending, else No description, else "On 3 pages" or Not used yet
+4. That one line shows the most urgent fact only: licence ended or ending, else No description, else "On 3 pages" or Not used yet
 5. Panel, 356 px, always there: the picture at 210 px high, then the facts
 6. The facts, always in this order: name; kind, size in pixels, file size; Download, Copy link, Move to bin; may it be used; the pages it is used on, as links; Description; albums; taken, by, file name.
 
@@ -35,25 +35,25 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The panel never closes, so the grid never changes its width.
-- With several chosen the panel shows the first four, the number and total size, Add to album, Download, Move to bin, and a count for each thing to know: "Right has ended 1", "Web only 1", "On a page now 3".
+- With several chosen the panel shows the first four, the number and total size, Add to album, Download, Move to bin, and a count for each thing to know: "Licence has ended 1", "Web only 1", "On a page now 3".
 - Order: newest first by the day it was taken; new uploads come first, whatever the date. Other orders: oldest, name, largest file.
 - A new search or filter starts at the top and lets go of the choice, so nobody acts on what cannot be seen.
 - Show 60 more adds below, nothing above moves, and the focus goes to the first new tile.
-- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular.
+- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, cup finds mug.
 - May it be used is one line in words: "Free to use", "Web only", "Until 14 Jan 2027, 17 more days" or "Do not use: ended 30 Nov 2026". From 60 days before the end the tile shows "Ends 14 Jan"; after it, "Ended 30 Nov" in the bad colour. Both then offer Mark as renewed and Take off 2 pages.
 - Move to bin: a file that is on no page goes at once, with Undo for the time of the message, and stays in the bin for 30 days. If it is on a page, ask first, name the pages, and offer to move only the ones not in use.
-- A download of several leaves out files whose right has ended and says how many. For one such file, warn and offer Download anyway.
+- A download of several leaves out files whose licence has ended and says how many. For one such file, warn and offer Download anyway.
 - The description is saved when the field is left, and the word Saved stands beside its label.
 - Uploads run in a tray at the bottom right while work goes on. Per file: progress, then "Added. Describe it". The same picture again asks: Use the one here, or Keep both. A file over the limit says its size and the limit.
 
 ## States
 
-- Default: nothing chosen, and the panel shows how many photos, films and graphics there are and the space used
+- Default: nothing chosen, and the panel shows how many photos, videos and graphics there are and the space used
 - One chosen: the full facts
 - Several chosen: the summary
 - Uploading: the tray; each finished file appears as the first tile with No description
 - Nothing found: "Nothing for “armchiar”", where it looked, and Show everything
-- First use: "No pictures yet. Photos, films and logos for your pages, newsletters and posts are kept here." with one button, Upload the first ones. Search, filters and counts are hidden until there is a file.
+- First use: "No pictures yet. Photos, videos and logos for your pages, newsletters and posts are kept here." with one button, Upload the first ones. Search, filters and counts are hidden until there is a file.
 - The same picture twice: the panel says so and offers to show the other one
 
 ## Keyboard
@@ -71,13 +71,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two columns and no panel. A tap opens the picture large with all facts below it, in one scroll. The circle in the corner chooses; the bar for several sits at the bottom of the screen. Search takes the whole width, with the two menus below it, and Upload stays in the top bar.
+Two columns on a phone, three on an upright tablet, and no panel. A tap opens the picture large with all facts below it, in one scroll. The circle in the corner chooses, and from the first one on a bar with the actions sits at the bottom of the screen; while it is there a tap on a picture chooses too. Search takes the whole width, with the two menus below it, and Upload stays in the top bar.
 
 ## Accessibility
 
-- The pictures are a listbox with several choices. Each is an option named with its name, kind, right and "no description"
+- The pictures are a listbox with several choices. Each is an option named with its name, kind, licence and "no description"
 - The thumbnail itself has an empty alt text, because the option already has a name; the large picture uses the description
-- The end of a right is written in words, with an icon, and never only a colour
+- The end of a licence is written in words, with an icon, and never only a colour
 - How many are chosen, and how many were found, is announced
 - After the large view closes, the focus returns to the picture that was shown last
 - The panel is a named region, Details, that follows the list. It does not take the focus
@@ -86,20 +86,29 @@ Two columns and no panel. A tap opens the picture large with all facts below it,
 
 - Name a file by what is in it: "Three mugs on the oak table". Keep the file name in the details.
 - "Move to bin" and "in the bin for 30 days", never only Delete.
-- Say what a right means for the reader: "Do not use: ended 30 Nov 2026", not "Status: expired".
+- Say what the licence means for the reader: "Do not use: ended 30 Nov 2026", not "Status: expired".
 - "Nothing chosen. Press a picture to see if it may be used" is better than an empty panel.
 
 ## The same job elsewhere
 
 - phone: Two columns of pictures. The panel becomes a full screen with the facts below the picture. See [Image grid library](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
 - tablet: On its side as on a desk with a narrower panel; upright the panel slides over the grid from the right.
-- tv: A wall of pictures; the focused one is shown large on the right with its name and right, and nothing can be edited.
+- tv: A wall of pictures; the focused one is shown large on the right with its name and licence, and nothing can be edited.
 - spatial: The grid as a curved wall, and the chosen picture held beside the hand at its real print size.
 - desktop: The same as a window: files can be dragged out into other programs.
 
 ## Also consider
 
-- [Faceted media search](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/faceted-media-search.md): Search on top, ticks at the side for subject, shape, colour and right, each with a count.
+- [Faceted media search](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/faceted-media-search.md): Search on top, ticks at the side for subject, shape, colour and licence, each with a count.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Image grid library](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pictures-first.md) in File managers: Rows of whole pictures, as large as you like. Press one to see it big.
 - [Selectable cards](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/select-several.md) in Card grids: Tick several cards, then use one bar to change them all.
+
+## Tested by agents, not by people
+
+- Feel: Like a good file window: press anything and the answer stands beside it, nothing moves.
+- Reached 10 of 10 goals, 4.9 presses on average, ease 5.1 of 7
+- Easy: Reading the licence and the pages without leaving the grid; Finding by word, also with another everyday word; Arrow keys move and the panel follows
+- Hard: Taking one day out of the row: tiles carry no date; Judging whether a picture is large and wide enough for a place
+- Still open: No date on the tiles or in the order, so a day has to be found by opening files
+- Verdict: ship

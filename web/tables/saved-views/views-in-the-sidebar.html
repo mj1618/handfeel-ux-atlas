@@ -36,7 +36,7 @@
   .cards dl { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0 0; font-size: var(--fs-13); } .cards dl > div { display: flex; gap: 5px; min-width: 0; } .cards dt { color: var(--text-muted); } .cards dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
   .is-drag { position: relative; z-index: 5; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); cursor: grabbing; } .dropline { position: fixed; z-index: 30; background: var(--accent); border-radius: 2px; pointer-events: none; }
   .is-sorting, .is-sorting * { cursor: grabbing !important; user-select: none; }
-  .ui-menu__item[aria-disabled="true"] { color: var(--text-muted); }
+  .ui-menu__item[aria-disabled="true"] { color: var(--text-muted); } .ui-menu__item[data-none="false"] > .ui-icon:first-child { visibility: hidden; } .ui-menu__item[data-none="true"] > .ui-icon:first-child { color: var(--accent); }
   .cards.is-compact > li:not(.group) { padding-block: 6px; } .cards.is-roomy > li:not(.group) { padding-block: 20px; }
   .ui-menu .tall { max-height: 300px; overflow: auto; }
   @media (max-width: 640px) {
@@ -49,7 +49,7 @@
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
   #p-save { width: 336px; } #p-save form { display: grid; gap: 16px; }
   .who { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
-  #note .ui-alert { padding-block: 8px; }
+  #note .ui-alert { padding-block: 8px; align-items: center; }
   @media (max-width: 640px) { .change { margin: 0; width: 100%; flex-wrap: wrap; } .change > span { flex: 1 0 100%; } .change .ui-btn { flex: 1; } #p-save { width: calc(100vw - 16px); max-width: none; } #note .ui-alert { flex-wrap: wrap; } #note .ui-alert__body { flex: 1 1 70%; } }
 
   /* this option */
@@ -67,7 +67,7 @@
   @media (max-width: 860px) {
     .head h1 { flex: 1; }
     .cols, .cols.is-folded { grid-template-columns: minmax(0, 1fr); height: auto; } .cols > .side { display: none; } .cols .open-side { display: none; } h1 .plain { display: none; } .pick { display: flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -8px; padding: 2px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; max-width: 100%; } .pick > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #d-views .ui-dialog__body { grid-template-columns: minmax(0, 1fr); overflow-x: hidden; } #d-views .vnav { min-width: 0; padding: 0; overflow: visible; } #d-views .go { min-height: 48px; padding-right: 52px; } #d-views .row > .ui-btn { opacity: 1; top: 0; bottom: 0; margin-block: auto; } #d-views .row .n { visibility: visible !important; } #d-views .sec { height: 44px; }
+    #d-views[open] { display: flex; flex-direction: column; overflow: hidden; } #d-views > .ui-dialog__head { flex: none; } #d-views .ui-dialog__body { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr); overflow: hidden auto; } #d-views .vnav { min-width: 0; padding: 0; overflow: visible; } #d-views .go { min-height: 48px; padding-right: 52px; } #d-views .row > .ui-btn { opacity: 1; top: 0; bottom: 0; margin-block: auto; } #d-views .row .n { visibility: visible !important; } #d-views .sec { height: 44px; }
   }
 </style>
 </head>
@@ -107,7 +107,7 @@
   /* ================================================================ 22 columns */
   const STATUS = ['Draft', 'Sent', 'Part paid', 'Overdue', 'Paid'], MARK = { Sent: '', 'Part paid': 'part', Overdue: 'bad', Paid: 'done' };
   const COLS = [['customer', 'Customer', 'text', 220, 'Basics'], ['no', 'Number', 'text', 112, 'Basics'], ['status', 'Status', 'status', 112, 'Basics'], ['issued', 'Issued', 'date', 116, 'Dates'], ['due', 'Due', 'date', 116, 'Dates'], ['owner', 'Owner', 'text', 152, 'People'], ['total', 'Total', 'money', 116, 'Money'], ['balance', 'Balance', 'money', 116, 'Money'],
-    ['paid', 'Paid so far', 'money', 128, 'Money'], ['subtotal', 'Before tax', 'money', 124, 'Money'], ['tax', 'Tax', 'money', 104, 'Money'], ['late', 'Days late', 'num', 112, 'Dates'], ['terms', 'Terms', 'text', 92, 'Dates'], ['viewed', 'Opened by customer', 'date', 180, 'Sending'], ['reminders', 'Reminders sent', 'num', 156, 'Sending'], ['reminded', 'Last reminder', 'date', 140, 'Sending'], ['email', 'Email', 'text', 240, 'People'], ['created', 'Created by', 'text', 152, 'People'], ['state', 'State', 'text', 80, 'Basics'], ['project', 'Project', 'text', 160, 'Basics'], ['po', 'PO number', 'text', 124, 'Basics'], ['method', 'Paid by', 'text', 124, 'Money']]
+    ['paid', 'Paid so far', 'money', 128, 'Money'], ['subtotal', 'Before tax', 'money', 124, 'Money'], ['tax', 'Tax', 'money', 104, 'Money'], ['late', 'Days late', 'num', 112, 'Dates'], ['terms', 'Terms', 'text', 92, 'Dates'], ['viewed', 'Opened by customer', 'date', 180, 'Sending'], ['reminders', 'Reminders sent', 'num', 156, 'Sending'], ['reminded', 'Last reminder', 'date', 140, 'Sending'], ['email', 'Email', 'text', 240, 'People'], ['created', 'Created by', 'text', 152, 'People'], ['state', 'State', 'text', 96, 'Basics'], ['project', 'Project', 'text', 160, 'Basics'], ['po', 'PO number', 'text', 124, 'Basics'], ['method', 'Paid by', 'text', 124, 'Money']]
     .map(([id, label, type, w, kind]) => ({ id, label, type, w, kind, num: type === 'money' || type === 'num' }));
   const COL = Object.fromEntries(COLS.map((c) => [c.id, c])), STANDARD = ['customer', 'no', 'status', 'issued', 'due', 'owner', 'total', 'balance'];
   const day = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === NOW.getFullYear() ? '' : ` ${d.getFullYear()}`}`;

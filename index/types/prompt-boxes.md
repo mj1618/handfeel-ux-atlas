@@ -3,7 +3,7 @@
 
 Let someone ask an AI for something, with what it needs to know, and stay in charge.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 70 of 100, which is how likely a normal product needs this. Also called: AI input, prompt input, chat composer, chat input, ask AI, assistant input, AI message box, prompt field, context chips, prompt starters, voice input, dictation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -33,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Prompt box (`standard-prompt-box`)
 
-A box that grows as you type, takes files, and swaps Send for Stop while it works. Best for: General chat, and as the base for every other option here. Avoid when: The same few requests are made every day: buttons for them are faster than typing.
+A box that grows as you type, takes files, and swaps Send for Stop while it works. Best for: General chat, and as the base for every other option here. Avoid when: The same few requests are made every day: buttons for them are faster than typing. In the test: Nothing to learn. You type, it answers, and your words are never lost, but it is up to you to be exact.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/standard-prompt-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/standard-prompt-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/standard-prompt-box.html)
 
 ### 2. Context-aware prompt box (`it-knows-where-you-are`)
 
-A chip in the box names the record you are looking at; remove it to ask about everything. Best for: An assistant beside records: customers, orders, tickets, documents. Avoid when: The assistant has a page of its own: there is no place to know about.
+A chip in the box names the record you are looking at; remove it to ask about everything. Best for: An assistant beside records: customers, orders, tickets, documents. Avoid when: The assistant has a page of its own: there is no place to know about. In the test: Asking about what is in front of you takes no names. Asking about everything takes one step more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/it-knows-where-you-are.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/it-knows-where-you-are.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/it-knows-where-you-are-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/it-knows-where-you-are.html)
 
 ### 3. Prompt suggestions (`start-from-examples`)
 
-Real requests under the box. Press one, change the marked word, send. Best for: New people, first runs and assistants that can do a known set of things. Avoid when: Daily users who know what to ask: the list takes room and is no longer read.
+Real requests under the box. Press one, change the marked word, send. Best for: New people, first runs and assistants that can do a known set of things. Avoid when: Daily users who know what to ask: the list takes room and is no longer read. In the test: The fastest way to a first answer: press, change one name, send. No typing at all.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/start-from-examples.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/start-from-examples-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/start-from-examples.html)
 
 ### 4. Prompt with attached context (`choose-what-it-reads`)
 
-Type @ to add customers, reports or files to the question, and see how much still fits. Best for: Exact questions over certain papers: contracts, email threads, reports. Avoid when: Quick questions, or when the product can find the right source by itself.
+Type @ to add customers, reports or files to the question, and see how much still fits. Best for: Exact questions over certain papers: contracts, email threads, reports. Avoid when: Quick questions, or when the product can find the right source by itself. In the test: Exact and calm: you see what it will read, and the answer says what it used and what it did not need.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/choose-what-it-reads.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/choose-what-it-reads.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/choose-what-it-reads-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/choose-what-it-reads.html)
 
 ### 5. Interrupt and redirect (`steer-while-it-works`)
 
-Type while it works to change what comes next, or stop it and keep what is done. Best for: Work of one minute or more, in steps whose results are useful one by one. Avoid when: Answers of a few seconds, or a step that cannot be changed once it has begun.
+Type while it works to change what comes next, or stop it and keep what is done. Best for: Work of one minute or more, in steps whose results are useful one by one. Avoid when: Answers of a few seconds, or a step that cannot be changed once it has begun. In the test: Correcting work that has already begun feels safe: you see when it was read and what it changed.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/steer-while-it-works.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/steer-while-it-works-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/steer-while-it-works.html)
 
 ### 6. Voice input (`talk-to-it`)
 
-Press Speak, see your words appear, fix the doubtful one, then send. Best for: Phones, field work, busy hands, and long requests that are tiring to type. Avoid when: Open offices, private subjects, and codes or numbers that must be exact.
+Press Speak, see your words appear, fix the doubtful one, then send. Best for: Phones, field work, busy hands, and long requests that are tiring to type. Avoid when: Open offices, private subjects, and codes or numbers that must be exact. In the test: Good for a long sentence. The check of the doubtful name is what makes it safe to use.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/talk-to-it.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/talk-to-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/talk-to-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/talk-to-it.html)
 
 ### 7. Prompt with visible assumptions (`shows-its-assumptions`)
 
-New idea, not seen in a product yet. While you type, it lists what it will use, marks what it assumed, and lets you change it. Best for: Questions about figures and letters to customers, where period, basis or a mistaken name changes the result. Avoid when: Open writing and chat, where nothing can be set.
+New idea, not seen in a product yet. While you type, it lists what it will use, marks what it assumed, and lets you change it. Best for: Questions about figures and letters to customers, where period, basis or a mistaken name changes the result. Avoid when: Open writing and chat, where nothing can be set. In the test: You see how you were understood before it answers. The idea held up on names as well as on figures.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/shows-its-assumptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/shows-its-assumptions-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/shows-its-assumptions.html)
 
 ## Pitfalls
@@ -83,8 +83,37 @@ New idea, not seen in a product yet. While you type, it lists what it will use, 
 - Drafting to the wrong customer because the name was not found: say so, and write nothing
 - Answering “I will keep that in mind” to a message that was not understood
 
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for An assistant beside records in a business app: **Context-aware prompt box**. One ticked row was enough to limit it (ease 7), and a request without a name went to the right customer. The wider question costs one more press.
+- Best for General chat, or the first version of any assistant: **Prompt box**. Reached all five goals with one to four presses and no wrong turn. A question that failed to send came back with one press.
+- Best for New people, and phones: **Prompt suggestions**. The biggest debt in two presses and a draft to a chosen customer in three, both without typing. It cannot be told what to read.
+- Best for Answers that must come from certain papers: **Prompt with attached context**. Two presses to limit it to one invoice, the source is named in the answer, and too much material was fixed with one press.
+- Best for Jobs that run for a minute or longer: **Interrupt and redirect**. The only one where a correction reached work that had already begun, with two presses and the finished part kept.
+- Best for Figures and letters where a wrong period or customer would go unnoticed: **Prompt with visible assumptions**. The only one that asked which of two customers with the same name was meant. The others chose for you.
+- Best for Hands busy, or a long request on a phone: **Voice input**. The misheard name was marked and put right with two presses. For short requests typing is faster: two presses against five.
+
+Goals:
+1. Find out who is holding up the biggest part of your money.
+2. Get a courteous nudge drafted for one particular client, and be sure it is about the right one.
+3. Have it look at one single thing and nothing besides, and be certain that is all it used.
+4. You asked the wrong thing. Put it right without starting from scratch.
+5. Hard case: something gets in the way (no signal, no permission, a name it does not know, far too much material). Find out what it is and lose nothing.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Prompt box | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 6 | 0 |
+| Context-aware prompt box | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 6 | 2 |
+| Prompt suggestions | 4/5 | 2 | 4/5 | 5.8 | 4/5 | 2 | 4/5 | 5.8 | 0 |
+| Prompt with attached context | 5/5 | 2.6 | 5/5 | 6.4 | 5/5 | 2.6 | 5/5 | 6.4 | 0 |
+| Interrupt and redirect | 4/5 | 1.6 | 4/5 | 5 | 4/5 | 1.6 | 4/5 | 5 | 0 |
+| Voice input | 4/5 | 2.6 | 4/5 | 5 | 4/5 | 2.6 | 4/5 | 5 | 0 |
+| Prompt with visible assumptions | 5/5 | 3.4 | 5/5 | 6.8 | 5/5 | 3.4 | 5/5 | 6.8 | 0 |
+
 ## Often used with it
 
-[AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
+[AI assistant pages](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [AI answers and sources](https://mj1618.github.io/handfeel-ui-library/index/types/ai-answers.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md), [Message composers](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=prompt-boxes. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.json

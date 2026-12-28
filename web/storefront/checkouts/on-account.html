@@ -96,7 +96,7 @@
   const pic = (name) => `<svg class="ui-art pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-${name}"/></svg>`;
   const lineList = () => `<ul class="lines">${ITEMS.map((i) => `<li>${pic(i.pic)}<div><b>${i.name}</b><small>${i.note}${i.qty > 1 ? `, ${i.qty} of them` : ''}</small></div><span class="ui-num">${money(i.qty * i.each)}</span></li>`).join('')}</ul>`;
   const goods = () => ITEMS.reduce((n, i) => n + i.qty * i.each, 0);
-  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}.${byId('ok') ? '' : ' What you typed is kept.'}`); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}.${byId('ok') ? '' : ' What you typed is kept.'}`, { kind: 'info' }); });
   /* A message that appears while the mouse button is down would move the button away from under it, so it waits for the click */
   let pressed = false; const settled = (fn) => { if (pressed) addEventListener('pointerup', () => setTimeout(fn, 30), { once: true }); else fn(); };
   addEventListener('pointerdown', () => { pressed = true; }, true); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { pressed = false; }, true);
@@ -149,7 +149,7 @@
       declined: ['Sidonie did not approve this order', 'Nothing was ordered. Change it and send it again: everything you filled in is still there.', '', '<button class="ui-btn ui-btn--primary" type="button" id="again">Change the order</button>'] }[what];
     main.querySelector('[data-gone]').hidden = true; document.querySelector('.bar [data-gone]').hidden = true; byId('later')?.remove();
     main.insertAdjacentHTML('beforeend', `<div class="done" id="later"><h1 tabindex="-1" id="ok">${T[0]}</h1><p>${T[1]}</p>${why ? `<div class="ui-comment"><span class="ui-avatar ui-avatar--3">SM</span><div class="ui-comment__head"><b>Sidonie Marchetti</b><time>3:02 pm</time></div><p class="ui-comment__body">${esc(why)}</p></div>` : ''}${T[2] ? `<ol class="ui-timeline">${T[2]}</ol>` : ''}<div class="paperwork">${T[3]}</div></div>`);
-    drawSum(); byId('ok').focus(); scrollTo(0, 0);
+    if (!matchMedia('(min-width: 861px)').matches) byId('sum').querySelector('details').open = false; drawSum(); byId('ok').focus(); scrollTo(0, 0);
   }
   function reopen() { locked = false; byId('later').remove(); main.querySelector('[data-gone]').hidden = false; document.querySelector('.bar [data-gone]').hidden = false; byId('send').removeAttribute('aria-busy'); draw(); drawSum(); byId('po').focus(); }
   main.addEventListener('click', (e) => {

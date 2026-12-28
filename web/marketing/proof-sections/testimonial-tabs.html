@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testimonial tabs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } p, blockquote { text-wrap: pretty; overflow-wrap: break-word; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 64px; }
+  .head { max-width: 680px; } .head h2 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; }
+  .lead { margin-top: var(--sp-3); font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 40px; } .head h2 { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } }
+  /* Invented marks, drawn here: they take the colour of the text */
+  .logo { display: inline-flex; align-items: center; gap: 10px; min-width: 0; text-align: start; font-size: 17px; line-height: 19px; font-weight: 700; letter-spacing: -.02em; color: var(--text); }
+  .logo svg { flex: none; width: 32px; height: 32px; } .logo > span { min-width: 0; }
+  .logo--b { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-style: italic; letter-spacing: -.01em; } .logo--c { font-weight: 800; font-size: 16px; }
+  .logo--d { font-weight: 500; } .logo--e { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 16px; } .logo--f { font-weight: 400; font-size: 18px; letter-spacing: 0; }
+
+  .tabs { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; margin-top: 36px; border-bottom: 1px solid var(--line-press); }
+  .tab { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 12px 0 16px; border: 0; border-radius: var(--r-md) var(--r-md) 0 0; background: none; color: var(--text-muted); font: inherit; text-align: start; cursor: pointer; }
+  .tab .logo { color: inherit; } .tab small { font-size: var(--fs-13); line-height: 18px; } .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { color: var(--text); } .tab[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--accent); } .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  /* All panels share one cell, so the tallest sets the height and the page below never jumps */
+  .panels { display: grid; } .panel { grid-area: 1 / 1; min-width: 0; padding-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 64px; align-items: start; } .panel.is-off { visibility: hidden; } .panel:focus-visible { outline-offset: 4px; }
+  .panel blockquote { font-size: 24px; line-height: 36px; letter-spacing: -.01em; } .panel--long blockquote { font-size: 19px; line-height: 30px; }
+  .by { display: flex; align-items: center; gap: 12px; margin-top: 24px; } .by b { display: block; } .by span span { display: block; }
+  .fig { padding-inline-start: 32px; border-inline-start: 1px solid var(--line); } .fig b { display: block; font-size: 40px; line-height: 48px; letter-spacing: -.025em; font-weight: var(--fw-strong); font-variant-numeric: normal; } .fig p { font-size: var(--fs-16); line-height: 24px; } .fig .fine { margin-top: 10px; font-size: var(--fs-13); line-height: 20px; }
+  .panel--long { grid-template-columns: minmax(0, 820px); }
+  @media (max-width: 860px) { .panel { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 24px; } .fig { padding: 20px 0 0; border-inline-start: 0; border-top: 1px solid var(--line); } .fig b { font-size: 32px; line-height: 40px; } }
+  @media (max-width: 760px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 24px; border: 0; } .tab { padding: 12px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); gap: 8px; } .tab[aria-selected="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .tab[aria-selected="true"]::after { display: none; } .logo { font-size: 15px; line-height: 17px; gap: 8px; } .logo--c, .logo--e { font-size: 14px; } .logo svg { width: 26px; height: 26px; } .panel blockquote { font-size: 19px; line-height: 29px; } .panel--long blockquote { font-size: var(--fs-16); line-height: 26px; } .panels { display: block; } .panel.is-off { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section aria-labelledby="h">
+    <div class="head"><h2 id="h">Which one is most like you?</h2><p class="lead">Four customers on what changed after they moved their bookings to Marlowbook.</p></div>
+    <div class="tabs" role="tablist" aria-label="Customers">
+      <button class="tab" type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0"><span class="logo logo--a"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 21V11l12 10V11" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Norrlane <br>Physio</span></span><small>Physio clinic</small></button>
+      <button class="tab" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1"><span class="logo logo--b"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V10M16 24c-7 0-10-4-10-9 6 0 10 3 10 9ZM16 18c6 0 9-4 9-9-6 0-9 3-9 9ZM16 11c-3-2-4-5-2-9 4 2 4 6 2 9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Fern &amp; Finch <br>Hair</span></span><small>Hair salon</small></button>
+      <button class="tab" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><span class="logo logo--c"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2C10 10 6 15 6 20a10 10 0 0 0 20 0c0-5-4-10-10-18Z" fill="currentColor"/><path d="M11 20c0 3 2 5 5 5" fill="none" stroke="var(--surface)" stroke-width="2.4" stroke-linecap="round"/></svg><span>Coopers Creek <br>Plumbing</span></span><small>Plumber</small></button>
+      <button class="tab" type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><span class="logo logo--d"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M4 19h18M4 12h12M4 5h6" fill="none" stroke="currentColor" stroke-width="3.6"/></svg><span>Oakline <br>Tutoring</span></span><small>After-school tutors</small></button>
+    </div>
+    <div class="panels">
+      <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0" tabindex="0">
+        <figure><blockquote>“Missed appointments cost us two mornings a week. The reminder goes out the day before, people answer yes or no, and the empty places fill again.”</blockquote><figcaption class="by"><span class="ui-avatar ui-avatar--lg ui-avatar--1" aria-hidden="true">PN</span><span><b>Priya Nair</b><span class="ui-muted">Practice manager, 6 staff</span></span></figcaption></figure>
+        <div class="fig"><b>11 to 3</b><p>missed appointments a week</p><p class="fine">Their own calendar, May 2025 and May 2026</p></div>
+      </div>
+      <div class="panel is-off" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+        <figure><blockquote>“People book at ten at night, when they think of it. I used to spend my lunch ringing them back. Now the day is full before I open the door.”</blockquote><figcaption class="by"><span class="ui-avatar ui-avatar--lg ui-avatar--2" aria-hidden="true">MB</span><span><b>Marco Bellini</b><span class="ui-muted">Owner, 4 staff</span></span></figcaption></figure>
+        <div class="fig"><b>6 in 10</b><p>bookings come in after closing time</p><p class="fine">All bookings, January to November 2026</p></div>
+      </div>
+      <div class="panel is-off" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0">
+        <figure><blockquote>“The invoice is sent before the van leaves the street. My father still writes the job on paper first, and that is fine too: he takes a photo of it.”</blockquote><figcaption class="by"><span class="ui-avatar ui-avatar--lg ui-avatar--3" aria-hidden="true">JC</span><span><b>Jess Cooper</b><span class="ui-muted">Office manager, 9 staff</span></span></figcaption></figure>
+        <div class="fig"><b>19 to 6</b><p>days until an invoice is paid</p><p class="fine">Half are paid sooner, half later. 2023 and 2026</p></div>
+      </div>
+      <div class="panel panel--long is-off" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0">
+        <figure><blockquote>“Every school holiday we had to move 60 lessons, and every time somebody turned up to a locked door. We were wary of moving to something new in the middle of a term, so we ran both for three weeks: the paper diary on the desk and Marlowbook beside it. By the third week nobody opened the diary. Now I pick the two weeks, choose a new date for all of them, and each family gets one message with their own lessons in it.”</blockquote><figcaption class="by"><span class="ui-avatar ui-avatar--lg ui-avatar--4" aria-hidden="true">TE</span><span><b>Thomas Ekberg</b><span class="ui-muted">Founder, 14 tutors</span></span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const tabs = [...document.querySelectorAll('.tab')], panels = [...document.querySelectorAll('.panel')];
+function choose(i, focus) {
+  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; panels[n].classList.toggle('is-off', n !== i); });
+  if (focus) tabs[i].focus();
+}
+tabs.forEach((t, i) => t.addEventListener('click', () => choose(i)));
+document.querySelector('.tabs').addEventListener('keydown', (e) => {
+  const open = tabs.filter((t) => !t.hidden), now = open.indexOf(document.activeElement); if (now < 0) return;
+  const to = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: open.length - 1 }[e.key];
+  if (to === undefined) return; e.preventDefault(); choose(tabs.indexOf(open[(to + open.length) % open.length]), true);
+});
+document.addEventListener('ui:state', () => {
+  const two = ui.state === 'two-customers';
+  tabs.forEach((t, i) => { t.hidden = two && i > 1; panels[i].hidden = two && i > 1; });
+  document.querySelector('.tabs').style.setProperty('--n', two ? 2 : 4);
+  if (two) document.querySelector('.lead').textContent = 'Two customers on what changed after they moved their bookings to Marlowbook.';
+  choose({ 'another-customer': 2, 'long-quote': 3 }[ui.state] || 0);
+});
+</script>
+</body>
+</html>

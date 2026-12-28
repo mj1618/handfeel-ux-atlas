@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28" data-ui-toasts="left">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode-first till</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .till { height: 100dvh; min-height: 560px; display: flex; flex-direction: column; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 4px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { margin: 0; min-width: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .bar h1 span { font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; } .bar .end { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+  .offbar { flex: none; margin: 0; padding: 8px 20px; display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .offbar .ui-icon { color: var(--warn); } .offbar[hidden] { display: none; }
+  @media (max-width: 480px) { .bar { padding: 4px 8px 4px 16px; gap: 4px; } .bar h1 span, .bar #sound { display: none; } .bar .ui-btn { padding-inline: 10px; } }
+  .bar .ui-count { color: var(--text); }
+  .pic { flex: none; width: 40px; height: 40px; color: color-mix(in oklab, var(--text) 64%, var(--surface)); fill: var(--tone); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; } .pic .n { fill: none; } .pic .w { fill: var(--surface); }
+  .t-coffee { --tone: color-mix(in oklab, color-mix(in oklab, var(--warn) 62%, var(--text)) 46%, var(--surface)); } .t-milk { --tone: color-mix(in oklab, var(--c4) 22%, var(--surface)); } .t-bake { --tone: color-mix(in oklab, var(--warn) 34%, var(--surface)); } .t-cool { --tone: color-mix(in oklab, var(--c1) 24%, var(--surface)); } .t-green { --tone: color-mix(in oklab, var(--good) 30%, var(--surface)); } .t-berry { --tone: color-mix(in oklab, var(--c5) 34%, var(--surface)); } .t-slate { --tone: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+  .due { margin: 0; text-align: center; } .due span { display: block; color: var(--text-muted); } .due b { display: block; font-size: 44px; line-height: 52px; letter-spacing: -.02em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .notes button { min-height: 60px; padding: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; cursor: pointer; } .notes button small { display: block; font-size: var(--fs-13); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); } .notes button:hover { background: var(--wash-1); }
+  @media (max-width: 420px) { .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hand { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; } .hand li { display: grid; place-items: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-field); background: var(--surface); } .hand .note { min-width: 84px; height: 44px; padding: 0 12px; border-radius: 4px; } .hand .coin { min-width: 44px; height: 44px; padding: 0 6px; border-radius: 22px; font-size: var(--fs-13); }
+  .paystep { display: grid; gap: 20px; } .paystep h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .paystep p { margin: 0; } .paystep[hidden] { display: none; }
+  .waiting { display: grid; justify-items: center; gap: 12px; padding: 12px 0; text-align: center; font-size: var(--fs-16); }
+  .heldpop { width: 340px; } .heldpop ul { list-style: none; margin: 0; padding: 4px; } .heldpop li button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; min-height: 56px; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; text-align: left; cursor: pointer; } .heldpop li button:hover { background: var(--wash-1); } .heldpop li b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .heldpop li small { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); } .heldpop p { margin: 0; padding: 16px; color: var(--text-muted); }
+  @media (max-width: 640px) { .heldpop { width: 100vw; } }
+  .scanview { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+  .left { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 16px 20px 0; gap: 12px; }
+  .scanbox { flex: none; position: relative; } .scanbox .ui-control { height: 60px; font-size: var(--fs-20); padding-inline: 16px; } .scanbox .ui-listbox { position: absolute; z-index: 4; top: calc(100% + 4px); left: 0; right: 0; max-height: 340px; overflow: auto; padding: 4px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--edge), var(--shadow); } .scanbox .ui-listbox[hidden] { display: none; } .scanbox .ui-option { min-height: 52px; font-size: var(--fs-16); } .scanbox .ui-option .pic { width: 36px; height: 36px; } .scanbox .none { margin: 0; padding: 14px 12px; color: var(--text-muted); }
+  .times { flex: none; font-weight: var(--fw-strong); font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .times[hidden] { display: none; }
+  .now { flex: none; display: flex; align-items: center; gap: 16px; min-height: 104px; padding: 12px 20px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); } .now .pic { width: 64px; height: 64px; } .now > div { flex: 1; min-width: 0; } .now b { display: block; font-size: 28px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.01em; overflow-wrap: anywhere; } .now p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 22px; } .now > strong { font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .now.is-bad { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); border-color: var(--bad); } .now.is-bad p { color: var(--text); } .now.is-new { animation: beep .45s var(--ease-out); } @keyframes beep { from { background: color-mix(in oklab, var(--good) 34%, var(--surface)); } }
+  .got { flex: 1; min-height: 0; overflow: auto; margin: 0 -20px; padding: 0 20px 20px; } .got ul { list-style: none; margin: 0; padding: 0; } .got li { display: grid; grid-template-columns: 136px minmax(0, 1fr) 84px 96px 44px; align-items: center; gap: 4px 12px; min-height: 60px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-16); line-height: 22px; } .got li small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; } .got .each { color: var(--text-muted); text-align: right; } .got .all { text-align: right; font-weight: var(--fw-strong); } .got li.is-bad .all { color: var(--bad); font-size: var(--fs-13); white-space: normal; } .got .ui-empty { padding-top: 40px; }
+  .count { justify-self: start; display: inline-flex; align-items: center; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .count button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--r-md); background: none; color: inherit; cursor: pointer; } .count button:hover { background: var(--wash-1); } .count b { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+  .right { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 20px; padding: 16px 20px 20px; border-left: 1px solid var(--line); background: var(--surface); } .right h2, .tray h2 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .sumbox { text-align: right; } .sumbox p { margin: 0; color: var(--text-muted); font-size: var(--fs-16); } .sumbox b { display: block; font-size: 52px; line-height: 60px; letter-spacing: -.025em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .pay { width: 100%; --_h: 60px; font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .keys button { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 4px 8px 4px 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; text-align: left; line-height: 18px; font-weight: var(--fw-medium); cursor: pointer; } .keys button:hover { background: var(--wash-1); } .keys .pic { width: 32px; height: 32px; } .keys span { min-width: 0; overflow-wrap: anywhere; }
+  .tray { margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--line-press); } .dock { display: none; }
+  @media (max-width: 900px) {
+    .till { height: auto; min-height: 100dvh; } .scanview { display: block; } .left { display: contents; } .scanbox { margin: 12px 16px; } .now { position: sticky; top: 8px; z-index: 2; margin: 0 16px; } .got { overflow: visible; margin: 8px 16px 0; padding: 0 0 8px; } .scanbox .ui-control { height: 52px; font-size: var(--fs-16); padding-inline: 12px; } .now { padding: 10px 12px; gap: 10px; min-height: 84px; } .now .pic { width: 48px; height: 48px; } .now b, .now > strong { font-size: var(--fs-20); line-height: 26px; } .now p { font-size: var(--fs-14); line-height: 20px; }
+    .got li { grid-template-columns: minmax(0, 1fr) auto 72px; gap: 8px; min-height: 64px; font-size: var(--fs-14); line-height: 20px; } .got .what { order: -1; overflow-wrap: anywhere; } .got :is(.each, .rm) { display: none; } .got .count button { width: 40px; } .got .count b { min-width: 22px; }
+    .right { border: 0; background: none; padding: 16px 16px 24px; overflow: visible; } .sumbox, .right > .pay, .right > .warnline { display: none; } .dock { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 12px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .dock b { display: block; font-size: 24px; line-height: 28px; font-variant-numeric: tabular-nums; } .dock .pay { --_h: 56px; font-size: var(--fs-16); white-space: normal; line-height: 20px; } html { scroll-padding-bottom: 96px; }
+  }
+</style>
+</head>
+<body>
+<div class="till">
+  <header class="bar"><h1>Linden Street<span>Till 1</span></h1><div class="end"><button class="ui-btn ui-btn--ghost ui-btn--lg ui-btn--icon" id="sound" aria-pressed="false" data-ui-press aria-label="Beep when scanning" data-ui-tip="Beep when scanning"><i data-ui-icon="bell"></i></button><button class="ui-btn ui-btn--ghost ui-btn--lg" id="holdbtn" data-ui-popover="holdpop" data-ui-align="end">Hold</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-ui-popover="heldpop" data-ui-align="end">On hold<span class="ui-count" id="heldn"></span></button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-ui-menu="staff" data-ui-align="end" aria-label="Who is serving"><i data-ui-icon="user"></i><span id="who">Priya</span></button></div></header>
+  <main class="scanview">
+    <section class="left" aria-label="This sale">
+      <div class="scanbox"><div class="ui-control"><i data-ui-icon="barcode"></i><span class="times" id="times" hidden></span><input class="ui-input" id="scan" role="combobox" aria-expanded="false" aria-controls="found" aria-label="Scan a barcode or type a name" placeholder="Scan, or type a name" autocomplete="off" spellcheck="false" data-ui-key="/"></div><div class="ui-listbox" id="found" role="listbox" aria-label="Products found" hidden></div></div>
+      <div class="now" id="now" role="status"></div>
+      <div class="got" id="got"></div>
+    </section>
+    <aside class="right" aria-label="Total and payment">
+      <div class="sumbox"><p id="itemn"></p><b id="sum"></b></div>
+      <button class="ui-btn ui-btn--primary pay" type="button" data-pay></button>
+      <div><h2>No barcode</h2><div class="keys" id="loose"></div></div>
+      <div class="tray"><h2>No scanner in this demo: press a product to scan it</h2><div class="keys" id="tray"></div></div>
+    </aside>
+  </main>
+  <div class="dock" data-ui-foot><div><span class="ui-muted" id="itemn2"></span><b id="sum2"></b></div><button class="ui-btn ui-btn--primary pay" type="button" data-pay></button></div>
+</div>
+<div class="ui-popover ui-popover--sheet" id="holdpop" popover><form id="holdform" class="ui-stack ui-stack--sm"><div class="ui-field"><label class="ui-label" for="holdname">Whose sale is it? <span class="ui-label__hint">Optional</span></label><input class="ui-input ui-input--xl" id="holdname" autocomplete="off" placeholder="Grace, blue coat"></div><button class="ui-btn ui-btn--primary ui-btn--xl">Hold this sale</button></form></div>
+<div class="ui-popover ui-popover--sheet ui-popover--flush heldpop" id="heldpop" popover aria-label="Sales on hold"><div id="heldlist"></div></div>
+<div class="ui-menu ui-menu--sheet" id="staff" popover><div class="ui-menu__label">Who is serving?</div><div id="stafflist"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="paybox" data-ui-strict aria-labelledby="payt"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="payt">Take payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="payx" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="paystep" id="payask"><p class="due"><span id="paywhat">To pay</span><b id="paysum"></b></p>
+      <button class="ui-btn ui-btn--primary pay" id="paycard" autofocus><i data-ui-icon="card"></i>Card</button>
+      <div><h3 id="cashh">Cash received</h3><div class="notes" id="paynotes" role="group" aria-labelledby="cashh"></div></div>
+      <form id="payother"><div class="ui-field"><label class="ui-label" for="otheramt">Another cash amount</label><div class="ui-row"><div class="ui-control ui-control--xl" style="flex:1"><span class="ui-control__affix">$</span><input class="ui-input" id="otheramt" inputmode="decimal" autocomplete="off" aria-describedby="othererr"></div><button class="ui-btn ui-btn--xl">Take it</button></div><p class="ui-error" id="othererr" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></form></div>
+    <div class="paystep" id="paywait" hidden><div class="waiting"><span class="ui-spinner" role="img" aria-label="Waiting"></span><p><b>Ask the customer to tap their card</b></p><p class="ui-muted" id="waitsum"></p><button class="ui-btn ui-btn--lg" id="paystop">Stop, use another way</button></div></div>
+    <div class="paystep" id="paydone" hidden><p class="due"><span id="donewhat"></span><b id="donesum"></b></p><div id="donehand"></div><p class="ui-muted" id="donehow" style="text-align:center"></p>
+      <button class="ui-btn ui-btn--primary pay" id="paynext">New sale</button><div class="ui-row" style="justify-content:center"><button class="ui-btn ui-btn--lg" id="payprint"><i data-ui-icon="receipt"></i>Print receipt</button><button class="ui-btn ui-btn--lg" id="payfix">Fix the payment</button></div></div>
+  </div></dialog>
+<script>
+  // Linden Street, a cafe that also sells coffee, food and gifts. Monday 28 December 2026, 10:42 am, till 1. All money in cents.
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+  const usd = (c) => ui.money(c / 100), sum = (a, f) => a.reduce((n, x) => n + f(x), 0), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const to5 = (c) => Math.round(c / 5) * 5; // cash has no 1 and 2 cent coins
+  const DRINK = [['Size', [['Regular', 0], ['Large', 70]]], ['Milk', [['Full cream', 0], ['Skim', 0], ['Oat', 80], ['Soy', 80]]], ['Coffee', [['As usual', 0], ['Extra shot', 80], ['Decaf', 0]]]];
+  const TOAST = [['How', [['As it is', 0], ['Toasted', 0], ['Toasted, butter', 50]]]];
+  // id, name, price, group, picture, tone, barcode, choices, also found as
+  const GOODS = [
+    ['fw', 'Flat white', 550, 'Coffee', 'cup', 'coffee', '', DRINK], ['la', 'Latte', 550, 'Coffee', 'tall', 'milk', '', DRINK], ['ca', 'Cappuccino', 550, 'Coffee', 'cup', 'milk', '', DRINK], ['lb', 'Long black', 500, 'Coffee', 'cup', 'coffee', '', [DRINK[0], DRINK[2]]],
+    ['es', 'Espresso', 420, 'Coffee', 'cup', 'slate', '', [DRINK[2]]], ['mo', 'Mocha', 620, 'Coffee', 'tall', 'coffee', '', DRINK], ['ch', 'Chai latte', 620, 'Coffee', 'tall', 'bake', '', DRINK.slice(0, 2)], ['bb', 'Batch brew', 480, 'Coffee', 'tall', 'slate', '', [DRINK[0]]],
+    ['il', 'Iced latte', 700, 'Cold drinks', 'glass', 'coffee', '', [DRINK[1]]], ['it', 'Peach iced tea', 650, 'Cold drinks', 'glass', 'bake', ''], ['oj', 'Orange juice', 750, 'Cold drinks', 'glass', 'milk', ''], ['sw', 'Sparkling water 500 ml', 450, 'Cold drinks', 'bottle', 'cool', '9300675024235'],
+    ['ba', 'Banana bread', 650, 'Food', 'slice', 'bake', '', TOAST], ['cr', 'Butter croissant', 580, 'Food', 'croissant', 'bake', '', TOAST], ['ac', 'Almond croissant', 720, 'Food', 'croissant', 'milk', '', TOAST], ['bm', 'Blueberry muffin', 620, 'Food', 'muffin', 'berry', ''],
+    ['cc', 'Choc chip cookie', 450, 'Food', 'cookie', 'bake', ''], ['ht', 'Ham and cheese toastie', 1250, 'Food', 'toastie', 'bake', ''], ['av', 'Avocado on sourdough', 1600, 'Food', 'slice', 'green', ''], ['gb', 'Granola bowl', 1450, 'Food', 'bowl', 'berry', ''],
+    ['hb', 'House blend beans 250 g', 1798, 'Shop', 'bag', 'coffee', '9312345000015', null, 'coffee'], ['db', 'Decaf beans 250 g', 1898, 'Shop', 'bag', 'green', '9312345000022', null, 'coffee'], ['bt', 'Breakfast tea, 50 bags', 1195, 'Shop', 'box', 'cool', '9312345000114'], ['dc', 'Dark chocolate 100 g', 695, 'Shop', 'box', 'slate', '9312345000206'],
+    ['sj', 'Strawberry jam 280 g', 895, 'Shop', 'jar', 'berry', '9312345000305'], ['sm', 'Stoneware mug', 2400, 'Shop', 'mug', 'cool', '9312345000404', null, 'cup'], ['kc', 'Travel cup 340 ml', 3200, 'Shop', 'tall', 'green', '9312345000411', null, 'keep reusable'], ['tb', 'Canvas tote bag', 1500, 'Shop', 'tote', 'milk', '9312345000503'],
+  ].map(([id, name, price, group, pic, tone, code, opts, also = '']) => ({ id, name, price, group, pic, tone, code, opts: opts || [], also }));
+  const good = (id) => GOODS.find((g) => g.id === id);
+  // A line: { k, id, n, pick: [index per choice], name and price for what is not in the list }
+  let key = 0;
+  const line = (id, n = 1, pick) => ({ k: ++key, id, n, pick: pick || good(id).opts.map(() => 0) });
+  const lineName = (l) => l.name || good(l.id).name;
+  const each = (l) => (l.id ? good(l.id).price + sum(good(l.id).opts, (o) => o[1][l.pick[good(l.id).opts.indexOf(o)]][1]) : l.price);
+  const lineSum = (l) => l.n * (each(l) || 0);
+  const chosen = (l) => (l.id ? good(l.id).opts.map((o, i) => (l.pick[i] ? o[1][l.pick[i]][0] : '')).filter(Boolean).join(', ') : l.note || '');
+  const same = (a, b) => a !== b && a.id && a.id === b.id && String(a.pick) === String(b.pick);
+  const SAMPLE = () => [line('fw', 2, [1, 2, 0]), line('ba', 1, [1]), line('hb')]; // $38.48
+  /** Draw a part again and leave the focus where it was. */
+  const redraw = (el, html) => { const f = el.contains(document.activeElement) ? document.activeElement.dataset.f : ''; el.innerHTML = html; if (f) (el.querySelector(`[data-f="${f}"]`) || el.querySelector('[data-f]'))?.focus({ preventScroll: true }); };
+  const DRAW = {
+    cup: '<path d="M8 15h20v7a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path class="n" d="M28 17h2.5a3.5 3.5 0 0 1 0 8H27.5M7 34h22M14 11c-1.5-2 1.5-3 0-5M21 11c-1.5-2 1.5-3 0-5"/>',
+    tall: '<path d="M11 13h18l-2 21H13z"/><path class="w" d="M10 9h20v4H10zM13 6h14l1 3H12z"/><path class="n" d="M12.5 20h15M13 27h14"/>',
+    glass: '<path d="M11 14h18l-2 20H13z"/><path class="w" d="M15 18l5-2 2 5-5 2zM20 25l5-1 1 5-5 1z"/><path class="n" d="M22 14l3-9h4"/>',
+    bottle: '<path d="M17 11h6v4c0 2 3 3 3 6v13a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 14 34V21c0-3 3-4 3-6z"/><path class="w" d="M16.5 6h7v5h-7zM14 22h12v7H14z"/>',
+    slice: '<path d="M9 16c-3-1-3-8 4-8h14c7 0 7 7 4 8v15a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z"/><path class="n" d="M15 17v.01M22 15v.01M25 21v.01M18 23v.01M14 27v.01M23 28v.01" stroke-width="2.6"/>',
+    croissant: '<path d="M5 28c0-11 7-18 15-18s15 7 15 18c-3 2-6 1-7-2-1-4-4-7-8-7s-7 3-8 7c-1 3-4 4-7 2z"/><path class="n" d="M10 15l4 7M17 10.5l1 8.5M23 10.5l-1 8.5M30 15l-4 7"/>',
+    muffin: '<path class="w" d="M11 21h18l-3 13H14z"/><path d="M9 21c-3-4 1-8 4-8 1-4 4-6 7-6s6 2 7 6c3 0 7 4 4 8z"/><path class="n" d="M17 24l1 8M23 24l-1 8M16 14v.01M22 12v.01M25 17v.01" /> ',
+    cookie: '<circle cx="20" cy="20" r="13"/><path class="n" d="M15 15v.01M23 13v.01M26 20v.01M19 21v.01M14 23v.01M22 27v.01" stroke-width="3.2"/>',
+    toastie: '<path d="M6 27L20 9l14 18z"/><path class="w" d="M5 27h30v4a1.5 1.5 0 0 1-1.5 1.5h-27A1.5 1.5 0 0 1 5 31z"/><path class="n" d="M15 21l3 3M20 17l4 5"/>',
+    bowl: '<path class="w" d="M6 19h28c0 8-5 14-14 14S6 27 6 19z"/><path d="M9 19c0-4 3-5 5-4 1-4 7-5 9-1 3-2 8 0 8 5z"/>',
+    bag: '<path d="M11 9h18l2 24a1.5 1.5 0 0 1-1.5 1.5h-19A1.5 1.5 0 0 1 9 33z"/><path class="w" d="M11 5.5h18V11H11zM14 18h12v9H14z"/><path class="n" d="M17 22.5h6"/>',
+    box: '<path d="M9 8h22v25H9z"/><path class="w" d="M9 14h22v11H9z"/><path class="n" d="M14 18h12M14 21.5h7"/>',
+    jar: '<path d="M11 13h18a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V15a2 2 0 0 1 2-2z"/><path class="w" d="M11 7h18v6H11zM9 19h22v9H9z"/><path class="n" d="M15 23.5h10"/>',
+    mug: '<path d="M8 10h19v19a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><path class="n" d="M27 15h2.5a4.5 4.5 0 0 1 0 11H27M8 15h19"/>',
+    tote: '<path d="M8 15h24l1.5 19h-27z"/><path class="n" d="M14 19v-7c0-7 12-7 12 0v7"/>',
+  };
+  const pic = (g) => `<svg class="pic t-${g.tone}" viewBox="0 0 40 40" aria-hidden="true">${DRAW[g.pic]}</svg>`;
+  const NOTES = [10000, 5000, 2000, 1000, 500], COINS = [200, 100, 50, 20, 10, 5], coinName = (d) => (d < 100 ? `${d}c` : `$${d / 100}`);
+  /** What people are likely to hand over: each amount rounded up to a note, never more than four with the exact one. */
+  const likely = (c) => { const e = to5(c); return [e, ...[...new Set([500, 1000, 2000, 5000, 10000].map((d) => Math.ceil(e / d) * d))].filter((x) => x > e).sort((a, b) => a - b).slice(0, 3)]; };
+  const breakUp = (c) => { const out = []; for (const d of [...NOTES, ...COINS]) while (c >= d) { out.push(d); c -= d; } return out; };
+  const handOver = (c) => `<ul class="hand" aria-label="Hand over">${breakUp(c).map((d) => `<li class="${d >= 500 ? 'note' : 'coin'}">${coinName(d)}</li>`).join('')}</ul>`;
+  /** "50", "50.5", "$1,250.00" to cents; null when it is not an amount */
+  const cents = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$|^\.\d{1,2}$/.test(s) ? Math.round(+s * 100) : null; };
+  // The newest line is on top. An unknown code is a line without a price until somebody gives it one.
+  const S = { no: 1047, last: 1047, times: 1, note: '', held: [{ name: 'Grace, forgot her purse', at: '10:31 am', no: 1044, lines: [line('bt'), line('sw', 2)] }],
+    lines: [line('hb'), line('dc', 3), line('sj'), line('fw', 2), line('bt')] };
+  const total = () => sum(S.lines, lineSum), items = () => sum(S.lines, (l) => l.n), open = () => S.lines.filter((l) => !l.id && l.price == null), scan = $('#scan'), found = $('#found'), small = matchMedia('(max-width: 900px)');
+  const beep = (ok) => { if ($('#sound').getAttribute('aria-pressed') !== 'true') return; try { const c = (beep.c ||= new AudioContext()), o = c.createOscillator(), g = c.createGain(); o.frequency.value = ok ? 1320 : 260; g.gain.value = .08; o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + (ok ? .08 : .35)); } catch { /* no sound here */ } };
+
+  const draw = (fresh) => {
+    const top = S.lines[0], bad = open().length, t = usd(total());
+    const now = $('#now'); now.className = `now${top && !top.id && top.price == null ? ' is-bad' : ''}`;
+    now.innerHTML = !top ? `<svg class="ui-icon" viewBox="0 0 20 20" style="width:40px;height:40px;stroke-width:.9" aria-hidden="true"><path d="M3 5v10M6 5v10M8.5 5v10M11 5v10M14 5v10M17 5v10"/></svg><div><b>Ready to scan</b><p>The next person, sale ${S.no}</p></div>`
+      : !top.id && top.price == null ? `<div><b>Not in the shop list</b><p>Code ${top.code}. Type its price and press Enter, or go on scanning and do it before paying.</p></div>`
+      : `${top.id ? pic(good(top.id)) : ''}<div><b>${lineName(top)}</b><p>${top.n > 1 ? `${top.n} at ${usd(each(top))} each` : top.id ? good(top.id).code || 'No barcode' : `Code ${top.code}, noted for the shop list`}</p></div><strong>${usd(lineSum(top))}</strong>`;
+    if (fresh) { void now.offsetWidth; now.classList.add('is-new'); }
+    redraw($('#got'), S.lines.length ? `<ul>${S.lines.map((l) => { const none = !l.id && l.price == null; return `<li data-k="${l.k}"${none ? ' class="is-bad"' : ''}><span class="count"><button type="button" data-d="-1" data-f="m${l.k}" aria-label="One fewer: ${lineName(l)}">${ui.icon('minus', 'sm')}</button><b>${l.n}</b><button type="button" data-d="1" data-f="p${l.k}" aria-label="One more: ${lineName(l)}">${ui.icon('plus', 'sm')}</button></span><span class="what">${lineName(l)}<small>${l.id ? good(l.id).code || 'No barcode' : l.code}</small></span><span class="each ui-num">${none ? '' : usd(each(l))}</span><span class="all ui-num">${none ? 'No price yet' : usd(lineSum(l))}</span><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--icon rm" type="button" data-rm data-f="r${l.k}" aria-label="Remove ${lineName(l)}">${ui.icon('x', 'sm')}</button></li>`; }).join('')}</ul>` : '');
+    $('#itemn').textContent = $('#itemn2').textContent = plural(items(), 'item'); $('#sum').textContent = $('#sum2').textContent = t; $('#holdbtn').hidden = !S.lines.length;
+    $$('[data-pay]').forEach((b) => { b.disabled = !S.lines.length; b.textContent = bad ? `Set ${bad === 1 ? 'the missing price' : `${bad} missing prices`}` : S.lines.length ? `Pay ${t}` : 'Pay'; });
+    scan.placeholder = top && !top.id && top.price == null ? 'Price, such as 4.50. Or scan the next item' : 'Scan, or type a name'; $('#times').hidden = S.times === 1; $('#times').textContent = `${S.times} ×`;
+  };
+  const front = () => { if (!small.matches) scan.focus({ preventScroll: true }); };
+  const put = (id) => { const n = S.times, old = S.lines.find((l) => l.id === id); S.times = 1; if (old) { old.n += n; S.lines.splice(S.lines.indexOf(old), 1); S.lines.unshift(old); } else S.lines.unshift(line(id, n)); beep(true); draw(true); shut(); scan.value = ''; $('#got').scrollTop = 0; };
+  const read = (code) => { const g = GOODS.find((x) => x.code === code); if (g) return put(g.id); const old = S.lines.find((l) => l.code === code), n = S.times; S.times = 1; if (old) { old.n += n; S.lines.splice(S.lines.indexOf(old), 1); S.lines.unshift(old); } else S.lines.unshift({ k: ++key, code, n, name: 'Unlisted item', price: null, pick: [] }); beep(false); draw(); shut(); scan.value = ''; };
+  const remove = (l) => { const at = S.lines.indexOf(l); S.lines.splice(at, 1); draw(); ui.toast(`${lineName(l)} removed`, { action: 'Undo', onAction: () => { l.n ||= 1; S.lines.splice(at, 0, l); draw(); } }); };
+
+  // ---- One field for the scanner and for people: digits are codes, letters look for a name, "3*" is "three of the next one"
+  const shut = () => { found.hidden = true; found.innerHTML = ''; scan.setAttribute('aria-expanded', 'false'); };
+  const nav = ui.listbox(scan, found, { pick: (o) => { if (!found.hidden) put(o.dataset.id); }, first: true });
+  const priceless = () => S.lines[0] && !S.lines[0].id && S.lines[0].price == null;
+  scan.oninput = () => {
+    const t = scan.value.trim(), many = t.match(/^(\d{1,2})\s*[*x×]$/i); if (many) { S.times = Math.max(1, +many[1]); scan.value = ''; shut(); draw(); return ui.say(`${S.times} of the next item`); }
+    if (!/[a-z]/i.test(t)) return shut();
+    const hits = GOODS.filter((g) => ui.matches(`${g.name} ${g.group} ${g.also}`, t)).slice(0, 6); found.hidden = false; scan.setAttribute('aria-expanded', 'true');
+    found.innerHTML = hits.length ? hits.map((g, i) => `<div class="ui-option" role="option" id="o${i}" data-id="${g.id}">${pic(g)}<span class="ui-option__text">${ui.mark(g.name, t)}</span><span class="ui-option__end ui-num">${usd(g.price)}</span></div>`).join('') : `<p class="none">Nothing called “${esc(t)}”. Try the barcode, or part of the name.</p>`; nav.refresh();
+  };
+  scan.onkeydown = (e) => {
+    const t = scan.value.trim();
+    if (e.key === 'Enter' && t && !/[a-z]/i.test(t)) { e.preventDefault(); const c = cents(t); if (/^\d{8,14}$/.test(t)) read(t); else if (priceless() && c) { S.lines[0].price = c; scan.value = ''; beep(true); draw(true); ui.say(`Price set, ${usd(c)}`); } else { ui.toast(priceless() ? 'Type a price, such as 4.50' : `No product has the number ${t}`, { kind: 'warn' }); scan.select(); } }
+    else if (e.key === 'Escape') { shut(); scan.value = ''; S.times = 1; draw(); }
+    else if (!t && (e.key === '+' || e.key === '-') && S.lines[0]) { e.preventDefault(); const l = S.lines[0]; if (e.key === '-' && l.n === 1) remove(l); else { l.n += e.key === '+' ? 1 : -1; draw(); ui.say(`${l.n} × ${lineName(l)}`); } }
+  };
+  scan.onblur = () => setTimeout(() => { if (document.activeElement !== scan) shut(); }, 150);
+  $('#got').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const l = S.lines.find((x) => x.k === +b.closest('li').dataset.k); if ('rm' in b.dataset || l.n + +b.dataset.d < 1) remove(l); else { l.n += +b.dataset.d; draw(); } };
+  $('#loose').innerHTML = ['fw', 'la', 'bb', 'cr', 'ba', 'cc'].map((i) => `<button type="button" data-id="${i}">${pic(good(i))}<span>${good(i).name}</span></button>`).join('');
+  $('#tray').innerHTML = `${['hb', 'dc', 'sj', 'sw', 'sm'].map((i) => `<button type="button" data-code="${good(i).code}">${pic(good(i))}<span>${good(i).name}</span></button>`).join('')}<button type="button" data-code="9399999000017"><span style="padding-left:6px">A code nobody knows</span></button>`;
+  $('#loose').onclick = (e) => { const b = e.target.closest('button'); if (b) { put(b.dataset.id); front(); } }; $('#tray').onclick = (e) => { const b = e.target.closest('button'); if (b) { read(b.dataset.code); front(); } };
+  $$('[data-pay]').forEach((b) => { b.onclick = () => {
+    const none = open()[0]; if (none) { S.lines.splice(S.lines.indexOf(none), 1); S.lines.unshift(none); draw(); scan.focus(); return; }
+    Pay(total(), `Sale ${S.no}, ${plural(items(), 'item')}`, () => { S.lines = []; S.no = ++S.last; draw(); front(); });
+  }; });
+  // ---- Sales on hold, and who is serving
+  const heldRows = () => { $('#heldn').textContent = S.held.length; $('#heldn').hidden = !S.held.length; $('#heldlist').innerHTML = S.held.length ? `<ul>${S.held.map((h, i) => `<li><button type="button" data-i="${i}"><b>${esc(h.name)}</b><span class="ui-num">${usd(Math.round(sum(h.lines, lineSum) * (100 - (h.off || 0)) / 100))}</span><small>${h.at}, ${esc(h.lines.map((l) => (l.n > 1 ? `${l.n} × ` : '') + lineName(l)).join(', '))}</small></button></li>`).join('')}</ul>` : '<p>Nothing on hold. “Hold” keeps a sale here while you serve the next person.</p>'; };
+  const hold = (name) => { const h = { name: name || `Sale ${S.no}`, at: '10:42 am', no: S.no, off: S.off || 0, lines: S.lines }; S.held.unshift(h); S.lines = []; S.open = S.off = 0; S.no = ++S.last; heldRows(); draw(); return h; };
+  $('#holdform').onsubmit = (e) => { e.preventDefault(); if (!S.lines.length) return; const h = hold($('#holdname').value.trim()); $('#holdname').value = ''; ui.hide($('#holdpop')); ui.toast(`${h.name} is on hold`, { action: 'Bring back', onAction: () => bring(S.held.indexOf(h)) }); };
+  const bring = (i) => { const h = S.held[i]; if (!h) return; S.held.splice(i, 1); if (S.lines.length) { const now = hold(''); ui.toast(`${now.name} was put on hold`); } S.lines = h.lines; S.no = h.no; S.off = h.off || 0; S.open = 0; heldRows(); draw(); ui.say(`${h.name} is open again`); };
+  $('#heldlist').onclick = (e) => { const b = e.target.closest('button'); if (b) { ui.hide($('#heldpop')); bring(+b.dataset.i); } };
+  $('#stafflist').innerHTML = ['Priya', 'Malik', 'Tom', 'Annika'].map((n, i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!i}" data-who="${n}"><i data-ui-icon="check"></i><span>${n}</span></button>`).join('');
+  $('#stafflist').onclick = (e) => { const b = e.target.closest('[data-who]'); if (!b) return; $$('#stafflist [data-who]').forEach((x) => x.setAttribute('aria-checked', x === b)); $('#who').textContent = b.dataset.who; ui.toast(`${b.dataset.who} is serving now. The sale stays open.`); };
+  // ---- Taking the payment, the same small window on every till. The full version is the option "Payment screen with change".
+  const Pay = (() => {
+    let due = 0, wait = 0, done = null, how = '';
+    const step = (id) => ['payask', 'paywait', 'paydone'].forEach((x) => { $(`#${x}`).hidden = x !== id; });
+    const paid = (kind, got) => {
+      const back = kind === 'cash' ? got - to5(due) : 0; how = kind === 'cash' ? 'Cash' : 'Card';
+      step('paydone'); $('#payx').hidden = true;
+      $('#donewhat').textContent = back ? 'Change' : 'Paid'; $('#donesum').textContent = usd(back || (kind === 'cash' ? got : due));
+      $('#donehand').innerHTML = back ? handOver(back) : ''; $('#donehow').textContent = kind === 'cash' ? (back ? `From ${usd(got)} in cash, for ${usd(to5(due))}` : 'In cash, exact amount') : 'By card, approved';
+      ui.say(back ? `Change ${usd(back)}` : 'Paid'); $('#paynext').focus();
+    };
+    const ask = () => { step('payask'); $('#payx').hidden = false; $('#paysum').textContent = usd(due); $('#otheramt').value = ''; $('#othererr').hidden = true;
+      $('#paynotes').innerHTML = likely(due).map((n, i) => `<button type="button" data-n="${n}">${usd(n).replace('.00', '')}${i ? '' : '<small>exact</small>'}</button>`).join(''); };
+    $('#paynotes').onclick = (e) => { const b = e.target.closest('button'); if (b) paid('cash', +b.dataset.n); };
+    $('#payother').onsubmit = (e) => { e.preventDefault(); const c = cents($('#otheramt').value), bad = c === null ? 'Type an amount, such as 45' : c < to5(due) ? `That is ${usd(to5(due) - c)} short` : ''; $('#othererr').hidden = !bad; $('#othererr span').textContent = bad; $('#otheramt').setAttribute('aria-invalid', !!bad); if (!bad) paid('cash', to5(c)); };
+    $('#paycard').onclick = () => { step('paywait'); $('#waitsum').textContent = `${usd(due)} is on the card terminal`; $('#paystop').focus(); ui.say('Ask the customer to tap their card'); wait = setTimeout(() => paid('card'), 1800); };
+    $('#paystop').onclick = () => { clearTimeout(wait); ask(); $('#paycard').focus(); };
+    $('#payfix').onclick = () => { ask(); $('#paycard').focus(); };
+    $('#payprint').onclick = () => ui.toast('Receipt printed');
+    $('#paynext').onclick = () => { const f = done, h = how; done = null; ui.close('paybox'); f(h); };
+    $('#paybox').addEventListener('close', () => { clearTimeout(wait); if (done && !$('#paydone').hidden) { const f = done, h = how; done = null; f(h); } });
+    return (sum, what, after, last = 'New sale') => { $('#paynext').textContent = last; due = sum; done = after; $('#paywhat').textContent = what; ask(); ui.open('paybox'); };
+  })();
+  const start = { unknown() { S.lines.unshift({ k: ++key, code: '9399999000017', n: 1, name: 'Unlisted item', price: null, pick: [] }); }, empty() { S.lines = []; } };
+  start[ui.state]?.(); heldRows(); draw();
+  addEventListener('load', () => { if (ui.state === 'by-name') { scan.focus(); scan.value = 'cho'; scan.oninput(); } else front(); });
+</script>
+</body>
+</html>

@@ -94,8 +94,8 @@ The panel is gone. One row under the tabs shows the state and the launch date, a
 ## Tested by agents, not by people
 
 - Feel: You are at work the moment it opens. As a newcomer you stand in the middle of other people's tasks.
-- Reached 10 of 10 goals, 1.3 presses on average, ease 5.7 of 7
-- Easy: Ticking your own task at both widths; Finding the most overdue task with one press
-- Hard: On a phone nothing says what the project is for until the details are opened; Key files are below the fold in the panel
+- Reached 10 of 10 goals, 1.3 presses on average, ease 5.4 of 7
+- Easy: Who is furthest behind, with one press at both widths; Adding a task: type, Enter, and the box is ready for the next one
+- Hard: On a phone the purpose and the checks took two presses, through a row that only names the launch date; Key files are below the fold in the panel
 - Still open: On a phone the row with state and launch date does not say that the purpose is behind it.
 - Verdict: ship

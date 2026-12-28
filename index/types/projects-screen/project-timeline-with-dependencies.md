@@ -86,11 +86,13 @@ No bars. The same tasks as a list by week, “Late or stuck” first. Each row h
 ## The same job elsewhere
 
 - phone: A list by week, dates in a sheet, and the effect on the end date before saving. See [Task dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
-- tablet: The same chart; bars move after a short hold, so that a swipe still scrolls.
+- tablet: The same chart; bars move after a short hold, so that a swipe still scrolls. See [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 - tv: The next four weeks without lines: phases as bars, the launch date and the days left in large type.
 
 ## Also consider
 
+- [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 - [Task dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md) in Task lists and task pages: A map of which task waits for which, and the one that holds up the most.
+- [Now, next, later roadmap](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/rough-road-map.md) in Gantt charts, roadmaps and goals: Three columns say what comes first, without promising dates. Customers see the same page.
 - [Team workload by week](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-workload-by-week.md): People down, weeks across: planned hours against the hours each person has.
 - [Project timeline](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/project-timeline-portal.md) in Client portal pages: All steps from start to finish, with dates, photos, today, and what each step needs.

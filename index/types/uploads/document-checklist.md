@@ -3,7 +3,7 @@
 
 A list of the documents you need, each with its own upload button and status.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Asking somebody for specific papers: opening an account, a loan, a new supplier or a new employee.
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 2. Press Upload on a row and choose the file. It uploads in the row and is sent by itself
 3. The row says "Being checked", and the focus moves to the missing side, or to the next open document
 4. A paper that is not right comes back as "Not accepted" with the reason under the file, an "Upload new file" button, and an email with the same words
-5. When nothing is open: "Everything is in" and when to expect the answer
+5. When nothing is open: "Everything is in" and when to expect the answer. A message says it too, because on a phone the title is out of sight by then
 
 ## Behaviour
 
@@ -89,12 +89,13 @@ One column. Status goes under the name and Upload fills the width. The camera is
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md): Named places show which photos you need; crop, swap or replace each in place.
 - [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
+- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 
 ## Tested by agents, not by people
 
-- Feel: Calm and very clear. It says what is missing, what is wrong with a paper, and when you are done.
-- Reached 8 of 10 goals, 2.2 presses on average, ease 6.2 of 7
-- Easy: Knowing what is left without thinking; Fixing the one paper that was sent back; Using a file that is already there for a second item: one press
-- Hard: Sending many papers together; On a phone the list is long, so the next open item can be below the screen
-- Still open: Several files dropped on a row: only the first is used, and a message says so. They are not sorted into the rows.
+- Feel: Calm. It says what is missing, what is wrong with a paper, and when you are done.
+- Reached 8 of 10 goals, 6 presses on average, ease 5.4 of 7
+- Easy: Knowing what is left without thinking; Putting right the one paper that came back; Using a file that is already there for a second item
+- Hard: Many papers together: one after another; On a phone the next open item can be below the screen
+- Still open: Several files dropped on a row: only the first is used, and a message says so.
 - Verdict: ship

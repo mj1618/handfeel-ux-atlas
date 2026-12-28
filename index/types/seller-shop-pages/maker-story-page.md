@@ -4,7 +4,7 @@
 The workshop and how things are made come first, with products in the story.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Handmade goods, food and small series, where the way it is made explains the price.
 - Avoid when: The seller resells goods, has no pictures of the work, or people come back often.
@@ -90,3 +90,12 @@ Picture of 250 px on top, then name, headline and text. "See all 48 items" acros
 - [Single-product home page](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/few-products-brand-story.md) in Shop home pages: One product you can buy at the top, then the reasons to buy it below.
 - [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md): Find out who is behind a company, and whether to trust them.
 - [Storefront with product grid](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md): A slim header with the seller, then all their products with kinds beside them.
+
+## Tested by agents, not by people
+
+- Feel: Warm and personal. It gives a reason to pay more, and the button lets a busy visitor skip it.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.8 of 7
+- Easy: Understanding who makes this and why it costs more; Jumping straight to the goods
+- Hard: Reaching the worst reviews takes three presses; The longest page, above all on a phone
+- Still open: Needs real pictures and good words. Without them this layout has nothing to show.
+- Verdict: ship-with-caveats

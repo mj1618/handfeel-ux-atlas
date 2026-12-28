@@ -89,8 +89,8 @@ Name and value on two lines, an arrow at the right, rows at least 64 px. The row
 ## Tested by agents, not by people
 
 - Feel: Reads like a list of answers. Looking is instant, changing takes a few more presses.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 6.2 of 7
-- Easy: Most questions are answered on the first screen; The old value is selected when a row opens, so you type over it; “Saved. Was $100.” with Undo stays in the row; The same steps and number of presses on a phone
-- Hard: Turning one thing on takes open, choose, Save, where a switch takes one press; Two changes in different topics took 7 presses, the most of all options
+- Reached 14 of 14 goals, 4.1 presses on average, ease 5.8 of 7
+- Easy: Most questions are answered on the first screen; The old value is selected when a row opens, so you type over it; “Saved. Was …” with Undo stays in the row; The same steps and number of presses on a phone
+- Hard: Three changes in three topics took 12 presses, the most at 1280 px; Two choices cannot be seen side by side
 - Still open: An unsaved choice blocks the other rows until you save or cancel
 - Verdict: ship

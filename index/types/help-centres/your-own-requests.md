@@ -4,7 +4,7 @@
 Everything you asked support, sorted by whose turn it is, with the thing they need on top.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Matters that take days: repairs, refunds, claims, account changes, business customers.
 - Avoid when: Questions are answered in minutes, or visitors have no account.
@@ -86,5 +86,14 @@ Lines put the status under the subject. In a request the needed thing is on the 
 
 - [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
-- [Help from your order](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
+- [Help with an order](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+
+## Tested by agents, not by people
+
+- Feel: Whose turn it is, in one look. It answers one question very well and no other.
+- Reached 4 of 10 goals, 2 presses on average, ease 3.6 of 7
+- Easy: State, amount and day were on the first screen; Without a photo it said to type the number instead, and that worked
+- Hard: No articles: a new problem becomes a request at once; What was tried before has to be typed
+- Still open: Not a help centre by itself: use it together with one of the start pages
+- Verdict: ship-with-caveats

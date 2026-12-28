@@ -87,6 +87,7 @@ The years become a row across the full width. The bar stays, and its parts stand
 
 - [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
 - [Founder letter page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/founder-letter-page.md): A signed letter in one column says why the company exists; plain facts follow.
+- [Stats strip with sources](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/figures-that-hold.md) in Testimonials and social proof: Four large figures in a row; press "How we count" to see what each one is based on.
 - [Goals scorecard](https://mj1618.github.io/handfeel-ui-library/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 
 ## Tested by agents, not by people

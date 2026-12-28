@@ -4,12 +4,12 @@
 Saved views stand as tabs above the table. A dot marks one you changed.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Three to eight views that a team uses every day.
 - Avoid when: There are dozens of views, or names are long: most would sit under "more".
 - Gains: One press to switch; Newcomers see which questions the team asks; Counts show where work is
-- Costs: Takes a row on every list page; Only a few fit, two on a phone; Looks like page sections, so changes and saving need clear words
+- Costs: Takes a row on every list page; Only a few fit, one or two on a phone; Looks like page sections, so changes and saving need clear words
 - Seen in: HubSpot, GitHub Projects, Notion, Stripe
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/views-as-tabs.html (add `?state=changed`, `?state=not-yours`, `?state=updated`, `?state=many`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-as-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-as-tabs-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - As many tabs as fit are shown, in the chosen order. The open view always has a tab: opened from "more", it takes the last place until another one is opened from there
 - The menu behind "more" has a search field that looks through all views and their makers
 - The view that opens first is a personal choice. "All invoices" cannot be changed or deleted
+- The Columns button here only shows and hides: a new column goes to the end. Add the column chooser panel or the column header menu when the order matters
 
 ## States
 
@@ -61,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The open view and one more fit; the rest are under "more" with search. Counts show on the open tab only. The save buttons take a line of their own across the width. Rows become cards with the fields of the view.
+One or two tabs fit, always with the open one; the rest are under "more" with search. Counts show on the open tab only. The save buttons take a line of their own across the width. Rows become cards with the fields of the view.
 
 ## Accessibility
 
@@ -90,3 +91,12 @@ The open view and one more fit; the rest are under "more" with search. Counts sh
 - [Saved views sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-the-sidebar.md): All views are listed on the left with live counts: favourites, mine and shared.
 - [Quick filter chips](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters/one-press-chips.md) in Filters: Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off.
 - [Tabs with a More menu](https://mj1618.github.io/handfeel-ui-library/index/types/tabs/rest-under-more.md) in Tabs: Tabs that do not fit go into a More menu at the end of the row.
+
+## Tested by agents, not by people
+
+- Feel: You see what the team asks of the list, and one press answers it. Changing something never felt risky.
+- Reached 8 of 10 goals, 1.9 presses on average, ease 5.7 of 7
+- Easy: One press to switch, and the count was there before pressing; The line "Changed, only you see it. Priya owns this view" answered who is affected; Reset came with Undo; An unnamed or double name was refused with a clear line, and a very long one was cut in the tab; Arrow keys, Down for the menu, and dragging tabs all worked
+- Hard: With 21 views only seven fit at 1280 px; the wanted one was behind "more"; On a phone one or two tabs fit, so switching takes two presses; With five views, the plus was my first press when I looked for more views. It saves a new one; Columns can be shown and hidden, but not put in order
+- Still open: Demo: views are forgotten when the page is loaded again
+- Verdict: ship

@@ -23,7 +23,7 @@
 .buy { position: sticky; top: 24px; display: grid; gap: 20px; }
 .buy h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; }
 .stars { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text); }
-.go { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 8px; align-items: start; } .go > .ui-btn { width: 100%; } .go > :only-child { grid-column: 1 / -1; } .go .ui-stepper { width: 116px; }
+.go { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 8px; align-items: start; } .go > .ui-btn { width: 100%; } .go > :is(:only-child, .ui-btn:first-child) { grid-column: 1 / -1; } .go .ui-stepper { width: 116px; }
 .have { grid-column: 1 / -1; }
 .sure { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: var(--lh-13); }
 .more details { border-top: 1px solid var(--line); } .more details:last-child { border-bottom: 1px solid var(--line); }
@@ -54,7 +54,8 @@ main:focus { outline: none; }
 .say { display: flex; gap: 8px; align-items: flex-start; } .say > .ui-icon { flex: none; } .say--good > .ui-icon { color: var(--good); } .say--warn > .ui-icon { color: var(--warn); } .say--bad > .ui-icon { color: var(--bad); }
 a.ui-link, button.ui-link { min-height: 24px; } .ui-crumbs a { display: inline-block; padding-block: 2px; } button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
 @media (max-width: 900px) { .bar { gap: 4px; height: 56px; padding: 0 8px; } .bar nav { display: none; } .bar__menu { display: inline-flex; } }
-@media (max-width: 720px) { .wrap { padding-inline: 16px; } .foot { margin-top: 48px; } button.ui-link, a.ui-link { min-height: 32px; } }
+.say .ui-link { display: inline-block; min-height: 0; padding-block: 4px; margin-block: -4px; }
+@media (max-width: 720px) { .wrap { padding-inline: 16px; } .foot { margin-top: 48px; } button.ui-link, a.ui-link { min-height: 32px; } .say .ui-link { min-height: 0; padding-block: 8px; margin-block: -8px; } }
 
 /* ---- Choosing a version ---- */
 .pick { display: grid; gap: 20px; }
@@ -124,12 +125,12 @@ a.ui-link, button.ui-link { min-height: 24px; } .ui-crumbs a { display: inline-b
     <ul class="sure"><li class="say"><i data-ui-icon="refresh sm"></i><span>Try it for 60 days. We collect it free.</span></li><li class="say"><i data-ui-icon="shield sm"></i><span>10 year guarantee on frame and motor.</span></li></ul>
   </section>
 </div>
-<div class="stick" id="stick" hidden><span class="ui-two"><b class="ui-num" id="stick-price"></b><small id="stick-words"></small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="stick-go">Add to basket</button></div>
+<div class="stick" id="stick" hidden><span class="ui-two"><span><b class="ui-num" id="stick-price"></b> <span class="ui-small ui-muted" id="stick-by"></span></span><small id="stick-words"></small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="stick-go">Add to basket</button></div>
 </main>
 <footer class="foot"><div class="wrap"><span>Larkfield Office Furniture</span><span>Free delivery in 1 to 3 working days</span><span>Free returns for 60 days</span><span>Prices include GST</span></div></footer>
 <dialog class="ui-dialog ui-dialog--drawer" id="basket" aria-labelledby="basket-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="basket-h">Basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="basket-body"></div><div class="ui-dialog__foot" id="basket-foot" hidden><span class="is-start">Total <b class="ui-num" id="basket-sum"></b></span><button class="ui-btn ui-btn--primary" data-toast>Go to checkout</button></div></dialog>
 <dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="menu" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Shop</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" aria-current="true"><span>Desks</span></a></li><li><a class="ui-nav__item" href="#x"><span>Chairs</span></a></li><li><a class="ui-nav__item" href="#x"><span>Lighting</span></a></li><li><a class="ui-nav__item" href="#x"><span>Storage</span></a></li><li><a class="ui-nav__item" href="#x"><span>For business</span></a></li></ul></div></dialog>
-<dialog class="ui-dialog ui-dialog--xl ui-dialog--full zoom" id="zoom" aria-labelledby="zoom-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="zoom-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><span class="pic" id="zoom-pic"></span></div><div class="ui-dialog__foot"><span class="is-start ui-muted ui-num" id="zoom-n"></span><button class="ui-btn" id="zoom-b"><i data-ui-icon="chevron-left sm"></i>Before</button><button class="ui-btn" id="zoom-f">Next<i data-ui-icon="chevron-right sm"></i></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--xl ui-dialog--full zoom" id="zoom" aria-labelledby="zoom-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="zoom-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><span class="pic" id="zoom-pic"></span></div><div class="ui-dialog__foot"><span class="is-start ui-muted ui-num" id="zoom-n"></span><button class="ui-btn" id="zoom-b"><i data-ui-icon="chevron-left sm"></i>Previous</button><button class="ui-btn" id="zoom-f">Next<i data-ui-icon="chevron-right sm"></i></button></div></dialog>
 <script>
 /* ==== Shared by all options of this type: the desk, its versions, its pictures, the basket ==== */
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -270,7 +271,7 @@ function gallery() {
   const g = $('#gal');
   if (noPics) { g.innerHTML = `<div class="none"><div class="line" style="width:100%">${svg('-110 -150 220 176', desk({ w: +v.s, d: v.size.d, h: 74, some: '' }) + `<path class="dim" d="M${-v.s / 2} -112v-6M${v.s / 2} -112v-6M${-v.s / 2} -115H${v.s / 2}"/>`)}</div><p><b>No photographs yet</b><br><span class="ui-muted">This drawing is to scale: ${v.s} cm wide, ${v.size.d} cm deep. Photographs follow in January.</span></p></div>`; return; }
   if (!$('.gal__strip', g)) {
-    g.innerHTML = `<div class="gal__main"><div class="gal__strip" id="strip">${SHOTS.map((s, i) => `<button type="button" data-i="${i}"></button>`).join('')}</div><div class="gal__go"><span class="ui-num" id="count"></span><button class="ui-btn ui-btn--icon" id="back" aria-label="Picture before">${ui.icon('chevron-left')}</button><button class="ui-btn ui-btn--icon" id="fwd" aria-label="Next picture">${ui.icon('chevron-right')}</button></div></div><div class="thumbs">${SHOTS.map((s, i) => `<button type="button" data-to="${i}" aria-label="${s.name}"></button>`).join('')}</div>`;
+    g.innerHTML = `<div class="gal__main"><div class="gal__strip" id="strip">${SHOTS.map((s, i) => `<button type="button" data-i="${i}"></button>`).join('')}</div><div class="gal__go"><span class="ui-num" id="count"></span><button class="ui-btn ui-btn--icon" id="back" aria-label="Previous picture">${ui.icon('chevron-left')}</button><button class="ui-btn ui-btn--icon" id="fwd" aria-label="Next picture">${ui.icon('chevron-right')}</button></div></div><div class="thumbs">${SHOTS.map((s, i) => `<button type="button" data-to="${i}" aria-label="${s.name}"></button>`).join('')}</div>`;
     $('#strip').addEventListener('scroll', () => { const i = Math.round($('#strip').scrollLeft / $('#strip').clientWidth); if (i !== at) { at = i; mark(); } });
     g.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.to) go(+t.dataset.to); else if (t.id === 'back') go(at - 1); else if (t.id === 'fwd') go(at + 1); else if (t.dataset.i) { zoom(+t.dataset.i); ui.open('zoom', t); } });
   }
@@ -292,25 +293,29 @@ function show(x) {
   $('#d-size').textContent = `${v.s} x ${v.size.d} cm, 2.8 cm thick, ${v.top.wood ? `solid ${v.t}` : `${v.t} laminate`}`; $('#d-kg').textContent = `${v.size.kg} kg in two boxes`;
   actions(); if (ui.state === 'default') history.replaceState(null, '', `#${v.key}`);
 }
+const most = () => Math.min(v.stock - (basket.lines.find((l) => l.key === v.key)?.n || 0), 10);
 function actions() {
-  const b = basket.lines.find((l) => l.key === v.key), have = b ? `<p class="have say say--good">${ui.icon('check')}<span>${b.n} of these in your basket. <button type="button" class="ui-link" data-ui-dialog="basket">See basket</button></span></p>` : '';
+  const kept = $('#go').contains(document.activeElement) && document.activeElement.id, b = basket.lines.find((l) => l.key === v.key), have = b ? `<p class="have say say--good">${ui.icon('check')}<span>${b.n} of these in your basket. <button type="button" class="ui-link" data-ui-dialog="basket">See basket</button></span></p>` : '';
   if ($('#go').contains(document.activeElement) && $('#go [data-busy]')) { $('#go .have')?.remove(); $('#go').insertAdjacentHTML('beforeend', have); return sticky(); }
   if (!v.made) $('#go').innerHTML = `<button class="ui-btn ui-btn--primary ui-btn--lg" disabled>Not made in this size</button>`;
-  else if (!can(v)) $('#go').innerHTML = `<form class="ui-stack ui-stack--sm" id="tell" novalidate><div class="ui-field"><label class="ui-label" for="mail">Tell me when it is back</label><div style="display:flex;gap:8px"><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" style="flex:1;min-width:0"><button class="ui-btn ui-btn--primary">Tell me</button></div><p class="ui-error" id="mail-e" hidden></p></div></form>`;
-  else $('#go').innerHTML = `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="qty" type="number" min="1" max="${Math.min(v.stock, 10)}" value="${Math.min(qty, v.stock)}" aria-label="Quantity"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${ui.icon('plus', 'sm')}</button></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add to basket</button>${have}`;
-  ui.enhance($('#go')); sticky();
+  else if (!can(v)) $('#go').innerHTML = `<form class="ui-stack ui-stack--sm" id="tell" novalidate><div class="ui-field"><label class="ui-label" for="mail">Tell me when it is back</label><div style="display:flex;gap:8px"><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" style="flex:1;min-width:0"><button class="ui-btn ui-btn--primary ui-btn--lg">Tell me</button></div><p class="ui-error" id="mail-e" hidden></p></div></form>`;
+  else if (most() < 1) $('#go').innerHTML = `<button class="ui-btn ui-btn--primary ui-btn--lg" disabled>All ${v.stock} are in your basket</button>${have}`;
+  else $('#go').innerHTML = `<div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="qty" type="number" min="1" max="${most()}" value="${Math.min(qty, most())}" aria-label="Quantity"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${ui.icon('plus', 'sm')}</button></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add to basket</button>${have}`;
+  ui.enhance($('#go')); if (kept) ($(`#${kept}`) || $('#go .have button'))?.focus(); sticky();
 }
-function add(btn) { qty = Math.max(1, +($('#qty')?.value) || 1); addWith(btn, () => { basket.add(lineOf(v, qty)); ui.say(`Added. ${basket.n()} in your basket`); }); }
+$('#go').addEventListener('input', (e) => { if (e.target.id === 'qty') qty = Math.max(1, Math.floor(+e.target.value) || 1); });
+function add(btn) { qty = Math.min(most(), Math.max(1, Math.floor(+$('#qty')?.value) || 1)); if ($('#qty')) $('#qty').value = qty; addWith(btn, () => { basket.add(lineOf(v, qty)); ui.say(`Added. ${basket.n()} in your basket`); }); }
 $('#go').addEventListener('click', (e) => { if (e.target.closest('#add')) add(e.target.closest('#add')); });
 $('#go').addEventListener('submit', (e) => { e.preventDefault(); const m = $('#mail'), ok = /^\S+@\S+\.\S+$/.test(m.value); m.setAttribute('aria-invalid', !ok); if (!ok) { $('#mail-e').hidden = false; $('#mail-e').textContent = 'Enter an email address, such as you@company.example'; m.focus(); return; } $('#go').innerHTML = `<p class="have say say--good" tabindex="-1">${ui.icon('check')}<span>We will write to ${ui.escape(m.value)} once, when it is back.</span></p>`; $('#go .have').focus(); });
-$('#stand').addEventListener('click', (e) => { const k = e.target.closest('[data-take]'); if (k) { pick.set(fromKey(k.dataset.take)); $('#go button:not([disabled])')?.focus(); } });
+$('#stand').addEventListener('click', (e) => { const k = e.target.closest('[data-take]'); if (k) { pick.set(fromKey(k.dataset.take)); $('#add')?.focus(); } });
 document.addEventListener('basket', () => actions());
 
 /* On a phone a slim bar keeps price and button once the real button is out of sight. */
 let seen = true; const narrow = matchMedia('(max-width: 860px)');
 new IntersectionObserver(([e]) => { seen = e.intersectionRatio > .8; sticky(); }, { threshold: [0, .8, 1] }).observe($('#go'));
-function sticky() { const on = narrow.matches && !seen; $('#stick').hidden = !on; document.body.classList.toggle('has-stick', on); $('#stick-price').textContent = cash(v.price); $('#stick-words').textContent = `${v.s} cm, ${v.top.name.toLowerCase()}, ${v.frame.name.toLowerCase()}`; const b = $('#stick-go'); if (!b.dataset.busy) b.textContent = can(v) ? 'Add to basket' : 'See choices'; }
-$('#stick-go').onclick = (e) => { if (can(v)) add(e.currentTarget); else $('#pick').scrollIntoView({ block: 'start' }); };
+function sticky() { const on = narrow.matches && !seen; $('#stick').hidden = !on; document.body.classList.toggle('has-stick', on); $('#stick-price').textContent = cash(v.price); $('#stick-by').textContent = !v.made ? 'not made' : can(v) ? `by ${short(v.arrives)}` : `sold out until ${short(v.back)}`; $('#stick-words').textContent = `${v.s} cm, ${v.top.name.toLowerCase()}, ${v.frame.name.toLowerCase()}`; const b = $('#stick-go'); if (!b.dataset.busy) b.textContent = !can(v) ? 'See choices' : most() < 1 ? 'See basket' : 'Add to basket'; }
+const short = (iso) => day(iso).replace(/^\S+ /, '');
+$('#stick-go').onclick = (e) => { if (can(v) && most() < 1) ui.open('basket', e.currentTarget); else if (can(v)) add(e.currentTarget); else $('#pick').scrollIntoView({ block: 'start' }); };
 const fold = () => $$('#more details').forEach((d, i) => { d.open = !narrow.matches || i === 0; }); fold(); narrow.addEventListener('change', () => { fold(); sticky(); });
 $('#to-revs').onclick = (e) => { e.preventDefault(); $('#reviews').open = true; $('#reviews').scrollIntoView({ block: 'start' }); $('#reviews summary').focus({ preventScroll: true }); };
 

@@ -4,12 +4,12 @@
 Shows what each thing cost when saved and costs now, and tells you at your price.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Prices and stock that move: travel, used goods, electronics, tickets, large furniture
 - Avoid when: Fixed prices and full shelves. Then most of the table says "Always the same"
 - Gains: What changed is on top, the rest is quiet; Your own price as the trigger; The page works while nobody looks at it
-- Costs: Teaches people to wait for a lower price; Needs price history, stock events and emails behind it; Dense: a table, not a shop window
+- Costs: Teaches people to wait for a lower price; Needs price history, stock events and emails behind it; Dense, and it helps with when to buy, not with which one
 - Seen in: eBay Watchlist, Google Flights tracked prices, Amazon Lists alerts
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/price-and-stock-watch-list.html (add `?state=dropped`, `?state=back-again`, `?state=nothing-changed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/price-and-stock-watch-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/price-and-stock-watch-list-phone.jpg)
@@ -19,14 +19,14 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title, under it "14 items, 8 with an alert. Last visit: Monday 14 December." At the right a button with the email rule: "One email a day at most".
 2. Only when an alert was met: a large box with picture, "The Halden costs $289 now", what was asked for, how long it lasts, Add to basket and Keep watching.
 3. Figures that filter: All, Cheaper than when saved, Back in stock, Nearly sold out, More expensive, Not available.
-4. Table: item with stock line, price and day when saved, price now in bold, difference, a line of the last 90 days with its lowest price, the alert, the buy button.
+4. Table: item with stock line, price and day when saved, price now in bold, difference, a line of the last 90 days with its lowest price, the alert (column head "Alert"), the buy button.
 5. Three groups: Changed since you saved it, No change, Not available now.
 
 ## Flow
 
 1. Open the page, or come from an email. What was asked for is on top.
 2. Look at the 90 days: press the line for a larger one, with each price and the day it began.
-3. Press the alert: any price drop, this price or less, back in stock (only when sold out), or nothing. The box suggests 10% below today, rounded to 5.
+3. Press the alert: any price drop, this price or less, back in stock (only when sold out), or nothing. "When it costs this or less" puts the cursor in the price field, which suggests 10% below today, rounded to 5.
 4. Save alert. The row shows "$700 or less" and a message repeats it.
 5. Buy, or press Keep watching to set the next lower price.
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Nearly sold out means 3 or fewer, and is counted, never made up.
 - More expensive is shown in grey, with the same care as cheaper.
 - Saving works before signing in and is kept on the device. After signing in the two sets are joined and doubles are dropped.
+- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button.
 
 ## States
 
@@ -88,3 +89,12 @@ Each row becomes a block: picture, name and stock, price now and the difference,
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/sort-and-compare.md) in Data tables: Click a column header to sort. Header, first column and totals stay in view.
 - [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
 - [Notification preferences](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences.md): Let someone choose which notifications they get, where, and when.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a small market report: what moved is on top, the rest keeps quiet.
+- Reached 8 of 12 goals, 2.3 presses on average, ease 3.5 of 7
+- Easy: Seeing which thing came down the most; Knowing which alerts are on; Setting a price of your own
+- Hard: Deciding which of several rivals to buy; Long way down on a phone
+- Still open: On a phone 14 items make a long page, and a message can cover a buy button for some seconds
+- Verdict: ship

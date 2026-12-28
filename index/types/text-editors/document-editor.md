@@ -87,4 +87,5 @@ The sheet fills the screen. A bar at the bottom, above the keyboard, has text st
 
 - [Block editor](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/block-editor.md): Every paragraph, list point and picture is a block you can add with /, move or change.
 - [Floating toolbar on selection](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/selection-toolbar.md): A clean page with no toolbar. Select words and a small one appears above them.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
 - [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.

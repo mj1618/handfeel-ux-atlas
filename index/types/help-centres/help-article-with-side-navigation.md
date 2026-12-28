@@ -4,7 +4,7 @@
 The article stands between a list of all articles and the headings of this page.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Readers who come from a search engine, and topics of 4 to 15 articles that belong together.
 - Avoid when: The article is a task done by hand, or it is shown inside the product.
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Notice, only for an old version, with a link to the current one
 4. The first sentence is the answer. Then sections, each with a heading that says what to do
 5. Windows or Mac as a switch inside the one section where they differ
-6. “Did this help?” with Yes and No
+6. “Did this help?” with Yes and No. Without the right column also Write to us and the phone number
 7. The articles before and after in the topic
 8. Right, 184 px: headings of this page, then a way to a person
 
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The list of articles folds into one line on top: “Wi-Fi and connection, 1 of 4”. Press it and the list opens in place. The headings are left out. From 860 to 1080 px the left list stays and the headings go.
+The list of articles folds into one line on top: “Wi-Fi and connection, 1 of 4”. Press it and the list opens in place. The headings are left out. From 860 to 1080 px the left list stays and the headings go. The way to a person moves below “Did this help?”, because the right column is gone.
 
 ## Accessibility
 
@@ -87,3 +87,11 @@ The list of articles folds into one line on top: “Wi-Fi and connection, 1 of 4
 - [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
 - [Article and blog post pages](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.md): Let someone read an article, or find one part of it, without distraction.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+
+## Tested by agents, not by people
+
+- Feel: Calm to read, and a wrong landing is put right in two presses from the list at the left.
+- Reached 8 of 10 goals, 2.1 presses on average, ease 4.8 of 7
+- Easy: Headings at the right jump to the place and mark it; Yes can be taken back
+- Hard: On a phone the list of articles is two presses deep; Four presses until a message is sent
+- Verdict: ship

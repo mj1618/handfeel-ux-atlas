@@ -24,7 +24,7 @@ Rebuild it with the product's own components.
 
 ## Flow
 
-1. Choose the subject. The person at the left, the length and the free times change with it.
+1. Choose the subject. The person at the left, the length and the free times change with it, and the page does not jump.
 2. The first day with a free time is already chosen. Choose another day or week, then a time.
 3. The button now reads "Book Thu 31 Dec at 10:30 am". Fill in name and number and press it.
 4. The right side turns into the confirmation: who calls, when, on which number, from which number, and what happens if the call is missed.
@@ -33,6 +33,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Everything is on one page. There is no step to go back to, and changing the time keeps the details.
+- Another subject keeps the chosen day if the new person has time on it. A time that is not free with them is dropped, and a line says so: "10:30 am is not free with Ivy. Pick another time on Thu 31 Dec." If the whole day is full, the first free day opens and the line names it.
 - Full and closed days stay in the row, cannot be pressed and say Full or Closed.
 - Pressing Book without a time: "Pick a time first" under the times, and the focus goes there. The button is never greyed out.
 - If somebody else took the time in the meantime: a message above the days names the closest free one with a button to take it. The details stay.
@@ -92,9 +93,8 @@ The person comes first in short, then the subject in one row, five days in one r
 
 ## Tested by agents, not by people
 
-- Feel: Calm and exact. The button says the day and time, and the page ends with a promise from a named person.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 4.8 of 7
-- Easy: Fixing a call on a set day; Changing one’s mind: move keeps the old time, cancel can be undone; Booking with the keyboard alone, arrows inside a group and Tab between groups
-- Hard: Writing something or finding a branch; Six presses, too much for a small question
-- Still open: A phone number with an extension written in letters is refused.
+- Feel: Calm and exact. The button carries the day and time, and a named person promises to call.
+- Reached 10 of 10 goals, 2 presses on average, ease 4.8 of 7
+- Easy: Fixing a call on a set day; Changing one’s mind: the old time stays booked until the new one is confirmed; Seeing which days are full or closed before pressing
+- Hard: Writing or finding a branch: both are at the end of the page; "A visit or a bill" invites people to book a call when a message would do; On a phone the days are one screen down, below the person
 - Verdict: ship

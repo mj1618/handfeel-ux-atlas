@@ -4,14 +4,14 @@
 Real requests under the box. Press one, change the marked word, send.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: New people, first runs and assistants that can do a known set of things
 - Avoid when: Daily users who know what to ask: the list takes room and is no longer read
 - Gains: Shows what is possible, with your own customers and dates; Little typing, which counts on a phone; People learn how much detail a good request has
 - Costs: Poor or old suggestions make the whole assistant look poor; Steers everybody to the same few questions; No way to say which file or record to read
 - Seen in: Nielsen Norman Group research (suggestions that fill the field for editing), Open WebUI (saved prompts with parts to fill in)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/start-from-examples.html (add `?state=after-an-answer`, `?state=new-account`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/start-from-examples.html (add `?state=filled`, `?state=after-an-answer`, `?state=new-account`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/start-from-examples.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/start-from-examples-phone.jpg)
 
 ## Anatomy
@@ -82,3 +82,11 @@ Rows wrap to two lines and are at least 48 px high. The other values sit right a
 - [Prompt home with templates](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/prompt-home-with-templates.md) in AI assistant pages: A start page with one large question box and ready-made examples to fill in.
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - [Voice input](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
+
+## Tested by agents, not by people
+
+- Feel: The fastest way to a first answer: press, change one name, send. No typing at all.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.8 of 7
+- Easy: The biggest debt was two presses away and needed no typing; Other customer names were offered right under the box; A press never sends, so a wrong pick costs one press
+- Hard: Nothing lets you name the file or record to read; A customer who is not among the four offered has to be typed; “Tran” fits two customers and it chose one without asking
+- Verdict: ship

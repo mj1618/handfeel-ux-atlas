@@ -4,12 +4,12 @@
 One sentence says who can open it. Choose a wider or narrower audience below.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products where a page is private, open to the company or open to anyone, and people must not get it wrong.
 - Avoid when: Every person needs a role of their own, or there is only one audience.
 - Gains: Answers who can see this in one line; Three choices instead of a list of names; Shows what changes before it changes
-- Costs: No say over single people; One more press to confirm; Needs a list of people for the first choice
+- Costs: No say over single people: combine it with a list; One more press to confirm; Needs a list of people for the first choice
 - Seen in: Google Drive (General access), Figma (Audience), Notion (General access)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/audience-first.html (add `?state=company`, `?state=anyone`, `?state=changing`, `?state=closing`, `?state=not-allowed`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/audience-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/audience-first-phone.jpg)
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If somebody else opened it to anyone, the small line says who, when, and how many visits there were since.
 - When the content has something sensitive (prices, personal data), name it before it is opened to anyone.
 - If an admin has switched an audience off, it stays in the list, disabled, with the name of the admin.
+- The top edge of the dialog stays in place when the lines about the change appear, so the choices do not move away from the pointer.
 
 ## States
 
@@ -86,3 +87,12 @@ A sheet from the bottom. The sentence stays on top, the role takes a line of its
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 - [Publish to the web](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/publish-to-web.md): Make a public page from a private document, with a preview of what everybody will see.
 - [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md) in Team members and invitations: Share one link, or let anybody with your company email join, within limits you set.
+
+## Tested by agents, not by people
+
+- Feel: Calm and hard to get wrong: read one sentence, choose, read what changes, confirm.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3.6 of 7
+- Easy: Who can see it now is answered without a press; Nothing opens up before a button that names the new audience is pressed
+- Hard: Three of the five goals are about one person, and it cannot do any of them; A long list of effects makes the phone sheet grow
+- Still open: Needs a list of people beside it, as in people-and-roles
+- Verdict: ship-with-caveats

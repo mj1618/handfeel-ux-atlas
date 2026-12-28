@@ -35,12 +35,12 @@ Rebuild it with the product's own components.
 - The message form asks for a name, an email address or phone number in one field, one optional detail and the message. Fields are checked when left and on Send; the first wrong one gets the focus.
 - The reply time is worked out from opening hours, not from a fixed promise: four opening hours after now, across nights, weekends and holidays, written as a clock time ("by 10:20 am tomorrow").
 - After Send the form gives way to a receipt: who has it, by when an answer usually comes, where it goes, a reference and the text itself. Add something extends the same message. The same text sent again is stopped with the first reference.
-- Email or phone number: with an @ it is checked as an address, otherwise it needs at least 10 digits. Spaces, dashes and brackets are fine and stay as typed.
+- Email or phone number: with an @ it is checked as an address, otherwise it needs 10 to 13 digits. Spaces, dashes, brackets and an extension ("ext 204") are fine and stay as typed.
 - If sending fails, nothing is emptied. The error stands directly above the button and names the phone number as another way.
 - A press on a phone number opens the dialler on a phone. On a computer it copies the number and says so.
 - The emergency strip has the same place and words on every visit: who it is for, day and night, the number as a button, and what to do first if it is dangerous.
 - Open or closed, waiting time and reply time are true at the moment the page opens. In production refresh them every minute; the demo stands still at 2:20 pm.
-- Request a callback offers as soon as possible, one window later today and two tomorrow. For a later day, link to a page where a call is booked.
+- Request a callback offers as soon as possible, one window later today and two on the next open day, all inside opening hours. When closed, only that day. Asked again, it keeps the number and says which call it replaces. For a later day, link to a page where a call is booked.
 
 ## States
 
@@ -92,9 +92,8 @@ One column: emergency strip, Phone with a full-width call button, chat and email
 
 ## Tested by agents, not by people
 
-- Feel: Plain and quick. Number, hours and form are there at once, and nothing has to be decided first.
-- Reached 8 of 10 goals, 1.3 presses on average, ease 4.9 of 7
-- Easy: Writing: the form is on the page and one press sends it; Seeing the hours of the week and of the holidays next to the number; Trusting it: the receipt says who has it, by when, and shows the text
-- Hard: Getting a call on a later day; Knowing which team reads the message; Finding which branch is closest
-- Still open: A phone number with an extension written in letters is refused.
+- Feel: Nothing to decide. Number, hours and form are there at once, and the receipt says who has it and by when.
+- Reached 8 of 10 goals, 1.3 presses on average, ease 5 of 7
+- Easy: Writing: the form is on the page and one press sends it; Reading the hours of the week and of the holidays next to the number; Fixing a mistake: each error says what to add, and the focus is on the first one
+- Hard: Getting a call later than tomorrow; Knowing whether the message reaches the people who handle payments; Finding the closest branch: postcodes have to be compared by eye
 - Verdict: ship

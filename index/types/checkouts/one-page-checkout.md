@@ -4,12 +4,12 @@
 Contact, address, delivery and payment on one page, with one Pay button.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most shops: guests who send one parcel to one address and pay by card.
 - Avoid when: A part has many choices of its own, such as time slots, several addresses or gift options. Then give each part its page.
 - Gains: Everything is in view, so people can judge the effort; The browser can fill in the whole form at once; No loading between parts, and nothing to click but Pay
-- Costs: Looks long on a phone: about four screens; All mistakes turn up together at the end unless fields are checked as they are left; Delivery prices must update while the address is typed
+- Costs: Long on a phone: a bit over two screens; All mistakes turn up together at the end unless fields are checked as they are left; Delivery prices must update while the address is typed
 - Seen in: Shopify (the standard layout), WooCommerce Checkout block
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/one-page-checkout.html (add `?state=empty`, `?state=errors`, `?state=abroad`, `?state=gift-card`, `?state=refused`, `?state=paid`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/one-page-checkout.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/checkouts/previews/one-page-checkout-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Bar with the shop’s name and "Back to basket". No other links
-2. Left column, about 640 px, four parts with a line between them: Contact, Delivery address, Delivery, Payment
+2. Left column, about 640 px, four parts with a line between them: Contact, Delivery address, Delivery day, Payment
 3. Contact: email, mobile (optional, with the reason)
 4. Address: country first, name, street, unit (optional), suburb, state, postcode
 5. Delivery: a list with the arrival day in front, the kind below, the price at the right
@@ -95,3 +95,11 @@ One column. The summary is a folded line under the bar, "Your order, 3 items, $1
 - [Accordion checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/accordion-checkout.md): All steps on one page, one open at a time. Finished ones fold to a line.
 - [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
 - [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+
+## Tested by agents, not by people
+
+- Feel: Long but honest: you see all of it, fill it in and press once.
+- Reached 8 of 8 goals, 2.5 presses on average, ease 5.1 of 7
+- Easy: From nothing typed to paid with one button, and only 10 fields to type; A refused card left every other field as it was, with the reason right above the card number; Changing the day moved the total and the amount on the button at once
+- Hard: On a phone the form is about 2.3 screens long, so the Pay button is far from the first field; A wrong field at the top is out of view when you press Pay; the box with links above the button makes up for it
+- Verdict: ship

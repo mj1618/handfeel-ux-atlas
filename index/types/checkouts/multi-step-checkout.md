@@ -4,7 +4,7 @@
 Details, delivery and payment are separate pages, with the steps shown on top.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Orders with more to decide: gifts, time slots, long addresses, large sums, first purchases.
 - Avoid when: A few fields would do. Three pages for a download or a single small item feel like work.
@@ -86,3 +86,11 @@ The steps shrink to lines, with words only on the present one: "2 Delivery". The
 - [Accordion checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/accordion-checkout.md): All steps on one page, one open at a time. Finished ones fold to a line.
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+
+## Tested by agents, not by people
+
+- Feel: Calm: one question per page, and what you answered stays readable above it.
+- Reached 8 of 8 goals, 3.5 presses on average, ease 6 of 7
+- Easy: On a phone the two delivery days fit one screen with the button; Changing the address from the payment page came straight back to payment; Back in the browser went one step back each time and lost nothing
+- Hard: Two presses more than one page for the same ten fields; At the start nothing tells what the payment page will ask
+- Verdict: ship

@@ -4,12 +4,12 @@
 A panel beside the table lists every column: tick, drag into order, pin to the left.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tables with more than about ten possible columns, arranged once and then used for weeks.
 - Avoid when: The table has five or six columns: leave it as it is.
 - Gains: Shows what exists, also what is hidden; The table changes while you choose; Order, visibility and fixed columns in one place
-- Costs: Takes about 320 px from the table while open; One more thing to find: the button must be in sight; Order in a list from top to bottom means left to right in the table
+- Costs: Takes about 320 px from the table while open; One more thing to find: the button must be in sight; Order in a list from top to bottom means left to right in the table; Holds one layout: it does not bring back an earlier one
 - Seen in: AG Grid, HubSpot, Stripe
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/pick-and-order-columns.html (add `?state=searching`, `?state=none`, `?state=many`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/pick-and-order-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/pick-and-order-columns-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Columns button above the table, pressed in while the panel is open
 2. Panel at the right, about 320 px: "Columns 8 of 22" and a cross
 3. Search field
-4. Group "Stays on the left", group "Scrolls": handle, tick, name; on hover or focus also up, down and pin
+4. Group "Pinned to the left", group "Not pinned": handle, tick, name; on hover or focus also up, down and pin
 5. Hidden columns below, in groups by subject: basics, dates, money, people, sending
 6. Foot: "Only you see this layout" and Reset
 
@@ -27,15 +27,15 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Press Columns: the panel opens and the table gets narrower, not covered
 2. Tick a hidden column: it is added at the end, the table scrolls to it and tints it for a moment
-3. Drag a row by its handle: a line shows where it lands. Dropped above the line "Scrolls", the column is fixed on the left
-4. Press the pin to fix or release without dragging
+3. Drag a row by its handle: a line shows where it lands. Dropped above the line "Not pinned", the column is pinned to the left
+4. Press the pin to pin or unpin without dragging
 5. Close the panel; the layout stays
 
 ## Behaviour
 
 - Every change shows at once. There is no Apply
 - The column that names the row cannot be hidden, but can be moved
-- At most three columns stay on the left; the fourth is refused with a reason
+- At most three columns can be pinned; the fourth is refused with a reason
 - Unticking takes the column out of the order; ticking it again puts it at the end
 - If the sorted column is hidden, sorting goes back to the standard
 - Search looks at column names and subjects and shows ticked and unticked together. Enter ticks the first one
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A sheet over the lower half, with the list visible and changing above it. Rows are cards there, so the panel decides which fields a card shows and in what order. Up and down are always visible, and there is no pin.
+A sheet over the lower half, with the list visible and changing above it. Rows are cards there, so the panel decides which fields a card shows and in what order. Up and down are always visible, and there is no pin. Moving a new field from the bottom to the top is one drag, or a press on up for every place.
 
 ## Accessibility
 
@@ -71,7 +71,7 @@ A sheet over the lower half, with the list visible and changing above it. Rows a
 ## Wording
 
 - "8 of 22", so people know there is more
-- "Stays on the left" and "Scrolls", not "Pinned" and "Unpinned"
+- "Pinned to the left" and "Not pinned"; the button says Pin or Unpin
 - "Only you see this layout"
 
 ## The same job elsewhere
@@ -86,3 +86,12 @@ A sheet over the lower half, with the list visible and changing above it. Rows a
 - [Column header menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/from-the-column-itself.md): Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 - [Display options menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/display-options.md): One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
 - [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/priority-columns.md) in Tables on small screens: The table keeps the columns that fit. Press a row to unfold the others.
+
+## Tested by agents, not by people
+
+- Feel: Everything the table could show is in one list, and the table answers while you tick.
+- Reached 4 of 10 goals, 1 presses on average, ease 3.3 of 7
+- Easy: "8 of 22" told me there was more; The table got narrower instead of being covered, so every change was in sight; The pin put State beside Customer in one press; A fourth pinned column was refused with a reason; Moving with the arrow keys worked and read out the new place
+- Hard: A new column goes to the end, so it nearly always has to be moved; On a phone the up button needs seven presses to bring a new field to the top; dragging is quicker; The up, down and pin buttons show only on hover or focus on a wide screen; Does nothing for getting back to an earlier arrangement
+- Still open: Demo: the layout is forgotten when the page is loaded again
+- Verdict: ship

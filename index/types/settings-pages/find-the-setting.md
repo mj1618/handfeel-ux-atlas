@@ -52,7 +52,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- / : go to the search box from anywhere, with the words selected
+- / : go to the search box, with the words selected. Inside a field it types a slash
 - Up, Down, Page Up, Page Down: move through the results while the typing cursor stays
 - Enter: open the marked result
 - Escape: clear the words and show all settings
@@ -93,8 +93,8 @@ The box stays under the top bar and does not open the keyboard by itself. The li
 ## Tested by agents, not by people
 
 - Feel: The quickest way when your words are in its list. When they are not, it offers its closest guesses or the topics.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 6.4 of 7
-- Easy: “send back”, “running low” and “2fa” all led to the right row first; It lands on the exact row with the old value selected; A refused value says what is still set; A typo (“shiping”) is forgiven and labelled as not exact
-- Hard: It is only as good as its synonyms; A field saves on Enter or when you leave it, which is not obvious on a phone; Extra task, three wrong lines of a bill: 8 presses at both widths, and “our number” put the order number first instead of the phone
-- Still open: A refused value stays in the box until you type a new one
+- Reached 14 of 14 goals, 3.4 presses on average, ease 6.2 of 7
+- Easy: “send back”, “postage”, “delivery”, “running low” and “2fa” all led to the right row first; It lands on the exact row with the old value selected; A refused value says what is still set; A lock and its reason are one search away
+- Hard: It is only as good as its synonyms and their order: a small change to the order sent “send back” to the wrong row until the words were sorted; A field saves on Enter or when you leave it, which is not obvious on a phone
+- Still open: “our number” gives the order number and the tax number, and not the phone; “shiping” gives the shipping updates before the price; A refused value stays in the box until you type a new one
 - Verdict: ship

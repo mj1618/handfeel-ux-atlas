@@ -4,12 +4,12 @@
 Eight topics as cards, each with the three articles people read most.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: 20 to 200 articles in 6 to 12 clear topics, and people who do not know what a thing is called.
 - Avoid when: You have only a handful of articles, or so many that a topic holds more than about 30.
-- Gains: Shows in one look what help there is; 24 articles are one press away, without typing; Easy to build and to keep up
-- Costs: People must guess the topic, and some questions fit two; Contact starts below the cards; The cards take a whole screen, and three on a phone if you keep them as cards
+- Gains: Shows in one look what help there is; 24 articles are one press away on a wide screen, without typing; Easy to build and to keep up
+- Costs: People must guess the topic, and some questions fit two; On a phone the articles are hidden behind the topic, one press more; The cards take a whole screen, and contact starts below them
 - Seen in: Shopify, Sonos, Slack
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/help-topics-grid.html (add `?state=topic-open`, `?state=known-problem`, `?state=article`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-topics-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/help-topics-grid-phone.jpg)
@@ -45,6 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Known problem: above the cards, and again on the topic it belongs to
 - Search without a match: offers to send the words as a question
 - Three articles in a topic: no “All articles” link
+- Article: the topics at the left, the text, “Did this answer your question?”, Write to us and the phone number
 
 ## Keyboard
 
@@ -81,3 +82,11 @@ The cards become lines of 68 px with the topic and a few words about it. All eig
 - [Help centre by product or audience](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-centre-by-product-or-audience.md): First pick your product or your role; then you see only the articles that fit.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
 - [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+
+## Tested by agents, not by people
+
+- Feel: Everything is in one look on a wide screen, and one press opens it. On a phone it is a plain topic list.
+- Reached 8 of 10 goals, 2 presses on average, ease 5.3 of 7
+- Easy: The right article was visible before the first press; The topics stay at the left inside an article
+- Hard: On a phone the articles are hidden until a topic is pressed; The first match is already chosen in the search list, so arrow down goes to the second
+- Verdict: ship

@@ -85,5 +85,6 @@ The list becomes one line under the top bar: "4 of 7 parts written", which opens
 ## Also consider
 
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
 - [Textarea with templates](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/filled-from-a-template.md) in Text fields: Pick a ready-made text, then press Tab to jump from blank to blank.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.

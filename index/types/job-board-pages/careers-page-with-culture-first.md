@@ -4,7 +4,7 @@
 Shows the people, a working day and the hard parts first, then the open jobs.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Employers people do not know, and work that many leave in the first months.
 - Avoid when: Visitors come back often, compare many employers, or you have nothing specific to say.
@@ -94,3 +94,11 @@ One column. The four people stay as two by two under the button. The good and th
 - [Open roles by department](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/open-roles-by-department.md): One page with every open job, in rows under the name of its team.
 - [Team page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/team-page.md) in About pages: Photos, names and job titles fill the page, grouped by department.
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+
+## Tested by agents, not by people
+
+- Feel: The only one that says what the work is like. As a way to find a job it costs one more press each time.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 5.2 of 7
+- Easy: "See 39 open jobs" is in the first screen, and a bar keeps it in reach further down; A working day leads straight to that job
+- Hard: Every search for a job starts with the jump, then a team has to be opened; The email alert sits under the last team, so it is found late; The page is more than five screens long on a phone
+- Verdict: ship

@@ -3,7 +3,7 @@
 
 Uploads run in a small corner panel while you keep working on other pages.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Dozens to thousands of files, or large ones such as video, that take minutes.
@@ -44,6 +44,8 @@ Rebuild it with the product's own components.
 - Stop asks first and says what stays: "282 photos are not uploaded yet. The 118 that are done stay."
 - Closing the tab while it runs shows the browser's own warning
 - The panel stays open at the end until it is closed. It opens by itself only when something is left to answer
+- Photos dropped on the page join the queue. A drop never opens the file in place of the page, which would end the whole upload
+- The panel changes all the time, so it waits while a button in it is held down
 
 ## States
 
@@ -94,8 +96,9 @@ A bar along the bottom edge with title, bar and time. A tap anywhere on it opens
 
 ## Tested by agents, not by people
 
-- Feel: You forget about it, which is the point. Problems wait politely in the panel while the rest goes on.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 5.9 of 7
-- Easy: Working on another page while hundreds of files go up; A cut connection: it says so and goes on by itself; Leaving out one file, with Undo
+- Feel: You forget about it, which is the point. Problems wait in the panel while the rest goes on.
+- Reached 10 of 10 goals, 4.3 presses on average, ease 6.1 of 7
+- Easy: Working on another page while a pile goes up; A cut connection: it says so and goes on by itself; Trying again or leaving out one file
 - Hard: Changing a photo that is already up; On a phone the open panel covers much of the page
+- Still open: A wrong photo cannot be replaced from the panel. It is in the tradeoffs.
 - Verdict: ship

@@ -236,12 +236,13 @@ const failed = () => `<div class="ui-alert ui-alert--bad">${I('cloud', '')}<div 
 const Page = { draw() {}, open: null }; let GATE = SHOP === 'loading' || SHOP === 'failed' ? SHOP : '';
 const title = () => { const h = $('#page h1'); if (h && !h.querySelector('button')) { h.tabIndex = -1; h.style.outline = '0'; return h; } return h?.querySelector('button'); };
 let OPENER = '';
+const byKey = (k) => $$(`[data-k="${k}"]`).find((e) => e.offsetWidth > 0);
 /* What opened a dialog may be gone when it closes: then the focus goes to the page title */
-$$('dialog').forEach((d) => d.addEventListener('close', () => setTimeout(() => { if (document.activeElement === document.body && !$('dialog[open]')) ((OPENER && $(`[data-k="${OPENER}"]`)) || title())?.focus({ preventScroll: true }); }, 60)));
+$$('dialog').forEach((d) => d.addEventListener('close', () => setTimeout(() => { if (document.activeElement === document.body && !$('dialog[open]')) ((OPENER && byKey(OPENER)) || title())?.focus({ preventScroll: true }); }, 60)));
 function draw() {
   const k = document.activeElement?.dataset?.k, id = document.activeElement?.id, at = document.activeElement?.selectionStart; Page.draw($('#page'));
   if ($('#accDlg').open) openAccount($('#accDlg').dataset.id, true);
-  if (document.activeElement === document.body && (k || id)) { const el = (k && $(`[data-k="${k}"]`)) || (id && document.getElementById(id)) || title(); if (el) { el.focus({ preventScroll: true }); if (at != null && el.setSelectionRange && el.type !== 'number') try { el.setSelectionRange(at, at); } catch { /* not a text field */ } } }
+  if (document.activeElement === document.body && (k || id)) { const el = (k && byKey(k)) || (id && document.getElementById(id)) || title(); if (el) { el.focus({ preventScroll: true }); if (at != null && el.setSelectionRange && el.type !== 'number') try { el.setSelectionRange(at, at); } catch { /* not a text field */ } } }
 }
 function openAccount(id, again) { if (!again) { AQ = ''; AMORE = 0; } if (Page.open && !again) return Page.open(id); $('#accDlg').dataset.id = id; $('#accT').textContent = acc(id).name; $('#accBody').innerHTML = accFull(id); if (!again) { ui.open('accDlg'); $('#accBody').scrollTop = 0; } }
 function openTx(id) { const t = DB.tx.find((x) => x.id === id), a = acc(t.acc); $('#txT').textContent = t.name;

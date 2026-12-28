@@ -4,12 +4,12 @@
 One large search field on top; the best answer appears in full while you type.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Thirty articles or more, and visitors who arrive with a problem in mind.
 - Avoid when: You have ten questions. Then a page with folding answers is less work and faster to read: faq-pages.
 - Gains: The shortest way for people who can name the problem: two words, then read; Many questions end in the results, without opening an article; Works the same with 40 articles and with 4,000; The searches that find nothing tell you what to write next
-- Costs: People who lack the word are left with the topics below; Poor without synonyms and tolerance for typing errors; Shows little of what help exists
+- Costs: People who lack the word are left with the topics below; Poor without synonyms: whole sentences find nothing if every word has to match; Shows little of what help exists
 - Seen in: Slack, Airbnb
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/ask-first.html (add `?state=results`, `?state=nothing-found`, `?state=known-problem`, `?state=article`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/ask-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/help-centres/previews/ask-first-phone.jpg)
@@ -35,9 +35,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Every word must fit somewhere: title first, then search words and topic, then the first sentence, then the steps
+- Articles with every word come first: title, then search words and topic, then the first sentence, then the steps. If none has every word, up to five with most of them follow, or with a third of them when one is in the title. The page says so
 - Search words are kept with each article, in the words of customers: “stuck” finds “Clear a paper jam”
-- One wrong, missing or swapped letter is forgiven in words of four letters or more. Small words (the, my, how, printer) are ignored
+- One wrong, missing or swapped letter is forgiven in words of four letters or more. Small words (the, my, how, cannot, need, thing, printer) are ignored
 - Results far weaker than the best one are left out
 - The open answer appears only when the match is good: in the title or the search words. Otherwise there are only lines
 - At most the best answer and 8 lines. More results mean more words are needed
@@ -48,9 +48,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Start: most asked, topics, contact
 - Results: count, open answer, lines
-- Nothing found: repeats the words, says what to try, and has the message to support ready with the words in it
+- Only near matches: “No article has all of these words. These come closest.”, and lines without an open answer
+- Nothing found: repeats the words, says what to try, gives the phone number, and has the message to support ready with the words in it. The contact lines below go away, because the message is the contact
 - Known problem: the notice stands above the title
-- Article: back to the results, title, for whom, date checked, text, “Did this answer your question?”, more on the topic
+- Article: back to the results, title, for whom, date checked, text, “Did this answer your question?”, Write to us and the phone number, more on the topic
 - Message sent: reference number and when the answer comes
 
 ## Keyboard
@@ -90,3 +91,12 @@ One column. The field stays at the top of the page and its text is 16 px, so the
 - [Help widget](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/in-the-corner.md): A Help button in the corner opens answers for this page, and a person if they fail.
 - [Searchable FAQ](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
 - [Team wiki pages](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md): Find how we do things here, see whether it is still right, and correct it when it is not.
+
+## Tested by agents, not by people
+
+- Feel: Quickest when you can say it: the answer opens under the field while you type.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.6 of 7
+- Easy: Whole phrases such as “how do I put new ink in the thing” found the right article; Going back from an article returned to the same words; Nothing found: the message was ready with the words in it
+- Hard: Says nothing about requests already sent; A vague phrase, “my printer is not printing anything”, put printing from a phone above the offline article
+- Still open: The order of results is only as good as the search words of each article
+- Verdict: ship

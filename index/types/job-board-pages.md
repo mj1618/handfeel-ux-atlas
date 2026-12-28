@@ -3,7 +3,7 @@
 
 Find a job that fits, read what it asks, and apply.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: careers page, job listings, open positions, open roles, vacancies, job search, jobs page, work with us, join us, recruitment site.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -14,49 +14,49 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have hundreds of jobs or many employers: **Job search with filters** (`job-search-with-filters`). Only pay, distance and hours cut 4,000 jobs down to 14. Every job needs those facts, or good ones disappear.
 - If people do not know you as an employer, or many leave in the first months: **Careers page, culture first** (`careers-page-with-culture-first`). It says what the work is like, good and hard, before the list. Keep the button to the jobs in reach all the time.
 - If people come back, and you know what they want from a profile or an earlier application: **Matched jobs feed** (`matched-jobs-feed`). It does the searching, but only earns trust if each job says what fits and what does not.
-- If the work is in shifts, and people fit it around school, care or another job: **Jobs by weekly availability** (`jobs-by-weekly-availability`). The week decides, not the title. Every job needs real shift times, so it does not suit office jobs alone.
+- If the work is in shifts, and people fit it around school, care or another job: **Jobs by weekly availability** (`jobs-by-weekly-availability`). The week decides, not the title. Every job needs real shift times, and somebody who looks for one trade is slower here.
 
 ## Compare
 
-| Option | First thing you see | Reading ten jobs in a row | Finding jobs that fit your life | Number of jobs it suits | What you have to keep right | On a phone |
-|---|---|---|---|---|---|---|
-| Open roles by department | All jobs, under team names | Slow: open, back, open | By town and hours only | 5 to 100 | Almost nothing | Good: long list, team strip |
-| Job list with detail panel | A list and one whole job | Best: the list never leaves | Fair: search, town, hours | 15 to 1,000 | Little | Two pages, with next and back |
-| Job search with filters | Search, filters, sorted results | Slow: open, back, open | Good, if you know your limits | 50 and up, best for thousands | Pay, hours and place, always | Good: filters in a sheet |
-| Careers page, culture first | People who work there | Slow, and the jobs are low | Town only, but honest expectations | 0 to 50 | Stories, survey and pictures | Long scroll, button stays |
-| Matched jobs feed | Jobs with reasons | Good: reasons first, text later | Best, once it knows you | 40 and up | Profiles, facts and fair rules | Good: one card at a time |
-| Jobs by weekly availability | Your week, then matching shifts | Fair: shifts compare at a glance | Best for shifts, ignores skills | 15 to 300 | Real shift times for every job | Good: tap the grid, then list |
+| Option | First thing you see | Reading ten jobs in a row | Finding one kind of work | Finding jobs that fit your life | Number of jobs it suits | What you have to keep right | On a phone |
+|---|---|---|---|---|---|---|---|
+| Open roles by department | All jobs, under team names | Slow: open, back, open | One press on its team | By town and hours only | 5 to 100 | Almost nothing | Good: long list, team strip |
+| Job list with detail panel | A list and one whole job | Best: the list never leaves | Best: type it, it opens | Fair: search, town, hours | 15 to 1,000 | Little | Two pages, with next and back |
+| Job search with filters | Search, filters, sorted results | Slow: open, back, open | Best: type it, or other words | Good, if you know your limits | 50 and up, best for thousands | Pay, hours and place, always | Good: filters in a sheet |
+| Careers page, culture first | People who work there | Slow, and the jobs are low | Two presses, after the jump | Town only, but honest expectations | 0 to 50 | Stories, survey and pictures | Long scroll, button stays |
+| Matched jobs feed | Jobs with reasons | Good: reasons first, text later | Poor, if your profile differs | Best, once it knows you | 40 and up | Profiles, facts and fair rules | Good: one card at a time |
+| Jobs by weekly availability | Your week, then matching shifts | Fair: shifts compare at a glance | Poor: a long A to Z | Best for shifts, ignores skills | 15 to 300 | Real shift times for every job | Good: tap the grid, then list |
 
 ## Options
 
 ### 1. Open roles by department (`open-roles-by-department`)
 
-One page with every open job, in rows under the name of its team. Best for: One company with 5 to 100 open jobs, whose visitors know roughly what they do. Avoid when: There are hundreds of jobs or many employers, or most jobs sit in one department.
+One page with every open job, in rows under the name of its team. Best for: One company with 5 to 100 open jobs, whose visitors know roughly what they do. Avoid when: There are hundreds of jobs or many employers, or most jobs sit in one department. In the test: One long, calm page. Everything is there, and the place, hours and pay line up so well that most rows need no opening.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/open-roles-by-department.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/open-roles-by-department.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/open-roles-by-department-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/open-roles-by-department.html)
 
 ### 2. Job list with detail panel (`job-list-with-detail-panel`)
 
-Jobs in a list at the left. Press one and all of it opens at the right. Best for: Reading and comparing many jobs in one sitting at a desk. Avoid when: There are fewer than about 15 jobs, or nearly everybody comes on a phone.
+Jobs in a list at the left. Press one and all of it opens at the right. Best for: Reading and comparing many jobs in one sitting at a desk. Avoid when: There are fewer than about 15 jobs, or nearly everybody comes on a phone. In the test: The quickest way through many jobs at a desk: press, read, press the next. Nothing is ever left behind.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-list-with-detail-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-list-with-detail-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-list-with-detail-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/job-list-with-detail-panel.html)
 
 ### 3. Job search with filters (`job-search-with-filters`)
 
-Search by word and town, then tick pay, hours and team to shorten the list. Best for: Boards with hundreds or thousands of jobs, and people who know their limits. Avoid when: There are fewer than about 50 jobs, or pay and hours are missing on many of them.
+Search by word and town, then tick pay, hours and team to shorten the list. Best for: Boards with hundreds or thousands of jobs, and people who know their limits. Avoid when: There are fewer than about 50 jobs, or pay and hours are missing on many of them. In the test: Heavy for 39 jobs and right for thousands. The counts take the guessing out of every filter.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-search-with-filters.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-search-with-filters.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/job-search-with-filters-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/job-search-with-filters.html)
 
 ### 4. Careers page, culture first (`careers-page-with-culture-first`)
 
-Shows the people, a working day and the hard parts first, then the open jobs. Best for: Employers people do not know, and work that many leave in the first months. Avoid when: Visitors come back often, compare many employers, or you have nothing specific to say.
+Shows the people, a working day and the hard parts first, then the open jobs. Best for: Employers people do not know, and work that many leave in the first months. Avoid when: Visitors come back often, compare many employers, or you have nothing specific to say. In the test: The only one that says what the work is like. As a way to find a job it costs one more press each time.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/careers-page-with-culture-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/careers-page-with-culture-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/careers-page-with-culture-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/careers-page-with-culture-first.html)
 
 ### 5. Matched jobs feed (`matched-jobs-feed`)
 
-Jobs picked for you, each with what fits and what does not. Best for: People who come back, on boards that know what they want and can do. Avoid when: It is a first visit without a profile, there are few jobs, or you cannot say why a job was picked.
+Jobs picked for you, each with what fits and what does not. Best for: People who come back, on boards that know what they want and can do. Avoid when: It is a first visit without a profile, there are few jobs, or you cannot say why a job was picked. In the test: Pleasant when the profile is right: the reasons replace reading. Somebody who wants something else is almost lost.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/matched-jobs-feed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/matched-jobs-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/matched-jobs-feed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/matched-jobs-feed.html)
 
 ### 6. Jobs by weekly availability (`jobs-by-weekly-availability`)
 
-New idea, not seen in a product yet. Tick when you are free, and see each job’s shifts against your week. Best for: Shift work in shops, care, warehouses and cafés, for people with a week that is partly taken. Avoid when: Most jobs are Monday to Friday, or shifts are not known before somebody starts.
+New idea, not seen in a product yet. Tick when you are free, and see each job’s shifts against your week. Best for: Shift work in shops, care, warehouses and cafés, for people with a week that is partly taken. Avoid when: Most jobs are Monday to Friday, or shifts are not known before somebody starts. In the test: The week does the sorting. "School hours" left three jobs that truly fit. For one trade it is the wrong tool.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/jobs-by-weekly-availability.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/jobs-by-weekly-availability.html)
 
 ## Pitfalls
@@ -73,8 +73,35 @@ New idea, not seen in a product yet. Tick when you are free, and see each job’
 - Silence. Say when an answer comes, and show that date with the application.
 - Losing the place in the list after reading one job.
 
+## Test results
+
+agent-driven browser session, same goals on every option, numbers for the final version. Presses count clicks and taps, not typed letters or scrolling. Places were pressed by position in the first round and by name in the last., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One company with up to about a hundred jobs: **Open roles by department**. Every goal reached without a wrong turn, one press to a job or a team, and no search or profile to keep up. The safe default.
+- Best for Reading and comparing many jobs at a desk: **Job list with detail panel**. Two jobs put aside in four presses at 1280 px, against six on the department page and seven on the culture page.
+- Best for Hundreds of jobs or many employers: **Job search with filters**. Pay, hours, time of day and team are filters, and each shows how many jobs it leaves. Two jobs were saved in three presses, and the alert keeps the whole search.
+- Best for Shift work around school, care or a second job: **Jobs by weekly availability**. School hours cut 34 jobs near by to three, and each shows its days. On the other pages the days are only in the job itself, or in a coarse filter.
+- Best for People who come back and have told you what they want: **Matched jobs feed**. The right job was the second card, with its reasons. Looking for anything outside the profile was the hardest goal of the whole test, ease 2 of 7 on a phone.
+- Best for An employer people do not know yet: **Careers page, culture first**. It alone shows a working day and the hard parts. It pays for that with one more press on nearly every goal, so use it when trust is the problem and not search.
+
+Goals:
+1. I have a few hours a week while the kids are in class, near Millbrook. Is there anything, and what would they want from me?
+2. That one. Send them my details, and be sure it arrived.
+3. I write software. Do they need somebody, and could I do it from my couch?
+4. Put two aside and get back to them later.
+5. Hard: nothing suits today. Have them tell me when something turns up, without looking every week.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Open roles by department | 5/5 | 2.4 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 5.8 | 0 |
+| Job list with detail panel | 5/5 | 2 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
+| Job search with filters | 5/5 | 2 | 5/5 | 6.8 | 5/5 | 2 | 5/5 | 6.6 | 0 |
+| Careers page, culture first | 5/5 | 3.2 | 5/5 | 5.2 | 5/5 | 3.2 | 5/5 | 5.2 | 0 |
+| Matched jobs feed | 5/5 | 2 | 5/5 | 6 | 5/5 | 2 | 5/5 | 5.6 | 0 |
+| Jobs by weekly availability | 5/5 | 2.8 | 5/5 | 5.4 | 5/5 | 3 | 5/5 | 5.2 | 0 |
+
 ## Often used with it
 
-[About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md)
+[About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories.md), [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Search results pages](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md), [Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=job-board-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.json

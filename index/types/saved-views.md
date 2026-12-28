@@ -3,8 +3,8 @@
 
 Come back to the same way of looking at a list, with only the columns you need.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: custom views, saved filters, view tabs, list views, column chooser, column picker, edit columns, show and hide columns, reorder columns, freeze columns, pin columns, resize columns, table settings, display options, view options.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+7 options, most useful first. Usefulness 72 of 100, which is how likely a normal product needs this. Also called: custom views, saved filters, view tabs, list views, column chooser, column picker, edit columns, show and hide columns, reorder columns, freeze columns, pin columns, resize columns, table settings, display options, view options, saved searches, filter presets, freeze panes, recent filters.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,12 +15,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the table has more than about ten columns to choose from: **Column chooser panel** (`pick-and-order-columns`). It shows all of them, and does choosing, ordering and fixing in one place. It combines with any of the view options.
 - If people often group, sort and switch fields, and order does not matter: **Display options menu** (`display-options`). All of it sits in one small menu, and each field is one press.
 - If people arrange columns as they do in a spreadsheet: **Column header menu** (`from-the-column-itself`). They act on the column they are looking at. Give them a panel too if there are many hidden columns.
+- If people keep rebuilding the same filters and never save them: **Recent views history** (`recent-views`). It keeps every arrangement without asking. Use it beside tabs or a menu, as it shares nothing.
 
 ## Compare
 
 | Option | Solves | Presses to switch or change | Seen without pressing | Holds comfortably | Shared with others | On a phone |
 |---|---|---|---|---|---|---|
-| Saved view tabs | Returning to a view | 1 | View names and counts | 3 to 8 views | Yes, per view | Two tabs, rest under more |
+| Saved view tabs | Returning to a view | 1 | View names and counts | 3 to 8 views | Yes, per view | One or two tabs, then more |
 | Column chooser panel | Choosing, ordering, fixing columns | 1 with the panel open | All columns, while open | Up to about 50 columns | No, personal layout | Half sheet under the list |
 | Saved views dropdown | Returning to a view | 2 | Name of this view | Hundreds of views | Yes, per view | Sheet with search |
 | Display options menu | Grouping, sorting, fields | 2 | A dot when changed | Up to about 25 columns | As the default | Sheet with large buttons |
@@ -32,37 +33,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Saved view tabs (`views-as-tabs`)
 
-Saved views stand as tabs above the table. A dot marks one you changed. Best for: Three to eight views that a team uses every day. Avoid when: There are dozens of views, or names are long: most would sit under "more".
+Saved views stand as tabs above the table. A dot marks one you changed. Best for: Three to eight views that a team uses every day. Avoid when: There are dozens of views, or names are long: most would sit under "more". In the test: You see what the team asks of the list, and one press answers it. Changing something never felt risky.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-as-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-as-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/views-as-tabs.html)
 
 ### 2. Column chooser panel (`pick-and-order-columns`)
 
-A panel beside the table lists every column: tick, drag into order, pin to the left. Best for: Tables with more than about ten possible columns, arranged once and then used for weeks. Avoid when: The table has five or six columns: leave it as it is.
+A panel beside the table lists every column: tick, drag into order, pin to the left. Best for: Tables with more than about ten possible columns, arranged once and then used for weeks. Avoid when: The table has five or six columns: leave it as it is. In the test: Everything the table could show is in one list, and the table answers while you tick.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/pick-and-order-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/pick-and-order-columns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/pick-and-order-columns.html)
 
 ### 3. Saved views dropdown (`views-in-a-menu`)
 
-The page title is a button that opens all views, with search and who made each. Best for: Many views made by many people, and products where every list needs views but space is short. Avoid when: There are three views used all day: tabs save a press each time.
+The page title is a button that opens all views, with search and who made each. Best for: Many views made by many people, and products where every list needs views but space is short. Avoid when: There are three views used all day: tabs save a press each time. In the test: Quiet page, and twenty views are as easy to reach as three once you know the title opens.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-in-a-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-in-a-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/views-in-a-menu.html)
 
 ### 4. Display options menu (`display-options`)
 
-One menu sets grouping, sorting, row height and, with on-off buttons, the columns. Best for: Task lists, deals and tickets that people regroup and re-sort several times a day. Avoid when: The order of columns matters, or there are more than about 25 of them.
+One menu sets grouping, sorting, row height and, with on-off buttons, the columns. Best for: Task lists, deals and tickets that people regroup and re-sort several times a day. Avoid when: The order of columns matters, or there are more than about 25 of them. In the test: The quickest way to switch fields on and off. It does not pretend to do more.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/display-options.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/display-options.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/display-options-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/display-options.html)
 
 ### 5. Column header menu (`from-the-column-itself`)
 
-Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize. Best for: People who know spreadsheets and change one column at a time. Avoid when: People must find columns they have never seen, or mostly use a phone.
+Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize. Best for: People who know spreadsheets and change one column at a time. Avoid when: People must find columns they have never seen, or mostly use a phone. In the test: Like a spreadsheet: you point at the column you mean. Exact, but one column at a time.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/from-the-column-itself.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/from-the-column-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/from-the-column-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/from-the-column-itself.html)
 
 ### 6. Saved views sidebar (`views-in-the-sidebar`)
 
-All views are listed on the left with live counts: favourites, mine and shared. Best for: Help desks, approvals and sales teams that work through queues all day on a wide screen. Avoid when: The product already has a wide sidebar, or the table needs every pixel.
+All views are listed on the left with live counts: favourites, mine and shared. Best for: Help desks, approvals and sales teams that work through queues all day on a wide screen. Avoid when: The product already has a wide sidebar, or the table needs every pixel. In the test: The fastest for jumping between many lists. You pay for it with a quarter of the width.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-the-sidebar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-in-the-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-in-the-sidebar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/views-in-the-sidebar.html)
 
 ### 7. Recent views history (`recent-views`)
 
-New idea, not seen in a product yet. Every filter and layout you use is kept by itself. Pick one to go back, or pin it. Best for: People who look into many different things and rarely think of saving a view first. Avoid when: A team needs shared, named views: use tabs or a menu, and add this beside them.
+New idea, not seen in a product yet. Every filter and layout you use is kept by itself. Pick one to go back, or pin it. Best for: People who look into many different things and rarely think of saving a view first. Avoid when: A team needs shared, named views: use tabs or a menu, and add this beside them. In the test: It had kept what I would never have thought of saving. Good company for tabs, no replacement.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/recent-views.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/recent-views.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/recent-views-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/recent-views.html)
 
 ## Pitfalls
@@ -76,6 +77,37 @@ New idea, not seen in a product yet. Every filter and layout you use is kept by 
 - A view called "New view 3". Suggest a name from its filters.
 - Adding a column out of sight at the far right. Scroll to it and mark it for a moment.
 - Changing or deleting a shared view without telling those who use it.
+- Offering saved views without a way to order columns, or a column chooser without saved views. They solve different halves of the job; large tables need one of each.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A team that uses three to eight views every day: **Saved view tabs**. One press and the names are always in sight; the dropdown needed two. Start with this one.
+- Best for Choosing, ordering and pinning columns in a big table: **Column chooser panel**. Four presses to put one column beside the name and remove another, with all 22 in sight. The column header menu took five, and the display menu could not do it.
+- Best for Dozens of views made by many people, and phones: **Saved views dropdown**. One of 21 views took two presses and a few letters, the same on a phone. It takes no room from the table.
+- Best for Working through queues all day on a wide screen: **Saved views sidebar**. The only one with one press to any of 21 views at 1280 px. On a phone it loses that and needs a scroll.
+- Best for Switching fields, grouping and sorting often, order does not matter: **Display options menu**. One press per field once open, and grouping in the same place. It failed the goal that asked for a column beside another.
+- Best for Changing one column in the place where you see it: **Column header menu**. The added column landed in the right place at once, and it is the only one with column widths. Many changes in a row are slow.
+- Best for Getting back to something nobody saved: **Recent views history**. Keeping an arrangement took no press at all, against two in the options with saved views. It cannot share, so add it beside tabs or a dropdown.
+- Best for A large table used by a team: take two: **Saved view tabs**. No option reached every goal. Options with views could not order columns, and column options could not bring back a view. Pair tabs or the dropdown with the column chooser panel.
+
+Goals:
+1. Bring back the list of what should be paid in the coming seven days
+2. I need to see which part of the country each client is in, right beside their name, and not who looks after them
+3. This arrangement is good. I want it again tomorrow in one go, and colleagues must not notice
+4. I made a mess of it. Put it back how it was
+5. Hard: a colleague once made one for our clients up north. It is somewhere among about twenty. Get it
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Saved view tabs | 4/5 | 1.8 | 5/5 | 5.8 | 4/5 | 2 | 5/5 | 5.6 | 1 |
+| Column chooser panel | 2/5 | 1 | 2/5 | 3.4 | 2/5 | 1 | 2/5 | 3.2 | 0 |
+| Saved views dropdown | 4/5 | 2 | 5/5 | 5.6 | 4/5 | 2 | 5/5 | 5.6 | 0 |
+| Display options menu | 1/5 | 0.8 | 2/5 | 2.8 | 1/5 | 0.8 | 2/5 | 3 | 0 |
+| Column header menu | 2/5 | 1.2 | 2/5 | 3.4 | 2/5 | 1.2 | 2/5 | 3.2 | 0 |
+| Saved views sidebar | 4/5 | 1.6 | 5/5 | 6 | 4/5 | 2 | 5/5 | 5.6 | 0 |
+| Recent views history | 3/5 | 1.8 | 4/5 | 4.8 | 3/5 | 1.8 | 4/5 | 4.8 | 0 |
 
 ## Often used with it
 

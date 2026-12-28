@@ -84,7 +84,7 @@ body { background: var(--surface); }
   .search { grid-template-columns: minmax(0, 1fr) 44px; gap: var(--sp-3) var(--sp-2); padding-bottom: var(--sp-3); }
   .search > .ui-field, .search > .swap { display: none; }
   .search__sum { display: flex; grid-column: 1 / -1; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: var(--sp-2) var(--sp-3); font: inherit; color: var(--text); text-align: left; background: var(--surface); border: 1px solid var(--line-field); border-radius: var(--r-lg); cursor: pointer; }
-  .search__sum .ui-two { flex: 1; }
+  .search__sum .ui-two { flex: 1; } .search__sum small { white-space: normal; }
   .search__sum b { font-weight: var(--fw-strong); }
   .search.is-open > .ui-field { display: grid; grid-column: 1 / -1; }
   .search.is-open > .ui-field:nth-of-type(1) { grid-column: 1; }
@@ -132,7 +132,8 @@ body { background: var(--surface); }
 .track > i.is-by { width: 2px; margin-left: -1px; background: var(--primary); }
 .leg { position: absolute; top: 50%; height: 26px; margin-top: -13px; display: flex; align-items: center; justify-content: center; font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--text); background: color-mix(in oklab, var(--accent) 20%, var(--surface)); border: 1px solid var(--accent); border-radius: var(--r-sm); white-space: nowrap; overflow: hidden; }
 .gap { position: absolute; top: 50%; height: 0; border-top: 2px dotted var(--line-field); }
-.gap span { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-size: var(--fs-12); line-height: 14px; color: var(--text-muted); white-space: nowrap; }
+.gap span { position: absolute; z-index: 3; left: 50%; bottom: 3px; padding: 0 var(--sp-1); transform: translateX(-50%); background: var(--surface); box-shadow: 0 0 0 1px var(--surface); font-size: var(--fs-12); line-height: 14px; color: var(--text-muted); white-space: nowrap; }
+.bar:hover .gap span { background: linear-gradient(var(--wash-1), var(--wash-1)), var(--surface); }
 .late { margin-top: var(--sp-4); }
 .far { display: flex; justify-content: flex-end; margin-top: var(--sp-3); }
 @media (max-width: 859px) {
@@ -377,7 +378,7 @@ function start() {
     setTimeout(() => { const w = $('#wait'); const late = flights(S.date).filter((f) => f.air === 'S'); w.innerHTML = `<i data-ui-icon="check-circle"></i><span>Southline has answered with ${plural(late.length, 'flight')}, from ${cash(Math.min(...late.map((f) => f.price.basic)) * S.pax)}.</span><button class="ui-btn ui-btn--sm" type="button" id="show-late">Show them</button>`; $('#show-late').onclick = () => { S.waiting.clear(); refresh(); $('#h1').focus({ preventScroll: true }); ui.say(plural(shown().length, 'flight')); }; }, 6000);
   }
   byId('flight').addEventListener('close', () => setTimeout(() => { if ($('#done').hidden && (document.activeElement === document.body || !document.activeElement)) ($(`[data-no="${open?.f.no}"]`) ?? $('#h1')).focus({ preventScroll: true }); }, 30));
-  const d = $('#date'); if (d) d.dataset.value = S.date;
+  const d = $('#date'); if (d) { d.dataset.value = S.date; d.closest('[data-ui-date]').uiSet?.(S.date); }
   wire(); if (typeof init === 'function') init(); refresh();
   if (ui.state === 'price-changed') { const f = flights(DAY).find((x) => x.no === 'SL 1411'); f.asked = true; const was = f.price.basic * S.pax; for (const k in f.price) f.price[k] += 22; refresh(); changed(f, alertHtml('warn', 'The price went up while you were choosing', `It was ${cash(was)}. It is now ${cash(f.price.basic * S.pax)} for ${people()}.`)); }
 }
@@ -396,7 +397,7 @@ function draw(list) {
   byId('ticks').innerHTML = `${ticks.map((t) => `<span class="${t === a1 ? 'is-last' : ''}${t === 1440 && a1 > 1440 ? ' is-day' : ''}" style="left:${pct(t)}%">${t === 1440 ? (a1 > 1440 ? shortDay(step(S.date, 1)) : '12 am') : hour(t)}</span>`).join('')}`;
   drawBy();
   const lines = ticks.map((t) => `<i class="${t === 1440 ? 'is-night' : ''}" style="left:${pct(t)}%"></i>`).join('') + (by ? `<i class="is-by" style="left:${pct(by)}%"></i>` : '');
-  const leg = (x, y, text) => (x >= a1 ? '' : `<span class="leg" style="left:${pct(x)}%;width:${pct(Math.min(y, a1)) - pct(x)}%">${text}</span>`);
+  const leg = (x, y, text) => (x >= a1 ? '' : `<span class="leg" style="left:${pct(x)}%;width:${pct(Math.min(y, a1)) - pct(x)}%">${(y - x) / (a1 - a0) < .055 ? '' : text}</span>`);
   const row = (f) => { const p = low(f), spare = by ? by - f.arr : 0, v = f.via;
     return `<li><button class="bar" type="button" data-no="${f.no}"><span><b>${times(f)}</b>${plus(f.arr)}<small>${AIR[f.air].name}, ${by && spare >= 0 ? `<span style="color:var(--text)">${spare ? `${span(spare)} to spare` : 'just in time'}</span>` : span(f.dur) + (v ? `, ${v.night ? 'overnight' : '1 stop'}` : '')}</small></span>
       <span class="track" aria-hidden="true">${lines}${v ? leg(f.dep, v.arr, span(v.arr - f.dep)) + `<span class="gap" style="left:${pct(v.arr)}%;width:${pct(Math.min(v.dep, a1)) - pct(v.arr)}%">${v.wait / (a1 - a0) > .1 ? `<span>${v.night ? (a1 > 1440 ? 'Night in Melbourne' : 'Night') : 'Melbourne'}</span>` : ''}</span>` + leg(v.dep, f.arr, span(f.arr - v.dep)) : leg(f.dep, f.arr, span(f.dur))}</span>
@@ -422,7 +423,7 @@ function init() {
   h.onpointerdown = (e) => { drag = true; h.setPointerCapture(e.pointerId); }; h.onpointerup = h.onpointercancel = () => { drag = false; };
   h.onpointermove = (e) => { if (!drag) return; const r = byId('axis').getBoundingClientRect(); setBy(a0 + ((e.clientX - r.left) / r.width) * (a1 - a0)); };
   h.onkeydown = (e) => { const n = { ArrowLeft: -15, ArrowDown: -15, ArrowRight: 15, ArrowUp: 15, PageDown: -60, PageUp: 60 }[e.key]; if (n) { e.preventDefault(); setBy(by + n); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); setBy(e.key === 'Home' ? a0 + 60 : a1); } };
-  byId('groups').onclick = (e) => { const b = e.target.closest('.bar'); if (b) return openFlight(flights(S.date).find((f) => f.no === b.dataset.no)); if (e.target.closest('#late')) { late = !late; refresh(); byId('late').focus(); } if (e.target.closest('[data-prev]')) setDate(step(S.date, -1)); };
+  byId('groups').onclick = (e) => { const b = e.target.closest('.bar'); if (b) return openFlight(flights(S.date).find((f) => f.no === b.dataset.no)); if (e.target.closest('#late')) { late = !late; refresh(); byId('late').focus(); } if (e.target.closest('[data-prev]')) { by = null; setDate(step(S.date, -1)); $('#h1').focus({ preventScroll: true }); } };
   $('#far button').onclick = () => { night = !night; refresh(); };
   let w = innerWidth; addEventListener('resize', () => { if ((w < 860) !== (innerWidth < 860)) refresh(); w = innerWidth; });
 }

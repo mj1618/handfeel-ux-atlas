@@ -92,6 +92,7 @@ One view at a time with a switch at the top: Edit, Draft, Live now. A bar at the
 
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md): No Save button. A line beside the title says Saving, Saved or Not saved.
+- [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md): See what changed in a text, say yes or no to each change, and go back if needed.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md): Save asks how far the change goes: new orders only, existing quotes too, or from a date.
 

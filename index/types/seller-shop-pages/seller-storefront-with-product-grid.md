@@ -4,7 +4,7 @@
 A slim header with the seller, then all their products with kinds beside them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sellers with twenty to several hundred ready-made things, and visitors who want to see more of the range.
 - Avoid when: There are three things for sale, or the seller mostly works to order.
@@ -98,3 +98,11 @@ One column. Kinds become a row that scrolls sideways, and the links to repairs a
 - [Seller panel on the product page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-panel-on-product-page.md): Press "Sold by" and the seller opens beside the product, not on a new page.
 - [All products grid](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md) in Shop home pages: The whole shop as one grid with prices; pressing a category filters it.
 - [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
+
+## Tested by agents, not by people
+
+- Feel: A shop first and a seller second. The quickest way to one product, and nothing has to be learned.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.2 of 7
+- Easy: Narrowing 48 items to 8 with one press; Reading rating, sales and sending time in one line; Ordering while the seller is away
+- Hard: Seeing goods and reviews at the same time; On a phone the reviews are below twelve products, and only the rating link leads there quickly
+- Verdict: ship

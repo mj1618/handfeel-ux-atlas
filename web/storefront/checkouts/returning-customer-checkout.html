@@ -88,7 +88,7 @@
   const pic = (name) => `<svg class="ui-art pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-${name}"/></svg>`;
   const lineList = () => `<ul class="lines">${ITEMS.map((i) => `<li>${pic(i.pic)}<div><b>${i.name}</b><small>${i.note}${i.qty > 1 ? `, ${i.qty} of them` : ''}</small></div><span class="ui-num">${money(i.qty * i.each)}</span></li>`).join('')}</ul>`;
   const goods = () => ITEMS.reduce((n, i) => n + i.qty * i.each, 0);
-  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}.${byId('ok') ? '' : ' What you typed is kept.'}`); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}.${byId('ok') ? '' : ' What you typed is kept.'}`, { kind: 'info' }); });
   /* A message that appears while the mouse button is down would move the button away from under it, so it waits for the click */
   let pressed = false; const settled = (fn) => { if (pressed) addEventListener('pointerup', () => setTimeout(fn, 30), { once: true }); else fn(); };
   addEventListener('pointerdown', () => { pressed = true; }, true); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { pressed = false; }, true);
@@ -148,7 +148,7 @@
     if (id === 'home') HOMES.push({ id: `h${HOMES.length}`, name: v('n-name'), line: v('n-line'), to: 'AU' }); else CARDS.push({ id: `c${CARDS.length}`, name: `Card ending ${d('n-num').slice(-4)}`, line: `Expires ${v('n-exp')}`, no: d('n-num').endsWith('0002') });
     choose(id, (id === 'home' ? HOMES : CARDS).at(-1).id);
   });
-  byId('not').addEventListener('click', () => ui.toast('This would sign Noor out and open an empty checkout for a guest.'));
+  byId('not').addEventListener('click', () => ui.toast('This would sign Noor out and open an empty checkout for a guest.', { kind: 'info' }));
   let paying = false;
   byId('go').addEventListener('submit', (e) => { e.preventDefault(); if (paying) return; paying = true; byId('pay').setAttribute('aria-busy', 'true'); byId('set').inert = true; ui.say('Paying. Please wait.'); setTimeout(() => card().no ? refused() : paid(), 1100); });
   /* The bank says no: the card's line opens with the reason, address and day stay as they are. A card ending 0002 is refused */
@@ -156,7 +156,7 @@
   function paid() {
     byId('main').innerHTML = `<div class="done"><h1 tabindex="-1" id="ok">Order 4471 is paid</h1><p>The receipt is on its way to noor@abernathy.example.</p><dl class="ui-dl ui-dl--rows"><div><dt>Arrives</dt><dd>${way()[1]}</dd></div><div><dt>Goes to</dt><dd>${esc(home().line)}</dd></div><div><dt>Paid</dt><dd class="ui-num">${money(total())}, ${card().name}</dd></div></dl>
       <p class="ui-row ui-row--wrap"><a class="ui-btn" href="#order" data-away="the order page">Follow this order</a><button class="ui-btn ui-btn--danger-quiet" id="undo">Cancel the order</button></p><p class="fine">You can cancel until 2:44 pm. After that it is packed.</p></div>`;
-    document.title = 'Order 4471 is paid'; document.querySelector('.bar [data-gone]').hidden = true; byId('ok').focus(); scrollTo(0, 0);
+    if (!matchMedia('(min-width: 861px)').matches) byId('sum').querySelector('details').open = false; document.title = 'Order 4471 is paid'; document.querySelector('.bar [data-gone]').hidden = true; byId('ok').focus(); scrollTo(0, 0);
     byId('undo').addEventListener('click', () => { byId('main').innerHTML = `<div class="done"><h1 tabindex="-1" id="ok">Order 4471 is cancelled</h1><p>${money(total())} goes back to ${card().name}, usually within 3 working days. Your basket still has the 3 items.</p><p><a class="ui-btn" href="#basket" data-away="the basket">Open the basket</a></p></div>`; byId('ok').focus(); });
   }
   const S = ui.state;

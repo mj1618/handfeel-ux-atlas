@@ -4,7 +4,7 @@
 Deals listed by what to do next and when: overdue, today, nothing planned, later.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Sellers with 10 to 80 deals of their own who call, write and meet people all day.
 - Avoid when: Managers want totals, or the team does not write down its next steps.
@@ -29,14 +29,14 @@ Rebuild it with the product's own components. Not tested yet.
 3. Choose how it went: Spoke, Left a message, No answer. Add a note if needed
 4. Choose the next activity: kind, then Tomorrow, Thursday, Monday, or any day and time
 5. Save: the row goes to its new day and the focus goes to the next row
-6. Instead of a next activity, mark the deal as won or lost
+6. Instead of a next activity, mark the deal as won or lost. Pressing the rest of the row opens the whole deal
 
 ## Behaviour
 
 - An activity can only be saved together with the next one, or by closing the deal. That is the point of this view
 - No answer, Left a message and Not sent yet fill in the same kind of activity for tomorrow
 - Within a day: by time, then without a time, then by value
-- Nothing planned stands before tomorrow and says how long ago it was
+- Nothing planned stands before tomorrow and says how long there was no contact: 16 days, no contact
 - Several rows never open at the same time
 - Undo puts back the activity, the note and the count of done ones
 
@@ -86,3 +86,12 @@ One column. Who and how on the first line with the time at the right, then the d
 - [Tasks grouped by due date](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/by-when.md) in Task lists and task pages: My tasks under Overdue, Today, This week and Later, moved with one key.
 - [My work today](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages/my-work-today.md) in App home pages: Lists your late tasks, today’s tasks and your meetings in the order of the day.
 - [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
+
+## Tested by agents, not by people
+
+- Feel: The best at forgotten customers, equally good on a phone. Anything else about a deal goes through the opened deal.
+- Reached 6 of 10 goals, 4 presses on average, ease 3.8 of 7
+- Easy: A filter named Nothing planned, with a Plan button on each row; After saving, the focus is on the next deal to plan
+- Hard: Starts with your own deals, so a colleague's deal seems to be missing; No totals anywhere
+- Still open: Escape does not close the form in a row; Cancel does.
+- Verdict: ship

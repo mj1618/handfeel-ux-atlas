@@ -3,7 +3,7 @@
 
 Let the right people see or change something, and be sure nobody else can.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 68 of 100, which is how likely a normal product needs this. Also called: share modal, share dialog, permissions dialog, invite dialog, link sharing, general access, access request, manage access, publish to web, access checker.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -12,63 +12,65 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people share work with colleagues and clients they can name: **Invite people with roles** (`people-and-roles`). It is the share dialog everybody expects. Start here and add the others when needed.
 - If a whole company, or anyone with the link, may open it: **General access selector** (`audience-first`). It says in one sentence who can open it, and what changes before you save. It fits above the list of people.
 - If it goes to people without an account, for a limited time: **Share link with expiry and password** (`link-with-limits`). The link ends by itself, can ask for a password and can be switched off.
-- If links get passed on to people who cannot open them: **Request access** (`ask-to-get-in`). The person asks once and the owner answers in two presses. Add it to every private space.
+- If links get passed on to people who cannot open them: **Request access** (`ask-to-get-in`). The person asks once and the owner answers in one press. Add it to every private space.
 - If your product has messages, comments or email in it: **Access check in a message** (`check-before-you-send`). It finds out who cannot open the document before the message leaves.
 - If access also comes from folders, projects or teams: **Access by source** (`where-access-comes-from`). It shows every way in, so taking access away really works.
+- If everybody may read it, like a help page or a job advert: **Publish to the web** (`publish-to-web`). It shows the public page before it is public, and later edits stay private.
 
 ## Compare
 
-| Option | Who gets in | Do they need an account | You know who opened it | Main risk | Starts from | Work to build |
-|---|---|---|---|---|---|---|
-| Invite people with roles | People and teams you name | Yes, or a guest account | Yes, by name | The list goes stale | The Share button | Medium |
-| General access selector | A group: added, company, anyone | Not for anyone with the link | Only inside the company | Opened too wide by mistake | The Share button | Low |
-| Share link with expiry and password | Whoever has the link | No | Times only, no names | The link is passed on | The Share button | Medium |
-| Request access | People who ask, one by one | Yes | Yes, by name | Requests wait unanswered | A page that will not open | Medium: both sides |
-| Access check in a message | The people you write to | Yes, or a guest account | Yes, by name | Access given in passing | A message | High: needs live checks |
-| Publish to the web | Everybody | No | Visits only | Private parts become public | The Share or Publish button | High: a second version |
-| Access by source | Shows who is in already | Does not matter | Yes, by name | More detail than most need | Manage access | High: must work out rights |
+| Option | Who gets in | Do they need an account | You know who opened it | Main risk | Shuts out one person | Starts from | Work to build |
+|---|---|---|---|---|---|---|---|
+| Invite people with roles | People and teams you name | Yes, or a guest account | Yes, by name | The list goes stale | Yes, unless a project lets them in | The Share button | Medium |
+| General access selector | A group: added, company, anyone | Not for anyone with the link | Only inside the company | Opened too wide by mistake | No | The Share button | Low |
+| Share link with expiry and password | Whoever has the link | No | Times only, no names | The link is passed on | No, only everybody at once | The Share button | Medium |
+| Request access | People who ask, one by one | Yes | Yes, by name | Requests wait unanswered | No, only refuses a request | A page that will not open | Medium: both sides |
+| Access check in a message | The people you write to | Yes, or a guest account | Yes, by name | Access given in passing | Only right after sending | A message | High: needs live checks |
+| Publish to the web | Everybody | No | Visits only | Private parts become public | No, only everybody at once | The Share or Publish button | High: a second version |
+| Access by source | Shows who is in already | Does not matter | Yes, by name | More detail than most need | Yes, closes every way in | Manage access | High: must work out rights |
 
 ## Options
 
 ### 1. Invite people with roles (`people-and-roles`)
 
-Add names, choose view, comment or edit, and see everyone who has access. Best for: Documents, projects, reports and records shared with people you can name, inside and outside the company. Avoid when: Everybody in the company may see it, or the readers have no account. Naming people is then only work.
+Add names, choose view, comment or edit, and see everyone who has access. Best for: Documents, projects, reports and records shared with people you can name, inside and outside the company. Avoid when: Everybody in the company may see it, or the readers have no account. Naming people is then only work. In the test: The dialog everybody expects. Adding and changing one person takes seconds, and each row says what just happened.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/people-and-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/people-and-roles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/people-and-roles.html)
 
 ### 2. General access selector (`audience-first`)
 
-One sentence says who can open it. Choose a wider or narrower audience below. Best for: Products where a page is private, open to the company or open to anyone, and people must not get it wrong. Avoid when: Every person needs a role of their own, or there is only one audience.
+One sentence says who can open it. Choose a wider or narrower audience below. Best for: Products where a page is private, open to the company or open to anyone, and people must not get it wrong. Avoid when: Every person needs a role of their own, or there is only one audience. In the test: Calm and hard to get wrong: read one sentence, choose, read what changes, confirm.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/audience-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/audience-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/audience-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/audience-first.html)
 
 ### 3. Share link with expiry and password (`link-with-limits`)
 
-One link with an end date and a password. See how often it was opened, or turn it off. Best for: Sending quotes, reports, files and photos to clients and others who have no account. Avoid when: You must prove who read it, or only named people may see it.
+One link with an end date and a password. See how often it was opened, or turn it off. Best for: Sending quotes, reports, files and photos to clients and others who have no account. Avoid when: You must prove who read it, or only named people may see it. In the test: Safe without thinking. The sentence under the link says exactly what a stranger gets and until when.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/link-with-limits.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/link-with-limits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/link-with-limits.html)
 
 ### 4. Request access (`ask-to-get-in`)
 
-Somebody without access asks for it. The owner lets them in or says no. Best for: Every product where links to private things get passed around. Avoid when: Things that are public, or so secret that even their existence must not show.
+Somebody without access asks for it. The owner lets them in or says no. Best for: Every product where links to private things get passed around. Avoid when: Things that are public, or so secret that even their existence must not show. In the test: Short on both sides. The person knows what happens next, the owner answers in one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/ask-to-get-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/ask-to-get-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/ask-to-get-in.html)
 
 ### 5. Access check in a message (`check-before-you-send`)
 
-Put a link in a message and see who cannot open it, before you send it. Best for: Products with messages, comments or email in them, where people share by sending a link. Avoid when: Your product does not know who gets the message, or everything is open to the whole team.
+Put a link in a message and see who cannot open it, before you send it. Best for: Products with messages, comments or email in them, where people share by sending a link. Avoid when: Your product does not know who gets the message, or everything is open to the whole team. In the test: It feels like ordinary mail that quietly notices a mistake before anybody else does.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/check-before-you-send.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/check-before-you-send.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/check-before-you-send-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/check-before-you-send.html)
 
 ### 6. Publish to the web (`publish-to-web`)
 
-Make a public page from a private document, with a preview of what everybody will see. Best for: Help pages, price lists, job adverts, reports and notes that start as an internal document. Avoid when: A few known people should read it. Use a link or an invitation.
+Make a public page from a private document, with a preview of what everybody will see. Best for: Help pages, price lists, job adverts, reports and notes that start as an internal document. Avoid when: A few known people should read it. Use a link or an invitation. In the test: Reassuring: the page strangers get is on screen before anything is public.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/publish-to-web.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/publish-to-web.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/publish-to-web-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/publish-to-web.html)
 
 ### 7. Access by source (`where-access-comes-from`)
 
-Shows how each person gets in: added, through the project, or by working here. Best for: Files and records in folders, projects or teams, where people get access without being invited to the item. Avoid when: Access is only given person by person. A plain list says it all.
+Shows how each person gets in: added, through the project, or by working here. Best for: Files and records in folders, projects or teams, where people get access without being invited to the item. Avoid when: Access is only given person by person. A plain list says it all. In the test: The only one that ends the doubt. It says why somebody is in and what is left after each press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/where-access-comes-from.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/where-access-comes-from.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/where-access-comes-from-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/where-access-comes-from.html)
 
 ## Pitfalls
 
 - A Copy link button that does not say who the link works for. People send it, and nobody can open it.
-- Removing somebody who still gets in through a folder, a team or the company link. Say so, or show every way in.
+- Saying Can no longer open this about somebody who still gets in through a folder, a team or the company link. Say what is left, or show every way in.
+- A list of names that stays open after a pick and covers the send button. The next press adds somebody nobody meant to invite.
 - Making something public with one press on a switch. Name the new audience in the button.
 - Closing the dialog and losing half-written invitations.
 - Showing the title of a private document to a person who has no access.
@@ -76,6 +78,35 @@ Shows how each person gets in: added, through the project, or by working here. B
 - Saying who opened a link when people did not sign in. You know times, not names.
 - Marking outsiders only by their email address. A label Outside next to the name is seen, an address is not.
 - Asking for a role before a person is chosen. Start with view and let the owner raise it.
+
+## Test results
+
+agent-driven browser session, same goals on every option. Presses are counted from the open dialog, typing is not counted, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Sharing with people you can name: **Invite people with roles**. A colleague added in two presses, one person’s role changed in two, and everybody else in view the whole time.
+- Best for Sending to a customer without an account: **Share link with expiry and password**. Two presses, with an end date and a password already set. It scored 7 of 7 where an invitation scored 5.
+- Best for Being sure somebody is out: **Access by source**. Three presses closed every way in. In the plain list the project still let him in, and the cure hit eight others.
+- Best for Not opening something too wide: **General access selector**. Answers who can see it without a press, and nothing changes before a button that names the audience.
+- Best for People who meet a closed door: **Request access**. One press by the person, one by the owner, and the wanted role is already chosen.
+- Best for Links sent in messages: **Access check in a message**. The missing access was seen and given with the send button, without opening a share dialog.
+- Best for A page for everybody: **Publish to the web**. The only one that shows what strangers will see first. The prices stayed out without a press.
+
+Goals:
+1. A colleague is missing. Make sure he is able to read it.
+2. A customer without an account with us has to read it too.
+3. Find out who is able to read it at this moment, and whether anyone from another firm is among them.
+4. One colleague has to rewrite a paragraph herself.
+5. Somebody has left the firm. Shut him out and be certain there is no other way in. (Hard case)
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Invite people with roles | 5/5 | 2 | 5/5 | 5.6 | 5/5 | 2.4 | 5/5 | 5.4 | 2 |
+| General access selector | 2/5 | 0.6 | 2/5 | 3.6 | 2/5 | 0.6 | 2/5 | 3.6 | 0 |
+| Share link with expiry and password | 3/5 | 1.2 | 3/5 | 4 | 3/5 | 1.2 | 3/5 | 4 | 2 |
+| Request access | 2/5 | 1 | 2/5 | 4 | 2/5 | 1 | 2/5 | 4 | 0 |
+| Access check in a message | 3/5 | 1.4 | 3/5 | 4.4 | 3/5 | 1.4 | 3/5 | 4.2 | 0 |
+| Publish to the web | 2/5 | 1 | 2/5 | 2.8 | 2/5 | 1 | 2/5 | 2.8 | 2 |
+| Access by source | 3/5 | 1.8 | 4/5 | 5 | 3/5 | 1.8 | 4/5 | 5 | 4 |
 
 ## Often used with it
 

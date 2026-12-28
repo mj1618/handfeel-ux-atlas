@@ -4,11 +4,11 @@
 Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Trains, coaches, ferries and shuttles that run all day, and people who travel the same way often
 - Avoid when: Prices differ widely between sellers and price is what people look for
-- Gains: The page opens at the hour people asked for; Tickets and total are there without opening anything; Trying the next departure takes one press or one arrow key; The kind of ticket is remembered from one departure to the next
+- Gains: The page opens at the hour people asked for; Tickets and total are there without opening anything; Trying the next departure takes one press or one arrow key; The kind of ticket is remembered, so its price can be compared from one departure to the next
 - Costs: The cheapest may be outside the part of the day in view; The first departure is chosen for people, who may not notice; The panel takes 40 percent of the width
 - Seen in: Deutsche Bahn (connections around a time with Earlier and Later, best price marked)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/departure-list-with-ticket-panel.html (add `?state=last-of-the-day`, `?state=loading`, `?state=price-changed`, `?state=none`)
@@ -21,14 +21,14 @@ Rebuild it with the product's own components. Not tested yet.
 3. Filters in one row: “Direct only”, “With 23 kg bag” (changes every price to the first fare that includes it), “Times and airlines” with the number of filters in use
 4. Left: a button “Show 5 earlier flights”, a heading with the day, the departures, a button “Show 3 later flights”
 5. A departure: times, airline and number, length and stops, lowest total, and under it “Cheapest”, “2 left” or the name of the fare
-6. Right, 440 px, a box that stays in view: times, day, length; the journey step by step; the fares as a list with one choice; total and “Continue”
+6. Right, 440 px, a box that stays in view: times, day, length; the journey step by step; the fares as a list with one choice; total and “Continue”, which stick to the bottom of the window when the journey is long
 
 ## Flow
 
-1. The page opens with the six departures from the hour asked. The first one is chosen and its tickets are in the panel
+1. The page opens with the six departures from the hour asked. The first one after that hour is chosen and its tickets are in the panel
 2. Pressing another departure fills the panel; the list does not move
 3. The person picks a kind of ticket. It stays chosen on the next departure
-4. “Show earlier flights” adds them above, and what was on screen stays where it was
+4. “Show 5 earlier flights” adds them above, and what was on screen stays where it was
 5. After the last departure the button says “Go on to Friday 19 February” and adds that day under its own heading
 6. “Continue” asks the airline once more before anything is held. Three answers: held, dearer, gone
 7. After it: “Price held until 3:20 pm”, the journey, the fare, the total, what comes next, and “Choose another flight”, which goes back to the same place in the list
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Always in order of departure. There is no other order; the cheapest is marked instead
 - A later departure that arrives first keeps its place in the order
 - Six at first, five more with each press; six or fewer left come all at once
-- If fewer than five leave after the hour asked, the last five of the day are shown
+- If fewer than five leave after the hour asked, the last five of the day are shown, and the first one after that hour is still the chosen one
 - If the remembered ticket is sold out on a departure, the cheapest one that is left is chosen there
 - Seats are shown only when four or fewer are left: “3 left”. A fare with fewer seats than travellers counts as sold out
 - A new hour, day or filter starts the list again, and the chosen departure is kept when it is still in view
@@ -63,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Change”, which opens the fields under it. Only the list is shown. A press opens the ticket as a page of its own, with “All departures” on top and the total with “Continue” fixed at the bottom. Going back lands on the same row.
+The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Change”, which opens the fields under it. Only the list is shown. A press opens the ticket as a page of its own, with “All departures” on top and the total with “Continue” fixed at the bottom. “All departures”, “Choose another flight” and the browser’s Back all land on the same row.
 
 ## Accessibility
 
@@ -93,3 +93,11 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - [Trip itinerary by day](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md) in My bookings and trips pages: One trip, day by day and hour by hour, with the ways between and the free time.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a station board with the ticket desk beside it. Moving from one departure to the next costs nothing.
+- Reached 8 of 10 goals, 4.9 presses on average, ease 4.3 of 7
+- Easy: Trying neighbouring departures with one press or an arrow key; The cheapest is marked in the list
+- Hard: A good flight before the asked hour is out of view until earlier ones are shown; On a phone the ticket is a page of its own, so comparing means going back and forth
+- Verdict: ship

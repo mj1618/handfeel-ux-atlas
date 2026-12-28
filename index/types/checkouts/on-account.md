@@ -4,7 +4,7 @@
 Companies give an order number instead of a card, and a manager approves.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Selling to companies, schools and councils that are invoiced and have rules on who may spend what.
 - Avoid when: Buyers pay for themselves, or small firms without order numbers. Offer cards beside it.
@@ -89,3 +89,12 @@ One column. The order folds to a line with the total; open it to change quantiti
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ui-library/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Payments in and reminders](https://mj1618.github.io/handfeel-ui-library/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+
+## Tested by agents, not by people
+
+- Feel: A proper company order: you know before sending who has to say yes.
+- Reached 6 of 8 goals, 1.3 presses on average, ease 5 of 7
+- Easy: Only two fields, and no card; Typing 20431 was enough, it became PO-20431; After a no from the manager everything was still filled in
+- Hard: There is no faster delivery to choose, so the goal with the early day failed; Sent is not bought: over $500.00 it ends with waiting for somebody else
+- Still open: No choice of delivery day. Add one if your trade customers need it
+- Verdict: ship-with-caveats

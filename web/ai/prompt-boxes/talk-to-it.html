@@ -82,7 +82,7 @@ function answer(q) {
   if (/remind|draft|write|letter|email/.test(t)) {
     const to = who ?? q.match(/\b(?:to|for)\s+((?:[A-Z][\w’']*\s?)+)/)?.[1].trim();
     if (to && !of) return [who ? `**${who} has nothing overdue,** so I wrote nothing.` : `**You have no customer called ${to},** so I wrote nothing.`, { from: 'From your customers and invoices, today' }];
-    const i = of ?? OVERDUE[0]; return [of ? `Here is a draft to **${i.who}**. I have not sent it.` : `You named nobody, so this draft is to **${i.who}**, late the longest. I have not sent it.`, { quote: reminder(i) }, { from: `From ${i.no}` }];
+    const i = of ?? OVERDUE[0]; return [of ? `Here is a draft to **${i.who}**. I have not sent it.` : `You named nobody, so this draft is to **${i.who}**, late the longest. I have not sent it.`, { quote: /short|friendly/.test(t) ? `Hi, a quick reminder: ${i.no} for ${money(i.sum)} was due on ${i.due}. When can we expect it? Thank you!` : reminder(i) }, { from: `From ${i.no}` }];
   }
   if (/compare|sales|sold|sell|buy|bought|revenue|best/.test(t)) {
     const said = MONTHS.map((m, i) => [t.indexOf(m.toLowerCase()), i]).filter(([at]) => at >= 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i), [a, b] = [said[0] ?? 11, said[1] ?? Math.max(0, (said[0] ?? 11) - 1)], x = sales(a, who), y = sales(b, who), up = Math.round((x / y - 1) * 100);

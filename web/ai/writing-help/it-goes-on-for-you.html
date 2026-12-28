@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inline autocomplete</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the writing field: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { box-sizing: border-box; max-width: 768px; margin: 0 auto; padding: 40px 24px; }
+  .wf { border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); }
+  .wf:has(> .wf__text > textarea:focus) { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .wf__text { position: relative; min-width: 0; }
+  .wf__text > textarea, .wf__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 16px 20px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wf__text > textarea { position: absolute; inset: 0; height: 100%; resize: none; overflow: hidden; outline: 0; border-radius: 12px; background: none; color: var(--text); }
+  .wf__text > textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wf__back { min-height: var(--min, 140px); color: transparent; }
+  .wf__back mark { padding: 3px 0; margin: 0; border-radius: 3px; font: inherit; color: transparent; background: none; box-shadow: none; text-decoration: none; }
+  .wf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; box-sizing: border-box; padding: 7px 8px; border-top: 1px solid var(--line); }
+  .wf__foot p { margin: 0; min-width: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .wf__foot > p:first-child, .wf__foot > [hidden] + p { padding-left: 12px; } .wf__foot .is-end { margin-left: auto; }
+  .steps { display: inline-flex; align-items: center; gap: 0; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .steps[hidden] { display: none; }
+  @media (pointer: coarse), (max-width: 640px) { .wf__foot .ui-kbd { display: none; } }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } .wf__text > textarea, .wf__back { padding: 14px 16px; line-height: 26px; } }
+  /* ---- this option: the words you see are drawn by the copy, so the grey ones can stand in line with yours ---- */
+  .wf__text > textarea { color: transparent; caret-color: var(--text); } .wf__text > textarea::placeholder { color: var(--text-muted); } .wf__text > textarea::selection { color: transparent; background: color-mix(in oklab, var(--accent) 30%, transparent); }
+  .wf__back { color: var(--text); } .ghost { color: var(--text-muted); } .stand::before { content: ""; display: inline-block; width: 1px; height: 20px; margin-right: -1px; vertical-align: -4px; background: var(--text); }
+  .wf__foot .ui-btn .ui-kbd { margin-left: 2px; } .wf__foot > .only { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; } .only[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="stage">
+  <div class="ui-field">
+    <label class="ui-label" for="text">Description <span class="ui-label__hint">Flat 5, 14 Alder Street</span></label>
+    <div class="wf" style="--min:168px">
+      <div class="wf__text"><div class="wf__back" id="back" aria-hidden="true"></div><textarea id="text" placeholder="Describe the flat" aria-describedby="tip"></textarea></div>
+      <div class="wf__foot"><div class="only" id="offer"><button class="ui-btn" type="button" id="take">Take it<kbd class="ui-kbd">Tab</kbd></button><button class="ui-btn ui-btn--ghost" type="button" id="one">One word<kbd class="ui-kbd" data-ui-kbd="mod+right"></kbd></button></div><p id="tip"></p><label class="ui-choice is-end"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>Suggestions</span></label></div>
+    </div>
+  </div>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* ---- the writing field: a real text area, with a copy of its words behind it that carries the marks. Your typing and its undo are never touched. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const text = $('#text'), back = $('#back');
+let marks = []; // [{ from, to, cls, id }]
+function paint() {
+  const t = text.value; let at = 0, h = '';
+  for (const m of [...marks].sort((a, b) => a.from - b.from)) { if (m.from < at || m.to > t.length || m.from >= m.to) continue; h += `${esc(t.slice(at, m.from))}<mark class="${m.cls}" data-m="${m.id ?? ''}">${esc(t.slice(m.from, m.to))}</mark>`; at = m.to; }
+  back.innerHTML = `${h}${esc(t.slice(at))}\u200b`;
+}
+/* Puts words in as if they were typed, so one undo takes them out again. */
+let byMe = false;
+function put(from, to, words) {
+  byMe = true; text.focus({ preventScroll: true }); text.setSelectionRange(from, to);
+  if (!document.execCommand(words ? 'insertText' : 'delete', false, words)) { text.setRangeText(words, from, to, 'end'); text.dispatchEvent(new Event('input', { bubbles: true })); }
+  byMe = false;
+}
+const words = (s) => (s.match(/\S+/g) ?? []).length;
+
+/* ---- this option: grey words after the cursor. Tab takes them, going on typing ignores them. ---- */
+const START = 'Sunny two-bedroom flat on the second floor of a quiet brick building. The balcony looks over the garden.\n\n';
+/* Sentences of the agency, and facts of this listing. A fact that is not in the listing is never guessed. */
+const LINES = [['Viewings are on Thursdays from 4 pm.', 1], ['The rent is $560 a week, paid monthly.', 1], ['The flat is available from 1 February.', 1], ['The living room gets sun for most of the day.'], ['Both bedrooms have built-in wardrobes.'], ['The kitchen has space for a small table.'], ['The balcony looks over the garden.'], ['Trams stop at the corner, and the shops are a four minute walk.'], ['The building has a lift and a shared laundry.'], ['There is space for bikes in the basement.'], ['Please call the office to book another time.'], ['We look forward to showing you around.'], ['It is a short walk to the park.']];
+const offerEl = $('#offer'), tip = $('#tip'), on = $('#on'); let ghost = null, timer = 0, no = -1;
+/* the sentence the cursor is in: where it starts */
+const startOf = (t, at) => { let i = at; while (i > 0 && !/[.!?\n]/.test(t[i - 1])) i--; while (i < at && /\s/.test(t[i])) i++; return i; };
+function guess() {
+  const t = text.value, at = text.selectionEnd; if (!on.checked || text.selectionStart !== at || (t[at] && t[at] !== '\n')) return null;
+  const from = startOf(t, at), so = t.slice(from, at); if (so.trim().length < 3 || from === no) return null;
+  const hit = LINES.find(([l]) => l.length > so.length && l.toLowerCase().startsWith(so.toLowerCase()) && !t.includes(l)); return hit ? { at, words: hit[0].slice(so.length), fact: hit[1] } : null;
+}
+function draw() {
+  const t = text.value; if (!ghost) back.innerHTML = `${esc(t)}\u200b`; else back.innerHTML = `${esc(t.slice(0, ghost.at))}<span class="ghost${document.activeElement === text ? '' : ' stand'}">${esc(ghost.words)}</span>${esc(t.slice(ghost.at))}\u200b`;
+  offerEl.hidden = !ghost; if (ghost) tip.textContent = ghost.fact ? 'From this listing' : '';
+}
+function offer(g, quiet) { ghost = g; draw(); if (g && !quiet) ui.say(`Suggestion: ${g.words.trim()} Tab to take it`); }
+function drop() { clearTimeout(timer); if (ghost) { ghost = null; draw(); } }
+function take(some) {
+  if (!ghost) return; const { at, words: all, fact } = ghost, bit = some ? all.match(/^\s*\S+/)[0] : all, rest = all.slice(bit.length); ghost = null; put(at, at, bit);
+  if (rest) offer({ at: at + bit.length, words: rest, fact }, true); else { draw(); tip.innerHTML = `Taken. ${ui.keyText('mod+z')} takes it out again`; }
+}
+text.addEventListener('input', () => {
+  const g = ghost; if (byMe) return draw(); clearTimeout(timer); tip.textContent = '';
+  /* typing the very letters that are offered keeps the rest standing */
+  const at = text.selectionEnd, typed = g && at > g.at ? text.value.slice(g.at, at) : ''; if (typed && g.words.toLowerCase().startsWith(typed.toLowerCase()) && g.words.length > typed.length) return offer({ ...g, at, words: g.words.slice(typed.length) }, true);
+  ghost = null; draw(); if (startOf(text.value, at) !== no) no = -1; timer = setTimeout(() => offer(guess()), 300);
+});
+text.addEventListener('keydown', (e) => {
+  if (e.isComposing || !ghost) return;
+  if (e.key === 'Tab' && !e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); take(); }
+  else if (e.key === 'ArrowRight' && (e.metaKey || e.ctrlKey) && !e.shiftKey) { e.preventDefault(); take(true); }
+  else if (e.key === 'Escape') { e.preventDefault(); no = startOf(text.value, ghost.at); drop(); tip.textContent = 'Hidden for this sentence'; }
+  else if (/^(Arrow|Home|End|Page)/.test(e.key)) drop();
+});
+text.addEventListener('pointerdown', () => { if (document.activeElement === text) drop(); }); text.addEventListener('focus', () => { if (ghost) setTimeout(() => { if (ghost && text.selectionEnd !== ghost.at) drop(); else draw(); }, 60); });
+text.addEventListener('blur', () => { clearTimeout(timer); if (ghost) draw(); });
+for (const [id, some] of [['#take', false], ['#one', true]]) { $(id).addEventListener('mousedown', (e) => e.preventDefault()); $(id).onclick = () => take(some); }
+on.onchange = () => { drop(); tip.textContent = on.checked ? '' : 'Nothing is suggested while you write'; if (on.checked) { text.focus(); offer(guess()); } };
+/* a swipe to the right on a phone takes the words too */
+let x0 = null; text.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true }); text.addEventListener('touchend', (e) => { if (ghost && x0 !== null && e.changedTouches[0].clientX - x0 > 60) take(); x0 = null; });
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state, so = { 'one-word-taken': 'Viewings are on Thursdays', taken: 'Viewings are on Thursdays from 4 pm.', ignored: 'Viewings are by appointment only', off: 'Viewings are', empty: null, 'nothing-known': 'The deposit is' }; no = -1; ghost = null; tip.textContent = ''; on.checked = s !== 'off';
+  text.value = s === 'empty' ? '' : START + (so[s] ?? 'Viewings are'); text.setSelectionRange(text.value.length, text.value.length); ghost = guess(); draw();
+  if (s === 'taken') tip.textContent = `Taken. ${ui.keyText('mod+z')} takes it out again`; if (s === 'off') tip.textContent = 'Nothing is suggested while you write';
+});
+</script>
+</body>
+</html>

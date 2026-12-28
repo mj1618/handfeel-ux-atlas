@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 2. Swap: a dialog with all products, each with its price, and one line that always says "This delivery: $49.00, $1.00 more than usual. Charged Fri 8 January."
 3. Skip: the title jumps to the next date, the skipped day is struck through in the strip at $0.00 with "Restore", and the sum says "$192.00 instead of $240.00".
 4. Change date: the days that are still possible, each with its charge day. Later deliveries follow from the new date.
-5. Pause: three dates to start again with, each with the number of deliveries skipped and the money not charged, or "Until I resume it".
+5. Pause: the next three dates to start again with, without skipped ones, each with the number of deliveries skipped and the money not charged, or "Until I resume it".
 6. Press a day in the strip: that delivery comes to the top and can be changed in the same way. "Back to next delivery" leads back.
 7. Cancel: one question that says what stops and what stays, with a link to pause instead. After it the page offers "Restart".
 
@@ -46,8 +46,10 @@ Rebuild it with the product's own components.
 - An address or card the subscription uses cannot be removed. The form says so and says what to do first. Others have Remove at the far end of the form, with Undo instead of a question.
 - Each change has Undo.
 - A changed address counts for the next deliveries. Orders keep the address they were sent to, and the row says "Order 10482 still goes to Flat 3, 41 Ferncliffe Road" until it has arrived.
-- "Add an address" inside the subscription's delivery address makes the new one the delivery address at once: "Your subscription now goes to 18 Harbour Lane".
+- "Add an address" asks "Send my subscription here", not ticked, with the address it goes to now. Added from inside the subscription's delivery address, the new one is used at once: "Your subscription now goes to 12 Long Street".
 - For half a second after a change, further presses are ignored, so a double press or a held Enter changes one thing, not two.
+- A postcode fills in the state, which can still be changed. Without a state an address is not saved.
+- A pause counts only deliveries that would have come: after a skip it starts from the one after it. A skipped delivery stays skipped when the pause ends.
 
 ## States
 
@@ -102,9 +104,9 @@ One column: title, goods with the stepper under the name, bill, the three button
 
 ## Tested by agents, not by people
 
-- Feel: A control panel for the next box: every way to have less, with the money beside it. Orders are an afterthought.
-- Reached 10 of 10 goals, 2 presses on average, ease 5.6 of 7
-- Easy: Skip answers every follow-up: next date, next charge, what is saved; The delivery address is a setting of the subscription, so no detour through the address book
-- Hard: Where is my parcel takes two presses and, on a phone, a long scroll; The most controls on one screen of all five
-- Still open: A parcel under way is only mentioned in a row near the bottom of the page. A shop with many one-off orders should pick another layout.
+- Feel: A control panel for the next box, with the money beside every choice. Parcels are an afterthought.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.4 of 7
+- Easy: Skip answers the next questions itself: next date, next charge, what is saved; Pause says how many deliveries and how much money
+- Hard: Where is my parcel took two presses and a long scroll on a phone; The most controls on one screen of all five
+- Still open: A parcel under way is only a row near the bottom of the page. A shop with many one-off orders should pick another layout.
 - Verdict: ship-with-caveats

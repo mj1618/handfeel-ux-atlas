@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select and request a change</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- shared by every option: the agreement and the bar above it ---- */
+  body { height: 100dvh; margin: 0; background: var(--bg); }
+  .view { display: flex; flex-direction: column; height: 100dvh; } .view > .stage { flex: 1; min-height: 0; } .stage:focus-visible { outline-offset: -3px; }
+  .top { flex: none; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top__name { display: grid; min-width: 0; } .top__name b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__name small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .top__end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .bar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-height: 48px; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) 352px; flex: 1; min-height: 0; } .work.is-one { grid-template-columns: minmax(0, 1fr); }
+  .stage { position: relative; min-width: 0; overflow-y: auto; padding: 24px 24px 72px; }
+  .side { min-width: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line); }
+  .sheet { position: relative; max-width: 720px; margin: 0 auto; padding: 48px 64px 72px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .doc { font-size: var(--fs-16); line-height: 26px; } .doc h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .doc .for { margin: 4px 0 0; color: var(--text-muted); }
+  .doc h2 { margin: 28px 0 6px; font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); }
+  .cl { position: relative; margin: 0 -12px 4px; padding: 3px 12px 3px 52px; border-radius: var(--r-md); overflow-wrap: anywhere; } .cl::before { content: attr(data-n); position: absolute; left: 12px; color: var(--text-muted); font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
+  ins, .new { padding: 1px 0; border-radius: 2px; background: var(--wash-accent); color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  del { padding: 1px 0; border-radius: 2px; background: var(--surface-2); color: var(--text-muted); text-decoration: line-through; } del + ins { margin-left: 3px; }
+  .plain { margin: 0; padding: 0; list-style: none; } .grow { flex: 1; min-width: 0; }
+  .only-phone { display: none !important; }
+  @media (max-width: 860px) {
+    .only-phone { display: inline-flex !important; } .not-phone { display: none !important; }
+    .top { gap: 4px; padding: 6px 12px 6px 4px; } .bar { padding-inline: 12px; } .work { grid-template-columns: minmax(0, 1fr); }
+    .stage { padding: 0 0 40px; background: var(--surface); } .sheet { padding: 20px 16px 32px; border: 0; border-radius: 0; } .doc h1 { font-size: 24px; line-height: 32px; } .cl { margin-inline: -8px; padding: 3px 8px 3px 40px; } .cl::before { left: 8px; }
+  }
+/* ---- this option ---- */
+  .doc .cl { cursor: pointer; } .s { border-radius: 2px; } .s:hover { background: var(--wash-2); } .is-busy .s:hover, .is-asking .s:hover { background: none; }
+  .sel { padding: 2px 0; border-radius: 2px; background: color-mix(in oklab, var(--accent) 22%, var(--surface)); color: var(--text); font-weight: inherit; text-decoration: none; } .sel.is-wait { animation: wait 1.2s ease-in-out infinite alternate; } @keyframes wait { to { background: color-mix(in oklab, var(--accent) 8%, var(--surface)); } } .was { background: var(--wash-accent); border-radius: 2px; }
+  .cl:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+  .ask { position: absolute; z-index: 4; width: 440px; max-width: calc(100% - 16px); padding: 12px; background: var(--surface-float); border-radius: var(--r-lg); box-shadow: var(--shadow); } .ask[hidden] { display: none; }
+  .ask__row { display: flex; align-items: center; gap: 8px; } .ask__row .ui-input { flex: 1; min-width: 0; } .ask__quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .ask__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .ask__note { margin: 0; line-height: 21px; } .ask__note + .ask__quick { margin-top: 12px; } .ask__also { display: flex; gap: 8px; margin: 10px 0 0; padding: 8px 10px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 19px; } .ask__also .ui-icon { flex: none; margin-top: 1px; }
+  .ask__head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; } .ask__head b { flex: 1; min-width: 0; font-weight: var(--fw-strong); } .ask .ui-textarea { min-height: 84px; margin-bottom: 0; } .tries { display: inline-flex; align-items: center; font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .hint { max-width: 720px; margin: 0 auto 12px; color: var(--text-muted); font-size: var(--fs-13); }
+  .log { width: 380px; max-width: calc(100vw - 32px); } .log li + li { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); } .log p { margin: 0 0 4px; line-height: 21px; overflow-wrap: anywhere; } .log h3 { margin: 0 0 12px; font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .ask { position: fixed; inset: auto 0 0 !important; width: auto; max-width: none; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; } .ask__foot .ui-btn--primary { flex: 1; } .ask__head:has(#look) { flex-wrap: wrap; } .ask__head b.ui-truncate { flex: 1 1 100%; white-space: normal; } #look { margin-left: auto; } .hint { margin: 12px 16px 0; } .has-ask .stage { padding-bottom: 60vh; } }
+  @media (prefers-reduced-motion: reduce) { .sel.is-wait { animation: none; } }
+</style>
+</head>
+<body>
+<div class="view" id="view">
+  <header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Back to agreements" onclick="ui.toast('Would go back to the list')"><i data-ui-icon="arrow-left"></i></button>
+    <div class="top__name"><b>Cleaning agreement</b><small id="saved">Draft, saved 2:41 pm</small></div>
+    <div class="top__end"><button class="ui-btn" type="button" id="logbtn" data-ui-popover="log" data-ui-align="end" hidden></button></div></header>
+  <main class="stage" id="stage"><p class="hint" id="hint">Select words, or click a sentence, and say what should change.</p><div class="sheet"><article class="doc" id="doc"></article></div><section class="ask" id="ask" aria-label="Change the selected words" hidden data-ui-foot></section></main>
+</div>
+<div class="ui-popover ui-popover--sheet" id="log" popover aria-label="Changed today"></div>
+<script>
+/* ---- Cleaning agreement between Harbourline Cleaning and Calder and Finch Accountants. Monday 28 December 2026, 2:45 pm. You are Nadia Rahman at Harbourline. The same agreement and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = { nadia: ['Nadia Rahman', 'Harbourline', 1], grace: ['Grace Abara', 'Harbourline, contracts', 4], priya: ['Priya Menon', 'Calder and Finch', 5], tomas: ['Tomas Lindgren', 'Harbourline, operations', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => (id === 'nadia' ? 'You' : full(id).split(' ')[0]);
+const face = (id, size = 'ui-avatar--sm') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(' ').map((w) => w[0]).join('')}</span>`;
+const SECTIONS = ['Services', 'Fees and payment', 'Access and security', 'Quality', 'Insurance and damage', 'Length and ending', 'General'];
+const AGREEMENT = [ // [id, section, words], as sent to the customer on Wednesday 23 December
+  ['s1', 0, 'Harbourline cleans the offices at 40 Wharf Street, levels 2 and 3, every weekday after 6 pm.'],
+  ['s2', 0, 'Each visit covers desks, floors, kitchens and bathrooms. Bins are emptied and sorted for recycling.'],
+  ['s3', 0, 'Windows are cleaned inside and outside four times a year.'],
+  ['s4', 0, 'Harbourline brings all equipment and cleaning products.'],
+  ['f1', 1, 'The fee is $2,450 per month plus GST.'],
+  ['f2', 1, 'Invoices are sent on the first working day of the month and are due within 30 days.'],
+  ['f3', 1, 'Extra work costs $48 per hour. It starts only after the Client has agreed in writing.'],
+  ['f4', 1, 'The fee can rise once a year, on 1 July, by no more than 3%.'],
+  ['a1', 2, 'The Client gives Harbourline two access cards and the alarm code.'],
+  ['a2', 2, 'Harbourline reports a lost card on the same day and pays for the new one.'],
+  ['a3', 2, 'Cleaners do not open cupboards, move papers or use computers.'],
+  ['q1', 3, 'The Client reports a problem within 2 working days. Harbourline puts it right within 1 working day at no cost.'],
+  ['q2', 3, 'Both sides walk through the offices together every three months.'],
+  ['q3', 3, 'The same team cleans the offices wherever possible.'],
+  ['i1', 4, 'Harbourline holds public liability insurance of $10 million and workers compensation insurance.'],
+  ['i2', 4, 'Harbourline pays for damage caused by its cleaners. The Client reports damage within 5 working days.'],
+  ['e1', 5, 'This agreement starts on 1 February 2027 and runs for 12 months.'],
+  ['e2', 5, 'After that it continues from month to month until one side ends it.'],
+  ['e3', 5, 'Either side can end this agreement with 30 days of notice in writing.'],
+  ['e4', 5, 'On the last day Harbourline returns all cards and keys.'],
+  ['g1', 6, 'Both sides keep what they learn about each other confidential.'],
+  ['g2', 6, 'Changes to this agreement are valid only in writing.'],
+  ['g3', 6, 'The law of Victoria applies.'],
+].map(([id, sec, t]) => ({ id, sec, t }));
+/* Words that differ, as [{ k: 'same' | 'del' | 'ins', t }]. A change with only a space between two others joins them. */
+function words(a, b) {
+  const cut = (s) => s.match(/\s+|\$?\d+(?:[.,:]\d+)*%?|[\p{L}\p{N}'’-]+|[^\s]/gu) ?? [], A = cut(a), B = cut(b), n = A.length, m = B.length;
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const raw = []; let i = 0, j = 0, old = '', now = '';
+  const flush = () => { if (old || now) raw.push({ old, now }); old = now = ''; };
+  while (i < n || j < m) {
+    if (i < n && j < m && A[i] === B[j]) { flush(); const last = raw.at(-1); if (last && 'same' in last) last.same += A[i]; else raw.push({ same: A[i] }); i++; j++; }
+    else if (j >= m || (i < n && L[i + 1][j] >= L[i][j + 1])) old += A[i++]; else now += B[j++];
+  }
+  flush();
+  for (let x = 1; x < raw.length - 1; x++) if (/^\s+$/.test(raw[x].same ?? '') && 'old' in raw[x - 1] && 'old' in raw[x + 1]) { raw.splice(x - 1, 3, { old: raw[x - 1].old + raw[x].same + raw[x + 1].old, now: raw[x - 1].now + raw[x].same + raw[x + 1].now }); x--; }
+  raw.forEach((r, x) => { const gap = 'old' in r && r.old && r.now && /\s$/.test(r.old) && /\s$/.test(r.now); if (!gap) return; r.old = r.old.trimEnd(); r.now = r.now.trimEnd(); if (raw[x + 1]) raw[x + 1].same = ` ${raw[x + 1].same}`; }); // the space after both belongs to neither
+  return raw.flatMap((r) => ('same' in r ? [{ k: 'same', t: r.same }] : [r.old && { k: 'del', t: r.old }, r.now && { k: 'ins', t: r.now }].filter(Boolean)));
+}
+const marked = (segs) => segs.map((s) => (s.k === 'same' ? esc(s.t) : `<${s.k}>${esc(s.t)}</${s.k}>`)).join('');
+/* Clause numbers follow the order on the page */
+const numbers = (list) => { const n = {}, out = {}; for (const p of list) out[p.id] = `${p.sec + 1}.${n[p.sec] = (n[p.sec] ?? 0) + 1}`; return out; };
+const HEAD = '<h1>Cleaning agreement</h1><p class="for">Harbourline Cleaning and Calder and Finch Accountants</p>';
+/* ---- this option ---- */
+/* Prepared answers, so the demo needs no network: for each sentence, by what was asked */
+const IDEAS = {
+  'Harbourline cleans the offices at': { simpler: ['We clean levels 2 and 3 at 40 Wharf Street every weekday after 6 pm.', 'Your offices at 40 Wharf Street, levels 2 and 3, are cleaned every weekday after 6 pm.'], shorter: ['Harbourline cleans 40 Wharf Street, levels 2 and 3, on weekdays after 6 pm.'], formal: ['Harbourline shall clean the offices at 40 Wharf Street, levels 2 and 3, on every weekday after 6 pm.'] },
+  'Each visit covers': { simpler: ['On each visit we clean desks, floors, kitchens and bathrooms.'], shorter: ['Each visit covers desks, floors, kitchens, bathrooms.'], formal: ['Each visit shall include desks, floors, kitchens and bathrooms.'] },
+  'Bins are emptied': { simpler: ['We empty the bins and sort the recycling.'], shorter: ['Bins are emptied and sorted.'], formal: ['Bins shall be emptied and their contents sorted for recycling.'] },
+  'Windows are cleaned': { simpler: ['We clean the windows, inside and outside, every three months.'], shorter: ['Windows are cleaned four times a year, both sides.'], formal: ['Windows shall be cleaned inside and outside four times in each year.'] },
+  'Invoices are sent': { simpler: ['You get an invoice on the first working day of the month. Please pay it within 30 days.', 'We send the invoice on the first working day of the month, and you have 30 days to pay.'], shorter: ['Invoices are sent on the first working day of the month, due in 30 days.'], formal: ['Harbourline shall issue invoices on the first working day of each month, payable within 30 days.'] },
+  'Extra work costs': { simpler: ['Extra work is $48 for each hour.'], shorter: ['Extra work: $48 per hour.'], formal: ['Additional work shall be charged at $48 per hour.'] },
+  'It starts only after': { simpler: ['We start only when you have said yes in writing.'], shorter: ['It needs written agreement first.'], formal: ['Such work shall commence only upon the written agreement of the Client.'] },
+  'The Client reports a problem': { simpler: ['Tell us about a problem within 2 working days.'], shorter: ['The Client reports problems within 2 working days.'], formal: ['The Client shall report any problem within 2 working days.'] },
+  'Harbourline puts it right': { simpler: ['We fix it within 1 working day, and you pay nothing.'], shorter: ['Harbourline fixes it within 1 working day, free.'], formal: ['Harbourline shall remedy it within 1 working day at no cost to the Client.'] },
+  'Either side can end': { simpler: ['You or Harbourline can end this agreement. Say so in writing 30 days before.'], shorter: ['Either side can end this with 30 days of written notice.'], formal: ['Either party may terminate this agreement upon 30 days of written notice.'] },
+};
+const SWAP = { simpler: [[/public liability insurance/, 'insurance for accidents'], [/wherever possible/, 'whenever we can'], [/continues from month to month/, 'goes on month by month'], [/confidential/, 'private'], [/two access cards/, '2 entry cards'], [/no more than/, 'at most'], [/are valid only in writing/, 'count only when written down']], shorter: [[/ together every three months/, ' every three months'], [/ wherever possible/, ' if possible'], [/all equipment and cleaning products/, 'all equipment and products'], [/from month to month/, 'monthly'], [/by no more than/, 'by at most'], [/ on the same day/, ' that day']], formal: [[/\bcan\b/, 'may'], [/\bpays\b/, 'shall pay'], [/\bgives\b/, 'shall provide'], [/\bkeep\b/, 'shall keep'], [/\bbrings\b/, 'shall supply'], [/\breports\b/, 'shall report'], [/\breturns\b/, 'shall return'], [/\bdo not\b/, 'shall not'], [/\bstarts\b/, 'commences']] };
+const KINDS = { simpler: 'Simpler', shorter: 'Shorter', formal: 'More formal' };
+const wants = (t) => (/\b(simpl|plain|easy|easier|clear)/i.test(t) ? 'simpler' : /\b(short|brief|cut|concise)/i.test(t) ? 'shorter' : /\bformal|legal|official/i.test(t) ? 'formal' : null);
+function answers(text, ask) {
+  const say = /(?:replace (?:it|this) (?:with|by)|change (?:it|this)? ?to|say|write)\s*[:“"']?(.+?)[”"']?$/i.exec(ask), num = /(\$\s?\d[\d,.]*|\d[\d,.]*%?)\s*([a-z]+)?/i.exec(ask);
+  if (num) { const money = num[1].startsWith('$'), pc = num[1].endsWith('%'), unit = (num[2] ?? '').replace(/s$/, ''), all = [...text.matchAll(/\$?\d[\d,.]*\d%?|\$?\d%?/g)]; const hit = all.find((m) => (money ? m[0][0] === '$' : pc ? m[0].endsWith('%') : m[0][0] !== '$' && !m[0].endsWith('%') && unit && text.slice(m.index + m[0].length).trim().toLowerCase().startsWith(unit.toLowerCase()))); if (hit) return [text.slice(0, hit.index) + num[1].replace(/\s/g, '').replace(/[.,]$/, '') + text.slice(hit.index + hit[0].length)]; }
+  if (say) return [say[1].trim()];
+  const kind = wants(ask); if (!kind) return null;
+  const whole = Object.keys(IDEAS).find((k) => text.trim().startsWith(k) && /\.$/.test(text.trim()) && !/\.\s\S/.test(text.trim())); if (whole) return IDEAS[whole][kind];
+  if (/\.\s\S/.test(text)) { const parts = text.split(/(?<=\.)\s+/).map((s) => answers(s, kind)); if (parts.some((p) => p?.length)) return [parts.map((p, i) => p?.[0] ?? text.split(/(?<=\.)\s+/)[i]).join(' ')]; }
+  let out = text; for (const [a, b] of SWAP[kind]) out = out.replace(a, b); return out === text ? [] : [out];
+}
+const list = AGREEMENT.map((p) => ({ ...p, was: null })), num = numbers(list), P = (id) => list.find((p) => p.id === id), ask = $('#ask'), state = ui.state;
+let sel = null, mode = '', tries = [], n = 0, look = 'both', request = '', done = [], timer, OFF = state === 'could-not-connect', DENY = state === 'view-only';
+const sentences = (t) => t.split(/(?<=\.)\s+(?=\S)/), spans = (t) => { let i = 0; return sentences(t).map((s) => { const a = t.indexOf(s, i); i = a + s.length; return [a, i]; }); };
+/* Word by word while most of it stays; old and new as a whole when a sentence is rewritten, because a patchwork cannot be read */
+const both = (old, now) => { const near = words(old, now), same = near.filter((s) => s.k === 'same').reduce((x, s) => x + s.t.length, 0) / Math.max(old.length, now.length, 1); return same > 0.72 ? marked(near) : `<del>${esc(old)}</del><ins>${esc(now)}</ins>`; };
+function inner(p) {
+  if (sel?.id === p.id) {
+    const a = esc(p.t.slice(0, sel.a)), b = esc(p.t.slice(sel.b)), old = p.t.slice(sel.a, sel.b), now = tries[n];
+    if (mode !== 'result' && mode !== 'edit') return `${a}<mark class="sel${mode === 'wait' ? ' is-wait' : ''}">${esc(old)}</mark>${b}`;
+    return `${a}${look === 'before' ? `<mark class="sel">${esc(old)}</mark>` : look === 'new' ? `<ins>${esc(now)}</ins>` : both(old, now)}${b}`;
+  }
+  return spans(p.t).map(([a, b], i, all) => `<span class="s" data-a="${a}" data-b="${b}">${esc(p.t.slice(a, b))}</span>${all[i + 1] ? esc(p.t.slice(b, all[i + 1][0])) : ''}`).join('');
+}
+function draw() {
+  let sec = -1, html = HEAD; for (const p of list) { if (p.sec !== sec) { sec = p.sec; html += `<h2>${sec + 1} ${SECTIONS[sec]}</h2>`; } html += `<p class="cl" data-p="${p.id}" data-n="${num[p.id]}" tabindex="0"></p>`; }
+  $('#doc').innerHTML = html; list.forEach(paint);
+}
+const paint = (p) => { $(`[data-p="${p.id}"]`).innerHTML = inner(p); };
+function pick(id, a, b, focus = true) {
+  const p = P(id); while (a < b && /\s/.test(p.t[a])) a++; while (b > a && /\s/.test(p.t[b - 1])) b--; // whole words only, never half of one
+  while (a > 0 && /[\w$]/.test(p.t[a - 1]) && /\w/.test(p.t[a])) a--; while (b < p.t.length && /\w/.test(p.t[b]) && /\w/.test(p.t[b - 1])) b++; if (a >= b) return;
+  const old = sel && P(sel.id); sel = { id, a, b }; mode = 'ask'; tries = []; n = 0; look = 'both'; if (old) paint(old); paint(p); getSelection().removeAllRanges(); $('#hint').hidden = true; panel(); if (focus) $('#want')?.focus({ preventScroll: true });
+}
+function drop(back = true) { if (!sel) return; clearTimeout(timer); const p = P(sel.id); sel = null; mode = ''; paint(p); ask.hidden = true; $('#view').classList.remove('has-ask', 'is-asking'); if (back) $(`[data-p="${p.id}"]`).focus({ preventScroll: true }); }
+const elsewhere = () => { // the same amount or term in another paragraph: said, never changed
+  const old = P(sel.id).t.slice(sel.a, sel.b), gone = words(old, tries[n]).filter((s) => s.k === 'del').map((s) => s.t.trim()); const terms = (old.match(/\$[\d,]+|\d+ (?:working )?days?|\d+ months/g) ?? []).filter((t) => gone.some((g) => t.split(' ')[0] === g || g.includes(t))); if (!terms.length) return ''; const t = terms[0], at = list.filter((p) => p.id !== sel.id && p.t.includes(t)); return at.length ? `<p class="ask__also">${icon('info', 'sm')}<span>“${esc(t)}” is also in ${at.map((p) => `<a class="ui-link" href="#${p.id}" data-goto="${p.id}">${num[p.id]}</a>`).join(' and ')}. That stays as it is.</span></p>` : '';
+};
+const quick = () => `<div class="ask__quick">${Object.entries(KINDS).map(([k, t]) => `<button class="ui-btn ui-btn--sm" type="button" data-kind="${k}">${t}</button>`).join('')}${widen() ? `<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-wide>${widen()[2]}</button>` : ''}</div>`;
+const widen = () => { const t = P(sel.id).t, all = spans(t), s = all.filter(([a, b]) => b > sel.a && a < sel.b), a = s[0][0], b = s.at(-1)[1]; return a < sel.a || b > sel.b ? [a, b, 'Select the sentence'] : all.length > 1 && (sel.a > 0 || sel.b < t.length) ? [0, t.length, 'Select the paragraph'] : null; };
+const field = (label = 'What should change?', value = '') => `<form class="ask__row" id="form"><label class="ui-sr" for="want">${label}</label><input class="ui-input" id="want" autocomplete="off" placeholder="What should change?" value="${esc(value)}"><button class="ui-btn ui-btn--primary ui-btn--lg">Ask</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-close aria-label="Close">${icon('x')}</button></form>`;
+function panel() {
+  const p = P(sel.id); let html = '';
+  if (DENY) html = `<div class="ask__head"><b>You can read this agreement</b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-close aria-label="Close">${icon('x')}</button></div><p class="ask__note">Only Grace Abara and Nadia Rahman can change it.</p><div class="ask__foot"><button class="ui-btn" type="button" data-let>Ask for access</button></div>`;
+  else if (mode === 'ask') html = field() + quick();
+  else if (mode === 'wait') html = `<div class="ask__head" style="margin:0"><span class="ui-spinner" role="img" aria-label="Working"></span><b>${esc(request)}</b><button class="ui-btn ui-btn--sm" type="button" data-stop>Stop</button></div>`;
+  else if (mode === 'none') html = `<p class="ask__note" style="margin-bottom:12px"><b>Nothing to change here.</b> I found no wording for “${esc(request)}”. Nothing was touched.</p>${field()}${quick()}`;
+  else if (mode === 'unclear') html = `<p class="ask__note" style="margin-bottom:12px"><b>What do you mean by “${esc(request)}”?</b> Name the new amount or the words, for example “make it 14 days”.</p>${field()}${quick()}`;
+  else if (mode === 'offline') html = `<p class="ask__note" style="margin-bottom:12px"><b>That did not go through.</b> The text is as it was. Your request is still here.</p>${field('What should change?', request)}`;
+  else if (mode === 'edit') html = `<div class="ui-field"><label class="ui-label" for="hand">Change the new words yourself</label><textarea class="ui-textarea" id="hand"></textarea></div><div class="ask__foot"><button class="ui-btn ui-btn--primary" type="button" data-use>Use this</button><button class="ui-btn" type="button" data-unedit>Back</button></div>`;
+  else html = `<div class="ask__head"><b class="ui-truncate">${esc(request)}</b><button class="ui-btn ui-btn--link" type="button" data-again>Ask again</button><span class="ui-segment" role="group" aria-label="Show" id="look"><button type="button" data-value="both" aria-pressed="${look === 'both'}">Both</button><button type="button" data-value="new" aria-pressed="${look === 'new'}">New</button><button type="button" data-value="before" aria-pressed="${look === 'before'}">Before</button></span></div>${elsewhere()}
+    <div class="ask__foot"><button class="ui-btn ui-btn--primary" type="button" data-use>Use this</button><button class="ui-btn" type="button" data-discard>Discard</button><span class="grow"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-hand aria-label="Edit the new words" data-ui-tip="Edit the new words">${icon('edit')}</button>${tries.length > 1 ? `<span class="tries"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-try="-1" aria-label="Suggestion before">${icon('chevron-left', 'sm')}</button>${n + 1} of ${tries.length}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-try="1" aria-label="Next suggestion">${icon('chevron-right', 'sm')}</button></span>` : ''}</div>`;
+  ask.innerHTML = html; ask.hidden = false; $('#view').classList.add('has-ask'); $('#view').classList.toggle('is-asking', mode !== 'ask'); if (mode === 'edit') $('#hand').value = tries[n]; stand();
+}
+function stand() { // under the words, or above them when there is no room; on a phone a sheet at the bottom
+  const mark = $$('.sel, .cl ins, .cl del', $(`[data-p="${sel.id}"]`)), s = $('#stage'), box = s.getBoundingClientRect(); if (!mark.length) return; const rs = mark.map((m) => m.getBoundingClientRect()), top = Math.min(...rs.map((r) => r.top)), bottom = Math.max(...rs.map((r) => r.bottom));
+  if (matchMedia('(max-width: 860px)').matches) { const room = innerHeight - ask.offsetHeight; if (bottom > room - 12 || top < box.top) s.scrollBy({ top: top - box.top - 40 }); return; }
+  const left = Math.min(Math.max(rs[0].left - box.left, 8), box.width - ask.offsetWidth - 24), y = bottom - box.top + s.scrollTop + 8; ask.style.left = `${left}px`; ask.style.top = `${y}px`; const over = y + ask.offsetHeight - s.scrollTop - box.height + 12; if (over > 0) s.scrollBy({ top: over });
+}
+function send(text) {
+  request = text.charAt(0).toUpperCase() + text.slice(1); mode = 'wait'; paint(P(sel.id)); panel(); $('[data-stop]').focus({ preventScroll: true }); ui.say('Working');
+  timer = setTimeout(() => { if (OFF) { OFF = false; mode = 'offline'; } else { const got = answers(P(sel.id).t.slice(sel.a, sel.b), text); if (!got) mode = 'unclear'; else if (!got.length) mode = 'none'; else { tries = got; n = 0; look = 'both'; mode = 'result'; } } paint(P(sel.id)); panel(); (mode === 'result' ? $('[data-use]') : $('#want')).focus({ preventScroll: true }); ui.say(mode === 'result' ? `New words: ${tries[0]}` : $('.ask__note').textContent); }, 900);
+}
+function use() {
+  const p = P(sel.id), before = p.t, old = before.slice(sel.a, sel.b), now = tries[n].trim(); if (!now) return ui.toast('Write something, or discard it', { kind: 'warn' }); if (now === old) return drop();
+  p.t = before.slice(0, sel.a) + now + before.slice(sel.b); const d = { p, before, after: p.t, old, now, request }; done.unshift(d); drop(); log(); flash(p, d.now);
+  ui.toast(`${num[p.id]} is changed. Everything else is as it was.`, { action: 'Undo', ms: 10000, onAction() { back(d); } });
+}
+const flash = (p, now) => { const e = $(`[data-p="${p.id}"]`), a = p.t.indexOf(now); e.innerHTML = `${esc(p.t.slice(0, a))}<span class="was">${esc(now)}</span>${esc(p.t.slice(a + now.length))}`; setTimeout(() => { if (sel?.id !== p.id) paint(p); }, 4000); };
+function back(d) { if (sel) drop(false); d.p.t = d.p.t === d.after ? d.before : d.p.t.replace(d.now, d.old); done = done.filter((x) => x !== d); paint(d.p); log(); ui.say('Put back'); const e = $(`[data-p="${d.p.id}"]`); e.focus({ preventScroll: true }); }
+function log() { const b = $('#logbtn'); b.hidden = !done.length; b.innerHTML = `${icon('history')}${many(done.length, 'change')}`; $('#saved').textContent = 'Draft, saved just now'; $('#log').innerHTML = `<div class="log"><h3>Changed today</h3><ul class="plain">${done.map((d, i) => `<li><p>${num[d.p.id]} ${both(d.old, d.now)}</p><button class="ui-btn ui-btn--sm" type="button" data-back="${i}">${icon('undo', 'sm')}Put back</button></li>`).join('')}</ul></div>`; }
+
+let from = null; $('#doc').addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; });
+const where = (node, off) => { const e = (node.nodeType === 1 ? node : node.parentElement).closest('[data-p]'); if (!e) return null; const r = document.createRange(); r.setStart(e, 0); r.setEnd(node, off); return { id: e.dataset.p, o: r.toString().length }; };
+document.addEventListener('pointerup', (e) => { if (ask.contains(e.target)) return; setTimeout(() => {
+  const s = getSelection(); if (!s.isCollapsed && s.rangeCount && $('#doc').contains(s.anchorNode)) { const r = s.getRangeAt(0), a = where(r.startContainer, r.startOffset), b = where(r.endContainer, r.endOffset); if (!a || (['result', 'edit'].includes(mode) && a.id === sel?.id)) return; if (['result', 'edit'].includes(mode)) return ui.toast('Use or discard the open change first', { replace: true }); if (sel?.id === a.id && mode === 'wait') return; return pick(a.id, a.o, b && b.id === a.id ? b.o : P(a.id).t.length); }
+  const q = e.target.closest?.('.s'); if (q && from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 6) { if (['result', 'edit', 'wait'].includes(mode)) return ui.toast('Use or discard the open change first', { replace: true }); return pick(q.closest('[data-p]').dataset.p, +q.dataset.a, +q.dataset.b); }
+  if (sel && ['ask', 'none', 'unclear'].includes(mode) && !e.target.closest?.('.sel') && $('#stage').contains(e.target)) drop(false);
+}); });
+$('#doc').addEventListener('keydown', (e) => { const c = e.target.closest('.cl'); if (c && (e.key === 'Enter' || e.key === ' ') && !['result', 'edit', 'wait'].includes(mode)) { e.preventDefault(); const [a, b] = spans(P(c.dataset.p).t)[0]; pick(c.dataset.p, a, b); } });
+document.addEventListener('keydown', (e) => { if (!sel) return; if (e.key === 'Escape' && !$('.ui-popover:popover-open')) { e.preventDefault(); if (mode === 'edit') { $('[data-unedit]').click(); } else drop(); } if (e.altKey && /^Arrow(Up|Down)$/.test(e.key) && mode === 'ask') { e.preventDefault(); const all = list.flatMap((p) => spans(p.t).map(([a, b]) => ({ id: p.id, a, b }))), i = all.findIndex((x) => x.id === sel.id && x.b > sel.a), t = all[i + (e.key === 'ArrowDown' ? 1 : -1)]; if (t) { pick(t.id, t.a, t.b); $('.sel').scrollIntoView({ block: 'center' }); stand(); ui.say($('.sel').textContent); } } });
+document.addEventListener('submit', (e) => { if (e.target.id !== 'form') return; e.preventDefault(); const t = $('#want').value.trim(); if (t) send(t); else $('#want').focus(); });
+document.addEventListener('input', (e) => { if (e.target.id === 'hand') { tries[n] = e.target.value; look = 'both'; paint(P(sel.id)); } });
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-goto]'); if (a) { e.preventDefault(); const t = $(`[data-p="${a.dataset.goto}"]`); t.scrollIntoView({ block: 'center', behavior: 'smooth' }); t.focus({ preventScroll: true }); return; }
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.kind) send(KINDS[d.kind]); else if ('close' in d || 'discard' in d) { const was = 'discard' in d; drop(); if (was) ui.say('Discarded. Nothing changed.'); } else if ('use' in d) use(); else if ('stop' in d) { clearTimeout(timer); mode = 'ask'; paint(P(sel.id)); panel(); $('#want').value = request; $('#want').focus(); }
+  else if (d.try) { n = (n + +d.try + tries.length) % tries.length; paint(P(sel.id)); panel(); $(`[data-try="${d.try}"]`).focus(); ui.say(tries[n]); } else if ('again' in d) { mode = 'ask'; paint(P(sel.id)); panel(); $('#want').value = request; $('#want').select(); $('#want').focus(); }
+  else if ('hand' in d) { mode = 'edit'; b.dataset.was = tries[n]; ask.dataset.was = tries[n]; paint(P(sel.id)); panel(); $('#hand').focus(); } else if ('unedit' in d) { tries[n] = ask.dataset.was; mode = 'result'; paint(P(sel.id)); panel(); $('[data-hand]').focus(); }
+  else if ('wide' in d) { const w = widen(), t = $('#want').value; pick(sel.id, w[0], w[1]); $('#want').value = t; } else if ('let' in d) { drop(); ui.toast('Grace Abara was asked to let you edit'); } else if (d.back) { ui.hide($('#log')); back(done[+d.back]); }
+});
+ask.addEventListener('ui:change', (e) => { look = e.detail.value; paint(P(sel.id)); });
+addEventListener('resize', () => { if (sel) stand(); });
+draw();
+const open = (id, part) => { const t = P(id).t, a = t.indexOf(part); pick(id, a, a + part.length, false); }, put = (got, text) => { request = text; tries = got; mode = 'result'; paint(P(sel.id)); panel(); }, INV = AGREEMENT.find((p) => p.id === 'f2').t;
+if (state === 'result' || state === 'other-place') { open('f2', INV); put(state === 'result' ? IDEAS['Invoices are sent'].simpler : answers(INV, 'make it 14 days'), state === 'result' ? 'Simpler' : 'Make it 14 days'); }
+else if (state === 'used') { open('f2', INV); put(IDEAS['Invoices are sent'].simpler, 'Simpler'); addEventListener('load', use); }
+else if (state === 'unclear') { open('f2', INV); request = 'Better'; mode = 'unclear'; panel(); } else if (state === 'nothing-selected') { /* the agreement and the hint */ }
+else if (state === 'could-not-connect') { open('f2', INV); request = 'Simpler'; OFF = false; mode = 'offline'; panel(); } else open('f2', INV);
+if (state === 'working') { request = 'Simpler'; mode = 'wait'; paint(P('f2')); panel(); }
+</script>
+</body>
+</html>

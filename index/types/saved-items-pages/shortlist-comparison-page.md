@@ -4,12 +4,12 @@
 Saved things of one kind stand side by side, with the facts that decide in rows.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Things chosen by facts: homes, laptops, courses, chairs, insurance, software
 - Avoid when: Things chosen by feeling, or products whose facts are not filled in alike
 - Gains: Leads to a decision and then clears the losers; No tabs, no spreadsheet; Differences show without reading everything
-- Costs: Every product needs the same facts, in the same words; Five at most, two on a phone; Says nothing about what is saved only once
+- Costs: Every product needs the same facts, in the same words; Five at most, two on a phone: there the best of five takes several changes; Says nothing about what is saved only once
 - Seen in: Zillow Homes to Compare, Best Buy and Fitbit, in the Nielsen Norman Group article
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/shortlist-comparison-page.html (add `?state=two`, `?state=differences-only`, `?state=nothing-to-compare`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shortlist-comparison-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shortlist-comparison-page-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title "Saved items", under it "Things of the same kind stand side by side."
-2. Tabs for each kind saved at least twice, with its number: Desk chairs 5, Desks 2. Last tab: "One of a kind 3". At the right the switch Only differences.
+2. Tabs for each kind saved at least twice, with its number: Desk chairs 5, Desks 2. Last tab: "Only one saved 3". At the right the switch Only differences.
 3. One column per item: picture with a cross, then name and buy button. Name and button stay at the top while the rows scroll.
 4. First column 172 px: the name of the fact, and a pin.
 5. Rows: price, delivery, then the facts of that kind, then guarantee, assembly, rating and returns.
@@ -43,6 +43,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Pins, left out items and the switch are remembered until the next visit.
 - The buy button says what is possible: Add to basket, Choose a size (saved without one), Tell me when back (sold out), See similar (no longer sold), In your basket (opens the basket).
 - Saving works before signing in and is kept on the device. After signing in the two sets are joined and doubles are dropped.
+- A double press counts once, so the row that moves up is not pressed as well.
+- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button.
 
 ## States
 
@@ -61,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two columns, no more. Two selects on top choose who is left and right, and they stay in view. The name of the fact stands over its two values. The cross is not needed.
+Two columns, no more. Two selects on top choose who is left and right, with name and colour ("Merrin, blue"), and they stay in view. The name of the fact stands over its two values. The cross is not needed.
 
 ## Accessibility
 
@@ -93,3 +95,12 @@ Two columns, no more. Two selects on top choose who is left and right, and they 
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listing pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.
+
+## Tested by agents, not by people
+
+- Feel: The answer to a which-one question is simply there on a wide screen, and hidden on a phone.
+- Reached 8 of 12 goals, 3 presses on average, ease 3.3 of 7
+- Easy: One fact across five rivals without a press; The best value has a word next to it; Clearing the losers after buying
+- Hard: Seeing five rivals on a phone; Anything that spans several kinds: price drops, a total
+- Still open: On a phone only two rivals show at a time, so finding the best of five takes several changes
+- Verdict: ship-with-caveats

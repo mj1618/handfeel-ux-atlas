@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff photo grid by team</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all options of this type ---- */
+  body { margin: 0; background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; } .h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+  .pic { display: block; width: 100%; height: 100%; } .ui-avatar > .pic { position: absolute; inset: 0; border-radius: 50%; } .none { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-press); color: var(--text-muted); }
+  .pic .sd { fill: oklch(from var(--text) calc(var(--sl) - .085) var(--sc) calc(var(--sg) - 6)); } .pic .sk { fill: oklch(from var(--text) var(--sl) var(--sc) var(--sg)); } .pic .hr { fill: oklch(from var(--text) var(--hl) var(--hc) var(--hg)); } .pic .cl { fill: oklch(from var(--text) var(--cl) var(--cc) var(--cg)); } .pic .cd { fill: oklch(from var(--text) calc(var(--cl) - .1) var(--cc) var(--cg)); } .pic .bg { fill: oklch(from var(--text) var(--bl) var(--bc) var(--bh)); }
+  .pic .wh { fill: oklch(from var(--text) .96 .006 90); } .pic .dk { fill: oklch(from var(--text) .26 .02 260); } .pic .li { fill: none; stroke-linecap: round; stroke-linejoin: round; } .pic .li.dk { stroke: oklch(from var(--text) .26 .02 260); } .pic .li.sd { stroke: oklch(from var(--text) calc(var(--sl) - .13) var(--sc) calc(var(--sg) - 8)); } .pic .li.mo { stroke: oklch(from var(--text) calc(var(--sl) * .5) .07 28); } .pic .li.br { stroke: oklch(from var(--text) calc(var(--hl) * .8) var(--hc) var(--hg)); }
+  .today { display: inline-flex; align-items: baseline; gap: 6px; } .today::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--text-muted); box-sizing: border-box; } .today--in::before { background: var(--good); border-color: var(--good); } .today--home::before { border-color: var(--good); }
+  @media (max-width: 640px) { .h1 { font-size: 22px; line-height: 28px; } }
+
+  /* ---- this option ---- */
+  .page { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 0 var(--sp-10); max-width: 1280px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; box-sizing: border-box; }
+  .head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding-bottom: var(--sp-5); } .head .h1 { flex: 1 1 200px; } .head .ui-control { flex: 0 1 300px; min-width: 0; } .head .ui-btn--toggle[aria-pressed="true"] { border-color: var(--accent); }
+  .teams { position: sticky; top: 0; align-self: start; max-height: 100dvh; overflow: auto; box-sizing: border-box; padding: 2px 0 var(--sp-6); } .teams a { display: flex; justify-content: space-between; gap: var(--sp-2); padding: 6px 10px; margin-left: -10px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; line-height: 20px; } .teams a:hover { background: var(--wash-1); color: var(--text); } .teams a[aria-current] { background: var(--wash-2); color: var(--text); font-weight: var(--fw-medium); } .teams span { font-variant-numeric: tabular-nums; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .team { scroll-margin-top: var(--sp-4); padding-bottom: var(--sp-8); } .team h2 { display: flex; align-items: baseline; gap: 10px; padding-bottom: var(--sp-3); font-size: var(--fs-16); line-height: 24px; letter-spacing: -.006em; } .team h2 span { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); letter-spacing: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--sp-5) var(--sp-4); } .one { display: grid; align-content: start; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 18px; text-align: left; cursor: pointer; } .one:focus-visible { outline-offset: 4px; border-radius: var(--r-md); }
+  .shot { display: grid; place-items: center; position: relative; aspect-ratio: 1; margin-bottom: 8px; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-muted); font-size: 32px; font-weight: var(--fw-medium); } .shot .pic { position: absolute; inset: 0; } .one:hover .shot { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .one b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .one small { font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; } .one .is-note { color: var(--text); }
+  .said { min-height: 20px; margin: -8px 0 var(--sp-4); } .nobody { padding: var(--sp-10) 0; display: grid; gap: var(--sp-3); justify-items: center; text-align: center; } .nobody h2 { font-size: var(--fs-16); overflow-wrap: anywhere; }
+  #person { width: min(560px, 100vw); } .big { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: var(--sp-5); align-items: start; } .big .shot { margin: 0; font-size: 56px; } .big h2 { font-size: var(--fs-20); line-height: 27px; overflow-wrap: anywhere; } .big dl { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 5px var(--sp-2); margin: var(--sp-3) 0 0; font-size: var(--fs-13); line-height: 19px; } .big dt { color: var(--text-muted); } .big dd { overflow-wrap: anywhere; } .step { flex: 1; display: flex; align-items: center; gap: 2px; min-width: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4) 80px; } .teams { display: none; } .head { padding-bottom: var(--sp-4); } .head .h1 { flex-basis: 100%; } .head .ui-control { flex: 1 1 100%; } .head > .ui-btn { flex: 1 1 auto; padding-inline: 10px; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4) 10px; } .one small { line-height: 17px; } .big { grid-template-columns: 116px minmax(0, 1fr); gap: var(--sp-4); } .big .shot { font-size: 36px; } .big dl { grid-column: 1 / -1; margin: 0; } }
+  @media (min-width: 861px) { .only-phone { display: none; } .big > dl { grid-column: 2; margin-top: calc(var(--sp-3) * -1); } .big { grid-template-rows: auto 1fr; } .big .shot { grid-row: 1 / 3; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="page">
+  <header class="head"><h1 class="h1" id="title"></h1>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Narrow by name or job" placeholder="Name or job" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <button class="ui-btn ui-btn--lg" data-ui-menu="m-office" id="b-office"><span></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--lg only-phone" data-ui-menu="m-team"><span>Team</span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--lg ui-btn--toggle" id="b-new" aria-pressed="false">New people</button></header>
+  <nav class="teams" id="teams" aria-label="Teams"></nav>
+  <div id="body"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="m-office" popover aria-label="Office"></div><div class="ui-menu ui-menu--sheet" id="m-team" popover aria-label="Go to a team"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="person" aria-labelledby="p-name"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><p class="step" id="step"></p><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="big" id="big"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-turn="-1"><i data-ui-icon="chevron-left"></i>Before</button><button class="ui-btn" data-turn="1">Next<i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--primary" id="chat">Message</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the same company in every option of this type: Fernhill Supply, office furniture, four offices. It is 10:40 am in Chicago ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date;
+const OFFICES = { chi: ['Chicago', '(312) 555-0100', '10:40 am'], den: ['Denver', '(303) 555-0120', '9:40 am'], atl: ['Atlanta', '(404) 555-0140', '11:40 am'], por: ['Portland', '(503) 555-0160', '8:40 am'] };
+/* id, name, job, team, office, reports to, look: skin, hair colour, cut, clothes, extras */
+const NAMED = `helena|Helena Marchetti|Chief executive|Executive|chi||2 6 bob blazer navy
+marcus|Marcus Adeyemi|Head of sales and marketing|Sales and marketing|chi|helena|6 1 crop blazer grey
+ingrid|Ingrid Solheim|Head of customer service|Customer service|den|helena|1 5 bun crew teal glasses
+dale|Dale Kowalski|Head of warehouse and delivery|Warehouse and delivery|chi|helena|1 6 bald collar green beard
+yuki|Yuki Tanabe|Head of products and purchasing|Products and purchasing|por|helena|2 1 bob crew mustard
+robert|Robert Achterberg|Finance director|Finance|chi|helena|1 6 side blazer navy glasses
+nadia|Nadia Haddad|People director|People|chi|helena|3 2 scarf crew plum
+samuel|Samuel Osei|Head of technology|Technology|chi|helena|6 1 crop hoodie sky beard
+ruth|Ruth Abernathy|Assistant to Helena|Executive|chi|helena|1 6 curls collar rust glasses
+laura|Laura Benedetti|Field sales lead|Field sales|atl|marcus|2 2 long blazer teal
+peter|Peter Vang|Inside sales lead|Inside sales|chi|marcus|2 1 side collar sky
+simone|Simone Duarte|Key accounts lead|Key accounts|chi|marcus|5 1 curls blazer rust
+claire|Claire Fontaine|Marketing lead|Marketing|chi|marcus|1 4 long crew navy
+grace|Grace Okonkwo|Phone and chat team lead|Phone and chat|den|ingrid|6 1 bun blazer mustard
+kevin|Kevin Pruitt|Returns and repairs lead|Returns and repairs|por|ingrid|1 3 short collar green
+hannah|Hannah Weiss|Order desk lead|Order desk|den|ingrid|1 3 bob crew rust
+rosa|Rosa Jimenez|Chicago warehouse manager|Chicago warehouse|chi|dale|4 1 pony collar navy
+terrence|Terrence Boyd|Atlanta warehouse manager|Atlanta warehouse|atl|dale|5 1 crop crew grey beard
+meiling|Mei-Ling Chu|Portland warehouse manager|Portland warehouse|por|dale|2 1 pony crew green
+anton|Anton Petrov|Delivery planning lead|Delivery planning|chi|dale|1 2 short collar grey beard
+victor|Victor Lindqvist|Product range lead|Product range|por|yuki|1 5 side crew navy
+amina|Amina Yusuf|Purchasing lead|Purchasing|chi|yuki|5 1 scarf blazer sky
+susan|Susan Mbeki|Accounts payable lead|Accounts payable|chi|robert|6 1 curls crew teal glasses
+elena|Elena Popescu|Payroll lead|Payroll|chi|robert|2 2 long collar plum
+naomi|Naomi Feldman|Company lawyer|Legal|chi|robert|1 2 curls blazer grey glasses
+ravi|Ravi Menon|IT support lead|IT support|chi|samuel|4 1 short collar teal glasses
+julia|Julia Novak|Online shop lead|Online shop|den|samuel|1 5 pony hoodie grey
+thomas|Thomas Eklund|Data lead|Data|chi|samuel|1 4 curly crew green beard
+daniel|Daniel Kim|Payroll specialist|Payroll|chi|elena|2 1 short collar sky glasses
+daniel2|Daniel Kim|Driver scheduler|Delivery planning|atl|anton|2 1 crop hoodie navy
+marek|Marek Dvorak|Accounts payable specialist|Accounts payable|chi|susan|1 3 side collar navy
+omar|Omar Siddiqui|Data analyst|Data|chi|thomas|4 1 curly crew mustard beard
+jonas|Jonas Whitfield|Content writer|Marketing|chi|claire|1 3 curly hoodie teal
+maria|Maria Fernanda Castellanos de la Vega|Customer service trainer|Phone and chat|den|grace|3 2 long blazer plum
+chloe|Chloe Bergstrom|People partner, customer service|People|den|nadia|1 5 long crew sky
+tyler|Tyler Brooks|Recruiter|People|chi|nadia|5 1 short collar plum
+olivia|Olivia Santos|Office manager|People|chi|nadia|3 2 pony crew mustard
+wendy|Wendy Tran|Office manager|People|den|nadia|2 1 bob crew green
+isaac|Isaac Freeman|Office manager|People|atl|nadia|6 1 bald collar sky beard glasses
+fiona|Fiona Gallagher|Office manager|People|por|nadia|1 4 curls crew teal
+aaliyah|Aaliyah Grant|IT support specialist|IT support|chi|ravi|5 1 bun hoodie rust
+zoe|Zoë Papadakis|IT support specialist|IT support|den|ravi|2 2 short crew navy
+katherine|Katherine Doyle|Key account manager|Key accounts|chi|simone|1 4 bob blazer grey
+lee|Lee Anders|Customer service agent|Phone and chat|den|grace|0`;
+/* the rest of each team: team, lead, jobs, how many in which office */
+const REST = [['Field sales', 'laura', 'Field sales representative', { atl: 5, den: 2, por: 2 }], ['Inside sales', 'peter', 'Inside sales representative', { chi: 9 }], ['Key accounts', 'simone', 'Key account manager', { chi: 4, atl: 1 }], ['Marketing', 'claire', 'Campaign manager,Graphic designer,Photographer,Events coordinator,Email marketer,Copy editor,Brand designer', { chi: 7 }],
+  ['Phone and chat', 'grace', 'Customer service agent', { den: 10 }], ['Returns and repairs', 'kevin', 'Repair technician,Returns coordinator', { por: 8 }], ['Order desk', 'hannah', 'Order specialist', { den: 7 }],
+  ['Chicago warehouse', 'rosa', 'Warehouse associate,Forklift operator,Shift supervisor', { chi: 17 }], ['Atlanta warehouse', 'terrence', 'Warehouse associate,Forklift operator', { atl: 12 }], ['Portland warehouse', 'meiling', 'Warehouse associate', { por: 8 }], ['Delivery planning', 'anton', 'Delivery planner,Route coordinator', { chi: 4 }],
+  ['Product range', 'victor', 'Product manager,Product designer,Quality engineer', { por: 9 }], ['Purchasing', 'amina', 'Buyer,Supplier manager', { chi: 9 }], ['Accounts payable', 'susan', 'Accounts payable specialist', { chi: 3 }], ['Accounts receivable', 'robert', 'Accounts receivable specialist', { chi: 4 }], ['Finance', 'robert', 'Financial analyst,Accountant', { chi: 3 }],
+  ['People', 'nadia', 'People partner,Learning coordinator', { chi: 2 }], ['IT support', 'ravi', 'IT support specialist', { chi: 2, atl: 1, por: 1 }], ['Online shop', 'julia', 'Web developer,Product designer,Test engineer', { den: 8 }], ['Data', 'thomas', 'Data engineer', { chi: 2 }], ['Legal', 'naomi', 'Contracts specialist', { chi: 1 }]];
+/* four pools of names, each with the looks that go with it */
+const POOLS = [['Emma Molly Sarah Nora Lucy Anna Heather Megan Kate Paula', 'Owen Greg Lukas Ryan Colin Martin Scott Joel Erik Henry', 'Nilsson Murphy Schultz Campbell Novotny Fraser Becker Larsen Whitaker Keane Hoffman Janssen Doherty Marsh', '1 1 1 2', '2 3 3 4 5 6 5'],
+  ['Imani Denise Keisha Monique Amara Tanya Zuri', 'Andre Jerome Kofi Isaiah Darnell Malik Curtis', 'Jefferson Mensah Bailey Okafor Coleman Diallo Banks Hargrove Simmons Eze', '5 6 6 5', '1 1 1 2'],
+  ['Lily Grace Hana Linh Jenny Min', 'Kevin Hiro Jason Minh Eric Wei', 'Nguyen Park Lin Watanabe Pham Choi Huang Sato Yamada Liang', '2 2 1 2', '1 1 1 1 2'],
+  ['Lucia Priya Leila Carmen Sofia Anjali Gabriela', 'Diego Arjun Karim Luis Mateo Vikram Rafael', 'Morales Patel Rahman Ortega Shah Navarro Castillo Nair Herrera Aziz Delgado Bose', '3 4 3 4', '1 2 1 2']].map((p) => p.map((s) => s.split(' ')));
+const PEOPLE = [], BY = {}, slug = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
+const add = (p) => { const i = PEOPLE.length; Object.assign(p, { ext: 200 + i, av: i * 5 % 6 + 1, email: `${slug(p.name.split(' ')[0])}.${slug(p.name.split(' ').slice(1).join(' '))}${p.id === 'daniel2' ? '2' : ''}@fernhill.example` }); PEOPLE.push(p); BY[p.id] = p; return p; };
+NAMED.split('\n').forEach((l) => { const [id, name, job, team, office, boss, look] = l.split('|'); add({ id, name, job, team, office, boss, look: look === '0' ? null : look.split(' ') }); });
+{ let n = 0; const used = new Set(PEOPLE.map((p) => p.name)), hash = (a, b) => { let x = Math.imul(a + 1, 374761393) + Math.imul(b, 668265263) | 0; x = Math.imul(x ^ x >>> 13, 1274126177); return (x ^ x >>> 16) >>> 0; };
+  for (const [team, boss, jobs, where] of REST) { const J = jobs.split(','); let k = 0; for (const [office, count] of Object.entries(where)) for (let c = 0; c < count; c++, k++, n++) {
+    const pool = POOLS[[0, 1, 2, 3, 0, 3, 0, 1][hash(n, 3) % 8]], man = hash(n, 5) % 2, F = pool[man], L = pool[2]; let t = 0, name; do { name = `${F[(hash(n, 7) + t) % F.length]} ${L[(hash(n, 11) + t * 3) % L.length]}`; t += 1; } while (used.has(name)); used.add(name);
+    const of = (a, s) => a[hash(n, s) % a.length], cut = man ? of(['short', 'side', 'crop', 'curly', 'short', 'bald'], 13) : of(['long', 'bob', 'bun', 'curls', 'pony', 'long'], 13);
+    add({ id: `p${n}`, name, job: J[k % J.length], team, office, boss, look: n % 17 === 8 ? null : [of(pool[3], 17), of(pool[4], 19), cut, of(['crew', 'collar', 'crew', 'hoodie', 'blazer'], 23), of(['navy', 'teal', 'mustard', 'rust', 'green', 'grey', 'plum', 'sky'], 29), man && hash(n, 31) % 3 === 0 ? 'beard' : '', hash(n, 37) % 5 === 0 ? 'glasses' : ''] }); } } }
+/* today: who is not at their desk, until when, and who stands in */
+const NOT_IN = { susan: ['away', '2027-01-04', 'marek'], meiling: ['away', '2027-01-06', 'terrence'], claire: ['away', '2027-01-04', 'marcus'], naomi: ['away', '2027-01-11', 'robert'], victor: ['away', '2027-01-04', 'yuki'], tyler: ['away', '2026-12-30', 'nadia'], ravi: ['home'], thomas: ['home'], katherine: ['home'], julia: ['home'], simone: ['out', '2026-12-29', 'katherine'], maria: ['out', '2026-12-29', 'grace'] };
+PEOPLE.forEach((p, i) => { const n = NOT_IN[p.id]; if (n) [p.now, p.back, p.cover] = n; else if (/^p/.test(p.id) && p.id !== 'peter') { if (i % 9 === 4) { p.now = 'away'; p.back = ['2026-12-30', '2027-01-04', '2027-01-04', '2027-01-07'][i % 4]; } else if (i % 11 === 6 && !/warehouse|Repair|Returns/i.test(p.team)) p.now = 'home'; } p.now ||= 'in'; if (p.id === 'aaliyah') p.start = 'today'; });
+Object.assign(BY.jonas, { me: true, since: '7 December 2026' }); BY.omar.also = 'marcus'; BY.katherine.nick = 'Kate Katie'; BY.robert.nick = 'Rob Bob'; BY.samuel.nick = 'Sam'; BY.thomas.nick = 'Tom'; BY.daniel.nick = BY.daniel2.nick = 'Dan'; BY.susan.nick = 'Sue'; BY.terrence.nick = 'Terry';
+const VACANT = { id: 'vacant', name: 'Vacant', job: 'Accounts receivable lead', team: 'Accounts receivable', office: 'chi', boss: 'robert', vacant: true };
+const first = (p) => p.name.split(' ')[0], city = (p) => OFFICES[p.office][0], phone = (p) => `${OFFICES[p.office][1]} ext. ${p.ext}`, WD = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const reports = (id) => PEOPLE.filter((p) => p.boss === id), chain = (p) => { const out = []; let b = BY[p.boss]; while (b) { out.unshift(b); b = BY[b.boss]; } return out; }, under = (id) => reports(id).reduce((n, p) => n + 1 + under(p.id), 0);
+const DEPTS = ['marcus', 'ingrid', 'dale', 'yuki', 'robert', 'nadia', 'samuel'], dept = (p) => [...chain(p), p].find((b) => DEPTS.includes(b.id)) || BY.helena;
+const nowText = (p) => p.start ? 'Started today' : p.now === 'in' ? 'In the office' : p.now === 'home' ? 'Working from home' : p.now === 'out' ? 'Not working today' : `Away until ${WD(p.back)}`, now = (p) => `<span class="today today--${p.now}">${nowText(p)}</span>`;
+const initials = (n) => { const w = n.split(' '); return w[0][0] + w.at(-1)[0]; };
+/* portraits drawn from a few parts, so the demo needs no picture files */
+const TONE = { s: ['', '.88 .04 62', '.82 .06 62', '.74 .072 60', '.64 .078 56', '.52 .07 50', '.42 .055 46'], h: ['', '.25 .015 270', '.34 .035 50', '.46 .06 55', '.52 .1 44', '.78 .08 82', '.74 .008 250', '.9 .006 90'], c: { navy: '.36 .05 255', teal: '.5 .055 205', mustard: '.74 .1 82', rust: '.56 .1 38', green: '.47 .05 155', grey: '.62 .012 250', plum: '.42 .065 345', sky: '.8 .045 235' }, b: ['.9 .014 235', '.89 .02 85', '.87 .02 165', '.86 .016 290'] };
+const CUT = { bob: ['<path d="M30 64C27 32 44 22 60 22s33 10 30 42l1 24c-8 5-54 5-62 0Z"/>', '<path d="M37 58c0-20 10-29 25-29s22 10 21 30c-4-7-9-12-16-15-8 6-22 6-30 14Z"/>'], long: ['<path d="M30 64C27 32 44 22 60 22s33 10 30 42c0 18 4 32 6 46-14 10-58 10-72 0 2-14 6-28 6-46Z"/>', '<path d="M37 60c-1-20 9-31 23-31s24 11 23 31c-3-9-9-16-23-19-14 3-20 10-23 19Z"/>'], bun: ['<circle cx="60" cy="20" r="12"/><path d="M36 62C33 38 44 28 60 28s27 10 24 34Z"/>', '<path d="M37 57c0-18 9-28 23-28s23 10 23 28c-5-9-12-13-23-13s-18 4-23 13Z"/>'], pony: ['<path d="M76 34c18 0 22 20 17 44-2 9-9 12-13 6 4-14 4-30-4-50Z"/><path d="M36 62C33 38 44 27 60 27s27 11 24 35Z"/>', '<path d="M37 58c0-19 9-29 23-29s23 10 23 29c-4-9-8-13-14-15-9 3-24 3-32 15Z"/>'], curls: ['<circle cx="60" cy="36" r="24"/><circle cx="38" cy="46" r="15"/><circle cx="82" cy="46" r="15"/><circle cx="33" cy="66" r="13"/><circle cx="87" cy="66" r="13"/>', '<path d="M37 59c-1-20 9-30 23-30s24 10 23 30c-4-7-8-12-14-15-9 4-24 2-32 15Z"/>'], scarf: ['', ''],
+  short: ['<path d="M36 62c-4-26 8-36 24-36s28 10 24 36Z"/>', '<path d="M37 57c-2-20 8-29 23-29s25 9 23 29c-3-6-4-9-8-13-12 2-22 1-29-1-4 4-7 8-9 14Z"/>'], side: ['<path d="M36 62c-4-26 8-37 26-37s26 11 22 37Z"/>', '<path d="M37 58c-3-22 9-32 25-32s24 12 21 32c-2-7-4-11-7-14-10 2-24-1-31-7-4 6-6 13-8 21Z"/>'], crop: ['', '<path d="M38 54c-1-17 8-25 22-25s23 8 22 25c-2-6-5-9-9-11-8-1-18-1-26 0-4 2-7 5-9 11Z"/>'], curly: ['', '<path d="M36 58c-4-10-1-18 5-21 1-9 11-13 18-10 8-5 18 0 20 8 7 4 8 14 5 23-2-6-4-10-8-12-6 3-11 1-14-2-5 4-11 4-15 0-5 3-9 8-11 14Z"/>'], bald: ['', ''] };
+const TOP = { crew: '<path class="cd" d="M46 106c6 10 22 10 28 0l4 3c-6 14-30 14-36 0Z"/>', collar: '<path class="wh" d="M47 105c6 9 20 9 26 0l7 4-13 18-7-10-7 10-13-18Z"/>', blazer: '<path class="wh" d="M47 106c6 8 20 8 26 0l4 3-17 32-17-32Z"/><path class="cd" d="m43 108-9 4 9 17-4 5 19 16h4l19-16-4-5 9-17-9-4-17 32Z"/>', hoodie: '<path class="cd" d="M40 108c4-6 8-4 8-1 6 10 18 10 24 0 0-3 4-5 8 1 2 14-10 20-20 20s-22-6-20-20Z"/><path class="li wh" style="stroke:currentColor" stroke-width="0" d="M0 0"/>' };
+function portrait(p, box = '18 14 84 84') {
+  const [s, hr, cut, top, col, ...x] = p.look, v = (k, t) => { const [l, c, g] = t.split(' '); return `--${k}l:${l};--${k === 'c' ? 'cc' : `${k}c`}:${c};--${k}g:${g};`; }, scarf = cut === 'scarf', [back, front] = CUT[cut], has = (w) => x.includes(w), B = TONE.b[p.ext % 4].split(' ');
+  return `<svg class="pic" viewBox="${box}" preserveAspectRatio="xMidYMin slice" aria-hidden="true" style="${v('s', TONE.s[s])}${v('h', TONE.h[hr])}${v('c', TONE.c[col])}--bl:${B[0]};--bc:${B[1]};--bh:${B[2]}"><path class="bg" d="M-40-20h200v200H-40z"/>${scarf ? '<path class="cd" d="M60 18c-24 0-34 18-33 44 0 22-3 38-9 50h84c-6-12-9-28-9-50 1-26-9-44-33-44Z"/>' : `<g class="hr">${back}</g>`}<path class="sd" d="M48 78h24v30c0 9-24 9-24 0Z"/><path class="cl" d="M4 156c1-30 22-38 43-50 6 9 20 9 26 0 21 12 42 20 43 50Z"/>${scarf ? '<path class="cd" d="M36 88c10 14 38 14 48 0 6 12 8 20 10 28-20 14-48 14-68 0 2-8 4-16 10-28Z"/>' : TOP[top]}${scarf ? '' : '<ellipse class="sd" cx="37" cy="65" rx="4" ry="6"/><ellipse class="sd" cx="83" cy="65" rx="4" ry="6"/>'}<path class="sk" d="M38 56c0-17 9-25 22-25s22 8 22 25c0 21-8 37-22 37S38 77 38 56Z"/>${has('beard') ? '<path class="hr" d="M38 62c1 22 9 34 22 34s21-12 22-34c-3 9-6 12-12 11-6-2-14-2-20 0-6 1-9-2-12-11Z"/><path class="li mo" stroke-width="2" d="M54 81q6 3 12 0" style="stroke:oklch(from var(--text) .8 .05 40)"/>' : '<path class="li mo" stroke-width="1.8" d="M53 78q7 5 14 0"/>'}<path class="li sd" stroke-width="1.7" d="M60 63v8q0 1.500-3 1.500"/><circle class="dk" cx="51" cy="61" r="1.9"/><circle class="dk" cx="69" cy="61" r="1.9"/><path class="li ${scarf ? 'dk' : 'br'}" stroke-width="1.900" d="M46.500 55q4-2.500 8-.500M65.500 54.500q4-2 8 .5"/>${scarf ? '<path class="cl" d="M60 24c-18 0-26 14-25 36 1 14 4 24 9 32-3-9-6-20-6-32 0-14 9-22 22-22s22 8 22 22c0 12-3 23-6 32 5-8 8-18 9-32 1-22-7-36-25-36Z"/>' : `<g class="hr">${front}</g>`}${has('glasses') ? '<path class="li dk" stroke-width="1.700" d="M43.500 61a7.500 7 0 1 0 15 0a7.500 7 0 1 0-15 0ZM61.500 61a7.500 7 0 1 0 15 0a7.500 7 0 1 0-15 0ZM58.500 60q1.500-1 3 0M43.500 60l-5-1.500M76.500 60l5-1.500"/>' : ''}</svg>`;
+}
+const face = (p, size = '') => p.vacant ? `<span class="ui-avatar ${size} none" aria-hidden="true">${ui.icon('user', 'sm')}</span>` : `<span class="ui-avatar ${size} ui-avatar--${p.av}" aria-hidden="true">${p.look ? portrait(p) : initials(p.name)}</span>`;
+/* what people ask about: question, other words for it, who looks after it, who stands in, how to ask, how fast, what to say */
+const TOPICS = `expense|Money|Claim an expense|receipt refund travel mileage hotel reimbursement money back|susan|marek|Message|within a day|The amount, the date and a photo of the receipt|Expenses policy
+bill|Money|Pay a supplier’s bill|invoice supplier payment|susan|marek|Message|within a day|The bill and who agreed to it|How we pay suppliers
+unpaid|Money|A customer has not paid|unpaid overdue invoice debt late payment accounts receivable reminder|vacant|robert|Message|in two days|The customer and the invoice number|
+card|Money|Get a company card or raise its limit|credit card payment limit|robert|elena|Message|in two days|What it is for and how much a month|Company cards
+pay|Pay and time off|A mistake on my payslip|salary wages payroll tax form overtime|daniel|elena|Message|the same day|The pay date and what looks wrong|When and how you are paid
+bank|Pay and time off|Change the bank account for my pay|bank details direct deposit account number|daniel|elena|Call|straight away|Your new account. Never send bank numbers in a message|When and how you are paid
+leave|Pay and time off|Take time off or call in sick|vacation holiday leave sick illness parental|boss|nadia|Message|the same day|The days, and what somebody has to take over|Time off
+hire|Pay and time off|Hire somebody|job opening recruit vacancy candidate|tyler|nadia|Message|in two days|The job, the team and when you need them|
+password|Computers and access|Locked out or lost password|sign in login reset code phone account|ravi|zoe|Call|straight away|Your name and what the screen says|Get back into your account
+laptop|Computers and access|New or broken laptop, phone or screen|computer hardware monitor repair keyboard|zoe|ravi|Message|within a day|What is wrong, and the number on the sticker|
+access|Computers and access|Access to a folder or an app|permission shared drive software license|zoe|ravi|Message|within a day|The folder or app, and who agreed|
+figures|Computers and access|Sales figures and reports|data numbers dashboard report statistics|omar|thomas|Message|in two days|The figure, the months and what it is for|Reports you can open yourself
+shop|Computers and access|Something is wrong on the online shop|website bug error page basket|julia|samuel|Call|straight away|The page address and a picture of it|
+order|Customers and orders|Where a customer’s order is|tracking delivery late shipment parcel|hannah|grace|Message|within an hour|The order number|Look up an order
+damaged|Customers and orders|A damaged or wrong item|return refund repair broken exchange|kevin|hannah|Message|within a day|The order number and a photo|Returns, step by step
+discount|Customers and orders|A special price for a customer|discount quote offer deal|simone|katherine|Message|within a day|The customer, the items and how many|
+truck|Customers and orders|Change a delivery or book a truck|driver route van delivery date|anton;atl=daniel2|rosa|Call|within an hour|The order number and the new day|
+badge|Office and building|Key card or parking space|badge door entry car lost card|olivia;den=wendy;atl=isaac;por=fiona|nadia|Message|the same day|Your name and your car’s plate for parking|
+room|Office and building|Book a big meeting room or an event|meeting room catering visitors|olivia;den=wendy;atl=isaac;por=fiona|nadia|Message|the same day|The day, the hours and how many people|Small rooms: book them yourself
+building|Office and building|Something is broken in the building|heating light toilet leak cleaning cold|olivia;den=wendy;atl=isaac;por=fiona|nadia|Call|the same day|Which floor, and what you see|
+safety|Office and building|An injury or something dangerous|accident first aid safety hurt|rosa;den=wendy;atl=terrence;por=fiona|dale|Call|straight away|Where it happened. In an emergency call 911 first|What to do after an accident
+product|Products and marketing|Facts about a product|size material stock catalog specification|victor|yuki|Message|within a day|The product number|Product catalog
+supplier|Products and marketing|Buy from a new supplier|purchase vendor order supplies|amina|yuki|Message|in two days|What you need, how much and by when|How we choose suppliers
+logo|Products and marketing|Logo, photos and brochures|brand picture print template slides|@Brand designer|@Graphic designer|Message|within a day|What it is for and the size|Logos and templates
+press|Products and marketing|A journalist wants something|press media interview news|marcus|helena|Call|straight away|Who called, from where and by when|
+contract|Products and marketing|Check a contract|legal lawyer nda terms sign agreement|naomi|robert|Message|in three days|The contract, and the date you must answer|`.split('\n').map((l) => { const [id, group, q, words, who, cover, how, fast, tell, page] = l.split('|'); return { id, group, q, words, who, cover, how, fast, tell, page }; });
+const job = (x) => x[0] === '@' ? PEOPLE.find((p) => p.job === x.slice(1)).id : x === 'boss' ? BY.jonas.boss : x;
+const owner = (t, office = 'chi') => { const [any, ...own] = t.who.split(';'), o = own.find((x) => x.startsWith(office)); return job(o ? o.slice(4) : any); };
+const asks = (p) => TOPICS.filter((t) => t.who !== 'boss' && Object.keys(OFFICES).some((o) => owner(t, o) === p.id) && (owner(t, p.office) === p.id || !t.who.includes(';')));
+const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), every = (text, q) => { const t = plain(text); return plain(q).split(/\s+/).filter(Boolean).every((w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[^a-z0-9]/g, '.?')}`).test(t)); };
+const wordy = (q) => plain(q).replace(/\b(who|do|does|i|to|ask|about|for|the|a|an|my|is|how|can|get|need|help|with|of|in|on)\b/g, ' ').trim(), stem = (q) => wordy(q).split(/\s+/).map((w) => w.length > 4 ? w.replace(/(ses|s|ing|ed)$/, (e) => e === 'ses' ? 's' : '') : w).join(' ');
+const topicHit = (t, q) => { const w = stem(q); return !!w && every(`${t.q} ${t.words}`, w); };
+/* two words are close when one or two letters differ */
+const far = (a, b) => { let row = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = next; } return row[b.length]; };
+const close = (q) => { const ws = plain(q).split(/\s+/).filter((w) => w.length > 3); return !ws.length ? [] : PEOPLE.map((p) => [p, ws.reduce((s, w) => s + Math.min(...plain(p.name).split(/[ -]/).map((n) => far(w, n))), 0) / ws.length]).filter(([, d]) => d <= 2).sort((a, b) => a[1] - b[1]).slice(0, 3).map(([p]) => p); };
+
+/* ---- this option ---- */
+const { icon, toast } = ui, SINCE = { aaliyah: '2026-12-28', jonas: '2026-12-07' }; PEOPLE.forEach((p, i) => { if (/^p\d/.test(p.id) && i % 19 === 6) SINCE[p.id] = ['2026-10-05', '2026-11-02', '2026-11-16'][i % 3]; });
+const SAY = { jonas: '', aaliyah: 'ah-LEE-yah', susan: 'em-BEH-kee', nadia: 'NAH-dee-ah ha-DAD', samuel: 'oh-SAY', elena: 'poh-PESS-koo', amina: 'ah-MEE-nah YOO-soof', marek: 'MAH-rek DVOR-zhahk' };
+let q = '', office = 'chi', fresh = false, list = [], at = null;
+const shot = (p) => `<span class="shot" aria-hidden="true">${p.look ? portrait(p, '2 4 116 116') : initials(p.name)}</span>`, inOffice = (p) => !office || p.office === office, hits = (p) => (!q.trim() || every(`${p.name} ${p.nick || ''} ${p.job} ${p.team}`, q)) && (!fresh || SINCE[p.id]);
+const teamsOf = (ps) => { const m = new Map(); ps.forEach((p) => { const t = DEPTS.includes(p.id) && !['robert', 'nadia'].includes(p.id) ? 'Executive' : p.team; m.set(t, [...(m.get(t) || []), p]); }); const heads = new Set(ps.map((p) => p.boss)); m.forEach((v) => v.sort((a, b) => heads.has(b.id) - heads.has(a.id) || a.name.localeCompare(b.name))); return [...m].sort(([a], [b]) => (b === BY.jonas.team) - (a === BY.jonas.team) || (b === 'Executive') - (a === 'Executive') || a.localeCompare(b)); };
+const nameOf = (t) => t === 'Executive' ? 'Leadership' : t, id = (t) => `t-${slug(t)}`, place = () => office ? OFFICES[office][0] : 'all offices';
+const tile = (p) => { const away = p.now === 'away' || p.now === 'out', s = SINCE[p.id]; return `<li><button class="one" data-id="${p.id}">${shot(p)}<b>${ui.mark(p.name, q)}${p.me ? ' (you)' : ''}</b><small>${ui.mark(p.job, q)}</small>${fresh ? `<small>${h(p.team)}</small>` : ''}${s ? `<small class="is-note">${s === '2026-12-28' ? 'Started today' : `New, since ${D.MONTHS[+s.slice(5, 7) - 1]}`}</small>` : ''}${away ? `<small>${nowText(p)}</small>` : ''}</button></li>`; };
+
+function draw() {
+  const here = PEOPLE.filter(inOffice), groups = fresh ? [['New since October', here.filter(hits).sort((a, b) => SINCE[b.id].localeCompare(SINCE[a.id]) || a.name.localeCompare(b.name))]].filter(([, v]) => v.length) : teamsOf(here.filter(hits)); list = groups.flatMap(([, v]) => v); const any = q.trim() || fresh;
+  $('#title').textContent = office ? `People in ${OFFICES[office][0]}` : 'People in all offices'; $('#b-office span').textContent = office ? OFFICES[office][0] : 'All offices'; $('#b-new').setAttribute('aria-pressed', fresh);
+  const link = ([t, v], i) => `<a href="#${id(t)}"${i ? '' : ' aria-current="true"'}>${h(nameOf(t))}<span>${v.length}</span></a>`; $('#teams').innerHTML = groups.map(link).join(''); $('#m-team').innerHTML = groups.map(([t, v]) => `<button class="ui-menu__item" data-jump="${id(t)}"><span>${h(nameOf(t))}</span><span class="ui-menu__end">${v.length}</span></button>`).join('');
+  const more = any && office ? PEOPLE.filter((p) => !inOffice(p) && hits(p)).length : 0, wide = more ? `<button class="ui-link" data-wide>${more} more in other offices</button>` : '';
+  $('#body').innerHTML = list.length ? `<p class="quiet said" role="status">${any ? `${list.length} of ${here.length} people. ${wide}` : `${here.length} people, your team first`}</p>${groups.map(([t, v]) => `<section class="team" id="${id(t)}" aria-labelledby="h-${id(t)}"><h2 id="h-${id(t)}" tabindex="-1">${h(nameOf(t))}<span>${v.length}${t === BY.jonas.team ? ', your team' : ''}</span></h2><ul class="grid">${v.map(tile).join('')}</ul></section>`).join('')}`
+    : `<div class="nobody" role="status"><h2>${q.trim() ? `Nobody in ${place()} matches “${h(q.trim())}”` : `Nobody new in ${place()}`}</h2>${more ? `<p>${more} ${more === 1 ? 'person does' : 'people do'} in other offices.</p><button class="ui-btn" data-wide>Show all offices</button>` : '<p class="quiet">Try the first letter of the name, or a job such as designer.</p><button class="ui-btn" data-all>Show everybody</button>'}</div>`; spy();
+}
+function person(p) {
+  at = p.id; const i = list.indexOf(p), boss = BY[p.boss], away = p.now === 'away' || p.now === 'out'; $('#step').textContent = `${nameOf(p.team)}, ${i + 1} of ${list.length}`; $$('[data-turn]').forEach((b) => { b.disabled = !list[i + +b.dataset.turn]; }); $('#chat').hidden = !!p.me; $('#chat').classList.toggle('ui-btn--primary', !away); $('#chat').textContent = `Message ${first(p)}`;
+  $('#big').innerHTML = `${shot(p)}<div><h2 id="p-name">${h(p.name)}</h2><p>${h(p.job)}</p>${SAY[p.id] ? `<p class="quiet">Say ${SAY[p.id]}</p>` : ''}${p.look ? '' : `<p class="quiet">${p.me ? 'You have' : `${h(first(p))} has`} not added a photo</p>`}</div><dl><dt>Today</dt><dd>${now(p)}${away && BY[p.cover] ? `. ${h(BY[p.cover].name)} stands in` : ''}</dd>${boss ? `<dt>Reports to</dt><dd>${h(boss.name)}</dd>` : ''}${SINCE[p.id] ? `<dt>Started</dt><dd>${WD(SINCE[p.id])}</dd>` : ''}${asks(p).length ? `<dt>Ask about</dt><dd>${asks(p).slice(0, 3).map((t) => h(t.q)).join('. ')}</dd>` : ''}<dt>Phone</dt><dd class="ui-num" style="white-space:normal">${phone(p)}</dd></dl>`;
+}
+const turn = (d) => { const p = list[list.findIndex((x) => x.id === at) + d]; if (!p) return; person(p); ui.say(`${p.name}, ${p.job}`); if (document.activeElement?.disabled || document.activeElement === document.body) $('#chat').focus(); };
+/* the team in view is marked in the list at the left */
+const spy = () => { const s = $$('.team').filter((x) => x.getBoundingClientRect().top < 140).at(-1) || $('.team'); if (s) $$('#teams a').forEach((a) => a.hash === `#${s.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+const jump = (t) => { const s = document.getElementById(t); s.scrollIntoView({ block: 'start' }); $('h2', s).focus({ preventScroll: true }); $$('#teams a').forEach((a) => a.hash === `#${t}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
+$('#m-office').innerHTML = [['', 'All offices'], ...Object.entries(OFFICES).map(([o, [n]]) => [o, n])].map(([o, n]) => `<button class="ui-menu__item" role="menuitemradio" data-office="${o}" aria-checked="${o === office}">${icon('check')}<span>${n}</span><span class="ui-menu__end">${PEOPLE.filter((p) => !o || p.office === o).length}</span></button>`).join('');
+const setOffice = (o) => { office = o; $$('[data-office]').forEach((b) => b.setAttribute('aria-checked', b.dataset.office === o)); draw(); };
+$('#q').addEventListener('input', () => { q = $('#q').value; draw(); }); $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && list.length) { e.preventDefault(); person(list[0]); ui.open('person', $('#q')); } if (e.key === 'ArrowDown') { e.preventDefault(); $('.one')?.focus(); } });
+document.addEventListener('click', (e) => { const t = (s) => e.target.closest(s), b = t('.one');
+  if (b) { person(BY[b.dataset.id]); return ui.open('person', b); } if (t('[data-turn]')) return turn(+t('[data-turn]').dataset.turn); if (t('[data-office]')) { setOffice(t('[data-office]').dataset.office); return scrollTo(0, 0); }
+  if (t('[data-wide]')) { setOffice(''); return $('#q').focus(); } if (t('[data-all]')) { q = $('#q').value = ''; fresh = false; draw(); return $('#q').focus(); } if (t('#b-new')) { fresh = !fresh; return draw(); }
+  if (t('#teams a')) { e.preventDefault(); return jump(t('a').hash.slice(1)); } if (t('[data-jump]')) return setTimeout(jump, 60, t('[data-jump]').dataset.jump); if (t('#chat')) { ui.close('person'); return toast(`Chat with ${BY[at].name} opened`); } });
+document.addEventListener('keydown', (e) => { if (!/^Arrow/.test(e.key)) return; if ($('#person').open) { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); turn(d); } return; }
+  const b = e.target.closest?.('.one'); if (!b) return; e.preventDefault(); const all = $$('.one'), i = all.indexOf(b), r = b.getBoundingClientRect(); let to;
+  if (e.key === 'ArrowLeft') to = all[i - 1]; else if (e.key === 'ArrowRight') to = all[i + 1]; else { const down = e.key === 'ArrowDown', rest = (down ? all.slice(i + 1) : all.slice(0, i).reverse()).map((x) => [x, x.getBoundingClientRect()]).filter(([, c]) => down ? c.top > r.top + 9 : c.top < r.top - 9), row = rest.length && rest[0][1].top; to = rest.filter(([, c]) => Math.abs(c.top - row) < 9).sort((a, c) => Math.abs(a[1].left - r.left) - Math.abs(c[1].left - r.left))[0]?.[0]; }
+  to ? to.focus() : e.key === 'ArrowUp' && $('#q').focus(); });
+/* closing leaves you on the face you looked at last */
+$('#person').addEventListener('close', () => setTimeout(() => $(`.one[data-id="${at}"]`)?.focus(), 0));
+
+({ narrowed: () => { q = 'forklift'; }, new: () => { fresh = true; }, none: () => { q = 'repair'; } })[ui.state]?.();
+$('#q').value = q; draw(); if (ui.state === 'person') { person(BY.susan); addEventListener('load', () => ui.open('person')); }
+</script>
+</body>
+</html>

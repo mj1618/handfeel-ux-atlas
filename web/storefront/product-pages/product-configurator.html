@@ -45,7 +45,8 @@ main:focus { outline: none; }
 .say { display: flex; gap: 8px; align-items: flex-start; } .say > .ui-icon { flex: none; } .say--good > .ui-icon { color: var(--good); } .say--warn > .ui-icon { color: var(--warn); } .say--bad > .ui-icon { color: var(--bad); }
 a.ui-link, button.ui-link { min-height: 24px; } .ui-crumbs a { display: inline-block; padding-block: 2px; } button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
 @media (max-width: 900px) { .bar { gap: 4px; height: 56px; padding: 0 8px; } .bar nav { display: none; } .bar__menu { display: inline-flex; } }
-@media (max-width: 720px) { .wrap { padding-inline: 16px; } .foot { margin-top: 48px; } button.ui-link, a.ui-link { min-height: 32px; } }
+.say .ui-link { display: inline-block; min-height: 0; padding-block: 4px; margin-block: -4px; }
+@media (max-width: 720px) { .wrap { padding-inline: 16px; } .foot { margin-top: 48px; } button.ui-link, a.ui-link { min-height: 32px; } .say .ui-link { min-height: 0; padding-block: 8px; margin-block: -8px; } }
 
 /* ---- Choosing a version ---- */
 .pick { display: grid; gap: 20px; }
@@ -104,14 +105,14 @@ a.ui-link, button.ui-link { min-height: 24px; } .ui-crumbs a { display: inline-b
   </section>
   <section class="side" aria-label="Choices">
     <div class="side__in">
-      <div class="ui-stack ui-stack--sm"><h1>Build your Rise desk</h1><p class="ui-muted">Start from this one and change what you like. Every choice shows in the picture.</p></div>
+      <div class="ui-stack ui-stack--sm"><h1>Build your Rise desk</h1><p class="ui-muted">This is the build most people choose. Change what you like and watch the picture.</p></div>
       <section class="part" id="p-size"><div class="part__head"><h2 id="h-w">Width</h2><span class="ui-muted ui-num" id="w-add"></span></div><div class="wide"><div><input class="ui-range" type="range" id="w" min="110" max="200" step="5" aria-labelledby="h-w"><div class="marks" aria-hidden="true"><span>110 cm</span><span>200 cm</span></div></div><div class="ui-control"><input class="ui-input ui-input--num" id="wn" inputmode="numeric" aria-label="Width in centimetres"><span class="ui-control__affix">cm</span></div></div><div id="c-size"></div></section>
       <section class="part" id="p-top"><h2 id="h-t">Top</h2><div class="tops" role="radiogroup" aria-labelledby="h-t" id="tops"></div><div id="c-top"></div></section>
       <section class="part"><div class="part__head"><h2 id="h-f">Frame</h2><span class="ui-muted" id="f-say"></span></div><div class="opts" role="radiogroup" aria-labelledby="h-f" id="frames"></div></section>
       <section class="part"><h2>Extras</h2><div id="extras"></div></section>
       <section class="part" id="p-name"><div class="part__head"><h2><label for="eng">Name on the front edge</label></h2><span class="ui-muted ui-num">+$35</span></div><div id="name-in" class="ui-stack ui-stack--sm"><input class="ui-input" id="eng" maxlength="24" placeholder="Such as Meeting room 2" aria-describedby="eng-h" autocomplete="off"><p class="ui-help" id="eng-h"></p></div><div id="name-why"></div></section>
     </div>
-    <div class="pay"><div><b class="price" id="sum"></b><br><button class="ui-link ui-small" data-ui-dialog="bill">What is in the price</button></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add to basket</button><p class="ui-small" id="when" style="grid-column:1/-1" aria-live="polite"></p></div>
+    <div class="pay"><div><b class="price" id="sum"></b><br><button class="ui-link ui-small" data-ui-dialog="bill">What is in the price</button></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add to basket</button><p class="ui-small" id="when" style="grid-column:1/-1" aria-live="polite"></p><p class="ui-small say say--good" id="have" style="grid-column:1/-1" hidden></p></div>
   </section>
 </div>
 </main>
@@ -254,7 +255,7 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[href="
 $$('[data-toast]').forEach((b) => b.addEventListener('click', () => ui.toast('This example only has the page about the desk')));
 
 /* ==== This page ==== */
-const TOP5 = [{ id: 'oak', name: 'Oak', wood: 1, more: 0, say: 'Solid, light and warm' }, { id: 'walnut', name: 'Walnut', wood: 1, more: 120, say: 'Solid, dark. Adds a week' }, { id: 'white', name: 'White', more: 0, say: 'Laminate, wipes clean' }, { id: 'black', name: 'Black', more: 0, say: 'Laminate, wipes clean' }, { id: 'green', name: 'Green linoleum', more: 60, say: 'Soft to write on' }];
+const TOP5 = [{ id: 'oak', name: 'Oak', wood: 1, more: 0, say: 'Solid, light and warm' }, { id: 'walnut', name: 'Walnut', wood: 1, more: 120, say: 'Solid, dark. Adds 12 days' }, { id: 'white', name: 'White', more: 0, say: 'Laminate, wipes clean' }, { id: 'black', name: 'Black', more: 0, say: 'Laminate, wipes clean' }, { id: 'green', name: 'Green linoleum', more: 60, say: 'Soft to write on' }];
 const EXTRAS = [{ id: 'drawer', name: 'Drawer', say: 'Shallow, for pens and a laptop', more: 95 }, { id: 'tray', name: 'Cable tray', say: 'Keeps leads off the floor', more: 45 }, { id: 'power', name: 'Sockets in the top', say: 'Two sockets and a USB-C', more: 120 }, { id: 'wheels', name: 'Castors', say: 'Four, with brakes', more: 60 }];
 const START = { w: 140, t: 'oak', f: 'black', x: ['tray'], name: '' };
 let d = structuredClone(START), past = [], saved = [], view = 'front', h = 74, shown = 74;
@@ -263,7 +264,7 @@ const top5 = (id) => by(TOP5, id), extra = (id) => by(EXTRAS, id), depth = (x) =
 const lines = (x) => [[`Desk, ${x.w} x ${depth(x)} cm`, base(x.w)], [`${top5(x.t).name} top`, top5(x.t).more], [`${by(FRAMES, x.f).name} frame`, 0], ...x.x.map((e) => [extra(e).name, extra(e).more]), ...(x.name.trim() ? [[`Name: ${x.name.trim()}`, 35]] : [])], sum = (x) => lines(x).reduce((a, [, n]) => a + n, 0);
 const words = (x) => [`${x.w} x ${depth(x)} cm`, `${top5(x.t).name.toLowerCase()} top`, `${x.f} frame`, ...x.x.map((e) => extra(e).name.toLowerCase()), ...(x.name.trim() ? [`“${x.name.trim()}”`] : [])].join(', ');
 const plus = (n) => (n ? `${n > 0 ? '+' : '−'}${cash(Math.abs(n))}` : 'Included'), diff = (n) => (n ? `${n > 0 ? '+' : '−'}${cash(Math.abs(n))}` : 'same price');
-const ready = (x) => { const n = 9 + (x.t === 'walnut' ? 7 : 0) + (x.name.trim() ? 2 : 0); return ui.date.iso(ui.date.addDays(ui.date.today(), n)); };
+const ready = (x) => { const n = 9 + (x.t === 'walnut' ? 12 : 0) + (x.name.trim() ? 2 : 0); return ui.date.iso(ui.date.addDays(ui.date.today(), n)); };
 
 /* What cannot go together, why, and the one change that solves it. */
 const RULES = [
@@ -319,11 +320,12 @@ document.addEventListener('click', (e) => {
   if (b.id === 'to-clash') { const c = $('.clash'); c.scrollIntoView({ block: 'center' }); $('button', c).focus({ preventScroll: true }); }
   if (s.open) { change(structuredClone(saved[s.open])); ui.hide($('#saved')); } if (s.drop) { saved.splice(+s.drop, 1); kept(); }
 });
-$('#undo').onclick = () => { if (!past.length) return; d = past.pop(); paint(); ui.say(`Undone. ${cash(sum(d))}`); }; $('#reset').onclick = () => { change(structuredClone(START)); ui.toast('Back to the first desk', { action: 'Undo', onAction() { d = past.pop(); paint(); } }); };
+$('#undo').onclick = () => { if (!past.length) return; d = past.pop(); paint(); ui.say(`Undone. ${cash(sum(d))}`); if ($('#undo').disabled) $('#save').focus(); }; $('#reset').onclick = () => { change(structuredClone(START)); $('#undo').focus(); ui.toast('Back to the plain desk', { action: 'Undo', onAction() { d = past.pop(); paint(); } }); };
 $('#view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); }); $('#height').addEventListener('ui:change', (e) => { h = +e.detail.value; raise(h); });
 function kept() { $('#kept').innerHTML = saved.length ? `<p class="ui-label">Kept designs</p><ul class="kept">${saved.map((x, i) => `<li><span class="pic">${svg('-108 -128 216 150', art(x, 74, ''))}</span><span class="ui-two"><span class="ui-num">${cash(sum(x))}</span><small>${ui.escape(words(x))}</small></span><button class="ui-btn ui-btn--sm" data-open="${i}">Open</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-drop="${i}" aria-label="Remove design ${i + 1}">${ui.icon('x', 'sm')}</button></li>`).join('')}</ul>` : ''; }
 $('#keep').onclick = () => { if (saved.some((x) => JSON.stringify(x) === JSON.stringify(d))) return ui.toast('This design is already kept'); saved.unshift(structuredClone(d)); kept(); ui.say('Design kept'); };
 const add = (e) => { const x = structuredClone(d); addWith(e.currentTarget, () => basket.add({ key: JSON.stringify(x), name: 'Rise, built for you', words: words(x), price: sum(x), n: 1, art: svg('-108 -128 216 150', art(x, 74, '')) })); ui.say(`Added. ${basket.n()} in your basket`); };
+document.addEventListener('basket', () => { const n = basket.n(); $('#have').hidden = !n; $('#have').innerHTML = n ? `${ui.icon('check', 'sm')}<span>${n} in your basket. <button class="ui-link" data-ui-dialog="basket">See basket</button></span>` : ''; });
 $('#add').onclick = add; $('#bill-add').onclick = add; addEventListener('resize', draw);
 if (ui.state === 'default') d = { w: 160, t: 'walnut', f: 'black', x: ['drawer', 'tray', 'power'], name: '' };
 if (ui.state === 'does-not-go-together') { d = { w: 120, t: 'oak', f: 'white', x: ['drawer', 'tray'], name: '' }; past = [{ ...structuredClone(d), w: 140 }]; }

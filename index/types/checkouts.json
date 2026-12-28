@@ -52,7 +52,12 @@
   {
    "if": "Each part has several decisions, such as gifts or time slots",
    "use": "multi-step-checkout",
-   "because": "Each page has room, and mistakes stay close. To keep it on one page, use the accordion checkout."
+   "because": "Each page has room, and mistakes stay close."
+  },
+  {
+   "if": "You want steps, but without a new page for each one",
+   "use": "accordion-checkout",
+   "because": "What is done and what is left stay in view. In the test it took one press more than separate steps, and three more than one page."
   },
   {
    "if": "You offer three or more ways to get it, or collecting",
@@ -103,7 +108,7 @@
    "delivery-and-pickup-options": [
     "Postcode, then one choice",
     "All ways, day and price",
-    "2: choose, continue",
+    "3: choose, continue, Pay",
     "At the place or slot",
     "Good: rows stack"
    ],
@@ -307,7 +312,7 @@
      "No loading between parts, and nothing to click but Pay"
     ],
     "costs": [
-     "Looks long on a phone: about four screens",
+     "Long on a phone: a bit over two screens",
      "All mistakes turn up together at the end unless fields are checked as they are left",
      "Delivery prices must update while the address is typed"
     ]
@@ -320,7 +325,7 @@
    "spec": {
     "anatomy": [
      "Bar with the shop’s name and \"Back to basket\". No other links",
-     "Left column, about 640 px, four parts with a line between them: Contact, Delivery address, Delivery, Payment",
+     "Left column, about 640 px, four parts with a line between them: Contact, Delivery address, Delivery day, Payment",
      "Contact: email, mobile (optional, with the reason)",
      "Address: country first, name, street, unit (optional), suburb, state, postcode",
      "Delivery: a list with the arrival day in front, the kind below, the price at the right",
@@ -722,7 +727,7 @@
      "Choose a row. It opens what else it needs, and the total changes",
      "For a pickup point: choose a place. For the van: choose a slot, and the row’s day changes to it",
      "Continue. If the place or slot is missing, the message appears right there. Otherwise the payment page opens with the choice on top",
-     "Collecting asks for name, mobile and email. Delivery asks for name, email and street; suburb and postcode are known already",
+     "Collecting asks for name, mobile and email. Delivery asks for name, email and street, because the postcode already gives the suburb. If it does not, suburb is asked too",
      "Change, or Back in the browser, returns to the list. What was typed on the payment page is kept"
     ],
     "behaviour": [
@@ -837,7 +842,7 @@
    "origin": "sourced",
    "spec": {
     "anatomy": [
-     "Heading, then one framed stack of four parts: Contact, Delivery address, Delivery, Payment",
+     "Heading, then one framed stack of four parts: Contact, Delivery address, Delivery day, Payment",
      "Open part: filled number, title, fields, \"Continue to ...\"",
      "Done part: tick, title, the answer in full (address, day and price), and Change at the right",
      "Later part: number in outline and its title in grey, without a button",
@@ -1191,5 +1196,395 @@
  "path": "web/storefront/checkouts",
  "doc": "index/types/checkouts.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option",
+  "date": "2026-12-28",
+  "tester": "web-test agent, not the builder",
+  "goals": [
+   "I am new here. Get these three things and know for sure that it went through.",
+   "I need them before New Year, and I will pay extra for it.",
+   "Not to my place after all: have it brought to where I work.",
+   "Hard case: the bank says no. Still get it bought, without doing everything again. (Counted from the refusal on.)"
+  ],
+  "options": {
+   "one-page-checkout": {
+    "feel": "Long but honest: you see all of it, fill it in and press once.",
+    "easy": [
+     "From nothing typed to paid with one button, and only 10 fields to type",
+     "A refused card left every other field as it was, with the reason right above the card number",
+     "Changing the day moved the total and the amount on the button at once"
+    ],
+    "hard": [
+     "On a phone the form is about 2.3 screens long, so the Pay button is far from the first field",
+     "A wrong field at the top is out of view when you press Pay; the box with links above the button makes up for it"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 8,
+     "reached": 8,
+     "presses": 2.5,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.1,
+     "byWidth": {
+      "390": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 2.5,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 4.8
+      },
+      "1280": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 2.5,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.5
+      }
+     }
+    }
+   },
+   "multi-step-checkout": {
+    "feel": "Calm: one question per page, and what you answered stays readable above it.",
+    "easy": [
+     "On a phone the two delivery days fit one screen with the button",
+     "Changing the address from the payment page came straight back to payment",
+     "Back in the browser went one step back each time and lost nothing"
+    ],
+    "hard": [
+     "Two presses more than one page for the same ten fields",
+     "At the start nothing tells what the payment page will ask"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 8,
+     "reached": 8,
+     "presses": 3.5,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 3.5,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 3.5,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "express-wallet-checkout": {
+    "feel": "By far the shortest: two presses and it is paid, nothing typed.",
+    "easy": [
+     "Two presses and no typing for a first purchase",
+     "A refused card is one choice and one press away from paid",
+     "Other address, other day and the new total are all inside the sheet"
+    ],
+    "hard": [
+     "The day is behind a line in the sheet, so a faster delivery took two presses more than on a page",
+     "Without a wallet it is the one-page form with one press more"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Only as good as the wallet: an address or card that is not saved there cannot be added in the sheet of this demo"
+    ],
+    "tested": {
+     "goals": 8,
+     "reached": 8,
+     "presses": 2.8,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 6.8,
+     "byWidth": {
+      "390": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6.8
+      },
+      "1280": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6.8
+      }
+     }
+    }
+   },
+   "delivery-and-pickup-options": {
+    "feel": "The clearest answer to \"when can I have it, and what does it cost?\"",
+    "easy": [
+     "Three ways to have it before New Year in one look, one of them free",
+     "Collecting asked for no address at all on the payment page",
+     "A known postcode saves typing suburb and state: six fields instead of ten",
+     "A missing pickup place or time is asked for right under the chosen row"
+    ],
+    "hard": [
+     "On a phone the five ways and the button take more than one screen",
+     "It is one more page before paying when there is only an ordinary parcel to send"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 8,
+     "reached": 8,
+     "presses": 3,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.8,
+     "byWidth": {
+      "390": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.5
+      },
+      "1280": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 3,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "accordion-checkout": {
+    "feel": "Like steps, but you always see where you are and what is left.",
+    "easy": [
+     "What is done and what is left are on one screen, also on a phone",
+     "The folded lines were enough to check the order before paying",
+     "Changing the address went straight back to the payment part"
+    ],
+    "hard": [
+     "Three presses more than one page for the same ten fields",
+     "The page moves with each part, so the eye has to find the open one again"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 8,
+     "reached": 8,
+     "presses": 3.8,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 5.9,
+     "byWidth": {
+      "390": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 3.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 3.8,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 5.8
+      }
+     }
+    }
+   },
+   "returning-customer-checkout": {
+    "feel": "Nothing to do but read three lines and press.",
+    "easy": [
+     "One press to paid, the fewest of all",
+     "Work was one of the saved addresses: two presses and the line closed by itself",
+     "The Pay button is on the first phone screen"
+    ],
+    "hard": [
+     "After a refused card the only other saved one had expired, so a new card had to be typed",
+     "One press pays, so a wrong old address is easy to miss"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 8,
+     "reached": 8,
+     "presses": 2.3,
+     "wrongTurns": 0,
+     "firstPressRight": 8,
+     "ease": 6.8,
+     "byWidth": {
+      "390": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 2.3,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6.8
+      },
+      "1280": {
+       "goals": 4,
+       "reached": 4,
+       "presses": 2.3,
+       "wrongTurns": 0,
+       "firstPressRight": 4,
+       "ease": 6.8
+      }
+     }
+    }
+   },
+   "on-account": {
+    "feel": "A proper company order: you know before sending who has to say yes.",
+    "easy": [
+     "Only two fields, and no card",
+     "Typing 20431 was enough, it became PO-20431",
+     "After a no from the manager everything was still filled in"
+    ],
+    "hard": [
+     "There is no faster delivery to choose, so the goal with the early day failed",
+     "Sent is not bought: over $500.00 it ends with waiting for somebody else"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "No choice of delivery day. Add one if your trade customers need it"
+    ],
+    "tested": {
+     "goals": 8,
+     "reached": 6,
+     "presses": 1.3,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 5,
+     "byWidth": {
+      "390": {
+       "goals": 4,
+       "reached": 3,
+       "presses": 1.3,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 5
+      },
+      "1280": {
+       "goals": 4,
+       "reached": 3,
+       "presses": 1.3,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 5
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "An ordinary shop, first-time guests, one parcel",
+    "option": "one-page-checkout",
+    "why": "Ten fields and one button: paid in 4 presses, against 6 on separate steps and 7 in the accordion."
+   },
+   {
+    "for": "Phones and people in a hurry",
+    "option": "express-wallet-checkout",
+    "why": "Paid in 2 presses with nothing typed, at both widths. Put it on top of any other checkout and keep a form below."
+   },
+   {
+    "for": "Signed-in customers who buy again",
+    "option": "returning-customer-checkout",
+    "why": "1 press to paid, and 3 presses to send it to work instead."
+   },
+   {
+    "for": "More to decide per part, such as gifts or days",
+    "option": "multi-step-checkout",
+    "why": "On a phone the days and the button fit one screen, and a changed address led straight back to payment."
+   },
+   {
+    "for": "Steps without new pages",
+    "option": "accordion-checkout",
+    "why": "Same goals as separate steps for one press more. In return the done and the coming parts are always in view."
+   },
+   {
+    "for": "Several couriers, pickup or time slots",
+    "option": "delivery-and-pickup-options",
+    "why": "The only one with a free way before New Year. Collecting then asks for no address."
+   },
+   {
+    "for": "Companies that pay by invoice",
+    "option": "on-account",
+    "why": "Two fields and no card. After a refusal by the manager, 2 presses sent it again."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "delivery-and-pickup-options",
+    "severity": "major",
+    "what": "Continue ended in a short notice, so nobody could buy with it",
+    "fix": "A payment page that shows the choice, asks only what that way needs, and ends with the order number"
+   },
+   {
+    "option": "returning-customer-checkout",
+    "severity": "major",
+    "what": "A card refused by the bank was not covered at all: every payment succeeded",
+    "fix": "The card line opens with the reason and \"Nothing was taken\", with the focus on Add a card. New state: refused"
+   },
+   {
+    "option": "express-wallet-checkout",
+    "severity": "minor",
+    "what": "The wallet had no work address, only home, a PO box and an address abroad",
+    "fix": "A work address in the list"
+   },
+   {
+    "option": "express-wallet-checkout",
+    "severity": "minor",
+    "what": "The first line of the sheet touched its title",
+    "fix": "More space under the title"
+   },
+   {
+    "option": "one-page-checkout",
+    "severity": "minor",
+    "what": "The box \"1 field needs a look\" stayed after the field was corrected",
+    "fix": "The box follows each correction and goes away with the last one"
+   },
+   {
+    "option": "one-page-checkout",
+    "severity": "minor",
+    "what": "After paying, the bar still offered Back to basket, in all options",
+    "fix": "It goes away once the order is placed"
+   },
+   {
+    "option": "multi-step-checkout",
+    "severity": "minor",
+    "what": "The cut-off \"before 2 pm today\" was already over at the time the order showed",
+    "fix": "The cut-off is 5 pm, here and in the delivery options"
+   },
+   {
+    "option": "accordion-checkout",
+    "severity": "minor",
+    "what": "Part 3 was called Delivery, right below Delivery address",
+    "fix": "It is called Delivery day, here and on the other pages with both titles"
+   },
+   {
+    "option": "on-account",
+    "severity": "minor",
+    "what": "On a phone an order that was left open stood above the message that it was sent",
+    "fix": "The order folds when the page changes, in all options"
+   }
+  ]
+ }
 }

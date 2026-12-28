@@ -4,12 +4,12 @@
 Support opens as a column beside the page, so you follow steps while reading.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Complex products where help means doing something on the page: accounting, admin, set-up.
 - Avoid when: Simple public sites, short questions, or pages that cannot get narrower.
 - Gains: Covers nothing: page and help can be read together; Steps tick themselves off as they are done; Room for long answers
-- Costs: Every page has to work 380 px narrower; Needs a place in the header, a corner button does not fit it; Steps have to be tied to parts of the page and kept up to date
+- Costs: Every page has to work 380 px narrower; Needs a place in the header, a corner button does not fit it; Steps have to be tied to parts of the page and kept up to date; The visitor does the work: five presses here, where a person could have done it
 - Seen in: Shopify Sidekick
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/side-panel-chat.html (add `?state=start`, `?state=small`, `?state=done`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/side-panel-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/side-panel-chat-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Press Support. The page moves over, and nothing is covered
-2. Ask. The person answers and adds steps for this page
+2. Ask. A line says where the answer goes if you leave. The person answers, and adds steps if there is something to do on this page
 3. Do the step on the page. It is checked off, and the next one is marked
 4. Lost? Show me scrolls to the right place, puts the focus on it and draws a ring round it for 4 seconds
 5. After the last step the person sees the result and says what happens next
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: the panel comes after the page. The edge comes first in it
 - Arrow left and right on the edge: 20 px wider or narrower. Home and End: narrowest and widest
-- Escape in the panel: close it, focus returns to Support
+- Escape in the panel: close it, focus returns to Support. On a phone it folds the sheet to one line
 - Enter: send. Shift + Enter: new line
 
 ## On a phone
@@ -86,3 +86,12 @@ A sheet over the lower half, and the page above it can still be scrolled and use
 - [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
 - [Assistant side panel](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/assistant-side-panel.md) in AI assistant pages: A chat panel beside your app knows the open record and can change it.
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
+
+## Tested by agents, not by people
+
+- Feel: Page and help side by side, and steps tick off as you do them. Much for a small question, good for a task.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.1 of 7
+- Easy: At 1280 px nothing is covered, and the panel stays while you look at other pages; Steps follow the real page and check themselves off; On a phone it folds to one line that names the next step
+- Hard: You do the work: five presses, six on a phone, to get an earlier day; On a phone the sheet covers the Save button until Show me folds it
+- Still open: On a phone the sheet covers the lower half of the form that the steps are about
+- Verdict: ship-with-caveats

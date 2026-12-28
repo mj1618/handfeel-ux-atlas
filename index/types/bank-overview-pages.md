@@ -75,10 +75,10 @@ Everything you have less everything you owe, month by month, with each part belo
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Pressed by position after looking at a picture, on the final version. Presses count clicks and taps, not typed letters or scrolling. Goal 2 was searched with the word "rent"; "landlord" finds nothing, because search knows names, notes and bank text., 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Pressed by position after looking at a picture, on the final version. Presses count clicks and taps, not typed letters or scrolling. Goal 2 was searched with the word "rent"; "landlord" finds nothing, because search knows names, notes and bank text. The word "spend" in the hard goal is also printed on the safe to spend page., 2026-12-28. Tests were done by agents, not by people.
 
 - Best for Several accounts, and people come for different ones: **Accounts list page**. Every usable amount was read without a press, and no figure was mistaken for another. One press opened the right account.
-- Best for Daily work across accounts on a wide screen: **Accounts beside transactions**. Three of five goals took no press and the search one. No other option did as well at 1280.
+- Best for Daily work across accounts on a wide screen: **Accounts beside transactions**. Three of five goals took no press at 1280 and the search one, the same as the single feed. But here every other account stays in sight, one press away.
 - Best for One main account, mostly on a phone: **Single account feed**. The balance and the payment that came in needed no press at 390 px. The accounts list and the two panes needed one.
 - Best for Will wages and rent be covered weeks from now?: **Cash flow overview**. The headline alone answered the hard goal, with the day. The two pages with a sum of bills left the subtraction to the reader.
 - Best for Can we buy this now?: **Safe to spend overview**. The only one that takes an amount and says yes or no, in one press. Check that its end day includes the next wages.

@@ -44,7 +44,7 @@
     {
       "if": "Links get passed on to people who cannot open them",
       "use": "ask-to-get-in",
-      "because": "The person asks once and the owner answers in two presses. Add it to every private space."
+      "because": "The person asks once and the owner answers in one press. Add it to every private space."
     },
     {
       "if": "Your product has messages, comments or email in it",
@@ -55,6 +55,11 @@
       "if": "Access also comes from folders, projects or teams",
       "use": "where-access-comes-from",
       "because": "It shows every way in, so taking access away really works."
+    },
+    {
+      "if": "Everybody may read it, like a help page or a job advert",
+      "use": "publish-to-web",
+      "because": "It shows the public page before it is public, and later edits stay private."
     }
   ],
   "compare": {
@@ -63,6 +68,7 @@
       "Do they need an account",
       "You know who opened it",
       "Main risk",
+      "Shuts out one person",
       "Starts from",
       "Work to build"
     ],
@@ -72,6 +78,7 @@
         "Yes, or a guest account",
         "Yes, by name",
         "The list goes stale",
+        "Yes, unless a project lets them in",
         "The Share button",
         "Medium"
       ],
@@ -80,6 +87,7 @@
         "Not for anyone with the link",
         "Only inside the company",
         "Opened too wide by mistake",
+        "No",
         "The Share button",
         "Low"
       ],
@@ -88,6 +96,7 @@
         "No",
         "Times only, no names",
         "The link is passed on",
+        "No, only everybody at once",
         "The Share button",
         "Medium"
       ],
@@ -96,6 +105,7 @@
         "Yes",
         "Yes, by name",
         "Requests wait unanswered",
+        "No, only refuses a request",
         "A page that will not open",
         "Medium: both sides"
       ],
@@ -104,6 +114,7 @@
         "Yes, or a guest account",
         "Yes, by name",
         "Access given in passing",
+        "Only right after sending",
         "A message",
         "High: needs live checks"
       ],
@@ -112,6 +123,7 @@
         "No",
         "Visits only",
         "Private parts become public",
+        "No, only everybody at once",
         "The Share or Publish button",
         "High: a second version"
       ],
@@ -120,6 +132,7 @@
         "Does not matter",
         "Yes, by name",
         "More detail than most need",
+        "Yes, closes every way in",
         "Manage access",
         "High: must work out rights"
       ]
@@ -137,7 +150,8 @@
   ],
   "pitfalls": [
     "A Copy link button that does not say who the link works for. People send it, and nobody can open it.",
-    "Removing somebody who still gets in through a folder, a team or the company link. Say so, or show every way in.",
+    "Saying Can no longer open this about somebody who still gets in through a folder, a team or the company link. Say what is left, or show every way in.",
+    "A list of names that stays open after a pick and covers the send button. The next press adds somebody nobody meant to invite.",
     "Making something public with one press on a switch. Name the new audience in the button.",
     "Closing the dialog and losing half-written invitations.",
     "Showing the title of a private document to a person who has no access.",
@@ -269,6 +283,7 @@
         "costs": [
           "The list goes stale when people change jobs",
           "Slow for a large audience",
+          "Removing one member of a listed project is not enough",
           "A copied link fails for everybody else"
         ]
       },
@@ -295,13 +310,15 @@
           "Type a part of a name and press Enter. The person becomes a token. The list below makes way for the role and the message.",
           "Add more people if needed. The button counts them: Invite 3 people. A team counts with all its members.",
           "Press the button. It shows a spinner, then the list comes back with the new people right under the owner, marked Invited, and the cursor is in the field again.",
-          "To change a role, press it in the row and choose. It works at once. The row says Changed from “Can edit” and has an Undo button.",
-          "To remove somebody, open the same menu and choose Remove access. The row stays, says Can no longer open this and offers Undo until the dialog is closed."
+          "To change a role, press it in the row and choose. It works at once. The row says Before: can edit and has an Undo button.",
+          "To remove somebody, open the same menu and choose Remove access. The row stays, says Can no longer open this and offers Undo until the dialog is closed. If a project in the list still lets the person in, it says Can still view, through the project."
         ],
         "behaviour": [
           "Changes to roles are saved at once. Invitations wait for the button, because they send an email.",
           "New people start with Can view.",
-          "The field offers people who have no access yet. Those who do are listed below, greyed out, with Has access.",
+          "The field offers people who have no access yet. Those who do are listed below, greyed out, with Has access. Picked people leave the suggestions.",
+          "A pick closes the suggestions, so they never cover the role, the message or the button. Typing opens them again.",
+          "Enter with nothing to choose from does nothing. The address of somebody who is in the list is not added: Malik Osei has access already.",
           "A full address that belongs to nobody is offered as Invite zoe@shop.example. A comma, a space, Tab or Enter finishes an address. Pasting a list makes one token for each.",
           "An address that is not complete turns red, and the message names it. The rest of the invitation stays.",
           "As soon as somebody from another company is chosen, a line says so by name: Oliver Tran is not in Northfield Studio.",
@@ -309,7 +326,8 @@
           "The menu of an invited person has Send the invitation again and Cancel the invitation instead.",
           "From 12 rows a search field appears above the list. From 8 rows the list scrolls inside the dialog.",
           "Closing the dialog keeps a half-written invitation. Removed people leave the list only then.",
-          "Somebody who may only look sees the list without menus and a line that says who may invite."
+          "Somebody who may only look sees the list without menus and a line that says who may invite.",
+          "The top edge of the dialog stays in place when its height changes."
         ],
         "states": [
           "Few: the list as described.",
@@ -321,18 +339,18 @@
           "View only: roles as plain text, no field."
         ],
         "keyboard": [
-          "Enter: takes the highlighted person",
+          "Enter: takes the highlighted person. A second Enter does nothing",
           "Up and Down: move through the suggestions",
           "Backspace in the empty field: removes the last person",
           "Enter or Down on a role: opens its menu. Arrow keys choose, Enter sets",
           "Escape: closes the suggestions or the menu first, then the dialog"
         ],
-        "phone": "A sheet from the bottom. The role moves under the field at full width, rows are 60 px high and the role menu has large rows. The keyboard opens only when the field is tapped, so the list is seen first.",
+        "phone": "A sheet from the bottom. The role moves under the field at full width, rows are 60 px high and the role menu is a second sheet with large rows. The label Invited goes, because the second line says it. The keyboard opens only when the field is tapped, so the list is seen first.",
         "a11y": [
           "A dialog with its title as name. Focus goes back to Share on closing.",
           "The field is a combobox with several values. Adding and removing a person is announced.",
           "The role button is named with the person: Malik Osei: Can edit.",
-          "After a change the focus stays in the same row, and the change is announced."
+          "After a change the focus is on the role again, or on Undo when the person was removed. The change is announced."
         ],
         "copy": [
           "Roles as sentences: Can view, Can comment, Can edit. Each has a short line that says what it allows.",
@@ -402,7 +420,7 @@
           "Shows what changes before it changes"
         ],
         "costs": [
-          "No say over single people",
+          "No say over single people: combine it with a list",
           "One more press to confirm",
           "Needs a list of people for the first choice"
         ]
@@ -437,7 +455,8 @@
           "People who were added keep their access whatever is chosen, and the lines say so.",
           "If somebody else opened it to anyone, the small line says who, when, and how many visits there were since.",
           "When the content has something sensitive (prices, personal data), name it before it is opened to anyone.",
-          "If an admin has switched an audience off, it stays in the list, disabled, with the name of the admin."
+          "If an admin has switched an audience off, it stays in the list, disabled, with the name of the admin.",
+          "The top edge of the dialog stays in place when the lines about the change appear, so the choices do not move away from the pointer."
         ],
         "states": [
           "Only people you added: lock, the number, and the outsiders by name.",
@@ -520,7 +539,7 @@
           "Can be switched off at once"
         ],
         "costs": [
-          "Anybody can pass it on",
+          "Anybody can pass it on, and you cannot shut out just one",
           "You see visits, not names",
           "A password has to travel separately"
         ]
@@ -576,7 +595,7 @@
           "Tab: through the settings from top to bottom",
           "Space: password on or off",
           "Focus in the link field: selects all of it",
-          "Escape: closes, everything is saved already"
+          "Escape: closes the dialog, everything is saved already. From See what they see it leads back to sharing"
         ],
         "phone": "A sheet from the bottom with the same rows. After Copy link offer the share sheet of the phone too, so the link goes straight into a message.",
         "a11y": [
@@ -641,7 +660,7 @@
       "tradeoffs": {
         "gains": [
           "Nobody has to find out whom to write to",
-          "The owner answers in two presses",
+          "The owner answers in one press",
           "The right role is decided when it is needed"
         ],
         "costs": [
@@ -696,6 +715,7 @@
         "keyboard": [
           "Tab: from the choice to the reason to the button",
           "Enter in the line Say why: sends the no",
+          "Escape in the line Say why: goes back, and what was typed is kept",
           "After an answer the focus is on Undo"
         ],
         "phone": "One column. The owner answers from the notification: Let in, Say no. Opening it shows the card with the role above two wide buttons.",
@@ -780,7 +800,7 @@
           "The send button says what will happen: Send and let 2 people in."
         ],
         "flow": [
-          "Write to some people and paste or add a link to a document of the product. The address turns into the card.",
+          "Write to some people and paste or add a link to a document of the product. A card for it appears under the message.",
           "For a moment it says Checking who can open it. Then the result is there.",
           "If somebody cannot open it, their row shows Can view as the proposal. Change it or choose No access.",
           "Press Send and let 2 people in. Both happen together.",
@@ -788,6 +808,8 @@
         ],
         "behaviour": [
           "It checks again when a person or a link is added or removed. Rows that are there stay while it checks.",
+          "A pasted address stays in the text as it was typed, so undo works. The card then has no cross: it goes when the address goes.",
+          "A pick closes the list of names, and people who are in the message leave it.",
           "When everybody can open it there is one quiet grey line and the button only says Send.",
           "It never sends an invitation email of its own. The message is the invitation.",
           "The proposal is always Can view. Outsiders get the label, also in the row.",
@@ -795,7 +817,7 @@
           "If the sender may not share, there are no choices: Only Imogen Kerr can let them in. The button says Send and ask Imogen.",
           "If Send is pressed before the check is done, the result is shown first and nothing is sent.",
           "If access cannot be changed, the message is not sent either.",
-          "Groups and channels are counted by their members. From six people without access show Let 14 people view it as one row with a list behind it."
+          "Groups and channels are counted by their members. From six people without access show Let 14 people view it as one row with a list behind it (not in the demo)."
         ],
         "states": [
           "Some cannot: rows with a role.",
@@ -808,6 +830,7 @@
           "No link: a normal message and a button to add the document."
         ],
         "keyboard": [
+          "Enter in To: adds the highlighted name. It never sends",
           "Pasting an address in the message: adds the card",
           "Tab: from the message to the rows, then to Send",
           "Up and Down on a row: change what the person gets"
@@ -893,9 +916,9 @@
         "anatomy": [
           "Title: Publish “Website proposal” to the web. Close cross.",
           "Left: what this does, or since when it is public and how often it was opened.",
-          "Left, when public and changed: Not on the public page yet, with a list of what differs.",
           "Left: the web address with the fixed beginning, and a copy button once it is public.",
           "Left: Show on the page (Prices, Who wrote it, and when), and Let people find it by searching the web.",
+          "Left, last, when public and changed: Not on the public page yet, with a list of what differs. It stands at the end, so the address field does not move while you type.",
           "Right: the page as everybody will see it, labelled After you publish, Now or After you update.",
           "Footer: Unpublish on the left, one main button on the right: Publish, Update page or Done."
         ],
@@ -995,7 +1018,8 @@
         "costs": [
           "More to understand than a list",
           "Needs rights to be worked out on the server",
-          "Rarely opened by most people"
+          "Rarely opened by most people",
+          "Closes ways in, but does not change one person’s role"
         ]
       },
       "seenIn": [
@@ -1031,7 +1055,7 @@
           "The owner cannot be removed or blocked.",
           "One section is open at a time. The people who were added are open first.",
           "The search covers the whole company, so it can also answer no. A person without access can be let in from there.",
-          "A project with more than 50 people shows the first 20 and Show all."
+          "A project with more than 50 people shows the first 20 and Show all (not in the demo)."
         ],
         "states": [
           "Overview: three sections with counts.",
@@ -1044,12 +1068,13 @@
           "Nobody: Nobody called “Robert” can open this, and nobody at the company has that name."
         ],
         "keyboard": [
+          "Enter in the search: opens the first person found",
           "Enter or Space on a section: opens it",
           "Tab: through the people. Enter opens one",
           "After going back the focus is on the same person",
           "Escape: closes the dialog"
         ],
-        "phone": "A sheet from the bottom. A person opens as the next page in the same sheet, with an arrow back.",
+        "phone": "A sheet from the bottom that keeps its height while you search. A person opens as the next page in the same sheet, with an arrow back.",
         "a11y": [
           "Sections are buttons that say whether they are open.",
           "The sentence about a person is a status and is read after each change.",

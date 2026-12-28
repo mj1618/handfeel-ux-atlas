@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested corrections list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- shared by every option: the agreement and the bar above it ---- */
+  body { height: 100dvh; margin: 0; background: var(--bg); }
+  .view { display: flex; flex-direction: column; height: 100dvh; } .view > .stage { flex: 1; min-height: 0; } .stage:focus-visible { outline-offset: -3px; }
+  .top { flex: none; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top__name { display: grid; min-width: 0; } .top__name b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__name small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .top__end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .bar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-height: 48px; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) 352px; flex: 1; min-height: 0; } .work.is-one { grid-template-columns: minmax(0, 1fr); }
+  .stage { position: relative; min-width: 0; overflow-y: auto; padding: 24px 24px 72px; }
+  .side { min-width: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line); }
+  .sheet { position: relative; max-width: 720px; margin: 0 auto; padding: 48px 64px 72px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .doc { font-size: var(--fs-16); line-height: 26px; } .doc h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .doc .for { margin: 4px 0 0; color: var(--text-muted); }
+  .doc h2 { margin: 28px 0 6px; font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); }
+  .cl { position: relative; margin: 0 -12px 4px; padding: 3px 12px 3px 52px; border-radius: var(--r-md); overflow-wrap: anywhere; } .cl::before { content: attr(data-n); position: absolute; left: 12px; color: var(--text-muted); font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
+  ins, .new { padding: 1px 0; border-radius: 2px; background: var(--wash-accent); color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  del { padding: 1px 0; border-radius: 2px; background: var(--surface-2); color: var(--text-muted); text-decoration: line-through; } del + ins { margin-left: 3px; }
+  .plain { margin: 0; padding: 0; list-style: none; } .grow { flex: 1; min-width: 0; }
+  .only-phone { display: none !important; }
+  @media (max-width: 860px) {
+    .only-phone { display: inline-flex !important; } .not-phone { display: none !important; }
+    .top { gap: 4px; padding: 6px 12px 6px 4px; } .bar { padding-inline: 12px; } .work { grid-template-columns: minmax(0, 1fr); }
+    .stage { padding: 0 0 40px; background: var(--surface); } .sheet { padding: 20px 16px 32px; border: 0; border-radius: 0; } .doc h1 { font-size: 24px; line-height: 32px; } .cl { margin-inline: -8px; padding: 3px 8px 3px 40px; } .cl::before { left: 8px; }
+  }
+/* ---- this option ---- */
+  .side { width: 400px; } .work { grid-template-columns: minmax(0, 1fr) 400px; }
+  .hit { border: 0; padding: 4px 0; background: none; font: inherit; color: inherit; text-align: start; text-decoration: underline wavy var(--line-field) 1px; text-underline-offset: 5px; cursor: pointer; display: inline; } .hit:hover { background: var(--wash-2); border-radius: 2px; } .try { cursor: pointer; scroll-margin: 120px; }
+  .head { position: sticky; top: 0; z-index: 2; padding: 14px 20px 12px; background: var(--surface); border-bottom: 1px solid var(--line); } .head__row { display: flex; align-items: center; gap: 8px; min-height: 32px; } .head h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .head .ui-segment { display: flex; margin-top: 10px; } .head .ui-segment > button { flex: 1 1 auto; padding: 0 6px; gap: 5px; } .head .ui-segment small { font-size: inherit; font-variant-numeric: tabular-nums; }
+  .fix { border-bottom: 1px solid var(--line); } .fix__go { display: grid; gap: 2px; width: 100%; padding: 12px 20px; border: 0; background: none; font: inherit; line-height: 21px; text-align: start; color: var(--text); cursor: pointer; overflow-wrap: anywhere; } .fix__go:hover { background: var(--wash-1); } .fix__go small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .fix__go .ui-icon { display: inline-block; vertical-align: -3px; margin: 0 4px; color: var(--text-muted); } .fix__go b { font-weight: var(--fw-medium); }
+  .card { padding: 16px 20px 18px; background: var(--wash-accent); border-bottom: 1px solid var(--line); } .card__kind { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .card h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .card__why { margin: 4px 0 12px; line-height: 21px; text-wrap: pretty; }
+  .pickers { display: grid; margin: 0 0 14px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); } .pickers label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 10px 12px; line-height: 21px; cursor: pointer; overflow-wrap: anywhere; } .pickers label + label { border-top: 1px solid var(--line); } .pickers label:hover { background: var(--wash-1); } .pickers .ui-radio { margin-top: 1px; } .pickers small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .card__foot { display: flex; flex-wrap: wrap; gap: 8px; } .done { padding: 8px 0; } .done summary { padding: 8px 20px; cursor: pointer; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .done li { display: flex; align-items: center; gap: 12px; padding: 4px 12px 4px 20px; font-size: var(--fs-13); line-height: 19px; overflow-wrap: anywhere; }
+  .tail { padding: 16px 20px 48px; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .side .ui-empty { padding: 40px 24px; } .wait { display: grid; gap: 20px; padding: 20px; } .wait span { display: block; margin-top: 6px; }
+  .step { display: none; }
+  @media (max-width: 860px) {
+    .view { height: 100dvh; } .work { display: flex; flex-direction: column; } .stage { flex: 1; min-height: 0; } .side { width: auto; flex: none; max-height: 58dvh; border: 0; border-top: 1px solid var(--line-press); } .side.is-list { max-height: none; height: 72dvh; } .head { position: static; padding: 8px 16px; border: 0; } .head .ui-segment { display: none; } .is-list .head .ui-segment { display: flex; } .side:not(.is-list) .fix, .side:has(.step):not(.is-list) :is(.done, .tail) { display: none; } .card { padding: 12px 16px 16px; border: 0; } .card__foot .ui-btn { flex: 1; } .step { display: inline-flex; align-items: center; } .is-list .step { display: none; } .is-list .fix__go { padding-inline: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="view">
+  <header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Back to agreements" onclick="ui.toast('Would go back to the list')"><i data-ui-icon="arrow-left"></i></button>
+    <div class="top__name"><b>Cleaning agreement</b><small>Draft, saved 2:41 pm</small></div></header>
+  <div class="work"><main class="stage" id="stage"><div class="sheet"><article class="doc" id="doc"></article></div></main><aside class="side" id="side" aria-label="Suggested corrections" data-ui-foot></aside></div>
+</div>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-more="same"><i data-ui-icon="x"></i><span>Ignore all of this kind</span></button><button class="ui-menu__item" data-more="wrong"><i data-ui-icon="flag"></i><span>This suggestion is wrong</span></button></div>
+<script>
+/* ---- Cleaning agreement between Harbourline Cleaning and Calder and Finch Accountants. Monday 28 December 2026, 2:45 pm. You are Nadia Rahman at Harbourline. The same agreement and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = { nadia: ['Nadia Rahman', 'Harbourline', 1], grace: ['Grace Abara', 'Harbourline, contracts', 4], priya: ['Priya Menon', 'Calder and Finch', 5], tomas: ['Tomas Lindgren', 'Harbourline, operations', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => (id === 'nadia' ? 'You' : full(id).split(' ')[0]);
+const face = (id, size = 'ui-avatar--sm') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(' ').map((w) => w[0]).join('')}</span>`;
+const SECTIONS = ['Services', 'Fees and payment', 'Access and security', 'Quality', 'Insurance and damage', 'Length and ending', 'General'];
+const AGREEMENT = [ // [id, section, words], as sent to the customer on Wednesday 23 December
+  ['s1', 0, 'Harbourline cleans the offices at 40 Wharf Street, levels 2 and 3, every weekday after 6 pm.'],
+  ['s2', 0, 'Each visit covers desks, floors, kitchens and bathrooms. Bins are emptied and sorted for recycling.'],
+  ['s3', 0, 'Windows are cleaned inside and outside four times a year.'],
+  ['s4', 0, 'Harbourline brings all equipment and cleaning products.'],
+  ['f1', 1, 'The fee is $2,450 per month plus GST.'],
+  ['f2', 1, 'Invoices are sent on the first working day of the month and are due within 30 days.'],
+  ['f3', 1, 'Extra work costs $48 per hour. It starts only after the Client has agreed in writing.'],
+  ['f4', 1, 'The fee can rise once a year, on 1 July, by no more than 3%.'],
+  ['a1', 2, 'The Client gives Harbourline two access cards and the alarm code.'],
+  ['a2', 2, 'Harbourline reports a lost card on the same day and pays for the new one.'],
+  ['a3', 2, 'Cleaners do not open cupboards, move papers or use computers.'],
+  ['q1', 3, 'The Client reports a problem within 2 working days. Harbourline puts it right within 1 working day at no cost.'],
+  ['q2', 3, 'Both sides walk through the offices together every three months.'],
+  ['q3', 3, 'The same team cleans the offices wherever possible.'],
+  ['i1', 4, 'Harbourline holds public liability insurance of $10 million and workers compensation insurance.'],
+  ['i2', 4, 'Harbourline pays for damage caused by its cleaners. The Client reports damage within 5 working days.'],
+  ['e1', 5, 'This agreement starts on 1 February 2027 and runs for 12 months.'],
+  ['e2', 5, 'After that it continues from month to month until one side ends it.'],
+  ['e3', 5, 'Either side can end this agreement with 30 days of notice in writing.'],
+  ['e4', 5, 'On the last day Harbourline returns all cards and keys.'],
+  ['g1', 6, 'Both sides keep what they learn about each other confidential.'],
+  ['g2', 6, 'Changes to this agreement are valid only in writing.'],
+  ['g3', 6, 'The law of Victoria applies.'],
+].map(([id, sec, t]) => ({ id, sec, t }));
+/* Words that differ, as [{ k: 'same' | 'del' | 'ins', t }]. A change with only a space between two others joins them. */
+function words(a, b) {
+  const cut = (s) => s.match(/\s+|\$?\d+(?:[.,:]\d+)*%?|[\p{L}\p{N}'’-]+|[^\s]/gu) ?? [], A = cut(a), B = cut(b), n = A.length, m = B.length;
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const raw = []; let i = 0, j = 0, old = '', now = '';
+  const flush = () => { if (old || now) raw.push({ old, now }); old = now = ''; };
+  while (i < n || j < m) {
+    if (i < n && j < m && A[i] === B[j]) { flush(); const last = raw.at(-1); if (last && 'same' in last) last.same += A[i]; else raw.push({ same: A[i] }); i++; j++; }
+    else if (j >= m || (i < n && L[i + 1][j] >= L[i][j + 1])) old += A[i++]; else now += B[j++];
+  }
+  flush();
+  for (let x = 1; x < raw.length - 1; x++) if (/^\s+$/.test(raw[x].same ?? '') && 'old' in raw[x - 1] && 'old' in raw[x + 1]) { raw.splice(x - 1, 3, { old: raw[x - 1].old + raw[x].same + raw[x + 1].old, now: raw[x - 1].now + raw[x].same + raw[x + 1].now }); x--; }
+  raw.forEach((r, x) => { const gap = 'old' in r && r.old && r.now && /\s$/.test(r.old) && /\s$/.test(r.now); if (!gap) return; r.old = r.old.trimEnd(); r.now = r.now.trimEnd(); if (raw[x + 1]) raw[x + 1].same = ` ${raw[x + 1].same}`; }); // the space after both belongs to neither
+  return raw.flatMap((r) => ('same' in r ? [{ k: 'same', t: r.same }] : [r.old && { k: 'del', t: r.old }, r.now && { k: 'ins', t: r.now }].filter(Boolean)));
+}
+const marked = (segs) => segs.map((s) => (s.k === 'same' ? esc(s.t) : `<${s.k}>${esc(s.t)}</${s.k}>`)).join('');
+/* Clause numbers follow the order on the page */
+const numbers = (list) => { const n = {}, out = {}; for (const p of list) out[p.id] = `${p.sec + 1}.${n[p.sec] = (n[p.sec] ?? 0) + 1}`; return out; };
+const HEAD = '<h1>Cleaning agreement</h1><p class="for">Harbourline Cleaning and Calder and Finch Accountants</p>';
+/* ---- this option ---- */
+/* The draft before it was checked: the same agreement with the slips a real one has */
+const SLIP = { s1: ['every weekday', 'every week day'], s2: ['emptied', 'emtied'], f2: ['on the first', 'on the the first'], f3: ['the Client', 'the Customer'], a1: ['The Client', 'The Customer'], q1: ['The Client', 'The Customer'], i1: ['$10 million', '10 million'], e1: ['1 February 2027', '1/2/27'], e2: ['until', 'untill'], g1: ['keep what they learn about each other confidential', 'shall hold any and all information they may from time to time receive about each other in strict confidence'] };
+const text = Object.fromEntries(AGREEMENT.map((p) => [p.id, SLIP[p.id] ? p.t.replace(...SLIP[p.id]) : p.t]));
+/* sure = one right answer; the rest are choices. at = every place it stands */
+const FIXES = [
+  { id: 'week', kind: 'mistakes', at: ['s1'], old: 'week day', title: 'Written as one word', why: '“Every weekday” means Monday to Friday.', to: [['weekday']] },
+  { id: 'empt', kind: 'mistakes', at: ['s2'], old: 'emtied', title: 'Spelling', why: 'A letter is missing.', to: [['emptied']] },
+  { id: 'the', kind: 'mistakes', at: ['f2'], old: 'the the', title: 'The same word twice', why: '', to: [['the']] },
+  { id: 'client', kind: 'wording', at: ['f3', 'a1', 'q1'], old: 'Customer', title: 'Two names for the same company', why: 'The agreement says “Client” once and “Customer” 3 times. In a contract, two names can be read as two companies.', to: [['Client', 'In 2.3, 3.1 and 4.1'], ['Customer', 'In 5.2, where it says “Client”', 'i2', 'Client']] },
+  { id: 'aud', kind: 'wording', at: ['i1'], old: '10 million', title: 'The currency is missing', why: 'Other amounts in the agreement have a currency.', to: [['$10 million'], ['AUD 10 million', 'Leaves no doubt for a company abroad']] },
+  { id: 'date', kind: 'wording', at: ['e1'], old: '1/2/27', title: 'This date can be read two ways', why: 'It is 1 February in Australia and 2 January in the United States.', to: [['1 February 2027'], ['2 January 2027']] },
+  { id: 'until', kind: 'mistakes', at: ['e2'], old: 'untill', title: 'Spelling', why: 'One L at the end.', to: [['until']] },
+  { id: 'conf', kind: 'wording', at: ['g1'], old: SLIP.g1[1], title: 'Hard to read', why: '19 words where 8 are enough.', to: [['keep what they learn about each other confidential', 'Same meaning, 8 words'], ['shall keep all information about each other confidential', 'Keeps the legal tone'], ['do not share what they learn about each other', 'Plain words']] },
+];
+const KIND = { mistakes: 'Mistake', wording: 'Wording' }, state = ui.state, num = numbers(AGREEMENT);
+let left = FIXES.slice(), done = [], on = 'week', choice = 0, filter = 'all', status = state === 'checking' ? 'checking' : state === 'failed' ? 'failed' : 'ready', wide = false;
+const F = (id) => left.find((f) => f.id === id), shown = () => left.filter((f) => filter === 'all' || f.kind === filter), places = (f, c) => (f.to[c][2] ? [f.to[c][2]] : f.at), oldOf = (f, c) => f.to[c][3] ?? f.old;
+/* The chosen words stand in the page while a card is open. They count only after "Use". */
+function inner(id) {
+  let t = text[id]; const marks = [];
+  for (const f of left) { const c = f.id === on ? choice : 0, live = f.id === on; if (live ? places(f, c).includes(id) : f.at.includes(id)) { const old = live ? oldOf(f, c) : f.old, i = t.indexOf(old); if (i >= 0) marks.push({ i, old, f, live, now: f.to[c][0] }); } }
+  marks.sort((a, b) => a.i - b.i); let out = '', at = 0; for (const m of marks) { out += esc(t.slice(at, m.i)) + (m.live ? `<span class="try" data-hit="${m.f.id}"><del>${esc(m.old)}</del><ins>${esc(m.now)}</ins></span>` : `<span class="hit" role="button" tabindex="0" data-hit="${m.f.id}" aria-label="${esc(m.old)}: ${esc(m.f.title)}">${esc(m.old)}</span>`); at = m.i + m.old.length; } return out + esc(t.slice(at));
+}
+function page() { let sec = -1, html = HEAD; for (const p of AGREEMENT) { if (p.sec !== sec) { sec = p.sec; html += `<h2>${sec + 1} ${SECTIONS[sec]}</h2>`; } html += `<p class="cl" data-p="${p.id}" data-n="${num[p.id]}">${status === 'ready' ? inner(p.id) : esc(text[p.id])}</p>`; } const y = $('#stage').scrollTop; $('#doc').innerHTML = html; $('#stage').scrollTop = y; }
+const cut = (t) => (t.length > 58 ? `${t.slice(0, 54).trimEnd()}…` : t), arrow = `${icon('arrow-right', 'sm')}<span class="ui-sr">becomes</span>`;
+function card(f) {
+  return `<section class="card" data-card="${f.id}" aria-label="${esc(f.title)}"><p class="card__kind">${KIND[f.kind]} in ${places(f, choice).map((p) => num[p]).join(', ')}</p><h3 tabindex="-1">${esc(f.title)}</h3><p class="card__why">${f.to.length > 1 ? esc(f.why) : `${f.why ? `${esc(f.why)} ` : ''}<span style="display:block;margin-top:4px"><del>${esc(f.old)}</del> <ins>${esc(f.to[0][0])}</ins></span>`}</p>
+    ${f.to.length > 1 ? `<div class="pickers" role="radiogroup" aria-label="Change to">${f.to.map(([t, note], i) => `<label><input class="ui-radio" type="radio" name="to" value="${i}"${i === choice ? ' checked' : ''}><span>${esc(t)}${note ? `<small>${esc(note)}</small>` : ''}</span></label>`).join('')}</div>` : ''}
+    <div class="card__foot"><button class="ui-btn ui-btn--primary" type="button" data-use>${places(f, choice).length > 1 ? `Use in ${places(f, choice).length} places` : 'Use this'}</button><button class="ui-btn" type="button" data-leave>Leave as it is</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" style="flex:none" data-ui-menu="more" data-ui-align="end" aria-label="More for this suggestion">${icon('more')}</button></div></section>`;
+}
+function side() {
+  const s = $('#side'), y = s.scrollTop, list = shown(), sure = left.filter((f) => f.kind === 'mistakes'), i = list.findIndex((f) => f.id === on), count = (k) => left.filter((f) => k === 'all' || f.kind === k).length; s.classList.toggle('is-list', wide);
+  if (status === 'checking') { s.innerHTML = `<div class="head"><div class="head__row"><h2 role="status">Checking the agreement</h2></div></div><div class="wait" aria-hidden="true">${'<div><span class="ui-skel" style="width:40%"></span><span class="ui-skel" style="width:85%"></span></div>'.repeat(4)}</div>`; return; }
+  if (status === 'failed') { s.innerHTML = `<div class="ui-empty"><h3>The check did not finish</h3><p>We do not know yet whether there are mistakes. Your text is saved.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-check>Check again</button></div></div>`; return; }
+  s.innerHTML = `<div class="head"><div class="head__row"><h2 id="n" tabindex="-1">${left.length ? `<span class="not-phone">${many(left.length, 'suggestion')}</span><span class="only-phone">${wide || i < 0 ? left.length : `${i + 1} of ${list.length}`}</span>` : done.length ? 'All suggestions are dealt with' : 'Suggestions'}</h2>${left.length ? `<span class="step"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-step="-1" aria-label="Suggestion before">${icon('chevron-left')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-step="1" aria-label="Next suggestion">${icon('chevron-right')}</button></span><button class="ui-btn ui-btn--ghost ui-btn--sm only-phone" type="button" data-list>${wide ? 'Close list' : 'List'}</button>` : ''}${sure.length > 1 ? `<button class="ui-btn ui-btn--sm" type="button" data-sure>Fix ${sure.length} mistakes</button>` : ''}</div>
+    ${left.length ? `<div class="ui-segment" role="group" aria-label="Show" id="filter">${[['all', 'All'], ['mistakes', 'Mistakes'], ['wording', 'Wording']].map(([k, t]) => `<button type="button" data-value="${k}" aria-pressed="${filter === k}">${t} <small>${count(k)}</small></button>`).join('')}</div>` : ''}</div>
+    ${list.map((f) => (f.id === on ? card(f) : `<div class="fix"><button class="fix__go" type="button" data-open="${f.id}"><span>${esc(cut(f.old))}${arrow}<b>${esc(cut(f.to[0][0]))}</b></span><small>${esc(f.title)}${f.at.length > 1 ? `, ${f.at.length} places` : f.to.length > 1 ? `, ${f.to.length} choices` : ''}</small></button></div>`)).join('')}
+    ${left.length && !list.length ? `<div class="ui-empty"><h3>No ${filter === 'mistakes' ? 'mistakes' : 'wording suggestions'} left</h3><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all ${left.length}</button></div></div>` : ''}
+    ${!left.length ? `<div class="ui-empty">${done.length ? '' : icon('check-circle')}<h3>${done.length ? 'Nothing left to check' : 'No mistakes found'}</h3><p>${done.length ? 'New text is checked as you write.' : 'We checked spelling, dates, amounts and names. We cannot check whether the terms are right.'}</p></div>` : ''}
+    ${done.length ? `<details class="done"${left.length ? '' : ' open'}><summary>Done, ${done.length}</summary><ul class="plain">${done.map((d, k) => `<li><span class="grow">${d.used ? `${esc(cut(d.old))}${' → '}${esc(cut(d.now))}` : `Left “${esc(cut(d.f.old))}”`}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-undo="${k}" aria-label="Undo ${esc(d.f.title)}">Undo</button></li>`).join('')}</ul></details>` : ''}`;
+  s.scrollTop = y;
+}
+function open(id, focus = true, c = 0) { on = id; choice = c; wide = false; page(); side(); if (!id) return; const t = $(`.try[data-hit="${id}"]`), s = $('#stage'); if (t) { const r = t.getBoundingClientRect(), b = s.getBoundingClientRect(); if (r.top < b.top + 40 || r.bottom > b.bottom - 40) s.scrollTop += r.top - b.top - b.height * 0.35; } const k = $(`[data-card="${id}"]`), a = $('#side'); if (k && a) { const r = k.getBoundingClientRect(), b = a.getBoundingClientRect(), h = $('.head').offsetHeight; if (r.top < b.top + h || r.bottom > b.bottom) a.scrollTop += r.top - b.top - h - 8; } if (focus) ($('[data-use]') ?? $('#n'))?.focus({ preventScroll: true }); const f = F(id); if (f && focus) ui.say(`${f.title}. ${f.old} becomes ${f.to[choice][0]}`); }
+const next = (id) => { const l = shown(), i = l.findIndex((f) => f.id === id); return (l[i + 1] ?? l[i - 1])?.id ?? null; };
+function finish(f, used, c = choice) { const now = f.to[c][0], old = oldOf(f, c), at = places(f, c); if (used) for (const p of at) text[p] = text[p].replace(old, now); left = left.filter((x) => x !== f); done.unshift({ f, used, now, old, at }); }
+function undo(d) { if (d.used) for (const p of d.at) text[p] = text[p].replace(d.now, d.old); done = done.filter((x) => x !== d); left = FIXES.filter((f) => left.includes(f) || f === d.f); }
+let last = 0;
+document.addEventListener('click', (e) => {
+  const h = e.target.closest('[data-hit]'), b = e.target.closest('button'); if (h && h.dataset.hit !== on) { filter = 'all'; return open(h.dataset.hit); } if (!b) return; const d = b.dataset, f = F(on);
+  if (d.open) open(d.open);
+  else if ('use' in d || 'leave' in d) { if (Date.now() - last < 350) return; last = Date.now(); const to = next(on), used = 'use' in d; finish(f, used); open(to); const x = done[0]; ui.toast(used ? (x.at.length > 1 ? `“${cut(x.now)}” in ${x.at.length} places` : `Changed to “${cut(x.now)}”`) : 'Left as it is', { at: 'left', action: 'Undo', onAction() { undo(x); open(x.f.id); } }); }
+  else if ('sure' in d) { const all = left.filter((x) => x.kind === 'mistakes'), group = all.map((x) => { finish(x, true, 0); return done[0]; }); open(shown()[0]?.id ?? null); if (!shown().length) { filter = 'all'; open(left[0]?.id ?? null); } ui.toast(`${all.length} mistakes fixed`, { at: 'left', action: 'Undo', ms: 10000, onAction() { group.forEach(undo); open(group[0].f.id); } }); }
+  else if (d.undo) { const x = done[+d.undo]; undo(x); open(x.f.id); } else if ('all' in d) { filter = 'all'; open(left[0].id); }
+  else if (d.step) { const l = shown(); open(l[(l.findIndex((x) => x.id === on) + +d.step + l.length) % l.length].id); $(`[data-step="${d.step}"]`).focus(); } else if ('list' in d) { wide = !wide; side(); $('[data-list]').focus(); }
+  else if ('check' in d) { status = 'checking'; side(); setTimeout(() => { status = 'ready'; open('week'); }, 1400); }
+  else if (d.more) { const to = next(on); if (d.more === 'same') { const all = left.filter((x) => x.title === f.title), group = all.map((x) => { finish(x, false, 0); return done[0]; }); open(shown()[0]?.id ?? null); ui.toast(`“${f.title}” is ignored in this agreement`, { at: 'left', action: 'Undo', onAction() { group.forEach(undo); open(f.id); } }); } else { finish(f, false); open(to); ui.toast('Thanks. It stays as you wrote it.'); } }
+});
+$('#side').addEventListener('change', (e) => { if (e.target.name === 'to') { choice = +e.target.value; page(); side(); const r = $(`[name="to"][value="${choice}"]`); r.focus({ preventScroll: true }); $('.try')?.scrollIntoView({ block: 'nearest' }); } });
+$('#side').addEventListener('ui:change', (e) => { if (e.target.closest('#filter')) { filter = e.detail.value; open(shown().some((f) => f.id === on) ? on : shown()[0]?.id ?? null, false, choice); $(`#filter [data-value="${filter}"]`).focus(); } });
+document.addEventListener('keydown', (e) => { if (/^(Enter| )$/.test(e.key) && e.target.classList?.contains('hit')) { e.preventDefault(); e.target.click(); return; } if (e.key === 'F7' && left.length) { e.preventDefault(); const l = shown(); if (l.length) open(l[(l.findIndex((x) => x.id === on) + (e.shiftKey ? -1 : 1) + l.length) % l.length].id); } const g = e.target.closest?.('.fix__go'); if (g && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const all = $$('.fix__go, [data-use]'); all[all.indexOf(g) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); } });
+if (state === 'nothing-found') { left = []; AGREEMENT.forEach((p) => { text[p.id] = p.t; }); }
+if (state === 'mistakes-fixed') { FIXES.filter((f) => f.kind === 'mistakes').forEach((f) => finish(f, true, 0)); on = 'client'; }
+if (state === 'all-done') { FIXES.forEach((f, i) => finish(f, i !== 7, 0)); on = null; }
+if (state === 'several-places') on = 'client'; if (state === 'other-choice') { on = 'date'; choice = 1; } if (state === 'default') on = 'client';
+if (status !== 'ready' || !left.length) { page(); side(); } else open(on, false, choice);
+</script>
+</body>
+</html>

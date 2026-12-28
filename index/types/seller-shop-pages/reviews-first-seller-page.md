@@ -4,7 +4,7 @@
 Score, star bars and newest reviews come first; products stand beside them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Used, expensive or breakable goods, and marketplaces where the seller matters more than the product.
 - Avoid when: Many sellers are new, or products are cheap and all alike.
@@ -91,3 +91,11 @@ Average and stars side by side, then the five bars with 40 px each, then the mar
 - [Trust profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
 - [Seller panel on the product page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-panel-on-product-page.md): Press "Sold by" and the seller opens beside the product, not on a new page.
 - [Seller page with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-page-with-tabs.md): Cover and name on top; shop, services, reviews and about in tabs below.
+
+## Tested by agents, not by people
+
+- Feel: Honest and calm. The score is broken down before the seller says a word.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.1 of 7
+- Easy: Reaching the worst reviews in one press; Narrowing the reviews to one star, one kind or one word
+- Hard: Getting to the whole range: one more press and a jump down the page; A shop without reviews has little to show here
+- Verdict: ship

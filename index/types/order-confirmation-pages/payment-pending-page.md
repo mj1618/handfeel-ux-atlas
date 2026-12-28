@@ -3,7 +3,7 @@
 
 Says it is not paid yet, how to pay or what we wait for, and until when.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Bank transfers, slow card checks, bank debits, buy-now-pay-later and requests that somebody approves
@@ -46,6 +46,7 @@ Rebuild it with the product's own components.
 - Time is up: goods are released, the order closes by itself, one button puts everything back in the basket. Money that comes later goes back or opens the order again
 - The deadline is a day and a time, and a weekend or a holiday in between is counted in
 - The address the mail went to is always written out, with "Not right? Change it" behind it. That opens a small dialog; saving sends the mail again to the new address and changes it on the whole page
+- Help in the header goes to the contact line at the end of the page. The phone number and the email there are links
 
 ## States
 
@@ -98,9 +99,9 @@ Labels stand above the values and each Copy is at least 40 px high at the right 
 
 ## Tested by agents, not by people
 
-- Feel: Honest and unhurried. I know what is missing, by when, and that I must not pay twice.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 5.7 of 7
-- Easy: Copying amount, reference and account one by one; Knowing that the page can be closed; Too little arrived: only the rest is asked for, or the mugs can go
-- Hard: Getting any proof while the bank is still working
+- Feel: Honest. I know that it is not paid, what is missing, until when, and not to pay twice.
+- Reached 8 of 14 goals, 0.8 presses on average, ease 4.1 of 7
+- Easy: Copying amount, reference and account one by one; Knowing that the page can be closed while the bank works; The page turns into the confirmation by itself when the money is there
+- Hard: No proof while the bank is still working; Nothing about the parcel once it is on its way
 - Still open: Is only the first half: once it is paid, one of the other pages does more
 - Verdict: ship

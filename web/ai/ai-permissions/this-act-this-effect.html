@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action preview and approval</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus, h3:focus, .was:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .facts { display: grid; } .facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 2px var(--sp-3); padding: 5px 0; line-height: 20px; } .facts dt { color: var(--text-muted); } .facts dd { overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .letter { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 22px; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  /* ---- this option ---- */
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 24px 24px; display: grid; gap: var(--sp-6); align-content: start; }
+  .lead { margin-top: 6px; color: var(--text-muted); line-height: 22px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-8); align-items: start; } .two[hidden] { display: none; }
+  .paper { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); min-width: 0; } .paper:focus-within { border-color: var(--line-field); }
+  .line { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 0 var(--sp-2); min-height: 44px; padding: 4px 20px; border-bottom: 1px solid var(--line); line-height: 20px; } .line > :first-child { color: var(--text-muted); } .line > div { overflow-wrap: anywhere; padding-block: 6px; }
+  .paper textarea { display: block; width: 100%; min-width: 0; margin: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; border-radius: 4px; } .paper #subject { min-height: 32px; padding: 6px 4px; margin-left: -4px; width: calc(100% + 4px); line-height: 20px; font-weight: var(--fw-medium); }
+  .paper textarea { resize: none; field-sizing: content; } .paper #body { padding: 18px 20px; line-height: 23px; min-height: 220px; } .paper textarea:hover:not(:read-only) { background: var(--wash-1); } .paper textarea:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); outline: 0; } .paper #body { border-radius: 0; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px var(--sp-4); padding: 8px 20px; min-height: 44px; border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); }
+  .more { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .diff { padding: 18px 20px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 23px; } .diff del { color: var(--text-muted); } .diff ins { text-decoration: none; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); border-radius: 3px; padding: 1px 2px; }
+  .why h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); margin-bottom: 4px; } .why { display: grid; gap: var(--sp-5); } .why .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 7px 0; border-bottom: 1px solid var(--line); } .why .facts dt { font-size: var(--fs-13); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px var(--sp-4); padding: 16px 0; border-top: 1px solid var(--line); background: var(--surface); } .foot .btns { flex: 0 1 auto; } .foot .fine { flex: 1 1 260px; }
+  .swap { width: 100%; border-collapse: collapse; line-height: 20px; } .swap :is(th, td) { padding: 12px 12px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); } .swap thead th, .swap tbody th { color: var(--text-muted); } .swap td:last-child { font-weight: var(--fw-strong); } .swap td.same { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .record { max-width: 640px; }
+  html { scroll-padding-bottom: 100px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+  @media (max-width: 640px) { main { padding: 20px 16px 0; gap: var(--sp-5); min-height: 100dvh; grid-template-rows: auto auto 1fr; } .line { padding-inline: 14px; grid-template-columns: 58px minmax(0, 1fr); } .paper #subject { padding-block: 10px; } .paper textarea, .diff { font-size: 16px; } .paper #body, .diff { padding: 14px; } .under { padding-inline: 14px; } .foot { margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); align-self: end; } .foot .btns { flex: 1 1 100%; } .foot .btns .ui-btn { flex: 1 1 auto; min-height: 44px; justify-content: center; } .foot .fine { flex-basis: 100%; } html { scroll-padding-bottom: 150px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="title" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+  <div class="two" id="mail">
+    <div class="paper">
+      <div class="line"><span>To</span><div>Dana Whitlock, accounts@fernhilldental.example</div></div>
+      <div class="line"><label for="subject">Subject</label><textarea id="subject" rows="1"></textarea></div>
+      <textarea id="body" aria-label="Email text" spellcheck="false"></textarea>
+      <div class="diff" id="diff" hidden></div>
+      <div class="under" id="under"></div>
+    </div>
+    <aside class="why" aria-labelledby="why-h">
+      <div><h2 id="why-h">Why the assistant suggests it</h2><dl class="facts" id="why"></dl></div>
+    </aside>
+  </div>
+  <div class="two record" id="record" hidden><table class="swap" style="grid-column:1/-1"><thead><tr><th></th><th>Now</th><th>After</th></tr></thead><tbody><tr><th scope="row">Payment terms</th><td>14 days</td><td><span class="ui-select ui-select--sm" id="terms-box"><select id="terms" aria-label="New payment terms"><option value="21">21 days</option><option value="30" selected>30 days</option><option value="45">45 days</option></select></span><span id="terms-done" hidden></span></td></tr><tr><th scope="row">Draft INV-2044</th><td>Due 11 January</td><td data-due="0"></td></tr><tr><th scope="row">Draft INV-2047</th><td>Due 18 January</td><td data-due="7"></td></tr><tr><th scope="row">INV-2031, sent</th><td>Due 16 December</td><td class="same">Stays as it is</td></tr></tbody></table></div>
+  <div class="foot" id="foot" data-ui-foot></div>
+</main>
+<div class="ui-menu" id="other" popover aria-label="Another version"><button class="ui-menu__item" data-v="short"><span>Shorter</span></button><button class="ui-menu__item" data-v="kind"><span>Friendlier</span></button><button class="ui-menu__item" data-v="firm"><span>Firmer</span></button></div>
+<script>
+  /* ---- the business: Marlowe Office Supply, with 14 overdue invoices. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+  const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  const CUSTOMERS = [
+    { id: 2031, name: 'Fernhill Dental', who: 'Dana Whitlock', mail: 'accounts@fernhilldental.example', sum: 1240, late: 12 },
+    { id: 2018, name: 'Cooper & Lane Architects', who: 'Ruben Cooper', mail: 'office@cooperlane.example', sum: 3480, late: 21 },
+    { id: 2022, name: 'Ashgrove Primary School', who: 'Helen Marsh', mail: 'office@ashgrove.example', sum: 2150, late: 18 },
+    { id: 2027, name: 'Oakfield Veterinary Clinic', who: 'Tom Oakley', mail: 'accounts@oakfieldvet.example', sum: 1095, late: 15 },
+    { id: 2029, name: 'Baxter Plumbing', who: 'Lee Baxter', mail: 'lee@baxterplumbing.example', sum: 965, late: 14 },
+    { id: 2033, name: 'St Mary’s Primary School Parents and Friends Association', who: 'Joanne Petrou', mail: 'treasurer@stmarys-pfa.example', sum: 324, late: 10 },
+    { id: 2034, name: 'Lindqvist Legal', who: 'Maja Lindqvist', mail: 'maja@lindqvistlegal.example', sum: 780, late: 9 },
+    { id: 2035, name: 'Tran Family Bakery', who: 'Kim Tran', mail: 'hello@tranbakery.example', sum: 268.75, late: 9 },
+    { id: 2036, name: 'Riverside Physiotherapy', who: 'Amir Sadeghi', mail: 'billing@riversidephysio.example', sum: 412.5, late: 8 },
+    { id: 2039, name: 'Meridian Travel', who: 'Grace Okoro', mail: 'accounts@meridiantravel.example', sum: 540, late: 7 },
+    { id: 2040, name: 'Harbour Cafe', who: 'Nina Rossi', mail: 'nina@harbourcafe.example', sum: 186.4, late: 8 },
+    { id: 2009, name: 'Kestrel Print Studio', who: 'Paul Hendry', mail: 'paul@kestrelprint.example', sum: 4920, late: 34 },
+    { id: 2015, name: 'Brightwater Gym', who: 'Sofia Lang', mail: 'accounts@brightwatergym.example', sum: 1610, late: 26 },
+    { id: 2012, name: 'Holt & Daughters Builders', who: 'Erin Holt', mail: '', sum: 2875, late: 30 },
+  ];
+  const cust = (id) => CUSTOMERS.find((c) => c.id === id), first = (c) => c.who.split(' ')[0];
+  const subject = (c) => `Invoice INV-${c.id} is ${c.late} days overdue`;
+  const letter = (c) => `Hello ${first(c)},\n\nInvoice INV-${c.id} for ${money(c.sum)} was due on ${day(-c.late)} and is still open. Could you pay it by Monday 4 January? If your payment is already on its way, please ignore this email.\n\nThank you,\nPriya Nair\nMarlowe Office Supply`;
+
+  /* ---- this option ---- */
+  const c = cust(2031), body = $('#body'), subj = $('#subject'), ORIG = letter(c), SUBJ = subject(c), THANKS = 'Thank you for your payment', sign = '\n\nThank you,\nPriya Nair\nMarlowe Office Supply';
+  const VERSIONS = { short: `Hello Dana,\n\nInvoice INV-2031 for $1,240.00 was due on 16 December. Could you pay it by Monday 4 January?${sign}`, kind: `Hello Dana,\n\nI hope you had a good Christmas. A small reminder: invoice INV-2031 for $1,240.00 was due on 16 December. Would Monday 4 January work for you? If something is not right with the invoice, just tell me.${sign}`, firm: `Hello Dana,\n\nInvoice INV-2031 for $1,240.00 is 12 days overdue. Please pay it by Monday 4 January. If you cannot, call me before then on 03 5550 0100 so that we can agree on a date.${sign}` };
+  let mode = 'ask', base = ORIG, baseSubj = SUBJ, showDiff = false, left = 0, tick, pressed = 0;
+  /* Words added and taken out, compared with what the assistant wrote */
+  function diff(a, b) { const x = a.split(/(\s+)/), y = b.split(/(\s+)/), t = Array.from({ length: x.length + 1 }, () => new Uint16Array(y.length + 1)); for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) t[i][j] = x[i] === y[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+    let i = 0, j = 0, out = '', d = '', n = ''; const flush = () => { if (d.trim()) out += `<del>${esc(d.trim())}</del> `; if (n.trim()) out += `<ins>${esc(n.trim())}</ins>`; if (n || d) out += (n || d).match(/\s*$/)[0]; d = n = ''; };
+    while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) { if (/^\s+$/.test(x[i]) && (d || n)) { d += x[i]; n += x[i]; } else { flush(); out += esc(x[i]); } i++; j++; } else if (j < y.length && (i === x.length || t[i][j + 1] >= t[i + 1][j])) n += y[j++]; else d += x[i++]; } flush(); return out; }
+  const changed = () => body.value !== base || subj.value !== baseSubj;
+  const wrong = () => (body.value.match(/\$[\d,]+(?:\.\d+)?/g) || []).map((m) => m.replace(/[.,]$/, '')).find((m) => +m.replace(/[$,]/g, '') !== c.sum);
+  function under() { const u = $('#under'), w = wrong(); let h;
+    if (mode !== 'ask') h = changed() ? '<span>With your changes</span>' : '<span>As the assistant wrote it</span>';
+    else if (w) h = `<span style="color:var(--warn)"><b>Your text says ${esc(w)}.</b> The invoice is for ${money(c.sum)}.</span>`;
+    else if (changed()) h = '<span>You changed the text</span>'; else h = '<span>Click the text to change it</span>';
+    if (mode === 'ask') h += `<span class="btns" style="gap:0 16px">${changed() ? `<button class="words" type="button" data-do="diff" aria-pressed="${showDiff}">${showDiff ? 'Hide changes' : 'Show changes'}</button><button class="words" type="button" data-do="back">Undo all changes</button>` : ''}${baseSubj === THANKS ? '' : `<button class="words more" type="button" data-ui-menu="other" data-ui-align="end">Another version${icon('chevron-down', 'sm')}</button>`}</span>`;
+    if (u.innerHTML !== h) { const f = u.contains(document.activeElement) && document.activeElement.dataset.do; u.innerHTML = h; if (f) (u.querySelector(`[data-do="${f}"]`) || body).focus(); }
+    $('#diff').hidden = !showDiff; body.hidden = showDiff; if (showDiff) $('#diff').innerHTML = diff(base, body.value); }
+  const fill = (t) => { body.focus(); body.select(); if (!document.execCommand('insertText', false, t)) body.value = t; grow(); };
+  const grow = () => { if (CSS.supports('field-sizing', 'content')) return; body.style.height = 'auto'; body.style.height = `${body.scrollHeight}px`; };
+  const why = (paid) => { $('#why').innerHTML = [['Invoice', `INV-2031, ${money(c.sum)}`], ...(paid ? [['Paid', `<b>${money(c.sum)}, today at 9:52 am</b>`]] : [['Due', `${day(-12)}, 12 days ago`], ['Reminders so far', 'None'], ['Last email from Dana', '“Thanks, we will pay it this month.” 2 December']]), ['Our rule', 'First reminder after 7 days'] ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(''); };
+  function draw(focus) {
+    const rec = mode.startsWith('rec'), ask = mode === 'ask', f = $('#foot'); $('#mail').hidden = rec; $('#record').hidden = !rec; subj.readOnly = body.readOnly = !ask; if (!ask) showDiff = false;
+    const T = { ask: ['Send this email to Fernhill Dental?', 'The assistant wrote it. Nothing has been sent.'], sending: ['Sending to Fernhill Dental', 'It goes out when the time is up.'], sent: ['Email sent to Fernhill Dental', 'Sent to Dana Whitlock today at 10:14 am.'], no: ['You did not send this email', 'Nothing was sent. The assistant asks again if the invoice is still open on 4 January.'], late: ['This email is no longer needed', 'Fernhill Dental paid INV-2031 today at 9:52 am, after the email was written.'], rec: ['Change the payment terms of Fernhill Dental?', 'Dana Whitlock asked for more time on 21 December. Nothing has been changed.'], recdone: ['Payment terms changed', 'Fernhill Dental now has more time to pay. Two drafts have a new due date.'], recno: ['The payment terms stay at 14 days', 'Nothing was changed.'] }[mode];
+    $('#title').textContent = T[0]; $('#lead').textContent = T[1]; why(mode === 'late' || baseSubj === THANKS); $('#why-h').textContent = baseSubj === THANKS ? 'What the assistant knows' : 'Why the assistant suggests it';
+    f.innerHTML = { ask: `<div class="btns"><button class="ui-btn ui-btn--primary" data-do="send">Send email</button><button class="ui-btn" data-do="no">Don’t send</button></div>`,
+      sending: `<div class="btns"><button class="ui-btn" data-do="stop">${icon('undo')}Undo</button></div><p class="fine" id="left"></p>`, sent: '<p class="fine">The email is on invoice INV-2031, with your name and the time.</p>',
+      no: '<div class="btns"><button class="ui-btn" data-do="again">Open it again</button></div>', late: '<div class="btns"><button class="ui-btn ui-btn--primary" data-do="drop">Delete this email</button><button class="ui-btn" data-do="thanks">Write a thank-you instead</button></div>',
+      rec: `<div class="btns"><button class="ui-btn ui-btn--primary" data-do="change">Change to ${$('#terms').value} days</button><button class="ui-btn" data-do="keep">Keep 14 days</button></div><p class="fine">You can undo this. The customer is not told.</p>`, recdone: `<div class="btns"><button class="ui-btn" data-do="reundo">${icon('undo')}Undo</button></div><p class="fine">Changed today at 10:14 am.</p>`, recno: '<div class="btns"><button class="ui-btn" data-do="reundo">Open it again</button></div>' }[mode];
+    if (rec) { const n = mode === 'recno' ? 14 : +$('#terms').value; $$('[data-due]').forEach((x) => { x.textContent = `Due ${day(14 + +x.dataset.due + n - 14)}`; }); const d = mode !== 'rec'; $('#terms-box').hidden = d; $('#terms-done').hidden = !d; $('#terms-done').textContent = `${n} days`; }
+    under(); count(); if (focus) { $('#title').focus({ preventScroll: true }); scrollTo({ top: 0 }); ui.say(`${T[0]}. ${T[1]}`); }
+  }
+  const count = () => { const l = $('#left'); if (l) l.textContent = `Leaves in ${left} second${left === 1 ? '' : 's'}. After that it cannot be called back.`; };
+  const go = (m, focus = true) => { clearInterval(tick); mode = m; draw(focus); if (m === 'sending') tick = setInterval(() => { left--; if (left <= 0) go('sent'); else count(); }, 1000); };
+  body.addEventListener('input', () => { grow(); under(); }); subj.addEventListener('input', under); subj.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); body.focus(); } });
+  $('#terms').addEventListener('change', () => draw());
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-do], [data-v]'); if (!b) return; const d = b.dataset.do; if (b.closest('#foot')) { if (e.detail && performance.now() - pressed < 300) return; pressed = performance.now(); }
+    if (b.dataset.v) { const old = body.value, was = base; setTimeout(() => { showDiff = false; body.hidden = false; $('#diff').hidden = true; fill(VERSIONS[b.dataset.v]); base = VERSIONS[b.dataset.v]; under(); body.setSelectionRange(0, 0); ui.toast(`${b.innerText.trim()} version written`, { action: 'Undo', onAction() { fill(old); base = was; under(); } }); }, 30); }
+    if (d === 'diff') { showDiff = !showDiff; under(); } if (d === 'back') { showDiff = false; body.hidden = false; $('#diff').hidden = true; subj.value = baseSubj; fill(base); under(); }
+    if (d === 'send') { left = 10; go('sending'); $('[data-do=stop]').focus({ preventScroll: true }); } if (d === 'stop') { go('ask'); } if (d === 'no') go('no'); if (d === 'again') go('ask');
+    if (d === 'drop') { go('no'); $('#lead').textContent = 'It was deleted. The invoice is paid, so there is nothing left to do.'; $('#foot').innerHTML = ''; }
+    if (d === 'thanks') { base = 'Hello Dana,\n\nThank you, your payment for invoice INV-2031 arrived today.\n\nKind regards,\nPriya Nair\nMarlowe Office Supply'; body.value = base; subj.value = baseSubj = THANKS; go('ask'); why(true); }
+    if (d === 'change') go('recdone'); if (d === 'keep') go('recno'); if (d === 'reundo') go('rec'); });
+  function load() { clearInterval(tick); base = ORIG; body.value = ORIG; subj.value = baseSubj = SUBJ; showDiff = false; $('#terms').value = '30'; const s = ui.state;
+    if (s === 'edited') { body.value = ORIG.replace('Could you pay it by Monday 4 January?', 'Could you pay it by Friday 8 January? Call me if that is too soon.'); showDiff = true; }
+    if (s === 'sending') { left = 10; go('sending', false); } else go({ done: 'sent', 'too-late': 'late', record: 'rec' }[s] || 'ask', false); grow(); }
+  load(); load.s = ui.state; document.addEventListener('ui:state', () => { if (ui.state !== load.s) { load.s = ui.state; load(); } });
+</script>
+</body>
+</html>

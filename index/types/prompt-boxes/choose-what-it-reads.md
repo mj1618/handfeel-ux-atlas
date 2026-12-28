@@ -4,14 +4,14 @@
 Type @ to add customers, reports or files to the question, and see how much still fits.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Exact questions over certain papers: contracts, email threads, reports
 - Avoid when: Quick questions, or when the product can find the right source by itself
 - Gains: The answer comes from what you chose, and says so; A large file can be read in part instead of being refused; Works for things on the page and files from the computer
 - Costs: Slow for small questions; People must know what they have and where the answer may be; A limit has to be explained
 - Seen in: Visual Studio Code (mentions, an add menu, drag and paste), Notion (@ for pages and people, choice of sources)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/choose-what-it-reads.html (add `?state=finding`, `?state=too-much`, `?state=file-refused`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/choose-what-it-reads.html (add `?state=nothing-added`, `?state=finding`, `?state=too-much`, `?state=file-refused`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/choose-what-it-reads.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/choose-what-it-reads-phone.jpg)
 
 ## Anatomy
@@ -85,3 +85,11 @@ Each row has two lines, name over size. The list opened by @ is nearly as wide a
 - [Full-page drop target](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/full-page-drop-target.md) in File uploads: Drag files anywhere over the page; a frame and one line say where they will go.
 - [AI project workspace](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
 - [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
+
+## Tested by agents, not by people
+
+- Feel: Exact and calm: you see what it will read, and the answer says what it used and what it did not need.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 6.4 of 7
+- Easy: Taking one row off left a single invoice, and the answer said it came from that invoice alone; With too much added, one press made it fit and the text stayed; @ and four letters found the customer
+- Hard: Slower than the others for a simple question; With one invoice only, the answer was that the reason must be elsewhere: you have to know where to look; On a phone the @ list covers the box while you type
+- Verdict: ship

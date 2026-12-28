@@ -4,12 +4,12 @@
 You see named sets with a cover first; open one to see, add and share its pictures.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams that work in campaigns, clients or ranges, and send picture sets to printers, press or shops
 - Avoid when: Nobody has time to put files into sets. The covers then grow old while the new files are in no album
 - Gains: The choice is made once and used by everybody; A set can be shared by link, with an end date, without an account; One file can be in several albums and is stored once
-- Costs: One more step before the first picture; It is only as good as the filing: here 14,885 of 18,720 files are in no album; Similar names pile up: Winter, Winter sale, Winter final
+- Costs: One more step before the first picture; It is only as good as the filing: here 14,885 of 18,720 files are in no album; Similar names pile up: Winter, Winter sale, Winter final; No way to list the files whose licence has ended
 - Seen in: Acquia DAM, Cloudinary
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/albums-and-collections.html (add `?state=album-open`, `?state=shared`, `?state=empty-album`, `?state=no-albums`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/albums-and-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/albums-and-collections-phone.jpg)
@@ -41,16 +41,16 @@ Rebuild it with the product's own components. Not tested yet.
 - Some albums fill themselves by a rule, such as "all videos". They say so in the head, and have no Add pictures and no Take out.
 - The cover is made from the first three different pictures; there is nothing to set.
 - A new link is for looking and downloading, and ends after 30 days. Turning it off stops it at once, with Undo.
-- Files whose right has ended are left out of the link, and the share window says how many.
-- Two albums cannot have the same name. A new album needs a name; what it is for is optional.
+- Files whose licence has ended are left out of the link, and the share window says how many.
+- Two albums cannot have the same name; typing a name that exists while adding files ticks that album. A new album needs a name; what it is for is optional.
 - Upload while an album is open puts the new files into that album.
 - The search on the first tab finds albums by name and purpose, and pictures below them.
 - Not in an album is a list to work through: choose several there and press Album.
-- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular.
+- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, cup finds mug.
 - Choose several: press the circle in the corner of a picture, or Shift and press for a stretch. A bar then says "3 chosen" with Album, Download, Bin and Choose nothing.
 - May it be used is one line in words: "Free to use", "Web only", "Until 14 Jan 2027, 17 more days" or "Do not use: ended 30 Nov 2026". From 60 days before the end the tile shows "Ends 14 Jan"; after it, "Ended 30 Nov" in the bad colour. Both then offer Mark as renewed and Take off 2 pages.
 - Move to bin: a file that is on no page goes at once, with Undo for the time of the message, and stays in the bin for 30 days. If it is on a page, ask first, name the pages, and offer to move only the ones not in use.
-- A download of several leaves out files whose right has ended and says how many. For one such file, warn and offer Download anyway.
+- A download of several leaves out files whose licence has ended and says how many. For one such file, warn and offer Download anyway.
 - The description is saved when the field is left, and the word Saved stands beside its label.
 - Uploads run in a tray at the bottom right while work goes on. Per file: progress, then "Added. Describe it". The same picture again asks: Use the one here, or Keep both. A file over the limit says its size and the limit.
 
@@ -84,9 +84,9 @@ Album covers in two columns, and the tabs scroll sideways. Inside an album the n
 
 ## Accessibility
 
-- The pictures are a listbox with several choices. Each is an option named with its name, kind, right and "no description"
+- The pictures are a listbox with several choices. Each is an option named with its name, kind, licence and "no description"
 - The thumbnail itself has an empty alt text, because the option already has a name; the large picture uses the description
-- The end of a right is written in words, with an icon, and never only a colour
+- The end of a licence is written in words, with an icon, and never only a colour
 - How many are chosen, and how many were found, is announced
 - Albums are a list of links; the cover pictures are decoration and are hidden
 - The way back is a navigation called Breadcrumb
@@ -114,3 +114,12 @@ Album covers in two columns, and the tabs scroll sideways. Inside an album the n
 - [Folder tree with file table](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/folders-and-table.md) in File managers: Folders on the left, the files of the open folder in a table on the right.
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
 - [Portfolio pages](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md): Judge somebody’s work in a minute, and get in touch.
+
+## Tested by agents, not by people
+
+- Feel: Calm and tidy at the door; as soon as a file is in no album it is a plain long list.
+- Reached 8 of 10 goals, 4.9 presses on average, ease 4.9 of 7
+- Easy: Seeing a chosen set and passing it on by link; Going back: same place, same album in focus
+- Hard: Finding files by anything but their name or album; Listing what is no longer allowed
+- Still open: Ended licences cannot be listed; On a phone two filled buttons, Upload and New album, compete
+- Verdict: ship

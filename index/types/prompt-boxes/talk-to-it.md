@@ -4,14 +4,14 @@
 Press Speak, see your words appear, fix the doubtful one, then send.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phones, field work, busy hands, and long requests that are tiring to type
 - Avoid when: Open offices, private subjects, and codes or numbers that must be exact
 - Gains: Long requests take less effort than typing them; Words are seen before they are sent; Doubtful names are pointed out, with your own customers as choices
 - Costs: Not usable where others can hear; Misheard names take two more presses to put right; Needs a permission that people refuse
 - Seen in: ChatGPT (dictation into the box, edited before sending; voice conversation is a separate button), AI Elements (speech button in the prompt field)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/talk-to-it.html (add `?state=check-the-words`, `?state=blocked`, `?state=nothing-heard`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/talk-to-it.html (add `?state=ready`, `?state=check-the-words`, `?state=blocked`, `?state=nothing-heard`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/talk-to-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/talk-to-it-phone.jpg)
 
 ## Anatomy
@@ -82,3 +82,12 @@ The main form. Speak is a large button in reach of the thumb; Done takes its pla
 
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - [Prompt suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md): Real requests under the box. Press one, change the marked word, send.
+
+## Tested by agents, not by people
+
+- Feel: Good for a long sentence. The check of the doubtful name is what makes it safe to use.
+- Reached 8 of 10 goals, 2.6 presses on average, ease 5 of 7
+- Easy: The misheard customer was marked, and the right one was first in the list; A cancelled recording can be brought back; It never sends by itself
+- Hard: Five presses for a draft that takes two when typed; The first goal was typed: the demo speaks prepared sentences only, so real speech was not tested; Nothing says what will be read
+- Still open: Real microphones, noise and accents were not tested; the demo plays a prepared sentence
+- Verdict: ship-with-caveats

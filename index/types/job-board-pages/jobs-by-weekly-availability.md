@@ -4,14 +4,14 @@
 Tick when you are free, and see each job’s shifts against your week.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Job sites filter by words such as "part time" or "evenings", so people open job after job to find out which days are meant. Here the days are the search, and each job is drawn on the same week. Closest: shift tags that are highlighted when they match a preference, and temp apps that offer single shifts by availability. Neither shows the week of a lasting job, or the one day that does not fit. It fails when employers write any shifts just to be found.
 
 - Best for: Shift work in shops, care, warehouses and cafés, for people with a week that is partly taken.
 - Avoid when: Most jobs are Monday to Friday, or shifts are not known before somebody starts.
 - Gains: Starts with what decides: can I be there?; Shifts line up under each other, so jobs compare at a glance; Nearly right is shown too, with the one day that is in the way; Money for the week, so 16 and 38 hours can be compared
-- Costs: Every job needs true shift times, and somebody to keep them true; Ignores what people can do: a developer job shows up for everybody; Four parts of the day are coarse; a shift can run an hour over; Office jobs all look the same
+- Costs: Every job needs true shift times, and somebody to keep them true; Ignores what people can do: to find a developer job you open a long list; Four parts of the day are coarse; a shift can run an hour over; Office jobs all look the same
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/jobs-by-weekly-availability.html (add `?state=nothing-chosen`, `?state=school-hours`, `?state=no-fit`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability-phone.jpg)
 
@@ -102,3 +102,12 @@ Grid first, full width, cells 46 px high. Tap, or drag sideways; up and down sti
 - [Job search with filters](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-search-with-filters.md): Search by word and town, then tick pay, hours and team to shorten the list.
 - [Paintable availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/working-hours/paint-the-week.md) in Opening hours and booking rules: Drag over a grid of the week to open hours, and drag over open hours to close them.
 - [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
+
+## Tested by agents, not by people
+
+- Feel: The week does the sorting. "School hours" left three jobs that truly fit. For one trade it is the wrong tool.
+- Reached 10 of 10 goals, 2.9 presses on average, ease 5.3 of 7
+- Easy: One press on School hours turned 34 jobs near by into three; The days of each job are readable without opening it, on a phone too; "Thursday does not fit" says exactly what is in the way
+- Hard: It knows nothing of skills: the developer job was in an A to Z list under the results; Three signs for a shift have to be learned from the key
+- Still open: The idea in newIdea held up for the goal about hours only. On the other four goals it was as quick as the others or slower
+- Verdict: ship-with-caveats

@@ -3,7 +3,7 @@
 
 Your tickets with their codes, or your download, are right on the page.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Classes, events, travel, visits, downloads and licence keys
@@ -22,7 +22,7 @@ Rebuild it with the product's own components.
 4. Actions at the right: Add to calendar (filled), Print or save tickets
 5. One ticket per person, two in a row. Left part: name, what, when, and what can be done with it. Right part, behind a dashed line: the code, 128 px on white, and the same number in letters
 6. "Before you come": place and how to find the door, when it opens and how late is too late, what to bring, until when to cancel
-7. "Also in order 4471": the other goods, their arrival, sums, Print or save receipt
+7. "Everything in order 4471": all goods, when the parcel arrives, sums, Print or save receipt
 8. Footer with contact
 
 ## Flow
@@ -41,9 +41,10 @@ Rebuild it with the product's own components.
 - A forwarded ticket shows name, time and place, never the price or the other goods
 - Until a name is given the ticket says "Your guest" and is valid anyway
 - Moved by the organiser: the tickets already carry the new day, a notice asks whether it suits, and refund is one press with the full amount on the button. Not answering means keeping the new day
-- Cancelled by the customer: tickets go away at once, Undo stands in a toast, the refund becomes a line in the sums, and the line below the heading says what goes back and that the other goods still come
+- Cancelled by the customer: tickets go away at once, "Take the places back" stands in the line below the heading, the refund becomes a line in the sums, and the line below the heading says what goes back and that the other goods still come
 - For a file or a key: the same place holds the download button with size and format, or the key with Copy, and how often and until when it can be fetched
 - The page has its own lasting address. The payment answer redirects to it, so reloading, Back and a bookmark only read the order and never place it again
+- Help in the header goes to the contact line at the end of the page. The phone number and the email there are links
 
 ## States
 
@@ -93,9 +94,9 @@ Tickets stack, each with the code on top at 200 px and the dashed line across. T
 
 ## Tested by agents, not by people
 
-- Feel: I am in, and I hold the thing in my hand. The mugs in the same order feel forgotten.
-- Reached 10 of 10 goals, 0.8 presses on average, ease 5.3 of 7
-- Easy: Showing the code at the door: first thing on a phone; Giving the second ticket away and taking it back, which makes a new code; A moved class: new tickets already there, two clear answers
-- Hard: Telling the tickets from the receipt when both can be printed; Finding out about the other goods on a phone
-- Still open: Two print buttons for two different papers: the first press can be the wrong one
+- Feel: I hold the thing itself. The parcel in the same order has to be looked for.
+- Reached 12 of 14 goals, 0.6 presses on average, ease 4.9 of 7
+- Easy: On the day the first code is on the first screen of a phone; Giving the second ticket away and taking it back, with a new code; A moved class: new tickets already there, two clear answers
+- Hard: The second code needs a scroll on a phone; Arrival of the parcel: 1,560 px down on a phone; Two print buttons for two papers
+- Still open: Two print buttons, tickets on top and receipt at the end: read the label before pressing
 - Verdict: ship-with-caveats

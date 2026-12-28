@@ -4,11 +4,11 @@
 Search by word and town, then tick pay, hours and team to shorten the list.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Boards with hundreds or thousands of jobs, and people who know their limits.
 - Avoid when: There are fewer than about 50 jobs, or pay and hours are missing on many of them.
-- Gains: Works the same with 40 jobs and with 40,000; Counts say what a filter will do before it is pressed; A search can be saved as an email alert; No match still helps: it says which filter to take off, and what that gives
+- Gains: Works the same with 40 jobs and with 40,000; Counts say what a filter will do before it is pressed; Saving is one press on a result, and a search can become an email alert; No match still helps: it says which filter to take off, and what that gives
 - Costs: The first screen is a form and a long list, and gives no opinion; One missing fact hides a good job; Ten jobs mean ten times open and back; Says nothing about the employer
 - Seen in: Reed, Teaching Vacancies, jobs.ac.uk, IrishJobs, Stripe
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/job-search-with-filters.html (add `?state=filtered`, `?state=alert-set`, `?state=no-match`, `?state=job-open`)
@@ -102,3 +102,11 @@ The search band stacks. Under it a bar with "Filters, 2 on" and the order stays 
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md) in Directory pages: Every entry in one table, with filters at the side to make it short.
 - [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
+
+## Tested by agents, not by people
+
+- Feel: Heavy for 39 jobs and right for thousands. The counts take the guessing out of every filter.
+- Reached 10 of 10 goals, 2 presses on average, ease 6.7 of 7
+- Easy: Bookmarks sit on the results, so two jobs were put aside in three presses; The email alert repeats the search in words; With no match it names the changes that help, and how many jobs each gives
+- Hard: On a phone the search and filter bars fill most of the first screen before a job shows; Nothing on the first screen helps somebody who does not know what to ask for
+- Verdict: ship

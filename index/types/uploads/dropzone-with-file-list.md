@@ -3,7 +3,7 @@
 
 Drop files on one area or press it; each file gets its own row below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms and records that take a handful of files, up to about 20, of the same kinds.
@@ -33,12 +33,12 @@ Rebuild it with the product's own components.
 
 - New files go to the end of the list. Nothing moves afterwards
 - Three files upload at a time; the others say "Waiting"
-- The same name twice: the new row asks "Replace it" or "Keep both". Keep both adds (2) to the name
-- Refused files do not count towards the limit and are dropped on Save
+- The same name twice: the new row asks "Replace it" or "Keep both". Keep both adds (2) to the name. Cancel on a replacement brings the earlier file back, and if the earlier one is removed the question goes away
+- Refused files do not count towards the limit. Save leaves them out and says how many: "2 files saved. 1 refused file left out."
 - A row that failed or asks something stops Save. The focus goes to the first of them
 - At the limit the area turns grey: "All 10 places are used. Remove a file to add another."
-- A file dropped beside the area is ignored. It must never open in place of the page
-- Remove offers Undo for 6 seconds; Cancel on a running upload does not
+- The whole card takes a drop, the list included, and the area lights up. Beside the card a file is ignored, but it must never open in place of the page
+- Remove offers Undo for 6 seconds; Cancel on a running upload does not. The second half of a double press is ignored, because the next row has moved under the pointer
 - A refused file that comes a second time is not listed twice
 - A finished row has a tick and its size. The foot tells arrived from saved: "3 files uploaded, not saved yet", then "3 files saved."
 
@@ -90,12 +90,13 @@ The area becomes a lower button: "Choose files or take a photo". Rows stay, ques
 - [File upload button](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/file-upload-button.md): Press "Choose file"; the file and its actions take the button's place.
 - [Background upload queue](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/background-upload-queue.md): Uploads run in a small corner panel while you keep working on other pages.
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
+- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 
 ## Tested by agents, not by people
 
-- Feel: The most forgiving of the six for a handful of files: everything lands in the list, also what was refused.
-- Reached 8 of 10 goals, 2.4 presses on average, ease 5.2 of 7
-- Easy: Several files at once, by drop, press or paste; Seeing which file has a problem, and why; Save while files are still going up: it waits and then saves by itself
-- Hard: Changing one wrong file: remove and add are two separate steps; The foot has to be read to know that uploaded is not yet saved
-- Still open: No Replace on a row. It is in the tradeoffs; add it to the row where people often swap versions.
+- Feel: Forgiving. Everything lands in the list, refused files too, and the foot always says where you stand.
+- Reached 8 of 11 goals, 4.6 presses on average, ease 5.2 of 7
+- Easy: Six files at once, the bad one named and left out; Seeing which file has a problem, and why; Save while files still go up: it waits, then saves by itself
+- Hard: Swapping one wrong file: remove and add are two steps; Noticing that uploaded is not yet saved
+- Still open: No Replace on a row. Add it where people often swap versions.
 - Verdict: ship

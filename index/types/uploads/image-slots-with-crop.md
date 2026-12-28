@@ -3,7 +3,7 @@
 
 Named places show which photos you need; crop, swap or replace each in place.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Products, homes, menus and profiles, where a known set of pictures is shown in a fixed shape.
@@ -38,7 +38,7 @@ Rebuild it with the product's own components.
 - Below 1,000 pixels the crop still works, but says the photo will look soft
 - Several photos chosen or dropped at once: the first goes where it was meant, the rest fill free places in order. What does not fit is counted in a message
 - A photo that is too small, or not a photo, is refused under its place and the old one stays. If others went through, a message names it: "Left out: …"
-- Move, swap and remove offer Undo
+- Move, swap, replace and remove offer Undo. While a photo goes up the menu has Cancel upload, which brings the earlier photo back
 - The crop and the description travel with the photo when it moves
 
 ## States
@@ -90,8 +90,8 @@ Main photo across the full width, the others two in a row. No dragging between p
 
 ## Tested by agents, not by people
 
-- Feel: You see the shop page fill up. Swapping and cropping feel direct, and Undo makes both safe.
-- Reached 8 of 10 goals, 2.8 presses on average, ease 5.4 of 7
-- Easy: Seeing which picture is still missing; Swapping two photos, by drag or by name in the menu; Crop by keyboard: arrows, plus and minus, Escape
-- Hard: More photos than places; That a photo opens the crop when pressed is only found by pressing it
+- Feel: You see the shop page fill up. Swap, crop and replace feel direct, and Undo makes them safe.
+- Reached 8 of 10 goals, 4.8 presses on average, ease 5.4 of 7
+- Easy: Seeing which picture is still missing; Swapping two photos, by drag or by name in the menu; Crop by keyboard
+- Hard: More photos than places; That pressing a photo opens the crop is only found by pressing it
 - Verdict: ship

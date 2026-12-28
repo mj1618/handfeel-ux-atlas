@@ -98,8 +98,8 @@ The menu becomes the first screen: 64 px rows with the topic, its sections or fi
 ## Tested by agents, not by people
 
 - Feel: Calm and predictable. Nothing counts until Save, and the bar always says what is waiting.
-- Reached 10 of 10 goals, 2.9 presses on average, ease 5.9 of 7
-- Easy: The bar names the changed setting, and the old value stands beside the label; Leaving with something unsaved shows old and new values before it asks; Browser Back and a double press on Save did no harm; All fields of a topic are in view together
-- Hard: You have to pick the topic before you see any value; The old value is not selected for you: typing adds to it unless you clear the field; Undo is gone once you open another topic yourself; Extra task, three wrong lines of a bill: three topics and three saves, 8 presses at 1280 px and 11 at 390
-- Still open: At 1280 px a long old value is cut off beside a half-width field (“was support@northfi…”)
+- Reached 14 of 14 goals, 3.7 presses on average, ease 5.8 of 7
+- Easy: The bar names the changed setting, and the old value stands beside the label; Leaving with something unsaved shows old and new values before it asks; The first press in a number field selects the number, so you type over it; All fields of a topic are in view together
+- Hard: You have to pick the topic before you see any value; A bill whose wrong lines belong to three topics needs three topics and three saves; Undo is gone once you open another topic yourself
+- Still open: At 1280 px a long old value is cut off beside a half-width field (“was support@northfi…”); In a text field the old value is not selected, only in number fields
 - Verdict: ship

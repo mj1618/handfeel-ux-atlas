@@ -4,7 +4,7 @@
 Press "Sold by" and the seller opens beside the product, not on a new page.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Marketplaces where people choose a product first and only want to check who sells it.
 - Avoid when: People come to a shop on purpose, follow makers, or arrive from a link to the shop.
@@ -93,3 +93,12 @@ A sheet that comes up from below over the product, with its name and cross alway
 - [Reviews-first seller page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/reviews-first-seller-page.md): Score, star bars and newest reviews come first; products stand beside them.
 - [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+
+## Tested by agents, not by people
+
+- Feel: A quick check in passing. The product and its price stay in view on a wide screen.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.5 of 7
+- Easy: Asking about the product in view; Seeing what a second item adds to delivery
+- Hard: Reading more than one bad review; Browsing 48 items in a panel 440 px wide
+- Still open: Only the newest and the lowest review can be read. A full shop page is needed beside it.
+- Verdict: ship-with-caveats

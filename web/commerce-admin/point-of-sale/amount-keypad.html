@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28" data-ui-toasts="left">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amount keypad</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .till { height: 100dvh; min-height: 560px; display: flex; flex-direction: column; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 4px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { margin: 0; min-width: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .bar h1 span { font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; } .bar .end { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+  .offbar { flex: none; margin: 0; padding: 8px 20px; display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .offbar .ui-icon { color: var(--warn); } .offbar[hidden] { display: none; }
+  @media (max-width: 480px) { .bar { padding: 4px 8px 4px 16px; gap: 4px; } .bar h1 span, .bar #sound { display: none; } .bar .ui-btn { padding-inline: 10px; } }
+  .bar .ui-count { color: var(--text); }
+  .due { margin: 0; text-align: center; } .due span { display: block; color: var(--text-muted); } .due b { display: block; font-size: 44px; line-height: 52px; letter-spacing: -.02em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .notes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .notes button { min-height: 60px; padding: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; cursor: pointer; } .notes button small { display: block; font-size: var(--fs-13); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); } .notes button:hover { background: var(--wash-1); }
+  @media (max-width: 420px) { .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hand { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; } .hand li { display: grid; place-items: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-field); background: var(--surface); } .hand .note { min-width: 84px; height: 44px; padding: 0 12px; border-radius: 4px; } .hand .coin { min-width: 44px; height: 44px; padding: 0 6px; border-radius: 22px; font-size: var(--fs-13); }
+  .paystep { display: grid; gap: 20px; } .paystep h3 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .paystep p { margin: 0; } .paystep[hidden] { display: none; }
+  .waiting { display: grid; justify-items: center; gap: 12px; padding: 12px 0; text-align: center; font-size: var(--fs-16); }
+  .sell { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
+  .padside { min-width: 0; min-height: 0; overflow: auto; display: grid; justify-items: center; align-content: safe end; padding: 16px 20px max(20px, 11vh); } .padbox { width: min(480px, 100%); display: grid; gap: 16px; }
+  .show { text-align: center; } .show output { display: block; min-height: 80px; font-size: 72px; line-height: 80px; letter-spacing: -.03em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .show output.is-none { color: var(--text-muted); } .show output small { line-height: 1; font-size: 40px; letter-spacing: -.01em; }
+  .kind { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; } .kind legend { float: left; width: 100%; text-align: center; margin-bottom: 6px; padding: 0; color: var(--text-muted); font-size: var(--fs-13); } .kind button { min-height: 44px; padding: 4px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font-weight: var(--fw-medium); cursor: pointer; } .kind button:hover { background: var(--wash-1); } .kind button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .notefield { max-width: 320px; width: 100%; justify-self: center; }
+  .keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 72px; gap: 8px; } .keys button { display: grid; place-items: center; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; font-size: 28px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; cursor: pointer; touch-action: manipulation; user-select: none; } .keys button:hover { background: var(--wash-1); } .keys button:active, .keys button.is-down { background: var(--wash-3); } .keys .fn { background: var(--surface-2); font-size: var(--fs-16); } .keys .fn:hover { background: var(--wash-3); } .keys .addkey { grid-row: span 2; } .keys button span { display: grid; justify-items: center; gap: 2px; font-size: var(--fs-14); }
+  .hint { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 12px; padding: 10px 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .hint[hidden] { display: none; } .hint p { margin: 0; } .hint .ui-btn { min-height: 44px; } @media (max-width: 640px) { .hint p { flex-basis: 100%; text-align: center; } }
+  .side { min-height: 0; display: flex; } .sale { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; border-left: 1px solid var(--line); background: var(--surface); } .sale h2 { flex: none; margin: 0; padding: 14px 20px; font-size: var(--fs-16); line-height: 24px; border-bottom: 1px solid var(--line); }
+  .amts { flex: 1; min-height: 0; overflow: auto; list-style: none; margin: 0; padding: 0; } .amts li { display: flex; align-items: center; border-bottom: 1px solid var(--line); padding-right: 8px; } .amts .edit { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; min-height: 60px; align-content: center; padding: 8px 8px 8px 20px; border: 0; background: none; color: inherit; text-align: left; font-size: var(--fs-16); line-height: 22px; cursor: pointer; } .amts .edit:hover { background: var(--wash-1); } .amts .edit:focus-visible { outline-offset: -2px; } .amts small { grid-column: 1; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .amts .typing { flex: 1; display: flex; justify-content: space-between; gap: 12px; padding: 18px 12px 18px 20px; color: var(--text-muted); font-size: var(--fs-16); } .amts .no { padding: 32px 20px; display: block; text-align: center; color: var(--text-muted); border: 0; }
+  .foot { flex: none; padding: 12px 20px 20px; border-top: 1px solid var(--line); } .foot p { display: flex; justify-content: space-between; align-items: end; margin: 0 0 12px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .foot p b { font-size: 28px; line-height: 34px; font-variant-numeric: tabular-nums; } .pay { width: 100%; --_h: 60px; font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .dock { display: none; }
+  @media (max-width: 860px) {
+    .sell { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .padside { padding: 8px 16px 12px; } .padbox { gap: 12px; } .show output { font-size: 56px; line-height: 64px; min-height: 64px; } .show output small { font-size: 30px; } .keys { grid-auto-rows: minmax(56px, 8.4dvh); } .kind { gap: 6px; } .kind button { padding: 4px 11px; }
+    .dock { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 8px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .dock .ui-btn { min-width: 0; --_h: 56px; } .saledlg .ui-dialog__body { padding: 0; } .saledlg .sale { border: 0; } .saledlg .amts { flex: none; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="till">
+  <header class="bar"><h1>Linden Street<span>Till 1</span></h1><div class="end"><span class="ui-muted ui-num" id="saleno"></span></div></header>
+  <main class="sell">
+    <section class="padside" aria-label="Amount"><div class="padbox">
+      <div class="show"><output id="amt" aria-live="off"></output></div>
+      <div class="hint" id="hint" role="alert" hidden><p id="hintt"></p><button class="ui-btn" type="button" id="hintfix"></button><button class="ui-btn" type="button" id="hintok"></button></div>
+      <fieldset class="kind" id="kind"><legend>What is it? You can leave this out</legend><button type="button" aria-pressed="false">Drinks</button><button type="button" aria-pressed="false">Food</button><button type="button" aria-pressed="false">Shop</button><button type="button" aria-pressed="false" data-write>Write it</button></fieldset>
+      <div class="ui-field notefield" id="notewrap" hidden><label class="ui-label" for="note">What it is, for the receipt</label><input class="ui-input ui-input--xl" id="note" maxlength="40" autocomplete="off" placeholder="Gift wrapping"></div>
+      <div class="keys" id="keys"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button" class="fn" data-k="Backspace" aria-label="Delete the last digit"><svg class="ui-icon" viewBox="0 0 20 20" style="width:26px;height:26px" aria-hidden="true"><path d="M7 4.5h9A1.5 1.5 0 0 1 17.5 6v8a1.5 1.5 0 0 1-1.5 1.5H7L2 10zM9.5 8l4 4M13.5 8l-4 4"/></svg></button>
+        <button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button" class="fn" data-k="*"><span><i data-ui-icon="x"></i>How many</span></button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" class="fn addkey" data-k="+"><span><i data-ui-icon="plus"></i>Next amount</span></button><button type="button" class="fn" data-k="Escape">Clear</button><button type="button">0</button><button type="button">00</button></div>
+    </div></section>
+    <div class="side" id="side"><aside class="sale" id="sale" aria-label="This sale"><h2>This sale</h2><ul class="amts" id="amts"></ul><div class="foot"><p><span>Total</span><b id="sum"></b></p><button class="ui-btn ui-btn--primary pay" type="button" data-pay></button></div></aside></div>
+  </main>
+  <div class="dock" data-ui-foot><button class="ui-btn ui-btn--xl" id="see"></button><button class="ui-btn ui-btn--primary pay" type="button" data-pay></button></div>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet saledlg" id="saledlg" aria-label="This sale" tabindex="-1" autofocus><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="slot"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="paybox" data-ui-strict aria-labelledby="payt"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="payt">Take payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="payx" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div class="paystep" id="payask"><p class="due"><span id="paywhat">To pay</span><b id="paysum"></b></p>
+      <button class="ui-btn ui-btn--primary pay" id="paycard" autofocus><i data-ui-icon="card"></i>Card</button>
+      <div><h3 id="cashh">Cash received</h3><div class="notes" id="paynotes" role="group" aria-labelledby="cashh"></div></div>
+      <form id="payother"><div class="ui-field"><label class="ui-label" for="otheramt">Another cash amount</label><div class="ui-row"><div class="ui-control ui-control--xl" style="flex:1"><span class="ui-control__affix">$</span><input class="ui-input" id="otheramt" inputmode="decimal" autocomplete="off" aria-describedby="othererr"></div><button class="ui-btn ui-btn--xl">Take it</button></div><p class="ui-error" id="othererr" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></form></div>
+    <div class="paystep" id="paywait" hidden><div class="waiting"><span class="ui-spinner" role="img" aria-label="Waiting"></span><p><b>Ask the customer to tap their card</b></p><p class="ui-muted" id="waitsum"></p><button class="ui-btn ui-btn--lg" id="paystop">Stop, use another way</button></div></div>
+    <div class="paystep" id="paydone" hidden><p class="due"><span id="donewhat"></span><b id="donesum"></b></p><div id="donehand"></div><p class="ui-muted" id="donehow" style="text-align:center"></p>
+      <button class="ui-btn ui-btn--primary pay" id="paynext">New sale</button><div class="ui-row" style="justify-content:center"><button class="ui-btn ui-btn--lg" id="payprint"><i data-ui-icon="receipt"></i>Print receipt</button><button class="ui-btn ui-btn--lg" id="payfix">Fix the payment</button></div></div>
+  </div></dialog>
+<script>
+  // Linden Street, a cafe that also sells coffee, food and gifts. Monday 28 December 2026, 10:42 am, till 1. All money in cents.
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+  const usd = (c) => ui.money(c / 100), sum = (a, f) => a.reduce((n, x) => n + f(x), 0), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const to5 = (c) => Math.round(c / 5) * 5; // cash has no 1 and 2 cent coins
+  const DRINK = [['Size', [['Regular', 0], ['Large', 70]]], ['Milk', [['Full cream', 0], ['Skim', 0], ['Oat', 80], ['Soy', 80]]], ['Coffee', [['As usual', 0], ['Extra shot', 80], ['Decaf', 0]]]];
+  const TOAST = [['How', [['As it is', 0], ['Toasted', 0], ['Toasted, butter', 50]]]];
+  // id, name, price, group, picture, tone, barcode, choices, also found as
+  const GOODS = [
+    ['fw', 'Flat white', 550, 'Coffee', 'cup', 'coffee', '', DRINK], ['la', 'Latte', 550, 'Coffee', 'tall', 'milk', '', DRINK], ['ca', 'Cappuccino', 550, 'Coffee', 'cup', 'milk', '', DRINK], ['lb', 'Long black', 500, 'Coffee', 'cup', 'coffee', '', [DRINK[0], DRINK[2]]],
+    ['es', 'Espresso', 420, 'Coffee', 'cup', 'slate', '', [DRINK[2]]], ['mo', 'Mocha', 620, 'Coffee', 'tall', 'coffee', '', DRINK], ['ch', 'Chai latte', 620, 'Coffee', 'tall', 'bake', '', DRINK.slice(0, 2)], ['bb', 'Batch brew', 480, 'Coffee', 'tall', 'slate', '', [DRINK[0]]],
+    ['il', 'Iced latte', 700, 'Cold drinks', 'glass', 'coffee', '', [DRINK[1]]], ['it', 'Peach iced tea', 650, 'Cold drinks', 'glass', 'bake', ''], ['oj', 'Orange juice', 750, 'Cold drinks', 'glass', 'milk', ''], ['sw', 'Sparkling water 500 ml', 450, 'Cold drinks', 'bottle', 'cool', '9300675024235'],
+    ['ba', 'Banana bread', 650, 'Food', 'slice', 'bake', '', TOAST], ['cr', 'Butter croissant', 580, 'Food', 'croissant', 'bake', '', TOAST], ['ac', 'Almond croissant', 720, 'Food', 'croissant', 'milk', '', TOAST], ['bm', 'Blueberry muffin', 620, 'Food', 'muffin', 'berry', ''],
+    ['cc', 'Choc chip cookie', 450, 'Food', 'cookie', 'bake', ''], ['ht', 'Ham and cheese toastie', 1250, 'Food', 'toastie', 'bake', ''], ['av', 'Avocado on sourdough', 1600, 'Food', 'slice', 'green', ''], ['gb', 'Granola bowl', 1450, 'Food', 'bowl', 'berry', ''],
+    ['hb', 'House blend beans 250 g', 1798, 'Shop', 'bag', 'coffee', '9312345000015', null, 'coffee'], ['db', 'Decaf beans 250 g', 1898, 'Shop', 'bag', 'green', '9312345000022', null, 'coffee'], ['bt', 'Breakfast tea, 50 bags', 1195, 'Shop', 'box', 'cool', '9312345000114'], ['dc', 'Dark chocolate 100 g', 695, 'Shop', 'box', 'slate', '9312345000206'],
+    ['sj', 'Strawberry jam 280 g', 895, 'Shop', 'jar', 'berry', '9312345000305'], ['sm', 'Stoneware mug', 2400, 'Shop', 'mug', 'cool', '9312345000404', null, 'cup'], ['kc', 'Travel cup 340 ml', 3200, 'Shop', 'tall', 'green', '9312345000411', null, 'keep reusable'], ['tb', 'Canvas tote bag', 1500, 'Shop', 'tote', 'milk', '9312345000503'],
+  ].map(([id, name, price, group, pic, tone, code, opts, also = '']) => ({ id, name, price, group, pic, tone, code, opts: opts || [], also }));
+  const good = (id) => GOODS.find((g) => g.id === id);
+  // A line: { k, id, n, pick: [index per choice], name and price for what is not in the list }
+  let key = 0;
+  const line = (id, n = 1, pick) => ({ k: ++key, id, n, pick: pick || good(id).opts.map(() => 0) });
+  const lineName = (l) => l.name || good(l.id).name;
+  const each = (l) => (l.id ? good(l.id).price + sum(good(l.id).opts, (o) => o[1][l.pick[good(l.id).opts.indexOf(o)]][1]) : l.price);
+  const lineSum = (l) => l.n * (each(l) || 0);
+  const chosen = (l) => (l.id ? good(l.id).opts.map((o, i) => (l.pick[i] ? o[1][l.pick[i]][0] : '')).filter(Boolean).join(', ') : l.note || '');
+  const same = (a, b) => a !== b && a.id && a.id === b.id && String(a.pick) === String(b.pick);
+  const SAMPLE = () => [line('fw', 2, [1, 2, 0]), line('ba', 1, [1]), line('hb')]; // $38.48
+  /** Draw a part again and leave the focus where it was. */
+  const redraw = (el, html) => { const f = el.contains(document.activeElement) ? document.activeElement.dataset.f : ''; el.innerHTML = html; if (f) (el.querySelector(`[data-f="${f}"]`) || el.querySelector('[data-f]'))?.focus({ preventScroll: true }); };
+  const NOTES = [10000, 5000, 2000, 1000, 500], COINS = [200, 100, 50, 20, 10, 5], coinName = (d) => (d < 100 ? `${d}c` : `$${d / 100}`);
+  /** What people are likely to hand over: each amount rounded up to a note, never more than four with the exact one. */
+  const likely = (c) => { const e = to5(c); return [e, ...[...new Set([500, 1000, 2000, 5000, 10000].map((d) => Math.ceil(e / d) * d))].filter((x) => x > e).sort((a, b) => a - b).slice(0, 3)]; };
+  const breakUp = (c) => { const out = []; for (const d of [...NOTES, ...COINS]) while (c >= d) { out.push(d); c -= d; } return out; };
+  const handOver = (c) => `<ul class="hand" aria-label="Hand over">${breakUp(c).map((d) => `<li class="${d >= 500 ? 'note' : 'coin'}">${coinName(d)}</li>`).join('')}</ul>`;
+  /** "50", "50.5", "$1,250.00" to cents; null when it is not an amount */
+  const cents = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$|^\.\d{1,2}$/.test(s) ? Math.round(+s * 100) : null; };
+  // The amount fills from the right: 7 0 0 is $7.00. What is on the display always counts in the total, added or not.
+  const S = { no: 1047, amt: 1798, n: '', many: false, kind: 'Shop', ok: 0, lines: [{ k: 1, each: 700, n: 2, what: 'Drinks' }, { k: 2, each: 650, n: 1, what: 'Food' }] }; key = 2;
+  const now = () => S.amt * (S.many ? +S.n || 1 : 1), total = () => sum(S.lines, (l) => l.each * l.n) + now(), what = () => (S.kind === 'Write it' ? $('#note').value.trim() : S.kind);
+  const phone = matchMedia('(max-width: 860px)');
+  const draw = () => {
+    const o = $('#amt'); o.className = S.amt ? '' : 'is-none'; o.innerHTML = `${usd(S.amt)}${S.many ? `<small> × ${S.n || '?'}</small>` : ''}`; o.setAttribute('aria-label', `${usd(S.amt)}${S.many ? ` times ${S.n || 'how many'}` : ''}`);
+    $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === S.kind)); $('#notewrap').hidden = S.kind !== 'Write it';
+    const row = (l) => `<li><button class="edit" type="button" data-k="${l.k}" data-f="e${l.k}" aria-label="Correct ${l.what || 'amount'}, ${usd(l.each * l.n)}"><span>${esc(l.what) || 'Amount'}</span><span class="ui-num">${usd(l.each * l.n)}</span>${l.n > 1 ? `<small>${l.n} at ${usd(l.each)}</small>` : ''}</button><button class="ui-btn ui-btn--ghost ui-btn--xl ui-btn--icon" type="button" data-rm="${l.k}" data-f="r${l.k}" aria-label="Remove ${esc(l.what) || 'amount'}, ${usd(l.each * l.n)}">${ui.icon('x', 'sm')}</button></li>`;
+    redraw($('#amts'), S.lines.length || S.amt ? S.lines.map(row).join('') + (S.amt ? `<li><span class="typing"><span>${esc(what()) || 'Amount'}${phone.matches ? '' : ', on the keypad'}</span><span class="ui-num">${usd(now())}</span></span></li>` : '') : '<li class="no">Type a price to start. The total builds up here.</li>');
+    const t = total(), n = S.lines.length + (S.amt ? 1 : 0); $('#sum').textContent = usd(t); $('#saleno').textContent = `Sale ${S.no}`; $$('[data-pay]').forEach((b) => { b.disabled = !t; b.textContent = t ? `Charge ${usd(t)}` : 'Charge'; }); $('#see').textContent = plural(n, 'amount'); $('#see').disabled = !n;
+    if (!n && $('#saledlg').open) ui.close('saledlg');
+  };
+  // Two slips everybody makes: 25 for $25.00, and one zero too many. It asks once, then does as it is told.
+  const doubt = () => { const c = S.amt, bad = c && c !== S.ok && (c < 100 || c > 50000); $('#hint').hidden = !bad; if (!bad) return false;
+    const low = c < 100, fix = low ? c * 100 : Math.round(c / 100); $('#hintt').innerHTML = low ? `That is <b>${c} cents</b>.` : `<b>${usd(c)}</b> is more than usual here.`; $('#hintfix').textContent = `Make it ${usd(fix)}`; $('#hintok').textContent = low ? `Keep ${c} cents` : `Keep ${usd(c)}`; $('#hintfix').onclick = () => { S.amt = S.ok = fix; $('#hint').hidden = true; draw(); ui.say(`Now ${usd(fix)}`); focusPad(); }; $('#hintok').onclick = () => { S.ok = c; $('#hint').hidden = true; draw(); focusPad(); }; return true; };
+  const focusPad = () => $('#keys [data-k="+"]').focus({ preventScroll: true });
+  const addNow = () => { if (!S.amt) return true; if (doubt()) return false; S.lines.push({ k: ++key, each: S.amt, n: S.many ? +S.n || 1 : 1, what: what() }); S.amt = 0; S.n = ''; S.many = false; S.kind = ''; S.ok = 0; $('#note').value = ''; draw(); ui.say(`Added. Total ${usd(total())}`); return true; };
+  const press = (k) => {
+    if (/^\d+$/.test(k)) { if (S.many) { const n = S.n + k; if (+n >= 1 && +n <= 99) S.n = String(+n); } else { const c = +`${S.amt}${k}`; if (c <= 999999) S.amt = c; else ui.toast('The highest amount is $9,999.99', { kind: 'warn', replace: 'max' }); } }
+    else if (k === 'Backspace') { if (S.many) { if (S.n) S.n = S.n.slice(0, -1); else S.many = false; } else S.amt = Math.floor(S.amt / 10); }
+    else if (k === '*') { if (S.amt) { S.many = !S.many; S.n = ''; } } else if (k === 'Escape') { S.amt = 0; S.n = ''; S.many = false; } else if (k === '+') { addNow(); return; }
+    $('#hint').hidden = true; draw(); if (k !== '+') ui.say(usd(S.amt) + (S.many ? ` times ${S.n || 'how many'}` : ''));
+  };
+  $('#keys').onclick = (e) => { const b = e.target.closest('button'); if (b) press(b.dataset.k || b.textContent); };
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, dialog') || document.querySelector('dialog[open]')) return;
+    const k = e.key === 'x' ? '*' : e.key; if (k === 'Enter') { if (e.target.closest?.('button') && !e.target.closest('#keys')) return; e.preventDefault(); return S.amt ? press('+') : S.lines.length ? charge() : null; }
+    if (!/^(\d|Backspace|Escape|\*|\+)$/.test(k)) return; e.preventDefault(); const b = $$('#keys button').find((x) => (x.dataset.k || x.textContent) === k); b?.classList.add('is-down'); setTimeout(() => b?.classList.remove('is-down'), 120); press(k);
+  });
+  $('#kind').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.kind = S.kind === b.textContent ? '' : b.textContent; draw(); if (S.kind === 'Write it') $('#note').focus(); }; $('#note').oninput = draw; $('#note').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); focusPad(); } };
+  $('#amts').onclick = (e) => {
+    const r = e.target.closest('[data-rm]'), b = e.target.closest('.edit'); const l = S.lines.find((x) => x.k === +(r ? r.dataset.rm : b?.dataset.k)); if (!l) return; const at = S.lines.indexOf(l);
+    if (r) { S.lines.splice(at, 1); draw(); ui.toast(`${usd(l.each * l.n)} removed`, { action: 'Undo', onAction: () => { S.lines.splice(at, 0, l); draw(); } }); return; }
+    if (S.amt && !addNow()) return; S.lines.splice(S.lines.indexOf(l), 1); S.amt = l.each; S.many = l.n > 1; S.n = l.n > 1 ? String(l.n) : ''; const known = ['', 'Drinks', 'Food', 'Shop'].includes(l.what); S.kind = known ? l.what : 'Write it'; $('#note').value = known ? '' : l.what; if ($('#saledlg').open) ui.close('saledlg'); draw(); ui.say(`${usd(l.each)} is back on the keypad`); focusPad();
+  };
+  const charge = () => { if (!addNow()) return; if ($('#saledlg').open) ui.close('saledlg'); Pay(total(), `Sale ${S.no}, ${plural(S.lines.length, 'amount')}`, () => { S.lines = []; S.no++; draw(); }); };
+  $$('[data-pay]').forEach((b) => { b.onclick = charge; }); $('#see').onclick = () => ui.open('saledlg');
+  const place = () => { (phone.matches ? $('#slot') : $('#side')).append($('#sale')); if (!phone.matches && $('#saledlg').open) ui.close('saledlg'); draw(); }; phone.addEventListener('change', place);
+  // ---- Taking the payment, the same small window on every till. The full version is the option "Payment screen with change".
+  const Pay = (() => {
+    let due = 0, wait = 0, done = null, how = '';
+    const step = (id) => ['payask', 'paywait', 'paydone'].forEach((x) => { $(`#${x}`).hidden = x !== id; });
+    const paid = (kind, got) => {
+      const back = kind === 'cash' ? got - to5(due) : 0; how = kind === 'cash' ? 'Cash' : 'Card';
+      step('paydone'); $('#payx').hidden = true;
+      $('#donewhat').textContent = back ? 'Change' : 'Paid'; $('#donesum').textContent = usd(back || (kind === 'cash' ? got : due));
+      $('#donehand').innerHTML = back ? handOver(back) : ''; $('#donehow').textContent = kind === 'cash' ? (back ? `From ${usd(got)} in cash, for ${usd(to5(due))}` : 'In cash, exact amount') : 'By card, approved';
+      ui.say(back ? `Change ${usd(back)}` : 'Paid'); $('#paynext').focus();
+    };
+    const ask = () => { step('payask'); $('#payx').hidden = false; $('#paysum').textContent = usd(due); $('#otheramt').value = ''; $('#othererr').hidden = true;
+      $('#paynotes').innerHTML = likely(due).map((n, i) => `<button type="button" data-n="${n}">${usd(n).replace('.00', '')}${i ? '' : '<small>exact</small>'}</button>`).join(''); };
+    $('#paynotes').onclick = (e) => { const b = e.target.closest('button'); if (b) paid('cash', +b.dataset.n); };
+    $('#payother').onsubmit = (e) => { e.preventDefault(); const c = cents($('#otheramt').value), bad = c === null ? 'Type an amount, such as 45' : c < to5(due) ? `That is ${usd(to5(due) - c)} short` : ''; $('#othererr').hidden = !bad; $('#othererr span').textContent = bad; $('#otheramt').setAttribute('aria-invalid', !!bad); if (!bad) paid('cash', to5(c)); };
+    $('#paycard').onclick = () => { step('paywait'); $('#waitsum').textContent = `${usd(due)} is on the card terminal`; $('#paystop').focus(); ui.say('Ask the customer to tap their card'); wait = setTimeout(() => paid('card'), 1800); };
+    $('#paystop').onclick = () => { clearTimeout(wait); ask(); $('#paycard').focus(); };
+    $('#payfix').onclick = () => { ask(); $('#paycard').focus(); };
+    $('#payprint').onclick = () => ui.toast('Receipt printed');
+    $('#paynext').onclick = () => { const f = done, h = how; done = null; ui.close('paybox'); f(h); };
+    $('#paybox').addEventListener('close', () => { clearTimeout(wait); if (done && !$('#paydone').hidden) { const f = done, h = how; done = null; f(h); } });
+    return (sum, what, after, last = 'New sale') => { $('#paynext').textContent = last; due = sum; done = after; $('#paywhat').textContent = what; ask(); ui.open('paybox'); };
+  })();
+  const start = { empty() { S.lines = []; S.amt = 0; S.kind = ''; }, 'how-many'() { S.lines = []; S.amt = 700; S.many = true; S.n = '2'; S.kind = 'Drinks'; }, 'check-amount'() { S.lines = [S.lines[0]]; S.amt = 25; S.kind = ''; } };
+  start[ui.state]?.(); place(); if (ui.state === 'check-amount') doubt();
+</script>
+</body>
+</html>

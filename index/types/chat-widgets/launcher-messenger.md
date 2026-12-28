@@ -4,7 +4,7 @@
 A round button in the corner opens a small chat that stays open as you browse.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops and products with people who answer within minutes, for questions of every kind, before and after buying.
 - Avoid when: Nobody can answer the same day, or most questions have the same few answers.
@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - All chats: newest message first, unread ones bold with a count, ended ones with their date
 - A half-written message is kept when the window is hidden
 - Files up to 10 MB, one with each message
-- If the visitor has gone for 5 minutes, the answer is also sent by email
+- If the visitor has gone for 5 minutes, the answer is also sent by email. Say so with the address, or offer "Email me this chat" in More
 - The page title shows the count while an answer is unread
 
 ## States
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: reaches the button after the page. Enter opens it
+- Tab: reaches the button after the page. Enter opens it. After a ready-made question is pressed, the focus goes to the message field
 - Enter: send. Shift + Enter: new line
 - Escape in the window: hide it, focus returns to the button
 - Arrow up and down in the messages: scroll
@@ -94,3 +94,11 @@ The window fills the screen up to 40 px below the top, and the page behind is di
 - [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
 - [Docked support panel](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/side-panel-chat.md): Support opens as a column beside the page, so you follow steps while reading.
 - [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
+
+## Tested by agents, not by people
+
+- Feel: Like texting the shop: two presses give the new date and a promise, and the chat waits in the corner.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 6 of 7
+- Easy: One press on a ready question brings the date and what happens if it is missed; The window stays open from page to page at 1280 px, with nothing lost; A long message wraps, and the field stops growing at about six lines
+- Hard: Nothing says on its own that an answer also comes by email: it takes More, then Email me this chat; On a phone it must be closed to browse, so going back to it is three presses
+- Verdict: ship

@@ -203,10 +203,10 @@ const avatar = (id, size = 'sm') => { const p = person(id); return `<span class=
 const parseMoney = (t) => { const s = String(t).trim().replace(/[$,\s]/g, ''); return s === '' ? null : /^\d+(\.\d+)?k?$/i.test(s) ? Math.round(parseFloat(s) * (/k$/i.test(s) ? 1000 : 1)) : NaN; };
 
 /* ---- Every change ends here: draw again, say it, offer Undo ---- */
-let draw = () => {}, afterDraw = () => {};
+let draw = () => {}, afterDraw = () => {}, stay = false; // stay: leave the opened deal as it is, so the field being left keeps its place in the Tab order
 function redraw(focus) {
   const k = document.activeElement?.closest?.('[data-k]')?.dataset.k, want = focus ?? k, keys = $$('[data-k^="open-"]').map((x) => x.dataset.k), i = keys.indexOf(want); draw(); afterDraw();
-  if ($('#deal').open) fillDeal();
+  if ($('#deal').open && !stay) fillDeal();
   if (want) requestAnimationFrame(() => { // a deal that left the page gives the focus to its neighbour
     const a = document.activeElement; if (a && a !== document.body && !focus) return;
     const near = i < 0 ? null : $(`[data-k="${keys[i + 1]}"]`) ?? $(`[data-k="${keys[i - 1]}"]`); ($(`[data-k="${want}"]`) ?? near)?.focus();
@@ -270,13 +270,13 @@ function openDeal(id, plan = false) { openId = id; planning = plan; fillDeal(); 
 function fillDeal() {
   const d = dealById(openId); if (!d) return; const open = isOpen(d);
   $('#dl-title').textContent = d.co; $('#dl-sub').textContent = d.what;
-  $$('#deal [data-outcome]').forEach((b) => { b.hidden = !open || lockStage; });
+  $('#deal .ui-dialog__foot').style.display = open && !lockStage ? '' : 'none';
   $('#dl-body').innerHTML = `<section class="block" id="dl-plan"><h3>Next activity</h3>${!open ? `<p class="ui-muted">${d.stage === 'won' ? 'This deal is won.' : `Lost: ${esc(d.reason ?? '')}.`}</p>` : planning ? `<form data-plan-form novalidate class="plan">${planHtml(d, 'pl', { on: d.next && !isLate(d) ? d.next.on : '', at: d.next?.at ?? '' })}<div class="ui-row"><button class="ui-btn ui-btn--primary" type="submit">Save activity</button><button class="ui-btn" type="button" data-plan-cancel>Cancel</button></div></form>`
     : `<div class="now">${d.next ? `<span class="ui-two"><span>${nextHtml(d)}</span><small>${esc(d.who)}, ${d.phone}</small></span><button class="ui-btn ui-btn--sm" data-plan-open data-k="replan">Change</button>` : `<span class="ui-two">${nextHtml(d)}</span><button class="ui-btn ui-btn--sm" data-plan-open data-k="replan">Plan one</button>`}</div>`}</section>
   <section class="block"><h3>Deal</h3><div class="ui-fields">
-    <div class="ui-field is-half"><label class="ui-label" for="dl-stage">Stage</label><span class="ui-select"><select id="dl-stage"${open && !lockStage ? '' : ' disabled'}>${(open ? STAGES : [{ id: d.stage, name: stageName(d.stage) }]).map((s) => `<option value="${s.id}"${s.id === d.stage ? ' selected' : ''}>${s.name}</option>`).join('')}</select></span>${lockStage ? '<p class="ui-help">Change it on the deal page</p>' : ''}</div>
-    <div class="ui-field is-half"><label class="ui-label" for="dl-owner">Owner</label><span class="ui-select"><select id="dl-owner">${PEOPLE.map((p) => `<option value="${p.id}"${p.id === d.owner ? ' selected' : ''}>${p.name}</option>`).join('')}</select></span></div>
-    <div class="ui-field is-half"><label class="ui-label" for="dl-value">Value</label><div class="ui-control"><span class="ui-control__affix">${d.cur}$</span><input class="ui-input ui-input--num" id="dl-value" inputmode="numeric" value="${d.value == null ? '' : d.value.toLocaleString('en-AU')}"></div>${d.cur ? `<p class="ui-help">${money(inDollars(d))} at today's rate of ${RATE}</p>` : ''}</div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-stage">Stage</label><span class="ui-select"><select id="dl-stage" data-k="dl-stage"${open && !lockStage ? '' : ' disabled'}>${(open ? STAGES : [{ id: d.stage, name: stageName(d.stage) }]).map((s) => `<option value="${s.id}"${s.id === d.stage ? ' selected' : ''}>${s.name}</option>`).join('')}</select></span>${lockStage ? '<p class="ui-help">Change it on the deal page</p>' : ''}</div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-owner">Owner</label><span class="ui-select"><select id="dl-owner" data-k="dl-owner">${PEOPLE.map((p) => `<option value="${p.id}"${p.id === d.owner ? ' selected' : ''}>${p.name}</option>`).join('')}</select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-value">Value</label><div class="ui-control"><span class="ui-control__affix">${d.cur}$</span><input class="ui-input ui-input--num" id="dl-value" data-k="dl-value" inputmode="numeric" value="${d.value == null ? '' : d.value.toLocaleString('en-AU')}"></div>${d.cur ? `<p class="ui-help">${money(inDollars(d))} at today's rate of ${RATE}</p>` : ''}</div>
     <div class="ui-field is-half"><label class="ui-label" for="dl-close">Expected close</label><div class="ui-control" data-ui-date id="dl-close-box"><input class="ui-input" id="dl-close" data-value="${d.close ?? ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>${open && d.close && away(d.close) < 0 ? '<p class="ui-help late">This date has passed</p>' : ''}</div></div></section>
   <section class="block"><h3>History</h3><ol class="ui-timeline">${d.log.map((l) => `<li class="is-done"><span>${esc(l.text)}</span><time>${l.on === '2026-12-28' ? 'Today' : day(l.on)}</time></li>`).join('')}<li class="is-done"><span>${esc(d.note)}</span><time>Last contact with ${esc(d.who)}</time></li></ol></section>`;
 }
@@ -291,9 +291,9 @@ $('#deal').addEventListener('change', (e) => {
   const d = dealById(openId), v = e.target.value;
   if (e.target.id === 'dl-stage') setStage(openId, v, { focus: null });
   if (e.target.id === 'dl-owner') change(`${d.co} given to ${person(v).name}`, () => { d.owner = v; }, { focus: null });
-  if (e.target.id === 'dl-value') { const n = parseMoney(v); if (Number.isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); tell('The value has to be a number, such as 12,500', { kind: 'warn' }); return; } change(`${d.co}: value changed`, () => { d.value = n; }, { focus: null }); }
+  if (e.target.id === 'dl-value') { const n = parseMoney(v); if (Number.isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); tell('The value has to be a number, such as 12,500', { kind: 'warn' }); return; } if (n === d.value) return; stay = true; change(`${d.co}: value changed`, () => { d.value = n; }, { focus: null }); stay = false; e.target.removeAttribute('aria-invalid'); e.target.value = n == null ? '' : n.toLocaleString('en-AU'); const h = $('.ui-help', e.target.closest('.ui-field')); if (h) h.textContent = `${money(inDollars(d))} at today's rate of ${RATE}`; }
 });
-$('#deal').addEventListener('ui:change', (e) => { if (e.target.id === 'dl-close-box' && e.detail.value) { const d = dealById(openId); if (e.detail.value !== d.close) change(`${d.co} closes ${day(e.detail.value)}`, () => { d.close = e.detail.value; }, { focus: null }); } });
+$('#deal').addEventListener('ui:change', (e) => { if (e.target.id === 'dl-close-box' && e.detail.value) { const d = dealById(openId); if (e.detail.value === d.close) return; stay = true; change(`${d.co}: expected close ${day(e.detail.value)}`, () => { d.close = e.detail.value; }, { focus: null }); stay = false; const f = e.target.closest('.ui-field'); $('.late', f)?.remove(); if (isOpen(d) && away(d.close) < 0) f.insertAdjacentHTML('beforeend', '<p class="ui-help late">This date has passed</p>'); } });
 
 /* ---- Add a deal ---- */
 $('#ad-stage').innerHTML = STAGES.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
@@ -345,7 +345,7 @@ draw = () => {
   const d = dealById(view.id), at = PATH.indexOf(d.stage), to = view.to ?? nextOf(d), top = $('#side').scrollTop;
   $('#side').innerHTML = STAGES.map((s) => { const l = deals.filter((x) => x.stage === s.id).sort(byNext); return `<h2>${s.name} <span>${l.length}</span></h2><ul>${l.map((x) => { const m = missing(x, nextOf(x)).length; return `<li><button type="button" class="pick" data-pick="${x.id}" data-k="pick-${x.id}" aria-current="${x.id === view.id}"><span>${esc(x.co)}</span><span>${x.value == null ? '' : price(x)}</span><small>${m ? `${count(m, 'detail', 'details')} missing for ${stageName(nextOf(x))}` : `Ready for ${stageName(nextOf(x))}`}</small></button></li>`; }).join('')}</ul>`; }).join(''); $('#side').scrollTop = top;
   $('#rec').innerHTML = `<div class="rec__in"><button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}Deals</button>
-    <header class="rec__head"><div><h2 id="co" tabindex="-1">${esc(d.co)}</h2><p>${esc(d.what)}</p></div><div class="rec__acts">${isOpen(d) ? `<button class="ui-btn" data-target="lost" data-k="t-lost" aria-pressed="${to === 'lost'}">Mark as lost</button>` : ''}</div></header>
+    <header class="rec__head"><div><h2 id="co" data-k="co" tabindex="-1">${esc(d.co)}</h2><p>${esc(d.what)}</p></div><div class="rec__acts">${isOpen(d) ? `<button class="ui-btn" data-target="lost" data-k="t-lost" aria-pressed="${to === 'lost'}">Mark as lost</button>` : ''}</div></header>
     ${d.stage === 'lost' ? '' : `<ol class="path" aria-label="Stages">${PATH.map((s, i) => `<li><button type="button" data-target="${s}" data-k="t-${s}" class="${i < at ? 'is-past' : ''}" ${i === at ? 'aria-current="step"' : `aria-pressed="${isOpen(d) && s === to}"`}${isOpen(d) || i === at ? '' : ' disabled'}>${i < at ? ui.icon('check', 'sm') : ''}<span class="ui-truncate">${stageName(s)}</span>${i === at ? '<span class="ui-sr">, now</span>' : ''}</button></li>`).join('')}</ol><div class="path-phone"><p><b>${stageName(d.stage)}</b> <span>stage ${at + 1} of ${PATH.length}</span></p><div class="bits" aria-hidden="true">${PATH.map((s, i) => `<i class="${i <= at ? 'is-on' : ''}"></i>`).join('')}</div>${isOpen(d) ? `<div class="ui-field"><label class="ui-label" for="to">Move to</label><span class="ui-select"><select id="to" data-k="to">${to === 'lost' ? '<option value="lost" selected>Lost</option>' : ''}${PATH.filter((s) => s !== d.stage).map((s) => `<option value="${s}"${s === to ? ' selected' : ''}>${stageName(s)}</option>`).join('')}</select></span></div>` : ''}</div>`}
     ${gate(d)}
     <section class="facts"><h3>Deal details <button class="ui-btn ui-btn--sm" data-open="${d.id}" data-k="open-${d.id}">Edit</button></h3><dl class="ui-dl ui-dl--rows">${[['Value', d.value == null ? '' : `${price(d)}${d.cur ? `, about ${money(inDollars(d))}` : ''}`], ['Expected close', d.close && `${day(d.close)}${isOpen(d) && away(d.close) < 0 ? ', passed' : ''}`], ['Who signs', esc(d.f?.signer ?? '')], ['How they pay', d.f?.pays], ['Contact', `${esc(d.who)}, ${d.phone}`], ['Next activity', isOpen(d) ? nextText(d) : 'None, the deal is closed'], ['Owner', person(d.owner).name], ['Last contact', esc(d.note)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b || '<span class="ui-muted">Not known yet</span>'}</dd></div>`).join('')}</dl></section></div>`;
@@ -358,17 +358,18 @@ $('#rec').addEventListener('submit', (e) => {
   e.preventDefault(); if (e.target.id !== 'gate') return; const d = dealById(view.id), to = view.to ?? nextOf(d);
   if (to === 'lost') {
     const r = $('[name="lostwhy"]:checked')?.value; if (!r) { $('#lostwhy-e').hidden = false; $('[name="lostwhy"]').focus(); return; }
-    const rival = $('#rival-in').value.trim(), note = $('#lostwhy-n').value.trim(); view.to = null; return change(`Lost: ${d.co}, ${r.toLowerCase()}`, () => { finish(d, 'lost', { reason: r, rival: r === REASONS[1] ? rival : '', ...(note && { note }) }); }, { focus: 'x' });
+    const rival = $('#rival-in').value.trim(), note = $('#lostwhy-n').value.trim(); view.to = null; return change(`Lost: ${d.co}, ${r.toLowerCase()}`, () => { finish(d, 'lost', { reason: r, rival: r === REASONS[1] ? rival : '', ...(note && { note }) }); }, { focus: 'co' });
   }
   const got = collect(), bad = Object.keys(got).filter((k) => !good(k, got[k])); complain(bad); if (bad.length) return;
-  view.to = null; view.draft = null; change(to === 'won' ? `Won: ${d.co}, ${price(d)}` : `${d.co} moved to ${stageName(to)}`, () => { store(d, got); finish(d, to); }, { focus: `t-${to}` });
+  view.to = null; view.draft = null; change(to === 'won' ? `Won: ${d.co}, ${price(d)}` : `${d.co} moved to ${stageName(to)}`, () => { store(d, got); finish(d, to); }, { focus: innerWidth > 860 ? `t-${to}` : 'co' });
 });
 for (const type of ['input', 'change']) $('#rec').addEventListener(type, (e) => { if (type === 'change' && e.target.type !== 'radio') return; const x = e.target.closest('[data-f]'); if (x) { const k = x.dataset.f, v = collect()[k]; if (good(k, v)) { $('.ui-error', x).hidden = true; e.target.removeAttribute('aria-invalid'); } } if (e.target.name === 'lostwhy') { $('#lostwhy-e').hidden = true; $('#rival').hidden = e.target.value !== REASONS[1]; } });
 $('#rec').addEventListener('ui:change', (e) => { const x = e.target.closest('[data-f]'); if (x && e.detail.value) $(`#f-${x.dataset.f}-e`).hidden = true; });
 document.addEventListener('click', (e) => {
   const b = e.target.closest?.('button'); if (!b) return; const v = b.dataset;
+  if (v.pick || v.target || b.id === 'back') ui.toast.clear(); // an old message would lie over the next form
   if (v.pick) { view.id = v.pick; view.to = view.draft = null; $('#split').classList.add('show-deal'); draw(); $('#rec').scrollTop = 0; if (innerWidth <= 860) { scrollTo(0, 0); $('#co').focus(); } else $(`[data-k="pick-${v.pick}"]`).focus({ preventScroll: true }); }
-  if (b.id === 'back') { $('#split').classList.remove('show-deal'); $(`[data-k="pick-${view.id}"]`)?.focus(); }
+  if (b.id === 'back') { $('#split').classList.remove('show-deal'); ($(`[data-k="pick-${view.id}"]`) ?? $('[data-pick]'))?.focus(); }
   if (v.target) { const d = dealById(view.id); if (v.target === d.stage) return; view.draft = { ...view.draft, ...collect() }; view.to = v.target; redraw(`t-${v.target}`); ui.say($('#gate h3')?.textContent + '. ' + $('.gate__sub').textContent); }
   if (v.untarget !== undefined) { view.to = null; redraw(`t-${nextOf(dealById(view.id))}`); }
   if (v.keep !== undefined) { const d = dealById(view.id), got = collect(), n = Object.keys(got).filter((k) => good(k, got[k])).length; if (!n) return tell('Nothing is filled in yet', { kind: 'info' }); view.draft = null; change(`${count(n, 'detail', 'details')} saved. Still in ${stageName(d.stage)}`, () => store(d, got)); }

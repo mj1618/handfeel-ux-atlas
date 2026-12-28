@@ -4,12 +4,12 @@
 Press Get help on the order itself, pick the problem and choose a solution there.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Orders, bookings, deliveries and invoices, where most questions are about one record that you already know.
 - Avoid when: Visitors are not signed in, ask before they buy, or the rules for refunds and replacements are not settled.
 - Gains: No typing, no order number, no waiting for the common cases; Ends in a decision, not only in an answer; Covers nothing, and the result stays on the order
-- Costs: Rules are needed for every problem and every state; Helps only where there is a record; Rare problems still need a person behind it
+- Costs: Rules are needed for every problem and every state; Helps only where there is a record, and only on its own page; Rare problems still need a person behind it
 - Seen in: DoorDash
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/contextual-help.html (add `?state=reasons`, `?state=done`, `?state=person`, `?state=delivered`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/contextual-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/contextual-help-phone.jpg)
@@ -32,17 +32,17 @@ Rebuild it with the product's own components. Not tested yet.
 3. Read what is known and compare the solutions. The first is chosen already
 4. Press the button, such as "Send a new one" or "Refund $223.00"
 5. The panel closes and the agreement stands in its place, with Undo
-6. Or ask a person: a chat opens in the same place, and the person has the order and the problem
+6. Or ask a person: a chat opens in the same place. A line on top says what the person can see, the usual wait and the email the answer goes to
 
 ## Behaviour
 
 - Only problems that can be true are offered. A parcel on its way cannot be broken, and a delivered one is not late
 - Solutions come from rules: value, days since delivery, stock, earlier claims. If none fits, go straight to a person
 - Every solution says when or how much before it is chosen
-- Undo works until the parcel is packed or the money is sent. After that the box says so and Undo goes
+- A second press on the main button does nothing, on it or on what moves under the pointer. Undo works until the parcel is packed or the money is sent. After that the box says so and Undo goes
 - Only one panel is open at a time. Closing it returns the focus to its button
 - A photo can be added for broken or wrong items and is optional
-- A chat begun here stays with the order. If the panel is closed, an answer shows as a message with Read
+- A chat begun here stays with the order and does not follow the visitor to other pages. If the panel is closed, an answer shows as a message with Read
 - The agreement is also sent by email
 
 ## States
@@ -90,3 +90,11 @@ The same panel in the page at full width, with a full-width main button. After e
 - [Help widget with search first](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/help-first-widget.md): Opens on a search and articles for this page. A person is one press below.
 - [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
+
+## Tested by agents, not by people
+
+- Feel: The only one that ends with it settled: choose a new parcel, see the day it comes, and undo if wrong.
+- Reached 10 of 10 goals, 2.7 presses on average, ease 6 of 7
+- Easy: Four presses send a new parcel with a date, and nobody has to be there; Every solution shows its day or amount before it is chosen; Undo and Ask about this stay on the order
+- Hard: Nothing of it shows on other pages: the way back is Your orders; It is only useful to somebody who is already on the order
+- Verdict: ship

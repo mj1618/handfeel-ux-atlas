@@ -69,7 +69,7 @@ const SCENES = {
   side: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="92" ry="8"/><path class="p-deep" d="M146 142h10l-16 112h-8zM244 142h10l14 112h-8z"/><path class="p-wood" d="M126 128h148v14H126z"/><path class="p-wood" d="M150 142h100v44H150z"/><path class="p-deep" d="M150 142h100v3H150z"/>',
   drawer: '<path class="p-wall" d="M0 0h400v300H0z"/><path class="p-wood" d="M0 34h400v42H0z"/><path class="p-deep" d="M0 76h400v9H0z"/><path class="p-wood" d="M42 85h316v165H42z"/><path class="p-deep" d="M42 85h316v5H42zM198 90h4v160h-4zM42 250h316v5H42z"/><path class="p-dark" d="M88 152h70v13H88zM242 152h70v13h-70z"/><path class="p-shade" d="M88 165h70v5H88zM242 165h70v5h-70z"/>',
   room: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-light" d="M40 24h104v92H40z"/><path class="p-blue" d="M48 32h40v76H48zM96 32h40v76H96z"/><ellipse class="p-shade" cx="200" cy="260" rx="160" ry="11"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92z"/><path class="p-dark" d="M152 88h70v40h-70zM140 124h94v4h-94zM284 78h4v50h-4zM274 124h24v4h-24zM264 80l10-26h24l10 26z"/><path class="p-blue" d="M157 93h60v29h-60z"/><path class="p-leaf" d="M352 210c-26-22-26-50-8-66 2 20 6 26 10 30 0-22 8-34 20-40 6 30-2 58-14 76z"/><path class="p-light" d="M336 208h42l-6 44h-30z"/>`,
-  sizes: '<path class="p-light" d="M0 0h400v300H0z"/><path class="p-rule" d="M80 120h240v12H80zM92 132v108M308 132v108M216 132v40h92M80 92h240M80 84v16M320 84v16M348 120v120M340 120h16M340 240h16"/><text class="p-text" x="200" y="80">140 cm</text><text class="p-text" x="374" y="186">75 cm</text>',
+  sizes: '<path class="p-light" d="M0 0h400v300H0z"/><path class="p-rule" d="M70 120h200v12H70zM82 132v108M258 132v108M180 132v40h78M70 92h200M70 84v16M270 84v16M288 120v120M280 120h16M280 240h16"/><text class="p-text" x="170" y="80">140 cm</text><text class="p-text" x="321" y="186">75 cm</text>',
   lamp: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="250" rx="60" ry="8"/><path class="p-dark" d="M196 110h8v136h-8zM168 242h64v8h-64z"/><path class="p-blue" d="M146 116l28-72h52l28 72z"/>',
   chair: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="204" cy="262" rx="74" ry="8"/><path class="p-deep" d="M150 60h10l4 202h-8zM248 172h9l8 90h-8zM164 172h8l-2 90h-7z"/><path class="p-blue" d="M148 56h22l4 78h-24z"/><path class="p-wood" d="M148 160h112v14H148z"/>',
   shelf: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-deep" d="M126 30h9v226h-9zM265 30h9v226h-9z"/><path class="p-wood" d="M126 60h148v9H126zM126 120h148v9H126zM126 180h148v9H126zM126 238h148v9H126z"/><path class="p-blue" d="M142 86h12v34h-12zM156 80h10v40h-10zM218 206h34v32h-34z"/><path class="p-dark" d="M170 84h12v36h-12zM146 160h38v20h-38z"/>',
@@ -129,8 +129,13 @@ setInterval(() => {
   }
   if (changed) { fill(); onChange(); }
 }, 100);
-/** Draw again without losing the place of the keyboard. */
+/** Draw again without losing the place of the keyboard, and never between the two halves of a press: that would lose the press. */
+let held = null; const later = new Map(), letGo = () => { held = null; for (const [el, again] of [...later]) { later.delete(el); again(); } };
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, (e) => { if (ev === 'pointerdown' || e.key === ' ') held = e.target; }, true);
+for (const ev of ['pointerup', 'pointercancel', 'keyup']) addEventListener(ev, () => setTimeout(letGo, 60), true);
+addEventListener('click', () => { held = null; }, true);
 function paint(el, html, fallback) {
+  if (held && el.contains(held)) { later.set(el, () => paint(el, html, fallback)); return; } later.delete(el);
   const was = document.activeElement, key = el.contains(was) ? was.dataset.key : null; el.innerHTML = html;
   if (key != null) ($(`[data-key="${key}"]`, el) ?? fallback?.())?.focus({ preventScroll: true });
 }
@@ -205,10 +210,12 @@ function take(d, side, f) {
   d.files[side] = f; if (d.state === 'answered' || d.state === 'checking') d.state = 'needed'; upload(f); draw();
 }
 /* A document goes to the office by itself once its last file has arrived. Then the next open one gets the focus. */
+/* The heading says it too, but on a phone it is out of sight by now. */
+const allIn = () => ui.toast('Everything is in. We email you within 2 working days.');
 onStep = (f) => { const b = $(`[data-bar="${f.id}"]`); if (b) b.value = f.part; };
 onChange = () => {
   const had = document.activeElement === document.body || $('#docs').contains(document.activeElement);
-  for (const d of docs) if (open(d) && d.sides.every((s) => d.files[s]?.state === 'done') && (d.state === 'needed' || d.files[''].fresh)) { d.state = 'checking'; ui.say(`${d.name} sent. ${docs.some(open) ? `${plural(docs.filter(open).length, 'document')} left.` : 'Everything is in.'}`); if (had) d.next = true; }
+  for (const d of docs) if (open(d) && d.sides.every((s) => d.files[s]?.state === 'done') && (d.state === 'needed' || d.files[''].fresh)) { d.state = 'checking'; docs.some(open) ? ui.say(`${d.name} sent. ${plural(docs.filter(open).length, 'document')} left.`) : allIn(); if (had) d.next = true; }
   draw(); const sent = docs.find((d) => d.next); if (sent) { sent.next = false; const after = docs.slice(docs.indexOf(sent)).concat(docs).find(open); (after ? $(`#d-${after.id} [data-do="upload"]:not(.ui-btn--ghost)`) : null)?.focus({ preventScroll: true }); }
 };
 $('#docs').addEventListener('click', async (e) => {
@@ -216,7 +223,7 @@ $('#docs').addEventListener('click', async (e) => {
   if (what === 'upload') { const [f] = await chooseFiles({ title: `${d.name}${side ? `, ${side.toLowerCase()}` : ''}`, files: SAMPLES, by: b }); if (f) take(d, side, { ...f, fresh: true }); }
   if (what === 'again') { d.files[side].part = 0; upload(d.files[side]); draw(); }
   if (what === 'cancel') { const f = d.files[side], { file, state } = f.before; drop(f); if (file) d.files[side] = file; else delete d.files[side]; d.state = state; ui.say('Upload cancelled.'); draw(); }
-  if (what === 'reuse') { d.files[''] = { ...doc(d.reuse).files[''], id: ++lastId }; d.state = 'checking'; ui.say(`${d.files[''].name} is used for ${d.name.toLowerCase()} too.`); draw(); $(`#d-${d.id} button`)?.focus(); }
+  if (what === 'reuse') { d.files[''] = { ...doc(d.reuse).files[''], id: ++lastId }; d.state = 'checking'; docs.some(open) ? ui.say(`${d.files[''].name} is used for ${d.name.toLowerCase()} too.`) : allIn(); draw(); $(`#d-${d.id} button`)?.focus(); }
   if (what === 'lack') { $('#lack-t').textContent = `No ${d.name.toLowerCase()}?`; $('#lack').dataset.d = d.id; $('#say').value = ''; ui.open('lack', b); }
 });
 $('#lack').addEventListener('close', () => { if ($('#lack').returnValue !== 'send') return; const d = doc($('#lack').dataset.d); Object.assign(d, { state: 'answered', why: $('#say').value.trim() || $('[name="why"]:checked').value }); draw(); $(`#d-${d.id} button`)?.focus(); $('#lack').returnValue = ''; });

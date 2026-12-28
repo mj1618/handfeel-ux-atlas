@@ -4,12 +4,12 @@
 All pictures in the order they were taken, day by day, with a year rail to jump along.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Pictures that belong to a day: building progress, events, field reports, insurance claims, personal photos
 - Avoid when: Most files are product shots or logos. The day they were made says nothing about them
 - Gains: No upkeep at all: the camera has written the date; Ten years are one drag, and any month is two presses; A whole shoot is chosen with one press on its day
-- Costs: You must know roughly when it was; Ten nearly equal pictures of one morning stand side by side; Wrong camera dates and scans end up in the wrong place
+- Costs: You must know roughly when it was; Ten nearly equal pictures of one morning stand side by side; Wrong camera dates and scans end up in the wrong place; No way to list the files whose licence has ended
 - Seen in: Google Photos, Apple Photos, Immich
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/photo-timeline-by-date.html (add `?state=jumped`, `?state=day-selected`, `?state=no-match`, `?state=first-use`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/photo-timeline-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/photo-timeline-by-date-phone.jpg)
@@ -34,18 +34,18 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The order is by the day taken, not by the day uploaded. Files without a date come under the day of upload and say so.
+- The order is by the day taken, not by the day uploaded.
 - The rail is measured in length of the page, not in time, so a year with many pictures has more room. Year labels that would touch are left out.
 - While dragging, the handle catches the start of a month when it is near.
 - Only the days within about one screen of the window are on the page. The height of all days is worked out first from the sizes of the pictures, so the scroll bar is right and nothing moves when they load.
 - A day whose pictures are partly chosen shows a half mark. Pressing it takes the rest as well; pressing again lets go of all.
 - Dates: Today, then "Wed 23 Dec", with the year in earlier years.
 - A search keeps the days and the rail, with only the hits. The years on the rail then show when there were any.
-- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular.
+- Search answers 0.15 s after the last key. It looks in names, descriptions, subjects, colours, photographer and file names; every word has to be found, in any order, and a plural finds the singular. A colour before a thing belongs to that thing: "green sofa" finds sofas that are green, not a yellow one by a green wall. Everyday other words work too: couch finds sofa, cup finds mug.
 - Choose several: press the circle in the corner of a picture, or Shift and press for a stretch. A bar then says "3 chosen" with Album, Download, Bin and Choose nothing.
 - May it be used is one line in words: "Free to use", "Web only", "Until 14 Jan 2027, 17 more days" or "Do not use: ended 30 Nov 2026". From 60 days before the end the tile shows "Ends 14 Jan"; after it, "Ended 30 Nov" in the bad colour. Both then offer Mark as renewed and Take off 2 pages.
 - Move to bin: a file that is on no page goes at once, with Undo for the time of the message, and stays in the bin for 30 days. If it is on a page, ask first, name the pages, and offer to move only the ones not in use.
-- A download of several leaves out files whose right has ended and says how many. For one such file, warn and offer Download anyway.
+- A download of several leaves out files whose licence has ended and says how many. For one such file, warn and offer Download anyway.
 - The description is saved when the field is left, and the word Saved stands beside its label.
 - Uploads run in a tray at the bottom right while work goes on. Per file: progress, then "Added. Describe it". The same picture again asks: Use the one here, or Keep both. A file over the limit says its size and the limit.
 
@@ -54,9 +54,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Default: the newest days
 - Jumped: another month, with the head and the rail in step
 - A day chosen
-- Nothing found: "Nothing for “armchiar” in any year" and Show everything. The rail is gone.
-- First use: "No pictures yet. Photos, films and logos for your pages, newsletters and posts are kept here." with one button, Upload the first ones. Search, filters and counts are hidden until there is a file.
-- Pictures loading: their exact places in a quiet tone, never empty rows that grow
+- Nothing found: "Nothing for “armchiar” in any year" and Show everything. The rail is gone, and the month button says All years.
+- First use: "No pictures yet. Photos, videos and logos for your pages, newsletters and posts are kept here." with one button, Upload the first ones. Search, filters and counts are hidden until there is a file.
 
 ## Keyboard
 
@@ -81,9 +80,9 @@ The head has two lines: month and count, then search and the menu. The rail is o
 
 ## Accessibility
 
-- The pictures are a listbox with several choices. Each is an option named with its name, kind, right and "no description"
+- The pictures are a listbox with several choices. Each is an option named with its name, kind, licence and "no description"
 - The thumbnail itself has an empty alt text, because the option already has a name; the large picture uses the description
-- The end of a right is written in words, with an icon, and never only a colour
+- The end of a licence is written in words, with an icon, and never only a colour
 - How many are chosen, and how many were found, is announced
 - After the large view closes, the focus returns to the picture that was shown last
 - The rail is a vertical slider whose spoken value is "March 2023, 214 files"
@@ -94,7 +93,7 @@ The head has two lines: month and count, then search and the menu. The rail is o
 
 - "Wed 23 Dec", not 2026-12-23.
 - "Move to bin" and "in the bin for 30 days", never only Delete.
-- Say what a right means for the reader: "Do not use: ended 30 Nov 2026", not "Status: expired".
+- Say what the licence means for the reader: "Do not use: ended 30 Nov 2026", not "Status: expired".
 
 ## The same job elsewhere
 
@@ -110,3 +109,12 @@ The head has two lines: month and count, then search and the menu. The rail is o
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+
+## Tested by agents, not by people
+
+- Feel: Fast and light: ten years pass under one drag, and a whole day is one press.
+- Reached 8 of 10 goals, 2.2 presses on average, ease 5.2 of 7
+- Easy: Taking a whole day at once; Going to any month by drag, by press or by key
+- Hard: Anything that is not about a date or a word; Listing what is no longer allowed
+- Still open: Ended licences cannot be listed; A double press on the circle of a day chooses it and lets go again
+- Verdict: ship

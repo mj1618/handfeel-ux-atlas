@@ -93,7 +93,7 @@ One column. After the purpose comes one row with the state and the launch date, 
 ## Tested by agents, not by people
 
 - Feel: Like the first page of a good handover. You know what it is before you look for anything.
-- Reached 10 of 10 goals, 1 presses on average, ease 5.9 of 7
-- Easy: Purpose, checks and key files without a press; The newest drawings at both widths
-- Hard: Own tasks on a phone are more than a screen down; Overdue work does not show on this page
+- Reached 10 of 10 goals, 1 presses on average, ease 6.1 of 7
+- Easy: Purpose, checks and key files without a press; Drawings and money are one press away at both widths
+- Hard: Overdue work does not show here: two presses through the tasks; On a phone the checks come after all the links
 - Verdict: ship

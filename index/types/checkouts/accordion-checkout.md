@@ -4,7 +4,7 @@
 All steps on one page, one open at a time. Finished ones fold to a line.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Three to five short parts, often on a phone, when you want steps without new pages.
 - Avoid when: People want to look over everything at once, or parts depend on each other a lot. Folding hides the fields.
@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Heading, then one framed stack of four parts: Contact, Delivery address, Delivery, Payment
+1. Heading, then one framed stack of four parts: Contact, Delivery address, Delivery day, Payment
 2. Open part: filled number, title, fields, "Continue to ..."
 3. Done part: tick, title, the answer in full (address, day and price), and Change at the right
 4. Later part: number in outline and its title in grey, without a button
@@ -86,3 +86,11 @@ Works well: the open part fills the screen, done parts take two or three lines e
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
 - [Accordion form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/folds-as-you-go.md) in Multi-step forms: All steps on one page; a finished one folds to a summary and the next one opens.
 - [Accordions and show more](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md): Let people skim what there is and open only what they need.
+
+## Tested by agents, not by people
+
+- Feel: Like steps, but you always see where you are and what is left.
+- Reached 8 of 8 goals, 3.8 presses on average, ease 5.9 of 7
+- Easy: What is done and what is left are on one screen, also on a phone; The folded lines were enough to check the order before paying; Changing the address went straight back to the payment part
+- Hard: Three presses more than one page for the same ten fields; The page moves with each part, so the eye has to find the open one again
+- Verdict: ship

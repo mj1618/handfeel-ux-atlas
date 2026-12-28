@@ -4,7 +4,7 @@
 A month with the lowest price on each day; press a day to see its flights beside it.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Holidays, family visits and long stays: people who can move by some days to save
 - Avoid when: The day is fixed, or prices hardly change from day to day
@@ -65,7 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Change”, which opens the fields under it. The month fits seven to a row with whole dollars at 13 px, and no cents. The list is under it. Choosing a day moves the page down to its flights; “See the cheapest days” is one way back, scrolling up the other.
+The search folds into one row, “Sydney to Hobart, Any day in February, 2 travellers, Change”, which opens the fields under it. The month fits seven to a row with whole dollars at 13 px, and no cents. The list is under it. Choosing a day moves the page down to its flights; “See the cheapest days” is one way back, scrolling up the other.
 
 ## Accessibility
 
@@ -91,3 +91,11 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md) in Booking pages and time slots: Pick a day in a calendar; that day’s free times appear beside it.
+
+## Tested by agents, not by people
+
+- Feel: The month answers “when is it cheap” before anything is pressed. On a fixed day it is one step more than the others.
+- Reached 10 of 10 goals, 5 presses on average, ease 5.1 of 7
+- Easy: The cheapest day: listed first, 3 presses to a held price; Seeing what a chosen day costs more than the cheapest
+- Hard: Comparing one kind of fare across flights; On a phone the flights are under the month
+- Verdict: ship

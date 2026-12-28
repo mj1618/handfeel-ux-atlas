@@ -13,7 +13,7 @@
   body { background: var(--surface); }
   .page { max-width: 960px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); }
   .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
-  .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); max-width: 62ch; }
+  .lead { margin: 4px 0 var(--sp-6); color: var(--text-muted); max-width: 88ch; text-wrap: pretty; }
   .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
   .levels { display: grid; gap: var(--sp-3); } .levels .ui-choice--card { padding: 14px 16px; gap: 12px; } .levels .ui-choice__text { flex: 1; }
   .levels .name { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); } .levels .name b { font-weight: var(--fw-strong); } .levels .name span { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; }
@@ -32,14 +32,14 @@
 <body>
 <main class="page">
   <h1>Notifications</h1>
-  <p class="lead">Choose how much you want to hear by email and on your phone.</p>
+  <p class="lead">Choose how much you want to hear by email and on your phone. Changes save by themselves.</p>
   <div class="two">
     <div>
       <div class="levels" id="levels" role="radiogroup" aria-label="How much you want to hear"></div>
       <details class="fine" id="fine"><summary><i data-ui-icon="chevron-right sm"></i>Adjust single kinds</summary><div id="kinds"></div></details>
     </div>
     <section class="week" aria-labelledby="week-h"><h2 id="week-h" aria-live="polite"></h2><p class="some">Some of last week’s news, Monday to Sunday</p><ul class="items" id="items"></ul>
-      <p class="foot"><i data-ui-icon="bell sm"></i><span>What is crossed out still waits under the bell. Security alerts and receipts are always sent.</span></p></section>
+      <p class="foot"><i data-ui-icon="bell sm"></i><span><span id="crossed">What is crossed out still waits under the bell. </span>Security alerts and receipts are always sent.</span></p></section>
   </div>
 </main>
 <script>
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function draw() {
     const d = diffs(), plus = d.filter((k) => on.has(k)), minus = d.filter((k) => !on.has(k)), low = (k) => KINDS[k][0].toLowerCase();
     $('levels').innerHTML = Object.entries(LEVELS).map(([k, [name, what, l]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="level" value="${k}" ${k === level ? 'checked' : ''}><span class="ui-choice__text"><span class="name"><b>${name}</b><span>${about(count(k === level ? [...on] : l))} a week</span></span><span class="ui-muted">${what}</span>${k === level && d.length ? `<span class="diff">${[plus.length && `Also ${plus.map(low).join(', ')}`, minus.length && `${plus.length ? 'without' : 'Without'} ${minus.map(low).join(', ')}`].filter(Boolean).join('; ')}</span>` : ''}</span></label>`).join('');
-    const n = count([...on]); $('week-h').textContent = `Last week: ${n} of ${count(Object.keys(KINDS))} sent to you`;
+    const n = count([...on]); $('week-h').textContent = `Last week: ${n} of ${count(Object.keys(KINDS))} sent to you`; $('crossed').hidden = n === count(Object.keys(KINDS));
     $('items').innerHTML = WEEK.map(([day, k, text]) => { const yes = on.has(k); return `<li class="${yes ? '' : 'is-out'}">${ui.icon(yes ? 'check' : 'minus', 'sm')}<span class="t">${esc(text)}<span class="ui-sr">, ${yes ? 'sent' : 'not sent'}</span></span><time>${day}</time></li>`; }).join('');
     $('kinds').innerHTML = Object.entries(KINDS).map(([k, [name, num]]) => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-k="${k}" ${on.has(k) ? 'checked' : ''}><span class="ui-choice__text"><span>${name}</span><small>${num} last week</small></span></label>`).join('') + (d.length ? `<button class="ui-btn ui-btn--sm reset" type="button" id="reset">Back to “${LEVELS[level][0]}”</button>` : '');
     ui.enhance($('levels')); ui.enhance($('kinds'));
@@ -67,12 +67,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('change', (e) => {
     const t = e.target;
     if (t.name === 'level') { const old = [level, new Set(on)], had = diffs().length; level = t.value; on = base(); draw(); refocus(`[value="${level}"]`);
-      ui.toast(`Saved: ${LEVELS[level][0].toLowerCase()}`, had ? { action: 'Undo', onAction() { [level, on] = old; draw(); refocus(`[value="${level}"]`); } } : {}); }
+      ui.toast(`Saved: ${LEVELS[level][0].toLowerCase()}`, had ? { action: 'Undo', onAction() { [level, on] = old; draw(); refocus(`[value="${level}"]`); }, replace: true } : { replace: true }); }
     if (t.dataset.k) { const k = t.dataset.k; on[t.checked ? 'add' : 'delete'](k);
       const same = Object.keys(LEVELS).find((l) => LEVELS[l][2].length === on.size && LEVELS[l][2].every((x) => on.has(x))); if (same) level = same;
-      draw(); refocus(`[data-k="${k}"]`); }
+      draw(); refocus(`[data-k="${k}"]`); ui.toast(`Saved: ${KINDS[k][0].toLowerCase()} ${on.has(k) ? 'on' : 'off'}`, { replace: true }); }
   });
-  document.addEventListener('click', (e) => { if (e.target.closest('#reset')) { on = base(); draw(); $('fine').querySelector('summary').focus(); ui.say(`Back to ${LEVELS[level][0]}`); } });
+  document.addEventListener('click', (e) => { if (e.target.closest('#reset')) { on = base(); draw(); $('fine').querySelector('summary').focus(); ui.toast(`Saved: ${LEVELS[level][0].toLowerCase()}`, { replace: true }); } });
   const start = () => { const s = ui.state; level = s === 'everything' ? 'all' : 'mine'; on = base(); $('fine').open = s === 'customised'; if (s === 'customised') { on.add('update'); on.delete('due'); } draw(); };
   document.addEventListener('ui:state', start); start();
 });

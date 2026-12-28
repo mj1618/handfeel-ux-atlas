@@ -4,7 +4,7 @@
 A chart from last week's total to today's. Press a step to see its deals.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Weekly sales meetings and managers who look after several sellers.
 - Avoid when: One person sells, or the product keeps no history of changes.
@@ -80,3 +80,11 @@ The chart turns on its side: one line per step, name at the left, bar in the mid
 - [Searchable audit log](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
 - [Anomaly insight card](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/speaks-when-it-shifts.md) in To-do cards and insights: Silent while figures are normal. When one shifts, a card shows how much, since when and why.
 - [Forecast by close date](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/what-will-come-in.md): One column per month against its goal. Drag a deal to the month it will close.
+
+## Tested by agents, not by people
+
+- Feel: The only one that knows last week. The answer is there before the first press, and one press shows the deals behind it.
+- Reached 8 of 10 goals, 3.8 presses on average, ease 4.8 of 7
+- Easy: Both totals in one sentence, every step with its amount; No change brings up deals that stood still, longest first
+- Hard: Everyday changes all go through the opened deal; A deal has to be looked for under the right change
+- Verdict: ship

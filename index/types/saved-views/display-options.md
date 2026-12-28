@@ -4,7 +4,7 @@
 One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Task lists, deals and tickets that people regroup and re-sort several times a day.
 - Avoid when: The order of columns matters, or there are more than about 25 of them.
@@ -80,3 +80,12 @@ A sheet from the bottom with a title and a cross. Column buttons are 44 px high.
 - [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md): A panel beside the table lists every column: tick, drag into order, pin to the left.
 - [Column header menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/from-the-column-itself.md): Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+
+## Tested by agents, not by people
+
+- Feel: The quickest way to switch fields on and off. It does not pretend to do more.
+- Reached 2 of 10 goals, 0.8 presses on average, ease 2.9 of 7
+- Easy: Two presses changed two fields, with all 22 in sight; Grouping gave headings with a count and an amount; The dot on the button showed that something differs, and Reset came with Undo
+- Hard: A field cannot be put beside another; The menu covers the right side of the table, which is where a new column appears; "Set as default for everyone" stands close to Reset; Undo in the message helps
+- Still open: Columns cannot be put in order: by design; Demo: the choice is forgotten when the page is loaded again
+- Verdict: ship-with-caveats

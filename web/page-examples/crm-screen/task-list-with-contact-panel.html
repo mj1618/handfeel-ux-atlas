@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales task list with contact panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; } .findbtn { align-self: center; color: var(--text-muted); font-weight: var(--fw-regular); } .ui-navbar__end { gap: var(--sp-3); }
+  h1, h2, h3, h4, p { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; } .q { margin: 0; padding: 0; } .muted { color: var(--text-muted); } .s13 { font-size: var(--fs-13); line-height: 20px; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .words { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; } .words + small, .words small { color: var(--text-muted); font-size: var(--fs-13); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips .ui-btn { font-weight: var(--fw-regular); } .chips .ui-btn[aria-pressed="true"] { font-weight: var(--fw-medium); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { padding: 0 0 6px; font-weight: var(--fw-medium); }
+  .hist { margin: 0; padding: 0; list-style: none; } .hist > li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; padding: 12px 0; border-top: 1px solid var(--line); } .hist > li:first-child { border-top: 0; padding-top: 4px; } .hist > li > .ui-icon { color: var(--text-muted); margin-top: 0; } .hist p { text-wrap: pretty; overflow-wrap: anywhere; } .hist .when { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+
+  @media (max-width: 860px) { html { scroll-padding-top: 68px; --bar-bottom: 76px; } }
+  /* ---- this option ---- */
+  .desk { display: grid; grid-template-columns: 384px minmax(0, 1fr); height: calc(100dvh - 53px); } .list { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: 1px solid var(--line); }
+  .list__top { padding: 20px 20px 16px; display: grid; gap: 10px; } .list__top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .list__top .ui-spread { align-items: baseline; gap: 4px 12px; }
+  .rows { overflow: auto; flex: 1; border-top: 1px solid var(--line); } .rows .ui-list__group { padding-inline: 20px; } .task { padding: 10px 20px; min-height: 64px; align-items: flex-start; } .task > .ui-icon { margin-top: 0; } .task[aria-current] { background: var(--wash-accent); box-shadow: inset 2px 0 0 var(--accent); } .task .ui-two > span { font-weight: var(--fw-medium); } .task .ui-list__end { display: grid; justify-items: end; gap: 0; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .task .ui-list__end b { font-weight: var(--fw-medium); color: var(--text); }
+  .task--done .ui-two > span { font-weight: var(--fw-regular); color: var(--text-muted); } .task--done > .ui-icon { color: var(--good); } .task--moved > .ui-icon { color: var(--text-muted); }
+  .panel { overflow: auto; min-width: 0; } .phead { display: flex; align-items: center; gap: 14px; padding: 20px 32px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 2; } .phead .who { flex: 1; min-width: 0; } .phead h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .phead .who p { color: var(--text-muted); overflow-wrap: anywhere; } .phead .acts { display: flex; gap: 8px; } .back { display: none !important; }
+  .pbody { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 32px 40px; padding: 24px 32px 48px; max-width: 1080px; } .pbody > * { min-width: 0; } .main, .side { display: grid; gap: 28px; align-content: start; } .side section { display: grid; gap: 10px; } .side h3, .main h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .why { display: grid; gap: 12px; } .why h3 { font-size: var(--fs-16); line-height: 24px; text-wrap: balance; } .why blockquote { margin: 0; padding: 12px 16px; background: var(--surface-2); border-radius: var(--r-lg); display: grid; gap: 4px; } .why blockquote p { overflow-wrap: anywhere; text-wrap: pretty; } .why blockquote small { color: var(--text-muted); font-size: var(--fs-13); }
+  .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .facts li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; } .facts li::before { content: ""; width: 5px; height: 5px; margin: 8px 0 0 4px; border-radius: 50%; background: var(--line-field); }
+  .log { border: 1px solid var(--line-field); border-radius: var(--r-lg); padding: 16px 20px 20px; display: grid; gap: 18px; } .log__call { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .log__call .num { margin-left: auto; font-weight: var(--fw-regular); color: var(--text-muted); } .live { width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: none; } .log .go { display: flex; gap: 8px; flex-wrap: wrap; } .log .ui-textarea { min-height: 72px; } .log .mail { min-height: 148px; } .log .to { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; } .log .to dt { color: var(--text-muted); } .log .to dd { margin: 0; overflow-wrap: anywhere; } .other { max-width: 220px; } #nextKind { max-width: 160px; } #nextKind[hidden] { display: none; }
+  .calm { padding: 24px 32px; display: grid; gap: 24px; max-width: 560px; } .calm h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .calm h3 { font-size: var(--fs-14); line-height: 20px; }
+  @media (min-width: 861px) and (max-width: 1160px) { .desk { grid-template-columns: 320px minmax(0, 1fr); } .pbody { grid-template-columns: minmax(0, 1fr); padding-inline: 24px; } .phead { padding-inline: 24px; } }
+  @media (max-width: 860px) {
+    .desk { display: block; height: auto; } .list { border: 0; } .list__top { padding: 16px; } .rows { overflow: visible; } .task, .rows .ui-list__group { padding-inline: 16px; } .panel { display: none; overflow: visible; } .is-open .list { display: none; } .is-open .panel { display: block; } .back { display: inline-flex !important; margin-left: -8px; }
+    .phead { top: 56px; padding: 8px 16px; gap: 8px; min-height: 60px; } .phead > .ui-avatar { display: none; } .phead h2 { font-size: var(--fs-16); line-height: 24px; } .phead .who p { font-size: var(--fs-13); line-height: 18px; } .phead .acts { position: fixed; inset: auto 0 0; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); z-index: 4; } .phead .acts .ui-btn--primary { flex: 1; min-height: 44px; } .phead .acts .ui-btn { min-height: 44px; } .task[aria-current] { background: none; box-shadow: none; }
+    .pbody { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 104px; gap: 28px; } .log { padding: 14px 14px 16px; } .log .go .ui-btn--primary { flex: 1 1 100%; } .calm { padding: 32px 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">B</span>Brightwell Cleaning</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top" aria-current="page">Today</a><a class="ui-tab" href="#x" data-away>Deals</a><a class="ui-tab" href="#x" data-away>Accounts</a><a class="ui-tab" href="#x" data-away>Team</a><a class="ui-tab" href="#x" data-away>Reports</a></nav>
+  <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost findbtn" data-ui-dialog="cmd" data-ui-key="/"><i data-ui-icon="search"></i>Search <kbd class="ui-kbd">/</kbd></button><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">NF</span><span>Nadia</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Brightwell Cleaning</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="cmd" aria-label="Search"><i data-ui-icon="search"></i></button></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" aria-current="page" data-ui-close><i data-ui-icon="home"></i><span>Today</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="layers"></i><span>Deals</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="building"></i><span>Accounts</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="users"></i><span>Team</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="pie"></i><span>Reports</span></a></li></ul></div></dialog>
+<dialog class="ui-dialog ui-dialog--command" id="cmd" aria-label="Search people, companies and deals"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="cmd-in" type="search" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-label="Search" placeholder="Person, company, deal or phone number" autocomplete="off" autofocus></div><div class="ui-listbox" id="cmd-list" role="listbox" aria-label="Results"></div></div></dialog>
+<main class="desk" id="top">
+  <section class="list" aria-label="Today’s tasks"><div class="list__top"><div class="ui-spread"><h1>Today</h1><span class="muted">Monday 28 December</span></div><progress class="ui-progress" id="bar" max="7" value="0" aria-label="Tasks done today"></progress><p class="s13 muted" id="count"></p></div><div class="rows" id="rows"></div></section>
+  <section class="panel" id="panel" aria-label="Contact"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="later" popover><div class="ui-menu__label">Move this task to</div><button class="ui-menu__item" data-later="1"><span>Tomorrow</span><span class="ui-menu__end">Tue 29 Dec</span></button><button class="ui-menu__item" data-later="3"><span>Thursday</span><span class="ui-menu__end">31 Dec</span></button><button class="ui-menu__item" data-later="7"><span>Next Monday</span><span class="ui-menu__end">4 Jan</span></button></div>
+<script>
+// Brightwell Cleaning sells cleaning contracts to offices, clinics and schools. Nadia, Callum and Ingrid sell, Dominic leads them.
+// All options show the same people and deals. Today is Monday 28 December 2026.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, D = ui.date, TODAY = D.iso(D.today()), icon = ui.icon;
+const day = (n) => D.iso(D.addDays(D.today(), n)), gap = (iso) => Math.round((D.fromIso(iso) - D.fromIso(TODAY)) / 864e5);
+const dm = (iso) => D.text(D.fromIso(iso), false), wdm = (iso) => `${D.DAYS[D.fromIso(iso).getDay()].slice(0, 3)} ${dm(iso)}`;
+const when = (iso) => ({ 0: 'today', 1: 'tomorrow', '-1': 'yesterday' })[gap(iso)] || wdm(iso);
+const money = (n) => n == null ? 'Not known yet' : ui.money(n).replace(/\.00$/, ''), plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, first = (name) => name.split(' ')[0], cap = (s) => s[0].toUpperCase() + s.slice(1);
+const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const ini = (name) => name.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join(''), hue = (name) => [...name].reduce((t, c) => t + c.charCodeAt(0), 0) % 6 + 1;
+const face = (name, cls = '') => `<span class="ui-avatar ui-avatar--${hue(name)} ${cls}" aria-hidden="true">${ini(name)}</span>`;
+const DEALS = [
+  { id: 'fairmile', co: 'Fairmile Primary School', what: 'Daily cleaning, 14 classrooms', who: 'Grace Whitlow', role: 'Business manager', tel: '03 5550 0131', mail: 'grace@fairmile.example', worth: 24600, stage: 'Quote sent' },
+  { id: 'willow', co: 'Willow Bank Aged Care', what: 'Kitchen and laundry', who: 'Pauline Hayes', role: 'Facilities manager', tel: '03 5550 0104', mail: 'pauline@willowbank.example', worth: null, stage: 'Enquiry' },
+  { id: 'pellrow', co: 'Pellrow Engineering', what: 'Office and workshop, twice a week', who: 'Tim Pellrow', role: 'Owner', tel: '03 5550 0111', mail: 'tim@pellrow.example', worth: 12900, stage: 'Quote sent' },
+  { id: 'marlow', co: 'Marlow and Finch Lawyers', what: 'Evening cleaning, 2 floors', who: 'Owen Finch', role: 'Partner', tel: '03 5550 0126', mail: 'owen@marlowfinch.example', worth: 17200, stage: 'Site visit' },
+  { id: 'riaet', co: 'Regional Institute for Adult Education and Training', what: 'Campus cleaning, 3 buildings', who: 'Stephen Orr', role: 'Facilities and procurement coordinator', tel: '03 5550 0177', mail: 'stephen.orr@riaet.example', worth: 61000, stage: 'Quote sent' },
+  { id: 'lindgren', co: 'Lindgren Dental Group', what: 'Two more clinics', who: 'Hugo Bannerman', role: 'Practice manager', tel: '03 5550 0142', mail: 'hugo@lindgren.example', worth: 38400, stage: 'Quote sent' },
+  { id: 'juniper', co: 'Juniper Early Learning', what: 'Cleaning after hours', who: 'Hannah Boyle', role: 'Director', tel: '03 5550 0119', mail: 'hannah@juniper.example', worth: 8900, stage: 'Site visit' }];
+const deal = (id) => DEALS.find((d) => d.id === id);
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.dataset.away || a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+// one choice from a few buttons in a row
+const chips = (name, list, on) => `<div class="chips" role="group" aria-label="${name}" data-chips>${list.map(([v, l]) => `<button type="button" class="ui-btn ui-btn--toggle" data-value="${v}" aria-pressed="${v === on}">${l}</button>`).join('')}</div>`;
+const chosen = (box) => $('[aria-pressed="true"]', box)?.dataset.value;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-chips] > button'); if (!b) return; $$('button', b.parentNode).forEach((x) => x.setAttribute('aria-pressed', x === b)); ui.emit(b.parentNode, 'chip', { value: b.dataset.value }); });
+const KIND = { call: 'phone', email: 'mail', visit: 'map-pin', note: 'edit', web: 'globe', quote: 'file', step: 'check' };
+const histRow = (h) => `<li>${icon(KIND[h.k] || 'edit')}<div><p>${h.t}</p><span class="when">${h.by ? esc(h.by) + ', ' + when(h.d) : cap(when(h.d))}${h.at ? ', ' + h.at : ''}</span></div></li>`;
+
+// what stands in a date box now, also when it was just typed
+const dateOf = (box) => { const text = $('input', box).value, d = D.parse(text, D.today()); return !d ? '' : D.iso(gap(D.iso(d)) < 0 && !/\d{4}/.test(text) ? D.addMonths(d, 12) : d); };
+// search over everything: "/" opens it. The page says what it does with the choice in openDeal(id, person)
+let openDeal = (id) => ui.toast(`${deal(id).co} is not part of this example`, { kind: 'info', replace: 'away' });
+const cmdIn = $('#cmd-in'), cmdList = $('#cmd-list');
+const cmdRows = (q) => { const hit = DEALS.filter((d) => ui.matches(`${d.co} ${d.who} ${d.what} ${d.tel} ${d.tel.replace(/ /g, '')}`, q)); cmdList.innerHTML = hit.length ? `<div class="ui-listbox__label">${q ? 'Found' : 'Your customers'}</div>` + hit.map((d) => `<div class="ui-option" role="option" data-value="${d.id}">${face(d.who, 'ui-avatar--sm')}<span class="ui-two"><span>${ui.mark(d.who, q)}</span><small>${ui.mark(d.co, q)}</small></span><span class="ui-option__end">${d.stage}</span></div>`).join('') : `<p class="ui-menu__none">Nothing for “${esc(q)}”. Try a company or a phone number.</p>`; };
+const cmdNav = ui.listbox(cmdIn, cmdList, { first: true, pick(o) { ui.close('cmd'); setTimeout(() => openDeal(o.dataset.value), 0); } });
+cmdIn.addEventListener('input', () => { cmdRows(cmdIn.value); cmdNav.refresh(); });
+$('#cmd').addEventListener('ui:open', () => { cmdIn.value = ''; cmdRows(''); cmdNav.refresh(); });
+
+const T = [
+  { id: 'fairmile', g: 'wait', k: 'email', do: 'Answer Grace Whitlow', side: '8:12 am', tag: 'Asked twice', why: 'Grace asked twice for the quote with holiday cleaning', say: 'Good morning Nadia, did my message from last Monday reach you? We decide in the first week of January and I need the price with the holiday cleaning in it.', src: 'Email, today 8:12 am', facts: ['The holiday cleaning adds $1,750 a year: 2 deep cleans of 14 rooms', 'The school board meets on Tuesday 5 January'], hist: [{ k: 'email', t: 'Grace: “Could you add a deep clean in the holidays to the quote?” Not answered.', d: day(-7), at: '10:02 am' }, { k: 'quote', t: 'Quote Q-121 sent, $24,600 a year', d: day(-12), by: 'Nadia' }, { k: 'visit', t: 'Site visit. 14 rooms, vinyl floors. Classrooms are free from 3:45 pm.', d: day(-18), by: 'Nadia' }],
+    mail: 'Good morning Grace,\n\nSorry that you had to ask twice. Here is the quote with the holiday cleaning: $26,350 a year, two deep cleans of all 14 rooms included.\n\nIs there anything the board will want to know that is not in it?\n\nNadia', file: 'Quote Q-121, version 2' },
+  { id: 'willow', g: 'wait', k: 'call', do: 'Call Pauline Hayes', side: 'Sun 4:40 pm', tag: 'New enquiry', why: 'Pauline wrote through the website and nobody has answered yet', say: 'We are looking for somebody for our kitchen and laundry, seven days a week. Our contract ends in February. Best before noon.', src: 'Website form, Sunday 4:40 pm', facts: ['Aged care: staff need a police check and a flu vaccination', 'Best before noon'], hist: [{ k: 'web', t: 'Asked for a call through the website', d: day(-1), at: '4:40 pm' }] },
+  { id: 'pellrow', g: 'time', k: 'call', do: 'Call Tim Pellrow', side: '10:30 am', why: 'Tim asked you to call today, after his stocktake', say: 'Price is fine. I need to know if you can do the workshop on Saturdays.', src: 'Call, Mon 21 Dec', facts: ['Saturdays are possible from February: Marek has a team free'], hist: [{ k: 'call', t: 'Price is fine. Can we do Saturdays? Call again after the stocktake.', d: day(-7), by: 'Nadia' }, { k: 'quote', t: 'Quote Q-119 sent, $12,900 a year', d: day(-13), by: 'Nadia' }] },
+  { id: 'marlow', g: 'time', k: 'visit', do: 'Visit Owen Finch', side: '2:00 pm', why: 'Look at both floors and count desks', say: 'Ask for me at reception on level 3. You can see both floors, but not the file room.', src: 'Email, Wed 23 Dec', facts: ['Level 3, 55 Collins Street. Allow 25 minutes by tram', 'They want cleaning after 7 pm'], hist: [{ k: 'email', t: 'Visit confirmed for today, 2:00 pm', d: day(-5) }, { k: 'call', t: 'Unhappy with their cleaner: bins missed three times in November.', d: day(-11), by: 'Nadia' }] },
+  { id: 'riaet', g: 'any', k: 'call', do: 'Call Stephen Orr', side: '$61,000', tag: 'Quote ends Thu', why: 'The quote for $61,000 runs out on Thursday 31 December', say: 'It is with our finance committee. I expect an answer before the break.', src: 'Call, Tue 15 Dec', facts: ['The institute is closed from Wednesday noon until 11 January', 'You may extend the quote by 30 days without asking Dominic'], hist: [{ k: 'call', t: 'With the finance committee. Answer expected before the break.', d: day(-13), by: 'Nadia' }, { k: 'quote', t: 'Quote Q-114 sent, $61,000 a year', d: day(-28), by: 'Nadia' }, { k: 'visit', t: 'Site visit, buildings A to C with Stephen and the caretaker', d: day(-40), by: 'Nadia' }] },
+  { id: 'lindgren', g: 'any', k: 'call', do: 'Call Hugo Bannerman', side: '$38,400', why: 'Hugo and Rosa want different start dates', say: 'Not before the first of March. Our cleaner in Geelong has a contract until 28 February.', src: 'Hugo, call, Wed 23 Dec', facts: ['Rosa Lindgren, the owner, wants to start on 1 February', 'Brunswick has no cleaner now, so it could start first'], hist: [{ k: 'call', t: 'Hugo: not before 1 March, the old contract runs until 28 February.', d: day(-5), by: 'Nadia' }, { k: 'email', t: 'Rosa: “Let us start with both on 1 February.”', d: day(-10) }, { k: 'quote', t: 'Quote Q-118 sent, $38,400 a year', d: day(-13), by: 'Nadia' }, { k: 'visit', t: 'Site visit in Brunswick and Geelong', d: day(-19), by: 'Nadia' }] },
+  { id: 'juniper', g: 'none', k: 'call', do: 'Call Hannah Boyle', side: '17 days ago', why: 'You visited 17 days ago and nothing is planned since', say: 'Looks good. We will talk to the parents’ committee.', src: 'Site visit, Fri 11 Dec', facts: ['No quote has been sent yet', 'The centre opens again on Monday 11 January'], hist: [{ k: 'visit', t: 'Site visit. 6 rooms, wants plant-based products. Will talk to the committee.', d: day(-17), by: 'Nadia' }] }];
+const GROUPS = [['wait', 'Waiting for you'], ['time', 'At a set time'], ['any', 'Any time today'], ['none', 'Nothing planned']];
+const DOIT = { call: 'Call', email: 'Answer', visit: 'Log the visit' }, HOW = { call: [['spoke', 'Spoke'], ['message', 'Left a message'], ['none', 'No answer']], visit: [['spoke', 'Visited'], ['moved', 'They moved it'], ['none', 'Nobody there']] };
+let cur = 'fairmile', writing = false, seconds = 0, tick, failed = false, lastMail = {};
+const phone = matchMedia('(max-width: 860px)'), left = () => T.filter((t) => !t.done), task = (id) => T.find((t) => t.id === id);
+function drawList() {
+  const done = T.filter((t) => t.done && !t.moved), moved = T.filter((t) => t.moved), all = T.length - moved.length;
+  $('#bar').max = all || 1; $('#bar').value = done.length; $('#count').textContent = (left().length ? `${done.length} of ${all} done` : `All ${all} done`) + (moved.length ? `, ${moved.length} moved to another day` : '');
+  const row = (t) => { const d = deal(t.id); return `<li><button type="button" class="ui-list__row task ${t.done ? 'task--done' : ''} ${t.moved ? 'task--moved' : ''}" data-id="${t.id}" ${t.id === cur ? 'aria-current="true"' : ''}>${icon(t.moved ? 'clock' : t.done ? 'check-circle' : KIND[t.k])}<span class="ui-two"><span>${esc(t.do)}</span><small>${esc(t.done ? t.done : d.co)}</small></span>${t.done ? '' : `<span class="ui-list__end"><span class="num">${t.side}</span>${t.tag ? `<b>${t.tag}</b>` : ''}</span>`}</button></li>`; };
+  $('#rows').innerHTML = GROUPS.map(([g, name]) => { const a = left().filter((t) => t.g === g); return a.length ? `<h2 class="ui-list__group"><b>${name}</b> ${a.length}</h2><ul class="ui-list">${a.map(row).join('')}</ul>` : ''; }).join('') + (done.length ? `<h2 class="ui-list__group"><b>Done</b> ${done.length}</h2><ul class="ui-list">${done.map(row).join('')}</ul>` : '') + (moved.length ? `<h2 class="ui-list__group"><b>Moved</b> ${moved.length}</h2><ul class="ui-list">${moved.map(row).join('')}</ul>` : '');
+}
+const nextStep = (t) => `<fieldset id="next"><legend>${t.k === 'email' ? 'No answer? Remind me' : 'What is next?'}</legend><div class="ui-stack ui-stack--sm"><span class="ui-select" id="nextKind" ${t.k === 'email' ? 'hidden' : ''}><select aria-label="What to do next" id="kind"><option value="call">Call</option><option value="email">Email</option><option value="visit">Visit</option></select></span>${chips('Next step', [['1', 'Tomorrow'], ['3', 'Thu 31 Dec'], ['7', 'Mon 4 Jan'], ['other', 'Other date'], ['won', 'Deal won'], ['lost', 'Deal lost']], t.k === 'email' ? '3' : '')}<div class="ui-control other" data-ui-date id="other" hidden><input class="ui-input" aria-label="Other date" data-min="2026-12-29" placeholder="Such as 12 Jan"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="nextE" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></fieldset>`;
+function logForm(t) {
+  const d = deal(t.id), last = left().length === 1, save = (w) => `<div class="go"><button class="ui-btn ui-btn--primary" id="save" data-ui-key="mod+enter">${w} ${last ? 'and finish' : 'and open next'}</button><button class="ui-btn ui-btn--ghost" type="button" id="cancel">Cancel</button></div>`;
+  if (t.k === 'email') return `<form class="log" id="log" novalidate><dl class="to"><dt>To</dt><dd>${esc(d.who)}, ${d.mail}</dd><dt>File</dt><dd>${t.file}</dd></dl><textarea class="ui-textarea mail" id="note" aria-label="Message">${esc(lastMail[t.id] || t.mail)}</textarea>${nextStep(t)}${save('Send')}</form>`;
+  return `<form class="log" id="log" novalidate>${t.k === 'call' ? `<p class="log__call"><span class="live"></span>Calling ${d.tel}<span class="num" id="clock">0:00</span></p>` : ''}<fieldset id="how"><legend>How did it go?</legend>${chips('How did it go', HOW[t.k], '')}<p class="ui-error" id="howE" hidden style="margin-top:8px"><i data-ui-icon="alert sm"></i><span>Choose how it went</span></p></fieldset><div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" placeholder="What did they say?"></textarea></div>${nextStep(t)}${save('Save')}</form>`;
+}
+const history = (t) => failed ? `<div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The history did not load</p><p>You can still call and write a note.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>` : `<ol class="hist">${t.hist.map(histRow).join('')}</ol>`;
+function drawPanel(focus) {
+  clearInterval(tick); const t = task(cur), panel = $('#panel');
+  if (!t) {
+    panel.innerHTML = `<div class="calm"><button class="ui-btn back" id="back" style="justify-self:start"><i data-ui-icon="arrow-left"></i>Today</button><div class="ui-stack ui-stack--sm"><h2 tabindex="-1">Done for today</h2><p class="muted">Nobody is waiting for you, and every open deal has a next step.</p></div><section class="ui-stack ui-stack--sm"><h3>Tomorrow, Tuesday 29 December</h3><ol class="hist">${[['phone', 'Call Sunita Rao, Lindgren Dental Group', '9:00 am'], ['map-pin', 'Visit Dean Whitcombe, Harlow Street Physiotherapy', '11:30 am'], ...T.filter((x) => x.day === day(1)).map((x) => [KIND[x.nk || 'call'], `${cap(x.nk || 'call')} ${deal(x.id).who}, ${deal(x.id).co}`, 'Any time'])].map(([i, a, b]) => `<li>${icon(i)}<div class="ui-spread"><p>${a}</p><span class="when">${b}</span></div></li>`).join('')}</ol></section></div>`; if (focus) $('h2', panel).focus(); return;
+  }
+  const d = deal(t.id);
+  panel.innerHTML = `<header class="phead"><button class="ui-btn ui-btn--ghost ui-btn--icon back" id="back" aria-label="Back to today’s tasks"><i data-ui-icon="arrow-left"></i></button>${face(d.who, 'ui-avatar--lg')}<div class="who"><h2 tabindex="-1">${esc(d.who)}</h2><p>${esc(d.role)}, ${esc(d.co)}</p></div>
+    ${t.done || writing ? '' : `<div class="acts"><button class="ui-btn" data-ui-menu="later" data-ui-align="end">Later</button><button class="ui-btn ui-btn--primary" id="act" data-ui-key="c" data-ui-tip-key="c"><i data-ui-icon="${{ call: 'phone', email: 'mail', visit: 'edit' }[t.k]}"></i>${t.k === 'call' ? `Call ${d.tel}` : t.k === 'email' ? `Answer ${first(d.who)}` : DOIT[t.k]}</button></div>`}</header>
+  <div class="pbody"><div class="main"><section class="why"><h3>${esc(t.why)}</h3>${t.done ? `<p class="ui-row">${t.moved ? icon('clock', 'sm') : `<span class="good">${icon('check-circle', 'sm')}</span>`}${esc(t.done)}</p>` : ''}<blockquote><p>“${esc(t.say)}”</p><small>${esc(t.src)}</small></blockquote></section>${writing ? logForm(t) : ''}
+    <section class="ui-stack ui-stack--sm"><h3>What happened before</h3>${history(t)}</section></div>
+    <aside class="side" aria-label="Deal and contact"><section><h3>Good to know</h3><ul class="facts">${t.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></section><section><h3>Deal</h3><p>${esc(d.what)}</p><dl class="ui-dl"><dt>A year</dt><dd class="num">${money(d.worth)}</dd><dt>Stage</dt><dd>${t.stage || d.stage}</dd></dl></section>
+    <section><h3>Contact</h3><p>${d.tel}<br><span style="overflow-wrap:anywhere">${d.mail}</span></p></section></aside></div>`;
+  panel.scrollTop = 0;
+  if (writing && t.k === 'call') { seconds = 0; tick = setInterval(() => { const c = $('#clock'); if (c && !hf.paused) c.textContent = mmss(++seconds); }, 1000); }
+  if (focus) $('h2', panel).focus();
+}
+function open(id, focus) { cur = id; writing = false; $('#top').classList.add('is-open'); drawList(); drawPanel(focus || phone.matches); if (phone.matches) scrollTo(0, 0); }
+openDeal = (id) => open(id, true);
+function finish(t, text, extra = {}) {
+  const was = { ...t, x: cur }; Object.assign(t, { done: text }, extra); if (extra.entry) t.hist = [extra.entry, ...t.hist];
+  const rest = left(), i = T.indexOf(t), next = T.slice(i + 1).find((x) => !x.done) || rest[0]; cur = next ? next.id : ''; writing = false; drawList(); drawPanel(phone.matches);
+  if (phone.matches) scrollTo(0, 0); else ($(`.task[data-id="${cur}"]`) || $('#panel h2')).focus();
+  ui.toast(`${first(deal(t.id).who)}: ${text}`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { ['done', 'moved', 'day', 'nk', 'stage', 'entry'].forEach((k) => delete t[k]); t.hist = was.hist; cur = t.id; drawList(); drawPanel(true); } });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.matches('.task')) open(b.dataset.id);
+  else if (b.id === 'act') { writing = true; drawPanel(); const n = $('#note'); $('#log').scrollIntoView({ block: 'nearest' }); n.focus(); if (task(cur).k === 'email') n.setSelectionRange(0, 0); }
+  else if (b.id === 'cancel') { const t = task(cur); if (t.k === 'email') lastMail[cur] = $('#note').value; writing = false; drawPanel(); $('#act').focus(); }
+  else if (b.id === 'back') { $('#top').classList.remove('is-open'); writing = false; clearInterval(tick); drawList(); ($(`.task[data-id="${cur}"]`) || $('.task')).focus(); }
+  else if (b.id === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { failed = false; if (writing) { b.closest('section').lastElementChild.outerHTML = history(task(cur)); } else drawPanel(); ui.say('History loaded'); }, 700); }
+  else if (b.dataset.later) { const t = task(cur), d = day(+b.dataset.later); finish(t, `Moved to ${when(d)}`, { day: d, nk: t.k, moved: true }); }
+});
+document.addEventListener('chip', (e) => {
+  if (e.target.closest('#how')) { $('#howE').hidden = true; if (e.detail.value !== 'spoke' && !chosen($('#next'))) { const b = $('#next [data-value="1"]'); b.setAttribute('aria-pressed', 'true'); ui.say('Next: call again tomorrow'); } }
+  if (e.target.closest('#next')) { const v = e.detail.value; $('#nextE').hidden = true; $('#other').hidden = v !== 'other'; $('#nextKind').hidden = task(cur).k === 'email' || v === 'won' || v === 'lost'; if (v === 'other') $('#other input').focus(); }
+});
+document.addEventListener('submit', (e) => {
+  if (e.target.id !== 'log') return; e.preventDefault(); const t = task(cur), how = $('#how') && chosen($('#how')), nx = chosen($('#next')), note = $('#note').value.trim();
+  const fail = (box, text, to) => { box.hidden = false; $('span', box).textContent = text; to.focus(); };
+  if ($('#how') && !how) return fail($('#howE'), 'Choose how it went', $('#how button'));
+  if (!nx) return fail($('#nextE'), 'Choose a day, or say that the deal is won or lost', $('#next button'));
+  const date = nx === 'other' ? dateOf($('#other')) : /\d/.test(nx) ? day(+nx) : ''; if (nx === 'other' && !date) return fail($('#nextE'), 'Type a date, such as 12 Jan', $('#other input'));
+  const label = t.k === 'email' ? 'Quote sent' : HOW[t.k].find(([v]) => v === how)[1], nk = t.k === 'email' ? 'call' : $('#kind').value, after = nx === 'won' ? 'deal won' : nx === 'lost' ? 'deal lost' : `${nk} ${when(date)}`;
+  finish(t, `${label}, ${date ? 'next: ' : ''}${after}`, { day: date, nk, stage: nx === 'won' ? 'Won' : nx === 'lost' ? 'Lost' : t.k === 'email' ? 'Quote sent' : undefined, entry: { k: t.k, t: esc(t.k === 'email' ? 'Quote Q-121, version 2 sent, $26,350 a year' : `${label}.${note ? ' ' + note : ''}`), d: TODAY, by: 'Nadia' } });
+});
+$('#rows').addEventListener('keydown', (e) => { const step = { ArrowDown: 1, ArrowUp: -1 }[e.key], all = $$('.task'), i = all.indexOf(document.activeElement); if (!step || i < 0) return; e.preventDefault(); const to = all[i + step]; if (!to) return; if (phone.matches) return to.focus(); open(to.dataset.id); $(`.task[data-id="${cur}"]`).focus(); });
+const START = JSON.stringify(T);
+document.addEventListener('ui:state', () => {
+  JSON.parse(START).forEach((t, i) => { Object.keys(T[i]).forEach((k) => delete T[i][k]); Object.assign(T[i], t); }); cur = 'fairmile'; writing = false; failed = ui.state === 'history-failed'; const doneText = ['Quote sent, next: call Thu 31 Dec', 'Spoke, next: visit Tue 5 Jan', 'Deal won', 'Visited, next: email tomorrow', 'Spoke, next: call Mon 11 Jan', 'Spoke, next: call Mon 4 Jan', 'Left a message, next: call tomorrow'];
+  const upTo = (n) => { T.slice(0, n).forEach((t, i) => { t.done = doneText[i]; }); Object.assign(T[3], n > 3 ? { day: day(1), nk: 'email' } : {}); Object.assign(T[6], n > 6 ? { day: day(1), nk: 'call' } : {}); cur = T[n]?.id || ''; };
+  if (ui.state === 'one-done') upTo(1); if (ui.state === 'all-done') upTo(7); if (ui.state === 'in-call') { cur = 'riaet'; writing = true; }
+  $('#top').classList.toggle('is-open', ui.state === 'in-call' || ui.state === 'all-done' || failed); drawList(); drawPanel();
+});
+</script>
+</body>
+</html>

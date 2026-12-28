@@ -4,12 +4,12 @@
 Three tiles name the best, cheapest and fastest; press one to reorder the list.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Flights, long-distance trains, ferries and car hire from several sellers, on a day that is fixed
 - Avoid when: One seller with a handful of rooms or rates, or departures every half hour
 - Gains: Most people find an answer in the first rows; The price of speed and the price of saving are seen before choosing; Works the same for 5 and for 400 results; Everybody knows it from flight search
-- Costs: “Best” is your opinion and has to be explained; What is included is hidden behind the row; Two departures an hour apart can be far from each other in the list
+- Costs: “Best” is your opinion and has to be explained; Other fares are behind the row: finding the cheapest refundable one means opening flight after flight; Two departures an hour apart can be far from each other in the list; Says nothing about other days; pair it with a price calendar
 - Seen in: Google Flights (Best and Cheapest tabs, then sorting), Hipmunk (an order that weighs price, length and stops)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/results-list-with-best-cheapest-fastest.html (add `?state=cheapest`, `?state=filtered`, `?state=many`, `?state=loading`, `?state=price-changed`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest-phone.jpg)
@@ -43,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A row shows the lowest fare that can be bought, with its name. If Basic is gone it says “Standard, $203 each”
 - Seats are shown only when four or fewer are left: “3 left”. A fare with fewer seats than travellers counts as sold out
 - Up to 15 rows at first, then “Show 15 more” with “15 of 156”. Focus goes to the first new row
-- Filters, order and place in the list are kept when somebody comes back
+- Filters, order and place in the list are kept when somebody comes back, also with the browser’s Back
 
 ## States
 
@@ -96,3 +96,11 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 - [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.
 - [Product list with specs](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/rows-with-facts.md) in Product lists and shop filters: One product per row, the same facts in columns. Tick a few to compare them.
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
+
+## Tested by agents, not by people
+
+- Feel: Familiar and fast. The three tiles answer price and speed at a glance; anything about conditions means opening rows.
+- Reached 8 of 10 goals, 5.6 presses on average, ease 4.3 of 7
+- Easy: The cheapest flight: tile, row, Continue; Seeing what saving money costs in hours
+- Hard: Comparing one kind of fare across flights: 12 presses; Finding a cheaper day: prices show for one day at a time
+- Verdict: ship

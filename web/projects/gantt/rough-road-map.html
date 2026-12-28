@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Now, next, later roadmap</title>
+<style>
+/* ---- The same in every option ---- */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+.desk { display: flex; flex-direction: column; min-height: 100dvh; min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 20px 24px 16px; }
+.top__t { flex: 1 1 260px; min-width: 0; }
+.top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+.top p { margin: 0; color: var(--text-muted); line-height: 20px; }
+.top p b { color: var(--text); font-weight: var(--fw-strong); }
+.nobody { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+@media (max-width: 860px) { .top { padding: 16px 16px 12px; } }
+
+.wrap { padding: 4px 24px 40px; }
+.board { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0 32px; align-items: start; }
+.board.is-quarters { grid-template-columns: repeat(4, 1fr); gap: 0 20px; }
+.col { min-width: 0; min-height: 420px; padding: 0 0 12px; border-radius: var(--r-lg); }
+.col__h { display: grid; gap: 2px; padding: 12px 0 14px; border-top: 2px solid var(--text); } .is-later .col__h { border-top-color: var(--line-field); } .is-next .col__h { border-top-color: var(--text-muted); }
+.col__h h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .col__h p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.col.is-over { outline: 2px dashed var(--accent); outline-offset: 6px; }
+.cards { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.item { position: relative; display: grid; gap: 6px; padding: 14px 40px 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.item:hover { border-color: var(--line-press); } .item.is-held { z-index: 20; box-shadow: var(--shadow); cursor: grabbing; pointer-events: none; }
+.item h3 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); text-wrap: pretty; } .item h3 button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .item h3 button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } .item h3 button:focus-visible { outline: none; } .item:has(h3 button:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.item p { margin: 0; color: var(--text-muted); line-height: 20px; } .item .fact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .item .fact b { color: var(--text); font-weight: var(--fw-medium); } .item .fact span { display: inline-flex; align-items: center; gap: 5px; }
+.item > .ui-btn { position: absolute; z-index: 1; top: 8px; right: 6px; }
+.parts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; max-width: 180px; } .parts i { height: 5px; border-radius: 2px; background: var(--surface-2); } .parts i.on { background: var(--accent); }
+.is-later .item { padding-block: 10px; border-style: dashed; } .is-later .item h3 { font-weight: var(--fw-medium); }
+.slot { height: 56px; border: 2px dashed var(--accent); border-radius: var(--r-lg); background: var(--wash-accent); }
+.none { margin: 0; padding: 20px 16px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); color: var(--text-muted); }
+.not { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); } .not h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .not ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 8px 32px; margin: 0; padding: 0; list-style: none; line-height: 20px; } .not li span { color: var(--text-muted); }
+
+.goalrow { display: contents; }
+.qgrid { display: grid; grid-template-columns: 190px repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-press); } .qgrid > div { min-width: 0; padding: 14px 12px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); } .qgrid > .q__g { padding-left: 0; border-left: 0; } .q__h { font-weight: var(--fw-strong); line-height: 20px; } .q__h small { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+.q__g b { font-weight: var(--fw-strong); line-height: 20px; } .q__g small { display: block; margin-top: 2px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.qgrid .cards { gap: 8px; } .qgrid .item { padding: 10px 36px 10px 12px; } .qgrid .item > .ui-btn { top: 4px; right: 3px; } .qgrid .item h3 { font-weight: var(--fw-medium); } .qgrid .item.is-maybe { border-style: dashed; }
+.q__m { display: none; }
+
+.shared { max-width: 1080px; margin: 0 auto; width: 100%; } .shared .top { padding-top: 40px; } .shared .top h1 { font-size: var(--fs-24); line-height: 32px; } .shared .item { cursor: default; padding-right: 16px; } .shared .item:hover { border-color: var(--line); }
+#it dl { margin: 0; } #it .ui-dialog__body { display: grid; gap: 20px; align-content: start; } #it h3 { margin: 0 0 4px; font-size: var(--fs-13); font-weight: var(--fw-strong); line-height: 18px; } #it p, #it ul { margin: 0; line-height: 20px; } #it ul { padding-left: 18px; }
+
+@media (max-width: 860px) {
+  .wrap { padding: 4px 16px 40px; } .board { grid-template-columns: minmax(0, 1fr); gap: 28px; } .col { min-height: 0; } .top .ui-segment { flex: 1 1 100%; } .top .ui-segment button { flex: 1; } .top > .ui-btn { flex: 1; } .item { cursor: pointer; } .item > .ui-btn { top: 4px; right: 4px; }
+  .qgrid { display: block; border-top: 0; } .q__h, .q__empty { display: none; } .qgrid > div { padding: 0; border: 0; } .qgrid > .q__g { margin-top: 24px; padding: 12px 0 0; border-top: 2px solid var(--text); } .qgrid > div:not(.q__g) { margin-top: 12px; } .q__m { display: block; margin: 0 0 6px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .shared .top { padding-top: 20px; }
+}
+</style>
+</head>
+<body>
+<main class="desk" id="desk">
+  <header class="top">
+    <div class="top__t"><h1 id="h1">Customer portal roadmap</h1><p id="sum"></p></div>
+    <span class="ui-segment" role="group" aria-label="Arrange by" id="how"><button aria-pressed="true" data-value="near">Now, next, later</button><button aria-pressed="false" data-value="quarter">Quarters</button></span>
+    <button class="ui-btn" id="share"><i data-ui-icon="external"></i>Customer view</button>
+    <button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add topic</button>
+    <button class="ui-btn" id="back" hidden><i data-ui-icon="arrow-left"></i>Back to editing</button>
+  </header>
+  <div class="wrap" id="wrap"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="it" aria-labelledby="it-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="it-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="it-b"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="new-t"><form id="new-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Add a topic</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="n-t">What gets better for customers?</label><input class="ui-input" id="n-t" autofocus aria-describedby="n-h" autocomplete="off"><p class="ui-help" id="n-h">Such as “Find an old invoice in seconds”. Say what changes, not how you build it.</p><p class="ui-error" id="n-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words first.</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="n-g">Goal it helps</label><span class="ui-select"><select id="n-g"></select></span></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add to Later</button></div></form></dialog>
+<script>
+/* ---- Larkfield sells office furniture to companies. The same people and projects in every option. Today is Monday 28 December 2026 ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+const PEOPLE = {
+  an: ['Amara Nwosu', 'Project lead', 3], bh: ['Ben Hartley', 'Designer', 2], cm: ['Chloe Martin', 'Developer', 5], dp: ['Dev Patel', 'Developer', 1],
+  er: ['Elena Rossi', 'Writer', 4], fh: ['Farid Haddad', 'Tester', 6], gk: ['Grace Kim', 'Support lead', 2], hl: ['Hugo Lindqvist', 'Developer', 3],
+};
+const nameOf = (p) => PEOPLE[p]?.[0] ?? 'Nobody yet', first = (p) => nameOf(p).split(' ')[0];
+const face = (p, size = 'sm') => PEOPLE[p] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${nameOf(p).split(' ').map((w) => w[0]).join('')}</span>` : `<span class="nobody" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const GOALS = { self: ['Fewer calls', 'Customers help themselves'], paid: ['Paid sooner', 'Invoices are easy to pay'], again: ['Bought again', 'Ordering takes a minute'] };
+const NEAR = [['now', 'Now', 'We are working on it'], ['next', 'Next', 'We know the problem, not yet the answer'], ['later', 'Later', 'Worth doing. Nothing is decided']];
+const QUARTERS = [['q1', 'Jan to Mar', 'This is planned'], ['q2', 'Apr to Jun', 'Likely'], ['q3', 'Jul to Sep', 'May change'], ['q4', 'Later', 'No time set']];
+const I = (id, title, why, goal, near, q, o = {}) => ({ id, title, why, goal, near, q, parts: [], open: true, ...o });
+const ALL = () => [
+  I('see', 'See every order and where it is', 'Half of all calls ask this.', 'self', 'now', 'q1', { pub: 'Order, truck and delivery day in one place.', parts: [['Order list', 1], ['Order page', 1], ['Delivery day and truck', 0], ['Emails when something changes', 0]], how: 'Calls about orders fall from 340 to 150 a week.', heard: '11 of 12 customers asked for it first.' }),
+  I('card', 'Pay an invoice by card', 'Customers wait for a bank transfer to clear.', 'paid', 'now', 'q1', { pub: 'No more waiting for a bank transfer.', parts: [['Pay one invoice', 1], ['Pay several together', 0], ['Receipt by email', 0]], how: 'A third of invoices are paid by card by June.', heard: 'Bookkeepers want to pay from the invoice itself.' }),
+  I('einv', 'Electronic invoices for councils', 'Councils must refuse PDF invoices.', 'paid', 'now', 'q1', { pub: 'Sent straight to your accounting system.', due: 'Must be ready by 1 March, by law', parts: [['Send', 1], ['Error messages', 0]], how: 'No council gets a PDF after 1 March.', heard: '23 of our customers are councils.' }),
+  I('again', 'Order the same again', 'Many orders repeat one from last year.', 'again', 'next', 'q2', { pub: 'Start from an order you made before.', how: 'One order in five starts from an old one.', heard: 'Facility managers keep our old PDFs to copy from.' }),
+  I('book', 'Choose the delivery day', 'Lifts and loading docks have to be booked.', 'self', 'next', 'q2', { pub: 'Pick a day that suits your lift and loading dock.', how: 'Failed deliveries fall by half.', heard: 'Two large customers left because of missed slots.' }),
+  I('team', 'Several people on one account', 'Buyer and bookkeeper share a password today.', 'self', 'next', 'q2', { pub: 'Everybody signs in with their own name.', how: 'No shared passwords in the 50 largest accounts.' }),
+  I('appr', 'Orders that a manager approves first', 'Larger companies cannot order online without it.', 'again', 'later', 'q3', { how: 'Ten companies with over 500 people order online.' }),
+  I('return', 'Return or exchange without calling', '', 'self', 'later', 'q3'), I('budget', 'Budgets for each office', '', 'again', 'later', 'q4'), I('month', 'One invoice a month', '', 'paid', 'later', 'q3'),
+  I('margin', 'Different prices for regular customers', 'Sales wants to test it first.', 'again', 'later', 'q4', { open: false }),
+];
+const NOT = [['A phone app', 'The portal works on a phone, and nobody asked for an app.'], ['Chat with other customers', 'Not one of 12 customers wanted it.']];
+let items = [], how = 'near', shared = false, drag = null, swallow = false, count = 0;
+const small = matchMedia('(max-width: 860px)'), cols = () => how === 'near' ? NEAR : QUARTERS, field = () => how === 'near' ? 'near' : 'q', get = (id) => items.find((i) => i.id === id), done = (i) => i.parts.filter((p) => p[1]).length;
+
+function card(i, place) {
+  const near = how === 'near', now = i.near === 'now' && near, bits = [];
+  if (now && i.parts.length) bits.push(`<span>${done(i)} of ${some(i.parts.length, 'part')} done</span>`);
+  if (near && !shared) bits.push(`<span>${ui.icon('flag', 'sm')}${GOALS[i.goal][0]}</span>`);
+  if (!i.open && !shared) bits.push(`<span>${ui.icon('lock', 'sm')}Only the team sees it</span>`);
+  return `<li class="item${place === 'q3' || place === 'q4' ? ' is-maybe' : ''}" data-id="${i.id}"><h3>${shared ? esc(i.title) : `<button type="button">${esc(i.title)}</button>`}</h3>${near && i.near !== 'later' && (shared ? i.pub : i.why) ? `<p>${esc(shared ? i.pub : i.why)}</p>` : ''}${i.due ? `<div class="fact"><span><b>${esc(near ? i.due : 'By 1 March')}</b></span></div>` : ''}${now && i.parts.length ? `<div class="parts" aria-hidden="true">${i.parts.map((p) => `<i class="${p[1] ? 'on' : ''}"></i>`).join('')}</div>` : ''}${bits.length ? `<div class="fact">${bits.join('')}</div>` : ''}${shared ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="menu" data-ui-align="end" aria-label="Move ${esc(i.title)}">${ui.icon('more')}</button>`}</li>`;
+}
+function draw() {
+  const list = items.filter((i) => !shared || i.open), w = by('wrap'), was = document.activeElement?.closest?.('.item')?.dataset.id, onMenu = document.activeElement?.matches?.('.item > .ui-btn');
+  by('desk').classList.toggle('shared', shared); by('h1').textContent = shared ? 'What is coming to your Larkfield account' : 'Customer portal roadmap';
+  by('sum').textContent = shared ? 'Now comes first. Plans change as we learn, so we name a date only where a law sets one. Last changed today.' : `${list.length} topics. ${list.filter((i) => !i.open).length ? `${some(list.filter((i) => !i.open).length, 'topic')} hidden from customers.` : 'Customers see all of them.'}`;
+  by('share').hidden = by('add').hidden = shared; by('back').hidden = !shared; by('how').hidden = shared;
+  if (how === 'near' || shared) w.innerHTML = `<div class="board">${NEAR.map(([k, name, hint]) => { const l = list.filter((i) => i.near === k); return `<section class="col is-${k}" data-col="${k}" aria-label="${name}"><div class="col__h"><h2>${name}${shared ? '' : `<span class="ui-count">${l.length}</span>`}</h2><p>${k === 'now' && l.length > 4 && !shared ? '<span style="color:var(--warn)">More than four at once. What can wait?</span>' : hint}</p></div>${l.length ? `<ul class="cards">${l.map((i) => card(i, k)).join('')}</ul>` : `<p class="none">${k === 'now' ? 'Nothing in work. Drag a topic from Next.' : 'Nothing here.'}</p>`}</section>`; }).join('')}</div>`;
+  else w.innerHTML = `<div class="qgrid"><div class="q__g q__h">Goal</div>${QUARTERS.map(([, n, h]) => `<div class="q__h">${n}<small>${h}</small></div>`).join('')}${Object.entries(GOALS).map(([g, [n, h]]) => `<div class="q__g"><b>${n}</b><small>${h}</small></div>${QUARTERS.map(([k, qn]) => { const l = list.filter((i) => i.q === k && i.goal === g); return `<div data-col="${k}" data-goal="${g}" class="col${l.length ? '' : ' q__empty'}" style="min-height:0;border-radius:0" role="group" aria-label="${n}, ${qn}"><p class="q__m">${qn}</p><ul class="cards">${l.map((i) => card(i, k)).join('')}</ul></div>`; }).join('')}`).join('')}</div>`;
+  if (!shared) w.insertAdjacentHTML('beforeend', `<section class="not"><h2>Not planned</h2><ul>${NOT.map(([a, b]) => `<li>${a} <span>${b}</span></li>`).join('')}</ul></section>`);
+  if (was) $(`.item[data-id="${was}"] ${onMenu ? '> .ui-btn' : 'h3 button'}`)?.focus({ preventScroll: true });
+}
+const nameCol = (k) => cols().find((c) => c[0] === k)[1];
+function move(id, k, before, goal) {
+  const old = structuredClone(items), i = get(id), from = i[field()], same = from === k && (!goal || goal === i.goal); items = items.filter((x) => x !== i); i[field()] = k; if (goal) i.goal = goal;
+  if (how === 'near' && k === 'now' && !i.parts.length) i.parts = [['First version', 0]];
+  const at = before ? items.findIndex((x) => x.id === before) : -1; if (at < 0) items.push(i); else items.splice(at, 0, i); draw(); $(`.item[data-id="${id}"] h3 button`)?.focus({ preventScroll: true });
+  if (!same) ui.toast(`Moved to ${nameCol(k)}`, { action: 'Undo', onAction() { items = old; draw(); } }); else ui.say('New order saved');
+}
+/* Dragging: a mouse lifts at once, a finger after a short hold */
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('.item'); if (!el || shared || e.button || e.target.closest('.item > .ui-btn') || small.matches) return;
+  drag = { el, id: el.dataset.id, x: e.clientX, y: e.clientY, live: false, ready: e.pointerType === 'mouse' }; if (!drag.ready) drag.timer = setTimeout(() => { if (drag) drag.ready = true; }, 280);
+});
+addEventListener('touchmove', (e) => { if (drag?.ready) e.preventDefault(); }, { passive: false });
+addEventListener('pointermove', (e) => {
+  if (!drag) return; const d = drag; if (!d.live) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return; if (!d.ready) { clearTimeout(d.timer); drag = null; return; } d.live = true; const r = d.el.getBoundingClientRect(); d.slot = document.createElement('li'); d.slot.className = 'slot'; d.slot.style.height = `${r.height}px`; Object.assign(d.el.style, { position: 'fixed', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px` }); d.el.classList.add('is-held'); d.el.after(d.slot); }
+  d.el.style.translate = `${e.clientX - d.x}px ${e.clientY - d.y}px`; const col = document.elementFromPoint(e.clientX, e.clientY)?.closest('.col'); $$('.col').forEach((c) => c.classList.toggle('is-over', c === col)); d.col = col; if (!col) return;
+  let ul = $('.cards', col); if (!ul) { $('.none', col)?.remove(); ul = document.createElement('ul'); ul.className = 'cards'; col.append(ul); }
+  const next = $$('.item:not(.is-held)', ul).find((n) => { const r = n.getBoundingClientRect(); return e.clientY < r.top + r.height / 2; }); next ? next.before(d.slot) : ul.append(d.slot);
+  const edge = e.clientY < 60 ? -10 : e.clientY > innerHeight - 60 ? 10 : 0; if (edge) scrollBy(0, edge);
+});
+const drop = (cancel) => { if (!drag) return; const d = drag; clearTimeout(d.timer); drag = null; if (!d.live) return; swallow = true; setTimeout(() => { swallow = false; }, 0); if (cancel || !d.col) return draw(); const next = d.slot.nextElementSibling; move(d.id, d.col.dataset.col, next?.dataset.id === d.id ? next.nextElementSibling?.dataset.id : next?.dataset.id, d.col.dataset.goal); };
+addEventListener('pointerup', () => drop(false)); addEventListener('pointercancel', () => drop(true)); addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag?.live) drop(true); });
+addEventListener('click', (e) => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+let menuFor = null;
+document.addEventListener('click', (e) => { const b = e.target.closest('.item > .ui-btn'); if (!b) return; menuFor = b.closest('.item').dataset.id; const i = get(menuFor); by('menu').innerHTML = `<div class="ui-menu__label">Move to</div>${cols().map(([k, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i[field()] === k}" data-to="${k}"><i data-ui-icon="check"></i><span>${n}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="top"><i data-ui-icon="arrow-up"></i><span>To the top</span></button><button class="ui-menu__item" data-to="eye"><i data-ui-icon="${i.open ? 'eye-off' : 'eye'}"></i><span>${i.open ? 'Hide from customers' : 'Show to customers'}</span></button>`; }, true);
+by('menu').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; const i = get(menuFor), k = b.dataset.to; if (k === 'eye') { i.open = !i.open; draw(); ui.toast(i.open ? 'Customers see it now' : 'Hidden from customers', { action: 'Undo', onAction() { i.open = !i.open; draw(); } }); } else { const col = k === 'top' ? i[field()] : k; if (k !== 'top' && k === i[field()]) return; move(i.id, col, items.find((x) => x[field()] === col && x.id !== i.id && (how === 'near' || x.goal === i.goal))?.id); } });
+
+function openIt(id) {
+  const i = get(id); by('it-t').textContent = i.title;
+  by('it-b').innerHTML = `${i.why ? `<div><h3>Why</h3><p>${esc(i.why)}</p></div>` : ''}${i.pub ? `<div><h3>What customers read</h3><p>${esc(i.pub)}</p></div>` : ''}${i.heard ? `<div><h3>What we heard</h3><p>${esc(i.heard)}</p></div>` : ''}<div><h3>It worked when</h3><p>${i.how ? esc(i.how) : '<span class="ui-muted">Not written yet. A topic needs this before it moves to Now.</span>'}</p></div>${i.due ? `<div><h3>Fixed date</h3><p>${esc(i.due)}</p></div>` : ''}${i.parts.length ? `<fieldset class="ui-choices"><legend>Parts</legend>${i.parts.map((p, k) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-part="${k}"${p[1] ? ' checked' : ''}><span>${esc(p[0])}</span></label>`).join('')}</fieldset>` : ''}<div class="ui-field"><label class="ui-label" for="i-g">Goal it helps</label><span class="ui-select"><select id="i-g">${Object.entries(GOALS).map(([g, [n]]) => `<option value="${g}"${g === i.goal ? ' selected' : ''}>${n}</option>`).join('')}</select></span></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="i-o"${i.open ? ' checked' : ''}><span>Customers see it</span></label>`;
+  by('it').dataset.id = id; ui.open('it');
+}
+by('it').addEventListener('change', (e) => { const i = get(by('it').dataset.id); if (e.target.dataset.part) i.parts[e.target.dataset.part][1] = +e.target.checked; if (e.target.id === 'i-o') i.open = e.target.checked; if (e.target.id === 'i-g') i.goal = e.target.value; draw(); });
+document.addEventListener('click', (e) => { const h = e.target.closest('.item h3 button'); if (h) openIt(h.closest('.item').dataset.id); if (e.target.closest('#share')) { shared = true; draw(); by('back').focus(); scrollTo(0, 0); } if (e.target.closest('#back')) { shared = false; draw(); by('share').focus(); } if (e.target.closest('#add')) { by('n-t').value = ''; by('n-e').hidden = true; by('n-t').removeAttribute('aria-invalid'); by('n-g').innerHTML = Object.entries(GOALS).map(([g, [n]]) => `<option value="${g}">${n}</option>`).join(''); ui.open('new'); } });
+by('new-f').addEventListener('submit', (e) => { e.preventDefault(); const t = by('n-t').value.trim(); if (!t) { by('n-e').hidden = false; by('n-t').setAttribute('aria-invalid', 'true'); by('n-t').setAttribute('aria-describedby', 'n-e'); return by('n-t').focus(); } const i = I(`n${++count}`, t, '', by('n-g').value, 'later', 'q4', { open: false }); items.push(i); ui.close('new'); draw(); setTimeout(() => { const b = $(`.item[data-id="${i.id}"] h3 button`); b?.scrollIntoView({ block: 'center' }); b?.focus({ preventScroll: true }); }, 60); ui.toast('Added to Later. Only the team sees it until you show it to customers.'); });
+by('n-t').addEventListener('input', () => { by('n-e').hidden = true; by('n-t').removeAttribute('aria-invalid'); });
+by('how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });
+
+document.addEventListener('ui:state', () => { const s = ui.state; items = ALL(); how = s === 'quarter' ? 'quarter' : 'near'; shared = s === 'shared'; if (s === 'too-much-now') items.filter((i) => i.near === 'next').forEach((i) => { i.near = 'now'; i.parts = [['First version', 0], ['Try it with customers', 0]]; }); $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how)); draw(); });
+</script>
+</body>
+</html>

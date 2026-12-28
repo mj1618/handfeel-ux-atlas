@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version history</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- shared by every option: the agreement and the bar above it ---- */
+  body { height: 100dvh; margin: 0; background: var(--bg); }
+  .view { display: flex; flex-direction: column; height: 100dvh; } .view > .stage { flex: 1; min-height: 0; } .stage:focus-visible { outline-offset: -3px; }
+  .top { flex: none; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top__name { display: grid; min-width: 0; } .top__name b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__name small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .top__end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .bar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-height: 48px; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) 352px; flex: 1; min-height: 0; } .work.is-one { grid-template-columns: minmax(0, 1fr); }
+  .stage { position: relative; min-width: 0; overflow-y: auto; padding: 24px 24px 72px; }
+  .side { min-width: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line); }
+  .sheet { position: relative; max-width: 720px; margin: 0 auto; padding: 48px 64px 72px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .doc { font-size: var(--fs-16); line-height: 26px; } .doc h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .doc .for { margin: 4px 0 0; color: var(--text-muted); }
+  .doc h2 { margin: 28px 0 6px; font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); }
+  .cl { position: relative; margin: 0 -12px 4px; padding: 3px 12px 3px 52px; border-radius: var(--r-md); overflow-wrap: anywhere; } .cl::before { content: attr(data-n); position: absolute; left: 12px; color: var(--text-muted); font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
+  ins, .new { padding: 1px 0; border-radius: 2px; background: var(--wash-accent); color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  del { padding: 1px 0; border-radius: 2px; background: var(--surface-2); color: var(--text-muted); text-decoration: line-through; } del + ins { margin-left: 3px; }
+  .plain { margin: 0; padding: 0; list-style: none; } .grow { flex: 1; min-width: 0; }
+  .only-phone { display: none !important; }
+  @media (max-width: 860px) {
+    .only-phone { display: inline-flex !important; } .not-phone { display: none !important; }
+    .top { gap: 4px; padding: 6px 12px 6px 4px; } .bar { padding-inline: 12px; } .work { grid-template-columns: minmax(0, 1fr); }
+    .stage { padding: 0 0 40px; background: var(--surface); } .sheet { padding: 20px 16px 32px; border: 0; border-radius: 0; } .doc h1 { font-size: 24px; line-height: 32px; } .cl { margin-inline: -8px; padding: 3px 8px 3px 40px; } .cl::before { left: 8px; }
+  }
+/* ---- this option ---- */
+  .side__head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 8px 12px 8px 20px; background: var(--surface); } .side__head h2 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-strong); } .side__head h2 { line-height: 24px; } .side__head .ui-choice { align-items: center; min-height: 32px; margin: 0; padding: 0; font-size: var(--fs-13); line-height: 20px; }
+  .day { margin: 12px 20px 4px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); }
+  .ver { position: relative; margin: 0 8px; border-radius: var(--r-md); } .ver:hover { background: var(--wash-1); } .ver:has([aria-current]) { background: var(--wash-accent); }
+  .ver__go { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; width: 100%; min-height: 52px; padding: 8px 44px 8px 12px; border: 0; border-radius: inherit; background: none; font: inherit; line-height: 20px; text-align: start; color: var(--text); cursor: pointer; } .ver__go .ui-avatar { margin-top: 2px; } .ver__go b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .ver__go small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .ver > .ui-btn { position: absolute; top: 10px; right: 6px; color: var(--text-muted); } .ver--sub .ver__go { padding-left: 46px; grid-template-columns: minmax(0, 1fr); min-height: 40px; }
+  .saves { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin: -6px 0 4px 46px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: none; color: var(--accent); font: inherit; font-size: var(--fs-13); cursor: pointer; } .saves:hover { text-decoration: underline; } .saves[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+  .side__foot { padding: 12px 20px 32px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .side__foot .ui-btn { margin-bottom: 12px; }
+  .name { display: grid; gap: 8px; margin: 4px 8px; padding: 10px 12px 12px; border-radius: var(--r-md); background: var(--wash-accent); } .name__foot { display: flex; gap: 8px; }
+  .legend { color: var(--text-muted); font-size: var(--fs-13); } .step { display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .step span { min-width: 60px; text-align: center; }
+  .cl.is-on { background: var(--wash-1); } .cl__back { display: block; margin: 4px 0 8px; font-family: var(--font-ui); } .cl__tag { color: var(--text-muted); font-size: var(--fs-13); margin-left: 8px; }
+  .foot { display: none; } .side .ui-empty { padding: 48px 24px; }
+  .note { max-width: 720px; margin: 0 auto 16px; }
+  @media (max-width: 860px) { .foot { display: flex; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line-press); } .foot .ui-btn { flex: 1; } .side { border: 0; } #panel .side__head { position: static; padding-left: 16px; } #sheet .ui-dialog__body { padding: 0; } .bar .ui-segment { flex: 1 1 100%; } .bar .ui-segment > button { flex: 1; padding: 0 4px; } .bar { gap: 4px 12px; } .legend { flex: 1 1 160px; } .saves { min-height: 44px; margin-top: -4px; } .note { margin: 12px 16px 0; } .ver > .ui-btn { top: 4px; } .ver__go { padding-right: 52px; } }
+</style>
+</head>
+<body>
+<div class="view">
+  <header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="leave" aria-label="Back to editing" data-ui-tip="Back to editing"><i data-ui-icon="arrow-left"></i></button>
+    <div class="top__name" id="title"></div>
+    <div class="top__end not-phone" id="act"></div></header>
+  <div class="work">
+    <div style="display:flex;flex-direction:column;min-width:0;min-height:0">
+      <div class="bar" id="bar"><span class="ui-segment" role="group" aria-label="Show" id="show"><button type="button" data-value="made" aria-pressed="true">Changed then</button><button type="button" data-value="now" aria-pressed="false"><span>Compare<span class="not-phone"> with now</span></span></button><button type="button" data-value="clean" aria-pressed="false">No marks</button></span>
+        <span class="legend grow" id="legend" role="status"></span>
+        <span class="step" id="step"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-step="-1" aria-label="Change before"><i data-ui-icon="chevron-up sm"></i></button><span id="stepn"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-step="1" aria-label="Next change"><i data-ui-icon="chevron-down sm"></i></button></span></div>
+      <main class="stage" id="stage" tabindex="0" aria-label="The agreement"><div class="note" id="note" hidden></div><div class="sheet"><article class="doc" id="doc"></article></div></main>
+    </div>
+    <aside class="side not-phone" aria-label="Versions" id="home"><div id="panel"></div></aside>
+  </div>
+  <div class="foot" data-ui-foot id="foot"></div>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Versions"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body" id="away"></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="name"><i data-ui-icon="edit"></i><span>Name this version</span></button><button class="ui-menu__item" data-do="copy"><i data-ui-icon="copy"></i><span>Make a copy</span></button><button class="ui-menu__item" data-do="unname"><i data-ui-icon="x"></i><span>Remove the name</span></button></div>
+<script>
+/* ---- Cleaning agreement between Harbourline Cleaning and Calder and Finch Accountants. Monday 28 December 2026, 2:45 pm. You are Nadia Rahman at Harbourline. The same agreement and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = { nadia: ['Nadia Rahman', 'Harbourline', 1], grace: ['Grace Abara', 'Harbourline, contracts', 4], priya: ['Priya Menon', 'Calder and Finch', 5], tomas: ['Tomas Lindgren', 'Harbourline, operations', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => (id === 'nadia' ? 'You' : full(id).split(' ')[0]);
+const face = (id, size = 'ui-avatar--sm') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(' ').map((w) => w[0]).join('')}</span>`;
+const SECTIONS = ['Services', 'Fees and payment', 'Access and security', 'Quality', 'Insurance and damage', 'Length and ending', 'General'];
+const AGREEMENT = [ // [id, section, words], as sent to the customer on Wednesday 23 December
+  ['s1', 0, 'Harbourline cleans the offices at 40 Wharf Street, levels 2 and 3, every weekday after 6 pm.'],
+  ['s2', 0, 'Each visit covers desks, floors, kitchens and bathrooms. Bins are emptied and sorted for recycling.'],
+  ['s3', 0, 'Windows are cleaned inside and outside four times a year.'],
+  ['s4', 0, 'Harbourline brings all equipment and cleaning products.'],
+  ['f1', 1, 'The fee is $2,450 per month plus GST.'],
+  ['f2', 1, 'Invoices are sent on the first working day of the month and are due within 30 days.'],
+  ['f3', 1, 'Extra work costs $48 per hour. It starts only after the Client has agreed in writing.'],
+  ['f4', 1, 'The fee can rise once a year, on 1 July, by no more than 3%.'],
+  ['a1', 2, 'The Client gives Harbourline two access cards and the alarm code.'],
+  ['a2', 2, 'Harbourline reports a lost card on the same day and pays for the new one.'],
+  ['a3', 2, 'Cleaners do not open cupboards, move papers or use computers.'],
+  ['q1', 3, 'The Client reports a problem within 2 working days. Harbourline puts it right within 1 working day at no cost.'],
+  ['q2', 3, 'Both sides walk through the offices together every three months.'],
+  ['q3', 3, 'The same team cleans the offices wherever possible.'],
+  ['i1', 4, 'Harbourline holds public liability insurance of $10 million and workers compensation insurance.'],
+  ['i2', 4, 'Harbourline pays for damage caused by its cleaners. The Client reports damage within 5 working days.'],
+  ['e1', 5, 'This agreement starts on 1 February 2027 and runs for 12 months.'],
+  ['e2', 5, 'After that it continues from month to month until one side ends it.'],
+  ['e3', 5, 'Either side can end this agreement with 30 days of notice in writing.'],
+  ['e4', 5, 'On the last day Harbourline returns all cards and keys.'],
+  ['g1', 6, 'Both sides keep what they learn about each other confidential.'],
+  ['g2', 6, 'Changes to this agreement are valid only in writing.'],
+  ['g3', 6, 'The law of Victoria applies.'],
+].map(([id, sec, t]) => ({ id, sec, t }));
+/* Words that differ, as [{ k: 'same' | 'del' | 'ins', t }]. A change with only a space between two others joins them. */
+function words(a, b) {
+  const cut = (s) => s.match(/\s+|\$?\d+(?:[.,:]\d+)*%?|[\p{L}\p{N}'’-]+|[^\s]/gu) ?? [], A = cut(a), B = cut(b), n = A.length, m = B.length;
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const raw = []; let i = 0, j = 0, old = '', now = '';
+  const flush = () => { if (old || now) raw.push({ old, now }); old = now = ''; };
+  while (i < n || j < m) {
+    if (i < n && j < m && A[i] === B[j]) { flush(); const last = raw.at(-1); if (last && 'same' in last) last.same += A[i]; else raw.push({ same: A[i] }); i++; j++; }
+    else if (j >= m || (i < n && L[i + 1][j] >= L[i][j + 1])) old += A[i++]; else now += B[j++];
+  }
+  flush();
+  for (let x = 1; x < raw.length - 1; x++) if (/^\s+$/.test(raw[x].same ?? '') && 'old' in raw[x - 1] && 'old' in raw[x + 1]) { raw.splice(x - 1, 3, { old: raw[x - 1].old + raw[x].same + raw[x + 1].old, now: raw[x - 1].now + raw[x].same + raw[x + 1].now }); x--; }
+  raw.forEach((r, x) => { const gap = 'old' in r && r.old && r.now && /\s$/.test(r.old) && /\s$/.test(r.now); if (!gap) return; r.old = r.old.trimEnd(); r.now = r.now.trimEnd(); if (raw[x + 1]) raw[x + 1].same = ` ${raw[x + 1].same}`; }); // the space after both belongs to neither
+  return raw.flatMap((r) => ('same' in r ? [{ k: 'same', t: r.same }] : [r.old && { k: 'del', t: r.old }, r.now && { k: 'ins', t: r.now }].filter(Boolean)));
+}
+const marked = (segs) => segs.map((s) => (s.k === 'same' ? esc(s.t) : `<${s.k}>${esc(s.t)}</${s.k}>`)).join('');
+/* Clause numbers follow the order on the page */
+const numbers = (list) => { const n = {}, out = {}; for (const p of list) out[p.id] = `${p.sec + 1}.${n[p.sec] = (n[p.sec] ?? 0) + 1}`; return out; };
+const HEAD = '<h1>Cleaning agreement</h1><p class="for">Harbourline Cleaning and Calder and Finch Accountants</p>';
+/* ---- this option ---- */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const clock = (d) => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+const TODAY = ui.date.today(), isToday = (d) => d.toDateString() === TODAY.toDateString();
+const dayText = (d) => (isToday(d) ? 'Today' : `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`), when = (d) => `${dayText(d)}, ${clock(d)}`;
+/* Every save keeps the whole agreement. Built from the first save to the last. */
+const set = (doc, edits) => {
+  let out = doc.map((p) => ({ ...p }));
+  for (const [id, t, sec, after] of edits) {
+    const i = out.findIndex((p) => p.id === id);
+    if (t === null) out.splice(i, 1);
+    else if (after !== undefined) { const p = i >= 0 ? out.splice(i, 1)[0] : { id }; const a = out.findIndex((x) => x.id === after); out.splice(a + 1, 0, { ...p, sec, t: t ?? p.t }); }
+    else out[i].t = t;
+  }
+  return out;
+};
+const history = [];
+const save = (by, at, edits, more = {}) => { const doc = set(history.at(-1)?.doc ?? AGREEMENT, edits); history.push({ id: `v${history.length}`, by, at, doc, ...more }); };
+const D = (m, d, h, min) => new Date(2026, m - 1, d, h, min), T = Object.fromEntries(AGREEMENT.map((p) => [p.id, p.t]));
+const longAgo = () => { // 190 small saves in October and November
+  const pool = { f1: ['$2,600', '$2,520', '$2,380', '$2,420'], s1: ['5 pm', '7 pm', '6 pm', '6:30 pm'], s3: ['twice', 'three times', 'four times'], f3: ['$42', '$45', '$46'], i1: ['$5 million', '$20 million', '$10 million'], a1: ['three', 'four', 'two'], f4: ['2%', '4%', '5%'], e1: ['1 January', '15 January', '1 March'] };
+  const old = { f1: '$2,450', s1: '6 pm', s3: 'four times', f3: '$48', i1: '$10 million', a1: 'two', f4: '3%', e1: '1 February' }, ids = Object.keys(pool);
+  for (let i = 0; i < 190; i++) { const id = ids[(i * 5) % 8], to = pool[id][(i >> 3) % pool[id].length], day = Math.floor(i / 6), at = D(10, 12 + day + Math.floor(day / 5) * 2, 9 + (day * 3) % 8, 5 + (i % 6) * 9); save(['tomas', 'nadia', 'tomas', 'grace'][Math.floor(i / 6) % 4], at, [[id, T[id].replace(old[id], to)]]); }
+};
+const state = ui.state, LONG = !['few', 'none'].includes(state);
+if (LONG) longAgo();
+if (state !== 'none') {
+  save('tomas', D(12, 14, 10, 20), [['q1', 'The Client reports a problem by email. Harbourline puts it right as soon as possible.'], ['i1', 'Harbourline holds public liability insurance of $10 million.'], ['s1', T.s1], ['f3', T.f3], ['a1', 'The Client gives Harbourline two access cards.'], ['e1', T.e1], ['f1', 'The fee is $2,380 per month plus GST.'], ['s3', 'Windows are cleaned inside and outside twice a year.'], ['f2', 'Invoices are sent at the end of the month and are due within 14 days.'], ['f4', 'The fee can rise once a year.'], ['e3', 'Either side can end this agreement in writing.']], { name: 'First complete draft' });
+  save('grace', D(12, 17, 15, 2), [['q1', 'The Client reports a problem within 2 working days. Harbourline puts it right as soon as possible.']]);
+  save('grace', D(12, 17, 15, 21), [['i1', T.i1]]);
+  save('grace', D(12, 17, 15, 48), [['q1', T.q1], ['e3', T.e3], ['f4', T.f4]]);
+  save('nadia', D(12, 18, 11, 5), [['f1', T.f1]]);
+  save('tomas', D(12, 21, 9, 15), [['a1', T.a1], ['s1', 'Harbourline cleans the offices at 40 Wharf Street, level 2, every weekday after 6 pm.']]);
+  save('nadia', D(12, 23, 16, 5), [['s1', T.s1], ['s3', T.s3], ['f2', T.f2], ['f1', T.f1]], { name: 'Sent to Calder and Finch' });
+  save('priya', D(12, 28, 9, 32), [['s1', T.s1.replace('6 pm', '7 pm')], ['s3', T.s3.replace('four', 'six')], ['f1', T.f1.replace('2,450', '2,300')], ['f2', T.f2.replace('30', '45')], ['e3', T.e3.replace('30', '60')], ['q3', T.q3, 0, 's2'], ['q2', null], ['a4', 'Cleaners sign in at the front desk before each visit.', 2, 'a2']], { name: 'Returned by Calder and Finch' });
+  save('nadia', D(12, 28, 14, 10), [['f1', T.f1.replace('2,450', '2,400')], ['s3', T.s3], ['f2', T.f2.replace('30', '35')]]);
+} else save('nadia', D(12, 28, 14, 41), []);
+let versions = history.slice().reverse(), current = versions[0], at = versions.find((v) => v.name === 'Sent to Calder and Finch') ?? versions[0];
+let show = 'made', named = false, step = 0, shown = 14, open = new Set(), naming = null, denied = state === 'view-only', limit = state === 'plan-limit', failed = state === 'failed';
+const before = (v) => versions[versions.indexOf(v) + 1], label = (v) => (v === current ? 'Current version' : when(v.at));
+
+/* What differs between two versions, in the order of the newer one; what was taken out stands where it was */
+function compare(a, b) {
+  const A = new Map(a.map((p) => [p.id, p])), B = new Map(b.map((p) => [p.id, p])), nb = numbers(b), rows = b.map((p) => { const o = A.get(p.id); return { p, n: nb[p.id], o, kind: !o ? 'added' : o.sec !== p.sec ? 'moved' : o.t !== p.t ? 'changed' : 'same' }; });
+  a.forEach((p, i) => { if (B.has(p.id)) return; let k = i - 1; while (k >= 0 && !B.has(a[k].id)) k--; const where = k < 0 ? 0 : rows.findIndex((r) => r.p.id === a[k].id) + 1; rows.splice(where, 0, { p, n: '', o: p, kind: 'removed' }); });
+  return rows;
+}
+const count = (v) => { const b = before(v); return b ? compare(b.doc, v.doc).filter((r) => r.kind !== 'same').length : 0; };
+const did = (v) => { const n = count(v); return !before(v) ? 'Wrote the first version' : n ? `${many(n, 'paragraph')} changed` : 'No words changed'; };
+
+function draw() {
+  const now = at === current, prev = before(at), rows = show === 'clean' || (now && show === 'now') ? at.doc.map((p) => ({ p, n: numbers(at.doc)[p.id], kind: 'same' })) : show === 'now' ? compare(at.doc, current.doc) : prev ? compare(prev.doc, at.doc) : at.doc.map((p) => ({ p, n: numbers(at.doc)[p.id], kind: 'same' }));
+  let sec = -1, html = HEAD;
+  for (const r of rows) {
+    const where = r.p.sec; if (where !== sec) { sec = where; html += `<h2>${where + 1} ${SECTIONS[where]}</h2>`; }
+    const inside = r.kind === 'same' ? esc(r.p.t) : r.kind === 'added' ? `<ins>${esc(r.p.t)}</ins>` : r.kind === 'removed' ? `<del>${esc(r.p.t)}</del>` : marked(words(r.o.t, r.p.t));
+    const tag = r.kind === 'moved' ? `<span class="cl__tag">Moved here from ${SECTIONS[r.o.sec]}</span>` : '';
+    const back = show === 'now' && r.kind !== 'same' && !denied ? `<span class="cl__back"><button class="ui-btn ui-btn--sm" type="button" data-back="${r.p.id}">${icon('undo', 'sm')}${r.kind === 'added' ? 'Take this out' : r.kind === 'moved' ? 'Move it back' : 'Bring this back'}</button></span>` : '';
+    html += `<p class="cl" data-n="${r.n}"${r.kind === 'same' ? '' : ' data-change'}>${inside}${tag}${back}</p>`;
+  }
+  $('#doc').innerHTML = html;
+  const n = $$('[data-change]').length; step = Math.min(step, Math.max(n - 1, 0));
+  $('#title').innerHTML = now ? `<b>Cleaning agreement</b><small>Current version, saved ${when(at.at).replace('Today, ', '')}</small>` : `<b>${esc(at.name ?? when(at.at))}</b><small>${at.name ? `${when(at.at)}, ` : ''}${esc(full(at.by))}. An earlier version of Cleaning agreement</small>`;
+  const restore = now ? '' : denied ? '<span class="ui-small ui-muted">Editors can restore versions. Ask Grace Abara.</span>' : '<button class="ui-btn ui-btn--primary" type="button" data-restore>Restore this version</button>';
+  $('#act').innerHTML = now ? '' : `<button class="ui-btn" type="button" data-now>Go to current</button>${restore}`;
+  $('#foot').innerHTML = `<button class="ui-btn" type="button" id="open" data-ui-dialog="sheet">${icon('history')}Versions</button>${restore}`;
+  $$('#show button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.value === show); b.hidden = now && b.dataset.value === 'now'; });
+  const since = compare(at.doc, current.doc).filter((r) => r.kind !== 'same').length;
+  $('#legend').innerHTML = show === 'clean' ? (now ? '' : `${many(since, 'paragraph')} changed since`) : show === 'now' && !now ? (n ? `<del>Crossed out</del> was here then. <ins>Underlined</ins> came later.` : 'The same as the current version') : !prev ? 'The first version' : n ? `${esc(first(at.by))} changed ${many(n, 'paragraph')}` : 'No words changed';
+  $('#step').hidden = !n; mark(false); list();
+}
+function mark(go = true) { const all = $$('[data-change]'); all.forEach((c, i) => c.classList.toggle('is-on', i === step)); $('#stepn').textContent = all.length ? `${step + 1} of ${all.length}` : ''; if (go) all[step]?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+
+function list() {
+  const panel = $('#panel'), keep = $('#stage') && ($('#home').scrollTop || $('#away').scrollTop);
+  if (failed) { panel.innerHTML = `<div class="side__head"><h2>Versions</h2></div><div class="ui-empty"><h3>The versions did not load</h3><p>They are safe. Check your connection and try again.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-retry>Try again</button></div></div>`; return; }
+  let html = `<div class="side__head"><h2>Versions</h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="named" ${named ? 'checked' : ''}><span>Named only</span></label></div>`, day = '', rows = 0, cut = false;
+  const edge = new Date(2026, 10, 28), pool = versions.filter((v) => (!named || v.name || v === current) && (!limit || v.at >= edge));
+  for (let i = 0; i < pool.length; i++) {
+    if (rows >= shown) { cut = true; break; }
+    const v = pool[i], d = isToday(v.at) ? 'Today' : v.at >= D(12, 1, 0, 0) ? `${DAY[v.at.getDay()]} ${v.at.getDate()} ${MON[v.at.getMonth()]}` : `${v.at.getMonth() === 10 ? 'November' : 'October'} 2026`;
+    if (d !== day) { day = d; html += `<h3 class="day">${d}</h3>`; }
+    const kids = []; while (!v.name && v !== current && pool[i + 1] && !pool[i + 1].name && pool[i + 1].by === v.by && pool[i + 1].at.toDateString() === v.at.toDateString()) kids.push(pool[++i]);
+    html += item(v, d); rows++;
+    if (kids.length) { const o = open.has(v.id) || kids.includes(at); html += `<button class="saves" type="button" aria-expanded="${o}" data-saves="${v.id}">${many(kids.length, 'save')} before that${icon('chevron-down', 'sm')}</button>`; if (o) html += kids.map((k) => item(k, d, true)).join(''); }
+  }
+  html += `<div class="side__foot">${cut ? '<button class="ui-btn ui-btn--block" type="button" data-older>Show older versions</button>' : ''}${limit ? '<p style="margin:0 0 10px"><b style="color:var(--text)">Your plan shows the last 30 days.</b> 190 older versions are kept. With Business you can open them again.</p><button class="ui-btn ui-btn--block" type="button" data-plan>See the Business plan</button>' : state === 'none' ? 'Versions are saved by themselves while you write. Name one to find it again.' : cut ? `${versions.length} versions since 12 October` : named ? 'Name a version from its menu to keep it here.' : 'This is the first version.'}</div>`;
+  panel.innerHTML = html; $('#home').scrollTop = $('#away').scrollTop = keep;
+}
+function item(v, day, sub = false) {
+  if (naming === v.id) return `<form class="name" data-name="${v.id}"><label class="ui-label" for="vn">Name for ${esc(label(v))}</label><input class="ui-input" id="vn" maxlength="60" value="${esc(v.name ?? '')}" placeholder="Sent to customer"><div class="name__foot"><button class="ui-btn ui-btn--sm">Save name</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-noname>Cancel</button></div></form>`;
+  const time = day.endsWith('2026') ? when(v.at) : clock(v.at), title = v === current ? 'Current version' : v.name ?? time, line = v === current || v.name ? `${time}, ${first(v.by)}` : first(v.by);
+  return `<div class="ver${sub ? ' ver--sub' : ''}"><button class="ver__go" type="button" data-v="${v.id}"${v === at ? ' aria-current="true"' : ''}>${sub ? '' : face(v.by)}<span><b>${esc(title)}</b><br><small>${v.from ? `${esc(line)}. ${esc(v.from)}` : `${esc(line)}. ${did(v)}`}</small></span></button>${denied ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-ui-menu="more" data-ui-align="end" data-more="${v.id}" aria-label="More for ${esc(title)}, ${time}">${icon('more', 'sm')}</button>`}</div>`;
+}
+const pick = (v, keep) => { at = v; step = 0; draw(); if (keep) $(`[data-v="${v.id}"]`)?.focus({ preventScroll: true }); $('#stage').scrollTop = 0; ui.say(`${label(v)}. ${$('#legend').textContent}`); };
+/* Going back never removes anything: it adds a version on top */
+function add(doc, from, text) {
+  const was = { versions: versions.slice(), current, at, show };
+  current = { id: `v${versions.length}`, by: 'nadia', at: new Date(2026, 11, 28, 14, 45), doc, from }; versions = [current, ...versions];
+  if (at === was.current) at = current;
+  ui.toast(text, { at: 'left', action: 'Undo', ms: 10000, onAction() { ({ versions, current, at, show } = was); draw(); } });
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.v) { const v = versions.find((x) => x.id === d.v); pick(v, true); if ($('#sheet').open) ui.close('sheet'); }
+  else if (d.step) { const n = $$('[data-change]').length; step = (step + +d.step + n) % n; mark(); }
+  else if ('now' in d) { pick(current); $('#stage').focus({ preventScroll: true }); }
+  else if ('restore' in d) { const v = at; add(v.doc.map((p) => ({ ...p })), `Restored from ${when(v.at)}`, `Restored ${v.name ? `“${v.name}”` : when(v.at)}. The version before is still in the list.`); at = current; show = 'made'; draw(); $('#stage').scrollTop = 0; $('#stage').focus({ preventScroll: true }); }
+  else if (d.back) {
+    const old = at.doc.find((p) => p.id === d.back), doc = current.doc.filter((p) => p.id !== d.back), i = current.doc.findIndex((p) => p.id === d.back);
+    if (old) { const same = i >= 0 && current.doc[i].sec === old.sec; let k = at.doc.indexOf(old) - 1; while (k >= 0 && !doc.some((p) => p.id === at.doc[k].id)) k--; doc.splice(same ? i : k < 0 ? 0 : doc.findIndex((p) => p.id === at.doc[k].id) + 1, 0, { ...old }); }
+    add(doc, `One paragraph from ${dayText(at.at)}`, old ? 'One paragraph is back as it was. Everything else stayed.' : 'The paragraph is out. Everything else stayed.'); const y = $('#stage').scrollTop; draw(); $('#stage').scrollTop = y; ($$('[data-back]')[step] ?? $('#stage')).focus({ preventScroll: true });
+  }
+  else if (d.saves) { const o = b.getAttribute('aria-expanded') === 'true'; open[o ? 'delete' : 'add'](d.saves); if (o) { const v = versions.find((x) => x.id === d.saves); if (at !== v && at.by === v.by && at.at.toDateString() === v.at.toDateString()) { pick(v); } } list(); $(`[data-saves="${d.saves}"]`)?.focus({ preventScroll: true }); }
+  else if ('older' in d) { const last = $$('.ver__go').length; shown += 14; list(); $$('.ver__go')[last]?.focus(); }
+  else if ('noname' in d) { const id = naming; naming = null; list(); $(`[data-more="${id}"]`)?.focus(); }
+  else if ('retry' in d) { failed = false; draw(); }
+  else if ('plan' in d) ui.toast('Would open the plans page');
+  else if (d.more) { const v = versions.find((x) => x.id === d.more); $('#more').dataset.for = d.more; $('#more [data-do="name"] span').textContent = v.name ? 'Change the name' : 'Name this version'; $('#more [data-do="unname"]').hidden = !v.name; }
+  else if (d.do) { const v = versions.find((x) => x.id === $('#more').dataset.for); if (d.do === 'name') { naming = v.id; list(); setTimeout(() => $('#vn')?.focus(), 30); } if (d.do === 'copy') ui.toast(`Copy made: “Cleaning agreement, ${dayText(v.at).toLowerCase()}”`); if (d.do === 'unname') { const was = v.name; v.name = undefined; draw(); ui.toast(`Name removed. The version stays.`, { at: 'left', action: 'Undo', onAction() { v.name = was; draw(); } }); } }
+  else if (b.id === 'leave') ui.toast('Would go back to writing');
+});
+document.addEventListener('submit', (e) => { const f = e.target.closest('[data-name]'); if (!f) return; e.preventDefault(); const v = versions.find((x) => x.id === f.dataset.name), t = $('#vn').value.trim(); v.name = t || undefined; naming = null; draw(); $(`[data-v="${v.id}"]`)?.focus({ preventScroll: true }); ui.say(t ? `Named ${t}` : 'No name'); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && naming) { e.preventDefault(); const id = naming; naming = null; list(); $(`[data-more="${id}"]`)?.focus(); return; } const go = e.target.closest?.('.ver__go'); if (go && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const all = $$('.ver__go'); all[all.indexOf(go) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); } if (e.key === 'F7') { e.preventDefault(); $(`[data-step="${e.shiftKey ? -1 : 1}"]`).click(); } });
+document.addEventListener('change', (e) => { if (e.target.id === 'named') { named = e.target.checked; list(); $('#named').focus(); ui.say(`${$$('.ver__go').length} versions`); } });
+$('#show').addEventListener('ui:change', (e) => { show = e.detail.value; step = 0; draw(); });
+/* On a phone the same list opens as a sheet */
+const small = matchMedia('(max-width: 860px)'), place = () => (small.matches ? $('#away') : $('#home')).append($('#panel')); small.addEventListener('change', place); place();
+if (state === 'current') at = current;
+if (state === 'compare-with-now') show = 'now';
+if (state === 'named-only') named = true;
+if (failed) at = current;
+draw();
+if (small.matches && ['named-only', 'plan-limit', 'failed', 'none'].includes(state)) $('#open').click();
+if (state === 'restored') { $('[data-restore]').click(); }
+if (state === 'one-paragraph-back') { show = 'now'; draw(); $('[data-back="f1"]').click(); }
+</script>
+</body>
+</html>

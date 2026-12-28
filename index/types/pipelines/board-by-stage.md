@@ -4,12 +4,12 @@
 One column per stage with its total. Drag a deal to the next column.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/pipelines.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams with three to six clear stages and up to about 60 open deals, who want to see the whole pipeline together.
 - Avoid when: There are hundreds of small deals, or the question is what to do today or what comes in this month.
 - Gains: Shows where the money sits at a glance; Moving a card is the whole update; Deals with a missed or missing next step stand out
-- Costs: Long columns hide most of their cards; Cards show few details and cannot be compared; Says nothing about when money comes in
+- Costs: Long columns hide most of their cards; Cards show few details and cannot be compared; Gives no total per month, only a close date per deal
 - Seen in: Pipedrive, HubSpot, Attio
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/board-by-stage.html (add `?state=needs-attention`, `?state=folded`, `?state=many`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/board-by-stage.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/pipelines/previews/board-by-stage-phone.jpg)
@@ -34,11 +34,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Cards are not ordered by hand. Order: overdue activity, today by time, nothing planned, then by date. The column menu can change it for all columns to value, close date or longest in stage
 - Needs attention keeps deals with an overdue activity, with none, or that are longer in their stage than its limit (here 14, 21, 28 and 21 days)
-- With a filter on, a column says 3 of 8 and its total counts the 3
+- With a filter on, a column says 3 of 8 and its total counts the 3. The line under the title does the same for the whole board
 - Another currency: the card shows both amounts, totals use the converted one, and the opened deal gives the rate
 - 20 cards per column, then a button for 20 more
 - A mouse drags after 4 px. A finger holds for 0.3 s first, so scrolling never moves a deal
 - A folded column keeps its name, number and total, and still takes cards
+- Sorted by close date, every card also shows that date, in red with the word passed when it is over
 
 ## States
 
@@ -47,6 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Folded: narrow column with its text turned
 - No deals: a picture, one sentence on how it works, and Add a deal
 - Lost without a reason: the dialog stays and says Choose a reason
+- Search finds nothing: one message in place of the columns, with Show all deals
 
 ## Keyboard
 
@@ -89,3 +91,11 @@ Columns are 84 percent wide and snap, so the next one shows at the edge. The car
 - [Deal list by next activity](https://mj1618.github.io/handfeel-ui-library/index/types/pipelines/list-by-next-step.md): Deals listed by what to do next and when: overdue, today, nothing planned, later.
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Mobile board, one column at a time](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/one-column-at-a-time.md) in Kanban boards: Tabs pick one column. Each card has a button that sends it to the next.
+
+## Tested by agents, not by people
+
+- Feel: Quick for moving and closing deals, and forgotten ones stand out. It has no answer about months or about last week.
+- Reached 6 of 10 goals, 3 presses on average, ease 4.3 of 7
+- Easy: Moving a deal is one drag, or two presses in its menu; Deals without a next activity say so on the card; A deal marked as won came back in place with one press on Undo
+- Hard: What a month is worth: sorting by close date shows dates, not a sum; On a phone, later stages are swipes away
+- Verdict: ship

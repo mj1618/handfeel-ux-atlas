@@ -4,12 +4,12 @@
 All views are listed on the left with live counts: favourites, mine and shared.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Help desks, approvals and sales teams that work through queues all day on a wide screen.
 - Avoid when: The product already has a wide sidebar, or the table needs every pixel.
 - Gains: One press to any of 20 views; Counts of all queues at a glance; Long names fit better than in tabs
-- Costs: Costs about 250 px of the table; Two sidebars side by side in many products; Grows into a long list nobody tidies
+- Costs: Costs about 250 px of the table; Two sidebars side by side in many products; Grows into a long list nobody tidies; No search: past 20 views people scroll and fold
 - Seen in: Airtable, Zendesk
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/views-in-the-sidebar.html (add `?state=changed`, `?state=folded`, `?state=first-use`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-in-the-sidebar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/tables/saved-views/previews/views-in-the-sidebar-phone.jpg)
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A view stands in one section only: favourite first, then mine, then shared
 - Rows are dragged into order inside their section. Moving between sections is done by starring or sharing, never by dragging
 - Closed sections and the hidden column are remembered
+- The Columns button here only shows and hides: a new column goes to the end. Add the column chooser panel or the column header menu when the order matters
 
 ## States
 
@@ -58,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Below 860 px the column goes away. The title becomes a button that opens the same list as a sheet, with the menu button of each row always visible.
+Below 860 px the column goes away. The title becomes a button that opens the same list as a sheet, with the menu button of each row always visible. The heading and the cross of the sheet stay in place while the list scrolls.
 
 ## Accessibility
 
@@ -87,3 +88,12 @@ Below 860 px the column goes away. The title becomes a button that opens the sam
 - [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
 - [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
 - [Contextual sidebar items](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/there-when-needed.md) in Sidebars: An item appears in the menu only while something is waiting in it.
+
+## Tested by agents, not by people
+
+- Feel: The fastest for jumping between many lists. You pay for it with a quarter of the width.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.8 of 7
+- Easy: One press for any view, also the hard one, with no menu and no typing; All counts in sight, so it shows where work waits; Private views carry a lock, changed ones a dot; The menu of a row works without opening the view
+- Hard: At 1280 px the last column of the standard table was cut off and had to be scrolled to; 21 views are longer than an 800 px high screen, and there is no search; On a phone it is a long sheet that needs a scroll; Columns can be shown and hidden, but not put in order
+- Still open: No search in the list: add one, or use the dropdown, for more than about 25 views; Demo: views are forgotten when the page is loaded again
+- Verdict: ship

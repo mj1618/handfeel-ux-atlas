@@ -46,12 +46,12 @@ The newest signed update is the page: On track or At risk, one sentence, the rea
 
 ### 4. Project tool tiles (`project-tool-tiles`)
 
-Status, tasks, messages, files, calendar and budget each get a tile with the latest lines. Best for: Mixed groups: clients, volunteers, classes, small offices that use a project tool now and then. Avoid when: People live in one tool all day, or the project has more than about eight tools. In the test: Plain and calm. Nothing is explained and nothing needs to be, and every answer was one press away.
+Status, tasks, messages, files, calendar and budget each get a tile with the latest lines. Best for: Mixed groups: clients, volunteers, classes, small offices that use a project tool now and then. Avoid when: People live in one tool all day, or the project has more than about eight tools. In the test: Plain and calm. Nothing is explained and nothing needs to be, and no answer was more than one press away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-tool-tiles.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-tool-tiles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-tool-tiles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/project-tool-tiles.html)
 
 ### 5. Key figures overview (`project-figures-overview`)
 
-Four big figures: done, late, launch date, budget. Press one to see what is behind it. Best for: Leads who answer for a date and a budget, where tasks and costs are recorded every week. Avoid when: Tasks are not ticked off reliably, or the work is loose and has no dates. In the test: Precise. You see where it hurts, press it and get the list. Your own work feels like an afterthought.
+Four big figures: done, late, launch date, budget. Press one to see what is behind it. Best for: Leads who answer for a date and a budget, where tasks and costs are recorded every week. Avoid when: Tasks are not ticked off reliably, or the work is loose and has no dates. In the test: Precise. You see where it hurts, press it and get the list. Files feel like an afterthought.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/project-figures-overview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-figures-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/previews/project-figures-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/projects/project-home-pages/project-figures-overview.html)
 
 ### 6. Files with a readme (`readme-and-files`)
@@ -77,31 +77,31 @@ Folders and files come first, and the readme below them explains where to start.
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for People who are new to the project, or when you do not know who will visit: **Project brief with key links**. The only one that showed purpose and checks without a press on a desktop, and the drawings were one press away at both widths.
-- Best for A team that works in the project every day: **Task list with a details panel**. Own task ticked and the most overdue one found with one press each at both widths, without scrolling. It was the weakest for a newcomer on a phone.
-- Best for Managers and clients who only want to know how it is going: **Latest status update first**. New day, old day and reason were read with no press at 1280 and 390 px. No other option managed that.
-- Best for Mixed groups, and people who mostly use a phone: **Project tool tiles**. The only one where all five goals took one press at both widths. Four of them needed no scrolling on a phone.
-- Best for A lead who looks for what is overdue, moved or over budget: **Key figures overview**. The figure names the age of the oldest task before any press, and one press shows its owner. Own tasks and files needed half a screen of scrolling.
-- Best for Projects whose result is the files themselves: **Files with a readme**. It names the version that counts and opens it with one press on a desktop. It was slower than the others for state and own tasks.
+- Best for People who are new to the project, or when you do not know who will visit: **Project brief with key links**. Purpose and checks were on the first desktop screen without a press, and drawings and money were one press away at both widths.
+- Best for A team that works in the project every day: **Task list with a details panel**. The open tasks are there when the page opens, and one press on Late named who is furthest behind, on a phone too. It was the weakest for a newcomer on a phone.
+- Best for Managers and clients who only want to know how it is going: **Latest status update first**. State, new day and reason were read with no press at 1280 and 390 px. Every other option needed one or two.
+- Best for Mixed groups, and people who mostly use a phone: **Project tool tiles**. The only one where no goal took more than one press at either width. On a phone files and budget need scrolling.
+- Best for A lead who looks for what is overdue, moved or over budget: **Key figures overview**. Overdue work, the moved date and the money each opened from their own figure with one press at both widths. Files took two.
+- Best for Projects whose result is the files themselves: **Files with a readme**. It names the version that counts and opens it with one press on a desktop, two on a phone. The state is easy to miss on a desktop.
 
 Goals:
-1. You join on Monday. Find out what all this is meant to achieve, and how anyone will know it succeeded.
-2. A customer asks when they can use it. Say the day, whether it slipped, and the reason.
-3. Open the most recent drawings by the designer.
-4. Deal with the most urgent thing that is waiting for you personally, and cross it off.
-5. Hard one: somebody is holding everything up. Who has the piece of work that is most overdue?
+1. A newcomer asks the point of it all, and how success is judged.
+2. The boss rings: are we okay, which day do we finish, and what went wrong?
+3. Find out who is furthest behind and with what, to have a word.
+4. Get the designer's latest drawings, not an old copy.
+5. Hard one: how much can we promise to somebody new, once every bill on its way is paid?
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Project brief with key links | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1 | 5/5 | 5.6 | 0 |
-| Task list with a details panel | 5/5 | 1 | 5/5 | 6 | 5/5 | 1.6 | 5/5 | 5.4 | 0 |
-| Latest status update first | 5/5 | 1 | 5/5 | 5.4 | 5/5 | 1.6 | 5/5 | 5.4 | 0 |
-| Project tool tiles | 5/5 | 1 | 5/5 | 6.6 | 5/5 | 1 | 5/5 | 6.4 | 0 |
-| Key figures overview | 5/5 | 1 | 5/5 | 5.6 | 5/5 | 1.6 | 5/5 | 5.6 | 0 |
-| Files with a readme | 5/5 | 1.2 | 5/5 | 5.4 | 5/5 | 1.6 | 5/5 | 5 | 0 |
+| Project brief with key links | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1 | 5/5 | 6 | 0 |
+| Task list with a details panel | 5/5 | 1 | 5/5 | 5.8 | 5/5 | 1.6 | 5/5 | 5 | 0 |
+| Latest status update first | 5/5 | 1.2 | 5/5 | 5.8 | 5/5 | 1.4 | 4/5 | 5.4 | 1 |
+| Project tool tiles | 5/5 | 0.8 | 5/5 | 6.4 | 5/5 | 0.8 | 5/5 | 6 | 0 |
+| Key figures overview | 5/5 | 1.2 | 5/5 | 6.4 | 5/5 | 1.2 | 5/5 | 6.2 | 0 |
+| Files with a readme | 5/5 | 1 | 5/5 | 5.4 | 5/5 | 1.4 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 
-[Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
+[Project management pages](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Tabs](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [Page headers](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md), [Status badges](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md), [Task lists and task pages](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists.md), [Kanban boards](https://mj1618.github.io/handfeel-ui-library/index/types/kanban.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ui-library/index/types/gantt.md), [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=project-home-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages.json

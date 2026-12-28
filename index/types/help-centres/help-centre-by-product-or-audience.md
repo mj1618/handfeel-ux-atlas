@@ -4,7 +4,7 @@
 First pick your product or your role; then you see only the articles that fit.
 
 One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Several products that differ a lot, or groups with other needs, such as guests and hosts.
 - Avoid when: One product, or articles that are mostly the same for all.
@@ -48,7 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Article for the wrong product
 - Serial number not known: says how it starts
 - By audience: three roles
-- Nothing found within this product: send it as a question
+- Nothing has all the words: the closest ones, with a line that says so. Nothing at all: send it as a question
 
 ## Keyboard
 
@@ -84,4 +84,12 @@ Products are lines with a small drawing. The topics of the chosen product fold, 
 - [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md): Eight topics as cards, each with the three articles people read most.
 - [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md): One large search field on top; the best answer appears in full while you type.
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md): Show people which account or company they are in, and let them change it safely.
-- [Help from your order](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
+- [Help with an order](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
+
+## Tested by agents, not by people
+
+- Feel: One question first, then a short list in which everything fits your model.
+- Reached 8 of 10 goals, 2.8 presses on average, ease 4.9 of 7
+- Easy: Only the right one of ink and toner is offered; A link for another model says so and offers the fitting article; A wrong serial number is explained
+- Hard: One press more for everything; On a phone the topics are folded, so it is two more
+- Verdict: ship

@@ -93,6 +93,7 @@ The four figures become two by two. The request box becomes a bar at the bottom,
 - [Reviews with rating breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/reviews-with-spread.md) in Ratings and reviews: The average, a bar for each star, and the reviews. Press a bar to read only those.
 - [One-page profile with sections](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/one-page-profile-with-sections.md): Everything on one long page: about, work, services and reviews under each other.
 - [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md): Judge a home, room, vehicle or thing to hire from its page, then ask for it, book it or go and see it.
+- [Testimonials and social proof](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections.md): Let visitors check that others like them were happy, before they sign up or buy.
 
 ## Tested by agents, not by people
 

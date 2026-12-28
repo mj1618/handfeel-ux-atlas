@@ -105,7 +105,7 @@ The sentence becomes a small form of three lines. The hour line spans the full w
 
 - Feel: Feels like a helpful friend: when to leave and when you are back. But every question starts with setting day and hours.
 - Reached 10 of 10 goals, 2.8 presses on average, ease 4.9 of 7
-- Easy: After choosing 7 pm only what can still be reached is left, with the time to be home; Starting in Alderton on foot found the vinyl night and said it ends 15 minutes too late
+- Easy: After choosing 7 pm only what can still be reached is left, with the time to be home; Starting in Alderton on foot found the vinyl night and said you would be back 15 minutes too late
 - Hard: The hours stay from the last day, so tomorrow morning needs two settings; No pictures and no advice: weak for people without a plan; Six settings for a certain day in another town
 - Still open: Travel times in the demo are estimates; a real page needs a route service; Shows one day at a time
 - Verdict: ship-with-caveats

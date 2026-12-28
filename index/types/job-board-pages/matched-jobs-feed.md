@@ -4,12 +4,12 @@
 Jobs picked for you, each with what fits and what does not.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: People who come back, on boards that know what they want and can do.
 - Avoid when: It is a first visit without a profile, there are few jobs, or you cannot say why a job was picked.
 - Gains: No searching: 15 of 39 jobs, best fit first; What is missing is said before anybody writes an application; "Not for me" makes the next list better; The jobs left out are listed too, with the reason
-- Costs: Needs a profile before it can do anything; A wrong rule keeps good jobs away from somebody who never finds out why; Every job must have facts that can be checked; Cards are tall: three fit on a screen
+- Costs: Needs a profile before it can do anything; A wrong rule keeps good jobs away from somebody who never finds out why; Every job must have facts that can be checked; Cards are tall: on a phone the jobs that were left out start six screens down
 - Seen in: LinkedIn, Welcome to the Jungle
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/matched-jobs-feed.html (add `?state=not-for-me`, `?state=none-today`, `?state=nothing-fits`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/matched-jobs-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/matched-jobs-feed-phone.jpg)
@@ -100,3 +100,12 @@ Rebuild it with the product's own components. Not tested yet.
 - [Job search with filters](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-search-with-filters.md): Search by word and town, then tick pay, hours and team to shorten the list.
 - [Matching questionnaire directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
 - [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant when the profile is right: the reasons replace reading. Somebody who wants something else is almost lost.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.8 of 7
+- Easy: The fitting job was the second card, with five reasons and one open question; Saving is on the card
+- Hard: A full-time developer job was only in the list of jobs left out, behind 15 cards; The "Is this you?" lines are questions that cannot be answered on the card; The result depends on a profile that was already filled in
+- Still open: "Is this you?" cannot be answered, so the same question comes back on the next card
+- Verdict: ship-with-caveats

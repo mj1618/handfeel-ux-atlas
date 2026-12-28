@@ -90,7 +90,7 @@ It fills the screen. First the topics as rows with the line “Only for you. Cha
 
 - Feel: Light and quick on a computer, because the page itself is the proof. On a phone that proof is hidden.
 - Reached 9 of 9 goals, 2.2 presses on average, ease 6.1 of 7
-- Easy: One press changes it and you see the result; Closing puts you back where you were, with nothing to confirm; On a phone Back goes from a topic to the list, then to the orders
+- Easy: One press changes it and you see the result; Closing puts you back where you were, with nothing to confirm; A taken shortcut names the command that has it and offers two ways on
 - Hard: On a phone you see the effect only after closing; No Undo for a single change, only choosing again or Reset for the topic; No search, and little room for more topics
 - Still open: The hard goal has no result at 390 px: nothing in the phone version can be given a wrong value
 - Verdict: ship

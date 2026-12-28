@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Scroll to the section and press the button of the line.
-2. Change turns that one row into its form, filled in, with the focus in the first field. Save closes it and the row says "Saved" with Undo for 8 seconds. Only one form is open at a time.
+2. Change turns that one row into its form, filled in, with the focus in the first field, or in Street for an address. Save closes it and the row says "Saved" with Undo for 8 seconds. Only one form is open at a time.
 3. Press an order: it opens under its row with day, steps, actions, tracking history, goods and facts. Pressing the row again closes it. One order is open at a time.
 4. Switches work at once, without Save.
 
@@ -45,8 +45,10 @@ Rebuild it with the product's own components.
 - An address or card the subscription uses cannot be removed. The form says so and says what to do first. Others have Remove at the far end of the form, with Undo instead of a question.
 - Cancelling the subscription and closing the account are ordinary lines in their sections: "Active. Cancel any time, no fee" with Cancel at the end.
 - A changed address counts for the next deliveries. Orders keep the address they were sent to, and the row says "Order 10482 still goes to Flat 3, 41 Ferncliffe Road" until it has arrived.
-- "Add an address" inside the subscription's delivery address makes the new one the delivery address at once: "Your subscription now goes to 18 Harbour Lane".
+- "Add an address" asks "Send my subscription here", not ticked, with the address it goes to now. Added from inside the subscription's delivery address, the new one is used at once: "Your subscription now goes to 12 Long Street".
 - For half a second after a change, further presses are ignored, so a double press or a held Enter changes one thing, not two.
+- A postcode fills in the state, which can still be changed. Without a state an address is not saved.
+- A pause counts only deliveries that would have come: after a skip it starts from the one after it. A skipped delivery stays skipped when the pause ends.
 
 ## States
 
@@ -97,8 +99,8 @@ The section name goes above its content. Label and value stand on top of each ot
 
 ## Tested by agents, not by people
 
-- Feel: Honest and plain. You scroll instead of navigating, and changes happen where you are looking.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6.3 of 7
-- Easy: The address took two presses, one fewer than everywhere else; Nothing to come back from after a change
-- Hard: The page is 2,788 px long on a phone, more than three screens; All sections look alike, so the eye has to read headings
+- Feel: Plain and honest. You scroll instead of navigating, and changes happen where you are looking.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6 of 7
+- Easy: A new address in two presses, with the old one in sight until you save; No page or drawer to come back from
+- Hard: 2,724 px long at 390 px, over three screens; Only three orders show, so an older one needs Show all first; Two address lines, one for the subscription and one in the address book: you have to read which is which
 - Verdict: ship

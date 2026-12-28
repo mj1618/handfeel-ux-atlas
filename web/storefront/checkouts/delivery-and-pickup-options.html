@@ -109,14 +109,14 @@
   const pic = (name) => `<svg class="ui-art pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-${name}"/></svg>`;
   const lineList = () => `<ul class="lines">${ITEMS.map((i) => `<li>${pic(i.pic)}<div><b>${i.name}</b><small>${i.note}${i.qty > 1 ? `, ${i.qty} of them` : ''}</small></div><span class="ui-num">${money(i.qty * i.each)}</span></li>`).join('')}</ul>`;
   const goods = () => ITEMS.reduce((n, i) => n + i.qty * i.each, 0);
-  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}.${byId('ok') ? '' : ' What you typed is kept.'}`); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (!a) return; e.preventDefault(); ui.toast(`This would open ${a.dataset.away}.${byId('ok') ? '' : ' What you typed is kept.'}`, { kind: 'info' }); });
   /* A message that appears while the mouse button is down would move the button away from under it, so it waits for the click */
   let pressed = false; const settled = (fn) => { if (pressed) addEventListener('pointerup', () => setTimeout(fn, 30), { once: true }); else fn(); };
   addEventListener('pointerdown', () => { pressed = true; }, true); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { pressed = false; }, true);
 
   /* ---- Every way to get the parcel, told as a day and a price. The postcode decides which exist ---- */
   const main = byId('main');
-  const AREAS = { 3065: ['Fitzroy, VIC', 'near'], 3056: ['Brunswick, VIC', 'near'], 4000: ['Brisbane City, QLD', 'far'], 6799: ['Christmas Island, WA', 'none'] };
+  const AREAS = { 3065: ['Fitzroy, VIC', 'near'], 3000: ['Melbourne, VIC', 'near'], 3056: ['Brunswick, VIC', 'near'], 4000: ['Brisbane City, QLD', 'far'], 6799: ['Christmas Island, WA', 'none'] };
   const SPOTS = [
     ['Smith Street Newsagency', '212 Smith Street, open until 7 pm', '400 m'],
     ['Parcel lockers, Fitzroy Pool', '160 Alexandra Parade, open day and night', '900 m'],
@@ -131,7 +131,7 @@
   const DAYS = ['Wed 30 December', 'Thu 31 December', 'Sat 2 January'];
   const w = { pc: '3065', way: 'post', spot: null, slot: null, sort: 'soon', full: SLOTS.map((s) => [...s[2]]) };
   const val = (x) => typeof x === 'function' ? x() : x, free = (n) => n ? money(n) : 'Free';
-  const area = () => AREAS[w.pc] || (/^\d{4}$/.test(w.pc) ? [w.pc[0] === '3' ? 'Victoria' : 'Australia', 'far'] : null);
+  const area = () => AREAS[w.pc] || (/^\d{4}$/.test(w.pc) ? [['NT', '', 'NSW', 'VIC', 'QLD', 'SA', 'WA', 'TAS'][w.pc[0]] || 'Australia', 'far'] : null);
   const offered = () => WAYS.filter((x) => area()?.[1] === 'near' || (area()?.[1] === 'far' && !x.near)).sort((a, b) => w.sort === 'soon' ? a.rank - b.rank : a.price - b.price || a.rank - b.rank);
   const chosen = () => offered().find((x) => x.id === w.way);
   function more(x) {
@@ -179,17 +179,18 @@
   });
 
   /* ---- After Continue: only what the chosen way still needs. Collecting asks for no address ---- */
-  const two = byId('two'), p = { email: '', name: '', street: '', phone: '', number: '', exp: '', cvc: '' };
+  const two = byId('two'), p = { email: '', name: '', street: '', suburb: '', phone: '', number: '', exp: '', cvc: '' };
   const collects = () => ['shop', 'spot'].includes(chosen()?.id), digits = (v) => v.replace(/\D/g, '');
   const ASK = {
     email: ['Email', 'type="email" autocomplete="email"', (v) => /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? '' : 'Enter a complete address, such as noor@example.com'],
     name: ['Full name', 'autocomplete="name"', (v) => v ? '' : 'Enter a full name'],
     phone: ['Mobile', 'type="tel" autocomplete="tel"', (v) => digits(v).length >= 8 ? '' : 'Enter a mobile number', 'We text you when it is ready.'],
     street: ['Street address', 'autocomplete="street-address"', (v) => !v ? 'Enter a street and number' : /\d/.test(v) ? '' : 'Add the house number'],
+    suburb: ['Suburb', 'autocomplete="address-level2"', (v) => v ? '' : 'Enter a suburb or town'],
     number: ['Card number', 'inputmode="numeric" autocomplete="cc-number" maxlength="23"', (v) => digits(v).length >= 15 ? '' : 'Enter all digits of the card number'],
     exp: ['Expiry date', 'inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7"', (v) => /^(0[1-9]|1[0-2])\d\d$/.test(digits(v)) && +digits(v).slice(2) >= 27 ? '' : 'Use a date in the future, such as 04 / 28'],
     cvc: ['Security code', 'inputmode="numeric" autocomplete="cc-csc" maxlength="4"', (v) => digits(v).length >= 3 ? '' : 'Enter the 3 digits on the back'] };
-  const asked = () => ['name', ...(collects() ? ['phone', 'email'] : ['email', 'street']), 'number', 'exp', 'cvc'];
+  const asked = () => ['name', ...(collects() ? ['phone', 'email'] : ['email', 'street', ...(AREAS[w.pc] ? [] : ['suburb'])]), 'number', 'exp', 'cvc'];
   const ask = (id, cls = 'is-3') => `<div class="ui-field ${cls}"><label class="ui-label" for="p-${id}">${ASK[id][0]}</label><input class="ui-input" id="p-${id}" data-p="${id}" ${ASK[id][1]} value="${esc(p[id])}" aria-describedby="${ASK[id][3] || id === 'street' ? `ph-${id} ` : ''}pe-${id}">${ASK[id][3] || id === 'street' ? `<p class="ui-help" id="ph-${id}">${ASK[id][3] || esc(`${area()[0].replace(',', '')} ${w.pc}`)}</p>` : ''}<p class="ui-error" id="pe-${id}" hidden></p></div>`;
   function tell(id) { const t = ASK[id][2](p[id].trim()), box = byId(`p-${id}`), e = byId(`pe-${id}`); if (!box) return t; t ? box.setAttribute('aria-invalid', 'true') : box.removeAttribute('aria-invalid'); e.hidden = !t; e.innerHTML = t ? `${icon('alert', 'sm')}<span>${esc(t)}</span>` : ''; return t; }
   const where = (c) => c.id === 'spot' ? `${SPOTS[w.spot][0]}, ${SPOTS[w.spot][1]}` : c.id === 'shop' ? '2 Mill Yard, Fitzroy. Open Tuesday to Saturday, 9 am to 4 pm' : val(c.about);
@@ -197,7 +198,7 @@
     byId('one').hidden = on; two.hidden = !on; if (!on) { two.innerHTML = ''; byId('one').querySelector('h1').focus({ preventScroll: true }); return scrollTo(0, 0); }
     const c = chosen(), all = money(goods() + c.price);
     two.innerHTML = `<h1 tabindex="-1">Payment</h1><div class="picked"><div><b>${c.name}, ${val(c.day)}, ${val(c.time)}</b><small>${where(c)}</small></div><button class="link" type="button" id="change" aria-label="Change how you get it">Change</button></div>
-      <h2>${collects() ? 'Who collects it' : 'Where it goes'}</h2><div class="card4">${ask('name')}${collects() ? ask('phone') : ask('email')}${collects() ? ask('email', '') : ask('street', '')}</div>
+      <h2>${collects() ? 'Who collects it' : 'Where it goes'}</h2><div class="card4">${ask('name')}${collects() ? ask('phone') : ask('email')}${collects() ? ask('email', '') : AREAS[w.pc] ? ask('street', '') : ask('street', '') + ask('suburb', '')}</div>
       <h2>Card</h2><div id="no"></div><div class="card4">${ask('number', '')}${ask('exp')}${ask('cvc')}</div>
       <div class="go"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pay"><span>Pay ${all}</span></button><p class="fine">You are buying as a guest. Return anything within 30 days.</p></div>`;
     two.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0);
@@ -227,11 +228,11 @@
     byId('p-number').focus(); byId('no').scrollIntoView({ block: 'center' });
   }
   function paid() {
-    const c = chosen(), all = money(goods() + c.price), goes = collects() ? where(c) : `${p.street.trim()}, ${area()[0].replace(',', '')} ${w.pc}`;
+    const c = chosen(), all = money(goods() + c.price), goes = collects() ? where(c) : `${p.street.trim()}, ${AREAS[w.pc] ? '' : `${p.suburb.trim()}, `}${area()[0].replace(',', '')} ${w.pc}`;
     main.innerHTML = `<div class="done"><h1 tabindex="-1" id="ok">Order 4471 is paid</h1><p>Thank you, ${esc(p.name.trim().split(' ')[0])}. The receipt is on its way to ${esc(p.email.trim())}.</p>
       <dl class="ui-dl ui-dl--rows"><div><dt>${collects() ? 'Ready' : 'Arrives'}</dt><dd>${val(c.day)}, ${val(c.time)}</dd></div><div><dt>${collects() ? 'Collect from' : 'Goes to'}</dt><dd>${esc(goes)}</dd></div><div><dt>Paid</dt><dd class="ui-num">${all}, card ending ${digits(p.number).slice(-4)}</dd></div></dl>
       <p><a class="ui-btn" href="#order" data-away="the order page">Follow this order</a></p></div>`;
-    document.title = 'Order 4471 is paid'; document.querySelector('.bar [data-gone]').hidden = true; byId('ok').focus(); scrollTo(0, 0);
+    if (!matchMedia('(min-width: 861px)').matches) byId('sum').querySelector('details').open = false; document.title = 'Order 4471 is paid'; document.querySelector('.bar [data-gone]').hidden = true; byId('ok').focus(); scrollTo(0, 0);
   }
   const S = ui.state;
   if (S === 'places') Object.assign(w, { way: 'spot', spot: 1 });

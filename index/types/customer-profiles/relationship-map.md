@@ -77,3 +77,4 @@ Always the indented list with roles as labels, no map. A press opens the person 
 ## Also consider
 
 - [Company page with contacts by role](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles/company-page-with-contacts.md): One page per company: who to contact for what, filtered by location.
+- [Org chart](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/tree-of-teams.md) in Staff directories and org charts: Boxes joined by lines from the top down; press a number to open one team at a time.

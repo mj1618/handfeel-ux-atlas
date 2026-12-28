@@ -4,14 +4,14 @@
 A box that grows as you type, takes files, and swaps Send for Stop while it works.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: General chat, and as the base for every other option here
 - Avoid when: The same few requests are made every day: buttons for them are faster than typing
 - Gains: Needs no explaining; Text is never lost: offline, too long or failed, it stays; Simple to build and to extend
 - Costs: An empty box says little about what is possible; People name every record and file themselves, and a name shared by two customers is settled for them; You wait or stop; there is no way to add something in between
 - Seen in: AI Elements (growing field, files, send button that follows the state), UI5 Web Components (prompt field with a limit and a label)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/standard-prompt-box.html (add `?state=long-paste`, `?state=failed`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/standard-prompt-box.html (add `?state=in-use`, `?state=long-paste`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/standard-prompt-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/standard-prompt-box-phone.jpg)
 
 ## Anatomy
@@ -98,3 +98,11 @@ Same box at full width, fixed at the bottom of a conversation above the keyboard
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
 - [Voice input](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/talk-to-it.md): Press Speak, see your words appear, fix the doubtful one, then send.
 - [Prompt with visible assumptions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/shows-its-assumptions.md): While you type, it lists what it will use, marks what it assumed, and lets you change it.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. You type, it answers, and your words are never lost, but it is up to you to be exact.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
+- Easy: A question that failed to send stays in the conversation, and one press sends it again; The answer from an attached file names the file and the page; After Stop, one press puts the question back in the box
+- Hard: The empty box gives no idea of what to ask; Two customers are called Tran: it picked the one with a debt without asking, though the draft names it; Once an answer is complete, only the Up arrow brings the question back, so a phone has no way to
+- Verdict: ship

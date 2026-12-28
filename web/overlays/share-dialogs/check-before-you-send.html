@@ -58,11 +58,14 @@
   const URL_ = 'https://app.northfield.example/d/website-proposal', first = (p) => p.name.split(' ')[0], names = $('names');
   let linked = false, checked = false, timer, owner = true, failNext = false;
   names.querySelector('.ui-listbox').innerHTML = PEOPLE.map((p) => `<div class="ui-option" role="option" data-value="${p.mail}" data-label="${p.name}">${face(p.name, 'ui-avatar--sm')}<span class="ui-two"><span>${p.name}</span><small>${p.mail}</small></span></div>`).join('');
+  // People who are in the message already leave the list, so Enter on the first line never takes somebody off again
+  const rows = [...names.querySelectorAll('[role="option"]')], offer = () => { const on = names.uiValue ?? []; rows.filter((o) => on.includes(o.dataset.value)).forEach((o) => o.remove()); names.querySelector('.ui-listbox').prepend(...rows.filter((o) => !on.includes(o.dataset.value))); };
+  const setTo = (mails) => { names.querySelector('.ui-listbox').prepend(...rows); names.uiSet(mails); offer(); };
   const to = () => (names.uiValue ?? []).map((v) => PEOPLE.find((p) => p.mail === v)), cant = () => to().filter((p) => !p.has), giving = () => (owner && linked && checked ? cant().filter((p) => p.give) : []);
 
   function draw() {
     const all = to(), no = cant(), C = $('check'), a = document.activeElement?.dataset?.who;
-    $('box').hidden = !linked; $('attach').hidden = linked; C.hidden = !all.length;
+    $('box').hidden = !linked; $('attach').hidden = linked; $('unlink').hidden = byText; /* while the address stands in the text, the check stays */ C.hidden = !all.length;
     if (!checked) C.innerHTML = '<p class="say is-ok"><span class="ui-spinner" aria-hidden="true"></span><span>Checking who can open it</span></p>';
     else if (!no.length) C.innerHTML = `<p class="say is-ok">${ui.icon('check', 'sm')}<span>${all.length === 1 ? `${first(all[0])} can open this` : `All ${all.length} people can open this`}</span></p>`;
     else C.innerHTML = `<p class="say is-warn">${ui.icon('lock', 'sm')}<span>${no.length === 1 ? `${no[0].name} cannot open this yet` : `${no.length} of ${all.length} people cannot open this yet`}</span></p>`
@@ -77,13 +80,18 @@
     clearTimeout(timer); if (!linked || !to().length) { checked = false; draw(); return; }
     if (!checked) draw(); timer = setTimeout(() => { checked = true; draw(); const n = cant().length; ui.say(n ? `${n} cannot open the document yet` : 'Everybody can open the document'); }, checked ? 0 : 700);
   }
-  names.addEventListener('ui:change', () => { $('to-e').hidden = true; $('to').removeAttribute('aria-invalid'); look(); });
+  // A pick closes the list: it would lie over the names, the message and the button
+  const shut = () => $('to').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+  names.addEventListener('ui:change', () => { offer(); queueMicrotask(() => { if (names.querySelector('.ui-listbox').matches(':popover-open')) shut(); }); $('to-e').hidden = true; $('to').removeAttribute('aria-invalid'); look(); });
   $('check').addEventListener('change', (e) => { PEOPLE.find((p) => p.mail === e.target.dataset.who).give = e.target.value; draw(); });
+  // Enter in the names adds a name and never sends: a second press must not give anybody access
+  names.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'to') e.preventDefault(); });
   const link = (on) => { linked = on; checked = false; look(); };
   $('attach').onclick = () => { link(true); $('unlink').focus(); };
   $('unlink').onclick = () => { link(false); $('attach').focus(); };
-  // A pasted or typed address of a document counts as well
-  $('text').addEventListener('input', () => { if (!linked && $('text').value.includes('northfield.example/d/website-proposal')) { $('text').value = $('text').value.replace(/(https:\/\/)?(app\.)?northfield\.example\/d\/website-proposal/, '“Website proposal”'); link(true); } });
+  // A pasted or typed address of a document counts as well. The words stay as they were typed, so undo works.
+  const inText = () => $('text').value.includes('northfield.example/d/website-proposal'); let byText = false;
+  $('text').addEventListener('input', () => { if (inText() && !linked) { byText = true; link(true); } else if (byText && !inText()) { byText = false; link(false); } });
   $('mail').onsubmit = (e) => {
     e.preventDefault(); if ($('send').ariaBusy === 'true') return;
     if (!to().length) { $('to-e').hidden = false; $('to-e').innerHTML = `${ui.icon('alert', 'sm')}<span>Add at least one person</span>`; $('to').setAttribute('aria-invalid', true); $('to').focus(); return; }
@@ -95,11 +103,11 @@
     const g = giving(), rest = owner && linked ? cant().filter((p) => !p.give) : [], asked = !owner && linked ? cant() : []; g.forEach((p) => { p.has = p.give; p.new = true; });
     const S = $('sent'), show = () => { S.innerHTML = `<h1 tabindex="-1">Sent to ${to().length === 1 ? to()[0].name : `${to().length} people`}</h1>${g.length + rest.length ? `<p class="ui-muted">${g.length ? 'New on “Website proposal”:' : 'Not everybody can open “Website proposal”:'}</p><ul>${[...g, ...rest].map((p) => `<li>${face(p.name, 'ui-avatar--sm')}<span class="ui-two"><span>${p.name}</span><small>${p.has ? { view: 'Can view', comment: 'Can comment', edit: 'Can edit' }[p.has] : 'No access'}</small></span><button class="ui-btn ui-btn--sm" type="button" data-back="${p.mail}">${p.has ? 'Take access back' : 'Let in'}</button></li>`).join('')}</ul>` : asked.length ? `<p class="ui-muted">We asked Imogen to let ${asked.map(first).join(' and ')} in. You get a message when she answers.</p>` : ''}<div><button class="ui-btn" type="button" id="again">New message</button></div>`; };
     show(); $('mail').hidden = true; S.hidden = false; S.querySelector('h1').focus();
-    S.onclick = (e) => { const b = e.target.closest('[data-back]'); if (b) { const p = PEOPLE.find((x) => x.mail === b.dataset.back); p.has = p.has ? '' : p.give || 'view'; show(); S.querySelector(`[data-back="${p.mail}"]`).focus(); } if (e.target.id === 'again') { S.hidden = true; $('mail').hidden = false; $('text').value = ''; names.uiSet([]); link(false); $('to').focus(); } };
+    S.onclick = (e) => { const b = e.target.closest('[data-back]'); if (b) { const p = PEOPLE.find((x) => x.mail === b.dataset.back); p.has = p.has ? '' : p.give || 'view'; show(); S.querySelector(`[data-back="${p.mail}"]`).focus(); } if (e.target.id === 'again') { S.hidden = true; $('mail').hidden = false; $('text').value = ''; byText = false; setTo([]); link(false); $('to').focus(); } };
   }
 
   addEventListener('DOMContentLoaded', () => {
-    const s = ui.state, set = (...m) => names.uiSet(PEOPLE.filter((p) => m.includes(first(p))).map((p) => p.mail));
+    const s = ui.state, set = (...m) => setTo(PEOPLE.filter((p) => m.includes(first(p))).map((p) => p.mail));
     $('text').value = 'Hi, this is the proposal for the new website. Can you read it before our call on Wednesday?';
     set('Malik', 'Priya', 'Tomas', 'Grace'); linked = true; checked = true;
     if (s === 'everyone-can') set('Malik', 'Priya', 'Hana');

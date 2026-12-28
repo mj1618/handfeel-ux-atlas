@@ -90,8 +90,8 @@ The tabs scroll sideways and show only the number of changes. Each row has three
 ## Tested by agents, not by people
 
 - Feel: Clear about how far a change reaches. There is more to read in every row.
-- Reached 10 of 10 goals, 2.8 presses on average, ease 6.1 of 7
-- Easy: You see which stores differ and by how much without opening anything; The button says how far it goes: “Save for Melbourne”; After a shared change it says who keeps another value; An unsaved change survives a press on another store
+- Reached 10 of 10 goals, 2.5 presses on average, ease 6.2 of 7
+- Easy: You see which stores differ and by how much without opening anything; The button says how far it goes: “Save for Brisbane”; After a shared change it says who keeps another value; The number beside the store goes up at once
 - Hard: The page opens on one store, so a change for all needs the right tab first; Every row has a line about its origin, also when nothing is special
 - Still open: One flat list of 10 settings; with many more it needs topics or a search
 - Verdict: ship

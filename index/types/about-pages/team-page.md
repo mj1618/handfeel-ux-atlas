@@ -80,13 +80,14 @@ Cards turn into rows: photo 96 px at the left, name, title and line at the right
 ## The same job elsewhere
 
 - phone: The faces become rows. If people only need somebody to call, a short list of ways to get in touch is quicker. See [Contact channels grid](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-channels-grid.md) in Contact pages: One card for each way to get in touch, with waiting time, hours and one button.
-- desktop: Inside the company: the same faces by team, with search, phone numbers and who is away today.
+- desktop: Inside the company: the same faces by team, with search, phone numbers and who is away today. See [Staff photo grid by team](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/staff-photo-grid-by-team.md) in Staff directories and org charts: Large photos with name and job, grouped by team, your own team first.
 - kiosk: A screen in reception: large faces by floor. A press calls that person to the desk.
 - email: The signature: photo, name, title and one way to answer.
 
 ## Also consider
 
 - [Company summary with sections](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-summary-with-sections.md): Two sentences say what you do; short blocks cover team, history, figures and jobs.
+- [Staff photo grid by team](https://mj1618.github.io/handfeel-ui-library/index/types/people-directories/staff-photo-grid-by-team.md) in Staff directories and org charts: Large photos with name and job, grouped by team, your own team first.
 - [Trust profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
 - [Careers page, culture first](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/careers-page-with-culture-first.md) in Job board and careers pages: Shows the people, a working day and the hard parts first, then the open jobs.
 

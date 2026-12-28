@@ -80,6 +80,7 @@
   .filters summary { display: flex; align-items: center; justify-content: space-between; min-height: 36px; font-weight: var(--fw-strong); cursor: pointer; list-style: none; } .filters summary::-webkit-details-marker { display: none; } .filters summary svg { transition: rotate var(--dur-2); color: var(--text-muted); } .filters details[open] summary svg { rotate: 180deg; }
   .f { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 32px; cursor: pointer; } .f:hover .f__t { text-decoration: underline; text-underline-offset: 3px; } .f .sum { font-size: var(--fs-12); } .f.is-none { cursor: default; color: var(--text-muted); } .f.is-none .f__t { text-decoration: none; }
   .f__t { display: flex; align-items: center; gap: 8px; min-width: 0; } .f__t svg { width: 26px; height: 18px; color: var(--text-muted); flex: none; }
+  #left { position: sticky; top: var(--sp-4); max-height: calc(100dvh - 32px); overflow-y: auto; scrollbar-width: thin; padding: 4px 12px 4px 4px; margin: -4px -12px -4px -4px; }
   .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 28%, transparent); flex: none; }
   .hits { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); align-content: start; min-width: 0; } .bar2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 32px; } .bar2 .sum { margin-right: 4px; font-size: var(--fs-14); color: var(--text); }
   #wall { --row-gap: 14px 10px; }
@@ -326,15 +327,22 @@
   ];
   const albumsOf = (f) => albums.filter((a) => a.files.has(f));
   const hayOf = (f) => f.hay || (f.hay = [f.name, f.file, f.alt || '', f.says, f.subjects.filter((s) => f.kind === 'Graphic' || !/ and /.test(s)).join(' '), f.colours.join(' '), f.kind, PEOPLE[f.by]].join(' ').toLowerCase());
-  const wordsOf = (q) => q.toLowerCase().trim().split(/\s+/).filter(Boolean).map((w) => w.length > 3 ? w.replace(/(?<!s)s$/, '') : w);
-  const found = (f, words) => words.every((w) => hayOf(f).includes(w));
+  /* other words for the same thing, and "green sofa" means a sofa that is green, not a sofa near something green */
+  const AKA = { couch: 'sofa', settee: 'sofa', armchair: 'chair', seat: 'chair', cup: 'mug', pillow: 'cushion', throw: 'blanket', dish: 'bowl', photo: 'photo', film: 'video', movie: 'video', clip: 'video', gray: 'grey', beige: 'beige', orange: 'terracotta' };
+  const HUES = new Set([...Object.values(COLOUR), ...Object.values(TONEWORD)].map((c) => c.toLowerCase()));
+  const wordsOf = (q) => q.toLowerCase().trim().split(/\s+/).filter(Boolean).map((w) => { const x = w.length > 3 ? w.replace(/(ch|sh|x)es$/, '$1').replace(/(?<!s)s$/, '') : w; return AKA[x] || x; });
+  const found = (f, words) => words.every((w, i) => {
+    const next = words[i + 1];
+    if (next && HUES.has(w) && Object.values(WORD).some((x) => x.includes(next))) return (f.alt || '').toLowerCase().includes(`${w} ${next}`) || (f.spec.things || []).some(([k, t]) => WORD[k]?.includes(next) && (COLOUR[t].toLowerCase() === w || TONEWORD[t] === w));
+    return hayOf(f).includes(w);
+  });
 
   /* ---- a tile ---- */
   const picks = new Set(); let VIEW = null;
   const labelOf = (f) => { const r = rightOf(f); return [f.name, f.kind === 'Photo' ? '' : f.kind === 'Video' ? `video, ${clock(f.secs)}` : 'graphic', r.flag || (r.key === 'web' ? 'web only' : ''), f.alt ? '' : 'no description'].filter(Boolean).join(', '); };
   function tile(f, o = {}) {
     const r = rightOf(f), box = o.w ? `style="width:${o.w}px"` : '', inner = o.h ? `style="height:${o.h}px"` : '';
-    return `<li class="tile" role="option" tabindex="-1" data-id="${f.id}" aria-selected="${picks.has(f)}" aria-label="${esc(labelOf(f))}" ${box}><span class="tick" aria-hidden="true"><span>${ui.icon('check')}</span></span><span class="tile__pic" ${inner}><img src="${pic(f)}" alt="" draggable="false">${r.flag && !o.sub ? `<span class="flag flag--${r.tone}">${o.w && o.w < 116 ? '' : ui.icon(r.icon)}${o.w && o.w < 96 ? r.flag.replace(/^\w+ /, '') : r.flag}</span>` : ''}${f.kind === 'Video' ? `<span class="flag flag--film">${ui.icon('play')}${clock(f.secs)}</span>` : ''}</span>${o.name ? `<span class="tile__name">${esc(f.name)}</span>` : ''}${o.sub ? (r.flag ? `<span class="tile__sub tile__sub--${r.tone}">Right ${r.flag.toLowerCase().replace(/ [a-z]{3}$/, (m) => m[0] + m[1].toUpperCase() + m.slice(2))}</span>` : f.alt ? `<span class="tile__sub">${f.fresh ? 'Added just now' : f.used.length ? `On ${many(f.used.length, 'page')}` : 'Not used yet'}</span>` : `<span class="tile__sub">No description</span>`) : ''}</li>`;
+    return `<li class="tile" role="option" tabindex="-1" data-id="${f.id}" aria-selected="${picks.has(f)}" aria-label="${esc(labelOf(f))}" ${box}><span class="tick" aria-hidden="true"><span>${ui.icon('check')}</span></span><span class="tile__pic" ${inner}><img src="${pic(f)}" alt="" draggable="false">${r.flag && !o.sub ? `<span class="flag flag--${r.tone}">${o.w && o.w < 116 ? '' : ui.icon(r.icon)}${o.w && o.w < 96 ? (r.key === 'ended' ? 'Ended' : r.flag.replace(/^\w+ /, '')) : r.flag}</span>` : ''}${f.kind === 'Video' ? `<span class="flag flag--film">${ui.icon('play')}${clock(f.secs)}</span>` : ''}</span>${o.name ? `<span class="tile__name">${esc(f.name)}</span>` : ''}${o.sub ? (r.flag ? `<span class="tile__sub tile__sub--${r.tone}">Licence ${r.flag.toLowerCase().replace(/ [a-z]{3}$/, (m) => m[0] + m[1].toUpperCase() + m.slice(2))}</span>` : f.alt ? `<span class="tile__sub">${f.fresh ? 'Added just now' : f.used.length ? `On ${many(f.used.length, 'page')}` : 'Not used yet'}</span>` : `<span class="tile__sub">No description</span>`) : ''}</li>`;
   }
   /* Rows of one height, every picture whole. Returns [file, width, height] */
   function justify(list, width, high, gap = 8, fillLast) {
@@ -355,7 +363,7 @@
     el.addEventListener('click', (e) => {
       const t = e.target.closest('.tile'); if (!t) return; const i = at(t), tick = e.target.closest('.tick'); focus(i);
       if (e.shiftKey) range(anchor, i); else if (tick || e.metaKey || e.ctrlKey) flip(i);
-      else if (o.single && !matchMedia('(max-width: 859px)').matches) only(i); else if (picks.size && !o.single) flip(i); else return o.open(items[i], items);
+      else if (o.single && !matchMedia('(max-width: 859px)').matches) only(i); else if (picks.size) flip(i); else return o.open(items[i], items);
       picked();
     });
     el.addEventListener('dblclick', (e) => { const t = e.target.closest('.tile'); if (t && o.single && !e.target.closest('.tick')) o.open(items[at(t)], items); });
@@ -376,7 +384,7 @@
   /* something was chosen or let go: repaint ticks and the bar */
   function picked() {
     $$('.tile').forEach((t) => t.setAttribute('aria-selected', String([...picks].some((f) => f.id === +t.dataset.id)))); document.body.classList.toggle('is-picking', picks.size > (VIEW.single ? 1 : 0));
-    const show = picks.size > 0 && !(VIEW.single && (picks.size === 1 || !matchMedia('(max-width: 859px)').matches)) ; bar.hidden = !show; $('#bar-n').textContent = `${num(picks.size)} chosen`; bar.setAttribute('aria-label', `${picks.size} chosen`);
+    const show = picks.size > 0 && !(VIEW.single && !matchMedia('(max-width: 859px)').matches); bar.hidden = !show; $('#bar-n').textContent = `${num(picks.size)} chosen`; bar.setAttribute('aria-label', `${picks.size} chosen`);
     VIEW.picked?.(); if (picks.size > 1 || !VIEW.single) ui.say(`${picks.size} chosen`);
   }
 
@@ -397,7 +405,7 @@
   document.addEventListener('keydown', (e) => { if (e.target.matches?.('[data-alt]') && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) saveAlt(e.target); });
 
   /* ---- what can be done with files ---- */
-  function download(list, o = {}) { const bad = list.filter((f) => rightOf(f).key === 'ended'), ok = list.filter((f) => !bad.includes(f)); if (list.length === 1 && !bad.length) return ui.toast(`Downloading ${o.as || list[0].file}`); if (!ok.length) return ui.toast(`Not downloaded: the right to use ${list.length === 1 ? 'it' : 'them'} has ended`, { kind: 'warn', action: 'Download anyway', onAction: () => ui.toast(`Downloading ${many(list.length, 'file')}`) }); ui.toast(`Downloading ${many(ok.length, 'file')}, ${size(ok.reduce((a, f) => a + f.mb, 0))}${bad.length ? `. ${bad.length} left out: the right has ended` : ''}`); }
+  function download(list, o = {}) { const bad = list.filter((f) => rightOf(f).key === 'ended'), ok = list.filter((f) => !bad.includes(f)); if (list.length === 1 && !bad.length) return ui.toast(`Downloading ${o.as || list[0].file}`); if (!ok.length) return ui.toast(`Not downloaded: the licence for ${list.length === 1 ? 'it' : 'them'} has ended`, { kind: 'warn', action: 'Download anyway', onAction: () => ui.toast(`Downloading ${many(list.length, 'file')}`) }); ui.toast(`Downloading ${many(ok.length, 'file')}, ${size(ok.reduce((a, f) => a + f.mb, 0))}${bad.length ? `. ${bad.length} left out: the licence has ended` : ''}`); }
   /* the facts are drawn again after every change: the focus stays on the same button, or the first one if that is gone */
   function changed(keep = true) {
     const e = document.activeElement, box = e?.closest?.('#see-s, #side'), key = e && (e.id ? `#${e.id}` : e.dataset?.do ? `[data-do="${e.dataset.do}"]` : null);
@@ -441,7 +449,7 @@
   /* ---- one file, large ---- */
   let seeing = null;
   function see(f, list) { seeing = { list: list.slice(), at: list.indexOf(f) }; drawViewer(); if (!viewer.open) ui.open('see'); }
-  function drawViewer() { const f = seeing.list[seeing.at]; if (!f) return; $('#see-n').textContent = `${num(seeing.at + 1)} of ${num(seeing.list.length)}`; $('#see-p').innerHTML = VIEW.stage?.(f) || `<img src="${pic(f)}" alt="${esc(f.alt || f.name)}">${f.kind === 'Video' ? `<span class="flag">${ui.icon('play')}Film, ${clock(f.secs)}</span>` : ''}`; $('#see-s').innerHTML = VIEW.side?.(f) || facts(f, { primary: true, key: 'see' }); $('#see-prev').disabled = seeing.at === 0; $('#see-next').disabled = seeing.at === seeing.list.length - 1; viewer.setAttribute('aria-label', f.name); }
+  function drawViewer() { const f = seeing.list[seeing.at]; if (!f) return; $('#see-n').textContent = `${num(seeing.at + 1)} of ${num(seeing.list.length)}`; $('#see-p').innerHTML = VIEW.stage?.(f) || `<img src="${pic(f)}" alt="${esc(f.alt || f.name)}">${f.kind === 'Video' ? `<span class="flag">${ui.icon('play')}Video, ${clock(f.secs)}</span>` : ''}`; $('#see-s').innerHTML = VIEW.side?.(f) || facts(f, { primary: true, key: 'see' }); $('#see-prev').disabled = seeing.at === 0; $('#see-next').disabled = seeing.at === seeing.list.length - 1; viewer.setAttribute('aria-label', f.name); }
   const go = (d) => { const area = $('#see-s [data-alt]'); if (area) saveAlt(area); const to = seeing.at + d; if (to < 0 || to >= seeing.list.length) return; seeing.at = to; drawViewer(); $('#see-s').scrollTop = 0; ui.say(seeing.list[to].name); };
 
   /* ---- uploads ---- */
@@ -462,7 +470,7 @@
     list.forEach((u) => { u.p = 0; u.state = u.error ? 'bad' : u.twin ? 'twin' : 'going'; }); ups = [...list, ...ups]; drawTray();
     const run = setInterval(() => { const g = ups.filter((u) => u.state === 'going'); if (!g.length) { clearInterval(run); drawTray(); return; } g.forEach((u, i) => { u.p = Math.min(100, u.p + 2.4 / (i + 1)); if (u.p >= 100) arrive(u); }); drawTray(); }, 120);
   }
-  async function take(fl) { const out = []; for (const x of fl) { const u = { file: x.name, mb: Math.max(.01, x.size / 1e6) }; if (!/^(image|video)\//.test(x.type)) u.error = 'Not a picture or a film.'; else if (u.mb > LIMIT) u.error = `Too big: ${size(u.mb)}. The limit is 1 GB.`; else { const t = files.find((f) => f.file === x.name); if (t) u.twin = t; else if (/^image/.test(x.type)) { u.url = URL.createObjectURL(x); await new Promise((ok) => { const im = new Image(); im.onload = () => { u.w = im.naturalWidth || 1200; u.h = im.naturalHeight || 800; ok(); }; im.onerror = ok; im.src = u.url; }); } else { u.kind = 'Video'; u.set = { list: [['lamp', 'cream']], wall: 'stone', table: 'oak' }; u.shape = 'film'; } } out.push(u); } upload(out); }
+  async function take(fl) { const out = []; for (const x of fl) { const u = { file: x.name, mb: Math.max(.01, x.size / 1e6) }; if (!/^(image|video)\//.test(x.type)) u.error = 'Not a picture or a video.'; else if (u.mb > LIMIT) u.error = `Too big: ${size(u.mb)}. The limit is 1 GB.`; else { const t = files.find((f) => f.file === x.name); if (t) u.twin = t; else if (/^image/.test(x.type)) { u.url = URL.createObjectURL(x); await new Promise((ok) => { const im = new Image(); im.onload = () => { u.w = im.naturalWidth || 1200; u.h = im.naturalHeight || 800; ok(); }; im.onerror = ok; im.src = u.url; }); } else { u.kind = 'Video'; u.set = { list: [['lamp', 'cream']], wall: 'stone', table: 'oak' }; u.shape = 'film'; } } out.push(u); } upload(out); }
 
   /* ---- the frame around every layout ---- */
   const NAV = [['Orders', 'inbox'], ['Products', 'tag'], ['Customers', 'users'], ['Pages', 'file'], ['Media', 'image']], leaf = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 16.500C4 12.500 5 5.500 10 2.500c5 3 6 10 0 14ZM10 18.500V8"/></svg>';
@@ -472,21 +480,21 @@
     <dialog class="ui-dialog see" id="see"><div class="see__in"><div class="see__head"><span class="sum" id="see-n"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="see-prev" aria-label="Picture before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="see-next" aria-label="Next picture"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close" autofocus><i data-ui-icon="x"></i></button></div><div class="see__stage" id="see-p"></div><div class="see__side" id="see-s"></div></div></dialog>
     <dialog class="ui-dialog ui-dialog--sm" id="ask" aria-labelledby="ask-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2></div><div class="ui-dialog__body ui-stack ui-stack--sm" id="ask-b"></div><div class="ui-dialog__foot" id="ask-f"></div></dialog>
     <dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="alb" aria-labelledby="alb-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="alb-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="alb" id="alb-l"></div><form class="ui-row" id="alb-f"><input class="ui-input" id="alb-new" aria-label="Name of a new album" placeholder="New album"><button class="ui-btn">Create</button></form></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="alb-ok">Save</button></div></dialog>
-    <dialog class="ui-dialog ui-dialog--sheet" id="up" aria-labelledby="up-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="up-t">Upload</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop pictures and films here</b><span>or choose files, up to 1 GB each</span><input type="file" multiple accept="image/*,video/*" aria-label="Choose files"></label><p class="ui-small ui-muted">Nothing at hand? <button class="ui-btn ui-btn--link" id="samples">Upload four sample files</button></p></div></dialog>
+    <dialog class="ui-dialog ui-dialog--sheet" id="up" aria-labelledby="up-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="up-t">Upload</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop pictures and videos here</b><span>or choose files, up to 1 GB each</span><input type="file" multiple accept="image/*,video/*" aria-label="Choose files"></label><p class="ui-small ui-muted">Nothing at hand? <button class="ui-btn ui-btn--link" id="samples">Upload four sample files</button></p></div></dialog>
     <dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body"><ul class="ui-nav">${NAV.map(([n, i]) => `<li><a class="ui-nav__item" href="#${n.toLowerCase()}" data-ui-close ${n === 'Media' ? 'aria-current="page"' : ''}><i data-ui-icon="${i}"></i><span>${n}</span></a></li>`).join('')}</ul></div></dialog>
     <section class="tray" id="tray" aria-label="Uploads" hidden><div class="tray__head"><b id="tray-t" role="status"></b><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="tray-x" aria-label="Close uploads"><i data-ui-icon="x"></i></button></div><ul id="tray-l"></ul></section>`);
   const viewer = $('#see'), bar = $('#bar'), tray = $('#tray');
   $('#see-prev').onclick = () => go(-1); $('#see-next').onclick = () => go(1);
   viewer.addEventListener('keydown', (e) => { if (e.target.matches('textarea, input, [role="slider"]')) return; if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
   viewer.addEventListener('close', () => { const f = seeing?.list[seeing.at]; VIEW.closed?.(f); });
-  $('#alb-ok').onclick = saveAlbums; $('#alb-f').onsubmit = (e) => { e.preventDefault(); const name = $('#alb-new').value.trim(); if (!name) return $('#alb-new').focus(); const a = { id: 'n' + Date.now(), name, about: '', when: TODAY, files: new Set() }; albums.unshift(a); $('#alb-new').value = ''; drawAlbums(a.id); };
+  $('#alb-ok').onclick = saveAlbums; $('#alb-f').onsubmit = (e) => { e.preventDefault(); const name = $('#alb-new').value.trim(); if (!name) return $('#alb-new').focus(); const twin = albums.find((x) => !x.rule && x.name.toLowerCase() === name.toLowerCase()); if (twin) { $('#alb-new').value = ''; return drawAlbums(twin.id); } const a = { id: 'n' + Date.now(), name, about: '', when: TODAY, files: new Set() }; albums.unshift(a); $('#alb-new').value = ''; drawAlbums(a.id); };
   $('#samples').onclick = () => { ui.close('up'); upload(SAMPLES()); }; $('#drop').addEventListener('ui:files', (e) => { ui.close('up'); take([...e.detail.files]); });
   $('#tray-x').onclick = () => { ups = ups.filter((u) => u.state === 'going'); drawTray(); };
   tray.addEventListener('click', (e) => { const b = e.target.closest('[data-up]'); if (!b) return; const u = ups[b.dataset.i]; if (b.dataset.up === 'skip') { u.state = 'skipped'; drawTray(); } if (b.dataset.up === 'both') { arrive(u); drawTray(); } if (b.dataset.up === 'show') { const l = files.filter((f) => f.fresh); see(u.f, l); setTimeout(() => $('#see-s [data-alt]')?.focus(), 60); } });
   addEventListener('dragover', (e) => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); if (!$('#up').open) ui.open('up'); } }); addEventListener('drop', (e) => { if (e.dataTransfer?.files?.length && !e.target.closest?.('#drop')) { e.preventDefault(); ui.close('up'); take([...e.dataTransfer.files]); } });
   let lastWide = innerWidth; addEventListener('resize', () => { if (innerWidth === lastWide) return; lastWide = innerWidth; clearTimeout(resize.t); resize.t = setTimeout(() => VIEW.refresh(true), 80); }); function resize() {}
   const debounce = (fn, ms = 120) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
-  const FIRSTUSE = `<div class="ui-empty none"><i data-ui-art="files"></i><h2 class="ui-title">No pictures yet</h2><p>Photos, films and logos for your pages, newsletters and posts are kept here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-do="upload">Upload the first ones</button></div></div>`;
+  const FIRSTUSE = `<div class="ui-empty none"><i data-ui-art="files"></i><h2 class="ui-title">No pictures yet</h2><p>Photos, videos and logos for your pages, newsletters and posts are kept here.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-do="upload">Upload the first ones</button></div></div>`;
   function start(view) { VIEW = view; view.refresh(false); }
 
   /* ---- this layout ---- */
@@ -497,7 +505,7 @@
     { id: 'shape', name: 'Shape', of: (f) => [shapeOf(f)], all: ['Wide', 'Tall', 'Square', 'Very wide'], art: { Wide: box(20, 13), Tall: box(11, 16), Square: box(14, 14), 'Very wide': box(25, 7) } },
     { id: 'colour', name: 'Colour', of: (f) => f.colours, max: 6, dot: { Green: TONE.sage, Blue: TONE.sky, Beige: TONE.sand, White: TONE.chalk, Yellow: TONE.mustard, Pink: TONE.rose, Red: TONE.clay, Brown: TONE.oak, Grey: WALL.stone, Black: TONE.coal } },
     { id: 'right', name: 'May be used for', of: (f) => [RIGHTS[rightOf(f).key]], all: ['Web and print', 'Web only', 'Ends within 60 days', 'Has ended'] },
-    { id: 'kind', name: 'Kind', of: (f) => [{ Photo: 'Photos', Video: 'Films', Graphic: 'Logos and graphics' }[f.kind]], all: ['Photos', 'Films', 'Logos and graphics'] },
+    { id: 'kind', name: 'Kind', of: (f) => [{ Photo: 'Photos', Video: 'Videos', Graphic: 'Logos and graphics' }[f.kind]], all: ['Photos', 'Videos', 'Logos and graphics'] },
     { id: 'on', name: 'On a page', of: (f) => [f.used.length ? 'Used now' : 'Not used yet'], all: ['Used now', 'Not used yet'] },
     { id: 'year', name: 'Taken', of: (f) => [f.day.slice(0, 4)], max: 4, shut: true, order: (a, b) => b[0].localeCompare(a[0]) } ];
   const on = Object.fromEntries(GROUPS.map((x) => [x.id, new Set()])), wide = {}, shut = { year: true, on: true, kind: true };
@@ -539,7 +547,7 @@
       $('#sheet-ok').textContent = `Show ${many(list.length, 'file')}`; $('#open-f span').textContent = chips.length ? `Filters ${chips.length}` : 'Filters';
       $('#more').hidden = list.length <= shown; $('#next').textContent = `Show ${Math.min(60, list.length - shown)} more`; $('#of').textContent = `${num(part.length)} of ${num(list.length)} shown`;
       let help = ''; if (some && !list.length) { const tries = chips.map(([x, v]) => { on[x.id].delete(v); const n = count(words).hits.length; on[x.id].add(v); return [n, x, v]; }).sort((a, b) => b[0] - a[0]).filter(([n]) => n); const noWord = words.length ? count([]).hits.length : 0;
-        help = `<div class="ui-empty none"><h2 class="ui-heading">No file fits all of this</h2><p>${tries.length || noWord ? 'One thing less, and there are some:' : 'Check the spelling, or use another word. Names, descriptions, colours and file names are searched.'}</p><div class="ui-empty__actions">${tries.slice(0, 3).map(([n, x, v]) => `<button class="ui-btn" data-off="${esc(v)}" data-g="${x.id}">Without “${v}”: ${num(n)}</button>`).join('')}${noWord ? `<button class="ui-btn" data-word="1">Without “${esc(q.value.trim())}”: ${num(noWord)}</button>` : ''}</div></div>`; }
+        help = `<div class="ui-empty none"><h2 class="ui-heading">No file fits all of this</h2><p>${tries.length || noWord ? 'One thing less, and there are some:' : 'Check the spelling, or use another word. Names, descriptions, colours and file names are searched.'}</p><div class="ui-empty__actions">${tries.slice(0, 3).map(([n, x, v]) => `<button class="ui-btn" data-off="${esc(v)}" data-g="${x.id}">Without “${v}”: ${num(n)}</button>`).join('')}${noWord ? `<button class="ui-btn" data-word="1">Without “${esc(q.value.trim().length > 32 ? q.value.trim().slice(0, 30).trim() + '…' : q.value.trim())}”: ${num(noWord)}</button>` : ''}</div></div>`; }
       $('#none').innerHTML = some ? help : FIRSTUSE; $('#main').classList.toggle('is-first', !some); [$('#top'), $('#left'), $('#chips')].forEach((x) => { x.hidden = !some; });
       if (some) history.replaceState(null, '', `${location.pathname}${location.search}${words.length || chips.length ? `#q=${encodeURIComponent(q.value.trim())}${chips.map(([x, v]) => `&${x.id}=${encodeURIComponent(v)}`).join('')}` : ''}`);
     }, closed(f) { const i = f ? g.find(f) : -1; if (i >= 0) g.focus(i); } });

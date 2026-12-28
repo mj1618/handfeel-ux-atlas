@@ -94,8 +94,8 @@ The figures stand two by two across the full width. Tables lose their least impo
 
 ## Tested by agents, not by people
 
-- Feel: Precise. You see where it hurts, press it and get the list. Your own work feels like an afterthought.
-- Reached 10 of 10 goals, 1.3 presses on average, ease 5.6 of 7
-- Easy: Finding the most overdue task and its owner; Seeing which steps moved and by how much
-- Hard: Own tasks and files are in the last row; Three presses to your own task on a phone
+- Feel: Precise. You see where it hurts, press it and get the list. Files feel like an afterthought.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 6.3 of 7
+- Easy: Overdue work, moved dates and money: one press each, at both widths; Counts follow at once when a task is ticked, and Undo brings them back
+- Hard: Files are in the last row, or two presses through the tab; The why is a paragraph beside a table, not the first thing you see
 - Verdict: ship

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<title>Project timeline by team</title>
+<style>
+/* ---- The same in every option ---- */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+.desk { display: flex; flex-direction: column; min-height: 100dvh; min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 20px 24px 16px; }
+.top__t { flex: 1 1 260px; min-width: 0; }
+.top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+.top p { margin: 0; color: var(--text-muted); line-height: 20px; }
+.top p b { color: var(--text); font-weight: var(--fw-strong); }
+.nobody { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border: 1px dashed var(--line-field); border-radius: 50%; color: var(--text-muted); }
+@media (max-width: 860px) { .top { padding: 16px 16px 12px; } }
+
+.desk { height: 100dvh; min-height: 420px; }
+.chart { position: relative; flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--line); scrollbar-width: thin; --left: 168px; outline-offset: -2px; }
+.in { position: relative; min-width: 100%; width: calc(var(--left) + var(--wide)); min-height: 100%; display: flex; flex-direction: column; }
+.head { position: sticky; top: 0; z-index: 6; display: flex; height: 48px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.head__l { position: sticky; left: 0; z-index: 2; flex: none; width: var(--left); border-right: 1px solid var(--line); background: var(--surface); }
+.head__r { position: relative; flex: none; width: var(--wide); overflow: hidden; }
+.head__r span { position: absolute; bottom: 6px; padding-left: 6px; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.head__r .big { bottom: auto; top: 6px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text); }
+.head__r .now { bottom: 5px; padding: 1px 6px; border-radius: 9px; background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); translate: -50% 0; z-index: 1; }
+.body { position: relative; flex: 1; display: flex; flex-direction: column; }
+.bg { position: absolute; top: 0; left: var(--left); width: var(--wide); height: 100%; pointer-events: none; }
+.bg i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); } .bg .t { width: 2px; margin-left: -1px; background: var(--text); }
+.lane { position: relative; display: flex; flex: 1 0 auto; border-bottom: 1px solid var(--line-press); }
+.lane__l { position: sticky; left: 0; z-index: 4; flex: none; width: var(--left); padding: 14px 12px 12px 24px; border-right: 1px solid var(--line); background: var(--surface); }
+.lane__l b { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); line-height: 20px; overflow-wrap: anywhere; } .lane__l small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.lane__r { position: relative; flex: none; width: var(--wide); }
+.lane.is-over .lane__r { background: var(--wash-accent); }
+.none { position: absolute; left: 12px; top: 22px; margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+
+.bar { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px 0 8px; border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--surface)); border-radius: 7px; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); color: var(--text); font: inherit; text-align: left; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.bar:hover, .bar.is-sel { box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 35%, transparent); } .bar:hover, .bar:focus-visible, .bar.is-sel { z-index: 3; }
+.bar__t { position: sticky; left: calc(var(--left) + 10px); display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bar .ui-two { flex: 0 1 auto; min-width: 0; } .bar .ui-two > * { white-space: nowrap; } .bar .ui-two > :first-child { font-weight: var(--fw-medium); }
+.bar.is-narrow .bar__t { display: none; }
+.bar.is-idea { border-style: dashed; background: var(--surface); } .bar.is-done { border-color: transparent; background: color-mix(in oklab, var(--text) 11%, var(--surface)); }
+.bar.is-late { border-color: var(--bad); } .bar small.bad { color: var(--bad); font-weight: var(--fw-medium); }
+.bar.is-held { z-index: 9; cursor: grabbing; box-shadow: var(--shadow); }
+.name { position: absolute; z-index: 2; display: flex; align-items: center; height: 44px; font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; pointer-events: none; }
+.grip { position: absolute; inset: -4px -5px -4px auto; width: 13px; cursor: ew-resize; } .bar:is(:hover, :focus-visible) .grip::after { content: ""; position: absolute; right: 9px; top: 19px; width: 2px; height: 14px; border-radius: 1px; background: currentColor; }
+.key { position: absolute; top: 34px; z-index: 4; width: 9px; height: 9px; border: 1.5px solid var(--surface); background: var(--text); rotate: 45deg; pointer-events: none; }
+.tail { position: absolute; z-index: 1; height: 44px; border: 1px solid var(--bad); border-left: 0; border-radius: 0 7px 7px 0; background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--bad) 28%, var(--surface)) 0 4px, color-mix(in oklab, var(--bad) 7%, var(--surface)) 4px 9px); }
+
+.tray { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px 14px; border-top: 1px solid var(--line-press); background: var(--surface); z-index: 7; }
+.tray b { margin-right: 8px; font-weight: var(--fw-strong); } .tray.is-over { background: var(--wash-accent); }
+.chip { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 32px; padding: 4px 10px; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; font-size: var(--fs-13); text-align: left; cursor: grab; } .chip:hover { background: var(--wash-1); } .chip small { color: var(--text-muted); font-size: inherit; }
+.fly { position: fixed; z-index: 60; pointer-events: none; box-shadow: var(--shadow); background: var(--surface-float); }
+.tipbox { position: fixed; z-index: 61; padding: 6px 10px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; pointer-events: none; white-space: nowrap; }
+
+#pop { width: 340px; } #pop h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); text-wrap: balance; } #pop p { margin: 0; line-height: 20px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.marks { margin: 0; padding: 0; list-style: none; } .marks li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; } .marks span { color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.phone { display: none; }
+
+@media (max-width: 860px) {
+  .desk { height: auto; } .chart, .tray { display: none !important; } .top__t { flex: 1 1 150px; } .top .ui-segment { flex: 1 1 100%; order: 2; } .top .ui-segment button { flex: 1; padding: 0 8px; } .only-wide { display: none; }
+  .phone { display: grid; gap: 28px; padding: 8px 16px 32px; } .phone h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); display: flex; align-items: center; gap: 8px; } .phone h2 small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .axis { position: sticky; top: 0; z-index: 3; height: 30px; margin-bottom: -16px; background: var(--surface); border-bottom: 1px solid var(--line-press); font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); } .axis span { position: absolute; bottom: 4px; } .plane { margin-top: 4px; }
+  .plane { position: relative; } .plane u { position: absolute; z-index: 0; top: 0; bottom: 0; width: 2px; background: var(--text); pointer-events: none; }
+  .prow { position: relative; display: block; width: 100%; padding: 10px 0 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; line-height: 20px; text-align: left; cursor: pointer; }
+  .prow span.t > span { position: relative; z-index: 1; background: var(--surface); padding-inline-end: 3px; } .prow em { position: relative; z-index: 1; } .prow span.t { display: flex; justify-content: space-between; gap: 12px; } .prow span.t > span:last-child { color: var(--text-muted); white-space: nowrap; } .prow em { display: block; height: 8px; margin-top: 6px; border-radius: 4px; background: color-mix(in oklab, var(--accent) 60%, var(--surface)); } .prow.is-late em { background: var(--bad); } .prow.is-late span.t > span:last-child { color: var(--bad); } .prow.is-idea em { background: none; border: 1.5px dashed var(--accent); } .prow.is-done em { background: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+}
+</style>
+</head>
+<body>
+<main class="desk" id="desk">
+  <header class="top">
+    <div class="top__t"><h1>Projects</h1><p id="sum" role="status"></p></div>
+    <span class="ui-segment" role="group" aria-label="One lane for each" id="lanes"><button aria-pressed="true" data-value="team">By team</button><button aria-pressed="false" data-value="lead">By lead</button><button aria-pressed="false" data-value="state">By status</button></span>
+    <button class="ui-btn only-wide" id="today">Today</button>
+    <button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add project</button>
+  </header>
+  <div class="chart" id="chart" tabindex="0" role="region" aria-label="Timeline, scrolls sideways"></div>
+  <div class="phone" id="phone"></div>
+  <section class="tray" id="tray" data-ui-foot aria-label="Projects without dates"></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover></div>
+<div class="tipbox" id="tip" hidden></div>
+<script>
+/* ---- Larkfield sells office furniture to companies. The same people and projects in every option. Today is Monday 28 December 2026 ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id), esc = ui.escape;
+const PEOPLE = {
+  an: ['Amara Nwosu', 'Project lead', 3], bh: ['Ben Hartley', 'Designer', 2], cm: ['Chloe Martin', 'Developer', 5], dp: ['Dev Patel', 'Developer', 1],
+  er: ['Elena Rossi', 'Writer', 4], fh: ['Farid Haddad', 'Tester', 6], gk: ['Grace Kim', 'Support lead', 2], hl: ['Hugo Lindqvist', 'Developer', 3],
+};
+const nameOf = (p) => PEOPLE[p]?.[0] ?? 'Nobody yet', first = (p) => nameOf(p).split(' ')[0];
+const face = (p, size = 'sm') => PEOPLE[p] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" aria-hidden="true">${nameOf(p).split(' ').map((w) => w[0]).join('')}</span>` : `<span class="nobody" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const D0 = ui.date.fromIso('2026-01-05'), dt = (n) => ui.date.addDays(D0, n), N = (iso) => Math.round((ui.date.fromIso(iso) - D0) / 864e5), isoOf = (n) => ui.date.iso(dt(n)); // day 0 is a Monday
+const dm = (n) => `${dt(n).getDate()} ${ui.date.MONTHS[dt(n).getMonth()].slice(0, 3)}`, NOW = N(ui.date.iso(ui.date.today())), monday = (n) => Math.round(n / 7) * 7;
+const TEAMS = ['Product', 'Marketing', 'Operations', 'Finance'], STATES = ['Running', 'Planned', 'Not agreed yet', 'Done'];
+const P = (id, title, team, lead, a, b, state, marks = [], about = '') => ({ id, title, team, lead, a: a && N(a), b: b && N(b), state, marks: marks.map(([m, d]) => [m, N(d)]), about });
+const ALL = () => [
+  P('portal', 'Customer portal', 'Product', 'an', '2026-11-23', '2027-02-26', 'Running', [['Test starts', '2027-01-25'], ['Launch', '2027-02-26']], 'Customers see their orders and pay invoices without calling.'),
+  P('app', 'Delivery app for drivers', 'Product', 'dp', '2027-03-01', '2027-06-11', 'Planned', [['First drivers use it', '2027-05-03']], 'Drivers tick off deliveries and take the signature on their phone.'),
+  P('search', 'Better search in the shop', 'Product', 'cm', '2027-01-11', '2027-02-19', 'Planned', [], 'People find a desk by size, colour and delivery time.'),
+  P('config', 'Desk planner', 'Product', 'bh', '2027-03-15', '2027-05-28', 'Not agreed yet', [], 'Put desks into a drawing of your own office.'),
+  P('fair', 'Office Expo in Sydney', 'Marketing', 'er', '2027-01-04', '2027-03-19', 'Planned', [['Stand is ordered', '2027-01-22'], ['Expo opens', '2027-03-16']], '36 square metres, hall 4. We show the new standing desks.'),
+  P('cat', 'Spring catalogue', 'Marketing', 'er', '2026-12-07', '2027-02-05', 'Running', [['To the printer', '2027-01-22']], '88 pages, 12,000 copies.'),
+  P('brand', 'New product photos', 'Marketing', 'bh', '2027-04-06', '2027-05-21', 'Planned'),
+  P('ware', 'Move to the bigger warehouse', 'Operations', 'gk', '2027-01-18', '2027-04-30', 'Planned', [['Keys', '2027-02-01'], ['Old warehouse is empty', '2027-04-30']], 'From Dandenong to Laverton. The old lease ends on 30 April.'),
+  P('scan', 'Scanners for the pickers', 'Operations', 'hl', '2026-10-12', '2026-12-18', 'Running', [], 'Every parcel is scanned before it leaves.'),
+  P('ret', 'Take back old furniture', 'Operations', 'gk', '2027-05-10', '2027-07-02', 'Not agreed yet'),
+  P('pay', 'Switch to the new payroll system', 'Finance', 'fh', '2027-02-08', '2027-04-02', 'Planned', [['First pay run', '2027-03-31']]),
+  P('audit', 'Yearly audit', 'Finance', 'fh', '2027-05-03', '2027-06-04', 'Planned'),
+  P('erp', 'Electronic invoices', 'Finance', 'an', '2026-10-05', '2026-12-11', 'Done'),
+  P('wfh', 'Home office shop', 'Product', 'cm', null, null, 'Not agreed yet'), P('loyal', 'Prices for regular customers', 'Marketing', null, null, null, 'Not agreed yet'), P('van', 'Two electric vans', 'Operations', 'gk', null, null, 'Not agreed yet'),
+];
+let all = [], how = 'team', drag = null, sel = null, F = 0, L = 0, swallow = false, count = 0;
+const small = matchMedia('(max-width: 860px)'), DW = 6.4, X = (n) => (n - F) * DW, get = (id) => all.find((p) => p.id === id), H = 44, GAP = 8;
+const late = (p) => p.b != null && p.b < NOW && p.state !== 'Done', key = (p) => how === 'team' ? p.team : how === 'lead' ? p.lead ?? '' : late(p) ? 'Running' : p.state;
+const lanes = () => how === 'team' ? TEAMS : how === 'state' ? STATES : [...Object.keys(PEOPLE).filter((k) => all.some((p) => p.lead === k && p.a != null)), ...(all.some((p) => !p.lead && p.a != null) ? [''] : [])];
+const set = (p, k) => { if (how === 'team') p.team = k; else if (how === 'lead') p.lead = k || null; else p.state = k; }, laneName = (k) => how === 'lead' ? nameOf(k) : k;
+const dates = (p) => p.a == null ? 'No dates' : `${dm(p.a)} to ${dm(p.b)}`, weeks = (p) => some(Math.max(1, Math.round((p.b - p.a + 1) / 7)), 'week');
+/* Bars of a lane go into the first line that is free. A lane is as high as the number of projects that run side by side */
+function pack(list) { const ends = [], line = new Map(); [...list].sort((p, q) => p.a - q.a || q.b - p.b).forEach((p) => { const z = Math.max(p.b, late(p) ? NOW : 0, p.a + Math.ceil((needs(p) ? 230 : 0) / DW)); let i = ends.findIndex((e) => e < p.a); if (i < 0) i = ends.length; ends[i] = z; line.set(p.id, i); }); return [line, Math.max(1, ends.length)]; }
+const needs = (p) => (p.b - p.a + 1) * DW < 130;
+const most = (list) => { let best = 0, at = 0; list.forEach((p) => { const n = list.filter((q) => q.a <= p.a && q.b >= p.a).length; if (p.b >= NOW && n > best) { best = n; at = Math.max(p.a, NOW); } }); return [best, at]; };
+
+function draw() {
+  const dated = all.filter((p) => p.a != null), none = all.filter((p) => p.a == null), c = by('chart'), at = [c.scrollLeft, c.scrollTop], was = document.activeElement?.dataset?.id;
+  F = monday(Math.min(NOW - 70, ...dated.map((p) => p.a)) - 3); L = Math.max(NOW + 190, ...dated.map((p) => p.b)) + 21;
+  const run = dated.filter((p) => p.a <= NOW && p.b >= NOW && p.state !== 'Done').length, lt = dated.filter(late);
+  by('sum').innerHTML = all.length ? `${some(run, 'project')} running now, ${dated.filter((p) => p.a > NOW).length} to come.${lt.length ? ` <b>${esc(lt[0].title)}</b> ${lt.length > 1 ? `and ${lt.length - 1} more are` : 'is'} late.` : ''}` : 'Nothing planned yet.';
+  const months = [], lines = []; for (let n = F; n <= L; n++) { const d = dt(n); if (d.getDate() === 1 || n === F) { months.push(`<span class="big" style="left:${X(n)}px">${n === F && d.getDate() > 14 ? '' : ui.date.MONTHS[d.getMonth()]}${d.getMonth() === 0 && d.getDate() === 1 ? ` ${d.getFullYear()}` : ''}</span>`); lines.push(`<i style="left:${X(n)}px"></i>`); } if (d.getDay() === 1 && Math.abs(n - NOW) > 6) months.push(`<span style="left:${X(n)}px">${d.getDate()}</span>`); }
+  c.style.setProperty('--wide', `${X(L)}px`);
+  c.innerHTML = `<div class="in"><div class="head"><div class="head__l"></div><div class="head__r" aria-hidden="true">${months.join('')}<span class="now" style="left:${X(NOW) + 3}px">Today</span></div></div><div class="body"><div class="bg" aria-hidden="true">${lines.join('')}<i class="t" style="left:${X(NOW) + 3}px"></i></div>${lanes().map((k) => {
+    const list = dated.filter((p) => key(p) === k), [line, n] = pack(list), [m, when] = most(list.filter((p) => p.state !== 'Done')), y = (p) => 10 + line.get(p.id) * (H + GAP);
+    return `<section class="lane" data-lane="${esc(k)}" aria-label="${esc(laneName(k))}"><div class="lane__l"><b>${how === 'lead' ? face(k) : ''}<span>${esc(laneName(k))}</span></b><small>${!list.length ? 'Nothing planned' : m > 1 ? `Up to ${m} at once, from ${dm(when)}` : 'One at a time'}</small></div><div class="lane__r" style="min-height:${n * (H + GAP) + 12}px">${list.sort((p, q) => p.a - q.a).map((p) => bar(p, y(p))).join('')}</div></section>`; }).join('')}</div></div>`;
+  if (!all.length) c.innerHTML = EMPTY; by('tray').hidden = !all.length;
+  [c.scrollLeft, c.scrollTop] = at; if (was) $(`.bar[data-id="${was}"]`)?.focus({ preventScroll: true });
+  by('tray').innerHTML = `<b>No dates yet</b>${none.map((p) => `<button class="chip" data-id="${p.id}">${face(p.lead, 'xs')}<span>${esc(p.title)} <small>${p.team}</small></span></button>`).join('') || '<span class="ui-muted">Every project has dates.</span>'}${none.length ? '<span class="ui-muted ui-small">Drag one up to plan it</span>' : ''}`;
+  phone(dated, none);
+}
+function bar(p, y) {
+  const w = (p.b - p.a + 1) * DW, thin = needs(p), cls = `${p.state === 'Done' ? ' is-done' : late(p) ? ' is-late' : p.state === 'Not agreed yet' ? ' is-idea' : ''}${thin ? ' is-narrow' : ''}${p.id === sel ? ' is-sel' : ''}`;
+  const sub = late(p) ? `<small class="bad">Was due ${dm(p.b)}</small>` : `<small>${p.state === 'Done' ? 'Done' : p.state === 'Not agreed yet' ? 'Not agreed yet' : dates(p)}</small>`;
+  return `<button class="bar${cls}" data-id="${p.id}" style="left:${X(p.a)}px;top:${y}px;width:${w - 2}px" aria-label="${esc(p.title)}, ${dates(p)}, ${late(p) ? 'late' : p.state.toLowerCase()}, ${nameOf(p.lead)}"><span class="bar__t">${face(p.lead)}<span class="ui-two"><span>${esc(p.title)}</span>${sub}</span></span><span class="grip"></span></button>${late(p) ? `<span class="tail" style="left:${X(p.b + 1) - 3}px;top:${y}px;width:${(NOW - p.b) * DW + 4}px"></span>` : ''}${thin ? `<span class="name" style="left:${X(Math.max(p.b, late(p) ? NOW : 0) + 1) + 6}px;top:${y}px">${esc(p.title)}</span>` : ''}${p.marks.filter(([, d]) => d >= p.a && d <= p.b).map(([m, d]) => `<span class="key" style="left:${X(d) - 2}px;top:${y + 39}px"></span>`).join('')}`;
+}
+function phone(dated, none) {
+  const a = N('2026-12-01'), z = N('2027-06-30'), pc = (n) => Math.max(0, Math.min(100, (n - a) / (z - a) * 100)), axis = ['2026-12-01', '2027-01-01', '2027-02-01', '2027-03-01', '2027-04-01', '2027-05-01', '2027-06-01'].map((d) => `<span style="left:${pc(N(d))}%">${ui.date.MONTHS[dt(N(d)).getMonth()].slice(0, 3)}</span>`).join('');
+  by('phone').innerHTML = all.length ? `<div class="axis" aria-hidden="true">${axis}</div>` + lanes().map((k) => { const list = dated.filter((p) => key(p) === k).sort((p, q) => p.a - q.a), [m] = most(list.filter((p) => p.state !== 'Done')); return `<section aria-label="${esc(laneName(k))}"><h2>${how === 'lead' ? face(k) : ''}${esc(laneName(k))} <small>${m > 1 ? `up to ${m} at once` : list.length ? 'one at a time' : 'nothing planned'}</small></h2>${list.length ? `<div class="plane">${list.map((p) => `<button class="prow${late(p) ? ' is-late' : p.state === 'Done' ? ' is-done' : p.state === 'Not agreed yet' ? ' is-idea' : ''}" data-id="${p.id}"><span class="t"><span>${esc(p.title)}</span><span>${late(p) ? `Was due ${dm(p.b)}` : p.state === 'Done' ? 'Done' : dates(p)}</span></span><em style="margin-left:${pc(p.a)}%;width:${Math.max(3, pc(p.b) - pc(p.a))}%"></em></button>`).join('')}<u style="left:${pc(NOW)}%"></u></div>` : ''}</section>`; }).join('') + (none.length ? `<section aria-label="No dates yet"><h2>No dates yet</h2>${none.map((p) => `<button class="prow" data-id="${p.id}"><span class="t"><span>${esc(p.title)}</span><span>${p.team}</span></span></button>`).join('')}</section>` : '') : EMPTY;
+}
+const EMPTY = `<div class="ui-empty">${ui.art('calendar')}<h3>No projects yet</h3><p>Add the first one with a start and an end. Projects of one team stand in one lane, so you see what runs side by side.</p></div>`;
+
+/* Every change is saved at once, with Undo. Nothing else moves, because projects are not linked */
+function change(id, fn, words) { const old = structuredClone(all); fn(get(id)); draw(); ui.toast(words(get(id)), { action: 'Undo', ms: 8000, onAction() { all = old; draw(); } }); }
+const said = (p, extra = '') => `${p.title}: ${dates(p)}${extra}`;
+
+const c = by('chart');
+addEventListener('pointerdown', (e) => {
+  const el = e.target.closest?.('.bar, .chip'); if (!el || e.button || small.matches) return; const p = get(el.dataset.id), r = el.getBoundingClientRect();
+  if (e.pointerType === 'mouse') { e.preventDefault(); el.focus({ preventScroll: true }); }
+  drag = { p, el, kind: el.matches('.chip') ? 'new' : e.target.closest('.grip') ? 'end' : 'move', x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, s: c.scrollLeft, t: c.scrollTop, off: e.clientX - r.left, live: false, ready: e.pointerType === 'mouse', lane: null, a: p.a, b: p.b };
+  if (!drag.ready) drag.timer = setTimeout(() => { if (drag) { drag.ready = true; el.classList.add('is-held'); } }, 260);
+});
+addEventListener('touchmove', (e) => { if (drag?.ready) e.preventDefault(); }, { passive: false });
+addEventListener('pointermove', (e) => {
+  if (!drag) return; drag.px = e.clientX; drag.py = e.clientY;
+  if (!drag.live) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return; if (!drag.ready) { clearTimeout(drag.timer); drag = null; return; } drag.live = true; by('pop').matches(':popover-open') && by('pop').hidePopover(); if (drag.kind === 'new') { drag.fly = drag.el.cloneNode(true); drag.fly.classList.add('fly'); document.body.append(drag.fly); } else drag.el.classList.add('is-held'); auto(); }
+  step();
+});
+function step() {
+  const d = drag, p = d.p, r = c.getBoundingClientRect(), dx = d.px - d.x + c.scrollLeft - d.s, tip = by('tip'); let words;
+  const lane = document.elementsFromPoint(d.px, d.py).filter((n) => !d.el.contains(n)).map((n) => n.closest?.('.lane')).find((n) => n);
+  if (d.kind === 'end') { d.b = Math.max(p.a + 6, monday(p.b + 1 + dx / DW) - 1); if (dt(d.b).getDay() === 0) d.b -= 2; d.el.style.width = `${(d.b - p.a + 1) * DW - 2}px`; words = `${dm(p.a)} to ${dm(d.b)}, ${weeks({ a: p.a, b: d.b })}`; }
+  else {
+    $$('.lane').forEach((n) => n.classList.toggle('is-over', n === lane)); d.lane = lane?.dataset.lane ?? null;
+    if (d.kind === 'new') { d.fly.style.left = `${d.px - 20}px`; d.fly.style.top = `${d.py - 16}px`; const inX = d.px - r.left - 168 + c.scrollLeft; d.a = lane && d.px > r.left + 168 ? monday(F + inX / DW) : null; d.b = d.a == null ? null : d.a + 39; words = d.a == null ? 'Drop it on a lane' : `${dm(d.a)} to ${dm(d.b)}`; }
+    else { const k = monday(p.a + dx / DW) - monday(p.a); d.a = p.a + k; d.b = p.b + k; d.el.style.left = `${X(d.a)}px`; d.el.style.translate = `0 ${d.py - d.y + c.scrollTop - d.t}px`; d.el.classList.add('is-held'); words = `${dm(d.a)} to ${dm(d.b)}`; if (d.lane != null && d.lane !== key(p)) words += `, ${laneName(d.lane)}`; }
+  }
+  tip.hidden = false; tip.textContent = words; tip.style.left = `${Math.max(8, Math.min(d.px + 14, innerWidth - tip.offsetWidth - 8))}px`; tip.style.top = `${d.py + 26 > innerHeight - 40 ? d.py - 48 : d.py + 26}px`;
+}
+function auto() { if (!drag?.live) return; const r = c.getBoundingClientRect(), a = drag.px - r.left - 168, z = r.right - drag.px, k = a > -120 && a < 40 && drag.kind !== 'new' ? -8 : z < 40 ? 8 : 0; if (k) { const s = c.scrollLeft; c.scrollLeft += k; if (s !== c.scrollLeft) step(); } requestAnimationFrame(auto); }
+function end(cancel) {
+  if (!drag) return; const d = drag, p = d.p; clearTimeout(d.timer); drag = null; by('tip').hidden = true; d.fly?.remove(); if (!d.live) { d.el.classList.remove('is-held'); return; }
+  swallow = true; setTimeout(() => { swallow = false; }, 0); const to = d.lane != null && d.lane !== key(p) && d.kind !== 'end' ? d.lane : null;
+  if (cancel || d.a == null || (d.a === p.a && d.b === p.b && to == null)) return draw();
+  change(p.id, (q) => { q.marks.forEach((m) => { m[1] += d.a - (p.a ?? d.a); }); q.a = d.a; q.b = d.b; if (d.kind === 'new' && d.lane != null) set(q, d.lane); if (to != null) set(q, to); if (q.state === 'Not agreed yet' && d.kind === 'new' && how !== 'state') q.state = 'Planned'; }, (q) => said(q, to != null ? `, now ${laneName(to)}` : ''));
+}
+addEventListener('pointerup', () => end(false)); addEventListener('pointercancel', () => end(true)); addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag?.live) end(true); });
+addEventListener('click', (e) => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+c.addEventListener('keydown', (e) => {
+  const el = e.target.closest('.bar'); if (!el) return; const p = get(el.dataset.id), side = { ArrowLeft: -7, ArrowRight: 7 }[e.key], up = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+  if (side) { e.preventDefault(); if (e.shiftKey && p.b + side <= p.a) return; change(p.id, (q) => { if (!e.shiftKey) { q.a += side; q.marks.forEach((m) => { m[1] += side; }); } q.b += side; }, said); reveal(p.id); }
+  if (up && e.altKey) { e.preventDefault(); const l = lanes(), k = l[l.indexOf(key(p)) + up]; if (k != null) { change(p.id, (q) => set(q, k), (q) => `${q.title}, now ${laneName(k)}`); reveal(p.id); } }
+  else if (up) { e.preventDefault(); const b = $$('.bar', c), t = b[b.indexOf(el) + up]; if (t) { t.focus({ preventScroll: true }); reveal(t.dataset.id); } }
+});
+function reveal(id) { const b = $(`.bar[data-id="${id}"]`); if (!b) return; const x = b.offsetLeft, y = b.offsetTop + b.closest('.lane').offsetTop; if (x < c.scrollLeft || x + 80 > c.scrollLeft + c.clientWidth - 168) c.scrollLeft = x - 40; if (y < c.scrollTop) c.scrollTop = y - 10; else if (y + 110 > c.scrollTop + c.clientHeight) c.scrollTop = y + 110 - c.clientHeight; }
+
+const field = (k, n) => `<div class="ui-field"><label class="ui-label" for="p-${k}">${k}</label><div class="ui-control" data-ui-date><input class="ui-input" id="p-${k}"${n == null ? ' placeholder="1 Mar"' : ` data-value="${isoOf(n)}"`}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>`;
+const pick = (id, label, items, on) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><span class="ui-select"><select id="${id}">${items.map(([v, t]) => `<option value="${v}"${v === on ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></span></div>`;
+function openIt(id, el) {
+  const p = get(id), pop = by('pop'); sel = id; $$('.bar').forEach((b) => b.classList.toggle('is-sel', b.dataset.id === id)); pop.setAttribute('aria-label', p.title);
+  pop.innerHTML = `<div class="ui-stack"><div><h2>${esc(p.title)}</h2>${p.about ? `<p class="ui-muted" style="margin-top:4px">${esc(p.about)}</p>` : ''}</div><div class="two">${field('Start', p.a)}${field('End', p.b)}</div><div class="two">${pick('p-team', 'Team', TEAMS.map((t) => [t, t]), p.team)}${pick('p-lead', 'Lead', [['', 'Nobody yet'], ...Object.keys(PEOPLE).map((k) => [k, nameOf(k)])], p.lead ?? '')}</div>${pick('p-state', 'Status', STATES.map((s) => [s, s]), p.state)}${p.marks.length ? `<ul class="marks" aria-label="Dates that matter">${p.marks.map(([m, d]) => `<li>${esc(m)}<span>${dm(d)}</span></li>`).join('')}</ul>` : ''}${p.a == null ? '' : '<button class="ui-btn ui-btn--sm" id="p-off" style="justify-self:start">Take the dates off</button>'}</div>`;
+  ui.show(pop, el, { align: 'start' });
+}
+by('pop').addEventListener('ui:change', (e) => { const v = e.detail.value, k = e.target.closest('[data-ui-date]')?.querySelector('input').id; if (!v || !k) return; const n = N(v); change(sel, (p) => { if (p.a == null) { p.a = k === 'p-End' ? n - 39 : n; p.b = p.a + 39; } else if (k === 'p-Start') { p.b = Math.max(n, p.b); p.a = n; } else { p.b = n; p.a = Math.min(p.a, n); } }, said); const p = get(sel); for (const [f, x] of [['Start', p.a], ['End', p.b]]) by(`p-${f}`)?.closest('[data-ui-date]').uiSet(isoOf(x)); });
+by('pop').addEventListener('change', (e) => { const f = { 'p-team': 'team', 'p-lead': 'lead', 'p-state': 'state' }[e.target.id]; if (!f) return; const v = e.target.value; change(sel, (p) => { p[f] = v || null; }, (p) => `${p.title}: ${f === 'lead' ? nameOf(p.lead) : v}`); });
+by('pop').addEventListener('toggle', (e) => { if (e.newState !== 'closed') return; const id = sel; sel = null; $$('.bar').forEach((b) => b.classList.remove('is-sel')); setTimeout(() => { if (document.activeElement === document.body) $$(`[data-id="${id}"]`).find((n) => n.offsetParent)?.focus({ preventScroll: true }); }, 30); });
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-id]'); if (el) return openIt(el.dataset.id, el);
+  if (e.target.closest('#p-off')) { const id = sel; by('pop').hidePopover(); change(id, (p) => { p.a = p.b = null; }, (p) => `${p.title} has no dates now`); }
+  if (e.target.closest('#today')) c.scrollLeft = X(NOW) - 160;
+  if (e.target.closest('#add')) { const id = `n${++count}`; all.push(P(id, `New project${count > 1 ? ` ${count}` : ''}`, 'Product', 'an', null, null, 'Planned')); const p = get(id); p.a = monday(NOW + 7); p.b = p.a + 39; draw(); reveal(id); const b = $$(`[data-id="${id}"]`).find((n) => n.offsetParent); if (b) { openIt(id, b); const h = $('#pop h2'); h.outerHTML = `<div class="ui-field"><label class="ui-label" for="p-name">Name</label><input class="ui-input" id="p-name" value="${esc(p.title)}"></div>`; requestAnimationFrame(() => { by('p-name').focus(); by('p-name').select(); }); by('p-name').addEventListener('change', (ev) => { get(id).title = ev.target.value.trim() || 'New project'; draw(); }); } }
+});
+by('lanes').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; how = s === 'by-lead' ? 'lead' : 'team'; all = s === 'empty' ? [] : ALL(); if (s === 'default' || s === 'by-lead') get('scan').state = 'Done';
+  if (s === 'many') for (let i = 0; i < 48; i++) { const a = monday(N('2026-11-02') + (i * 37) % 270); all.push({ id: `m${i}`, title: `${['Shop fit-out', 'Furniture for', 'Office move', 'Refit'][i % 4]} ${['Harbour Legal', 'Fernbank Dental', 'Northside Council', 'Quill Insurance', 'Tamar Freight', 'Corella Travel'][i % 6]}`, team: TEAMS[(i * 3) % 4], lead: Object.keys(PEOPLE)[i % 8], a, b: a + 25 + (i * 13) % 70, state: a + 25 + (i * 13) % 70 < NOW ? 'Done' : a <= NOW ? 'Running' : 'Planned', marks: [], about: '' }); }
+  $$('#lanes button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how)); draw(); c.scrollLeft = s === 'late' ? 0 : X(NOW) - 230; c.scrollTop = 0;
+});
+</script>
+</body>
+</html>

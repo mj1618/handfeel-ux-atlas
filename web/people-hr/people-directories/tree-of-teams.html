@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Org chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all options of this type ---- */
+  body { margin: 0; background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; } .h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
+  .pic { display: block; width: 100%; height: 100%; } .ui-avatar > .pic { position: absolute; inset: 0; border-radius: 50%; } .none { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-press); color: var(--text-muted); }
+  .pic .sd { fill: oklch(from var(--text) calc(var(--sl) - .085) var(--sc) calc(var(--sg) - 6)); } .pic .sk { fill: oklch(from var(--text) var(--sl) var(--sc) var(--sg)); } .pic .hr { fill: oklch(from var(--text) var(--hl) var(--hc) var(--hg)); } .pic .cl { fill: oklch(from var(--text) var(--cl) var(--cc) var(--cg)); } .pic .cd { fill: oklch(from var(--text) calc(var(--cl) - .1) var(--cc) var(--cg)); } .pic .bg { fill: oklch(from var(--text) var(--bl) var(--bc) var(--bh)); }
+  .pic .wh { fill: oklch(from var(--text) .96 .006 90); } .pic .dk { fill: oklch(from var(--text) .26 .02 260); } .pic .li { fill: none; stroke-linecap: round; stroke-linejoin: round; } .pic .li.dk { stroke: oklch(from var(--text) .26 .02 260); } .pic .li.sd { stroke: oklch(from var(--text) calc(var(--sl) - .13) var(--sc) calc(var(--sg) - 8)); } .pic .li.mo { stroke: oklch(from var(--text) calc(var(--sl) * .5) .07 28); } .pic .li.br { stroke: oklch(from var(--text) calc(var(--hl) * .8) var(--hc) var(--hg)); }
+  .today { display: inline-flex; align-items: baseline; gap: 6px; } .today::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--text-muted); box-sizing: border-box; } .today--in::before { background: var(--good); border-color: var(--good); } .today--home::before { border-color: var(--good); }
+  @media (max-width: 640px) { .h1 { font-size: 22px; line-height: 28px; } }
+
+  /* ---- this option ---- */
+  html, body { height: 100%; } .org { display: grid; grid-template-rows: auto auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); height: 100dvh; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-5) var(--sp-8) var(--sp-3); } .bar .h1 { margin-right: var(--sp-3); } .bar .ui-combo { flex: 0 1 320px; min-width: 0; } .bar .ui-segment { margin-left: auto; } .bar .ui-listbox { max-height: 320px; }
+  .path { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; min-height: 40px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); } .path button { padding: 6px 4px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: inherit; cursor: pointer; } .path button:hover { color: var(--text); background: var(--wash-1); } .path [aria-current] { color: var(--text); font-weight: var(--fw-strong); } .path .ui-icon { width: 14px; height: 14px; }
+  .field { position: relative; min-height: 0; background: var(--bg); } .view { height: 100%; overflow: auto; overscroll-behavior: contain; cursor: grab; } .view.is-pulled { cursor: grabbing; user-select: none; }
+  .stage { position: relative; box-sizing: border-box; width: max-content; min-width: 100%; padding: var(--sp-6) var(--sp-8) 88px; display: grid; gap: 38px; justify-items: center; align-content: start; } .links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .links path { fill: none; stroke: var(--line-field); stroke-width: 1.25; } .links .is-way { stroke: var(--accent); stroke-width: 2; }
+  .level { display: flex; gap: 10px; align-items: stretch; }
+  .card { display: flex; flex-direction: column; width: 160px; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .card.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .card.is-found { box-shadow: 0 0 0 3px var(--accent); border-color: var(--accent); } .card.is-vacant { border: 1.5px dashed var(--line-field); } .card.is-vacant:is(.is-on, .is-found) { border: 2px dashed var(--accent); box-shadow: none; } .card.is-also { outline: 2px dashed var(--accent); outline-offset: 3px; }
+  .card__who { flex: 1; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 8px; align-content: start; padding: 10px 8px 10px 10px; border: 0; border-radius: var(--r-lg); background: none; color: inherit; font: inherit; line-height: 17px; text-align: left; cursor: pointer; } .card__who:hover { background: var(--wash-1); } .card__who b { display: block; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .card__who small { display: block; color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+  .card__open { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 30px; padding: 0 8px 0 10px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; cursor: pointer; } .card__open:hover { background: var(--wash-1); color: var(--text); } .is-on > .card__open { background: color-mix(in oklab, var(--accent) 10%, var(--surface)); color: var(--text); } .card__open[aria-expanded="true"] .ui-icon { rotate: 180deg; }
+  .crew { display: grid; grid-template-columns: repeat(var(--n), 200px); gap: 0 8px; padding: 6px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .crew .card { width: auto; border: 0; border-radius: var(--r-md); } .crew .card__who { padding: 7px 8px; border-radius: var(--r-md); align-items: center; }
+  .zoom { position: absolute; right: var(--sp-5); bottom: var(--sp-5); display: flex; align-items: center; padding: 2px; border-radius: var(--r-md); background: var(--surface-float, var(--surface)); box-shadow: var(--shadow); } .zoom .ui-btn:not(.ui-btn--icon) { min-width: 60px; font-variant-numeric: tabular-nums; }
+  .tree { max-width: 760px; margin: 0 auto; padding: var(--sp-4) var(--sp-8) 88px; } .tree ul { margin-left: 19px; padding-left: 17px; border-left: 1px solid var(--line-press); } .item { display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; border-radius: var(--r-md); } .item.is-found { background: var(--wash-accent); } .item .card__who { flex: 1; min-width: 0; padding: 7px 8px 7px 4px; align-items: center; border-radius: var(--r-md); } .item .ui-btn { color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .item .ui-btn[aria-expanded="true"] .ui-icon { rotate: 180deg; } .field.is-list { background: var(--surface); } .is-list .view { cursor: auto; } .is-list .zoom { display: none; } .item .is-vacantname { font-style: normal; }
+  .pop { width: 300px; } .pop__in { display: grid; gap: var(--sp-3); } .pop__id { display: flex; gap: var(--sp-3); align-items: center; } .pop__id .ui-avatar { --_s: 56px; font-size: 20px; } .pop__id > div { min-width: 0; line-height: 19px; overflow-wrap: anywhere; } .pop h2 { font-size: var(--fs-16); line-height: 21px; } .pop dl { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 5px var(--sp-2); font-size: var(--fs-13); line-height: 19px; } .pop dt { color: var(--text-muted); } .pop__do { display: flex; gap: var(--sp-2); } .pop__do .ui-btn { flex: 1; }
+  @media (max-width: 860px) { .path { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } .path > * { flex: none; } .bar { padding: var(--sp-4) var(--sp-4) var(--sp-2); } .bar .h1 { flex: 1; margin: 0; } .bar .ui-combo { flex: 1 1 100%; order: 3; } .path { padding: 0 var(--sp-3); } .tree { padding: var(--sp-2) var(--sp-4) 88px; } .tree ul { margin-left: 15px; padding-left: 8px; } .zoom { right: var(--sp-4); bottom: var(--sp-4); } .stage { padding-inline: var(--sp-4); } }
+  @media (pointer: coarse), (max-width: 640px) { .card__open { min-height: 44px; } .path button { min-height: 44px; } .crew { grid-template-columns: repeat(min(var(--n), 2), 180px); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="org">
+  <header class="bar"><h1 class="h1">Org chart</h1>
+    <div class="ui-combo" data-ui-combo id="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find-in" aria-label="Find a person in the chart" placeholder="Find a person" data-ui-key="/"></div><div class="ui-listbox" role="listbox" aria-label="People" id="find-list"></div></div>
+    <span class="ui-segment" role="group" aria-label="Show as" id="as"><button data-value="chart">Chart</button><button data-value="list">List</button></span></header>
+  <nav class="path" id="path" aria-label="From the top"></nav>
+  <div class="field" id="field"><div class="view" id="view" tabindex="-1"></div>
+    <div class="zoom" role="group" aria-label="Zoom"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-zoom="-1" aria-label="Smaller"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--ghost" data-zoom="0" data-ui-tip="Fit the width" id="pct">100%</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-zoom="1" aria-label="Larger"><i data-ui-icon="plus"></i></button></div></div>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="who" popover aria-label="Person"><div class="pop__in" id="who-in"></div></div>
+<!-- handfeel:component:end -->
+<script>
+/* ---- the same company in every option of this type: Fernhill Supply, office furniture, four offices. It is 10:40 am in Chicago ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], h = ui.escape, D = ui.date;
+const OFFICES = { chi: ['Chicago', '(312) 555-0100', '10:40 am'], den: ['Denver', '(303) 555-0120', '9:40 am'], atl: ['Atlanta', '(404) 555-0140', '11:40 am'], por: ['Portland', '(503) 555-0160', '8:40 am'] };
+/* id, name, job, team, office, reports to, look: skin, hair colour, cut, clothes, extras */
+const NAMED = `helena|Helena Marchetti|Chief executive|Executive|chi||2 6 bob blazer navy
+marcus|Marcus Adeyemi|Head of sales and marketing|Sales and marketing|chi|helena|6 1 crop blazer grey
+ingrid|Ingrid Solheim|Head of customer service|Customer service|den|helena|1 5 bun crew teal glasses
+dale|Dale Kowalski|Head of warehouse and delivery|Warehouse and delivery|chi|helena|1 6 bald collar green beard
+yuki|Yuki Tanabe|Head of products and purchasing|Products and purchasing|por|helena|2 1 bob crew mustard
+robert|Robert Achterberg|Finance director|Finance|chi|helena|1 6 side blazer navy glasses
+nadia|Nadia Haddad|People director|People|chi|helena|3 2 scarf crew plum
+samuel|Samuel Osei|Head of technology|Technology|chi|helena|6 1 crop hoodie sky beard
+ruth|Ruth Abernathy|Assistant to Helena|Executive|chi|helena|1 6 curls collar rust glasses
+laura|Laura Benedetti|Field sales lead|Field sales|atl|marcus|2 2 long blazer teal
+peter|Peter Vang|Inside sales lead|Inside sales|chi|marcus|2 1 side collar sky
+simone|Simone Duarte|Key accounts lead|Key accounts|chi|marcus|5 1 curls blazer rust
+claire|Claire Fontaine|Marketing lead|Marketing|chi|marcus|1 4 long crew navy
+grace|Grace Okonkwo|Phone and chat team lead|Phone and chat|den|ingrid|6 1 bun blazer mustard
+kevin|Kevin Pruitt|Returns and repairs lead|Returns and repairs|por|ingrid|1 3 short collar green
+hannah|Hannah Weiss|Order desk lead|Order desk|den|ingrid|1 3 bob crew rust
+rosa|Rosa Jimenez|Chicago warehouse manager|Chicago warehouse|chi|dale|4 1 pony collar navy
+terrence|Terrence Boyd|Atlanta warehouse manager|Atlanta warehouse|atl|dale|5 1 crop crew grey beard
+meiling|Mei-Ling Chu|Portland warehouse manager|Portland warehouse|por|dale|2 1 pony crew green
+anton|Anton Petrov|Delivery planning lead|Delivery planning|chi|dale|1 2 short collar grey beard
+victor|Victor Lindqvist|Product range lead|Product range|por|yuki|1 5 side crew navy
+amina|Amina Yusuf|Purchasing lead|Purchasing|chi|yuki|5 1 scarf blazer sky
+susan|Susan Mbeki|Accounts payable lead|Accounts payable|chi|robert|6 1 curls crew teal glasses
+elena|Elena Popescu|Payroll lead|Payroll|chi|robert|2 2 long collar plum
+naomi|Naomi Feldman|Company lawyer|Legal|chi|robert|1 2 curls blazer grey glasses
+ravi|Ravi Menon|IT support lead|IT support|chi|samuel|4 1 short collar teal glasses
+julia|Julia Novak|Online shop lead|Online shop|den|samuel|1 5 pony hoodie grey
+thomas|Thomas Eklund|Data lead|Data|chi|samuel|1 4 curly crew green beard
+daniel|Daniel Kim|Payroll specialist|Payroll|chi|elena|2 1 short collar sky glasses
+daniel2|Daniel Kim|Driver scheduler|Delivery planning|atl|anton|2 1 crop hoodie navy
+marek|Marek Dvorak|Accounts payable specialist|Accounts payable|chi|susan|1 3 side collar navy
+omar|Omar Siddiqui|Data analyst|Data|chi|thomas|4 1 curly crew mustard beard
+jonas|Jonas Whitfield|Content writer|Marketing|chi|claire|1 3 curly hoodie teal
+maria|Maria Fernanda Castellanos de la Vega|Customer service trainer|Phone and chat|den|grace|3 2 long blazer plum
+chloe|Chloe Bergstrom|People partner, customer service|People|den|nadia|1 5 long crew sky
+tyler|Tyler Brooks|Recruiter|People|chi|nadia|5 1 short collar plum
+olivia|Olivia Santos|Office manager|People|chi|nadia|3 2 pony crew mustard
+wendy|Wendy Tran|Office manager|People|den|nadia|2 1 bob crew green
+isaac|Isaac Freeman|Office manager|People|atl|nadia|6 1 bald collar sky beard glasses
+fiona|Fiona Gallagher|Office manager|People|por|nadia|1 4 curls crew teal
+aaliyah|Aaliyah Grant|IT support specialist|IT support|chi|ravi|5 1 bun hoodie rust
+zoe|Zoë Papadakis|IT support specialist|IT support|den|ravi|2 2 short crew navy
+katherine|Katherine Doyle|Key account manager|Key accounts|chi|simone|1 4 bob blazer grey
+lee|Lee Anders|Customer service agent|Phone and chat|den|grace|0`;
+/* the rest of each team: team, lead, jobs, how many in which office */
+const REST = [['Field sales', 'laura', 'Field sales representative', { atl: 5, den: 2, por: 2 }], ['Inside sales', 'peter', 'Inside sales representative', { chi: 9 }], ['Key accounts', 'simone', 'Key account manager', { chi: 4, atl: 1 }], ['Marketing', 'claire', 'Campaign manager,Graphic designer,Photographer,Events coordinator,Email marketer,Copy editor,Brand designer', { chi: 7 }],
+  ['Phone and chat', 'grace', 'Customer service agent', { den: 10 }], ['Returns and repairs', 'kevin', 'Repair technician,Returns coordinator', { por: 8 }], ['Order desk', 'hannah', 'Order specialist', { den: 7 }],
+  ['Chicago warehouse', 'rosa', 'Warehouse associate,Forklift operator,Shift supervisor', { chi: 17 }], ['Atlanta warehouse', 'terrence', 'Warehouse associate,Forklift operator', { atl: 12 }], ['Portland warehouse', 'meiling', 'Warehouse associate', { por: 8 }], ['Delivery planning', 'anton', 'Delivery planner,Route coordinator', { chi: 4 }],
+  ['Product range', 'victor', 'Product manager,Product designer,Quality engineer', { por: 9 }], ['Purchasing', 'amina', 'Buyer,Supplier manager', { chi: 9 }], ['Accounts payable', 'susan', 'Accounts payable specialist', { chi: 3 }], ['Accounts receivable', 'robert', 'Accounts receivable specialist', { chi: 4 }], ['Finance', 'robert', 'Financial analyst,Accountant', { chi: 3 }],
+  ['People', 'nadia', 'People partner,Learning coordinator', { chi: 2 }], ['IT support', 'ravi', 'IT support specialist', { chi: 2, atl: 1, por: 1 }], ['Online shop', 'julia', 'Web developer,Product designer,Test engineer', { den: 8 }], ['Data', 'thomas', 'Data engineer', { chi: 2 }], ['Legal', 'naomi', 'Contracts specialist', { chi: 1 }]];
+/* four pools of names, each with the looks that go with it */
+const POOLS = [['Emma Molly Sarah Nora Lucy Anna Heather Megan Kate Paula', 'Owen Greg Lukas Ryan Colin Martin Scott Joel Erik Henry', 'Nilsson Murphy Schultz Campbell Novotny Fraser Becker Larsen Whitaker Keane Hoffman Janssen Doherty Marsh', '1 1 1 2', '2 3 3 4 5 6 5'],
+  ['Imani Denise Keisha Monique Amara Tanya Zuri', 'Andre Jerome Kofi Isaiah Darnell Malik Curtis', 'Jefferson Mensah Bailey Okafor Coleman Diallo Banks Hargrove Simmons Eze', '5 6 6 5', '1 1 1 2'],
+  ['Lily Grace Hana Linh Jenny Min', 'Kevin Hiro Jason Minh Eric Wei', 'Nguyen Park Lin Watanabe Pham Choi Huang Sato Yamada Liang', '2 2 1 2', '1 1 1 1 2'],
+  ['Lucia Priya Leila Carmen Sofia Anjali Gabriela', 'Diego Arjun Karim Luis Mateo Vikram Rafael', 'Morales Patel Rahman Ortega Shah Navarro Castillo Nair Herrera Aziz Delgado Bose', '3 4 3 4', '1 2 1 2']].map((p) => p.map((s) => s.split(' ')));
+const PEOPLE = [], BY = {}, slug = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
+const add = (p) => { const i = PEOPLE.length; Object.assign(p, { ext: 200 + i, av: i * 5 % 6 + 1, email: `${slug(p.name.split(' ')[0])}.${slug(p.name.split(' ').slice(1).join(' '))}${p.id === 'daniel2' ? '2' : ''}@fernhill.example` }); PEOPLE.push(p); BY[p.id] = p; return p; };
+NAMED.split('\n').forEach((l) => { const [id, name, job, team, office, boss, look] = l.split('|'); add({ id, name, job, team, office, boss, look: look === '0' ? null : look.split(' ') }); });
+{ let n = 0; const used = new Set(PEOPLE.map((p) => p.name)), hash = (a, b) => { let x = Math.imul(a + 1, 374761393) + Math.imul(b, 668265263) | 0; x = Math.imul(x ^ x >>> 13, 1274126177); return (x ^ x >>> 16) >>> 0; };
+  for (const [team, boss, jobs, where] of REST) { const J = jobs.split(','); let k = 0; for (const [office, count] of Object.entries(where)) for (let c = 0; c < count; c++, k++, n++) {
+    const pool = POOLS[[0, 1, 2, 3, 0, 3, 0, 1][hash(n, 3) % 8]], man = hash(n, 5) % 2, F = pool[man], L = pool[2]; let t = 0, name; do { name = `${F[(hash(n, 7) + t) % F.length]} ${L[(hash(n, 11) + t * 3) % L.length]}`; t += 1; } while (used.has(name)); used.add(name);
+    const of = (a, s) => a[hash(n, s) % a.length], cut = man ? of(['short', 'side', 'crop', 'curly', 'short', 'bald'], 13) : of(['long', 'bob', 'bun', 'curls', 'pony', 'long'], 13);
+    add({ id: `p${n}`, name, job: J[k % J.length], team, office, boss, look: n % 17 === 8 ? null : [of(pool[3], 17), of(pool[4], 19), cut, of(['crew', 'collar', 'crew', 'hoodie', 'blazer'], 23), of(['navy', 'teal', 'mustard', 'rust', 'green', 'grey', 'plum', 'sky'], 29), man && hash(n, 31) % 3 === 0 ? 'beard' : '', hash(n, 37) % 5 === 0 ? 'glasses' : ''] }); } } }
+/* today: who is not at their desk, until when, and who stands in */
+const NOT_IN = { susan: ['away', '2027-01-04', 'marek'], meiling: ['away', '2027-01-06', 'terrence'], claire: ['away', '2027-01-04', 'marcus'], naomi: ['away', '2027-01-11', 'robert'], victor: ['away', '2027-01-04', 'yuki'], tyler: ['away', '2026-12-30', 'nadia'], ravi: ['home'], thomas: ['home'], katherine: ['home'], julia: ['home'], simone: ['out', '2026-12-29', 'katherine'], maria: ['out', '2026-12-29', 'grace'] };
+PEOPLE.forEach((p, i) => { const n = NOT_IN[p.id]; if (n) [p.now, p.back, p.cover] = n; else if (/^p/.test(p.id) && p.id !== 'peter') { if (i % 9 === 4) { p.now = 'away'; p.back = ['2026-12-30', '2027-01-04', '2027-01-04', '2027-01-07'][i % 4]; } else if (i % 11 === 6 && !/warehouse|Repair|Returns/i.test(p.team)) p.now = 'home'; } p.now ||= 'in'; if (p.id === 'aaliyah') p.start = 'today'; });
+Object.assign(BY.jonas, { me: true, since: '7 December 2026' }); BY.omar.also = 'marcus'; BY.katherine.nick = 'Kate Katie'; BY.robert.nick = 'Rob Bob'; BY.samuel.nick = 'Sam'; BY.thomas.nick = 'Tom'; BY.daniel.nick = BY.daniel2.nick = 'Dan'; BY.susan.nick = 'Sue'; BY.terrence.nick = 'Terry';
+const VACANT = { id: 'vacant', name: 'Vacant', job: 'Accounts receivable lead', team: 'Accounts receivable', office: 'chi', boss: 'robert', vacant: true };
+const first = (p) => p.name.split(' ')[0], city = (p) => OFFICES[p.office][0], phone = (p) => `${OFFICES[p.office][1]} ext. ${p.ext}`, WD = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const reports = (id) => PEOPLE.filter((p) => p.boss === id), chain = (p) => { const out = []; let b = BY[p.boss]; while (b) { out.unshift(b); b = BY[b.boss]; } return out; }, under = (id) => reports(id).reduce((n, p) => n + 1 + under(p.id), 0);
+const DEPTS = ['marcus', 'ingrid', 'dale', 'yuki', 'robert', 'nadia', 'samuel'], dept = (p) => [...chain(p), p].find((b) => DEPTS.includes(b.id)) || BY.helena;
+const nowText = (p) => p.start ? 'Started today' : p.now === 'in' ? 'In the office' : p.now === 'home' ? 'Working from home' : p.now === 'out' ? 'Not working today' : `Away until ${WD(p.back)}`, now = (p) => `<span class="today today--${p.now}">${nowText(p)}</span>`;
+const initials = (n) => { const w = n.split(' '); return w[0][0] + w.at(-1)[0]; };
+/* portraits drawn from a few parts, so the demo needs no picture files */
+const TONE = { s: ['', '.88 .04 62', '.82 .06 62', '.74 .072 60', '.64 .078 56', '.52 .07 50', '.42 .055 46'], h: ['', '.25 .015 270', '.34 .035 50', '.46 .06 55', '.52 .1 44', '.78 .08 82', '.74 .008 250', '.9 .006 90'], c: { navy: '.36 .05 255', teal: '.5 .055 205', mustard: '.74 .1 82', rust: '.56 .1 38', green: '.47 .05 155', grey: '.62 .012 250', plum: '.42 .065 345', sky: '.8 .045 235' }, b: ['.9 .014 235', '.89 .02 85', '.87 .02 165', '.86 .016 290'] };
+const CUT = { bob: ['<path d="M30 64C27 32 44 22 60 22s33 10 30 42l1 24c-8 5-54 5-62 0Z"/>', '<path d="M37 58c0-20 10-29 25-29s22 10 21 30c-4-7-9-12-16-15-8 6-22 6-30 14Z"/>'], long: ['<path d="M30 64C27 32 44 22 60 22s33 10 30 42c0 18 4 32 6 46-14 10-58 10-72 0 2-14 6-28 6-46Z"/>', '<path d="M37 60c-1-20 9-31 23-31s24 11 23 31c-3-9-9-16-23-19-14 3-20 10-23 19Z"/>'], bun: ['<circle cx="60" cy="20" r="12"/><path d="M36 62C33 38 44 28 60 28s27 10 24 34Z"/>', '<path d="M37 57c0-18 9-28 23-28s23 10 23 28c-5-9-12-13-23-13s-18 4-23 13Z"/>'], pony: ['<path d="M76 34c18 0 22 20 17 44-2 9-9 12-13 6 4-14 4-30-4-50Z"/><path d="M36 62C33 38 44 27 60 27s27 11 24 35Z"/>', '<path d="M37 58c0-19 9-29 23-29s23 10 23 29c-4-9-8-13-14-15-9 3-24 3-32 15Z"/>'], curls: ['<circle cx="60" cy="36" r="24"/><circle cx="38" cy="46" r="15"/><circle cx="82" cy="46" r="15"/><circle cx="33" cy="66" r="13"/><circle cx="87" cy="66" r="13"/>', '<path d="M37 59c-1-20 9-30 23-30s24 10 23 30c-4-7-8-12-14-15-9 4-24 2-32 15Z"/>'], scarf: ['', ''],
+  short: ['<path d="M36 62c-4-26 8-36 24-36s28 10 24 36Z"/>', '<path d="M37 57c-2-20 8-29 23-29s25 9 23 29c-3-6-4-9-8-13-12 2-22 1-29-1-4 4-7 8-9 14Z"/>'], side: ['<path d="M36 62c-4-26 8-37 26-37s26 11 22 37Z"/>', '<path d="M37 58c-3-22 9-32 25-32s24 12 21 32c-2-7-4-11-7-14-10 2-24-1-31-7-4 6-6 13-8 21Z"/>'], crop: ['', '<path d="M38 54c-1-17 8-25 22-25s23 8 22 25c-2-6-5-9-9-11-8-1-18-1-26 0-4 2-7 5-9 11Z"/>'], curly: ['', '<path d="M36 58c-4-10-1-18 5-21 1-9 11-13 18-10 8-5 18 0 20 8 7 4 8 14 5 23-2-6-4-10-8-12-6 3-11 1-14-2-5 4-11 4-15 0-5 3-9 8-11 14Z"/>'], bald: ['', ''] };
+const TOP = { crew: '<path class="cd" d="M46 106c6 10 22 10 28 0l4 3c-6 14-30 14-36 0Z"/>', collar: '<path class="wh" d="M47 105c6 9 20 9 26 0l7 4-13 18-7-10-7 10-13-18Z"/>', blazer: '<path class="wh" d="M47 106c6 8 20 8 26 0l4 3-17 32-17-32Z"/><path class="cd" d="m43 108-9 4 9 17-4 5 19 16h4l19-16-4-5 9-17-9-4-17 32Z"/>', hoodie: '<path class="cd" d="M40 108c4-6 8-4 8-1 6 10 18 10 24 0 0-3 4-5 8 1 2 14-10 20-20 20s-22-6-20-20Z"/><path class="li wh" style="stroke:currentColor" stroke-width="0" d="M0 0"/>' };
+function portrait(p, box = '18 14 84 84') {
+  const [s, hr, cut, top, col, ...x] = p.look, v = (k, t) => { const [l, c, g] = t.split(' '); return `--${k}l:${l};--${k === 'c' ? 'cc' : `${k}c`}:${c};--${k}g:${g};`; }, scarf = cut === 'scarf', [back, front] = CUT[cut], has = (w) => x.includes(w), B = TONE.b[p.ext % 4].split(' ');
+  return `<svg class="pic" viewBox="${box}" preserveAspectRatio="xMidYMin slice" aria-hidden="true" style="${v('s', TONE.s[s])}${v('h', TONE.h[hr])}${v('c', TONE.c[col])}--bl:${B[0]};--bc:${B[1]};--bh:${B[2]}"><path class="bg" d="M-40-20h200v200H-40z"/>${scarf ? '<path class="cd" d="M60 18c-24 0-34 18-33 44 0 22-3 38-9 50h84c-6-12-9-28-9-50 1-26-9-44-33-44Z"/>' : `<g class="hr">${back}</g>`}<path class="sd" d="M48 78h24v30c0 9-24 9-24 0Z"/><path class="cl" d="M4 156c1-30 22-38 43-50 6 9 20 9 26 0 21 12 42 20 43 50Z"/>${scarf ? '<path class="cd" d="M36 88c10 14 38 14 48 0 6 12 8 20 10 28-20 14-48 14-68 0 2-8 4-16 10-28Z"/>' : TOP[top]}${scarf ? '' : '<ellipse class="sd" cx="37" cy="65" rx="4" ry="6"/><ellipse class="sd" cx="83" cy="65" rx="4" ry="6"/>'}<path class="sk" d="M38 56c0-17 9-25 22-25s22 8 22 25c0 21-8 37-22 37S38 77 38 56Z"/>${has('beard') ? '<path class="hr" d="M38 62c1 22 9 34 22 34s21-12 22-34c-3 9-6 12-12 11-6-2-14-2-20 0-6 1-9-2-12-11Z"/><path class="li mo" stroke-width="2" d="M54 81q6 3 12 0" style="stroke:oklch(from var(--text) .8 .05 40)"/>' : '<path class="li mo" stroke-width="1.8" d="M53 78q7 5 14 0"/>'}<path class="li sd" stroke-width="1.7" d="M60 63v8q0 1.500-3 1.500"/><circle class="dk" cx="51" cy="61" r="1.9"/><circle class="dk" cx="69" cy="61" r="1.9"/><path class="li ${scarf ? 'dk' : 'br'}" stroke-width="1.900" d="M46.500 55q4-2.500 8-.500M65.500 54.500q4-2 8 .5"/>${scarf ? '<path class="cl" d="M60 24c-18 0-26 14-25 36 1 14 4 24 9 32-3-9-6-20-6-32 0-14 9-22 22-22s22 8 22 22c0 12-3 23-6 32 5-8 8-18 9-32 1-22-7-36-25-36Z"/>' : `<g class="hr">${front}</g>`}${has('glasses') ? '<path class="li dk" stroke-width="1.700" d="M43.500 61a7.500 7 0 1 0 15 0a7.500 7 0 1 0-15 0ZM61.500 61a7.500 7 0 1 0 15 0a7.500 7 0 1 0-15 0ZM58.500 60q1.500-1 3 0M43.500 60l-5-1.500M76.500 60l5-1.500"/>' : ''}</svg>`;
+}
+const face = (p, size = '') => p.vacant ? `<span class="ui-avatar ${size} none" aria-hidden="true">${ui.icon('user', 'sm')}</span>` : `<span class="ui-avatar ${size} ui-avatar--${p.av}" aria-hidden="true">${p.look ? portrait(p) : initials(p.name)}</span>`;
+/* what people ask about: question, other words for it, who looks after it, who stands in, how to ask, how fast, what to say */
+const TOPICS = `expense|Money|Claim an expense|receipt refund travel mileage hotel reimbursement money back|susan|marek|Message|within a day|The amount, the date and a photo of the receipt|Expenses policy
+bill|Money|Pay a supplier’s bill|invoice supplier payment|susan|marek|Message|within a day|The bill and who agreed to it|How we pay suppliers
+unpaid|Money|A customer has not paid|unpaid overdue invoice debt late payment accounts receivable reminder|vacant|robert|Message|in two days|The customer and the invoice number|
+card|Money|Get a company card or raise its limit|credit card payment limit|robert|elena|Message|in two days|What it is for and how much a month|Company cards
+pay|Pay and time off|A mistake on my payslip|salary wages payroll tax form overtime|daniel|elena|Message|the same day|The pay date and what looks wrong|When and how you are paid
+bank|Pay and time off|Change the bank account for my pay|bank details direct deposit account number|daniel|elena|Call|straight away|Your new account. Never send bank numbers in a message|When and how you are paid
+leave|Pay and time off|Take time off or call in sick|vacation holiday leave sick illness parental|boss|nadia|Message|the same day|The days, and what somebody has to take over|Time off
+hire|Pay and time off|Hire somebody|job opening recruit vacancy candidate|tyler|nadia|Message|in two days|The job, the team and when you need them|
+password|Computers and access|Locked out or lost password|sign in login reset code phone account|ravi|zoe|Call|straight away|Your name and what the screen says|Get back into your account
+laptop|Computers and access|New or broken laptop, phone or screen|computer hardware monitor repair keyboard|zoe|ravi|Message|within a day|What is wrong, and the number on the sticker|
+access|Computers and access|Access to a folder or an app|permission shared drive software license|zoe|ravi|Message|within a day|The folder or app, and who agreed|
+figures|Computers and access|Sales figures and reports|data numbers dashboard report statistics|omar|thomas|Message|in two days|The figure, the months and what it is for|Reports you can open yourself
+shop|Computers and access|Something is wrong on the online shop|website bug error page basket|julia|samuel|Call|straight away|The page address and a picture of it|
+order|Customers and orders|Where a customer’s order is|tracking delivery late shipment parcel|hannah|grace|Message|within an hour|The order number|Look up an order
+damaged|Customers and orders|A damaged or wrong item|return refund repair broken exchange|kevin|hannah|Message|within a day|The order number and a photo|Returns, step by step
+discount|Customers and orders|A special price for a customer|discount quote offer deal|simone|katherine|Message|within a day|The customer, the items and how many|
+truck|Customers and orders|Change a delivery or book a truck|driver route van delivery date|anton;atl=daniel2|rosa|Call|within an hour|The order number and the new day|
+badge|Office and building|Key card or parking space|badge door entry car lost card|olivia;den=wendy;atl=isaac;por=fiona|nadia|Message|the same day|Your name and your car’s plate for parking|
+room|Office and building|Book a big meeting room or an event|meeting room catering visitors|olivia;den=wendy;atl=isaac;por=fiona|nadia|Message|the same day|The day, the hours and how many people|Small rooms: book them yourself
+building|Office and building|Something is broken in the building|heating light toilet leak cleaning cold|olivia;den=wendy;atl=isaac;por=fiona|nadia|Call|the same day|Which floor, and what you see|
+safety|Office and building|An injury or something dangerous|accident first aid safety hurt|rosa;den=wendy;atl=terrence;por=fiona|dale|Call|straight away|Where it happened. In an emergency call 911 first|What to do after an accident
+product|Products and marketing|Facts about a product|size material stock catalog specification|victor|yuki|Message|within a day|The product number|Product catalog
+supplier|Products and marketing|Buy from a new supplier|purchase vendor order supplies|amina|yuki|Message|in two days|What you need, how much and by when|How we choose suppliers
+logo|Products and marketing|Logo, photos and brochures|brand picture print template slides|@Brand designer|@Graphic designer|Message|within a day|What it is for and the size|Logos and templates
+press|Products and marketing|A journalist wants something|press media interview news|marcus|helena|Call|straight away|Who called, from where and by when|
+contract|Products and marketing|Check a contract|legal lawyer nda terms sign agreement|naomi|robert|Message|in three days|The contract, and the date you must answer|`.split('\n').map((l) => { const [id, group, q, words, who, cover, how, fast, tell, page] = l.split('|'); return { id, group, q, words, who, cover, how, fast, tell, page }; });
+const job = (x) => x[0] === '@' ? PEOPLE.find((p) => p.job === x.slice(1)).id : x === 'boss' ? BY.jonas.boss : x;
+const owner = (t, office = 'chi') => { const [any, ...own] = t.who.split(';'), o = own.find((x) => x.startsWith(office)); return job(o ? o.slice(4) : any); };
+const asks = (p) => TOPICS.filter((t) => t.who !== 'boss' && Object.keys(OFFICES).some((o) => owner(t, o) === p.id) && (owner(t, p.office) === p.id || !t.who.includes(';')));
+const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), every = (text, q) => { const t = plain(text); return plain(q).split(/\s+/).filter(Boolean).every((w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[^a-z0-9]/g, '.?')}`).test(t)); };
+const wordy = (q) => plain(q).replace(/\b(who|do|does|i|to|ask|about|for|the|a|an|my|is|how|can|get|need|help|with|of|in|on)\b/g, ' ').trim(), stem = (q) => wordy(q).split(/\s+/).map((w) => w.length > 4 ? w.replace(/(ses|s|ing|ed)$/, (e) => e === 'ses' ? 's' : '') : w).join(' ');
+const topicHit = (t, q) => { const w = stem(q); return !!w && every(`${t.q} ${t.words}`, w); };
+/* two words are close when one or two letters differ */
+const far = (a, b) => { let row = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] !== b[j - 1])); row = next; } return row[b.length]; };
+const close = (q) => { const ws = plain(q).split(/\s+/).filter((w) => w.length > 3); return !ws.length ? [] : PEOPLE.map((p) => [p, ws.reduce((s, w) => s + Math.min(...plain(p.name).split(/[ -]/).map((n) => far(w, n))), 0) / ws.length]).filter(([, d]) => d <= 2).sort((a, b) => a[1] - b[1]).slice(0, 3).map(([p]) => p); };
+
+/* ---- this option ---- */
+const { icon, toast } = ui, V = { ...BY, vacant: VACANT }, AR = 'Accounts receivable';
+/* four people wait for a new lead: they hang under the vacant place, not under the person who helps out */
+const kids = (id) => id === 'vacant' ? PEOPLE.filter((p) => p.team === AR) : id === 'robert' ? [BY.susan, VACANT, BY.elena, BY.naomi, ...PEOPLE.filter((p) => p.boss === 'robert' && p.team === 'Finance')] : reports(id).filter((p) => p.id !== 'ruth').sort((a, b) => kidsN(b) - kidsN(a) || a.name.localeCompare(b.name));
+const kidsN = (p) => p.id === 'vacant' ? 1 : reports(p.id).length ? 1 : 0, all = (id) => kids(id).reduce((n, p) => n + (p.vacant ? 0 : 1) + all(p.id), id === 'helena' ? 2 : 0);
+const up = (id) => { const p = V[id]; if (p.team === AR && !p.vacant) return ['helena', 'robert', 'vacant']; return p.vacant ? ['helena', 'robert'] : chain(p).map((x) => x.id); };
+const people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`, nm = (p) => p.vacant ? 'Vacant' : p.name;
+let path = ['helena'], found = null, mode = innerWidth <= 860 ? 'list' : 'chart', scale = 1, unfolded = new Set(['helena']);
+
+const inner = (p, size = '') => `<button class="card__who" data-who="${p.id}" data-ui-popover="who">${face(p, size)}<span><b>${h(nm(p))}${p.me ? ' (you)' : ''}</b><small>${h(p.job)}</small>${p.vacant ? '<small>Since 30 Nov</small>' : ''}${p.also ? `<small>Also reports to ${h(BY[p.also].name)}</small>` : ''}</span></button>`;
+const card = (p, on) => { const n = all(p.id) - (p.id === 'helena' ? 1 : 0); return `<div class="card${on ? ' is-on' : ''}${p.id === found ? ' is-found' : ''}${p.vacant ? ' is-vacant' : ''}${found && V[found].also === p.id ? ' is-also' : ''}" data-card="${p.id}">${inner(p)}${n ? `<button class="card__open" data-open="${p.id}" aria-expanded="${!!on}" aria-label="${on ? 'Close' : 'Open'} the team of ${p.vacant ? 'the vacant place' : h(p.name)}, ${people(n)}"><span>${people(n)}</span>${icon('chevron-down', 'sm')}</button>` : ''}</div>`; };
+
+function chart() {
+  const levels = [`<div class="level">${card(BY.helena, path.length > 0)}${card(BY.ruth)}</div>`];
+  path.forEach((id, i) => { const list = kids(id), next = path[i + 1], flat = list.length > 5 && list.every((p) => !all(p.id)); levels.push(flat ? `<div class="crew" data-crew style="--n:${Math.min(5, Math.ceil(list.length / (list.length > 10 ? 4 : 2)))}">${list.map((p) => card(p)).join('')}</div>` : `<div class="level">${list.map((p) => card(p, p.id === next)).join('')}</div>`); });
+  $('#view').innerHTML = `<div class="stage" id="stage" style="zoom:${scale}"><svg class="links" aria-hidden="true" id="links"></svg>${levels.join('')}</div>`; lines();
+}
+/* a line from each open card down to a bar, and from the bar to every card below it */
+function lines() {
+  const box = (el) => ({ x: el.offsetLeft + el.offsetWidth / 2, t: el.offsetTop, b: el.offsetTop + el.offsetHeight }), out = [];
+  path.forEach((id, i) => { const a = box($(`[data-card="${id}"]`)), row = $('#stage').children[i + 2], crew = row.hasAttribute('data-crew'), to = crew ? [row] : [...row.children], y = Math.round((box(row).t + a.b) / 2) + .5, xs = to.map((el) => box(el).x), next = path[i + 1] || (found && up(found).at(-1) === id && !crew ? found : null);
+    out.push(`<path d="M${a.x} ${a.b}V${y}M${Math.min(a.x, ...xs)} ${y}H${Math.max(a.x, ...xs)}${to.map((el) => `M${box(el).x} ${y}V${box(el).t}`).join('')}"/>`);
+    if (next || (crew && found)) { const e = box(next ? $(`[data-card="${next}"]`) : row); out.push(`<path class="is-way" d="M${a.x} ${a.b}V${y}H${e.x}V${e.t}"/>`); } });
+  const helena = $('[data-card="helena"]'), ruth = $('[data-card="ruth"]'), y = helena.offsetTop + 27; out.push(`<path d="M${helena.offsetLeft + helena.offsetWidth} ${y}H${ruth.offsetLeft}"/>`); $('#links').innerHTML = out.join('');
+}
+const item = (p) => { const n = all(p.id) - (p.id === 'helena' ? 1 : 0), on = unfolded.has(p.id); return `<li><div class="item${p.id === found ? ' is-found' : ''}" data-card="${p.id}">${inner(p)}${n ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-open="${p.id}" aria-expanded="${on}" aria-label="${on ? 'Close' : 'Open'} the team of ${p.vacant ? 'the vacant place' : h(p.name)}, ${people(n)}">${n}${icon('chevron-down', 'sm')}</button>` : ''}</div>${n && on ? `<ul>${(p.id === 'helena' ? [BY.ruth, ...kids(p.id)] : kids(p.id)).map(item).join('')}</ul>` : ''}</li>`; };
+const list = () => { $('#view').innerHTML = `<ul class="tree" aria-label="Everyone, by who reports to whom">${item(BY.helena).replace('<ul>', '<ul id="top-ul">')}</ul>`; };
+
+function draw() {
+  $('#field').classList.toggle('is-list', mode === 'list'); $$('#as button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); $('#pct').textContent = `${Math.round(scale * 100)}%`;
+  const way = found ? [...up(found), found] : path; $('#path').innerHTML = way.length < 2 ? `<span>${PEOPLE.length} people. Press a number to open a team.</span>` : way.map((id, i) => `${i ? icon('chevron-right', 'sm') : ''}<button data-to="${id}"${i === way.length - 1 ? ' aria-current="true"' : ''}>${h(id === 'vacant' ? 'Vacant: Accounts receivable lead' : V[id].name)}</button>`).join('');
+  $('#path').scrollLeft = 9999; mode === 'list' ? list() : chart();
+}
+const near = (el, block = 'center') => { if (!el) return; const v = $('#view'), a = el.getBoundingClientRect(), b = v.getBoundingClientRect(); v.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, top: block === 'center' ? a.top + a.height / 2 - b.top - b.height / 2 : Math.max(0, a.bottom - b.bottom + 24) }); };
+const forget = () => { if ($('#find').uiValue) $('#find').uiSet?.(''); };
+function open(id) { forget(); const on = mode === 'list' ? unfolded.has(id) : path.includes(id); found = null;
+  if (mode === 'list') { on ? unfolded.delete(id) : unfolded.add(id); path = on ? up(id) : [...up(id), id]; } else path = on ? up(id) : [...up(id), id];
+  if (!path.length) path = []; const v = $('#view'), at = [v.scrollLeft, v.scrollTop]; draw(); v.scrollLeft = at[0]; v.scrollTop = at[1]; const b = $(`[data-open="${id}"]`); b?.focus({ preventScroll: true }); if (!on && mode === 'chart') near($('#stage').lastElementChild, 'end'); if (!on) ui.say(`${people(kids(id).length)} below ${nm(V[id])}`); }
+function reveal(id, focus = true) { found = id; path = up(id); if (all(id) && id !== 'helena') path = [...path, id]; if (id === 'helena') path = ['helena']; path.forEach((x) => unfolded.add(x)); up(id).forEach((x) => unfolded.add(x)); draw(); near($(`[data-card="${id}"]`)); if (focus) $(`[data-card="${id}"] .card__who`).focus({ preventScroll: true }); }
+
+function person(id) { const p = V[id], n = kids(id).length, boss = V[up(id).at(-1)];
+  $('#who-in').innerHTML = p.vacant ? `<div class="pop__id">${face(p)}<div><h2>Vacant</h2><p>${p.job}</p></div></div><dl><dt>Since</dt><dd>30 November</dd><dt>Until then</dt><dd>Robert Achterberg leads the 4 people</dd><dt>Hiring</dt><dd>Tyler Brooks, 3 candidates so far</dd></dl><div class="pop__do"><button class="ui-btn" data-chat="tyler">Message Tyler</button></div>`
+    : `<div class="pop__id">${face(p)}<div><h2>${h(p.name)}</h2><p>${h(p.job)}</p></div></div><dl><dt>Today</dt><dd>${now(p)}, ${city(p)}</dd>${boss ? `<dt>Reports to</dt><dd>${boss.vacant ? 'Vacant. Robert Achterberg for now' : `<button class="ui-link" data-to="${boss.id}">${h(boss.name)}</button>`}${p.also ? ` and <button class="ui-link" data-to="${p.also}">${h(BY[p.also].name)}</button>, for sales reports` : ''}</dd>` : ''}${n ? `<dt>Leads</dt><dd>${people(n)} directly${all(id) > n && id !== 'helena' ? `, ${all(id)} in all` : ''}</dd>` : ''}${id === 'marcus' ? '<dt>Also</dt><dd><button class="ui-link" data-to="omar">Omar Siddiqui</button> in Data, for sales reports</dd>' : ''}<dt>Phone</dt><dd class="ui-num" style="white-space:normal">${phone(p)}</dd></dl>${p.me ? '' : `<div class="pop__do"><button class="ui-btn" data-chat="${id}">Message</button><button class="ui-btn" data-page="${id}">Open profile</button></div>`}`; }
+
+$('#find-list').innerHTML = [...PEOPLE].sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<div class="ui-option" role="option" data-value="${p.id}" data-label="${h(p.name)}"><span class="ui-two"><span>${h(p.name)}</span><small>${h(p.job)}, ${city(p)}</small></span></div>`).join('');
+$('#find').addEventListener('ui:change', (e) => { const id = e.detail.value; if (V[id]) { reveal(id); ui.say(`${V[id].name}, ${V[id].job}`); } });
+$('#as').addEventListener('ui:change', (e) => { mode = e.detail.value; if (mode === 'list') path.forEach((x) => unfolded.add(x)); draw(); near($(`[data-card="${found || path.at(-1)}"]`)); });
+const fit = () => { if (mode !== 'chart') return; const s = $('#stage'); s.style.zoom = 1; s.style.minWidth = '0'; const w = s.offsetWidth; s.style.minWidth = ''; scale = Math.min(1, Math.max(.5, Math.floor($('#view').clientWidth / w * 100) / 100)); draw(); };
+const zoom = (d) => { if (!d) return fit(); const v = $('#view'), was = scale, cx = (v.scrollLeft + v.clientWidth / 2) / was, cy = (v.scrollTop + v.clientHeight / 2) / was; scale = Math.min(1.5, Math.max(.5, Math.round((scale + d * .1) * 10) / 10)); draw(); v.scrollLeft = cx * scale - v.clientWidth / 2; v.scrollTop = cy * scale - v.clientHeight / 2; };
+document.addEventListener('click', (e) => { const at = (s) => e.target.closest(s);
+  if (at('[data-open]')) return open(at('[data-open]').dataset.open); if (at('[data-to]')) { const id = at('[data-to]').dataset.to; if (at('#who')) ui.hide($('#who')); forget(); return reveal(id); } if (at('[data-zoom]')) return zoom(+at('[data-zoom]').dataset.zoom);
+  if (at('[data-chat]')) { ui.hide($('#who')); return toast(`Chat with ${V[at('[data-chat]').dataset.chat].name} opened`); } if (at('[data-page]')) { ui.hide($('#who')); return toast(`${V[at('[data-page]').dataset.page].name}: the profile page would open`); } });
+/* fill the card before the kit shows it */
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) person(b.dataset.who); }, true);
+/* the arrows walk the chart: up to the manager, down into the team, sideways to colleagues */
+document.addEventListener('keydown', (e) => { const b = e.target.closest?.('.card__who'); if (!b || mode !== 'chart' || !/^Arrow/.test(e.key)) return; e.preventDefault(); const id = b.dataset.who, go = (x) => { const c = $(`[data-card="${x}"] .card__who`); c?.focus({ preventScroll: true }); near(c); };
+  if (e.key === 'ArrowUp') return go(up(id).at(-1)); if (e.key === 'ArrowDown') { const k = kids(id)[0]; if (!k) return; if (!path.includes(id)) open(id); return go(k.id); }
+  const row = id === 'helena' || id === 'ruth' ? ['helena', 'ruth'] : kids(up(id).at(-1)).map((p) => p.id); go(row[row.indexOf(id) + (e.key === 'ArrowRight' ? 1 : -1)]); });
+/* pull the chart with the mouse; hold Ctrl and turn the wheel to zoom */
+{ const v = $('#view'); let from = null; v.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button || mode !== 'chart' || e.target.closest('button')) return; from = [e.clientX + v.scrollLeft, e.clientY + v.scrollTop]; v.setPointerCapture(e.pointerId); v.classList.add('is-pulled'); }); v.addEventListener('pointermove', (e) => { if (from) { v.scrollLeft = from[0] - e.clientX; v.scrollTop = from[1] - e.clientY; } }); ['pointerup', 'pointercancel'].forEach((t) => v.addEventListener(t, () => { from = null; v.classList.remove('is-pulled'); }));
+  v.addEventListener('wheel', (e) => { if (!e.ctrlKey || mode !== 'chart') return; e.preventDefault(); if (Math.abs(e.deltaY) > 3) zoom(e.deltaY < 0 ? 1 : -1); }, { passive: false }); }
+
+const START = { 'one-person': 'zoe', vacant: 'vacant', 'two-managers': 'omar' }[ui.state];
+if (ui.state === 'list') mode = 'list';
+if (START) reveal(START, false); else { path = ['helena', 'ingrid']; ['ingrid'].forEach((x) => unfolded.add(x)); draw(); }
+if (mode === 'chart' && $('#stage').offsetWidth * scale > $('#view').clientWidth) { fit(); if (found) near($(`[data-card="${found}"]`)); }
+document.fonts?.ready.then(() => mode === 'chart' && lines()); let wide = innerWidth > 860; addEventListener('resize', () => { if (wide !== innerWidth > 860) { wide = !wide; mode = wide ? 'chart' : 'list'; draw(); } else if (mode === 'chart') lines(); });
+</script>
+</body>
+</html>

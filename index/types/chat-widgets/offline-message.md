@@ -4,12 +4,12 @@
 Outside hours the chat becomes a short form that says when the answer comes.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small teams with opening hours, as the night side of any other chat.
 - Avoid when: Somebody answers around the clock, or the problem cannot wait: then show a phone number first.
 - Gains: Honest: nobody waits in an empty chat; One complete message instead of five short ones; Cheap to build, and it works with only a mailbox
-- Costs: No answer now; The promised time has to be kept every morning; More fields than a chat
+- Costs: No promise tonight: only two ready answers and a time; The promised time has to be kept every morning; More fields than a chat
 - Seen in: Gorgias, Zendesk, Shopify Inbox
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/offline-message.html (add `?state=error`, `?state=not-sent`, `?state=sent`, `?state=answered`, `?state=holiday`, `?state=closed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/offline-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/offline-message-phone.jpg)
@@ -23,7 +23,7 @@ Rebuild it with the product's own components. Not tested yet.
 5. What can we do for you? Text field of four lines
 6. Add a photo or file
 7. Send the answer to: email, filled in when known
-8. Two answers you can have now, closed
+8. Two answers you can have now, closed, at the end of the form. In a low window they start under the fold
 9. Send message, fixed at the bottom
 
 ## Flow
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Press the button. The focus is in the text field
 2. Write, check the email, press Send message
 3. The form is replaced by the receipt: number, promise, email, and your own words
-4. Add something or change the email from there until the answer comes
+4. Add something or change the email from there until the answer comes. A wrong address gets its message under the field
 5. The next morning the button says "Malik answered" with a count. The message and the answer are now a chat, and the email has the same text
 
 ## Behaviour
@@ -68,7 +68,7 @@ Almost full screen, one column, with Send fixed at the bottom. The email field b
 ## Accessibility
 
 - The window is a dialog with a name. It is not modal on a wide screen, so the page stays usable. On a phone it is modal and the page behind is inert
-- The button has aria-expanded and names what it does now: "Chat with us, 1 new" or "Hide the chat"
+- The button has aria-expanded, and its word says what it does now: "Leave a message", "Your message", "Malik answered" or "Close"
 - Labels stay above the fields, and errors are tied to their field
 - After sending, the focus moves to "We have your message", which is also announced
 
@@ -89,3 +89,12 @@ Almost full screen, one column, with Send fixed at the bottom. The email field b
 - [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md): A round button in the corner opens a small chat that stays open as you browse.
 - [Contact form with details beside](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-form-with-details-beside.md) in Contact pages: A short form on one side, with phone, email, hours and addresses beside it.
 - [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
+
+## Tested by agents, not by people
+
+- Feel: Honest about being closed: one message, a time for the answer and a receipt, but nothing is decided tonight.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 4.9 of 7
+- Easy: The day and hour of the answer are the first thing in the window; The receipt shows number, email and your own words, and the email can be changed; A double press sends it once
+- Hard: Nobody commits to anything before the morning; At 1280 x 800 the two ready answers start under the fold and need a scroll
+- Still open: In a low window the ready answers at the end of the form are easy to miss
+- Verdict: ship-with-caveats

@@ -4,7 +4,7 @@
 Two or three services as cards with price and days, and one request form.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Repairs, lessons, custom work and anything where the customer has to describe something first.
 - Avoid when: Everything is ready-made and in stock, or no two jobs are alike.
@@ -40,9 +40,9 @@ Rebuild it with the product's own components. Not tested yet.
 - After sending, "Take back the request" puts the words back into the form
 - Reviews are narrowed to services at the start, with a switch to the whole shop
 - Nothing is charged when asking. The box says so under the button
-- "Lowest first" sorts by stars, then newest. Pressing a star bar shows only those reviews, and pressing it again shows all. The line beside it says how many have words, because many ratings have none
+- "Lowest first" sorts by stars, then newest. The line beside it says how many have words
 - Ask a question opens a window with a subject (the shop, a service or one product) and one text box, and says how fast the shop usually answers. Pressed at a product or service, the subject is already filled in. Sending empty shows "Write your question first" and keeps the window open
-- When the list of reviews starts low on the screen or below it, pressing a star bar or "Lowest first" brings it up, so the effect is seen
+- When the list of reviews starts low on the screen or below it, pressing "Lowest first" brings it up, so the effect is seen
 - The basket opens at the side with the items, delivery, total, the dates it leaves and arrives, and Go to checkout
 - Changing the package changes only the title, the question and the hint. The text field stays, so undo and the photo are kept
 
@@ -71,7 +71,6 @@ The cards stand under each other, and only the chosen one shows what is included
 - The box is a region named "Your request"
 - The name of the shop is the only h1
 - The stars are one picture with the text "4 of 5 stars"
-- Star bars are toggle buttons named "1 star: 2 ratings"
 - The number of results is announced after each search or filter
 
 ## Wording
@@ -92,3 +91,12 @@ The cards stand under each other, and only the chosen one shows what is included
 - [Trust profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/trust-profile.md) in Public profile pages: Rating, finished jobs, answer time and checks first, with a booking box beside them.
 - [Small business website pages](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages.md): See whether a local business does what you need, what it costs and when it is open, then book or go there.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
+
+## Tested by agents, not by people
+
+- Feel: Clear about price, days and limits. For a visitor who only wants a lamp it is the wrong page.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.3 of 7
+- Easy: Comparing three services at a glance; Sending a request, and taking it back with the words kept
+- Hard: Finding the ready-made goods; Seeing all reviews, because the list starts with repairs only
+- Still open: No link in the first screen leads to the ready-made goods.
+- Verdict: ship-with-caveats

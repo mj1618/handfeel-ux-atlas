@@ -4,7 +4,7 @@
 Cover and name on top; shop, services, reviews and about in tabs below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large marketplaces with every kind of seller, and shops with a lot of each: goods, reviews, services, story.
 - Avoid when: Reviews must be seen by everybody, or most sellers fill only one tab.
@@ -95,3 +95,11 @@ Cover of 112 px, logo of 64 px beside the name, two equal buttons, facts in two 
 - [Storefront with product grid](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md): A slim header with the seller, then all their products with kinds beside them.
 - [Profile header with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/profile-header-with-tabs.md) in Public profile pages: Name and picture on top; projects, services, reviews and more in tabs below.
 - [Tabbed record page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/tabbed-record.md) in Record pages and their headers: The header stays; messages, parts, files and money each get a tab.
+
+## Tested by agents, not by people
+
+- Feel: Tidy and predictable. Each question has its own tab, so no part of the page is long.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.2 of 7
+- Easy: Finding the return terms, a tab of their own; Seeing from the counts what this seller is about
+- Hard: The cover takes the best place and answers no question; On a phone the last tab is cut off at the edge until people swipe
+- Verdict: ship

@@ -4,7 +4,7 @@
 While you type, it lists what it will use, marks what it assumed, and lets you change it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other boxes fill gaps in silence or ask back after sending, and an answer for the wrong quarter looks right. Here every setting the answer depends on is listed before sending, with where it came from: your words, your usual choice, or an assumption. Closest: Power BI Q&A restates the question while you type but does not single out what you left open; a research tool lists editable assumptions after sending. It could fail if people stop reading the lines, or the reading is often wrong.
 
@@ -12,7 +12,7 @@ A new idea of this library, not seen in a product yet. Other boxes fill gaps in 
 - Avoid when: Open writing and chat, where nothing can be set
 - Gains: A misunderstanding shows before the answer; Missing details are filled in and named, so no questions come back; Your usual choices are remembered
 - Costs: Works only for kinds of question the product can read; Three more lines to look at for every question; A wrong reading looks official
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/shows-its-assumptions.html (add `?state=which-one`, `?state=your-usual`, `?state=answered`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/shows-its-assumptions.html (add `?state=nothing-typed`, `?state=which-one`, `?state=your-usual`, `?state=answered`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/shows-its-assumptions.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/ai/prompt-boxes/previews/shows-its-assumptions-phone.jpg)
 
 ## Anatomy
@@ -85,3 +85,12 @@ Rows below the text with the origin under each value. Choices open as a sheet. T
 - [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/steer-while-it-works.md): Type while it works to change what comes next, or stop it and keep what is done.
+
+## Tested by agents, not by people
+
+- Feel: You see how you were understood before it answers. The idea held up on names as well as on figures.
+- Reached 10 of 10 goals, 3.4 presses on average, ease 6.8 of 7
+- Easy: The only option that asked which Tran was meant; A name that is no customer opened the list of customers, and nothing was written before one was chosen; “Change and ask again” brings back question and settings together
+- Hard: Up to three extra rows for every question, and on a phone they push the page down; It can be limited to one customer or period, but not to one file; The customer list is long; with hundreds of customers it needs a search field
+- Still open: Reading free text is done by a few fixed rules in the demo; how often a real product reads it wrongly decides whether the idea works
+- Verdict: ship-with-caveats

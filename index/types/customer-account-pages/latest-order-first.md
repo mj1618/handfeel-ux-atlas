@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 1. Read the title. It answers the usual question without a press.
 2. Press a tab to see another order under way.
 3. Press an earlier order: it takes the place at the top, with "Back to the latest order" over it and "Buy again" as its first action.
-4. Press a row of the account: a drawer opens from the right with that part. Change turns that one row into its form, filled in, with the focus in the first field. Save closes it and the row says "Saved" with Undo for 8 seconds. Only one form is open at a time.
+4. Press a row of the account: a drawer opens from the right with that part. Change turns that one row into its form, filled in, with the focus in the first field, or in Street for an address. Save closes it and the row says "Saved" with Undo for 8 seconds. Only one form is open at a time.
 5. Escape closes the open form first, then the drawer. The focus goes back to the row.
 
 ## Behaviour
@@ -46,8 +46,11 @@ Rebuild it with the product's own components.
 - A new email, a new password and closing the account ask for the password again, in the same form. Name, phone, addresses and emails do not. A new email only counts once the link we sent to it has been pressed, and the row says so until then.
 - An address or card the subscription uses cannot be removed. The form says so and says what to do first. Others have Remove at the far end of the form, with Undo instead of a question.
 - A changed address counts for the next deliveries. Orders keep the address they were sent to, and the row says "Order 10482 still goes to Flat 3, 41 Ferncliffe Road" until it has arrived.
-- "Add an address" inside the subscription's delivery address makes the new one the delivery address at once: "Your subscription now goes to 18 Harbour Lane".
+- "Add an address" asks "Send my subscription here", not ticked, with the address it goes to now. Added from inside the subscription's delivery address, the new one is used at once: "Your subscription now goes to 12 Long Street".
 - For half a second after a change, further presses are ignored, so a double press or a held Enter changes one thing, not two.
+- A postcode fills in the state, which can still be changed. Without a state an address is not saved.
+- A pause counts only deliveries that would have come: after a skip it starts from the one after it. A skipped delivery stays skipped when the pause ends.
+- Tracking history stays open when a drawer is opened or something is changed.
 
 ## States
 
@@ -99,8 +102,8 @@ One column: line, title, steps from top to bottom, actions, goods, then earlier 
 
 ## Tested by agents, not by people
 
-- Feel: The answer is there before you ask. Everything that is not about an order feels like the back room.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.3 of 7
-- Easy: Where is it: no press at all; The old order with the refund opened in one press
-- Hard: Skip and address are in drawers, below the fold on a phone
+- Feel: The answer is there before you ask. Everything that is not about an order is a drawer lower down.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.3 of 7
+- Easy: Where is the parcel: no press at all; An old receipt in two presses at both widths, because past orders are on the same page
+- Hard: Skipping takes two presses and, on a phone, a long scroll first; Address and card are at the bottom of a phone page, under five old orders
 - Verdict: ship

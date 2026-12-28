@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permission mode switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus, h3:focus, .was:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .facts { display: grid; } .facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 2px var(--sp-3); padding: 5px 0; line-height: 20px; } .facts dt { color: var(--text-muted); } .facts dd { overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .letter { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 22px; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  /* ---- the chat ---- */
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+  .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was.is-read { color: var(--text-muted); font-size: var(--fs-13); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); cursor: text; } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .box--line { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  /* ---- this option ---- */
+  main { max-width: 760px; margin: 0 auto; padding: 24px; min-height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--sp-6); }
+  .talk { align-self: start; }
+  .dock { position: sticky; bottom: 0; background: var(--surface); padding-bottom: 20px; }
+  .box__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; } #mode { font-weight: var(--fw-medium); } #mode .ui-icon:first-child { color: var(--text-muted); } #mode[data-m="auto"] { background: var(--wash-accent); } #mode[data-m="auto"] .ui-icon:first-child { color: var(--accent); }
+  .modes { width: min(400px, calc(100vw - 16px)); padding: 6px; } .modes .ui-menu__item { align-items: flex-start; padding: 10px; gap: 12px; } .modes .ui-menu__item > .ui-icon { margin-top: 0; } .modes .ui-two { gap: 2px; } .modes .ui-two > span { font-weight: var(--fw-medium); } .modes small { line-height: 18px; } .modes .pic { flex: none; width: 20px; height: 20px; color: var(--text-muted); } .modes .tick { flex: none; width: 20px; height: 20px; } .modes [aria-checked="false"] .tick { visibility: hidden; } .modes .tick .ui-icon { color: var(--accent); }
+  .modes p { padding: 8px 10px 6px; }
+  .run { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); } .run li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 48px; padding: 8px 14px; border-top: 1px solid var(--line); line-height: 20px; } .run li:first-child { border-top: 0; } .run li > .ui-icon { color: var(--text-muted); } .run .is-from { display: block; min-height: 0; padding-block: 6px; } .run small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .run .is-ask { background: var(--wash-accent); } .run .is-next { color: var(--text-muted); } .run .dot { width: 6px; height: 6px; margin: 7px; border-radius: 50%; background: var(--line-field); }
+  .turn { display: flex; align-items: center; gap: 12px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .turn::before, .turn::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .late { border-collapse: collapse; line-height: 20px; width: 100%; max-width: 480px; } .late td { padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); } .late td:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { main { padding: 20px 16px 0; } .dock { padding-bottom: 12px; } .run .btns { grid-column: 2 / -1; } .modes { width: 100%; } .modes .ui-menu__item { min-height: 56px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="talk" id="talk" role="log" aria-label="Chat with the assistant"></div>
+  <div class="dock"><form class="box" id="box"><textarea id="say" rows="1" aria-label="Message to the assistant" placeholder="Message the assistant"></textarea>
+    <div class="box__foot"><button class="ui-btn ui-btn--ghost" type="button" id="mode" data-ui-menu="modes" data-ui-anchor="box"></button><button class="ui-btn ui-btn--icon ui-btn--primary" id="send" aria-label="Send message"><i data-ui-icon="arrow-up"></i></button></div></form></div>
+</main>
+<div class="ui-menu ui-menu--sheet modes" id="modes" popover aria-label="What the assistant may do in this chat"></div>
+<script>
+  /* ---- the business: Marlowe Office Supply, with 14 overdue invoices. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+  const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  const CUSTOMERS = [
+    { id: 2031, name: 'Fernhill Dental', who: 'Dana Whitlock', mail: 'accounts@fernhilldental.example', sum: 1240, late: 12 },
+    { id: 2018, name: 'Cooper & Lane Architects', who: 'Ruben Cooper', mail: 'office@cooperlane.example', sum: 3480, late: 21 },
+    { id: 2022, name: 'Ashgrove Primary School', who: 'Helen Marsh', mail: 'office@ashgrove.example', sum: 2150, late: 18 },
+    { id: 2027, name: 'Oakfield Veterinary Clinic', who: 'Tom Oakley', mail: 'accounts@oakfieldvet.example', sum: 1095, late: 15 },
+    { id: 2029, name: 'Baxter Plumbing', who: 'Lee Baxter', mail: 'lee@baxterplumbing.example', sum: 965, late: 14 },
+    { id: 2033, name: 'St Mary’s Primary School Parents and Friends Association', who: 'Joanne Petrou', mail: 'treasurer@stmarys-pfa.example', sum: 324, late: 10 },
+    { id: 2034, name: 'Lindqvist Legal', who: 'Maja Lindqvist', mail: 'maja@lindqvistlegal.example', sum: 780, late: 9 },
+    { id: 2035, name: 'Tran Family Bakery', who: 'Kim Tran', mail: 'hello@tranbakery.example', sum: 268.75, late: 9 },
+    { id: 2036, name: 'Riverside Physiotherapy', who: 'Amir Sadeghi', mail: 'billing@riversidephysio.example', sum: 412.5, late: 8 },
+    { id: 2039, name: 'Meridian Travel', who: 'Grace Okoro', mail: 'accounts@meridiantravel.example', sum: 540, late: 7 },
+    { id: 2040, name: 'Harbour Cafe', who: 'Nina Rossi', mail: 'nina@harbourcafe.example', sum: 186.4, late: 8 },
+    { id: 2009, name: 'Kestrel Print Studio', who: 'Paul Hendry', mail: 'paul@kestrelprint.example', sum: 4920, late: 34 },
+    { id: 2015, name: 'Brightwater Gym', who: 'Sofia Lang', mail: 'accounts@brightwatergym.example', sum: 1610, late: 26 },
+    { id: 2012, name: 'Holt & Daughters Builders', who: 'Erin Holt', mail: '', sum: 2875, late: 30 },
+  ];
+  const cust = (id) => CUSTOMERS.find((c) => c.id === id), first = (c) => c.who.split(' ')[0];
+  const subject = (c) => `Invoice INV-${c.id} is ${c.late} days overdue`;
+  const letter = (c) => `Hello ${first(c)},\n\nInvoice INV-${c.id} for ${money(c.sum)} was due on ${day(-c.late)} and is still open. Could you pay it by Monday 4 January? If your payment is already on its way, please ignore this email.\n\nThank you,\nPriya Nair\nMarlowe Office Supply`;
+
+  /* ---- this option ---- */
+  const MODES = { suggest: { icon: 'edit', name: 'Only suggest', text: 'Reads and writes drafts. Sends and changes nothing.', say: 'From here on it only suggests' }, ask: { icon: 'shield', name: 'Ask first', text: 'Asks before each email and each change.', say: 'From here on it asks first' }, auto: { icon: 'bolt', name: 'Act without asking', text: 'Sends emails and updates records. Still asks before refunds and deleting.', say: 'From here on it acts without asking' } };
+  const talk = $('#talk'); let mode = 'ask', limited = false, steps = [], list = null, timer, busy = false, runs = 0, born = 0;
+  const add = (html) => { talk.insertAdjacentHTML('beforeend', html); const el = talk.lastElementChild; if (runs) el.scrollIntoView({ block: 'nearest' }); return el; };
+  const said = (t) => add(`<p class="said">${esc(t)}</p>`), reply = (t) => { add(`<div class="reply">${t}</div>`); };
+  function chip() { const m = MODES[mode], b = $('#mode'); b.dataset.m = mode; b.innerHTML = `${icon(m.icon)}<span>${m.name}</span>${icon('chevron-down', 'sm')}`; b.setAttribute('aria-label', `${m.name}. Change what the assistant may do`);
+    $('#modes').innerHTML = `<div class="ui-menu__label">In this chat</div>${Object.entries(MODES).map(([k, v]) => { const no = limited && k === 'auto'; return `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === mode}" data-m="${k}"${no ? ' aria-disabled="true"' : ''}><span class="pic">${icon(no ? 'lock' : v.icon)}</span><span class="ui-two ui-two--wrap"><span>${v.name}</span><small>${no ? 'Switched off for the company by Olivia Grant.' : v.text}</small></span><span class="tick">${icon('check')}</span></button>`; }).join('')}<p class="fine">A new chat starts with ${MODES.ask.name}.</p>`; }
+  function setMode(m) { if (m === mode) return; mode = m; chip(); if (talk.children.length > 2 || busy) { const s = busy && steps.find((x) => !x.st); if (s) { s.from = MODES[m].say; draw(); } else { const last = talk.lastElementChild; if (last?.classList.contains('turn')) last.remove(); add(`<p class="turn">${MODES[m].say}</p>`); } } ui.say(`${MODES[m].say}. ${MODES[m].text}`); }
+  /* Each step is an email (free in "act") or money (always asks) */
+  const plan = () => [...[2018, 2022, 2027].map((id) => ({ name: cust(id).name, t: `Email to ${cust(id).name}`, done: 'Sent, 10:14 am', draft: 'Draft ready', yes: 'Send', no: 'Skip', asks: `Reminder for ${money(cust(id).sum)}` })), { t: 'Refund $40.00 to Harbour Cafe', done: 'Refunded, 10:15 am', draft: 'Suggested, not done', yes: 'Refund $40.00', no: 'Skip', asks: 'Money is asked in every mode', money: 1 }];
+  function draw(focus) { if (!list) return; const was = list.contains(document.activeElement);
+    list.innerHTML = steps.map((s, i) => { const x = s.st, mark = x === 'done' ? icon('check') : x === 'now' ? '<span class="ui-spinner" role="img" aria-label="Working"></span>' : x === 'skip' ? icon('minus') : x === 'draft' ? icon('edit') : x === 'ask' ? icon('help') : '<span class="dot"></span>', sub = { done: s.done, now: 'Working on it', skip: 'Skipped by you', draft: s.draft, ask: s.asks }[x];
+      return `${s.from ? `<li class="is-from"><p class="turn">${s.from}</p></li>` : ''}<li class="${x === 'ask' ? 'is-ask' : x ? '' : 'is-next'}">${mark}<div>${esc(s.t)}${sub ? `<small>${sub}</small>` : ''}</div>${x === 'ask' ? `<div class="btns"><button class="ui-btn ui-btn--sm" type="button" data-a="skip">${s.no}</button><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-a="done">${s.yes}</button></div>` : x === 'draft' && !s.money ? `<button class="ui-btn ui-btn--sm" type="button" data-send="${i}">Send</button>` : ''}</li>`; }).join('');
+    if (focus || was) { const b = list.querySelector('[data-a="done"]'); if (b) b.focus({ preventScroll: true }); else { list.tabIndex = -1; list.style.outline = 0; list.focus({ preventScroll: true }); } } }
+  const stopBtn = () => { const b = $('#send'), h = busy ? 'square' : 'up'; if (b.dataset.h === h) return; b.dataset.h = h; b.setAttribute('aria-label', busy ? 'Stop' : 'Send message'); b.classList.toggle('ui-btn--primary', !busy); b.classList.toggle('ui-btn--soft', busy); b.innerHTML = icon(busy ? 'stop' : 'arrow-up'); };
+  function next() { clearTimeout(timer); const s = steps.find((x) => !x.st || x.st === 'now'); if (!s) return finish();
+    if (s.st !== 'now') { if (mode === 'suggest') { s.st = 'now'; draw(); timer = setTimeout(() => { s.st = 'draft'; draw(); next(); }, 700); return; } if (mode === 'ask' || s.money) { s.st = 'ask'; born = performance.now(); draw(); ui.say(`${s.t}? ${s.asks}`); return; } s.st = 'now'; draw(); }
+    timer = setTimeout(() => { s.st = 'done'; draw(); next(); }, 1000); }
+  function finish(stopped) { busy = false; stopBtn(); const n = (x) => steps.filter((s) => s.st === x && !s.money).length, m = steps.find((s) => s.money), parts = [];
+    if (stopped) { parts.push(`You stopped it. ${n('done')} of 3 emails were sent, the rest was not done.`); } else { if (n('done')) parts.push(`${n('done')} ${n('done') === 1 ? 'reminder was' : 'reminders were'} sent.`); if (n('draft')) parts.push(`${n('draft')} ${n('draft') === 1 ? 'draft is' : 'drafts are'} ready. Send them one by one above, or change the mode and ask again.`); if (n('skip')) parts.push(`${n('skip')} skipped.`); parts.push(m.st === 'done' ? 'Harbour Cafe has the $40.00 back in 3 to 5 days.' : 'The refund was not made.'); }
+    reply(parts.join(' ')); ui.say(parts.join(' ')); }
+  function start(t) { runs++; busy = true; stopBtn(); said(t); steps = plan(); list = add('<ol class="run" aria-label="What the assistant does"></ol>'); draw(); timer = setTimeout(next, 500); }
+  talk.addEventListener('click', (e) => { const b = e.target.closest('[data-a], [data-send]'); if (!b || !list.contains(b)) return; if (b.dataset.send) { steps[b.dataset.send].st = 'done'; draw(true); return; } if (e.detail && performance.now() - born < 300) return; const s = steps.find((x) => x.st === 'ask'); if (!s) return; if (b.dataset.a === 'skip') { s.st = 'skip'; draw(true); next(); } else { s.st = 'now'; draw(true); next(); } });
+  $('#modes').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b || b.getAttribute('aria-disabled')) return; const m = b.dataset.m; ui.hide($('#modes')); setMode(m); });
+  $('#box').addEventListener('submit', (e) => { e.preventDefault(); if (busy) { clearTimeout(timer); steps.forEach((s) => { if (['now', 'ask'].includes(s.st)) s.st = ''; }); draw(); return finish(true); } const f = $('#say'), t = f.value.trim(); if (!t) return f.focus(); f.value = ''; start(t); });
+  $('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy) $('#box').requestSubmit(); } });
+  $('.box').addEventListener('click', (e) => { if (!e.target.closest('button')) $('#say').focus(); });
+  const TASK = 'Remind all three, and refund Harbour Cafe the $40.00 we charged twice.';
+  function load() { clearTimeout(timer); const s = ui.state; talk.innerHTML = ''; list = null; busy = false; runs = 0; limited = s === 'switched-off'; mode = s === 'only-suggest' ? 'suggest' : s === 'without-asking' ? 'auto' : 'ask'; $('#say').value = ''; $('#send').dataset.h = ''; chip(); stopBtn();
+    said('Which invoices are 15 days late or more?'); reply(`<p>Three that I can email today:</p><table class="late" style="margin-top:8px"><tbody>${[2018, 2022, 2027].map(cust).map((c) => `<tr><td>${esc(c.name)}</td><td>${c.late} days</td><td>${money(c.sum)}</td></tr>`).join('')}</tbody></table>`);
+    if (s === 'default' || s === 'switched-off') { $('#say').value = TASK; return requestAnimationFrame(() => requestAnimationFrame(() => $('#mode').click())); }
+    said(TASK); steps = plan(); if (s === 'asking') { steps[0].st = 'done'; steps[1].st = 'ask'; busy = true; } if (s === 'only-suggest') steps.forEach((x) => { x.st = 'draft'; }); if (s === 'without-asking') { steps.forEach((x) => { x.st = x.money ? 'ask' : 'done'; }); busy = true; }
+    list = add('<ol class="run" aria-label="What the assistant does"></ol>'); draw(); if (s === 'only-suggest') finish(); stopBtn(); }
+  document.addEventListener('ui:state', load);
+</script>
+</body>
+</html>

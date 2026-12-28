@@ -4,26 +4,26 @@
 Not all files, only what is wrong with them, and each row has its fix in it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: A library of some years, where one person has half an hour a week to look after it
 - Avoid when: It would be the only page. People still need a library to find pictures in
 - Gains: Shows the few files that can cost money or shut people out; A fix takes one press or one line, without opening the file; There is an end to it, and it can be seen
-- Costs: Needs a check in the background that knows where each file is used; Suggested texts are sometimes wrong, and in a hurry nobody reads them; No use for finding a picture
+- Costs: Needs a check in the background that knows where each file is used; Suggested texts are sometimes wrong, and in a hurry nobody reads them; No use for finding a picture: it has no search
 - Seen in: Uploadwise, MediaQuorix, Acquia DAM
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/media-clean-up-list.html (add `?state=same-twice`, `?state=no-description`, `?state=fixing-many`, `?state=clean`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/media-clean-up-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/media-clean-up-list-phone.jpg)
 
 ## Anatomy
 
-1. Head: Clean up media, how many files were checked and when, when the next check is, and Check again
+1. Head: the way back to the library (Media / Clean up), Clean up media, how many files were checked and when, when the next check is, and Check again
 2. Progress: "3 of 106 small jobs done", a bar, and how many are left
-3. Four large numbers that are tabs: Right ended or ending 8, Same picture twice 12, No description 86, Never used and over 7 years old 5,156
+3. Four large numbers that are tabs: Licence ended or ending 8, Same picture twice 12, No description 86, Never used and over 7 years old 5,156
 4. Rows of the chosen tab. Each has the picture, what is wrong, where it is used, and the fix
 
 ## Flow
 
-1. Arrive on the most costly kind: rights. Ended ones come first, each with Mark as renewed and Take off 2 pages.
+1. Arrive on the most costly kind: licences. Ended ones come first, each with Mark as renewed and Take off 2 pages.
 2. Same picture twice: both side by side with size, date and use. Keep this one, or Keep this one instead, or Keep both. One button does all as suggested.
 3. No description: a field in the row, with a suggested text below and Use it. Enter saves and goes to the next field.
 4. Or tick several and press "Use 5 suggestions".
@@ -39,13 +39,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Keep both is remembered: the pair is not listed again.
 - A suggested text is never saved by itself. A person has to press.
 - Only putting a year in the bin asks first. It names the number and the size, and says how many were marked to stay. All else has Undo.
-- Rights are listed from 60 days before they end, and only if the file is on a page. Mark as renewed sets the end one year on.
+- Licences are listed from 60 days before they end, and only if the file is on a page. Mark as renewed sets the end one year on.
 - The check runs each week and after Check again. The page shows the last result at once.
 - Uploads run in a tray at the bottom right while work goes on.
 
 ## States
 
-- Default: the rights tab, eight rows
+- Default: the licence tab, eight rows
 - Same picture twice: pairs
 - No description: twelve rows, then Show 12 more
 - Several ticked: the count and "Use 5 suggestions"
@@ -64,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The four numbers scroll sideways. Rights: picture and name, then what is wrong, then the two buttons. Copies stand one below the other. A description field takes the whole width under its picture.
+The four numbers scroll sideways. Licences: picture and name, then what is wrong, then the two buttons. Copies stand one below the other. A description field takes the whole width under its picture.
 
 ## Accessibility
 
@@ -77,7 +77,7 @@ The four numbers scroll sideways. Rights: picture and name, then what is wrong, 
 ## Wording
 
 - Say what is wrong and since when: "Ended 28 days ago, 30 Nov 2026".
-- Say why it matters in one line: "A picture on a page after its right has ended can cost money."
+- Say why it matters in one line: "A picture on a page after its licence has ended can cost money."
 - The button says what will happen: "Take off 2 pages", "Bin all 1,322".
 - Tell people the suggestions are written by the computer.
 
@@ -85,7 +85,7 @@ The four numbers scroll sideways. Rights: picture and name, then what is wrong, 
 
 - phone: One picture at a time: the suggestion, Use it, or write another. Good for a few spare minutes. See [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - tablet: The same rows; copies are compared by laying one over the other.
-- watch: One message only: "A right ends in 6 days on 2 pages", with Remind me tomorrow.
+- watch: One message only: "A licence ends in 6 days on 2 pages", with Remind me tomorrow.
 - voice: Descriptions can be spoken: it shows the picture and writes what you say.
 
 ## Also consider
@@ -94,3 +94,12 @@ The four numbers scroll sideways. Rights: picture and name, then what is wrong, 
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md): Pictures on the left; press one and the panel on the right says all about it.
 - [Batch similar items (grouped approval)](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions/alike-ones-together.md) in Bulk actions: Similar requests are grouped for one decision; unusual ones are listed separately.
 - [Editable tables](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids.md): Change many values right in the table, and know that they are saved.
+
+## Tested by agents, not by people
+
+- Feel: Satisfying: short rows, one press each, and the number at the top goes down.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.4 of 7
+- Easy: Fixing ended licences without opening a file; Undoing any row later, not only while a message shows; Writing descriptions one after the other with Enter
+- Hard: Everything else: it cannot find a picture
+- Still open: Works only as a second page beside one of the other layouts
+- Verdict: ship-with-caveats

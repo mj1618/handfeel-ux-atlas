@@ -21,30 +21,34 @@
   @media (max-width: 640px) { .back { padding: var(--sp-4); } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
 
   #share { width: min(520px, calc(100vw - 32px)); }
-  #share .ui-dialog__body { gap: var(--sp-4); padding-bottom: var(--sp-4); }
-  .who { display: flex; gap: var(--sp-2); align-items: flex-start; } .who > .ui-combo { flex: 1; } .who > .ui-select { flex: none; width: 138px; }
+  /* The top edge stays where it is when the window grows or shrinks, so nothing moves away from the pointer */
+  @media (min-width: 641px) { #share { --top: clamp(24px, 9dvh, 72px); margin-top: var(--top); max-height: calc(100dvh - var(--top) - 24px); } }
+  #share .ui-dialog__body { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding-bottom: var(--sp-4); }
+  .who { display: flex; gap: var(--sp-2); align-items: flex-start; } .who > .ui-combo { flex: 1; min-width: 0; } #names .ui-token { max-width: 100%; height: auto; min-height: 26px; white-space: normal; overflow-wrap: anywhere; } #outside { overflow-wrap: anywhere; } .who > .ui-select { flex: none; width: 138px; }
   .people > h3 { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
   .people > h3 > span { font-weight: var(--fw-regular); color: var(--text-muted); }
   .people > .ui-control { margin-bottom: 4px; }
   .row { display: flex; align-items: center; gap: 12px; min-height: 52px; list-style: none; }
-  #list { margin: 0; padding: 0; } #list.is-long { max-height: 312px; overflow-y: auto; margin-inline: calc(var(--sp-2) * -1); padding-inline: var(--sp-2); overscroll-behavior: contain; }
+  #list { margin: 0; padding: 0; } #list.is-long { max-height: 338px; /* half a row shows that there is more */ overflow-y: auto; margin-inline: calc(var(--sp-2) * -1); padding-inline: var(--sp-2); overscroll-behavior: contain; }
   .row > .ui-two { flex: 1; } .row .name { display: flex; align-items: center; gap: 6px; } .row .name > b { font-weight: var(--fw-regular); overflow: hidden; text-overflow: ellipsis; }
   .row > .ui-btn { flex: none; } .row > .role { margin-right: -10px; gap: 4px; font-weight: var(--fw-regular); } .row > .fixed { color: var(--text-muted); }
   .row .is-bad { color: var(--bad); }
   #outside { margin: 0; }
   .foot { position: sticky; bottom: 0; background: inherit; border-radius: inherit; } .foot p { margin: 0 auto 0 0; font-size: var(--fs-13); color: var(--text-muted); }
   .foot .ask { color: var(--text); }
-  @media (max-width: 640px) { #share { width: 100vw; } .who { flex-wrap: wrap; } .who > .ui-combo { flex: 1 0 100%; } .who > .ui-select { width: 100%; } .foot .ui-dialog__foot { flex-wrap: wrap; } .foot p { flex: 1 0 100%; order: -1; } .row { min-height: 60px; } .row > .ui-btn--sm { min-height: 44px; } }
+  @media (max-width: 640px) { #share { width: 100vw; } .who { flex-wrap: wrap; } .who > .ui-combo { flex: 1 0 100%; } .who > .ui-select { width: 100%; } .foot .ui-dialog__foot { flex-wrap: wrap; } .foot p { flex: 1 0 100%; order: -1; } .row { min-height: 60px; } .row .is-sent { display: none; } /* the second line says it, and the name needs the room */ #list.is-long { max-height: 330px; } .row > .ui-btn--sm { min-height: 44px; } }
 
   /* The usual forms next to each other: copies of the real window, not in use */
   .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--sp-6); max-width: 1128px; margin: 0 auto; padding: var(--sp-6); }
   .states > header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
   .states h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .col { display: grid; align-content: start; gap: var(--sp-6); min-width: 0; }
   .states figure { display: grid; align-content: start; gap: 10px; margin: 0; min-width: 0; position: relative; } .states figcaption { color: var(--text-muted); font-size: var(--fs-13); }
   .states .ui-dialog { position: static; display: block; width: 100%; max-height: none; margin: 0; opacity: 1; translate: 0; border-radius: calc(var(--r-lg) + 2px); }
   .states .ui-dialog #list, .states .ui-dialog .rows { margin: 0; padding: 0; }
-  .states .ui-menu { position: absolute; display: block; width: 232px; right: 20px; }
+  .states .ui-menu { position: absolute; display: block; width: 252px; right: 20px; }
   body:has(#states:not([hidden])) { background: var(--bg); }
+  @media (max-width: 976px) { .col { display: contents; } .states figure { order: var(--n); } }
   @media (max-width: 640px) { .states { padding: var(--sp-4); } }
 </style>
 </head>
@@ -100,8 +104,8 @@
   // Who has access now, and everybody else who could be asked
   const has = [
     { name: 'Imogen Kerr', mail: 'imogen@northfield.example', role: 'owner', me: true },
-    { name: 'Malik Osei', mail: 'malik@northfield.example', role: 'edit' },
-    { name: 'Priya Raghunathan', mail: 'priya@northfield.example', role: 'comment' },
+    { name: 'Malik Osei', mail: 'malik@northfield.example', role: 'edit', member: true },
+    { name: 'Priya Raghunathan', mail: 'priya@northfield.example', role: 'comment', member: true },
     { name: 'Grace Whitlock', mail: 'grace@bellbird.example', role: 'view' },
     { name: 'Tomas Lindqvist', mail: 'tomas@northfield.example', role: 'view', sent: 'Invited on 26 Dec, not opened yet' },
     { name: 'Bellbird website', mail: 'Everyone in this project, 9 people', role: 'view', team: 9, icon: 'folder' },
@@ -109,20 +113,22 @@
   const others = [['Anna Kowal', 'anna.kowal'], ['Anna Kowalczyk', 'anna.kowalczyk'], ['Clara Voss', 'clara'], ['Daniel Okafor', 'daniel'], ['Hana Sato', 'hana'], ['Maximiliana Featherstone-Papadopoulos', 'maximiliana']].map(([name, m]) => ({ name, mail: `${m}@${HOME}` }))
     .concat([{ name: 'Sales team', mail: '8 people', team: 8, icon: 'users' }, { name: 'Oliver Tran', mail: 'oliver@bellbird.example' }]);
   const outside = (p) => p.mail.includes('@') && !p.mail.endsWith(`@${HOME}`);
+  // Somebody in the project still gets in after being taken off this list
+  const still = (p) => { const t = p.member && has.find((x) => x.team && !x.gone && x.name === 'Bellbird website'); return t ? `Can still ${t.role}, through the project` : ''; };
   let readOnly = false, failNext = false, asking = null, target = null;
 
   /* ---- the list ---- */
-  const tag = (p) => (p.sent ? '<span class="ui-badge">Invited</span>' : '') + (outside(p) ? '<span class="ui-badge ui-badge--warn">Outside</span>' : '');
+  const tag = (p) => (p.sent ? '<span class="ui-badge is-sent">Invited</span>' : '') + (outside(p) ? '<span class="ui-badge ui-badge--warn">Outside</span>' : '');
   function row(p) {
     const i = has.indexOf(p), pic = p.team ? `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ui.icon(p.icon, 'sm')}</span>` : face(p.name);
-    const sub = p.gone ? (p.sent ? 'Invitation cancelled' : 'Can no longer open this') : p.was ? `Changed from “${ROLES[p.was][0]}”` : p.again ? 'Invitation sent again' : p.sent ?? p.mail;
+    const sub = p.gone ? (p.sent ? 'Invitation cancelled' : still(p) || 'Can no longer open this') : p.was ? `Before: ${ROLES[p.was][0].toLowerCase()}` : p.again ? 'Invitation sent again' : p.sent ?? p.mail;
     const end = p.role === 'owner' ? '<span class="fixed">Owner</span>' : readOnly ? `<span class="fixed">${ROLES[p.role][0]}</span>`
       : p.gone ? `<button class="ui-btn ui-btn--sm" type="button" data-undo="${i}" aria-label="Undo for ${esc(p.name)}">Undo</button>`
       : `${p.was ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-undo="${i}" aria-label="Undo for ${esc(p.name)}">Undo</button>` : ''}<button class="ui-btn ui-btn--ghost role" type="button" data-ui-menu="roles" data-ui-align="end" data-who="${i}" aria-label="${esc(p.name)}: ${ROLES[p.role][0]}">${ROLES[p.role][0]}${ui.icon('chevron-down', 'sm')}</button>`;
     return `<li class="row">${pic}<span class="ui-two"><span class="name"><b title="${esc(p.name)}">${esc(p.name)}</b>${p.me ? '<span class="ui-muted">(you)</span>' : ''}${p.gone ? '' : tag(p)}</span><small title="${esc(p.mail)}">${esc(sub)}</small></span>${end}</li>`;
   }
   function draw() {
-    const live = has.filter((p) => !p.gone), q = $('find').value.trim(), shown = has.filter((p) => ui.matches(`${p.name} ${p.mail}`, q));
+    const live = has.filter((p) => !p.gone), q = $('find').value.trim(), shown = has.filter((p) => ui.matches(`${p.name} ${outside(p) ? p.mail : p.mail.split('@')[0]}`, q));
     const people = live.filter((p) => !p.team).length, teams = live.filter((p) => p.team).length;
     $('count').textContent = `${people} ${people === 1 ? 'person' : 'people'}${teams ? ` and ${teams} ${teams === 1 ? 'team' : 'teams'}` : ''}`;
     $('findbox').hidden = has.length < 12; $('list').classList.toggle('is-long', has.length >= 8);
@@ -138,12 +144,12 @@
       + `<button class="ui-menu__item ui-menu__item--danger" type="button" data-do="remove"><span>${p.sent ? 'Cancel the invitation' : 'Remove access'}</span></button>`;
   }
   for (const type of ['click', 'keydown']) $('share').addEventListener(type, (e) => { const b = e.target.closest?.('[data-who]'); if (b) fillRoles(b); }, true);
-  const back = (p) => { const i = has.indexOf(p); document.querySelector(`#list [data-who="${i}"], #list [data-undo="${i}"]`)?.focus(); };
+  const back = (p) => { const i = has.indexOf(p); (document.querySelector(`#list [data-who="${i}"]`) ?? document.querySelector(`#list [data-undo="${i}"]`))?.focus(); };
   $('roles').addEventListener('click', (e) => {
     const b = e.target.closest('button'), p = target; if (!b) return;
     if (b.dataset.role) { if (b.dataset.role === p.role) return; const first = p.was ?? p.role; p.role = b.dataset.role; p.was = p.role === first ? null : first; ui.say(`${p.name} ${ROLES[p.role][0].toLowerCase()} now`); }
     if (b.dataset.do === 'again') { p.again = true; ui.say(`Invitation sent again to ${p.name}`); }
-    if (b.dataset.do === 'remove') { p.gone = true; ui.say(`${p.name} can no longer open this`); }
+    if (b.dataset.do === 'remove') { p.gone = true; ui.say(`${p.name}: ${(still(p) || 'Can no longer open this').toLowerCase()}`); }
     if (b.dataset.do === 'owner') { asking = p; $('own-q').textContent = `Make ${p.name} the owner? You can still edit, but only ${p.name.split(' ')[0]} can give it back.`; foot('own'); setTimeout(() => $('own-no').focus()); return; }
     draw(); setTimeout(back, 0, p);
   });
@@ -155,8 +161,9 @@
   /* ---- inviting ---- */
   const names = $('names'), list = names.querySelector('.ui-listbox');
   const find = (v) => [...others, ...has].find((p) => p.mail === v || p.name === v) ?? { name: v, mail: v };
-  function options() {
-    list.innerHTML = others.map((p) => `<div class="ui-option" role="option" data-value="${esc(p.team ? p.name : p.mail)}" data-label="${esc(p.name)}">${p.team ? `<span class="ui-avatar ui-avatar--sm ui-avatar--square">${ui.icon(p.icon, 'sm')}</span>` : face(p.name, 'ui-avatar--sm')}<span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.mail)}</small></span></div>`).join('')
+  /** People who are picked already leave the list, so Enter on the first line never takes somebody off again */
+  function options(all) {
+    const on = all ? [] : picked(); list.innerHTML = others.filter((p) => !on.includes(p.team ? p.name : p.mail)).map((p) => `<div class="ui-option" role="option" data-value="${esc(p.team ? p.name : p.mail)}" data-label="${esc(p.name)}">${p.team ? `<span class="ui-avatar ui-avatar--sm ui-avatar--square">${ui.icon(p.icon, 'sm')}</span>` : face(p.name, 'ui-avatar--sm')}<span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.mail)}</small></span></div>`).join('')
       + has.filter((p) => !p.gone && !p.me && !p.team).map((p) => `<div class="ui-option" role="option" aria-disabled="true"><span class="ui-two"><span>${esc(p.name)}</span><small>${esc(p.mail)}</small></span><span class="ui-option__end">Has access</span></div>`).join('') + '<p class="ui-listbox__none" hidden>Nobody by that name. Type a full email address.</p>';
   }
   const picked = () => names.uiValue ?? [], okMail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
@@ -170,13 +177,17 @@
     $('send').firstElementChild.textContent = n > 1 ? `Invite ${n} people` : 'Send invitation';
     names.querySelectorAll('.ui-token').forEach((t, i) => t.classList.toggle('ui-token--bad', wrong() === v[i]));
     $('name').placeholder = on ? '' : 'Name, team or email';
-    const w = wrong(); fault(w ? `“${esc(w)}” is not a full email address` : '');
+    options(); const w = wrong(); fault(w ? `“${esc(w)}” is not a full email address` : '');
   }
-  names.addEventListener('ui:change', compose);
+  // A pick closes the list: it would lie over the names, the message and the button
+  const shut = () => $('name').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
+  names.addEventListener('ui:change', () => { compose(); queueMicrotask(() => { if (list.matches(':popover-open')) shut(); }); });
   // "Invite x" is offered only for something that can be an address, and not for somebody who is in the list already
   names.addEventListener('input', () => { const q = $('name').value.trim().toLowerCase(), c = list.querySelector('[data-create]'); if (c && (!q.includes('@') || [...others, ...has].some((p) => p.mail === q))) c.remove(); list.querySelector('.ui-listbox__none').hidden = !!list.querySelector('[role="option"]:not([hidden])'); });
-  const take = (text) => { const add = text.split(/[\s,;]+/).filter((x) => x.includes('@')); if (!add.length) return false; names.uiSet([...new Set([...picked(), ...add.map((a) => find(a.toLowerCase()).mail)])]); compose(); names.uiRefresh(); return true; };
+  const take = (text) => { const add = text.split(/[\s,;]+/).filter((x) => x.includes('@')); if (!add.length) return false; const mails = add.map((a) => a.toLowerCase()), known = has.filter((p) => !p.gone && mails.includes(p.mail)); options(true); names.uiSet([...new Set([...picked(), ...mails.filter((m) => !known.some((p) => p.mail === m)).map((m) => find(m).mail)])]); compose(); if (list.matches(':popover-open')) shut(); if (known.length && !wrong()) fault(`${esc(known[0].name)} has access already`); return true; };
   $('name').addEventListener('paste', (e) => { const t = e.clipboardData.getData('text'); if (/@.*[\s,;]+.*@/s.test(t)) { e.preventDefault(); take(t); } });
+  // Enter with nothing to choose from does nothing: a half name is not an invitation
+  names.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'name' && e.target.value.trim() && !list.querySelector('[role="option"]:not([hidden]):not([aria-disabled="true"])')) { e.preventDefault(); e.stopPropagation(); take(e.target.value); } }, true);
   names.addEventListener('keydown', (e) => { if (/^[,; ]$/.test(e.key) && e.target.value.includes('@')) { e.preventDefault(); take(e.target.value); } }, true);
   names.addEventListener('blur', (e) => { if (e.target.id === 'name' && e.target.value.includes('@')) take(e.target.value); }, true); // a typed address is not lost when you move on
   const clear = () => { names.uiSet([]); $('msg').value = ''; $('role').value = 'view'; compose(); };
@@ -188,7 +199,7 @@
       $('send').removeAttribute('aria-busy');
       if (failNext) { failNext = false; $('failed').hidden = false; $('send').firstElementChild.textContent = 'Try again'; $('send').focus(); return; }
       const fresh = picked().map((v) => ({ ...find(v), role: $('role').value })); fresh.forEach((p) => { if (!p.team) p.sent = 'Invited just now'; const i = others.findIndex((o) => o.mail === p.mail); if (i >= 0) others.splice(i, 1); });
-      has.splice(1, 0, ...fresh); options(); clear(); draw(); $('list').scrollTop = 0; $('name').focus(); list.matches(':popover-open') && list.hidePopover();
+      has.splice(1, 0, ...fresh); options(); clear(); draw(); $('list').scrollTop = 0; $('name').focus();
       ui.say(`Invitation sent to ${fresh.map((p) => p.name).join(', ')}`);
     }, 800);
   };
@@ -202,6 +213,7 @@
 
   /* ---- the first screen: the usual forms next to each other ---- */
   function overview() {
+    const cols = [0, 1].map(() => { const d = document.createElement('div'); d.className = 'col'; $('states').append(d); return d; }); let nth = 0;
     const snap = (caption, n) => {
       const c = $('share').cloneNode(true); const area = c.querySelector('textarea'); area.textContent = $('msg').value;
       c.querySelectorAll('[role="listbox"], #roles').forEach((e) => e.remove()); c.querySelectorAll('.ui-combo').forEach((e) => e.removeAttribute('data-ui-combo'));
@@ -209,7 +221,7 @@
       c.querySelectorAll('*').forEach((e) => { for (const a of ['id', 'role', 'for', 'aria-controls', 'aria-describedby', 'aria-labelledby', 'aria-expanded', 'data-ui-menu', 'data-ui-clear']) if (a !== 'id' || !/^(list|outside)$/.test(e.id)) e.removeAttribute(a); });
       c.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
       const box = document.createElement('div'); box.className = c.className; box.inert = true; box.append(...c.childNodes);
-      const fig = document.createElement('figure'); fig.innerHTML = `<figcaption>${caption}</figcaption>`; fig.append(box); $('states').append(fig); return fig;
+      const fig = document.createElement('figure'); fig.innerHTML = `<figcaption>${caption}</figcaption>`; fig.append(box); fig.style.setProperty('--n', ++nth); cols[nth === 1 || nth === 4 ? 0 : 1].append(fig); return fig;
     };
     snap('Everyone who has access');
     names.uiSet(['oliver@bellbird.example']); compose(); $('msg').value = 'Hi Oliver, here is the proposal we talked about.'; snap('Inviting someone from outside'); clear();
@@ -224,7 +236,7 @@
 
   addEventListener('DOMContentLoaded', () => {
     const s = ui.state; options(); draw(); compose();
-    if (s === 'default') { $('page').hidden = true; $('states').hidden = false; overview(); return; }
+    if (s === 'default' || s === 'overview') { $('page').hidden = true; $('states').hidden = false; overview(); return; }
     if (s === 'many') { const A = ['Ada', 'Ben', 'Carmen', 'Dev', 'Elif', 'Farid', 'Greta', 'Hugo', 'Ines', 'Jonas', 'Keiko', 'Leon', 'Mara', 'Noor', 'Otto'], B = ['Abara', 'Brandt', 'Castillo', 'Dunne', 'Eriksen', 'Fontaine', 'Garcia', 'Holm', 'Ito', 'Jansen', 'Keller', 'Laurent', 'Moreau', 'Novak']; has.splice(5, 0, { ...others[5], role: 'comment' }); A.forEach((a) => B.forEach((b) => has.length < 213 && has.push({ name: `${a} ${b}`, mail: `${a}.${b}@${HOME}`.toLowerCase(), role: 'view' }))); others.splice(5, 1); }
     if (s === 'view-only') { readOnly = true; $('invite').hidden = true; $('people').insertAdjacentHTML('beforebegin', '<p>Only Imogen and people who can edit may invite others.</p>'); has[0].me = false; has.splice(3, 0, { name: 'Daniel Okafor', mail: 'daniel@northfield.example', role: 'view', me: true }); }
     $('open').click();

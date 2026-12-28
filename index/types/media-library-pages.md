@@ -3,60 +3,60 @@
 
 Find the right picture, see if it may be used, and put it to work.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 55 of 100, which is how likely a normal product needs this. Also called: asset library, digital asset management, DAM, image library, photo library, picture library, media manager, brand library, file gallery, photo archive, image bank, content library.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If up to a few thousand files, looked after by the people who upload them: **Thumbnail grid with details panel** (`thumbnail-grid-with-details-panel`). Rights, places and description are one press away, with the grid still in view. This is the safe start.
-- If more than a few thousand files, and people know what the picture should show: **Faceted media search** (`faceted-media-search`). Four ticks take 18,720 files down to a handful. It needs good labels on every file.
-- If work comes as campaigns, clients or ranges, or people outside need a set: **Albums and collections** (`albums-and-collections`). Somebody has already chosen. The set has a name, a link and an end date.
-- If people remember when it was taken: building sites, events, claims, personal photos: **Photo timeline by date** (`photo-timeline-by-date`). Any month in ten years is one drag away, and nobody has to file anything.
-- If the library works, but it is full of copies, ended rights and missing descriptions: **Media clean-up list** (`media-clean-up-list`). It turns 18,720 files into 106 small jobs. A second page beside a library, never the only one.
-- If every place has a fixed size, and pictures often turn out too small or badly cut: **Choose by placement and size** (`choose-by-placement`). It shows each picture as it will be cut, and leaves out what cannot be used there.
+- If up to a few thousand files, looked after by the people who upload them: **Thumbnail grid with details panel** (`thumbnail-grid-with-details-panel`). Licence, places and description are one press away, with the grid still in view. This is the safe start.
+- If more than a few thousand files, and people know what the picture should show: **Faceted media search** (`faceted-media-search`). Each tick cuts the list: Very wide alone leaves 295 of 18,720. It needs good labels on every file.
+- If work comes as campaigns, clients or ranges, or people outside need a set: **Albums and collections** (`albums-and-collections`). Somebody has already chosen, and the set has a link with an end date. It cannot list ended licences.
+- If people remember when it was taken: building sites, events, claims, personal photos: **Photo timeline by date** (`photo-timeline-by-date`). A whole day downloads in two presses, the fewest of all, and nobody has to file anything.
+- If the library works, but it is full of copies, ended licences and missing descriptions: **Media clean-up list** (`media-clean-up-list`). The four ended licences came first and were off their pages in four presses. A second page, never the only one.
+- If every place has a fixed size, and pictures often turn out too small or badly cut: **Choose by placement and size** (`choose-by-placement`). The only one that showed size, cut and licence for the days on show before the picture was placed.
 
 ## Compare
 
-| Option | You start from | Pictures on the first desktop screen | Finding one of 18,720 | Work to keep it up | Rights are checked | Works with poor labels |
-|---|---|---|---|---|---|---|
-| Thumbnail grid with details panel | The newest files | 12, with the facts beside | Search, or scroll | None | On the tile and beside it | Yes, by eye |
-| Faceted media search | Words and ticks | 12 | A few ticks | Labels on every file | As a filter | No |
-| Albums and collections | A named set | 8 albums, then 17 pictures | If someone filed it | Someone has to file | On the tile, not in links | Yes |
-| Photo timeline by date | A month | 9 to 20 | If you know the month | None, dates come along | On the tile | Yes |
-| Media clean-up list | What is wrong | 4 jobs | Not its job | Minutes a week | First, with the fix | It repairs them |
-| Choose by placement and size | Where it will go | 6, each shown as cut | Place, then a word | A list of places | Before you see it | Partly: size always works |
+| Option | You start from | Pictures on the first desktop screen | Finding one of 18,720 | Work to keep it up | Licence is checked | Works with poor labels | Downloading one day of pictures |
+|---|---|---|---|---|---|---|---|
+| Thumbnail grid with details panel | The newest files | 12, with the facts beside | Search, or scroll | None | On the tile, or a filter | Yes, by eye | By eye, 5 presses |
+| Faceted media search | Words and ticks | 12 | A few ticks | Labels on every file | As a filter | No | By eye, 6 presses |
+| Albums and collections | A named set | 8 albums, then 17 pictures | If someone filed it | Someone has to file | On the tile; no list | Yes | By eye, unless filed already |
+| Photo timeline by date | A month | 9 to 20 | If you know the month | None, dates come along | On the tile; no list | Yes | 2 presses |
+| Media clean-up list | What is wrong | 3 jobs | Not its job | Minutes a week | First, with the fix | It repairs them | Not its job |
+| Choose by placement and size | Where it will go | 6, each shown as cut | Place, then a word | A list of places | Before you see it | Partly: size always works | Not possible, no dates shown |
 
 ## Options
 
 ### 1. Thumbnail grid with details panel (`thumbnail-grid-with-details-panel`)
 
-Pictures on the left; press one and the panel on the right says all about it. Best for: The media page of a shop or website: up to a few thousand files, one to ten people, newest files used most. Avoid when: There are tens of thousands of files and people look for old ones. Use filters at the side.
+Pictures on the left; press one and the panel on the right says all about it. Best for: The media page of a shop or website: up to a few thousand files, one to ten people, newest files used most. Avoid when: There are tens of thousands of files and people look for old ones. Use filters at the side. In the test: Like a good file window: press anything and the answer stands beside it, nothing moves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/thumbnail-grid-with-details-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/thumbnail-grid-with-details-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/thumbnail-grid-with-details-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/thumbnail-grid-with-details-panel.html)
 
 ### 2. Faceted media search (`faceted-media-search`)
 
-Search on top, ticks at the side for subject, shape, colour and right, each with a count. Best for: Large libraries where many people look for pictures that others have uploaded and labelled. Avoid when: Files have no labels, or there are fewer than about 500 of them.
+Search on top, ticks at the side for subject, shape, colour and licence, each with a count. Best for: Large libraries where many people look for pictures that others have uploaded and labelled. Avoid when: Files have no labels, or there are fewer than about 500 of them. In the test: Quick and sure once you can say what you want; the numbers keep you from dead ends.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/faceted-media-search.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/faceted-media-search.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/faceted-media-search-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/faceted-media-search.html)
 
 ### 3. Albums and collections (`albums-and-collections`)
 
-You see named sets with a cover first; open one to see, add and share its pictures. Best for: Teams that work in campaigns, clients or ranges, and send picture sets to printers, press or shops. Avoid when: Nobody has time to put files into sets. The covers then grow old while the new files are in no album.
+You see named sets with a cover first; open one to see, add and share its pictures. Best for: Teams that work in campaigns, clients or ranges, and send picture sets to printers, press or shops. Avoid when: Nobody has time to put files into sets. The covers then grow old while the new files are in no album. In the test: Calm and tidy at the door; as soon as a file is in no album it is a plain long list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/albums-and-collections.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/albums-and-collections.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/albums-and-collections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/albums-and-collections.html)
 
 ### 4. Photo timeline by date (`photo-timeline-by-date`)
 
-All pictures in the order they were taken, day by day, with a year rail to jump along. Best for: Pictures that belong to a day: building progress, events, field reports, insurance claims, personal photos. Avoid when: Most files are product shots or logos. The day they were made says nothing about them.
+All pictures in the order they were taken, day by day, with a year rail to jump along. Best for: Pictures that belong to a day: building progress, events, field reports, insurance claims, personal photos. Avoid when: Most files are product shots or logos. The day they were made says nothing about them. In the test: Fast and light: ten years pass under one drag, and a whole day is one press.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/photo-timeline-by-date.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/photo-timeline-by-date.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/photo-timeline-by-date-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/photo-timeline-by-date.html)
 
 ### 5. Media clean-up list (`media-clean-up-list`)
 
-Not all files, only what is wrong with them, and each row has its fix in it. Best for: A library of some years, where one person has half an hour a week to look after it. Avoid when: It would be the only page. People still need a library to find pictures in.
+Not all files, only what is wrong with them, and each row has its fix in it. Best for: A library of some years, where one person has half an hour a week to look after it. Avoid when: It would be the only page. People still need a library to find pictures in. In the test: Satisfying: short rows, one press each, and the number at the top goes down.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/media-clean-up-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/media-clean-up-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/media-clean-up-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/media-clean-up-list.html)
 
 ### 6. Choose by placement and size (`choose-by-placement`)
 
-New idea, not seen in a product yet. First say where the picture will go; then see only those that fit, as they will be cut. Best for: Shops, newsletters and catalogues with fixed picture places and several people who fill them. Avoid when: Pictures are used at any size, or the page crops by itself around the subject.
+New idea, not seen in a product yet. First say where the picture will go; then see only those that fit, as they will be cut. Best for: Shops, newsletters and catalogues with fixed picture places and several people who fill them. Avoid when: Pictures are used at any size, or the page crops by itself around the subject. In the test: Like asking a careful colleague: it only shows what will work, and says why the rest is missing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/choose-by-placement.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/choose-by-placement.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/previews/choose-by-placement-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/media-library-pages/choose-by-placement.html)
 
 ## Pitfalls
@@ -72,6 +72,33 @@ New idea, not seen in a product yet. First say where the picture will go; then s
 - A press on a chosen set opens a picture and loses the choice.
 - A new upload that cannot be seen because the list is sorted by name or filtered.
 - One folder per year, per shop and per person. People then look in three places and upload it again.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One library page for everyday work: **Thumbnail grid with details panel**. Reached all five goals at both widths, and licence and pages are one press away
+- Best for Finding by what is in the picture among many thousands: **Faceted media search**. Reached all five goals; one tick left 295 of 18,720, another exactly the four ended licences
+- Best for Passing a chosen set to people outside: **Albums and collections**. The only one with a link to a set, with an end date
+- Best for Everything from one day or shoot: **Photo timeline by date**. Two presses, against five or more in the others
+- Best for Clearing up licences, copies and missing descriptions: **Media clean-up list**. Four presses for four ended licences, against nine or more elsewhere
+- Best for Filling a fixed place such as a banner: **Choose by placement and size**. The only one that proved size, cut and licence for the days on show
+
+Goals:
+1. You need a copy of a shot of the green couch on your own computer.
+2. You want to run the shot of the blue couch again. May you, and where is it showing now?
+3. Get everything that was shot two days before Christmas onto your computer, or to a colleague, in one go.
+4. Find something for the strip across the top of the shop's front page that you may show until the end of March.
+5. Stop showing every picture you are no longer allowed to show. There are four.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Thumbnail grid with details panel | 5/5 | 4.2 | 4/5 | 5.4 | 5/5 | 5.6 | 4/5 | 4.8 | 2 |
+| Faceted media search | 5/5 | 4.4 | 4/5 | 5.8 | 5/5 | 5.2 | 5/5 | 5.2 | 1 |
+| Albums and collections | 4/5 | 4.6 | 3/5 | 5 | 4/5 | 5.2 | 3/5 | 4.8 | 4 |
+| Photo timeline by date | 4/5 | 2.2 | 4/5 | 5.2 | 4/5 | 2.2 | 4/5 | 5.2 | 4 |
+| Media clean-up list | 2/5 | 0.8 | 2/5 | 3.4 | 2/5 | 0.8 | 2/5 | 3.4 | 0 |
+| Choose by placement and size | 4/5 | 4.4 | 3/5 | 4.2 | 4/5 | 4.4 | 3/5 | 4 | 4 |
 
 ## Often used with it
 

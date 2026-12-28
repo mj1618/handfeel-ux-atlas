@@ -100,6 +100,6 @@ Goals:
 
 ## Often used with it
 
-[Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
+[Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Text and block editors](https://mj1618.github.io/handfeel-ui-library/index/types/text-editors.md), [Trees and reordering](https://mj1618.github.io/handfeel-ui-library/index/types/trees-reordering.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=team-wiki-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.json

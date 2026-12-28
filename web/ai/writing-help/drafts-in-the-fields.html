@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI field suggestions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { box-sizing: border-box; max-width: 808px; margin: 0 auto; padding: 40px 24px; }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 60px; box-sizing: border-box; margin: 0 0 24px; padding: 11px 12px 11px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .sum > .ui-icon { flex: none; color: var(--text-muted); } .sum > div { flex: 1 1 280px; min-width: 0; } .sum p { margin: 0; line-height: 20px; } .sum p + p { color: var(--text-muted); font-size: var(--fs-13); } .sum b { font-weight: var(--fw-strong); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+  .sf.is-wide { grid-column: 1 / -1; } .sf .ui-label { display: flex; justify-content: space-between; gap: 8px; } .sf .ui-label em { font-style: normal; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+  .sf.is-suggested .ui-control { border-style: dashed; border-color: var(--accent); background: var(--wash-accent); } .sf.is-suggested .ui-label em { color: var(--accent); }
+  .sf .ui-input { text-overflow: ellipsis; } .sf .ui-control > .ui-btn[hidden] { display: none; }
+  .from { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 24px; margin: 4px 0 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .from:empty { display: none; } .from .ui-icon { flex: none; } .from.is-warn .ui-icon { color: var(--warn); } .from.is-warn { color: var(--text); }
+  .from .ui-link { color: inherit; display: inline-block; min-height: 24px; padding: 2px 0; box-sizing: border-box; font: inherit; line-height: 20px; text-align: left; }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; } .picks[hidden] { display: none; } .picks .ui-btn { height: auto; min-height: 36px; padding-block: 6px; white-space: normal; text-align: left; } .picks small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); } .end p { margin: 0; color: var(--text-muted); flex: 1 1 240px; min-width: 0; }
+  .proof { display: grid; gap: 14px; width: min(320px, calc(100vw - 56px)); } .proof h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .proof blockquote { margin: 4px 0 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); line-height: 20px; overflow-wrap: anywhere; } .proof mark { padding: 1px 0; } .proof .ui-btn { margin-top: 8px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } .grid { grid-template-columns: minmax(0, 1fr); } .from { margin-top: 0; } .from .ui-link { min-height: 44px; padding: 12px 0; } .sum > .ui-btn, .sum > .acts, .picks .ui-btn, .end .ui-btn { flex: 1 1 auto; } .picks .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<form class="stage" id="form" novalidate>
+  <div class="sum" id="sum"></div>
+  <div class="grid" id="grid"></div>
+  <div class="end"><button class="ui-btn ui-btn--primary" type="submit">Save listing</button><p id="rest" role="status"></p></div>
+</form>
+<div class="ui-popover" id="proof" popover aria-label="Where this comes from"></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* ---- this option: suggestions stand in the empty fields. Only what you accept is saved. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const PLAN = 'Floor plan.pdf', FORM = 'Owner form.pdf', MAIL = 'Email from the owner', OLD = 'Listing from 2024';
+const FIELDS = [
+  { id: 'rent', name: 'Rent per week', yours: '$560' },
+  { id: 'beds', name: 'Bedrooms', to: '2', src: [PLAN, 'page 1', 'Flat 5: *2 bedrooms*, living room, kitchen, bathroom'] },
+  { id: 'floor', name: 'Floor', to: 'Second', src: [PLAN, 'page 1', '*Second floor*, flats 4 to 6'] },
+  { id: 'size', name: 'Size', to: '68 m²', src: [PLAN, 'page 1', 'Total inside area *68 m²*, balcony 5 m²'] },
+  { id: 'heat', name: 'Heating', to: 'Gas, central', src: [FORM, 'question 7', 'Heating: *central, gas*. Boiler checked every May.'] },
+  { id: 'free', name: 'Available from', to: '1 February 2027', src: [MAIL, '22 December', 'The tenants move out on 24 January, so *1 February* is fine for us.'] },
+  { id: 'kitchen', name: 'Kitchen renovated', two: [['2021', FORM, 'question 12', 'New kitchen put in, *winter 2021*'], ['2022', OLD, 'March 2024', 'Bright kitchen, *renovated 2022*']] },
+  { id: 'built', name: 'Year built' },
+  { id: 'head', name: 'Headline', wide: true, to: 'Sunny two-bedroom flat with a balcony, near the tram', src: ['Written by AI', 'from the fields above and your photos', 'Living room with sun, balcony, tram stop in the street'] },
+];
+const DOCS = [PLAN, FORM, MAIL, OLD];
+const grid = $('#grid'), sum = $('#sum'), rest = $('#rest'), proof = $('#proof'); let stage = 'none', undo = null;
+grid.innerHTML = FIELDS.map((f) => `<div class="sf ui-field${f.wide ? ' is-wide' : ''}" id="f-${f.id}"><label class="ui-label" for="i-${f.id}"><span>${f.name}</span><em></em></label><div class="ui-control"><input class="ui-input" id="i-${f.id}" autocomplete="off" aria-describedby="h-${f.id}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="yes" hidden aria-label="Accept ${esc(f.name.toLowerCase())}">${icon('check')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="no" hidden aria-label="Remove the suggestion for ${esc(f.name.toLowerCase())}">${icon('x')}</button></div>${f.two ? `<div class="picks" hidden>${f.two.map(([v, d], i) => `<button class="ui-btn" type="button" data-pick="${i}"><span>${v} <small>${esc(d.replace('.pdf', ''))}</small></span></button>`).join('')}</div>` : ''}<p class="from" id="h-${f.id}"></p></div>`).join('');
+const box = (f) => $(`#f-${f.id}`), input = (f) => $(`#i-${f.id}`);
+const link = (f, words) => `<button class="ui-link" type="button" data-proof="${f.id}">${esc(words)}</button>`;
+/* state of a field: yours, blank, suggested, accepted, changed, removed, choose, missing. Only the words around the input are drawn again, never the input. */
+function mark(f, state) {
+  f.state = state; const el = box(f), from = $('.from', el), src = f.src && `${f.src[0].replace('.pdf', '')}, ${f.src[1]}`;
+  el.classList.toggle('is-suggested', state === 'suggested'); $('em', el).textContent = state === 'suggested' ? 'Suggested' : '';
+  for (const b of $$('[data-do]', el)) b.hidden = state !== 'suggested'; if (f.two) $('.picks', el).hidden = state !== 'choose';
+  from.className = `from${state === 'choose' ? ' is-warn' : ''}`;
+  from.innerHTML = { suggested: src && link(f, src), accepted: f.src && link(f, src), changed: f.src && `<span>Yours. Suggested was ${esc(f.to)}</span><button class="ui-link" type="button" data-do="back">Use it</button>`, removed: '<span>Suggestion removed</span><button class="ui-link" type="button" data-do="back">Bring it back</button>', choose: `${icon('alert', 'sm')}<span>Two files disagree</span>${link(f, 'Compare')}`, missing: `<span>Not found in the ${DOCS.length} files. Please fill it in.</span>` }[state] || '';
+}
+function tell(done) {
+  const n = (s) => FIELDS.filter((f) => f.state === s).length, open = n('suggested'), two = n('choose'), none = n('missing');
+  if (stage === 'none') sum.innerHTML = `${icon('sparkle')}<div><p><b>${FIELDS.length - 1} fields are empty</b></p><p>AI can look for the answers in ${DOCS.length} files of this listing</p></div><button class="ui-btn" type="button" data-all="find">Suggest answers</button>`;
+  else if (stage === 'reading') sum.innerHTML = `<span class="ui-spinner" aria-hidden="true"></span><div><p><b>Reading ${DOCS.length} files</b></p><p>You can go on typing. What you type stays.</p></div><button class="ui-btn" type="button" data-all="stop">Stop</button>`;
+  else if (stage === 'failed') sum.innerHTML = `${icon('alert')}<div><p><b>The files could not be read</b></p><p>Nothing was filled in. Try again, or fill it in yourself.</p></div><button class="ui-btn" type="button" data-all="find">Try again</button>`;
+  else {
+    const more = [two && `${two} needs your choice`, none && `${none} not found`].filter(Boolean).join(', ');
+    sum.innerHTML = `${icon(open ? 'sparkle' : 'check')}<div><p><b>${open ? `${open} ${open === 1 ? 'suggestion' : 'suggestions'} to check` : 'No suggestions left to check'}</b></p><p>${more ? `${more[0].toUpperCase()}${more.slice(1)}` : 'Every field has an answer'}</p></div>${open ? `<button class="ui-btn" type="button" data-all="yes">Accept ${open === 1 ? 'it' : `all ${open}`}</button>` : undo ? '<button class="ui-btn" type="button" data-all="undo">Undo accept all</button>' : ''}`;
+  }
+  rest.textContent = done || (open ? `${open} ${open === 1 ? 'suggestion is' : 'suggestions are'} not accepted and will not be saved` : '');
+}
+function fill() { for (const f of FIELDS) { const v = input(f); if (v.value.trim()) { mark(f, 'yours'); continue; } if (f.to) { v.value = f.to; mark(f, 'suggested'); } else mark(f, f.two ? 'choose' : 'missing'); } stage = 'ready'; }
+let timer = 0;
+function find() { stage = 'reading'; tell(); $('[data-all]', sum).focus({ preventScroll: true }); clearTimeout(timer); timer = setTimeout(() => { fill(); tell(); ui.say(sum.innerText); $('[data-all]', sum)?.focus({ preventScroll: true }); }, 1400); }
+const of = (el) => FIELDS.find((f) => box(f).contains(el));
+const pick = (f, i) => { const [v, doc, where, quote] = f.two[i]; input(f).value = v; f.src = [doc, where, quote]; f.to = v; mark(f, 'accepted'); undo = null; tell(); input(f).focus({ preventScroll: true }); };
+grid.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const f = of(b), v = input(f);
+  if (b.dataset.pick) return pick(f, +b.dataset.pick);
+  if (b.dataset.proof) return show(f, b);
+  const next = () => { const i = FIELDS.indexOf(f), g = [...FIELDS.slice(i + 1), ...FIELDS.slice(0, i)].find((x) => x.state === 'suggested'); (g ? $('[data-do="yes"]', box(g)) : v).focus({ preventScroll: true }); };
+  undo = null;
+  if (b.dataset.do === 'yes') { mark(f, 'accepted'); tell(); next(); } if (b.dataset.do === 'no') { v.value = ''; mark(f, 'removed'); tell(); v.focus({ preventScroll: true }); }
+  if (b.dataset.do === 'back') { v.value = f.to; mark(f, 'accepted'); tell(); v.focus({ preventScroll: true }); }
+});
+grid.addEventListener('input', (e) => { const f = of(e.target), had = f.state; undo = null; if (stage !== 'ready') { f.state = 'yours'; return; } const v = e.target.value; const s = f.src ? (v === f.to ? 'accepted' : 'changed') : v ? 'yours' : f.two ? 'choose' : 'missing'; if (s !== had) { mark(f, s); tell(); } });
+grid.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return; e.preventDefault(); const f = of(e.target); if (f.state === 'suggested') $('[data-do="yes"]', box(f)).click(); });
+sum.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-all]')?.dataset.all; if (!d) return;
+  if (d === 'find') find(); if (d === 'stop') { clearTimeout(timer); stage = 'none'; tell(); $('[data-all]', sum).focus({ preventScroll: true }); }
+  if (d === 'yes') { undo = FIELDS.filter((f) => f.state === 'suggested'); undo.forEach((f) => mark(f, 'accepted')); tell(); $('[data-all]', sum)?.focus({ preventScroll: true }); }
+  if (d === 'undo') { undo.forEach((f) => mark(f, 'suggested')); undo = null; tell(); $('[data-all]', sum)?.focus({ preventScroll: true }); }
+});
+const quote = (q) => esc(q).replace(/\*(.+?)\*/g, '<mark>$1</mark>');
+function show(f, by) {
+  const one = ([v, doc, where, q], i) => `<div><h2>${f.two ? `${v}: ` : ''}${esc(doc)}, ${esc(where)}</h2><blockquote>${quote(q)}</blockquote>${f.two && f.state === 'choose' ? `<button class="ui-btn ui-btn--sm" type="button" data-use="${i}">Use ${v}</button>` : ''}</div>`;
+  proof.innerHTML = `<div class="proof">${f.two && f.state === 'choose' ? f.two.map(one).join('') : one([f.to, ...f.src], 0).replace(/<h2>[^<]*?: /, '<h2>')}</div>`; proof.dataset.of = f.id; ui.show(proof, by, { align: 'start' });
+}
+proof.addEventListener('click', (e) => { const b = e.target.closest('[data-use]'); if (!b) return; ui.hide(proof); pick(FIELDS.find((f) => f.id === proof.dataset.of), +b.dataset.use); });
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const n = FIELDS.filter((f) => f.state === 'suggested').length, m = FIELDS.filter((f) => !['suggested', 'blank'].includes(f.state) && input(f).value.trim()).length; tell(`Saved ${m} ${m === 1 ? 'field' : 'fields'}.${n ? ` ${n} ${n === 1 ? 'suggestion is' : 'suggestions are'} still waiting for you.` : ''}`); });
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; clearTimeout(timer); undo = null; for (const f of FIELDS) { input(f).value = f.yours ?? ''; if (f.two) { f.src = null; f.to = null; } mark(f, f.yours ? 'yours' : 'blank'); } stage = 'none';
+  const f = (id) => FIELDS.find((x) => x.id === id);
+  if (s === 'reading' || s === 'failed') stage = s; else if (s !== 'before') fill();
+  if (s === 'one-changed') { input(f('heat')).value = 'Gas, central, new boiler'; mark(f('heat'), 'changed'); input(f('size')).value = ''; mark(f('size'), 'removed'); mark(f('beds'), 'accepted'); }
+  if (s === 'all-accepted') { undo = FIELDS.filter((x) => x.state === 'suggested'); undo.forEach((x) => mark(x, 'accepted')); }
+  tell(); if (s === 'files-disagree') requestAnimationFrame(() => { const by = $('[data-proof="kitchen"]'), low = by.getBoundingClientRect().bottom + 300 - innerHeight; if (low > 0) scrollTo(0, low); requestAnimationFrame(() => show(f('kitchen'), by)); });
+});
+</script>
+</body>
+</html>

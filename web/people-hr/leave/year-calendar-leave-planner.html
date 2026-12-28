@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year calendar leave planner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all leave options ---- */
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .say { display: flex; gap: var(--sp-2); margin: 0; line-height: 21px; text-wrap: pretty; } .say > .ui-icon { flex: none; margin-top: 1px; } .say--good > .ui-icon { color: var(--good); } .say--warn > .ui-icon { color: var(--warn); } .say--bad > .ui-icon { color: var(--bad); }
+  button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 112px; } .h1 { font-size: 22px; line-height: 29px; } }
+
+  /* ---- this option ---- */
+  .wrap { max-width: 1280px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 0 var(--sp-10); align-items: start; margin-top: var(--sp-5); }
+  .tell { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; margin: var(--sp-2) 0 0; background: var(--surface); } .tell p { margin: 0; text-wrap: pretty; } .tell .ui-btn { flex: none; }
+  .year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-6); touch-action: pan-y; user-select: none; -webkit-user-select: none; } .m h2 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .m > div { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px; } .m span { font-size: var(--fs-12); line-height: 18px; text-align: center; color: var(--text-muted); }
+  .d { position: relative; height: 28px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; cursor: pointer; } .d.is-free { color: var(--text-muted); } .d:hover { background: var(--wash-2); } .d:focus-visible { z-index: 2; border-radius: var(--r-sm); }
+  .d.is-hol { box-shadow: inset 0 0 0 1px var(--line-field); border-radius: var(--r-sm); } .d.is-full { text-decoration: line-through; text-decoration-thickness: 1.5px; color: var(--text-muted); background: var(--surface-2); }
+  .d.is-block { background: color-mix(in oklab, var(--primary) 16%, var(--surface)); color: var(--text); text-decoration: none; } .d.is-block.is-cost { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); } .d.is-block.is-over { background: var(--bad); color: var(--surface); }
+  .d.is-booked.is-cost { background: color-mix(in oklab, var(--text) 24%, var(--surface)); color: var(--text); } .d.is-asked.is-cost { background: color-mix(in oklab, var(--primary) 16%, var(--surface)); color: var(--text); box-shadow: inset 0 2px var(--primary), inset 0 -2px var(--primary); }
+  .d.is-a { border-radius: var(--r-md) 0 0 var(--r-md); } .d.is-b { border-radius: 0 var(--r-md) var(--r-md) 0; } .d.is-a.is-b { border-radius: var(--r-md); } .d.is-anchor { outline: 2px solid var(--text); outline-offset: 1px; z-index: 1; border-radius: var(--r-md); }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin: var(--sp-6) 0 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 7px; } .key i { display: grid; place-items: center; width: 22px; height: 16px; border-radius: 4px; font-style: normal; font-size: var(--fs-12); line-height: 1; } .k1 { background: var(--primary); } .k2 { background: color-mix(in oklab, var(--text) 24%, var(--surface)); } .k3 { background: var(--surface-2); text-decoration: line-through; } .k4 { box-shadow: inset 0 0 0 1px var(--line-field); }
+  .side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); } .items { margin: 0; padding: 0; list-style: none; } .items li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-2); padding: 10px 0; border-top: 1px solid var(--line); } .items b { font-weight: var(--fw-strong); } .items small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); } .items .ui-btn { margin: 0 -8px 0 0; } .items .say { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 19px; margin-top: 4px; } .items .ui-link { font-size: var(--fs-13); text-align: left; }
+  .tot { margin: 0; border-top: 1px solid var(--text); padding-top: 9px; } .tot > div { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 3px 0; } .tot dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: var(--fw-strong); }
+  .dock { display: none; }
+  @media (max-width: 1100px) { .year { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cols { gap: 0 var(--sp-8); } }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: minmax(0, 1fr); } .year { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols > .side { display: none; }
+    .dock { position: fixed; inset: auto 0 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-3); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .dock p { flex: 1; min-width: 0; margin: 0; line-height: 19px; } .dock small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  }
+  @media (max-width: 640px) { .year { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .d { height: 44px; font-size: var(--fs-14); } .m h2 { font-size: var(--fs-16); line-height: 24px; } .tell { margin-inline: calc(var(--sp-4) * -1); padding: 8px var(--sp-4); border-bottom: 1px solid var(--line); min-height: 78px; font-size: var(--fs-13); line-height: 20px; } } [data-sent]:focus { outline: 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="h1">Plan your leave for 2027</h1>
+  <div class="tell"><p id="tell" aria-live="polite"></p><button class="ui-btn ui-btn--sm" id="cancel" hidden>Cancel</button></div>
+  <div class="cols"><div><div class="year" id="year" role="group" aria-label="2027. Arrow keys move, Enter chooses the first and then the last day"></div>
+    <ul class="key"><li><i class="k1"></i>Your plan</li><li><i class="k2"></i>Approved</li><li><i class="k3">8</i>Too few people if you go too</li><li><i class="k4"></i>Public holiday</li></ul></div>
+    <aside class="side js-side" aria-label="Your plan"></aside></div>
+  <div class="dock" id="dock"><p id="dock-say"></p><button class="ui-btn ui-btn--lg" data-ui-dialog="sheet">See plan</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Your plan"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__body"><div class="side js-side"></div></div></dialog>
+<script>
+/* ---- the same people, days and rules in every option of this type ---- */
+const D = ui.date, iso = D.iso, day = D.fromIso, add = (s, n) => iso(D.addDays(day(s), n)), TODAY = iso(D.today());
+const HOLIDAYS = { '2026-12-25': 'Christmas Day', '2026-12-28': 'Boxing Day holiday', '2027-01-01': 'New Year’s Day', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday', '2027-05-03': 'Early May holiday', '2027-05-31': 'Spring holiday', '2027-08-30': 'Summer holiday', '2027-12-27': 'Christmas Day holiday', '2027-12-28': 'Boxing Day holiday' };
+const WEEK = [1, 2, 3, 4, 5], ME = 'priya', NEEDED = 5;
+const TEAM = [
+  { id: 'priya', name: 'Priya Raghunathan', av: 5, days: [1, 2, 3, 4] }, { id: 'aisha', name: 'Aisha Bello', av: 3, days: [2, 3, 4, 5] },
+  { id: 'daniel', name: 'Daniel Kowalczyk', av: 2, days: WEEK }, { id: 'grace', name: 'Grace Nakamura', av: 6, days: WEEK },
+  { id: 'luca', name: 'Luca Ferrante', av: 1, days: WEEK }, { id: 'meilin', name: 'Mei-Lin Hartono', av: 4, days: WEEK },
+  { id: 'sofia', name: 'Sofia Papadopoulos-Whitmore', av: 5, days: WEEK }, { id: 'tom', name: 'Tom Abernathy', av: 2, days: WEEK }];
+const AWAY = [['priya', '2026-12-21', '2026-12-23'], ['daniel', '2026-12-29', '2027-01-08'], ['luca', '2026-12-29', '2026-12-31'], ['aisha', '2026-12-29', '2026-12-30'], ['tom', '2027-01-06', '2027-01-06', 'pm'], ['meilin', '2027-01-18', '2027-01-22'], ['grace', '2027-01-25', '2027-01-29'],
+  ['priya', '2027-02-08', '2027-02-09'], ['sofia', '2027-02-15', '2027-02-19'], ['tom', '2027-02-15', '2027-02-17'], ['aisha', '2027-02-16', '2027-02-18'],
+  ['tom', '2027-03-22', '2027-03-25'], ['luca', '2027-03-30', '2027-04-09'], ['meilin', '2027-03-31', '2027-04-01'],
+  ['daniel', '2027-05-04', '2027-05-14'], ['aisha', '2027-05-25', '2027-05-28'], ['meilin', '2027-05-24', '2027-05-27'], ['tom', '2027-05-24', '2027-05-27'], ['grace', '2027-06-14', '2027-06-25'],
+  ['luca', '2027-07-19', '2027-07-30'], ['tom', '2027-07-26', '2027-08-06'], ['sofia', '2027-08-02', '2027-08-13'], ['daniel', '2027-08-10', '2027-08-13'], ['meilin', '2027-08-16', '2027-08-20'],
+  ['grace', '2027-10-18', '2027-10-22'], ['aisha', '2027-10-26', '2027-10-29'], ['tom', '2027-12-20', '2027-12-24'], ['luca', '2027-12-20', '2027-12-23'], ['sofia', '2027-12-21', '2027-12-31']]
+  .map(([who, from, to, part]) => ({ who, from, to, part }));
+const person = (id) => TEAM.find((p) => p.id === id), first = (p) => p.name.split(' ')[0], initials = (n) => n.split(/[ -]/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join('');
+const dow = (s) => day(s).getDay(), free = (s) => dow(s) === 0 || dow(s) === 6, works = (p, s) => p.days.includes(dow(s)) && !HOLIDAYS[s];
+const span = (a, b) => { const out = []; for (let s = a; s <= b; s = add(s, 1)) out.push(s); return out; };
+const awayOn = (p, s, list = AWAY) => works(p, s) && list.find((l) => l.who === p.id && l.from <= s && l.to >= s);
+/* how many are in on a day; a half day away counts as in */
+const inOn = (s, list = AWAY) => TEAM.filter((p) => works(p, s) && !(awayOn(p, s, list) && !awayOn(p, s, list).part)).length;
+/* what a stretch of leave costs one person: the days that count, and why the others do not */
+const cost = (p, a, b, startHalf, endHalf, booked = AWAY) => {
+  const rows = span(a, b).map((s) => ({ s, why: HOLIDAYS[s] && !free(s) ? 'holiday' : free(s) ? 'weekend' : !works(p, s) ? 'off' : awayOn(p, s, booked) ? 'booked' : 'leave', n: 1 }));
+  rows.forEach((r, i) => { if (r.why !== 'leave') r.n = 0; else if ((i === 0 && startHalf) || (i === rows.length - 1 && endHalf)) r.n = .5; });
+  return { rows, days: rows.reduce((t, r) => t + r.n, 0) };
+};
+/* Priya's balance at the end of a day: 1.6 days on the 1st of each month; after 31 March at most 5 move into the new leave year */
+const START = 7.4, EARN = 1.6, KEEP = 5, r1 = (n) => Math.round(n * 10) / 10;
+const ledger = (to, plans = []) => {
+  const p = person(ME), mine = AWAY.filter((l) => l.who === ME).concat(plans); let bal = START; const rows = [];
+  for (let s = add(TODAY, 1); s <= to; s = add(s, 1)) {
+    if (s.slice(5) === '04-01' && bal > KEEP) { rows.push({ s, what: 'lost', n: r1(KEEP - bal), bal: KEEP }); bal = KEEP; }
+    if (s.slice(8) === '01') { bal = r1(bal + EARN); rows.push({ s, what: 'earned', n: EARN, bal }); }
+    const l = mine.find((x) => x.from <= s && x.to >= s);
+    if (l && works(p, s)) { const n = l.half || (l.startHalf && s === l.from) || (l.endHalf && s === l.to) ? .5 : 1; bal = r1(bal - n); rows.push({ s, what: 'leave', n: -n, bal, l }); }
+  }
+  return { bal, rows };
+};
+const balance = (s, plans) => ledger(s, plans).bal;
+/* words */
+const MON = (s, long) => D.MONTHS[day(s).getMonth()].slice(0, long ? 99 : 3), WD = (s) => D.DAYS[dow(s)].slice(0, 3), num = (s) => day(s).getDate();
+const say = (s, long) => `${WD(s)} ${num(s)} ${MON(s, long)}`, sayRange = (a, b, long) => a === b ? say(a, long) : `${say(a, long)} to ${say(b, long)}`;
+const shortRange = (a, b) => a === b ? `${num(a)} ${MON(a)}` : a.slice(0, 7) === b.slice(0, 7) ? `${num(a)} to ${num(b)} ${MON(b)}` : `${num(a)} ${MON(a)} to ${num(b)} ${MON(b)}`;
+const days = (n) => n === .5 ? 'half a day' : `${r1(n)} ${n === 1 ? 'day' : 'days'}`, cap = (t) => t[0].toUpperCase() + t.slice(1), minus = (n) => String(r1(n)).replace('-', '−');
+const list = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
+const face = (p, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${p.av}" aria-hidden="true">${initials(p.name)}</span>`;
+
+/* ---- this option ---- */
+const $ = (id) => document.getElementById(id), me = person(ME), all = span('2027-01-01', '2027-12-31'), cells = {};
+const booked = AWAY.filter((l) => l.who === ME && l.from > TODAY);
+let plans = [], anchor = null, hover = null, drag = false; // a plan with asked: true has been sent
+const fixed = () => booked.concat(plans.filter((l) => l.asked)), fresh = () => plans.filter((l) => !l.asked);
+const base = AWAY.filter((l) => l.who !== ME).concat(booked), tooFew = new Set(all.filter((s) => works(me, s) && !booked.some((l) => l.from <= s && l.to >= s) && inOn(s, base.concat({ who: ME, from: s, to: s })) < NEEDED));
+const costOf = (l) => cost(me, l.from, l.to).days, order = (a, b) => a <= b ? [a, b] : [b, a];
+function stretch(l) { let { from, to } = l; const idle = (s) => !works(me, s) || booked.concat(plans).some((x) => x.from <= s && x.to >= s); while (idle(add(from, -1))) from = add(from, -1); while (idle(add(to, 1))) to = add(to, 1); return span(from, to).length; }
+const led = (extra = []) => ledger('2027-12-31', plans.concat(extra).map((l) => ({ who: ME, ...l })));
+const leftAfter = (l, extra) => { const r = led(extra).rows.filter((x) => x.s <= l.to); return r.length ? r.at(-1).bal : START; };
+function build() {
+  $('year').innerHTML = D.MONTHS.map((m, i) => { const f = `2027-${String(i + 1).padStart(2, '0')}-01`, n = all.filter((s) => s.slice(0, 7) === f.slice(0, 7)), pad = (dow(f) + 6) % 7;
+    return `<section class="m"><h2>${m}</h2><div><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>${n.map((s, k) => `<button type="button" class="d" data-d="${s}" tabindex="-1"${k ? '' : ` style="grid-column:${pad + 1}"`}>${num(s)}</button>`).join('')}</div></section>`; }).join('');
+  $('year').querySelectorAll('.d').forEach((b) => { cells[b.dataset.d] = b; }); cells['2027-01-01'].tabIndex = 0;
+}
+function paint() { // only classes and names change, so the focus and the pointer stay where they are
+  const draft = anchor ? (([from, to]) => ({ from, to, draft: true }))(order(anchor, hover || anchor)) : null, blocks = [...booked.map((l) => ({ ...l, cls: 'is-booked' })), ...plans.map((l) => ({ ...l, cls: l.asked ? 'is-asked' : '' })), ...(draft ? [{ ...draft, cls: '' }] : [])];
+  const under = new Set(led(draft ? [draft] : []).rows.filter((r) => r.what === 'leave' && r.bal < 0).map((r) => r.s));
+  for (const s of all) { const b = cells[s], l = blocks.findLast((x) => x.from <= s && x.to >= s), w = works(me, s), c = ['d'];
+    if (!w) c.push('is-free'); if (HOLIDAYS[s]) c.push('is-hol'); if (tooFew.has(s)) c.push('is-full');
+    if (l) { c.push('is-block', l.cls || 'is-plan'); if (w) c.push('is-cost'); if (l.from === s || dow(s) === 1 || num(s) === 1) c.push('is-a'); if (l.to === s || dow(s) === 0 || add(s, 1).slice(8) === '01') c.push('is-b'); if (under.has(s)) c.push('is-over'); }
+    if (s === anchor) c.push('is-anchor'); b.className = c.join(' ');
+    b.setAttribute('aria-label', [say(s, 1), HOLIDAYS[s], l ? (l.cls === 'is-booked' ? 'leave approved' : l.cls === 'is-asked' ? 'leave requested' : 'in your plan') : !w && !HOLIDAYS[s] ? 'you do not work' : '', tooFew.has(s) ? 'too few people if you go too' : ''].filter(Boolean).join(', ')); b.title = HOLIDAYS[s] || (tooFew.has(s) ? 'Too few people if you go too' : ''); }
+  $('cancel').hidden = !anchor;
+  if (anchor) { const n = costOf(draft), l = leftAfter(draft, [draft]), few = span(draft.from, draft.to).filter((s) => tooFew.has(s)).length; $('tell').innerHTML = `<b>${sayRange(draft.from, draft.to)}</b>: ${days(n)} of leave, ${l < 0 ? `${r1(-l)} more than you have` : `${l} left after`}.${few ? ` Too few people on ${days(few)}.` : ''} ${drag ? '' : 'Now choose the last day.'}`; }
+  else $('tell').textContent = plans.length && !fresh().length ? 'Grace has your requests. You can go on planning.' : 'Choose the first and the last day of a leave. Plan several, then request them together.';
+}
+function side() {
+  const total = plans.reduce((t, l) => t + costOf(l), 0), rows = led().rows, end = rows.at(-1).bal, lost = rows.find((r) => r.what === 'lost'), short = plans.some((l) => rows.some((r) => r.what === 'leave' && r.bal < 0 && r.s >= l.from && r.s <= l.to));
+  const item = (l, i) => { const few = span(l.from, l.to).filter((s) => tooFew.has(s)), left = leftAfter(l), n = stretch(l);
+    return `<li><div><b>${shortRange(l.from, l.to)}</b><small>${days(costOf(l) || span(l.from, l.to).filter((s) => works(me, s)).length)} of leave, ${n} days off in a row</small><small>${i < 0 ? 'Approved' : l.asked ? 'Waiting for Grace' : left < 0 ? '' : `${left} left after`}</small></div>${i < 0 ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-del="${i}" aria-label="${l.asked ? 'Take back' : 'Remove'} ${shortRange(l.from, l.to)}">${ui.icon('x', 'sm')}</button>`}${left < 0 && i >= 0 ? `<p class="say say--bad">${ui.icon('alert', 'sm')}<span>${days(-left)} more than you have by then. Make it shorter or later.</span></p>` : ''}${few.length && i >= 0 && !l.asked ? `<p class="say say--warn">${ui.icon('alert', 'sm')}<span>Too few people on ${few.length < 3 ? list(few.map((s) => `${num(s)} ${MON(s)}`)) : `${few.length} days`}. You can ask, and Grace decides.</span></p>` : ''}</li>`; };
+  const rowsHtml = [...booked.map((l) => [l, -1]), ...plans.map((l, i) => [l, i])].sort((a, b) => a[0].from < b[0].from ? -1 : 1).map(([l, i]) => item(l, i)).join('');
+  const html = `<h2 class="h2">Your plan</h2><ul class="items">${rowsHtml}</ul>${plans.length ? '' : '<p class="quiet">Nothing planned yet. Choose days in the calendar.</p>'}<dl class="tot"><div><dt>In this plan</dt><dd>${days(total)}</dd></div><div><dt>Left on 31 December</dt><dd>${minus(end)} ${end === 1 ? 'day' : 'days'}</dd></div></dl>${lost ? `<p class="say">${ui.icon('info')}<span>${days(-lost.n)} end on 31 March. Only ${KEEP} move on, so take some before then.</span></p>` : ''}${plans.length && !fresh().length ? `<p class="say say--good" tabindex="-1" data-sent>${ui.icon('check-circle')}<span>Requested. You get an email when Grace has answered.</span></p>` : `<button class="ui-btn ui-btn--primary" data-ask${plans.length && !short ? '' : ' disabled'}>${fresh().length > 1 ? `Request all ${fresh().length}` : 'Request leave'}</button>${short ? '<p class="quiet">Fix the leave marked above first.</p>' : ''}`}`;
+  document.querySelectorAll('.js-side').forEach((n) => { n.innerHTML = html; }); $('dock-say').innerHTML = `<b>${plans.length ? `${plans.length} ${plans.length === 1 ? 'leave' : 'leaves'}, ${days(total)}` : 'Nothing planned'}</b><small>${minus(end)} left on 31 Dec</small>`;
+}
+const draw = () => { paint(); side(); };
+function put(a, b) { // keep a leave between its first and last counted day; join it with a plan it touches
+  let [from, to] = order(a, b); anchor = hover = null; const mine = span(from, to).filter((s) => works(me, s) && !fixed().some((l) => l.from <= s && l.to >= s));
+  if (!mine.length) { draw(); ui.toast('You are free on these days already.'); return; }
+  from = mine[0]; to = mine.at(-1); const hit = fresh().filter((l) => l.from <= to && l.to >= from); hit.forEach((l) => { if (l.from < from) from = l.from; if (l.to > to) to = l.to; });
+  plans = plans.filter((l) => !hit.includes(l)).concat({ from, to }).sort((x, y) => x.from < y.from ? -1 : 1); draw(); ui.say(`Added ${sayRange(from, to, 1)}, ${days(costOf({ from, to }))}`);
+}
+const focus = (s) => { $('year').querySelectorAll('.d[tabindex="0"]').forEach((b) => { b.tabIndex = -1; }); cells[s].tabIndex = 0; cells[s].focus(); };
+const Y = $('year'); build();
+let down = null;
+Y.addEventListener('pointerdown', (e) => { const d = e.target.closest('.d'); if (!d || e.pointerType !== 'mouse' || e.button) return; down = d.dataset.d; });
+Y.addEventListener('pointermove', (e) => { const d = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.d'); if (!d) return; const s = d.dataset.d;
+  if (down && s !== down && !drag && !anchor) { drag = true; anchor = down; } if (anchor && e.pointerType === 'mouse' && hover !== s) { hover = s; paint(); } });
+addEventListener('pointerup', () => { if (drag) { drag = false; const a = anchor, b = hover; put(a, b); skip = true; setTimeout(() => { skip = false; }); } down = null; });
+let skip = false;
+Y.addEventListener('click', (e) => { const d = e.target.closest('.d'); if (!d || skip) return; const s = d.dataset.d; focus(s);
+  if (anchor) return put(anchor, s); const l = fresh().find((x) => x.from <= s && x.to >= s); if (l) { const was = plans; plans = plans.filter((x) => x !== l); draw(); ui.toast(`Removed ${shortRange(l.from, l.to)}`, { action: 'Undo', onAction() { plans = was; draw(); } }); return; }
+  anchor = s; hover = s; paint(); });
+Y.addEventListener('keydown', (e) => { const d = e.target.closest('.d'); if (!d) return; const s = d.dataset.d, to = { ArrowLeft: () => add(s, -1), ArrowRight: () => add(s, 1), ArrowUp: () => add(s, -7), ArrowDown: () => add(s, 7), PageDown: () => iso(D.addMonths(day(s), 1)), PageUp: () => iso(D.addMonths(day(s), -1)), Home: () => `${s.slice(0, 8)}01`, End: () => all.filter((x) => x.slice(0, 7) === s.slice(0, 7)).at(-1) }[e.key]?.();
+  if (e.key === 'Escape' && anchor) { anchor = hover = null; paint(); } if (!to) return; e.preventDefault(); if (cells[to]) { focus(to); if (anchor) { hover = to; paint(); } } });
+$('cancel').onclick = () => { const s = anchor; anchor = hover = null; paint(); focus(s); };
+document.querySelectorAll('.js-side').forEach((n) => n.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.del) { const was = plans, l = plans[b.dataset.del]; plans = plans.filter((x) => x !== l); draw(); ui.toast(`${l.asked ? 'Took back' : 'Removed'} ${shortRange(l.from, l.to)}`, { action: 'Undo', onAction() { plans = was; draw(); } }); (n.querySelector('[data-del]') || n.querySelector('button'))?.focus({ preventScroll: true }); }
+  if ('ask' in b.dataset) { plans = plans.map((l) => ({ ...l, asked: true })); draw(); n.querySelector('[data-sent]').focus({ preventScroll: true }); } }));
+const EASTER = { from: '2027-03-22', to: '2027-04-01' }, LATE = { from: '2027-08-23', to: '2027-09-02' };
+function state(n) { anchor = hover = null; plans = n === 'nothing-planned' ? [] : n === 'not-enough-leave' ? [EASTER, { from: '2027-05-10', to: '2027-05-20' }] : n === 'too-few-people' ? [EASTER, { from: '2027-05-24', to: '2027-05-27' }] : [EASTER, LATE]; if (n === 'requested') plans = plans.map((l) => ({ ...l, asked: true })); if (n === 'choosing-last-day') { anchor = '2027-10-04'; hover = '2027-10-13'; } draw(); }
+document.addEventListener('ui:state', () => queueMicrotask(() => state(ui.state)));
+</script>
+</body>
+</html>

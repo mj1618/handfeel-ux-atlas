@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side-by-side diff</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- shared by every option: the agreement and the bar above it ---- */
+  body { height: 100dvh; margin: 0; background: var(--bg); }
+  .view { display: flex; flex-direction: column; height: 100dvh; } .view > .stage { flex: 1; min-height: 0; } .stage:focus-visible { outline-offset: -3px; }
+  .top { flex: none; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top__name { display: grid; min-width: 0; } .top__name b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .top__name small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .top__end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .bar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; min-height: 48px; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) 352px; flex: 1; min-height: 0; } .work.is-one { grid-template-columns: minmax(0, 1fr); }
+  .stage { position: relative; min-width: 0; overflow-y: auto; padding: 24px 24px 72px; }
+  .side { min-width: 0; overflow-y: auto; background: var(--surface); border-left: 1px solid var(--line); }
+  .sheet { position: relative; max-width: 720px; margin: 0 auto; padding: 48px 64px 72px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .doc { font-size: var(--fs-16); line-height: 26px; } .doc h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .doc .for { margin: 4px 0 0; color: var(--text-muted); }
+  .doc h2 { margin: 28px 0 6px; font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); }
+  .cl { position: relative; margin: 0 -12px 4px; padding: 3px 12px 3px 52px; border-radius: var(--r-md); overflow-wrap: anywhere; } .cl::before { content: attr(data-n); position: absolute; left: 12px; color: var(--text-muted); font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
+  ins, .new { padding: 1px 0; border-radius: 2px; background: var(--wash-accent); color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  del { padding: 1px 0; border-radius: 2px; background: var(--surface-2); color: var(--text-muted); text-decoration: line-through; } del + ins { margin-left: 3px; }
+  .plain { margin: 0; padding: 0; list-style: none; } .grow { flex: 1; min-width: 0; }
+  .only-phone { display: none !important; }
+  @media (max-width: 860px) {
+    .only-phone { display: inline-flex !important; } .not-phone { display: none !important; }
+    .top { gap: 4px; padding: 6px 12px 6px 4px; } .bar { padding-inline: 12px; } .work { grid-template-columns: minmax(0, 1fr); }
+    .stage { padding: 0 0 40px; background: var(--surface); } .sheet { padding: 20px 16px 32px; border: 0; border-radius: 0; } .doc h1 { font-size: 24px; line-height: 32px; } .cl { margin-inline: -8px; padding: 3px 8px 3px 40px; } .cl::before { left: 8px; }
+  }
+/* ---- this option ---- */
+  .bar .vs { display: flex; align-items: center; gap: 8px; min-width: 0; } .bar .ui-select { min-width: 0; } .bar__end { display: flex; align-items: center; gap: 12px; margin-left: auto; } .step { display: inline-flex; align-items: center; gap: 2px; } .step span { min-width: 64px; text-align: center; font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+  .stage { padding: 0 24px 64px; } .file { margin: 20px auto 0; max-width: 1360px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .file__head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 16px 6px 8px; background: var(--surface); border-bottom: 1px solid var(--line-press); } .file__head h2 { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .file__head h2 small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); } .file__head .ui-choice { align-items: center; margin: 0; padding: 0; min-height: 32px; font-size: var(--fs-13); line-height: 20px; } .fold.ui-btn:not(:hover) { background: none; } .file.is-shut .file__head { border: 0; } .file.is-shut .fold .ui-icon { transform: rotate(-90deg); }
+  .diff { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--fs-14); line-height: 22px; } .diff td { padding: 0; vertical-align: top; } .n { width: 48px; } .diff .t { padding: 5px 14px 5px 26px; position: relative; overflow-wrap: anywhere; white-space: pre-wrap; } .diff .t::before { content: attr(data-s); position: absolute; left: 10px; color: var(--text); } .is-two .t + .n { border-left: 1px solid var(--line); } .is-csv .t { font-family: var(--font-mono); font-size: 13px; } .t.is-title { font-weight: var(--fw-strong); }
+  .no { position: relative; display: flex; justify-content: flex-end; align-items: flex-start; width: 100%; min-height: 32px; padding: 5px 10px 5px 0; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); text-align: right; font-variant-numeric: tabular-nums; cursor: pointer; } .no:hover, .no:focus-visible { background: var(--accent); color: var(--on-accent); }
+  .del { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); } .add { background: color-mix(in oklab, var(--good) 11%, var(--surface)); } .mov { background: var(--wash-accent); } .void { background: var(--bg); } .del .no, .add .no, .mov .no { color: var(--text); } .del .no:hover, .add .no:hover, .mov .no:hover, .del .no:focus-visible, .add .no:focus-visible { color: var(--on-accent); }
+  .diff del, .diff ins { padding: 2px 0; background: color-mix(in oklab, var(--bad) 24%, var(--surface)); color: var(--text); text-decoration: none; } .diff ins { background: color-mix(in oklab, var(--good) 28%, var(--surface)); margin: 0; }
+  tr.is-on > .n:first-child { box-shadow: inset 3px 0 0 var(--accent); } .tag { display: inline-flex; min-height: 24px; align-items: center; margin-block: -1px; margin-left: 8px; padding: 0; border: 0; background: none; color: var(--accent); font: 13px/20px var(--font-ui); cursor: pointer; } .tag:hover { text-decoration: underline; }
+  .gap button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 36px; border: 0; border-block: 1px solid var(--line); background: var(--bg); color: var(--text-muted); font: inherit; font-size: var(--fs-13); cursor: pointer; } .gap button:hover { background: var(--wash-2); color: var(--text); }
+  .talk td { padding: 12px 16px 14px !important; border-block: 1px solid var(--line-press); background: var(--surface); } .talk .in { max-width: 620px; } .is-two .talk .in.is-right { margin-left: calc(50% + 32px); } .talk .ui-comment + form { margin-top: 10px; } .talk .ui-textarea { min-height: 60px; } .talk form { display: grid; gap: 8px; } .talk form > div { display: flex; gap: 8px; }
+  .same { max-width: 1360px; margin: 0 auto; }
+  @media (max-width: 860px) { .stage { padding: 0 0 40px; background: var(--bg); } .file { margin-top: 12px; border-inline: 0; border-radius: 0; } .n { width: 36px; } .no { min-height: 44px; padding: 5px 6px 5px 0; } .diff .t { padding: 5px 12px 5px 20px; } .diff .t::before { left: 6px; } .bar .vs { flex: 1 1 100%; } .bar .vs .ui-select { flex: 1; } .bar__end { flex: 1 1 100%; justify-content: space-between; margin: 0; } .gap button { min-height: 44px; } .tag { min-height: 32px; align-items: center; margin-left: 6px; } .file__head h2 small { display: none; } }
+</style>
+</head>
+<body>
+<div class="view">
+  <header class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Back to agreements" onclick="ui.toast('Would go back to the list')"><i data-ui-icon="arrow-left"></i></button><div class="top__name"><b>Calder and Finch</b><small id="sum" role="status"></small></div>
+    <div class="top__end not-phone"><span class="ui-segment" role="group" aria-label="Layout" id="cols"><button type="button" data-value="two" aria-pressed="true">Side by side</button><button type="button" data-value="one" aria-pressed="false">One column</button></span></div></header>
+  <div class="bar"><div class="vs"><span class="ui-select ui-select--sm"><select id="a" aria-label="Old version"></select></span><i data-ui-icon="arrow-right sm"></i><span class="ui-select ui-select--sm"><select id="b" aria-label="New version"></select></span></div>
+    <div class="bar__end"><label class="ui-choice" style="align-items:center;margin:0;padding:0;font-size:13px;line-height:20px;min-height:32px"><input class="ui-check" type="checkbox" id="space"><span>Ignore spacing</span></label><span class="step" id="step"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-step="-1" aria-label="Change before" data-ui-tip="Change before" data-ui-tip-key="p"><i data-ui-icon="chevron-up sm"></i></button><span id="stepn"></span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-step="1" aria-label="Next change" data-ui-tip="Next change" data-ui-tip-key="n"><i data-ui-icon="chevron-down sm"></i></button></span></div></div>
+  <main class="stage" id="stage"></main>
+</div>
+<script>
+/* ---- Cleaning agreement between Harbourline Cleaning and Calder and Finch Accountants. Monday 28 December 2026, 2:45 pm. You are Nadia Rahman at Harbourline. The same agreement and people in every option. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+const many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+const PEOPLE = { nadia: ['Nadia Rahman', 'Harbourline', 1], grace: ['Grace Abara', 'Harbourline, contracts', 4], priya: ['Priya Menon', 'Calder and Finch', 5], tomas: ['Tomas Lindgren', 'Harbourline, operations', 3] };
+const full = (id) => PEOPLE[id][0], first = (id) => (id === 'nadia' ? 'You' : full(id).split(' ')[0]);
+const face = (id, size = 'ui-avatar--sm') => `<span class="ui-avatar ${size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${full(id).split(' ').map((w) => w[0]).join('')}</span>`;
+const SECTIONS = ['Services', 'Fees and payment', 'Access and security', 'Quality', 'Insurance and damage', 'Length and ending', 'General'];
+const AGREEMENT = [ // [id, section, words], as sent to the customer on Wednesday 23 December
+  ['s1', 0, 'Harbourline cleans the offices at 40 Wharf Street, levels 2 and 3, every weekday after 6 pm.'],
+  ['s2', 0, 'Each visit covers desks, floors, kitchens and bathrooms. Bins are emptied and sorted for recycling.'],
+  ['s3', 0, 'Windows are cleaned inside and outside four times a year.'],
+  ['s4', 0, 'Harbourline brings all equipment and cleaning products.'],
+  ['f1', 1, 'The fee is $2,450 per month plus GST.'],
+  ['f2', 1, 'Invoices are sent on the first working day of the month and are due within 30 days.'],
+  ['f3', 1, 'Extra work costs $48 per hour. It starts only after the Client has agreed in writing.'],
+  ['f4', 1, 'The fee can rise once a year, on 1 July, by no more than 3%.'],
+  ['a1', 2, 'The Client gives Harbourline two access cards and the alarm code.'],
+  ['a2', 2, 'Harbourline reports a lost card on the same day and pays for the new one.'],
+  ['a3', 2, 'Cleaners do not open cupboards, move papers or use computers.'],
+  ['q1', 3, 'The Client reports a problem within 2 working days. Harbourline puts it right within 1 working day at no cost.'],
+  ['q2', 3, 'Both sides walk through the offices together every three months.'],
+  ['q3', 3, 'The same team cleans the offices wherever possible.'],
+  ['i1', 4, 'Harbourline holds public liability insurance of $10 million and workers compensation insurance.'],
+  ['i2', 4, 'Harbourline pays for damage caused by its cleaners. The Client reports damage within 5 working days.'],
+  ['e1', 5, 'This agreement starts on 1 February 2027 and runs for 12 months.'],
+  ['e2', 5, 'After that it continues from month to month until one side ends it.'],
+  ['e3', 5, 'Either side can end this agreement with 30 days of notice in writing.'],
+  ['e4', 5, 'On the last day Harbourline returns all cards and keys.'],
+  ['g1', 6, 'Both sides keep what they learn about each other confidential.'],
+  ['g2', 6, 'Changes to this agreement are valid only in writing.'],
+  ['g3', 6, 'The law of Victoria applies.'],
+].map(([id, sec, t]) => ({ id, sec, t }));
+/* Words that differ, as [{ k: 'same' | 'del' | 'ins', t }]. A change with only a space between two others joins them. */
+function words(a, b) {
+  const cut = (s) => s.match(/\s+|\$?\d+(?:[.,:]\d+)*%?|[\p{L}\p{N}'’-]+|[^\s]/gu) ?? [], A = cut(a), B = cut(b), n = A.length, m = B.length;
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const raw = []; let i = 0, j = 0, old = '', now = '';
+  const flush = () => { if (old || now) raw.push({ old, now }); old = now = ''; };
+  while (i < n || j < m) {
+    if (i < n && j < m && A[i] === B[j]) { flush(); const last = raw.at(-1); if (last && 'same' in last) last.same += A[i]; else raw.push({ same: A[i] }); i++; j++; }
+    else if (j >= m || (i < n && L[i + 1][j] >= L[i][j + 1])) old += A[i++]; else now += B[j++];
+  }
+  flush();
+  for (let x = 1; x < raw.length - 1; x++) if (/^\s+$/.test(raw[x].same ?? '') && 'old' in raw[x - 1] && 'old' in raw[x + 1]) { raw.splice(x - 1, 3, { old: raw[x - 1].old + raw[x].same + raw[x + 1].old, now: raw[x - 1].now + raw[x].same + raw[x + 1].now }); x--; }
+  raw.forEach((r, x) => { const gap = 'old' in r && r.old && r.now && /\s$/.test(r.old) && /\s$/.test(r.now); if (!gap) return; r.old = r.old.trimEnd(); r.now = r.now.trimEnd(); if (raw[x + 1]) raw[x + 1].same = ` ${raw[x + 1].same}`; }); // the space after both belongs to neither
+  return raw.flatMap((r) => ('same' in r ? [{ k: 'same', t: r.same }] : [r.old && { k: 'del', t: r.old }, r.now && { k: 'ins', t: r.now }].filter(Boolean)));
+}
+const marked = (segs) => segs.map((s) => (s.k === 'same' ? esc(s.t) : `<${s.k}>${esc(s.t)}</${s.k}>`)).join('');
+/* Clause numbers follow the order on the page */
+const numbers = (list) => { const n = {}, out = {}; for (const p of list) out[p.id] = `${p.sec + 1}.${n[p.sec] = (n[p.sec] ?? 0) + 1}`; return out; };
+const HEAD = '<h1>Cleaning agreement</h1><p class="for">Harbourline Cleaning and Calder and Finch Accountants</p>';
+/* ---- this option ---- */
+const T = Object.fromEntries(AGREEMENT.map((p) => [p.id, p.t])), state = ui.state;
+const lines = (doc) => { const out = [{ id: 'title', t: 'Cleaning agreement', title: true }]; let sec = -1; for (const p of doc) { if (p.sec !== sec) { sec = p.sec; out.push({ id: `h${sec}`, t: SECTIONS[sec], title: true }); } out.push({ id: p.id, t: p.t, sec: p.sec }); } return out; };
+const edit = (doc, map, extra) => { let d = doc.map((p) => ({ ...p, t: map[p.id] ?? p.t })).filter((p) => map[p.id] !== null); return extra ? extra(d) : d; };
+const draftDoc = edit(AGREEMENT, { f1: T.f1.replace('2,450', '2,380'), s3: 'Windows are cleaned inside and outside twice a year.', f2: 'Invoices are sent at the end of the month and are due within 14 days.', e3: 'Either side can end this agreement in writing.', a3: null });
+const backDoc = edit(AGREEMENT, { s1: T.s1.replace('6 pm', '7 pm'), s3: T.s3.replace('four', 'six'), f1: T.f1.replace('2,450', '2,300'), f2: T.f2.replace('30', '45'), e3: T.e3.replace('30', '60'), g2: T.g2.replace('valid only', 'valid  only'), q2: null }, (d) => { const q = d.splice(d.findIndex((p) => p.id === 'q3'), 1)[0]; d.splice(d.findIndex((p) => p.id === 's2') + 1, 0, { ...q, sec: 0 }); d.splice(d.findIndex((p) => p.id === 'a2') + 1, 0, { id: 'a4', sec: 2, t: 'Cleaners sign in at the front desk before each visit.' }); return d; });
+/* The rate card is a plain list: 70 lines, few of them different */
+const RATES = 'Office clean, per hour,48.00|Office clean at night, per hour,56.00|Office clean on Saturday, per hour,62.00|Office clean on Sunday, per hour,78.00|Public holiday, per hour,96.00|Kitchen deep clean,180.00|Oven,65.00|Fridge inside,45.00|Dishwasher service,55.00|Bathroom deep clean,120.00|Shower descale,40.00|Grout clean per m²,9.50|Window inside per pane,3.20|Window outside per pane,4.10|Window above 3 m per pane,7.80|Window frame per pane,1.60|Blinds per blind,14.00|Glass wall per m²,5.40|Mirror per m²,4.00|Carpet vacuum per m²,0.45|Carpet shampoo per m²,6.20|Carpet stain, each,18.00|Rug wash per m²,11.00|Hard floor mop per m²,0.60|Hard floor polish per m²,7.40|Hard floor seal per m²,12.50|Stairs per flight,22.00|Lift clean,28.00|Desk wipe, each,1.20|Desk clear and clean, each,3.50|Chair wipe, each,1.10|Chair shampoo, each,16.00|Sofa shampoo per seat,24.00|Phone and keyboard, each,2.40|Screen, each,1.80|Whiteboard, each,3.00|Meeting room reset,15.00|Reception clean,32.00|Entry mat swap,19.00|Bin empty, each,0.80|Bin wash, each,6.50|Paper recycling per bag,4.00|Glass recycling per crate,6.00|Food waste per bin,8.50|Bulky waste per item,45.00|Document shredding per box,18.00|Paper towels per carton,38.00|Toilet paper per carton,46.00|Hand soap per 5 L,29.00|Dish tablets per box,24.00|Bin liners per roll,9.00|Air freshener refill,12.00|Plant watering per visit,15.00|Wall mark removal per m²,8.00|Graffiti removal per m²,34.00|High dusting per hour,68.00|Air vent, each,11.00|Light fitting, each,9.50|Car park sweep per bay,3.80|Pressure wash per m²,5.90|Balcony clean,36.00|Bike room clean,42.00|Move-in clean per m²,8.20|Move-out clean per m²,9.40|After building work per m²,13.50|Emergency call, first hour,140.00|Emergency call, next hours,85.00|Lost access card,35.00|Extra set of keys,28.00|Cancelled visit same day,48.00'.split('|');
+const rate = (map, add) => { const out = [{ id: 'head', t: 'service,price' }, ...RATES.map((t, i) => ({ id: `r${i}`, t: map[i] ? t.replace(/[\d.]+$/, map[i]) : t }))]; if (add) out.splice(add[0] + 2, 0, { id: 'new', t: add[1] }); return out; };
+const VERSIONS = { draft: ['First draft, 14 Dec', lines(draftDoc), rate({ 0: '46.00', 65: '120.00' })], sent: ['Sent, 23 Dec', lines(AGREEMENT), rate({})], back: ['Returned, today', lines(backDoc), rate({ 2: '58.00', 20: '5.80', 65: '125.00' }, [38, 'Umbrella stand clean,6.00'])] };
+let A = 'sent', B = 'back', cols = 'two', space = false, step = 0, writing = null, revealed = {}, shut = new Set();
+let talk = [{ key: 'agreement:f1:b', by: 'grace', when: 'Today, 1:15 pm', t: 'We said $2,400 is the lowest. I would go back with that.' }];
+const FILES = [['agreement', 'Cleaning agreement', 1, 'file'], ['rates', 'Rate card.csv', 2, 'table']];
+const plainText = (t) => (space ? t.replace(/\s+/g, ' ').trim() : t);
+/* Pairs of lines: same, changed, taken out, put in, moved */
+function pairs(a, b) {
+  const an = new Map(a.map((l, i) => [l.id, { ...l, n: i + 1 }])), bn = new Map(b.map((l, i) => [l.id, { ...l, n: i + 1 }])), moved = (id) => an.has(id) && bn.has(id) && an.get(id).sec !== bn.get(id).sec, out = []; let i = 0;
+  const left = () => { while (i < a.length && (!bn.has(a[i].id) || moved(a[i].id))) { const l = an.get(a[i].id); out.push(moved(l.id) ? { k: 'from', a: l, other: bn.get(l.id).n } : { k: 'del', a: l }); i++; } };
+  left(); for (const l of b) { const x = bn.get(l.id); if (moved(l.id)) { out.push({ k: 'to', b: x, other: an.get(l.id).n }); continue; } if (!an.has(l.id)) { out.push({ k: 'add', b: x }); continue; } const o = an.get(l.id); out.push({ k: plainText(o.t) === plainText(x.t) ? 'same' : 'mod', a: o, b: x }); i++; left(); } return out;
+}
+const show = (t) => esc(t), oldOf = (r) => words(r.a.t, r.b.t).filter((s) => s.k !== 'ins').map((s) => (s.k === 'del' ? `<del>${show(s.t)}</del>` : esc(s.t))).join(''), newOf = (r) => words(r.a.t, r.b.t).filter((s) => s.k !== 'del').map((s) => (s.k === 'ins' ? `<ins>${show(s.t)}</ins>` : esc(s.t))).join('');
+const no = (f, l, side) => (l ? `<button class="no" type="button" data-say="${f}:${l.id}:${side}" aria-label="Comment on ${side === 'a' ? 'old' : 'new'} line ${l.n}">${l.n}</button>` : '');
+const cell = (l, html, cls, sign) => `<td class="t ${cls}${l?.title ? ' is-title' : ''}" data-s="${sign}">${sign ? `<span class="ui-sr">${sign === '−' ? 'Taken out: ' : 'Added: '}</span>` : ''}${html}</td>`;
+const TAGS = { from: (r, f) => `<button class="tag" type="button" data-jump="${f}:${r.a.id}:to">Moved to line ${r.other}</button>`, to: (r, f) => `<button class="tag" type="button" data-jump="${f}:${r.b.id}:from">Moved from line ${r.other}</button>` };
+function rowHtml(r, f, two) {
+  const at = `data-row="${f}:${(r.b ?? r.a).id}:${r.k}"${['same', 'from'].includes(r.k) ? '' : ' data-change'}`, tag = TAGS[r.k]?.(r, f) ?? '', num = (l, s, cls = '') => `<td class="n ${cls}">${no(f, l, s)}</td>`;
+  if (two) { const L = r.k === 'same' ? '' : r.k === 'from' ? 'mov' : 'del', R = r.k === 'same' ? '' : r.k === 'to' ? 'mov' : 'add'; return `<tr ${at}>${r.a ? num(r.a, 'a', L) + cell(r.a, (r.k === 'mod' ? oldOf(r) : esc(r.a.t)) + (r.k === 'from' ? tag : ''), L, L === 'del' ? '−' : '') : '<td class="n void"></td><td class="t void"></td>'}${r.b ? num(r.b, 'b', R) + cell(r.b, (r.k === 'mod' ? newOf(r) : esc(r.b.t)) + (r.k === 'to' ? tag : ''), R, R === 'add' ? '+' : '') : '<td class="n void"></td><td class="t void"></td>'}</tr>`; }
+  const one = (a, b, html, cls, sign, extra = at) => `<tr ${extra}>${num(a, 'a', cls)}${num(b, 'b', cls)}${cell(a ?? b, html, cls, sign)}</tr>`;
+  if (r.k === 'mod') return one(r.a, null, oldOf(r), 'del', '−') + one(null, r.b, newOf(r), 'add', '+', '');
+  return one(r.a, r.b, esc((r.b ?? r.a).t) + tag, { same: '', del: 'del', add: 'add', from: 'mov', to: 'mov' }[r.k], { del: '−', add: '+' }[r.k] ?? '');
+}
+function talkHtml(f, r, two) {
+  return ['a', 'b'].filter((s) => r[s]).map((s) => { const key = `${f}:${r[s].id}:${s}`, list = talk.filter((t) => t.key === key); if (!list.length && writing !== key) return ''; return `<tr class="talk"><td colspan="${two ? 4 : 3}"><div class="in ${s === 'b' ? 'is-right' : ''}">${list.map((t) => `<div class="ui-comment">${face(t.by, '')}<div class="ui-comment__head"><b>${esc(full(t.by))}</b><time>${t.when}</time></div><p class="ui-comment__body">${esc(t.t)}</p></div>`).join('')}${writing === key ? `<form data-form="${key}"><label class="ui-sr" for="say">Comment on line ${r[s].n}</label><textarea class="ui-textarea" id="say" placeholder="Comment on line ${r[s].n}"></textarea><div><button class="ui-btn ui-btn--primary ui-btn--sm">Comment</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-cancel>Cancel</button></div></form>` : list.length ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-say="${key}" style="margin:6px 0 0 -10px">Reply</button>` : ''}</div></td></tr>`; }).join('');
+}
+const small = matchMedia('(max-width: 860px)'); let total = 0;
+function draw() {
+  const two = cols === 'two' && !small.matches; total = 0; let files = 0, html = '';
+  for (const [f, name, i, ic] of FILES) {
+    const rows = pairs(VERSIONS[A][i], VERSIONS[B][i]), n = rows.filter((r) => r.k !== 'same' && r.k !== 'from').length; if (!n) continue; files++; total += n;
+    const keep = rows.map((r, x) => rows.slice(Math.max(0, x - 2), x + 3).some((q) => q.k !== 'same') || talk.some((t) => r[t.key.split(':')[2]] && t.key === `${f}:${r[t.key.split(':')[2]].id}:${t.key.split(':')[2]}`)); let body = '', x = 0;
+    while (x < rows.length) { if (keep[x]) { body += rowHtml(rows[x], f, two) + talkHtml(f, rows[x], two); x++; continue; } let y = x; while (y < rows.length && !keep[y]) y++; const size = y - x, open = size <= 2 ? size : Math.min(size, revealed[`${f}:${rows[x].b.id}`] ?? 0); for (let z = x; z < x + open; z++) body += rowHtml(rows[z], f, two) + talkHtml(f, rows[z], two); const rest = size - open; if (rest) body += `<tr class="gap"><td colspan="${two ? 4 : 3}"><button type="button" data-gap="${f}:${rows[x].b.id}" data-size="${size}">${icon('up-down', 'sm')}${rest > 20 ? `Show 20 of ${rest} unchanged lines` : `Show ${many(rest, 'unchanged line')}`}</button></td></tr>`; x = y; }
+    const off = shut.has(f); html += `<section class="file${off ? ' is-shut' : ''}" aria-label="${esc(name)}"><div class="file__head"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm fold" type="button" data-fold="${f}" aria-expanded="${!off}" aria-label="Show ${esc(name)}">${icon('chevron-down', 'sm')}</button><h2>${icon(ic, 'sm')}<span class="ui-truncate">${esc(name)}</span> <small>${many(n, 'change')}</small></h2><label class="ui-choice"><input class="ui-check" type="checkbox" data-seen="${f}"${off ? ' checked' : ''}><span>Checked</span></label></div>${off ? '' : `<table class="diff ${two ? 'is-two' : 'is-one'}${ic === 'table' ? ' is-csv' : ''}"><caption class="ui-sr">${esc(name)}: ${esc(VERSIONS[A][0])} and ${esc(VERSIONS[B][0])}</caption><colgroup><col class="n">${two ? '<col><col class="n"><col>' : '<col class="n"><col>'}</colgroup><tbody>${body}</tbody></table>`}</section>`;
+  }
+  const y = $('#stage').scrollTop; $('#stage').innerHTML = html || `<div class="same"><div class="ui-empty"><h3>These two versions are the same</h3><p>${A === B ? 'You chose the same version twice.' : 'Both files have the same words.'}</p></div></div>`; $('#stage').scrollTop = y;
+  $('#sum').textContent = total ? `${many(total, 'change')} in ${many(files, 'file')}` : 'No changes'; $('#step').hidden = !$$('[data-change]').length; mark(false);
+  $$('#cols button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === cols));
+}
+function mark(go = true) { const all = $$('[data-change]'); step = Math.max(0, Math.min(step, all.length - 1)); all.forEach((r, i) => r.classList.toggle('is-on', i === step)); $('#stepn').textContent = all.length ? `${step + 1} of ${all.length}` : ''; if (go && all[step]) { all[step].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); ui.say(all[step].innerText.replace(/\s+/g, ' ')); } }
+const move = (by) => { const n = $$('[data-change]').length; if (n) { step = (step + by + n) % n; mark(); } };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.step) move(+d.step); else if (d.say) { if (writing && $('#say')?.value.trim() && writing !== d.say) return ui.toast('Send or cancel the open comment first', { replace: true }); writing = d.say; draw(); $('#say').focus(); }
+  else if ('cancel' in d) { const k = writing; writing = null; draw(); $(`.no[data-say="${k}"]`)?.focus(); }
+  else if (d.gap) { const all = $$('.no').length; revealed[d.gap] = (revealed[d.gap] ?? 0) + (+d.size - (revealed[d.gap] ?? 0) > 20 ? 20 : 99); const id = d.gap; draw(); ($(`[data-gap="${id}"]`) ?? $(`.no[data-say="${id}:b"]`))?.focus({ preventScroll: true }); ui.say(`${$$('.no').length - all > 0 ? 'Lines shown' : ''}`); }
+  else if (d.fold) { shut[shut.has(d.fold) ? 'delete' : 'add'](d.fold); draw(); $(`[data-fold="${d.fold}"]`).focus(); }
+  else if (d.jump) { const row = $(`[data-row="${d.jump}"]`); if (row) { row.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('.tag', row).focus({ preventScroll: true }); } }
+});
+document.addEventListener('change', (e) => { const t = e.target; if (t.id === 'a' || t.id === 'b') { A = $('#a').value; B = $('#b').value; step = 0; revealed = {}; shut.clear(); writing = null; draw(); } else if (t.id === 'space') { space = t.checked; draw(); } else if (t.dataset.seen) { const f = t.dataset.seen; shut[t.checked ? 'add' : 'delete'](f); draw(); $(`[data-seen="${f}"]`).focus(); } });
+document.addEventListener('submit', (e) => { const f = e.target.dataset.form; if (!f) return; e.preventDefault(); const t = $('#say').value.trim(); if (!t) return $('#say').focus(); talk.push({ key: f, by: 'nadia', when: 'Just now', t }); writing = null; draw(); $(`.no[data-say="${f}"]`)?.focus({ preventScroll: true }); ui.say('Comment added'); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && writing) { e.preventDefault(); $('[data-cancel]').click(); return; } if (ui.isKey(e, 'mod+enter') && writing) { e.preventDefault(); $('[data-form]').requestSubmit(); return; } if (e.target.matches('textarea, input, select') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'n') move(1); if (e.key === 'p') move(-1); });
+$('#cols').addEventListener('ui:change', (e) => { cols = e.detail.value; draw(); }); small.addEventListener('change', draw);
+for (const s of ['a', 'b']) $(`#${s}`).innerHTML = Object.entries(VERSIONS).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('');
+if (state === 'one-column') cols = 'one'; if (state === 'writing-a-comment') writing = 'agreement:f2:b'; if (state === 'same') B = 'sent'; if (state === 'one-file-checked') shut.add('agreement'); if (state === 'spacing-ignored') { space = true; $('#space').checked = true; } if (state === 'unfolded') { revealed = Object.fromEntries(FILES.flatMap(([f, , i]) => VERSIONS.sent[i].map((l) => [`${f}:${l.id}`, 99]))); }
+$('#a').value = A; $('#b').value = B; draw(); if (writing) requestAnimationFrame(() => $('#say').closest('tr').scrollIntoView({ block: 'center' })); if (state === 'unfolded') requestAnimationFrame(() => { $('#stage').scrollTop = $$('.file')[1].offsetTop - $('#stage').offsetTop - 12; });
+</script>
+</body>
+</html>

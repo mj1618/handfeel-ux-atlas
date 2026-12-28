@@ -4,12 +4,12 @@
 Several people say yes or no and comment on each item until one is chosen.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Couples, families, teams and groups that choose one thing together
 - Avoid when: Shopping alone, or a present that has to stay a secret
 - Gains: Ends the chat with twelve links in it; Everybody sees who said what, and why; One person closes it, so it does end
-- Costs: Only works if the others answer; Needs invitations, rights and guests without an account; A vote can hide that nobody looked closely
+- Costs: Only works if the others answer; Needs invitations, rights and guests without an account; One question per list: the rest of what you saved is elsewhere
 - Seen in: Airbnb shared wishlists, Rightmove Shared Lists, Amazon Lists with invited people
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/shared-shortlist.html (add `?state=invited`, `?state=chosen`, `?state=nobody-yet`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shared-shortlist.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/saved-items-pages/previews/shared-shortlist-phone.jpg)
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. A guest opens the link and votes at once, without an account.
 3. Yes or No on each. A second press takes the vote back. A comment is one line and Enter.
 4. The owner reads the sentence at the side, reminds whoever is missing, and presses Choose this one.
-5. The chosen one stands alone on top with Add to basket and Choose again. The rest folds away, and everybody gets a message.
+5. The chosen one stands alone on top with Add to basket and Choose again. The rest folds away, and everybody on the list gets a message.
 
 ## Behaviour
 
@@ -42,6 +42,8 @@ Rebuild it with the product's own components. Not tested yet.
 - The link shows this list only, never the other saved items. The owner can stop it.
 - Sold out items stay with a line. Choosing one asks to be told when it is back.
 - After choosing, votes are closed. Choose again opens them as they were.
+- A double press is one vote, not a vote and its removal. A half-written comment survives a vote on any item.
+- The drawer of a sold out item offers Tell me when back, so nobody has to choose it to hear about it.
 
 ## States
 
@@ -61,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Small picture with name, price and facts beside it. Yes and No share the full width, 44 px high, Choose this one below. The people and the state follow after the list.
+Small picture with name, price and facts beside it. Yes and No share the full width, 44 px high, Choose this one below. Who leads stands under the title: "Halden leads with 3 yes". The people follow after the list.
 
 ## Accessibility
 
@@ -89,3 +91,12 @@ Small picture with name, price and facts beside it. Yes and No share the full wi
 - [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md): Saved things of one kind stand side by side, with the facts that decide in rows.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
 - [Ranked list by votes](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/ranked-list-by-votes.md) in Directory pages: Entries are numbered by votes, for the week, the month or the year.
+
+## Tested by agents, not by people
+
+- Feel: A question with a deadline: it is clear what the others think and who has not answered yet.
+- Reached 6 of 12 goals, 1.8 presses on average, ease 2.9 of 7
+- Easy: Reading what each person thinks and why; Reminding whoever is missing; Closing the question
+- Hard: Everything outside the one question; Facts that decide are only partly on the card
+- Still open: It needs another saved items page next to it: it only holds one question
+- Verdict: ship

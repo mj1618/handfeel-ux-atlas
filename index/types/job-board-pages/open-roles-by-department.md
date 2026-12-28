@@ -4,7 +4,7 @@
 One page with every open job, in rows under the name of its team.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One company with 5 to 100 open jobs, whose visitors know roughly what they do.
 - Avoid when: There are hundreds of jobs or many employers, or most jobs sit in one department.
@@ -95,3 +95,11 @@ The index becomes a strip of team names that scrolls sideways and stays under th
 - [Job list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+
+## Tested by agents, not by people
+
+- Feel: One long, calm page. Everything is there, and the place, hours and pay line up so well that most rows need no opening.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 5.9 of 7
+- Easy: The part-time job for school days stands in the first section, one press away; A press on Technology shows four jobs, and the row already says "Carrow or from home"; Back returns to the same row
+- Hard: Putting two aside took six presses: open, save, back, open, save, My jobs; On a phone the strip has to be pushed sideways before Technology shows
+- Verdict: ship

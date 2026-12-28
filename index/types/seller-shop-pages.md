@@ -3,7 +3,7 @@
 
 See whether a seller can be trusted, and what else they sell.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: vendor storefront, shop page, seller profile, merchant page, creator shop, store page, vendor page, about the seller, sold by.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Storefront with product grid (`seller-storefront-with-product-grid`)
 
-A slim header with the seller, then all their products with kinds beside them. Best for: Sellers with twenty to several hundred ready-made things, and visitors who want to see more of the range. Avoid when: There are three things for sale, or the seller mostly works to order.
+A slim header with the seller, then all their products with kinds beside them. Best for: Sellers with twenty to several hundred ready-made things, and visitors who want to see more of the range. Avoid when: There are three things for sale, or the seller mostly works to order. In the test: A shop first and a seller second. The quickest way to one product, and nothing has to be learned.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-storefront-with-product-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-storefront-with-product-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-storefront-with-product-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/seller-storefront-with-product-grid.html)
 
 ### 2. Seller page with tabs (`seller-page-with-tabs`)
 
-Cover and name on top; shop, services, reviews and about in tabs below. Best for: Large marketplaces with every kind of seller, and shops with a lot of each: goods, reviews, services, story. Avoid when: Reviews must be seen by everybody, or most sellers fill only one tab.
+Cover and name on top; shop, services, reviews and about in tabs below. Best for: Large marketplaces with every kind of seller, and shops with a lot of each: goods, reviews, services, story. Avoid when: Reviews must be seen by everybody, or most sellers fill only one tab. In the test: Tidy and predictable. Each question has its own tab, so no part of the page is long.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-page-with-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-page-with-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-page-with-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/seller-page-with-tabs.html)
 
 ### 3. Reviews-first seller page (`reviews-first-seller-page`)
 
-Score, star bars and newest reviews come first; products stand beside them. Best for: Used, expensive or breakable goods, and marketplaces where the seller matters more than the product. Avoid when: Many sellers are new, or products are cheap and all alike.
+Score, star bars and newest reviews come first; products stand beside them. Best for: Used, expensive or breakable goods, and marketplaces where the seller matters more than the product. Avoid when: Many sellers are new, or products are cheap and all alike. In the test: Honest and calm. The score is broken down before the seller says a word.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/reviews-first-seller-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/reviews-first-seller-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/reviews-first-seller-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/reviews-first-seller-page.html)
 
 ### 4. Seller panel on the product page (`seller-panel-on-product-page`)
 
-Press "Sold by" and the seller opens beside the product, not on a new page. Best for: Marketplaces where people choose a product first and only want to check who sells it. Avoid when: People come to a shop on purpose, follow makers, or arrive from a link to the shop.
+Press "Sold by" and the seller opens beside the product, not on a new page. Best for: Marketplaces where people choose a product first and only want to check who sells it. Avoid when: People come to a shop on purpose, follow makers, or arrive from a link to the shop. In the test: A quick check in passing. The product and its price stay in view on a wide screen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-panel-on-product-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/seller-panel-on-product-page.html)
 
 ### 5. Service packages page (`service-packages-seller-page`)
 
-Two or three services as cards with price and days, and one request form. Best for: Repairs, lessons, custom work and anything where the customer has to describe something first. Avoid when: Everything is ready-made and in stock, or no two jobs are alike.
+Two or three services as cards with price and days, and one request form. Best for: Repairs, lessons, custom work and anything where the customer has to describe something first. Avoid when: Everything is ready-made and in stock, or no two jobs are alike. In the test: Clear about price, days and limits. For a visitor who only wants a lamp it is the wrong page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/service-packages-seller-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/service-packages-seller-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/service-packages-seller-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/service-packages-seller-page.html)
 
 ### 6. Maker story page (`maker-story-page`)
 
-The workshop and how things are made come first, with products in the story. Best for: Handmade goods, food and small series, where the way it is made explains the price. Avoid when: The seller resells goods, has no pictures of the work, or people come back often.
+The workshop and how things are made come first, with products in the story. Best for: Handmade goods, food and small series, where the way it is made explains the price. Avoid when: The seller resells goods, has no pictures of the work, or people come back often. In the test: Warm and personal. It gives a reason to pay more, and the button lets a busy visitor skip it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/maker-story-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/maker-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/maker-story-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/maker-story-page.html)
 
 ## Pitfalls
@@ -71,6 +71,33 @@ The workshop and how things are made come first, with products in the story. Bes
 - A question goes into a general form without the product it is about. Fill in the subject from where Ask was pressed.
 - Who is behind the shop is missing. In many countries the legal name and address of a business seller must be shown.
 - What a second thing adds to delivery stays unknown until the basket. Say it next to the goods.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Most marketplaces, sellers with many ready-made products: **Storefront with product grid**. The cheapest floor lamp took four presses with kinds beside the goods, and the worst reviews two. It asks nothing of the seller.
+- Best for Sellers of every kind on one site: goods, services, stories: **Seller page with tabs**. Reviews and return terms were one press away in tabs of their own, and no part of the page is long, also on a phone.
+- Best for Used, expensive or breakable goods, sellers nobody knows: **Reviews-first seller page**. The only page with the worst reviews and their answers after one press. It costs one press more to reach the products.
+- Best for A quick look at the seller while choosing one product: **Seller panel on the product page**. Product and price stay in view, and a question already names the product. Only one bad review can be read, so keep a full page too.
+- Best for Repairs, lessons and work made to order: **Service packages page**. Price, days and limits are compared before asking, and the request goes out from the same page. Ready-made goods are hard to find.
+- Best for Handmade goods where the way they are made explains the price: **Maker story page**. Person and reason come first, and one button skips to the products. The worst reviews took three presses.
+
+Goals:
+1. The bad experiences: find out what the unhappiest customers of this seller complain about.
+2. You want something tall that stands by the sofa, as cheap as they have. Put it in the cart.
+3. It may not suit your room. Until when could you give it back, and who pays for that?
+4. Before you pay, check with the seller whether the green one takes a stronger bulb.
+5. Hard case: the seller is on holiday. Can you still buy, and when would it be at your door?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Storefront with product grid | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6 | 0 |
+| Seller page with tabs | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
+| Reviews-first seller page | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6 | 0 |
+| Seller panel on the product page | 5/5 | 1.8 | 5/5 | 5.6 | 5/5 | 1.8 | 5/5 | 5.4 | 0 |
+| Service packages page | 5/5 | 2 | 4/5 | 5.4 | 5/5 | 2 | 4/5 | 5.2 | 2 |
+| Maker story page | 5/5 | 2.2 | 5/5 | 5.8 | 5/5 | 2.2 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 

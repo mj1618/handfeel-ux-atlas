@@ -4,12 +4,12 @@
 Add names, choose view, comment or edit, and see everyone who has access.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Documents, projects, reports and records shared with people you can name, inside and outside the company.
 - Avoid when: Everybody in the company may see it, or the readers have no account. Naming people is then only work.
 - Gains: Exactly the people you chose, by name; One place to add, change and remove; Familiar from every document tool
-- Costs: The list goes stale when people change jobs; Slow for a large audience; A copied link fails for everybody else
+- Costs: The list goes stale when people change jobs; Slow for a large audience; Removing one member of a listed project is not enough; A copied link fails for everybody else
 - Seen in: Google Drive, Notion, Figma, Attio
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/people-and-roles.html (add `?state=open`, `?state=inviting`, `?state=wrong-address`, `?state=failed`, `?state=many`, `?state=removed`, `?state=view-only`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/people-and-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/previews/people-and-roles-phone.jpg)
@@ -31,14 +31,16 @@ Rebuild it with the product's own components. Not tested yet.
 2. Type a part of a name and press Enter. The person becomes a token. The list below makes way for the role and the message.
 3. Add more people if needed. The button counts them: Invite 3 people. A team counts with all its members.
 4. Press the button. It shows a spinner, then the list comes back with the new people right under the owner, marked Invited, and the cursor is in the field again.
-5. To change a role, press it in the row and choose. It works at once. The row says Changed from “Can edit” and has an Undo button.
-6. To remove somebody, open the same menu and choose Remove access. The row stays, says Can no longer open this and offers Undo until the dialog is closed.
+5. To change a role, press it in the row and choose. It works at once. The row says Before: can edit and has an Undo button.
+6. To remove somebody, open the same menu and choose Remove access. The row stays, says Can no longer open this and offers Undo until the dialog is closed. If a project in the list still lets the person in, it says Can still view, through the project.
 
 ## Behaviour
 
 - Changes to roles are saved at once. Invitations wait for the button, because they send an email.
 - New people start with Can view.
-- The field offers people who have no access yet. Those who do are listed below, greyed out, with Has access.
+- The field offers people who have no access yet. Those who do are listed below, greyed out, with Has access. Picked people leave the suggestions.
+- A pick closes the suggestions, so they never cover the role, the message or the button. Typing opens them again.
+- Enter with nothing to choose from does nothing. The address of somebody who is in the list is not added: Malik Osei has access already.
 - A full address that belongs to nobody is offered as Invite zoe@shop.example. A comma, a space, Tab or Enter finishes an address. Pasting a list makes one token for each.
 - An address that is not complete turns red, and the message names it. The rest of the invitation stays.
 - As soon as somebody from another company is chosen, a line says so by name: Oliver Tran is not in Northfield Studio.
@@ -47,6 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - From 12 rows a search field appears above the list. From 8 rows the list scrolls inside the dialog.
 - Closing the dialog keeps a half-written invitation. Removed people leave the list only then.
 - Somebody who may only look sees the list without menus and a line that says who may invite.
+- The top edge of the dialog stays in place when its height changes.
 
 ## States
 
@@ -60,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Enter: takes the highlighted person
+- Enter: takes the highlighted person. A second Enter does nothing
 - Up and Down: move through the suggestions
 - Backspace in the empty field: removes the last person
 - Enter or Down on a role: opens its menu. Arrow keys choose, Enter sets
@@ -68,14 +71,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A sheet from the bottom. The role moves under the field at full width, rows are 60 px high and the role menu has large rows. The keyboard opens only when the field is tapped, so the list is seen first.
+A sheet from the bottom. The role moves under the field at full width, rows are 60 px high and the role menu is a second sheet with large rows. The label Invited goes, because the second line says it. The keyboard opens only when the field is tapped, so the list is seen first.
 
 ## Accessibility
 
 - A dialog with its title as name. Focus goes back to Share on closing.
 - The field is a combobox with several values. Adding and removing a person is announced.
 - The role button is named with the person: Malik Osei: Can edit.
-- After a change the focus stays in the same row, and the change is announced.
+- After a change the focus is on the role again, or on Undo when the person was removed. The change is announced.
 
 ## Wording
 
@@ -96,3 +99,12 @@ A sheet from the bottom. The role moves under the field at full width, rows are 
 - [Access by source](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/where-access-comes-from.md): Shows how each person gets in: added, through the project, or by working here.
 - [Bulk invite from a pasted list](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/invite-many.md) in Team members and invitations: Paste a list of addresses, check who it found, and send all invitations at once.
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
+
+## Tested by agents, not by people
+
+- Feel: The dialog everybody expects. Adding and changing one person takes seconds, and each row says what just happened.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.5 of 7
+- Easy: Two presses to add a colleague or to change what one person may do; Mistakes are undone in the row where they were made; 212 people stay usable: the search stands above the list
+- Hard: Somebody who is also in a listed project cannot be shut out alone; The people inside a project or team are a number, not names
+- Still open: A long invited address is cut off in the list on a phone
+- Verdict: ship

@@ -84,7 +84,7 @@ body { background: var(--surface); }
   .search { grid-template-columns: minmax(0, 1fr) 44px; gap: var(--sp-3) var(--sp-2); padding-bottom: var(--sp-3); }
   .search > .ui-field, .search > .swap { display: none; }
   .search__sum { display: flex; grid-column: 1 / -1; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: var(--sp-2) var(--sp-3); font: inherit; color: var(--text); text-align: left; background: var(--surface); border: 1px solid var(--line-field); border-radius: var(--r-lg); cursor: pointer; }
-  .search__sum .ui-two { flex: 1; }
+  .search__sum .ui-two { flex: 1; } .search__sum small { white-space: normal; }
   .search__sum b { font-weight: var(--fw-strong); }
   .search.is-open > .ui-field { display: grid; grid-column: 1 / -1; }
   .search.is-open > .ui-field:nth-of-type(1) { grid-column: 1; }
@@ -198,7 +198,7 @@ body { background: var(--surface); }
     <div id="empty" hidden></div>
     <div id="body">
 <div class="ui-accordion whats"><details><summary>What each fare includes</summary><dl id="whats"></dl></details></div>
-      <table class="rates" aria-labelledby="h1"><colgroup><col><col><col><col></colgroup><thead id="head"></thead><tbody id="cells"></tbody></table>
+      <p class="ui-sr" id="how">Use the arrow keys to move between prices, then Tab to go on.</p><table class="rates" aria-labelledby="h1" aria-describedby="how"><colgroup><col><col><col><col></colgroup><thead id="head"></thead><tbody id="cells"></tbody></table>
       <div class="pick" id="pick" role="region" aria-label="Your choice" hidden><div id="note" tabindex="-1"></div><div class="sum"></div></div>
     </div>
   </div>
@@ -310,7 +310,7 @@ function finish(f, id) {
     <button class="ui-btn" id="back"><i data-ui-icon="arrow-left"></i>Choose another flight</button>`;
   scrollTo(0, 0); $('h2', done).focus({ preventScroll: true });
   $('#back').onclick = () => history.go(-trail.length);
-  stepIn(() => { done.hidden = true; $('#results').hidden = false; $('#search').hidden = $('#results').classList.contains('is-detail'); refresh(); scrollTo(0, scrolled); ($(`[data-no="${backTo.no}"]:not([hidden])`) ?? $('#main')).focus({ preventScroll: true }); });
+  stepIn(() => { done.hidden = true; $('#results').hidden = false; $('#search').hidden = $('#results').classList.contains('is-detail'); refresh(); scrollTo(0, scrolled); ($('.fare[aria-pressed="true"]') ?? $(`[data-no="${backTo.no}"]`) ?? $('#main')).focus({ preventScroll: true }); });
 }
 
 /* one flight with its fares, over the page */
@@ -386,7 +386,7 @@ function start() {
     setTimeout(() => { const w = $('#wait'); const late = flights(S.date).filter((f) => f.air === 'S'); w.innerHTML = `<i data-ui-icon="check-circle"></i><span>Southline has answered with ${plural(late.length, 'flight')}, from ${cash(Math.min(...late.map((f) => f.price.basic)) * S.pax)}.</span><button class="ui-btn ui-btn--sm" type="button" id="show-late">Show them</button>`; $('#show-late').onclick = () => { S.waiting.clear(); refresh(); $('#h1').focus({ preventScroll: true }); ui.say(plural(shown().length, 'flight')); }; }, 6000);
   }
   byId('flight').addEventListener('close', () => setTimeout(() => { if ($('#done').hidden && (document.activeElement === document.body || !document.activeElement)) ($(`[data-no="${open?.f.no}"]`) ?? $('#h1')).focus({ preventScroll: true }); }, 30));
-  const d = $('#date'); if (d) d.dataset.value = S.date;
+  const d = $('#date'); if (d) { d.dataset.value = S.date; d.closest('[data-ui-date]').uiSet?.(S.date); }
   wire(); if (typeof init === 'function') init(); refresh();
   if (ui.state === 'price-changed') { const f = flights(DAY).find((x) => x.no === 'SL 1411'); f.asked = true; const was = f.price.basic * S.pax; for (const k in f.price) f.price[k] += 22; refresh(); changed(f, alertHtml('warn', 'The price went up while you were choosing', `It was ${cash(was)}. It is now ${cash(f.price.basic * S.pax)} for ${people()}.`)); }
 }
@@ -420,7 +420,13 @@ function draw(list) {
     byId('cells').innerHTML = [...list].sort(sort === 'dep' ? ORDER.dep : (a, b) => price(a, sort) - price(b, sort) || a.dep - b.dep).map((f) => `<tr><th scope="row"><b>${times(f)}</b>${plus(f.arr)}<small>${AIR[f.air].name} ${f.no}</small><small>${span(f.dur)}, ${stopsIn(f)}</small></th>${COLS.map((k) => { const p = price(f, k.id), few = seatsLeft(f, k.id), least = p === min[k.id];
       return `<td>${p < Infinity ? cell({ row: f.no, id: k.id, name: k.name, total: p, few, note: least ? 'Lowest' + (few ? `, ${few}` : '') : few, label: `${k.name}, ${clock(f.dep)}, ${cash(p)}${least ? ', lowest' : ''}${few ? `, ${few}` : ''}` }) : `<span class="no"><span class="fare__n">${k.name}</span>Sold out</span>`}</td>`; }).join('')}</tr>`).join('');
   }
-  drawPick();
+  drawPick(); rove();
+}
+/* one tab stop for all prices, so that Continue is the next one */
+let at = null;
+function rove() {
+  const all = $$('.fare', byId('cells')), is = (o) => o && all.find((b) => b.dataset.no === o.row && b.dataset.fare === o.id), on = is(at) ?? is(sel) ?? all[0];
+  all.forEach((b) => { b.tabIndex = b === on ? 0 : -1; });
 }
 function drawRooms() {
   const fits = ROOMS.filter((r) => r.sleeps >= S.pax), small = ROOMS.filter((r) => r.sleeps < S.pax);
@@ -449,6 +455,7 @@ function init() {
   byId('cells').onclick = (e) => { const b = e.target.closest('.fare'); if (!b) return; const same = sel && sel.row === b.dataset.no && sel.id === b.dataset.fare; sel = same ? null : { row: b.dataset.no, id: b.dataset.fare }; refresh(); $(`.fare[data-no="${b.dataset.no}"][data-fare="${b.dataset.fare}"]`)?.focus({ preventScroll: true }); if (sel) ui.say(`Chosen: ${[...$('.sum__w', byId('pick')).children].map((x) => x.textContent).join('. ')}. ${$('.sum__p b', byId('pick')).textContent}`); };
   byId('cells').onkeydown = (e) => { const b = e.target.closest('.fare'), n = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!b || !n) return; e.preventDefault();
     const td = b.parentElement; let tr = td.parentElement, i = td.cellIndex; for (let k = 0; k < 20; k++) { tr = n[0] < 0 ? tr.previousElementSibling : n[0] ? tr.nextElementSibling : tr; i += n[1]; const x = tr?.cells[i]; if (!x) return; const to = $('.fare', x); if (to) return to.focus(); } };
+  byId('cells').addEventListener('focusin', (e) => { const b = e.target.closest('.fare'); if (b) { at = { row: b.dataset.no, id: b.dataset.fare }; rove(); } });
   $('#sort').onchange = (e) => { sort = e.target.value; refresh(); };
   if (ui.state === 'chosen') sel = { row: 'SL 1411', id: 'standard' };
   if (rooms) {

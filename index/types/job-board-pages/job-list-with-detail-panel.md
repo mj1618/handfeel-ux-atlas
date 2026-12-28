@@ -4,7 +4,7 @@
 Jobs in a list at the left. Press one and all of it opens at the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Reading and comparing many jobs in one sitting at a desk.
 - Avoid when: There are fewer than about 15 jobs, or nearly everybody comes on a phone.
@@ -95,3 +95,11 @@ Two pages. The list takes the whole width, with "Email me" beside the number of 
 - [Matched jobs feed](https://mj1618.github.io/handfeel-ui-library/index/types/job-board-pages/matched-jobs-feed.md): Jobs picked for you, each with what fits and what does not.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Results with preview pane](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/results-with-preview-pane.md) in Search results pages: The list stays at the left; the chosen result is open beside it.
+
+## Tested by agents, not by people
+
+- Feel: The quickest way through many jobs at a desk: press, read, press the next. Nothing is ever left behind.
+- Reached 10 of 10 goals, 2.1 presses on average, ease 6.7 of 7
+- Easy: Two jobs put aside in four presses, without going back; Typing "programmer" opens the developer job at once; Arrow keys, Home, End, Enter and Escape all did what the page says
+- Hard: On a phone it is two pages, and the arrows at the top are the only trace of the panel; The first job is open before anybody chose it
+- Verdict: ship

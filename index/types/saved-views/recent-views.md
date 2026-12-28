@@ -4,7 +4,7 @@
 Every filter and layout you use is kept by itself. Pick one to go back, or pin it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-views.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. In the products looked at, a view exists only if somebody saved it. Here the list remembers each arrangement by itself, describes it in words, and offers to pin the ones you come back to. Closest: recent searches in log tools (Google Cloud Logging, Datadog), which keep typed queries for experts; this keeps filters, sorting and columns of a business list. It could fail if too many half-finished steps are kept, or if descriptions are too alike to choose from.
 
@@ -39,8 +39,9 @@ A new idea of this library, not seen in a product yet. In the products looked at
 - The plain list is not recorded until it differs from the standard
 - Entries go after 30 days, pinned ones stay
 - From the third use a quiet line offers to pin it, until it is pinned. Nothing opens by itself
-- Names are made from the filters, in a fixed order: status, due, owner, state, amount
+- Names are made from the filters, in a fixed order: status, due, owner, state, amount. If a pinned entry would have the same name as another, its columns are added: "Drafts, with State"
 - Entries are private to the person
+- The Columns button here only shows and hides: a new column goes to the end. Add the column chooser panel or the column header menu when the order matters
 
 ## States
 
@@ -84,3 +85,12 @@ The menu comes up from the bottom with the search on top. Entries are 56 px high
 - [Saved view tabs](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-as-tabs.md): Saved views stand as tabs above the table. A dot marks one you changed.
 - [Saved views dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/views-in-a-menu.md): The page title is a button that opens all views, with search and who made each.
 - [Search with filter tokens](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/words-become-filters.md) in Search and results: Type status:unpaid and it turns into a filter chip inside the search field.
+
+## Tested by agents, not by people
+
+- Feel: It had kept what I would never have thought of saving. Good company for tabs, no replacement.
+- Reached 6 of 10 goals, 1.8 presses on average, ease 4.8 of 7
+- Easy: What I set up was in the list by itself a few seconds later; Entries say in words what they filter, sort and show; Back undid one change at a time; The idea held up: the only option that needed no press to keep an arrangement
+- Hard: Nothing made by a colleague is in it; Reading descriptions takes longer than reading a name; Entries with the same filters differ only in the small second line; Columns can be shown and hidden, but not put in order
+- Still open: Personal only: shared views need another option beside it; How it looks after 30 days of real use was not tested
+- Verdict: ship-with-caveats

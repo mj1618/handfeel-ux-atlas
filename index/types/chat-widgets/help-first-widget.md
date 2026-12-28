@@ -4,7 +4,7 @@
 Opens on a search and articles for this page. A person is one press below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products and shops with thirty or more good articles and many repeated questions.
 - Avoid when: There are few articles, they are out of date, or most questions are about one person’s own case.
@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Type. Results replace the list as you type
 3. Open an article. It opens inside the window, with facts about your own order on top
 4. "Did this answer it?" Yes thanks you and stays. No goes to a person
-5. Before the first message, the window shows what goes along: this page, the search and the article
+5. Before the first message, the window shows what goes along (this page, the search and the article) and to which email the answer goes if you leave
 6. Write. The rest works as a chat. Back returns to the article, and the chat stays one press away
 
 ## Behaviour
@@ -63,7 +63,7 @@ Almost full screen, like the chat window. The field is 16 px text so the page do
 ## Accessibility
 
 - The window is a dialog with a name. It is not modal on a wide screen, so the page stays usable. On a phone it is modal and the page behind is inert
-- The button has aria-expanded and names what it does now: "Chat with us, 1 new" or "Hide the chat"
+- The button has aria-expanded, and its word says what it does now: "Help", "Malik answered" with a count, or "Close"
 - The number of results is announced after typing stops
 - Opening an article moves the focus to its title. Back returns to the search
 
@@ -86,3 +86,11 @@ Almost full screen, like the chat window. The field is 16 px text so the page do
 - [Chatbot with handover to a person](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md): A bot asks short questions, looks things up, then passes it all to a person.
 - [Searchable FAQ](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/searchable-faq.md) in FAQ pages: A search field on top narrows the questions as you type and marks the words.
 - [FAQ links to answer pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages/faq-links-to-answer-pages.md) in FAQ pages: The page lists only questions, and each one links to a page with the full answer.
+
+## Tested by agents, not by people
+
+- Feel: The answer is on the first screen before you search, and the way to a person never leaves the foot.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 6 of 7
+- Easy: One press shows when order 4182 should arrive; The usual wait is shown before asking for a person; Search keeps the cursor and undo, and finding nothing leads to a person with your words
+- Hard: Articles state rules, they promise nothing for this order: that needs the chat and typing; Getting to a commitment means writing it yourself, there is no ready question for it
+- Verdict: ship

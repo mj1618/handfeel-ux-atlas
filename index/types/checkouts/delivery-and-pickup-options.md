@@ -4,7 +4,7 @@
 One list of all ways to get it, each with its day and price, collecting included.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops with three or more ways: own shop, pickup points, couriers, time slots. It is one part of any checkout.
 - Avoid when: There is one way. Then write the day and the price in one line and ask nothing.
@@ -32,7 +32,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Choose a row. It opens what else it needs, and the total changes
 3. For a pickup point: choose a place. For the van: choose a slot, and the row’s day changes to it
 4. Continue. If the place or slot is missing, the message appears right there. Otherwise the payment page opens with the choice on top
-5. Collecting asks for name, mobile and email. Delivery asks for name, email and street; suburb and postcode are known already
+5. Collecting asks for name, mobile and email. Delivery asks for name, email and street, because the postcode already gives the suburb. If it does not, suburb is asked too
 6. Change, or Back in the browser, returns to the list. What was typed on the payment page is kept
 
 ## Behaviour
@@ -91,3 +91,11 @@ Each row stacks: day, hour, name, fact, with the price at the right. Slots stay 
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
 - [Postcode lookup](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/postcode-lookup.md) in Address and place fields: Type your postcode, press Find address, and choose your house from the list.
+
+## Tested by agents, not by people
+
+- Feel: The clearest answer to "when can I have it, and what does it cost?"
+- Reached 8 of 8 goals, 3 presses on average, ease 5.8 of 7
+- Easy: Three ways to have it before New Year in one look, one of them free; Collecting asked for no address at all on the payment page; A known postcode saves typing suburb and state: six fields instead of ten; A missing pickup place or time is asked for right under the chosen row
+- Hard: On a phone the five ways and the button take more than one screen; It is one more page before paying when there is only an ordinary parcel to send
+- Verdict: ship

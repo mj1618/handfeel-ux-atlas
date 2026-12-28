@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload from phone by QR code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Files: a small sheet with its kind, a name that keeps its ending, and drawn sample photos */
+  .kind { display: grid; place-items: center; flex: none; width: 40px; height: 40px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-12); font-weight: var(--fw-strong); color: var(--text-muted); }
+  .kind svg.pic { width: 100%; height: 100%; }
+  .fname { display: flex; min-width: 0; white-space: nowrap; } .fname > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: pre; } .fname > :last-child { flex: none; white-space: pre; }
+  .pic { display: block; }
+  .p-wall { fill: color-mix(in oklab, var(--c4) 12%, var(--surface-2)); } .p-floor { fill: color-mix(in oklab, var(--c4) 26%, var(--surface-2)); }
+  .p-wood { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 62%, var(--c2)) 68%, var(--surface)); } .p-deep { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 78%, var(--text)); }
+  .p-dark { fill: color-mix(in oklab, var(--text) 78%, var(--surface)); } .p-shade { fill: var(--text); opacity: .13; } .p-light { fill: var(--surface); } .p-leaf { fill: color-mix(in oklab, var(--c6) 78%, var(--text)); } .p-blue { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+  .p-rule { stroke: var(--text-muted); stroke-width: 2; fill: none; } .p-text { fill: var(--text); font: 600 15px var(--font-ui); text-anchor: middle; }
+  /* Stand-in for the computer's own file window */
+  .pick { display: grid; margin: 0 calc(var(--sp-3) * -1); padding: 0; list-style: none; }
+  .pick__row { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px; padding: 6px var(--sp-3); border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; } .pick__row:hover { background: var(--wash-1); }
+  .pick__row:has(:checked) { background: var(--wash-accent); } .pick__row > .ui-two { flex: 1; min-width: 0; } .pick__row:focus-visible { outline-offset: -2px; }
+  .ui-two small > .ui-icon { display: inline-block; }
+  /* The computer: a form with one field already half filled in, and the photos below it */
+  body { min-height: 100dvh; padding: clamp(var(--sp-6), 6dvh, 64px) var(--sp-6) var(--sp-8); background: var(--bg); }
+  .both { display: grid; grid-template-columns: minmax(0, 640px) 288px; justify-content: center; align-items: start; gap: var(--sp-10); }
+  .form { display: grid; gap: var(--sp-6); min-width: 0; padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .form h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .form p { margin: 0; text-wrap: pretty; }
+  .photos { display: grid; gap: var(--sp-3); min-width: 0; margin: 0; padding: 0; border: 0; } .photos__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); } .photos__head h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); } .photos__head + p { margin-top: calc(var(--sp-2) * -1); }
+  .ways { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .link { display: grid; grid-template-columns: 176px minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); color: var(--text); } .link h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .link__text { display: grid; align-content: start; gap: var(--sp-3); min-width: 0; } .link > .ui-btn--icon { margin: -6px -6px 0 0; } .link .ui-muted { color: color-mix(in oklab, var(--text) 82%, var(--surface-2)); }
+  .link__state { display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-medium); } .link__state .ui-icon { flex: none; }
+  .qr { position: relative; display: grid; width: 176px; height: 176px; max-width: none; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: none; background: var(--surface); } .qr svg { display: block; } .qr.is-off > svg { opacity: .1; } .qr__over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); padding: var(--sp-3); text-align: center; color: var(--text); font-weight: var(--fw-medium); }
+  .typed { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 4px; font: 500 var(--fs-14)/24px var(--font-mono); overflow-wrap: anywhere; }
+  .link.is-on { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); } .link.is-on > .ui-icon { color: var(--good); } .link.is-lost > .ui-icon { color: var(--warn); }
+  .files { margin: 0; padding: 0; list-style: none; } .files > li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 2px var(--sp-3); min-height: 64px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); } .files > li:first-child { border-top: 0; } .files .kind { width: 48px; height: 48px; }
+  .files .ui-progress { margin: 5px 0 6px; } .files small { white-space: normal; } .is-good .ui-icon { vertical-align: -3px; margin-right: 4px; color: var(--good); }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .ui-toast { font-family: var(--font-ui); }
+  /* The phone: a stand-in beside the form, so that both halves can be tried */
+  .side { display: grid; gap: var(--sp-3); } .side__cap { margin: 0; text-align: center; font-size: var(--fs-13); color: var(--text-muted); }
+  .handset { position: relative; display: grid; height: 580px; padding: 34px 0 0; overflow: hidden; border: 8px solid var(--strong); border-radius: 36px; background: var(--surface); } .handset::before { content: ""; position: absolute; top: 12px; left: 50%; width: 64px; height: 6px; border-radius: 3px; background: var(--wash-3); translate: -50% 0; }
+  .page { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; min-height: 0; padding: var(--sp-4) var(--sp-4) var(--sp-5); overflow-y: auto; overscroll-behavior: contain; } .page h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; text-wrap: balance; outline: 0; } .page h2 + p.ui-small { margin: var(--sp-1) 0 0; } .page p:not(h2 + .ui-small) { margin: 0; text-wrap: pretty; } .page .ui-btn { min-height: 44px; } .page > .is-last { margin-top: auto; } .page .ui-field { gap: 6px; } .page__acts { display: grid; gap: var(--sp-2); }
+  .sent { display: grid; margin: 0; padding: 0; list-style: none; } .sent li { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: var(--sp-3); min-height: 52px; } .sent small { display: block; font-size: var(--fs-13); } .sent .ui-icon { display: inline-block; } .sent .ui-progress { margin: 4px 0; }
+  .finder { position: relative; display: grid; place-items: center; min-height: 200px; overflow: hidden; border-radius: var(--r-lg); background: var(--wash-2); color: var(--text-muted); } .finder .ui-paper { width: 112px; margin: 0; padding: 8px; box-shadow: none; border-radius: var(--r-sm); rotate: -4deg; } .finder .ui-paper svg { display: block; } .finder .pic { width: 100%; height: 100%; position: absolute; inset: 0; } .page.is-camera .finder { flex: 1; }
+  .shutter { justify-self: center; width: 64px; height: 64px; padding: 0; border: 3px solid var(--surface); border-radius: 50%; outline: 2px solid var(--line-field); background: var(--primary); cursor: pointer; } .shutter:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .shots { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; } .shots .ui-btn { justify-self: start; }
+  .roll { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } .roll button { position: relative; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface-2); cursor: pointer; } .roll .pic { width: 100%; height: 100%; } .roll [aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: -1px; } .roll [aria-disabled="true"] { cursor: default; }
+  .roll__mark { position: absolute; right: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 4px; min-width: 24px; height: 24px; padding: 0 4px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); color: var(--text); font-size: var(--fs-12); font-weight: var(--fw-medium); justify-content: center; } [aria-pressed="true"] > .roll__mark { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2); margin-top: var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); }
+  .views { display: none; } .ui-dialog .page { padding: 0; } .ui-dialog .finder { min-height: 260px; }
+  @media (max-width: 1019px) { .both { grid-template-columns: minmax(0, 640px); } .side { justify-self: center; width: min(288px, 100%); } }
+  /* On a phone there is one screen: the form itself, or the page that the code opens */
+  @media (max-width: 639px) {
+    body { padding: 0 0 var(--sp-6); background: var(--surface); } .views { display: flex; justify-content: center; padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); background: var(--bg); } .views .ui-segment { max-width: 100%; }
+    .form { padding: var(--sp-5) var(--sp-4) 0; border: 0; border-radius: 0; } .foot { position: sticky; bottom: 0; padding-block: var(--sp-3); background: var(--surface); } .side__cap { display: none; } .side { width: 100%; }
+    .handset { height: auto; min-height: min(620px, calc(100dvh - 130px)); padding: 0; border: 0; border-radius: 0; overflow: visible; } .handset::before { display: none; } .page { overflow: visible; }
+    body[data-view="form"] :is(.side, .try), body[data-view="page"] .form { display: none; } .ways .ui-btn { flex: 1 1 140px; }
+  }
+</style>
+</head>
+<body data-view="page">
+<div class="views"><span class="ui-segment" role="group" aria-label="What this phone shows" id="views"><button aria-pressed="true" data-value="page">Page after a scan</button><button aria-pressed="false" data-value="form">Form on a phone</button></span></div>
+<div class="both">
+  <main class="form">
+    <h1>Oak desk</h1>
+    <div class="ui-field"><label class="ui-label" for="words">Description</label><textarea class="ui-textarea" id="words" rows="2">Solid oak desk with two drawers. The legs come</textarea></div>
+    <section class="photos" aria-labelledby="ph"><div class="photos__head"><h2 id="ph">Photos</h2><span class="ui-small ui-muted ui-num" id="n"></span></div><p class="ui-help" id="rule">JPG or PNG, up to 20 MB each</p>
+      <div class="ways" id="ways"></div><p class="ui-error" id="err" hidden></p><div id="link"></div><ul class="files" id="files" aria-label="Photos of Oak desk" hidden></ul></section>
+    <div class="foot"><p class="ui-small ui-muted" id="wait" role="status"></p><button class="ui-btn ui-btn--primary" id="save" type="button"><span>Save product</span></button></div>
+  </main>
+  <aside class="side" aria-label="A phone, to try the other half"><div class="handset"><div class="page" id="phone"></div></div><p class="side__cap">Your phone. Use it to try the other half.</p></aside>
+</div>
+<div class="try" id="try"></div>
+<script>
+/* ---------- Files: names, sizes, pictures ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const esc = ui.escape, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MB = 1e6, KB = 1e3;
+const size = (n) => n >= MB ? `${(n / MB).toFixed(n < 10 * MB ? 1 : 0)} MB` : `${Math.max(1, Math.round(n / KB))} KB`;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+let lastId = 0;
+const make = (name, bytes, more = {}) => ({ id: ++lastId, name, bytes, ext: (name.match(/\.([^.]+)$/)?.[1] ?? '').toLowerCase(), state: 'new', part: 0, ...more });
+const isPhoto = (f) => ['jpg', 'jpeg', 'png', 'webp'].includes(f.ext);
+/* The drawn sample photos, all 400 by 300. A crop is only another view box, so nothing is lost. */
+const LEGS = '<path class="p-deep" d="M84 142h9l-5 112h-7zM307 142h9l3 112h-7z"/>';
+const SCENES = {
+  front: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="142" ry="9"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92zM258 145h2v41h-2z"/><path class="p-dark" d="M228 160h18v4h-18zM272 160h18v4h-18z"/>`,
+  side: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="256" rx="92" ry="8"/><path class="p-deep" d="M146 142h10l-16 112h-8zM244 142h10l14 112h-8z"/><path class="p-wood" d="M126 128h148v14H126z"/><path class="p-wood" d="M150 142h100v44H150z"/><path class="p-deep" d="M150 142h100v3H150z"/>',
+  drawer: '<path class="p-wall" d="M0 0h400v300H0z"/><path class="p-wood" d="M0 34h400v42H0z"/><path class="p-deep" d="M0 76h400v9H0z"/><path class="p-wood" d="M42 85h316v165H42z"/><path class="p-deep" d="M42 85h316v5H42zM198 90h4v160h-4zM42 250h316v5H42z"/><path class="p-dark" d="M88 152h70v13H88zM242 152h70v13h-70z"/><path class="p-shade" d="M88 165h70v5H88zM242 165h70v5h-70z"/>',
+  room: `<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-light" d="M40 24h104v92H40z"/><path class="p-blue" d="M48 32h40v76H48zM96 32h40v76H96z"/><ellipse class="p-shade" cx="200" cy="260" rx="160" ry="11"/>${LEGS}<path class="p-wood" d="M68 128h264v14H68z"/><path class="p-wood" d="M214 142h92v44h-92z"/><path class="p-deep" d="M214 142h92v3h-92z"/><path class="p-dark" d="M152 88h70v40h-70zM140 124h94v4h-94zM284 78h4v50h-4zM274 124h24v4h-24zM264 80l10-26h24l10 26z"/><path class="p-blue" d="M157 93h60v29h-60z"/><path class="p-leaf" d="M352 210c-26-22-26-50-8-66 2 20 6 26 10 30 0-22 8-34 20-40 6 30-2 58-14 76z"/><path class="p-light" d="M336 208h42l-6 44h-30z"/>`,
+  sizes: '<path class="p-light" d="M0 0h400v300H0z"/><path class="p-rule" d="M70 120h200v12H70zM82 132v108M258 132v108M180 132v40h78M70 92h200M70 84v16M270 84v16M288 120v120M280 120h16M280 240h16"/><text class="p-text" x="170" y="80">140 cm</text><text class="p-text" x="321" y="186">75 cm</text>',
+  lamp: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="200" cy="250" rx="60" ry="8"/><path class="p-dark" d="M196 110h8v136h-8zM168 242h64v8h-64z"/><path class="p-blue" d="M146 116l28-72h52l28 72z"/>',
+  chair: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><ellipse class="p-shade" cx="204" cy="262" rx="74" ry="8"/><path class="p-deep" d="M150 60h10l4 202h-8zM248 172h9l8 90h-8zM164 172h8l-2 90h-7z"/><path class="p-blue" d="M148 56h22l4 78h-24z"/><path class="p-wood" d="M148 160h112v14H148z"/>',
+  shelf: '<path class="p-wall" d="M0 0h400v212H0z"/><path class="p-floor" d="M0 212h400v88H0z"/><path class="p-deep" d="M126 30h9v226h-9zM265 30h9v226h-9z"/><path class="p-wood" d="M126 60h148v9H126zM126 120h148v9H126zM126 180h148v9H126zM126 238h148v9H126z"/><path class="p-blue" d="M142 86h12v34h-12zM156 80h10v40h-10zM218 206h34v32h-34z"/><path class="p-dark" d="M170 84h12v36h-12zM146 160h38v20h-38z"/>',
+};
+/** A picture in a frame: box is the part to show, in the picture's own pixels. */
+const pic = (f, box, label) => { const w = f.w ?? 400, h = f.h ?? 300, b = box ?? [0, 0, w, h], sx = w / 400;
+  return `<svg class="pic" viewBox="${b.map((n) => +n.toFixed(2)).join(' ')}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${f.url ? `<image href="${f.url}" width="${w}" height="${h}"/>` : `<g transform="scale(${sx})">${SCENES[f.scene] ?? SCENES.front}</g>`}</svg>`; };
+const LETTERS = { jpeg: 'JPG', docx: 'DOC', xlsx: 'XLS' };
+const kind = (f) => `<span class="kind" aria-hidden="true">${(f.scene || f.url) ? pic(f) : esc((LETTERS[f.ext] ?? (f.ext || 'File')).toUpperCase().slice(0, 4))}</span>`;
+/* The end of a name says the kind and the version, so the middle gives way, not the end. */
+const fname = (name) => { const cut = Math.max(name.length - 10, Math.ceil(name.length / 2)); return `<span class="fname" title="${esc(name)}"><span>${esc(name.slice(0, cut))}</span><span>${esc(name.slice(cut))}</span></span>`; };
+/** A real file of the visitor. It never leaves the page. */
+async function real(file) {
+  const f = make(file.name || 'Pasted image.png', file.size);
+  if (isPhoto(f)) { const url = URL.createObjectURL(file); const img = new Image(); img.src = url; try { await img.decode(); Object.assign(f, { url, w: img.naturalWidth, h: img.naturalHeight }); } catch { URL.revokeObjectURL(url); } }
+  return f;
+}
+
+/* ---------- Stand-in for the computer's file window, with sample files ---------- */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--sheet" id="pick" aria-labelledby="pick-t"><form method="dialog">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pick-t">Choose a file</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p class="ui-small ui-muted" style="margin:0 0 var(--sp-2)">Sample files. This stands in for the file window of your computer or phone.</p><ul class="pick" id="pick-l"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="pick-own">Use my own</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pick-go" type="submit">Open</button></div></form></dialog>
+  <input type="file" id="own" hidden tabindex="-1" aria-label="Your own files">`);
+let picked = null, offered = [];
+/** Ask for files. one: a press on a row is enough. */
+function chooseFiles({ title, files, many = false, by }) {
+  offered = files; $('#pick-t').textContent = title; $('#own').multiple = many; $('#pick-go').hidden = !many;
+  $('#pick-l').innerHTML = files.map((f, i) => { const text = `${kind(f)}<span class="ui-two">${fname(f.name)}<small>${size(f.bytes)}</small></span>`;
+    return `<li>${many ? `<label class="pick__row"><input class="ui-check" type="checkbox" value="${i}" aria-label="${esc(f.name)}">${text}</label>` : `<button class="pick__row" type="button" data-i="${i}">${text}</button>`}</li>`; }).join('');
+  countPicked(); ui.open('pick', by);
+  return new Promise((ok) => { picked = ok; });
+}
+const answerPick = (list) => { const ok = picked; picked = null; ui.close('pick'); ok?.(list); };
+const fresh = (f) => ({ ...f, id: ++lastId, state: 'new', part: 0 });
+const countPicked = () => { const n = $$('#pick-l :checked').length; $('#pick-go').disabled = !n; $('#pick-go').textContent = n > 1 ? `Open ${n} files` : 'Open'; };
+$('#pick-l').addEventListener('change', countPicked);
+$('#pick-l').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) answerPick([fresh(offered[+b.dataset.i])]); });
+$('#pick form').addEventListener('submit', (e) => { e.preventDefault(); answerPick($$('#pick-l :checked').map((c) => fresh(offered[+c.value]))); });
+$('#pick').addEventListener('close', () => { const ok = picked; picked = null; ok?.([]); });
+$('#pick-own').onclick = () => $('#own').click();
+$('#own').onchange = async (e) => { const all = await Promise.all([...e.target.files].map(real)); e.target.value = ''; if (all.length) answerPick(all); };
+
+/* ---------- Uploading: one clock for all, at most three at a time ---------- */
+const line = []; let onStep = () => {}, onChange = () => {}, clockHeld = false, stuck = () => false;
+function upload(f) { Object.assign(f, { state: 'waiting', why: '' }); if (!line.includes(f)) line.push(f); fill(); }
+const fill = () => { while (line.filter((f) => f.state === 'going' && !stuck(f)).length < 3) { const next = line.find((f) => f.state === 'waiting'); if (!next) break; next.state = 'going'; } };
+const drop = (f) => { const i = line.indexOf(f); if (i >= 0) line.splice(i, 1); fill(); };
+let then = performance.now();
+setInterval(() => {
+  const at = performance.now(), dt = Math.min(at - then, 400); then = at; if (hf.paused || clockHeld) return; let changed = false;
+  for (const f of line.filter((x) => x.state === 'going' && !stuck(x))) {
+    f.part = Math.min(1, f.part + dt / Math.min(6000, 1400 + f.bytes / 1100));
+    if (f.breaks && f.part > f.breaks) { f.breaks = 0; f.state = 'failed'; f.why = 'The connection broke.'; drop(f); changed = true; ui.say(`${f.name} was not uploaded. ${f.why}`); }
+    else if (f.part >= 1) { f.state = 'done'; drop(f); changed = true; ui.say(`${f.name} uploaded.`); }
+    else onStep(f);
+  }
+  if (changed) { fill(); onChange(); }
+}, 100);
+/** Draw again without losing the place of the keyboard, and never between the two halves of a press: that would lose the press. */
+let held = null; const later = new Map(), letGo = () => { held = null; for (const [el, again] of [...later]) { later.delete(el); again(); } };
+for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, (e) => { if (ev === 'pointerdown' || e.key === ' ') held = e.target; }, true);
+for (const ev of ['pointerup', 'pointercancel', 'keyup']) addEventListener(ev, () => setTimeout(letGo, 60), true);
+addEventListener('click', () => { held = null; }, true);
+function paint(el, html, fallback) {
+  if (held && el.contains(held)) { later.set(el, () => paint(el, html, fallback)); return; } later.delete(el);
+  const was = document.activeElement, key = el.contains(was) ? was.dataset.key : null; el.innerHTML = html;
+  if (key != null) ($(`[data-key="${key}"]`, el) ?? fallback?.())?.focus({ preventScroll: true });
+}
+
+/* ---------- The option: a code on the computer, a page on the phone, one list of photos ---------- */
+const MOST = 10, LIMIT = 20 * MB, PHOTOS = ['jpg', 'jpeg', 'png', 'heic'], MINUTES = 10, ADDRESS = 'harrow.example/';
+/* Real QR codes. Each holds https://harrow.example/<code> */
+const QRS = {
+  'KTM-WDX': 'M1 1h7v1h-7zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h1v1h-1zM16 1h4v1h-4zM21 1h1v1h-1zM23 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h2v1h-2zM13 2h1v1h-1zM17 2h1v1h-1zM19 2h2v1h-2zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM13 3h1v1h-1zM16 3h2v1h-2zM19 3h3v1h-3zM23 3h1v1h-1zM25 3h3v1h-3zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM10 4h2v1h-2zM17 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h3v1h-3zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM15 5h6v1h-6zM23 5h1v1h-1zM25 5h3v1h-3zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM16 6h2v1h-2zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h7v1h-7zM11 8h2v1h-2zM14 8h1v1h-1zM16 8h3v1h-3zM20 8h1v1h-1zM1 9h1v1h-1zM4 9h7v1h-7zM14 9h1v1h-1zM18 9h2v1h-2zM22 9h1v1h-1zM25 9h1v1h-1zM27 9h3v1h-3zM1 10h1v1h-1zM5 10h2v1h-2zM9 10h1v1h-1zM11 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM19 10h2v1h-2zM24 10h2v1h-2zM27 10h2v1h-2zM1 11h3v1h-3zM7 11h4v1h-4zM12 11h3v1h-3zM16 11h2v1h-2zM19 11h1v1h-1zM21 11h1v1h-1zM23 11h2v1h-2zM27 11h1v1h-1zM1 12h1v1h-1zM4 12h3v1h-3zM9 12h4v1h-4zM14 12h1v1h-1zM17 12h1v1h-1zM22 12h1v1h-1zM24 12h3v1h-3zM29 12h1v1h-1zM1 13h5v1h-5zM7 13h1v1h-1zM10 13h1v1h-1zM14 13h1v1h-1zM16 13h2v1h-2zM19 13h2v1h-2zM23 13h1v1h-1zM29 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h5v1h-5zM17 14h1v1h-1zM19 14h1v1h-1zM22 14h8v1h-8zM1 15h1v1h-1zM3 15h2v1h-2zM6 15h2v1h-2zM11 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM20 15h2v1h-2zM23 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM1 17h4v1h-4zM6 17h2v1h-2zM9 17h3v1h-3zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h3v1h-3zM26 17h1v1h-1zM1 18h3v1h-3zM5 18h1v1h-1zM11 18h2v1h-2zM14 18h2v1h-2zM17 18h1v1h-1zM20 18h2v1h-2zM25 18h1v1h-1zM27 18h2v1h-2zM1 19h5v1h-5zM7 19h2v1h-2zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM25 19h2v1h-2zM29 19h1v1h-1zM1 20h2v1h-2zM4 20h3v1h-3zM9 20h2v1h-2zM13 20h1v1h-1zM15 20h1v1h-1zM20 20h2v1h-2zM23 20h1v1h-1zM25 20h3v1h-3zM1 21h4v1h-4zM7 21h4v1h-4zM12 21h6v1h-6zM20 21h9v1h-9zM9 22h2v1h-2zM12 22h2v1h-2zM15 22h1v1h-1zM21 22h1v1h-1zM25 22h2v1h-2zM1 23h7v1h-7zM9 23h2v1h-2zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h2v1h-2zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h2v1h-2zM18 24h1v1h-1zM20 24h2v1h-2zM25 24h1v1h-1zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h3v1h-3zM17 25h1v1h-1zM19 25h8v1h-8zM29 25h1v1h-1zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM9 26h2v1h-2zM13 26h1v1h-1zM20 26h3v1h-3zM28 26h1v1h-1zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h3v1h-3zM20 27h3v1h-3zM24 27h2v1h-2zM27 27h3v1h-3zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h2v1h-2zM17 28h1v1h-1zM20 28h1v1h-1zM22 28h2v1h-2zM25 28h3v1h-3zM29 28h1v1h-1zM1 29h7v1h-7zM9 29h1v1h-1zM13 29h2v1h-2zM16 29h1v1h-1zM18 29h4v1h-4zM24 29h1v1h-1z',
+  'HPR-QVC': 'M1 1h7v1h-7zM11 1h3v1h-3zM16 1h4v1h-4zM21 1h1v1h-1zM23 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h2v1h-2zM13 2h3v1h-3zM17 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h4v1h-4zM16 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM25 3h3v1h-3zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h3v1h-3zM17 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h3v1h-3zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM10 5h4v1h-4zM16 5h2v1h-2zM19 5h3v1h-3zM23 5h1v1h-1zM25 5h3v1h-3zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM11 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h7v1h-7zM9 8h1v1h-1zM11 8h2v1h-2zM15 8h4v1h-4zM21 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM9 9h2v1h-2zM12 9h2v1h-2zM17 9h4v1h-4zM22 9h2v1h-2zM26 9h3v1h-3zM1 10h5v1h-5zM9 10h6v1h-6zM17 10h1v1h-1zM19 10h2v1h-2zM24 10h2v1h-2zM27 10h2v1h-2zM4 11h2v1h-2zM7 11h3v1h-3zM12 11h6v1h-6zM19 11h1v1h-1zM23 11h1v1h-1zM3 12h3v1h-3zM11 12h4v1h-4zM18 12h2v1h-2zM22 12h2v1h-2zM25 12h2v1h-2zM1 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h3v1h-3zM13 13h2v1h-2zM16 13h5v1h-5zM23 13h1v1h-1zM29 13h1v1h-1zM1 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h2v1h-2zM11 14h1v1h-1zM17 14h1v1h-1zM20 14h6v1h-6zM28 14h2v1h-2zM4 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM13 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM26 15h2v1h-2zM1 16h1v1h-1zM3 16h1v1h-1zM8 16h1v1h-1zM10 16h2v1h-2zM16 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM1 17h7v1h-7zM10 17h1v1h-1zM12 17h2v1h-2zM17 17h1v1h-1zM19 17h2v1h-2zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h2v1h-2zM1 18h2v1h-2zM4 18h1v1h-1zM6 18h1v1h-1zM10 18h2v1h-2zM14 18h2v1h-2zM18 18h1v1h-1zM20 18h2v1h-2zM23 18h3v1h-3zM27 18h3v1h-3zM1 19h4v1h-4zM7 19h1v1h-1zM9 19h5v1h-5zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM25 19h2v1h-2zM29 19h1v1h-1zM1 20h1v1h-1zM3 20h4v1h-4zM14 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM1 21h1v1h-1zM4 21h1v1h-1zM6 21h3v1h-3zM10 21h3v1h-3zM15 21h2v1h-2zM18 21h2v1h-2zM21 21h5v1h-5zM27 21h3v1h-3zM9 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM25 22h2v1h-2zM1 23h7v1h-7zM10 23h1v1h-1zM12 23h2v1h-2zM18 23h1v1h-1zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h3v1h-3zM1 24h1v1h-1zM7 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM15 24h7v1h-7zM25 24h1v1h-1zM29 24h1v1h-1zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM10 25h1v1h-1zM14 25h2v1h-2zM17 25h1v1h-1zM19 25h8v1h-8zM29 25h1v1h-1zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM10 26h3v1h-3zM15 26h1v1h-1zM18 26h1v1h-1zM22 26h1v1h-1zM26 26h3v1h-3zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM15 27h2v1h-2zM18 27h1v1h-1zM21 27h8v1h-8zM1 28h1v1h-1zM7 28h1v1h-1zM11 28h2v1h-2zM17 28h2v1h-2zM20 28h1v1h-1zM22 28h2v1h-2zM25 28h3v1h-3zM29 28h1v1h-1zM1 29h7v1h-7zM9 29h1v1h-1zM11 29h3v1h-3zM15 29h2v1h-2zM19 29h2v1h-2zM27 29h1v1h-1z',
+  'NZG-FKD': 'M1 1h7v1h-7zM12 1h1v1h-1zM14 1h1v1h-1zM17 1h1v1h-1zM19 1h3v1h-3zM23 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM15 2h4v1h-4zM20 2h2v1h-2zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM12 3h4v1h-4zM17 3h1v1h-1zM19 3h1v1h-1zM23 3h1v1h-1zM25 3h3v1h-3zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM11 4h2v1h-2zM14 4h3v1h-3zM18 4h3v1h-3zM23 4h1v1h-1zM25 4h3v1h-3zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h2v1h-2zM15 5h1v1h-1zM19 5h2v1h-2zM23 5h1v1h-1zM25 5h3v1h-3zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM13 6h2v1h-2zM19 6h2v1h-2zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h7v1h-7zM10 8h3v1h-3zM14 8h2v1h-2zM17 8h1v1h-1zM19 8h3v1h-3zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM10 9h3v1h-3zM15 9h2v1h-2zM18 9h4v1h-4zM25 9h1v1h-1zM28 9h1v1h-1zM1 10h6v1h-6zM8 10h2v1h-2zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h2v1h-2zM18 10h1v1h-1zM21 10h3v1h-3zM26 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM5 11h1v1h-1zM7 11h2v1h-2zM10 11h2v1h-2zM14 11h1v1h-1zM18 11h1v1h-1zM21 11h2v1h-2zM27 11h3v1h-3zM1 12h3v1h-3zM9 12h2v1h-2zM16 12h1v1h-1zM20 12h1v1h-1zM23 12h2v1h-2zM28 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM6 13h3v1h-3zM10 13h2v1h-2zM17 13h1v1h-1zM22 13h3v1h-3zM26 13h1v1h-1zM28 13h2v1h-2zM4 14h2v1h-2zM9 14h2v1h-2zM12 14h3v1h-3zM16 14h3v1h-3zM21 14h1v1h-1zM23 14h1v1h-1zM26 14h1v1h-1zM29 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h4v1h-4zM13 15h1v1h-1zM15 15h4v1h-4zM22 15h2v1h-2zM26 15h1v1h-1zM28 15h2v1h-2zM1 16h1v1h-1zM10 16h3v1h-3zM14 16h2v1h-2zM17 16h1v1h-1zM20 16h2v1h-2zM23 16h2v1h-2zM26 16h1v1h-1zM28 16h1v1h-1zM1 17h3v1h-3zM6 17h2v1h-2zM10 17h1v1h-1zM12 17h2v1h-2zM15 17h2v1h-2zM18 17h1v1h-1zM20 17h2v1h-2zM23 17h2v1h-2zM26 17h1v1h-1zM28 17h2v1h-2zM4 18h3v1h-3zM9 18h1v1h-1zM13 18h1v1h-1zM15 18h2v1h-2zM19 18h1v1h-1zM21 18h3v1h-3zM26 18h2v1h-2zM29 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM7 19h6v1h-6zM14 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM28 19h2v1h-2zM2 20h4v1h-4zM9 20h1v1h-1zM11 20h3v1h-3zM16 20h1v1h-1zM18 20h3v1h-3zM22 20h3v1h-3zM26 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM3 21h2v1h-2zM6 21h3v1h-3zM11 21h2v1h-2zM17 21h1v1h-1zM19 21h1v1h-1zM21 21h5v1h-5zM9 22h3v1h-3zM13 22h2v1h-2zM16 22h6v1h-6zM25 22h1v1h-1zM27 22h3v1h-3zM1 23h7v1h-7zM11 23h2v1h-2zM15 23h3v1h-3zM19 23h3v1h-3zM23 23h1v1h-1zM25 23h2v1h-2zM28 23h2v1h-2zM1 24h1v1h-1zM7 24h1v1h-1zM14 24h2v1h-2zM17 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM25 24h2v1h-2zM28 24h2v1h-2zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM9 25h1v1h-1zM15 25h3v1h-3zM21 25h5v1h-5zM28 25h2v1h-2zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM10 26h1v1h-1zM12 26h5v1h-5zM20 26h1v1h-1zM24 26h2v1h-2zM27 26h1v1h-1zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM9 27h1v1h-1zM13 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM24 27h3v1h-3zM29 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM28 28h1v1h-1zM1 29h7v1h-7zM9 29h1v1h-1zM11 29h1v1h-1zM13 29h2v1h-2zM17 29h1v1h-1zM19 29h5v1h-5zM28 29h2v1h-2z',
+};
+const CODES = Object.keys(QRS);
+const SAMPLES = [make('oak-desk-front.jpg', 3.2 * MB, { scene: 'front' }), make('oak-desk-room.jpg', 4.1 * MB, { scene: 'room' }), make('oak-desk-sizes.png', 420 * KB, { scene: 'sizes' }), make('oak-desk.mov', 86 * MB), make('print-catalogue-front.jpg', 48 * MB, { scene: 'front' })];
+/* What the phone has: five photos and a video in its gallery, and a desk in front of its camera. */
+const ROLL = [make('IMG_4127.jpg', 3.4 * MB, { scene: 'drawer' }), make('IMG_4126.jpg', 3.1 * MB, { scene: 'side' }), make('IMG_4125.jpg', 4.4 * MB, { scene: 'room' }), make('IMG_4122.mov', 64 * MB, { scene: 'front', video: true }), make('IMG_4119.jpg', 2.8 * MB, { scene: 'chair' }), make('IMG_4118.jpg', 2.6 * MB, { scene: 'lamp' })];
+/* The kit has no camera icon yet. */
+const CAMERA = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2.75 6.75h3.1L7.4 4.25h5.2l1.55 2.5h3.1v9H2.75z"/><circle cx="10" cy="11" r="2.75"/></svg>';
+const art = (name) => name === 'camera' ? CAMERA : ui.icon(name);
+const VIEWS = ['front', 'drawer', 'side', 'room'];
+const roll = (i, more) => ({ ...fresh(ROLL[i]), from: 'phone', roll: i, ...more });
+
+const small = matchMedia('(max-width: 639px)');
+let files = [{ ...fresh(SAMPLES[0]), state: 'done', part: 1 }], error = '', tried = false, saved = false;
+let link = 'closed', turn = 0, timer = 0; // closed, waiting, connected, lost, expired
+let phone = { at: 'start' }, shots = 0;
+const code = () => CODES[turn % CODES.length];
+const live = () => link === 'connected' || link === 'lost';
+const busy = (list = files) => list.filter((f) => f.state === 'waiting' || f.state === 'going');
+const mine = () => files.filter((f) => f.from === 'phone' && f.trip === turn);
+const left = () => MOST - files.length;
+stuck = (f) => f.from === 'phone' && link === 'lost';
+
+/* ----- the link between the two ----- */
+const wind = () => { clearTimeout(timer); timer = setTimeout(runOut, MINUTES * 60000); };
+function openLink(quiet) { link = 'waiting'; phone = { at: 'start' }; wind(); draw(); if (!quiet) ui.say(`Scan the code with your phone, or type ${ADDRESS}${code()} there. It works once, for ${MINUTES} minutes.`); }
+function newCode() { turn++; openLink(); }
+function connect() { link = 'connected'; phone = { at: 'page' }; wind(); draw(); ui.say('Phone connected. Photos you take there show up here.'); }
+function runOut() { if (link === 'closed') return; clearTimeout(timer); if (link === 'lost') dropStuck(); const was = link; link = 'expired'; if (was !== 'waiting') phone = { at: 'ended' }; draw(); ui.say('The link to your phone has ended.'); }
+function dropStuck() { const gone = busy(mine()); gone.forEach((f) => { files.splice(files.indexOf(f), 1); drop(f); }); if (gone.length) ui.toast(`${plural(gone.length, 'photo')} did not arrive. ${gone.length === 1 ? 'It is' : 'They are'} still on your phone.`, { kind: 'warn', ms: 10000 }); }
+/** Done on either side. What was already chosen still arrives. */
+function finish(focus) { clearTimeout(timer); if (link === 'lost') { dropStuck(); phone = { at: 'ended' }; } else if (live()) phone = { at: 'done' }; else phone = { at: 'start' }; link = 'closed'; spent = turn; turn++; draw(); if (focus) $('[data-key="phone"]')?.focus(); }
+let spent = -1;
+const lastTrip = () => files.filter((f) => f.from === 'phone' && f.trip === spent);
+function lose() { if (link === 'connected') { link = 'lost'; ui.say('Your phone is not reachable.'); } else if (link === 'lost') { link = 'connected'; wind(); ui.say('Phone connected again.'); } draw(); }
+
+/* ----- files, from either side ----- */
+const WHAT = { mov: 'a video', mp4: 'a video', pdf: 'a PDF', docx: 'a Word document', xlsx: 'a spreadsheet' };
+function wrong(f) { return !PHOTOS.includes(f.ext) ? `${f.name} is ${WHAT[f.ext] ?? 'another kind of file'}. Choose JPG or PNG.` : !f.bytes ? `${f.name} is empty.` : f.bytes > LIMIT ? `${f.name} is ${size(f.bytes)}. The most is 20 MB.` : left() < 1 ? `Only ${MOST} photos fit. ${f.name} was left out.` : files.some((x) => x.name === f.name) ? `${f.name} is already here.` : ''; }
+function add(list) { const no = []; saved = false; for (const f of list) { const bad = wrong(f); if (bad) no.push(bad); else { files.push(f); upload(f); } } error = no.join('\n'); draw(); if (list.length > no.length) ui.say(`${plural(list.length - no.length, 'photo')} added.`); if (no.length) ui.say(no.join(' ')); }
+addEventListener('dragover', (e) => { if (![...e.dataTransfer.types].includes('Files')) return; e.preventDefault(); e.dataTransfer.dropEffect = e.target.closest?.('main') ? 'copy' : 'none'; });
+addEventListener('drop', async (e) => { const own = [...e.dataTransfer.files]; if (!own.length) return; e.preventDefault(); if (e.target.closest?.('main')) add(await Promise.all(own.map(real))); });
+function send(list) {
+  const videos = list.filter((f) => f.video), good = list.filter((f) => !f.video), fit = good.slice(0, left()); saved = false; wind();
+  fit.forEach((f) => { f.trip = turn; files.push(f); upload(f); });
+  const say = [videos.length ? `${videos.length === 1 ? 'The video was' : `${videos.length} videos were`} left out. Only photos can be added.` : '', good.length > fit.length ? `Only ${MOST} photos fit. ${good.length - fit.length} ${good.length - fit.length === 1 ? 'was' : 'were'} left out.` : ''].filter(Boolean).join(' ');
+  phone = { at: 'page', error: say }; draw(); if (fit.length) ui.say(`${plural(fit.length, 'photo')} on the way from your phone.`); if (say) ui.say(say);
+}
+
+/* ----- the computer ----- */
+const qr = (label = true) => `<svg viewBox="0 0 31 31" width="100%" ${label ? `role="img" aria-label="QR code for ${ADDRESS}${code()}"` : 'aria-hidden="true"'} shape-rendering="crispEdges"><path d="${QRS[code()]}" fill="currentColor"/></svg>`;
+const B = (act, words, { cls = '', icon = '', attr = '' } = {}) => `<button class="ui-btn ${cls}" type="button" data-act="${act}" data-key="${act}" ${attr}>${icon ? art(icon) : ''}${words}</button>`;
+function linkHtml() {
+  if (small.matches || link === 'closed') return '';
+  if (link === 'waiting') return `<div class="link"><div class="ui-paper qr">${qr()}</div><div class="link__text"><h3>Scan with your phone’s camera</h3><p class="ui-small ui-muted">A page for these photos opens. No app, no sign-in.</p>
+    <div><p class="ui-small ui-muted">Or type this on your phone</p><span class="typed">${ADDRESS}${code()}</span></div><p class="link__state ui-small">${ui.icon('mobile', 'sm')}Waiting for your phone</p><p class="ui-small ui-muted">Works once, for ${MINUTES} minutes.</p></div>${B('close', ui.icon('x', 'sm'), { cls: 'ui-btn--ghost ui-btn--icon', attr: 'aria-label="Close the code"' })}</div>`;
+  if (link === 'expired') return `<div class="link"><div class="ui-paper qr is-off">${qr(false)}<div class="qr__over">Code ended</div></div><div class="link__text"><h3>This link has ended</h3><p class="ui-small ui-muted">It stops after ${MINUTES} minutes, so nobody else can use it. Photos that arrived are safe.</p><div>${B('new', 'New code')}</div></div>${B('close', ui.icon('x', 'sm'), { cls: 'ui-btn--ghost ui-btn--icon', attr: 'aria-label="Close"' })}</div>`;
+  const on = busy(mine()).length, here = mine().length - on, some = [here ? `${plural(here, 'photo')} arrived` : '', on && link !== 'lost' ? `${on} on the way` : ''].filter(Boolean).join(', ');
+  return link === 'lost' ? `<div class="link is-on is-lost">${ui.icon('alert')}<span class="ui-two ui-two--wrap"><span class="ui-strong">Phone not connected</span><small class="ui-muted">Open the page on it again. ${on ? `${plural(on, 'photo')} still there.` : 'What arrived is safe.'}</small></span>${B('done', 'Done')}</div>`
+    : `<div class="link is-on">${ui.icon('check-circle')}<span class="ui-two ui-two--wrap"><span class="ui-strong">Phone connected</span><small class="ui-muted">${some || 'Take photos on it. They show up below.'}</small></span>${B('done', 'Done')}</div>`;
+}
+const partText = (f) => stuck(f) ? 'Waiting for your phone' : f.state === 'waiting' ? `Waiting, ${size(f.bytes)}` : `${f.bytes < MB ? Math.round(f.bytes * f.part / KB) : (f.bytes * f.part / MB).toFixed(1)} of ${size(f.bytes)}`;
+const row = (f) => `<li>${kind(f)}<span class="ui-two ui-two--wrap">${fname(f.name)}${f.state === 'done' ? `<small class="is-good">${ui.icon('check', 'sm')}${size(f.bytes)}${f.from === 'phone' ? ', from your phone' : ''}</small>` : `<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Uploading ${esc(f.name)}"></progress><small class="ui-num" data-part="${f.id}">${partText(f)}</small>`}</span>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-act="remove" data-f="${f.id}" data-key="x${f.id}" aria-label="${f.state === 'done' ? 'Remove' : 'Cancel'} ${esc(f.name)}">${ui.icon('x', 'sm')}</button></li>`;
+let shown = {};
+/** Only what changed is drawn again, so nothing moves under the pointer and typing goes on. */
+const put = (el, html, back) => { if (shown[el.id] === html) return; shown[el.id] = html; paint(el, html, back); };
+function draw() {
+  const full = left() < 1, open = link === 'waiting' || link === 'expired', on = busy().length, held = busy().filter(stuck).length, off = full ? 'aria-disabled="true"' : '';
+  $('#n').textContent = `${files.length} of ${MOST}`;
+  put($('#ways'), small.matches ? B('camera', 'Take photo', { icon: 'camera', attr: off }) + B('choose', 'Choose files', { icon: 'upload', attr: `aria-describedby="rule" ${off}` })
+    : B('choose', 'Choose files', { icon: 'upload', attr: `aria-describedby="rule" ${off}` }) + (live() ? '' : B('phone', 'Use your phone', { icon: 'mobile', attr: `aria-expanded="${open}" aria-controls="link" ${off}` })));
+  $('#err').hidden = !error; $('#err').innerHTML = error ? `${ui.icon('alert', 'sm')}<span>${esc(error).replaceAll('\n', '<br>')}</span>` : '';
+  put($('#link'), linkHtml(), () => $('#link button') ?? $('[data-key="phone"]') ?? $('[data-key="choose"]'));
+  $('#link').hidden = !$('#link').innerHTML; $('#files').hidden = !files.length; put($('#files'), files.map(row).join(''), () => $('[data-key="choose"]'));
+  if (tried && !on) { tried = false; saved = true; if (live() || link === 'waiting') return finish(); }
+  $('#wait').textContent = saved ? 'Product saved.' : tried && held ? `Waiting for ${plural(held, 'photo')} on your phone. Cancel ${held === 1 ? 'it' : 'them'} to save now.` : tried ? `Saves as soon as ${plural(on, 'photo')} ${on === 1 ? 'is' : 'are'} here.` : held ? `Waiting for ${plural(held, 'photo')} on your phone` : on ? `Uploading ${plural(on, 'photo')}` : 'Not saved yet';
+  tried ? $('#save').setAttribute('aria-busy', 'true') : $('#save').removeAttribute('aria-busy');
+  drawPhone(); drawTry();
+}
+
+/* ----- the phone ----- */
+const finder = (scene) => `<div class="finder">${pic({ scene }, null, 'The desk, seen by the camera')}</div>`;
+const camera = (n) => `<h2 class="ui-sr" tabindex="-1" data-key="h">Camera</h2>${finder(VIEWS[n % VIEWS.length])}<div class="shots">${B('back', 'Cancel', { cls: 'ui-btn--ghost' })}<button class="shutter" type="button" data-act="shoot" data-key="shoot" aria-label="Take the photo"></button></div>`;
+const taken = (n) => `<h2 class="ui-sr" tabindex="-1" data-key="h">Use this photo?</h2>${finder(VIEWS[n % VIEWS.length])}<div class="page__acts">${B('use', 'Use photo', { cls: 'ui-btn--primary' })}${B('retake', 'Retake')}</div>`;
+const shot = () => { const scene = VIEWS[shots % VIEWS.length]; return { ...make(`IMG_${4128 + shots++}.jpg`, (2.9 + shots * .3) * MB, { scene }) }; };
+const sentRow = (f) => `<li>${kind(f)}<div>${f.state === 'done' ? `<small class="is-good">${ui.icon('check', 'sm')}On your computer</small>` : `<progress class="ui-progress" max="1" value="${f.part}" data-bar="${f.id}" aria-label="Sending ${esc(f.name)}"></progress><small class="ui-muted ui-num" data-part="${f.id}">${stuck(f) ? 'Waiting for a connection' : partText(f)}</small>`}</div></li>`;
+const PAGES = {
+  start: () => link === 'waiting' ? `<div class="finder"><div class="ui-paper">${qr(false)}</div></div><h2 tabindex="-1" data-key="h">Point the camera at the code</h2><div class="page__acts is-last">${B('scan', 'Scan the code')}${B('type', 'Type the link instead', { cls: 'ui-btn--ghost' })}</div>`
+    : link === 'expired' ? `<h2 tabindex="-1" data-key="h">This code has ended</h2><p class="ui-muted">Press New code on your computer and scan that one.</p>` : `<div class="finder">${CAMERA}</div><h2 tabindex="-1" data-key="h">Nothing to scan yet</h2><p class="ui-muted">Press Use your phone in the form. The code appears there.</p>`,
+  type: () => `<h2 tabindex="-1" data-key="h">Type the link from your computer</h2><div class="ui-field"><label class="ui-label" for="typed">${ADDRESS}</label><input class="ui-input ui-mono" id="typed" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-DEF" aria-describedby="typed-e"><p class="ui-error" id="typed-e" hidden></p></div><div class="page__acts">${B('open', 'Open')}${B('back', 'Back to the camera', { cls: 'ui-btn--ghost' })}</div>`,
+  page: () => { const mineNow = mine(), full = left() < 1; return `<div><h2 tabindex="-1" data-key="h">Photos for Oak desk</h2><p class="ui-small ui-muted">They go into the form on your computer. This page cannot see anything else there.</p></div>
+    ${link === 'lost' ? `<div class="ui-alert ui-alert--warn" role="status">${ui.icon('alert')}<div class="ui-alert__body"><p>No connection. Sending goes on by itself when it is back.</p></div></div>` : ''}
+    <div class="page__acts">${B('camera2', 'Take photo', { cls: 'ui-btn--primary', icon: 'camera', attr: full ? 'aria-disabled="true"' : '' })}${B('gallery', 'Choose from gallery', { icon: 'image', attr: full ? 'aria-disabled="true"' : '' })}</div>
+    ${full ? `<p class="ui-small ui-muted">All ${MOST} places are used. Remove a photo on your computer to add another.</p>` : ''}${phone.error ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${esc(phone.error)}</span></p>` : ''}
+    ${mineNow.length ? `<ul class="sent" aria-label="Sent from this phone">${mineNow.map(sentRow).join('')}</ul>${B('phone-done', 'Done', { cls: 'is-last' })}` : ''}`; },
+  camera: () => camera(shots), taken: () => taken(shots),
+  gallery: () => { const n = phone.picks.size; return `<h2 tabindex="-1" data-key="h">Choose photos</h2><div class="roll">${ROLL.map((f, i) => { const was = mine().some((x) => x.roll === i); return `<button type="button" data-act="pick" data-i="${i}" data-key="r${i}" ${was ? 'aria-disabled="true"' : `aria-pressed="${phone.picks.has(i)}"`} aria-label="${f.video ? 'Video' : 'Photo'} ${f.name}${was ? ', sent already' : ''}">${pic(f)}<span class="roll__mark">${was ? 'Sent' : f.video ? `${ui.icon('play', 'sm')}0:12` : phone.picks.has(i) ? ui.icon('check', 'sm') : ''}</span></button>`; }).join('')}</div><div class="page__acts is-last">${B('send', n ? `Send ${plural(n, [...phone.picks].some((i) => ROLL[i].video) ? 'item' : 'photo')}` : 'Send', { cls: 'ui-btn--primary', attr: n ? '' : 'disabled' })}${B('back', 'Cancel', { cls: 'ui-btn--ghost' })}</div>`; },
+  done: () => { const all = lastTrip(), on = busy(all).length, n = all.length - on; return on ? `<h2 tabindex="-1" data-key="h">Sending ${plural(on, 'photo')}</h2><p class="ui-muted">Keep this page open until they are on your computer.</p><ul class="sent">${all.map(sentRow).join('')}</ul>` : `<h2 tabindex="-1" data-key="h">${n ? `${plural(n, 'photo')} on your computer` : 'No photos were added'}</h2><p class="ui-muted">You can close this page. The code no longer works.</p>${n ? `<ul class="sent">${all.map(sentRow).join('')}</ul>` : ''}`; },
+  ended: () => `<h2 tabindex="-1" data-key="h">This page has ended</h2><p class="ui-muted">Photos marked as on your computer are safe there. To add more, press Use your phone in the form and scan the new code.</p>`,
+};
+let wasAt = '';
+function drawPhone() {
+  const el = $('#phone'), at = phone.at, inside = el.contains(document.activeElement); el.classList.toggle('is-camera', at === 'camera' || at === 'taken');
+  if (at === 'type' && wasAt === 'type') return; // never draw over somebody who is typing
+  put(el, PAGES[at](), () => $('h2', el)); if (at !== wasAt) { el.scrollTop = 0; if (inside) (at === 'type' ? $('#typed') : $('h2', el))?.focus({ preventScroll: true }); } wasAt = at;
+}
+function openTyped() {
+  const said = $('#typed').value.toUpperCase().replace(/[^A-Z]/g, ''), is = code().replace('-', ''), old = CODES.some((c, i) => i < turn && c.replace('-', '') === said);
+  if (said === is && link === 'waiting') return connect();
+  const e = $('#typed-e'); e.hidden = false; e.innerHTML = `${ui.icon('alert', 'sm')}<span>${!said ? 'Type the six letters.' : old || said === is ? 'This code has ended. Get a new one on your computer.' : 'No such code. Check the letters on your computer.'}</span>`; $('#typed').setAttribute('aria-invalid', 'true'); $('#typed').focus(); ui.say(e.textContent);
+}
+
+/* ----- the form open on a phone: its own camera, no code ----- */
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--full" id="cam" aria-label="Camera"><div class="ui-dialog__body"><div class="page is-camera" id="cam-in"></div></div></dialog>');
+const camAt = (at) => { delete shown['cam-in']; put($('#cam-in'), PAGES[at]()); $(at === 'camera' ? '.shutter' : '[data-act="use"]', $('#cam-in')).focus(); };
+
+let gone = 0;
+const ACTS = {
+  async choose(b) { if (left() < 1) return ui.say('All places are used. Remove a photo first.'); const all = await chooseFiles({ title: 'Choose files', files: SAMPLES, many: true, by: b }); if (all.length) add(all); },
+  phone() { error = ''; if (left() < 1 && link === 'closed') return ui.say('All places are used. Remove a photo first.'); link === 'closed' ? openLink() : finish(); },
+  close() { finish(true); }, done() { finish(true); }, new() { newCode(); $('[data-key="phone"]')?.focus(); },
+  remove(b) { if (performance.now() - gone < 350) return; gone = performance.now(); // the second half of a double press would take the next file
+    const f = files.find((o) => o.id === +b.dataset.f), at = files.indexOf(f), was = f.state; drop(f); files.splice(at, 1); saved = false; error = ''; draw(); const next = files[at] ?? files[at - 1]; $(next ? `[data-key="x${next.id}"]` : '[data-key="choose"]')?.focus();
+    if (was === 'done') ui.toast(`${f.name} removed`, { action: 'Undo', onAction() { if (left() < 1) return; files.splice(Math.min(at, files.length), 0, f); draw(); } }); else ui.say(`${f.name} left out.`); },
+  camera(b) { if (left() < 1) return ui.say('All places are used. Remove a photo first.'); ui.open('cam', b); camAt('camera'); },
+  scan() { connect(); }, type() { phone = { at: 'type' }; drawPhone(); $('#typed').focus(); }, open() { openTyped(); },
+  camera2() { if (left() < 1) return; phone = { at: 'camera' }; drawPhone(); $('#phone .shutter').focus(); }, gallery() { if (left() < 1) return; phone = { at: 'gallery', picks: new Set() }; drawPhone(); },
+  shoot(b) { if (b.closest('#cam')) return camAt('taken'); phone = { at: 'taken' }; drawPhone(); $('#phone [data-act="use"]').focus(); }, retake(b) { if (b.closest('#cam')) return camAt('camera'); ACTS.camera2(); },
+  use(b) { if (b.closest('#cam')) { ui.close('cam'); add([shot()]); } else send([{ ...shot(), from: 'phone' }]); },
+  back(b) { if (b.closest('#cam')) return ui.close('cam'); phone = { at: live() ? 'page' : 'start' }; drawPhone(); },
+  pick(b) { if (b.getAttribute('aria-disabled')) return; const i = +b.dataset.i; phone.picks.has(i) ? phone.picks.delete(i) : phone.picks.add(i); drawPhone(); },
+  send() { send([...phone.picks].map((i) => roll(i))); }, 'phone-done'() { finish(); },
+  late() { runOut(); }, lose() { lose(); },
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b) ACTS[b.dataset.act](b); });
+$('#phone').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'typed') openTyped(); });
+$('#link').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !live()) finish(true); });
+$('#words').addEventListener('input', () => { if (saved) { saved = false; draw(); } });
+$('#save').onclick = () => { if (tried || saved) return; tried = true; draw(); };
+onStep = (f) => { for (const bar of $$(`[data-bar="${f.id}"]`)) bar.value = f.part; for (const t of $$(`[data-part="${f.id}"]`)) t.textContent = partText(f); };
+onChange = () => { if (live()) wind(); draw(); };
+
+/* ----- for trying: what cannot be waited for ----- */
+function drawTry() { put($('#try'), link === 'waiting' || live() ? `<span>To try:</span>${B('late', 'Let 10 minutes pass', { cls: 'ui-btn--sm' })}${live() ? B('lose', link === 'lost' ? 'Bring the phone back' : 'Cut the phone’s connection', { cls: 'ui-btn--sm' }) : ''}` : '', () => $('[data-key="phone"]') ?? $('#phone h2')); }
+function view(name) { document.body.dataset.view = name; $$('#views button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === name)); }
+$('#views').addEventListener('ui:change', (e) => { view(e.detail.value); if (e.detail.value === 'page' && (link === 'closed' || link === 'waiting')) { openLink(true); connect(); } });
+small.addEventListener('change', () => { shown = {}; draw(); });
+
+/* ----- states ----- */
+const START = {
+  default() { openLink(true); if (small.matches) connect(); }, closed() {},
+  connected() { openLink(true); connect(); files.push(roll(0, { state: 'done', part: 1, trip: 0 }), roll(1, { state: 'done', part: 1, trip: 0 }), roll(2, { part: .55, trip: 0 })); },
+  'phone-lost'() { START.connected(); link = 'lost'; }, expired() { openLink(true); link = 'expired'; clearTimeout(timer); },
+};
+(START[ui.state] ?? START.default)();
+if (ui.state === 'closed') view('form');
+files.filter((f) => f.state === 'new').forEach(upload); draw();
+if (ui.state === 'connected') { clockHeld = true; for (const ev of ['pointermove', 'pointerdown', 'keydown']) addEventListener(ev, () => { clockHeld = false; }, { once: true }); }
+</script>
+</body>
+</html>

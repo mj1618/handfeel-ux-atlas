@@ -34,7 +34,7 @@
   .more { display: grid; place-items: center; padding-top: var(--sp-2); }
   .fsum { display: grid; grid-template-columns: repeat(3, auto); gap: 0 var(--sp-6); margin-right: auto; align-items: end; } .fsum span { display: block; font-size: var(--fs-13); color: var(--text-muted); } .fsum b { font-variant-numeric: tabular-nums; } .find-list { max-height: 330px; overflow: auto; border-block: 1px solid var(--line); margin-top: var(--sp-3); }
   .doc { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 48px; padding: 6px 4px; border-bottom: 1px solid var(--line); cursor: pointer; } .doc:last-child { border: 0; } .doc:hover { background: var(--wash-1); } .doc:has(:checked) { background: var(--wash-accent); } .doc .sum { text-align: right; }
-  .diffway { margin-top: var(--sp-3); } #find .ui-dialog__foot { flex-wrap: wrap; }
+  .diffway { margin-top: var(--sp-3); min-height: 64px; } #find .ui-dialog__foot { flex-wrap: wrap; }
   @media (max-width: 860px) { .cols { display: none; } .pair { grid-template-columns: minmax(0, 1fr); } .half--bank { border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--bg); border-bottom: 0; } .pair > .mid { order: 3; } .half--bank, .half--book { grid-row: auto; } .half--book { border-radius: 0; border-bottom: 0; } .mid { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-top: 0; padding-top: 4px; border-radius: 0 0 var(--r-lg) var(--r-lg); } .half--none { border-style: solid; border-color: var(--line); } .pairs { gap: var(--sp-5); } }
   @media (max-width: 640px) { .bal > div { padding: var(--sp-3) 10px; } .bal dd { font-size: var(--fs-16); line-height: 24px; } .ui-toolbar .ui-tabs { flex: 1 0 100%; } .ui-toolbar .ui-btn { width: 100%; } .was { grid-template-columns: 20px minmax(0, 1fr) auto; } .was .sum { display: none; } .half .ui-choice { min-height: 44px; align-items: center; } .codeit { grid-template-columns: minmax(0, 1fr); } .fsum { gap: 0 var(--sp-4); width: 100%; justify-content: space-between; } #find .ui-dialog__foot .ui-btn { flex: 1; } .find-list { max-height: 44vh; } }
 </style>
@@ -188,7 +188,7 @@ document.addEventListener('click', (e) => { const a = e.target.closest('[data-aw
 let view = 'all', shown = 12, finding = null, picked = new Set();
 const done = new Map(), keep = new Set(), choice = {}; // done: line id -> what it became; keep: settled in this visit, so the row stays where it is
 const DOUBT = {
-  twice: () => ({ head: 'Kitchen equipment', why: 'Same shop, sum and day as the line above. Charged twice?', opts: ['A second purchase', 'Charged twice, ask for it back'] }),
+  twice: () => ({ head: 'Kitchen equipment', why: 'Same shop, sum and day as another line. Charged twice?', opts: ['A second purchase', 'Charged twice, ask for it back'] }),
   currency: () => ({ doc: '99', extra: ['Exchange difference', '$1.24'], why: 'The bill is for US$49.00, and the rate moved.', opts: [] }),
   short: () => ({ doc: '1190', why: '$6.00 less than the invoice.', opts: ['Leave $6.00 owing', 'Write off $6.00'] }),
   which: () => ({ head: 'Two invoices for this sum', why: 'The bank text names no invoice.', opts: ['INV-1188, 3 Nov', 'INV-1196, 10 Nov'] }),
@@ -219,15 +219,21 @@ function head() {
   $('#bulk').hidden = !sure.length || view === 'doubt'; $('#bulk').textContent = `OK all ${sure.length} sure matches`;
 }
 function draw() {
-  head(); const q = queue(), left = LINES.some((l) => !done.has(l.id));
+  const q = queue(), left = LINES.some((l) => !done.has(l.id));
   $('.cols').hidden = !q.length; $('#tools').hidden = !left && !keep.size;
-  $('#pairs').innerHTML = q.slice(0, shown).map(row).join('');
+  $('#pairs').innerHTML = q.slice(0, shown).map(row).join(''); head(); more();
+}
+/** Under the list: more lines, or the proof that it is finished, where the last press was */
+function more() {
+  const q = queue(), left = LINES.some((l) => !done.has(l.id));
   $('#more').innerHTML = q.length > shown ? `<button class="ui-btn" type="button" id="moreB">Show ${Math.min(20, q.length - shown)} more</button>`
-    : !left && !keep.size ? `<div class="ui-empty"><i data-ui-art="done"></i><h3>Bank and books agree</h3><p>All 63 lines of November are reconciled. The next lines come in tomorrow morning.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-undoall>Look through the 63 lines</button></div></div>`
+    : !left && keep.size ? `<div class="ui-empty"><h3>Bank and books agree</h3><p>Both stand at ${ui.money(CLOSING / 100)}. All 63 lines of November are reconciled.</p></div>`
+    : !left ? `<div class="ui-empty"><i data-ui-art="done"></i><h3>Bank and books agree</h3><p>All 63 lines of November are reconciled. The next lines come in tomorrow morning.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-undoall>Look through the 63 lines</button></div></div>`
     : !q.length ? '<div class="ui-empty"><h3>No choices left here</h3><p>The rest have a sure match.</p></div>' : '';
 }
-const swap = (l) => { const el = $(`#r-${l.id}`); if (!el) return; const t = document.createElement('template'); t.innerHTML = row(l); el.replaceWith(t.content.firstChild); head(); };
-function settle(l, rec, quiet) { const el = $(`#r-${l.id}`), h = el?.offsetHeight; done.set(l.id, { ...rec, h: innerWidth > 860 ? h : 48 }); keep.add(l.id); if (!quiet) { swap(l); ui.say(`${l.who}: ${rec.text}`); } }
+const swap = (l) => { const el = $(`#r-${l.id}`); if (!el) return; const t = document.createElement('template'); t.innerHTML = row(l); el.replaceWith(t.content.firstChild); head(); more(); };
+function settle(l, rec, quiet) { const el = $(`#r-${l.id}`), h = el?.offsetHeight; done.set(l.id, { ...rec, h: innerWidth > 860 ? h : 48 }); keep.add(l.id); if (quiet) return; swap(l); if (LINES.some((x) => !done.has(x.id))) { ui.say(`${l.who}: ${rec.text}`); return; }
+  $$('#pairs .was').forEach((w) => w.style.setProperty('--keep', '48px')); done.forEach((d) => { d.h = 48; }); $('#more').scrollIntoView({ block: 'nearest' }); ui.say(`${l.who}: ${rec.text}. Bank and books agree at ${ui.money(CLOSING / 100)}`); }
 function result(l) {
   const c = choice[l.id];
   if (!l.doubt) return { docs: l.docs.filter((d) => d !== '1193' || l.code.endsWith('2')), text: l.acc ? `${l.acc}` : `matched to ${label(l)}` };
@@ -258,7 +264,7 @@ $('#fok').onclick = () => { const w = $('#fw')?.value, names = [...picked].map((
 /* ---- presses ---- */
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.ok) { const l = line(d.ok), list = $$('[data-ok]:not(:disabled)'), next = list[list.indexOf(b) + 1]; settle(l, result(l)); (e.detail === 0 ? next : null)?.focus(); if (e.detail) $(`[data-undo="${l.id}"]`)?.focus({ preventScroll: true }); }
+  if (d.ok) { const l = line(d.ok), list = $$('[data-ok]:not(:disabled)'), next = list[list.indexOf(b) + 1]; settle(l, result(l)); if (!e.detail) (next || $(`[data-undo="${l.id}"]`))?.focus(); else $(`[data-undo="${l.id}"]`)?.focus({ preventScroll: true }); }
   if (d.undo) { done.delete(d.undo); keep.delete(d.undo); const l = line(d.undo); swap(l); $(`[data-ok="${l.id}"]`)?.focus({ preventScroll: true }); ui.say('Undone'); }
   if (d.find) openFind(d.find, line(d.find).doubt ? [] : line(d.find).docs);
   if (d.change) { const l = line(d.change); choice[l.id] = { acc: l.acc }; l.doubt = 'pick'; swap(l); $(`[data-acc="${l.id}"]`)?.focus(); }

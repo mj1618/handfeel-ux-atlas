@@ -89,8 +89,8 @@ Tiles stack in one column with two lines each and no fixed height. Status stays 
 
 ## Tested by agents, not by people
 
-- Feel: Plain and calm. Nothing is explained and nothing needs to be, and every answer was one press away.
-- Reached 10 of 10 goals, 1 presses on average, ease 6.5 of 7
-- Easy: Every goal in one press at both widths; Own tasks come before those of others
-- Hard: Overdue tasks are only a small link; From one tool to the next you go back here first
+- Feel: Plain and calm. Nothing is explained and nothing needs to be, and no answer was more than one press away.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 6.2 of 7
+- Easy: No goal took more than one press at either width; What is left of the budget can be read in the tile
+- Hard: On a phone the budget is the last tile, almost two screens down; From one tool to the next you go back here first
 - Verdict: ship

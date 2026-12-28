@@ -93,7 +93,9 @@ The panel covers the whole screen, opened by "Assistant" in the bar at the top. 
 
 - [Chat with a history sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/ai-assistant-pages/chat-with-history-sidebar.md): One conversation fills the page. All earlier ones are in a list at the side.
 - [Layout with right side panel](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/with-a-side-helper.md) in App shells: Notes, customer and history beside the page, in a panel you open and close.
+- [AI approvals and permissions](https://mj1618.github.io/handfeel-ui-library/index/types/ai-permissions.md): Let an AI assistant do work for you, and be asked before it does something that matters.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
+- [Writing and filling-in help](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help.md): Let someone get help with words or form fields right where they type, and stay in charge of the result.
 
 ## Tested by agents, not by people
 

@@ -106,8 +106,8 @@ The invoice is on top, redrawn in one column so that it stays readable. Every pa
 ## Tested by agents, not by people
 
 - Feel: Like correcting the invoice itself. You press what is wrong, type, and see what else moves.
-- Reached 10 of 10 goals, 2.1 presses on average, ease 6.3 of 7
-- Easy: Extra task, three wrong lines of a bill: 4 presses at 1280 px and 7 at 390, with one Save; The first press was right for every goal, because the target is the text you want to change; A new delivery price changed tax and total at once, and all three were tinted; Several parts wait together for one Save; Pressing the customer or the items explains that they come from the order
-- Hard: Undo after a Save with several changes takes all of them back; Settings that never print are only in the list, below what fits on the first screen; On a phone about half of the invoice is covered while a part is open
-- Still open: While you type a value that cannot be accepted, the invoice stays as it was and says nothing until you leave the field or save; The other options of this type accept only whole dollars; this one takes cents
+- Reached 14 of 14 goals, 2.9 presses on average, ease 6.2 of 7
+- Easy: The first press was right for every goal, because the target is the text you want to change; A new shipping price changed tax and total at once, and all three were tinted; Several parts wait together for one Save; Pressing the customer explains that the name comes from the order; A long store name wrapped without breaking the invoice
+- Hard: Undo after a Save with several changes takes all of them back; Settings that never print are only in the list, below what fits on the first screen; On a phone about half of the invoice is covered while a part is open, and the field needs a tap of its own
+- Still open: While you type a value that cannot be accepted, the invoice stays as it was and says nothing until you leave the field or save
 - Verdict: ship

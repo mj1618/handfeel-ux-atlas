@@ -38,10 +38,10 @@ Rebuild it with the product's own components.
 - In production, waiting times are the average of the last 15 minutes, rounded up, refreshed every minute. If there is no figure, leave the line out. The demo uses fixed figures.
 - The reply time is worked out from opening hours, not from a fixed promise: four opening hours after now, across nights, weekends and holidays, written as a clock time ("by 10:20 am tomorrow").
 - The message form asks for a name, an email address or phone number in one field, one optional detail and the message. Fields are checked when left and on Send; the first wrong one gets the focus.
-- After Send the form gives way to a receipt: who has it, by when an answer usually comes, where it goes, a reference and the text itself. Add something extends the same message. The same text sent again is stopped with the first reference.
+- After Send the form gives way to a receipt: who has it, by when an answer usually comes, where it goes, a reference and the text itself. Add something extends the same message. The same text sent again is stopped with the first reference. The title of the window becomes "We have your message", so there is one heading.
 - The window with a half-written message does not close on a press outside, and the text is still there when it is opened again.
 - A press on a phone number opens the dialler on a phone. On a computer it copies the number and says so.
-- Request a callback offers as soon as possible, one window later today and two tomorrow.
+- Request a callback offers as soon as possible, one window later today and two on the next open day, all inside opening hours. When closed, only that day. Asked again, it keeps the number and says which call it replaces.
 
 ## States
 
@@ -49,7 +49,7 @@ Rebuild it with the product's own components.
 - Busy: longer waits, "longer than usual" beside them, the call back leads
 - Closed: Send a message leads, phone, chat and visit go to the end with their opening time, and the number stays readable
 - Call arranged: a line above the grid
-- Sent: receipt in the window, and Send a message shows the receipt again when opened
+- Sent: receipt in the window. After closing it, the card says "Sent, reference WB-4471" and its button is See your message
 
 ## Keyboard
 
@@ -90,9 +90,8 @@ Cards become rows with a line between: name at the left, figure at the right, wh
 
 ## Tested by agents, not by people
 
-- Feel: Like a departures board: the eye goes to the big waiting times and picks one.
-- Reached 8 of 10 goals, 1.4 presses on average, ease 4.5 of 7
-- Easy: Comparing the waits of phone, chat, call back and message; Knowing what to do when the phones are busy or closed, because the filled button moves; Hitting the right button on a phone, where each way is one row
-- Hard: Questions about another day, because the cards are about now; Telling the emergency card from the others at a glance on a computer; Knowing which team reads the message
-- Still open: The receipt is only in the window. After closing it, the page shows no sign of the message until Send a message is pressed again.
+- Feel: A departures board. The large waiting times are compared in one look, and one filled button says where to go.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 4.6 of 7
+- Easy: Comparing the waits of phone, chat, call back and message; Knowing the best way when phones are busy or closed: the filled button moves; Working with the keyboard: one stop for each card
+- Hard: Questions about another day: the hours stand below six cards; Seeing that the emergency card is the important one, as all cards look the same; Knowing which team reads the message
 - Verdict: ship

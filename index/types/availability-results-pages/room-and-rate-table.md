@@ -4,11 +4,11 @@
 Flights or rooms down, rates across: press the price with the conditions you want.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Hotels, one airline or rail company, car classes: few things to choose, each with two to four rates
 - Avoid when: Many sellers with different rules, or more than about four rates
-- Gains: Conditions are said once and hold for the whole column; The step up to a refund or a bag can be seen for every row; Nothing opens and closes: press a price, press Continue; The same page sells flights and rooms
+- Gains: Conditions are said once and hold for the whole column; The step up to a refund or a bag can be seen for every row, and the lowest of each column is marked; Nothing opens and closes: press a price, press Continue; The same page sells flights and rooms
 - Costs: Needs rates that mean the same in every row; Much to read for people who only want the cheapest; Long on a phone: three buttons for each row
 - Seen in: Virgin Australia (Lite, Choice, Flex and Business side by side with their rules), TravelBank (one hotel’s rooms by cancellation and payment)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/room-and-rate-table.html (add `?state=chosen`, `?state=rooms`, `?state=too-small`, `?state=price-changed`, `?state=none`)
@@ -61,10 +61,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: search, filters, order, then every price
-- Arrow keys: from price to price, across and down, past cells that are sold out
+- Tab: search, filters, order, then one stop for all prices, then the bar with “Continue”
+- Arrow keys: from price to price, across and down, past cells that are sold out. Tab comes back to the price last used
 - Enter or Space: choose or take back
-- The bar follows the table in tab order
+- After “Choose another flight” focus is on the chosen price
 
 ## On a phone
 
@@ -97,3 +97,11 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md) in Pricing and plan pickers: Two to four plans side by side, each with price, limits and a button.
 - [Photo gallery with booking box](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/photo-gallery-with-booking-box.md) in Property and rental listing pages: Pictures on top, text below, and a box beside it with your dates and the total.
 - [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md) in Product pages: Every size and colour is a row. Type how many of each, then add all at once.
+
+## Tested by agents, not by people
+
+- Feel: Calm and complete: every price and every condition is on the page, so nothing has to be opened. Long on a phone.
+- Reached 8 of 10 goals, 2.7 presses on average, ease 4.8 of 7
+- Easy: The cheapest refundable price: 2 presses against 8 to 12 elsewhere; A price with a bag needs no filter
+- Hard: Much scrolling on a phone, with one flight in each block of about 170 px; Finding a cheaper day
+- Verdict: ship

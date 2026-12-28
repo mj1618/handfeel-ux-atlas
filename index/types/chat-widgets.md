@@ -3,60 +3,60 @@
 
 Let a visitor ask for help from any page and get an answer, now or later.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: live chat, support chat, chat bubble, messenger widget, help widget, chatbot, customer service chat, web messenger, contact widget, support widget, in-app support, beacon.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people can answer within minutes during the day: **Chat bubble with messenger window** (`launcher-messenger`). Visitors ask in their own words and carry on browsing.
-- If you have good articles and most questions repeat: **Help widget with search first** (`help-first-widget`). Most people leave with an answer, and a person stays one press away.
-- If many people wait for the same few lookups: **Chatbot with handover to a person** (`bot-to-human`). The bot does the lookup and collects the facts before a person joins.
-- If most questions are about one order, booking or invoice: **Contextual help on an order** (`contextual-help`). It knows the record, so nobody types a number or explains.
+- If people can answer within minutes during the day: **Chat bubble with messenger window** (`launcher-messenger`). Two presses to an answer in their own words, and it follows them from page to page.
+- If you have good articles and most questions repeat: **Help widget with search first** (`help-first-widget`). The state of the order shows after one press, and a person is always in the foot.
+- If many people wait for the same few lookups: **Chatbot with handover to a person** (`bot-to-human`). The bot does the lookup, and the person starts with the facts instead of asking again.
+- If most questions are about one order, booking or invoice: **Contextual help on an order** (`contextual-help`). The only one that settles it on the spot, with a date and Undo, and nobody has to be there.
 - If nobody answers at night or at weekends: **Leave a message when closed** (`offline-message`). A form with a promised time is better than a silent chat. Pair it with any of the others.
 - If help means steps to do on the page itself: **Docked support panel** (`side-panel-chat`). The instructions stay beside the page and never cover it.
 
 ## Compare
 
-| Option | You start with | A person must be there | Covers the page | Good for | On a phone | Work to build |
+| Option | You start with | A person must be there | Covers the page | If you walk away | On a phone | Work to build |
 |---|---|---|---|---|---|---|
-| Chat bubble with messenger window | Writing a message | Yes, within minutes | A corner | Any question, before buying too | Almost full screen | Medium, often bought in |
-| Help widget with search first | A search and three articles | Only for the rest | A corner | Repeated questions | Almost full screen | Medium, plus writing articles |
-| Chatbot with handover to a person | Pressing an answer | Only after the handover | A corner | Lookups in high volume | Almost full screen | High: answers, lookups, handover |
-| Contextual help on an order | Choosing the problem | Only for the rest | Nothing, it opens inline | One order or booking | Same, inside the page | High: rules for each problem |
-| Leave a message when closed | A short form | No | A corner | Nights, weekends, small teams | Almost full screen | Low |
-| Docked support panel | Writing a message | Yes, within minutes | Nothing, the page narrows | Steps in complex products | Half sheet, folds to bar | High: the page must adapt |
+| Chat bubble with messenger window | Writing a message | Yes, within minutes | A corner | Count on button, chat by email | Almost full screen | Medium, often bought in |
+| Help widget with search first | A search and three articles | Only for the rest | A corner | Answer goes to your email | Almost full screen | Medium, plus writing articles |
+| Chatbot with handover to a person | Pressing an answer | Only after the handover | A corner | Place kept, answer by email | Almost full screen | High: answers, lookups, handover |
+| Contextual help on an order | Choosing the problem | No, only for rare problems | Nothing, it opens inline | Settled already, or by email | Same, inside the page | High: rules for each problem |
+| Leave a message when closed | A short form | No | A corner | Made for it: email, receipt | Almost full screen | Low |
+| Docked support panel | Writing a message | Yes, within minutes | Nothing, the page narrows | Count on Support, and email | Half sheet, folds to bar | High: the page must adapt |
 
 ## Options
 
 ### 1. Chat bubble with messenger window (`launcher-messenger`)
 
-A round button in the corner opens a small chat that stays open as you browse. Best for: Shops and products with people who answer within minutes, for questions of every kind, before and after buying. Avoid when: Nobody can answer the same day, or most questions have the same few answers.
+A round button in the corner opens a small chat that stays open as you browse. Best for: Shops and products with people who answer within minutes, for questions of every kind, before and after buying. Avoid when: Nobody can answer the same day, or most questions have the same few answers. In the test: Like texting the shop: two presses give the new date and a promise, and the chat waits in the corner.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/launcher-messenger.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/launcher-messenger.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/launcher-messenger-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/launcher-messenger.html)
 
 ### 2. Help widget with search first (`help-first-widget`)
 
-Opens on a search and articles for this page. A person is one press below. Best for: Products and shops with thirty or more good articles and many repeated questions. Avoid when: There are few articles, they are out of date, or most questions are about one person’s own case.
+Opens on a search and articles for this page. A person is one press below. Best for: Products and shops with thirty or more good articles and many repeated questions. Avoid when: There are few articles, they are out of date, or most questions are about one person’s own case. In the test: The answer is on the first screen before you search, and the way to a person never leaves the foot.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/help-first-widget.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/help-first-widget.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/help-first-widget-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/help-first-widget.html)
 
 ### 3. Chatbot with handover to a person (`bot-to-human`)
 
-A bot asks short questions, looks things up, then passes it all to a person. Best for: Hundreds of chats a day, where most are the same few lookups: where is it, how do I return it. Avoid when: Problems are sensitive, rare or upsetting, or the bot cannot look anything up and would only delay people.
+A bot asks short questions, looks things up, then passes it all to a person. Best for: Hundreds of chats a day, where most are the same few lookups: where is it, how do I return it. Avoid when: Problems are sensitive, rare or upsetting, or the bot cannot look anything up and would only delay people. In the test: Pressing answers is quick, and the person starts with the facts, but a promise takes the longest here.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/bot-to-human.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/bot-to-human.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/bot-to-human-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/bot-to-human.html)
 
 ### 4. Contextual help on an order (`contextual-help`)
 
-Press Get help on the order itself, pick the problem and choose a solution there. Best for: Orders, bookings, deliveries and invoices, where most questions are about one record that you already know. Avoid when: Visitors are not signed in, ask before they buy, or the rules for refunds and replacements are not settled.
+Press Get help on the order itself, pick the problem and choose a solution there. Best for: Orders, bookings, deliveries and invoices, where most questions are about one record that you already know. Avoid when: Visitors are not signed in, ask before they buy, or the rules for refunds and replacements are not settled. In the test: The only one that ends with it settled: choose a new parcel, see the day it comes, and undo if wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/contextual-help.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/contextual-help.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/contextual-help-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/contextual-help.html)
 
 ### 5. Leave a message when closed (`offline-message`)
 
-Outside hours the chat becomes a short form that says when the answer comes. Best for: Small teams with opening hours, as the night side of any other chat. Avoid when: Somebody answers around the clock, or the problem cannot wait: then show a phone number first.
+Outside hours the chat becomes a short form that says when the answer comes. Best for: Small teams with opening hours, as the night side of any other chat. Avoid when: Somebody answers around the clock, or the problem cannot wait: then show a phone number first. In the test: Honest about being closed: one message, a time for the answer and a receipt, but nothing is decided tonight.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/offline-message.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/offline-message.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/offline-message-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/offline-message.html)
 
 ### 6. Docked support panel (`side-panel-chat`)
 
-Support opens as a column beside the page, so you follow steps while reading. Best for: Complex products where help means doing something on the page: accounting, admin, set-up. Avoid when: Simple public sites, short questions, or pages that cannot get narrower.
+Support opens as a column beside the page, so you follow steps while reading. Best for: Complex products where help means doing something on the page: accounting, admin, set-up. Avoid when: Simple public sites, short questions, or pages that cannot get narrower. In the test: Page and help side by side, and steps tick off as you do them. Much for a small question, good for a task.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/chat-widgets/side-panel-chat.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/side-panel-chat.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/previews/side-panel-chat-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/crm-support/chat-widgets/side-panel-chat.html)
 
 ## Pitfalls
@@ -67,9 +67,36 @@ Support opens as a column beside the page, so you follow steps while reading. Be
 - No way to a person, or one that appears only after three failed answers.
 - Asking for name, email and topic before the first message. Ask for the email after it, and never from somebody who is signed in.
 - Losing the chat on a page change or reload. Keep it on the server and show it again.
-- A wait with no figure. Say "about 4 minutes", and what happens if they leave.
+- A wait with no figure. Say "about 4 minutes", and to which email the answer goes if they leave.
 - Making people repeat to the person what they told the bot or the form.
 - The corner button as the only way in. Many never notice it, so link it from the footer, the help page and the order too.
+
+## Test results
+
+agent-driven browser session, same goals on every option. Presses count from a closed widget (the fourth goal: from an open chat) and leave out typed letters. Goals whose flow was changed by a fix were done again. The counts of the others come from the first run., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for People are there to answer, and questions can be about anything: **Chat bubble with messenger window**. Date and promise after two presses, and the chat came along to other pages. The safest first choice.
+- Best for Most questions repeat, or you want fewer chats: **Help widget with search first**. The new date showed after one press, the fewest of the corner widgets, and a person was still two presses away.
+- Best for Help is about one order, booking or invoice: **Contextual help on an order**. The only one that settled the late parcel on the spot: four presses to a new one with a date, and no person needed.
+- Best for Very many chats about the same lookups: **Chatbot with handover to a person**. Two presses to the date, and the person began with order, problem and day already listed. A promise took four presses and a wait.
+- Best for The hours when nobody answers: **Leave a message when closed**. Two presses to a receipt with time and email. Use it as the night side of another option: it was the only one without a commitment.
+- Best for Help means doing steps on a page: **Docked support panel**. Nothing was covered at 1280 px and the steps ticked themselves off. Too much for one short question.
+
+Goals:
+1. The stuff I bought should have been here days ago. When will I really have it?
+2. Waiting is no good. Get the shop to commit to doing something about it.
+3. I want a real human on this, and to know how long that takes.
+4. Look at something else in the shop, then go back to what was said.
+5. I have to go now. Be sure the reply still finds me.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Chat bubble with messenger window | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 5.8 | 0 |
+| Help widget with search first | 5/5 | 2 | 5/5 | 6.2 | 5/5 | 2.8 | 5/5 | 5.8 | 0 |
+| Chatbot with handover to a person | 5/5 | 2.2 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 5.6 | 0 |
+| Contextual help on an order | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 6 | 0 |
+| Leave a message when closed | 4/5 | 1.6 | 5/5 | 5 | 4/5 | 2 | 5/5 | 4.8 | 0 |
+| Docked support panel | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 2.2 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 

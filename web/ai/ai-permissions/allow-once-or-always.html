@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allow once or always</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus, h3:focus, .was:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .facts { display: grid; } .facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 2px var(--sp-3); padding: 5px 0; line-height: 20px; } .facts dt { color: var(--text-muted); } .facts dd { overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .letter { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 22px; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  /* ---- the chat ---- */
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+  .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; }
+  .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was.is-read { color: var(--text-muted); font-size: var(--fs-13); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); cursor: text; } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .box--line { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  /* ---- this option ---- */
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 48px; display: grid; gap: 40px; }
+  .window { width: 100%; max-width: 680px; margin: 0 auto; display: grid; gap: var(--sp-6); padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .window .talk { min-height: 400px; }
+  .ask { display: grid; gap: var(--sp-3); padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .ask h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); text-wrap: balance; } .ask .btns { margin-top: 4px; }
+  .ask .letter { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
+  .ask .words { justify-self: start; }
+  .sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px; align-items: start; } .sheet[hidden] { display: none; }
+  .sheet section { display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 14px; min-width: 0; } .cap { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); } .cap small { font-size: inherit; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .scope { width: min(320px, calc(100vw - 16px)); }
+  @media (max-width: 640px) { main { padding: 0 0 32px; } .window { border: 0; border-radius: 0; padding: 20px 16px 12px; } .window .talk { min-height: calc(100dvh - 130px); } .sheet { padding: 0 16px; } .ask .btns .ui-btn { flex: 1 1 100%; justify-content: center; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="window">
+    <div class="talk" id="talk" role="log" aria-label="Chat with the assistant"></div>
+    <form class="box box--line" id="box"><textarea id="say" rows="1" aria-label="Message to the assistant"></textarea><button class="ui-btn ui-btn--icon ui-btn--soft" aria-label="Send message"><i data-ui-icon="arrow-up"></i></button></form>
+  </div>
+  <div class="sheet" id="sheet" data-ui-when="default">
+    <section><h2 class="cap">Money <small>is asked every time, so there is no “always”</small></h2><div data-ex="money"></div></section>
+    <section><h2 class="cap">Always allowed <small>and how to take it back</small></h2><div data-ex="always"></div></section>
+    <section><h2 class="cap">Not allowed</h2><div data-ex="no"></div></section>
+    <section><h2 class="cap">Answered by a colleague <small>the question closes for everyone</small></h2><div data-ex="other"></div></section>
+    <section><h2 class="cap">Nobody answered <small>no answer means no</small></h2><div data-ex="late"></div></section>
+    <section><h2 class="cap">Not permitted at all <small>it says who can</small></h2><div data-ex="blocked"></div></section>
+  </div>
+</main>
+<script>
+  /* ---- the business: Marlowe Office Supply, with 14 overdue invoices. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+  const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  const CUSTOMERS = [
+    { id: 2031, name: 'Fernhill Dental', who: 'Dana Whitlock', mail: 'accounts@fernhilldental.example', sum: 1240, late: 12 },
+    { id: 2018, name: 'Cooper & Lane Architects', who: 'Ruben Cooper', mail: 'office@cooperlane.example', sum: 3480, late: 21 },
+    { id: 2022, name: 'Ashgrove Primary School', who: 'Helen Marsh', mail: 'office@ashgrove.example', sum: 2150, late: 18 },
+    { id: 2027, name: 'Oakfield Veterinary Clinic', who: 'Tom Oakley', mail: 'accounts@oakfieldvet.example', sum: 1095, late: 15 },
+    { id: 2029, name: 'Baxter Plumbing', who: 'Lee Baxter', mail: 'lee@baxterplumbing.example', sum: 965, late: 14 },
+    { id: 2033, name: 'St Mary’s Primary School Parents and Friends Association', who: 'Joanne Petrou', mail: 'treasurer@stmarys-pfa.example', sum: 324, late: 10 },
+    { id: 2034, name: 'Lindqvist Legal', who: 'Maja Lindqvist', mail: 'maja@lindqvistlegal.example', sum: 780, late: 9 },
+    { id: 2035, name: 'Tran Family Bakery', who: 'Kim Tran', mail: 'hello@tranbakery.example', sum: 268.75, late: 9 },
+    { id: 2036, name: 'Riverside Physiotherapy', who: 'Amir Sadeghi', mail: 'billing@riversidephysio.example', sum: 412.5, late: 8 },
+    { id: 2039, name: 'Meridian Travel', who: 'Grace Okoro', mail: 'accounts@meridiantravel.example', sum: 540, late: 7 },
+    { id: 2040, name: 'Harbour Cafe', who: 'Nina Rossi', mail: 'nina@harbourcafe.example', sum: 186.4, late: 8 },
+    { id: 2009, name: 'Kestrel Print Studio', who: 'Paul Hendry', mail: 'paul@kestrelprint.example', sum: 4920, late: 34 },
+    { id: 2015, name: 'Brightwater Gym', who: 'Sofia Lang', mail: 'accounts@brightwatergym.example', sum: 1610, late: 26 },
+    { id: 2012, name: 'Holt & Daughters Builders', who: 'Erin Holt', mail: '', sum: 2875, late: 30 },
+  ];
+  const cust = (id) => CUSTOMERS.find((c) => c.id === id), first = (c) => c.who.split(' ')[0];
+  const subject = (c) => `Invoice INV-${c.id} is ${c.late} days overdue`;
+  const letter = (c) => `Hello ${first(c)},\n\nInvoice INV-${c.id} for ${money(c.sum)} was due on ${day(-c.late)} and is still open. Could you pay it by Monday 4 January? If your payment is already on its way, please ignore this email.\n\nThank you,\nPriya Nair\nMarlowe Office Supply`;
+
+  /* ---- this option ---- */
+  const TIME = '10:14 am'; let n = 0, always = '', pending = null, run = 0;
+  const wait = (f, ms) => { const r = run; setTimeout(() => r === run && f(), ms); };
+  /* What is asked: an email or a refund. The words name the act, never the tool. */
+  const reminder = (c) => ({ title: `Send an email to ${c.name}?`, rows: [['To', `${c.who}<small>${c.mail}</small>`], ['Subject', subject(c)]], text: letter(c), done: `Email sent to ${c.name}, ${TIME}`, no: `You did not allow the email to ${c.name}. Nothing was sent.`, scope: 'Payment reminders' });
+  const REFUND = { title: 'Refund $40.00 to Harbour Cafe?', rows: [['For', 'Delivery fee, charged twice<small>Invoice INV-2040</small>'], ['Paid to', 'Card ending 4471']], yes: 'Refund $40.00', note: 'Cannot be undone. Money is asked every time.', done: `$40.00 refunded to Harbour Cafe, ${TIME}`, no: 'You did not allow the refund. No money was moved.' };
+  /* One question. state: ask, once, chat, every, no, other, late, blocked */
+  function ask(host, q, state = 'ask', after) {
+    const id = `q${++n}`, el = document.createElement('div'); let open = false, on = state === 'chat' || state === 'every', went = state !== 'ask', born = performance.now(); host.append(el);
+    const was = (mark, words, small = '') => `<div class="was" tabindex="-1">${icon(mark)}<div>${words}${small ? `<small>${small}</small>` : ''}</div></div>`;
+    function draw(focus) {
+      const show = q.text ? `<button class="words" type="button" data-show aria-expanded="${open}">${open ? 'Hide' : 'Show'} the message</button>` : '', full = open ? `<p class="letter">${esc(q.text)}</p>` : '';
+      el.innerHTML = state === 'ask' ? `<section class="ask" aria-labelledby="${id}"><h3 id="${id}" tabindex="-1">${esc(q.title)}</h3><dl class="facts">${q.rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${show}${full}${q.note ? `<p class="fine">${q.note}</p>` : ''}
+        <div class="btns"><button class="ui-btn ui-btn--primary" type="button" data-a="once">${q.yes || 'Allow once'}</button>${q.scope ? `<button class="ui-btn" type="button" data-ui-menu="${id}m">Always allow<i data-ui-icon="chevron-down sm"></i></button>` : ''}<button class="ui-btn ui-btn--ghost" type="button" data-a="no">Don’t allow</button></div></section>
+        ${q.scope ? `<div class="ui-menu ui-menu--sheet scope" id="${id}m" popover aria-label="Always allow"><button class="ui-menu__item" data-a="chat"><span class="ui-two ui-two--wrap"><span>In this chat</span><small>${q.scope} only, until you close it</small></span></button><button class="ui-menu__item" data-a="every"><span class="ui-two ui-two--wrap"><span>In every chat</span><small>${q.scope} only, until you change it</small></span></button></div>` : ''}`
+        : state === 'no' ? was('x', esc(q.no), '<button class="words" type="button" data-a="ask">Ask me again</button>')
+        : state === 'other' ? was('check', q.done.replace(TIME, '10:12 am'), 'Marcus Bell allowed it on his phone.')
+        : state === 'late' ? was('clock', 'Nobody answered for 24 hours, so nothing was sent.', '<button class="words" type="button" data-a="ask">Ask me again</button>')
+        : state === 'blocked' ? was('lock', 'The assistant may not delete customers.', 'Your account does not allow it. Olivia Grant is an owner and can delete Baxter Plumbing herself.')
+        : state === 'chat' || state === 'every' ? was('check', esc(q.done), on ? `${q.scope} no longer ask ${state === 'chat' ? 'in this chat' : 'in any chat'}. <button class="words" type="button" data-stop>Ask me every time</button>` : `${q.scope} ask every time again.`)
+        : was('check', esc(q.done), q.auto ? `Sent without asking, as you allowed. <button class="words" type="button" data-stop>Ask me every time</button>` : '');
+      if (focus) (el.querySelector(focus) || el.querySelector('.was'))?.focus({ preventScroll: true });
+    }
+    const answer = (a) => { if (a === 'chat' || a === 'every') { on = true; if (host === talk) always = a; } state = a; born = performance.now(); if (pending === me) { pending = null; hint(); } draw(a === 'ask' ? 'h3' : '.was'); ui.say(a === 'ask' ? q.title : el.innerText); if (a === 'ask') { if (host === talk) { pending = me; hint(); } } else if (!went) { went = true; after?.(a); } };
+    el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.show !== undefined) { open = !open; draw('[data-show]'); } if (b.dataset.stop !== undefined) { on = false; if (host === talk) always = ''; if (q.auto) state = 'chat'; q.auto = false; draw('.was'); ui.say(`${q.scope} ask every time again.`); }
+      if (b.dataset.a && performance.now() - born > 300) answer(b.dataset.a); });
+    const me = { answer, el, q }; draw(); return me;
+  }
+  /* ---- the chat ---- */
+  const talk = $('#talk'), add = (html) => { talk.insertAdjacentHTML('beforeend', html); const el = talk.lastElementChild; if (run > 1 || ui.state !== 'default') el.scrollIntoView({ block: 'nearest' }); return el; };
+  const said = (t) => add(`<p class="said">${esc(t)}</p>`), reply = (t) => { add(`<p class="reply">${t}</p>`); ui.say(t); }, read = (t) => add(`<div class="was is-read">${icon('file')}<div>${t}</div></div>`);
+  const doing = (t, f, ms = 1300) => { const el = add(`<p class="doing"><span class="ui-spinner" role="img" aria-label="Working"></span>${t}</p>`); wait(() => { el.remove(); f(); }, ms); };
+  const hint = () => { $('#say').placeholder = pending ? 'Or say what to do instead' : 'Message the assistant'; };
+  const put = (q, state, after) => { const a = ask(talk, q, state, after); if (state === 'ask') { pending = a; hint(); if (run > 1 || talk.contains(document.activeElement) || document.activeElement === document.body) a.el.scrollIntoView({ block: 'nearest' }); ui.say(q.title); } return a; };
+  const START = 'Remind Fernhill Dental about their overdue invoice, and refund Harbour Cafe the $40.00 delivery fee we charged twice.';
+  let mailed = '', paid = '';
+  const end = () => reply(`${mailed === 'no' ? 'Fernhill Dental got no email.' : 'Fernhill Dental has the reminder.'} ${paid === 'no' ? 'The refund to Harbour Cafe is still open.' : 'Harbour Cafe has the $40.00 back in 3 to 5 days.'} Baxter Plumbing is 14 days late too. Write “remind Baxter” if I should email them.`);
+  const askRefund = () => put(REFUND, 'ask', (a) => { paid = a; doing('Finishing', end, 900); }), money2 = () => doing('Preparing the refund', askRefund);
+  const mail1 = (a) => { mailed = a; if (a === 'no' && instead) { const t = instead; instead = ''; said(t); return doing('Reading', () => { reply('No email was sent. I put your words on invoice INV-2031 as a note.'); money2(); }, 900); } money2(); };
+  let instead = '';
+  $('#box').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#say'), t = f.value.trim(); if (!t) return f.focus(); f.value = '';
+    if (pending) { const p = pending, one = mailed === ''; if (one) instead = t; p.answer('no'); if (!one) { said(t); if (p.q !== REFUND) doing('Reading', () => reply('All right, nothing was sent. I will not ask about it again unless you do.'), 900); } f.focus(); return; }
+    said(t); const c = CUSTOMERS.find((x) => t.toLowerCase().includes(x.name.toLowerCase().split(' ')[0]) && x.mail);
+    doing(c ? `Reading INV-${c.id}` : 'Reading', () => { if (!c) return reply('I can send payment reminders and refunds. Name a customer, for example “remind Baxter”.'); const q = reminder(c); if (always) { q.auto = true; put(q, 'once'); } else put(q, 'ask', () => {}); }, 900); });
+  $('#say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#box').requestSubmit(); } });
+  $('.box').addEventListener('click', (e) => { if (!e.target.closest('button')) $('#say').focus(); });
+  function load() { run++; const s = ui.state; talk.innerHTML = ''; pending = null; always = ''; mailed = paid = instead = ''; said(START); read('Read INV-2031 and the last 3 emails'); const f = reminder(cust(2031));
+    if (s === 'money') { mailed = 'once'; put(f, 'once'); askRefund(); }
+    else if (s === 'denied') { mailed = 'no'; put(f, 'no', mail1); askRefund(); }
+    else if (s === 'always') { mailed = paid = 'once'; always = 'chat'; put(f, 'chat'); put(REFUND, 'once'); end(); said('Remind Baxter'); const q = reminder(cust(2029)); q.auto = true; put(q, 'once'); }
+    else if (s === 'answered-elsewhere') { mailed = 'once'; put(f, 'other'); askRefund(); }
+    else put(f, 'ask', mail1);
+    hint();
+    $$('[data-ex]').forEach((h) => { h.innerHTML = ''; const k = h.dataset.ex; ask(h, k === 'money' ? REFUND : f, { money: 'ask', always: 'chat', no: 'no', other: 'other', late: 'late', blocked: 'blocked' }[k]); }); }
+  load(); document.addEventListener('ui:state', () => { if (ui.state !== load.s) { load.s = ui.state; load(); } }); load.s = ui.state;
+</script>
+</body>
+</html>

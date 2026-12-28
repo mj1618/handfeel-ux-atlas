@@ -4,12 +4,12 @@
 Each journey is a bar on the hours of the day; a line marks when you must be there.
 
 One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Work trips, connections and events with a fixed hour, and days with many changes of plane
 - Avoid when: People compare prices, or most use is on a phone
 - Gains: Early, late, long and broken journeys are seen without reading; The line at an hour sorts out what is too late, and says how much time is left over; A night on the way cannot be missed
-- Costs: Price is one small column; Short journeys become thin bars on a long day; Towns with different clocks need two scales; Fewer people know it, so a list must be one press away
+- Costs: Price is one small column, and the cheapest is not marked; Short journeys become thin bars on a long day; Towns with different clocks need two scales; Fewer people know it, so a list must be one press away
 - Seen in: Hipmunk (flights as bars on a time grid, with handles for earliest and latest; closed since)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/timeline-of-departures.html (add `?state=arrive-by`, `?state=overnight`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Filters in one row: “Direct only”, “With 23 kg bag” (changes every price to the first fare that includes it), “Times and airlines” with the number of filters in use. “Order” at the right: departure, arrival, price
 4. A scale of hours that stays in view, 6 am to midnight, a label every three hours
 5. One row per flight: times, airline and length at the left (190 px); the bar on the scale; total and fare at the right (128 px)
-6. A bar for each flight with its length inside; a dotted line for the wait between two, with the name of the place when there is room
+6. A bar for each flight with its length inside when it fits; a dotted line for the wait between two, with the name of the place when there is room
 7. With an hour to be there: a handle on the scale with the time, a line down through all rows, and two headings, “6 flights arrive by 2:00 pm” and “8 flights arrive later”
 8. “Show the next morning too”, when a flight arrives after midnight
 9. A window with the times as title, the journey step by step, three fares as a list with one choice (what is included, total), and at the bottom the total and “Continue”
@@ -50,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The whole day (default)
 - Be there by 2 pm (?state=arrive-by)
 - Overnight (?state=overnight): evening flights with the next morning shown
-- Nothing in time: “No flight arrives by 8:00 am”, when the first one lands, and a button to the day before
+- Nothing in time: “No flight arrives by 8:00 am”, when the first one lands, and a button to the day before, which clears the hour
 - No flights that day (?state=none): says so with the reason, and four buttons for the nearest days with their lowest total
 - Nothing fits the filters: says how many flights there are without them, and “Clear the filters”
 - Slow source: the flights that are here can be used. A line says which airline is missing. When it answers, the line says how many flights and from what price, with “Show them”. Rows never move by themselves
@@ -90,3 +90,13 @@ The search folds into one row, “Sydney to Hobart, Thu 18 Feb, 2 travellers, Ch
 
 - [Departure list with ticket panel](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md): Departures in time order, earlier and later; the chosen one’s tickets stay beside it.
 - [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
+- [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
+
+## Tested by agents, not by people
+
+- Feel: Clear about time and quiet about price. The line at an hour settles what is too late without any sums.
+- Reached 8 of 10 goals, 5 presses on average, ease 3.8 of 7
+- Easy: Who arrives in time, and how much is left over; A night or a long wait on the way cannot be missed
+- Hard: Finding the cheapest without the price order; On a phone the bars are small and say little beside the times
+- Still open: On a phone the bars add little; most of the work is done by “Be there by” and the times
+- Verdict: ship-with-caveats

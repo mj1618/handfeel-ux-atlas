@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28" data-ui-toasts="left">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash drawer closing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .till { height: 100dvh; min-height: 560px; display: flex; flex-direction: column; }
+  .bar { flex: none; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 16px 4px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { margin: 0; min-width: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .bar h1 span { font-weight: var(--fw-regular); color: var(--text-muted); margin-left: 6px; } .bar .end { margin-left: auto; display: flex; gap: 4px; align-items: center; }
+  .offbar { flex: none; margin: 0; padding: 8px 20px; display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .offbar .ui-icon { color: var(--warn); } .offbar[hidden] { display: none; }
+  @media (max-width: 480px) { .bar { padding: 4px 8px 4px 16px; gap: 4px; } .bar h1 span, .bar #sound { display: none; } .bar .ui-btn { padding-inline: 10px; } }
+  .bar .ui-count { color: var(--text); }
+  .till { height: auto; min-height: 100dvh; } .page { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 420px; } .tally { min-width: 0; padding: 24px 32px 40px; } .tally > header { margin-bottom: 20px; } .tally h1 { margin: 0; font-size: var(--fs-24, 24px); line-height: 32px; letter-spacing: -.01em; } .tally header p { margin: 4px 0 0; color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; max-width: 820px; } .cols fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .cols legend { display: flex; justify-content: space-between; width: 100%; padding: 0 0 8px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line); } .cols legend span { font-variant-numeric: tabular-nums; }
+  .den { display: grid; grid-template-columns: 84px 16px 84px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 64px; border-bottom: 1px solid var(--line); } .den label { justify-self: start; } .den .face { display: grid; place-items: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-field); background: var(--surface); } .den .note { width: 80px; height: 40px; border-radius: 4px; } .den .coin { width: 44px; height: 44px; border-radius: 50%; font-size: var(--fs-13); } .den .x { color: var(--text-muted); text-align: center; } .den .ui-input { height: 48px; font-size: var(--fs-20); text-align: center; font-variant-numeric: tabular-nums; } .den output { text-align: right; font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .den output.is-none { color: var(--text-muted); font-size: var(--fs-14); } .den.is-hint { background: var(--wash-accent); box-shadow: 0 0 0 6px var(--wash-accent); }
+  .result { border-left: 1px solid var(--line); background: var(--surface); padding: 20px 24px; min-width: 0; } .result > .in { position: sticky; top: 20px; display: grid; gap: 16px; } .result .ui-stack--lg { gap: 16px; } .result .ui-textarea { min-height: 56px; } .result h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .result p { margin: 0; }
+  .big span { display: block; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); } .big b { display: block; font-size: 48px; line-height: 56px; letter-spacing: -.025em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .big.is-off b { color: var(--bad); } .big.is-ok b { color: var(--good); }
+  .go { width: 100%; --_h: 60px; font-size: var(--fs-16); font-weight: var(--fw-strong); } .sums { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; } .sums > * { padding: 5px 0; margin: 0; border-bottom: 1px solid var(--line); } .sums dd { text-align: right; font-variant-numeric: tabular-nums; } .sums small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .sums .t { font-weight: var(--fw-strong); }
+  .maybe { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; } .maybe li { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; border: 1px solid var(--line); border-radius: var(--r-md); } .maybe li p { flex: 1; min-width: 0; } .maybe .ui-btn { flex: none; }
+  .why { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; } .why button { min-height: 44px; padding: 4px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font-weight: var(--fw-medium); cursor: pointer; } .why button:hover { background: var(--wash-1); } .why button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .bag { list-style: none; margin: 8px 0 0; padding: 0; } .bag li { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); font-size: var(--fs-16); } .bag li span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; } .closedpage { max-width: 520px; margin: 0 auto; padding: 48px 20px; display: grid; gap: 24px; width: 100%; } .closedpage[hidden], .page[hidden] { display: none; } .closedpage h1 { margin: 0; font-size: 32px; line-height: 40px; letter-spacing: -.02em; } .closedpage p { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .bar #exit { margin-left: -12px; } .bar h1 { font-size: var(--fs-14); }
+  .dock { display: none; }
+  @media (max-width: 1080px) { .page { grid-template-columns: minmax(0, 1fr); } .tally { padding: 20px 16px 24px; } .result { border-left: 0; border-top: 1px solid var(--line); padding: 20px 16px 32px; } .result > .in { position: static; max-width: 560px; }
+    .page.is-counting .result { display: none; } .page.is-counting ~ .dock { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; align-items: center; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .dock b { display: block; font-size: 24px; line-height: 28px; font-variant-numeric: tabular-nums; } .dock .go { --_h: 56px; white-space: normal; line-height: 20px; } html { scroll-padding-bottom: 96px; }
+    .page:not(.is-counting) .result { order: -1; border-top: 0; border-bottom: 1px solid var(--line); } .page:not(.is-counting) .tally header { display: none; } }
+  @media (max-width: 640px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; } .den { min-height: 60px; } }
+</style>
+</head>
+<body>
+<div class="till">
+  <header class="bar"><button class="ui-btn ui-btn--ghost ui-btn--lg" id="exit"><i data-ui-icon="arrow-left"></i>Keep selling</button><div class="end"><span class="ui-muted">Till 1, Priya</span></div></header>
+  <main class="page is-counting" id="page">
+    <section class="tally" aria-labelledby="ttl"><header><h1 id="ttl">Count the cash drawer</h1><p>Monday 28 December, 5:32 pm. How many of each are in the drawer?</p></header><div class="cols" id="cols"></div></section>
+    <aside class="result" id="result" aria-label="Result"><div class="in" id="panel"></div></aside>
+  </main>
+  <div class="dock" data-ui-foot><div><span class="ui-muted">Counted</span><b id="docksum"></b></div><button class="ui-btn ui-btn--primary go" type="button" id="dockgo">Compare</button></div>
+  <main class="closedpage" id="closed" hidden></main>
+</div>
+<script>
+  // Linden Street, a cafe that also sells coffee, food and gifts. Monday 28 December 2026, 10:42 am, till 1. All money in cents.
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+  const usd = (c) => ui.money(c / 100), sum = (a, f) => a.reduce((n, x) => n + f(x), 0), plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const to5 = (c) => Math.round(c / 5) * 5; // cash has no 1 and 2 cent coins
+  const DRINK = [['Size', [['Regular', 0], ['Large', 70]]], ['Milk', [['Full cream', 0], ['Skim', 0], ['Oat', 80], ['Soy', 80]]], ['Coffee', [['As usual', 0], ['Extra shot', 80], ['Decaf', 0]]]];
+  const TOAST = [['How', [['As it is', 0], ['Toasted', 0], ['Toasted, butter', 50]]]];
+  // id, name, price, group, picture, tone, barcode, choices, also found as
+  const GOODS = [
+    ['fw', 'Flat white', 550, 'Coffee', 'cup', 'coffee', '', DRINK], ['la', 'Latte', 550, 'Coffee', 'tall', 'milk', '', DRINK], ['ca', 'Cappuccino', 550, 'Coffee', 'cup', 'milk', '', DRINK], ['lb', 'Long black', 500, 'Coffee', 'cup', 'coffee', '', [DRINK[0], DRINK[2]]],
+    ['es', 'Espresso', 420, 'Coffee', 'cup', 'slate', '', [DRINK[2]]], ['mo', 'Mocha', 620, 'Coffee', 'tall', 'coffee', '', DRINK], ['ch', 'Chai latte', 620, 'Coffee', 'tall', 'bake', '', DRINK.slice(0, 2)], ['bb', 'Batch brew', 480, 'Coffee', 'tall', 'slate', '', [DRINK[0]]],
+    ['il', 'Iced latte', 700, 'Cold drinks', 'glass', 'coffee', '', [DRINK[1]]], ['it', 'Peach iced tea', 650, 'Cold drinks', 'glass', 'bake', ''], ['oj', 'Orange juice', 750, 'Cold drinks', 'glass', 'milk', ''], ['sw', 'Sparkling water 500 ml', 450, 'Cold drinks', 'bottle', 'cool', '9300675024235'],
+    ['ba', 'Banana bread', 650, 'Food', 'slice', 'bake', '', TOAST], ['cr', 'Butter croissant', 580, 'Food', 'croissant', 'bake', '', TOAST], ['ac', 'Almond croissant', 720, 'Food', 'croissant', 'milk', '', TOAST], ['bm', 'Blueberry muffin', 620, 'Food', 'muffin', 'berry', ''],
+    ['cc', 'Choc chip cookie', 450, 'Food', 'cookie', 'bake', ''], ['ht', 'Ham and cheese toastie', 1250, 'Food', 'toastie', 'bake', ''], ['av', 'Avocado on sourdough', 1600, 'Food', 'slice', 'green', ''], ['gb', 'Granola bowl', 1450, 'Food', 'bowl', 'berry', ''],
+    ['hb', 'House blend beans 250 g', 1798, 'Shop', 'bag', 'coffee', '9312345000015', null, 'coffee'], ['db', 'Decaf beans 250 g', 1898, 'Shop', 'bag', 'green', '9312345000022', null, 'coffee'], ['bt', 'Breakfast tea, 50 bags', 1195, 'Shop', 'box', 'cool', '9312345000114'], ['dc', 'Dark chocolate 100 g', 695, 'Shop', 'box', 'slate', '9312345000206'],
+    ['sj', 'Strawberry jam 280 g', 895, 'Shop', 'jar', 'berry', '9312345000305'], ['sm', 'Stoneware mug', 2400, 'Shop', 'mug', 'cool', '9312345000404', null, 'cup'], ['kc', 'Travel cup 340 ml', 3200, 'Shop', 'tall', 'green', '9312345000411', null, 'keep reusable'], ['tb', 'Canvas tote bag', 1500, 'Shop', 'tote', 'milk', '9312345000503'],
+  ].map(([id, name, price, group, pic, tone, code, opts, also = '']) => ({ id, name, price, group, pic, tone, code, opts: opts || [], also }));
+  const good = (id) => GOODS.find((g) => g.id === id);
+  // A line: { k, id, n, pick: [index per choice], name and price for what is not in the list }
+  let key = 0;
+  const line = (id, n = 1, pick) => ({ k: ++key, id, n, pick: pick || good(id).opts.map(() => 0) });
+  const lineName = (l) => l.name || good(l.id).name;
+  const each = (l) => (l.id ? good(l.id).price + sum(good(l.id).opts, (o) => o[1][l.pick[good(l.id).opts.indexOf(o)]][1]) : l.price);
+  const lineSum = (l) => l.n * (each(l) || 0);
+  const chosen = (l) => (l.id ? good(l.id).opts.map((o, i) => (l.pick[i] ? o[1][l.pick[i]][0] : '')).filter(Boolean).join(', ') : l.note || '');
+  const same = (a, b) => a !== b && a.id && a.id === b.id && String(a.pick) === String(b.pick);
+  const SAMPLE = () => [line('fw', 2, [1, 2, 0]), line('ba', 1, [1]), line('hb')]; // $38.48
+  /** Draw a part again and leave the focus where it was. */
+  const redraw = (el, html) => { const f = el.contains(document.activeElement) ? document.activeElement.dataset.f : ''; el.innerHTML = html; if (f) (el.querySelector(`[data-f="${f}"]`) || el.querySelector('[data-f]'))?.focus({ preventScroll: true }); };
+  const NOTES = [10000, 5000, 2000, 1000, 500], COINS = [200, 100, 50, 20, 10, 5], coinName = (d) => (d < 100 ? `${d}c` : `$${d / 100}`);
+  /** What people are likely to hand over: each amount rounded up to a note, never more than four with the exact one. */
+  const likely = (c) => { const e = to5(c); return [e, ...[...new Set([500, 1000, 2000, 5000, 10000].map((d) => Math.ceil(e / d) * d))].filter((x) => x > e).sort((a, b) => a - b).slice(0, 3)]; };
+  const breakUp = (c) => { const out = []; for (const d of [...NOTES, ...COINS]) while (c >= d) { out.push(d); c -= d; } return out; };
+  const handOver = (c) => `<ul class="hand" aria-label="Hand over">${breakUp(c).map((d) => `<li class="${d >= 500 ? 'note' : 'coin'}">${coinName(d)}</li>`).join('')}</ul>`;
+  /** "50", "50.5", "$1,250.00" to cents; null when it is not an amount */
+  const cents = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$|^\.\d{1,2}$/.test(s) ? Math.round(+s * 100) : null; };
+  // What the till knows about today's cash. The person counting does not see it before they have counted.
+  const DAY = { float: 20000, sales: 38640, count: 23, refund: 1250, out: 2460, card: 128460, cards: 71 }, EXPECT = DAY.float + DAY.sales - DAY.refund - DAY.out; // 549.30
+  const SOLD = [[1031, 1800], [1022, 1250], [1038, 680], [1011, 2400], [1029, 3850]]; // some of the 23 cash sales
+  const DENS = [...NOTES, ...COINS], FULL = { 10000: 0, 5000: 3, 2000: 11, 1000: 7, 500: 8, 200: 14, 100: 17, 50: 23, 20: 38, 10: 24, 5: 16 };
+  const S = { n: Object.fromEntries(DENS.map((d) => [d, ''])), step: 'count', first: null, why: '', note: '', blank: false };
+  const num = (d) => (S.n[d] === '' ? 0 : +S.n[d]), counted = () => sum(DENS, (d) => num(d) * d), empty = () => DENS.filter((d) => S.n[d] === ''), diff = () => counted() - EXPECT, many = (d) => `${coinName(d)} ${d >= 500 ? 'notes' : 'coins'}`;
+
+  // ---- The count. The fields are drawn once; typing changes only the sums beside them.
+  const col = (name, list, id) => `<fieldset><legend>${name}<span id="${id}"></span></legend>${list.map((d) => `<div class="den" id="row${d}"><label for="n${d}"><span class="face ${d >= 500 ? 'note' : 'coin'}">${coinName(d)}</span><span class="ui-sr">${many(d)}, how many</span></label><span class="x" aria-hidden="true">×</span><input class="ui-input" id="n${d}" data-d="${d}" inputmode="numeric" maxlength="4" autocomplete="off"><output for="n${d}" id="o${d}"></output></div>`).join('')}</fieldset>`;
+  $('#cols').innerHTML = col('Notes', NOTES, 'notesum') + col('Coins', COINS, 'coinsum');
+  const sums = () => { DENS.forEach((d) => { const o = $(`#o${d}`), none = S.n[d] === ''; o.textContent = none ? 'not counted' : usd(num(d) * d); o.className = none ? 'is-none' : ''; }); $('#notesum').textContent = usd(sum(NOTES, (d) => num(d) * d)); $('#coinsum').textContent = usd(sum(COINS, (d) => num(d) * d)); $('#docksum').textContent = usd(counted()); const b = $('#sofar'); if (b) b.textContent = usd(counted()); const l = $('#leftover'); if (l) l.innerHTML = leftover(); };
+  $('#cols').oninput = (e) => { const i = e.target, v = i.value.replace(/\D/g, ''); if (v !== i.value) i.value = v; S.n[i.dataset.d] = v; S.blank = false; sums(); if (S.step !== 'count') { S.step = 'compare'; panel(true); } };
+  $('#cols').onkeydown = (e) => { const all = $$('#cols input'), at = all.indexOf(e.target); if (at < 0) return; if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); if (all[at + 1]) { all[at + 1].focus(); all[at + 1].select(); } else if (e.key === 'Enter' && S.step === 'count') compare(); } else if (e.key === 'ArrowUp' && at) { e.preventDefault(); all[at - 1].focus(); all[at - 1].select(); } };
+  $('#cols').addEventListener('focusin', (e) => e.target.select?.());
+
+  // ---- What could explain the difference: one coin or note, one mixed-up pair, one sale, refund or payout of that size
+  const reasons = () => {
+    const x = diff(), a = Math.abs(x), less = x < 0, out = []; if (!x) return out;
+    const d = DENS.find((v) => v === a); if (d && (less || num(d))) out.push([`One ${coinName(d)} ${d >= 500 ? 'note' : 'coin'} ${less ? 'more' : 'fewer'} would make it match.`, 'Count again', d]);
+    const sale = SOLD.find((v) => to5(v[1]) === a); if (sale && less) out.push([`Sale ${sale[0]} was ${usd(sale[1])} in cash. Was it paid by card?`, `Sale ${sale[0]}`, 0]);
+    if (a === DAY.out) out.push([less ? 'Milk was paid from the drawer. Was it paid twice?' : `${usd(DAY.out)} for milk is marked as taken out. Was it paid another way?`, 'Paid out', 0]); if (a === DAY.refund) out.push([less ? `The refund of ${usd(a)} may have been given twice.` : `The refund of ${usd(a)} may not have been handed over.`, 'Refund', 0]);
+    for (const p of NOTES) for (const q of NOTES) if (out.length < 2 && p - q === a && num(less ? q : p)) out.push([`A ${coinName(p)} note counted as a ${coinName(q)}${less ? '' : ', the other way round'}?`, 'Count again', less ? q : p]);
+    return out.slice(0, 3);
+  };
+  /** The bank gets notes only, biggest first, and the drawer keeps at least the float. */
+  const bag = () => { let rest = counted() - DAY.float; const out = []; for (const d of NOTES) { const k = Math.min(num(d), Math.max(0, Math.floor(rest / d))); if (k) { out.push([d, k]); rest -= k * d; } } return out; };
+  const leftover = () => (empty().length ? `Not counted yet: ${empty().map(coinName).join(', ')}` : 'Everything is counted.');
+
+  const panel = (quiet) => {
+    const p = $('#panel'), x = diff(), a = usd(Math.abs(x)); $('#page').classList.toggle('is-counting', S.step === 'count'); $('#page').hidden = S.step === 'closed'; $('#closed').hidden = S.step !== 'closed'; $('.dock').hidden = S.step !== 'count'; $('#exit').hidden = S.step === 'closed';
+    if (S.step === 'count') p.innerHTML = `<p class="big"><span>Counted so far</span><b id="sofar">${usd(counted())}</b></p><p class="ui-muted" id="leftover">${leftover()}</p><button class="ui-btn ui-btn--primary go" type="button" data-go="compare">Compare with the till</button><p class="ui-small ui-muted">The till shows what should be there after you have counted, so nobody counts towards a number.</p>`;
+    else if (S.step === 'compare') {
+      if (quiet && $('#cmp')) { $('#cmp').outerHTML = cmp(x, a); return; }
+      p.innerHTML = `${cmp(x, a)}<div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">For whoever does the books</span></label><textarea class="ui-textarea" id="note" rows="2">${esc(S.note)}</textarea></div><button class="ui-btn ui-btn--primary go" type="button" data-go="bank">Go on to the bank bag</button>`; $('#note').oninput = (e) => { S.note = e.target.value; };
+    } else if (S.step === 'bank') { const b = bag(), t = sum(b, ([d, k]) => d * k); p.innerHTML = `<p class="big"><span>For the bank</span><b>${usd(t)}</b></p><div><h2>Put in the bag</h2><ul class="bag">${b.map(([d, k]) => `<li><span class="ui-num">${k} × ${coinName(d)}</span><span>${usd(d * k)}</span></li>`).join('') || '<li>Nothing today, there is no more than the float</li>'}</ul></div><p>Leave <b class="ui-num">${usd(counted() - t)}</b> in the drawer for tomorrow. That is the ${usd(DAY.float)} float and all coins.</p><button class="ui-btn ui-btn--primary go" type="button" data-go="closed">Close till 1</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-go="compare">Back to the difference</button>`; }
+    else { const t = sum(bag(), ([d, k]) => d * k); $('#closed').innerHTML = `<div><h1>Till 1 is closed</h1><p>Monday 28 December, 5:41 pm, by Priya</p></div><dl class="sums"><dt>Cash counted</dt><dd>${usd(counted())}</dd><dt>Difference${S.note || S.why ? `<small>${esc([S.why, S.note].filter(Boolean).join('. '))}</small>` : ''}</dt><dd>${x ? `${a} ${x < 0 ? 'short' : 'over'}` : 'None'}</dd><dt>Bank bag</dt><dd>${usd(t)}</dd><dt>Left in the drawer</dt><dd>${usd(counted() - t)}</dd><dt>Cards, ${DAY.cards} payments<small>Goes to the bank by itself</small></dt><dd>${usd(DAY.card)}</dd></dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-print>Print the report</button><button class="ui-btn ui-btn--xl" type="button" data-reopen>Open it again</button></div>`; }
+    sums();
+  };
+  const cmp = (x, a) => { const m = reasons(); return `<div class="ui-stack ui-stack--lg" id="cmp"><p class="big ${x ? 'is-off' : 'is-ok'}" role="status"><span>${x ? 'The drawer is' : 'The drawer'}</span><b>${x ? `${a} ${x < 0 ? 'short' : 'over'}` : 'matches'}</b></p>
+    ${x ? `<div><h2>What it could be</h2>${m.length ? `<ul class="maybe">${m.map(([t, b, d]) => `<li><p>${t}</p>${d ? `<button class="ui-btn ui-btn--lg" type="button" data-again="${d}">${b}</button>` : `<button class="ui-btn ui-btn--lg" type="button" data-look="${b}">Look</button>`}</li>`).join('')}</ul>` : '<p class="ui-muted">No single coin, note or sale explains it.</p>'}</div>` : ''}
+    <dl class="sums"><dt>Float this morning</dt><dd>${usd(DAY.float)}</dd><dt>Cash sales, ${DAY.count}</dt><dd>${usd(DAY.sales)}</dd><dt>Refund, sale 1019</dt><dd>${usd(-DAY.refund)}</dd><dt>Paid out, milk</dt><dd>${usd(-DAY.out)}</dd><dt class="t">Should be there</dt><dd class="t">${usd(EXPECT)}</dd><dt class="t">Counted${S.first !== null && S.first !== counted() ? `<small>First count ${usd(S.first)}, kept in the report</small>` : ''}</dt><dd class="t">${usd(counted())}</dd></dl>
+    ${x ? `<div><h2 id="whyh">What happened?</h2><div class="why" role="group" aria-labelledby="whyh" style="margin-bottom:0">${['Wrong change given', 'Not rung up', 'Unknown'].map((w) => `<button type="button" data-why aria-pressed="${S.why === w}">${w}</button>`).join('')}</div></div>` : ''}</div>`; };
+  const compare = () => { const e = empty(); if (e.length && !S.blank) { S.blank = true; $(`#n${e[0]}`).focus(); return void ui.toast(e.length === 1 ? `The ${many(e[0])} are not counted yet` : `${e.length} kinds are not counted yet: ${e.map(coinName).join(', ')}`, { kind: 'warn', action: e.length === 1 ? 'There are none' : 'There are none', onAction: () => { e.forEach((d) => { S.n[d] = '0'; $(`#n${d}`).value = '0'; }); sums(); compare(); } }); } if (S.first === null) S.first = counted(); S.step = 'compare'; panel(); scrollTo(0, 0); ui.say(diff() ? `The drawer is ${usd(Math.abs(diff()))} ${diff() < 0 ? 'short' : 'over'}` : 'The drawer matches'); $('[data-go="bank"]').focus({ preventScroll: true }); };
+  $('#dockgo').onclick = compare;
+  $('#panel').onclick = (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.go === 'compare' && S.step === 'count') compare(); else if (d.go) { S.step = d.go; panel(); scrollTo(0, 0); $(d.go === 'closed' ? '#closed button' : '#panel .go').focus({ preventScroll: true }); if (d.go === 'closed') ui.say('Till 1 is closed'); }
+    else if (d.again) { const i = $(`#n${d.again}`), r = $(`#row${d.again}`); i.scrollIntoView({ block: 'center' }); i.focus(); i.select(); r.classList.add('is-hint'); setTimeout(() => r.classList.remove('is-hint'), 1600); } else if (d.look) ui.toast(`${d.look} opens beside the count in the real till`); else if ('why' in d) { S.why = S.why === b.textContent ? '' : b.textContent; $$('[data-why]').forEach((w) => w.setAttribute('aria-pressed', w.textContent === S.why)); }
+  };
+  $('#closed').onclick = (e) => { if (e.target.closest('[data-print]')) ui.toast('Report printed, one page'); else if (e.target.closest('[data-reopen]')) { S.step = 'bank'; panel(); $('#panel .go').focus(); ui.toast('Till 1 is open again. The report says so.'); } };
+  $('#exit').onclick = () => ui.toast('Back to selling. Your count is kept until you come back.');
+
+  const fill = (o) => { Object.assign(S.n, Object.fromEntries(Object.entries(o).map(([d, n]) => [d, String(n)]))); DENS.forEach((d) => { $(`#n${d}`).value = S.n[d]; }); };
+  const start = { short() { fill(FULL); S.first = counted(); S.step = 'compare'; }, matches() { fill({ ...FULL, 200: 15 }); S.first = counted(); S.step = 'compare'; }, bank() { fill(FULL); S.first = counted(); S.why = 'Wrong change given'; S.step = 'bank'; }, closed() { fill(FULL); S.first = counted(); S.why = 'Wrong change given'; S.step = 'closed'; } };
+  if (start[ui.state]) start[ui.state](); else { const { 20: a, 10: b, 5: c, ...rest } = FULL; fill(rest); }
+  panel();
+</script>
+</body>
+</html>

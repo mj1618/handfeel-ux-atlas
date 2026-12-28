@@ -4,7 +4,7 @@
 A wallet button on top fills in address and card, so there is no form.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Phones, small baskets and first-time buyers in a hurry. Put it above any other checkout.
 - Avoid when: You must ask for something the wallet does not know, such as a time slot, an engraving or an order number. Ask before the button, or leave it out.
@@ -85,3 +85,12 @@ Its best place. The sheet comes up from the bottom with Approve under the thumb.
 
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md): Contact, address, delivery and payment on one page, with one Pay button.
 - [Returning customer checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/returning-customer-checkout.md): Address, delivery and card are filled in from last time. Check three lines and pay.
+
+## Tested by agents, not by people
+
+- Feel: By far the shortest: two presses and it is paid, nothing typed.
+- Reached 8 of 8 goals, 2.8 presses on average, ease 6.8 of 7
+- Easy: Two presses and no typing for a first purchase; A refused card is one choice and one press away from paid; Other address, other day and the new total are all inside the sheet
+- Hard: The day is behind a line in the sheet, so a faster delivery took two presses more than on a page; Without a wallet it is the one-page form with one press more
+- Still open: Only as good as the wallet: an address or card that is not saved there cannot be added in the sheet of this demo
+- Verdict: ship

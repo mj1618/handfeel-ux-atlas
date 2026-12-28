@@ -74,13 +74,13 @@ Each store follows the shared settings, and every row says what was changed ther
 
 ## Test results
 
-agent-driven browser session, same goals on every option, second round with a fresh tester. Typing is not counted as a press. For the dialog of personal preferences the same goals were done with its own settings. The click-to-edit preview was added later: a third tester did the same goals on it and went through the side menu and the dialog again. One extra task was done on the side menu, the search and the preview: correct three wrong lines of a bill, the phone number, the delivery price and the days to return things, 2026-12-28. Tests were done by agents, not by people.
+Agent-driven browser session at 1280 and 390 px, the same goals on every option, by a fresh tester after the click-to-edit preview was added. A press is a click, a tap or Enter; typing is not counted, and choosing from a list counts as two. The preview starts with no part open, the search with an empty box, the dialog with the dialog open. The dialog and the shared settings hold other settings, so the first five goals were done with their own, and the last two goals were left out there. After the fixes the affected goals were done again., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A normal product with many settings, set up by an admin on a computer: **Settings with side menu**. All goals reached without a wrong turn. It is the only one where several related fields are changed and saved together, and it asks before anything is lost.
-- Best for Phones, and people who mostly want to check a setting: **Settings list with current values**. The current value was visible with no press at both widths. The price: 3 presses for one change and 7 for two in different topics.
+- Best for A normal product with many settings, set up by an admin on a computer: **Settings with side menu**. All goals reached without a wrong turn. Related fields are changed and saved together, and it asks before anything is lost. The price: 3 presses for one change, and 9 when three wrong lines belong to three topics.
+- Best for Phones, and people who mostly want to check a setting: **Settings list with current values**. The current value was visible with no press at both widths, and a phone took no more presses than a computer. The price: 7 presses for two changes in different topics.
 - Best for More than about 40 settings: **Searchable settings**. From everyday words to a saved change in 2 presses at 1280 px and 3 at 390. Put it on top of a menu or list, not in place of it, because it depends on its synonyms.
-- Best for Settings that decide what one invoice, email or page says: **Click-to-edit settings preview**. Three wrong lines on a bill took 4 presses at 1280 px, against 8 with the side menu and 8 with search. At 390 px it was 7, against 11 and 8. It covers only what is printed, so keep a list for the rest.
-- Best for Personal preferences in a tool that is open all day: **Settings dialog**. Fewest presses for two changes (4 at 1280 px), one press to take one back, and on a computer the page behind showed it at once. On a phone that advantage is gone.
+- Best for Settings that decide what one invoice, email or page says: **Click-to-edit settings preview**. Three wrong lines on a bill took 6 presses and one Save at 1280 px, against 9 with the side menu, 9 with search and 12 with the list. At 390 px it was 8, against 12, 10 and 12. It covers only what is printed, so keep a list for the rest.
+- Best for Personal preferences in a tool that is open all day: **Settings dialog**. Two changes in 3 presses at 1280 px, one press to take one back, and the page behind showed it at once. On a phone that advantage is gone.
 - Best for Several stores, branches or teams with mostly the same settings: **Inherited settings with overrides**. It is the only one that said which places a change reaches before saving and which keep their own value after it.
 
 Goals:
@@ -89,15 +89,17 @@ Goals:
 3. Alter two unrelated things in one visit
 4. The last one was a mistake: put it back
 5. Hard: enter something it cannot accept, notice it, correct it and lose nothing
+6. Correct three wrong lines of a bill: the phone number, the shipping price and the days to pay
+7. Find out why the currency cannot be changed
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Settings with side menu | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 3 | 5/5 | 5.6 | 0 |
-| Settings list with current values | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 2.8 | 5/5 | 6.2 | 0 |
-| Searchable settings | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.8 | 5/5 | 6.2 | 0 |
-| Click-to-edit settings preview | 5/5 | 1.8 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6 | 0 |
-| Settings dialog | 5/5 | 2.2 | 5/5 | 6.4 | 4/4 | 2.3 | 4/4 | 5.8 | 0 |
-| Inherited settings with overrides | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 2.8 | 5/5 | 6 | 0 |
+| Settings with side menu | 7/7 | 3.3 | 7/7 | 6.1 | 7/7 | 4.1 | 7/7 | 5.4 | 0 |
+| Settings list with current values | 7/7 | 4.1 | 7/7 | 5.7 | 7/7 | 4.1 | 7/7 | 5.9 | 0 |
+| Searchable settings | 7/7 | 3 | 7/7 | 6.4 | 7/7 | 3.9 | 7/7 | 6 | 0 |
+| Click-to-edit settings preview | 7/7 | 2.3 | 7/7 | 6.6 | 7/7 | 3.4 | 7/7 | 5.9 | 0 |
+| Settings dialog | 5/5 | 2 | 5/5 | 6.4 | 4/4 | 2.5 | 4/4 | 5.8 | 0 |
+| Inherited settings with overrides | 5/5 | 2.6 | 5/5 | 6.2 | 5/5 | 2.4 | 5/5 | 6.2 | 0 |
 
 ## On other devices
 

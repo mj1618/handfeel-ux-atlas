@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underlined corrections</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the writing field: the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .stage { box-sizing: border-box; max-width: 768px; margin: 0 auto; padding: 40px 24px; }
+  .wf { border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); }
+  .wf:has(> .wf__text > textarea:focus) { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .wf__text { position: relative; min-width: 0; }
+  .wf__text > textarea, .wf__back { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 16px 20px; border: 0; font: inherit; font-size: var(--fs-16); line-height: 27px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .wf__text > textarea { position: absolute; inset: 0; height: 100%; resize: none; overflow: hidden; outline: 0; border-radius: 12px; background: none; color: var(--text); }
+  .wf__text > textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .wf__back { min-height: var(--min, 140px); color: transparent; }
+  .wf__back mark { padding: 3px 0; margin: 0; border-radius: 3px; font: inherit; color: transparent; background: none; box-shadow: none; text-decoration: none; }
+  .wf__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; box-sizing: border-box; padding: 7px 8px; border-top: 1px solid var(--line); }
+  .wf__foot p { margin: 0; min-width: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .wf__foot > p:first-child, .wf__foot > [hidden] + p { padding-left: 12px; } .wf__foot .is-end { margin-left: auto; }
+  .steps { display: inline-flex; align-items: center; gap: 0; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .steps[hidden] { display: none; }
+  /* a panel that stands under the words it is about; on a phone it stands at the bottom edge */
+  .float { position: absolute; z-index: 4; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .float[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .float { position: fixed; inset: auto 8px 8px !important; width: auto !important; max-height: 60vh; overflow: auto; }
+    .stage:has(.float:not([hidden])) { padding-bottom: 60vh; }
+  }
+  @media (pointer: coarse), (max-width: 640px) { .wf__foot .ui-kbd { display: none; } }
+  @media (max-width: 640px) { .stage { padding: 20px 16px; } .wf__text > textarea, .wf__back { padding: 14px 16px; line-height: 26px; } }
+  /* ---- this option ---- */
+  .wf__back mark { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-skip-ink: none; } .is-spelling { text-decoration-color: var(--bad) !important; text-decoration-style: wavy !important; text-decoration-thickness: 1.5px !important; } .is-wording { text-decoration-color: var(--accent) !important; text-decoration-style: dotted !important; } .is-fact { text-decoration-color: var(--warn) !important; text-decoration-style: solid !important; text-decoration-thickness: 3px !important; }
+  .wf__back mark.is-on { background: var(--wash-accent); }
+  .card { width: 372px; max-width: calc(100% - 16px); padding: 14px 16px 12px; } .card h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px -8px 4px 0; min-height: 32px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); }
+  .card__fix { margin: 0; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .card__fix del { color: var(--text-muted); } .card__fix b { font-weight: var(--fw-strong); } .card__fix .ui-icon { display: inline-block; margin: 0 4px; vertical-align: -3px; color: var(--text-muted); } .card__why { margin: 4px 0 12px; line-height: 20px; color: var(--text-muted); } .card > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 640px) { .card { max-width: none; } .card > div .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<div class="stage">
+  <div class="ui-field">
+    <label class="ui-label" for="text">Description <span class="ui-label__hint">Flat 5, 14 Alder Street</span></label>
+    <div class="wf">
+      <div class="wf__text"><div class="wf__back" id="back" aria-hidden="true"></div><textarea id="text" spellcheck="false" aria-describedby="count"></textarea>
+        <div class="float card" id="card" role="group" aria-labelledby="card-t" hidden></div></div>
+      <div class="wf__foot" id="foot"><p id="count" role="status"></p><button class="ui-btn ui-btn--ghost" type="button" id="next">Next<kbd class="ui-kbd">F7</kbd></button><button class="ui-btn ui-btn--ghost" type="button" id="all" hidden>Fix all spelling</button><label class="ui-choice is-end"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>Suggestions</span></label></div>
+    </div>
+  </div>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* ---- the writing field: a real text area, with a copy of its words behind it that carries the marks. Your typing and its undo are never touched. ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const text = $('#text'), back = $('#back');
+let marks = []; // [{ from, to, cls, id }]
+function paint() {
+  const t = text.value; let at = 0, h = '';
+  for (const m of [...marks].sort((a, b) => a.from - b.from)) { if (m.from < at || m.to > t.length || m.from >= m.to) continue; h += `${esc(t.slice(at, m.from))}<mark class="${m.cls}" data-m="${m.id ?? ''}">${esc(t.slice(m.from, m.to))}</mark>`; at = m.to; }
+  back.innerHTML = `${h}${esc(t.slice(at))}\u200b`;
+}
+/* Puts words in as if they were typed, so one undo takes them out again. */
+let byMe = false;
+function put(from, to, words) {
+  byMe = true; text.focus({ preventScroll: true }); text.setSelectionRange(from, to);
+  if (!document.execCommand(words ? 'insertText' : 'delete', false, words)) { text.setRangeText(words, from, to, 'end'); text.dispatchEvent(new Event('input', { bubbles: true })); }
+  byMe = false;
+}
+const words = (s) => (s.match(/\S+/g) ?? []).length;
+/* Stands the panel under the marked words, and on a phone brings the words above it. */
+function seat(el, id, wide) {
+  const parts = $$(`mark[data-m="${id}"]`, back).flatMap((m) => [...m.getClientRects()]); if (!parts.length) return;
+  const box = back.getBoundingClientRect(), last = parts.at(-1), left = Math.min(...parts.map((p) => p.left)) - box.left;
+  el.style.top = `${last.bottom - box.top + 6}px`; el.style.width = wide ? `${box.width - 24}px` : ''; el.style.left = wide ? '12px' : `${Math.max(8, Math.min(left - 8, box.width - el.offsetWidth - 8))}px`;
+  if (innerWidth <= 640) { const top = parts[0].top, room = innerHeight - el.offsetHeight - 24; if (last.bottom > room || top < 0) scrollBy({ top: top - 72 }); }
+}
+
+/* ---- this option: it marks, you decide ---- */
+const DRAFT = `This flat is on the second floor of a quiet brick bulding. The living room recieves sun for most of the day, and their is a balcony over the garden.
+
+Due to the fact that one wall was taken out, the kitchen has space for a small table. It was renovated in 2022. Both bedrooms have built-in wardrobes.
+
+Viewings are on Thursdays from 4 pm.`;
+const TYPOS = { bulding: 'building', buidling: 'building', recieves: 'receives', recieve: 'receive', teh: 'the', adn: 'and', wich: 'which', alot: 'a lot', seperate: 'separate', accomodation: 'accommodation', bathrom: 'bathroom', kichen: 'kitchen', kitchin: 'kitchen', bedrom: 'bedroom', appartment: 'apartment', wardrob: 'wardrobe', balcon: 'balcony', definately: 'definitely', thier: 'their', tommorow: 'tomorrow', untill: 'until', neighbor: 'neighbour' };
+const WORDING = [[/\bdue to the fact that\b/gi, 'because', 'Shorter, with the same meaning.'], [/\bin order to\b/gi, 'to', 'Shorter, with the same meaning.'], [/\bat this point in time\b/gi, 'now', 'Shorter, with the same meaning.'], [/\bhas got\b/gi, 'has', 'Shorter, with the same meaning.'], [/\ba large number of\b/gi, 'many', 'Shorter, with the same meaning.'], [/\bvery unique\b/gi, 'unique', 'Something is unique or it is not.']];
+/* What the listing itself says. A text that says otherwise gets marked. */
+const RECORD = [[/\brenovated in ((?:19|20)\d\d)\b/gi, '2021', 'The listing says 2021, from the owner’s form.'], [/\b(first|third|fourth|fifth) floor\b/gi, 'second', 'The listing says second floor, from the floor plan.'], [/\$(\d[\d,]*) a week\b/gi, '560', 'The listing says $560 a week.'], [/\bviewings are on (mon|tues|wednes|fri|satur|sun)days?\b/gi, 'Thurs', 'The viewing times in the listing are on Thursdays.']];
+const KIND = { spelling: 'Spelling', grammar: 'Grammar', wording: 'Wording', fact: 'Does not match the listing' };
+const card = $('#card'), count = $('#count'), nextBtn = $('#next'), allBtn = $('#all'), on = $('#on');
+let found = [], now = null, timer = 0; const skip = new Set();
+const like = (a, b) => (/^[A-Z]/.test(a) ? b[0].toUpperCase() + b.slice(1) : b);
+function check() {
+  const t = text.value, hits = [], add = (from, was, fix, kind, why) => { const key = `${kind}:${was.toLowerCase()}`; if (fix && was !== fix && !skip.has(key) && !hits.some((h) => from < h.to && from + was.length > h.from)) hits.push({ from, to: from + was.length, was, fix, kind, why, key }); };
+  for (const [re, fix, why] of RECORD) for (const m of t.matchAll(re)) if (m[1] !== fix) add(m.index + m[0].indexOf(m[1]), m[1], fix, 'fact', why);
+  for (const m of t.matchAll(/[A-Za-z]+/g)) { const fix = TYPOS[m[0].toLowerCase()]; if (fix) add(m.index, m[0], like(m[0], fix), 'spelling', 'Not in the dictionary.'); }
+  for (const m of t.matchAll(/\b(their)(?= (?:is|are)\b)/gi)) add(m.index, m[1], like(m[1], 'there'), 'grammar', '“Their” means it belongs to them. “There is” says that something exists.');
+  for (const m of t.matchAll(/\b(\w+) \1\b/gi)) add(m.index, m[0], m[1], 'grammar', 'The same word twice.');
+  for (const [re, fix, why] of WORDING) for (const m of t.matchAll(re)) add(m.index, m[0], like(m[0], fix), 'wording', why);
+  return hits.sort((a, b) => a.from - b.from);
+}
+const cls = (k) => (k === 'grammar' ? 'is-spelling' : `is-${k}`);
+function draw() { marks = found.map((f) => ({ from: f.from, to: f.to, cls: `${cls(f.kind)}${now && now.from === f.from ? ' is-on' : ''}`, id: f.from })); paint(); }
+function tell(done = '') {
+  const n = found.length, sp = found.filter((f) => f.kind === 'spelling').length; count.textContent = !on.checked ? 'Nothing is checked' : `${done}${n ? `${n} ${n === 1 ? 'suggestion' : 'suggestions'}` : text.value.trim() ? 'No suggestions' : 'Suggestions appear as you write'}`;
+  nextBtn.hidden = !n; allBtn.hidden = sp < 2;
+}
+/* The word you are still typing is left alone until you go on. */
+function look(typing) { found = on.checked ? check().filter((f) => !typing || text.selectionStart !== f.to) : []; draw(); tell(); }
+function show(f, focus) {
+  now = f; draw(); card.innerHTML = `<h3 id="card-t">${KIND[f.kind]}<button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-do="close" aria-label="Close">${icon('x', 'sm')}</button></h3><p class="card__fix"><del>${esc(f.was)}</del>${icon('arrow-right', 'sm')}<b>${esc(f.fix)}</b></p><p class="card__why">${esc(f.why)}</p><div><button class="ui-btn ui-btn--primary" type="button" data-do="take">Change</button><button class="ui-btn" type="button" data-do="skip">${f.kind === 'fact' ? 'Keep mine' : 'Ignore'}</button>${f.kind === 'spelling' ? '<button class="ui-btn" type="button" data-do="learn">Add to dictionary</button>' : ''}</div>`;
+  card.hidden = false; seat(card, f.from); if (focus) $('[data-do="take"]', card).focus({ preventScroll: true });
+}
+function shut() { if (card.hidden) return; card.hidden = true; now = null; draw(); }
+function next() { if (!found.length) return; const at = now ? now.from : text.selectionEnd; show(found.find((f) => f.from > at || (!now && f.from >= at)) ?? found[0], true); }
+card.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+card.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]')?.dataset.do, f = now; if (!d) return; shut();
+  if (d === 'take') { put(f.from, f.to, f.fix); look(); tell(`Changed to “${f.fix}”. `); } else { if (d !== 'close') { skip.add(f.key); look(); tell(d === 'learn' ? `“${f.was}” is in the dictionary. ` : 'Kept yours. '); } text.focus({ preventScroll: true }); text.setSelectionRange(f.to, f.to); }
+});
+/* a press on a marked word opens its card */
+text.addEventListener('click', () => { const { selectionStart: a, selectionEnd: b } = text; if (a !== b) return shut(); const f = found.find((x) => a >= x.from && a <= x.to); f ? show(f) : shut(); });
+text.addEventListener('input', () => { if (byMe) return; shut(); clearTimeout(timer); const t = text.value; found = found.filter((f) => t.slice(f.from, f.to) === f.was); draw(); timer = setTimeout(() => look(true), 500); });
+text.addEventListener('blur', () => { clearTimeout(timer); look(); });
+nextBtn.addEventListener('mousedown', (e) => e.preventDefault()); nextBtn.onclick = next;
+allBtn.onclick = () => { shut(); const list = found.filter((f) => f.kind === 'spelling'), a = list[0].from, b = list.at(-1).to; let out = '', at = a; for (const f of list) { out += text.value.slice(at, f.from) + f.fix; at = f.to; } put(a, b, out); look(); tell(`Fixed ${list.length} spelling mistakes. `); };
+on.onchange = () => { shut(); look(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'F7') { e.preventDefault(); next(); } if (e.key === 'Escape' && !card.hidden) { e.preventDefault(); const f = now; shut(); text.focus({ preventScroll: true }); text.setSelectionRange(f.to, f.to); } });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.wf')) shut(); });
+addEventListener('resize', () => { if (now) seat(card, now.from); });
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; card.hidden = true; now = null; skip.clear(); on.checked = s !== 'off'; text.value = s === 'all-clear' ? check.clean : DRAFT; look();
+  const open = { default: 'recieves', found: 'recieves', 'wrong-fact': '2022', wording: 'Due to the fact that' }[s]; if (open) { const f = found.find((x) => x.was === open); show(f); }
+});
+check.clean = DRAFT.replace('bulding', 'building').replace('recieves', 'receives').replace('their is', 'there is').replace('2022', '2021').replace('Due to the fact that', 'Because');
+</script>
+</body>
+</html>

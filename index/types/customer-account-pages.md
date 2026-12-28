@@ -11,17 +11,17 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If your account has six or more sections, or will grow: **Account overview with sidebar** (`account-overview-with-side-menu`). The sidebar takes another line without a redesign, and the overview still shows what matters today. The safe default.
 - If most customers come to ask where their order is: **Latest order first** (`latest-order-first`). The delivery day is the page title, with tracking and actions right under it. Nobody has to open a list first.
-- If customers come a few times a year, for different reasons: **Account cards** (`account-card-hub`). Six equal cards show the current state of everything, and the usual change starts on the card.
+- If customers come a few times a year, for different reasons: **Account cards** (`account-card-hub`). Six equal cards show the current state of everything. Skip, change address and replace card start on the card.
 - If there is little to manage: a plan, an address, a card, a few orders: **Single-page account** (`single-page-account`). Everything is on one scroll and changed in one press. More pages would only hide it.
 - If the product is a repeat delivery, such as a meal box or refills: **Subscription management page** (`subscription-control-page`). Skip, swap, reschedule and pause are all in sight next to the price, so cancelling is not the only way out.
 
 ## Compare
 
-| Option | First screen shows | Presses to track an order | Presses to skip a delivery | Presses to edit an address | Room to grow | On a phone |
+| Option | First screen shows | Presses to track an order | Presses to skip a delivery | Presses to open an address | Room to grow | On a phone |
 |---|---|---|---|---|---|---|
 | Account overview with sidebar | Current order and subscription | 1 | 1 | 2 | Best: one more menu line | Overview, then a list of sections |
 | Latest order first | One order with tracking | 0 | 2 | 2 | Fair: more rows below | Best for tracking, rest far down |
-| Account cards | A short status for everything | 1 | 1 | 2 | Fair: up to nine cards | Nearly two screens of cards |
+| Account cards | A short status for everything | 1 | 1 | 1, on the card | Fair: up to nine cards | Nearly two screens of cards |
 | Single-page account | Orders, then every other section | 1 | 1 | 1, after a scroll | Weak: gets longer each time | Over three screens long |
 | Subscription management page | Next delivery and its price | 2 | 1 | 2 | Weak: built for one job | Good: delivery, price, then buttons |
 
@@ -29,27 +29,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Account overview with sidebar (`account-overview-with-side-menu`)
 
-A sidebar lists the sections. The overview shows the current order and subscription. Best for: Shops, banks, schools and clinics whose accounts have six or more parts, and accounts that will grow. Avoid when: There are two or three parts. Then the menu is longer than what it leads to. In the test: Calm and predictable. Most goals start on the overview, and the sidebar always shows the way to the rest.
+A sidebar lists the sections. The overview shows the current order and subscription. Best for: Shops, banks, schools and clinics whose accounts have six or more parts, and accounts that will grow. Avoid when: There are two or three parts. Then the menu is longer than what it leads to. In the test: Calm and predictable. The two usual questions are answered on arrival, and the menu says where the rest is.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-overview-with-side-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/account-overview-with-side-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/account-overview-with-side-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/account-overview-with-side-menu.html)
 
 ### 2. Latest order first (`latest-order-first`)
 
-Opens on the current order: delivery date, tracking and items. The rest is below. Best for: Shops where most visits ask where the parcel is, and links from "your order has shipped" emails. Avoid when: Nothing is delivered, or most customers have no order under way when they come. In the test: The answer is there before you ask. Everything that is not about an order feels like the back room.
+Opens on the current order: delivery date, tracking and items. The rest is below. Best for: Shops where most visits ask where the parcel is, and links from "your order has shipped" emails. Avoid when: Nothing is delivered, or most customers have no order under way when they come. In the test: The answer is there before you ask. Everything that is not about an order is a drawer lower down.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/latest-order-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/latest-order-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/latest-order-first.html)
 
 ### 3. Account cards (`account-card-hub`)
 
-One card per section shows its current value and one quick action. Best for: Rare visits by all kinds of people: shops, utilities, clinics, tenants, insurance. Avoid when: People come every day, or one question makes up most of the visits. In the test: Six short answers on one screen. Quick for the common change, one page further for anything in the past.
+One card per section shows its current value and one quick action. Best for: Rare visits by all kinds of people: shops, utilities, clinics, tenants, insurance. Avoid when: People come every day, or one question makes up most of the visits. In the test: Six short answers on one screen, and the change you came for is usually the button on the card.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/account-card-hub.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/account-card-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/account-card-hub-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/account-card-hub.html)
 
 ### 4. Single-page account (`single-page-account`)
 
-All sections on one page. Press Change to edit a line in place. Best for: Memberships, newsletters and small shops with a handful of things to look after. Avoid when: Customers have long order lists, or the account has more than about seven sections. In the test: Honest and plain. You scroll instead of navigating, and changes happen where you are looking.
+All sections on one page. Press Change to edit a line in place. Best for: Memberships, newsletters and small shops with a handful of things to look after. Avoid when: Customers have long order lists, or the account has more than about seven sections. In the test: Plain and honest. You scroll instead of navigating, and changes happen where you are looking.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/single-page-account.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/single-page-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/single-page-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/single-page-account.html)
 
 ### 5. Subscription management page (`subscription-control-page`)
 
-Opens on the next delivery: swap, skip, reschedule or pause it, and see the price. Best for: Boxes, memberships and repeat orders: food, coffee, pet food, contact lenses, medicine. Avoid when: Most customers buy once. Then the page is empty for nearly everybody. In the test: A control panel for the next box: every way to have less, with the money beside it. Orders are an afterthought.
+Opens on the next delivery: swap, skip, reschedule or pause it, and see the price. Best for: Boxes, memberships and repeat orders: food, coffee, pet food, contact lenses, medicine. Avoid when: Most customers buy once. Then the page is empty for nearly everybody. In the test: A control panel for the next box, with the money beside every choice. Parcels are an afterthought.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/subscription-control-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/subscription-control-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/subscription-control-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/subscription-control-page.html)
 
 ## Pitfalls
@@ -58,6 +58,7 @@ Opens on the next delivery: swap, skip, reschedule or pause it, and see the pric
 - A failed payment that is only shown inside the order. It belongs at the top of the first screen, with the amount, the deadline and the button.
 - Sending people to the courier's site to learn the date. Show the date, the hours and the steps yourself.
 - Changing a saved address also changes old orders and the parcel on its way. An order keeps the address it was sent to, and the address row says so.
+- "Add an address" that saves the new home and says nothing, while the subscription still goes to the old one. Ask in the same form.
 - Skip stays under the pointer after a press, so a double press skips two deliveries. Ignore presses for half a second after a change.
 - Changing the plan only by email or phone while joining takes one press. Cancelling should be as easy as joining.
 - Asking for the password for every small change, or for none. Ask for the email, the password and closing the account.
@@ -71,26 +72,26 @@ Opens on the next delivery: swap, skip, reschedule or pause it, and see the pric
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Most shops, and accounts that will grow: **Account overview with sidebar**. Tracking, skipping and the old refund each took one press at 1280 px, and no goal took more than three. Weakest point: past orders are two presses away on a phone.
-- Best for Most visits ask where the parcel is: **Latest order first**. The only layout where the day and the progress needed no press, at both widths. Skipping cost two presses, against one everywhere else.
-- Best for Rare visits with a different reason each time, often on a phone: **Account cards**. Track and Skip were on the first phone screen and took one press each. The old refund took two, because cards show nothing of the past.
-- Best for A small account where people mostly correct their details: **Single-page account**. The new address took two presses, the others needed three. The price is length: 2,788 px at 390 px width.
-- Best for A business that lives from repeat deliveries: **Subscription management page**. Skip took one press and showed the next date, charge and the sum of five deliveries. Tracking a parcel took two presses, the worst of the five.
+- Best for Most shops, and accounts that will grow: **Account overview with sidebar**. Tracking and skipping took one press at both widths, an old receipt two on a desktop. Weakest point: the same receipt took three presses on a phone.
+- Best for Most visits ask where the parcel is: **Latest order first**. The only layout where day and progress needed no press. An old receipt took two presses at both widths, the fewest. Skipping took two, against one everywhere else.
+- Best for Rare visits with a different reason each time, often on a phone: **Account cards**. Tracking and skipping took one press, a new address two, all from the first phone screen. An old receipt took three, because cards show nothing of the past.
+- Best for A small account where people mostly correct their details: **Single-page account**. Every line is changed where it stands, and a new address took two presses. The price is length: 2,724 px at 390 px width.
+- Best for A business that lives from repeat deliveries: **Subscription management page**. Skip took one press and showed the next date, the charge and the sum of five deliveries. Tracking a parcel took two presses, the most of the five.
 
 Goals:
-1. Something you bought has not turned up. On which day must you be in for it, and how far has it got?
-2. The cupboard is full. Leave out one round and carry on after that.
-3. You are moving house. The regular bags have to go to the new place from now on. Something is still on the road.
-4. The bank said no. Pay some other way before you lose what you bought.
-5. In the autumn they gave you some money back. How much, and what for?
+1. Where has my parcel got to, and which day does it come?
+2. I have moved house. Send the regular box to the new place from now on.
+3. I am away. Leave out the next box and carry on after that.
+4. I need the paperwork for the thing I bought in early November, for my taxes.
+5. The bank refused my last payment. Pay another way before I lose the goods.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Account overview with sidebar | 5/5 | 1.6 | 5/5 | 6.8 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
-| Latest order first | 5/5 | 1.6 | 5/5 | 6.6 | 5/5 | 1.6 | 5/5 | 6 | 0 |
-| Account cards | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6.4 | 0 |
-| Single-page account | 5/5 | 1.4 | 5/5 | 6.6 | 5/5 | 1.4 | 5/5 | 6 | 0 |
-| Subscription management page | 5/5 | 2 | 5/5 | 5.8 | 5/5 | 2 | 5/5 | 5.4 | 0 |
+| Account overview with sidebar | 5/5 | 1.8 | 5/5 | 6.8 | 5/5 | 2 | 5/5 | 6.4 | 0 |
+| Latest order first | 5/5 | 1.8 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6 | 0 |
+| Account cards | 5/5 | 1.8 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6.6 | 0 |
+| Single-page account | 5/5 | 1.8 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 5.8 | 0 |
+| Subscription management page | 5/5 | 2.2 | 5/5 | 5.6 | 5/5 | 2.2 | 5/5 | 5.2 | 0 |
 
 ## Often used with it
 

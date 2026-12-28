@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: Rare visits by all kinds of people: shops, utilities, clinics, tenants, insurance
 - Avoid when: People come every day, or one question makes up most of the visits.
-- Gains: The state of everything is read without opening anything; The usual change starts on the card itself; Nothing to learn: no menu, no order to understand; Works the same for a person with one order and with a hundred
-- Costs: Going from one part to another always leads through the hub; All cards weigh the same, so the reason for the visit does not stand out; Nearly two screens on a phone; Over nine cards it becomes a wall
+- Gains: The state of everything is read without opening anything; The usual change starts on the card itself: skip, new address, new card; Nothing to learn: no menu, no order to understand; Works the same for a person with one order and with a hundred
+- Costs: Going from one part to another always leads through the hub; All cards weigh the same, so the reason for the visit does not stand out; Nearly two screens on a phone; Over nine cards it becomes a wall; An old order or its receipt is a page further away, because cards show only the present
 - Seen in: REI, Overstock
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/account-card-hub.html (add `?state=payment-failed`, `?state=skipped`, `?state=no-orders`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/account-card-hub.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/customer-account-pages/previews/account-card-hub-phone.jpg)
@@ -21,20 +21,20 @@ Rebuild it with the product's own components.
 3. Grid of cards of equal size, three across on a desktop: Orders, Subscription, Addresses, Payment methods, Account details, Email preferences.
 4. Card, top to bottom: name in grey with an arrow at the right, present value in bold (16 px), one more line in grey, one button at the bottom.
 5. Values: "Arrives Wed 30 December", "Next delivery Tue 12 January", "Flat 3, 41 Ferncliffe Road", "Card ending 4417", "Noor Castellane", "3 of 4 on".
-6. Buttons: Track order, Skip this delivery, Add an address, Replace card, Change password, Edit preferences.
+6. Buttons: Track order, Skip this delivery, Change address, Replace card, Change password, Edit preferences.
 7. Under the cards: where to write to, and Sign out.
 
 ## Flow
 
 1. Read the values. Often that is enough.
-2. Press the button on a card: it acts at once (Skip) or opens a dialog with that one form (Replace card). The hub stays behind it, and the card shows the new value afterwards.
+2. Press the button on a card: it acts at once (Skip) or opens a dialog with that one form (Change address, Replace card). The hub stays behind it, and the card shows the new value afterwards.
 3. Press anywhere else on the card: its page opens, with "My account / Payment methods" at the top as the way back.
-4. On the page: Change turns that one row into its form, filled in, with the focus in the first field. Save closes it and the row says "Saved" with Undo for 8 seconds. Only one form is open at a time.
+4. On the page: Change turns that one row into its form, filled in, with the focus in the first field, or in Street for an address. Save closes it and the row says "Saved" with Undo for 8 seconds. Only one form is open at a time.
 
 ## Behaviour
 
 - All cards have the same parts in the same places and the same height in a row, whatever they hold.
-- The button is the most common change in that part as it is now: after a skip the Subscription card offers "Restore 12 January", a paused one "Resume now", a cancelled one "Restart".
+- The button is the most common change in that part as it is now: after a skip the Subscription card offers "Restore 12 January", a paused one "Resume now", a cancelled one "Restart". The Addresses card shows the address the subscription goes to and changes that one. With none saved it offers "Add an address".
 - The value is one line, the text under it two at most. Never a list in a card.
 - No pictures and no offers on the cards.
 - The order of the cards is fixed. Trouble goes into the block above, so the cards do not jump about.
@@ -44,8 +44,10 @@ Rebuild it with the product's own components.
 - A new email, a new password and closing the account ask for the password again, in the same form. Name, phone, addresses and emails do not. A new email only counts once the link we sent to it has been pressed, and the row says so until then.
 - An address or card the subscription uses cannot be removed. The form says so and says what to do first. Others have Remove at the far end of the form, with Undo instead of a question.
 - A changed address counts for the next deliveries. Orders keep the address they were sent to, and the row says "Order 10482 still goes to Flat 3, 41 Ferncliffe Road" until it has arrived.
-- "Add an address" inside the subscription's delivery address makes the new one the delivery address at once: "Your subscription now goes to 18 Harbour Lane".
+- "Add an address" asks "Send my subscription here", not ticked, with the address it goes to now. Added from inside the subscription's delivery address, the new one is used at once: "Your subscription now goes to 12 Long Street".
 - For half a second after a change, further presses are ignored, so a double press or a held Enter changes one thing, not two.
+- A postcode fills in the state, which can still be changed. Without a state an address is not saved.
+- A pause counts only deliveries that would have come: after a skip it starts from the one after it. A skipped delivery stays skipped when the pause ends.
 
 ## States
 
@@ -94,8 +96,8 @@ One card under the other at full width, less padding, button across the card. Si
 
 ## Tested by agents, not by people
 
-- Feel: Six short answers on one screen. Quick for the common change, one page further for anything in the past.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 6.4 of 7
-- Easy: Skip and Track are buttons on the first screen at both widths; The card changes under your eyes, so you believe it
-- Hard: Nothing about past orders is visible before the Orders card is opened; The address card's button adds a new one. To change the old one you must press the card
+- Feel: Six short answers on one screen, and the change you came for is usually the button on the card.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 6.6 of 7
+- Easy: Skip and a new address start on the card: one and two presses in all; The card shows the new value at once
+- Hard: Nothing about past orders on the cards: an old receipt took three presses; On a phone the last two cards need a scroll
 - Verdict: ship

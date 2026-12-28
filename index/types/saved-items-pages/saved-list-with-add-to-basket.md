@@ -4,7 +4,7 @@
 Everything you saved in one list, with today's price and a buy button on each row.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most shops: people save a handful of things and come back to buy one
 - Avoid when: People save hundreds of things, or save for several purposes at once
@@ -40,8 +40,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Difference to the day of saving: "$60 less than when you saved it" in green, "$20 more than when you saved it" in grey. No line when nothing changed. "Back in stock" when it was sold out before.
 - Saving something twice changes nothing: one row per product, with the colour chosen last.
 - Search looks at name, kind, colour and size, in all saved items. Sorting never mixes unavailable items into the rest.
-- 24 rows at a time, "Show 24 more" under them. "Not available now" follows after the last row.
+- 24 rows at a time, "24 of 204 you can buy" and "Show 24 more" under them. "Not available now" follows after the last row.
 - In Select, the buy button counts only what can be bought: "4 selected, 3 can be bought now".
+- A double press counts once, so the row that moves up is not pressed as well.
+- The drawer offers the same ways out: Tell me when back for sold out, See similar for no longer sold. Never a dead button.
 
 ## States
 
@@ -66,7 +68,7 @@ One column: picture 88 px at the left, name, stock, price and difference beside 
 ## Accessibility
 
 - A list with one item per product, the heading "Not available now" names the second list
-- Buttons name the product: "Add Halden mesh desk chair to basket"
+- Buttons name the product: "Add to basket: Halden mesh desk chair", beginning with the words on the button
 - The old price starts with a hidden "was"
 - The number selected is a status region
 
@@ -92,3 +94,12 @@ One column: picture 88 px at the left, name, stock, price and difference beside 
 - [Price and stock watch list](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/price-and-stock-watch-list.md): Shows what each thing cost when saved and costs now, and tells you at your price.
 - [Purchased items list](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/purchased-items-list.md) in Order history pages: Every product you ever bought, once, with how often, your quantity and Buy again.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+
+## Tested by agents, not by people
+
+- Feel: Plain and quick: everything needed is on the row, and nothing has to be learned.
+- Reached 8 of 12 goals, 2.7 presses on average, ease 3.6 of 7
+- Easy: Buying one thing back: one press; The total of ticked things is on the button before it is pressed; Undo after every removal
+- Hard: Comparing five chairs means five drawers; Nothing says what a thing was saved for
+- Still open: A message that is still showing covers the right end of the selection bar for some seconds
+- Verdict: ship

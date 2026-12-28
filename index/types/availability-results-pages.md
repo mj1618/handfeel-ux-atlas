@@ -3,15 +3,15 @@
 
 Choose a flight, train or room by time, price and what is included.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: flight results, flight search results, train search results, hotel room list, availability search, fare search, booking engine results, journey planner results, rate selection page, car hire results.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+5 options, most useful first. Usefulness 48 of 100, which is how likely a normal product needs this. Also called: flight results, flight search results, train search results, hotel results, hotel room list, availability search, fare search, booking engine results, journey planner results, rate selection page, car hire results.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If many sellers or airlines, and people want a good answer fast: **Results list with Best, Cheapest, Fastest** (`results-list-with-best-cheapest-fastest`). Three ready answers with price and length, and the whole list under them. Start here when in doubt.
-- If one seller with several rates: hotel rooms, one airline, car classes: **Fare and room rate table** (`room-and-rate-table`). What each rate includes is said once, and every price can be compared across and down.
-- If the day is open and the price decides: **Price calendar** (`flexible-dates-price-calendar`). People see the cheap days before they choose a time. Offer it beside the list, not in place of it.
+- If many sellers or airlines, and people want a good answer fast: **Results list with Best, Cheapest, Fastest** (`results-list-with-best-cheapest-fastest`). Three ready answers with price and length, and the whole list under them. Start here when in doubt; one row at a time shows its other fares.
+- If one seller with several rates: hotel rooms, one airline, car classes: **Fare and room rate table** (`room-and-rate-table`). What each rate includes is said once, and every price is in view. The cheapest refundable one is marked, not hunted for.
+- If the day is open and the price decides: **Price calendar** (`flexible-dates-price-calendar`). The only one here that shows prices of other days before you go there. Offer it beside a list, not in place of it.
 - If trains, buses or ferries that leave all day: **Departure list with ticket panel** (`departure-list-with-ticket-panel`). People think “after ten”. Time order, earlier and later, tickets beside it without leaving the list.
 - If people must be somewhere at a fixed hour: **Timeline of departures** (`timeline-of-departures`). The line at that hour shows what is in time and how much is left over.
 - If where it is matters more than when, as with hotels in a city: **Split map and list** (`map-search-pages/split-map-and-list`). Choose the place on a map first, then its room on a rate table.
@@ -20,37 +20,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Order of the page | Easiest to compare | Fares and conditions | Rows on a 900 px screen | Presses to a held price | On a phone |
 |---|---|---|---|---|---|---|
-| Results list with Best, Cheapest, Fastest | Best first, or by one goal | Price against travel time | One press away | About 6 | 2 | Good: three tiles, then rows |
+| Results list with Best, Cheapest, Fastest | Best first, or by one goal | Price against travel time | One press away, one at a time | About 6 | 2 | Good: three tiles, then rows |
 | Fare and room rate table | Rows by time, rates across | Conditions and every price | All in view | About 6, three prices each | 2 | Fair: long, rates as three buttons |
-| Price calendar | Days first, then flights | One day against another | One press away | 28 days, then 7 flights | 3 | Good: month fits, flights below |
+| Price calendar | Days first, then flights | One day against another | One press away, one at a time | 28 days, then 7 flights | 3 | Good: month fits, flights below |
 | Departure list with ticket panel | By time, from the hour asked | Neighbouring departures | Beside the list | 6 and a full ticket | 1, first one is open | Good: list, then ticket page |
-| Timeline of departures | By time, drawn to scale | When you leave and arrive | One press away | About 8 | 2 | Fair: bars small, no lengths |
+| Timeline of departures | By time, drawn to scale | When you leave and arrive | One press away, one at a time | About 8 | 2 | Fair: bars small, no lengths |
 
 ## Options
 
 ### 1. Results list with Best, Cheapest, Fastest (`results-list-with-best-cheapest-fastest`)
 
-Three tiles name the best, cheapest and fastest; press one to reorder the list. Best for: Flights, long-distance trains, ferries and car hire from several sellers, on a day that is fixed. Avoid when: One seller with a handful of rooms or rates, or departures every half hour.
+Three tiles name the best, cheapest and fastest; press one to reorder the list. Best for: Flights, long-distance trains, ferries and car hire from several sellers, on a day that is fixed. Avoid when: One seller with a handful of rooms or rates, or departures every half hour. In the test: Familiar and fast. The three tiles answer price and speed at a glance; anything about conditions means opening rows.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/results-list-with-best-cheapest-fastest-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/results-list-with-best-cheapest-fastest.html)
 
 ### 2. Fare and room rate table (`room-and-rate-table`)
 
-Flights or rooms down, rates across: press the price with the conditions you want. Best for: Hotels, one airline or rail company, car classes: few things to choose, each with two to four rates. Avoid when: Many sellers with different rules, or more than about four rates.
+Flights or rooms down, rates across: press the price with the conditions you want. Best for: Hotels, one airline or rail company, car classes: few things to choose, each with two to four rates. Avoid when: Many sellers with different rules, or more than about four rates. In the test: Calm and complete: every price and every condition is on the page, so nothing has to be opened. Long on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/room-and-rate-table.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/room-and-rate-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/room-and-rate-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/room-and-rate-table.html)
 
 ### 3. Price calendar (`flexible-dates-price-calendar`)
 
-A month with the lowest price on each day; press a day to see its flights beside it. Best for: Holidays, family visits and long stays: people who can move by some days to save. Avoid when: The day is fixed, or prices hardly change from day to day.
+A month with the lowest price on each day; press a day to see its flights beside it. Best for: Holidays, family visits and long stays: people who can move by some days to save. Avoid when: The day is fixed, or prices hardly change from day to day. In the test: The month answers “when is it cheap” before anything is pressed. On a fixed day it is one step more than the others.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/flexible-dates-price-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/flexible-dates-price-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/flexible-dates-price-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/flexible-dates-price-calendar.html)
 
 ### 4. Departure list with ticket panel (`departure-list-with-ticket-panel`)
 
-Departures in time order, earlier and later; the chosen one’s tickets stay beside it. Best for: Trains, coaches, ferries and shuttles that run all day, and people who travel the same way often. Avoid when: Prices differ widely between sellers and price is what people look for.
+Departures in time order, earlier and later; the chosen one’s tickets stay beside it. Best for: Trains, coaches, ferries and shuttles that run all day, and people who travel the same way often. Avoid when: Prices differ widely between sellers and price is what people look for. In the test: Reads like a station board with the ticket desk beside it. Moving from one departure to the next costs nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/departure-list-with-ticket-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/departure-list-with-ticket-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/departure-list-with-ticket-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/departure-list-with-ticket-panel.html)
 
 ### 5. Timeline of departures (`timeline-of-departures`)
 
-Each journey is a bar on the hours of the day; a line marks when you must be there. Best for: Work trips, connections and events with a fixed hour, and days with many changes of plane. Avoid when: People compare prices, or most use is on a phone.
+Each journey is a bar on the hours of the day; a line marks when you must be there. Best for: Work trips, connections and events with a fixed hour, and days with many changes of plane. Avoid when: People compare prices, or most use is on a phone. In the test: Clear about time and quiet about price. The line at an hour settles what is too late without any sums.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/availability-results-pages/timeline-of-departures.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/previews/timeline-of-departures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/availability-results-pages/timeline-of-departures.html)
 
 ## Pitfalls
@@ -62,10 +62,36 @@ Each journey is a bar on the hours of the day; a line marks when you must be the
 - A night or a very long wait on the way hidden in the total time.
 - Rows that jump when a slow source answers, so people press the wrong one.
 - A new price slipped in at the next step. Show the old and the new one and ask again.
+- Prices for one day only. People with open dates try days one by one; show the lowest price of the days around it.
 - “No results” as a dead end. Offer the nearest days with their prices, and name the filter that is in the way.
 - “Only 2 left” when it is not true, or on every row.
-- Going back from a flight resets filters, order and place in the list.
+- Going back from a flight resets filters, order and place in the list, or the browser’s Back leaves the results altogether.
 - Local times without saying so when the two towns have different clocks.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A fixed day, and people want a good or cheap answer fast: **Results list with Best, Cheapest, Fastest**. Cheapest flight held in 3 presses and rated easiest for it (7 of 7). Works for 156 flights as for 14.
+- Best for Conditions decide: a refund, a bag, one seller with named rates: **Fare and room rate table**. Cheapest refundable flight in 2 presses at 1280 and 3 at 390. The other four took 8 to 12.
+- Best for Dates are open and price decides: **Price calendar**. The only one that reached the cheapest day: 3 presses. On the other four the goal was given up.
+- Best for Departures all day, and people try one after another: **Departure list with ticket panel**. Total and tickets are always in view. Comparing refundable fares took 8 presses against 11 or 12 where each flight has to be opened.
+- Best for Being somewhere by a fixed hour: **Timeline of departures**. Shows only what is in time and the minutes to spare. It took 4 presses against 2 or 3, so use it where the margin matters more than speed.
+
+Goals:
+1. Spend as little as possible on getting there that Thursday, right up to paying.
+2. Land before one o’clock that day, for the least money.
+3. Your plans may fall through. Be able to get your money back if they do, for the lowest price.
+4. Your dates are open. Go on whichever day of the month costs least.
+5. You finish work at four. Get there that night without changing planes, with a suitcase, for the least money.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Results list with Best, Cheapest, Fastest | 4/5 | 5.4 | 4/5 | 4.4 | 4/5 | 5.8 | 4/5 | 4.2 | 5 |
+| Fare and room rate table | 4/5 | 2 | 4/5 | 5.2 | 4/5 | 3.4 | 4/5 | 4.4 | 3 |
+| Price calendar | 5/5 | 5 | 5/5 | 5.2 | 5/5 | 5 | 5/5 | 5 | 0 |
+| Departure list with ticket panel | 4/5 | 4.2 | 4/5 | 4.6 | 4/5 | 5.6 | 4/5 | 4 | 4 |
+| Timeline of departures | 4/5 | 4.8 | 4/5 | 4.2 | 4/5 | 5.2 | 4/5 | 3.4 | 3 |
 
 ## Often used with it
 

@@ -32,11 +32,11 @@
   .knob { position: absolute; right: -4px; bottom: -4px; width: 9px; height: 9px; padding: 0; border: 1px solid var(--surface); background: var(--accent); cursor: crosshair; z-index: 3; } .knob::after { content: ""; position: absolute; inset: -8px; }
   .ed { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 10px; border: 0; outline: 2px solid var(--accent); outline-offset: -2px; background: var(--surface); color: var(--text); font: inherit; z-index: 4; user-select: text; }
   .foot { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: 64px; padding: var(--sp-3) 0; background: var(--surface); border-top: 1px solid var(--line-press); margin-top: calc(var(--sp-4) * -1); }
-  .tip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); flex: 1; min-width: 0; } .tip p { margin: 0; } .tip kbd { margin-inline: 2px; } .ok { display: flex; align-items: center; gap: var(--sp-4); margin-left: auto; }
+  .tip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); flex: 1; min-width: 0; } .tip p { margin: 0; } .tip p > .ui-icon { display: inline-block; vertical-align: -3px; } .tip kbd { margin-inline: 2px; } .ok { display: flex; align-items: center; gap: var(--sp-4); margin-left: auto; }
   .payees { list-style: none; margin: 0; padding: 0; } .payees > li { display: grid; gap: var(--sp-2); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .payees .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); } .payees .top small { font-size: var(--fs-13); color: var(--text-muted); } .payees details summary { min-height: 40px; display: flex; align-items: center; color: var(--text-muted); font-size: var(--fs-13); cursor: pointer; } .payees details div { display: flex; justify-content: space-between; min-height: 32px; align-items: center; font-size: var(--fs-13); }
   .only-phone { display: none; }
   @media (max-width: 1000px) { .g td .code { display: none; } .g .a { width: 180px; } }
-  @media (max-width: 760px) { .sheet, .only-desk { display: none !important; } .only-phone { display: block; } .foot { padding-bottom: var(--sp-4); margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } .ok { width: 100%; justify-content: space-between; margin: 0; } .tip:empty { display: none; } .tip { flex: 1 0 100%; } .tip p { flex: 1 0 100%; } .payees details summary { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; } }
+  @media (max-width: 760px) { .sheet, .only-desk { display: none !important; } .only-phone { display: block; } .page { min-height: calc(100dvh - 56px); grid-template-rows: auto 1fr auto; align-content: stretch; } .foot { padding-bottom: var(--sp-4); margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); } .ok { width: 100%; justify-content: space-between; margin: 0; } .tip:empty { display: none; } .tip { flex: 1 0 100%; } .tip p { flex: 1 0 100%; } .payees details summary { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; } }
 </style>
 </head>
 <body>
@@ -54,7 +54,7 @@
   <div id="empty" hidden></div>
   <div class="foot" id="foot"><div class="tip" id="tip" role="status"></div><div class="ok"><span id="count" class="ui-muted"></span><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div></div>
 </main>
-<div class="ui-popover" id="keys" popover aria-label="Keys"><dl class="ui-dl"><dt>Move</dt><dd>Arrow keys</dd><dt>Write</dt><dd>Just type, or Enter</dd><dt>Select more</dt><dd>Shift and arrows</dd><dt>Fill down</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+d"></kbd></dd><dt>Write in all selected</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+enter"></kbd></dd><dt>Copy, paste</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+c"></kbd> <kbd class="ui-kbd" data-ui-kbd="mod+v"></kbd></dd><dt>Undo</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+z"></kbd></dd></dl></div>
+<div class="ui-popover" id="keys" popover aria-label="Keys"><dl class="ui-dl"><dt>Move</dt><dd>Arrow keys</dd><dt>Next field</dt><dd>Tab</dd><dt>Write</dt><dd>Just type, or Enter</dd><dt>Select more</dt><dd>Shift and arrows</dd><dt>Fill down</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+d"></kbd></dd><dt>Write in all selected</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+enter"></kbd></dd><dt>Copy, paste</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+c"></kbd> <kbd class="ui-kbd" data-ui-kbd="mod+v"></kbd></dd><dt>Undo</dt><dd><kbd class="ui-kbd" data-ui-kbd="mod+z"></kbd></dd></dl></div>
 <div class="ui-listbox" id="pop" role="listbox" aria-label="Accounts" popover="manual"></div>
 <script>
 /* ---------- The scenario: one bakery, one bank account, November 2026: 63 bank lines. Every option of this type shows the same lines. ---------- */
@@ -245,6 +245,7 @@ function edit(text) {
 $('#gb').addEventListener('keydown', (e) => {
   if (editing || !e.target.closest('td[data-c]')) return; const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
   if (step && !e.altKey) { e.preventDefault(); const far = (e.metaKey || e.ctrlKey) ? 99 : 1; cur = { r: Math.max(0, Math.min(rows.length - 1, cur.r + step[0] * far)), c: Math.max(0, Math.min(2, cur.c + step[1])) }; if (!e.shiftKey) anchor = cur.r; mark(true); return; }
+  if (e.key === 'Tab') { const c = cur.c + (e.shiftKey ? -1 : 1); if (c >= 0 && c <= 2) { e.preventDefault(); cur = { r: cur.r, c }; anchor = cur.r; mark(true); } return; }
   if (ui.isKey(e, 'mod+d')) { e.preventDefault(); fillDown(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); mark(true); } else if (ui.isKey(e, 'mod+c')) { clip = rows[cur.r][COLS[cur.c]]; ui.say(`Copied ${clip}`); } else if (ui.isKey(e, 'mod+v')) { e.preventDefault(); if (clip && (cur.c !== 1 || /10%|None/.test(clip)) && (cur.c || ALLACC.includes(clip))) { write(span(), cur.c, clip); mark(true); } }
   else if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); edit(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); write(span(), cur.c, ''); mark(true); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); cur.r = e.key === 'Home' ? 0 : rows.length - 1; if (!e.shiftKey) anchor = cur.r; mark(true); }
   else if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey && e.key !== ' ') { e.preventDefault(); edit(e.key); }
@@ -256,23 +257,27 @@ $('#gb').addEventListener('pointerdown', (e) => { const td = e.target.closest('t
 addEventListener('pointermove', (e) => { if (!drag || !e.buttons) return; const td = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('td[data-c], tr td'); const tr = td?.parentElement, c = tr && $('td[data-c]', tr); if (!c || editing) return; const r = +c.dataset.r; if (r === cur.r && !drag.fill) return; if (drag.fill) { anchor = drag.fill[0]; cur = { r: Math.max(r, drag.fill[1]), c: drag.c }; mark(); } else if (r !== cur.r) { cur = { r, c: drag.c }; mark(); } });
 addEventListener('pointerup', () => { if (drag?.fill) { const [a, b] = drag.fill; const v = rows[a][COLS[drag.c]]; if (cur.r > b && v) { const list = Array.from({ length: cur.r - b }, (_, i) => b + 1 + i); write(list, drag.c, v); } mark(true); } drag = null; });
 /* ---- buttons ---- */
+const back = () => { if (innerWidth > 760 && rows.length) mark(true); }; // the button that was pressed is gone, so the keys go on in the sheet
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const t = tip;
   if (b.dataset.sort) { sort = [b.dataset.sort, sort[0] === b.dataset.sort ? -sort[1] : 1]; const at = rows[cur.r]; order(); cur.r = anchor = rows.indexOf(at); draw(); $(`[data-sort="${sort[0]}"]`).focus(); }
-  if (b.dataset.tip === 'fill') { const list = rows.map((r, i) => (r.l.who === t.who && !r.acc ? i : -1)).filter((i) => i >= 0); write(list, 0, t.acc); }
-  if (b.dataset.tip === 'rule') { ruled.add(t.who); rows.forEach((r) => { if (r.l.who === t.who) r.rule = true; }); tip = { kind: 'said', text: `Rule made. New lines from ${t.who} arrive coded.` }; draw(); }
-  if (b.dataset.tip === 'undo') { undo(); empty(); }
-  if (b.dataset.tip === 'no') { ruled.add(t.who); tip = null; foot(); }
+  if (b.dataset.tip === 'fill') { const list = rows.map((r, i) => (r.l.who === t.who && !r.acc ? i : -1)).filter((i) => i >= 0); write(list, 0, t.acc); back(); }
+  if (b.dataset.tip === 'rule') { ruled.add(t.who); rows.forEach((r) => { if (r.l.who === t.who) r.rule = true; }); tip = { kind: 'said', text: `Rule made. New lines from ${t.who} arrive coded.` }; draw(); back(); }
+  if (b.dataset.tip === 'undo') { undo(); empty(); back(); }
+  if (b.dataset.tip === 'no') { ruled.add(t.who); tip = null; foot(); back(); }
   if (b.id === 'undo') undo(); if (b.id === 'fill') fillDown();
-  if (b.id === 'go') { snap(); const went = rows.filter((r) => r.acc); rows = rows.filter((r) => !r.acc); cur = { r: 0, c: 0 }; anchor = 0; tip = { kind: 'said', undo: true, text: `${many(went.length, 'line')} reconciled` }; draw(); empty(); }
+  if (b.id === 'go') { snap(); const went = rows.filter((r) => r.acc); rows = rows.filter((r) => !r.acc); cur = { r: 0, c: 0 }; anchor = 0; tip = { kind: 'said', undo: true, text: `${many(went.length, 'line')} reconciled` }; draw(); empty(); back(); }
 });
 function empty() { const none = !rows.length; $('#sheet').hidden = none; $('#payees').hidden = none; $('#empty').hidden = !none; $$('.ui-pagehead__actions').forEach((x) => { x.hidden = none; }); $('#empty').innerHTML = none ? '<div class="ui-empty"><i data-ui-art="done"></i><h3>Every line is coded</h3><p>32 more match invoices and bills. The next bank lines come in tomorrow morning.</p><div class="ui-empty__actions"><a class="ui-btn" href="#x" data-away>Go to matches</a></div></div>' : ''; }
 /* ---- phone: one question per payee ---- */
+const small = (l) => `${l.length === 1 ? day(l[0].l.date) : many(l.length, 'line')}${l[0].rule ? ', by rule' : ''}`;
 function phone() {
   const by = Map.groupBy ? Map.groupBy(rows, (r) => r.l.who) : rows.reduce((m, r) => m.set(r.l.who, [...(m.get(r.l.who) || []), r]), new Map());
-  $('#payees').innerHTML = [...by].map(([who, l]) => { const acc = l.every((r) => r.acc === l[0].acc) ? l[0].acc : ''; return `<li><div class="top"><b>${E(who)}</b><b class="sum">${ui.money(sum(l, (r) => r.l.amt) / 100)}</b><small>${l.length === 1 ? day(l[0].l.date) : many(l.length, 'line')}${l[0].rule ? ', by rule' : ''}</small></div><span class="ui-select"><select data-who="${E(who)}" aria-label="Account for ${E(who)}">${accOptions(acc)}</select></span>${l.length > 1 ? `<details><summary>Show the ${l.length} lines</summary>${l.map((r) => `<div><span>${day(r.l.date)}</span><span class="sum">${ui.money(r.l.amt / 100)}</span></div>`).join('')}</details>` : ''}</li>`; }).join('');
+  // the same payees: change the values only, so the field in use stays the same field and typing ahead in it works
+  const old = $$('#payees select'); if (old.length === by.size && old.every((x) => by.get(x.dataset.who)?.length === +x.dataset.n)) { old.forEach((x) => { const l = by.get(x.dataset.who), acc = l.every((r) => r.acc === l[0].acc) ? l[0].acc : ''; if (x.value !== acc) x.value = acc; $('small', x.closest('li')).textContent = small(l); }); return; }
+  $('#payees').innerHTML = [...by].map(([who, l]) => { const acc = l.every((r) => r.acc === l[0].acc) ? l[0].acc : ''; return `<li><div class="top"><b>${E(who)}</b><b class="sum">${ui.money(sum(l, (r) => r.l.amt) / 100)}</b><small>${small(l)}</small></div><span class="ui-select"><select data-who="${E(who)}" data-n="${l.length}" aria-label="Account for ${E(who)}">${accOptions(acc)}</select></span>${l.length > 1 ? `<details><summary>Show the ${l.length} lines</summary>${l.map((r) => `<div><span>${day(r.l.date)}</span><span class="sum">${ui.money(r.l.amt / 100)}</span></div>`).join('')}</details>` : ''}</li>`; }).join('');
 }
-$('#payees').addEventListener('change', (e) => { const who = e.target.dataset.who; write(rows.map((r, i) => (r.l.who === who ? i : -1)).filter((i) => i >= 0), 0, e.target.value); $(`[data-who="${CSS.escape(who)}"]`)?.focus({ preventScroll: true }); });
+$('#payees').addEventListener('change', (e) => { const who = e.target.dataset.who; write(rows.map((r, i) => (r.l.who === who ? i : -1)).filter((i) => i >= 0), 0, e.target.value); });
 document.addEventListener('ui:state', (e) => { fresh(); const s = e.detail.state, fuel = rows.map((r, i) => (r.l.who === 'Orchard Fuel' ? i : -1)).filter((i) => i >= 0);
   if (s === 'done') rows = []; empty();
   if (s === 'default') { const i = rows.findIndex((r) => r.l.who === 'CityPark Garages'); cur.r = anchor = i; }

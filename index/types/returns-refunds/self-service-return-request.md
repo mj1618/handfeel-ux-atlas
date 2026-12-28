@@ -85,7 +85,7 @@ One step per screen with Continue and Back at the bottom. The other steps shrink
 
 ## Also consider
 
-- [Help from your order](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md) in Help centres, articles and portals: Pick the order it is about, then what is wrong. The answer has your dates and amounts.
+- [Help with an order](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md) in Help centres, articles and portals: Pick the order it is about, then what is wrong. The answer has your dates and amounts.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Order history pages](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [Refund, exchange or store credit](https://mj1618.github.io/handfeel-ui-library/index/types/returns-refunds/refund-exchange-or-store-credit.md): Three cards side by side show what each way out gives, when, and what it costs.

@@ -21,6 +21,8 @@
   @media (max-width: 640px) { .back { padding: var(--sp-4); } .ui-dialog .ui-dialog__head { padding-top: var(--sp-4); } .ui-dialog__head > .ui-btn--icon { margin: -8px 0; } }
 
   #share { width: min(560px, calc(100vw - 32px)); }
+  /* The top edge stays where it is when the window grows or shrinks, so nothing moves away from the pointer */
+  @media (min-width: 641px) { #share { --top: clamp(24px, 9dvh, 72px); margin-top: var(--top); max-height: calc(100dvh - var(--top) - 24px); } }
   #share .ui-dialog__body { gap: var(--sp-4); min-height: 420px; }
   .src { display: grid; } .src > details { border-top: 1px solid var(--line); } .src > details:last-child { border-bottom: 1px solid var(--line); }
   .src summary { display: flex; align-items: center; gap: 12px; min-height: 60px; cursor: pointer; list-style: none; } .src summary::-webkit-details-marker { display: none; } .src summary > .ui-two { flex: 1; } .src summary > .ui-two > :first-child { font-weight: var(--fw-strong); } .src summary > .ui-icon { flex: none; color: var(--text-muted); } .src summary > .ui-icon:last-child { transition: rotate var(--dur-2); } .src [open] > summary > .ui-icon:last-child { rotate: 90deg; }
@@ -32,7 +34,7 @@
   .one { display: flex; align-items: center; gap: 14px; } .one .ui-two > :first-child { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); display: flex; align-items: center; gap: 6px; }
   .ways { margin: 0; padding: 0; list-style: none; } .ways li { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); } .ways li:last-child { border-bottom: 1px solid var(--line); } .ways .ui-two { flex: 1; } .ways .ui-two > * { white-space: normal; } .ways li > .ui-icon { flex: none; color: var(--text-muted); } .ways .cut { color: var(--text-muted); }
   .verdict { margin: 0; } .verdict.is-out { font-weight: var(--fw-medium); }
-  @media (max-width: 640px) { #share { width: 100vw; } #share .ui-dialog__body { min-height: 0; } .src .in { padding-left: 0; } .one { flex-wrap: wrap; } }
+  @media (max-width: 640px) { #share { width: 100vw; } #share .ui-dialog__body { min-height: 56dvh; } .src .in { padding-left: 0; } .one { flex-wrap: wrap; } }
 </style>
 </head>
 <body>
@@ -93,7 +95,8 @@
     const kept = k === 'project' && !src[k].on ? (src.company.on ? 'They can still view it, like everyone at Northfield Studio' : 'Only people who were added can open it') : k === 'company' && !src[k].on ? `${64 - people.filter((p) => !p.out && best(p)).length} people can no longer open it` : `${NAME[k]} can open it again`; ui.toast(kept, { kind: lost > 0 ? 'info' : 'good', action: 'Undo', onAction: () => { src[k].on = !src[k].on; draw(); } }); });
   const everyone = () => [...people, ...strangers];
   const why = (p) => { const w = ways(p); return !w.length ? 'Cannot open this document' : w.length === 1 ? { added: 'Added to this document', project: 'Through the project', company: 'Like everyone at the company' }[w[0][0]] : `${w.length} ways in`; };
-  $('find').oninput = () => { const q = $('find').value.trim(); $('src').hidden = !!q; $('hits').hidden = !q; if (!q) return; const l = everyone().filter((p) => ui.matches(`${p.name} ${p.mail}`, q)); $('hits').innerHTML = l.map((p) => line(p, why(p))).join('') || `<p id="none" class="ui-muted">Nobody called “${esc(q)}” can open this, and nobody at the company has that name.</p>`; ui.say(`${l.length} found`); };
+  $('find').oninput = () => { const q = $('find').value.trim(); $('src').hidden = !!q; $('hits').hidden = !q; if (!q) return; const l = everyone().filter((p) => ui.matches(`${p.name} ${p.out ? p.mail : p.mail.split('@')[0]}`, q)); $('hits').innerHTML = l.map((p) => line(p, why(p))).join('') || `<p id="none" class="ui-muted">Nobody called “${esc(q)}” can open this, and nobody at the company has that name.</p>`; ui.say(`${l.length} found`); };
+  $('find').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('hits').querySelector('[data-p]')?.click(); } };
   document.getElementById('all').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { came = b.dataset.p; show(everyone().find((p) => p.name === b.dataset.p)); $('share-t').focus(); } });
 
   /** One person: every way in, and what is left when one of them is closed */
@@ -103,7 +106,7 @@
     const how = { added: 'Added to this document', project: 'Member of the Bellbird website project', company: 'Works at Northfield Studio' }, off = { added: 'Remove', project: 'Block here', company: 'Block here' };
     $('one').innerHTML = `<div class="one">${face(p.name, 'ui-avatar--lg')}<span class="ui-two"><span>${esc(p.name)}${p.out ? '<span class="ui-badge ui-badge--warn">Outside</span>' : ''}</span><small>${p.mail}</small></span></div>
       <p class="verdict ${t ? '' : 'is-out'}" role="status">${!t ? `${first(p)} has no way in.` : w.length > 1 ? `${CAN[t]}, because the strongest of ${w.length} ways in counts.` : `${CAN[t]}. This is the only way in.`}</p>
-      <ul class="ways">${w.map(([k, r], i) => `<li>${ui.icon({ added: 'user-plus', project: 'folder', company: 'building' }[k])}<span class="ui-two"><span>${how[k]}</span><small>${CAN[r]}${i === 0 && w.length > 1 ? '. This one counts' : ''}</small></span>${r === 'owner' ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-cut="${k}" aria-label="${off[k]}: ${how[k]}">${off[k]}</button>`}</li>`).join('')}${cuts.map((k) => `<li class="cut">${ui.icon('x')}<span class="ui-two"><span>${k === 'added' ? 'No longer added to this document' : `Blocked here, but still ${k === 'project' ? 'in the project' : 'at the company'}`}</span></span><button class="ui-btn ui-btn--sm" type="button" data-cut="${k}">Undo</button></li>`).join('')}</ul>
+      <ul class="ways">${w.map(([k, r], i) => `<li>${ui.icon({ added: 'user-plus', project: 'folder', company: 'building' }[k])}<span class="ui-two"><span>${how[k]}</span><small>${CAN[r]}${i === 0 && w.length > 1 ? '. This one counts' : ''}</small></span>${t === 'owner' ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-cut="${k}" aria-label="${off[k]}: ${how[k]}">${off[k]}</button>`}</li>`).join('')}${cuts.map((k) => `<li class="cut">${ui.icon('x')}<span class="ui-two"><span>${k === 'added' ? 'No longer added to this document' : `Blocked here, but still ${k === 'project' ? 'in the project' : 'at the company'}`}</span></span><button class="ui-btn ui-btn--sm" type="button" data-cut="${k}">Undo</button></li>`).join('')}</ul>
       <div>${t && t !== 'owner' && w.length > 1 ? `<button class="ui-btn ui-btn--danger-quiet" type="button" data-cut="all">Take all access away</button>` : ''}${!t && !cuts.length ? `<button class="ui-btn" type="button" data-cut="give">Let ${first(p)} view it</button>` : ''}</div>`;
   }
   $('one').addEventListener('click', (e) => { const b = e.target.closest('[data-cut]'); if (!b) return; const k = b.dataset.cut, p = shown;

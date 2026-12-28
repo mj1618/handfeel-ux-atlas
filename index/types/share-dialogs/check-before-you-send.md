@@ -4,7 +4,7 @@
 Put a link in a message and see who cannot open it, before you send it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products with messages, comments or email in them, where people share by sending a link.
 - Avoid when: Your product does not know who gets the message, or everything is open to the whole team.
@@ -24,7 +24,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Write to some people and paste or add a link to a document of the product. The address turns into the card.
+1. Write to some people and paste or add a link to a document of the product. A card for it appears under the message.
 2. For a moment it says Checking who can open it. Then the result is there.
 3. If somebody cannot open it, their row shows Can view as the proposal. Change it or choose No access.
 4. Press Send and let 2 people in. Both happen together.
@@ -33,6 +33,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - It checks again when a person or a link is added or removed. Rows that are there stay while it checks.
+- A pasted address stays in the text as it was typed, so undo works. The card then has no cross: it goes when the address goes.
+- A pick closes the list of names, and people who are in the message leave it.
 - When everybody can open it there is one quiet grey line and the button only says Send.
 - It never sends an invitation email of its own. The message is the invitation.
 - The proposal is always Can view. Outsiders get the label, also in the row.
@@ -40,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If the sender may not share, there are no choices: Only Imogen Kerr can let them in. The button says Send and ask Imogen.
 - If Send is pressed before the check is done, the result is shown first and nothing is sent.
 - If access cannot be changed, the message is not sent either.
-- Groups and channels are counted by their members. From six people without access show Let 14 people view it as one row with a list behind it.
+- Groups and channels are counted by their members. From six people without access show Let 14 people view it as one row with a list behind it (not in the demo).
 
 ## States
 
@@ -55,6 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
+- Enter in To: adds the highlighted name. It never sends
 - Pasting an address in the message: adds the card
 - Tab: from the message to the rows, then to Send
 - Up and Down on a row: change what the person gets
@@ -86,3 +89,11 @@ The same card in the message. Address and role stay on one row, the send button 
 
 - [Request access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md): Somebody without access asks for it. The owner lets them in or says no.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+
+## Tested by agents, not by people
+
+- Feel: It feels like ordinary mail that quietly notices a mistake before anybody else does.
+- Reached 6 of 10 goals, 1.4 presses on average, ease 4.3 of 7
+- Easy: Sharing costs no extra step; Only the people with a problem take up room
+- Hard: No view of who else is in; The names of outsiders are cut short on a phone, next to the label
+- Verdict: ship

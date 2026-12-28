@@ -4,11 +4,11 @@
 Somebody without access asks for it. The owner lets them in or says no.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Every product where links to private things get passed around.
 - Avoid when: Things that are public, or so secret that even their existence must not show.
-- Gains: Nobody has to find out whom to write to; The owner answers in two presses; The right role is decided when it is needed
+- Gains: Nobody has to find out whom to write to; The owner answers in one press; The right role is decided when it is needed
 - Costs: The person has to wait; Owners get interrupted; It repairs a wrong share, it does not prevent it
 - Seen in: Google Drive, Notion, Slack (notices for Google Drive requests)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/overlays/share-dialogs/ask-to-get-in.html (add `?state=waiting`, `?state=granted`, `?state=saying-no`, `?state=refused`, `?state=several`)
@@ -58,6 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Tab: from the choice to the reason to the button
 - Enter in the line Say why: sends the no
+- Escape in the line Say why: goes back, and what was typed is kept
 - After an answer the focus is on Undo
 
 ## On a phone
@@ -88,3 +89,12 @@ One column. The owner answers from the notification: Let in, Say no. Opening it 
 - [No-access page with request](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/not-allowed-ask.md) in Error and no-access pages: Shows who can let you in, and lets you ask or switch account right there.
 - [Access check in a message](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/check-before-you-send.md): Put a link in a message and see who cannot open it, before you send it.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
+
+## Tested by agents, not by people
+
+- Feel: Short on both sides. The person knows what happens next, the owner answers in one press.
+- Reached 4 of 10 goals, 1 presses on average, ease 4 of 7
+- Easy: The owner does not have to look anything up; A no can carry one friendly line
+- Hard: It starts only when somebody has already met a closed door; It does nothing about people who are in already
+- Still open: The demo shows both people side by side. In a product these are two screens
+- Verdict: ship-with-caveats

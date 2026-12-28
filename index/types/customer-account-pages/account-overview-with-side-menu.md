@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. A small red count beside the part that needs the person. Other parts have no count.
 4. Overview, top to bottom: title, what needs you (only if there is something), two blocks side by side, past orders.
 5. Left block "On the way": pictures of the goods, "Arrives Wednesday 30 December", order number, hours and address, button "Track order".
-6. Right block "Subscription": pictures, "Next delivery: Tuesday 12 January", what is in it, the charge and its date, buttons "Manage" and "Skip this delivery".
+6. Right block "Subscription": pictures, "Next delivery: Tuesday 12 January", what is in it, the charge and its date, until when it can be changed, buttons "Manage" and "Skip this delivery".
 7. Past orders: a table with the last four (a press anywhere on a row opens the order), and "All 9 orders" at the right of the heading.
 8. Every page ends with the address to write to when something cannot be done here.
 
@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 1. After signing in the overview opens. If something needs the person, it is the first block and has the only filled button.
 2. A menu item opens its part as a page. Back and links from emails work, because each part and each order has its own address.
 3. An order opens as a page: arrival day as the title, four steps, then delivery instructions, receipt, report a problem, then the folded tracking history, the goods and the facts.
-4. Change turns that one row into its form, filled in, with the focus in the first field. Save closes it and the row says "Saved" with Undo for 8 seconds. Only one form is open at a time.
+4. Change turns that one row into its form, filled in, with the focus in the first field, or in Street for an address. Save closes it and the row says "Saved" with Undo for 8 seconds. Only one form is open at a time.
 5. Skip works right on the overview.
 
 ## Behaviour
@@ -47,8 +47,10 @@ Rebuild it with the product's own components.
 - Business accounts show the company as the name, get the part People, and the order table gets a column "Ordered by".
 - The message with Undo shows one change at a time. A new one replaces the old.
 - A changed address counts for the next deliveries. Orders keep the address they were sent to, and the row says "Order 10482 still goes to Flat 3, 41 Ferncliffe Road" until it has arrived.
-- "Add an address" inside the subscription's delivery address makes the new one the delivery address at once: "Your subscription now goes to 18 Harbour Lane".
+- "Add an address" asks "Send my subscription here", not ticked, with the address it goes to now. Added from inside the subscription's delivery address, the new one is used at once: "Your subscription now goes to 12 Long Street".
 - For half a second after a change, further presses are ignored, so a double press or a held Enter changes one thing, not two.
+- A postcode fills in the state, which can still be changed. Without a state an address is not saved.
+- A pause counts only deliveries that would have come: after a skip it starts from the one after it. A skipped delivery stays skipped when the pause ends.
 
 ## States
 
@@ -101,8 +103,8 @@ The side menu goes away. The first page is the overview, and under the two block
 
 ## Tested by agents, not by people
 
-- Feel: Calm and predictable. Most goals start on the overview, and the sidebar always shows the way to the rest.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 6.5 of 7
-- Easy: The arrival day and the next delivery are both read without a press; The only layout where past orders show placed date, status and total in columns
-- Hard: On a phone the past orders are one page further away; A new address takes three presses: Addresses, Change, Save
+- Feel: Calm and predictable. The two usual questions are answered on arrival, and the menu says where the rest is.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.6 of 7
+- Easy: Day, address and next charge are read without a press; Skip is one press on the first screen at both widths; Search in the order list, and a clear answer when nothing matches
+- Hard: On a phone past orders are not on the first page: three presses to an old receipt, two on a desktop; A new address takes three presses: Addresses, Change, Save
 - Verdict: ship

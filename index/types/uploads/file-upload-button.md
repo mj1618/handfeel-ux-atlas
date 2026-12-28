@@ -3,13 +3,13 @@
 
 Press "Choose file"; the file and its actions take the button's place.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/uploads.md
 Rebuild it with the product's own components. 
 
 - Best for: Forms that need one known file, or a few: a logo, a guide, a receipt, an attachment.
 - Avoid when: People bring many files, or already have them open in a folder next to the browser.
 - Gains: Everybody knows it, and Replace fixes a wrong file in one step; Takes one line in a form; Same on a phone, with camera included
-- Costs: No dragging from the desktop; Slow for more than about five files, and you wait on the form; Easy to miss in a long form
+- Costs: A file can be dropped on the field, but nothing says so; Slow for more than about five files, and you wait on the form; Easy to miss in a long form
 - Seen in: GOV.UK Design System
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/file-upload-button.html (add `?state=one-field`, `?state=wrong-kind`, `?state=stopped`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/file-upload-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/uploads/previews/file-upload-button-phone.jpg)
@@ -34,11 +34,13 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Check kind, size and empty files before sending anything. A refused file never replaces the good one already there
-- Replace opens the file window. The old file stays until a new one passes the checks
+- Replace opens the file window. The old file stays until a new one passes the checks, and it comes back if you cancel the new upload or give it up
 - A name that does not fit is shortened in the middle, so the ending stays readable
 - For several files: a list, "Add files" below it, and a count ("2 of 5"). The good ones go in; each refused one, or one already there, gets its own line with the reason
 - Small version: a paperclip inside another field. Files become tokens in the foot of that field
 - Files upload before the form is saved. Unsaved ones are deleted on the server after a day
+- A file dropped on a field goes into that field. Dropped anywhere else on the page it does nothing, and never opens in place of the form
+- In the small version only the foot is drawn again, so the note being typed is never touched
 
 ## States
 
@@ -83,11 +85,14 @@ The same field. The system sheet offers photos, camera and files. Buttons are at
 
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [File picker dialog](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/pick-one-for-here.md) in File managers: A dialog over your form that puts the files that fit this field first.
+- [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
+- [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to learn. The field says what it wants, the file sits where the button was, and Replace is right there.
-- Reached 8 of 10 goals, 2 presses on average, ease 5.8 of 7
-- Easy: Putting another file in place of a wrong one: two presses; A refusal names the file, the reason and what to choose; Whole flow by keyboard: Tab, Enter, and Escape goes back to the button
-- Hard: More than about five files; You have to stay on the form while they go up
+- Feel: Nothing to learn. The field says what it wants, the file takes the place of the button, and Replace sits right under it.
+- Reached 6 of 11 goals, 3.9 presses on average, ease 4.8 of 7
+- Easy: Swapping a wrong file: two presses, and the old one comes back if you cancel; A refusal names the file, the reason and what to choose; The same at 1280 and 390 px
+- Hard: More than five files, or a mixed pile; You stay on the form while they go up
+- Still open: The field takes a dropped file but does not say so.
 - Verdict: ship

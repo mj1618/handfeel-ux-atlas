@@ -64,24 +64,28 @@ body { margin: 0; background: var(--surface); }
 .cell .ui-icon { flex: none; } .cell > .ui-icon:last-child { width: 14px; height: 14px; color: var(--text-muted); opacity: 0; } .cell:hover > .ui-icon:last-child { opacity: 1; }
 .cell.late { color: var(--bad); }
 .cell-in.ui-input { width: 112px; height: 32px; margin: 0 -9px; padding: 4px 8px; text-align: right; font-variant-numeric: tabular-nums; }
-.is-num .cell { margin-right: -9px; }
+.is-num .cell { margin-right: -9px; max-width: none; }
 .grp { display: flex; align-items: center; gap: 8px; }
 .grp__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 6px 0 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-weight: var(--fw-strong); cursor: pointer; }
 .grp__btn .ui-icon { transition: transform var(--dur-1); } .grp__btn[aria-expanded="false"] .ui-icon { transform: rotate(-90deg); }
 .grp > span { font-variant-numeric: tabular-nums; } .grp > .grp__sum { color: var(--text); font-weight: var(--fw-medium); margin-left: auto; }
 .moved > td { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
-.bulkhold { min-height: 0; } .ui-bulk { margin-bottom: 8px; overflow-x: auto; }
-.phone-only { display: none; }
+.ui-bulk { position: fixed; z-index: 30; left: 24px; bottom: 16px; box-shadow: var(--shadow); } .ui-bulk[hidden] { display: none; } .has-bulk { padding-bottom: 96px !important; }
+.phone-only, .sorts { display: none; }
 .nohit { padding: 40px 16px; text-align: center; color: var(--text-muted); }
 #cellpop { width: 340px; max-width: calc(100vw - 32px); }
 @media (max-width: 1080px) { .c-owner { display: none; } }
 @media (max-width: 900px) { .c-close { display: none; } }
 @media (max-width: 760px) {
-  .sheet { padding: 0 16px 32px; } .phone-only { display: inline; }
+  .sheet { padding: 0 16px 32px; } .phone-only { display: inline; } .sorts { display: block; }
   .sheet .ui-table td { height: auto; } .sheet .ui-table :is(td) { white-space: normal; }
-  .c-owner, .c-close { display: none !important; }
+  .c-owner { display: none !important; } .sheet .ui-table--reflow .c-close { grid-column: 3; grid-row: 2; text-align: right; font-size: var(--fs-13); }   .c-close .cell { margin-right: 0; max-width: none; white-space: nowrap; color: var(--text-muted); } .c-close .cell.late { color: var(--bad); }
   .grp__btn { min-height: 40px; } .find { flex: 1 0 100%; }
   .c-deal { width: auto !important; } .is-num .cell { margin-right: 0; } .by-stage [data-m="status"] { display: none !important; }
+  .sheet .ui-table--reflow tbody tr[data-row] { align-items: start; } .sheet .ui-table--reflow [data-m="end"] { align-self: start; margin-top: -6px; } .sheet .cell-in.ui-input { margin-right: 0; font-size: 16px; }
+  .sheet .ui-table--reflow [data-m="status"] { margin-top: -4px; }
+  .moved > td { background: none; } .sheet .ui-table--reflow tr.moved { background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
+  .ui-bulk { left: 16px; right: 16px; height: auto; flex-wrap: wrap; justify-content: space-between; gap: 0 4px; padding: 10px 6px 6px; } .ui-bulk b { flex: 1 0 60%; padding: 0 8px; } .ui-bulk .ui-btn { order: 2; } .ui-bulk #bulk-none { order: 1; } .ui-bulk__sep { display: none; } .ui-bulk .ui-btn { padding: 0 8px; } .has-bulk { padding-bottom: 140px !important; }
   .sheet .ui-table--reflow tbody tr { padding-inline: 0; } .sheet .ui-table--reflow tbody tr.ui-table__group { padding-inline: 8px; }
 }
 </style>
@@ -209,10 +213,10 @@ const avatar = (id, size = 'sm') => { const p = person(id); return `<span class=
 const parseMoney = (t) => { const s = String(t).trim().replace(/[$,\s]/g, ''); return s === '' ? null : /^\d+(\.\d+)?k?$/i.test(s) ? Math.round(parseFloat(s) * (/k$/i.test(s) ? 1000 : 1)) : NaN; };
 
 /* ---- Every change ends here: draw again, say it, offer Undo ---- */
-let draw = () => {}, afterDraw = () => {};
+let draw = () => {}, afterDraw = () => {}, stay = false; // stay: leave the opened deal as it is, so the field being left keeps its place in the Tab order
 function redraw(focus) {
   const k = document.activeElement?.closest?.('[data-k]')?.dataset.k, want = focus ?? k, keys = $$('[data-k^="open-"]').map((x) => x.dataset.k), i = keys.indexOf(want); draw(); afterDraw();
-  if ($('#deal').open) fillDeal();
+  if ($('#deal').open && !stay) fillDeal();
   if (want) requestAnimationFrame(() => { // a deal that left the page gives the focus to its neighbour
     const a = document.activeElement; if (a && a !== document.body && !focus) return;
     const near = i < 0 ? null : $(`[data-k="${keys[i + 1]}"]`) ?? $(`[data-k="${keys[i - 1]}"]`); ($(`[data-k="${want}"]`) ?? near)?.focus();
@@ -276,13 +280,13 @@ function openDeal(id, plan = false) { openId = id; planning = plan; fillDeal(); 
 function fillDeal() {
   const d = dealById(openId); if (!d) return; const open = isOpen(d);
   $('#dl-title').textContent = d.co; $('#dl-sub').textContent = d.what;
-  $$('#deal [data-outcome]').forEach((b) => { b.hidden = !open || lockStage; });
+  $('#deal .ui-dialog__foot').style.display = open && !lockStage ? '' : 'none';
   $('#dl-body').innerHTML = `<section class="block" id="dl-plan"><h3>Next activity</h3>${!open ? `<p class="ui-muted">${d.stage === 'won' ? 'This deal is won.' : `Lost: ${esc(d.reason ?? '')}.`}</p>` : planning ? `<form data-plan-form novalidate class="plan">${planHtml(d, 'pl', { on: d.next && !isLate(d) ? d.next.on : '', at: d.next?.at ?? '' })}<div class="ui-row"><button class="ui-btn ui-btn--primary" type="submit">Save activity</button><button class="ui-btn" type="button" data-plan-cancel>Cancel</button></div></form>`
     : `<div class="now">${d.next ? `<span class="ui-two"><span>${nextHtml(d)}</span><small>${esc(d.who)}, ${d.phone}</small></span><button class="ui-btn ui-btn--sm" data-plan-open data-k="replan">Change</button>` : `<span class="ui-two">${nextHtml(d)}</span><button class="ui-btn ui-btn--sm" data-plan-open data-k="replan">Plan one</button>`}</div>`}</section>
   <section class="block"><h3>Deal</h3><div class="ui-fields">
-    <div class="ui-field is-half"><label class="ui-label" for="dl-stage">Stage</label><span class="ui-select"><select id="dl-stage"${open && !lockStage ? '' : ' disabled'}>${(open ? STAGES : [{ id: d.stage, name: stageName(d.stage) }]).map((s) => `<option value="${s.id}"${s.id === d.stage ? ' selected' : ''}>${s.name}</option>`).join('')}</select></span>${lockStage ? '<p class="ui-help">Change it on the deal page</p>' : ''}</div>
-    <div class="ui-field is-half"><label class="ui-label" for="dl-owner">Owner</label><span class="ui-select"><select id="dl-owner">${PEOPLE.map((p) => `<option value="${p.id}"${p.id === d.owner ? ' selected' : ''}>${p.name}</option>`).join('')}</select></span></div>
-    <div class="ui-field is-half"><label class="ui-label" for="dl-value">Value</label><div class="ui-control"><span class="ui-control__affix">${d.cur}$</span><input class="ui-input ui-input--num" id="dl-value" inputmode="numeric" value="${d.value == null ? '' : d.value.toLocaleString('en-AU')}"></div>${d.cur ? `<p class="ui-help">${money(inDollars(d))} at today's rate of ${RATE}</p>` : ''}</div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-stage">Stage</label><span class="ui-select"><select id="dl-stage" data-k="dl-stage"${open && !lockStage ? '' : ' disabled'}>${(open ? STAGES : [{ id: d.stage, name: stageName(d.stage) }]).map((s) => `<option value="${s.id}"${s.id === d.stage ? ' selected' : ''}>${s.name}</option>`).join('')}</select></span>${lockStage ? '<p class="ui-help">Change it on the deal page</p>' : ''}</div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-owner">Owner</label><span class="ui-select"><select id="dl-owner" data-k="dl-owner">${PEOPLE.map((p) => `<option value="${p.id}"${p.id === d.owner ? ' selected' : ''}>${p.name}</option>`).join('')}</select></span></div>
+    <div class="ui-field is-half"><label class="ui-label" for="dl-value">Value</label><div class="ui-control"><span class="ui-control__affix">${d.cur}$</span><input class="ui-input ui-input--num" id="dl-value" data-k="dl-value" inputmode="numeric" value="${d.value == null ? '' : d.value.toLocaleString('en-AU')}"></div>${d.cur ? `<p class="ui-help">${money(inDollars(d))} at today's rate of ${RATE}</p>` : ''}</div>
     <div class="ui-field is-half"><label class="ui-label" for="dl-close">Expected close</label><div class="ui-control" data-ui-date id="dl-close-box"><input class="ui-input" id="dl-close" data-value="${d.close ?? ''}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>${open && d.close && away(d.close) < 0 ? '<p class="ui-help late">This date has passed</p>' : ''}</div></div></section>
   <section class="block"><h3>History</h3><ol class="ui-timeline">${d.log.map((l) => `<li class="is-done"><span>${esc(l.text)}</span><time>${l.on === '2026-12-28' ? 'Today' : day(l.on)}</time></li>`).join('')}<li class="is-done"><span>${esc(d.note)}</span><time>Last contact with ${esc(d.who)}</time></li></ol></section>`;
 }
@@ -297,9 +301,9 @@ $('#deal').addEventListener('change', (e) => {
   const d = dealById(openId), v = e.target.value;
   if (e.target.id === 'dl-stage') setStage(openId, v, { focus: null });
   if (e.target.id === 'dl-owner') change(`${d.co} given to ${person(v).name}`, () => { d.owner = v; }, { focus: null });
-  if (e.target.id === 'dl-value') { const n = parseMoney(v); if (Number.isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); tell('The value has to be a number, such as 12,500', { kind: 'warn' }); return; } change(`${d.co}: value changed`, () => { d.value = n; }, { focus: null }); }
+  if (e.target.id === 'dl-value') { const n = parseMoney(v); if (Number.isNaN(n)) { e.target.setAttribute('aria-invalid', 'true'); tell('The value has to be a number, such as 12,500', { kind: 'warn' }); return; } if (n === d.value) return; stay = true; change(`${d.co}: value changed`, () => { d.value = n; }, { focus: null }); stay = false; e.target.removeAttribute('aria-invalid'); e.target.value = n == null ? '' : n.toLocaleString('en-AU'); const h = $('.ui-help', e.target.closest('.ui-field')); if (h) h.textContent = `${money(inDollars(d))} at today's rate of ${RATE}`; }
 });
-$('#deal').addEventListener('ui:change', (e) => { if (e.target.id === 'dl-close-box' && e.detail.value) { const d = dealById(openId); if (e.detail.value !== d.close) change(`${d.co} closes ${day(e.detail.value)}`, () => { d.close = e.detail.value; }, { focus: null }); } });
+$('#deal').addEventListener('ui:change', (e) => { if (e.target.id === 'dl-close-box' && e.detail.value) { const d = dealById(openId); if (e.detail.value === d.close) return; stay = true; change(`${d.co}: expected close ${day(e.detail.value)}`, () => { d.close = e.detail.value; }, { focus: null }); stay = false; const f = e.target.closest('.ui-field'); $('.late', f)?.remove(); if (isOpen(d) && away(d.close) < 0) f.insertAdjacentHTML('beforeend', '<p class="ui-help late">This date has passed</p>'); } });
 
 /* ---- Add a deal ---- */
 $('#ad-stage').innerHTML = STAGES.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
@@ -321,14 +325,14 @@ const GROUPS = { stage: 'Grouped by stage', owner: 'Grouped by owner', none: 'No
 const view = { q: '', owner: null, group: 'stage', sort: null, down: false, shut: new Set(ui.state === 'many' ? ['new', 'qual'] : []), sel: new Set(ui.state === 'selected' ? ['d10', 'd15', 'd17'] : []), last: null, edit: null, moved: null, shown: {} };
 const COLS = [['co', 'Deal', 'c-deal', (d) => d.co.toLowerCase()], ['stage', 'Stage', '', (d) => STAGES.findIndex((s) => s.id === d.stage)], ['value', 'Value', 'is-num', inDollars], ['close', 'Expected close', 'c-close', (d) => d.close ?? '9'], ['next', 'Next activity', '', (d) => urgency(d) * 2000 + clock(d.next?.at)], ['owner', 'Owner', 'c-owner', (d) => person(d.owner).name]];
 const seen = (d) => isOpen(d) && (!view.owner || d.owner === view.owner) && ui.matches(`${d.co} ${d.what} ${d.who}`, view.q);
-let order = [];
+let order = []; const home = () => innerWidth > 760 ? 'tick-all' : `tick-${view.last}`; // where the focus goes when the bar leaves
 function row(d) {
   const late = d.close && away(d.close) < 0;
   return `<tr data-row="${d.id}"${view.sel.has(d.id) ? ' aria-selected="true"' : ''}${view.moved === d.id ? ' class="moved"' : ''}><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-tick="${d.id}" data-k="tick-${d.id}"${view.sel.has(d.id) ? ' checked' : ''} aria-label="Select ${esc(d.co)}"></td>
     <td class="c-deal" data-m="title"><button type="button" class="deal-open" data-open="${d.id}" data-k="open-${d.id}"><b>${ui.mark(d.co, view.q)}</b><small>${ui.mark(d.what, view.q)}</small></button></td>
     <td data-m="status"><button type="button" class="cell" data-ui-menu="pick" data-cell="stage" data-id="${d.id}" data-k="stage-${d.id}" aria-label="Stage: ${stageName(d.stage)}. Change">${stageName(d.stage)}${ui.icon('chevron-down', 'sm')}</button></td>
     <td class="is-num" data-m="end">${view.edit === d.id ? `<input class="ui-input cell-in" id="cell-in" inputmode="numeric" value="${d.value ?? ''}" aria-label="Value of ${esc(d.co)}${d.cur ? ' in US dollars' : ''}">` : `<button type="button" class="cell" data-edit="${d.id}" data-k="value-${d.id}" aria-label="Value: ${price(d)}. Change">${d.value == null ? '<span class="ui-muted">Add</span>' : price(d)}</button>`}</td>
-    <td class="c-close"><button type="button" class="cell${late ? ' late' : ''}" data-ui-popover="cellpop" data-cell="close" data-id="${d.id}" data-k="close-${d.id}" aria-label="Expected close: ${d.close ? day(d.close) : 'none'}${late ? ', passed' : ''}. Change">${d.close ? day(d.close) : '<span class="ui-muted">Add</span>'}${late ? ', passed' : ''}</button></td>
+    <td class="c-close" data-m="meta-end"><button type="button" class="cell${late ? ' late' : ''}" data-ui-popover="cellpop" data-cell="close" data-id="${d.id}" data-k="close-${d.id}" aria-label="Expected close: ${d.close ? day(d.close) : 'none'}${late ? ', passed' : ''}. Change">${d.close ? `<span>${late ? '' : '<span class="phone-only">Closes </span>'}${day(d.close)}${late ? ', passed' : ''}</span>` : '<span class="ui-muted">Add<span class="phone-only"> close date</span></span>'}</button></td>
     <td data-m="meta"><button type="button" class="cell" data-ui-popover="cellpop" data-cell="next" data-id="${d.id}" data-k="next-${d.id}" aria-label="${nextText(d)}. Change">${nextHtml(d)}</button></td>
     <td class="c-owner"><button type="button" class="cell" data-ui-menu="pick" data-cell="owner" data-id="${d.id}" data-k="owner-${d.id}" aria-label="Owner: ${person(d.owner).name}. Change">${avatar(d.owner, 'xs')}${person(d.owner).name}</button></td></tr>`;
 }
@@ -344,7 +348,7 @@ draw = () => {
     const list = g.list.sort(cmp), shut = view.shut.has(g.id) && !view.q, max = view.shown[g.id] ?? 25; if (!shut) order.push(...list.slice(0, max).map((d) => d.id));
     return `${view.group === 'none' ? '' : `<tr class="ui-table__group"><td colspan="7"><div class="grp"><button class="grp__btn" data-shut="${g.id}" data-k="shut-${g.id}" aria-expanded="${!shut}">${ui.icon('chevron-down', 'sm')}${g.name}</button><span>${count(list.length)}</span><span class="grp__sum">${money(sum(list))}</span></div></td></tr>`}${shut ? '' : list.slice(0, max).map(row).join('')}${!shut && list.length > max ? `<tr><td colspan="7" data-m="title"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-more="${g.id}">Show 25 more of ${list.length - max}</button></td></tr>` : ''}`;
   }).join('');
-  const n = view.sel.size; $('#bulk').hidden = !n; $('#bulk-n').textContent = `${count(n)} selected, ${money(sum(deals.filter((d) => view.sel.has(d.id))))}`;
+  const n = view.sel.size; $('#bulk').hidden = !n; $('.sheet').classList.toggle('has-bulk', !!n); $('#bulk-n').textContent = `${count(n)} selected, ${money(sum(deals.filter((d) => view.sel.has(d.id))))}`;
   const t = $('#tick-all'); t.checked = n > 0 && order.every((id) => view.sel.has(id)); t.indeterminate = n > 0 && !t.checked;
   if (view.edit) { const i = $('#cell-in'); i?.focus(); i?.select(); }
 };
@@ -365,7 +369,7 @@ let at = null; const radio = (on, attr, text) => `<button class="ui-menu__item" 
 function fill(e) {
   const b = e.target.closest?.('[data-cell], [data-bulk], [data-ui-menu]'); if (!b || (e.type === 'keydown' && !['Enter', ' ', 'ArrowDown'].includes(e.key))) return;
   if (b.dataset.uiMenu === 'owners') $('#owners').innerHTML = radio(!view.owner, 'data-owner=""', 'Everyone') + PEOPLE.map((p) => radio(p.id === view.owner, `data-owner="${p.id}"`, p.id === ME ? 'My deals' : p.name)).join('');
-  if (b.dataset.uiMenu === 'groups') $('#groups').innerHTML = Object.entries(GROUPS).map(([k, t]) => radio(k === view.group, `data-group="${k}"`, t)).join('');
+  if (b.dataset.uiMenu === 'groups') $('#groups').innerHTML = `<div role="group" aria-label="Group by">${Object.entries(GROUPS).map(([k, t]) => radio(k === view.group, `data-group="${k}"`, t)).join('')}</div><div class="sorts"><div class="ui-menu__sep"></div><div class="ui-menu__label">Sort by</div><div role="group" aria-label="Sort by">${[['', 'Next activity'], ['value', 'Value, highest first'], ['close', 'Expected close']].map(([k, t]) => radio(k === (view.sort ?? ''), `data-order="${k}"`, t)).join('')}</div></div>`;
   if (!b.dataset.cell && !b.dataset.bulk) return;
   at = { id: b.dataset.id, key: b.dataset.cell ?? b.dataset.bulk }; const d = dealById(at.id);
   if (at.key === 'stage') $('#pick').innerHTML = STAGES.map((s) => radio(s.id === d?.stage, `data-to="${s.id}"`, s.name)).join('') + (d ? `<div class="ui-menu__sep"></div><button class="ui-menu__item" data-to="won">${ui.icon('check-circle')}<span>Mark as won</span></button><button class="ui-menu__item" data-to="lost">${ui.icon('x-circle')}<span>Mark as lost</span></button>` : '');
@@ -375,23 +379,24 @@ function fill(e) {
 }
 for (const k of ['click', 'keydown']) document.addEventListener(k, fill, true);
 $('#cellpop').addEventListener('submit', (e) => { e.preventDefault(); const n = readPlan(e.target); if (!n) return; const d = dealById(at.id); ui.hide($('#cellpop')); set(d, 'next', n, `${d.co}: ${n.kind.toLowerCase()} ${when(n.on)}`, `next-${d.id}`); });
-$('#cellpop').addEventListener('ui:change', (e) => { if (e.target.id !== 'cell-cal' || !e.detail.done) return; const d = dealById(at.id); ui.hide($('#cellpop')); if (e.detail.from !== d.close) set(d, 'close', e.detail.from, `${d.co} closes ${day(e.detail.from)}`, `close-${d.id}`); });
+$('#cellpop').addEventListener('ui:change', (e) => { if (e.target.id !== 'cell-cal' || !e.detail.done) return; const d = dealById(at.id); ui.hide($('#cellpop')); if (e.detail.from !== d.close) set(d, 'close', e.detail.from, `${d.co}: expected close ${day(e.detail.from)}`, `close-${d.id}`); });
 document.addEventListener('click', (e) => {
   const b = e.target.closest?.('button, input[data-tick], #tick-all'); if (!b) return; const v = b.dataset;
   if (v.edit) { view.edit = v.edit; draw(); }
   if (v.to) {
     const text = (n) => at.key === 'stage' ? `${n} moved to ${stageName(v.to)}` : `${n} given to ${person(v.to).name}`;
     if (at.id) { const d = dealById(at.id); if (v.to === 'lost') askLost([d.id]); else if (v.to !== d[at.key]) set(d, at.key, v.to, v.to === 'won' ? `Won: ${d.co}, ${price(d)}` : text(d.co), `${at.key}-${d.id}`); }
-    else { const ids = [...view.sel]; view.sel.clear(); change(text(count(ids.length)), () => ids.forEach((id) => { const d = dealById(id); if (at.key === 'stage') { if (d.stage !== v.to) finish(d, v.to); } else d.owner = v.to; }), { focus: 'tick-all' }); }
+    else { const ids = [...view.sel]; view.sel.clear(); change(text(count(ids.length)), () => ids.forEach((id) => { const d = dealById(id); if (at.key === 'stage') { if (d.stage !== v.to) finish(d, v.to); } else d.owner = v.to; }), { focus: home() }); }
   }
   if (v.owner !== undefined && !v.cell) { view.owner = v.owner || null; draw(); }
   if (v.group) { view.group = v.group; draw(); }
+  if (v.order !== undefined) { view.sort = v.order || null; view.down = v.order === 'value'; draw(); }
   if (v.sort) { if (view.sort === v.sort) { if (view.down === (v.sort === 'value')) view.down = !view.down; else view.sort = null; } else { view.sort = v.sort; view.down = v.sort === 'value'; } redraw(`sort-${v.sort}`); }
   if (v.shut) { view.shut.has(v.shut) ? view.shut.delete(v.shut) : view.shut.add(v.shut); redraw(`shut-${v.shut}`); }
   if (v.more) { view.shown[v.more] = (view.shown[v.more] ?? 25) + 25; draw(); }
   if (v.tick) { const on = b.checked, a = order.indexOf(view.last), z = order.indexOf(v.tick); (e.shiftKey && a >= 0 ? order.slice(Math.min(a, z), Math.max(a, z) + 1) : [v.tick]).forEach((id) => on ? view.sel.add(id) : view.sel.delete(id)); view.last = v.tick; redraw(`tick-${v.tick}`); }
   if (b.id === 'tick-all') { if (b.checked) order.forEach((id) => view.sel.add(id)); else view.sel.clear(); redraw('tick-all'); }
-  if (b.id === 'bulk-none') { view.sel.clear(); redraw('tick-all'); }
+  if (b.id === 'bulk-none') { view.sel.clear(); redraw(home()); }
   if (b.id === 'bulk-lost') askLost([...view.sel]);
   if (b.id === 'unfind') { view.q = $('#find').value = ''; draw(); $('#find').focus(); }
 });

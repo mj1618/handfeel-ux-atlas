@@ -3,7 +3,7 @@
 
 The thank-you page later shows packing, shipping and delivery at the same address.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods that travel, above all when people look several times and order as guests
@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Right after paying, the person sees the arrival days and that the first stage is reached
-2. Until packing they can change the address. The change shows up in the list of events
+2. Until packing they can change the address. The new address stands beside the button and the change in the list of events, so no message covers the page
 3. They leave a mobile number, or do nothing and get two mails: when it leaves and when it arrives
 4. Any later visit through the mail or a bookmark: the heading has the newest day, the list the newest event
 5. It arrives: where it was left, when and who took it. "Something is wrong with it" offers damaged, not here, send back
@@ -41,12 +41,13 @@ Rebuild it with the product's own components.
 - Dates ahead are the plan, dates behind are facts. A changed date shows the old one as well: "Mon 11 Jan, was 8 Jan"
 - Events are in plain words; codes of the carrier are translated or left out
 - Late: say it before they ask, give the new day, name the day on which you replace it without being asked, and offer the money back
-- Money back instead of waiting: the stages, the courier button and the texts go, the refund becomes a line in the sums, and a toast has Undo
+- Money back instead of waiting: the stages, the courier button and the texts go, the refund becomes a line in the sums, and the notice keeps "I will wait for it after all"
 - The address can be changed until packing. After that the page says why not, and who can
 - Things that do not travel are not forced into the stages. The class has a block of its own with its date
 - The link holds a long random part, not only the order number. Without the postcode it shows no name, address, price or parcel number. The field counts down five tries, then closes for an hour and gives the phone number
 - After delivery the page stays as it is. Three months later it becomes the receipt
 - The address the mail went to is always written out, with "Not right? Change it" behind it. That opens a small dialog; saving sends the mail again to the new address and changes it on the whole page
+- Help in the header goes to the contact line at the end of the page. The phone number and the email there are links
 
 ## States
 
@@ -95,12 +96,13 @@ The five stages turn into a short upright list with the dates at the right edge,
 - [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
+- [Confirmation with order editing](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
 
 ## Tested by agents, not by people
 
-- Feel: One question, one answer, every time I look. The class in the same order stays a side note.
-- Reached 10 of 10 goals, 0.6 presses on average, ease 6.1 of 7
-- Easy: Seeing the newest arrival day without reading further; Being late comes with a new day, a promise and the money back; A stranger with the link sees no address and no price
-- Hard: Seeing whether anything is expected of me; Things that do not travel have no place in the stages
+- Feel: One question, one answer, each time I look. It also lets me fix where the parcel goes.
+- Reached 12 of 14 goals, 0.7 presses on average, ease 5.7 of 7
+- Easy: The newest arrival day is the heading; House number changed in two presses, and the change is listed with its time; Late comes with a new day, a promise and the money back
+- Hard: On a phone the address stands below the stages, the events and the sums; Things that do not travel have no place in the stages
 - Still open: Only as good as the feed from packing and courier
 - Verdict: ship

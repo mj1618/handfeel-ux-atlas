@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testimonial wall with topic filter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } p, blockquote { text-wrap: pretty; overflow-wrap: break-word; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 64px; }
+  .head { max-width: 680px; } .head h2 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; }
+  .lead { margin-top: var(--sp-3); font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 40px; } .head h2 { font-size: 26px; line-height: 32px; } .lead { font-size: var(--fs-16); line-height: 24px; } }
+
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .topics button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--line-press); border-radius: 99px; background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; }
+  .topics button:hover { background: var(--wash-1); } .topics button span { color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .topics button[aria-pressed="true"] { background: var(--strong); border-color: var(--strong); color: var(--on-strong); } .topics button[aria-pressed="true"] span { color: inherit; } .topics button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wall { display: flex; align-items: flex-start; gap: 20px; margin-top: 28px; } .wall > div { flex: 1 1 0; min-width: 0; display: grid; gap: 20px; }
+  .voice { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--r-lg); } .voice:focus { outline: 0; }
+  .voice blockquote { font-size: var(--fs-16); line-height: 25px; } .voice blockquote.is-cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; } .voice .hit { font-weight: var(--fw-strong); }
+  .voice .ui-btn--link { margin: 6px 0 0 -3px; }
+  .voice__by { margin-top: 14px; } .voice__by b { font-weight: var(--fw-medium); } .voice__by p { font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+  .answer { margin-top: 16px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-14); line-height: 21px; } .answer b { display: block; font-size: var(--fs-13); } .answer small { display: block; margin-top: 6px; font-size: var(--fs-13); color: var(--text-muted); }
+  .more { margin-top: 28px; text-align: center; } .how { margin-top: 24px; max-width: 72ch; }
+  .wall--few { max-width: 880px; } .wall--few .voice { padding: 0; border: 0; } .wall--few { gap: 56px; } .wall--few blockquote { font-size: 20px; line-height: 31px; }
+  @media (max-width: 640px) { .topics { gap: 8px 6px; margin-top: 20px; } .topics button { min-height: 44px; padding: 6px 12px; } .wall { display: block; margin-top: 20px; } .wall > div + div { margin-top: 16px; } .wall > div { gap: 16px; } .more .ui-btn { width: 100%; } .wall--few > div + div { margin-top: 32px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section aria-labelledby="h">
+    <div class="head"><h2 id="h">What customers say, good and bad</h2><p class="lead" id="lead">18 people who use, or used, Marlowbook at work. Pick what matters to you.</p></div>
+    <div class="topics" role="group" aria-label="What the quotes are about" id="topics"></div>
+    <div class="wall" id="wall"></div>
+    <p class="more" id="more" hidden><button class="ui-btn ui-btn--lg" type="button"></button></p>
+    <p class="how fine" id="how">We ask every customer by email 60 days after they start. Everybody here agreed to be named, and nobody was paid. Quotes may be shortened, never reworded.</p>
+  </section>
+</main>
+<script>
+const quotes = [
+ {
+  "topic": "show",
+  "name": "Priya Nair",
+  "role": "Practice manager, Norrlane Physio",
+  "when": "November 2026",
+  "text": "{Missed appointments went from 11 a week to 3.} The reminder goes out the day before and people answer yes or no."
+ },
+ {
+  "topic": "paid",
+  "name": "Jess Cooper",
+  "role": "Office manager, Coopers Creek Plumbing",
+  "when": "October 2026",
+  "text": "{The invoice is sent before the van leaves the street.}"
+ },
+ {
+  "topic": "move",
+  "name": "Thomas Ekberg",
+  "role": "Founder, Oakline Tutoring",
+  "when": "September 2026",
+  "text": "We were wary of moving in the middle of a term, so we ran both for three weeks: the paper diary on the desk and Marlowbook beside it. {By the third week nobody opened the diary.} Every school holiday we have to move 60 lessons. It used to take an afternoon and somebody always turned up to a locked door. Now I pick the two weeks, choose a new date for all of them, and each family gets one message with their own lessons in it."
+ },
+ {
+  "topic": "bad",
+  "name": "Renee Costa",
+  "role": "Owner, Costa Beauty",
+  "when": "November 2026",
+  "text": "{On our busiest Saturday the booking page was down for 50 minutes.} We lost at least four bookings and found out from a customer.",
+  "reply": "We now text every owner within 5 minutes when booking stops. Renee got that month free.",
+  "now": "Still a customer"
+ },
+ {
+  "topic": "help",
+  "name": "Amara Obi",
+  "role": "Owner, Stillwater Yoga",
+  "when": "December 2026",
+  "text": "I wrote on a Sunday night and expected nothing. {Somebody rang me at five past eight on Monday} and stayed on the phone until the first class was in."
+ },
+ {
+  "topic": "show",
+  "name": "Marco Bellini",
+  "role": "Owner, Fern & Finch Hair",
+  "when": "August 2026",
+  "text": "{Since we ask for a $20 deposit, two people in three months did not turn up.} Before, it was two a week."
+ },
+ {
+  "topic": "paid",
+  "name": "Dr Lin Zhao",
+  "role": "Principal dentist, Harbour Lane Dental",
+  "when": "July 2026",
+  "text": "Patients pay at the desk or from the text message. {We stopped sending letters about unpaid bills in March.}"
+ },
+ {
+  "topic": "move",
+  "name": "Ngozi Okafor",
+  "role": "Director, Okafor Electrical",
+  "when": "June 2026",
+  "text": "I sent my spreadsheet on a Tuesday. {On Thursday 900 customers were in, with their addresses.}"
+ },
+ {
+  "topic": "help",
+  "name": "Hannah Weiss",
+  "role": "Reception, Wentworth Community Health and Wellbeing Centre",
+  "when": "November 2026",
+  "text": "{They answer the question I asked}, not the one in their manual."
+ },
+ {
+  "topic": "show",
+  "name": "Daniel Achterberg",
+  "role": "Owner, Achterberg Dog Grooming",
+  "when": "May 2026",
+  "text": "{The text the day before does the job.} I have not rung anybody to remind them since Easter."
+ },
+ {
+  "topic": "move",
+  "name": "Sunita Rao",
+  "role": "Practice manager, Rao Family Podiatry",
+  "when": "October 2026",
+  "text": "{The hardest part was telling our regulars.} Moving the calendar itself was one evening."
+ },
+ {
+  "topic": "bad",
+  "name": "Peter Lindqvist",
+  "role": "Owner, Lindqvist Driving School",
+  "when": "August 2026",
+  "text": "{I could not set two prices for the same lesson, so I left.} The rest was good.",
+  "reply": "Two prices for one service came in October 2026. We wrote to Peter to tell him.",
+  "now": "Left in August 2026"
+ },
+ {
+  "topic": "paid",
+  "name": "Callum Reid",
+  "role": "Owner, Reid Garden Care",
+  "when": "September 2026",
+  "text": "{I was paid in 19 days on average, now it is 6.} I looked it up because my accountant asked."
+ },
+ {
+  "topic": "help",
+  "name": "Mei Tanaka",
+  "role": "Studio manager, Paperlane Pilates",
+  "when": "April 2026",
+  "text": "{I have written to them nine times this year.} Longest wait: a morning."
+ },
+ {
+  "topic": "show",
+  "name": "Grace Boateng",
+  "role": "Manager, Boateng Physiotherapy",
+  "when": "March 2026",
+  "text": "{People cancel earlier now}, so there is time to offer the place to somebody else."
+ },
+ {
+  "topic": "bad",
+  "name": "Oliver Hartmann",
+  "role": "Owner, Hartmann Bike Repairs",
+  "when": "March 2026",
+  "text": "{The first bill was higher than I expected.} I had not understood that card fees come on top of the $39.",
+  "reply": "The price page now shows a full example bill, card fees included.",
+  "now": "Still a customer"
+ },
+ {
+  "topic": "move",
+  "name": "Leila Haddad",
+  "role": "Owner, Haddad Brows",
+  "when": "February 2026",
+  "text": "{I did it on my phone between two customers.}"
+ },
+ {
+  "topic": "paid",
+  "name": "Tom Nowak",
+  "role": "Bookkeeper, Clearway Cleaning",
+  "when": "January 2026",
+  "text": "{Every payment arrives with the invoice number on it.} That is all I ever wanted."
+ }
+];
+const topics = [['all', 'Everything'], ['show', 'Fewer missed appointments'], ['paid', 'Getting paid'], ['move', 'Moving over'], ['help', 'Help and support'], ['bad', 'Had a problem']];
+const $ = (id) => document.getElementById(id), wall = $('wall'), FIRST = 9;
+let topic = 'all', all = false, columns = [];
+
+$('topics').innerHTML = topics.map(([id, name]) => '<button type="button" data-topic="' + id + '" aria-pressed="false">' + name + ' <span>' + (id === 'all' ? quotes.length : quotes.filter((q) => q.topic === id).length) + '</span></button>').join('');
+
+function card(q) {
+  const el = document.createElement('article'); el.className = 'voice'; el.tabIndex = -1; el.setAttribute('aria-label', q.name);
+  const mark = topic !== 'all', text = ui.escape(q.text).replace('{', mark ? '<span class="hit">' : '').replace('}', mark ? '</span>' : '');
+  const long = q.text.length > 260 && topic === 'all';
+  el.innerHTML = '<blockquote' + (long ? ' class="is-cut"' : '') + '>“' + text + '”</blockquote>' + (long ? '<button class="ui-btn ui-btn--link" type="button" aria-expanded="false">Read all of it</button>' : '')
+    + '<div class="voice__by"><b>' + ui.escape(q.name) + '</b><p>' + ui.escape(q.role) + '</p><p>' + q.when + '</p></div>'
+    + (q.reply ? '<div class="answer"><b>What we did</b>' + ui.escape(q.reply) + '<small>' + q.now + '</small></div>' : '');
+  const more = el.querySelector('.ui-btn--link');
+  if (more) more.onclick = () => { const cut = el.querySelector('blockquote').classList.toggle('is-cut'); more.setAttribute('aria-expanded', !cut); more.textContent = cut ? 'Read all of it' : 'Show less'; };
+  return el;
+}
+const list = () => ui.state === 'few' ? [quotes[0], quotes[5]] : quotes.filter((q) => topic === 'all' || q.topic === topic);
+const count = () => innerWidth < 640 ? 1 : innerWidth < 960 || ui.state === 'few' ? 2 : 3;
+// Each quote goes to the shortest column, so quotes already on screen never move when more are added.
+function add(some) { return some.map((q) => { const el = card(q); columns.reduce((a, b) => b.offsetHeight < a.offsetHeight ? b : a).append(el); return el; }); }
+function draw() {
+  const show = list(), first = all || topic !== 'all' ? show : show.slice(0, FIRST);
+  wall.replaceChildren(...Array.from({ length: count() }, () => document.createElement('div'))); columns = [...wall.children];
+  add(first);
+  document.querySelectorAll('#topics button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.topic === topic));
+  $('more').hidden = first.length === show.length; $('more').firstChild.textContent = 'Show ' + (show.length - first.length) + ' more';
+}
+$('topics').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; topic = b.dataset.topic; draw(); const n = list().length; ui.say(n + ' quotes: ' + topics.find((t) => t[0] === topic)[1]); };
+$('more').firstChild.onclick = () => { all = true; $('more').hidden = true; add(list().slice(FIRST))[0].focus({ preventScroll: true }); };
+let was = count(); addEventListener('resize', () => { if (count() !== was) { was = count(); draw(); } });
+document.addEventListener('ui:state', () => {
+  const few = ui.state === 'few';
+  topic = { filtered: 'show', 'had-a-problem': 'bad' }[ui.state] || 'all'; all = false;
+  $('topics').hidden = few; wall.classList.toggle('wall--few', few);
+  if (few) { $('h').textContent = 'What our first customers say'; $('lead').textContent = 'We opened in May 2026. Two customers have agreed to be named so far.'; $('how').hidden = true; }
+  draw();
+});
+</script>
+</body>
+</html>

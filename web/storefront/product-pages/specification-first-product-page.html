@@ -15,7 +15,7 @@
 .sp > nav { grid-column: 1 / -1; margin-bottom: -16px; }
 .top { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 8px 24px; align-items: start; } .top .pic { aspect-ratio: 5 / 4; grid-row: span 2; }
 .top h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; }
-.ids { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-size: var(--fs-13); } .ids span { display: inline-flex; align-items: center; gap: 4px; }
+.ids { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 16px; font-size: var(--fs-13); } .ids :is(span, .ui-link) { display: inline-flex; align-items: center; gap: 4px; }
 .sizes { display: flex; flex-wrap: wrap; align-content: start; gap: 12px 24px; } .sizes .ui-field { min-width: 128px; }
 .main { display: grid; gap: 40px; min-width: 0; }
 .fit { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; }
@@ -33,7 +33,7 @@
 .where { display: grid; gap: 4px; font-size: var(--fs-13); line-height: var(--lh-13); } .where div { display: flex; justify-content: space-between; gap: 12px; } .where dt { color: var(--text-muted); }
 .stick { display: none; }
 @media (max-width: 1080px) { .fit__ask { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sp { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 32px; } }
-@media (max-width: 860px) { .sp { grid-template-columns: minmax(0, 1fr); padding-top: 12px; gap: 28px; } .sp > nav { display: none; } .main { display: contents; } .top { order: 0; } .side { order: 1; position: static; } .fit { order: 2; } .draw { order: 3; } .spec { order: 4; } .docs { order: 5; }
+@media (max-width: 860px) { .sp { grid-template-columns: minmax(0, 1fr); padding-top: 12px; gap: 28px; } .sp > nav { display: none; } .main { display: contents; } .top { order: 0; } .fit { order: 1; } .side { order: 2; position: static; } .draw { order: 3; } .spec { order: 4; } .docs { order: 5; }
   .stick { position: fixed; inset: auto 0 0; z-index: 8; display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); } .stick[hidden] { display: none; } .stick .ui-two { flex: 1; } .foot { padding-bottom: 96px; } }
 @media (max-width: 640px) { .top { grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; } .top h1 { font-size: 22px; line-height: 28px; } .top .ids { grid-column: 1 / -1; } .top .pic { grid-row: auto; } .sizes { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; } .sizes .ui-segment { display: flex; } .sizes .ui-segment button { flex: 1; } .docs li { padding-block: 8px; } .sizes .ui-field:first-child { grid-column: 1 / -1; } .sizes .ui-field { min-width: 0; } .fit { padding: 16px; } .draw { grid-template-columns: minmax(0, 1fr); } .draw figure:last-child { aspect-ratio: 5 / 4; } .spec__head .ui-control { width: 100%; order: 3; } .spec th { width: 42%; } .spec td:last-child { display: none; } .spec td .say { font-size: var(--fs-13); margin-top: 2px; } .fit .take { width: 100%; } }
 @media (min-width: 641px) { .spec td:nth-child(2) .say { display: none; } }
@@ -54,7 +54,8 @@ main:focus { outline: none; }
 .say { display: flex; gap: 8px; align-items: flex-start; } .say > .ui-icon { flex: none; } .say--good > .ui-icon { color: var(--good); } .say--warn > .ui-icon { color: var(--warn); } .say--bad > .ui-icon { color: var(--bad); }
 a.ui-link, button.ui-link { min-height: 24px; } .ui-crumbs a { display: inline-block; padding-block: 2px; } button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
 @media (max-width: 900px) { .bar { gap: 4px; height: 56px; padding: 0 8px; } .bar nav { display: none; } .bar__menu { display: inline-flex; } }
-@media (max-width: 720px) { .wrap { padding-inline: 16px; } .foot { margin-top: 48px; } button.ui-link, a.ui-link { min-height: 32px; } }
+.say .ui-link { display: inline-block; min-height: 0; padding-block: 4px; margin-block: -4px; }
+@media (max-width: 720px) { .wrap { padding-inline: 16px; } .foot { margin-top: 48px; } button.ui-link, a.ui-link { min-height: 32px; } .say .ui-link { min-height: 0; padding-block: 8px; margin-block: -8px; } }
 
 /* ---- Choosing a version ---- */
 .pick { display: grid; gap: 20px; }
@@ -124,11 +125,11 @@ a.ui-link, button.ui-link { min-height: 24px; } .ui-crumbs a { display: inline-b
   </div>
   <aside class="side" id="side" aria-label="Price and order">
     <table class="breaks"><thead><tr><th scope="col">Quantity</th><th scope="col">Each, with GST</th></tr></thead><tbody id="breaks"></tbody></table>
-    <div class="go" id="go"><div class="go__row"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="qty" type="number" min="1" max="99" value="1" aria-label="Quantity"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><span style="text-align:right"><b class="price" id="sum"></b></span></div><p class="ui-small ui-muted" id="hint"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add to basket</button><div id="have"></div></div>
+    <div class="go" id="go"><div class="go__row"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="qty" type="number" min="1" max="99" value="1" aria-label="Quantity"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><span style="text-align:right"><b class="price" id="sum"></b></span></div><p class="ui-small ui-muted" id="hint"></p><p class="ui-small say say--bad" id="misfit" hidden></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="add">Add to basket</button><div id="have"></div></div>
     <div id="stand" aria-live="polite"></div><dl class="where" id="where"></dl>
   </aside>
 </div>
-<div class="stick" id="stick" hidden><span class="ui-two"><b class="ui-num" id="stick-price"></b><small id="stick-words"></small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="stick-go">Add to basket</button></div>
+<div class="stick" id="stick" hidden><span class="ui-two ui-two--wrap"><span><b class="ui-num" id="stick-price"></b> <span class="ui-small ui-muted" id="stick-by"></span></span><small id="stick-words"></small></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="stick-go">Add to basket</button></div>
 </main>
 <footer class="foot"><div class="wrap"><span>Larkfield Office Furniture</span><span>Free delivery in 1 to 3 working days</span><span>Free returns for 60 days</span><span>Prices include GST</span></div></footer>
 <dialog class="ui-dialog ui-dialog--drawer" id="basket" aria-labelledby="basket-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="basket-h">Basket</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="basket-body"></div><div class="ui-dialog__foot" id="basket-foot" hidden><span class="is-start">Total <b class="ui-num" id="basket-sum"></b></span><button class="ui-btn ui-btn--primary" data-toast>Go to checkout</button></div></dialog>
@@ -286,6 +287,8 @@ function judge(size, n = need()) {
 }
 function fit() {
   const r = judge(v.size), all = Object.values(r), bad = all.filter((x) => !x.ok), n = need();
+  /* The buying side repeats it: somebody who presses the button has seen that it does not fit. */
+  $('#misfit').hidden = !bad.length; $('#misfit').innerHTML = bad.length ? `${ui.icon('alert', 'sm')}<span>Check the fit: ${bad[0].row[0].toLowerCase()}${bad[0].row.slice(1)}.</span>` : ''; $('#stick-words').textContent = bad.length ? 'Does not fit what you entered' : `${qty()} x ${v.sku}`;
   $('#clear').hidden = !all.length;
   if (!all.length) { $('#fit').innerHTML = '<p class="ui-muted">Fill in what matters to you. Each answer also shows in the specification below.</p>'; return; }
   const other = n.space && !r.space.ok ? SIZES.filter((x) => +x.id <= n.space).at(-1) : null;
@@ -314,13 +317,14 @@ const PAPERS = [['data', 'Data sheet', 'PDF, 2 pages, 240 KB. Revised 4 November
 function papers() { $('#docs').innerHTML = PAPERS.map(([id, n, d], i) => `<li>${ui.icon('file')}<span class="ui-two ui-two--wrap"><span>${n}</span><small>${id === 'cert' && ui.state === 'files' ? 'Being renewed. Ask us and we send the new one by 8 January' : d}</small></span>${id === 'cert' && ui.state === 'files' ? `<button class="ui-btn ui-btn--sm" data-doc="${i}" aria-label="Ask for the ${n}">${got.has(id) ? 'Asked' : 'Ask for it'}</button>` : `<button class="ui-btn ui-btn--sm" data-doc="${i}" aria-label="Download the ${n}">${ui.icon(got.has(id) ? 'check' : 'download', 'sm')}${got.has(id) ? 'Downloaded' : 'Download'}</button>`}</li>`).join(''); }
 $('#docs').onclick = (e) => { const b = e.target.closest('[data-doc]'); if (!b) return; got.add(PAPERS[b.dataset.doc][0]); papers(); $(`[data-doc="${b.dataset.doc}"]`).focus(); };
 
+const short = (iso) => day(iso).replace(/^\S+ /, '');
 function money() {
   const n = qty(), next = BREAKS.find(([k]) => k > n), ok = can(v);
   $('#breaks').innerHTML = BREAKS.map(([k, p], i) => `<tr class="${off(n) === p ? 'is-on' : ''}"><th scope="row">${BREAKS[i + 1] ? (k === BREAKS[i + 1][0] - 1 ? k : `${k} to ${BREAKS[i + 1][0] - 1}`) : `${k} or more`}</th><td>${ui.money(Math.round(v.price * (100 - p)) / 100)}</td></tr>`).join('');
   $('#sum').textContent = ui.money(each(n) * n); $('#hint').textContent = next && next[0] - n <= 5 ? `${next[0] - n} more and each costs ${cash(Math.round(v.price * (100 - next[1])) / 100)}.` : `${cash(each(n))} each.`;
   const many = ok && !v.order && n > v.stock; $('#stand').innerHTML = many ? `<div class="say say--warn">${ui.icon('truck')}<div><b>${v.stock} arrive ${day(SOON)}</b><br><span class="ui-muted">The other ${n - v.stock} follow on ${day(LATER)}. Delivery is free.</span></div></div>` : standing(v);
   $('#where').innerHTML = !v.made || v.order ? '' : `<div><dt>Warehouse</dt><dd class="ui-num">${v.stock ? `${v.stock} here` : 'None here'}</dd></div><div><dt>Next delivery to us</dt><dd>${v.stock ? '18 January, 40 desks' : `${day(v.back)}, 40 desks`}</dd></div>`;
-  $('#add').disabled = !ok; $('#stick-go').disabled = !ok; $('#stick-price').textContent = cash(each(n) * n); $('#stick-words').textContent = `${n} x ${v.sku}`;
+  $('#add').disabled = !ok; $('#stick-go').disabled = !ok; $('#stick-price').textContent = cash(each(n) * n); $('#stick-by').textContent = !v.made ? 'not made' : ok ? `by ${short(v.arrives)}` : `sold out until ${short(v.back)}`; if ($('#misfit').hidden) $('#stick-words').textContent = `${n} x ${v.sku}`;
   const b = basket.lines.find((l) => l.key === v.key); $('#have').innerHTML = b ? `<p class="say say--good">${ui.icon('check')}<span>${b.n} in your basket. <button class="ui-link" data-ui-dialog="basket">See basket</button></span></p>` : '';
 }
 function show(x) {

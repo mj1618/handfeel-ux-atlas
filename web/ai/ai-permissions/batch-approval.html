@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch approval list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); } h1, h2, h3, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h1:focus, h2:focus, h3:focus, .was:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; }
+  .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .facts { display: grid; } .facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 2px var(--sp-3); padding: 5px 0; line-height: 20px; } .facts dt { color: var(--text-muted); } .facts dd { overflow-wrap: anywhere; } .facts small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .letter { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 22px; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  /* ---- this option ---- */
+  main { max-width: 920px; margin: 0 auto; padding: 32px 24px 24px; display: grid; gap: var(--sp-6); align-content: start; }
+  .lead { margin-top: 6px; color: var(--text-muted); line-height: 22px; }
+  .group h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .group h2 small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .item { border-bottom: 1px solid var(--line); } .row { display: grid; grid-template-columns: 20px minmax(0, 1fr) 260px 96px 32px; align-items: center; gap: 0 14px; min-height: 60px; padding: 8px 0 8px 4px; line-height: 20px; }
+  .row .mark { display: grid; place-items: center; width: 20px; height: 20px; } .name b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .name small, .what small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .what { font-size: var(--fs-13); } .what.is-warn { color: var(--warn); font-weight: var(--fw-medium); } .what.is-bad { color: var(--bad); font-weight: var(--fw-medium); } .sum { text-align: right; font-variant-numeric: tabular-nums; }
+  .row .ui-btn .ui-icon { transition: rotate var(--dur-1); } .row [aria-expanded="true"] .ui-icon { rotate: 180deg; }
+  .row label { display: inline-block; padding-block: 2px; cursor: pointer; } .name small { margin-top: -2px; }
+  .full { padding: 0 46px 18px 38px; display: grid; gap: 8px; } .full .facts > div { grid-template-columns: 72px minmax(0, 1fr); padding: 2px 0; } .full textarea { field-sizing: content; min-height: 120px; line-height: 22px; resize: none; } .full .letter { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
+  .fixit { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; padding: 0 46px 16px 38px; } .fixit .ui-field { flex: 1 1 240px; max-width: 360px; }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px var(--sp-6); padding: 16px 0; border-top: 1px solid var(--line-press); background: var(--surface); } .foot > div:first-child { flex: 1 1 260px; min-width: 0; line-height: 20px; font-variant-numeric: tabular-nums; } .foot .ui-progress { margin-top: 8px; width: 100%; max-width: 320px; }
+  html { scroll-padding-bottom: 96px; }
+  @media (max-width: 720px) { .row { grid-template-columns: 24px minmax(0, 1fr) auto 40px; gap: 2px 10px; padding: 12px 0; } .row .mark { align-self: start; } .what { grid-column: 2 / 4; grid-row: 2; } .what:not(.is-warn, .is-bad) small { display: inline; margin-left: 6px; } .sum { align-self: start; } .row > .ui-btn, .row > .none { grid-column: 4; grid-row: 1 / 3; align-self: center; } .full, .fixit { padding-inline: 0; } }
+  @media (max-width: 640px) { main { padding: 20px 16px 0; min-height: 100dvh; grid-template-rows: auto 1fr auto; } .foot { margin-inline: -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); } .foot > div:first-child { flex-basis: 100%; } .foot .btns { width: 100%; } .foot .btns .ui-btn { flex: 1 1 auto; justify-content: center; min-height: 44px; } html { scroll-padding-bottom: 150px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="title" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+  <div id="list" class="ui-stack ui-stack--lg"></div>
+  <div class="foot" id="foot" data-ui-foot></div>
+</main>
+<script>
+  /* ---- the business: Marlowe Office Supply, with 14 overdue invoices. The same in every option of this type. ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon, money } = ui;
+  const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; };
+  const CUSTOMERS = [
+    { id: 2031, name: 'Fernhill Dental', who: 'Dana Whitlock', mail: 'accounts@fernhilldental.example', sum: 1240, late: 12 },
+    { id: 2018, name: 'Cooper & Lane Architects', who: 'Ruben Cooper', mail: 'office@cooperlane.example', sum: 3480, late: 21 },
+    { id: 2022, name: 'Ashgrove Primary School', who: 'Helen Marsh', mail: 'office@ashgrove.example', sum: 2150, late: 18 },
+    { id: 2027, name: 'Oakfield Veterinary Clinic', who: 'Tom Oakley', mail: 'accounts@oakfieldvet.example', sum: 1095, late: 15 },
+    { id: 2029, name: 'Baxter Plumbing', who: 'Lee Baxter', mail: 'lee@baxterplumbing.example', sum: 965, late: 14 },
+    { id: 2033, name: 'St Mary’s Primary School Parents and Friends Association', who: 'Joanne Petrou', mail: 'treasurer@stmarys-pfa.example', sum: 324, late: 10 },
+    { id: 2034, name: 'Lindqvist Legal', who: 'Maja Lindqvist', mail: 'maja@lindqvistlegal.example', sum: 780, late: 9 },
+    { id: 2035, name: 'Tran Family Bakery', who: 'Kim Tran', mail: 'hello@tranbakery.example', sum: 268.75, late: 9 },
+    { id: 2036, name: 'Riverside Physiotherapy', who: 'Amir Sadeghi', mail: 'billing@riversidephysio.example', sum: 412.5, late: 8 },
+    { id: 2039, name: 'Meridian Travel', who: 'Grace Okoro', mail: 'accounts@meridiantravel.example', sum: 540, late: 7 },
+    { id: 2040, name: 'Harbour Cafe', who: 'Nina Rossi', mail: 'nina@harbourcafe.example', sum: 186.4, late: 8 },
+    { id: 2009, name: 'Kestrel Print Studio', who: 'Paul Hendry', mail: 'paul@kestrelprint.example', sum: 4920, late: 34 },
+    { id: 2015, name: 'Brightwater Gym', who: 'Sofia Lang', mail: 'accounts@brightwatergym.example', sum: 1610, late: 26 },
+    { id: 2012, name: 'Holt & Daughters Builders', who: 'Erin Holt', mail: '', sum: 2875, late: 30 },
+  ];
+  const cust = (id) => CUSTOMERS.find((c) => c.id === id), first = (c) => c.who.split(' ')[0];
+  const subject = (c) => `Invoice INV-${c.id} is ${c.late} days overdue`;
+  const letter = (c) => `Hello ${first(c)},\n\nInvoice INV-${c.id} for ${money(c.sum)} was due on ${day(-c.late)} and is still open. Could you pay it by Monday 4 January? If your payment is already on its way, please ignore this email.\n\nThank you,\nPriya Nair\nMarlowe Office Supply`;
+
+  /* ---- this option ---- */
+  /* What makes a row an exception. It is not ticked, and the reason stands in the row. */
+  const WARN = { 2009: ['In dispute', 'Paul wrote on 22 December: 2 boxes missing'], 2015: ['Promised to pay', 'On 30 December, by phone'], 2012: ['No email address', 'Phone 03 5550 0186'] };
+  const kind = (c) => c.late > 20 ? 'Third reminder' : c.late > 13 ? 'Second reminder' : 'First reminder';
+  const mail = (c) => c.late > 13 ? letter(c).replace('Could you', `This is our ${kind(c).toLowerCase()}. Could you`) : letter(c);
+  let on, st, open, text, mode, left = 0, tick, failing, pressed = 0; const paid = new Set();
+  const rows = () => CUSTOMERS.filter((c) => !paid.has(c.id)), odd = () => rows().filter((c) => WARN[c.id]), fine = () => rows().filter((c) => !WARN[c.id]).sort((a, b) => b.sum - a.sum);
+  const chosen = () => rows().filter((c) => on.has(c.id)), total = (l) => l.reduce((n, c) => n + c.sum, 0), emails = (n) => `${n} email${n === 1 ? '' : 's'}`;
+  function row(c) {
+    const w = WARN[c.id], s = st[c.id], can = c.mail || c.fixed, isOpen = open.has(c.id);
+    const mark = mode === 'ask' ? `<input class="ui-check" type="checkbox" id="c${c.id}" data-id="${c.id}"${on.has(c.id) ? ' checked' : ''}${can ? '' : ' disabled'} aria-describedby="w${c.id}">` : s === 'sent' ? icon('check') : s === 'now' ? '<span class="ui-spinner" role="img" aria-label="Sending"></span>' : s === 'bad' ? `<span style="color:var(--bad)">${icon('x-circle')}</span>` : icon('minus', 'sm');
+    const what = mode === 'ask' ? (w ? [w[0], w[1], 'is-warn'] : [kind(c), `${c.late} days overdue`, '']) : s === 'sent' ? ['Sent', `10:14 am, to ${c.who}`, ''] : s === 'bad' ? ['Not delivered', 'This address does not exist', 'is-bad'] : on.has(c.id) ? ['Waiting', kind(c), ''] : ['Not sent', w ? w[0] : 'You left it out', ''];
+    return `<li class="item"><div class="row"><span class="mark">${mark}</span><div class="name"><label for="c${c.id}"><b>${esc(c.name)}</b></label><small>INV-${c.id}</small></div><div class="what ${what[2]}" id="w${c.id}">${what[0]}<small style="font-weight:400">${what[1]}</small></div><span class="sum">${money(c.sum)}</span>${can ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-open="${c.id}" aria-expanded="${isOpen}" aria-label="Email to ${esc(c.name)}">${icon('chevron-down')}</button>` : '<span class="none"></span>'}</div>
+      ${s === 'bad' ? `<form class="fixit" data-fix="${c.id}"><div class="ui-field"><label class="ui-label" for="f${c.id}">Email address of ${c.who}</label><input class="ui-input" id="f${c.id}" type="email" value="${c.mail}"></div><button class="ui-btn ui-btn--lg">Send again</button></form>` : ''}
+      ${isOpen ? `<div class="full"><dl class="facts"><div><dt>To</dt><dd>${c.who}, ${c.mail}</dd></div><div><dt>Subject</dt><dd>${subject(c)}</dd></div></dl>${mode === 'ask' ? `<textarea class="ui-textarea" data-text="${c.id}" aria-label="Email to ${esc(c.name)}">${esc(text[c.id] || mail(c))}</textarea>` : `<p class="letter">${esc(text[c.id] || mail(c))}</p>`}</div>` : ''}</li>`;
+  }
+  function draw(focus) {
+    const keep = focus === undefined && document.activeElement?.id, a = odd(), b = fine(), n = chosen(), sent = n.filter((c) => st[c.id] === 'sent'), bad = n.filter((c) => st[c.id] === 'bad'), box = $('#list'), f = $('#foot');
+    const group = (t, sub, l) => l.length ? `<section class="group"><h2>${t}<small>${sub}</small></h2><ul>${l.map(row).join('')}</ul></section>` : '';
+    if (mode === 'empty') box.innerHTML = '<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing to approve</h3><p>The assistant looks for overdue invoices every morning at 9:00. You get one list, not one question per email.</p></div>';
+    else if (mode === 'none') box.innerHTML = '';
+    else box.innerHTML = (paid.size && mode === 'ask' ? `<div class="ui-alert ui-alert--info"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">2 invoices were paid while this list was open</p><p>Cooper &amp; Lane Architects and Meridian Travel. Their emails were taken out.</p></div></div>` : '') + (mode === 'ask' ? group('Look at these first', 'Not ticked. Something is different.', a) + group('Ready to send', 'Checked against payments and emails', b) : group('Sent', '', b.concat(a).filter((c) => on.has(c.id)).sort((x, y) => (st[y.id] === 'bad') - (st[x.id] === 'bad'))).replace('<h2>Sent', mode === 'done' ? (bad.length ? '<h2>This run' : '<h2>Sent') : '<h2>Going out now') + group('Not sent', '', a.concat(b).filter((c) => !on.has(c.id))));
+    const T = mode === 'empty' ? ['Payment reminders', ''] : mode === 'none' ? ['You sent none of the reminders', 'The assistant makes a new list tomorrow at 9:00.'] : mode === 'ask' ? [`Send ${b.length} payment reminders?`, `The assistant wrote them this morning. Nothing has been sent. ${a.length} more need your eye.`] : mode === 'done' ? [bad.length ? `${sent.length} of ${n.length} emails sent` : `${emails(sent.length)} sent`, bad.length ? '1 did not arrive. Correct the address and send it again.' : 'You find each one on its invoice.'] : [mode === 'wait' ? `Sending ${emails(n.length)}` : `Sending ${emails(n.length)}`, 'You can leave this page. It goes on by itself.'];
+    $('#title').textContent = T[0]; $('#lead').textContent = T[1]; f.hidden = mode === 'empty';
+    f.innerHTML = mode === 'ask' ? (n.length ? `<div><b>${emails(n.length)}</b> for ${money(total(n))} overdue</div>` : '<div><b>Nothing is ticked</b></div>') + `<div class="btns"><button class="ui-btn" data-do="none">Send none</button>${n.length ? `<button class="ui-btn ui-btn--primary" data-do="send">Send ${emails(n.length)}</button>` : ''}</div>`
+      : mode === 'wait' ? '<div id="left"></div><div class="btns"><button class="ui-btn" data-do="undo">Undo</button></div>' : mode === 'run' ? `<div>${sent.length} of ${n.length} sent<progress class="ui-progress" max="${n.length}" value="${sent.length}" aria-label="Emails sent"></progress></div><div class="btns"><button class="ui-btn" data-do="stop">Stop</button></div>`
+      : mode === 'none' ? '<div></div><div class="btns"><button class="ui-btn" data-do="undo">Open the list again</button></div>' : `<div><b>${emails(sent.length)}</b> for ${money(total(sent))} overdue</div>`;
+    count(); const el = keep && document.getElementById(keep); if (el) el.focus({ preventScroll: true }); if (focus === 'title') { $('#title').focus({ preventScroll: true }); scrollTo({ top: 0 }); ui.say(T.join('. ')); }
+  }
+  const count = () => { const l = $('#left'); if (l) l.innerHTML = `<b>The first one leaves in ${left} second${left === 1 ? '' : 's'}.</b>`; };
+  function send() { clearInterval(tick); mode = 'wait'; left = 8; open.clear(); draw('title'); $('[data-do=undo]').focus({ preventScroll: true }); tick = setInterval(() => { left--; if (left > 0) return count(); clearInterval(tick); mode = 'run'; const q = chosen(); draw('title'); tick = setInterval(() => { const c = q.shift(); if (!c) { clearInterval(tick); mode = 'done'; draw('title'); return; } st[c.id] = failing === c.id ? 'bad' : 'sent'; draw(); }, 420); }, 1000); }
+  $('#list').addEventListener('change', (e) => { const id = +e.target.dataset.id; if (!id) return; e.target.checked ? on.add(id) : on.delete(id); draw(); ui.say(`${emails(chosen().length)}, ${money(total(chosen()))}`); });
+  $('#list').addEventListener('input', (e) => { if (e.target.dataset.text) text[e.target.dataset.text] = e.target.value; });
+  $('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const id = +b.dataset.open; open.has(id) ? open.delete(id) : open.add(id); draw(null); $(`[data-open="${id}"]`).focus({ preventScroll: true }); });
+  $('#list').addEventListener('submit', (e) => { e.preventDefault(); const c = cust(+e.target.dataset.fix), v = e.target.querySelector('input'); if (v.value.trim() === c.mail || !v.checkValidity()) { v.setAttribute('aria-invalid', 'true'); let p = e.target.querySelector('.ui-error'); if (!p) { p = document.createElement('p'); p.className = 'ui-error'; p.id = `e${c.id}`; v.setAttribute('aria-describedby', p.id); v.after(p); } p.textContent = v.checkValidity() ? 'This is the address that did not work.' : 'Add the full address, such as kim@tranbakery.example'; return v.focus(); } st[c.id] = 'sent'; draw('title'); });
+  $('#foot').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || (e.detail && performance.now() - pressed < 300)) return; pressed = performance.now(); const d = b.dataset.do;
+    if (d === 'send') send(); if (d === 'none') { mode = 'none'; draw('title'); } if (d === 'undo') { clearInterval(tick); mode = 'ask'; draw('title'); }
+    if (d === 'stop') { clearInterval(tick); chosen().forEach((c) => { if (!st[c.id]) on.delete(c.id); }); mode = 'done'; draw('title'); $('#lead').textContent = 'You stopped it. The rest was not sent.'; } });
+  function load() { clearInterval(tick); const s = ui.state; paid.clear(); if (s === 'changed') { paid.add(2018); paid.add(2039); } on = new Set(fine().map((c) => c.id)); st = {}; open = new Set(); text = {}; failing = 0; mode = 'ask';
+    if (s === 'opened') open.add(2009); if (s === 'sent' || s === 'one-failed') { mode = 'done'; on.forEach((i) => { st[i] = 'sent'; }); if (s === 'one-failed') st[2035] = 'bad'; } if (s === 'empty') mode = 'empty'; draw(null); }
+  load(); load.s = ui.state; document.addEventListener('ui:state', () => { if (ui.state !== load.s) { load.s = ui.state; load(); } });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 After the order facts comes one extra that you add or decline with one press.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Shops and events with regular customers, where one extra fits this order and the same parcel
@@ -43,6 +43,7 @@ Rebuild it with the product's own components.
 - If the card refuses, say first that the order is not affected and that nothing was charged for the extra. The order never changes because of a failed extra
 - If the bank asks for a check, show it in place and keep the first order confirmed
 - The address the mail went to is always written out, with "Not right? Change it" behind it. That opens a small dialog; saving sends the mail again to the new address and changes it on the whole page
+- Help in the header goes to the contact line at the end of the page. The phone number and the email there are links
 
 ## States
 
@@ -90,12 +91,13 @@ The three facts become three rows. The picture turns into a strip of 132 px abov
 - [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md): A dated list shows every step after the order, and marks the ones you have to do.
 - [Try first, sign up later](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/after-the-first-use.md) in Sign-up and joining: Use the product without an account. Enter an email to save your work.
 - [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
+- [Confirmation with order editing](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-order-editing.md): Each part of the order has a Change button until packing starts: size, quantity, address, day.
 
 ## Tested by agents, not by people
 
-- Feel: The facts come first, so the offer does not feel like a trap. Still, it takes the best place.
-- Reached 10 of 10 goals, 0.6 presses on average, ease 5.5 of 7
-- Easy: Reading the whole order in three facts; Saying no in one press, with a way back; Double press on Add charged once, and a refused card left the order alone
-- Hard: Getting to the receipt and the items below the offer
-- Still open: Wins on none of the five goals alone: it earns its place only when the extra really fits
+- Feel: Three facts, then one question. The offer does not hide the order, but it takes the best place.
+- Reached 10 of 14 goals, 0.6 presses on average, ease 4.6 of 7
+- Easy: Paid, arrival and class in three short lines; No, thanks is one press and can be taken back; A refused card for the extra leaves the order alone
+- Hard: The receipt and the goods stand below the offer; A wrong house number: only the phone or an email helps
+- Still open: Best at none of the seven goals alone: it earns its place only when the extra really fits
 - Verdict: ship-with-caveats
