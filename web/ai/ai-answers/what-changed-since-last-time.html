@@ -20,6 +20,7 @@
   .ask { display: flex; align-items: flex-end; gap: var(--sp-2); padding: 7px 7px 7px 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
   .ask textarea { flex: 1; min-width: 0; height: 24px; max-height: 144px; margin: 4px 0; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; resize: none; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
   .words { padding: 2px 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  #scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
   @media (max-width: 640px) { .words { min-height: 44px; } .ask textarea { margin: 8px 0; } }
   /* ---- this option ---- */
   .chat { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; min-height: 520px; } .scroll { overflow-y: auto; padding: var(--sp-8) var(--sp-8) var(--sp-5); } .scroll > div, .dock > div { max-width: 800px; margin: 0 auto; } #thread { display: grid; gap: var(--sp-10); } .dock { padding: 0 var(--sp-8) var(--sp-6); }
@@ -75,6 +76,9 @@ const RETURNS = (() => {
 const count = (reason, list = RETURNS) => list.filter((x) => x.reason === reason).length;
 const quote = (x) => x.text ? esc(x.text).replace('[[', '<mark>').replace(']]', '</mark>') : '';
 const touch = matchMedia('(pointer: coarse)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 860px)');
+
+/* A menu that a script opens: the first item, or the chosen one, has the focus, so the arrow keys work. */
+const openMenu = (m, by, o) => { ui.show(m, by, o); ($('[aria-checked="true"]', m) ?? $('button:not(:disabled), input', m))?.focus({ preventScroll: true }); };
 
 /* Writes out what is already in el, a few words at a time. Blocks appear when their first word does, so nothing jumps. */
 function write(el, { done, from = 0, hold = false } = {}) {
@@ -136,7 +140,7 @@ function wire(el, t) { const again = (focus) => { render(el, t); $(focus, el)?.f
     else if ('apart' in d) { t.e = null; t.first = t.apart = true; render(el, t); ui.say('Answered as a new question'); }
     else if ('copy' in d) { navigator.clipboard?.writeText(($('[data-text]', el) ?? $('.reply', el)).innerText).catch(() => {}); ui.toast(t.view !== 'all' && t.e ? `Copied, with both dates` : 'Copied'); }
     else if ('when' in d) { when.innerHTML = `<div class="ui-menu__label">Your earlier answers</div>${EARLIER.map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x === t.e}" data-id="${x.id}">${icon('check')}<span class="ui-two"><span>${x.full}</span><small>${RETURNS.filter((r) => r.day < x.day).length} returns, mostly ${REASONS[topOf(RETURNS.filter((r) => r.day < x.day))].toLowerCase()}</small></span></button>`).join('')}<button class="ui-menu__item" role="menuitemradio" aria-checked="false" disabled>${icon('check')}<span class="ui-two"><span>Monday 30 November</span><small>Was about November, cannot be compared</small></span></button>`;
-      when.onclick = (x) => { const m = x.target.closest('[data-id]'); if (!m) return; t.e = EARLIER.find((y) => y.id === m.dataset.id); ui.hide(when); again('[data-when]'); ui.say(`Compared with ${t.e.name}. ${$('[data-text] p', el).textContent}`); }; ui.show(when, b); } };
+      when.onclick = (x) => { const m = x.target.closest('[data-id]'); if (!m) return; t.e = EARLIER.find((y) => y.id === m.dataset.id); ui.hide(when); again('[data-when]'); ui.say(`Compared with ${t.e.name}. ${$('[data-text] p', el).textContent}`); }; openMenu(when, b); } };
   const sw = $('.ui-switch', el); if (sw) sw.onchange = () => { t.every = sw.checked; again('.ui-switch'); }; }
 function add(t, slow) { const el = document.createElement('article'); el.className = 'turn'; el.innerHTML = `<div class="said">${esc(t.q)}</div><div class="reply"></div>`; thread.append(el); if (!slow) return render(el, t);
   const reply = $('.reply', el); reply.innerHTML = '<p class="doing"><span class="ui-spinner" aria-hidden="true"></span><span>Looking through your returns</span></p>'; box.busy(true); ui.say('Looking through your returns'); scroll.scrollTop = scroll.scrollHeight;

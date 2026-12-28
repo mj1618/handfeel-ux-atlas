@@ -132,7 +132,7 @@ Every type needs both kinds of thinking.
 
 ## 4. Demos
 
-1. One file per option, 360 to 1600 px, designed at both ends. Uses `ui-` classes and tokens so the whole index looks like one beautiful product.
+1. One file per option, 360 to 1600 px, designed at both ends. Uses `ui-` classes and tokens so the whole index looks like one beautiful product. Letters are up to a sixth wider on Linux, so nothing may just fit at 360 px: let text wrap, no fixed widths, `min-width: 0` on flex and grid children. `check.mjs` warns about it.
 2. **The UX is real**: everything in `spec` can be tried. Hard cases are reachable (many items, long names, errors, no permission).
 3. All options of one type use **the same scenario and data**, so the difference you see is the UX, not the content.
 4. Real content of an invented business. No lorem ipsum, no filler.

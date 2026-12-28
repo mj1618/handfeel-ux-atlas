@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const DIR = path.join(os.tmpdir(), `handfeel-ui-library-turns-${os.userInfo().uid ?? 0}`);
 const cores = os.availableParallelism?.() ?? os.cpus().length;
-const LIMIT = Number(process.env.HF_BROWSERS) || Math.max(3, Math.round(cores * 0.7));
+const LIMIT = Number(process.env.HF_BROWSERS) || Math.max(3, cores);
 const WAIT = 60_000;  // then go ahead anyway: slow is better than stuck
 const HELD = 120_000; // nobody blocks the others for longer
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (err) { return err.code === 'EPERM'; } };

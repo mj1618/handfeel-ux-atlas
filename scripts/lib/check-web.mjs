@@ -178,6 +178,7 @@ export async function inspectVariant({ c: v }, { base, open, timeout }, found) {
     if (over.x > 1) fail(`${where}: page overflows sideways by ${over.x}px${widest ? ` (${widest})` : ''}`);
     if (bare.length) fail(`${where}: ${bare.length} control(s) without a name: ${some(bare)}`, `n${bare}`);
     if (twice.length) fail(`${where}: id used more than once: ${some(twice)}`, `i${twice}`);
+    return over.x <= 1;
   };
   const contrast = async (where) => {
     const { low } = await page.evaluate(() => __hfAudit.contrastSettled(400));
@@ -205,7 +206,10 @@ export async function inspectVariant({ c: v }, { base, open, timeout }, found) {
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 800 });
     await page.evaluate(async () => { await __hfAudit.frames(4); await __hfAudit.settle(800); });
-    await structure(`${width}px`);
+    if (await structure(`${width}px`) && width === 360) {
+      const wide = await page.evaluate(() => __hfAudit.wideText());
+      if (wide.x > 1) warn(`360px: overflows sideways by ${wide.x}px with slightly wider fonts${wide.widest ? ` (${wide.widest})` : ''}, so it fails on GitHub: let text wrap, no fixed widths, min-width: 0 on flex and grid children`);
+    }
     listen(`${width}px`);
   }
   if (states.length) await page.setViewportSize({ width: 1280, height: 800 });

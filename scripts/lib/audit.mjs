@@ -264,6 +264,23 @@ function source() {
     }
     return { over, bare: bare.map(describe), widest: over.x > 1 ? widest() : null };
   }
+  /**
+   * The sideways overflow with the wider letters of other machines. Linux without system fonts shows DejaVu Sans, as the
+   * checks on GitHub do. Verdana has nearly the same widths, so a Mac or Windows machine finds the same pages.
+   * size-adjust makes up for the small rest, such as the width of an empty input.
+   */
+  async function wideText() {
+    const style = document.createElement('style'), face = (weight, names) => `@font-face{font-family:hf-wide;font-weight:${weight};size-adjust:101%;src:${names.map((n) => `local("${n}")`).join()}}`;
+    style.textContent = `${face('1 599', ['DejaVu Sans', 'DejaVuSans', 'Verdana'])}${face('600 1000', ['DejaVu Sans Bold', 'DejaVuSans-Bold', 'Verdana Bold', 'Verdana-Bold'])}:root{--font-ui:hf-wide,Verdana,sans-serif!important}`;
+    document.head.append(style);
+    try {
+      await Promise.all([document.fonts.load('14px hf-wide'), document.fonts.load('700 14px hf-wide')]).catch(() => {});
+      await frames(2);
+      let { x } = overflow();
+      if (x > 1) { await Promise.all([wait(200), frames(6)]); x = Math.min(x, overflow().x); }
+      return { x, widest: x > 1 ? widest() : null };
+    } finally { style.remove(); }
+  }
   /** True for what a native modal dialog has made inert. */
   const behindModal = (el) => { const open = [...document.querySelectorAll('dialog:modal')].at(-1); return !!open && !open.contains(el); };
 
@@ -283,6 +300,6 @@ function source() {
     describe, name, interactive, targets, unlabelled, contrast, contrastSettled, smallText, settle, frames, behindModal,
     focus: () => { const el = document.activeElement; return { el: describe(el), value: el?.getAttribute?.('aria-valuetext') ?? el?.getAttribute?.('aria-valuenow') ?? (el && 'value' in el && el.type !== 'password' && typeof el.value === 'string' && el.value ? el.value.slice(0, 80) : undefined) }; },
     announced: () => [...document.querySelectorAll('[aria-live]:not([aria-live=off]), [role=status], [role=alert], [role=log]')].map((n) => n.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean),
-    overflow, structure, duplicateIds, signature, contentBox,
+    overflow, structure, wideText, duplicateIds, signature, contentBox,
   };
 }

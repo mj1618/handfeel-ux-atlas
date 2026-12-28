@@ -20,6 +20,7 @@
   .ask { display: flex; align-items: flex-end; gap: var(--sp-2); padding: 7px 7px 7px 14px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); cursor: text; } .ask:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
   .ask textarea { flex: 1; min-width: 0; height: 24px; max-height: 144px; margin: 4px 0; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-16); line-height: 24px; resize: none; } .ask textarea::placeholder { color: var(--text-muted); opacity: 1; }
   .words { padding: 2px 0; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  #scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
   @media (max-width: 640px) { .words { min-height: 44px; } .ask textarea { margin: 8px 0; } }
   /* ---- this option ---- */
   .chat { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; min-height: 520px; } .scroll { overflow-y: auto; padding: var(--sp-8) var(--sp-8) var(--sp-5); scroll-padding: 16px; } .scroll > div, .dock > div { max-width: 860px; margin: 0 auto; } #thread { display: grid; gap: var(--sp-8); } .dock { padding: 0 var(--sp-8) var(--sp-6); }
@@ -79,6 +80,9 @@ const RETURNS = (() => {
 const count = (reason, list = RETURNS) => list.filter((x) => x.reason === reason).length;
 const quote = (x) => x.text ? esc(x.text).replace('[[', '<mark>').replace(']]', '</mark>') : '';
 const touch = matchMedia('(pointer: coarse)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 860px)');
+
+/* A menu that a script opens: the first item, or the chosen one, has the focus, so the arrow keys work. */
+const openMenu = (m, by, o) => { ui.show(m, by, o); ($('[aria-checked="true"]', m) ?? $('button:not(:disabled), input', m))?.focus({ preventScroll: true }); };
 
 /* Writes out what is already in el, a few words at a time. Blocks appear when their first word does, so nothing jumps. */
 function write(el, { done, from = 0, hold = false } = {}) {

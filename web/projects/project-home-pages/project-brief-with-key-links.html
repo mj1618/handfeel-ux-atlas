@@ -12,7 +12,7 @@
 <style>
   /* ---- shared by the options of this type ---- */
   body { background: var(--surface); }
-  .pg { gap: var(--sp-5); padding-top: var(--sp-5); }
+  .pg { gap: var(--sp-5); padding-top: var(--sp-5); overflow-wrap: anywhere; }
   .pg p { margin: 0; text-wrap: pretty; }
   .pg h2:focus, .pg h1:focus { outline: 0; }
   .pg .ui-link { padding: 2px 0; }
@@ -346,13 +346,16 @@
     if (route !== was) scrollTo(0, 0);
     if (route !== was) { const t = route === 'home' ? document.getElementById('h1') : $('h2', view); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } $('#tabs [aria-current]')?.scrollIntoView?.({ block: 'nearest', inline: 'center' }); }
     else if (arg !== wasArg) { const b = $(`[data-go="${route}/${arg}"], [data-pick="${arg}"]`); if (b) b.focus({ preventScroll: true }); else { const t = $('h2', view); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } scrollTo(0, 0); } }
+    else if (document.activeElement === document.body) $('#tabs [aria-current]')?.focus({ preventScroll: true });
   }
   const counts = () => { const v = { open: open().length, mine: mine().length, late: late().length, done: doneN(), fresh: fresh(), all: allN() }; $$('[data-n]').forEach((el) => { if (el.dataset.n in v) el.textContent = v[el.dataset.n]; }); LAYOUT.counted?.(); };
+  let told; /* one message at a time, so they never pile up over the next task */
   function tick(id, on, quiet) {
+    told?.remove();
     const t = tasks.find((x) => x.id === id); t.done = on;
     $$(`[data-task="${id}"]`).forEach((row) => { row.classList.toggle('is-done', on); row.classList.toggle('is-late', !on && !!t.due && gap(t.due) < 0); $('input', row).checked = on; $('.tk__d', row).textContent = dueText(t); });
     counts();
-    if (on && !quiet) toast(`Done: ${t.title}`, { action: 'Undo', onAction() { tick(id, false, true); $(`[data-tick="${id}"]`)?.focus({ preventScroll: true }); } });
+    if (on && !quiet) told = toast(`Done: ${t.title}`, { action: 'Undo', onAction() { tick(id, false, true); $(`[data-tick="${id}"]`)?.focus({ preventScroll: true }); } });
   }
 
   /* ---- windows ---- */

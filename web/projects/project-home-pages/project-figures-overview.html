@@ -12,7 +12,7 @@
 <style>
   /* ---- shared by the options of this type ---- */
   body { background: var(--surface); }
-  .pg { gap: var(--sp-5); padding-top: var(--sp-5); }
+  .pg { gap: var(--sp-5); padding-top: var(--sp-5); overflow-wrap: anywhere; }
   .pg p { margin: 0; text-wrap: pretty; }
   .pg h2:focus, .pg h1:focus { outline: 0; }
   .pg .ui-link { padding: 2px 0; }
@@ -122,7 +122,7 @@
     },
     behind(k) {
       const parts = `<div class="ui-tablewrap" style="border:0"><table class="pt"><thead><tr><th scope="col">Part</th><th scope="col">Done</th><th scope="col">Late</th><th scope="col" class="opt">Until</th></tr></thead><tbody>${PARTS.map((p) => { const c = inPart(p.id); return `<tr><th scope="row">${c.left ? `<a class="ui-link ui-link--quiet" href="#tasks/${p.id}">${p.name}</a>` : p.name}</th><td><span class="meter"><progress class="ui-progress" max="${c.all || 1}" value="${c.done}" aria-label="${p.name}: ${c.done} of ${c.all}"></progress><span class="ui-num">${c.all ? `${c.done} of ${c.all}` : 'no tasks'}</span></span></td><td class="${c.late ? 'is-late' : ''}">${c.late || '<span class="ui-muted">0</span>'}</td><td class="opt">${day(p.date)}</td></tr>`; }).join('')}</tbody></table></div>`;
-      if (k === 'late') { const l = late(); return `<div class="ui-heading"><h2>${l.length ? `The ${l.length} tasks behind it` : 'Late'}</h2></div>${l.length ? taskList(l) : empty('check', 'Nothing is late', FINISHED ? 'The project is finished.' : 'Every open task still has time.')}`; }
+      if (k === 'late') { const l = late(); return `<div class="ui-heading"><h2>${l.length ? 'Late tasks, oldest first' : 'Late'}</h2></div>${l.length ? taskList(l) : empty('check', 'Nothing is late', FINISHED ? 'The project is finished.' : 'Every open task still has time.')}`; }
       if (k === 'dates') return `<div class="ui-heading"><h2>What moved, and why</h2></div><div class="split"><div class="ui-tablewrap" style="border:0"><table class="pt"><thead><tr><th scope="col">Step</th><th scope="col">First plan</th><th scope="col">Now</th></tr></thead><tbody>${PARTS.map((p) => `<tr><th scope="row">${p.name}</th><td class="ui-muted">${day(p.was)}</td><td>${day(p.date)}${p.date !== p.was ? ' <span class="ui-muted">+3 weeks</span>' : ''}</td></tr>`).join('')}</tbody></table></div><section class="blk">${!latest() ? '<p class="ui-muted">Nothing has moved yet.</p>' : FINISHED ? '<p>The payment account opened three weeks late, and everything after it moved by the same three weeks.</p>' : `<p>${h(latest().text[0] || latest().head)}</p>${sign(latest())}`}</section></div>`;
       if (k === 'money') return `<div class="ui-heading"><h2>Where the money went</h2></div>${COSTS.length ? `<div>${costTable()}</div><p class="stamp">${asAt()}${OVER ? ' Development needs $15,560 more than planned, because of the extra three weeks and the second security check.' : ''}</p>` : empty('cash', 'No budget yet', 'Sofia adds it once it is agreed, planned for 25 September.')}`;
       const names = [...new Set(open().map((t) => t.who))].map((p) => [p, open().filter((t) => t.who === p)]).sort((a, b) => b[1].length - a[1].length || b[1].filter((t) => late().includes(t)).length - a[1].filter((t) => late().includes(t)).length).slice(0, 7);
@@ -348,13 +348,16 @@
     if (route !== was) scrollTo(0, 0);
     if (route !== was) { const t = route === 'home' ? document.getElementById('h1') : $('h2', view); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } $('#tabs [aria-current]')?.scrollIntoView?.({ block: 'nearest', inline: 'center' }); }
     else if (arg !== wasArg) { const b = $(`[data-go="${route}/${arg}"], [data-pick="${arg}"]`); if (b) b.focus({ preventScroll: true }); else { const t = $('h2', view); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } scrollTo(0, 0); } }
+    else if (document.activeElement === document.body) $('#tabs [aria-current]')?.focus({ preventScroll: true });
   }
   const counts = () => { const v = { open: open().length, mine: mine().length, late: late().length, done: doneN(), fresh: fresh(), all: allN() }; $$('[data-n]').forEach((el) => { if (el.dataset.n in v) el.textContent = v[el.dataset.n]; }); LAYOUT.counted?.(); };
+  let told; /* one message at a time, so they never pile up over the next task */
   function tick(id, on, quiet) {
+    told?.remove();
     const t = tasks.find((x) => x.id === id); t.done = on;
     $$(`[data-task="${id}"]`).forEach((row) => { row.classList.toggle('is-done', on); row.classList.toggle('is-late', !on && !!t.due && gap(t.due) < 0); $('input', row).checked = on; $('.tk__d', row).textContent = dueText(t); });
     counts();
-    if (on && !quiet) toast(`Done: ${t.title}`, { action: 'Undo', onAction() { tick(id, false, true); $(`[data-tick="${id}"]`)?.focus({ preventScroll: true }); } });
+    if (on && !quiet) told = toast(`Done: ${t.title}`, { action: 'Undo', onAction() { tick(id, false, true); $(`[data-tick="${id}"]`)?.focus({ preventScroll: true }); } });
   }
 
   /* ---- windows ---- */
