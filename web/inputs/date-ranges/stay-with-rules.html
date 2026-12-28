@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in and check-out picker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 1120px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 28px; }
+  .cap { margin: 0 0 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
+  .ui-cal__day[aria-disabled] { color: color-mix(in oklab, var(--text-muted) 78%, var(--surface)); cursor: not-allowed; } .ui-cal__day[aria-disabled]:hover { background: none; }
+  .ui-cal td:first-child.is-in, .ui-cal td:not([data-d]) + td.is-in { border-top-left-radius: var(--r-md); border-bottom-left-radius: var(--r-md); } .ui-cal td:last-child.is-in, .ui-cal td.is-in:has(+ td:not([data-d])) { border-top-right-radius: var(--r-md); border-bottom-right-radius: var(--r-md); }
+  .ui-cal__day.is-aim { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .wrap { --w: 1056px; } .card { padding: 0; } .book { display: grid; grid-template-columns: minmax(0, 1fr) 312px; }
+  .months { padding: 24px 28px; } .side { padding: 24px 28px; border-left: 1px solid var(--line); display: grid; gap: 18px; align-content: start; }
+  .months .ui-cal { gap: 8px 28px; flex-wrap: nowrap; min-height: 388px; } .months .ui-cal__month { width: 308px; } .months .ui-cal th { width: 44px; } .months .ui-cal__day { width: 44px; height: 52px; line-height: 20px; } .months .ui-cal__day small { display: block; font-size: 12px; line-height: 14px; font-weight: var(--fw-regular); color: var(--text-muted); letter-spacing: -.02em; }
+  .months .ui-cal__day.is-picked small { color: inherit; } .months .ui-cal__day[aria-current="date"]::after { display: none; }
+  .months .ui-cal__day.is-taken { text-decoration: line-through; } .months .ui-cal__day.is-ok { box-shadow: inset 0 0 0 1px var(--line-press); } .months .ui-cal__day.is-ok:hover, .months .ui-cal__day.is-aim { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .months .ui-cal__day.is-mine:not(.is-picked) { color: var(--text); } .key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key s { margin-right: 2px; }
+  .ends { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-field); border-radius: var(--r-md); } .ends button { display: grid; gap: 2px; padding: 8px 12px; border: 0; background: none; text-align: left; cursor: pointer; border-radius: var(--r-md); min-height: 58px; color: inherit; } .ends button + button { border-left: 1px solid var(--line); } .ends small { font-size: var(--fs-13); color: var(--text-muted); } .ends b { font-weight: var(--fw-medium); white-space: nowrap; } .ends b.is-none { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .ends button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); } .ends button:hover { background: var(--wash-1); }
+  .tell { display: grid; gap: 10px; } .tell p { margin: 0; text-wrap: pretty; } .tell h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .tell .ui-row { gap: 8px; } .sums { margin: 0; display: grid; gap: 6px; } .sums div { display: flex; justify-content: space-between; gap: 12px; } .sums dt { color: var(--text-muted); } .sums dd { margin: 0; font-variant-numeric: tabular-nums; } .sums .is-total { padding-top: 8px; margin-top: 2px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); } .sums .is-total dt { color: inherit; }
+  @media (max-width: 1010px) { .book { grid-template-columns: minmax(0, 1fr); } .side { border: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 740px) and (min-width: 641px) { .months .ui-cal { gap: 8px 16px; } .months .ui-cal__month { width: 280px; } .months .ui-cal__day { width: 40px; } .months { padding-inline: 20px; } }
+  @media (max-width: 640px) {
+    .book { display: flex; flex-direction: column; } .months { padding: 12px 8px 16px; display: grid; justify-items: center; } .months .ui-cal { min-height: 0; } .key { padding-inline: 8px; }
+    .side { display: contents; } .ends { order: -1; margin: 16px 16px 0; } .tell { position: sticky; bottom: 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); min-height: 132px; align-content: start; } .sums div:not(.is-total) { font-size: var(--fs-13); } .sums { gap: 2px; } .sums .is-total { border: 0; padding: 0; } .tell { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-card card book">
+    <div class="months"><div class="ui-cal" id="cal"></div><ul class="key"><li>Price for one night, in dollars</li><li><s>9</s> Booked</li></ul></div>
+    <div class="side">
+      <div class="ends" role="group" aria-label="Your stay"><button type="button" data-end="a" id="in"></button><button type="button" data-end="b" id="out"></button></div>
+      <div class="tell" id="tell" role="status"></div>
+    </div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say, escape } = ui, D = ui.date, iso = D.iso, from = D.fromIso, add = D.addDays, today = D.today();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mk = (y, m, d) => new Date(y, m, d, 12), gap = (a, b) => Math.round((b - a) / 864e5), len = (a, b) => gap(a, b) + 1;
+  const mon = (d) => D.MONTHS[d.getMonth()].slice(0, 3), wd = (d) => D.DAYS[d.getDay()].slice(0, 3), monthStart = (d) => mk(d.getFullYear(), d.getMonth(), 1), monthEnd = (d) => mk(d.getFullYear(), d.getMonth() + 1, 0);
+  const many = (n, word) => `${n.toLocaleString('en-AU')} ${word}${n === 1 ? '' : 's'}`, isPhone = () => innerWidth <= 640;
+  /* One way to write a range everywhere: what the two dates share is written once. */
+  const span = (a, b) => {
+    const y = b.getFullYear(), end = `${b.getDate()} ${mon(b)} ${y}`;
+    if (iso(a) === iso(b)) return end;
+    return a.getFullYear() !== y ? `${a.getDate()} ${mon(a)} ${a.getFullYear()} – ${end}` : a.getMonth() !== b.getMonth() ? `${a.getDate()} ${mon(a)} – ${end}` : `${a.getDate()} – ${end}`;
+  };
+
+  /* Months for choosing two days. The caller decides what a press means; this draws the band, previews it under the pointer
+     and keeps the months still while somebody is choosing. Days that cannot be chosen stay reachable, so each can say why. */
+  function rangeCal(el, { months = () => (isPhone() ? 1 : 2), min, max, why = () => '', cell, size, onPick, onAim }) {
+    let a = null, b = null, aim = null, at = today, view = monthStart(today), n = months();
+    const no = (d) => (min && iso(d) < iso(min) ? 'early' : max && iso(d) > iso(max) ? 'late' : why(d, a, b)), at0 = (d) => d.getFullYear() * 12 + d.getMonth();
+    const wide = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${d.getFullYear() === today.getFullYear() ? '' : ` ${d.getFullYear()}`}`;
+    /* Colours the days without drawing them again, so nothing moves or loses the focus. */
+    function paint() {
+      const open = a && !b, far = open && aim && !no(aim) ? aim : null, x = open && far && far < a ? far : a, y = b ?? (far && far > a ? far : a), shift = size && aim && !no(aim) ? aim : null, X = shift ? iso(shift) : x && iso(x), Y = shift ? iso(add(shift, size - 1)) : y && iso(y);
+      $$('td[data-d]', el).forEach((td) => {
+        const v = td.dataset.d, btn = td.firstChild, d = from(v), r = no(d), inside = X && X !== Y && v >= X && v <= Y, picked = (a && v === iso(a)) || (b && v === iso(b)), c = cell?.(d, r) ?? {};
+        td.className = `${inside ? 'is-in' : ''}${v === X && inside ? ' is-from' : ''}${v === Y && inside ? ' is-to' : ''}`; td.setAttribute('aria-selected', !!(inside || picked));
+        btn.className = `ui-cal__day${picked ? ' is-picked' : ''}${!picked && ((far && v === iso(far)) || (shift && (v === X || v === Y))) ? ' is-aim' : ''} ${c.cls ?? ''}`; btn.tabIndex = v === iso(at) ? 0 : -1;
+        if (r) btn.setAttribute('aria-disabled', true); else btn.removeAttribute('aria-disabled');
+        btn.setAttribute('aria-label', `${wide(d)}${c.label ? `, ${c.label}` : ''}`); const html = `${d.getDate()}${c.html ?? ''}`; if (btn.dataset.h !== html) { btn.innerHTML = html; btn.dataset.h = html; }
+      });
+      if (!$('.ui-cal__day[tabindex="0"]', el)) ($('.ui-cal__day.is-picked', el) ?? $('.ui-cal__day:not([aria-disabled])', el) ?? $('.ui-cal__day', el)).tabIndex = 0;
+    }
+    function draw() {
+      const held = el.contains(document.activeElement) && document.activeElement.dataset.go; n = months(); if (max && at0(view) + n - 1 > at0(max)) view = D.addMonths(monthStart(max), 1 - n);
+      const go = (k, label, i, off) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${k}" aria-label="${label}"${off ? ' aria-disabled="true"' : ''}>${icon(i)}</button>`;
+      el.innerHTML = Array.from({ length: n }, (_, i) => {
+        const first = D.addMonths(view, i), lead = (first.getDay() + 6) % 7, count = monthEnd(first).getDate(), name = `${D.MONTHS[first.getMonth()]} ${first.getFullYear()}`; let rows = '';
+        for (let k = -lead; k < count; k += 7) rows += `<tr>${Array.from({ length: 7 }, (_, w) => { const j = k + w; if (j < 0 || j >= count) return '<td></td>'; const v = iso(add(first, j)); return `<td role="gridcell" data-d="${v}"><button type="button" class="ui-cal__day" data-day="${v}"${v === iso(today) ? ' aria-current="date"' : ''}></button></td>`; }).join('')}</tr>`;
+        return `<div class="ui-cal__month"><div class="ui-cal__head">${i ? '<span></span>' : go(-1, 'Month before', 'chevron-left', min && at0(view) <= at0(min))}<span class="ui-cal__title" aria-live="polite">${name}</span>${i < n - 1 ? '<span></span>' : go(1, 'Next month', 'chevron-right', max && at0(first) >= at0(max))}</div><table role="grid" aria-label="${name}"><thead><tr>${[1, 2, 3, 4, 5, 6, 0].map((k) => `<th scope="col" aria-label="${D.DAYS[k]}">${D.DAYS[k].slice(0, 2)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      }).join('');
+      paint(); if (held) $(`[data-go="${held}"]`, el)?.focus();
+    }
+    const reveal = (d, end) => { const k = at0(d) - at0(view); if (k >= 0 && k < n && el.firstChild) return false; view = D.addMonths(monthStart(d), k >= 0 || end ? 1 - n : 0); if (min && view < monthStart(min)) view = monthStart(min); draw(); return true; };
+    el.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-go]'), day = e.target.closest('[data-day]');
+      if (g) { if (!g.getAttribute('aria-disabled')) { view = D.addMonths(view, +g.dataset.go); draw(); } }
+      else if (day) { at = from(day.dataset.day); aim = null; onPick(at, no(at)); paint(); }
+    });
+    const point = (d) => { if ((d && iso(d)) === (aim && iso(aim))) return; aim = d; paint(); onAim?.(d, d && no(d)); };
+    el.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const t = e.target.closest('[data-day]'); point(t ? from(t.dataset.day) : null); });
+    el.addEventListener('pointerleave', () => point(null));
+    el.addEventListener('keydown', (e) => {
+      if (!e.target.matches('[data-day]') || e.altKey || e.metaKey || e.ctrlKey) return; at = from(e.target.dataset.day);
+      const w = (at.getDay() + 6) % 7, m = e.shiftKey ? 12 : 1;
+      let d = { ArrowLeft: () => add(at, -1), ArrowRight: () => add(at, 1), ArrowUp: () => add(at, -7), ArrowDown: () => add(at, 7), PageUp: () => D.addMonths(at, -m), PageDown: () => D.addMonths(at, m), Home: () => add(at, -w), End: () => add(at, 6 - w) }[e.key]?.();
+      if (!d) return; e.preventDefault();
+      if (min && at0(d) < at0(min)) d = min; if (max && at0(d) > at0(max)) d = max;
+      at = d; if (!reveal(d)) paint(); point(d); $(`[data-day="${iso(d)}"]`, el).focus();
+    });
+    addEventListener('resize', () => { if (months() !== n) { draw(); if (b ?? a) reveal(b ?? a, true); } });
+    draw();
+    return {
+      no, draw, paint, reveal,
+      set(x, y, show = true) { a = x; b = y; aim = null; if (y ?? x) at = y ?? x; if (show && (y ?? x)) { if (!reveal(y ?? x, true)) paint(); } else paint(); },
+      at(d) { at = d; if (!reveal(d)) paint(); },
+      focus() { $('.ui-cal__day[tabindex="0"]', el).focus({ focusVisible: true }); },
+    };
+  }
+
+  /* The rules of one apartment. A night belongs to the evening it starts, so somebody can leave on the day the next guest arrives. */
+  const LAST = mk(2027, 5, 30), MOST = 28, jan = (d) => mk(2027, 0, d), feb = (d) => mk(2027, 1, d);
+  const TAKEN = [[today, mk(2026, 11, 30)], [jan(8), jan(10)], [jan(23), jan(27)], [feb(12), feb(14)], [feb(22), feb(25)]], taken = (d) => TAKEN.some(([x, y]) => iso(d) >= iso(x) && iso(d) <= iso(y));
+  const price = (d) => (d <= jan(4) ? 290 : [5, 6].includes(d.getDay()) ? 220 : 180), least = (d) => (d <= jan(4) ? 5 : 3);
+  const long = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`, short = (d) => `${wd(d)} ${d.getDate()} ${mon(d)}`, nights = (n) => many(n, 'night');
+  let a = null, b = null, turn = 'a', done = false;
+
+  const nextTaken = (d) => { let x = d; while (!taken(x) && x < LAST) x = add(x, 1); return x; };
+  /* Reasons, first match wins. Each is one sentence about this day, with the days that would work. */
+  function noArrival(d) {
+    if (iso(d) < iso(today)) return { why: `${long(d)} has passed.` }; if (taken(d)) return { why: `${long(d)} is booked.`, taken: true };
+    if (d.getDay() === 0) return { why: 'Nobody can check in on a Sunday.', day: true };
+    const room = gap(d, nextTaken(d)); if (room < least(d)) return { why: `Only ${nights(room)} free from ${short(d)}, and the shortest stay is ${least(d)}.`, gap: true }; return null;
+  }
+  function noLeaving(d) {
+    if (d <= a) return { early: true }; const n = gap(a, d), stop = nextTaken(a);
+    if (d > stop) return { why: `The night of ${short(stop)} is booked, so you can stay until ${long(stop)}.`, taken: taken(d) };
+    if (n < least(a)) return { why: `That is ${nights(n)}. The shortest stay is ${least(a)}${least(a) > 3 ? ' over New Year' : ''}.`, short: true };
+    if (n > MOST) return { why: `The longest stay is ${nights(MOST)}.` }; return null;
+  }
+  const no = (d) => (turn === 'b' && a ? noLeaving(d) : noArrival(d));
+  const near = (d, test) => { let x, z; for (let i = 1; i < 40 && !(x && z); i++) { const p = add(d, -i), n = add(d, i); if (!x && !test(p)) x = p; if (!z && n <= LAST && !test(n)) z = n; } return [x, z].filter(Boolean); };
+
+  const cal = rangeCal($('#cal'), {
+    min: today, max: LAST, why: (d) => { const r = no(d); return (r?.early ? noArrival(d) : r) ? 'no' : ''; },
+    cell(d, r) {
+      const leaving = turn === 'b' && a && d > a, k = d < today ? null : leaving ? noLeaving(d) : noArrival(d), t = taken(d), show = d >= today && !t && d <= LAST && !(b && iso(d) === iso(b)), mine = a && b && d >= a && d <= b;
+      return { html: show ? `<small>${price(d)}</small>` : '', cls: `${t && (!leaving || k) ? 'is-taken' : ''}${!k && d >= today && leaving && !b ? ' is-ok' : ''}${mine ? ' is-mine' : ''}`, label: mine ? (iso(d) === iso(b) ? 'check out' : `$${price(d)} a night`) : k ? (k.why ?? '') : leaving ? `check out, ${nights(gap(a, d))}` : `$${price(d)} a night` };
+    },
+    onPick(d, r) {
+      done = false; const x = no(d);
+      if (turn === 'b' && x?.early) { const y = noArrival(d); if (y) return blocked(d, y, noArrival, 'a'); arrive(d); return; }
+      if (r || x) return blocked(d, x ?? {}, turn === 'b' ? noLeaving : noArrival, turn);
+      if (turn === 'a' || !a) arrive(d); else { b = d; turn = 'a'; cal.set(a, b, false); tell(); }
+    },
+    onAim(d, r) { if (turn === 'b' && a && !b && !blockedOn) { if (d && !r && d > a) sums(d); else tell(); } },
+  });
+  let blockedOn = null;
+  function arrive(d) { a = d; b = null; turn = 'b'; cal.set(a, null, false); tell(); }
+  /* A press on a day that cannot be chosen is answered with the reason and the nearest days that can. */
+  function blocked(d, r, test, which) {
+    blockedOn = d; const list = near(d, test).filter((x) => which !== 'b' || x > a);
+    $('#tell').innerHTML = `<p><b>${r.why ?? 'That day cannot be booked.'}</b></p>${list.length ? `<p class="ui-muted">${which === 'b' ? 'Check out on' : 'Check in on'}</p><div class="ui-row ui-row--wrap">${list.map((x) => `<button type="button" class="ui-btn" data-take="${iso(x)}">${short(x)}</button>`).join('')}</div>` : ''}`; ends();
+  }
+  function ends() {
+    for (const [id, d, word] of [['in', a, 'Check in'], ['out', b, 'Check out']]) { const e = $(`#${id}`); e.innerHTML = `<small>${word}</small><b${d ? '' : ' class="is-none"'}>${d ? short(d) : 'Choose a day'}</b>`; e.setAttribute('aria-pressed', (id === 'in' ? 'a' : 'b') === turn && !(a && b)); }
+  }
+  function sums(d) {
+    const kinds = new Map(); let sum = 0; for (let x = a; x < d; x = add(x, 1)) { const p = price(x); kinds.set(p, (kinds.get(p) ?? 0) + 1); sum += p; }
+    $('#tell').innerHTML = `<h2>${nights(gap(a, d))}</h2><dl class="sums">${[...kinds].map(([p, n]) => `<div><dt>${n} × $${p}</dt><dd>$${(p * n).toLocaleString('en-AU')}</dd></div>`).join('')}<div class="is-total"><dt>Total</dt><dd>$${sum.toLocaleString('en-AU')}</dd></div></dl><p class="ui-small ui-muted">Check in from 3 pm, check out by 10 am.</p>${b ? (done ? `<p><b>Reserved.</b> <button type="button" class="ui-btn ui-btn--sm" data-undo>Undo</button></p>` : '<button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-book>Reserve these nights</button>') : ''}`;
+  }
+  function tell() {
+    blockedOn = null; ends(); if (a && b) return sums(b);
+    if (!a) { $('#tell').innerHTML = '<h2>When do you arrive?</h2><p class="ui-muted">3 nights or more, 5 over New Year. No check-in on Sundays.</p>'; return; }
+    const from1 = add(a, least(a)), to = [nextTaken(a), add(a, MOST), LAST].sort((x, y) => x - y)[0], only = iso(from1) === iso(to);
+    $('#tell').innerHTML = `<h2>When do you leave?</h2><p class="ui-muted">${only ? `Only ${long(to)} is possible: the next guest arrives that day.` : `${long(from1)} at the earliest, ${long(to)} at the latest.`}</p>`;
+  }
+  $('.ends').addEventListener('click', (e) => { const k = e.target.closest('button').dataset.end; done = false; turn = k === 'b' && a ? 'b' : 'a'; if (turn === 'b') b = null; else if (a) { a = b = null; } cal.set(a, b, false); tell(); cal.focus(); });
+  $('#tell').addEventListener('click', (e) => { const t = e.target.closest('[data-take]'); if (t) { $(`[data-day="${t.dataset.take}"]`)?.click(); if (!$(`[data-day="${t.dataset.take}"]`)) { cal.at(from(t.dataset.take)); $(`[data-day="${t.dataset.take}"]`).click(); } cal.focus(); } if (e.target.closest('[data-book]')) { done = true; sums(b); $('[data-undo]').focus(); } if (e.target.closest('[data-undo]')) { done = false; sums(b); $('[data-book]').focus(); } });
+
+  const S = new URLSearchParams(location.search).get('state') ?? 'chosen', press = (d) => { cal.at(d); $(`[data-day="${iso(d)}"]`).click(); };
+  cal.at(jan(12)); if (!isPhone()) cal.at(feb(1));
+  tell();
+  if (S !== 'pick-start' && S !== 'sunday') press(S === 'booked-in-between' ? jan(19) : jan(12));
+  if (S === 'chosen') press(jan(18)); if (S === 'too-short') press(jan(14)); if (S === 'sunday') press(jan(17)); if (S === 'booked-in-between') press(jan(29));
+  if (document.activeElement !== document.body) document.activeElement.blur();
+});
+</script>
+</body>
+</html>

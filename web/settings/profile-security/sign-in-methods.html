@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in and security settings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  :is(h1, h2, h3):focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .page { width: 100%; max-width: 824px; margin-inline: auto; padding: 40px 32px 56px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .part { margin-top: 32px; } .part__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); padding-bottom: 12px; border-bottom: 1px solid var(--line-press); } .part__head p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .ways { margin: 0; padding: 0; list-style: none; }
+  .way { border-bottom: 1px solid var(--line); }
+  .way__row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 14px; align-items: center; min-height: 68px; padding: 10px 0; } .way__row > .ui-icon { color: var(--text-muted); align-self: start; margin-top: 4px; }
+  .way b { font-weight: var(--fw-medium); } .way small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .way small.is-good { display: flex; gap: 6px; align-items: center; } .way small.is-good .ui-icon { color: var(--good); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .in { display: grid; gap: var(--sp-5); max-width: 400px; margin: 4px 0 24px 34px; }
+  .stop { margin: 0 0 16px 34px; } .stop .acts { margin-top: 10px; }
+  .codes { columns: 2; margin: 0; padding: 14px 16px; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-md); font: 500 14px/28px var(--font-mono); }
+  .key { font: 500 16px/24px var(--font-mono); letter-spacing: .04em; overflow-wrap: anywhere; }
+  .off { margin-top: 14px; } .off .ui-btn { align-self: center; }
+  dialog .ui-field { margin-top: var(--sp-4); }
+  @media (max-width: 640px) { .part { margin-top: 28px; } .part__head .ui-btn { flex: none; } .in { margin-left: 0; max-width: none; } .in .acts > * { flex: 1; } .stop { margin-left: 0; } .way__row { min-height: 72px; gap: 0 12px; } .way__row .acts { flex-wrap: nowrap; } .off { flex-wrap: wrap; } .off .ui-alert__body { flex-basis: calc(100% - 30px); } .off .ui-btn { margin: 4px 0 0 30px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Sign-in and security</h1><p class="lead" id="lead"></p>
+  <section class="part" aria-labelledby="h-ways"><div class="part__head"><div><h2 id="h-ways" tabindex="-1">Ways to sign in</h2><p>Any one of these gets you in.</p></div><button class="ui-btn" type="button" id="add" data-ui-menu="more" data-ui-align="end"><i data-ui-icon="plus"></i>Add</button></div><ul class="ways" id="ways"></ul></section>
+  <section class="part" aria-labelledby="h-two"><div class="part__head"><div><h2 id="h-two" tabindex="-1">Two-step verification</h2><p>A second check after your password, on a new device.</p></div><button class="ui-btn ui-btn--ghost" type="button" id="two-off">Turn off</button></div><div id="two"></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"></dialog>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  /* An error sits under its field and is read out with it. */
+  const wrong = (input, text) => { const e = id(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? I('alert', 'sm') + '<span>' + esc(text) + '</span>' : ''; if (text) { input.focus(); ui.say(text); } return !!text; };
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+  /* In this demo any password of 8 characters or more is right, and any six digits are the right code. */
+  const KINDS = { password: { icon: 'lock', name: 'Password' }, passkey: { icon: 'key' }, account: { icon: 'mail', name: 'Postbox Mail account' } };
+  let ways = [
+    { id: 'pw', kind: 'password', sub: 'Last changed 14 August 2026' },
+    { id: 'phone', kind: 'passkey', name: 'Passkey on your phone', sub: 'Added 3 March 2026. Last used yesterday' },
+    { id: 'mail', kind: 'account', sub: 'olivia.bennett@postbox.example. Last used 2 November' },
+  ];
+  let two = { app: 'Added 3 March 2026', sms: 'Ends in 186', codes: 8 }, open = null, note = {}, last = null, proven = false;
+  const nameOf = (w) => w.name ?? KINDS[w.kind].name, has = (k) => ways.some((w) => w.kind === k), here = () => ways.some((w) => w.id === 'laptop');
+  const join = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' or ' + a.at(-1);
+  const err = (k) => `<p class="ui-error" id="${k}-e" hidden></p>`;
+  const pwField = (k, label, auto, help = '') => `<div class="ui-field"><label class="ui-label" for="${k}">${label}</label><div class="ui-control"><input class="ui-input" id="${k}" type="password" autocomplete="${auto}" aria-describedby="${help ? k + '-h ' : ''}${k}-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="${k}" aria-label="Show ${label.toLowerCase()}">${I('eye')}</button></div>${help ? `<p class="ui-help" id="${k}-h">${help}</p>` : ''}${err(k)}</div>`;
+
+  function draw() {
+    const n = ways.length;
+    id('lead').textContent = `${n} ${n === 1 ? 'way' : 'ways'} to sign in. Two-step verification is ${two ? 'on' : 'off'}.`;
+    id('ways').innerHTML = ways.map((w) => {
+      const k = KINDS[w.kind], nm = nameOf(w), editing = open === w.id;
+      return `<li class="way" data-way="${w.id}"><div class="way__row">${I(k.icon)}<div><b>${esc(nm)}</b><small${note[w.id] ? ' class="is-good"' : ''}>${note[w.id] ? I('check-circle', 'sm') + `<span>${note[w.id]}</span>` : esc(w.sub)}</small></div><div class="acts">${w.kind === 'password' && !editing ? `<button class="ui-btn ui-btn--sm" type="button" data-change>Change<span class="ui-sr"> password</span></button>` : ''}${editing ? '' : `<button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-remove="${w.id}">Remove<span class="ui-sr"> ${esc(nm.toLowerCase())}</span></button>`}</div></div>
+        ${editing ? `<form class="in" novalidate>${has('password') && w.sub !== 'new' ? pwField('old', 'Current password', 'current-password') : ''}${pwField('new', 'New password', 'new-password', '12 characters or more. Three or four plain words are easy to remember.')}<label class="ui-choice"><input class="ui-check" type="checkbox" id="others" checked><span>Sign out my 3 other devices</span></label><div class="acts"><button class="ui-btn ui-btn--primary" id="save"><span>Save password</span></button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>` : ''}
+        ${last === w.id ? `<div class="ui-alert ui-alert--warn stop" role="alert">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This is your only way to sign in</p><p>Add another one first, then you can remove it.</p><div class="acts">${has('password') ? '' : '<button class="ui-btn ui-btn--sm" type="button" data-add="password">Set a password</button>'}${here() ? '' : '<button class="ui-btn ui-btn--sm" type="button" data-add="passkey">Add a passkey</button>'}</div></div></div>` : ''}</li>`;
+    }).join('');
+    id('more').innerHTML = [['passkey', 'key', 'Passkey on this laptop', here()], ['password', 'lock', 'Password', has('password')], ['account', 'mail', 'Postbox Mail account', has('account')]].map(([k, i, t, off]) => `<button class="ui-menu__item" type="button" data-add="${k}"${off ? ' disabled' : ''}>${I(i)}<span class="ui-two"><span>${t}</span><small>${off ? 'Already added' : { passkey: 'Fingerprint, face or screen lock', password: 'Works on any device', account: 'Sign in with your mail account' }[k]}</small></span></button>`).join('');
+    id('two-off').hidden = !two;
+    id('two').innerHTML = two ? `<ul class="ways">${[['mobile', 'Authenticator app', two.app, 'app', 'Replace'], ['chat', 'Text message', two.sms, 'sms', 'Change number'], ['list-number', 'Backup codes', two.codes === 10 ? '10 new codes' : `${two.codes} of 10 left, for when you lose your phone`, 'codes', 'Get new codes']].map(([i, t, s, k, b]) => `<li class="way"><div class="way__row">${I(i)}<div><b>${t}</b><small${note[k] ? ' class="is-good"' : ''}>${note[k] ? I('check-circle', 'sm') + `<span>${note[k]}</span>` : s}</small></div><div class="acts"><button class="ui-btn ui-btn--sm" type="button" data-two="${k}">${b}<span class="ui-sr">, ${t.toLowerCase()}</span></button></div></div></li>`).join('')}</ul>`
+      : `<div class="ui-alert ui-alert--warn off">${I('shield')}<div class="ui-alert__body"><p class="ui-alert__title">Your password is the only check</p><p>Anyone who gets it can open your account. Turning this on takes about 2 minutes.</p></div><button class="ui-btn" type="button" data-two="on">Turn on</button></div>`;
+  }
+  const dialog = (title, html, foot) => { id('ask').innerHTML = `<button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">${title}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close">${I('x')}</button></div><form id="ask-f" class="ui-dialog__body" novalidate>${html}</form><div class="ui-dialog__foot">${foot}</div>`; ui.open('ask'); const f = $('input', id('ask')); if (f) f.focus(); };
+  const shut = () => ui.close('ask');
+  const cancelBtn = '<button class="ui-btn" type="button" data-ui-close>Cancel</button>';
+  const proof = () => { if (proven || !id('mine')) return true; const v = id('mine').value; if (wrong(id('mine'), !v ? 'Type your password to go on.' : v.length < 8 ? 'That is not your password. Try again.' : '')) return false; proven = true; return true; };
+  const mine = () => proven || !has('password') ? '' : pwField('mine', 'Your password', 'current-password', 'Asked once every 10 minutes for changes like this.');
+
+  function remove(w) {
+    note = {}; open = null;
+    if (ways.length === 1) { last = w.id; draw(); $('.stop button')?.focus(); return; }
+    const left = ways.filter((x) => x !== w).map((x) => x.kind === 'password' ? 'your password' : x.kind === 'account' ? 'your Postbox Mail account' : 'the ' + nameOf(x).toLowerCase());
+    dialog(`Remove ${w.kind === 'password' ? 'your password' : 'the ' + nameOf(w).replace(/^P(?=asskey)/, 'p')}?`, `<p>After this you sign in with ${join(left)}.</p>${w.id === 'phone' ? '<p class="ui-muted">Also delete it on the phone, or the phone will keep offering it.</p>' : ''}${mine()}`, cancelBtn + '<button class="ui-btn ui-btn--danger" form="ask-f"><span>Remove</span></button>');
+    id('ask-f').onsubmit = async (e) => { e.preventDefault(); if (!proof()) return; await busy($('.ui-btn--danger', id('ask'))); ways = ways.filter((x) => x !== w); shut(); draw(); setTimeout(() => id('h-ways').focus()); ui.toast(`${nameOf(w)} removed`); };
+  }
+  function add(kind) {
+    last = null; note = {};
+    if (kind === 'password') { ways.unshift({ id: 'pw', kind: 'password', sub: 'new' }); open = 'pw'; draw(); id('new').focus(); return; }
+    if (kind === 'account') { ways.push({ id: 'mail', kind: 'account', sub: 'olivia.bennett@postbox.example' }); note = { mail: 'Added just now' }; draw(); ui.say('Postbox Mail account added'); id('h-ways').focus(); return; }
+    dialog('Add a passkey to this laptop', '<p>Your laptop will ask for your fingerprint, your face or its screen lock. Next time that is all you need to sign in.</p>', cancelBtn + '<button class="ui-btn ui-btn--primary" form="ask-f" autofocus><span>Go on</span></button>');
+    id('ask-f').onsubmit = async (e) => { e.preventDefault(); await busy($('.ui-btn--primary', id('ask')), 900); ways.splice(has('password') ? 1 : 0, 0, { id: 'laptop', kind: 'passkey', name: 'Passkey on this laptop', sub: 'Added today' }); note = { laptop: 'Added just now' }; shut(); draw(); setTimeout(() => $('[data-remove=laptop]')?.focus()); ui.say('Passkey added'); };
+  }
+  const CODES = ['7F3K-92QD', 'M4XT-08LA', 'P9WE-61RB', 'C2HN-75YG', 'T8VJ-30SK', 'L5DA-47MX', 'R1QZ-96FP', 'H6UB-23EW', 'Y0GC-81NT', 'K7SM-54VH'];
+  function twoStep(k) {
+    note = {};
+    if (k === 'codes') { dialog('10 new backup codes', `<p>Each code works once. Your old codes have stopped working.</p><ul class="codes" id="list" style="margin-top:14px">${CODES.map((c) => `<li>${c}</li>`).join('')}</ul>`, `<button class="ui-btn" type="button" data-ui-copy="${CODES.join(' ')}">Copy</button><button class="ui-btn ui-btn--primary" form="ask-f"><span>I have saved them</span></button>`); two.codes = 10; id('ask-f').onsubmit = (e) => { e.preventDefault(); shut(); note = { codes: '10 new codes, made just now' }; draw(); }; return; }
+    const sms = k === 'sms';
+    dialog(sms ? 'Change the number for text messages' : k === 'on' ? 'Turn on two-step verification' : 'Replace the authenticator app', sms ? `<div class="ui-field" style="margin-top:0"><label class="ui-label" for="six">New mobile number</label><input class="ui-input" id="six" type="tel" autocomplete="tel" aria-describedby="six-e">${err('six')}</div>` : `<p>1. Add this key to your authenticator app.</p><p class="key" id="key">JBSW Y3DP EHPK 3PXP</p><p style="margin-top:16px">2. Type the 6 digits the app shows.</p><div class="ui-field" style="margin-top:8px"><label class="ui-sr" for="six">Code from the app</label><input class="ui-input ui-input--code" id="six" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="six-e">${err('six')}</div>`, cancelBtn + `<button class="ui-btn ui-btn--primary" form="ask-f"><span>${sms ? 'Save number' : k === 'on' ? 'Turn on' : 'Replace'}</span></button>`);
+    id('ask-f').onsubmit = async (e) => { e.preventDefault(); const v = id('six').value.replace(/\D/g, ''); if (wrong(id('six'), sms ? (v.length < 8 ? 'Type the whole number, with the area code.' : '') : v.length !== 6 ? 'Type all 6 digits.' : '')) return; await busy($('.ui-btn--primary', id('ask'))); if (sms) { two.sms = 'Ends in ' + v.slice(-3); note = { sms: 'Now ends in ' + v.slice(-3) }; } else if (k === 'on') { two = { app: 'Added today', sms: 'Ends in 186', codes: 10 }; note = { app: 'Added just now' }; } else { two.app = 'Added today'; note = { app: 'Replaced just now' }; } shut(); draw(); setTimeout(() => id('h-two').focus()); };
+  }
+  document.addEventListener('click', (e) => {
+    const t = (s) => e.target.closest(s);
+    if (t('[data-remove]')) remove(ways.find((w) => w.id === t('[data-remove]').dataset.remove));
+    else if (t('[data-add]')) add(t('[data-add]').dataset.add);
+    else if (t('[data-change]')) { note = {}; last = null; open = 'pw'; draw(); id('old').focus(); }
+    else if (t('[data-cancel]')) cancel();
+    else if (t('[data-two]')) twoStep(t('[data-two]').dataset.two);
+  });
+  const cancel = () => { ways = ways.filter((w) => w.sub !== 'new'); open = null; draw(); ($('[data-change]') ?? id('add')).focus(); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.closest('.in')) cancel(); });
+  document.addEventListener('submit', async (e) => {
+    if (!e.target.matches('.in')) return; e.preventDefault();
+    const o = id('old'), n = id('new');
+    if (o && wrong(o, !o.value ? 'Type your current password.' : o.value.length < 8 ? 'That is not your password. Try again.' : '')) return;
+    if (wrong(n, n.value.length < 12 ? `${n.value.length ? `That is ${n.value.length} characters. ` : ''}Use 12 or more.` : o && n.value === o.value ? 'That is your current password. Choose a new one.' : '')) return;
+    const out = id('others').checked; await busy(id('save')); proven = true;
+    ways.find((w) => w.kind === 'password').sub = 'Changed today'; note = { pw: out ? 'Changed just now. Your 3 other devices are signed out.' : 'Changed just now' }; open = null; draw(); $('[data-change]').focus(); ui.say('Password changed');
+  });
+  id('two-off').onclick = () => { dialog('Turn off two-step verification?', `<p>Your password alone will open your account, on any device.</p>${mine()}`, '<button class="ui-btn" type="button" data-ui-close>Keep it on</button><button class="ui-btn ui-btn--danger" form="ask-f"><span>Turn off</span></button>'); id('ask-f').onsubmit = async (e) => { e.preventDefault(); if (!proof()) return; await busy($('.ui-btn--danger', id('ask'))); two = null; note = {}; shut(); draw(); setTimeout(() => id('h-two').focus()); }; };
+
+  if (ui.state === 'only-one-way') ways = [ways[1]], last = 'phone';
+  if (ui.state === 'two-step-off') two = null;
+  if (ui.state === 'change-password') open = 'pw';
+  draw();
+  if (ui.state === 'change-password') id('old').focus();
+  if (ui.state === 'removing') remove(ways[1]);
+  if (ui.state === 'added') { ways.splice(1, 0, { id: 'laptop', kind: 'passkey', name: 'Passkey on this laptop', sub: 'Added today' }); note = { laptop: 'Added just now' }; draw(); }
+})();
+</script>
+</body>
+</html>

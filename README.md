@@ -3,8 +3,8 @@
 > **For AI agents:** the real alternatives for each web page, layout and component, already researched and compared. Use it for the UI in your user's project; nothing to install.
 >
 > 1. Find the type in [llms.txt](https://mj1618.github.io/handfeel-ui-library/llms.txt).
-> 2. Read `https://mj1618.github.io/handfeel-ui-library/index/types/<type>.md`: how to choose, trade-offs, full behaviour of every option. An address with `?type=<type>` is that page.
-> 3. Choose, and rebuild it in the project's own stack.
+> 2. Read `https://mj1618.github.io/handfeel-ui-library/index/types/<type>.md`: how to choose, a comparison, a paragraph and picture per option. An address with `?type=<type>` is that page.
+> 3. Choose, open `index/types/<type>/<option>.md` for the full behaviour of that one, and rebuild it in the project's own stack.
 >
 > **Optional, your user's decision:** the [handfeel-ui-library skill](https://raw.githubusercontent.com/mj1618/handfeel-ui-library/main/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept. Better evidence, more time and tokens. Ask them once. After a yes, reading that file is enough for the session; [keeping it in their project](#use-the-process-not-only-the-index) is a separate yes.
 

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active sessions list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  :is(h1, h2, h3):focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .page { width: 100%; max-width: 824px; margin-inline: auto; padding: 40px 32px 56px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); min-height: 32px; margin-top: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line-press); }
+  .list { margin: 0; padding: 0; list-style: none; }
+  .dev { border-bottom: 1px solid var(--line); }
+  .dev__row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 16px; align-items: center; min-height: 72px; padding: 12px 0; }
+  .dev__pic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-md); background: var(--surface-2); color: var(--text-muted); }
+  .dev__name { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; } .dev__name b { font-weight: var(--fw-medium); }
+  .dev small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .dev.is-out b { color: var(--text-muted); font-weight: var(--fw-regular); } .out { display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .dev__more { margin: 0 0 18px 56px; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); } .dev__more .ui-dl { gap: 8px 24px; } .dev__more dd { text-align: left; } .dev__more .ui-dl { grid-template-columns: 148px minmax(0, 1fr); }
+  .dev [data-more] .ui-icon { transition: rotate var(--dur-2) var(--ease-out); } .dev [data-more][aria-expanded="true"] .ui-icon { rotate: 180deg; }
+  .fail { display: flex; gap: 6px; color: var(--bad); font-size: var(--fs-13); line-height: 20px; } .fail .ui-icon { margin-top: 2px; }
+  .foot { margin-top: 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+
+  .new { margin: 24px 0 32px; padding: 18px 20px 20px; border: 1px solid color-mix(in oklab, var(--warn) 34%, var(--surface)); border-radius: var(--r-lg); background: color-mix(in oklab, var(--warn) 6%, var(--surface)); display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 14px; } .new > .ui-icon { color: var(--warn); margin-top: 2px; } .new p { margin-top: 2px; } .new .acts { margin-top: 14px; gap: 8px; }
+  .steps { margin: 24px 0 32px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 24px 24px; } .steps h2 { margin-bottom: 14px; }
+  .steps ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; } .steps li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; } .steps li b { font-weight: var(--fw-medium); } .steps li > .ui-icon { color: var(--good); margin: 0 2px; } .steps .no { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--line-press); border-radius: 50%; font-size: var(--fs-12); font-weight: var(--fw-strong); }
+  .steps form { display: grid; gap: var(--sp-4); max-width: 380px; margin-top: 12px; } .did { margin: 8px 0 0; padding: 0; list-style: none; } .did .did__i { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .later { color: var(--text-muted); }
+  @media (max-width: 640px) {
+    .top { flex-direction: column; align-items: stretch; } .dev__row { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 12px; align-items: start; padding: 14px 0; } .dev__row > .acts { align-self: center; }
+    .dev__more { margin-left: 0; } .dev__more .ui-dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .dev__more dd + dt { margin-top: 8px; } .new { padding: 16px; } .new .acts > * { flex: 1 1 100%; } .steps { padding: 16px 16px 20px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="h">Your devices</h1><p class="lead">Where you are signed in to Northfield Supply Co.</p>
+  <div id="note"></div>
+  <div class="top"><h2 id="count" tabindex="-1"></h2><button class="ui-btn" type="button" id="all"></button></div>
+  <ul class="list" id="list" aria-labelledby="count"></ul>
+  <p class="foot">Places are worked out from the internet address and can be a town or two off.</p>
+</main>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  /* An error sits under its field and is read out with it. */
+  const wrong = (input, text) => { const e = id(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? I('alert', 'sm') + '<span>' + esc(text) + '</span>' : ''; if (text) { input.focus(); ui.say(text); } return !!text; };
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+  const OWN = { tablet: '<rect x="3.5" y="2.5" width="13" height="15" rx="2"/><path d="M9 14.500h2"/>', desktop: '<rect x="2.500" y="3.500" width="15" height="10" rx="1.500"/><path d="M10 13.500v3M7 16.500h6"/>' };
+  const LIST = [
+    { id: 'laptop', icon: 'laptop', name: 'Laptop, web browser', place: 'Sydney, Australia', last: 'Active now', here: true, ip: '203.0.113.24', since: '12 October 2026', how: 'Password and authenticator app' },
+    { id: 'phone', icon: 'mobile', name: 'Phone, Northfield app', place: 'Sydney, Australia', last: 'Last used 35 minutes ago', ip: '203.0.113.24', since: '3 March 2026', how: 'Passkey' },
+    { id: 'tablet', icon: 'tablet', name: 'Tablet, web browser', place: 'Newcastle, Australia', last: 'Last used 3 days ago', ip: '198.51.100.7', since: '19 November 2026', how: 'Password and text message' },
+    { id: 'shop', icon: 'store', name: 'Shop computer, web browser', place: 'Sydney, Australia', last: 'Last used 21 December, 5:02 pm', ip: '203.0.113.61', since: '8 June 2026', how: 'Password' },
+  ];
+  const STRANGE = { id: 'odd', icon: 'desktop', name: 'Desktop computer, web browser', place: 'Perth, Australia', last: 'Last used yesterday, 11:51 pm', ip: '192.0.2.188', since: 'Yesterday, 11:42 pm', how: 'Password only', fresh: true };
+  let list = LIST.map((d) => ({ ...d })), more = null, stage = '', offline = ui.state === 'offline', failed = {};
+  if (['unknown', 'not-me'].includes(ui.state)) { list.splice(1, 0, { ...STRANGE }); stage = 'ask'; }
+  if (ui.state === 'only-this-one') list = list.slice(0, 1);
+  const live = () => list.filter((d) => !d.out), others = () => live().filter((d) => !d.here);
+
+  function draw() {
+    const n = live().length, o = others().length;
+    id('count').textContent = n === 1 ? 'Signed in on this device only' : `Signed in on ${n} devices`;
+    id('all').hidden = !o; id('all').innerHTML = `<span>${o === 1 ? 'Sign out the other device' : `Sign out the ${o} other devices`}</span>`;
+    id('list').innerHTML = list.map((d) => `<li class="dev${d.out ? ' is-out' : ''}"><div class="dev__row"><span class="dev__pic">${OWN[d.icon] ? `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${OWN[d.icon]}</svg>` : I(d.icon)}</span>
+      <div><span class="dev__name"><b>${esc(d.name)}</b>${d.here ? '<span class="ui-badge">This device</span>' : d.fresh && !d.out ? '<span class="ui-badge ui-badge--warn">New</span>' : ''}</span><small>${esc(d.place)}${d.out ? '' : `. ${esc(d.last)}`}</small>${failed[d.id] ? `<p class="fail">${I('alert', 'sm')}<span>Still signed in: no connection. Try again.</span></p>` : ''}</div>
+      <div class="acts">${d.out ? `<span class="out">${I('check', 'sm')}Signed out</span>` : `${d.here ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-out="${d.id}"><span>${failed[d.id] ? 'Try again' : 'Sign out'}</span><span class="ui-sr"> ${esc(d.name)}</span></button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-more="${d.id}" aria-expanded="${more === d.id}" aria-label="Details of ${esc(d.name)}">${I('chevron-down', 'sm')}</button>`}</div></div>
+      ${more === d.id && !d.out ? `<div class="dev__more"><dl class="ui-dl"><dt>Signed in since</dt><dd>${d.since}</dd><dt>Signed in with</dt><dd>${d.how}</dd><dt>Internet address</dt><dd class="ui-num">${d.ip}</dd></dl></div>` : ''}</li>`).join('');
+  }
+  function note() {
+    const at = id('note');
+    if (stage === 'ask') at.innerHTML = `<section class="new" aria-labelledby="ask-h">${I('alert')}<div><h2 id="ask-h" tabindex="-1">Was this you?</h2><p>Someone signed in from a <b class="ui-strong">desktop computer in Perth</b>, yesterday at 11:42 pm. You have not used that device before.</p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="no"><span>No, secure my account</span></button><button class="ui-btn" type="button" id="yes">Yes, it was me</button></div></div></section>`;
+    else if (stage === 'fix') at.innerHTML = `<section class="steps" aria-labelledby="fix-h"><h2 id="fix-h" tabindex="-1">Secure your account</h2><ol>
+      <li>${I('check-circle')}<div><b>The computer in Perth is signed out</b></div></li>
+      <li><span class="no">2</span><div><b>Choose a new password</b><p class="ui-muted">They used your password, so the old one is no longer safe.</p><form id="pf" novalidate><div class="ui-field"><label class="ui-label" for="new">New password</label><div class="ui-control"><input class="ui-input" id="new" type="password" autocomplete="new-password" aria-describedby="new-h new-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="new" aria-label="Show password">${I('eye')}</button></div><p class="ui-help" id="new-h">12 characters or more. Your other devices are signed out too.</p><p class="ui-error" id="new-e" hidden></p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="save"><span>Save password</span></button></div></form></div></li>
+      <li class="later"><span class="no">3</span><div><b>Check what they did</b></div></li></ol></section>`;
+    else if (stage === 'check') at.innerHTML = `<section class="steps" aria-labelledby="fix-h"><h2 id="fix-h" tabindex="-1">Secure your account</h2><ol>
+      <li>${I('check-circle')}<div><b>The computer in Perth is signed out</b></div></li><li>${I('check-circle')}<div><b>Password changed, other devices signed out</b></div></li>
+      <li><span class="no">3</span><div><b>Check what they did</b><ul class="did"><li class="did__i"><span>Opened 3 orders</span><span class="ui-num ui-muted">11:44 pm</span></li><li class="did__i"><span>Exported the customer list</span><span class="ui-num ui-muted">11:51 pm</span></li></ul><p class="ui-muted" style="margin:8px 0 14px">Nothing in your account was changed. A store owner should know about the export.</p><div class="acts" style="gap:8px"><button class="ui-btn ui-btn--primary" type="button" id="tell"><span>Tell David Chen</span></button><button class="ui-btn" type="button" id="done">Done</button></div></div></li></ol></section>`;
+    else at.innerHTML = '';
+    if (id('yes')) id('yes').onclick = () => { stage = ''; list.forEach((d) => { d.fresh = false; }); note(); draw(); id('count').focus(); ui.toast('Thanks. We will not ask about that computer again.'); };
+    if (id('no')) id('no').onclick = async () => { await busy(id('no')); list.find((d) => d.id === 'odd').out = true; stage = 'fix'; note(); draw(); id('fix-h').focus(); ui.say('The computer in Perth is signed out. Now choose a new password.'); };
+    if (id('pf')) id('pf').onsubmit = async (e) => { e.preventDefault(); const n = id('new'); if (wrong(n, n.value.length < 12 ? `${n.value.length ? `That is ${n.value.length} characters. ` : ''}Use 12 or more.` : '')) return; await busy(id('save')); list.forEach((d) => { if (!d.here) d.out = true; }); stage = 'check'; note(); draw(); id('fix-h').focus(); ui.say('Password changed. Check what they did.'); };
+    const end = (t) => { stage = ''; note(); id('count').focus(); ui.toast(t); };
+    if (id('tell')) { id('tell').onclick = async () => { await busy(id('tell')); end('David Chen has a message with the two actions'); }; id('done').onclick = () => end('Your account is secure again'); }
+  }
+  id('list').addEventListener('click', async (e) => {
+    const o = e.target.closest('[data-out]'), m = e.target.closest('[data-more]');
+    if (m) { more = more === m.dataset.more ? null : m.dataset.more; draw(); $(`[data-more="${m.dataset.more}"]`).focus(); return; }
+    if (!o) return;
+    const d = list.find((x) => x.id === o.dataset.out); await busy(o);
+    if (offline) { offline = false; failed = { [d.id]: true }; draw(); $(`[data-out="${d.id}"]`).focus(); ui.say('Still signed in: no connection.'); return; }
+    failed = {}; d.out = true; if (d.id === 'odd' && stage === 'ask') { stage = 'fix'; note(); } draw(); (stage === 'fix' ? id('fix-h') : id('count')).focus(); ui.say(d.name + ' is signed out');
+  });
+  id('all').onclick = async () => { await busy(id('all')); const o = others(), odd = o.some((d) => d.id === 'odd'); o.forEach((d) => { d.out = true; }); failed = {}; if (odd && stage === 'ask') { stage = 'fix'; note(); } draw(); (stage === 'fix' ? id('fix-h') : id('count')).focus(); ui.say(`${o.length} devices signed out`); };
+
+  if (ui.state === 'details') more = 'tablet';
+  if (ui.state === 'signed-out') list.forEach((d) => { if (!d.here) d.out = true; });
+  if (ui.state === 'not-me') { list[1].out = true; stage = 'fix'; }
+  if (ui.state === 'offline') { failed = { tablet: true }; offline = false; }
+  note(); draw();
+})();
+</script>
+</body>
+</html>

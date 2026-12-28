@@ -151,6 +151,8 @@
     }
     rest(r);
   }
+  /** As on a calculator: a sign right after going in continues the sum, a digit starts a new one. */
+  const goOn = (el, sign) => { if ('+-−*/x×÷%'.includes(sign) && el.value && !el.selectionStart && el.selectionEnd === el.value.length) el.setSelectionRange(el.value.length, el.value.length); };
   for (const r of rows) {
     const el = $(r.id); let start;
     // A tap in the empty space left of a right-aligned number means the end, not the start
@@ -159,6 +161,7 @@
     el.addEventListener('input', () => typing(r));
     leaving.on(el, () => settle(r)); pickAll(el);
     el.addEventListener('keydown', (e) => {
+      if (e.key.length === 1 && !e.metaKey && !e.ctrlKey) goOn(el, e.key);
       if (e.key === 'Enter') { // Enter works out the sum. In a form, a second Enter sends it
         const w = work(el.value); if (w.sum || (!w.empty && !('n' in w))) e.preventDefault();
         settle(r); el.select(); if (w.sum && !r.error) hf.announce(`${fmt(r.n)}, ${$(r.id + '-m').textContent}`);
@@ -167,7 +170,7 @@
   }
   document.querySelectorAll('[data-key]').forEach((b) => {
     b.addEventListener('pointerdown', (e) => e.preventDefault()); b.addEventListener('mousedown', (e) => e.preventDefault());
-    b.addEventListener('click', () => { const el = b.closest('.ui-field').querySelector('input'); el.focus(); el.setRangeText(b.dataset.key, el.selectionStart, el.selectionEnd, 'end'); el.dispatchEvent(new Event('input', { bubbles: true })); });
+    b.addEventListener('click', () => { const el = b.closest('.ui-field').querySelector('input'); el.focus(); goOn(el, b.dataset.key); el.setRangeText(b.dataset.key, el.selectionStart, el.selectionEnd, 'end'); el.dispatchEvent(new Event('input', { bubbles: true })); });
   });
   addEventListener('DOMContentLoaded', () => {
     const [first, second] = rows, type = (r, t) => { $(r.id).value = t; }, box = $(first.id).parentElement;

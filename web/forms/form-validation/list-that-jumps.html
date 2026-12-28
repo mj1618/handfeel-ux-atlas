@@ -116,18 +116,19 @@ function paint() {
   el('left').textContent = !list.length ? '' : n ? `${n} left to fix` : 'All fixed'; el('left').style.color = n ? 'var(--bad)' : '';
   el('next').hidden = !n; document.title = `${n ? `${n} to fix: ` : ''}New customer`;
 }
+const atEnd = (i) => { i.focus({ preventScroll: true }); if (i.type === 'text') i.setSelectionRange(i.value.length, i.value.length); }; // the cursor waits behind what is there, ready to add the missing part
 /* The jump: open the part, bring the label into view, put the cursor in the field. */
 function go(id) {
   const d = partOf(id); if (!d.open) d.open = true;
-  requestAnimationFrame(() => { el(id).focus({ preventScroll: true }); holder(id).scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); });
+  requestAnimationFrame(() => { atEnd(el(id)); holder(id).scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); });
 }
 el('list').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); go(a.hash.slice(1)); } });
 el('next').onclick = () => { const open = list.filter((x) => !x.fixed), at = ORDER.indexOf(last); go((open.find((x) => ORDER.indexOf(x.id) > at) ?? open[0]).id); };
 let last = ''; document.addEventListener('focusin', (e) => { const f = e.target.closest('fieldset, .ui-field'), id = f && ORDER.find((k) => holder(k) === f); if (id) last = id; });
 
 /* Before Send nothing is said. After it, only the problems in the list are followed, and each is struck out when it is right. */
-const recheck = () => { let changed = false; list.forEach((x) => { const t = RULES[x.id](); if (!t !== !!x.fixed) { changed = true; x.fixed = !t; if (t) x.text = t; mark(x.id, t); if (!t) ui.say(`Fixed. ${list.filter((y) => !y.fixed).length || 'Nothing'} left`); } }); paint(); return changed; };
-el('form').addEventListener('input', recheck); el('form').addEventListener('change', recheck);
+const recheck = (left) => { let changed = false; list.forEach((x) => { const t = RULES[x.id](); if (!t !== !!x.fixed) { changed = true; x.fixed = !t; if (t) x.text = t; mark(x.id, t); if (!t) ui.say(`Fixed. ${list.filter((y) => !y.fixed).length || 'Nothing'} left`); } else if (left && t && t !== x.text) { x.text = t; mark(x.id, t); ui.say(t); } }); paint(); return changed; };
+el('form').addEventListener('input', () => recheck()); el('form').addEventListener('change', () => recheck(true)); // another fault in the same field is named on leaving it
 
 function check(focus = true) {
   last = ''; list = ORDER.map((id) => ({ id, text: RULES[id]() })).filter((x) => x.text);

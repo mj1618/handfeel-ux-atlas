@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating label</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 920px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 32px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 440px; margin: 0 auto; display: grid; gap: 20px; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .one > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); } }
+  /* The label is drawn over the empty box and moves to the top of it, in small type, once there is a value or the focus */
+  .fl { position: relative; display: block; }
+  .fl > input, .fl > textarea { display: block; width: 100%; height: 56px; margin: 0; padding: 24px 13px 7px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: var(--fw-regular) var(--fs-16)/24px var(--font-ui); }
+  .fl > textarea { height: 104px; resize: vertical; }
+  .fl > :is(input, textarea)::placeholder { color: transparent; }
+  .fl > :is(input, textarea):hover { border-color: var(--text-muted); }
+  .fl > :is(input, textarea):is(:focus, .is-focus) { outline: 0; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .fl > [aria-invalid="true"], .fl > [aria-invalid="true"]:hover { border-color: var(--bad); } .fl > [aria-invalid="true"]:focus { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+  .fl > :disabled, .fl > :disabled:hover { background: var(--surface-2); border-color: transparent; cursor: not-allowed; }
+  .fl > label { position: absolute; left: 14px; right: 14px; top: 16px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; pointer-events: none; transform-origin: 0 0; transition: transform var(--dur-2) var(--ease-out); }
+  .fl > :is(:focus, .is-focus, :not(:placeholder-shown)) ~ label { transform: translateY(-10px) scale(.75); right: -18%; }
+  .fl > :is(:focus, .is-focus) ~ label { color: var(--accent); } .fl > [aria-invalid="true"] ~ label { color: var(--bad); }
+  .fl > .ui-btn { position: absolute; right: 8px; top: 10px; } .fl > input:has(~ .ui-btn) { padding-right: 52px; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid">
+  <section><h2 class="cap">Empty: the label is in the box</h2>
+    <div class="ui-field"><div class="fl"><input id="l-name" placeholder=" " autocomplete="name" spellcheck="false"><label for="l-name">Full name</label></div></div></section>
+  <section><h2 class="cap">Being typed in: the label moves up</h2>
+    <div class="ui-field"><div class="fl"><input id="l-comp" class="is-focus" placeholder=" " autocomplete="organization" spellcheck="false"><label for="l-comp">Company</label></div></div></section>
+  <section><h2 class="cap">Filled</h2>
+    <div class="ui-field"><div class="fl"><input id="l-tel" type="tel" placeholder=" " autocomplete="tel" value="0491 570 006"><label for="l-tel">Phone</label></div></div></section>
+  <section><h2 class="cap">With a hint</h2>
+    <div class="ui-field"><div class="fl"><input id="l-mail" type="email" placeholder=" " autocomplete="email" data-email aria-describedby="l-mail-m"><label for="l-mail">Email</label></div><p class="ui-help" id="l-mail-m">We send invoices here.</p></div></section>
+  <section><h2 class="cap">Error</h2>
+    <div class="ui-field"><div class="fl"><input id="l-bad" type="email" placeholder=" " autocomplete="email" data-email data-start aria-describedby="l-bad-m" value="priya@bellbird"><label for="l-bad">Email</label></div><p class="ui-help" id="l-bad-m">We send invoices here.</p></div></section>
+  <section><h2 class="cap">Password</h2>
+    <div class="ui-field"><div class="fl"><input id="l-pw" type="password" placeholder=" " autocomplete="new-password" value="twelve-letters"><label for="l-pw">Password</label><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="l-pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div></div></section>
+  <section><h2 class="cap">Disabled</h2>
+    <div class="ui-field"><div class="fl"><input id="l-off" placeholder=" " disabled aria-describedby="l-off-m"><label for="l-off">Purchase order number</label></div><p class="ui-help" id="l-off-m">Choose a customer first.</p></div></section>
+  <section><h2 class="cap">Long label: cut off</h2>
+    <div class="ui-field"><div class="fl"><input id="l-long" placeholder=" " spellcheck="false"><label for="l-long">Name of the person who approves invoices over $5,000</label></div></div></section>
+  <section><h2 class="cap">Several lines</h2>
+    <div class="ui-field"><div class="fl"><textarea id="l-note" placeholder=" "></textarea><label for="l-note">Note</label></div></div></section>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* The label needs no script. This only checks the email fields: on leaving, then on every key until it is right. */
+const wrong = (v) => (/\s/.test(v) ? 'Take out the space.' : !/^[^@]+@[^@]+$/.test(v) ? 'Write it as name@company.com' : !/\.[^.@]{2,}$/.test(v) ? 'Add the ending, such as .com' : '');
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
+document.querySelectorAll('[data-email]').forEach((el) => {
+  const msg = document.getElementById(`${el.id}-m`), hint = msg.textContent;
+  const test = () => { const v = el.value.trim(), e = v ? wrong(v) : ''; msg.className = e ? 'ui-error' : 'ui-help'; if (e) { msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${e}</span>`; el.setAttribute('aria-invalid', 'true'); } else { msg.textContent = hint; el.removeAttribute('aria-invalid'); } return e; };
+  el.onblur = () => landed(() => { if (document.activeElement === el) return; const had = el.hasAttribute('aria-invalid'), e = test(); if (e && !had) ui.say(`Email: ${e}`); });
+  el.oninput = () => { if (el.hasAttribute('aria-invalid')) test(); }; if ('start' in el.dataset) test();
+});
+const sample = document.getElementById('l-comp');
+addEventListener('focusin', () => sample.classList.remove('is-focus')); addEventListener('focusout', (e) => { if (!e.relatedTarget && document.hasFocus()) sample.classList.add('is-focus'); });
+if (ui.state === 'all-filled') { const v = { 'l-name': 'Priya Raghunathan', 'l-comp': 'Bellbird Trading', 'l-mail': 'priya@bellbird.example', 'l-long': 'Sam Whitlock', 'l-note': 'Deliver to the side door.\nClosed on Mondays.' }; for (const id in v) document.getElementById(id).value = v[id]; }
+</script>
+</body>
+</html>

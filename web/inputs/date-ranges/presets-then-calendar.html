@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date range picker with presets</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 1120px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 28px; }
+  .cap { margin: 0 0 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
+  .ui-cal__day[aria-disabled] { color: color-mix(in oklab, var(--text-muted) 78%, var(--surface)); cursor: not-allowed; } .ui-cal__day[aria-disabled]:hover { background: none; }
+  .ui-cal td:first-child.is-in, .ui-cal td:not([data-d]) + td.is-in { border-top-left-radius: var(--r-md); border-bottom-left-radius: var(--r-md); } .ui-cal td:last-child.is-in, .ui-cal td.is-in:has(+ td:not([data-d])) { border-top-right-radius: var(--r-md); border-bottom-right-radius: var(--r-md); }
+  .ui-cal__day.is-aim { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .wrap { --w: 1152px; } .forms { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 24px 28px; }
+  .main.is-open { min-height: 522px; } .line { display: flex; align-items: center; gap: 8px 16px; } .line p { margin: 0; color: var(--text-muted); } .line p b { color: var(--text); font-weight: var(--fw-strong); }
+  .rest { display: grid; gap: 22px; align-content: start; padding-left: 24px; border-left: 1px solid var(--line); }
+  .trig { max-width: 100%; } .trig b { font-weight: var(--fw-medium); } .trig small { font-size: inherit; color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .rest .trig { width: 100%; justify-content: flex-start; } .rest .trig > .ui-icon:last-child { margin-left: auto; } .rest .trig > .ui-icon:first-child { display: none; }
+  .trig:disabled small { color: inherit; } .trig[aria-expanded="true"] { background: var(--wash-2); }
+  .pop { max-width: none; } .rp { display: grid; grid-template-columns: 184px auto; }
+  .rp__list { padding: 8px; border-right: 1px solid var(--line); align-content: start; display: grid; } .rp__list hr { margin: 6px 8px; border: 0; border-top: 1px solid var(--line); }
+  .rp__item { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; padding: 4px 10px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; color: inherit; }
+  .rp__item:is(:hover, :focus) { background: var(--wash-1); outline: 0; } .rp__item:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); } .rp__item[aria-selected="true"] { background: var(--wash-accent); font-weight: var(--fw-medium); }
+  .rp__when { display: none; }
+  .rp__main { padding: 16px 16px 0; display: grid; gap: 14px; justify-items: center; } .rp__main .ui-cal { gap: 8px 16px; flex-wrap: nowrap; min-height: 282px; }
+  .rp__fields { display: grid; grid-template-columns: 1fr 16px 1fr; align-items: center; width: 100%; text-align: center; } .rp__fields .ui-control { text-align: left; } .rp__fields .ui-control__affix { color: var(--text-muted); font-size: var(--fs-13); }
+  .rp__foot { display: flex; align-items: center; gap: 8px; width: calc(100% + 32px); min-height: 56px; padding: 10px 16px; border-top: 1px solid var(--line); } .rp__say { margin: 0 auto 0 0; font-size: var(--fs-13); color: var(--text-muted); min-width: 0; } .rp__say.is-bad { color: var(--bad); display: flex; align-items: center; gap: 6px; }
+  @media (max-width: 1100px) { .forms { grid-template-columns: minmax(0, 1fr); } .rest { padding: 20px 0 0; border: 0; border-top: 1px solid var(--line); grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); } }
+  @media (max-width: 760px) and (min-width: 641px) { .rp { grid-template-columns: 148px auto; } .rp__main .ui-cal { gap: 8px; } .rp__main .ui-cal__month { width: 238px; } .rp__main .ui-cal__day { width: 34px; } }
+  @media (max-width: 640px) {
+    .main.is-open { min-height: 0; } .line { display: grid; } .trig { width: 100%; height: auto; min-height: 56px; padding-block: 8px; display: grid; grid-template-columns: 1fr auto; text-align: left; gap: 0 8px; } .trig > .ui-icon:first-child { display: none; } .trig b, .trig small { grid-column: 1; } .trig > .ui-icon:last-child { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+    .sheet .ui-dialog__body { padding: 0; } .sheet .ui-dialog__head { align-items: center; }
+    .rp { grid-template-columns: minmax(0, 1fr); } .rp__list { border: 0; padding: 4px 8px 12px; } .rp__item { min-height: 46px; padding: 4px 8px; } .rp__when { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; white-space: nowrap; } .rp__list hr { margin: 4px 8px; }
+    .rp[data-page="list"] .rp__main, .rp[data-page="days"] .rp__list { display: none; } .rp__main { padding-top: 8px; } .rp__main .ui-cal { min-height: 344px; } .rp__fields .ui-control__affix { display: none; } .rp__foot { position: sticky; bottom: 0; background: inherit; } .rp__foot .ui-btn { min-width: 84px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-card card forms">
+    <div class="main"><p class="cap" id="which">Open</p><div class="line"><div id="main"></div><p id="answer" role="status"></p></div></div>
+    <div class="rest">
+      <div><p class="cap">Period still running</p><div id="r1"></div></div>
+      <div><p class="cap">Custom dates</p><div id="r2"></div></div>
+      <div><p class="cap">One day</p><div id="r3"></div></div>
+      <div><p class="cap">Everything</p><div id="r4"></div></div>
+      <div><p class="cap">Disabled</p><div id="r5"></div></div>
+    </div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say, escape } = ui, D = ui.date, iso = D.iso, from = D.fromIso, add = D.addDays, today = D.today();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mk = (y, m, d) => new Date(y, m, d, 12), gap = (a, b) => Math.round((b - a) / 864e5), len = (a, b) => gap(a, b) + 1;
+  const mon = (d) => D.MONTHS[d.getMonth()].slice(0, 3), wd = (d) => D.DAYS[d.getDay()].slice(0, 3), monthStart = (d) => mk(d.getFullYear(), d.getMonth(), 1), monthEnd = (d) => mk(d.getFullYear(), d.getMonth() + 1, 0);
+  const many = (n, word) => `${n.toLocaleString('en-AU')} ${word}${n === 1 ? '' : 's'}`, isPhone = () => innerWidth <= 640;
+  /* One way to write a range everywhere: what the two dates share is written once. */
+  const span = (a, b) => {
+    const y = b.getFullYear(), end = `${b.getDate()} ${mon(b)} ${y}`;
+    if (iso(a) === iso(b)) return end;
+    return a.getFullYear() !== y ? `${a.getDate()} ${mon(a)} ${a.getFullYear()} – ${end}` : a.getMonth() !== b.getMonth() ? `${a.getDate()} ${mon(a)} – ${end}` : `${a.getDate()} – ${end}`;
+  };
+
+  /* Bookings of a small holiday rental business, one figure per day, the same in every option of this type. */
+  const FIRST = mk(2024, 6, 1), chance = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+  const dayOf = (d) => {
+    if (d < FIRST || d > today) return [0, 0];
+    const n = gap(FIRST, d), busy = [1.25, 1.1, 1.05, 1.15, .85, .75, .8, .8, .95, 1.05, 1.1, 1.35][d.getMonth()] * (1 + n / 1400) * ([.6, 1, 1, 1.05, 1.1, 1.3, .8][d.getDay()]);
+    const count = Math.round(3.4 * busy * (.55 + .9 * chance(n))); return [count, count * Math.round(410 + 260 * chance(n + 7))];
+  };
+  const total = (a, b) => { let n = 0, money = 0; for (let d = a; d <= b; d = add(d, 1)) { const [x, y] = dayOf(d); n += x; money += y; } return { n, money }; };
+  const dollars = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+  const answer = (a, b) => { const t = total(a, b); return `<b>${dollars(t.money)}</b> from ${many(t.n, 'booking')}`; };
+
+  /* Months for choosing two days. The caller decides what a press means; this draws the band, previews it under the pointer
+     and keeps the months still while somebody is choosing. Days that cannot be chosen stay reachable, so each can say why. */
+  function rangeCal(el, { months = () => (isPhone() ? 1 : 2), min, max, why = () => '', cell, size, onPick, onAim }) {
+    let a = null, b = null, aim = null, at = today, view = monthStart(today), n = months();
+    const no = (d) => (min && iso(d) < iso(min) ? 'early' : max && iso(d) > iso(max) ? 'late' : why(d, a, b)), at0 = (d) => d.getFullYear() * 12 + d.getMonth();
+    const wide = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${d.getFullYear() === today.getFullYear() ? '' : ` ${d.getFullYear()}`}`;
+    /* Colours the days without drawing them again, so nothing moves or loses the focus. */
+    function paint() {
+      const open = a && !b, far = open && aim && !no(aim) ? aim : null, x = open && far && far < a ? far : a, y = b ?? (far && far > a ? far : a), shift = size && aim && !no(aim) ? aim : null, X = shift ? iso(shift) : x && iso(x), Y = shift ? iso(add(shift, size - 1)) : y && iso(y);
+      $$('td[data-d]', el).forEach((td) => {
+        const v = td.dataset.d, btn = td.firstChild, d = from(v), r = no(d), inside = X && X !== Y && v >= X && v <= Y, picked = (a && v === iso(a)) || (b && v === iso(b)), c = cell?.(d, r) ?? {};
+        td.className = `${inside ? 'is-in' : ''}${v === X && inside ? ' is-from' : ''}${v === Y && inside ? ' is-to' : ''}`; td.setAttribute('aria-selected', !!(inside || picked));
+        btn.className = `ui-cal__day${picked ? ' is-picked' : ''}${!picked && ((far && v === iso(far)) || (shift && (v === X || v === Y))) ? ' is-aim' : ''} ${c.cls ?? ''}`; btn.tabIndex = v === iso(at) ? 0 : -1;
+        if (r) btn.setAttribute('aria-disabled', true); else btn.removeAttribute('aria-disabled');
+        btn.setAttribute('aria-label', `${wide(d)}${c.label ? `, ${c.label}` : ''}`); const html = `${d.getDate()}${c.html ?? ''}`; if (btn.dataset.h !== html) { btn.innerHTML = html; btn.dataset.h = html; }
+      });
+      if (!$('.ui-cal__day[tabindex="0"]', el)) ($('.ui-cal__day.is-picked', el) ?? $('.ui-cal__day:not([aria-disabled])', el) ?? $('.ui-cal__day', el)).tabIndex = 0;
+    }
+    function draw() {
+      const held = el.contains(document.activeElement) && document.activeElement.dataset.go; n = months(); if (max && at0(view) + n - 1 > at0(max)) view = D.addMonths(monthStart(max), 1 - n);
+      const go = (k, label, i, off) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${k}" aria-label="${label}"${off ? ' aria-disabled="true"' : ''}>${icon(i)}</button>`;
+      el.innerHTML = Array.from({ length: n }, (_, i) => {
+        const first = D.addMonths(view, i), lead = (first.getDay() + 6) % 7, count = monthEnd(first).getDate(), name = `${D.MONTHS[first.getMonth()]} ${first.getFullYear()}`; let rows = '';
+        for (let k = -lead; k < count; k += 7) rows += `<tr>${Array.from({ length: 7 }, (_, w) => { const j = k + w; if (j < 0 || j >= count) return '<td></td>'; const v = iso(add(first, j)); return `<td role="gridcell" data-d="${v}"><button type="button" class="ui-cal__day" data-day="${v}"${v === iso(today) ? ' aria-current="date"' : ''}></button></td>`; }).join('')}</tr>`;
+        return `<div class="ui-cal__month"><div class="ui-cal__head">${i ? '<span></span>' : go(-1, 'Month before', 'chevron-left', min && at0(view) <= at0(min))}<span class="ui-cal__title" aria-live="polite">${name}</span>${i < n - 1 ? '<span></span>' : go(1, 'Next month', 'chevron-right', max && at0(first) >= at0(max))}</div><table role="grid" aria-label="${name}"><thead><tr>${[1, 2, 3, 4, 5, 6, 0].map((k) => `<th scope="col" aria-label="${D.DAYS[k]}">${D.DAYS[k].slice(0, 2)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      }).join('');
+      paint(); if (held) $(`[data-go="${held}"]`, el)?.focus();
+    }
+    const reveal = (d, end) => { const k = at0(d) - at0(view); if (k >= 0 && k < n && el.firstChild) return false; view = D.addMonths(monthStart(d), k >= 0 || end ? 1 - n : 0); if (min && view < monthStart(min)) view = monthStart(min); draw(); return true; };
+    el.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-go]'), day = e.target.closest('[data-day]');
+      if (g) { if (!g.getAttribute('aria-disabled')) { view = D.addMonths(view, +g.dataset.go); draw(); } }
+      else if (day) { at = from(day.dataset.day); aim = null; onPick(at, no(at)); paint(); }
+    });
+    const point = (d) => { if ((d && iso(d)) === (aim && iso(aim))) return; aim = d; paint(); onAim?.(d, d && no(d)); };
+    el.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const t = e.target.closest('[data-day]'); point(t ? from(t.dataset.day) : null); });
+    el.addEventListener('pointerleave', () => point(null));
+    el.addEventListener('keydown', (e) => {
+      if (!e.target.matches('[data-day]') || e.altKey || e.metaKey || e.ctrlKey) return; at = from(e.target.dataset.day);
+      const w = (at.getDay() + 6) % 7, m = e.shiftKey ? 12 : 1;
+      let d = { ArrowLeft: () => add(at, -1), ArrowRight: () => add(at, 1), ArrowUp: () => add(at, -7), ArrowDown: () => add(at, 7), PageUp: () => D.addMonths(at, -m), PageDown: () => D.addMonths(at, m), Home: () => add(at, -w), End: () => add(at, 6 - w) }[e.key]?.();
+      if (!d) return; e.preventDefault();
+      if (min && at0(d) < at0(min)) d = min; if (max && at0(d) > at0(max)) d = max;
+      at = d; if (!reveal(d)) paint(); point(d); $(`[data-day="${iso(d)}"]`, el).focus();
+    });
+    addEventListener('resize', () => { if (months() !== n) { draw(); if (b ?? a) reveal(b ?? a, true); } });
+    draw();
+    return {
+      no, draw, paint, reveal,
+      set(x, y, show = true) { a = x; b = y; aim = null; if (y ?? x) at = y ?? x; if (show && (y ?? x)) { if (!reveal(y ?? x, true)) paint(); } else paint(); },
+      at(d) { at = d; if (!reveal(d)) paint(); },
+      focus() { $('.ui-cal__day[tabindex="0"]', el).focus({ focusVisible: true }); },
+    };
+  }
+
+  /* Periods in the order people ask for them: by days, by month and quarter, by financial year (from 1 July here). */
+  const y = today.getFullYear(), m = today.getMonth(), q = m - (m % 3), fy = m < 6 ? y - 1 : y;
+  const PERIODS = [
+    ['today', 'Today', today, today], ['yesterday', 'Yesterday', add(today, -1), add(today, -1)], ['last-7', 'Last 7 days', add(today, -6), today], ['last-30', 'Last 30 days', add(today, -29), today], null,
+    ['month', 'This month so far', monthStart(today), today], ['last-month', 'Last month', mk(y, m - 1, 1), mk(y, m, 0)], ['quarter', 'This quarter so far', mk(y, q, 1), today], ['last-quarter', 'Last quarter', mk(y, q - 3, 1), mk(y, q, 0)], null,
+    ['year', 'Financial year so far', mk(fy, 6, 1), today], ['last-year', 'Last financial year', mk(fy - 1, 6, 1), mk(fy, 5, 30)], ['all', 'All time', FIRST, today], null,
+  ];
+  const period = (id) => { const p = PERIODS.find((x) => x?.[0] === id); return p && { id, name: p[1], a: p[2], b: p[3] }; };
+  let openOne = null;
+
+  function rangePicker(host, { value, disabled = false, onChange }) {
+    let cur = value, draft = null, box = null;
+    host.innerHTML = `<button type="button" class="ui-btn trig" aria-haspopup="dialog" aria-expanded="false"${disabled ? ' disabled' : ''}></button>`;
+    const btn = $('button', host);
+    const label = () => {
+      const [name, when] = cur.id === 'all' ? [cur.name, `since ${span(cur.a, cur.a)}`] : cur.id ? [cur.name, span(cur.a, cur.b)] : [span(cur.a, cur.b), many(len(cur.a, cur.b), 'day')];
+      btn.innerHTML = `${icon('calendar')}<b>${name}</b><small>${when}</small>${icon('chevron-down', 'sm')}`; btn.setAttribute('aria-label', `Date range: ${name}, ${when}`);
+    };
+    const panel = document.createElement('div'); panel.className = 'rp';
+    panel.innerHTML = `<div class="rp__list" role="listbox" aria-label="Periods">${PERIODS.map((p) => (p ? `<button type="button" class="rp__item" role="option" data-id="${p[0]}" tabindex="-1"><span>${p[1]}</span><span class="rp__when">${p[0] === 'all' ? `since ${span(p[2], p[2])}` : span(p[2], p[3])}</span></button>` : '<hr role="presentation">')).join('')}<button type="button" class="rp__item" role="option" data-id="custom" tabindex="-1"><span>Custom dates</span><span class="rp__when">${icon('chevron-right', 'sm')}</span></button></div>
+      <div class="rp__main"><div class="rp__fields"><label class="ui-control ui-control--sm"><span class="ui-control__affix">From</span><input class="ui-input" data-end="a" autocomplete="off" spellcheck="false" aria-label="From" placeholder="1 Nov 2026"></label><span aria-hidden="true">–</span><label class="ui-control ui-control--sm"><span class="ui-control__affix">To</span><input class="ui-input" data-end="b" autocomplete="off" spellcheck="false" aria-label="To" placeholder="Last day"></label></div><div class="ui-cal"></div>
+      <div class="rp__foot"><p class="rp__say" role="status"></p><button type="button" class="ui-btn ui-btn--sm" data-act="cancel">Cancel</button><button type="button" class="ui-btn ui-btn--sm ui-btn--primary" data-act="apply">Apply</button></div></div>`;
+    const items = $$('.rp__item', panel), inA = $('[data-end="a"]', panel), inB = $('[data-end="b"]', panel), note = $('.rp__say', panel), [cancel, apply] = $$('.rp__foot > button', panel);
+    const pop = Object.assign(document.createElement('div'), { className: 'ui-popover ui-popover--flush pop', popover: 'manual' }); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Choose a date range'); document.body.append(pop);
+    const sheet = document.createElement('dialog'); sheet.className = 'ui-dialog ui-dialog--sheet sheet'; sheet.setAttribute('aria-label', 'Choose a date range');
+    sheet.innerHTML = `<button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-back aria-label="Back to the periods">${icon('chevron-left')}</button><h2 class="ui-dialog__title">Date range</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body"></div>`; document.body.append(sheet);
+
+    const cal = rangeCal($('.ui-cal', panel), {
+      min: FIRST, max: today,
+      onPick(d, r) {
+        if (r) return tell(r === 'late' ? 'There are no bookings after today yet.' : `Records start on ${span(FIRST, FIRST)}.`);
+        if (draft.a && !draft.b) [draft.a, draft.b] = d < draft.a ? [d, draft.a] : [draft.a, d]; else draft = { a: d, b: null };
+        draft.id = null; show(false);
+      },
+      onAim(d, r) { if (draft?.a && !draft.b && !r) note.textContent = d ? many(Math.abs(gap(draft.a, d)) + 1, 'day') : 'Choose the last day'; },
+    });
+    const write = (d) => (d ? span(d, d) : '');
+    const tell = (text, bad) => { note.className = `rp__say${bad ? ' is-bad' : ''}`; note.innerHTML = `${bad ? icon('alert', 'sm') : ''}<span>${text}</span>`; };
+    /* Everything in the panel follows the draft: the two boxes, the band in the months, the count and the marked period. */
+    function show(move = true, look = draft) {
+      inA.value = write(look.a); inB.value = write(look.b); for (const i of [inA, inB]) i.removeAttribute('aria-invalid');
+      cal.set(look.a, look.b, move); tell(!look.a ? 'Choose the first day' : !look.b ? 'Choose the last day' : many(len(look.a, look.b), 'day'));
+      const custom = !draft.id; for (const i of items) { const on = i.dataset.id === (draft.id ?? 'custom'); i.setAttribute('aria-selected', on); }
+      apply.hidden = cancel.hidden = !custom; apply.setAttribute('aria-disabled', !(draft.a && draft.b));
+    }
+    const page = (p) => { panel.dataset.page = p; $('[data-back]', sheet).hidden = p === 'list'; $('h2', sheet).textContent = p === 'list' ? 'Date range' : 'Custom dates'; };
+    function open(focus = true) {
+      openOne?.close(); openOne = me; draft = { ...cur }; box = isPhone() ? sheet : pop; page('list');
+      (box === sheet ? $('.ui-dialog__body', sheet) : pop).append(panel); if (box === sheet) sheet.showModal(); else ui.show(pop, btn, { manual: true });
+      cal.draw(); show(); btn.setAttribute('aria-expanded', true); const on = items.find((i) => i.getAttribute('aria-selected') === 'true'); items.forEach((i) => { i.tabIndex = i === on ? 0 : -1; });
+      if (focus || box === sheet) on.focus({ focusVisible: false });
+    }
+    function close(back) { if (!box) return; const b = box; box = null; openOne = null; if (b === sheet) sheet.close(); else ui.hide(pop); btn.setAttribute('aria-expanded', false); if (back) btn.focus(); }
+    function commit(v) { cur = v; label(); close(true); say(btn.getAttribute('aria-label')); onChange?.(cur); }
+    const me = { open, close, set(v) { cur = v; label(); onChange?.(cur); }, panel, btn, inA, inB, day(d) { $(`[data-day="${iso(d)}"]`, panel).click(); }, type(input, text) { input.value = text; input.dispatchEvent(new Event('change')); }, toDays() { page('days'); draft = { a: null, b: null }; cal.draw(); show(false); } };
+
+    btn.addEventListener('click', () => (box ? close(true) : open()));
+    sheet.addEventListener('close', () => box === sheet && close(true));
+    $('[data-back]', sheet).addEventListener('click', () => { draft = { ...cur }; page('list'); show(); items.find((i) => i.tabIndex === 0).focus(); });
+    /* The list: pointing or arrowing shows the dates, a press applies at once. */
+    const list = $('.rp__list', panel), peek = (id) => { const p = period(id); show(true, p ?? (draft.id ? period(draft.id) : draft)); };
+    list.addEventListener('pointerover', (e) => { const i = e.target.closest('.rp__item'); if (i && e.pointerType !== 'touch') peek(i.dataset.id); });
+    list.addEventListener('pointerleave', () => { if (box === pop) show(); });
+    list.addEventListener('focusout', (e) => { if (!list.contains(e.relatedTarget) && box === pop && draft.id) show(); });
+    list.addEventListener('keydown', (e) => {
+      const i = items.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault();
+      const next = items[Math.max(0, Math.min(items.length - 1, to))]; items.forEach((x) => { x.tabIndex = x === next ? 0 : -1; }); next.focus(); peek(next.dataset.id);
+    });
+    list.addEventListener('click', (e) => {
+      const id = e.target.closest('.rp__item')?.dataset.id; if (!id) return; if (id !== 'custom') return commit(period(id));
+      if (draft.id) draft = { a: null, b: null }; page('days'); cal.draw(); show(!!draft.a); if (box === pop) inA.focus();
+    });
+    /* The boxes: typed dates count when you leave the box or press Enter. Without a year it is the last time that day came round. */
+    const read = (text) => { let d = D.parse(text); if (d && d > today && !/\d{4}|\d\D+\d+\D+\d/.test(text)) d = mk(d.getFullYear() - 1, d.getMonth(), d.getDate()); return d; };
+    function typed(input) {
+      const raw = input.value.trim(), d = raw ? read(raw) : null, k = input.dataset.end; if (raw && draft[k] && raw === write(draft[k])) return !(draft.a && draft.b && draft.a > draft.b);
+      draft = { a: draft.a, b: draft.b, id: null };
+      if (raw && !d) { draft[k] = null; show(false); input.value = raw; input.setAttribute('aria-invalid', true); return tell('Write it like 9 Nov 2026', true), false; }
+      if (d && (d > today || d < FIRST)) { draft[k] = null; show(false); input.value = write(d); input.setAttribute('aria-invalid', true); return tell(d > today ? 'That day has not come yet' : `Records start on ${write(FIRST)}`, true), false; }
+      draft[k] = d;
+      if (draft.a && draft.b && draft.a > draft.b) {
+        cal.set(null, null, false); input.value = write(d); inB.setAttribute('aria-invalid', true); apply.hidden = cancel.hidden = false; apply.setAttribute('aria-disabled', true); items.forEach((i) => i.setAttribute('aria-selected', i.dataset.id === 'custom'));
+        tell('The last day is before the first. <button type="button" class="ui-btn ui-btn--sm" data-act="swap">Swap them</button>', true); return false;
+      }
+      show(true); return true;
+    }
+    for (const input of [inA, inB]) {
+      input.addEventListener('focus', () => input.select()); input.addEventListener('change', () => typed(input));
+      input.addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; e.preventDefault(); if (typed(input)) { if (input === inA && !draft.b) inB.focus(); else if (draft.a && draft.b) commit({ a: draft.a, b: draft.b }); } });
+    }
+    panel.addEventListener('click', (e) => {
+      const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return;
+      if (act === 'cancel') close(true);
+      if (act === 'swap') { [draft.a, draft.b] = [draft.b, draft.a]; show(); apply.focus(); }
+      if (act === 'apply') { if (draft.a && draft.b && draft.a <= draft.b) commit({ a: draft.a, b: draft.b }); else (draft.a ? inB : inA).focus(); }
+    });
+    label(); onChange?.(cur); return me;
+  }
+  /* A press outside or Escape closes it and leaves the range as it was. */
+  document.addEventListener('pointerdown', (e) => { if (openOne && !openOne.panel.closest('dialog') && !openOne.panel.contains(e.target) && !openOne.btn.contains(e.target)) openOne.close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && openOne && !openOne.panel.closest('dialog')) { e.preventDefault(); openOne.close(true); } });
+  addEventListener('resize', () => { if (openOne && isPhone() !== !!openOne.panel.closest('dialog')) openOne.close(); });
+
+  const S = new URLSearchParams(location.search).get('state') ?? 'open';
+  const one = rangePicker($('#main'), { value: period('last-30'), onChange: (v) => { $('#answer').innerHTML = answer(v.a, v.b); } });
+  rangePicker($('#r1'), { value: period('month') });
+  rangePicker($('#r2'), { value: { a: mk(2026, 10, 9), b: mk(2026, 11, 4) } });
+  rangePicker($('#r3'), { value: period('yesterday') });
+  rangePicker($('#r4'), { value: period('all') });
+  rangePicker($('#r5'), { value: period('last-month'), disabled: true });
+  $('#which').textContent = { closed: 'Closed', 'choosing-the-end': 'First day chosen', custom: 'Custom dates', 'end-before-start': 'Last day before the first' }[S] ?? 'Open';
+  if (S !== 'closed') { $('.main').classList.add('is-open'); one.open(false); }
+  if (S === 'choosing-the-end') { one.toDays(); one.day(mk(2026, 11, 9)); }
+  if (S === 'custom') { one.toDays(); one.type(one.inA, '9 nov'); one.type(one.inB, '4 dec'); }
+  if (S === 'end-before-start') { one.toDays(); one.type(one.inA, '4 dec'); one.type(one.inB, '9 nov'); }
+});
+</script>
+</body>
+</html>

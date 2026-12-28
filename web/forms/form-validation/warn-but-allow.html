@@ -96,6 +96,7 @@ function paint(id) {
     : `<div class="doubt" role="group" tabindex="-1" aria-label="${ui.escape(r.odd)}"><p>${ui.icon('alert', 'sm')}<span><b>${ui.escape(r.odd)}</b> ${ui.escape(r.why)}</span></p><div><button type="button" class="ui-btn ui-btn--sm" data-change="${id}">${ui.escape(r.change[0])}</button><button type="button" class="ui-btn ui-btn--sm" data-keep="${id}">${ui.escape(r.keep)}</button></div></div>`;
   return r;
 }
+const atEnd = (i) => { i.focus(); if (i.type === 'text') i.setSelectionRange(i.value.length, i.value.length); }; // the cursor waits behind what is there, ready to add the missing part
 let tried = false;
 const open = () => ORDER.filter((id) => shown[id]?.wrong || (shown[id]?.odd && kept[id] !== el(id).value.trim()));
 function count() {
@@ -127,7 +128,7 @@ form.addEventListener('click', (e) => {
 form.addEventListener('submit', (e) => {
   e.preventDefault(); const b = el('send'); if (b.getAttribute('aria-busy')) return; tried = true;
   ORDER.forEach(paint); count(); const list = open(), first = list.find((id) => shown[id].wrong) ?? list[0];
-  if (first) { (shown[first].wrong ? el(first) : $('.doubt', el(`${first}-say`))).focus(); return ui.say(el('left').textContent); }
+  if (first) { shown[first].wrong ? atEnd(el(first)) : $('.doubt', el(`${first}-say`)).focus(); return ui.say(el('left').textContent); }
   b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); finish(); }, 800);
 });
 function finish() {

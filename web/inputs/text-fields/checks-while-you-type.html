@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-today="2026-12-28">
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,150 +10,107 @@
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  /* The same small setting for every option of this type */
-  .frame { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
-  .tree { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
-  .tree > svg { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
-  .tree h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .tree p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
-  .fields { display: grid; gap: 24px; padding: 24px; }
-  .fields .ui-help, .fields .ui-error { min-height: 18px; }
-  .ui-label { justify-content: flex-start; }
-  .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
-  .said { margin: 0; display: flex; align-items: flex-start; gap: 6px; flex: 1 1 200px; min-width: 0; }
-  .said:empty { display: none; }
-  .said .ui-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--good); }
-  @media (max-width: 640px) {
-    body { background: var(--surface); }
-    .frame { padding: 0; } .frame > .ui-card { border: 0; border-radius: 0; }
-    .tree, .fields, .actions { padding-inline: 16px; }
-    .actions > .ui-btn { --_h: var(--h-xl); flex: 1 1 auto; font-size: var(--fs-16); } .said { flex-basis: 100%; }
-  }
-  .answer { min-height: 24px; font-size: var(--fs-13); line-height: 20px; display: grid; gap: 8px; }
-  .answer p { margin: 0; display: flex; gap: 6px; } .answer p .ui-icon { margin-top: 2px; }
-  .is-taken p { color: var(--bad); } .is-free p .ui-icon { color: var(--good); } .is-offline p .ui-icon { color: var(--warn); }
-  .answer .ui-spinner { width: 14px; height: 14px; margin-top: 3px; flex: none; } .is-checking p { color: var(--text-muted); }
+  body { background: var(--surface); }
+  .stage { max-width: 840px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 32px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 440px; margin: 0 auto; display: grid; gap: 20px; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .one > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); } }
+  .grid { gap: 32px 40px; }
+  .answer { min-height: 58px; font-size: var(--fs-13); line-height: 20px; display: grid; gap: 8px; align-content: start; }
+  .answer p { margin: 0; display: flex; gap: 6px; } .answer p > .ui-icon { flex: none; margin-top: 2px; }
+  .is-taken p { color: var(--bad); } .is-free p { color: var(--good); } .is-free b, .is-taken b { font-weight: var(--fw-strong); } .is-offline p .ui-icon { color: var(--warn); }
+  .answer .ui-spinner { width: 14px; height: 14px; margin-top: 3px; flex: none; } .is-idle p, .is-checking p { color: var(--text-muted); }
   .offers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .offers .ui-btn { font-weight: var(--fw-regular); }
-  .ui-control__addon { font-size: var(--fs-14); }
-  @media (max-width: 640px) {
-    .stem.ui-control { height: auto; flex-wrap: wrap; gap: 0; padding-top: 0; }
-    .stem .ui-control__addon { flex: 0 0 calc(100% + 22px); margin: 0 -11px; padding-block: 7px; border-right: 0; border-bottom: 1px solid var(--line); border-radius: calc(var(--r-md) - 1px) calc(var(--r-md) - 1px) 0 0; }
-    .stem > .ui-input.ui-input.ui-input { flex: 0 0 100%; height: var(--h-xl); }
-  }
+  .done { margin: 0; display: flex; gap: 6px; align-items: center; min-height: 20px; } .done .ui-icon { color: var(--good); }
+  @media (max-width: 640px) { .offers .ui-btn { position: relative; } .offers .ui-btn::before { content: ""; position: absolute; inset: -4px 0; } .answer { min-height: 64px; } }
 </style>
 </head>
 <body>
-<main class="frame">
+<main class="stage">
 <!-- handfeel:component:start -->
-<form class="ui-card" aria-labelledby="h" novalidate>
-  <header class="tree">
-    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
-    <div><h1 id="h">A page for tree 14</h1><p>Bramley apple, planted 1968, beside the beehives</p></div>
-  </header>
-  <div class="fields">
-    <div class="ui-field"><label class="ui-label" for="title">Name of the page</label><p class="ui-help" id="title-msg">Shown in large letters at the top.</p>
-      <input class="ui-input" id="title" name="title" aria-describedby="title-msg" autocomplete="off"></div>
-    <div class="ui-field"><label class="ui-label" for="addr" id="addr-label">Address of the page</label><p class="ui-help" id="addr-msg"></p>
-      <div class="ui-control stem"><label class="ui-control__addon" for="addr" id="stem">larkrise.example/</label><input class="ui-input" id="addr" name="address" aria-labelledby="addr-label" aria-describedby="stem addr-msg addr-answer" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"></div>
-      <div class="answer" id="addr-answer"></div></div>
-  </div>
-  <div class="actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Open the page</button><p class="said" id="said"></p></div>
+<div class="grid" data-ui-when="default four-answers">
+  <section><h2 class="cap">Taken</h2><div data-check="priya"></div></section>
+  <section><h2 class="cap">Free</h2><div data-check="priya.raghunathan"></div></section>
+  <section><h2 class="cap">Checking</h2><div data-check="priya.sales" data-stay="checking"></div></section>
+  <section><h2 class="cap">Cannot check</h2><div data-check="priya.accounts" data-stay="offline"></div></section>
+</div>
+<form class="one" data-ui-when="try-it taken-on-save" hidden novalidate aria-label="Choose a username">
+  <div data-check=""></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg"><span>Save username</span></button>
+  <p class="done" id="done"></p>
 </form>
 <!-- handfeel:component:end -->
 </main>
 <script>
-const $ = (s, r = document) => r.querySelector(s);
-const PAUSE = 400, MIN = 3, MAX = 40, HINT = 'People reach it from the code on the tag. Letters, numbers and hyphens.';
-const state = new URLSearchParams(location.search).get('state') ?? 'taken';
-
-/* The pretend server. "first-blossom" is free when you ask and gone when you save, as can happen. */
-const TAKEN = new Set(['grandads-bramley', 'the-old-bramley', 'old-bramley', 'bramley', 'granny-wren', 'tree-14', 'orchard', 'visit', 'map', 'bees', 'grandads-bramley-1968']);
-let reach = state !== 'offline', asked = 0;
-const ask = (name, saving) => new Promise((yes, no) => setTimeout(() => {
+const PAUSE = 400, MIN = 3, MAX = 30, HINT = `${MIN} to ${MAX} letters, numbers, dots or hyphens.`;
+/* The pretend server. "priya.r" is free when you ask and gone when you save, as can happen. */
+const TAKEN = new Set(['priya', 'admin', 'info', 'sales', 'support', 'sam', 'bellbird', 'priya1']);
+let asked = 0;
+const ideasFor = (name) => ['trading', '26', 'team'].map((end) => `${name}.${end}`).filter((n) => n.length <= MAX && !TAKEN.has(n)).slice(0, 2);
+const ask = (name, saving, reach) => new Promise((yes, no) => setTimeout(() => {
   if (!reach || !navigator.onLine) return no(new Error('no answer'));
-  if (saving && name === 'first-blossom') TAKEN.add(name);
-  const ideas = ['14', '1968', 'by-the-hives', 'larkrise'].filter((end) => !name.includes(end)).map((end) => `${name}-${end}`).filter((n) => n.length <= MAX && !TAKEN.has(n)).slice(0, 2);
-  yes({ free: !TAKEN.has(name), ideas });
-}, state === 'checking' ? 1e7 : 650 + (asked++ % 3) * 150));
-
-const title = $('#title'), addr = $('#addr'), msg = $('#addr-msg'), box = $('#addr-answer'), go = $('#go');
+  if (saving && name === 'priya.r') TAKEN.add(name);
+  yes({ free: !TAKEN.has(name), ideas: ideasFor(name) });
+}, 650 + (asked++ % 3) * 150));
+/* What a username cannot hold is changed on its way in */
+const clean = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '.').replace(/[^a-z0-9.-]/g, '').replace(/([.-])[.-]+/g, '$1').replace(/^[.-]/, '');
 const known = new Map(); // answers of this visit, so going back to a name is instant
-let ticket = 0, timer, slow, now = 'idle', own = false, last = '';
-const clean = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').replace(/[\s_./]+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-').replace(/^-/, '');
-/* A whole address pasted in loses its first part, which already stands in front */
-const bare = (s) => s.replace(/^\s*(https?:\/\/)?(www\.)?larkrise\.example\//i, '');
-/** A long page name is shortened at a word. What somebody types here is never cut. */
-const short = (s) => (s.length <= MAX ? s : s.slice(0, MAX + 1).replace(/-[^-]*$/, '').slice(0, MAX));
-const tooLong = (n) => `An address has up to ${MAX} characters. Take out ${n - MAX}.`;
 
-function rule(error) { msg.className = error ? 'ui-error' : 'ui-help'; if (error) msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${error}</span>`; else msg.textContent = HINT; if (error) addr.setAttribute('aria-invalid', 'true'); }
-function answer(kind, name, more = {}) {
-  now = kind; box.className = `answer is-${kind}`; clearTimeout(slow);
-  if (kind === 'taken') addr.setAttribute('aria-invalid', 'true'); else addr.removeAttribute('aria-invalid');
-  const line = (icon, text) => `<p>${icon}<span>${text}</span></p>`, b = `<b>${ui.escape(name)}</b>`;
-  if (kind === 'idle') box.innerHTML = '';
-  if (kind === 'checking') { box.innerHTML = line('<span class="ui-spinner"></span>', 'Checking'); slow = setTimeout(() => { box.innerHTML = line('<span class="ui-spinner"></span>', 'Still checking. You can carry on, we check again when you save.'); }, 5000); }
-  if (kind === 'free') box.innerHTML = line(ui.icon('check', 'sm'), `${b} is free`);
-  if (kind === 'taken') {
-    box.innerHTML = line(ui.icon('x', 'sm'), more.late ? `Somebody took ${b} a moment ago` : `${b} is taken`)
-      + (more.ideas.length ? `<div class="offers"><span class="ui-muted" id="free-now">Free now</span>${more.ideas.map((n) => `<button type="button" class="ui-btn ui-btn--sm" data-name="${n}" aria-label="Use ${n}">${n}</button>`).join('')}</div>` : '');
+function checker(at, id) {
+  at.className = 'ui-field';
+  at.innerHTML = `<label class="ui-label" for="${id}">Username</label><input class="ui-input" id="${id}" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="${id}-a"><div class="answer" id="${id}-a"></div>`;
+  const el = at.querySelector('input'), box = at.querySelector('.answer');
+  let ticket = 0, timer, slow, now = 'idle', reach = at.dataset.stay !== 'offline', last = '';
+  const trim = () => { el.value = el.value.replace(/[.-]$/, ''); return el.value; };
+  function answer(kind, name = '', more = {}) {
+    now = kind; box.className = `answer is-${kind}`; clearTimeout(slow);
+    if (kind === 'taken' || kind === 'rule') el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    const line = (icon, text) => `<p>${icon}<span>${text}</span></p>`, b = `<b>${ui.escape(name)}</b>`;
+    if (kind === 'idle') box.innerHTML = line('', HINT);
+    if (kind === 'rule') { box.className = 'answer is-taken'; box.innerHTML = line(ui.icon('alert', 'sm'), more.text); }
+    if (kind === 'checking') { box.innerHTML = line('<span class="ui-spinner"></span>', 'Checking'); if (!at.dataset.stay) slow = setTimeout(() => { box.innerHTML = line('<span class="ui-spinner"></span>', 'Still checking. Carry on, we check again when you save.'); }, 5000); }
+    if (kind === 'free') box.innerHTML = line(ui.icon('check', 'sm'), `${b} is free`);
+    if (kind === 'taken') box.innerHTML = line(ui.icon('x', 'sm'), more.late ? `Somebody just took ${b}` : `${b} is taken`)
+      + (more.ideas.length ? `<div class="offers"><span class="ui-muted">Free:</span>${more.ideas.map((n) => `<button type="button" class="ui-btn ui-btn--sm" data-name="${n}" aria-label="Use ${n}">${n}</button>`).join('')}</div>` : '');
+    if (kind === 'offline') box.innerHTML = line(ui.icon('alert', 'sm'), 'No connection. Carry on, we check it when you save.') + '<div class="offers"><button type="button" class="ui-btn ui-btn--sm">Check again</button></div>';
+    // Read aloud: the answer only, not every "Checking"
+    const text = { free: `${name} is free`, taken: `${more.late ? `Somebody just took ${name}` : `${name} is taken`}. ${more.ideas?.length ?? 0} free ones below.`, offline: 'We cannot check this now. You can carry on.', rule: more.text }[kind];
+    if (text && text !== last && !more.quiet) ui.say(text); last = text ?? last;
   }
-  if (kind === 'offline') box.innerHTML = line(ui.icon('alert', 'sm'), 'We cannot check this right now. Carry on, we check it when you save.') + '<div class="offers"><button type="button" class="ui-btn ui-btn--sm" id="again">Check again</button></div>';
-  // Read aloud: the answer only, not every "Checking"
-  const text = { free: `${name} is free`, taken: `${more.late ? `Somebody took ${name} a moment ago` : `${name} is taken`}. ${more.ideas?.length ?? 0} free ones below.`, offline: 'We cannot check this right now. You can carry on.' }[kind];
-  if (text && text !== last && !more.quiet) hf.announce(text); last = text ?? last;
+  async function check(name, { saving, quiet } = {}) {
+    const mine = ++ticket; clearTimeout(timer); const old = known.get(name);
+    if (old && !saving) return answer(old.free ? 'free' : 'taken', name, { ...old, quiet });
+    answer('checking', name);
+    try {
+      const r = await ask(name, saving, reach); if (mine !== ticket) return; // an answer to an older question is dropped
+      known.set(name, r); answer(r.free ? 'free' : 'taken', name, { ...r, quiet, late: saving && !r.free && old?.free });
+    } catch { if (mine === ticket) answer('offline', name, { quiet }); }
+  }
+  const tooLong = () => answer('rule', '', { text: `Up to ${MAX} characters. Take out ${el.value.length - MAX}.` });
+  el.oninput = () => {
+    delete at.dataset.stay; const pos = clean(el.value.slice(0, el.selectionStart)).length, v = clean(el.value); if (v !== el.value) { el.value = v; el.setSelectionRange(pos, pos); }
+    ++ticket; clearTimeout(timer); if (v.length > MAX) return tooLong(); answer('idle');
+    const name = v.replace(/[.-]$/, ''); if (name.length >= MIN) timer = setTimeout(() => check(name), PAUSE);
+  };
+  el.onblur = () => { if (trim() && el.value.length < MIN) answer('rule', '', { text: `Use at least ${MIN} characters.` }); };
+  box.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; el.focus(); if (b.dataset.name) { const name = b.dataset.name; el.value = name; known.set(name, { free: true, ideas: ideasFor(name) }); check(name); } else { reach = true; delete at.dataset.stay; check(el.value); } };
+  const start = at.dataset.check; el.value = start;
+  if (at.dataset.stay) answer(at.dataset.stay, start, { quiet: true }); else if (start) { known.set(start, { free: !TAKEN.has(start), ideas: ideasFor(start) }); check(start, { quiet: true }); } else answer('idle');
+  return { el, check, set(v) { el.value = v; }, async save() {
+    const name = trim(); if (name.length < MIN) { answer('rule', '', { text: name ? `Use at least ${MIN} characters.` : 'Choose a username.' }); el.focus(); return ''; }
+    if (name.length > MAX || now === 'taken') { el.focus(); return ''; }
+    await check(name, { saving: true, quiet: false }); if (now === 'free') return `Your username is ${name}.`; if (now === 'offline') return 'Not saved yet: no connection. Your text is still here.'; el.focus(); return '';
+  } };
 }
-async function check(name, { saving, quiet } = {}) {
-  const mine = ++ticket; clearTimeout(timer); const old = known.get(name);
-  if (old && !saving) return answer(old.free ? 'free' : 'taken', name, { ...old, quiet });
-  answer('checking', name);
-  try {
-    const r = await ask(name, saving); if (mine !== ticket) return; // an answer to an older question is dropped
-    known.set(name, r); r.ideas.forEach((n) => known.set(n, { free: true, ideas: [] })); answer(r.free ? 'free' : 'taken', name, { ...r, quiet, late: saving && !r.free && old?.free });
-  } catch { if (mine === ticket) answer('offline', name, { quiet }); }
-}
-function later() {
-  ++ticket; clearTimeout(timer); rule(); answer('idle'); $('#said').textContent = ''; const name = addr.value;
-  if (name.length > MAX) return rule(tooLong(name.length)); // this is sure without asking
-  if (name.replace(/-$/, '').length >= MIN) timer = setTimeout(() => check(name.replace(/-$/, '')), PAUSE);
-}
-/* What cannot stand in an address is changed on its way in, through the browser's own typing, so undo keeps working */
-const put = (text) => document.execCommand('insertText', false, text);
-addr.onbeforeinput = (e) => {
-  if (e.isComposing || !/^insert(Text|FromPaste)$/.test(e.inputType) || !e.data) return;
-  const before = addr.value.slice(0, addr.selectionStart), whole = clean(before + (before ? e.data : bare(e.data)));
-  const piece = whole.startsWith(before) ? whole.slice(before.length) : e.data; if (piece === e.data) return;
-  e.preventDefault(); if (piece) put(piece);
+const all = [...document.querySelectorAll('[data-check]')].map((at, i) => checker(at, `user-${i}`)), one = all.at(-1);
+const form = document.querySelector('form'), done = document.getElementById('done'), go = form.querySelector(':scope > .ui-btn');
+form.addEventListener('input', () => { done.textContent = ''; });
+form.onsubmit = async (e) => {
+  e.preventDefault(); if (go.getAttribute('aria-busy') === 'true') return; done.textContent = ''; go.setAttribute('aria-busy', 'true');
+  const text = await one.save(); go.removeAttribute('aria-busy'); if (text) { done.innerHTML = `${text.startsWith('Not') ? '' : ui.icon('check-circle')}<span>${text}</span>`; ui.say(text); }
 };
-addr.oninput = () => {
-  const at = clean(addr.value.slice(0, addr.selectionStart)).length, v = clean(addr.value); if (v !== addr.value) { addr.value = v; addr.setSelectionRange(at, at); }
-  own = !!v; later();
-};
-addr.onblur = () => { addr.value = addr.value.replace(/-$/, ''); if (addr.value && addr.value.length < MIN) { rule(`Use at least ${MIN} characters.`); hf.announce(`Use at least ${MIN} characters.`); } };
-title.oninput = () => { if (!own) { addr.value = short(clean(title.value)).replace(/-$/, ''); later(); } }; // follows the name until somebody writes their own
-box.onclick = (e) => {
-  const b = e.target.closest('button'); if (!b) return; addr.focus();
-  if (b.dataset.name) { const name = b.dataset.name; addr.select(); if (!put(name)) addr.value = name; own = true; check(name); } else { reach = true; check(addr.value); }
-};
-$('form').onsubmit = async (e) => {
-  e.preventDefault(); if (go.getAttribute('aria-busy') === 'true') return; const name = addr.value.replace(/-$/, ''); addr.value = name;
-  if (name.length < MIN) { rule(name ? `Use at least ${MIN} characters.` : 'Choose an address for the page.'); return addr.focus(); }
-  if (name.length > MAX) { rule(tooLong(name.length)); return addr.focus(); }
-  if (now === 'taken') return addr.focus();
-  go.setAttribute('aria-busy', 'true'); await check(name, { saving: true, quiet: true }); go.removeAttribute('aria-busy');
-  if (now === 'taken') { addr.focus(); return; }
-  const done = now === 'free'; const text = done ? `The page is open at larkrise.example/${name}` : 'Not opened yet, because we cannot be reached. What you typed is still here.';
-  $('#said').innerHTML = `${done ? ui.icon('check-circle') : ''}<span>${text}</span>`; hf.announce(text);
-};
-
-/* Demo states */
-rule(); answer('idle');
-const fill = (t, a) => { title.value = t; addr.value = a ?? clean(t); };
-if (state === 'taken') { fill('Grandad’s Bramley'); known.set(addr.value, { free: false, ideas: ['grandads-bramley-14', 'grandads-bramley-by-the-hives'] }); known.set('grandads-bramley-14', { free: true, ideas: [] }); known.set('grandads-bramley-by-the-hives', { free: true, ideas: [] }); check(addr.value, { quiet: true }); }
-if (state === 'free') { fill('Marsh & Okonedo', 'marsh-okonedo'); known.set('marsh-okonedo', { free: true, ideas: [] }); check(addr.value, { quiet: true }); }
-if (state === 'checking') { fill('Granny Wren’s apple tree'); check(addr.value); }
-if (state === 'offline') { fill('Granny Wren’s apple tree'); answer('offline', addr.value, { quiet: true }); }
+if (ui.state === 'taken-on-save') { one.set('priya.r'); known.set('priya.r', { free: true, ideas: [] }); one.save(); }
 </script>
 </body>
 </html>

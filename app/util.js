@@ -24,3 +24,6 @@ export async function copyText(text, done) {
   }
   toast(done);
 }
+
+/** "Inbox pages, on a watch" */
+export const ON = { watch: 'on a watch', phone: 'on a phone', foldable: 'on a foldable', tablet: 'on a tablet', desktop: 'on a desktop', car: 'in a car', tv: 'on a TV', console: 'on a games console', spatial: 'in a headset', kiosk: 'at a kiosk', home: 'on a home display', eink: 'on e-ink', terminal: 'in a terminal', panel: 'on an instrument panel' };

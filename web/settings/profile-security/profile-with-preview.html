@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile form with preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  :is(h1, h2, h3):focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .page { width: 100%; max-width: 824px; margin-inline: auto; padding: 40px 32px 56px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .page { max-width: 1064px; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); margin-bottom: 28px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: start; }
+  .views { display: none; }
+  .form { display: grid; gap: var(--sp-6); }
+
+  /* A photo is a picture inside a round window. Position and size are percentages, so one crop fits every size. */
+  .face { position: relative; display: inline-block; flex: none; width: var(--s); height: var(--s); border-radius: 50%; overflow: hidden; background: var(--surface-2); }
+  .face > *, .crop__frame > .pic { position: absolute; display: block; max-width: none; }
+  .ui-avatar.big { --_s: var(--s); font-size: calc(var(--s) * .34); }
+
+  .photo { display: flex; align-items: center; gap: var(--sp-5); min-height: 88px; }
+  .photo__do { display: grid; gap: 8px; justify-items: start; }
+  .photo__do .ui-help { margin: 0; }
+  .crop { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-5) var(--sp-6); align-items: end; }
+  .crop__frame { position: relative; width: 240px; height: 240px; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); cursor: grab; touch-action: none; user-select: none; } .crop__frame:active { cursor: grabbing; }
+  .crop__frame::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 80px color-mix(in srgb, var(--surface) 68%, transparent); outline: 1.5px solid var(--surface); outline-offset: -1.5px; pointer-events: none; }
+  .crop__side { display: grid; gap: var(--sp-4); }
+  .zoom { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .count { font-variant-numeric: tabular-nums; }
+
+  .see { position: sticky; top: 40px; display: grid; gap: var(--sp-3); }
+  .see__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 32px; }
+  .stage { padding: 28px 24px; border-radius: var(--r-lg); background: var(--bg); min-height: 330px; display: grid; align-content: center; }
+  .card { display: grid; gap: var(--sp-4); padding: 20px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); }
+  .card__who { display: flex; align-items: center; gap: 14px; } .card__who > div { min-width: 0; }
+  .card__name { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; text-wrap: balance; }
+  .card__role { color: var(--text-muted); overflow-wrap: anywhere; }
+  .card__about { text-wrap: pretty; overflow-wrap: anywhere; }
+  .facts { display: grid; gap: 8px; margin: 0; padding: 14px 0 0; list-style: none; border-top: 1px solid var(--line); } .facts li { display: flex; gap: 10px; align-items: center; } .facts .ui-icon { color: var(--text-muted); }
+  .chat { display: grid; gap: 6px; }
+  .chat .ui-bubble { max-width: none; justify-self: start; } .chat__who { display: flex; gap: 10px; align-items: center; margin-top: 14px; } .chat__who > div { min-width: 0; overflow-wrap: anywhere; } .chat__who b { font-weight: var(--fw-strong); }
+  .chat .them { justify-self: end; }
+  .notes { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .notes li { display: flex; gap: 8px; } .notes .ui-icon { margin-top: 2px; }
+
+  .bar { position: sticky; bottom: 0; z-index: 4; border-top: 1px solid var(--line-press); background: var(--surface); }
+  .bar .ui-savebar { position: static; border: 0; max-width: 1064px; margin-inline: auto; padding: 10px 32px; min-height: 60px; } .bar p { display: flex; align-items: center; gap: 8px; } .bar .is-good { color: var(--good); }
+  @media (max-width: 980px) { .cols { gap: 40px; grid-template-columns: minmax(0, 1fr) 320px; } .stage { padding: 20px 16px; } }
+  @media (max-width: 860px) {
+    .page { min-height: calc(100dvh - 61px); } .bar .ui-savebar { padding-inline: 16px; }
+    .views { display: inline-flex; } .cols { grid-template-columns: minmax(0, 1fr); } .see { position: static; }
+    [data-view="edit"] .see, [data-view="preview"] .form { display: none; }
+    .see__title { display: none; } .see .ui-segment { width: 100%; } .see .ui-segment > button { flex: 1; }
+  }
+  @media (max-width: 640px) { .top { margin-bottom: 20px; } .top .lead { display: none; } .crop { grid-template-columns: minmax(0, 1fr); } .crop__frame { justify-self: center; width: min(300px, 100%); height: auto; aspect-ratio: 1; } .crop .acts > * { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page" data-view="edit" id="page">
+  <header class="top"><div><h1>Your profile</h1><p class="lead">How your team and your customers see you.</p></div>
+    <span class="ui-segment views" role="group" aria-label="Show" id="views"><button type="button" aria-pressed="true" data-value="edit">Edit</button><button type="button" aria-pressed="false" data-value="preview">Preview</button></span></header>
+  <div class="cols">
+    <form class="form" id="form" novalidate>
+      <div id="photo"></div>
+      <div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="full">Full name</label><input class="ui-input" id="full" autocomplete="name" aria-describedby="full-e"><p class="ui-error" id="full-e" hidden></p></div>
+        <div class="ui-field is-half"><label class="ui-label" for="shown">Name customers see</label><input class="ui-input" id="shown" autocomplete="nickname"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="role">Job title</label><input class="ui-input" id="role" autocomplete="organization-title"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" type="tel" autocomplete="tel"></div>
+        <div class="ui-field is-half"><label class="ui-label" for="vis">Who can see your phone</label><span class="ui-select"><select id="vis"><option value="team">Everyone in the team</option><option value="owners">Store owners only</option><option value="me">Only you</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="about">About you <span class="ui-label__hint count" id="about-n"></span></label><textarea class="ui-textarea" id="about" rows="3" aria-describedby="about-e"></textarea><p class="ui-error" id="about-e" hidden></p></div>
+      </div>
+    </form>
+    <section class="see" aria-label="Preview">
+      <div class="see__head"><h2 class="see__title">Preview</h2><span class="ui-segment" role="group" aria-label="Seen by" id="by"><button type="button" aria-pressed="true" data-value="team">Your team</button><button type="button" aria-pressed="false" data-value="customers">Customers</button></span></div>
+      <div class="stage" id="stage"></div>
+      <ul class="notes" id="notes"></ul>
+    </section>
+  </div>
+</main>
+<div class="bar" id="bar" hidden><div class="ui-savebar"><p id="msg"></p><button class="ui-btn ui-btn--ghost" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary" type="submit" form="form" id="save" data-ui-key="mod+s"><span>Save</span></button></div></div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose a photo">
+<div class="ui-menu ui-menu--sheet" id="ways" popover>
+  <button class="ui-menu__item" id="w-file" type="button"><i data-ui-icon="upload"></i><span>Upload a photo</span></button>
+  <button class="ui-menu__item" id="w-staff" type="button"><i data-ui-icon="user"></i><span>Use staff directory photo</span></button>
+  <button class="ui-menu__item" id="w-crop" type="button"><i data-ui-icon="scissors"></i><span>Move or zoom this photo</span></button>
+  <div class="ui-menu__sep" id="w-sep"></div>
+  <button class="ui-menu__item ui-menu__item--danger" id="w-none" type="button"><i data-ui-icon="trash"></i><span>Remove photo</span></button>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="staff" viewBox="0 0 400 320">
+  <g style="--w:var(--on-primary);--hair:color-mix(in oklab,var(--c2) 62%,var(--c3));--skin:color-mix(in oklab,var(--c2) 34%,var(--w));--skin2:color-mix(in oklab,var(--c2) 48%,var(--w))">
+  <rect width="400" height="320" style="fill:color-mix(in oklab,var(--c1) 22%,var(--w))"/>
+  <path d="M0 0h150v210H0z" style="fill:color-mix(in oklab,var(--c1) 9%,var(--w))"/><path d="M72 0h7v210h-7zM0 104h150v7H0z" style="fill:color-mix(in oklab,var(--c1) 30%,var(--w))"/>
+  <path d="M292 92h108v8H292zM292 190h108v8H292z" style="fill:color-mix(in oklab,var(--c1) 48%,var(--w))"/><path d="M308 48h34v44h-34zM348 60h40v32h-40zM304 150h52v40h-52zM362 138h26v52h-26z" style="fill:color-mix(in oklab,var(--c4) 42%,var(--w))"/>
+  <path d="M130 172c-8-72 18-122 72-122s82 48 74 122c-2 26 6 42 12 58H120c6-16 13-34 10-58z" style="fill:var(--hair)"/>
+  <path d="M92 320c4-58 42-78 82-86h54c40 8 78 28 84 86z" style="fill:color-mix(in oklab,var(--c6) 78%,var(--c1))"/>
+  <path d="M176 196h50v36c0 16-12 26-25 26s-25-10-25-26z" style="fill:var(--skin2)"/>
+  <path d="M152 136c0-36 20-58 49-58s49 22 49 58c0 42-20 72-49 72s-49-30-49-72z" style="fill:var(--skin)"/>
+  <path d="M146 146c-6-46 18-78 56-78 36 0 58 28 54 76-8-10-14-24-17-38-22 14-58 20-76 16-6 6-12 14-17 24z" style="fill:var(--hair)"/>
+  <g style="stroke:var(--hair);fill:none;stroke-width:4;stroke-linecap:round"><path d="M173 146v5M229 146v5M186 178c8 9 22 9 30 0"/></g>
+  </g></symbol></svg>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  /* An error sits under its field and is read out with it. */
+  const wrong = (input, text) => { const e = id(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? I('alert', 'sm') + '<span>' + esc(text) + '</span>' : ''; if (text) { input.focus(); ui.say(text); } return !!text; };
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+  const FIELDS = ['full', 'shown', 'role', 'phone', 'vis', 'about'], NAMES = { full: 'full name', shown: 'name customers see', role: 'job title', phone: 'phone', vis: 'who sees your phone', about: 'about you', photo: 'photo' };
+  const STAFF = { src: '#staff', r: 1.25, x: -34.5, y: -10, z: 1.35 }, MAX = 160;
+  let saved = { full: 'Olivia Bennett', shown: 'Olivia', role: 'Customer support lead', phone: '02 5550 0186', vis: 'owners', about: 'I look after returns and large orders. Monday to Thursday, 8 am to 4 pm.', photo: STAFF };
+  if (ui.state === 'no-photo') saved = { ...saved, photo: null, role: '', about: '', phone: '' };
+  if (ui.state === 'long-name') saved = { ...saved, full: 'Alexandra Konstantinopoulos-Fairweather', shown: 'Alexandra', role: 'Customer support and returns coordinator, Asia Pacific', photo: null };
+  let draft = { ...saved }, was = null, crop = null, by = 'team';
+
+  const initials = (n) => { const w = n.trim().split(/\s+/); return ((w[0]?.[0] ?? '') + (w.length > 1 ? w.at(-1)[0] : '')).toUpperCase(); };
+  const box = (p) => `width:${p.z * Math.max(1, p.r) * 100}%;height:${p.z * Math.max(1, 1 / p.r) * 100}%;left:${p.x}%;top:${p.y}%`;
+  const pic = (p) => p.src === '#staff' ? `<svg class="pic" style="${box(p)}" aria-hidden="true"><use href="#staff"/></svg>` : `<img class="pic" alt="" draggable="false" src="${p.src}" style="${box(p)}">`;
+  const face = (p, name, size) => p ? `<span class="face" style="--s:${size}px">${pic(p)}</span>` : name.trim() ? `<span class="ui-avatar ui-avatar--3 big" style="--s:${size}px" aria-hidden="true">${esc(initials(name))}</span>` : `<span class="ui-avatar big" style="--s:${size}px" aria-hidden="true">${I('user')}</span>`;
+  /* The window must stay covered by the picture. */
+  const keep = (p) => { const w = p.z * Math.max(1, p.r) * 100, h = p.z * Math.max(1, 1 / p.r) * 100; p.x = Math.min(0, Math.max(100 - w, p.x)); p.y = Math.min(0, Math.max(100 - h, p.y)); return p; };
+  const centred = (src, r) => keep({ src, r, z: 1, x: (1 - Math.max(1, r)) * 50, y: (1 - Math.max(1, 1 / r)) * 50 });
+
+  function preview() {
+    const p = crop ?? draft.photo, d = draft, name = d.full.trim(), shown = d.shown.trim() || name.split(' ')[0];
+    if (by === 'team') id('stage').innerHTML = `<div class="card"><div class="card__who">${face(p, d.full, 64)}<div><p class="card__name">${esc(name || 'Your name')}</p>${d.role.trim() ? `<p class="card__role">${esc(d.role)}</p>` : ''}</div></div>${d.about.trim() ? `<p class="card__about">${esc(d.about)}</p>` : ''}<ul class="facts">${d.phone.trim() && d.vis === 'team' ? `<li>${I('phone', 'sm')}<span class="ui-num">${esc(d.phone)}</span></li>` : ''}<li>${I('clock', 'sm')}<span>2:14 pm in Sydney</span></li></ul></div>`;
+    else id('stage').innerHTML = `<div class="chat"><div class="ui-bubble ui-bubble--me them">Hi, has order 1042 left yet?</div><div class="chat__who">${face(p, d.full, 40)}<div><b>${esc(shown || 'Your name')}</b><p class="ui-small ui-muted">Northfield Supply Co.</p></div></div><div class="ui-bubble">Yes, it left our warehouse this morning. You will have it on Wednesday.</div></div>`;
+    const n = [];
+    if (by === 'team' && d.phone.trim() && d.vis !== 'team') n.push(['lock', d.vis === 'owners' ? 'Your phone is hidden here. Only store owners see it.' : 'Your phone is hidden here. Only you see it.']);
+    if (by === 'customers') n.push(['lock', 'Customers never see your full name, job title or phone.']);
+    if (!d.photo && !crop) n.push(['info', 'Without a photo, people see your initials.']);
+    id('notes').innerHTML = n.map(([i, t]) => `<li>${I(i, 'sm')}<span>${t}</span></li>`).join('');
+  }
+  function photo(focus) {
+    const at = id('photo');
+    if (!crop) {
+      at.innerHTML = `<div class="photo">${face(draft.photo, draft.full, 88)}<div class="photo__do"><button class="ui-btn" type="button" id="change" data-ui-menu="ways">${draft.photo ? 'Change photo' : 'Add a photo'}${I('chevron-down', 'sm')}</button><p class="ui-help" id="photo-h">JPG, PNG or WebP, up to 10 MB</p><p class="ui-error" id="photo-e" role="alert" hidden></p></div></div>`;
+      if (focus) id('change').focus();
+      return;
+    }
+    at.innerHTML = `<div class="crop" role="group" aria-label="Position your photo"><div class="crop__frame" id="frame" tabindex="0" role="application" aria-label="Your photo. Drag to move it, or use the arrow keys. Plus and minus zoom.">${pic(crop)}</div><div class="crop__side"><p class="ui-muted ui-small">Drag the photo to move it. The circle is what people see.</p>
+      <div class="ui-field"><label class="ui-label" for="zoom">Zoom</label><div class="zoom">${I('image', 'sm')}<input class="ui-range" type="range" id="zoom" min="100" max="300" step="5" value="${crop.z * 100}">${I('image')}</div></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="use">Use photo</button><button class="ui-btn" type="button" id="no">Cancel</button></div></div></div>`;
+    const frame = id('frame'), zoom = id('zoom'); let from = null;
+    const move = () => { keep(crop); frame.firstElementChild.style.cssText = box(crop); preview(); };
+    const zoomTo = (z) => { z = Math.min(3, Math.max(1, z)); const k = z / crop.z; crop.x = 50 - (50 - crop.x) * k; crop.y = 50 - (50 - crop.y) * k; crop.z = z; zoom.value = z * 100; ui.emit(zoom, 'input'); move(); };
+    frame.onpointerdown = (e) => { from = { x: e.clientX, y: e.clientY, cx: crop.x, cy: crop.y }; frame.setPointerCapture(e.pointerId); };
+    frame.onpointermove = (e) => { if (!from) return; const s = frame.clientWidth / 100; crop.x = from.cx + (e.clientX - from.x) / s; crop.y = from.cy + (e.clientY - from.y) / s; move(); };
+    frame.onpointerup = frame.onpointercancel = () => { from = null; };
+    frame.addEventListener('wheel', (e) => { e.preventDefault(); zoomTo(crop.z - e.deltaY / 400); }, { passive: false });
+    frame.onkeydown = (e) => { const d = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] }[e.key]; if (d) { crop.x += d[0]; crop.y += d[1]; move(); } else if (e.key === '+' || e.key === '=') zoomTo(crop.z + .1); else if (e.key === '-') zoomTo(crop.z - .1); else if (e.key === 'Enter') id('use').click(); else return; e.preventDefault(); };
+    zoom.addEventListener('input', (e) => { if (e.isTrusted) zoomTo(zoom.value / 100); });
+    id('use').onclick = () => { draft.photo = crop; crop = null; draw(true); };
+    id('no').onclick = () => { crop = null; draw(true); };
+    at.onkeydown = (e) => { if (e.key === 'Escape' && crop) { e.stopPropagation(); id('no').click(); } };
+    if (focus) frame.focus();
+  }
+  const changed = () => Object.keys(NAMES).filter((k) => draft[k] !== saved[k]);
+  function bar(done) {
+    const c = changed(); if (c.length) was = null;
+    const show = !crop && (c.length > 0 || !!was);
+    id('bar').hidden = !show; id('save').hidden = !!was && !c.length; id('undo').textContent = was && !c.length ? 'Undo' : 'Discard';
+    id('msg').innerHTML = c.length ? (c.length > 2 ? `${c.length} changes not saved` : `Not saved: ${c.map((k) => NAMES[k]).join(' and ')}`) : was ? `<span class="is-good">${I('check-circle')}</span><span>Saved. People see it now.</span>` : '';
+    if (done) ui.say('Saved. People see it now.');
+  }
+  function draw(focus) { FIELDS.forEach((k) => { if (id(k).value !== draft[k]) id(k).value = draft[k]; }); count(); photo(focus); preview(); bar(); }
+  const count = () => { const n = MAX - draft.about.length; id('about-n').textContent = n < 0 ? `${-n} too many` : n <= 40 ? `${n} left` : `Up to ${MAX} characters`; };
+  FIELDS.forEach((k) => id(k).addEventListener('input', () => { draft[k] = id(k).value; if (id(k).hasAttribute('aria-invalid')) wrongQuiet(k); if (k === 'about') count(); if (k === 'full' && !draft.photo && !crop) photo(); preview(); bar(); }));
+  const wrongQuiet = (k) => { id(k).removeAttribute('aria-invalid'); id(k + '-e').hidden = true; };
+  id('form').onsubmit = async (e) => {
+    e.preventDefault(); if (crop || !changed().length) return;
+    const long = draft.about.length - MAX; let bad = false;
+    if (long > 0) bad = wrong(id('about'), `Take out ${long} ${long === 1 ? 'character' : 'characters'}. There is room for ${MAX}.`);
+    if (!draft.full.trim()) bad = wrong(id('full'), 'Type your name, so your team knows who you are.');
+    if (bad) { view('edit'); return; }
+    await busy(id('save')); was = saved; saved = { ...draft }; bar(true);
+  };
+  id('undo').onclick = () => { if (was && !changed().length) { saved = was; was = null; draft = { ...saved }; draw(); ui.say('Your old profile is back.'); } else { draft = { ...saved }; wrongQuiet('full'); wrongQuiet('about'); draw(); ui.say('Changes discarded.'); } id('full').focus({ preventScroll: true }); };
+
+  const start = (p) => { crop = { ...p }; photo(true); preview(); bar(); };
+  const refuse = (t) => { const e = id('photo-e'); id('photo-h').hidden = true; e.hidden = false; e.innerHTML = I('alert', 'sm') + `<span>${esc(t)}</span>`; };
+  id('ways').addEventListener('beforetoggle', () => { const none = !draft.photo; ['w-crop', 'w-none', 'w-sep'].forEach((k) => { id(k).hidden = none; }); id('w-staff').hidden = draft.photo?.src === '#staff'; });
+  id('w-file').onclick = () => { id('file').value = ''; id('file').click(); };
+  id('w-staff').onclick = () => start(STAFF);
+  id('w-crop').onclick = () => start(draft.photo);
+  id('w-none').onclick = () => { draft.photo = null; draw(true); };
+  id('file').onchange = () => {
+    const f = id('file').files[0]; if (!f) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) return refuse('That is not a photo we can use. Choose a JPG, PNG or WebP file.');
+    if (f.size > 10e6) return refuse(`That file is ${Math.round(f.size / 1e6)} MB. Choose one under 10 MB.`);
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onload = () => img.naturalWidth < 200 || img.naturalHeight < 200 ? refuse('That photo is too small and would look blurred. Choose one of at least 200 by 200 pixels.') : start(centred(url, img.naturalWidth / img.naturalHeight));
+    img.onerror = () => refuse('That file could not be opened. Try another photo.'); img.src = url;
+  };
+  const view = (v) => { id('page').dataset.view = v; $$('#views button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+  id('views').addEventListener('ui:change', (e) => view(e.detail.value));
+  id('by').addEventListener('ui:change', (e) => { by = e.detail.value; preview(); });
+
+  draw();
+  if (ui.state === 'editing') { draft = { ...draft, role: 'Head of customer support', vis: 'team' }; draw(); }
+  if (ui.state === 'crop') start(STAFF);
+  if (ui.state === 'saved') { was = { ...saved, role: 'Customer support' }; bar(); }
+  if (ui.state === 'customers') { $('#by [data-value=customers]').click(); view('preview'); by = 'customers'; preview(); $$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); }
+  if (ui.state === 'wrong') { draft = { ...draft, full: '' }; draw(); wrong(id('full'), 'Type your name, so your team knows who you are.'); }
+})();
+</script>
+</body>
+</html>

@@ -1,42 +1,29 @@
 <!doctype html>
-<html lang="en-GB" data-today="2026-12-28">
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text field with templates</title>
+<title>Textarea with templates</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  /* The same small setting for every option of this type */
-  .frame { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
-  .tree { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
-  .tree > svg { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
-  .tree h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .tree p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
-  .fields { display: grid; gap: 24px; padding: 24px; }
-  .fields .ui-help, .fields .ui-error { min-height: 18px; }
-  .ui-label { justify-content: flex-start; }
-  .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
-  .said { margin: 0; display: flex; align-items: flex-start; gap: 6px; flex: 1 1 200px; min-width: 0; }
-  .said:empty { display: none; }
-  .said .ui-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--good); }
-  @media (max-width: 640px) {
-    body { background: var(--surface); }
-    .frame { padding: 0; } .frame > .ui-card { border: 0; border-radius: 0; }
-    .tree, .fields, .actions { padding-inline: 16px; }
-    .actions > .ui-btn { --_h: var(--h-xl); flex: 1 1 auto; font-size: var(--fs-16); } .said { flex-basis: 100%; }
-  }
-  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; } .top > div { display: grid; gap: 6px; min-width: 0; }
+  body { background: var(--surface); }
+  .stage { max-width: 640px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 440px; margin: 0 auto; display: grid; gap: 20px; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .one > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); } }
+  .one { max-width: 560px; gap: 16px; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
   /* The words sit in a normal text box. A copy behind it sets the height and tints the blanks. */
   .grow { position: relative; display: grid; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); }
   .grow:hover { border-color: var(--text-muted); } .grow:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   .grow.is-bad { border-color: var(--bad); } .grow.is-bad:focus-within { box-shadow: inset 0 0 0 1px var(--bad); }
   .grow > * { grid-area: 1 / 1; min-width: 0; margin: 0; padding: 10px 12px; border: 0; font: var(--fw-regular) var(--fs-14)/24px var(--font-ui); letter-spacing: normal; white-space: pre-wrap; overflow-wrap: break-word; }
-  .grow > div { min-height: 188px; visibility: hidden; }
+  .grow > div { min-height: 164px; visibility: hidden; }
   .grow mark { all: unset; visibility: visible; color: transparent; border-radius: 3px; background: color-mix(in oklab, var(--accent) 12%, var(--surface)); box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--accent) 55%, var(--surface)); }
   .grow.is-bad mark { background: color-mix(in oklab, var(--bad) 11%, var(--surface)); box-shadow: inset 0 -2px 0 var(--bad); }
   .grow > textarea { position: relative; width: 100%; height: 100%; background: none; color: inherit; resize: none; outline: 0; overflow: hidden; }
@@ -46,43 +33,38 @@
   @media (max-width: 640px) {
     .top { flex-direction: column; align-items: stretch; } .grow > * { font-size: 16px; } .below { min-height: 40px; } .below .ui-kbd { display: none; }
   }
+  .done { margin: 0; display: flex; gap: 6px; align-items: center; min-height: 20px; } .done .ui-icon { color: var(--good); }
 </style>
 </head>
 <body>
-<main class="frame">
+<main class="stage">
 <!-- handfeel:component:start -->
-<form class="ui-card" aria-labelledby="h" novalidate>
-  <header class="tree">
-    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
-    <div><h1 id="h">Visit note for tree 14</h1><p>Adopted by Odile Marsh, who gets this note by email</p></div>
-  </header>
-  <div class="fields">
-    <div class="ui-field">
-      <div class="top"><div><label class="ui-label" for="note">What you did and saw</label><p class="ui-help" id="note-msg"></p></div>
-        <button type="button" class="ui-btn" data-ui-menu="tpl" data-ui-align="end">Start from a template<i data-ui-icon="chevron-down sm"></i></button></div>
-      <div class="grow"><div aria-hidden="true"></div><textarea id="note" name="note" rows="1" spellcheck="true" aria-describedby="note-msg note-left"></textarea></div>
-      <div class="below" id="below"></div><span class="ui-sr" id="note-left"></span>
-    </div>
+<form class="one" aria-label="Message to Priya" novalidate>
+  <div class="ui-field">
+    <div class="top"><label class="ui-label" for="note">Message to Priya</label>
+      <button type="button" class="ui-btn" data-ui-menu="tpl" data-ui-align="end"><i data-ui-icon="file sm"></i>Templates<i data-ui-icon="chevron-down sm"></i></button></div>
+    <div class="grow"><div aria-hidden="true"></div><textarea id="note" rows="1" spellcheck="true" aria-describedby="note-msg note-left"></textarea></div>
+    <div class="below" id="below"></div><p class="ui-help" id="note-msg"></p><span class="ui-sr" id="note-left"></span>
   </div>
-  <div class="actions"><button class="ui-btn ui-btn--primary ui-btn--lg">Send to Odile</button><p class="said" id="said"></p></div>
+  <div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg">Send message</button><p class="done" id="done"></p></div>
 </form>
 <div class="ui-menu" id="tpl" popover aria-label="Templates"></div>
 <!-- handfeel:component:end -->
 </main>
 <script>
 const $ = (s, r = document) => r.querySelector(s);
-/* What is known is written in already: the tree, today's date, who writes. Only the rest is a blank. */
-const DAY = 'Monday 28 December', SIGN = '\n\nKit, for the Larkrise gardeners';
+/* What is known is written in already: the customer, the order, who writes. Only the rest is a blank. */
+const SIGN = '\n\nKind regards,\nSam, Harrow Street Supplies';
 const TEMPLATES = [
-  ['Routine visit', 'How it looks, what is next', `Hello Odile,\n\nI visited tree 14 on ${DAY}. It looks [state of the tree]. I noticed [what you saw].\n\nNext I will [next job] [when].${SIGN}`],
-  ['Pruned', 'What came off and why', `Hello Odile,\n\nI pruned tree 14 on ${DAY}. I took out [which branches], mostly [reason]. The cuts look raw now and will close over in spring.${SIGN}`],
-  ['Something is wrong', 'What it is and how bad', `Hello Odile,\n\nOn ${DAY} I found [the problem] on tree 14. It is [how bad]. We will [next job] [when], and I will write again after that.${SIGN}`],
-  ['Ready to pick', 'Day, time, what to bring', `Hello Odile,\n\nThe apples on tree 14 are ready. Come on [day] from [time]. Please bring [what to bring].${SIGN}`],
+  ['Order delayed', 'Reason, new date', `Hi Priya,\n\nOrder #4182 is running late because of [reason]. We now expect to deliver it on [new date].\n\nIf that is too late, [what we offer].${SIGN}`],
+  ['Refund sent', 'Amount, when it arrives', `Hi Priya,\n\nWe have refunded [amount] for order #4182. It should reach your account [when].${SIGN}`],
+  ['Item out of stock', 'Item, what to do instead', `Hi Priya,\n\nSorry, [item] in order #4182 is out of stock. We can [what you suggest]. Is that all right?${SIGN}`],
+  ['Payment reminder', 'Invoice, amount', `Hi Priya,\n\nInvoice [invoice number] for [amount] is still open. Could you pay it by [new date]?${SIGN}`],
 ];
-const CHOICES = { 'state of the tree': ['healthy', 'a little tired', 'ill'], when: ['in January', 'in early spring', 'after the harvest'], reason: ['dead wood', 'crossing branches', 'to let light in'], 'how bad': ['nothing to worry about', 'worth watching', 'serious'] };
+const CHOICES = { reason: ['a delay at our supplier', 'bad weather', 'a stock error'], 'what we offer': ['we can cancel it for free', 'we can send part of it now'], 'what you suggest': ['send a similar one', 'refund you in full', 'send it in January'], when: ['within 3 working days', 'by the end of next week'] };
 const LABELS = [...new Set(TEMPLATES.flatMap(([, , t]) => [...t.matchAll(/\[([^\]]+)\]/g)].map((m) => m[1])))];
 const BLANK = new RegExp(`\\[(${LABELS.join('|')})\\]`, 'g'); // brackets that somebody types are only brackets
-const HINT = 'Write it yourself or fill in a template.';
+const HINT = 'Write it yourself, or pick a template and fill in the blanks.';
 
 const area = $('#note'), copy = $('.grow > div'), box = $('.grow'), below = $('#below'), msg = $('#note-msg');
 let fresh = null, refused = false, used = false; // fresh: the text as a template left it, so that another one may replace it
@@ -113,18 +95,18 @@ function foot() {
   if (options) below.innerHTML = `<span>${b.label[0].toUpperCase()}${b.label.slice(1)}</span>${options.map((o) => `<button type="button" class="ui-btn ui-btn--sm" data-say="${o}">${o}</button>`).join('')}`;
   else if (all.length) below.innerHTML = `<span>${all.length} ${all.length === 1 ? 'blank' : 'blanks'} left</span><button type="button" class="ui-btn ui-btn--sm" data-next>Next blank<kbd class="ui-kbd">Tab</kbd></button>`;
   else below.innerHTML = used && area.value.trim() ? `${ui.icon('check', 'sm')}<span>No blanks left</span>` : '';
-  if (options) hf.announce(`${b.label}: ${options.join(', ')}. Arrow down to choose, or type your own.`);
+  if (options) ui.say(`${b.label}: ${options.join(', ')}. Arrow down to choose, or type your own.`);
 }
 function insert(text) {
   const v = area.value; let from = area.selectionStart, to = area.selectionEnd, add = text;
   if (!v.trim() || v === fresh) { from = 0; to = v.length; } // empty, or a template nobody has touched: replace it
   else { // among other words: only the middle part, as a paragraph of its own after the line the caret is in
-    const end = v.indexOf('\n', to); from = to = end < 0 ? v.length : end; add = `\n\n${text.replace(/^Hello.*\n\n/, '').replace(SIGN, '')}`;
+    const end = v.indexOf('\n', to); from = to = end < 0 ? v.length : end; add = `\n\n${text.replace(/^Hi .*\n\n/, '').replace(SIGN, '')}`;
   }
   used = true; write(add, from, to); if (from === 0 && to === v.length) fresh = area.value; say(); paint();
   const first = blanks().find((b) => b.from >= from); if (first) go(first);
 }
-area.oninput = () => { $('#said').textContent = ''; paint(); };
+area.oninput = () => { $('#done').textContent = ''; paint(); };
 document.addEventListener('selectionchange', foot); area.onfocus = foot; area.onselect = foot; area.onkeyup = foot;
 area.onblur = () => setTimeout(foot); box.onscroll = () => { box.scrollTop = 0; };
 area.onclick = () => { if (area.selectionStart === area.selectionEnd) { const b = blanks().find((x) => area.selectionStart > x.from && area.selectionStart < x.to); if (b) go(b); } };
@@ -151,14 +133,14 @@ $('#tpl').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) { ui
 function refuse() { const all = blanks(); say(all.length ? list(all) : 'Write something first, or pick a template.'); if (all.length) go(all[0]); else area.focus(); }
 $('form').onsubmit = (e) => {
   e.preventDefault(); if (blanks().length || !area.value.trim()) return refuse();
-  area.value = ''; fresh = null; used = false; say(); paint(); $('#said').innerHTML = `${ui.icon('check-circle')}<span>Sent to Odile Marsh.</span>`; hf.announce('Sent to Odile Marsh.');
+  area.value = ''; fresh = null; used = false; say(); paint(); $('#done').innerHTML = `${ui.icon('check-circle')}<span>Sent to Priya.</span>`; ui.say('Sent to Priya.');
 };
 
 /* Demo states */
-say(); const state = new URLSearchParams(location.search).get('state') ?? 'inserted', routine = TEMPLATES[0][2]; used = state !== 'empty';
-if (state === 'inserted') area.value = fresh = routine;
-if (state === 'missing-value') { area.value = routine.replace('[state of the tree]', 'healthy').replace('[what you saw]', 'fat buds on every branch'); say(list(blanks())); }
-if (state === 'finished') area.value = routine.replace('[state of the tree]', 'healthy').replace('[what you saw]', 'fat buds on every branch').replace('[next job]', 'spread compost').replace('[when]', 'in early spring');
+say(); const first = TEMPLATES[0][2], state = ui.state; used = state !== 'empty'; const partly = first.replace('[reason]', 'a delay at our supplier').replace('[new date]', 'Monday 4 January');
+if (state === 'default') area.value = fresh = first;
+if (state === 'blank-left') { area.value = partly; say(list(blanks())); }
+if (state === 'finished') area.value = partly.replace('[what we offer]', 'we can cancel it for free');
 paint();
 </script>
 </body>

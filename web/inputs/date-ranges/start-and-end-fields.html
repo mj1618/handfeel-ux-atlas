@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start and end date fields</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 1120px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 28px; }
+  .cap { margin: 0 0 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
+  .ui-cal__day[aria-disabled] { color: color-mix(in oklab, var(--text-muted) 78%, var(--surface)); cursor: not-allowed; } .ui-cal__day[aria-disabled]:hover { background: none; }
+  .ui-cal td:first-child.is-in, .ui-cal td:not([data-d]) + td.is-in { border-top-left-radius: var(--r-md); border-bottom-left-radius: var(--r-md); } .ui-cal td:last-child.is-in, .ui-cal td.is-in:has(+ td:not([data-d])) { border-top-right-radius: var(--r-md); border-bottom-right-radius: var(--r-md); }
+  .ui-cal__day.is-aim { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .wrap { --w: 1000px; } .forms { display: grid; grid-template-columns: 552px minmax(0, 1fr); gap: 24px 32px; }
+  .main.is-open { min-height: 470px; } .rest { display: grid; gap: 18px; align-content: start; padding-left: 28px; border-left: 1px solid var(--line); } .rest .cap { margin-bottom: 4px; }
+  .pair { border: 0; margin: 0; padding: 0; min-width: 0; } .main .pair { max-width: 420px; }
+  .pair__two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .pair .ui-label { margin-bottom: 6px; display: block; } .pair .ui-input { min-width: 0; }
+  .pair .is-turn { outline: 2px solid var(--accent); outline-offset: -1px; } .pair .is-turn .ui-input { outline: 0; box-shadow: none; }
+  .pair__say { margin: 6px 0 0; font-size: var(--fs-13); line-height: 20px; min-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .pair__say b { color: var(--text); font-weight: var(--fw-strong); } .pair__say.is-bad { color: var(--bad); display: flex; gap: 6px; } .pair__say .ui-icon { margin-top: 2px; flex: none; }
+  .pair .ui-choice { margin-top: 6px; min-height: 28px; align-items: center; }
+  .pop { max-width: none; padding: 16px 16px 12px; } .pop .ui-cal { gap: 8px 16px; flex-wrap: nowrap; min-height: 282px; } .pop p { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 1000px) { .forms { grid-template-columns: minmax(0, 1fr); } .rest { padding: 20px 0 0; border: 0; border-top: 1px solid var(--line); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 28px; } }
+  @media (max-width: 640px) { .main { min-height: 536px; } .pair__two { gap: 8px; } .pair .ui-control { padding-left: 10px; } .pop { padding: 8px 12px 12px; } .pop .ui-cal { min-height: 344px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-card card forms">
+    <div class="main"><p class="cap" id="which">Filled, calendar open</p><div id="main"></div></div>
+    <div class="rest">
+      <div><p class="cap">Empty</p><div id="r1"></div></div>
+      <div><p class="cap">No end date</p><div id="r2"></div></div>
+      <div><p class="cap">Error</p><div id="r3"></div></div>
+      <div><p class="cap">Disabled</p><div id="r4"></div></div>
+    </div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say, escape } = ui, D = ui.date, iso = D.iso, from = D.fromIso, add = D.addDays, today = D.today();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mk = (y, m, d) => new Date(y, m, d, 12), gap = (a, b) => Math.round((b - a) / 864e5), len = (a, b) => gap(a, b) + 1;
+  const mon = (d) => D.MONTHS[d.getMonth()].slice(0, 3), wd = (d) => D.DAYS[d.getDay()].slice(0, 3), monthStart = (d) => mk(d.getFullYear(), d.getMonth(), 1), monthEnd = (d) => mk(d.getFullYear(), d.getMonth() + 1, 0);
+  const many = (n, word) => `${n.toLocaleString('en-AU')} ${word}${n === 1 ? '' : 's'}`, isPhone = () => innerWidth <= 640;
+  /* One way to write a range everywhere: what the two dates share is written once. */
+  const span = (a, b) => {
+    const y = b.getFullYear(), end = `${b.getDate()} ${mon(b)} ${y}`;
+    if (iso(a) === iso(b)) return end;
+    return a.getFullYear() !== y ? `${a.getDate()} ${mon(a)} ${a.getFullYear()} – ${end}` : a.getMonth() !== b.getMonth() ? `${a.getDate()} ${mon(a)} – ${end}` : `${a.getDate()} – ${end}`;
+  };
+
+  /* Months for choosing two days. The caller decides what a press means; this draws the band, previews it under the pointer
+     and keeps the months still while somebody is choosing. Days that cannot be chosen stay reachable, so each can say why. */
+  function rangeCal(el, { months = () => (isPhone() ? 1 : 2), min, max, why = () => '', cell, size, onPick, onAim }) {
+    let a = null, b = null, aim = null, at = today, view = monthStart(today), n = months();
+    const no = (d) => (min && iso(d) < iso(min) ? 'early' : max && iso(d) > iso(max) ? 'late' : why(d, a, b)), at0 = (d) => d.getFullYear() * 12 + d.getMonth();
+    const wide = (d) => `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${d.getFullYear() === today.getFullYear() ? '' : ` ${d.getFullYear()}`}`;
+    /* Colours the days without drawing them again, so nothing moves or loses the focus. */
+    function paint() {
+      const open = a && !b, far = open && aim && !no(aim) ? aim : null, x = open && far && far < a ? far : a, y = b ?? (far && far > a ? far : a), shift = size && aim && !no(aim) ? aim : null, X = shift ? iso(shift) : x && iso(x), Y = shift ? iso(add(shift, size - 1)) : y && iso(y);
+      $$('td[data-d]', el).forEach((td) => {
+        const v = td.dataset.d, btn = td.firstChild, d = from(v), r = no(d), inside = X && X !== Y && v >= X && v <= Y, picked = (a && v === iso(a)) || (b && v === iso(b)), c = cell?.(d, r) ?? {};
+        td.className = `${inside ? 'is-in' : ''}${v === X && inside ? ' is-from' : ''}${v === Y && inside ? ' is-to' : ''}`; td.setAttribute('aria-selected', !!(inside || picked));
+        btn.className = `ui-cal__day${picked ? ' is-picked' : ''}${!picked && ((far && v === iso(far)) || (shift && (v === X || v === Y))) ? ' is-aim' : ''} ${c.cls ?? ''}`; btn.tabIndex = v === iso(at) ? 0 : -1;
+        if (r) btn.setAttribute('aria-disabled', true); else btn.removeAttribute('aria-disabled');
+        btn.setAttribute('aria-label', `${wide(d)}${c.label ? `, ${c.label}` : ''}`); const html = `${d.getDate()}${c.html ?? ''}`; if (btn.dataset.h !== html) { btn.innerHTML = html; btn.dataset.h = html; }
+      });
+      if (!$('.ui-cal__day[tabindex="0"]', el)) ($('.ui-cal__day.is-picked', el) ?? $('.ui-cal__day:not([aria-disabled])', el) ?? $('.ui-cal__day', el)).tabIndex = 0;
+    }
+    function draw() {
+      const held = el.contains(document.activeElement) && document.activeElement.dataset.go; n = months(); if (max && at0(view) + n - 1 > at0(max)) view = D.addMonths(monthStart(max), 1 - n);
+      const go = (k, label, i, off) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${k}" aria-label="${label}"${off ? ' aria-disabled="true"' : ''}>${icon(i)}</button>`;
+      el.innerHTML = Array.from({ length: n }, (_, i) => {
+        const first = D.addMonths(view, i), lead = (first.getDay() + 6) % 7, count = monthEnd(first).getDate(), name = `${D.MONTHS[first.getMonth()]} ${first.getFullYear()}`; let rows = '';
+        for (let k = -lead; k < count; k += 7) rows += `<tr>${Array.from({ length: 7 }, (_, w) => { const j = k + w; if (j < 0 || j >= count) return '<td></td>'; const v = iso(add(first, j)); return `<td role="gridcell" data-d="${v}"><button type="button" class="ui-cal__day" data-day="${v}"${v === iso(today) ? ' aria-current="date"' : ''}></button></td>`; }).join('')}</tr>`;
+        return `<div class="ui-cal__month"><div class="ui-cal__head">${i ? '<span></span>' : go(-1, 'Month before', 'chevron-left', min && at0(view) <= at0(min))}<span class="ui-cal__title" aria-live="polite">${name}</span>${i < n - 1 ? '<span></span>' : go(1, 'Next month', 'chevron-right', max && at0(first) >= at0(max))}</div><table role="grid" aria-label="${name}"><thead><tr>${[1, 2, 3, 4, 5, 6, 0].map((k) => `<th scope="col" aria-label="${D.DAYS[k]}">${D.DAYS[k].slice(0, 2)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      }).join('');
+      paint(); if (held) $(`[data-go="${held}"]`, el)?.focus();
+    }
+    const reveal = (d, end) => { const k = at0(d) - at0(view); if (k >= 0 && k < n && el.firstChild) return false; view = D.addMonths(monthStart(d), k >= 0 || end ? 1 - n : 0); if (min && view < monthStart(min)) view = monthStart(min); draw(); return true; };
+    el.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-go]'), day = e.target.closest('[data-day]');
+      if (g) { if (!g.getAttribute('aria-disabled')) { view = D.addMonths(view, +g.dataset.go); draw(); } }
+      else if (day) { at = from(day.dataset.day); aim = null; onPick(at, no(at)); paint(); }
+    });
+    const point = (d) => { if ((d && iso(d)) === (aim && iso(aim))) return; aim = d; paint(); onAim?.(d, d && no(d)); };
+    el.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const t = e.target.closest('[data-day]'); point(t ? from(t.dataset.day) : null); });
+    el.addEventListener('pointerleave', () => point(null));
+    el.addEventListener('keydown', (e) => {
+      if (!e.target.matches('[data-day]') || e.altKey || e.metaKey || e.ctrlKey) return; at = from(e.target.dataset.day);
+      const w = (at.getDay() + 6) % 7, m = e.shiftKey ? 12 : 1;
+      let d = { ArrowLeft: () => add(at, -1), ArrowRight: () => add(at, 1), ArrowUp: () => add(at, -7), ArrowDown: () => add(at, 7), PageUp: () => D.addMonths(at, -m), PageDown: () => D.addMonths(at, m), Home: () => add(at, -w), End: () => add(at, 6 - w) }[e.key]?.();
+      if (!d) return; e.preventDefault();
+      if (min && at0(d) < at0(min)) d = min; if (max && at0(d) > at0(max)) d = max;
+      at = d; if (!reveal(d)) paint(); point(d); $(`[data-day="${iso(d)}"]`, el).focus();
+    });
+    addEventListener('resize', () => { if (months() !== n) { draw(); if (b ?? a) reveal(b ?? a, true); } });
+    draw();
+    return {
+      no, draw, paint, reveal,
+      set(x, y, show = true) { a = x; b = y; aim = null; if (y ?? x) at = y ?? x; if (show && (y ?? x)) { if (!reveal(y ?? x, true)) paint(); } else paint(); },
+      at(d) { at = d; if (!reveal(d)) paint(); },
+      focus() { $('.ui-cal__day[tabindex="0"]', el).focus({ focusVisible: true }); },
+    };
+  }
+
+  const MIN = today, MAX = mk(2028, 11, 31);
+  const say1 = (d) => `${wd(d)} ${d.getDate()} ${mon(d)}${d.getFullYear() === MIN.getFullYear() || d.getFullYear() === MIN.getFullYear() + 1 ? '' : ` ${d.getFullYear()}`}`;
+  let openOne = null, made = 0;
+
+  /* Two boxes and one calendar between them. The box with the accent ring is the one the next day goes into. */
+  function dateSpan(host, { a = null, b = null, endless = false, open: endlessAllowed = false, disabled = false } = {}) {
+    const id = `span${++made}`; let turn = 'a', dayCount = a && b ? len(a, b) : 0;
+    const field = (k, label) => `<div><label class="ui-label" for="${id}-${k}">${label}</label><div class="ui-control" data-box="${k}"><input class="ui-input" id="${id}-${k}" autocomplete="off" spellcheck="false" aria-describedby="${id}-say"${disabled ? ' disabled' : ''}><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Choose the ${label.toLowerCase()}" aria-haspopup="dialog" aria-expanded="false"${disabled ? ' disabled' : ''}>${icon('calendar')}</button></div></div>`;
+    host.innerHTML = `<div class="pair" role="group" aria-label="Dates"><div class="pair__two">${field('a', 'Start date')}${field('b', 'End date')}</div><p class="pair__say" id="${id}-say" role="status"></p>${endlessAllowed ? `<label class="ui-choice"><input class="ui-check" type="checkbox"${endless ? ' checked' : ''}><span>No end date</span></label>` : ''}</div>`;
+    const root = host.firstChild, box = { a: $('[data-box="a"]', root), b: $('[data-box="b"]', root) }, input = { a: $('input', box.a), b: $('input', box.b) }, btn = { a: $('button', box.a), b: $('button', box.b) }, note = $('.pair__say', root), never = $('.ui-check', root);
+    const pop = Object.assign(document.createElement('div'), { className: 'ui-popover pop', popover: 'manual', innerHTML: '<div class="ui-cal"></div><p role="status"></p>' }); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Choose the dates'); document.body.append(pop);
+    const hint = $('p', pop), isOpen = () => pop.matches(':popover-open'), ours = (t) => pop.contains(t) || root.contains(t);
+
+    const line = (html, bad) => { note.className = `pair__say${bad ? ' is-bad' : ''}`; note.innerHTML = bad ? `${icon('alert', 'sm')}<span>${html}</span>` : html; };
+    const sum = (extra = '') => line(a && b ? `<b>${many(len(a, b), 'day')}</b>, ${say1(a)} to ${say1(b)}${extra}` : a && endless ? `From ${say1(a)} until you end it` : disabled ? '' : 'Type 12 jan, or 2 weeks as the end');
+    const write = () => { for (const [k, d] of [['a', a], ['b', b]]) { input[k].value = d ? span(d, d) : ''; input[k].removeAttribute('aria-invalid'); } input.b.disabled = btn.b.disabled = endless || disabled; input.b.placeholder = endless ? 'None' : ''; if (never) never.checked = endless; };
+    const cal = rangeCal($('.ui-cal', pop), {
+      min: MIN, max: MAX,
+      onPick(d, r) {
+        if (r) { hint.textContent = r === 'early' ? 'That day has passed.' : `The last possible day is ${span(MAX, MAX)}.`; return; }
+        if (turn === 'a') { start(d); if (!endless) { turn = 'b'; mark(); if (b) cal.set(a, b, false); } else shut(true); }
+        else if (d < a) { a = d; b = null; write(); sum(); cal.set(a, null, false); mark(); }
+        else { b = d; dayCount = len(a, b); write(); sum(); cal.set(a, b, false); shut(true); }
+      },
+      onAim(d, r) { if (turn === 'b' && a && !b) hint.textContent = d && !r && d >= a ? `${many(len(a, d), 'day')}, to ${say1(d)}` : 'Now the end date'; },
+    });
+    /* A new start keeps the length: the end moves along instead of ending up before it. */
+    function start(d) {
+      const old = b; a = d; let extra = '';
+      if (b && b < a) { b = add(a, dayCount - 1); if (b > MAX) b = MAX; extra = `. End moved from ${say1(old)}.`; }
+      if (b) dayCount = len(a, b); write(); sum(extra);
+    }
+    function mark() { const on = isOpen(); for (const k of ['a', 'b']) { box[k].classList.toggle('is-turn', on && turn === k); btn[k].setAttribute('aria-expanded', on && turn === k); } if (on) hint.textContent = turn === 'a' ? 'Choose the start date' : b ? `${many(len(a, b), 'day')}. Choose another end date` : 'Now the end date'; }
+    function open(k, focus = true) {
+      if (openOne && openOne !== me) openOne.shut(); openOne = me; turn = k === 'b' && !a ? 'a' : k; cal.set(a, b, !!a && !isOpen()); if (turn === 'a' ? a : b ?? a) cal.at(turn === 'a' ? a : b ?? a); if (!isOpen()) ui.show(pop, $('.pair__two', root), { manual: true }); mark(); if (focus) cal.focus();
+    }
+    function shut(back) { if (!isOpen()) return; ui.hide(pop); mark(); openOne = null; if (back) input[turn].focus(); }
+    /* Reading what was typed. An end without a year is the first such day after the start; "2 weeks" counts from the start. */
+    function read(k) {
+      const t = input[k].value.trim().toLowerCase(), size = /^(\d{1,3})\s*(d|days?|w|weeks?|m|months?)$/.exec(t);
+      if (k === 'b' && size && a) { const n = +size[1]; return size[2][0] === 'm' ? add(D.addMonths(a, n), -1) : add(a, n * (size[2][0] === 'w' ? 7 : 1) - 1); }
+      let d = D.parse(t); const floor = k === 'b' && a ? a : MIN; if (d && d < floor && !/\d{4}|\d\D+\d+\D+\d/.test(t)) { d = mk(floor.getFullYear(), d.getMonth(), d.getDate()); if (d < floor) d = mk(floor.getFullYear() + 1, d.getMonth(), d.getDate()); } return d;
+    }
+    function settle(k) {
+      const t = input[k].value.trim(), now = k === 'a' ? a : b; if (now && t === span(now, now)) return true;
+      const wrong = (text) => { input[k].setAttribute('aria-invalid', true); line(text, true); return false; };
+      if (!t) { if (k === 'a') a = null; else b = null; input[k].removeAttribute('aria-invalid'); sum(); cal.set(a, b, false); return false; }
+      const d = read(k); if (!d) return wrong(`Write the ${k === 'a' ? 'start' : 'end'} date like 12 Jan 2027.`);
+      if (k === 'b' && a && d < a) { input.b.value = span(d, d); return wrong(`The end date is before the start, ${say1(a)}.`); }
+      if (d < MIN) return wrong(`${say1(d)}${d.getFullYear() < MIN.getFullYear() ? '' : ` ${d.getFullYear()}`} has passed. Choose today or later.`); if (d > MAX) return wrong(`Choose a day up to ${span(MAX, MAX)}.`);
+      if (k === 'a') start(d); else { b = d; if (a) dayCount = len(a, b); write(); sum(); } cal.set(a, b); mark(); return true;
+    }
+    for (const k of ['a', 'b']) {
+      btn[k].addEventListener('click', () => (isOpen() && turn === k ? shut(true) : open(k)));
+      input[k].addEventListener('focus', () => { input[k].select(); if (isOpen()) { turn = k; mark(); } });
+      input[k].addEventListener('change', () => settle(k));
+      input[k].addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); open(k); } if (e.key === 'Enter') { e.preventDefault(); if (settle(k)) { if (k === 'a' && !b && !endless) input.b.focus(); else { shut(); input[k].select(); } } } });
+    }
+    never?.addEventListener('change', () => { endless = never.checked; if (endless) { b = null; shut(); } write(); sum(); cal.set(a, b, false); if (!endless) input.b.focus(); });
+    document.addEventListener('focusin', (e) => { if (isOpen() && !ours(e.target)) shut(); });
+    const me = { shut, open, ours, isOpen, input, settle, type(k, t) { input[k].value = t; return settle(k); }, back: () => shut(true) };
+    write(); sum(); return me;
+  }
+  document.addEventListener('pointerdown', (e) => { if (openOne && !openOne.ours(e.target)) openOne.shut(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && openOne) { e.preventDefault(); openOne.back(); } });
+
+  const S = new URLSearchParams(location.search).get('state') ?? 'filled';
+  const jan = (d) => mk(2027, 0, d), empty = ['choosing-the-end', 'typed'].includes(S);
+  const one = dateSpan($('#main'), { a: empty ? null : jan(18), b: empty ? null : mk(2027, 1, 5), open: true });
+  dateSpan($('#r1')); dateSpan($('#r2'), { a: jan(11), endless: true, open: true });
+  const bad = dateSpan($('#r3'), { a: jan(11) }); bad.type('b', '4 jan 2027'); dateSpan($('#r4'), { a: jan(4), b: jan(15), disabled: true });
+  $('#which').textContent = { 'choosing-the-end': 'Start chosen, end is next', typed: 'Typed: 1 feb, then 2 weeks', 'end-moved': 'Start moved past the end', closed: 'Filled' }[S] ?? 'Filled, calendar open';
+  $('.main').classList.toggle('is-open', S === 'filled' || S === 'choosing-the-end');
+  if (S === 'filled') one.open('a', false);
+  if (S === 'choosing-the-end') { one.type('a', '18 jan'); one.open('b', false); }
+  if (S === 'typed') { one.type('a', '1 feb'); one.type('b', '2 weeks'); }
+  if (S === 'end-moved') one.type('a', '10 feb');
+});
+</script>
+</body>
+</html>

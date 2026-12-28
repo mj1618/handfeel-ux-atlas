@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previous and next period stepper</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 1120px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 28px; }
+  .cap { margin: 0 0 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
+  .wrap { --w: 760px; } .main { display: grid; justify-items: center; gap: 16px; padding-bottom: 28px; }
+  .main.is-open { padding-bottom: 300px; }
+  .stepper { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; width: 100%; }
+  .stepper > .ui-btn { border-radius: 0; position: relative; } .stepper > .ui-btn:first-child { border-radius: var(--r-md) 0 0 var(--r-md); } .stepper > .ui-btn:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; } .stepper > .ui-btn + .ui-btn { margin-left: -1px; } .stepper > .ui-btn:is(:hover, :focus-visible) { z-index: 1; }
+  .stepper [data-label] { justify-content: center; padding-inline: 10px; min-width: 0; font-variant-numeric: tabular-nums; } .stepper b { font-weight: var(--fw-strong); } .stepper small { font-size: inherit; font-weight: var(--fw-regular); color: var(--text-muted); white-space: nowrap; }
+  .stepper [data-step][aria-disabled] { color: color-mix(in oklab, var(--text-muted) 60%, var(--surface)); cursor: not-allowed; background: var(--surface); border: 1px solid var(--line-press); }
+  .rowp { display: grid; grid-template-columns: minmax(0, 1fr) 124px; gap: 12px; align-items: center; width: 100%; } .rowp > .ui-btn { justify-self: start; }
+  .main .rowp { grid-template-columns: 112px minmax(0, 456px) 112px; justify-content: center; } .main .rowp > .stepper { grid-column: 2; } .main .stepper { --_h: 44px; } .main .stepper > .ui-btn { height: 44px; font-size: var(--fs-16); } .main .stepper > .ui-btn--icon { width: 48px; }
+  .figure { margin: 0; min-height: 24px; font-size: var(--fs-16); color: var(--text-muted); text-align: center; } .figure b { color: var(--text); font-weight: var(--fw-strong); }
+  .rest { display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 22px; } .rest > div { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 12px; } .rest .cap { margin: 0; }
+  .jump { width: 340px; max-height: 288px; overflow: auto; overscroll-behavior: contain; padding-top: 0; } .jump .ui-menu__label { position: sticky; top: 0; background: var(--surface-float); z-index: 1; } .jump .ui-menu__item small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .jump .ui-menu__item[aria-checked="true"] { background: var(--wash-accent); }
+  @media (max-width: 640px) {
+    .main .rowp, .rowp { grid-template-columns: minmax(0, 1fr); gap: 8px; } .main .rowp > .stepper { grid-column: 1; } .rowp > .ui-btn { justify-self: center; }
+    .stepper [data-label] { height: auto !important; min-height: 48px; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; line-height: 18px; padding-block: 5px; } .stepper > .ui-btn { height: auto !important; } .stepper > .ui-btn--icon { width: 48px; } .stepper [data-label] .ui-icon { display: none; } .stepper small { font-size: var(--fs-13); }
+    .rest > div { grid-template-columns: minmax(0, 1fr); gap: 6px; } .rest { gap: 18px; } .jump { width: auto; } .main .ui-segment { width: 100%; } .main .ui-segment > button { flex: 1; padding: 0 4px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-card card">
+    <div class="main">
+      <span class="ui-segment" role="group" aria-label="Length of the period" id="unit"><button data-value="day">Day</button><button data-value="week">Week</button><button data-value="month">Month</button><button data-value="quarter">Quarter</button><button data-value="year">Year</button></span>
+      <div class="rowp" id="main"></div>
+      <p class="figure" id="answer" role="status"></p>
+    </div>
+    <div class="rest">
+      <div><p class="cap">Today</p><div class="rowp" id="r1"></div></div>
+      <div><p class="cap">Looking ahead</p><div class="rowp" id="r2"></div></div>
+      <div><p class="cap">Past month</p><div class="rowp" id="r3"></div></div>
+      <div><p class="cap">Quarter</p><div class="rowp" id="r4"></div></div>
+      <div><p class="cap">First on record</p><div class="rowp" id="r5"></div></div>
+    </div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say, escape } = ui, D = ui.date, iso = D.iso, from = D.fromIso, add = D.addDays, today = D.today();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mk = (y, m, d) => new Date(y, m, d, 12), gap = (a, b) => Math.round((b - a) / 864e5), len = (a, b) => gap(a, b) + 1;
+  const mon = (d) => D.MONTHS[d.getMonth()].slice(0, 3), wd = (d) => D.DAYS[d.getDay()].slice(0, 3), monthStart = (d) => mk(d.getFullYear(), d.getMonth(), 1), monthEnd = (d) => mk(d.getFullYear(), d.getMonth() + 1, 0);
+  const many = (n, word) => `${n.toLocaleString('en-AU')} ${word}${n === 1 ? '' : 's'}`, isPhone = () => innerWidth <= 640;
+  /* One way to write a range everywhere: what the two dates share is written once. */
+  const span = (a, b) => {
+    const y = b.getFullYear(), end = `${b.getDate()} ${mon(b)} ${y}`;
+    if (iso(a) === iso(b)) return end;
+    return a.getFullYear() !== y ? `${a.getDate()} ${mon(a)} ${a.getFullYear()} – ${end}` : a.getMonth() !== b.getMonth() ? `${a.getDate()} ${mon(a)} – ${end}` : `${a.getDate()} – ${end}`;
+  };
+
+  /* Bookings of a small holiday rental business, one figure per day, the same in every option of this type. */
+  const FIRST = mk(2024, 6, 1), chance = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+  const dayOf = (d) => {
+    if (d < FIRST || d > today) return [0, 0];
+    const n = gap(FIRST, d), busy = [1.25, 1.1, 1.05, 1.15, .85, .75, .8, .8, .95, 1.05, 1.1, 1.35][d.getMonth()] * (1 + n / 1400) * ([.6, 1, 1, 1.05, 1.1, 1.3, .8][d.getDay()]);
+    const count = Math.round(3.4 * busy * (.55 + .9 * chance(n))); return [count, count * Math.round(410 + 260 * chance(n + 7))];
+  };
+  const total = (a, b) => { let n = 0, money = 0; for (let d = a; d <= b; d = add(d, 1)) { const [x, y] = dayOf(d); n += x; money += y; } return { n, money }; };
+  const dollars = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+  const answer = (a, b) => { const t = total(a, b); return `<b>${dollars(t.money)}</b> from ${many(t.n, 'booking')}`; };
+
+  /* Every period is found from one day in it, so months of 28 and 31 days step cleanly and changing the length keeps your place. */
+  const monday = (d) => add(d, -((d.getDay() + 6) % 7)), fy = (d) => d.getFullYear() - (d.getMonth() < 6 ? 1 : 0), fyName = (y) => `${y}–${String(y + 1).slice(2)}`;
+  const weekNo = (d) => { const t = add(monday(d), 3); return Math.floor(gap(mk(t.getFullYear(), 0, 1), t) / 7) + 1; };
+  const near = (k, word) => ({ 0: `This ${word}`, '-1': `Last ${word}`, 1: `Next ${word}` })[k];
+  const UNITS = {
+    day: { now: 'Today', a: (d) => d, b: (d) => d, name: (a) => ({ 0: 'Today', '-1': 'Yesterday', 1: 'Tomorrow' })[gap(today, a)] ?? D.DAYS[a.getDay()], when: (a) => `${near(gap(today, a), '') ? `${wd(a)} ` : ''}${span(a, a)}` },
+    week: { now: 'This week', a: monday, b: (d) => add(monday(d), 6), name: (a) => near(gap(monday(today), a) / 7, 'week') ?? `Week ${weekNo(a)}`, when: span, group: (a) => `${D.MONTHS[a.getMonth()]} ${a.getFullYear()}`, item: (a) => `Week ${weekNo(a)}` },
+    month: { now: 'This month', a: monthStart, b: monthEnd, name: (a) => `${D.MONTHS[a.getMonth()]} ${a.getFullYear()}`, when: () => '', group: (a) => `${a.getFullYear()}`, item: (a) => D.MONTHS[a.getMonth()] },
+    quarter: { now: 'This quarter', a: (d) => mk(d.getFullYear(), d.getMonth() - (d.getMonth() % 3), 1), b: (d) => mk(d.getFullYear(), d.getMonth() - (d.getMonth() % 3) + 3, 0), name: (a) => `Quarter ${((a.getMonth() + 6) % 12) / 3 + 1}`, when: span, group: (a) => `Financial year ${fyName(fy(a))}` },
+    year: { now: 'This year', a: (d) => mk(fy(d), 6, 1), b: (d) => mk(fy(d) + 1, 5, 30), name: (a) => `Financial year ${fyName(a.getFullYear())}`, when: () => '' },
+  };
+  let made = 0;
+  function stepper(host, { unit = 'week', day = today, first = FIRST, last = today, onChange }) {
+    const id = `jump${++made}`; let at = day;
+    host.innerHTML = `<div class="stepper" role="group" aria-label="Period"><button type="button" class="ui-btn ui-btn--icon" data-step="-1">${icon('chevron-left')}</button><button type="button" class="ui-btn" data-label aria-haspopup="dialog" aria-expanded="false"></button><button type="button" class="ui-btn ui-btn--icon" data-step="1">${icon('chevron-right')}</button></div><button type="button" class="ui-btn" data-now hidden></button>`;
+    const [back, label, next] = $$('.stepper > button', host), now = $('[data-now]', host), group = $('.stepper', host);
+    const U = () => UNITS[unit], start = () => U().a(at), end = () => U().b(at), blocked = (n) => (n < 0 ? start() <= first : end() >= last);
+    const list = Object.assign(document.createElement('div'), { id, className: 'ui-menu ui-menu--sheet jump' }); list.setAttribute('popover', ''); document.body.append(list);
+    function draw(tell) {
+      const a = start(), b = end(), text = U().when(a, b), current = today >= a && today <= b;
+      label.innerHTML = `<b>${U().name(a)}</b>${text ? `<small>${text}</small>` : ''}${icon('chevron-down', 'sm')}`; label.setAttribute('aria-label', `${U().name(a)}${text ? `, ${text}` : ''}. Choose another ${unit}`);
+      for (const [btn, n, word] of [[back, -1, 'Previous'], [next, 1, 'Next']]) { btn.setAttribute('aria-label', `${word} ${unit}`); if (blocked(n)) btn.setAttribute('aria-disabled', true); else btn.removeAttribute('aria-disabled'); }
+      if (current && document.activeElement === now) label.focus(); now.hidden = current; now.textContent = U().now; if (tell) say(`${U().name(a)}${text ? `, ${text}` : ''}`); onChange?.(a, b, current);
+    }
+    const go = (d) => { at = d < first ? first : d > last ? last : d; draw(true); };
+    function step(n) {
+      if (blocked(n)) return ui.toast(n > 0 ? (last > today ? `Weeks are planned up to ${span(last, last)}` : `The next ${unit} has not started yet`) : `Records start on ${span(first, first)}`, { kind: 'info', ms: 3000 });
+      go(n < 0 ? add(start(), -1) : add(end(), 1));
+    }
+    group.addEventListener('click', (e) => { const s = e.target.closest('[data-step]'); if (s) step(+s.dataset.step); });
+    now.addEventListener('click', () => go(today));
+    host.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); } if (e.key.toLowerCase() === 't') go(today); });
+    /* The jump list: every period there is, newest first, already scrolled to where you are. Days use a month instead. */
+    function open() {
+      if (unit === 'day') { list.className = 'ui-popover'; list.innerHTML = `<div class="ui-cal" data-ui-calendar data-value="${iso(at)}" data-min="${iso(first)}" data-max="${iso(last)}"></div>`; ui.enhance(list.firstChild); list.setAttribute('role', 'dialog'); list.setAttribute('aria-label', 'Choose a day'); }
+      else {
+        let html = '', group = ''; list.className = 'ui-menu ui-menu--sheet jump'; list.setAttribute('role', 'menu'); list.setAttribute('aria-label', `Choose a ${unit}`);
+        for (let d = U().b(last); d >= first; d = add(U().a(d), -1)) { const a = U().a(d), g = U().group?.(a); if (g && g !== group) html += `<div class="ui-menu__label">${group = g}</div>`; const on = iso(a) === iso(start()); html += `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${on}" data-day="${iso(a)}"><span>${(U().item ?? U().name)(a)}</span><small>${U().when(a, d) || (today >= a && today <= d ? 'so far' : '')}</small></button>`; }
+        list.innerHTML = html;
+      }
+      ui.show(list, label); label.setAttribute('aria-expanded', true); const on = $('[aria-checked="true"], .ui-cal__day[tabindex="0"]', list); on.scrollIntoView({ block: 'center' }); on.focus({ focusVisible: false });
+    }
+    label.addEventListener('click', () => (list.matches(':popover-open') ? ui.hide(list) : list.dataset.shut === 'now' ? 0 : open()));
+    label.addEventListener('pointerdown', () => { list.dataset.shut = list.matches(':popover-open') ? 'now' : ''; }); label.addEventListener('keydown', () => { list.dataset.shut = ''; });
+    list.addEventListener('toggle', (e) => { if (e.newState === 'closed') { label.setAttribute('aria-expanded', false); if (list.contains(document.activeElement) || document.activeElement === document.body) label.focus({ preventScroll: true }); } });
+    list.addEventListener('click', (e) => { const i = e.target.closest('.ui-menu__item'); if (i) { ui.hide(list); label.focus(); go(from(i.dataset.day)); } });
+    list.addEventListener('ui:change', (e) => { ui.hide(list); label.focus(); go(from(e.detail.value)); });
+    draw();
+    return { open, set(u) { const e = end(); at = e > last ? last : e; unit = u; draw(true); }, step };
+  }
+
+  /* The label answers at once. The figure waits until the pressing stops, so ten quick presses load one period, not ten. */
+  let timer; const figure = $('#answer');
+  const load = (a, b, current) => { clearTimeout(timer); const show = () => { figure.innerHTML = `${answer(a, b > today ? today : b)}${current ? ' so far' : ''}`; }; if (!figure.innerHTML) return show(); figure.innerHTML = '<span class="ui-skel" style="width:220px"></span>'; timer = setTimeout(show, 350); };
+  const S = new URLSearchParams(location.search).get('state') ?? 'current';
+  const unit = S === 'by-month' ? 'month' : 'week';
+  const one = stepper($('#main'), { unit, day: { current: today }[S] ?? { past: add(today, -21), 'jump-list': add(today, -14), 'by-month': mk(2026, 9, 5), 'first-period': FIRST }[S] ?? today, onChange: load });
+  $$('#unit button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === unit));
+  $('#unit').addEventListener('ui:change', () => one.set($('#unit [aria-pressed="true"]').dataset.value));
+  stepper($('#r1'), { unit: 'day' });
+  stepper($('#r2'), { day: add(today, 14), last: mk(2027, 5, 27) });
+  stepper($('#r3'), { unit: 'month', day: mk(2026, 9, 5) });
+  stepper($('#r4'), { unit: 'quarter' });
+  stepper($('#r5'), { unit: 'year', day: FIRST });
+  if (S === 'jump-list') { $('.main').classList.add('is-open'); one.open(); }
+});
+</script>
+</body>
+</html>

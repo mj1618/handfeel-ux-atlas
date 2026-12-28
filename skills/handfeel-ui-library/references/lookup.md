@@ -2,8 +2,8 @@
 
 **From the web:**
 
-1. <https://mj1618.github.io/handfeel-ui-library/llms.txt> lists every type with its job, and which types make up a screen or an app.
-2. `https://mj1618.github.io/handfeel-ui-library/index/types/<type>.md` has everything about one: Choose (if-then lines), Compare (a table), then for each option best for, avoid when, anatomy, flow, states, keyboard, phone, accessibility and wording. It can be long. Read Choose, Compare and Pitfalls first, then only the options you consider.
+1. <https://mj1618.github.io/handfeel-ui-library/llms.txt> lists every type with its job. A normal web job can stop reading at "Lists and reference"; which types make up a screen or an app comes after it.
+2. `https://mj1618.github.io/handfeel-ui-library/index/types/<type>.md` is short: Choose (if-then lines), Compare (a table), a paragraph and pictures per option, Pitfalls. Choose there. Then `https://mj1618.github.io/handfeel-ui-library/index/types/<type>/<option>.md` has the full behaviour of one option: anatomy, flow, states, keyboard, phone, accessibility and wording. Read it only for the options you build.
 3. Each option links a desktop and a phone picture. Look at them for your candidates: text hides how busy a layout is.
 
 Nothing under your word for it? Grep `https://mj1618.github.io/handfeel-ui-library/index/catalog.jsonl`, one line per option, with other names. An address with `?type=<type>` is the page `index/types/<type>.md`.

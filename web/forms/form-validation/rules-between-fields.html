@@ -120,6 +120,7 @@ function paint(k) {
   if (j.src !== html || !$('.clash', j)) j.innerHTML = j.src = html; // the same clash keeps its buttons, and the focus on them
   return r;
 }
+const atEnd = (i) => { i.focus(); if (i.type === 'text') i.setSelectionRange(i.value.length, i.value.length); }; // the cursor waits behind what is there, ready to add the missing part
 let tried = false;
 function count() { const n = KEYS.filter((k) => now[k]?.ways || now[k]?.one).length, l = el('left'); l.hidden = !tried || !n; l.textContent = n === 1 ? '1 pair still needs fixing' : `${n} pairs still need fixing`; return n; }
 
@@ -142,7 +143,7 @@ form.addEventListener('click', (e) => {
 });
 form.addEventListener('submit', (e) => {
   e.preventDefault(); const b = el('send'); if (b.getAttribute('aria-busy')) return; tried = true; KEYS.forEach(paint);
-  if (count()) { const k = KEYS.find((x) => !now[x].fits); (now[k].one ? el(now[k].one) : $('.clash', box(k))).focus(); return ui.say(el('left').textContent); }
+  if (count()) { const k = KEYS.find((x) => !now[x].fits); now[k].one ? atEnd(el(now[k].one)) : $('.clash', box(k)).focus(); return ui.say(el('left').textContent); }
   b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); finish(); }, 800);
 });
 function finish() {

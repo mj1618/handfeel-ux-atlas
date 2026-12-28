@@ -3,11 +3,9 @@
 
 Tell people why nothing is here, and what to do next.
 
-6 options: First-use empty state, No results state, Empty state with starting options, All caught up state, Sample data state, Waiting for data state. Most useful first. Address: `empty-states`. Usefulness: 93 of 100. Section: Messages and states. Also called: blank slate, zero state, no data, no results, no results found, first use, first run, nothing here yet, zero data, inbox zero, all caught up, demo data, sample data, awaiting data, empty table, empty list.
-Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=empty-states
-
-Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
-Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 93 of 100, which is how likely a normal product needs this. Also called: blank slate, zero state, no data, no results, no results found, first use, first run, nothing here yet, zero data, inbox zero, all caught up, demo data, sample data, awaiting data, empty table, empty list.
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
@@ -31,544 +29,60 @@ Better evidence, more time and tokens. Worth asking them once per session; witho
 
 ## Options
 
-### 1. First-use empty state (`empty-states/first-use-one-step`)
+### 1. First-use empty state (`first-use-one-step`)
 
-Says nothing is here yet and gives one button to add the first item.
+Says nothing is here yet and gives one button to add the first item. Best for: Any new list, page or card where people add things by hand. Avoid when: A filter hides the content, or people have a lot to import. In the test: The eye goes to the title, then to the one button. There is nothing to weigh up.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/first-use-one-step.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html)
 
-- Usefulness: 93 of 100
-- Best for: Any new list, page or card where people add things by hand
-- Avoid when: A filter hides the content, or people have a lot to import
-- Gains: Understood at a glance; The next step is obvious; One block works for every list; Has a small form for cards
-- Costs: Does not show what the page will look like; Slow for somebody with 40 items to bring; Needs other words for no access, deleted and failed
-- Seen in: Shopify Polaris, IBM Carbon, Salesforce Lightning, Atlassian design system
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html (add `?state=added`, `?state=last-one-deleted`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step-phone.jpg)
+### 2. No results state (`nothing-matches`)
 
-**Anatomy**
+Says what was not found and offers to remove one filter at a time. Best for: Lists and tables with search and filters. Avoid when: There is no data at all, or counting per filter is too slow. In the test: It answers the next question before it is asked: which filter is in the way, and what comes back without it.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/nothing-matches.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/nothing-matches.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/nothing-matches-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/nothing-matches.html)
 
-1. The title of the page, list or card, unchanged
-2. Picture, about 200 by 150. In a panel an icon of 20, in a small card nothing
-3. Title: "No products yet"
-4. One sentence: "Add your first product to start selling."
-5. One primary button: "Add product"
+### 3. Empty state with starting options (`pick-a-way-to-start`)
 
-**Flow**
+Offers three cards: import a file, use a template, or start from scratch. Best for: Products that need a lot of content first, where people may have it in a file. Avoid when: A simple list where nearly everybody does the same thing. In the test: Slower at the start, but the import brings 14 items for the presses that others need for one or two.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/pick-a-way-to-start.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/pick-a-way-to-start.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/pick-a-way-to-start-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/pick-a-way-to-start.html)
 
-1. Press "Add product". A dialog opens with the cursor in the name
-2. Save. The list replaces the empty state, with the new item in it
-3. "Add product" is now in the header of the list, and stays there
-4. A toast says it was added and offers Undo
+### 4. All caught up state (`all-done`)
 
-**Behaviour**
+Says that everything is done, and asks for nothing. Best for: Inboxes, approvals, tasks and other lists that people want to empty. Avoid when: An empty list means something is missing. In the test: A quiet full stop. Nothing asks for attention, and leaving feels fine.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/all-done.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/all-done.html)
 
-- Search, filters and the header button are hidden while the list is empty
-- Only the name is required in the form
-- Deleting the last item shows the same block without "yet": "No products. You deleted the last one."
-- Undo puts the item back in its place. Only the newest toast is shown
-- Show an empty state only after the server has answered that there is nothing
+### 5. Sample data state (`example-filled-in`)
 
-**States**
+Fills the page with marked sample data until the first real data arrives. Best for: Dashboards and reports that make no sense when empty. Avoid when: People could mistake the figures for real ones. In the test: It explains the report better than any sentence. One real order then looks bare after the full sample.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/example-filled-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/example-filled-in.html)
 
-- Standard: picture, title, sentence, button
-- With an icon, for a panel: icon, title, normal button
-- Text only, for a small card: one line and a text link
-- No permission: "Only admins can add them" and "Ask an admin", which becomes "Request sent."
-- Loading: grey outlines, never this message
-- Failed: "Customers did not load", "Nothing is lost", and "Try again"
-- Last one deleted: "No products", what follows from it, and the same button
+### 6. Waiting for data state (`waiting-for-data`)
 
-**Keyboard**
+Shows that it is connected, when to expect data, and how to test it. Best for: Payments, tracking, feeds and other connections. Avoid when: People add the data themselves, or it comes within seconds. In the test: The test payment settles the doubt in seconds. After that it is waiting, but not worrying.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states/waiting-for-data.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/waiting-for-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/waiting-for-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/waiting-for-data.html)
 
-- Tab: to the button
-- Enter in the form: saves
-- Escape: closes the dialog and returns to the button
+## Pitfalls
 
-**On a phone**
-
-The same block at full width. The form opens as a sheet from the bottom.
-
-**Accessibility**
-
-- The title is a heading below the title of the page or card
-- The picture is hidden from screen readers
-- After adding, the focus goes to the new item. After deleting the last one, it goes to the title of the empty state
-- Toasts are announced politely
-
-**Wording**
-
-- Title: "No products yet", not "Nothing to see here"
-- Button: verb and object, "Add product", not "Get started"
-- Use "yet" only when there has never been one
-
-**The same job elsewhere**
-
-- phone: The same block. The button may sit at the bottom, where the add button stays later.
-- watch: One line and where to do it: "No products. Add them on your phone.".
-- tv: One line and a code to scan, because typing with a remote is slow.
-- voice: "You have no products yet. Do you want to add one?".
-
-**Also consider**
-
-- Empty state with starting options (`empty-states/pick-a-way-to-start`): Offers three cards: import a file, use a template, or start from scratch. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/pick-a-way-to-start.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/pick-a-way-to-start.jpg)
-- Line item grid (`line-items/keyboard-grid`): A table you type straight into; Enter starts the next line. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg)
-- setup-checklists/card-with-one-open (not in the index yet)
-- No-access page with request form (`error-pages/not-allowed-ask`): It names who can open the door, shows the account you are using, and lets you ask or switch without leaving. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/not-allowed-ask.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/not-allowed-ask.jpg)
-- Error inside one section (`error-pages/one-part-failed`): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/one-part-failed.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed.jpg)
-
-**Tested**
-
-- Feel: The eye goes to the title, then to the one button. There is nothing to weigh up.
-- Reached 8 of 8 goals, 1 presses on average, ease 6.9 of 7
-- Easy: One obvious press; Undo brings the empty state back as it was; A name of 96 letters and a word without spaces both stay inside the row
-- Hard: It shows nothing of what the page will look like; One item at a time: 14 products would mean 14 forms
-- Verdict: ship
-
-### 2. No results state (`empty-states/nothing-matches`)
-
-Says what was not found and offers to remove one filter at a time.
-
-- Usefulness: 84 of 100
-- Best for: Lists and tables with search and filters
-- Avoid when: There is no data at all, or counting per filter is too slow
-- Gains: Shows which filter is the cause; One press leads to real results; The number of results is known before the press; Catches spelling mistakes
-- Costs: Needs a count for each filter that is left out; When no single filter is the cause, only clearing everything is left
-- Seen in: Recommended by Nielsen Norman Group for searches without results
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/nothing-matches.html (add `?state=search`, `?state=both`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/nothing-matches.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/nothing-matches-phone.jpg)
-
-**Anatomy**
-
-1. Search and filters, in their usual place, with what is set
-2. Title that repeats the question: "No draft jackets in stock"
-3. "Try removing one filter:"
-4. One row for each filter that can go, with the number of results
-5. "Clear all filters"
-
-**Flow**
-
-1. Set filters or type until nothing is left
-2. The list is replaced by the title and suggestions
-3. Press "Any category, 4 draft products in stock"
-4. That filter is removed, the results appear, and a toast offers Undo
-
-**Behaviour**
-
-- Each row removes exactly one filter. Most results first
-- A filter that would still give nothing is not suggested
-- A row says when its results are out of stock
-- If no single filter helps, it says "Removing one filter is not enough" and offers only to clear everything
-- The clear button names what it clears: "Clear all filters", "Clear search" or "Clear search and filters"
-- A search longer than 40 characters is shortened in the title, so it cannot push the page wide
-- A word that is one or two letters off gets "Did you mean “jacket”?" as the first row
-- The search runs 150 ms after the last letter
-- An active filter is a chip with its own remove button
-
-**States**
-
-- Filters: a row for each filter
-- Search: the word in the title, a spelling suggestion if there is one, "Clear search"
-- Both: the word is one of the rows, "Without “canvas”"
-- Results: a count such as "4 draft products in stock", then the list
-- Loading: keep the old results until the new ones are here
-- Failed: an error, never this message
-
-**Keyboard**
-
-- /: to the search field
-- Escape in the search field: clears it
-- Tab: filters, then suggestions, then the clear button
-- Enter: takes a suggestion
-
-**On a phone**
-
-Filters wrap below the search. Suggestions are full-width rows, tall enough for a thumb.
-
-**Accessibility**
-
-- The number of results, or that there are none, is announced politely 600 ms after typing stops
-- After taking a suggestion, the focus goes to the count above the results
-- Each row is one button that includes the number
-
-**Wording**
-
-- Repeat the question in words, not only "No results"
-- Rows say what will be true: "Any category", "Out of stock too"
-- The toast says what happened: "Category filter removed"
-- Do not joke, and do not blame
-
-**The same job elsewhere**
-
-- phone: The filter sheet shows the number of results on its button before it closes. See Filter sheet with result count (`table-filters/sheet-with-a-count`): One button opens all filters in a sheet; "Show 34 companies" applies them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/sheet-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/sheet-with-a-count.jpg)
-- voice: "No draft jackets in stock. There are three active ones. Do you want those?".
-- tv: Rows below the on-screen keyboard: near spellings first, then popular items.
-- car: Widens the search by itself, for example the distance, and says so.
-
-**Also consider**
-
-- Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list.jpg)
-- Filter sheet with result count (`table-filters/sheet-with-a-count`): One button opens all filters in a sheet; "Show 34 companies" applies them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/sheet-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/sheet-with-a-count.jpg)
-- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg)
-
-**Tested**
-
-- Feel: It answers the next question before it is asked: which filter is in the way, and what comes back without it.
-- Reached 8 of 8 goals, 0.8 presses on average, ease 6.8 of 7
-- Easy: One press to real results; A misspelt search gets a suggestion with its number of results; Works from the keyboard, slash to search and Escape to clear
-- Hard: When nothing helps alone, all filters go at once and have to be set again
-- Verdict: ship
-
-### 3. Empty state with starting options (`empty-states/pick-a-way-to-start`)
-
-Offers three cards: import a file, use a template, or start from scratch.
-
-- Usefulness: 70 of 100
-- Best for: Products that need a lot of content first, where people may have it in a file
-- Avoid when: A simple list where nearly everybody does the same thing
-- Gains: Nobody retypes what is already in a file; A template fills in the form for people who have nothing; The time on each card makes the choice easy
-- Costs: A decision before anything is there; Three flows to build and maintain; Too much for a small list
-- Seen in: Notion, Loggly
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/pick-a-way-to-start.html (add `?state=importing`, `?state=check`, `?state=templates`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/pick-a-way-to-start.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/pick-a-way-to-start-phone.jpg)
-
-**Anatomy**
-
-1. Title: "Add your first products"
-2. One line: "Choose how to start. You can use the others later."
-3. Three cards, each one button: picture, name, one sentence, time
-4. Inside an option: a Back button, a title and its steps
-
-**Flow**
-
-1. Press a card
-2. Import: choose or drop a file, watch it being read, check the rows, press "Add 14 products"
-3. Template: press "Use" beside one of five. The form opens with name and price filled in, to edit and add
-4. Scratch: the normal form opens
-5. All three end in the same list
-
-**Behaviour**
-
-- Nothing is added before the check step is confirmed, and no template before its form is saved
-- Reading a file shows the number of rows, and can be cancelled
-- Back returns to the cards, with the focus on the one that was pressed
-- All three stay available in the "Add products" menu above the list
-- Undo removes a whole import in one press
-- Files: .xlsx or .csv, up to 5 MB
-
-**States**
-
-- Three cards
-- Importing: file name, "9 of 14 rows", Cancel
-- Check: the rows that were found, "Add 14 products", "Choose another file"
-- Templates: a list with "Use" on each row
-- Wrong or too large file: a message under the drop area, which stays open
-- With content: the list, with the menu above it
-
-**Keyboard**
-
-- Tab: from card to card
-- Enter or Space: opens one
-- The drop area also opens the file window
-
-**On a phone**
-
-The cards become rows with the picture on the left. Choosing a file opens the files of the phone.
-
-**Accessibility**
-
-- Each card is one button
-- Each step moves the focus to its title
-- The progress bar has a name and a value
-- A refused file is announced
-
-**Wording**
-
-- "Import a spreadsheet", "Use a template", "Start from scratch"
-- A time on each: "About 3 minutes"
-- Say what is safe: "Nothing is added until you have checked it."
-
-**The same job elsewhere**
-
-- phone: The same three as a list. Taking a picture of a printed list can replace the file.
-- tablet: The same cards. A file can be dragged in from an app beside it.
-- email: Send the file to an address, and the items wait to be checked in the product.
-
-**Also consider**
-
-- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg)
-- first-run/choose-a-template (not in the index yet)
-- imports-exports/match-check-import (not in the index yet)
-
-**Tested**
-
-- Feel: Slower at the start, but the import brings 14 items for the presses that others need for one or two.
-- Reached 8 of 8 goals, 1.3 presses on average, ease 6 of 7
-- Easy: The three pictures tell the options apart; The check step makes importing feel safe; Back returns to the card that was pressed
-- Hard: A choice has to be made before anything happens; Every way has more steps than the plain button
-- Still open: The demo reads no real file: any .xlsx or .csv shows the same 14 products
-- Verdict: ship
-
-### 4. All caught up state (`empty-states/all-done`)
-
-Says that everything is done, and asks for nothing.
-
-- Usefulness: 62 of 100
-- Best for: Inboxes, approvals, tasks and other lists that people want to empty
-- Avoid when: An empty list means something is missing
-- Gains: People can stop, and know nothing was missed; No decision to make; Says when snoozed items come back
-- Costs: Only honest if everything really is in this list; Nothing to do here for somebody who came to add something; Feels cheap if it celebrates or offers more work
-- Seen in: Superhuman, IBM Carbon
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/all-done.html (add `?state=next-later`, `?state=one-left`, `?state=new-arrives`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/all-done-phone.jpg)
-
-**Anatomy**
-
-1. Tabs with counts: Open 0, Snoozed, Done
-2. A calm picture
-3. Title: "You're all caught up"
-4. One line: "New messages will appear here."
-5. Only if something is snoozed: "Show them now"
-
-**Flow**
-
-1. Reply to the last message, snooze it, or mark it as done
-2. The empty state takes its place at once
-3. A toast offers Undo, which also brings back the text of a reply
-4. A new message replaces the empty state by itself
-
-**Behaviour**
-
-- No button that offers more work, no confetti, no score
-- With snoozed items the title says until when: "All caught up until Thursday"
-- New items appear without a reload, and the counts change
-- Undo returns to the tab where the message was, with the focus on it
-- "Show them now" can be undone too
-- Done items stay under Done, and can be reopened
-
-**States**
-
-- Done
-- Snoozed: who comes back and when, "Show them now"
-- One left: a normal list with one row
-- New message: the row replaces the empty state
-- Never had any: use the first-use empty state instead
-- Loading or failed: never this message
-
-**Keyboard**
-
-- Left and Right: between the tabs
-- Tab: to the message and its buttons
-
-**On a phone**
-
-The same. Picture, title and line fit without scrolling.
-
-**Accessibility**
-
-- After the last item, the focus goes to the title
-- A new message is announced and does not take the focus
-- The counts are part of the tab names
-
-**Wording**
-
-- Say the result: "You're all caught up", not "Great job"
-- No exclamation marks
-
-**The same job elsewhere**
-
-- phone: Swiping empties the list. The same calm screen comes after the last swipe. See Two-Stage Swipe Triage (`two-stage-swipe-triage`): Swipe a message a short way or a long way, left or right, to archive, delete, snooze or file it in one motion. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/two-stage-swipe-triage/preview.jpg)
-- watch: "All caught up" and the time of the next thing.
-- voice: "No new messages. Two come back on Thursday.".
-- email: Send nothing. A daily summary with nothing in it is skipped.
-
-**Also consider**
-
-- triage-queues/later-with-a-date (not in the index yet)
-- Notification inbox page (`notification-centres/inbox-to-work-through`): A list with the open item beside it. Mark each one Done or Later. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/inbox-to-work-through.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/inbox-to-work-through.jpg)
-- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg)
-
-**Tested**
-
-- Feel: A quiet full stop. Nothing asks for attention, and leaving feels fine.
-- Reached 6 of 8 goals, 1 presses on average, ease 5.8 of 7
-- Easy: The counts in the tabs confirm that nothing is left; Snoozed messages say who comes back and when; A new message takes its place by itself
-- Hard: It is a dead end for anybody who came to add something
-- Verdict: ship
-
-### 5. Sample data state (`empty-states/example-filled-in`)
-
-Fills the page with marked sample data until the first real data arrives.
-
-- Usefulness: 58 of 100
-- Best for: Dashboards and reports that make no sense when empty
-- Avoid when: People could mistake the figures for real ones
-- Gains: Shows what the page is good for; People can try it before they have data; Gives a reason to add the first item
-- Costs: Can be mistaken for real, so it is marked everywhere; Believable data has to be made and kept up; One real order looks thin after a full sample
-- Seen in: Loggly, Microsoft Power BI
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/example-filled-in.html (add `?state=cleared`, `?state=own`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in-phone.jpg)
-
-**Anatomy**
-
-1. Title with "Add order" and "Export"
-2. A striped edge around the whole panel
-3. A bar that stays in view: "This is sample data. It goes away with your first order." and "Clear sample data"
-4. The full report, with a "Sample" label on each chart
-
-**Flow**
-
-1. Open the report and see it filled
-2. Add an order: the sample data is gone, and a notice says so
-3. Or clear it: a plain empty state offers "Add order" and "Show sample data"
-
-**Behaviour**
-
-- Sample and real data are never mixed
-- The striped edge shows even in a cropped screenshot
-- Export is off, and pressing it says why
-- With one order, a chart that needs more says when it starts
-- Clearing can be undone
-
-**States**
-
-- Sample
-- Cleared: "No sales yet", with "Add order" as the main button
-- Own data, one order: real figures and a note in place of the chart
-- Loading: outlines, not the sample
-- Failed: an error, never the sample
-
-**Keyboard**
-
-- Tab: "Add order", "Export", then "Clear sample data"
-- Enter in the form: adds the order
-
-**On a phone**
-
-The edge stays. The bar with the "Sample" label stays at the top while scrolling.
-
-**Accessibility**
-
-- "This is sample data" comes before the figures
-- Each chart has "Sample" in its heading
-- Export can be reached while it is off, and the reason is announced
-- After the first order, the focus goes to the notice
-
-**Wording**
-
-- Say it plainly: "This is sample data."
-- Say how it goes: "It goes away with your first order."
-- Never only a small grey "demo"
-
-**The same job elsewhere**
-
-- tablet: The same, useful for showing the product to somebody.
-- phone: A few figures only, with the sample bar fixed at the top.
-- tv: Do not use it: nobody at a wall screen can tell or clear it.
-
-**Also consider**
-
-- First-use empty state (`empty-states/first-use-one-step`): Says nothing is here yet and gives one button to add the first item. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/first-use-one-step.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/first-use-one-step.jpg)
-- Waiting for data state (`empty-states/waiting-for-data`): Shows that it is connected, when to expect data, and how to test it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/waiting-for-data.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/waiting-for-data.jpg)
-- KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
-
-**Tested**
-
-- Feel: It explains the report better than any sentence. One real order then looks bare after the full sample.
-- Reached 8 of 8 goals, 1 presses on average, ease 6 of 7
-- Easy: The use of the page is clear without doing anything; The bar with the sample label stays in view on the phone; Clearing takes one press and can be undone
-- Hard: It takes a moment to see that the figures are not real; With one order the chart is replaced by a note
-- Verdict: ship
-
-### 6. Waiting for data state (`empty-states/waiting-for-data`)
-
-Shows that it is connected, when to expect data, and how to test it.
-
-- Usefulness: 50 of 100
-- Best for: Payments, tracking, feeds and other connections
-- Avoid when: People add the data themselves, or it comes within seconds
-- Gains: Tells "not yet" from "broken"; A test gives certainty in seconds; People can leave the page
-- Costs: Needs real checks behind every line; The promised time must be true; Test data must stay out of the figures
-- Seen in: Google Analytics, Stripe, Tremor
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/waiting-for-data.html (add `?state=arrived`, `?state=taking-long`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/waiting-for-data.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/waiting-for-data-phone.jpg)
-
-**Anatomy**
-
-1. Title: "Waiting for the first payment"
-2. One line: it is connected, and when to expect data
-3. Timeline: account connected, checking with the last time, payments appear here
-4. "Send a test payment"
-5. Switch: "Email me when the first payment arrives"
-
-**Flow**
-
-1. Connect an account and land here
-2. Send a test payment. It arrives after about 3 seconds and becomes a step in the timeline
-3. The first real payment replaces the timeline with the list, by itself
-
-**Behaviour**
-
-- Checks once a minute, says so, and shows the time of the last check
-- There is no refresh button
-- Test payments are marked and never counted
-- It is late only when something should have come: 2 paid orders and no payment
-- When it is late, "Reconnect" becomes the main button
-- A failed test says that the connection is the cause
-- After reconnecting it says what happens to the late ones: "The 2 late payments usually appear within an hour."
-
-**States**
-
-- Waiting
-- Sending a test, test arrived
-- Arrived: a notice and the list
-- Taking long: "No payments received in 2 days", "Reconnect"
-- Test failed: "The connection needs to be set up again."
-- Not connected: use the first-use empty state with "Connect"
-
-**Keyboard**
-
-- Tab: the test button, then the switch
-- Space: turns the switch on or off
-
-**On a phone**
-
-One column, with the times on the right of each step.
-
-**Accessibility**
-
-- The timeline is an ordered list
-- The result of a test is announced
-- The first payment is announced. The focus moves only if it was in the part that went away
-- The dot stops moving when reduced motion is on
-
-**Wording**
-
-- A usual time, not a promise: "usually appear within an hour"
-- Late: the fact first. "No payments received in 2 days"
-
-**The same job elsewhere**
-
-- phone: A notification for the first payment replaces watching the page.
-- email: One message when it arrives, and one if it is late.
-- watch: A tap on the wrist with the amount of the first payment.
-- panel: A lamp with three states: not connected, waiting, receiving.
-
-**Also consider**
-
-- Long-wait loading message (`loading/slow-and-honest`): After 5 seconds it says how long it usually takes, with Cancel and Notify me. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/slow-and-honest.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/loading/previews/slow-and-honest.jpg)
-- integrations/health-of-connections (not in the index yet)
-- Sample data state (`empty-states/example-filled-in`): Fills the page with marked sample data until the first real data arrives. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/example-filled-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/empty-states/previews/example-filled-in.jpg)
-
-**Tested**
-
-- Feel: The test payment settles the doubt in seconds. After that it is waiting, but not worrying.
-- Reached 8 of 8 goals, 0.8 presses on average, ease 6 of 7
-- Easy: "Not yet" and "broken" look and read differently; A failed test points straight at Reconnect; Email makes it possible to leave
-- Hard: Nothing the person does brings the real data sooner; More to read than in the other options
-- Verdict: ship
+- Showing "No products" while still loading. People think their work is lost. Show outlines until you know.
+- Showing the empty state after an error. Say that loading failed, and offer "Try again".
+- Using the first-use message when a filter hides everything.
+- A button for something the person is not allowed to do. Say who can, and let them ask.
+- Only "Clear all filters", when one filter is the cause.
+- Saying "yet" after somebody deleted the last one.
+- Showing search, filters and sorting above a list that has never had anything in it.
+- Two or three equal buttons, when most people need one.
+- Sample data without a clear mark. It ends up in a screenshot or a report.
+- Jokes and confetti. They wear off, and are wrong when somebody has a problem.
+- A picture and a big button in every small card. Use one line of text there.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Any list, page or card that people fill by hand: **First-use empty state**. The first item was in after 2 presses, the first press was always right, and it got the highest ease on that goal.
+- Best for A list with search or filters: **No results state**. One press led to results, and their number was known before pressing.
+- Best for Moving many items in from a file or another product: **Empty state with starting options**. 14 products were in after 3 presses. The plain button needs 2 presses and a form for each one.
+- Best for An inbox, approvals or tasks that people want to finish: **All caught up state**. It was read as good news without a press. It was also the only option where nothing could be added, so never use it for a list that should have content.
+- Best for A dashboard or report: **Sample data state**. The only option that showed what the page is for before any data was there. The own first order replaced the sample in 2 presses.
+- Best for A connected account, tracking code or feed: **Waiting for data state**. The only option that proves the connection works: one press, and the test arrived in about 3 seconds.
 
 Goals:
 1. Is this screen broken, or am I just early?
@@ -585,71 +99,8 @@ Goals:
 | Sample data state | 4/4 | 1 | 3/4 | 6 | 4/4 | 1 | 3/4 | 6 | 0 |
 | Waiting for data state | 4/4 | 0.8 | 4/4 | 6 | 4/4 | 0.8 | 4/4 | 6 | 0 |
 
-- Best for Any list, page or card that people fill by hand: **First-use empty state**. The first item was in after 2 presses, the first press was always right, and it got the highest ease on that goal.
-- Best for A list with search or filters: **No results state**. One press led to results, and their number was known before pressing.
-- Best for Moving many items in from a file or another product: **Empty state with starting options**. 14 products were in after 3 presses. The plain button needs 2 presses and a form for each one.
-- Best for An inbox, approvals or tasks that people want to finish: **All caught up state**. It was read as good news without a press. It was also the only option where nothing could be added, so never use it for a list that should have content.
-- Best for A dashboard or report: **Sample data state**. The only option that showed what the page is for before any data was there. The own first order replaced the sample in 2 presses.
-- Best for A connected account, tracking code or feed: **Waiting for data state**. The only option that proves the connection works: one press, and the test arrived in about 3 seconds.
+## Often used with it
 
-## Pitfalls
+[Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Loading states](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md), [Error and no-access pages](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 
-- Showing "No products" while still loading. People think their work is lost. Show outlines until you know.
-- Showing the empty state after an error. Say that loading failed, and offer "Try again".
-- Using the first-use message when a filter hides everything.
-- A button for something the person is not allowed to do. Say who can, and let them ask.
-- Only "Clear all filters", when one filter is the cause.
-- Saying "yet" after somebody deleted the last one.
-- Showing search, filters and sorting above a list that has never had anything in it.
-- Two or three equal buttons, when most people need one.
-- Sample data without a clear mark. It ends up in a screenshot or a report.
-- Jokes and confetti. They wear off, and are wrong when somebody has a problem.
-- A picture and a big button in every small card. Use one line of text there.
-
-## Small variations
-
-Not separate options. Vary these yourself.
-
-- With a picture, with an icon, or text only
-- Centred, or left aligned at the top
-- With a second, quieter link such as "Learn more"
-- Table headings kept above the message, or removed with the table
-- An empty table row to type into instead of a button: see line items
-
-## Used in
-
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
-- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)
-- Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
-- support-inboxes (not in the index yet)
-- Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md)
-- integrations (not in the index yet)
-
-## Goes with
-
-- Loading states (`loading`): Show that content is on its way, and what to do when it is slow or fails. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
-- Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md)
-- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
-- Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)
-- imports-exports (not in the index yet)
-- setup-checklists (not in the index yet)
-- first-run (not in the index yet)
-- Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
-
-## Sources
-
-- [Designing Empty States in Complex Applications](https://www.nngroup.com/articles/empty-state-interface-design/), Nielsen Norman Group. Say what the state is, help people learn, and give a direct way to the task. Shows a log tool that offers both adding a source and demo data, and warns that "no records" shown too early costs trust.
-- [Search: no results pages](https://www.nngroup.com/articles/search-no-results-serp/), Nielsen Norman Group. Say clearly that nothing matched, offer ways on from there, and do not joke about it.
-- [Empty states pattern](https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states), Carbon, IBM. Separates first use, an action of the person and errors. The message takes the place of the table and its headings. Starter content that can be deleted needs a plain empty state behind it. When all is well, no next step is needed.
-- [Empty state guidelines](https://v1.lightningdesignsystem.com/guidelines/empty-state/), Lightning, Salesforce. What this place is for, why it is empty, and what to do next, as the three things to say.
-- [Empty state](https://raw.githubusercontent.com/Shopify/polaris/main/polaris.shopify.com/content/components/layout-and-structure/empty-state.mdx), Polaris, Shopify. One primary action only. The picture is decoration, and screen readers skip it.
-- [Empty state examples](https://atlassian.design/components/empty-state/examples), Atlassian. An example for somebody without access, with a button to request it in place of the usual action.
-- [Empty states](https://blocks.tremor.so/blocks/empty-states), Tremor. Dashboard examples that say data may take up to a day, and that a source has to be connected first.
-- [Create your first page](https://www.notion.com/help/create-your-first-page), Notion. A new page is ready to type in at once, and offers importing, a template or a table as other ways to begin.
-- [The Inbox Zero method](https://blog.superhuman.com/inbox-zero-method/), Superhuman. The aim is an inbox with only the work of today in it. The rest is cleared, or set to come back later.
-- [Set up Analytics for a website](https://support.google.com/analytics/answer/9333790), Google. Reports take a day or two to fill, so people are sent to a live view to confirm that data arrives.
-- [Get samples for Power BI](https://learn.microsoft.com/en-us/power-bi/create-reports/sample-datasets), Microsoft. Ready-made sample reports and data to explore before connecting your own.
-- [Testing environments](https://docs.stripe.com/test-mode), Stripe. Test cards in a separate environment show that an integration works without moving real money.
+Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=empty-states. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.json

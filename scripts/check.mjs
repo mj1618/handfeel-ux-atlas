@@ -39,6 +39,15 @@ function checkRepo() {
   return seen;
 }
 
+/** Types that exist or are planned. */
+let typeIds = null;
+function webTypes() {
+  if (typeIds) return typeIds;
+  typeIds = new Set(listTypes().map((t) => t.id));
+  try { for (const t of readJson('research/webkit-catalogue.json').types ?? []) typeIds.add(t.id); } catch { /* no plan in this checkout */ }
+  return typeIds;
+}
+
 function checkStatic(c, ids) {
   const fail = (m) => report('FAIL', c.id, m), warn = (m) => report('warn', c.id, m);
   c.errors.forEach(fail);
@@ -48,6 +57,7 @@ function checkStatic(c, ids) {
     exceptUsefulness(validate(schemas.meta, m)).forEach((e) => fail(`component.json ${e}`));
     if (m.usefulness === undefined) warn('no usefulness, so listed last');
     else if (usefulness(m) === null) fail(`component.json usefulness must be a whole number from 0 to 100, not ${JSON.stringify(m.usefulness)}`);
+    if (m.equivalentOf && !webTypes().has(m.equivalentOf)) warn(`equivalentOf "${m.equivalentOf}" is not a type in web/ or research/webkit-catalogue.json`);
     if (m.id !== c.id) fail(`component.json id "${m.id}" does not match folder "${c.id}"`);
     if (m.formFactors?.[0] !== c.form) fail(`first formFactor "${m.formFactors?.[0]}" does not match folder "${c.form}"`);
     (Array.isArray(m.sources) ? m.sources : []).forEach((s, i) => { if (s?.verified === false) warn(`sources[${i}] is not verified`); });

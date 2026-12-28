@@ -12,7 +12,7 @@
 <style>
   input[type="search"]::-webkit-search-cancel-button { display: none; }
   .note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 20px; margin: 0; }
-  @media (min-width: 641px) and (pointer: fine) { .note .ui-btn { height: 20px; min-height: 0; font-size: inherit; } }
+  @media (min-width: 641px) and (pointer: fine) { .note .ui-btn { height: 24px; min-height: 0; font-size: inherit; } }
   body { background: var(--surface); }
   .demo { display: grid; gap: 20px; width: min(600px, 100%); margin: 0 auto; padding: 40px 24px 48px; }
   .got ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-press); }
@@ -21,7 +21,7 @@
   .got li.is-new { animation: new 1.6s var(--ease-out); } @keyframes new { from, 40% { background: var(--wash-accent); } to { background: transparent; } }
   .gone { gap: 8px; color: var(--text-muted); }
   .none { margin: 0; padding: 24px 0; color: var(--text-muted); border-block: 1px solid var(--line); }
-  @media (max-width: 640px) { .demo { padding: 24px 16px 40px; } #list .ui-option { min-height: 52px; } .got__row { gap: 8px; } .got__row > .ui-select { width: 116px; } .got__row > .ui-avatar { display: none; } }
+  @media (max-width: 640px) { .demo { padding: 24px 16px 40px; } #list .ui-option { min-height: 52px; } .got__row { gap: 8px; } .got__row > .ui-select { width: 128px; } .got__row > .ui-avatar { display: none; } }
 </style>
 </head>
 <body>
@@ -45,8 +45,9 @@
   const LIVE = PEOPLE.filter((p) => !p.gone), byName = (name) => PEOPLE.find((p) => p.name === name), esc = ui.escape;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const many = (n, one = 'person', more = 'people') => `${n} ${n === 1 ? one : more}`;
+  const rank = (p, q) => { const n = p.name.toLowerCase(), t = q.toLowerCase(); return n.startsWith(t) ? 0 : n.includes(` ${t}`) ? 1 : n.includes(t) ? 2 : 3; };   // the name first, then the surname, then the team
   const near = (p, q) => ui.matches(`${p.name} ${p.team}`, q);
-  const ROLES = ['Can view', 'Can edit', 'Can manage'], find = $('#find'), field = $('#field'), list = $('#list'), got = $('#got');
+  const ROLES = ['Can view', 'Can edit', 'Admin'], find = $('#find'), field = $('#field'), list = $('#list'), got = $('#got');
   const START = [['Sam Lee', 0], ['Maya Patel', 1], ['Alexandria Montgomery-Fitzgerald de la Cruz', 0], ['Ben Carter', 1], ['Aisha Khan', 2]];
   let lines = (ui.state === 'none' ? [] : ui.state === 'many' ? LIVE.slice(0, 30).map((p) => [p.name, 0]) : START).map(([n, role]) => ({ p: byName(n), role, off: false }));
   const on = () => lines.filter((l) => !l.off), nav = ui.listbox(find, list, { first: false, pick: (o) => pick(byName(o.dataset.name)) }), isShown = () => list.matches(':popover-open');
@@ -58,8 +59,8 @@
   const draw = () => { got.innerHTML = lines.map((l) => `<li data-name="${esc(l.p.name)}">${inside(l)}</li>`).join(''); text(); };
   const opt = (p, had) => `<div class="ui-option" role="option" data-name="${esc(p.name)}">${face(p)}<span class="ui-option__text">${ui.mark(p.name, find.value)}</span><span class="ui-option__end"><span>${had ? 'Already added' : ui.mark(p.team, find.value)}</span></span></div>`;
   function rows() {
-    const q = find.value.trim(), hits = LIVE.filter((p) => near(p, q)), has = (p) => on().some((l) => l.p === p), free = hits.filter((p) => !has(p));
-    list.innerHTML = free.map((p) => opt(p)).join('') + (q ? hits.filter(has).map((p) => opt(p, true)).join('') : '') || `<p class="ui-listbox__none">${q ? `Nobody matches “${esc(q)}”` : 'Everybody is added'}</p>`;
+    const q = find.value.trim(), hits = LIVE.filter((p) => near(p, q)), has = (p) => on().some((l) => l.p === p), best = q ? [...hits].sort((a, b) => rank(a, q) - rank(b, q) || has(a) - has(b)) : hits.filter((p) => !has(p));
+    list.innerHTML = best.map((p) => opt(p, has(p))).join('') || `<p class="ui-listbox__none">${q ? `Nobody matches “${esc(q)}”` : 'Everybody is added'}</p>`;
     nav.refresh(); if (q) nav.set(nav.all()[0] ?? null, false);
   }
   const show = () => { rows(); if (!isShown()) ui.show(list, field, { width: true, manual: true }); find.setAttribute('aria-expanded', true); ui.place(list, field, { width: true }); };

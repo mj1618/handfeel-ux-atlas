@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete account flow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  :is(h1, h2, h3):focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .page { width: 100%; max-width: 824px; margin-inline: auto; padding: 40px 32px 56px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .page { max-width: 704px; }
+  .back { margin: -8px 0 8px -12px; }
+  .part { margin-top: 28px; } .part > h2 + * { margin-top: 10px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; } .pair h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .pair ul { margin: 0; padding: 0; list-style: none; } .pair li { padding: 10px 0; border-bottom: 1px solid var(--line); text-wrap: pretty; } .pair li small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; margin-top: 1px; }
+  .rows { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line-press); } .rows > li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 14px; align-items: center; padding: 14px 0; min-height: 68px; } .rows > li + li { border-top: 1px solid var(--line); } .rows > li > .ui-icon { color: var(--text-muted); align-self: start; margin-top: 2px; } .rows > li > .ui-icon.is-good { color: var(--good); } .rows b { font-weight: var(--fw-medium); } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .rows progress { margin-top: 8px; max-width: 280px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: 28px; }
+  .ask { display: grid; gap: var(--sp-5); max-width: 400px; margin-top: 24px; }
+  .days { margin: 24px 0 0; } .days b { font-weight: var(--fw-medium); }
+  .owner { margin-top: 24px; } .owner .ui-field { margin-top: 12px; max-width: 320px; } .owner .acts { margin-top: 12px; }
+  .big { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); margin-bottom: 14px; } .big.is-good { color: var(--good); }
+  @media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 24px; } .rows > li { grid-template-columns: 20px minmax(0, 1fr); } .rows > li > .ui-btn { grid-column: 2; justify-self: start; margin-top: 10px; } .acts > .ui-btn { flex: 1 1 100%; } .ask { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="page" id="page"></main>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  /* An error sits under its field and is read out with it. */
+  const wrong = (input, text) => { const e = id(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? I('alert', 'sm') + '<span>' + esc(text) + '</span>' : ''; if (text) { input.focus(); ui.say(text); } return !!text; };
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+  /* In this demo any password of 8 characters or more is right. */
+  const END = '27\u00a0January\u00a02027', MAIL = 'olivia@northfield.example';
+  let at = 'options', data = 'no', done = 0, quiet = false, owner = ui.state === 'only-owner', timer = 0;
+  const show = (html, focus = true) => { id('page').innerHTML = html; scrollTo(0, 0); if (focus) $('h1').focus({ preventScroll: true }); };
+  const file = () => data === 'no' ? `<li>${I('download')}<div><b>Take a copy of your data</b><small>Your profile, notes and messages in one ZIP file. Takes about a minute.</small></div><button class="ui-btn" type="button" id="get">Prepare copy</button></li>`
+    : data === 'making' ? `<li>${I('download')}<div><b>Preparing your copy</b><small id="far">You can carry on. We also email it to you.</small><progress class="ui-progress" max="100" value="${done}" aria-label="Preparing your copy" id="prog"></progress></div><span></span></li>`
+    : `<li>${I('check-circle').replace('class="ui-icon', 'class="is-good ui-icon')}<div><b>Your copy is ready</b><small>olivia-bennett.zip, 24 MB. Also sent to ${MAIL}.</small></div><button class="ui-btn" type="button" id="load">Download</button></li>`;
+  function options(focus) {
+    at = 'options';
+    show(`<h1 tabindex="-1">Delete your account</h1><p class="lead">You have 30 days to change your mind after you confirm.</p>
+      ${owner ? `<div class="ui-alert ui-alert--warn owner">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Northfield Supply Co. needs another owner first</p><p>You are its only owner. Without one, 8 people lose the store.</p><div class="ui-field"><label class="ui-label" for="who">New owner</label><span class="ui-select"><select id="who" aria-describedby="who-e"><option value="">Choose a person</option><option>David Chen</option><option>Grace Kim</option><option>Marcus Webb</option></select></span><p class="ui-error" id="who-e" hidden></p></div><div class="acts"><button class="ui-btn" type="button" id="give"><span>Make owner</span></button></div></div></div>` : ''}
+      <div class="part pair"><section><h2>What is deleted</h2><ul><li>Your profile, photo and sign-in</li><li>Your 46 private notes</li><li>Your saved views and drafts<small>2 drafts have not been sent</small></li></ul></section><section><h2>What stays with the store</h2><ul><li>318 orders you worked on<small>Shown as “Former team member”</small></li><li>Your replies to customers</li><li>Invoices, kept for 7 years by law</li></ul></section></div>
+      <section class="part"><h2>Before you go</h2><ul class="rows" id="rows"></ul></section>
+      <div class="acts"><button class="ui-btn ui-btn--danger-quiet" type="button" id="next">Continue to delete</button></div>`, focus);
+    rows();
+    id('next').onclick = () => { if (owner) { wrong(id('who'), 'Choose a new owner first.'); return; } confirm(); };
+    if (owner) { id('who').onchange = () => wrong(id('who'), ''); id('give').onclick = async () => { const w = id('who').value; if (wrong(id('who'), w ? '' : 'Choose a person from your team.')) return; await busy(id('give')); owner = false; options(); ui.toast(`${w} is now the owner`); }; }
+  }
+  function rows() {
+    id('rows').innerHTML = file() + `<li>${I(quiet ? 'check-circle' : 'bell').replace('class="ui-icon', quiet ? 'class="is-good ui-icon' : 'class="ui-icon')}<div><b>${quiet ? 'All emails are off' : 'Too many emails?'}</b><small>${quiet ? 'You keep your account and hear from us only about sign-in.' : 'Turn them all off and keep your account.'}</small></div><button class="ui-btn" type="button" id="mute">${quiet ? 'Turn back on' : 'Turn off emails'}</button></li>`;
+    if (id('get')) id('get').onclick = () => { data = 'making'; done = 0; rows(); ui.say('Preparing your copy'); go(); };
+    if (id('load')) id('load').onclick = () => ui.toast('olivia-bennett.zip is downloading');
+    id('mute').onclick = () => { quiet = !quiet; rows(); id('mute').focus(); ui.say(quiet ? 'All emails are off' : 'Emails are back on'); };
+  }
+  function go() { clearInterval(timer); timer = setInterval(() => { done += 4; if (id('prog')) id('prog').value = done; if (done >= 100) { clearInterval(timer); data = 'ready'; if (at === 'options') { const had = document.activeElement?.id; rows(); if (had) id(had)?.focus(); } ui.say('Your copy is ready to download'); } }, 160); }
+  function confirm() {
+    at = 'confirm';
+    show(`<button class="ui-btn ui-btn--ghost back" type="button" id="back">${I('arrow-left')}Back</button><h1 tabindex="-1">Confirm with your password</h1><p class="lead">Your account closes today and is deleted on <b class="ui-strong">${END}</b>.</p>
+      ${data === 'making' ? `<div class="ui-alert ui-alert--info" style="margin-top:20px">${I('info')}<div class="ui-alert__body"><p>Your copy is still being prepared. It arrives by email, even if you go on now.</p></div></div>` : data === 'no' ? `<div class="ui-alert ui-alert--info" style="margin-top:20px">${I('info')}<div class="ui-alert__body"><p>You have not taken a copy of your data. You can go back and do it now.</p></div></div>` : ''}
+      <form class="ask" id="f" novalidate><div class="ui-field"><label class="ui-label" for="pw">Your password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="current-password" aria-describedby="pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password">${I('eye')}</button></div><p class="ui-error" id="pw-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="why">Why are you leaving? <span class="ui-label__hint">Optional</span></label><span class="ui-select"><select id="why"><option value="">Choose a reason</option><option>I no longer work here</option><option>I use another account</option><option>I am worried about my data</option><option>Something else</option></select></span></div>
+      <div class="acts" style="margin-top:4px"><button class="ui-btn ui-btn--danger" id="del"><span>Delete my account</span></button><button class="ui-btn" type="button" id="keep">Keep my account</button></div></form>`);
+    id('pw').focus({ preventScroll: true });
+    id('back').onclick = () => options(); id('keep').onclick = () => { options(); ui.toast('Nothing was deleted'); };
+    id('f').onsubmit = async (e) => { e.preventDefault(); const p = id('pw'); if (wrong(p, !p.value ? 'Type your password to go on.' : p.value.length < 8 ? 'That is not your password. Try again.' : '')) return; await busy(id('del'), 900); waiting(); };
+  }
+  function waiting(focus) {
+    at = 'waiting';
+    show(`<span class="big">${I('clock')}</span><h1 tabindex="-1">Your account will be deleted on ${END}</h1><p class="lead">You are signed out on every device. We sent this to ${MAIL}.</p>
+      <ol class="ui-timeline days"><li class="is-done"><b>Today, 28 December</b><time>Account closed. Your team sees you as “Former team member”.</time></li><li class="is-now"><b>Until ${END}</b><time>Sign in to get everything back as it was.</time></li><li class="is-next"><b>20 January</b><time>We remind you by email, one week before.</time></li><li class="is-next"><b>${END}</b><time>Deleted for good. We cannot bring it back.</time></li></ol>
+      <div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="undo"><span>Keep my account</span></button></div>`, focus);
+    id('undo').onclick = async () => { await busy(id('undo')); back(); };
+  }
+  function back(focus) {
+    at = 'back';
+    show(`<span class="big is-good">${I('check')}</span><h1 tabindex="-1">Welcome back, Olivia</h1><p class="lead">Your account will not be deleted.</p>
+      <section class="part"><ul class="rows"><li>${I('check')}<div><b>Everything is as it was</b><small>Profile, 46 notes, saved views and 2 drafts</small></div></li><li>${I('laptop')}<div><b>Your other devices are still signed out</b><small>Sign in again on your phone and tablet.</small></div></li></ul></section><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="on">Go to your account</button></div>`, focus);
+    id('on').onclick = () => { data = 'no'; options(); };
+  }
+  if (ui.state === 'copy-ready') data = 'ready';
+  if (ui.state === 'confirm') confirm(); else if (ui.state === 'waiting') waiting(false); else if (ui.state === 'back') back(false); else options(false);
+})();
+</script>
+</body>
+</html>

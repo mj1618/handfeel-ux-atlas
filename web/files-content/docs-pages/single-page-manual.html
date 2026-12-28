@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-page manual</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option: header, text, code, lists of facts ---- */
+html { scroll-padding-top: 80px; } body { background: var(--surface); }
+.skip { position: absolute; left: 8px; top: 8px; z-index: 40; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); transform: translateY(-80px); } .skip:focus { transform: none; }
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--sp-3); height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__brand { display: flex; align-items: center; gap: 10px; min-height: 40px; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; } .top__brand small { color: var(--text-muted); font-size: inherit; font-weight: var(--fw-regular); }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.find { display: flex; align-items: center; gap: 8px; width: 280px; min-height: var(--h-lg); padding: 0 8px 0 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); text-align: left; cursor: pointer; } .find:hover { background: var(--wash-1); } .find span { flex: 1; }
+.only-phone { display: none; }
+.prose { font-size: var(--fs-16); line-height: 26px; } .prose > :first-child { margin-top: 0; } .prose p { margin: 0 0 var(--sp-4); max-width: 68ch; text-wrap: pretty; } .prose :not(pre) > code { white-space: nowrap; }
+h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+.prose h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .prose h3 { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+:is(h1, h2, h3, .facts > div, .step)[tabindex="-1"]:focus { outline: 0; }
+.lead { text-wrap: pretty; margin: var(--sp-1) 0 0; max-width: 68ch; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; } .checked { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); margin: var(--sp-2) 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.addr { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: 0 0 0 4px; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); vertical-align: -6px; cursor: pointer; opacity: 0; } .addr:hover { background: var(--wash-2); color: var(--text); } :is(h1, h2, h3):hover > .addr, .addr:focus-visible { opacity: 1; }
+.prose .ui-code { margin: 0 0 var(--sp-4); font-size: var(--fs-14); line-height: 20px; } .ui-code__head { gap: 4px; } .ui-code__head > .is-end { margin-left: auto; } .ui-code__head > .ui-btn { margin-left: 0; } .ui-code__title { margin-right: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ui-code pre { max-height: 460px; overflow: auto; } .ui-code pre:focus-visible { outline-offset: -2px; }
+.ln { display: block; margin: 0 -14px; padding: 0 14px; width: max-content; min-width: calc(100% + 28px); } .ln.is-hot { background: var(--wash-accent); } .ln.is-cmd::before { content: "$ "; color: var(--text-muted); }
+.s { color: color-mix(in oklab, var(--accent) 72%, var(--text)); } .k { color: var(--text-muted); }
+.facts { margin: 0 0 var(--sp-4); border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; } .facts > div { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 2px var(--sp-5); padding: 12px 0; border-bottom: 1px solid var(--line); } .facts dt { display: grid; gap: 2px; align-content: start; justify-items: start; } .facts dt a { display: inline-block; min-height: 24px; margin-bottom: -4px; color: var(--text); text-decoration: none; font-weight: var(--fw-medium); } .facts dt a:hover { text-decoration: underline; } .facts dt code { padding: 0; background: none; font-size: 13px; }
+.facts dt small, .facts dd small { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { margin: 0; text-wrap: pretty; } .facts dd small { display: block; margin-top: 2px; } .facts > .is-here { background: var(--wash-accent); box-shadow: -8px 0 var(--wash-accent), 8px 0 var(--wash-accent); }
+.old { margin-bottom: var(--sp-6); } @media (max-width: 640px) { .old { flex-wrap: wrap; } .old .ui-alert__body { flex: 1 1 calc(100% - 48px); } .old > .ui-btn { margin-left: 30px; } }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-5) 0; border-top: 1px solid var(--line); font-size: var(--fs-14); } .foot p { margin: 0 !important; } .foot form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2); width: 100%; } .foot .ui-field { flex: 1 1 260px; }
+@media (max-width: 860px) {
+  html { scroll-padding-top: 72px; } .top { gap: var(--sp-1); padding: 0 var(--sp-2) 0 var(--sp-4); } .top__brand small { display: none; } .find { width: 44px; min-height: 44px; padding: 0; justify-content: center; border-color: transparent; color: var(--text); } .find > :not(.ui-icon) { display: none; } .only-phone { display: revert; } .only-desk { display: none !important; }
+  h1 { font-size: 22px; line-height: 28px; }
+}
+@media (max-width: 640px) { .addr { opacity: 1; width: 44px; height: 44px; margin: -10px 0 -10px -4px; vertical-align: middle; } .facts > div { grid-template-columns: minmax(0, 1fr); } .facts dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; } .facts dt a { display: inline-block; padding: 12px 0; margin: -12px 0; } }
+
+/* ---- this option ---- */
+.book { display: grid; grid-template-columns: 272px minmax(0, 720px); gap: var(--sp-16); justify-content: center; padding: 0 var(--sp-8) 40vh; }
+.finder { display: flex; align-items: center; gap: var(--sp-1); } .finder .ui-control { width: 300px; } .finder output { min-width: 62px; color: var(--text-muted); font-size: var(--fs-13); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.parts { position: sticky; top: 56px; align-self: start; max-height: calc(100dvh - 56px); overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-8) var(--sp-1) var(--sp-8); } .parts h2 { margin: 0 0 var(--sp-2); padding-left: 8px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+.parts ol { margin: 0; padding: 0; list-style: none; } .parts a { display: flex; align-items: baseline; gap: 8px; padding: 6px 8px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; } .parts a:hover { background: var(--wash-1); color: var(--text); } .parts a > span:first-child { width: 20px; flex: none; text-align: right; font-variant-numeric: tabular-nums; } .parts a > span:nth-child(2) { flex: 1; } .parts a[aria-current] { background: var(--wash-2); color: var(--text); font-weight: var(--fw-medium); } .parts .ui-count { align-self: center; }
+.is-finding .parts a.has-hits { color: var(--text); }
+.text { padding-top: var(--sp-8); } .part { padding: var(--sp-8) 0 var(--sp-4); border-top: 1px solid var(--line); } .text > header { padding-bottom: var(--sp-8); } .text > header .ui-spread { flex-wrap: nowrap; align-items: start; }
+.prose h2 > .n { margin-right: 10px; color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+mark.hit { background: color-mix(in oklab, var(--warn) 24%, var(--surface)); color: var(--text); border-radius: 2px; text-decoration: none; } mark.hit.is-now { background: var(--strong); color: var(--on-strong); outline: 2px solid var(--strong); } mark.hit.is-now .ui-link { color: inherit; }
+.printbar { display: none; } .contents-print { display: none; }
+@media (max-width: 1060px) { .book { gap: var(--sp-8); grid-template-columns: 224px minmax(0, 720px); } .finder .ui-control { width: 220px; } }
+@media (max-width: 860px) {
+  html { scroll-padding-top: 124px; } .top { flex-wrap: wrap; height: auto; gap: 0 var(--sp-2); padding: 0 var(--sp-2) var(--sp-2) var(--sp-4); } .top__brand { min-height: 48px; } .top__end { flex: 1 0 100%; margin: 0; } .finder { flex: 1; min-width: 0; } .finder .ui-control { flex: 1; width: auto; min-width: 0; } .finder output { min-width: 0; } .finder .ui-kbd { display: none; } .finder .is-step { width: 44px; height: 44px; }
+  .book { display: block; padding: 0 var(--sp-4) 30vh; } .book > .parts { display: none; } .text { padding-top: var(--sp-5); }
+}
+#parts-sheet .parts { position: static; max-height: none; padding: 0; } #parts-sheet .parts h2 { display: none; } #parts-sheet .parts a { min-height: 48px; align-items: center; color: var(--text); }
+/* On paper: no bars, the contents first, long lines of code broken, and nothing cut in two. */
+.is-paper { background: var(--bg); } .is-paper :is(.top, .book > .parts, .addr, .foot, [data-print], .ui-code__head .ui-btn, .old .ui-btn) { display: none; } .is-paper .book { display: block; max-width: 794px; margin: var(--sp-6) auto; padding: 0 0 var(--sp-12); } .is-paper .contents-print { display: block; margin: 0 0 var(--sp-8); columns: 2; column-gap: var(--sp-8); padding: 0; list-style: none; font-size: var(--fs-14); line-height: 24px; } .contents-print span { display: inline-block; width: 28px; color: var(--text-muted); }
+.is-paper .ln { width: auto; white-space: pre-wrap; overflow-wrap: anywhere; } .is-paper .ui-code pre { max-height: none; } .is-paper .prose { font-size: var(--fs-14); line-height: 22px; } .is-paper .ui-link { color: inherit; } .is-paper .part { padding-top: var(--sp-6); }
+.is-paper .printbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); } .printbar p { margin: 0; flex: 1; min-width: 200px; }
+@media (max-width: 860px) { .is-paper .contents-print { columns: 1; } .is-paper .book { margin: var(--sp-3); } .printbar { padding-inline: var(--sp-4) !important; } }
+@media print { .is-paper { background: none; } .is-paper .printbar { display: none; } .is-paper .book { margin: 0; max-width: none; } .ui-code, .facts > div { break-inside: avoid; } h2, h3 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<script>
+/* ---- the docs of an online shop's Orders API: one set of facts, texts and examples, the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const HOST = 'https://api.harrow.example', LANGS = ['curl', 'Python', 'JavaScript', 'Ruby', 'PHP', 'Go'];
+const kept = { get: (k) => { try { return localStorage.getItem(`harrow-${k}`); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(`harrow-${k}`, v); } catch { /* private window: it is simply not kept */ } } };
+let lang = LANGS.includes(kept.get('lang')) ? kept.get('lang') : 'curl', old = false;
+const link = (id, label) => `<a class="ui-link" href="#${id}">${label}</a>`, param = (name) => link(`param-${name}`, `<code>${name}</code>`);
+
+/* The parameters. [name, kind, what it does, default] */
+const PARAMETERS_NEW = [
+  ['status', 'list', `Only orders with this ${link('statuses', 'status')}. Put commas between several: <code>open,packed</code>.`, 'all'],
+  ['created_after', 'date or time', 'Only orders placed after this. A date, such as <code>2026-12-28</code>, or a distance back from now: <code>-1h</code>, <code>-7d</code>.', 'no start'],
+  ['created_before', 'date or time', 'Only orders placed before this. Written the same way as <code>created_after</code>.', 'now'],
+  ['customer', 'email or ID', 'Only orders from one customer.', 'everyone'],
+  ['minimum_total', 'number', 'Only orders of this amount or more, tax included.', '0'],
+  ['limit', 'number', 'The most orders in one response, from 1 to 250. If there are more, the response has a <code>next_cursor</code>.', '50'],
+  ['cursor', 'text', 'Carries on where the last response stopped. Copy it from <code>next_cursor</code> and keep the other parameters as they were.', 'first page'],
+  ['sort', 'newest or oldest', 'Which order comes first.', 'newest'],
+  ['fields', 'list', 'Only these fields of each order, with commas between: <code>id,total</code>.', 'all fields'],
+  ['include', 'list', 'Adds <code>items</code>, <code>payments</code> or <code>shipping</code> to each order.', 'nothing extra'],
+  ['test_orders', 'yes or no', 'Whether orders placed in test mode are in the list.', 'no'],
+  ['time_zone', 'time zone', 'The zone for the times you get back, such as <code>Australia/Sydney</code>.', 'UTC'],
+  ['format', 'json or csv', 'A CSV response has one line for each order and opens in a spreadsheet.', 'json'],
+];
+const PARAMETERS_OLD = [
+  ['status', 'text', `One ${link('statuses', 'status')}: <code>open</code> or <code>closed</code>.`, 'all'],
+  ['days', 'number', 'How many days back, from 1 to 60. v1 cannot start at a date you choose.', '1'],
+  ['customer', 'email or ID', 'Only orders from one customer.', 'everyone'],
+  ['limit', 'number', 'The most orders in one response, from 1 to 100.', '20'],
+  ['fields', 'list', 'Only these fields of each order, with commas between: <code>id,total</code>.', 'all fields'],
+];
+const FIELDS = [
+  ['id', 'number', 'The order number your customer sees.'], ['status', 'text', `Where the order stands: ${link('statuses', 'order status')}.`], ['total', 'number', 'What the customer paid, tax and delivery included.'],
+  ['created_at', 'time', `When the order was placed, in ${link('times', 'UTC')}.`], ['customer', 'text or null', `The customer's ID. <code>null</code> for ${link('guests', 'guest orders')}.`], ['next_cursor', 'text or null', 'Send it back to get the next page. <code>null</code> means you have everything.'],
+];
+const STATUSES_NEW = [['open', 'Paid, not packed yet.', 'Can still be changed or cancelled.'], ['packed', 'In the parcel, waiting for the courier.', 'Can be cancelled. The address can no longer be changed.'], ['shipped', 'With the courier.', 'Add <code>include=shipping</code> for the tracking number.'], ['cancelled', 'Stopped and refunded.', 'Leave it out when you add up sales: <code>total</code> stays as it was.']];
+const STATUSES_OLD = [['open', 'Paid, not shipped yet.', 'Includes orders that are packed.'], ['closed', 'Shipped or cancelled.', 'v1 does not say which of the two.']];
+const ERRORS_NEW = [
+  [400, 'invalid_parameter', 'A parameter has a value we cannot read. The message names it.', 'For a date, write <code>2026-12-28</code> or <code>-7d</code>.'], [401, 'missing_key', 'The API key is missing or was deleted.', `Send it as shown under ${link('key', 'Authentication')}.`],
+  [403, 'not_allowed', 'The key may not read orders.', 'Turn on "Read orders" for this key in your shop settings.'], [404, 'order_not_found', 'There is no order with that number.', 'Check the number, and that the key belongs to the right shop.'],
+  [422, 'range_too_long', 'More than 12 months in one request.', `Move ${param('created_after')} and ${param('created_before')} closer together and send several requests.`], [429, 'too_many_requests', 'More than 600 requests in a minute.', 'Wait for the seconds in <code>Retry-After</code>, then go on.'],
+  [503, 'unavailable', 'Our service is down for a moment.', 'Try again after a minute. No orders are lost.'],
+];
+const statusesNow = () => old ? STATUSES_OLD : STATUSES_NEW;
+const errorsNow = () => old ? ERRORS_NEW.filter((e) => e[0] !== 422).map((e) => e[0] === 400 ? [400, e[1], e[2], '<code>days</code> takes a number from 1 to 60.'] : e) : ERRORS_NEW;
+
+/* The examples: one request, written in six languages. h names the parameters the text is about. */
+const REQ = {
+  list: { at: 'orders', p: {} }, today: { at: 'orders', p: { created_after: '2026-12-28' }, pOld: { days: '1' }, h: ['created_after', 'days'] },
+  next: { at: 'orders', p: { created_after: '-30d', limit: '250', cursor: 'c_8Kd2xQ' }, h: ['cursor'] }, one: { at: 'orders/4183', p: {}, single: true }, zone: { at: 'orders', p: { created_after: '2026-12-28', time_zone: 'Australia/Sydney' }, h: ['time_zone'] },
+};
+function request(l, { at, p, pOld, onlyNew, single }, isOld) {
+  const before = isOld && !onlyNew, path = `${HOST}/${before ? 'v1' : 'v2'}/${at}`, all = Object.entries(before && pOld ? pOld : p), pairs = (f) => all.map(([k, x]) => f(k, x)), get = (open, close) => single ? '' : `${open}orders${close}`;
+  const query = all.map(([k, x]) => `${k}=${encodeURIComponent(x).replace(/%2C/g, ',').replace(/%2F/g, '/').replace(/%3A/g, ':')}`).join('&');
+  if (l === 'curl') return [`curl${all.length ? ' -G' : ''} ${path} \\`, `  -H "Authorization: Bearer $HARROW_KEY"${all.length ? ' \\' : ''}`, ...pairs((k, x) => `  -d ${k}=${x}`).map((t, i, a) => t + (i < a.length - 1 ? ' \\' : ''))];
+  if (l === 'Python') return ['import os, requests', '', 'KEY = os.environ["HARROW_KEY"]', '', 'answer = requests.get(', `    "${path}",`, ...(all.length ? ['    params={', ...pairs((k, x) => `        "${k}": "${x}",`), '    },'] : []), '    headers={"Authorization": f"Bearer {KEY}"},', ')', `print(answer.json()${get('["', '"]')})`];
+  if (l === 'JavaScript') return ['const key = process.env.HARROW_KEY;', `const url = new URL("${path}");`, ...pairs((k, x) => `url.searchParams.set("${k}", "${x}");`), '', `const answer = await ${'fetch'}(url, {`, '  headers: { Authorization: `Bearer ${key}` },', '});', single ? 'console.log(await answer.json());' : 'console.log((await answer.json()).orders);'];
+  if (l === 'Ruby') return ['require "json"', 'require "net/http"', '', `url = URI("${path}")`, ...(all.length ? ['url.query = URI.encode_www_form(', ...pairs((k, x) => `  ${k}: "${x}",`), ')'] : []), 'key = ENV["HARROW_KEY"]', '', 'answer = Net::HTTP.get(url, "Authorization" => "Bearer #{key}")', `puts JSON.parse(answer)${get('["', '"]')}`];
+  if (l === 'PHP') return ['<?php', `$url = "${path}"${all.length ? ' . "?" . http_build_query([' : ';'}`, ...(all.length ? [...pairs((k, x) => `    "${k}" => "${x}",`), ']);'] : []), '$key = getenv("HARROW_KEY");', '', '$answer = file_get_contents($url, false, stream_context_create([', '    "http" => ["header" => "Authorization: Bearer $key"],', ']));', `print_r(json_decode($answer, true)${get('["', '"]')});`];
+  return ['package main', '', 'import (', '\t"io"', '\t"net/http"', '\t"os"', ')', '', 'func main() {', `\turl := "${path}${query ? `?${query}` : ''}"`, '\treq, _ := http.NewRequest("GET", url, nil)', '\treq.Header.Set("Authorization", "Bearer "+os.Getenv("HARROW_KEY"))', '', '\tanswer, err := http.DefaultClient.Do(req)', '\tif err != nil {', '\t\tpanic(err)', '\t}', '\tdefer answer.Body.Close()', '\tio.Copy(os.Stdout, answer.Body)', '}'];
+}
+/* Today's six orders. The same ones turn up everywhere. */
+const ORDERS = [[4187, 'open', 412.5, '2026-12-28T03:52Z', 'cus_2841'], [4186, 'open', 1284, '2026-12-28T03:31Z', 'cus_0417'], [4185, 'shipped', 36.9, '2026-12-28T02:47Z', 'cus_3350'], [4184, 'packed', 159, '2026-12-28T01:15Z', 'cus_1126'], [4183, 'open', 72.4, '2026-12-28T00:38Z', null], [4182, 'cancelled', 218, '2026-12-27T22:09Z', 'cus_2790']];
+const oldStatus = (r) => old ? [r[0], ['open', 'packed'].includes(r[1]) ? 'open' : 'closed', ...r.slice(2)] : r;
+const orderLines = (r, end = ',') => { const [id, status, total, at, customer] = oldStatus(r); return [`    { "id": ${id}, "status": "${status}", "total": ${total.toFixed(2)},`, `      "created_at": "${at}", "customer": ${customer ? `"${customer}"` : 'null'} }${end}`]; };
+const answerOf = (rows, { next = null, more = 0 } = {}) => { const end = old ? '' : ','; return ['{', ...(rows.length ? ['  "orders": [', ...rows.flatMap((r, i) => orderLines(r, i < rows.length - 1 || more ? ',' : '')), ...(more ? [`    # and ${more} more`] : []), `  ]${end}`] : [`  "orders": []${end}`]), ...(old ? [] : [`  "next_cursor": ${next ? `"${next}"` : 'null'}`]), '}']; };
+const errorOf = ([status, code, what]) => [`{ "error": "${code}",`, `  "message": "${what.replace(/<[^>]+>/g, '')}",`, `  "help": "docs.harrow.example/#err-${status}" }`];
+const oneOrder = () => ['{', '  "id": 4183,', '  "status": "open",', '  "total": 72.40,', '  "created_at": "2026-12-28T00:38Z",', '  "customer": null,', '  "email": "lena@hartmann.example",', '  "items": [', '    { "name": "Linen apron, olive", "quantity": 2, "price": 32.20 }', '  ],', '  "delivery": 8.00', '}'];
+
+/* A block of code. The prompt sign is drawn, not written, so it is never copied. */
+let blocks = 0; const live = new Map();
+const paint = (t) => { let out = '', at = 0; for (const m of t.matchAll(/("(?:[^"\\]|\\.)*"|`[^`]*`)|((?:^|\s)#(?!\{).*$|(?:^|\s)\/\/.*$)/g)) { out += esc(t.slice(at, m.index)) + `<span class="${m[1] ? 's' : 'k'}">${esc(m[0])}</span>`; at = m.index + m[0].length; } return out + esc(t.slice(at)); };
+const lines = (list, { hot, cmd } = {}) => list.map((t, i) => `<span class="ln${hot?.(t, i) ? ' is-hot' : ''}${cmd && i === 0 ? ' is-cmd' : ''}">${paint(t)}${i < list.length - 1 ? '\n' : ''}</span>`).join('');
+const hotFor = (h) => h && ((t) => h.some((k) => new RegExp(`(-d ${k}=|"${k}":? |"${k}", |^ +${k}: |\\?${k}=)`).test(t)));
+const requestLines = (r) => lines(request(lang, r, old), { hot: hotFor(r.h), cmd: lang === 'curl' });
+const langButton = () => `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="langs" data-ui-align="end" data-lang aria-label="Language of the examples: ${lang}"><span>${lang}</span><i data-ui-icon="chevron-down sm"></i></button>`;
+const copyButton = (id, what) => `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#${id}" aria-label="Copy ${esc(what)}"><i data-ui-icon="copy sm"></i>Copy</button>`;
+function code(title, key) { const id = `code-${++blocks}`, r = typeof key === 'string' ? REQ[key] : key; live.set(id, r); return `<div class="ui-code"><div class="ui-code__head"><span class="ui-code__title">${title}</span>${langButton()}${copyButton(id, title)}</div><pre tabindex="0" aria-label="${esc(title)}"><code id="${id}">${requestLines(r)}</code></pre></div>`; }
+function plain(title, list, o = {}) { const id = `code-${++blocks}`; return `<div class="ui-code"><div class="ui-code__head"><span class="ui-code__title">${title}</span>${copyButton(id, title)}</div><pre tabindex="0" aria-label="${esc(title)}"><code id="${id}">${lines(list, o)}</code></pre></div>`; }
+const redraw = (id, r) => { live.set(id, r); const el = document.getElementById(id); if (el) el.innerHTML = requestLines(r); };
+
+const facts = (rows) => `<dl class="facts">${rows.map(([id, name, kind, text, more]) => `<div id="${id}" tabindex="-1"><dt><a href="#${id}"><code>${name}</code></a>${kind ? `<small>${kind}</small>` : ''}</dt><dd>${text}${more ? `<small>${more}</small>` : ''}</dd></div>`).join('')}</dl>`;
+const parameterRows = () => facts((old ? PARAMETERS_OLD : PARAMETERS_NEW).map(([n, kind, text, none]) => [`param-${n}`, n, kind, text, `Default: ${none}`]));
+const fieldRows = () => facts((old ? FIELDS.filter((f) => f[0] !== 'next_cursor') : FIELDS).map(([n, kind, text]) => [`field-${n}`, n, kind, text]));
+const statusRows = () => facts(statusesNow().map(([n, what, act]) => [`status-${n}`, n, '', what, act]));
+const errorRows = () => facts(errorsNow().map(([s, c, what, act]) => [`err-${s}`, s, c, what, act]));
+
+/* The parts. text and rows go beside or above the code, whatever the layout does with it. */
+const PARTS = {
+  list: { h: 'Send a request', text: () => `<p>One request gives you a list of orders. Without any parameters you get the ${old ? '20 newest orders of the last day' : '50 newest orders'}.</p>`, code: () => code('Request', 'list') },
+  today: { h: 'Only today\'s orders', text: () => old ? '<p>Set <code>days</code> to <code>1</code>. v1 counts whole days back from now, and cannot start at a date you choose.</p>' : `<p>Set ${param('created_after')} to today's date. A date alone means midnight in your shop's time zone. You can also count back from now: <code>-1h</code>, <code>-7d</code> or <code>-30d</code>.</p>`, code: () => code('Request, today\'s orders', 'today') },
+  parameters: { h: 'Parameters', text: () => '<p>They go after the question mark. All of them are optional.</p>', rows: parameterRows },
+  response: { h: 'Response', text: () => '<p>A list of orders, newest first. These are the six of today.</p>', code: () => plain('Response, status 200', answerOf(ORDERS)), rows: fieldRows },
+  statuses: { h: 'Order status', text: () => `<p>Every order has one of ${old ? 'two' : 'four'} statuses.</p>`, rows: statusRows },
+  guests: { h: 'Guest orders have no customer', text: () => '<p>When somebody checks out without an account, <code>customer</code> is <code>null</code>. Do not skip these orders: they are paid like any other. The order itself holds the email address.</p>', code: () => plain('A guest order', orderLines(ORDERS[4], '').map((t) => t.slice(4))) },
+  pagination: { h: 'Pagination', text: () => old ? '<p>v1 stops at 100 orders and has no next page. Ask for fewer days, or move to v2.</p>' : `<p>If there are more orders than your ${param('limit')}, the response ends with a <code>next_cursor</code>. Send it back as ${param('cursor')}, and go on until <code>next_cursor</code> is <code>null</code>.</p>`, code: () => old ? '' : code('Request, next page', 'next') },
+  errors: { h: 'Errors', text: () => '<p>Every error has a status, a short code for your program and a sentence for you.</p>', rows: errorRows, code: () => { const e = errorsNow().find((x) => x[0] === (old ? 404 : 422)); return plain(`Response, status ${e[0]}`, errorOf(e)); } },
+  limits: { h: 'Rate limits', text: () => '<p>600 requests a minute for each API key. Every response says how many are left and in how many seconds you have all of them again.</p>', code: () => plain('Response headers', ['X-RateLimit-Remaining: 598', 'X-RateLimit-Reset: 41']) },
+  times: { h: 'Dates and time zones', text: () => `<p>Times in a response are in UTC, which the Z at the end stands for. ${old ? 'v1 knows no other time zone.' : `Dates you send are read in your shop's time zone. Set ${param('time_zone')} to get the times back in local time as well.`}</p>`, code: () => old ? '' : code('Request, in local time', 'zone') },
+  key: { h: 'Authentication', text: () => '<p>Each request carries your API key in the <code>Authorization</code> header. Keep the key in the environment, as the examples do, and never in a web page or an app, where anybody can read it. You can delete a key and make a new one in your shop settings.</p>', code: () => plain('Set your key once', ['export HARROW_KEY="paste your key here"'], { cmd: true }) },
+  one: { h: 'Get one order', text: () => '<p>Put the order number at the end of the address. One order holds more than the list does: the items, the delivery cost and the email address.</p>', code: () => code('Request, order 4183', 'one') + plain('Response, status 200', oneOrder()) },
+  upgrade: { h: 'Upgrade from v1 to v2', text: () => '<p>v1 stops on 30 June 2027. Your API key stays the same. Three things change.</p>', rows: () => facts([['up-days', 'days', 'request', 'Replaced by <code>created_after</code>. <code>days=7</code> becomes <code>created_after=-7d</code>.'], ['up-limit', 'limit', 'request', 'The default is now 50 and the most is 250. Read <code>next_cursor</code> to get the rest.'], ['up-status', 'status', 'response', '<code>closed</code> is now <code>shipped</code> or <code>cancelled</code>, and packed orders are <code>packed</code>.']]) },
+};
+
+/* The questions people come with. alt: the same request with other dates. */
+const onlyNew = `v1 cannot do this. ${link('upgrade', 'Upgrade to v2')}, where it takes one request.`, wrongOf = (r) => r.wrong.filter((w) => !old || w[3] !== 'v2');
+const RECIPES = [
+  { id: 'q-today', q: 'How do I get only today\'s orders?', short: 'Only today\'s orders', say: () => old ? 'Set <code>days</code> to <code>1</code>.' : `Set ${param('created_after')} to today's date.`, r: REQ.today,
+    alt: [['Today', { created_after: '2026-12-28' }, 'A date alone means midnight in your shop\'s time zone.'], ['Last 7 days', { created_after: '-7d' }, 'The minus sign means back from now, so this line never needs changing.'], ['This month', { created_after: '2026-12-01' }, 'The first day of the month counts from its first minute.'], ['Between two dates', { created_after: '2026-12-01', created_before: '2026-12-08' }, 'The second date is not included, so this is one full week.'], ['New since I last asked', { created_after: '2026-12-28T04:00Z' }, 'Use the time of your last request. An empty list means nothing new yet.']],
+    got: () => answerOf(ORDERS), why: 'The API compares the time an order was placed with the date you send. Orders that were placed yesterday and changed today are not in the list.',
+    wrong: [['Early orders are missing', 'Your program works in another time zone and sent yesterday\'s or tomorrow\'s date. Use the date in your shop\'s zone.', 'times', 'v2'], ['You get exactly 50 orders', 'That is the default limit. Raise it to 250, or read the next page.', 'pagination', 'v2'], ['The times look wrong by some hours', 'They are in UTC. Turn them into local time before you show them.', 'times'], ['You get error 400, invalid_parameter', 'The date is written another way, such as 28/12/2026. Put the year first.', 'err-400', 'v2']] },
+  { id: 'q-ship', q: 'How do I get the orders still to be shipped?', short: 'Orders still to be shipped', say: () => old ? 'Set <code>status</code> to <code>open</code>.' : `Set ${param('status')} to <code>open,packed</code>.`, r: { at: 'orders', p: { status: 'open,packed', sort: 'oldest' }, pOld: { status: 'open' }, h: ['status'] }, got: () => answerOf([ORDERS[4], ORDERS[3], ORDERS[1], ORDERS[0]]), why: 'Open orders wait for packing and packed ones wait for the courier. Oldest first puts the customer who has waited longest at the top.', wrong: [['A cancelled order is in your own list', 'It was cancelled after you asked. Get the order again before you print a label.', 'one']] },
+  { id: 'q-customer', q: 'How do I get all orders from one customer?', short: 'All orders from one customer', say: () => `Set ${param('customer')} to an email address.`, r: { at: 'orders', p: { customer: 'office@bellbird.example' }, h: ['customer'] }, got: () => answerOf([ORDERS[1]]), why: 'An email address also finds guest orders placed with it. A customer ID finds only orders placed while signed in.', wrong: [['An older order is missing', 'The customer has changed their email address. Use the customer ID.', 'param-customer']] },
+  { id: 'q-csv', q: 'How do I get a month of orders into a spreadsheet?', short: 'A month in a spreadsheet', say: () => old ? onlyNew : `Set the dates, and ${param('format')} to <code>csv</code>.`, r: { at: 'orders', p: { created_after: '2026-11-01', created_before: '2026-12-01', limit: '250', format: 'csv' }, onlyNew: true, h: ['format'] }, got: () => ['id,status,total,created_at,customer', '3911,shipped,86.20,2026-11-30T09:12Z,cus_2205', '3910,shipped,140.00,2026-11-30T08:40Z,', '3909,cancelled,52.75,2026-11-30T07:58Z,cus_1861'], why: 'Each line is one order, so the file can be added up in any spreadsheet.', wrong: [['An empty customer column', 'Those are guest orders.', 'guests'], ['The file stops at 250 lines', 'Read the next page, or ask for one week at a time.', 'pagination']] },
+  { id: 'q-sales', q: 'How do I add up today\'s sales?', short: 'Add up today\'s sales', say: () => old ? onlyNew : `Leave out cancelled orders with ${param('status')}, then add up <code>total</code>.`, r: { at: 'orders', p: { created_after: '2026-12-28', status: 'open,packed,shipped', fields: 'total', limit: '250' }, onlyNew: true, h: ['status', 'fields'] }, got: () => ['{', '  "orders": [', '    { "total": 412.50 }, { "total": 1284.00 }, { "total": 36.90 },', '    { "total": 159.00 }, { "total": 72.40 }', '  ],', '  "next_cursor": null', '}'], why: 'A cancelled order keeps its total, so it would be counted as a sale. These five add up to $1,964.80.', wrong: [['The sum is higher than in your shop', 'Your shop shows sales without tax. The total here includes it.', 'field-total']] },
+];
+
+/* Search: every part, parameter, status, field, error and question has an address of its own. */
+const bare = (t) => t.replace(/<[^>]+>/g, '');
+const INDEX = () => [
+  ...Object.entries(PARTS).map(([id, p]) => ({ to: id, name: p.h, sub: bare(p.text()).slice(0, 110), kind: 'Section', icon: 'file' })), ...RECIPES.map((r) => ({ to: r.id, name: r.q, sub: bare(r.say()), kind: 'How to', icon: 'help' })),
+  ...(old ? PARAMETERS_OLD : PARAMETERS_NEW).map(([n, , t]) => ({ to: `param-${n}`, name: n, sub: bare(t), kind: 'Parameter', icon: 'settings' })), ...statusesNow().map(([n, t]) => ({ to: `status-${n}`, name: n, sub: bare(t), kind: 'Order status', icon: 'check-circle' })), ...errorsNow().map(([s, c, t, a]) => ({ to: `err-${s}`, name: `${s} ${c}`, sub: `${bare(t)} ${bare(a)}`, kind: 'Error', icon: 'alert' })),
+];
+function results(query) {
+  const q = query.trim().toLowerCase(); if (!q) return ['today', 'q-ship', 'param-limit', 'statuses', 'errors'].map((id) => INDEX().find((x) => x.to === id));
+  return INDEX().filter((x) => ui.matches(`${x.name} ${x.sub} ${x.kind}`, q)).map((x) => ({ x, s: (x.name.toLowerCase() === q ? 0 : x.name.toLowerCase().startsWith(q) ? 1 : ui.matches(x.name, q) ? 2 : 3) })).sort((a, b) => a.s - b.s).slice(0, 12).map((r) => r.x);
+}
+function searchPanel() {
+  const input = $('#find-in'), list = $('#find-list');
+  const draw = () => { const found = results(input.value), q = input.value.trim(); $('#find-none').hidden = !!found.length; $('#find-none b').textContent = q; list.hidden = !found.length; list.innerHTML = found.length ? `<div class="ui-listbox__label">${q ? `${found.length === 12 ? 'Best 12' : found.length} for ${esc(q)}` : 'Often looked for'}</div>${found.map((x) => `<div class="ui-option" role="option" data-to="${x.to}"><i data-ui-icon="${x.icon}"></i><span class="ui-two"><span>${ui.mark(x.name, q)}</span><small>${ui.mark(x.sub, q)}</small></span><span class="ui-option__end">${x.kind}</span></div>`).join('')}` : ''; nav.refresh(); };
+  const nav = ui.listbox(input, list, { first: true, pick: (o) => { ui.close('find'); visit(o.dataset.to); } });
+  input.oninput = draw; $('#find').addEventListener('ui:open', () => { input.value = ''; draw(); });
+}
+
+/* The page around it. Each option writes draw() and go(id), and calls start(). */
+const header = (before = '', finder) => `<a class="skip" href="#main" data-skip>Skip to the text</a><header class="top">${before}<a class="top__brand" href="#top"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span>Harrow <small>API docs</small></span></a><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="versions" data-version aria-label="Version ${old ? 'v1' : 'v2'}"><span>${old ? 'v1' : 'v2'}</span><i data-ui-icon="chevron-down sm"></i></button><div class="top__end">${finder ?? `<button class="find" data-ui-dialog="find" data-ui-key="/" aria-label="Search the docs"><i data-ui-icon="search"></i><span>Search the docs</span><kbd class="ui-kbd">/</kbd></button>`}</div></header>`;
+const overlays = () => `<div class="ui-menu ui-menu--sheet" id="langs" popover aria-label="Language of the examples">${LANGS.map((l) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${l === lang}" data-pick-lang="${l}"><i data-ui-icon="check"></i><span>${l}</span></button>`).join('')}</div>
+<div class="ui-menu" id="versions" popover aria-label="Version"><button class="ui-menu__item" role="menuitemradio" aria-checked="${!old}" data-pick-version="v2"><i data-ui-icon="check"></i><span class="ui-two"><span>v2</span><small>Current</small></span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="${old}" data-pick-version="v1"><i data-ui-icon="check"></i><span class="ui-two"><span>v1</span><small>Stops on 30 June 2027</small></span></button></div>
+<dialog class="ui-dialog ui-dialog--command" id="find" aria-label="Search the docs"><div class="ui-command"><div class="ui-command__head"><i data-ui-icon="search"></i><input class="ui-command__input" id="find-in" type="search" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="Search the docs" placeholder="Search parameters, errors, questions" autocomplete="off" autofocus><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-listbox" id="find-list" role="listbox" aria-label="Results"></div><div class="ui-empty" id="find-none" hidden><h3>Nothing about <b></b></h3><p>Try the word from your code or from the error, such as limit or 422.</p></div></div></dialog>`;
+const checked = () => `<p class="checked"><span>${old ? 'For v1, which stops on 30 June 2027' : 'For v2, the current version'}</span><span>Checked on ${old ? '2 March' : '14 December'} 2026</span></p>`;
+const oldNote = () => old ? `<div class="ui-alert ui-alert--warn old"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">You are reading about v1</p><p>It stops on 30 June 2027. New programs should use v2. ${link('upgrade', 'What changes')}</p></div><button class="ui-btn ui-btn--sm" data-pick-version="v2">Show this in v2</button></div>` : '';
+const addr = (id, name) => `<button class="addr" type="button" data-addr="${id}" aria-label="Copy the address of ${esc(name)}"><i data-ui-icon="link sm"></i></button>`;
+const heading = (id, name, tag = 'h2') => `<${tag} id="${id}" tabindex="-1">${name}${addr(id, name)}</${tag}>`;
+const part = (id, tag = 'h2') => { const p = PARTS[id]; return `<section class="part" aria-labelledby="${id}">${heading(id, p.h, tag)}${p.text()}${p.code?.() ?? ''}${p.rows?.() ?? ''}</section>`; };
+const foot = () => `<div class="foot" data-foot><p>Did you find what you needed?</p><button class="ui-btn ui-btn--sm" data-found="yes">Yes</button><button class="ui-btn ui-btn--sm" data-found="no">No</button></div>`;
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Goes to an address on this page: near ones glide, far ones jump, and the focus follows. */
+function reach(id) {
+  const el = document.getElementById(id); if (!el) return false; $$('.is-here').forEach((x) => x.classList.remove('is-here')); if (el.matches('.facts > div')) el.classList.add('is-here');
+  held = el; const far = Math.abs(el.getBoundingClientRect().top) > innerHeight * 2; el.scrollIntoView({ behavior: far || reduced() ? 'instant' : 'smooth', block: 'start' }); if (!el.hasAttribute('tabindex')) el.tabIndex = -1; el.focus({ preventScroll: true }); return true;
+}
+const lost = (id) => ui.toast(old && id.startsWith('param-') ? `v1 has no parameter called ${id.slice(6)}` : 'That address is not in use any more.');
+function visit(id) { if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`); go(id); }
+let held = null; ['wheel', 'touchmove', 'keydown'].forEach((k) => addEventListener(k, (e) => { if (k !== 'keydown' || /^(Arrow|Page|Home|End| )/.test(e.key)) held = null; }, { passive: true }));
+const reads = (ids) => { let at = null; if (held?.isConnected) return ids.filter((id) => { const el = document.getElementById(id); return el && (el === held || el.compareDocumentPosition(held) & 4); }).at(-1) ?? null; for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .28) at = id; } if (ids.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) at = ids.at(-1); return at; };
+function pickLang(l) { lang = l; kept.set('lang', l); $$('[data-pick-lang]').forEach((b) => b.setAttribute('aria-checked', b.dataset.pickLang === l)); $$('[data-lang]').forEach((b) => { $('span', b).textContent = l; b.setAttribute('aria-label', `Language of the examples: ${l}`); }); for (const [id, r] of live) redraw(id, r); document.dispatchEvent(new CustomEvent('docs:lang')); ui.say(`Examples are now in ${l}`); }
+function pickVersion(v) { old = v === 'v1'; $$('[data-pick-version][role]').forEach((b) => b.setAttribute('aria-checked', b.dataset.pickVersion === v)); const b = $('[data-version]'); $('span', b).textContent = v; b.setAttribute('aria-label', `Version ${v}`); const near = scrollY < 60 ? null : $$('main h2[id]').findLast((h) => h.getBoundingClientRect().top < innerHeight * .28), id = near?.id, y = near?.getBoundingClientRect().top; draw(); const same = id && document.getElementById(id); scrollTo({ top: same ? scrollY + same.getBoundingClientRect().top - y : 0, behavior: 'instant' }); ui.say(`Now showing ${v}`); }
+function start({ top = header(), body = '<main id="main" tabindex="-1" style="outline:0"></main>', extra = '' } = {}) {
+  old = ui.state === 'old-version'; if (ui.state === 'language-changed') lang = 'Python';
+  document.body.insertAdjacentHTML('afterbegin', top.replace('aria-label="Version v2"><span>v2', old ? 'aria-label="Version v1"><span>v1' : 'aria-label="Version v2"><span>v2') + body + overlays() + extra); searchPanel();
+  document.addEventListener('click', (e) => {
+    const t = e.target, a = t.closest('a[href^="#"]'), b = t.closest('button');
+    if (a) { e.preventDefault(); if (a.matches('[data-skip]')) { $('#main').focus(); return; } a.closest('dialog')?.close(); visit(a.getAttribute('href').slice(1)); }
+    else if (b?.dataset.pickLang) pickLang(b.dataset.pickLang); else if (b?.dataset.pickVersion) pickVersion(b.dataset.pickVersion);
+    else if (b?.dataset.addr) { navigator.clipboard?.writeText(`${location.href.split('#')[0]}#${b.dataset.addr}`).catch(() => {}); history.replaceState(null, '', `#${b.dataset.addr}`); ui.toast('Address copied'); }
+    else if (b?.dataset.found) { const f = b.closest('[data-foot]'); f.innerHTML = b.dataset.found === 'yes' ? '<p role="status">Good. Thank you for telling us.</p>' : '<form><div class="ui-field"><label class="ui-label" for="miss">What were you looking for?</label><input class="ui-input" id="miss" autocomplete="off"></div><button class="ui-btn">Send</button></form>'; $('input', f)?.focus(); }
+  });
+  document.addEventListener('submit', (e) => { if (!e.target.closest('[data-foot]')) return; e.preventDefault(); const f = e.target.closest('[data-foot]'); f.innerHTML = '<p role="status" tabindex="-1" style="outline:0">Thank you. The people who write this page read every note.</p>'; $('p', f).focus(); });
+  addEventListener('popstate', () => go(location.hash.slice(1) || 'top')); draw(); if (location.hash.length > 1) setTimeout(() => go(location.hash.slice(1)), 60);
+}
+
+/* ---- this option: single-page manual ---- */
+const ORDER = ['key', 'list', 'today', 'parameters', 'response', 'statuses', 'guests', 'pagination', 'one', 'times', 'limits', 'errors', 'questions', 'upgrade'];
+let paper = ui.state === 'print', hits = [], at = -1, per = {};
+const titleOf = (id) => PARTS[id]?.h ?? 'Common questions', number = (id) => ORDER.indexOf(id) + 1;
+const partsHtml = () => `<nav class="parts" aria-label="Contents"><h2>Contents</h2><ol>${ORDER.map((id) => `<li><a href="#${id}"${per[id] ? ' class="has-hits"' : ''}><span>${number(id)}</span><span>${titleOf(id)}</span>${per[id] ? `<span class="ui-count" aria-label="${per[id]} found">${per[id]}</span>` : ''}</a></li>`).join('')}</ol></nav>`;
+const chapter = (id) => { const h = `<h2 id="${id}" tabindex="-1"><span class="n">${number(id)}</span>${titleOf(id)}${addr(id, titleOf(id))}</h2>`; if (id === 'questions') return `<section class="part" aria-labelledby="${id}">${h}${RECIPES.map((r) => `${heading(r.id, r.q, 'h3')}<p>${r.say()}</p>${code('Request', r.r)}<p>${r.why}</p>${facts(wrongOf(r).map(([s, fix, to], i) => [`${r.id}-w${i}`, s, '', `${fix} ${link(to, `See ${titleOf(sectionOf(to)).toLowerCase()}`)}`])).replace(/<code>([^<]*)<\/code><\/a><\/dt>/g, '$1</a></dt>')}`).join('')}</section>`; const p = PARTS[id]; return `<section class="part" aria-labelledby="${id}">${h}${p.text()}${p.code?.() ?? ''}${p.rows?.() ?? ''}</section>`; };
+const sectionOf = (id) => id.startsWith('param-') ? 'parameters' : id.startsWith('status-') ? 'statuses' : id.startsWith('field-') ? 'response' : id.startsWith('err-') ? 'errors' : id;
+function draw() {
+  live.clear(); blocks = 0; document.body.classList.toggle('is-paper', paper); per = {};
+  $('#main').innerHTML = `<div class="book">${partsHtml()}<article class="text prose${paper ? ' ui-paper' : ''}"><header>${oldNote()}<div class="ui-spread"><div>${heading('manual', 'Harrow Orders API manual', 'h1')}<p class="lead">Get the orders of your shop, filtered by status, date or customer. The whole manual is on this page.</p>${checked()}</div><button class="ui-btn" data-print><i data-ui-icon="printer"></i><span class="only-desk">Print</span><span class="ui-sr only-phone">Print</span></button></div></header><ol class="contents-print">${ORDER.map((id) => `<li><span>${number(id)}</span>${titleOf(id)}</li>`).join('')}</ol>${ORDER.map(chapter).join('')}${foot()}</article></div>`;
+  $('#parts-sheet .ui-dialog__body').innerHTML = partsHtml(); if ($('#seek')?.value) seek($('#seek').value, false); follow();
+}
+function follow() { const now = scrollY < 60 && !held ? null : reads(ORDER); $$('.parts a').forEach((a) => a.getAttribute('href') === `#${now}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); const on = $('.book > .parts [aria-current]'), box = $('.book > .parts'); if (on && (on.offsetTop < box.scrollTop || on.offsetTop > box.scrollTop + box.clientHeight - 60)) box.scrollTop = on.offsetTop - 120; }
+/* Marks every hit in the text, counts them for each part, and stops at the first one after the place you are reading. */
+function seek(text, move = true) {
+  $$('mark.hit').forEach((m) => { const p = m.parentNode; m.replaceWith(...m.childNodes); p.normalize(); }); hits = []; at = -1; per = {}; const q = text.trim().toLowerCase(); document.body.classList.toggle('is-finding', !!q);
+  if (q) { const walk = document.createTreeWalker($('.text'), NodeFilter.SHOW_TEXT, (n) => n.parentElement.closest('button, .contents-print, .n') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT), nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+    for (const n of nodes) { let from = 0, node = n; const t = n.data.toLowerCase(); for (let i = t.indexOf(q); i >= 0; i = t.indexOf(q, i + q.length)) { const hit = node.splitText(i - from); node = hit.splitText(q.length); from = i + q.length; const m = document.createElement('mark'); m.className = 'hit'; hit.replaceWith(m); m.append(hit); hits.push(m); } }
+    hits.forEach((m) => { const id = m.closest('.part')?.getAttribute('aria-labelledby'); if (id) per[id] = (per[id] ?? 0) + 1; }); if (hits.length && move) { const i = hits.findIndex((m) => m.getBoundingClientRect().top > 60); step(0, i < 0 ? 0 : i); } }
+  $$('.parts').forEach((p) => { const top = p.scrollTop; p.outerHTML = partsHtml(); void top; }); tell(); follow();
+}
+function step(by, to) { if (!hits.length) return; hits[at]?.classList.remove('is-now'); at = to ?? (at + by + hits.length) % hits.length; const m = hits[at]; m.classList.add('is-now'); const r = m.getBoundingClientRect(); if (r.top < 130 || r.bottom > innerHeight - 40) { held = null; m.scrollIntoView({ block: 'center', behavior: 'instant' }); } tell(); }
+const tell = () => { const q = $('#seek').value.trim(), o = $('#seek-n'); o.textContent = !q ? '' : hits.length ? `${Math.max(at, 0) + 1} of ${hits.length}` : 'Not found'; $$('.is-step').forEach((b) => { b.hidden = !q; b.disabled = !hits.length; }); $('.finder .ui-kbd').hidden = !!q; };
+function go(id) { if (id === 'top') { scrollTo({ top: 0, behavior: 'instant' }); $('h1').focus({ preventScroll: true }); return; } if (!reach(id)) lost(id); follow(); }
+const setPaper = (on) => { paper = on; const seekBox = $('#seek'); if (on) { seekBox.value = ''; seek('', false); } draw(); scrollTo({ top: 0, behavior: 'instant' }); (on ? $('[data-print-now]') : $('[data-print]')).focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('print' in b.dataset) setPaper(true); if ('printNow' in b.dataset) print(); if ('printBack' in b.dataset) setPaper(false); if (b.matches('.is-step')) step(+b.dataset.by); });
+let wait; document.addEventListener('input', (e) => { if (e.target.id !== 'seek') return; clearTimeout(wait); wait = setTimeout(() => seek(e.target.value), 120); });
+document.addEventListener('keydown', (e) => { if (e.target.id !== 'seek') return; if (e.key === 'Enter') { e.preventDefault(); clearTimeout(wait); if (!hits.length) seek(e.target.value); else step(e.shiftKey ? -1 : 1); } if (e.key === 'Escape' && e.target.value) { e.preventDefault(); e.target.value = ''; seek('', false); $$('[data-ui-clear]').forEach((b) => { b.hidden = true; }); } });
+document.addEventListener('docs:lang', () => { if ($('#seek').value) seek($('#seek').value, false); }); addEventListener('scroll', follow, { passive: true });
+start({ top: header('', `<button class="ui-btn ui-btn--ghost ui-btn--icon only-phone" data-ui-dialog="parts-sheet" aria-label="Contents"><i data-ui-icon="list"></i></button><div class="finder" role="search"><output id="seek-n" role="status"></output><button class="ui-btn ui-btn--ghost ui-btn--icon is-step" data-by="-1" aria-label="Hit before" hidden><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon is-step" data-by="1" aria-label="Next hit" hidden><i data-ui-icon="chevron-down"></i></button><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="seek" type="search" placeholder="Find in this manual" aria-label="Find in this manual" autocomplete="off" data-ui-key="/"><kbd class="ui-kbd">/</kbd></div></div>`) + `<div class="printbar" role="region" aria-label="Print"><p class="ui-small">This is how it prints. Examples are in <span id="print-lang"></span>.</p><button class="ui-btn" data-print-back>Back to the manual</button><button class="ui-btn ui-btn--primary" data-print-now>Print</button></div>`,
+  extra: '<dialog class="ui-dialog ui-dialog--sheet" id="parts-sheet" aria-label="Contents"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Contents</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"></div></dialog>' });
+$('#print-lang').textContent = lang; document.addEventListener('docs:lang', () => { $('#print-lang').textContent = lang; });
+if (ui.state === 'searching') { $('#seek').value = 'limit'; setTimeout(() => seek('limit'), 40); }
+</script>
+</body>
+</html>

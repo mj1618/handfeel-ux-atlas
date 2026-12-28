@@ -102,14 +102,14 @@
     for (const f of fields) {
       const el = $(f.id); check(f); if (f.off) continue;
       if (f.look) { el.classList.add('is-focus'); addEventListener('focusin', () => el.classList.remove('is-focus'), { once: true }); }
-      let start = ''; el.addEventListener('focus', () => { start = el.value; });
+      let start = null; el.addEventListener('focus', () => { if (!el.hasAttribute('aria-invalid')) start = el.value; });
       leaving.on(el, () => check(f)); pickAll(el);
       // An error goes as soon as the number is allowed, not only on leaving
       el.addEventListener('input', () => { const n = Number(el.value.replace(/[\s$,]/g, '') || NaN); if (el.hasAttribute('aria-invalid') && n >= f.min && n <= f.max && round(n, f.places ?? 0) === round(n, 9)) put(f.id, 'help', f.help); });
       el.addEventListener('keydown', (e) => {
         const by = { ArrowUp: 1, ArrowDown: -1 }[e.key], n = Number(el.value.replace(/[\s$,]/g, ''));
         if (by && Number.isFinite(n)) { e.preventDefault(); el.value = show(f, Math.min(f.max, Math.max(f.min, round(n + by, 2)))); put(f.id, 'help', f.help); }
-        else if (e.key === 'Enter') { check(f); el.select(); } else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; check(f); }
+        else if (e.key === 'Enter') { check(f); el.select(); } else if (e.key === 'Escape' && start !== null && el.value !== start) { e.preventDefault(); el.value = start; check(f); }
       });
     }
   });

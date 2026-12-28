@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects: edit form in side panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-crumbs a { padding-block: 2px; }
+  /* what gets focus is never under a bar that stays */
+  html { scroll-padding-block: 16px 88px; } @media (max-width: 860px) { html { scroll-padding-block: 72px 96px; } }
+  body { min-height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .desk { display: grid; grid-template-columns: minmax(0, 1fr); height: calc(100dvh - 52px); } .desk.is-open { grid-template-columns: minmax(0, 1fr) 420px; }
+  .listing { overflow-y: auto; padding: var(--sp-6) var(--sp-6) var(--sp-8); display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
+  .ui-table tbody tr { cursor: pointer; }
+  .name { display: block; margin-block: -2px; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; border-radius: 3px; min-width: 0; } .name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; line-height: 20px; padding-block: 2px; }
+  .ui-table { table-layout: fixed; } .ui-table td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gap { color: var(--warn); }
+  .ticked { width: 32px; } .ticked .ui-icon { color: var(--good); } .ui-table .ticked { padding: 0 0 0 12px; }
+  .panel { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); background: var(--surface); }
+  .panel__head { display: flex; align-items: center; gap: var(--sp-1); padding: var(--sp-4) var(--sp-3) var(--sp-3) var(--sp-5); } .panel__head > div { flex: 1; min-width: 0; } .panel__head h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; outline: 0; } 
+  .panel__body { flex: 1; overflow-y: auto; padding: var(--sp-1) var(--sp-5) var(--sp-6); display: grid; gap: var(--sp-4); align-content: start; }
+  .panel__foot { display: flex; align-items: center; gap: var(--sp-2); min-height: 57px; padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); } .panel__foot > p { flex: 1; margin: 0; min-width: 0; }
+  .panel__foot #go { min-width: 132px; }
+  .ask { background: var(--bg); flex-wrap: wrap; border-top-color: var(--line-press); } .ask > p { flex: 1 0 100%; font-weight: var(--fw-medium); } .ask > .ui-btn--ghost { margin-left: auto; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4) var(--sp-3); align-items: start; }
+  @media (max-width: 1100px) { .c-type { display: none; } }
+  @media (max-width: 860px) {
+    body { display: block; } .desk, .desk.is-open { display: block; height: auto; } .listing { padding: var(--sp-2) 0 var(--sp-8); } .listing .ui-pagehead { display: none; }
+    .panel { position: fixed; inset: 0; z-index: 10; border: 0; } .panel__head { padding: 6px var(--sp-2) 6px var(--sp-4); border-bottom: 1px solid var(--line); min-height: 56px; } .panel__body { padding: var(--sp-4) var(--sp-4) var(--sp-6); } .panel__foot { padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); } .panel__foot #go { flex: 1; } .panel__foot:not(.ask) > p { flex: 1.1; }
+    html:has(.desk.is-open) { overflow: hidden; }
+  }
+  @media (max-width: 640px) { .ui-table--reflow tbody tr { padding-left: 16px !important; } .ui-table { table-layout: auto; } .ui-table tbody tr { grid-template-columns: minmax(0, 1fr) auto; } .ui-table--reflow [data-m="title"] { grid-column: 1; } .ui-table--reflow [data-m="meta"] { grid-column: 1; } .ui-table--reflow [data-m="end"], .ui-table--reflow [data-m="meta-end"] { grid-column: 2; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#projects"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span>Lakeside Studio</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#projects" aria-current="page">Projects</a><a class="ui-tab" href="#quotes">Quotes</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#team">Team</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Priya Nair">PN</span></div></header>
+<header class="ui-topbar"><span class="ui-truncate" style="padding-left:8px">Projects</span></header>
+<div class="desk" id="desk">
+<main class="listing" id="listing"><div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Projects</h1><span class="ui-count">9</span></div></div>
+<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Project</th><th class="c-type" style="width:21%">Type</th><th style="width:19%">Due</th><th class="is-num" style="width:19%">Price</th><th class="ticked"><span class="ui-sr">Saved just now</span></th></tr></thead><tbody id="rows"></tbody></table></div></main>
+<aside class="panel" id="panel" aria-labelledby="p-h" hidden>
+  <div class="panel__head"><div><h2 id="p-h" tabindex="-1"></h2><span class="ui-small ui-muted" id="p-at"></span></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="prev" data-ui-tip="Previous project" data-ui-tip-key="mod+shift+enter" aria-keyshortcuts="Control+Shift+Enter"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="skip" data-ui-tip="Next project" data-ui-tip-key="mod+enter" aria-keyshortcuts="Control+Enter"><i data-ui-icon="chevron-down"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="shut" aria-label="Close the form"><i data-ui-icon="x"></i></button></div>
+  <form class="panel__body" id="form" novalidate aria-labelledby="p-h">
+    <div class="ui-field"><label class="ui-label" for="name">Project name</label><input class="ui-input" id="name" aria-describedby="name-e" maxlength="80" autocomplete="off"><p class="ui-error" id="name-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="pair"><div class="ui-field"><label class="ui-label" for="type">Type</label><span class="ui-select"><select id="type" aria-describedby="type-e"><option value="">Not decided</option><option>Website</option><option>Online store</option><option>Mobile app</option><option>Branding</option><option>Marketing</option><option>Not decided yet</option></select></span><p class="ui-error" id="type-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="owner">Owner</label><span class="ui-select"><select id="owner" aria-describedby="owner-e"><option value="">Not decided</option><option>Tomas Reyna</option><option>Ada Lindqvist</option><option>Joel Marsh</option></select></span><p class="ui-error" id="owner-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+    <div class="pair"><div class="ui-field"><label class="ui-label" for="due">Due</label><div class="ui-control" data-ui-date><input class="ui-input" id="due" autocomplete="off" aria-describedby="due-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for due"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="due-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="price">Price before tax</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" data-money autocomplete="off" aria-describedby="price-e"></div><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+    <div class="ui-field"><label class="ui-label" for="status">Progress</label><span class="ui-select"><select id="status" aria-describedby="status-e"><option>Not started</option><option>In progress</option><option>Done</option></select></span><p class="ui-error" id="status-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="note">Note for the team <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" aria-describedby="note-e"></textarea><p class="ui-error" id="note-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  </form>
+  <div class="panel__foot" id="foot"><p class="ui-small ui-muted" id="say" role="status"></p><button class="ui-btn" type="button" id="save">Save</button><button class="ui-btn ui-btn--primary" type="button" id="go">Next</button></div>
+  <div class="panel__foot ask" id="ask" role="alertdialog" aria-labelledby="ask-p" hidden><p id="ask-p"></p><button class="ui-btn ui-btn--ghost" type="button" id="stay">Keep editing</button><button class="ui-btn" type="button" id="drop">Throw away</button><button class="ui-btn ui-btn--primary" type="button" id="keep">Save</button></div>
+</aside></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id);
+  const holder = (id) => by(id).closest('[data-ui-date], [data-ui-combo]');
+  const num = (s) => parseFloat(String(s).replace(/[$,\s]/g, '')) || 0;
+  /* A field is read and filled the same way, whatever it is made of. */
+  const read = (id) => { const h = holder(id); return h?.matches('[data-ui-date]') ? h.uiValue ?? '' : by(id).value.trim(); };
+  const fill = (id, v) => { const h = holder(id); if (h) h.uiSet(v || (h.matches('[data-ui-date]') ? '' : null)); else by(id).value = v; };
+  const strayDate = (id) => { const h = holder(id), d = ui.date.fromIso(h.uiValue); return by(id).value.trim() !== (d ? ui.date.text(d) : ''); };
+  function fault(id, message) {
+    const input = by(id), p = by(id + '-e'), f = input.closest('.ui-field');
+    if (message) { input.setAttribute('aria-invalid', true); $('span', p).textContent = message; $$('.ui-error', f).forEach((x) => { if (x !== p) x.hidden = true; }); }
+    else input.removeAttribute('aria-invalid');
+    p.hidden = !message;
+  }
+  const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+
+  const projects = [{"no":"P-1063","name":"Online booking page","who":"Okafor Accounting","type":"Website","due":"2027-01-29","price":"2,940.00","owner":"Tomas Reyna","status":"Not started","note":""},{"no":"P-1062","name":"Tenant portal with maintenance requests and rent receipts","who":"Fitzgerald-Nakamura Property Management Group","type":"Mobile app","due":"2027-02-05","price":"3,480.00","owner":"Joel Marsh","status":"Not started","note":"They send the list of buildings in the second week."},{"no":"P-1060","name":"New menu and price list","who":"Juniper Café","type":"Branding","due":"","price":"1,260.00","owner":"","status":"Not started","note":""},{"no":"P-1058","name":"Membership campaign","who":"Harrow Street Gym","type":"","due":"2027-01-22","price":"2,100.00","owner":"Ada Lindqvist","status":"Not started","note":"They decide on Tuesday what it should be."},{"no":"P-1055","name":"Online gift cards","who":"Juniper Café","type":"Online store","due":"2027-02-12","price":"5,640.00","owner":"Ada Lindqvist","status":"In progress","note":""},{"no":"P-1053","name":"Staff page","who":"Bellbird Primary School","type":"Website","due":"2027-01-27","price":"","owner":"Tomas Reyna","status":"Not started","note":""},{"no":"P-1051","name":"Enrolment form and parent news","who":"Bellbird Primary School","type":"Website","due":"2027-01-22","price":"7,320.00","owner":"Tomas Reyna","status":"In progress","note":"Launch in the school holidays only."},{"no":"P-1049","name":"Appointment reminders","who":"Maple Street Dental","type":"Mobile app","due":"2027-01-15","price":"1,980.00","owner":"Joel Marsh","status":"In progress","note":""},{"no":"P-1046","name":"Invoice template","who":"Okafor Accounting","type":"Branding","due":"2027-01-08","price":"640.00","owner":"Joel Marsh","status":"Done","note":""}], IDS = ['name', 'type', 'owner', 'due', 'price', 'status', 'note'], phone = matchMedia('(max-width: 860px)');
+  let at = -1, first = '', saved = new Set(), seen = new Set(), wanted = null;
+  const typed = () => Object.fromEntries(IDS.map((id) => [id, read(id)])), dirty = () => at >= 0 && (JSON.stringify(typed()) !== first || strayDate('due'));
+  const gap = (t) => '<span class="gap">' + t + '</span>';
+  const cells = (j) => '<td data-m="title"><button class="name" type="button"><span>' + ui.escape(j.name) + '</span></button><span class="ui-small ui-muted ui-truncate" style="display:block">' + j.no + ', ' + ui.escape(j.who) + '</span></td><td class="c-type">' + (j.type || gap('No type')) + '</td><td class="ui-num" data-m="meta-end">' + (j.due ? dateWords(j.due).replace(/ \d{4}$/, '') : gap('No date')) + '</td><td class="is-num" data-m="end">' + (j.price ? '$' + j.price : gap('No price')) + '</td><td class="ticked">' + (saved.has(j.no) ? ui.icon('check', 'sm') + '<span class="ui-sr">Saved</span>' : '') + '</td>';
+  const row = (i) => by('rows').children[i];
+  by('rows').innerHTML = projects.map((j) => '<tr>' + cells(j) + '</tr>').join('');
+
+  function show(i, focus = true) {
+    const j = projects[i]; if (at >= 0) row(at).removeAttribute('aria-selected'); at = i; seen.add(i); ask(false);
+    by('desk').classList.add('is-open'); by('panel').hidden = false; by('listing').inert = phone.matches; row(i).setAttribute('aria-selected', true);
+    IDS.forEach((id) => { fault(id); fill(id, j[id]); }); first = JSON.stringify(typed());
+    by('p-h').textContent = j.no; by('p-at').textContent = j.who + ', ' + (i + 1) + ' of ' + projects.length; by('p-at').className = 'ui-small ui-muted ui-truncate'; by('p-at').style.display = 'block';
+    by('prev').setAttribute('aria-disabled', i === 0); by('skip').setAttribute('aria-disabled', i === projects.length - 1); by('form').scrollTop = 0; state();
+    row(i).scrollIntoView({ block: 'nearest' });
+    /* Go straight to what is missing. Nothing missing: to the title, so the project is read out. */
+    if (focus) { const empty = ['type', 'owner', 'due', 'price'].find((id) => !read(id)); if (empty) by(empty).focus({ preventScroll: phone.matches }); else by('p-h').focus({ focusVisible: false }); }
+  }
+  function state(text) {
+    const d = dirty(), last = at === projects.length - 1; by('save').setAttribute('aria-disabled', !d); by('go').textContent = d ? (last ? 'Save and finish' : 'Save and next') : last ? 'Finish' : 'Next';
+    by('say').textContent = text ?? (d ? 'Not saved yet' : saved.has(projects[at]?.no) ? 'Saved' : '');
+  }
+  function check() {
+    fault('name', read('name') ? null : 'Give the project a name'); fault('due', strayDate('due') ? 'Write it like 28 Dec 2026' : null); fault('price', read('price') && !/^[\d,.\s$]+$/.test(read('price')) ? 'Use numbers only' : null);
+    const bad = IDS.find((id) => by(id).getAttribute('aria-invalid')); if (bad) { ask(false); by(bad).focus(); } return !bad;
+  }
+  function save() {
+    if (!dirty()) return true; if (!check()) return false;
+    const old = { ...projects[at] }, i = at, j = projects[i]; Object.assign(j, typed()); saved.add(j.no); row(i).innerHTML = cells(j); first = JSON.stringify(typed()); state('Saved'); return true;
+  }
+  function close(done) {
+    const i = at; by('panel').hidden = true; by('desk').classList.remove('is-open'); by('listing').inert = false; ask(false); row(i).removeAttribute('aria-selected'); at = -1; $('.name', row(i)).focus({ focusVisible: false });
+    if (done) ui.toast(seen.size + ' looked at, ' + saved.size + ' changed'); seen = new Set();
+  }
+  /* Next and Previous save by themselves. Going anywhere else with changes asks once, at the foot of the form. */
+  const step = (n) => { const to = at + n, no = projects[at].no, changed = dirty(); if (!save()) return; if (to >= projects.length) return close(true); if (to >= 0) { show(to); if (changed) state(no + ' saved'); } };
+  const leave = (then) => { if (!dirty()) return then(); wanted = then; ask(true); };
+  function ask(is) { by('ask').hidden = !is; by('foot').hidden = is; if (is) { by('ask-p').textContent = 'Save your changes to ' + projects[at].no + '?'; by('keep').focus(); } }
+  by('keep').onclick = () => { if (save()) wanted(); }; by('drop').onclick = () => { first = null; const go = wanted; at >= 0 && IDS.forEach((id) => fill(id, projects[at][id])); first = JSON.stringify(typed()); go(); }; by('stay').onclick = () => { ask(false); by('name').focus(); };
+  by('go').onclick = () => step(1); by('save').onclick = () => { if (by('save').getAttribute('aria-disabled') !== 'true') save(); };
+  by('prev').onclick = () => at > 0 && step(-1); by('skip').onclick = () => at < projects.length - 1 && step(1); by('shut').onclick = () => leave(close);
+  by('rows').addEventListener('click', (e) => { const i = [...by('rows').children].indexOf(e.target.closest('tr')); if (i === at) return; leave(() => show(i)); });
+  by('rows').addEventListener('keydown', (e) => { const l = $$('.name', by('rows')), i = l.indexOf(document.activeElement), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: l.length - 1 }[e.key]; if (i >= 0 && l[to]) { e.preventDefault(); l[to].focus(); } });
+  for (const t of ['input', 'change', 'ui:change']) by('form').addEventListener(t, () => setTimeout(() => { if (at >= 0) { state(); if (read('name')) fault('name'); } }));
+  by('form').addEventListener('submit', (e) => { e.preventDefault(); step(1); });
+  document.addEventListener('keydown', (e) => {
+    if (at < 0 || e.defaultPrevented) return;
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (!e.shiftKey) step(1); else if (at) step(-1); }
+    else if (e.key === 'Escape' && !$('.ui-popover:popover-open')) { e.preventDefault(); if (by('ask').hidden) leave(close); else by('stay').click(); }
+  });
+  phone.addEventListener('change', () => { by('listing').inert = phone.matches && at >= 0; });
+
+  if (ui.state === 'closed') { /* only the list */ }
+  else if (ui.state === 'next') { show(2, false); fill('due', '2027-02-19'); fill('owner', 'Ada Lindqvist'); step(1); }
+  else { show(2, ui.state !== 'default'); if (ui.state === 'unsaved' || ui.state === 'asks') { fill('due', '2027-02-19'); by('note').value = 'They want a version for the wall and one for the tables.'; state(); } if (ui.state === 'asks') leave(close); }
+});
+</script>
+</body>
+</html>

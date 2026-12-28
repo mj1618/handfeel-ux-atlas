@@ -13,7 +13,7 @@ Every browser script starts its own server on a free port and its own browser, s
 | `node scripts/check.mjs [address...]` | Validate against the specs. One line per problem, exit 1 on any `FAIL` |
 | `node scripts/check-themes.mjs [--table]` | Prove the contrast of every colour scheme |
 | `node scripts/shots.mjs [address...] [--missing] [--wait ms]` | Write `preview.jpg`, or `previews/<option>.jpg` and `<option>-phone.jpg` |
-| `node scripts/build-index.mjs [--check] [--strict]` | Generate `index/` with a page per type in `index/types/`, `llms.txt`, `llms-full.txt` |
+| `node scripts/build-index.mjs [--check] [--strict]` | Generate `index/` with a page per type and per option in `index/types/`, `llms.txt`, `llms-full.txt` |
 | `node scripts/drive.mjs <address> <steps> --out <dir>` | Use a demo with real input and record it |
 | `node scripts/measure.mjs <address>` | Numbers for `review.json` |
 
@@ -190,8 +190,8 @@ Web options are taken at 1200 px and at 390 px, never above 60 KB. `"width": "fu
 Half-written folders are left out with a warning, so one unfinished component never blocks the rest. With `--strict` they are errors and nothing is written.
 `--check` writes nothing and exits 1 when the files on disk are stale.
 
-`index/types/<type>.md` is the page to give an agent: decision lines, comparison, the full behaviour of every option, links, test results, pitfalls, sources.
-`index/types/<type>.json` is the same as data, with test results summed up per option in `tested`; the site loads it when a type is opened.
+`index/types/<type>.md` is the page to give an agent: decision lines, comparison, a paragraph per option, pitfalls, test results. `index/types/<type>/<option>.md` has the full behaviour of one option.
+`index/types/<type>.json` is everything about the type as data, with test results summed up per option in `tested`; the site loads it when a type is opened.
 `index/webkit.json` lists every type and option in short, without the long parts. `index/catalog.jsonl` has a line per option (`"kind": "web"`)
 and per component (`"kind": "component"`). A component without `tier` gets one from its `usefulness` (everyday from 55, experimental under 15, otherwise specialist); one without `level` is listed as such.
 

@@ -54,8 +54,9 @@ web/<section>/<type>/
   review.json          test record: the same tasks done on every option, side by side
   previews/<option>.jpg            generated (desktop); <option>-phone.jpg generated at 390 px
 kit/tokens.css themes.css ui.css ui.js demo.js    shared by the demos so they look good and consistent
-index/types/<type>.md    GENERATED: everything about a type on one page, for an agent: read one file, choose, build
-index/types/<type>.json  GENERATED: the same as data; the site loads it when a type is opened
+index/types/<type>.md    GENERATED: the short page an agent chooses from: decide, compare, a paragraph per option, pitfalls
+index/types/<type>/<option>.md    GENERATED: the full behaviour of one option, read after choosing
+index/types/<type>.json  GENERATED: everything about the type as data; the site loads it when a type is opened
 index/webkit.json, llms.txt, INDEX.md    GENERATED: everything in short
 ```
 

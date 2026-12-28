@@ -18,7 +18,7 @@
   @media (max-width: 640px) { .sheet { gap: 28px; } .sheet__more { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
   input[type="search"]::-webkit-search-cancel-button { display: none; }
   .note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 20px; margin: 0; }
-  @media (min-width: 641px) and (pointer: fine) { .note .ui-btn { height: 20px; min-height: 0; font-size: inherit; } }
+  @media (min-width: 641px) and (pointer: fine) { .note .ui-btn { height: 24px; min-height: 0; font-size: inherit; } }
   .field { height: auto; min-height: var(--h-lg); flex-wrap: wrap; gap: 4px; padding: 4px 36px 4px 4px; position: relative; cursor: text; }
   .field.is-bad { border-color: var(--bad); }
   .field > .ui-input.ui-input.ui-input { flex: 1 1 48px; width: 48px; min-width: 48px; height: 26px; padding: 0 0 0 6px; }
@@ -50,6 +50,7 @@
   const LIVE = PEOPLE.filter((p) => !p.gone), byName = (name) => PEOPLE.find((p) => p.name === name), esc = ui.escape;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const many = (n, one = 'person', more = 'people') => `${n} ${n === 1 ? one : more}`;
+  const rank = (p, q) => { const n = p.name.toLowerCase(), t = q.toLowerCase(); return n.startsWith(t) ? 0 : n.includes(` ${t}`) ? 1 : n.includes(t) ? 2 : 3; };   // the name first, then the surname, then the team
   const near = (p, q) => ui.matches(`${p.name} ${p.team}`, q);
   const RECENT = ['Emma Wilson', 'James Wright', 'Priya Nair'].map(byName);
   const TEN = ['Aisha Khan', 'Ben Carter', 'Maya Patel', 'Alexandria Montgomery-Fitzgerald de la Cruz', 'Sam Lee', 'Zoe Taylor', 'David Okafor', 'Laura Gomez', 'Kofi Mensah', 'Rachel Adams'];
@@ -89,12 +90,12 @@
     const opt = (p, had) => `<div class="ui-option" role="option"${had ? ' aria-disabled="true"' : ` data-name="${esc(p.name)}"`}><span class="ui-option__text">${ui.mark(p.name, find.value)}</span><span class="ui-option__end"><span>${had ? 'Already added' : ui.mark(p.team, find.value)}</span></span></div>`;
     function rows() {
       const q = find.value.trim(), free = LIVE.filter((p) => !sel.includes(p) && near(p, q)), had = q ? sel.filter((p) => ui.matches(p.name, q)) : [];
-      const rank = (p) => { const n = p.name.toLowerCase(), t = q.toLowerCase(); return n.startsWith(t) ? 0 : n.includes(` ${t}`) ? 1 : n.includes(t) ? 2 : 3; };   // the name first, then the surname, then the team
-      if (q) free.sort((a, b) => rank(a) - rank(b)); const recent = q ? [] : free.filter((p) => RECENT.includes(p));
+      const best = (l) => Math.min(9, ...l.map((p) => rank(p, q))), first = had.length > 0 && best(had) < best(free);   // the one typed is in already: Enter must not add the next one
+      if (q) free.sort((a, b) => rank(a, q) - rank(b, q)); const recent = q ? [] : free.filter((p) => RECENT.includes(p));
       list.innerHTML = left() <= 0 ? `<p class="full">That is all ${most}. Remove one first.</p>`
-        : (recent.length ? `<div class="ui-listbox__label">Recent</div>${recent.map((p) => opt(p)).join('')}<div class="ui-listbox__label">Everybody</div>` : '') + free.filter((p) => !recent.includes(p)).map((p) => opt(p)).join('') + had.map((p) => opt(p, true)).join('') || `<p class="full">Nobody matches “${esc(q)}”</p>`;
-      $$('.chip', field).forEach((c) => c.classList.toggle('is-twice', !!q && !free.length && had.some((p) => p.name === c.dataset.name)));
-      nav.refresh(); if (q) nav.set(nav.all()[0] ?? null, false);
+        : (recent.length ? `<div class="ui-listbox__label">Recent</div>${recent.map((p) => opt(p)).join('')}<div class="ui-listbox__label">Everybody</div>` : '') + (first ? had.map((p) => opt(p, true)).join('') : '') + free.filter((p) => !recent.includes(p)).map((p) => opt(p)).join('') + (first ? '' : had.map((p) => opt(p, true)).join('')) || `<p class="full">Nobody matches “${esc(q)}”</p>`;
+      $$('.chip', field).forEach((c) => c.classList.toggle('is-twice', first && had.some((p) => p.name === c.dataset.name)));
+      nav.refresh(); if (q) nav.set(first ? null : nav.all()[0] ?? null, false);
     }
     function show() { if (!open) { open = true; fold(); } rows(); if (!isShown()) ui.show(list, field, { width: true, manual: true }); find.setAttribute('aria-expanded', true); ui.place(list, field, { width: true }); }
     function shut() { ui.hide(list); find.setAttribute('aria-expanded', false); nav.set(null); $$('.is-twice', field).forEach((c) => c.classList.remove('is-twice')); }

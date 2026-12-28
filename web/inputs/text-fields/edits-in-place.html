@@ -1,161 +1,138 @@
 <!doctype html>
-<html lang="en-GB" data-today="2026-12-28">
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inline edit field</title>
+<title>Inline edit</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  /* The same small setting for every option of this type */
-  .frame { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
-  .tree { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
-  .tree > svg { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
-  .tree h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .tree p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
-  .fields { display: grid; gap: 24px; padding: 24px; }
-  .fields .ui-help, .fields .ui-error { min-height: 18px; }
-  .ui-label { justify-content: flex-start; }
-  .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
-  .said { margin: 0; display: flex; align-items: flex-start; gap: 6px; flex: 1 1 200px; min-width: 0; }
-  .said:empty { display: none; }
-  .said .ui-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--good); }
-  @media (max-width: 640px) {
-    body { background: var(--surface); }
-    .frame { padding: 0; } .frame > .ui-card { border: 0; border-radius: 0; }
-    .tree, .fields, .actions { padding-inline: 16px; }
-    .actions > .ui-btn { --_h: var(--h-xl); flex: 1 1 auto; font-size: var(--fs-16); } .said { flex-basis: 100%; }
-  }
-  .tree { align-items: flex-start; } .tree > div { flex: 1; min-width: 0; } .tree > svg { margin-top: 4px; } .tree p { padding-top: 2px; }
-  .rows { display: grid; padding: 8px 24px 16px; }
-  .row { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 0 20px; padding: 8px 0; min-height: 63px; }
-  .row + .row { border-top: 1px solid var(--line); }
+  body { background: var(--surface); }
+  .stage { max-width: 580px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 440px; margin: 0 auto; display: grid; gap: 20px; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .one > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); } }
+  .rows { margin: 0; }
+  .row { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 0 16px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
   .k { padding-top: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
-  .state { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); min-height: 0; }
-  .state .ui-icon { color: var(--good); } .state.is-bad, .state.is-bad .ui-icon { color: var(--bad); }
-  .state .ui-btn { height: 18px; font-size: var(--fs-13); }
-  .v { position: relative; min-width: 0; margin-inline: -11px; }
+  .state { display: flex; align-items: center; gap: 6px; min-height: 18px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .state:empty { display: none; } .state .ui-icon { color: var(--good); }
+  .state.is-bad, .state.is-bad .ui-icon { color: var(--bad); }
+  .state .ui-btn { position: relative; height: 18px; font-size: var(--fs-13); } .state .ui-btn::before { content: ""; position: absolute; inset: -4px 0; }
+  .side { display: flex; flex-direction: column; }
+  .v { position: relative; min-width: 0; }
   /* The value and the box have the same type, padding and width, so opening it does not move a letter */
-  .val, .box { display: block; width: 100%; margin: 0; padding: 7px 33px 7px 10px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 22px; letter-spacing: inherit; text-align: left; white-space: pre-wrap; overflow-wrap: break-word; }
-  button.val { cursor: text; } button.val:hover { background: var(--wash-1); border-color: var(--line-press); }
-  .val > .ui-icon { position: absolute; right: 10px; top: 11px; color: var(--text-muted); } button.val:hover > .ui-icon { color: var(--text); }
+  .val, .box { display: block; width: 100%; margin: 0; padding: 7px 78px 7px 10px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 22px; text-align: left; white-space: pre-wrap; overflow-wrap: break-word; }
+  button.val { cursor: text; } button.val:hover { background: var(--wash-1); }
+  .val > .ui-icon { position: absolute; right: 11px; top: 11px; color: var(--text-muted); } button.val:hover > .ui-icon { color: var(--text); }
   .val.is-empty { color: var(--text-muted); }
-  .box { background: var(--surface); border-color: var(--line-field); resize: none; field-sizing: content; min-width: 100%; max-width: 100%; }
-  .box:focus { outline: 0; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  .box[aria-invalid="true"] { border-color: var(--bad); } .box[aria-invalid="true"]:focus { box-shadow: inset 0 0 0 1px var(--bad); }
-  /* Save, Cancel and an error float under the box: nothing below is pushed down, so the next press still lands */
-  .float { position: absolute; z-index: 3; top: calc(100% + 4px); right: 0; max-width: 100%; display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: var(--r-lg); background: var(--surface-float, var(--surface)); box-shadow: var(--shadow); }
-  .float p { padding: 0 6px; }
-  .tree .val, .tree .box { font-size: var(--fs-20); font-weight: var(--fw-strong); line-height: 28px; letter-spacing: -.012em; padding-block: 4px; } .tree .val > .ui-icon { top: 10px; } .tree .state { min-height: 0; }
-  .tree h1 { font: inherit; } .under { display: flex; flex-wrap: wrap; gap: 0 14px; min-height: 20px; }
-  .foot { padding: 14px 24px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); margin: 0; }
-  .state .ui-btn::before { content: ""; position: absolute; inset: -3px 0; }
+  .box { background: var(--surface); border-color: var(--line-field); resize: none; field-sizing: content; }
+  .box:is(:focus, .is-focus) { outline: 0; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .box[aria-invalid="true"]:is(*, :focus, .is-focus) { border-color: var(--bad); } .box[aria-invalid="true"]:is(:focus, .is-focus) { box-shadow: inset 0 0 0 1px var(--bad); }
+  .acts { position: absolute; right: 4px; top: 4px; display: flex; gap: 4px; } .acts .ui-btn { --_h: 30px; border-radius: var(--r-sm); }
+  /* An error or a hint floats under the box: nothing below is pushed down, so the next press still lands */
+  .float { position: absolute; z-index: 3; top: calc(100% + 4px); left: 0; margin: 0; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); }
   @media (max-width: 640px) {
+    .row { grid-template-columns: minmax(0, 1fr); padding: 10px 0 6px; } .k { padding: 0; }
+    .side { flex-direction: row; justify-content: space-between; align-items: center; min-height: 24px; }
     .state .ui-btn { height: 24px; } .state .ui-btn::before { inset: -10px -4px; }
-    .rows { padding-inline: 16px; } .row { grid-template-columns: minmax(0, 1fr); padding: 10px 0 6px; } .k { padding: 0; } .side { display: flex; justify-content: space-between; gap: 12px; min-height: 24px; align-items: center; }
-    .val, .box { font-size: 16px; line-height: 24px; padding-block: 9px; } .val > .ui-icon { top: 13px; } .foot { padding-inline: 16px; }
+    .v { margin-inline: -11px; } .val, .box { font-size: 16px; line-height: 24px; padding: 9px 96px 9px 10px; } .val > .ui-icon { top: 13px; right: 14px; }
+    .acts { top: 0; right: 0; gap: 0; } .acts .ui-btn { --_h: 44px; }
   }
 </style>
 </head>
 <body>
-<main class="frame">
+<main class="stage">
 <!-- handfeel:component:start -->
-<section class="ui-card" aria-label="Tree 14">
-  <header class="tree">
-    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
-    <div></div>
-  </header>
-  <div class="rows" id="rows"></div>
-  <p class="foot" id="foot"></p>
-</section>
+<section class="rows" id="rows" aria-label="Customer"></section>
 <!-- handfeel:component:end -->
+<span class="ui-sr" id="edit">Edit</span>
 </main>
 <script>
 const $ = (s, r = document) => r.querySelector(s);
-const state = new URLSearchParams(location.search).get('state') ?? 'reading', canEdit = state !== 'view-only';
-let reach = state !== 'not-saved';
+const canEdit = ui.state !== 'view-only'; let reach = ui.state !== 'not-saved';
 const store = () => new Promise((yes, no) => setTimeout(() => (reach && navigator.onLine ? yes() : no(new Error('no answer'))), 450)); // the pretend server
-const letters = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].length;
-
+const email = (v) => (!v ? 'Enter an email address.' : /\s/.test(v) ? 'Take out the space.' : !/^[^@]+@[^@]+$/.test(v) ? 'Write it as name@company.com' : !/\.[^.@]{2,}$/.test(v) ? 'Add the ending, such as .com' : '');
+const need = (what) => (v) => (v ? '' : `Enter ${what}.`);
 const FACTS = [
-  { id: 'page', label: 'Name of the tree', value: 'Grandad’s Bramley', head: true, check: (v) => (!v ? 'The tree needs a name.' : letters(v) > 40 ? `Take out ${letters(v) - 40}. A name has up to 40 characters.` : '') },
-  { id: 'tag', label: 'Name on the tag', value: 'Marsh & Okonedo', limit: 'Up to 24 letters', check: (v) => (!v ? 'The tag needs a name.' : letters(v) > 24 ? `Take out ${letters(v) - 24}. The tag holds 24.` : '') },
-  { id: 'words', label: 'Dedication', long: true, limit: 'Up to 180 characters', value: 'For Granny Wren, who said an apple stolen before breakfast never counts. Sit down, take one, and tell somebody a story about her.', check: (v) => (letters(v) > 180 ? `Take out ${letters(v) - 180}. The plaque holds 180.` : '') },
-  { id: 'ring', label: 'Ring after a storm', value: '', add: 'Add a name and a number', check: () => '' },
-  { id: 'kind', label: 'Tree', value: 'Number 14, a Bramley apple, planted 1968', fixed: true },
-  { id: 'paid', label: 'Adopted until', value: '31 December 2027', fixed: true },
+  { id: 'company', label: 'Company', value: 'Bellbird Trading', check: need('the company') },
+  { id: 'contact', label: 'Contact', value: 'Priya Raghunathan', check: need('a name') },
+  { id: 'email', label: 'Email', value: 'priya@bellbird.example', check: email },
+  { id: 'phone', label: 'Phone', value: '', add: 'Add a phone number' },
+  { id: 'note', label: 'Note', value: 'Prefers deliveries before noon. Use the side door on Mill Lane and ring twice.', long: true, add: 'Add a note' },
+  { id: 'since', label: 'Customer since', value: '14 March 2023', fixed: true },
 ];
-const head = $('.tree > div');
 for (const f of FACTS) {
-  const row = document.createElement('div'); row.className = f.head ? 'title' : 'row';
-  row.innerHTML = f.head ? `<h1 id="h"><span class="ui-sr" id="k-${f.id}">${f.label}</span><div class="v"></div></h1><div class="under"><p>Tree 14, beside the beehives</p><div class="state"></div></div>`
-    : `<div class="side"><div class="k" id="k-${f.id}">${f.label}</div><div class="state"></div></div><div class="v"></div>`;
-  (f.head ? head : $('#rows')).append(row); wire(f, row);
+  const row = document.createElement('div'); row.className = 'row';
+  row.innerHTML = `<div class="side"><div class="k" id="k-${f.id}">${f.label}</div><div class="state"></div></div><div class="v"></div>`; $('#rows').append(row); wire(f, row);
 }
-$('#foot').textContent = canEdit ? 'Press any text with a pencil to change it. Changes show on the public page at once.' : 'Only Odile Marsh and Sam Okonedo can change these.';
 
 function wire(f, row) {
   const v = $('.v', row), status = $('.state', row); let editing = false, timer, leaving = null; v.addEventListener('focusout', (e) => leaving?.(e));
   const say = (html, bad) => { clearTimeout(timer); status.className = `state${bad ? ' is-bad' : ''}`; status.innerHTML = html; };
+  const wrongWith = (t) => f.check?.(t) ?? '';
 
   function read() {
     editing = false; leaving = null; const locked = f.fixed || !canEdit;
-    const text = f.value || (locked ? 'Nothing yet' : f.add ?? `Add ${f.label.toLowerCase()}`), empty = f.value ? '' : ' is-empty';
+    const text = f.value || (locked ? 'Nothing yet' : f.add), empty = f.value ? '' : ' is-empty';
     v.innerHTML = locked ? `<div class="val${empty}">${ui.escape(text)}</div>` : `<button type="button" class="val${empty}" aria-labelledby="edit k-${f.id} val-${f.id}"><span id="val-${f.id}">${ui.escape(text)}</span>${ui.icon(f.value ? 'edit' : 'plus', 'sm')}</button>`;
     if (!locked) $('button', v).onclick = () => { if (!String(getSelection())) edit(); }; // dragging over the text still selects it
   }
   function edit(draft = f.value, focus = true) {
     editing = true; leaving = null; if (!status.classList.contains('is-bad')) say('');
     v.innerHTML = `<textarea class="box" rows="1" aria-labelledby="k-${f.id}" aria-describedby="e-${f.id}" spellcheck="${!!f.long}" autocomplete="off"${f.long ? '' : ' enterkeyhint="done"'}></textarea>
-      <div class="float"><p id="e-${f.id}"></p><button type="button" class="ui-btn ui-btn--primary ui-btn--sm">Save</button><button type="button" class="ui-btn ui-btn--sm">Cancel</button></div>`;
-    const el = $('.box', v), [save, cancel] = v.querySelectorAll('.float button'); el.value = draft;
+      <div class="acts"><button type="button" class="ui-btn ui-btn--primary ui-btn--icon" aria-label="Save">${ui.icon('check', 'sm')}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Cancel">${ui.icon('x', 'sm')}</button></div><p class="float" id="e-${f.id}" hidden></p>`;
+    const el = $('.box', v), [save, cancel] = v.querySelectorAll('.acts button'); el.value = draft;
     const size = () => { if (CSS.supports('field-sizing: content')) return; el.style.height = 'auto'; el.style.height = `${el.scrollHeight + 2}px`; };
-    const error = (text) => { const p = $('.float p', v); p.className = text ? 'ui-error' : 'ui-help'; p.textContent = text || f.limit || ''; p.hidden = !p.textContent; if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
-    size(); error(''); v.onpointerdown = (e) => { if (e.target.closest('.float')) e.preventDefault(); }; // the box keeps the focus while a button is pressed
-    if (focus) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    const error = (text) => { const p = $('.float', v); p.className = `float ${text ? 'ui-error' : 'ui-help'}`; p.innerHTML = text ? `${ui.icon('alert', 'sm')}<span>${text}</span>` : ''; p.hidden = !text; if (text) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); };
+    size(); v.onpointerdown = (e) => { if (e.target.closest('.acts')) e.preventDefault(); }; // the box keeps the focus while a button is pressed
+    if (focus) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } else { el.classList.add('is-focus'); el.onfocus = () => el.classList.remove('is-focus'); }
     const done = (back) => {
-      const next = el.value.trim(), wrong = f.check(next);
-      if (wrong) { error(wrong); hf.announce(wrong); if (back) el.focus(); return; }
+      const next = el.value.trim(), wrong = wrongWith(next);
+      if (wrong) { error(wrong); ui.say(wrong); if (back) el.focus(); return; }
       v.onpointerdown = null; const old = f.value; f.value = next; read(); if (back) $('button', v).focus();
       if (next !== old) keep(old);
     };
     const leave = () => {
-      const lost = el.value; v.onpointerdown = null; read(); $('button', v).focus(); hf.announce('Not changed.');
-      if (lost.trim() === f.value) return; // Escape is pressed by mistake too, so what was typed can be had back for a while
+      const lost = el.value.trim(); v.onpointerdown = null; read(); $('button', v).focus(); ui.say('Not changed.');
+      if (lost === f.value) return; // Escape is pressed by mistake too, so what was typed can be had back for a while
       say(`<span>Cancelled</span><button type="button" class="ui-btn ui-btn--link" aria-label="Bring back what you typed in ${f.label.toLowerCase()}">Bring back</button>`);
       $('.ui-btn', status).onclick = () => edit(lost); timer = setTimeout(() => { if (!status.contains(document.activeElement)) say(''); }, 10000);
     };
-    el.oninput = () => { if (!f.long && /\n/.test(el.value)) el.value = el.value.replace(/\s*\n\s*/g, ' '); size(); if (el.hasAttribute('aria-invalid')) error(f.check(el.value.trim())); };
+    el.oninput = () => { if (!f.long && /\n/.test(el.value)) el.value = el.value.replace(/\s*\n\s*/g, ' '); size(); if (el.hasAttribute('aria-invalid')) error(wrongWith(el.value.trim())); };
     el.onkeydown = (e) => { if (e.isComposing) return; if (e.key === 'Escape') { e.preventDefault(); leave(); } else if (e.key === 'Enter' && (!f.long || e.metaKey || e.ctrlKey)) { e.preventDefault(); done(true); } };
     // Going elsewhere on the page keeps the change. Going to another window leaves the box open.
     leaving = (e) => { if (editing && document.hasFocus() && !v.contains(e.relatedTarget)) done(false); };
     save.onclick = () => done(true); cancel.onclick = leave;
+    f.refuse = () => error(wrongWith(el.value.trim()));
   }
   async function keep(old) {
     say('Saving'); const mine = f.value;
-    try {
-      await store(); if (f.value !== mine) return;
-      say(`<span class="ui-row" style="gap:4px">${ui.icon('check', 'sm')}Saved</span><button type="button" class="ui-btn ui-btn--link" aria-label="Undo the change to ${f.label.toLowerCase()}">Undo</button>`);
-      hf.announce(`${f.label} saved.`); $('.ui-btn', status).onclick = () => { f.value = old; if (!editing) read(); say('Undone'); $('button', v)?.focus(); store().catch(() => failed(mine)); timer = setTimeout(() => say(''), 4000); };
-      timer = setTimeout(() => { if (!status.contains(document.activeElement)) say(''); }, 10000);
-    } catch { failed(old); }
+    try { await store(); if (f.value !== mine) return; saved(old); ui.say(`${f.label} saved.`); } catch { failed(old); }
+  }
+  function saved(old, stay) {
+    const mine = f.value;
+    say(`${ui.icon('check', 'sm')}<span>Saved</span><button type="button" class="ui-btn ui-btn--link" aria-label="Undo the change to ${f.label.toLowerCase()}">Undo</button>`);
+    $('.ui-btn', status).onclick = () => { f.value = old; if (!editing) read(); say('Undone'); $('button', v)?.focus(); store().catch(() => failed(mine)); timer = setTimeout(() => say(''), 4000); };
+    if (!stay) timer = setTimeout(() => { if (!status.contains(document.activeElement)) say(''); }, 10000);
   }
   function failed(old) {
     say('<span>Not saved</span><button type="button" class="ui-btn ui-btn--link">Try again</button>', true);
-    hf.announce(`${f.label} is not saved. We could not reach the orchard. Your text is still here.`); $('.ui-btn', status).onclick = () => { reach = true; $('button', v)?.focus(); keep(old); };
+    ui.say(`${f.label} is not saved. Your text is still here.`); $('.ui-btn', status).onclick = () => { reach = true; $('button', v)?.focus(); keep(old); };
   }
-  read(); f.edit = edit; f.failed = failed;
+  Object.assign(f, { edit, failed, saved, read }); read();
 }
-document.body.insertAdjacentHTML('beforeend', '<span class="ui-sr" id="edit">Edit</span>');
 
-/* Demo states */
-if (state === 'editing') FACTS[1].edit('Marsh & Okonedo', false);
-if (state === 'error') { const f = FACTS[1]; f.edit('The Marsh-Okonedo family, 2027', false); $('.float .ui-btn--primary').click(); }
-if (state === 'not-saved') { const f = FACTS[1]; f.value = 'Marsh, Okonedo & Wren'; f.edit(f.value, false); document.activeElement.blur(); $('.float button:last-child').click(); document.activeElement.blur(); f.failed('Marsh & Okonedo'); }
+/* Demo states. The first shows one row of each kind: read, being edited, just saved, empty, locked. */
+const [, contact, mail] = FACTS;
+if (ui.state === 'default') { contact.edit(contact.value, false); mail.saved('priya@bellbird-trading.example', true); }
+if (ui.state === 'error') { mail.edit('priya@bellbird', false); mail.refuse(); }
+if (ui.state === 'not-saved') { contact.value = 'Priya R. Raghunathan'; contact.read(); contact.failed('Priya Raghunathan'); }
 </script>
 </body>
 </html>

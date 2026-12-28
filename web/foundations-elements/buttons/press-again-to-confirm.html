@@ -56,13 +56,14 @@
 
   let armed = null, since = 0, timer, repeat = false;
   const box = (b) => b.closest('[data-item]'), text = (d, s, bad) => { const t = d.querySelector('.tell'); t.textContent = s; t.classList.toggle('is-bad', !!bad); };
-  const look = (b, on) => { const n = box(b).dataset.item; b.classList.toggle('is-armed', on); b.classList.remove('is-timed', 'is-half'); b.setAttribute('aria-label', on ? `Delete? Press again to delete ${n}` : `Delete ${n}`); text(box(b), on ? 'Press again to delete it for good' : box(b).dataset.sub ?? ''); };
+  const caption = (d, s) => { if ('big' in d.dataset) d.parentElement.querySelector('h2').textContent = s; }; // it stays true when you press
+  const look = (b, on) => { const n = box(b).dataset.item; b.classList.toggle('is-armed', on); b.classList.remove('is-timed', 'is-half'); b.setAttribute('aria-label', on ? `Delete? Press again to delete ${n}` : `Delete ${n}`); text(box(b), on ? 'Press again to delete it for good' : box(b).dataset.sub ?? ''); caption(box(b), on ? 'After one press' : 'Before'); };
   function rest(why) { if (!armed) return; const b = armed; armed = null; clearTimeout(timer); look(b, false); if (why) ui.say(why); }
   function arm(b, timed) {
     rest(); armed = b; since = performance.now(); look(b, true); b.classList.toggle('is-timed', timed);
     ui.say(`Press again to delete ${box(b).dataset.item}. Escape keeps it.`); if (timed) timer = setTimeout(() => rest('Kept'), LIVE);
   }
-  function gone(d) { const b = d.querySelector('.arm'); if (d.matches('.row')) { b.remove(); d.classList.add('is-gone'); text(d, 'Deleted'); } else { b.outerHTML = `<span class="gone">${ui.icon('check')}Deleted</span>`; text(d, ''); } }
+  function gone(d) { const b = d.querySelector('.arm'); if (d.matches('.row')) { b.remove(); d.classList.add('is-gone'); text(d, 'Deleted'); } else { b.outerHTML = `<span class="gone">${ui.icon('check')}Deleted</span>`; text(d, ''); caption(d, 'After two presses'); } }
   function remove(b) {
     const d = box(b);
     if ('fails' in d.dataset) { delete d.dataset.fails; rest(); text(d, 'No connection. The file is still here.', true); return ui.say(`${d.dataset.item} was not deleted. No connection`); }

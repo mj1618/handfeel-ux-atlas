@@ -1,8 +1,8 @@
-// The web/ part of build-index.mjs: index/webkit.json, a page and a JSON file per type, and the parts of llms.txt and INDEX.md about types.
+// The web/ part of build-index.mjs: index/webkit.json, a short page, a page per option and a JSON file for every type, and the parts of llms.txt and INDEX.md about types.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { webkit, listTypes, createRefs } from './web.mjs';
-import { ROOT, usefulness, byUsefulness, USEFUL_BANDS } from './components.mjs';
+import { ROOT, devices, usefulness, byUsefulness, USEFUL_BANDS } from './components.mjs';
 
 export const SITE = 'https://mj1618.github.io/handfeel-ui-library/';
 // Files may be half written, so nothing is taken for granted.
@@ -44,7 +44,9 @@ export function readKit(components, warn) {
   return { types, refs: createRefs(types, components), components };
 }
 
-const docUrl = (id) => `${SITE}index/types/${id}.md`;
+const docUrl = (id) => `${SITE}index/types/${id}.md`; // a type, or type/option
+/** Sections with something in them, the one with the most useful type first. */
+const sectionsOf = (types) => webkit.sections.map((s) => [s, types.filter((t) => t.section === s.id)]).filter(([, l]) => l.length).sort(([, a], [, b]) => byUsefulness(a[0].meta, b[0].meta));
 const url = (p) => `${SITE}${p}`;
 const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -67,7 +69,8 @@ const entry = (t) => {
   const r = t.review;
   return {
     ...m, usefulness: usefulness(m), path: t.dir, doc: `index/types/${t.id}.md`,
-    variants: t.variants.map((v) => ({ ...v.meta, usefulness: usefulness(v.meta), path: v.file, preview: v.hasPreview ? v.preview : null, previewSize: v.hasPreview ? jpegSize(v.preview) : null, previewPhone: v.hasPhone ? v.phone : null })),
+    variants: t.variants.map((v) => ({ ...v.meta, origin: v.meta.origin === 'original' ? 'original' : 'sourced', usefulness: usefulness(v.meta), path: v.file, preview: v.hasPreview ? v.preview : null, previewSize: v.hasPreview ? jpegSize(v.preview) : null, previewPhone: v.hasPhone ? v.phone : null })),
+    devices: arr(t.devices).map((c) => ({ id: c.id, form: c.form, name: c.meta.name, idea: c.meta.summary, path: c.dir, preview: c.hasPreview ? `${c.dir}/preview.jpg` : null, viewport: c.meta.viewport ?? null })),
     // Single results stay in review.json; here they are summed up.
     review: r ? { ...r, options: Object.fromEntries(Object.entries(obj(r.options)).map(([id, o]) => { const { results, ...rest } = obj(o); return [id, { ...rest, tested: tested(o) }]; })) } : null,
   };
@@ -76,7 +79,7 @@ export const typeJson = (t) => `${JSON.stringify(entry(t), null, 1)}\n`;
 
 /** Enough to list, search, link and draw every type. The long parts are only in index/types/<type>.json. */
 const brief = (t) => {
-  const { decide, compare, smallVariations, pitfalls, sources, created, review, variants, ...rest } = entry(t);
+  const { decide, compare, smallVariations, pitfalls, sources, created, review, variants, devices, ...rest } = entry(t);
   return { ...rest, tested: !!review, variants: variants.map(({ spec, tradeoffs, avoidWhen, states, ...v }) => v) };
 };
 
@@ -92,57 +95,73 @@ export function kitJson({ types }) {
 export const kitLines = ({ types }) => types.flatMap((t) => t.variants.map((v) => ({
   kind: 'web', id: v.id, name: v.meta.name, usefulness: usefulness(v.meta), idea: v.meta.idea ?? null, bestFor: v.meta.bestFor ?? null, avoidWhen: v.meta.avoidWhen ?? null,
   type: t.id, typeName: t.meta.name, typeUsefulness: usefulness(t.meta), section: t.section, job: t.meta.job ?? null, aka: strings(t.meta.aka), tags: strings(t.meta.tags), apps: strings(v.meta.apps), width: v.meta.width ?? null,
-  verdict: v.review?.verdict ?? null, ease: tested(v.review)?.ease ?? null, feel: v.review?.feel ?? null, path: v.file, preview: v.hasPreview ? v.preview : null, doc: `index/types/${t.id}.md`,
+  origin: v.meta.origin === 'original' ? 'original' : 'sourced', newIdea: v.meta.newIdea ?? undefined, verdict: v.review?.verdict ?? null, ease: tested(v.review)?.ease ?? null, feel: v.review?.feel ?? null, path: v.file, preview: v.hasPreview ? v.preview : null, doc: `index/types/${t.id}.md`, spec: `index/types/${v.id}.md`,
 })));
 
 export function kitFacets({ types }) {
   const options = types.flatMap((t) => t.variants);
   const tally = (list, get) => Object.fromEntries(list.map((x) => [x.id, options.filter((v) => [get(v) ?? []].flat().includes(x.id)).length]));
-  return { types: types.length, options: options.length, tested: types.filter((t) => t.review).length, usefulness: Object.fromEntries(USEFUL_BANDS.map((b) => [b.range ?? 'missing', options.filter((v) => b.has(v.meta)).length])), sections: tally(webkit.sections, (v) => v.type.section), apps: tally(webkit.apps, (v) => v.meta.apps), widths: tally(webkit.widths, (v) => v.meta.width) };
+  return { types: types.length, options: options.length, tested: types.filter((t) => t.review).length, usefulness: Object.fromEntries(USEFUL_BANDS.map((b) => [b.range ?? 'missing', options.filter((v) => b.has(v.meta)).length])), sections: tally(webkit.sections, (v) => v.type.section), apps: tally(webkit.apps, (v) => v.meta.apps), widths: tally(webkit.widths, (v) => v.meta.width), origins: Object.fromEntries(['sourced', 'original'].map((k) => [k, options.filter((v) => (v.meta.origin === 'original') === (k === 'original')).length])) };
 }
 
-/** Everything about one type on one page: enough to choose an option and rebuild it without opening our HTML. */
-export function typePage(t, { refs }) {
+/** The agent pages of one type: { '<type>': the short page to choose from, '<type>/<option>': the full behaviour of one option }. */
+export function typePages(t, { refs }) {
   const m = t.meta, r = t.review;
   const nameOf = (id) => t.variants.find((v) => v.variant === id)?.meta.name ?? id;
+  // Links to things that do not exist yet are left out: an agent can do nothing with them.
   const link = (ref) => {
     const hit = refs(ref, t);
-    if (!hit) return `${line(ref)} (not in the index yet)`;
-    if (hit.kind === 'web') { const v = hit.item; return `${v.meta?.name ?? v.variant} (\`${v.id}\`): ${line(v.meta?.idea)} [Page](${docUrl(v.type.id)}), [demo](${url(v.file)})${v.hasPreview ? `, [picture](${url(v.preview)})` : ''}`; }
-    if (hit.kind === 'type') return `${hit.item.meta?.name ?? hit.id} (\`${hit.id}\`): ${line(hit.item.meta?.job ?? hit.item.meta?.summary)} [Page](${docUrl(hit.id)})`;
+    if (!hit) return null;
+    if (hit.kind === 'web') { const v = hit.item; return v.meta?.name ? `[${line(v.meta.name)}](${docUrl(v.id)})${v.type === t ? '' : ` in ${line(v.type.meta.name)}`}: ${line(v.meta.idea)}` : null; }
+    if (hit.kind === 'type') return `[${line(hit.item.meta?.name ?? hit.id)}](${docUrl(hit.id)}): ${line(hit.item.meta?.job ?? hit.item.meta?.summary)}`;
     const c = hit.item;
-    return `${c.meta?.name ?? c.id} (\`${c.id}\`): ${line(c.meta?.summary)} [Demo](${url(`${c.dir}/`)}), [notes](${url(`${c.dir}/component.json`)})${c.hasPreview ? `, [picture](${url(`${c.dir}/preview.jpg`)})` : ''}`;
+    return `[${line(c.meta?.name ?? c.id)}](${url(`${c.dir}/component.json`)}): ${line(c.meta?.summary)} [Demo](${url(`${c.dir}/`)})`;
   };
-  const block = (title, text) => (text ? `\n${title}\n\n${text}\n` : '');
-  const small = (title, text) => (text ? `\n**${title}**\n\n${text}\n` : '');
+  const block = (title, text) => (text ? `\n## ${title}\n\n${text}\n` : '');
+  const links = (list) => strings(list).map(link).filter(Boolean).map((l) => `- ${l}`).join('\n');
 
-  const decide = arr(m.decide).filter((d) => d?.use).map((d) => {
-    const hit = refs(d.use, t), name = hit?.kind === 'web' ? hit.item.meta?.name ?? hit.item.variant : hit?.item.meta?.name ?? d.use;
+  const decide = arr(m.decide).filter((d) => d?.use && refs(d.use, t)).map((d) => {
+    const hit = refs(d.use, t), name = hit.kind === 'web' ? hit.item.meta?.name ?? hit.item.variant : hit.item.meta?.name ?? hit.id;
     return `- If ${line(d.if).replace(/^if\s+/i, '').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}: **${line(name)}** (\`${d.use}\`).${d.because ? ` ${line(d.because)}` : ''}`;
   }).join('\n');
   const criteria = strings(m.compare?.criteria), rows = obj(m.compare?.rows);
   const compare = criteria.length ? [`| Option | ${criteria.map(cell).join(' | ')} |`, `|---|${criteria.map(() => '---|').join('')}`,
     ...t.variants.filter((v) => rows[v.variant]).map((v) => `| ${cell(v.meta.name)} | ${criteria.map((_, i) => cell(arr(rows[v.variant])[i])).join(' | ')} |`)].join('\n') : '';
+  const pictures = (v) => [v.hasPreview && `[picture](${url(v.preview)})`, v.hasPhone && `[on a phone](${url(v.phone)})`].filter(Boolean);
+  const stop = (s) => line(s).replace(/[.\s]*$/, '.');
 
-  const option = (v, i) => {
-    const o = v.meta, spec = obj(o.spec), rev = v.review, gains = strings(o.tradeoffs?.gains), costs = strings(o.tradeoffs?.costs), states = strings(o.states);
+  const short = (v, i) => {
+    const o = v.meta;
+    return `\n### ${i + 1}. ${line(o.name)} (\`${v.variant}\`)\n\n${o.origin === 'original' ? 'New idea, not seen in a product yet. ' : ''}${stop(o.idea ?? o.summary)}${o.bestFor ? ` Best for: ${stop(o.bestFor)}` : ''}${o.avoidWhen ? ` Avoid when: ${stop(o.avoidWhen)}` : ''}${v.review?.feel ? ` In the test: ${stop(v.review.feel)}` : ''}\n[Full behaviour](${docUrl(v.id)}), ${[...pictures(v), `[live demo](${url(v.file)})`].join(', ')}\n`;
+  };
+
+  const full = (v) => {
+    const o = v.meta, spec = obj(o.spec), rev = v.review, gains = strings(o.tradeoffs?.gains), costs = strings(o.tradeoffs?.costs), states = strings(o.states), n = tested(rev);
     const facts = [
-      usefulness(o) !== null && `- Usefulness: ${usefulness(o)} of 100`,
       o.bestFor && `- Best for: ${line(o.bestFor)}`, o.avoidWhen && `- Avoid when: ${line(o.avoidWhen)}`,
       gains.length && `- Gains: ${gains.map(line).join('; ')}`, costs.length && `- Costs: ${costs.map(line).join('; ')}`,
       strings(o.seenIn).length && `- Seen in: ${strings(o.seenIn).map(line).join(', ')}`,
       `- Live demo: ${url(v.file)}${states.length > 1 ? ` (add ${states.slice(1).map((s) => `\`?state=${s}\``).join(', ')})` : ''}`,
-      (v.hasPreview || v.hasPhone) && `- Pictures: ${[v.hasPreview && `[desktop](${url(v.preview)})`, v.hasPhone && `[phone](${url(v.phone)})`].filter(Boolean).join(', ')}`,
+      pictures(v).length && `- See it: ${pictures(v).join(', ')}`,
     ].filter(Boolean).join('\n');
-    const equivalents = arr(o.equivalents).filter((e) => e && (e.how || e.ref)).map((e) => `- ${line(e.formFactor) || 'Elsewhere'}: ${line(e.how).replace(/[.\s]*$/, '.')}${e.ref ? ` See ${link(e.ref)}` : ''}`).join('\n');
-    const alternatives = strings(o.alternatives).map((a) => `- ${link(a)}`).join('\n');
-    const n = tested(rev);
+    const equivalents = arr(o.equivalents).filter((e) => e && (e.how || (e.ref && link(e.ref)))).map((e) => { const to = e.ref && link(e.ref); return `- ${line(e.formFactor) || 'Elsewhere'}: ${e.how ? stop(e.how) : ''}${to ? ` See ${to}` : ''}`; }).join('\n');
     const evidence = rev ? [
       rev.feel && `- Feel: ${line(rev.feel)}`, n && `- Reached ${n.reached} of ${count(n.goals, 'goal')}, ${n.presses} presses on average, ease ${n.ease} of 7`,
       strings(rev.easy).length && `- Easy: ${strings(rev.easy).map(line).join('; ')}`, strings(rev.hard).length && `- Hard: ${strings(rev.hard).map(line).join('; ')}`,
       strings(rev.openIssues).length && `- Still open: ${strings(rev.openIssues).map(line).join('; ')}`, rev.verdict && `- Verdict: ${rev.verdict}`,
     ].filter(Boolean).join('\n') : '';
-    return `\n### ${i + 1}. ${line(o.name)} (\`${v.id}\`)\n\n${line(o.idea ?? o.summary)}\n\n${facts}\n${small('Anatomy', steps(spec.anatomy))}${small('Flow', steps(spec.flow))}${small('Behaviour', bullets(spec.behaviour))}${small('States', bullets(spec.states))}${small('Keyboard', bullets(spec.keyboard))}${small('On a phone', line(spec.phone))}${small('Accessibility', bullets(spec.a11y))}${small('Wording', bullets(spec.copy))}${small('The same job elsewhere', equivalents)}${small('Also consider', alternatives)}${small('Tested', evidence)}`;
+    return `<!-- Generated by scripts/build-index.mjs from ${t.dir}/. Do not edit. -->
+# ${line(m.name)}: ${line(o.name)}
+
+${stop(o.idea ?? o.summary)}
+
+One of ${count(t.variants.length, 'option')}. How to choose, the others and what usually goes wrong: ${docUrl(t.id)}
+Rebuild it with the product's own components. ${rev ? '' : 'Not tested yet.'}
+${o.origin === 'original' ? `
+A new idea of this library, not seen in a product yet.${o.newIdea ? ` ${stop(o.newIdea)}` : ''}
+` : ''}
+${facts}
+${block('Anatomy', steps(spec.anatomy))}${block('Flow', steps(spec.flow))}${block('Behaviour', bullets(spec.behaviour))}${block('States', bullets(spec.states))}${block('Keyboard', bullets(spec.keyboard))}${block('On a phone', line(spec.phone))}${block('Accessibility', bullets([spec.a11y].flat()))}${block('Wording', bullets(spec.copy))}${block('The same job elsewhere', equivalents)}${block('Also consider', links(o.alternatives))}${block('Tested by agents, not by people', evidence)}`;
   };
 
   let results = '';
@@ -151,23 +170,28 @@ export function typePage(t, { refs }) {
     const widths = [...new Set(table.flatMap(([, n]) => Object.keys(n.byWidth)))].sort((a, b) => b - a);
     results = [
       `${line(r.method)}${r.date ? `, ${line(r.date)}` : ''}. Tests were done by agents, not by people.`,
+      arr(r.best).filter((b) => b?.option).map((b) => `- Best for ${line(b.for)}: **${line(nameOf(b.option))}**. ${line(b.why)}`).join('\n'),
       strings(r.goals).length && `Goals:\n${steps(r.goals)}`,
       table.length && [`| Option | ${widths.map((w) => `${w} px: reached | presses | first press right | ease /7`).join(' | ')} | Wrong turns |`, `|---|${widths.map(() => '---|---|---|---|').join('')}---|`,
         ...table.map(([v, n]) => `| ${cell(v.meta.name)} | ${widths.map((w) => { const x = n.byWidth[w]; return x ? `${x.reached}/${x.goals} | ${x.presses ?? ''} | ${x.firstPressRight}/${x.goals} | ${x.ease ?? ''}` : ' | | | '; }).join(' | ')} | ${n.wrongTurns} |`)].join('\n'),
-      arr(r.best).filter((b) => b?.option).map((b) => `- Best for ${line(b.for)}: **${line(nameOf(b.option))}**. ${line(b.why)}`).join('\n'),
     ].filter(Boolean).join('\n\n');
   }
-  const refList = (list) => strings(list).map((x) => `- ${link(x)}`).join('\n');
-  return `<!-- Generated by scripts/build-index.mjs from ${t.dir}/. Do not edit. -->
+  const near = [...new Set([...strings(m.usedIn), ...strings(m.goesWith)].map((x) => refs(x, t)).filter((h) => h?.kind === 'type' && h.id !== t.id).map((h) => `[${line(h.item.meta?.name ?? h.id)}](${docUrl(h.id)})`))].join(', ');
+  const others = arr(t.devices).map((c) => `[${devices[c.form]?.label ?? c.form}](${url(`${c.dir}/component.json`)})`).join(', '); // links only: their notes are in those files
+  const page = `<!-- Generated by scripts/build-index.mjs from ${t.dir}/. Do not edit. -->
 # ${line(m.name)}
 
 ${line(m.job ?? m.summary)}
 
-${count(t.variants.length, 'option')}: ${t.variants.map((v) => line(v.meta.name)).join(', ')}. Most useful first. Address: \`${t.id}\`.${usefulness(m) === null ? '' : ` Usefulness: ${usefulness(m)} of 100.`} Section: ${webkit.sections.find((s) => s.id === t.section).name}.${strings(m.aka).length ? ` Also called: ${strings(m.aka).map(line).join(', ')}.` : ''}
-Try them side by side: ${SITE}?type=${t.id}
-${block('## Choose', decide)}${block('## Compare', compare)}
+Read this page, choose, then open "Full behaviour" of the one option you take. ${r ? 'Tested by agents: results below.' : 'Not tested yet.'}
+${count(t.variants.length, 'option')}, most useful first.${usefulness(m) === null ? '' : ` Usefulness ${usefulness(m)} of 100, which is how likely a normal product needs this.`}${strings(m.aka).length ? ` Also called: ${strings(m.aka).map(line).join(', ')}.` : ''}
+Optional, if your user wants more certainty: [blind tests in the product](${SITE}skills/handfeel-ui-library/SKILL.md).
+${block('Choose', decide)}${block('Compare', compare)}
 ## Options
-${t.variants.map(option).join('')}${block('## Test results', results)}${block('## Pitfalls', bullets(m.pitfalls))}${block('## Small variations', strings(m.smallVariations).length ? `Not separate options. Vary these yourself.\n\n${bullets(m.smallVariations)}` : '')}${block('## Used in', refList(m.usedIn))}${block('## Goes with', refList(m.goesWith))}${block('## Sources', arr(m.sources).filter((s) => s?.url).map((s) => `- [${line(s.title)}](${s.url})${s.publisher ? `, ${line(s.publisher)}` : ''}. ${line(s.howUsed)}`).join('\n'))}`;
+${t.variants.map(short).join('')}${block('Pitfalls', bullets(m.pitfalls))}${block('Test results', results)}${block('On other devices', others)}${block('Often used with it', near)}
+Live, for your user to look at: ${SITE}?type=${t.id}. Small variations and sources: ${SITE}index/types/${t.id}.json
+`;
+  return { [t.id]: page, ...Object.fromEntries(t.variants.map((v) => [v.id, full(v)])) };
 }
 
 /** Which types a screen is made of, from both directions of the links, and which types were made for one kind of app. */
@@ -186,13 +210,14 @@ function buildingMap({ types, refs }) {
   return { lines, apps };
 }
 
-export function kitLlms(kit) {
-  const { types } = kit;
-  if (!types.length) return '';
-  const map = buildingMap(kit);
-  return `
-${webkit.sections.map((s) => [s, types.filter((t) => t.section === s.id)]).filter(([, l]) => l.length).map(([s, l]) => `## ${s.name}\n\n${l.map((t) => `- [${line(t.meta.name)}](${docUrl(t.id)}): ${line(t.meta.job ?? t.meta.summary)} (${usefulness(t.meta) === null ? '' : `${usefulness(t.meta)}, `}${count(t.variants.length, 'option')})`).join('\n')}\n`).join('\n')}
-${map.lines.length ? `## I'm building a screen\n\nType ids that belong together. Each has a page: ${docUrl('<id>')}\n\n${map.lines.join('\n')}\n\n` : ''}${map.apps.length ? `## I'm building an app\n\nTypes with options made for that kind of app, besides the general ones above.\n\n${map.apps.join('\n')}\n` : ''}`;
+/** The part of llms.txt that a web job needs: every type by section. */
+export const kitLlms = ({ types }) => `
+${sectionsOf(types).map(([s, l]) => `## ${s.name}\n\n${l.map((t) => `- [${line(t.meta.name)}](${docUrl(t.id)}): ${line(t.meta.job ?? t.meta.summary)} (${usefulness(t.meta) === null ? '' : `${usefulness(t.meta)}, `}${count(t.variants.length, 'option')})`).join('\n')}\n`).join('\n')}`;
+
+/** The lists for the end of llms.txt: what a screen or an app is made of, and which types exist for other devices. */
+export function kitLists(kit) {
+  const map = buildingMap(kit), other = kit.types.filter((t) => arr(t.devices).length).map((t) => `- ${line(t.meta.name)} (${t.id}): ${t.devices.map((c) => c.form).join(', ')}`);
+  return `${map.lines.length ? `## By screen\n\nType ids that belong together. Each has a page: ${docUrl('<id>')}\n\n${map.lines.join('\n')}\n\n` : ''}${map.apps.length ? `## By kind of app\n\nTypes with options made for that kind of app, besides the general ones above.\n\n${map.apps.join('\n')}\n\n` : ''}${other.length ? `## On other devices\n\nThe same job, designed for another device. Folder: components/DEVICE/TYPE-on-DEVICE/, listed on the page of the type.\n\n${other.join('\n')}\n\n` : ''}`;
 }
 
 const rated = (m) => (usefulness(m) === null ? '' : `, usefulness ${usefulness(m)}`);
@@ -214,7 +239,7 @@ ${t.variants.map((v) => `- ${line(v.meta.name)} (${v.id})${rated(v.meta)}: ${lin
 }).join('');
 
 export function kitTables({ types }) {
-  return webkit.sections.map((s) => [s, types.filter((t) => t.section === s.id)]).filter(([, l]) => l.length).map(([s, l]) => `
+  return sectionsOf(types).map(([s, l]) => `
 ## ${s.name}
 
 ${s.description}

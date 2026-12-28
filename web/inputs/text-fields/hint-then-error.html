@@ -1,169 +1,117 @@
 <!doctype html>
-<html lang="en-GB" data-today="2026-12-28">
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text field with hint and error</title>
+<title>Text field</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  /* The same small setting for every option of this type */
-  .frame { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
-  .tree { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
-  .tree > svg { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
-  .tree h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .tree p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
-  .fields { display: grid; gap: 24px; padding: 24px; }
-  .fields .ui-help, .fields .ui-error { min-height: 18px; }
-  .ui-label { justify-content: flex-start; }
+  body { background: var(--surface); }
+  .stage { max-width: 920px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 32px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 440px; margin: 0 auto; display: grid; gap: 20px; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .one > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); } }
   .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
-  .said { margin: 0; display: flex; align-items: flex-start; gap: 6px; flex: 1 1 200px; min-width: 0; }
-  .said:empty { display: none; }
-  .said .ui-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--good); }
-  @media (max-width: 640px) {
-    body { background: var(--surface); }
-    .frame { padding: 0; } .frame > .ui-card { border: 0; border-radius: 0; }
-    .tree, .fields, .actions { padding-inline: 16px; }
-    .actions > .ui-btn { --_h: var(--h-xl); flex: 1 1 auto; font-size: var(--fs-16); } .said { flex-basis: 100%; }
-  }
-  /* Hint and error share one place above the box, so nothing jumps and nothing hides under a phone keyboard */
-  .ok { color: var(--good) !important; margin-right: -2px; }
-  .ui-control:has([readonly]) { background: var(--bg); border-color: var(--line); }
-  .ui-control:has([readonly]) .ui-input { font-variant-numeric: tabular-nums; }
-  .short { max-width: 260px; }
+  .ui-label { justify-content: flex-start; }
+  .done { margin: 0; display: flex; gap: 6px; align-items: center; min-height: 20px; }
+  .done .ui-icon { color: var(--good); }
+  .ro { background: var(--bg); border-color: var(--line); }
+  .grid .ui-textarea { min-height: 60px; }
 </style>
 </head>
 <body>
-<main class="frame">
+<main class="stage">
 <!-- handfeel:component:start -->
-<form class="ui-card" aria-labelledby="h" novalidate>
-  <header class="tree">
-    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
-    <div><h1 id="h">Adopt tree 14</h1><p>Bramley apple, planted 1968, beside the beehives</p></div>
-  </header>
-  <div class="fields">
-    <div class="ui-field" data-field="tag">
-      <label class="ui-label" for="tag">Name on the tree tag</label>
-      <p class="ui-help" id="tag-msg"></p>
-      <div class="ui-control"><input class="ui-input" id="tag" name="tag" aria-describedby="tag-msg" required spellcheck="false" autocomplete="off"></div>
-    </div>
-    <div class="ui-field" data-field="email">
-      <label class="ui-label" for="email">Email</label>
-      <p class="ui-help" id="email-msg"></p>
-      <div class="ui-control"><input class="ui-input" id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" autocapitalize="off" aria-describedby="email-msg" required></div>
-    </div>
-    <div class="ui-field" data-field="ring">
-      <label class="ui-label" for="ring"><span>Who should we ring if the tree is damaged in a storm or has to come down? <span class="opt">(optional)</span></span></label>
-      <p class="ui-help" id="ring-msg"></p>
-      <div class="ui-control"><input class="ui-input" id="ring" name="ring" aria-describedby="ring-msg" autocomplete="off"></div>
-    </div>
-    <div class="ui-field short" data-field="ref">
-      <label class="ui-label" for="ref">Adoption number</label>
-      <p class="ui-help" id="ref-msg"></p>
-      <div class="ui-control"><input class="ui-input" id="ref" value="LCO-2027-0147" readonly aria-describedby="ref-msg"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" id="copy" aria-label="Copy adoption number"><i data-ui-icon="copy sm"></i></button></div>
-    </div>
-  </div>
-  <div class="actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Adopt tree 14</button><p class="said" id="said"></p></div>
+<div class="grid" data-ui-when="default forms-and-states">
+  <section><h2 class="cap">Empty</h2>
+    <div class="ui-field"><label class="ui-label" for="f-name">Full name</label><input class="ui-input" id="f-name" autocomplete="name" spellcheck="false"></div></section>
+  <section><h2 class="cap">With a hint</h2>
+    <div class="ui-field"><label class="ui-label" for="f-mail">Email</label><input class="ui-input" id="f-mail" type="email" autocomplete="email" data-check="email" aria-describedby="f-mail-m"><p class="ui-help" id="f-mail-m">We send invoices here.</p></div></section>
+  <section><h2 class="cap">Being typed in</h2>
+    <div class="ui-field"><label class="ui-label" for="f-comp">Company</label><input class="ui-input is-focus" id="f-comp" autocomplete="organization" spellcheck="false" value="Bellbird Trading"></div></section>
+
+  <section><h2 class="cap">Error</h2>
+    <div class="ui-field"><label class="ui-label" for="f-bad">Email</label><input class="ui-input" id="f-bad" type="email" autocomplete="email" data-check="email" data-start aria-describedby="f-bad-m" value="priya@bellbird"><p class="ui-help" id="f-bad-m">We send invoices here.</p></div></section>
+  <section><h2 class="cap">Disabled</h2>
+    <div class="ui-field"><label class="ui-label" for="f-off">Purchase order number</label><input class="ui-input" id="f-off" disabled aria-describedby="f-off-m"><p class="ui-help" id="f-off-m">Choose a customer first.</p></div></section>
+  <section><h2 class="cap">Read-only, can be copied</h2>
+    <div class="ui-field"><label class="ui-label" for="f-ro">Invoice number</label><div class="ui-control ro"><input class="ui-input" id="f-ro" readonly value="INV-2046"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-copy="INV-2046" aria-label="Copy invoice number"><i data-ui-icon="copy sm"></i></button></div></div></section>
+
+  <section><h2 class="cap">Prefix and suffix</h2>
+    <div class="ui-field"><label class="ui-label" for="f-web">Website</label><div class="ui-control"><span class="ui-control__addon" id="f-pre">https://</span><input class="ui-input" id="f-web" aria-describedby="f-pre f-suf" inputmode="url" autocapitalize="off" spellcheck="false" value="bellbird"><span class="ui-control__addon ui-control__addon--end" id="f-suf">.example</span></div></div></section>
+  <section><h2 class="cap">Icon</h2>
+    <div class="ui-field"><label class="ui-label" for="f-tel">Phone</label><div class="ui-control"><i data-ui-icon="phone"></i><input class="ui-input" id="f-tel" type="tel" autocomplete="tel" value="0491 570 006"></div></div></section>
+  <section><h2 class="cap">Password</h2>
+    <div class="ui-field"><label class="ui-label" for="f-pw">Password</label><div class="ui-control"><input class="ui-input" id="f-pw" type="password" autocomplete="new-password" value="twelve-letters"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="f-pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div></div></section>
+
+  <section><h2 class="cap">Optional</h2>
+    <div class="ui-field"><label class="ui-label" for="f-ref"><span>Reference <span class="opt">(optional)</span></span></label><input class="ui-input" id="f-ref" autocomplete="off"></div></section>
+  <section><h2 class="cap">Long label</h2>
+    <div class="ui-field"><label class="ui-label" for="f-long">Name of the person who approves invoices over $5,000</label><input class="ui-input" id="f-long" autocomplete="off" spellcheck="false"></div></section>
+  <section><h2 class="cap">Several lines</h2>
+    <div class="ui-field"><label class="ui-label" for="f-note">Note</label><textarea class="ui-textarea" id="f-note" rows="2">Deliver to the side door.
+Closed on Mondays.</textarea></div></section>
+</div>
+
+<form class="one" data-ui-when="in-a-form with-errors" hidden novalidate aria-label="New customer">
+  <div class="ui-field"><label class="ui-label" for="n-name">Full name</label><input class="ui-input" id="n-name" autocomplete="name" spellcheck="false" data-check="name" aria-describedby="n-name-m"><p class="ui-help" id="n-name-m">As it should appear on invoices.</p></div>
+  <div class="ui-field"><label class="ui-label" for="n-mail">Email</label><input class="ui-input" id="n-mail" type="email" autocomplete="email" data-check="email" aria-describedby="n-mail-m"><p class="ui-help" id="n-mail-m">We send invoices here.</p></div>
+  <div class="ui-field"><label class="ui-label" for="n-ref"><span>Reference <span class="opt">(optional)</span></span></label><input class="ui-input" id="n-ref" autocomplete="off" aria-describedby="n-ref-m"><p class="ui-help" id="n-ref-m">Printed at the top of each invoice.</p></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Add customer</button>
+  <p class="done" id="done"></p>
 </form>
 <!-- handfeel:component:end -->
 </main>
 <script>
-const $ = (s, r = document) => r.querySelector(s);
-const MAX = 24, letters = (s) => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+/* Pressing a button leaves the field too. The press lands first, then the message is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
 
-/* A message can move what is below it. So when a press ends the typing, the press lands first and the answer is shown right after. */
-let down = false, last = -1e9; addEventListener('pointerdown', () => { down = true; last = performance.now(); }, true);
-for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { down = false; last = performance.now(); }, true);
-const landed = (then) => { if (down) addEventListener('pointerup', () => setTimeout(then, 30), { once: true }); else if (performance.now() - last < 500) setTimeout(then, 30); else then(); };
-
-/* One entry per field: the hint, what it becomes once the form is sent, and a check that returns the way to fix it, or nothing. */
-const FIELDS = {
-  tag: { hint: `Up to ${MAX} letters with spaces. We engrave it in brass, exactly as you type it.`, sent: 'At the engraver. You can change it until Friday 8 January.',
-    check(v) {
-      if (!v) return 'Enter the name you want on the tag.';
-      const all = letters(v), odd = [...new Set(all.filter((c) => !/^[\p{L}\p{M}\p{Nd} .,&'’-]+$/u.test(c)))];
-      const signs = odd.slice(0, 4).map((c) => `“${c}”`).join(' '), extra = all.length - MAX;
-      if (odd.length && extra > 0) return `The engraver cannot cut ${signs}, and this is ${plural(extra, 'letter')} too long.`;
-      if (odd.length) return `The engraver cannot cut ${signs}. Use letters, numbers and simple signs such as & or -.`;
-      if (extra > 0) return `This is ${all.length} letters and the tag holds ${MAX}. Take out ${extra}.`;
-    } },
-  email: { hint: 'For visit days and the harvest letter, nothing else.', sent: 'We have sent a confirmation here.',
-    check(v) {
-      if (!v) return 'Enter your email address.';
-      if (/\s/.test(v)) return 'An email address has no spaces. Take out the space in the middle.';
-      if (!v.includes('@')) return 'The @ is missing. An address looks like odile@example.com.';
-      const [name, host, more] = v.split('@');
-      if (more !== undefined) return 'There are two @ signs. An address has one.';
-      if (!name) return 'The part before the @ is missing.';
-      if (!/^[^.]+(\.[^.]+)+$/.test(host)) return `The end is missing after “${host || '@'}”. It should finish like .com or .org.`;
-    } },
-  ring: { hint: 'A name and a number. We only use it for this tree.', sent: 'Tell us at any time if this changes.', check: () => undefined },
-  ref: { hint: 'Quote it when you write to us.', sent: 'Quote it when you write to us.', check: () => undefined },
+const RULES = {
+  name: (v) => (v ? '' : 'Enter the name of the customer.'),
+  email(v) {
+    if (!v) return 'Enter an email address.';
+    if (/\s/.test(v)) return 'Take out the space.';
+    const [before, after, more] = v.split('@');
+    if (after === undefined) return 'Add the @ and what comes after it.';
+    if (more !== undefined) return 'Leave only one @.';
+    if (!before) return 'Add the part before the @.';
+    if (!after) return 'Add the part after the @.';
+    return /^[^.].*\.[^.]{2,}$/.test(after) ? '' : 'Add the ending, such as .com';
+  },
 };
-const wrong = new Set(); let sent = false;
+const fields = [...document.querySelectorAll('[data-check]')].map((el) => {
+  const msg = document.getElementById(`${el.id}-m`), hint = msg.textContent, rule = RULES[el.dataset.check], label = el.labels[0].textContent;
+  const show = (error) => {
+    msg.className = error ? 'ui-error' : 'ui-help';
+    if (error) { msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${error}</span>`; el.setAttribute('aria-invalid', 'true'); } else { msg.textContent = hint; el.removeAttribute('aria-invalid'); }
+  };
+  const test = () => { const e = rule(el.value.trim()); show(e); return e; };
+  el.onblur = () => landed(() => { if (document.activeElement === el) return; el.value = el.value.trim(); if (!el.value) return; const had = el.hasAttribute('aria-invalid'), e = test(); if (e && !had) ui.say(`${label}: ${e}`); });
+  el.oninput = () => { if (el.hasAttribute('aria-invalid')) test(); }; // once it is wrong, every key checks again
+  if ('start' in el.dataset) test();
+  return { el, test };
+});
 
-function show(id, error, fixed) {
-  const el = $(`#${id}`), msg = $(`#${id}-msg`), box = el.parentElement;
-  if (error) { msg.className = 'ui-error'; msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(error)}</span>`; el.setAttribute('aria-invalid', 'true'); }
-  else { msg.className = 'ui-help'; msg.textContent = sent ? FIELDS[id].sent : FIELDS[id].hint; el.removeAttribute('aria-invalid'); }
-  $('.ok', box)?.remove();
-  if (fixed) box.insertAdjacentHTML('beforeend', ui.icon('check').replace('ui-icon', 'ui-icon ok'));
-}
-function judge(id) {
-  const el = $(`#${id}`), was = wrong.has(id), error = FIELDS[id].check(el.value.trim());
-  if (error) wrong.add(id); else wrong.delete(id);
-  show(id, error, !error && (was || el.dataset.fixed)); if (!error && was) { el.dataset.fixed = 1; }
-  return error;
-}
-
-for (const id of ['tag', 'email', 'ring']) {
-  const el = $(`#${id}`); let before = '';
-  el.onfocus = () => { before = el.value; };
-  // Leaving is the first moment to say something, and only when something was typed. An empty box waits for the button.
-  el.onblur = () => landed(() => {
-    if (sent || document.activeElement === el) return; el.value = el.value.trim();
-    if (!el.value && !wrong.has(id)) return;
-    const had = wrong.has(id), error = judge(id);
-    if (error && !had) hf.announce(`${$(`label[for=${id}]`).textContent.trim()}: ${error}`);
-  });
-  // Once a field is marked, it is looked at again on every key, so the error goes the moment it is right. The tick stays while it stays right.
-  el.oninput = () => { if (wrong.has(id)) { if (!judge(id)) hf.announce('Fixed.'); } else if (el.dataset.fixed && FIELDS[id].check(el.value.trim())) { delete el.dataset.fixed; show(id); } };
-}
-$('form').onsubmit = (e) => {
-  e.preventDefault();
-  if (sent) return lock(false);
-  const bad = ['tag', 'email', 'ring'].filter((id) => { const el = $(`#${id}`); el.value = el.value.trim(); return judge(id); });
-  if (bad.length) { $(`#${bad[0]}`).focus(); return; }
-  lock(true); $('#go').focus();
-  hf.announce('Tree 14 is yours for 2027.');
+const form = document.querySelector('form'), done = document.getElementById('done');
+form.oninput = () => { done.textContent = ''; };
+form.onsubmit = (e) => {
+  e.preventDefault(); const bad = fields.filter((f) => form.contains(f.el)).filter((f) => f.test());
+  if (bad.length) return bad[0].el.focus();
+  const name = form.elements['n-name'].value.trim(); done.innerHTML = `${ui.icon('check-circle')}<span>${ui.escape(name)} was added.</span>`; ui.say(`${name} was added.`);
 };
-/* Sent: the same fields, now for reading. They can still be focused, selected and copied. */
-function lock(is) {
-  sent = is; wrong.clear();
-  for (const id of ['tag', 'email', 'ring']) { const el = $(`#${id}`); el.readOnly = is; delete el.dataset.fixed; show(id); if (is && !el.value) el.value = 'Nobody given'; else if (!is && el.value === 'Nobody given') el.value = ''; }
-  $('#go').textContent = is ? 'Change something' : 'Adopt tree 14'; $('#go').classList.toggle('ui-btn--primary', !is);
-  $('#said').innerHTML = is ? `${ui.icon('check-circle')}<span>Tree 14 is yours for 2027.</span>` : '';
-  if (!is) $('#tag').focus();
-}
-$('#copy').onclick = async () => {
-  let done = true; try { await navigator.clipboard.writeText($('#ref').value); } catch { $('#ref').select(); done = document.execCommand('copy'); }
-  $('#ref-msg').textContent = done ? 'Copied.' : 'We could not copy it. It is selected, so you can.';
-  hf.announce($('#ref-msg').textContent); setTimeout(() => show('ref'), 2500);
-};
+/* The sample of the focus ring steps back while a real field has the focus */
+const sample = document.querySelector('.is-focus');
+addEventListener('focusin', () => sample.classList.remove('is-focus')); addEventListener('focusout', (e) => { if (!e.relatedTarget && document.hasFocus()) sample.classList.add('is-focus'); });
 
-/* Demo states */
-Object.keys(FIELDS).forEach((id) => show(id));
-const set = (id, v) => { $(`#${id}`).value = v; };
-const state = new URLSearchParams(location.search).get('state') ?? 'error';
-if (state === 'error') { set('tag', 'The Marsh-Okonedo family, 2027'); judge('tag'); }
-if (state === 'filled') { set('tag', 'Marsh & Okonedo'); set('email', 'odile.marsh@example.com'); set('ring', 'Kit Okonedo, 07700 900123'); }
-if (state === 'fixed') { set('tag', 'The Marsh-Okonedo family, 2027'); judge('tag'); set('tag', 'Marsh-Okonedo, 2027'); judge('tag'); set('email', 'odile.marsh@example'); judge('email'); }
-if (state === 'read-only') { set('tag', 'Marsh & Okonedo'); set('email', 'odile.marsh@example.com'); sent = true; lock(true); }
+const setUp = () => { if (ui.state === 'with-errors') { document.getElementById('n-mail').value = 'priya@bellbird'; fields.forEach((f) => { if (form.contains(f.el)) f.test(); }); } };
+document.addEventListener('ui:state', setUp); addEventListener('DOMContentLoaded', setUp);
 </script>
 </body>
 </html>

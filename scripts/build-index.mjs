@@ -6,7 +6,8 @@
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, listComponents, taxonomy, devices, TIERS, tierOf, usefulness, byUsefulness, USEFUL_BANDS, writeAtomic, parseArgs, rejectUnknown } from './lib/components.mjs';
-import { SITE, readKit, kitJson, kitLines, kitFacets, kitLlms, kitFull, kitTables, typePage, typeJson } from './lib/web-index.mjs';
+import { createRefs } from './lib/web.mjs';
+import { SITE, readKit, kitJson, kitLines, kitFacets, kitLlms, kitLists, kitFull, kitTables, typePages, typeJson } from './lib/web-index.mjs';
 
 const opts = parseArgs(process.argv.slice(2), ['check', 'strict']);
 rejectUnknown(opts, ['check', 'strict']);
@@ -40,6 +41,11 @@ for (const c of found) {
 // Most useful first. Without a score: last, everyday components before specialist ones, then by form factor.
 usable.sort((a, b) => byUsefulness(a.meta, b.meta) || TIERS.indexOf(tierOf(a.meta)) - TIERS.indexOf(tierOf(b.meta)) || forms.indexOf(a.form) - forms.indexOf(b.form) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
+// A component with "equivalentOf" is that type's version for its device. The link is written only there.
+kit.refs = createRefs(kit.types, usable); // no links to folders that are still being written
+for (const t of kit.types) t.devices = usable.filter((c) => c.meta.equivalentOf === t.id).sort((a, b) => forms.indexOf(a.form) - forms.indexOf(b.form));
+for (const c of usable) if (c.meta.equivalentOf && !kit.types.some((t) => t.id === c.meta.equivalentOf)) warnings.push(`${c.dir}: its type "${c.meta.equivalentOf}" is not in the index yet`);
+
 function reviewSummary(r) {
   const f = r?.final;
   if (!f?.scores || typeof f.scores !== 'object') return null;
@@ -59,6 +65,7 @@ const components = usable.map((c) => {
     ...m,
     level: levels.includes(m.level) ? m.level : null,
     tier: tierOf(m),
+    equivalentOf: typeof m.equivalentOf === 'string' ? m.equivalentOf : null,
     usefulness: usefulness(m),
     ...Object.fromEntries(['formFactors', 'domains', 'styles', 'interactions', 'aka', 'tags', 'related', 'whenToUse', 'whenNotToUse'].map((k) => [k, strings(m[k])])),
     sources: arr(m.sources).filter((s) => s && typeof s === 'object'),
@@ -92,7 +99,7 @@ const facets = {
 
 const compact = (c) => ({
   kind: 'component',
-  id: c.id, name: c.name, summary: c.summary, usefulness: c.usefulness, level: c.level, tier: c.tier, form: c.formFactors, category: c.category, domains: c.domains, styles: c.styles,
+  id: c.id, name: c.name, summary: c.summary, usefulness: c.usefulness, level: c.level, tier: c.tier, equivalentOf: c.equivalentOf ?? undefined, form: c.formFactors, category: c.category, domains: c.domains, styles: c.styles,
   interactions: c.interactions, origin: c.origin, aka: c.aka, tags: c.tags, score: c.review?.score ?? null, verdict: c.review?.verdict ?? null, feel: c.review?.feel ?? null, path: c.path,
 });
 
@@ -131,16 +138,15 @@ ${levelled ? levelTable() : ''}${sections.map(({ title, list }) => `
 ${table(list)}
 `).join('')}`;
 
-// An offer to the reader's user, in llms.txt and on every type page. Most agents never see the repo.
+// An offer to the reader's user. Type pages have one line about it.
 const offer = `Optional, and the user's decision: the [handfeel-ui-library skill](${SITE}skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
 Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.`;
-const withOffer = (page) => page.replace('\n## ', () => `\n${offer}\n\n## `);
 
 const intro = `# handfeel-ui-library
 
 > The real alternatives for each page, layout and component of a web application, already researched and compared, so that you do not start from scratch. ${web.types} types, ${web.options} options. ${components.length} specialist and experimental components come last.
 
-Find the type for the job below and open its page. It has what you need to choose and to build it in your own stack: decision lines, comparison, full behaviour, pictures, pitfalls, and test results once a type has been tested. The choice is yours.
+Find the type for the job below and open its page. It is short: decision lines, a comparison, a paragraph and a picture for each option, pitfalls, and test results once a type has been tested. Choose there, then open the page of that one option: it has the full behaviour, to build in your own stack. The choice is yours.
 
 Everything is listed most useful first. Usefulness is 0-100: how likely a normal product needs it. 90 is in nearly every product, 55 in a whole category, under 15 is a novelty.
 `;
@@ -151,11 +157,15 @@ No type for the job? The index is still growing: use the types for its parts, an
 
 ${offer}
 ${kitLlms(kit)}
-## Finding things
+# Lists and reference
+
+A normal web job can stop reading here. Below: what a screen or an app is made of, versions for other devices, the files of this index, and the specialist and experimental pieces.
+
+${kitLists(kit)}## Finding things
 
 - With the repo checked out: \`node scripts/find.mjs "sign in"\` prints the options for a job, \`--json\` everything about them.
 - [index/catalog.jsonl](index/catalog.jsonl): one line per option (kind web) and per component (kind component). Good for grep.
-- index/types/TYPE.md: everything about one type, to read. index/types/TYPE.json: the same as data.
+- index/types/TYPE.md: how to choose. index/types/TYPE/OPTION.md: the full behaviour of one option. index/types/TYPE.json: everything about the type as data.
 - [index/webkit.json](index/webkit.json): all types and options in short.
 - [index/catalog.json](index/catalog.json): all specialist and experimental components, merged.
 - [index/facets.json](index/facets.json): counts per tier, ${levels.length ? 'level, ' : ''}form factor, category, domain, style, interaction.
@@ -202,7 +212,7 @@ ${lines('\nUse it when', c.whenToUse)}${lines('\nAvoid it when', c.whenNotToUse)
 const files = {
   'index/catalog.json': `${JSON.stringify({ name: 'handfeel-ui-library', total: components.length, components }, null, 1)}\n`,
   'index/webkit.json': kitJson(kit),
-  ...Object.fromEntries(kit.types.map((t) => [`index/types/${t.id}.md`, withOffer(typePage(t, kit))])),
+  ...Object.fromEntries(kit.types.flatMap((t) => Object.entries(typePages(t, kit)).map(([id, text]) => [`index/types/${id}.md`, text]))),
   ...Object.fromEntries(kit.types.map((t) => [`index/types/${t.id}.json`, typeJson(t)])),
   'index/catalog.jsonl': [...kitLines(kit), ...components.map(compact)].sort(byUsefulness).map((x) => `${JSON.stringify(x)}\n`).join(''),
   'index/facets.json': `${JSON.stringify(facets, null, 2)}\n`,
@@ -211,9 +221,9 @@ const files = {
   'llms-full.txt': full,
 };
 
-// Pages of types that no longer exist.
+// Pages of types and options that no longer exist.
 const pages = path.join(ROOT, 'index/types');
-const leftovers = (existsSync(pages) ? readdirSync(pages) : []).filter((f) => /\.(md|json)$/.test(f) && !files[`index/types/${f}`]).map((f) => `index/types/${f}`);
+const leftovers = (existsSync(pages) ? readdirSync(pages, { recursive: true }).map((f) => f.split(path.sep).join('/')) : []).filter((f) => /\.(md|json)$/.test(f) && !files[`index/types/${f}`]).map((f) => `index/types/${f}`);
 
 warnings.forEach((w) => console.error(`${opts.strict ? 'FAIL' : 'warn'} ${w}`));
 const broken = opts.strict && warnings.length > 0;

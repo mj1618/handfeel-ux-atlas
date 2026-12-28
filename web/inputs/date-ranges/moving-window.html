@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relative date range</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .wrap { display: grid; justify-content: center; grid-template-columns: minmax(0, var(--w, 1120px)); padding: 32px 24px; }
+  .card { margin: 0; padding: 28px; }
+  .cap { margin: 0 0 8px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: 16px 12px; } .card { padding: 16px; } }
+  .wrap { --w: 780px; } .card { padding: 0; }
+  .say { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 28px 28px 0; margin: 0; } .say > label:first-child, .say > span:first-child { font-weight: var(--fw-medium); margin-right: 4px; } .say .ui-input { width: 68px; } .say select { font-weight: var(--fw-medium); }
+  .means { padding: 14px 28px 24px; margin: 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); min-height: 62px; } .means b { color: var(--text); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .means.is-bad { color: var(--bad); font-size: var(--fs-14, 14px); display: flex; gap: 6px; align-items: center; }
+  .moves { padding: 18px 28px 22px; border-top: 1px solid var(--line); } .moves__head { display: flex; justify-content: space-between; gap: 12px; } .moves__head small { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .moves__head small::before { content: ""; display: inline-block; height: 14px; border-left: 2px dotted var(--text); margin-right: 6px; vertical-align: -2px; } .moves h2 { margin: 0 0 4px; font-size: var(--fs-14, 14px); font-weight: var(--fw-strong); }
+  .row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 190px; gap: 16px; align-items: center; height: 40px; } .row > span:first-child b { font-weight: var(--fw-medium); } .row small { font-size: var(--fs-13); color: var(--text-muted); } .row .when { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lane { position: relative; height: 100%; } .lane i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); } .row--axis { height: 26px; } .row--axis .lane span { position: absolute; bottom: 4px; font-size: var(--fs-12); color: var(--text-muted); padding-left: 5px; line-height: 16px; white-space: nowrap; }
+  .bar { position: absolute; top: 11px; height: 18px; min-width: 4px; border-radius: 4px; background: color-mix(in oklab, var(--accent) 32%, var(--surface)); transition: left var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out); } .row.is-now .bar { background: var(--primary); } .bar.is-open { border-radius: 0 4px 4px 0; }
+  .lane .dot { position: absolute; top: 5px; bottom: 5px; width: 0; border-left: 2px dotted var(--text); transform: translateX(-1px); background: none; }
+  .lock { padding: 0 28px 20px; } 
+  .more { border-top: 1px solid var(--line); padding: 10px 16px 14px; } .more > p { margin: 8px 12px 4px; font-size: var(--fs-13); color: var(--text-muted); }
+  .ex { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; width: 100%; min-height: 36px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; color: inherit; } .ex:hover { background: var(--wash-1); } .ex[aria-pressed="true"] { background: var(--wash-accent); } .ex b { font-weight: var(--fw-medium); } .ex small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .say { padding: 16px 16px 0; display: grid; grid-template-columns: 84px minmax(0, 1fr); } .say > span:first-child, .say > .is-wide { grid-column: 1 / -1; } .say .ui-input { width: 100%; } .means { padding: 12px 16px 18px; min-height: 78px; } .means b { white-space: nowrap; }
+    .moves { padding: 16px; } .row { grid-template-columns: minmax(0, 1fr) auto; height: auto; gap: 0 8px; padding-top: 8px; } .row .lane { grid-column: 1 / -1; grid-row: 2; height: 32px; } .bar { top: 8px; } .row--axis { padding: 0; } .row--axis > span { display: none; } .row--axis .lane { height: 24px; grid-row: 1; } .lock { padding: 0 16px 16px; } .more { padding: 8px 4px 12px; } .ex { grid-template-columns: 1fr; gap: 0; min-height: 52px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-card card">
+    <div class="say" role="group" aria-label="Date rule">
+      <span>Show bookings</span>
+      <span class="ui-select is-wide"><select id="dir" aria-label="Direction"><option value="last">from the last</option><option value="next">in the next</option><option value="older">older than</option></select></span>
+      <input class="ui-input ui-input--num" id="n" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="How many" aria-describedby="means">
+      <span class="ui-select"><select id="unit" aria-label="Unit"></select></span>
+      <span class="ui-select is-wide" id="edgeBox"><select id="edge" aria-label="Where it ends"></select></span>
+    </div>
+    <p class="means" id="means" role="status"></p>
+    <div class="lock"><label class="ui-choice"><input class="ui-check" type="checkbox" id="lock"><span id="lockText"></span></label></div>
+    <div class="moves" id="moves"></div>
+    <div class="more"><p>Other rules</p><div id="ex"></div></div>
+  </div>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const { icon, say, escape } = ui, D = ui.date, iso = D.iso, from = D.fromIso, add = D.addDays, today = D.today();
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const mk = (y, m, d) => new Date(y, m, d, 12), gap = (a, b) => Math.round((b - a) / 864e5), len = (a, b) => gap(a, b) + 1;
+  const mon = (d) => D.MONTHS[d.getMonth()].slice(0, 3), wd = (d) => D.DAYS[d.getDay()].slice(0, 3), monthStart = (d) => mk(d.getFullYear(), d.getMonth(), 1), monthEnd = (d) => mk(d.getFullYear(), d.getMonth() + 1, 0);
+  const many = (n, word) => `${n.toLocaleString('en-AU')} ${word}${n === 1 ? '' : 's'}`, isPhone = () => innerWidth <= 640;
+  /* One way to write a range everywhere: what the two dates share is written once. */
+  const span = (a, b) => {
+    const y = b.getFullYear(), end = `${b.getDate()} ${mon(b)} ${y}`;
+    if (iso(a) === iso(b)) return end;
+    return a.getFullYear() !== y ? `${a.getDate()} ${mon(a)} ${a.getFullYear()} – ${end}` : a.getMonth() !== b.getMonth() ? `${a.getDate()} ${mon(a)} – ${end}` : `${a.getDate()} – ${end}`;
+  };
+
+  /* Bookings of a small holiday rental business, one figure per day, the same in every option of this type. */
+  const FIRST = mk(2024, 6, 1), chance = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+  const dayOf = (d) => {
+    if (d < FIRST || d > today) return [0, 0];
+    const n = gap(FIRST, d), busy = [1.25, 1.1, 1.05, 1.15, .85, .75, .8, .8, .95, 1.05, 1.1, 1.35][d.getMonth()] * (1 + n / 1400) * ([.6, 1, 1, 1.05, 1.1, 1.3, .8][d.getDay()]);
+    const count = Math.round(3.4 * busy * (.55 + .9 * chance(n))); return [count, count * Math.round(410 + 260 * chance(n + 7))];
+  };
+  const total = (a, b) => { let n = 0, money = 0; for (let d = a; d <= b; d = add(d, 1)) { const [x, y] = dayOf(d); n += x; money += y; } return { n, money }; };
+  const dollars = (n) => `$${Math.round(n).toLocaleString('en-AU')}`;
+  const answer = (a, b) => { const t = total(a, b); return `<b>${dollars(t.money)}</b> from ${many(t.n, 'booking')}`; };
+
+  const monday = (d) => add(d, -((d.getDay() + 6) % 7)), MOST = { day: 365, week: 104, month: 36 };
+  const S = new URLSearchParams(location.search).get('state') ?? 'last-days';
+  let rule = { ...({ 'full-months': { dir: 'last', n: 2, unit: 'month', edge: 'full' }, next: { dir: 'next', n: 30, unit: 'day', edge: 'on' }, 'older-than': { dir: 'older', n: 90, unit: 'day', edge: 'on' } }[S] ?? { dir: 'last', n: 14, unit: 'day', edge: 'off' }) }, fixed = null;
+
+  /* What a rule means on a given day. off: today does not count, because it is not over. full: only whole weeks or months. */
+  function dates({ dir, n, unit, edge }, on) {
+    const far = (d, k) => (unit === 'day' ? add(d, k) : unit === 'week' ? add(d, 7 * k) : D.addMonths(d, k)), open = unit === 'week' ? monday(on) : monthStart(on);
+    if (dir === 'older') return { a: null, b: add(far(on, -n), -1) };
+    if (dir === 'last') { if (edge === 'full') return { a: far(open, -n), b: add(open, -1) }; const b = edge === 'off' ? add(on, -1) : on; return { a: add(far(b, -n), 1), b }; }
+    if (edge === 'full') { const a = far(open, 1); return { a, b: add(far(a, n), -1) }; } const a = edge === 'off' ? add(on, 1) : on; return { a, b: add(far(a, n), -1) };
+  }
+  const text = (r) => (r.a ? span(r.a, r.b) : `before ${span(add(r.b, 1), add(r.b, 1))}`);
+  const EDGE = { last: { on: 'up to today', off: 'up to yesterday', full: (u) => `full ${u}s only` }, next: { on: 'from today', off: 'from tomorrow', full: (u) => `full ${u}s only` } };
+  const words = (r) => `${{ last: 'From the last', next: 'In the next', older: 'Older than' }[r.dir]} ${r.edge === 'full' && r.dir !== 'older' ? `${r.n} full ${r.unit}${r.n === 1 ? '' : 's'}` : many(r.n, r.unit)}${r.dir === 'older' || r.edge === 'full' ? '' : r.edge === 'off' ? (r.dir === 'last' ? ', up to yesterday' : ', from tomorrow') : ''}`;
+  const OTHERS = [{ dir: 'last', n: 7, unit: 'day', edge: 'on' }, { dir: 'last', n: 2, unit: 'month', edge: 'full' }, { dir: 'next', n: 30, unit: 'day', edge: 'on' }, { dir: 'older', n: 90, unit: 'day', edge: 'on' }];
+  const same = (a, b) => ['dir', 'n', 'unit', 'edge'].every((k) => a[k] === b[k] || (k === 'edge' && a.dir === 'older'));
+  const dir = $('#dir'), n = $('#n'), unit = $('#unit'), edge = $('#edge'), means = $('#means'), lock = $('#lock');
+
+  /* The parts agree with each other: day or days by the number, and no "full days", because a day is always full. */
+  function parts() {
+    dir.value = rule.dir; if (document.activeElement !== n && rule.n) n.value = rule.n; const one = rule.n === 1;
+    unit.innerHTML = ['day', 'week', 'month'].map((u) => `<option value="${u}">${u}${one ? '' : 's'}</option>`).join(''); unit.value = rule.unit;
+    $('#edgeBox').hidden = rule.dir === 'older'; if (rule.unit === 'day' && rule.edge === 'full') rule.edge = 'off';
+    if (rule.dir !== 'older') { const e = EDGE[rule.dir]; edge.innerHTML = `<option value="on">${e.on}</option><option value="off">${e.off}</option>${rule.unit === 'day' ? '' : `<option value="full">${e.full(rule.unit)}</option>`}`; edge.value = rule.edge; }
+    for (const el of [dir, n, unit, edge]) el.disabled = !!fixed;
+  }
+  function draw() {
+    parts(); const good = Number.isInteger(rule.n) && rule.n >= 1 && rule.n <= MOST[rule.unit]; n.toggleAttribute('aria-invalid', false);
+    $('#lockText').textContent = `Keep these dates${fixed ? '' : ', do not move'}`;
+    $('#ex').innerHTML = OTHERS.map((r, i) => `<button type="button" class="ex" data-i="${i}" aria-pressed="${!fixed && same(r, rule)}"><b>${words(r)}</b><small>${text(dates(r, today))}</small></button>`).join('');
+    means.classList.toggle('is-bad', !good); lock.disabled = !good; if (!good) { n.setAttribute('aria-invalid', true); means.innerHTML = `${icon('alert', 'sm')}<span>Enter a whole number from 1 to ${MOST[rule.unit]}.</span>`; return; }
+    const now = fixed ?? dates(rule, today), count = rule.dir === 'next' ? '' : `, ${many(total(now.a ?? FIRST, now.b).n, 'booking')}`;
+    means.innerHTML = fixed ? `Always <b>${text(now)}</b>${count}` : `Today that is <b>${text(now)}</b>${count}`; lock.checked = !!fixed;
+    /* The same rule, read on three days, on one line of time. */
+    const days = [['Today', today], ['In a week', add(today, 7)], ['In a month', D.addMonths(today, 1)]].map(([name, on]) => ({ name, on, ...(fixed ?? dates(rule, on)) }));
+    const ends = days.flatMap((d) => [d.a, d.b, d.on]).filter(Boolean).sort((x, y) => x - y), size = gap(ends[0], ends.at(-1)) + 1, pad = Math.max(1, Math.round(size * .04)), from0 = add(ends[0], days[0].a ? -pad : -Math.max(20, Math.round(size * .3))), to0 = add(ends.at(-1), pad + 1), wide = gap(from0, to0), at = (d) => `${(gap(from0, d) / wide * 100).toFixed(3)}%`;
+    const ticks = [], weekly = wide < 75; for (let d = weekly ? add(monday(from0), 7) : D.addMonths(monthStart(from0), 1); d < to0; d = weekly ? add(d, 7) : D.addMonths(d, 1)) ticks.push(d); const every = Math.ceil(ticks.length / (isPhone() ? 5 : 7)), shown = ticks.filter((_, i) => i % every === 0), lines = shown.map((d) => `<i style="left:${at(d)}"></i>`).join('');
+    const rows = days.map((d, i) => `<div class="row${i ? '' : ' is-now'}"><span><b>${d.name}</b> <small>${d.on.getDate()} ${mon(d.on)}</small></span><div class="lane" aria-hidden="true">${lines}<div class="bar${d.a ? '' : ' is-open'}" style="left:${d.a ? at(d.a) : 0};width:${(gap(d.a ?? from0, add(d.b, 1)) / wide * 100).toFixed(3)}%"></div><div class="dot" style="left:${at(d.on)}"></div></div><small class="when">${text(d)}</small></div>`);
+    const axis = `<div class="row row--axis"><span></span><div class="lane" aria-hidden="true">${shown.map((d) => `<span style="left:${at(d)}">${gap(d, to0) / wide < .09 ? '' : `${d.getDate()} ${mon(d)}`}</span>`).join('')}</div><span></span></div>`, box = $('#moves'), bars = $$('.bar', box);
+    if (bars.length === 3) { const was = bars.map((b) => [b.style.left, b.style.width]); paint(); $$('.bar', box).forEach((b, i) => { const to = [b.style.left, b.style.width]; [b.style.left, b.style.width] = was[i]; b.getBoundingClientRect(); [b.style.left, b.style.width] = to; }); } else paint();
+    function paint() { box.innerHTML = `<div class="moves__head"><h2>${fixed ? 'Same dates, whenever it is opened' : 'How the dates move'}</h2><small>Day it is opened</small></div>${axis}${rows.join('')}`; }
+  }
+  const change = (k, v) => { rule = { ...rule, [k]: v }; draw(); };
+  dir.onchange = () => change('dir', dir.value); unit.onchange = () => change('unit', unit.value); edge.onchange = () => change('edge', edge.value);
+  n.addEventListener('focus', () => n.select()); n.addEventListener('input', () => change('n', /^\d+$/.test(n.value.trim()) ? +n.value : NaN));
+  n.addEventListener('keydown', (e) => { const k = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (!k) return; e.preventDefault(); const v = Math.min(MOST[rule.unit], Math.max(1, (rule.n || 0) + k)); n.value = v; change('n', v); });
+  lock.onchange = () => { fixed = lock.checked ? dates(rule, today) : null; draw(); lock.focus(); };
+  $('#ex').addEventListener('click', (e) => { const b = e.target.closest('.ex'); if (!b) return; fixed = null; rule = { ...OTHERS[b.dataset.i] }; draw(); $(`.ex[data-i="${b.dataset.i}"]`).focus(); });
+  if (S === 'fixed') fixed = dates(rule, today); draw(); if (S === 'not-a-number') { n.value = '0'; rule.n = 0; draw(); }
+  addEventListener('resize', () => draw());
+});
+</script>
+</body>
+</html>

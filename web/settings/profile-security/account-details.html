@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account details, edited row by row</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  :is(h1, h2, h3):focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .page { width: 100%; max-width: 824px; margin-inline: auto; padding: 40px 32px 56px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .rows { margin: 24px 0 0; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 176px minmax(0, 1fr) auto; gap: 4px var(--sp-6); align-items: start; padding: 15px 0; border-bottom: 1px solid var(--line); min-height: 63px; }
+  .row > dt { padding-top: 6px; color: var(--text-muted); } .row.is-open > dt { color: var(--text); font-weight: var(--fw-medium); }
+  .row > dd { margin: 0; padding-top: 6px; min-width: 0; overflow-wrap: anywhere; } .row > dd > p + p { margin-top: 2px; }
+  .row.is-open { padding: 20px 0 24px; } .row.is-open > dd { grid-column: 2 / -1; padding-top: 0; } .row.is-open > dt { padding-top: 0; }
+  .row .note { display: flex; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .row .note .ui-icon { margin-top: 2px; } .note.is-good .ui-icon { color: var(--good); }
+  .edit { display: grid; gap: var(--sp-5); max-width: 400px; } .edit .ui-help { margin: 0; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .wait { display: grid; gap: var(--sp-4); max-width: 460px; margin-top: 14px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .wait h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .wait h3 + p { margin-top: 2px; }
+  .codes { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; } .codes .ui-input--code { width: 200px; } .codes .ui-btn { font-variant-numeric: tabular-nums; }
+  .fail { margin-top: 2px; }
+
+  /* The person's own mail program, not part of the page */
+  .ping { position: fixed; inset: 16px 16px auto auto; width: min(340px, calc(100vw - 32px)); margin: 0; padding: 12px 12px 12px 14px; border: 0; border-radius: var(--r-lg); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); }
+  .ping:popover-open { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 10px; align-items: start; } .ping > .ui-icon { color: var(--text-muted); } .ping p { overflow-wrap: anywhere; } .ping b { font-weight: var(--fw-strong); } .ping .code { font: 600 20px/28px var(--font-mono); letter-spacing: .06em; } .ping .ui-btn--icon { margin: -6px -6px 0 0; }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); padding: 12px 0; } .row > dt { grid-column: 1; padding: 0; font-size: var(--fs-13); line-height: 20px; } .row > dd { grid-column: 1; padding: 0; font-size: 16px; line-height: 24px; } .row > .ui-btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+    .row.is-open { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 18px 0 22px; } .row.is-open > dd { grid-column: 1; font-size: var(--fs-14); line-height: 20px; } .edit, .wait { max-width: none; } .wait { font-size: var(--fs-14); line-height: 20px; } .edit .acts > .ui-btn { flex: 1; }
+    .row:has(.wait) > dd { grid-column: 1 / -1; } .row:has(.wait) > .ui-btn { display: none; } .ping { inset: auto 16px 16px; width: auto; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Account details</h1><p class="lead">Used to sign you in and to reach you.</p>
+  <dl class="rows" id="rows"></dl>
+</main>
+<div class="ping" id="ping" popover="manual" role="status"></div>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  /* An error sits under its field and is read out with it. */
+  const wrong = (input, text) => { const e = id(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? I('alert', 'sm') + '<span>' + esc(text) + '</span>' : ''; if (text) { input.focus(); ui.say(text); } return !!text; };
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+  /* In this demo any password of 8 characters or more is right, and the code arrives as a message on the screen. */
+  const TAKEN = ['david@northfield.example', 'info@northfield.example'];
+  const A = { name: 'Olivia Bennett', email: 'olivia@northfield.example', phone: '02 5550 0186', zone: 'Sydney (GMT+11)' };
+  if (ui.state === 'long') { A.name = 'Alexandra Konstantinopoulos-Fairweather'; A.email = 'alexandra.konstantinopoulos-fairweather@northfield-supply-company.example'; A.phone = ''; }
+  const ROWS = [
+    { id: 'name', label: 'Full name', help: 'On your profile, and next to everything you do in the store.', auto: 'name', check: (v) => v ? '' : 'Type your name.' },
+    { id: 'email', label: 'Email' },
+    { id: 'phone', label: 'Phone', type: 'tel', help: 'For urgent questions about an order. Customers never see it.', auto: 'tel', none: 'Not added', check: (v) => !v || v.replace(/\D/g, '').length >= 8 ? '' : 'That number is too short. Type it with the area code.' },
+    { id: 'zone', label: 'Time zone', options: ['Auckland (GMT+13)', 'Sydney (GMT+11)', 'Brisbane (GMT+10)', 'Adelaide (GMT+10:30)', 'Perth (GMT+8)', 'London (GMT+0)'], help: 'Times and due dates are shown in this zone.' },
+    { id: 'role', label: 'Role', value: 'Support, can edit orders', lock: 'Only a store owner can change this: David Chen or Grace Kim.' },
+  ];
+  let open = null, wait = null, note = {}, code = '', tries = 5, offline = ui.state === 'save-failed', again = 0, timer = 0;
+
+  const field = (r) => r.options ? `<span class="ui-select"><select id="in" aria-describedby="in-h">${r.options.map((o) => `<option${o === A[r.id] ? ' selected' : ''}>${o}</option>`).join('')}</select></span>` : `<input class="ui-input" id="in" type="${r.type ?? 'text'}" autocomplete="${r.auto}" value="${esc(A[r.id])}" aria-describedby="in-h in-e">`;
+  const body = (r) => r.id === 'email' ? `<form class="edit" novalidate>
+      <p class="ui-muted">You sign in with <b class="ui-strong">${esc(A.email)}</b> until the new address is confirmed.</p>
+      <div class="ui-field"><label class="ui-label" for="in">New email</label><input class="ui-input" id="in" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="in-e"><p class="ui-error" id="in-e" hidden></p></div>
+      <div class="ui-field"><label class="ui-label" for="pw">Your password</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="current-password" aria-describedby="pw-h pw-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password">${I('eye')}</button></div><p class="ui-help" id="pw-h">So nobody else can take over your account.</p><p class="ui-error" id="pw-e" hidden></p></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary" id="go"><span>Send code</span></button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>`
+    : `<form class="edit" novalidate><div class="ui-field">${field(r).replace('id="in"', `id="in" aria-label="${r.label}"`)}<p class="ui-help" id="in-h">${r.help}</p><p class="ui-error" id="in-e" hidden></p></div><div class="acts"><button class="ui-btn ui-btn--primary" id="go"><span>Save</span></button><button class="ui-btn" type="button" data-cancel>Cancel</button></div></form>`;
+  const waiting = () => `<div class="wait"><div><h3 tabindex="-1" id="wait-h">Confirm ${esc(wait)}</h3><p class="ui-muted">Type the code we sent there. Until then you sign in with your old address.</p></div>
+      <div class="ui-field"><label class="ui-label" for="code">6-digit code</label><div class="codes"><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="code-e"><button class="ui-btn ui-btn--ghost" type="button" id="again"></button></div><p class="ui-error" id="code-e" hidden></p></div>
+      <div class="acts"><button class="ui-btn ui-btn--sm" type="button" id="fix">Use another address</button><button class="ui-btn ui-btn--sm" type="button" id="stop">Keep the old address</button></div></div>`;
+  function draw() {
+    id('rows').innerHTML = ROWS.map((r) => {
+      const on = open === r.id, v = r.value ?? A[r.id], n = note[r.id];
+      if (on) return `<div class="row is-open" data-row="${r.id}"><dt>${r.label}</dt><dd>${body(r)}</dd></div>`;
+      const pend = r.id === 'email' && wait;
+      return `<div class="row" data-row="${r.id}"><dt>${r.label}</dt><dd><p${v ? '' : ' class="ui-muted"'}>${esc(v || r.none)}</p>${n ? `<p class="note is-good">${I('check-circle', 'sm')}<span>${n}</span></p>` : ''}${r.lock ? `<p class="note">${I('lock', 'sm')}<span>${r.lock}</span></p>` : ''}${pend ? waiting() : ''}</dd>${r.lock || pend ? '' : `<button class="ui-btn ui-btn--sm" type="button" data-edit="${r.id}" aria-label="${v ? 'Edit' : 'Add'} ${r.label.toLowerCase()}">${v ? 'Edit' : 'Add'}</button>`}</div>`;
+    }).join('');
+    wire();
+  }
+  const row = (r) => $(`[data-row="${r}"]`), back = (r) => $(`[data-edit="${r}"]`)?.focus();
+  const edit = (r) => { note = {}; open = r; draw(); const i = id('in'); i.focus(); if (i.select && r !== 'email') i.select(); };
+  const cancel = () => { const r = open; open = null; draw(); back(r); };
+  const dirty = () => open && (open === 'email' ? id('in').value || id('pw').value : id('in').value !== A[open]);
+
+  function wire() {
+    $$('[data-edit]').forEach((b) => { b.onclick = () => {
+      if (dirty()) { wrong(id('in'), 'Save or cancel this change first.'); return; }
+      edit(b.dataset.edit);
+    }; });
+    const f = $('.edit');
+    if (f) {
+      $('[data-cancel]', f).onclick = cancel;
+      f.onkeydown = (e) => { if (e.key === 'Escape') cancel(); };
+      f.oninput = (e) => { const x = e.target; if (x.hasAttribute('aria-invalid')) { x.removeAttribute('aria-invalid'); id(x.id + '-e').hidden = true; } };
+      f.onsubmit = (e) => { e.preventDefault(); open === 'email' ? askCode() : save(); };
+    }
+    if (wait && id('code')) {
+      const c = id('code');
+      c.oninput = () => { c.value = c.value.replace(/\D/g, ''); if (c.hasAttribute('aria-invalid')) { c.removeAttribute('aria-invalid'); id('code-e').hidden = true; } if (c.value.length === 6) check(); };
+      id('again').onclick = () => { send(); c.value = ''; c.focus(); };
+      id('fix').onclick = () => { const w = wait; wait = null; hush(); edit('email'); id('in').value = w; id('in').select(); };
+      id('stop').onclick = () => { wait = null; hush(); draw(); back('email'); ui.say('Nothing changed. You still sign in with ' + A.email); };
+      tick();
+    }
+  }
+  async function save() {
+    const r = ROWS.find((x) => x.id === open), v = id('in').value.trim(), bad = r.check?.(v);
+    if (bad) return wrong(id('in'), bad);
+    if (v === A[r.id]) return cancel();
+    await busy(id('go'));
+    if (offline) { offline = false; wrong(id('in'), 'Not saved: no connection. Your change is still here, so try again.'); $('span', id('go')).textContent = 'Try again'; return; }
+    A[r.id] = v; open = null; note = { [r.id]: 'Saved' }; draw(); back(r.id); ui.say(r.label + ' saved');
+  }
+  async function askCode() {
+    const m = id('in').value.trim().toLowerCase(), p = id('pw').value;
+    if (!m) return wrong(id('in'), 'Type the address you want to use.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) return wrong(id('in'), 'That is not a full email address. It looks like name@company.com.');
+    if (m === A.email) return wrong(id('in'), 'You already use this address.');
+    if (TAKEN.includes(m)) return wrong(id('in'), 'Another account uses this address. Choose a different one.');
+    if (!p) return wrong(id('pw'), 'Type your password to go on.');
+    if (p.length < 8) return wrong(id('pw'), 'That is not your password. Try again.');
+    await busy(id('go')); wait = m; open = null; draw(); send(); id('code').focus();
+  }
+  function send() { code = String(Math.floor(100000 + Math.random() * 9e5)); tries = 5; again = Date.now() + 30000; tick(); setTimeout(() => wait && ping(wait, `Your code is <span class="code">${code.slice(0, 3)} ${code.slice(3)}</span>`), 700); }
+  function tick() { clearTimeout(timer); const b = id('again'); if (!b) return; const s = Math.ceil((again - Date.now()) / 1000); b.disabled = s > 0; b.textContent = s > 0 ? `Send again in 0:${String(s).padStart(2, '0')}` : 'Send again'; if (s > 0) timer = setTimeout(tick, 500); }
+  function check() {
+    const c = id('code');
+    if (c.value !== code) { tries--; c.select(); return wrong(c, tries > 0 ? `That is not the code. ${tries} ${tries === 1 ? 'try' : 'tries'} left.` : 'Too many tries. Send a new code.'); }
+    const old = A.email; A.email = wait; wait = null; hush();
+    note = { email: `Changed. We told ${esc(old)}, with a link to undo it for 7 days.` }; draw(); back('email'); ui.say('Your email is now ' + A.email);
+    setTimeout(() => ping(old, 'Your sign-in email was changed. Not you? <span class="ui-link">Undo it</span> within 7 days.'), 600);
+  }
+  const ping = (to, html) => { const p = id('ping'); p.innerHTML = `${I('mail')}<div><p class="ui-small ui-muted">New mail for ${esc(to)}</p><p>${html}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Close message">${I('x', 'sm')}</button>`; p.showPopover(); $('button', p).onclick = hush; };
+  const hush = () => { if (id('ping').matches(':popover-open')) id('ping').hidePopover(); };
+
+  draw();
+  if (ui.state === 'editing') edit('name');
+  if (ui.state === 'new-email') { edit('email'); id('in').value = 'olivia.bennett@postbox.example'; id('pw').focus(); }
+  if (ui.state === 'code') { wait = 'olivia.bennett@postbox.example'; draw(); send(); id('code').focus(); }
+  if (ui.state === 'email-changed') { const old = A.email; A.email = 'olivia.bennett@postbox.example'; note = { email: `Changed. We told ${old}, with a link to undo it for 7 days.` }; draw(); }
+  if (ui.state === 'save-failed') { edit('phone'); id('in').value = '02 5550 0199'; id('go').click(); }
+})();
+</script>
+</body>
+</html>

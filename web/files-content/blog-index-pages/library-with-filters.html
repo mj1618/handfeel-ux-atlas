@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resource library with filters</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The site around the journal */
+  body { background: var(--surface); }
+  .site { justify-content: center; } .site > div { display: flex; align-items: stretch; gap: var(--sp-8); width: 100%; max-width: 1200px; }
+  .ui-topbar a { flex: 1; padding-left: var(--sp-1); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+  .wrap { width: 100%; max-width: calc(1200px + 2 * var(--sp-6)); margin-inline: auto; padding: var(--sp-10) var(--sp-6) var(--sp-16); }
+  .intro { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-4) var(--sp-8); }
+  .intro > div:first-child { flex: 1 1 380px; }
+  .intro h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); letter-spacing: -.022em; }
+  .intro p { margin: var(--sp-1) 0 0; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+  .intro .ui-control { width: 300px; }
+  .topics { margin-top: var(--sp-6); }
+  .t { color: inherit; text-decoration: none; text-wrap: pretty; } .t:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .is-read .t { color: var(--text-muted); }
+  time { white-space: nowrap; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .frame { overflow: hidden; border-radius: var(--r-md); }
+  .foot { border-top: 1px solid var(--line); }
+  .foot > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4) var(--sp-8); padding-block: var(--sp-8); }
+  .foot form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .foot form label { margin-right: var(--sp-2); } .foot form .ui-input { width: 220px; } .foot form .ui-error { flex-basis: 100%; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); }
+  /* One row for search results and lists */
+  .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .row { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr) 128px 48px; gap: 0 var(--sp-5); align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .row > * { margin: 0; } .row .t { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); } .row .t::after { content: ""; position: absolute; inset: 0; }
+  .row .line { margin: 0; color: var(--text-muted); text-wrap: pretty; } .row .side { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .row .side:last-child { text-align: right; white-space: nowrap; }
+  .found { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-8) 0 var(--sp-4); } .found h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .more { display: flex; align-items: center; gap: var(--sp-4); margin-top: var(--sp-6); }
+  /* The article */
+  #post { max-width: calc(680px + 2 * var(--sp-6)); } #post h1 { margin: var(--sp-6) 0 0; font-family: var(--font-display); font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; outline: 0; }
+  #post .stand { margin: var(--sp-3) 0 var(--sp-4); font-size: var(--fs-20); line-height: 30px; color: var(--text-muted); text-wrap: pretty; } #post .frame { aspect-ratio: 2; margin-top: var(--sp-6); }
+  .prose { font-size: 17px; line-height: 28px; } .prose p { margin: var(--sp-5) 0 0; text-wrap: pretty; } .prose h3 { margin: var(--sp-8) 0 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } .prose h3 + p { margin-top: var(--sp-2); }
+  #post .next { margin-top: var(--sp-12); } #post .next .row { grid-template-columns: 88px minmax(0, 1fr) 48px; }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); }
+    .intro { display: block; } .intro h1 { font-size: 28px; line-height: 36px; } .intro .ui-control { width: 100%; margin-top: var(--sp-4); }
+    .topics { margin: var(--sp-4) calc(var(--sp-4) * -1) 0; padding-inline: var(--sp-4); }
+    #post h1 { font-size: 26px; line-height: 34px; } #post .stand { font-size: 18px; line-height: 27px; }
+  }
+  @media (max-width: 640px) {
+    .row, #post .next .row { grid-template-columns: auto auto 1fr; gap: 2px var(--sp-3); padding: 13px 0; } .row > div { grid-column: 1 / -1; order: -1; } .row .side:last-child { text-align: left; }
+    .foot > div { display: block; } .foot form { display: grid; grid-template-columns: 1fr auto; } .foot form label { grid-column: 1 / -1; } .foot form .ui-input { width: 100%; } .foot form .ui-error { grid-column: 1 / -1; } .foot nav { margin-top: var(--sp-5); } .foot nav a, .found .ui-link { display: inline-flex; align-items: center; min-height: 44px; }
+    .prose { font-size: 16px; line-height: 26px; }
+  }
+  .pic { display: block; width: 100%; height: 100%; --g: color-mix(in oklab, var(--t0) 16%, var(--surface)); --a: color-mix(in oklab, var(--t1) 78%, var(--surface)); --b: color-mix(in oklab, var(--t2) 58%, var(--surface)); --paper: color-mix(in oklab, var(--t0) 4%, var(--surface)); --ink: color-mix(in oklab, var(--t0) 46%, var(--text-muted)); background: var(--g); }
+  .pic .a { fill: var(--a); } .pic .b { fill: var(--b); } .pic .p { fill: var(--paper); } .pic .s { fill: var(--paper); } .pic .v { fill: color-mix(in oklab, var(--c6) 70%, var(--surface)); } .pic .t { fill: color-mix(in oklab, var(--t0) 28%, var(--surface)); }
+  .pic .d { fill: color-mix(in oklab, var(--t0) 42%, var(--text-muted)); } .pic .b2 { fill: color-mix(in oklab, var(--t0) 30%, var(--surface)); }
+  .pic :is(.l, .l2, .l3, .k, .o, .ray, .vine, .chk, .chk2, .num, .hdl, .hand, .grid) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .pic .l { stroke: var(--paper); stroke-width: 5; } .pic .l2 { stroke: color-mix(in oklab, var(--paper) 80%, var(--a)); stroke-width: 6; } .pic .l3 { stroke: var(--ink); stroke-width: 4; } .pic .k { stroke: color-mix(in oklab, var(--t0) 40%, var(--surface)); stroke-width: 7; }
+  .pic .o { stroke: color-mix(in oklab, var(--t0) 30%, var(--surface)); stroke-width: 5; } .pic .ray { stroke: color-mix(in oklab, var(--t0) 40%, var(--surface)); stroke-width: 3; } .pic .vine { stroke: color-mix(in oklab, var(--c6) 80%, var(--text)); stroke-width: 5; }
+  .pic .chk { stroke: var(--paper); stroke-width: 7; } .pic .chk2 { stroke: var(--paper); stroke-width: 4; } .pic .num { stroke: var(--ink); stroke-width: 5; } .pic .hdl { stroke: var(--paper); stroke-width: 16; } .pic .hand { stroke: var(--ink); stroke-width: 7; } .pic .grid { stroke: color-mix(in oklab, var(--t0) 24%, var(--surface)); stroke-width: 2; }
+
+  /* This layout */
+  .lib { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: var(--sp-12); align-items: start; margin-top: var(--sp-8); padding-top: var(--sp-8); border-top: 1px solid var(--line); }
+  #filters fieldset { margin: 0; padding: 0 0 var(--sp-6); border: 0; min-width: 0; } #filters legend { padding: 0 0 var(--sp-2); font-weight: var(--fw-strong); }
+  #filters label { display: flex; align-items: center; gap: var(--sp-2); min-height: 30px; cursor: pointer; } #filters label span:last-child { margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } #filters label.is-none { color: var(--text-muted); cursor: default; }
+  .top { display: flex; gap: var(--sp-2); } .top > div { flex: 1; } .top .ui-control { width: 100%; } #open { display: none; }
+  #chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } #chips:not(:empty) { margin-top: var(--sp-3); }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin: var(--sp-5) 0 var(--sp-3); } .sum h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .sum label { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); }
+  .item { position: relative; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .item h3 { margin: 0; font-size: 17px; line-height: 25px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .item .t::after { content: ""; position: absolute; inset: 0; } .item .line { margin: 2px 0 0; color: var(--text-muted); text-wrap: pretty; } .item .meta { margin-top: var(--sp-1); }
+  @media (max-width: 860px) { .lib { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-4); padding-top: 0; border-top: 0; } #side { display: none; } #open { display: inline-flex; } #filters label { min-height: 44px; } .sum { margin-top: var(--sp-4); } }
+</style>
+</head>
+<body>
+<header class="ui-navbar site"><div><a class="ui-navbar__brand" href="#/">Plainbook</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#/">Product</a><a class="ui-tab" href="#/" aria-current="page">Blog</a><a class="ui-tab" href="#/">Pricing</a><a class="ui-tab" href="#/">Help</a></nav></div></header>
+<div class="ui-topbar"><a href="#/">Plainbook</a><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="nav" aria-label="Menu"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Menu</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-nav"><li><a class="ui-nav__item" href="#/" data-ui-close><span>Product</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close aria-current="page"><span>Blog</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Pricing</span></a></li><li><a class="ui-nav__item" href="#/" data-ui-close><span>Help</span></a></li></ul></div></dialog>
+<main>
+<div class="wrap" id="index">
+<header class="intro"><div><h1>Plainbook blog</h1><p>Practical advice on invoices, tax and running a small business. 240 posts since 2019.</p></div></header>
+<div class="lib"><aside id="side" aria-label="Filters"><div id="filters"></div></aside>
+<div><div class="top"><div id="searchbox"></div><button class="ui-btn" id="open" type="button" data-ui-dialog="sheet"><i data-ui-icon="filter"></i><span>Filters</span></button></div><div id="chips"></div><div id="page"></div></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-label="Filters"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Filters</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-clear>Clear all</button></div><div class="ui-dialog__body" id="sheetbody"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--block" data-ui-close id="showthem">Show 240 posts</button></div></dialog>
+</div>
+<div class="wrap" id="post" hidden></div>
+</main>
+<footer class="foot"><div class="wrap"><form id="foot-form"><label for="mail">Our best posts, once a month</label><input class="ui-input" id="mail" type="email" autocomplete="email" placeholder="you@company.example" aria-label="Your email"><button class="ui-btn">Subscribe</button></form>
+  <nav aria-label="Blog links"><a class="ui-link ui-link--quiet" href="#/">RSS feed</a><a class="ui-link ui-link--quiet" href="#/">Write for us</a><a class="ui-link ui-link--quiet" href="#/">Privacy</a></nav></div></footer>
+<script>
+/* Data and pictures: the same in all layouts of this type */
+const RAW = `
+#2026
+1228|tax|5|New year, new invoice numbers: what to do before 1 January|Five jobs for the last three days of the year. The longest takes 20 minutes.|calendar
+1227|paid|9|How to get your invoices paid on time|We looked at 40,000 invoices. Four small changes got them paid eight days sooner.|invoice
+1222|updates|4|What is new in December|Faster bank feeds, quotes your customers can sign on a phone, and better search.|laptop
+1218|running|6|A 12-month cash flow forecast in half an hour|One sheet, three numbers you already know, and a template to copy.|chart
+1214|news|2|Support hours over the holidays|We answer until 5 pm on 24 December, and again from 4 January.
+1209|running|12|The complete year-end checklist for small businesses: invoices, receipts, payroll, stock, backups, and the ten things our customers say they forget|Print it, or copy it into your project tool.|list
+1203|paid|5|Should you take card payments?|What it costs, what it saves, and when a bank transfer is still better.|card|shops
+1126|stories|7|How a family bakery stopped chasing 60 invoices a month|Three shops, one shared inbox, and a reminder on day three.|cup|cafes
+1119|paid|8|How to write a payment reminder that works|Four emails you can copy, from friendly to firm.|envelope
+1111|tax|4|What counts as a business expense?|A short list of yes, no and it depends.|receipt
+1030|news|3|We now have 50,000 customers|Thank you. Here is what you asked us for most.|team
+1021|running|10|How to price your work|By the hour, the day or the project: the same job worked out three ways.|calc|freelancers
+1008|updates|6|Send invoices in 14 languages|Your customer sees theirs. You keep yours.|phone
+0924|stories|5|How a builder with four vans sends quotes the same day|He used to write them on Sunday nights.|van|trades
+0911|paid|5|Cómo hacer tu primera factura|Qué datos poner, con un ejemplo para copiar.|invoice|freelancers|es
+0828|running|4|Spreadsheet or accounting software?|When it is time to switch, and when not to bother.|laptop
+0814|tax|9|GST explained with one cup of coffee|Follow a $5 flat white from the beans to the tax return.|cup|cafes
+0731|running|5|Five numbers to check every month|Ten minutes, on the first Monday.|chart
+0717|paid|6|What to do when a customer does not pay|Call first. Then these four steps, in this order.|phone
+0703|news|2|Meet us in Melbourne on 12 July|Two short talks, and time for your questions.
+0619|tax|7|How long do you have to keep receipts?|Photos are fine. Here is what they have to show.|receipt
+0605|updates|3|Dark mode is here|Your invoices still print in black on white.|laptop
+0522|running|6|How to hire your first employee|What to set up before the first day, and what can wait.|team
+0508|paid|5|Deposits: how much to ask for, and when|Half is not always the answer.|coins|trades
+0424|stories|8|How a design studio halved its unpaid invoices|They changed one line in their contract.|desk|agencies
+0410|running|7|Fixed price or hourly rate?|What 300 freelancers told us, and what the numbers say.|clock|freelancers
+0327|updates|4|Send quotes from your phone|Write it on site, and have it accepted before you are home.|phone|trades
+0313|news|3|We passed our security audit|What was checked, and what it means for your data.|bank
+0227|tax|9|Get ready for tax time, month by month|A little each month beats a lost weekend.|calendar
+0130|paid|5|Invoice numbers: pick a system and keep it|Three that work, and one that causes trouble.|invoice
+0116|running|6|How to raise your prices|When to do it, and an email to your customers that you can copy.|envelope
+#2025
+1219|updates|4|What we built in 2025|Forty-one releases in one page.|laptop
+1212|tax|5|End of year: what you can still deduct|Buy it now, or wait until January?|receipt
+1204|news|2|New office, same phone number|We moved two streets down.
+1121|paid|7|Late fees: do they work?|Sometimes. The wording matters more than the amount.|coins
+1107|running|5|A simple filing system for a small office|Four folders and one rule.|list
+1031|stories|5|How a florist gets through Mother’s Day without overtime|All orders in one place, and no phone after noon.|shop|shops
+1017|tax|9|Your first tax return as a sole trader|Every form in the order you will meet it.|calendar|freelancers
+1003|news|3|What 1,000 of you told us in our survey|More reports, fewer emails.|chart
+0919|paid|6|Direct debit: how it works and what it costs|Good for monthly work, wrong for single jobs.|bank
+0905|updates|6|Bank feeds for 40 more banks|Yours is probably on the list now.|bank
+0822|running|6|How many hours should you bill in a week?|Fewer than you think. Plan with 25.|clock|freelancers
+0808|paid|5|What to write on an invoice|A complete example with every line explained.|invoice
+0725|stories|4|A café that knows its best day of the week|It is not Saturday.|cup|cafes
+0711|running|4|One hour a week for your books|What to do in it, minute by minute.|clock
+0627|tax|5|Working from home: what you can claim|Two ways to work it out, with an example.|desk
+0613|paid|3|Jak wystawić pierwszą fakturę|Co musi się na niej znaleźć, krok po kroku.|invoice|freelancers|pl
+0530|running|9|Insurance for small businesses|What you need, what is nice to have, and what to skip.|list
+0516|updates|4|Reports that explain themselves|Every figure now says where it comes from.|chart
+0502|stories|7|How a plumbing company went paperless in a month|Week two was the hard one.|van|trades
+0425|paid|6|Split payments: when a customer cannot pay at once|A plan both sides can keep.|coins
+0411|news|2|We now answer the phone on Saturdays|From 9 am to 1 pm.
+0328|running|8|How to choose an accountant|Eight questions for the first meeting.|calc
+0314|tax|5|Seven tax myths, checked|Two of them are true.|receipt
+0307|updates|3|Attach photos to any invoice|Before, after, and the part that broke.|phone|trades
+0228|tax|4|Your February tax check|Open every account, look for four things.|calendar
+0221|news|3|Our prices for 2025|Two plans stay the same. One goes up by $2 a month.
+0214|paid|6|How to talk about money with customers you like|Say it early, in one sentence.|envelope
+0207|stories|8|Two sisters, one web shop, 300 orders a week|What they do themselves, and what they gave away.|shop|shops
+0131|running|7|How to write a business plan people read|Two pages are enough.|desk
+0124|updates|5|Set reminders and forget them|Three polite emails that send themselves.|envelope
+0117|tax|5|What to do with a shoebox of receipts|Start with the newest.|receipt
+0110|running|7|Five habits for a calmer business year|None of them needs an app.|clock
+0104|news|2|What we are working on this year|A short list, in order.
+0102|paid|4|Your first invoice: what has to be on it|Nine things. Most people forget the due date.|invoice|freelancers
+#2024
+1220|updates|4|What we built in 2024
+1206|tax|5|Gifts for customers: what you can claim
+1122|paid|6|Shorter payment terms without losing customers
+1108|news|2|A thank you to our support team
+1025|stories|6|A market stall that takes cards|||shops
+1018|running|7|How to plan a slow month
+1004|updates|5|Projects and time tracking
+0927|paid|8|Invoicing customers in other countries
+0920|news|3|Our year in numbers
+0906|stories|5|How a food truck keeps its books|||cafes
+0823|tax|4|Fuel, tolls and parking|||trades
+0816|running|7|Renting your first shop|||shops
+0802|paid|5|When to send an invoice
+0726|updates|4|A faster mobile app
+0719|running|3|How to say no to a job|||freelancers
+0705|tax|5|The new financial year
+0621|running|6|Setting up a shared inbox
+0614|news|2|Meet our new head of support
+0607|paid|4|Paid, overdue, part paid: what each one means
+0531|tax|8|Do you have to register for GST?|A two-minute test, and what changes if the answer is yes.|calc
+0517|stories|6|An architect who invoices every Friday|||agencies
+0510|updates|3|Search that finds amounts
+0426|running|5|Stock: count less, know more|||shops
+0419|paid|5|Credit notes explained
+0412|tax|6|Mixed private and business costs
+0405|news|3|We are hiring
+0322|running|7|Contracts for freelancers|||freelancers
+0315|updates|4|Import your customers from a spreadsheet
+0308|stories|4|A photographer with 90 clients and no backlog|||freelancers
+0223|tax|5|Sort a year of bank statements in one evening
+0216|running|9|Buying a van: cash, loan or lease?|||trades
+0209|paid|5|Payment links in emails
+0126|news|2|A new logo, and why
+0119|updates|8|How our bank feeds work
+0112|stories|5|A yoga studio that stopped using paper
+0105|running|6|A cash flow sheet that fits on one page|What comes in, what goes out, and what is left on Friday.|chart
+#2023
+1222|updates|5|What we built in 2023
+1215|tax|4|Every tax date for 2024 on one page
+1201|news|2|Support hours over the holidays
+1124|paid|6|Discounts for paying early
+1117|running|5|How to get more reviews|||shops
+1110|tax|4|Buying a laptop for work|||freelancers
+1027|news|3|What we learned from 200 support calls
+1020|running|8|Working with an accountant: who does what
+1013|stories|5|A bike shop with two seasons|||shops
+1006|updates|5|Repeating invoices
+0929|running|6|How to hand over a job properly|||agencies
+0922|paid|7|Payment terms explained: 7, 14 and 30 days|What each one does to the money in your account.|clock
+0915|stories|4|A cleaner who runs her business from a phone|||freelancers
+0908|tax|5|Sponsorship and donations
+0825|news|2|A planned pause on Sunday morning
+0818|running|5|Weekly meetings for teams of three
+0811|paid|6|Partial payments
+0728|updates|4|Colours and logos on your invoices
+0721|tax|3|Do tips count as income?|||cafes
+0714|running|5|Holidays when you work alone|||freelancers
+0630|paid|7|Debt collectors: the last step
+0623|tax|4|The last week of the tax year
+0616|stories|5|How a gym keeps its members paying
+0602|updates|6|Two-step sign-in for everyone
+0526|running|4|Pricing for your first ten customers
+0519|news|2|A small award, and a big thank you
+0512|tax|5|Paying yourself
+0505|paid|5|Bank transfer, card or cash?|||shops
+0428|running|6|How to compare quotes from suppliers
+0421|updates|3|Undo for almost everything
+0407|stories|4|A restaurant that counts stock once a week|||cafes
+0331|running|7|Five time trackers compared
+0317|news|3|10,000 customers
+0310|tax|5|Phone and internet costs
+0224|paid|5|Your bank details on an invoice
+0210|updates|6|Reports by customer
+0127|running|9|How to read a profit and loss statement
+0113|running|4|Clean up your customer list in January
+#2022
+1216|updates|4|What we built in 2022
+1209|tax|5|Christmas parties and tax
+1202|news|2|Thank you for a busy year
+1118|running|5|What to automate first
+1111|paid|6|Invoice factoring in plain words
+1028|stories|7|An electrician and his Sunday evenings|||trades
+1014|tax|5|What an audit looks like
+1007|news|2|Phone support starts today
+0930|running|5|Writing quotes that win|||trades
+0916|updates|4|Sharing files with your accountant
+0902|paid|6|Getting paid by large companies|||agencies
+0819|tax|6|Vehicle logbooks|||trades
+0812|running|7|Rising costs: what to do first
+0722|stories|3|A lunch place with no cash|||cafes
+0715|paid|5|Reminders: how many are too many?
+0708|updates|4|Quotes become invoices
+0624|news|3|How we keep your data safe
+0617|tax|5|Refunds and GST|||shops
+0603|running|5|A leave calendar for small teams
+0520|paid|6|What to charge for rush jobs|||agencies
+0506|updates|5|Take a photo, get an expense
+0422|running|4|One bank account or two?
+0415|stories|4|A one-person bike shop that does its books in an hour a week|Every Friday at four, with the door open.|shop|shops
+0408|tax|5|Setting money aside for tax
+0401|news|2|No, we do not accept seashells
+0325|paid|5|Dates on invoices: which one counts?
+0318|running|6|Your first year in business
+0304|news|2|One email a month: our newsletter starts today
+0225|updates|5|The new home page
+0218|running|6|Back up your books, twice
+0204|tax|7|Tax words, explained simply
+0128|stories|5|A translator with customers in nine countries|||freelancers
+0121|running|4|Three goals are enough for one year
+0114|paid|4|Send fewer invoices, more often
+0108|updates|3|Faster on slow connections
+0103|news|2|Plans for 2022
+#2021
+1210|stories|4|A toy shop in its busiest month|||shops
+1126|tax|5|What to keep, what to throw away
+1112|paid|6|The three-day reminder
+1029|news|2|We are working from home
+1015|updates|5|Attach files to any record
+1001|running|7|Sole trader or company?
+0917|stories|4|A gardener who invoices from the gate|||trades
+0903|tax|5|Second-hand equipment
+0820|running|5|How to answer a bad review|||shops
+0806|updates|5|Bank feeds are here
+0723|paid|6|Customers who always pay late
+0709|tax|3|Uniforms and work clothes|||trades
+0625|running|6|How to choose a business name
+0611|updates|4|Undo a sent invoice
+0528|news|2|Our second office
+0514|paid|5|Invoicing for monthly work|||agencies
+0430|running|5|A quiet April
+0416|tax|5|GST on web orders|||shops
+0402|updates|4|One screen for every customer
+0319|running|6|Thirty years in business: five lessons
+0312|stories|4|A tutor with a full week|||freelancers
+0305|paid|6|Taking payments at the door|||trades
+0219|tax|8|How to read your tax bill
+0212|news|3|Four times as many of you
+0205|running|5|Registering a business
+0129|updates|4|Export everything
+0122|stories|5|A bakery opens a web shop|||cafes
+0115|paid|4|Friendly reminders
+0108|running|5|Start small this year
+0104|news|2|Plans for 2021
+#2020
+1204|updates|4|What we built in 2020
+1120|tax|5|Records you must keep
+1106|paid|5|When a customer closes down
+1016|news|2|A longer free trial for new businesses
+1002|running|6|Moving a business online|||shops
+0911|updates|5|Expenses
+0821|stories|5|A hair salon starts again
+0731|tax|3|Meals and travel
+0717|paid|4|Payment plans that last
+0703|updates|4|Your logo on your invoices
+0619|running|4|It is not too late to plan the year
+0605|tax|5|Tax and a home office
+0522|stories|5|Two chefs and one kitchen|||cafes
+0508|news|3|Help for 900 new businesses
+0424|running|4|No budget for marketing? Start here
+0410|paid|5|Six ways to be paid sooner
+0403|running|6|How to start a business in ten steps|From the first idea to the first invoice, with what each step costs.|list|freelancers
+0327|news|2|We are open, from home
+0313|tax|5|Count before you file
+0221|updates|5|Customer notes
+0207|paid|6|Why invoices are paid late
+0124|stories|4|A carpenter’s first year|||trades
+0110|news|2|What we are building this year
+#2019
+1206|updates|5|Quotes
+1115|tax|6|GST from the start
+1025|stories|5|Our first 40 customers
+1004|news|2|Plainbook is open to everyone
+0913|paid|6|How to number your invoices
+0816|running|4|What a slow summer teaches you
+0719|updates|5|Paid at last: marking invoices as paid
+0614|running|5|Do your books every week
+0510|tax|4|Everything you need for tax time
+0405|updates|5|The first invoice
+0308|running|4|A folder is enough to begin with
+0201|news|3|Why we are building Plainbook|Two founders, one shoebox of receipts, and a tax bill.|desk
+`;
+/* Pictures: drawn here from theme colours, so they follow every theme. */
+const PIC = (() => {
+  const at = (x, y, r, s, inner) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${inner}</g>`;
+  const box = (c, x, y, w, h, r = 0) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+  const dot = (c, x, y, r) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+  const path = (c, d) => `<path class="${c}" d="${d}"/>`;
+  const lines = (x, y, widths, gap = 16, c = 'k') => path(c, widths.map((w, i) => `M${x} ${y + i * gap}h${w}`).join(''));
+  const floor = box('b2', 0, 276, 480, 44);
+  const DRAW = {
+    invoice: () => at(306, 168, 8, 1, box('t', -92, -122, 184, 250, 6)) + at(212, 164, -5, 1, box('p', -98, -130, 196, 268, 6) + box('a', -76, -106, 44, 30, 5) + lines(18, -100, [58, 38], 13) + lines(-76, -44, [96, 74, 88], 24) + lines(44, -44, [32, 32, 32], 24) + path('ray', 'M-76 32H76') + box('b', 6, 50, 70, 22, 4) + lines(-76, 98, [70], 16)) + dot('v', 344, 236, 44) + path('chk', 'M323 237l15 15 28-31'),
+    receipt: () => [[136, -8, 250, 'p'], [250, 4, 290, 'p'], [358, -3, 220, 'p']].map(([x, r, h], i) => at(x, 18, r, 1, path('p', `M-46 0H46V${h - 40}l-11.5 12-11.5-12-11.5 12-11.5-12-11.5 12-11.5-12-11.5 12-11.5-12Z`) + dot(['a', 'b', 'v'][i], 0, 32, 14) + lines(-30, 68, i === 2 ? [60, 44] : [60, 44, 52, 38], 18) + box(['a', 'b', 'v'][i], -30, h - 78, 60, 12, 3))).join(''),
+    calendar: () => { let d = ''; for (let y = 0; y < 4; y++) for (let x = 0; x < 7; x++) { const n = y * 7 + x; if (n < 2 || n > 25) continue; d += box(n === 23 ? 'a' : n > 18 && n < 23 ? 'b' : 't', 112 + x * 38, 122 + y * 38, 28, 28, 6); } return box('p', 92, 40, 296, 250, 14) + path('a', 'M92 54a14 14 0 0 1 14-14H374a14 14 0 0 1 14 14V92H92Z') + box('d', 148, 24, 12, 38, 6) + box('d', 320, 24, 12, 38, 6) + d + path('chk', 'M196 250l5 5 10-11'); },
+    chart: () => { const v = [70, 96, 84, 124, 112, 150, 176]; return path('grid', 'M60 90H420M60 150H420M60 210H420') + v.map((h, i) => box(i === 6 ? 'a' : 'b', 74 + i * 50, 270 - h, 32, h, 4)).join('') + path('ray', 'M60 270H420') + path('l3', 'M' + v.map((h, i) => `${90 + i * 50} ${238 - h * 1.02}`).join('L')) + v.map((h, i) => dot('d', 90 + i * 50, 238 - h * 1.02, i === 6 ? 8 : 5)).join(''); },
+    card: () => at(270, 126, 9, 1, box('b', -122, -76, 244, 152, 16)) + at(218, 188, -7, 1, box('a', -122, -76, 244, 152, 16) + box('t', -98, -30, 42, 32, 6) + path('l', 'M-98-14h42M-77-30v32') + lines(-98, 34, [60], 1, 'l2') + lines(-24, 34, [60], 1, 'l2') + path('l2', 'M66-46a22 22 0 0 1 0 32M80-54a36 36 0 0 1 0 48')),
+    shop: () => floor + box('p', 92, 96, 296, 180) + box('t', 116, 152, 150, 92, 4) + path('l', 'M191 152v92') + box('d', 292, 152, 68, 124, 4) + box('t', 304, 164, 44, 50, 3) + dot('b', 350, 226, 4) + [0, 1, 2, 3, 4, 5, 6].map(i => path(i % 2 ? 's' : 'a', `M${76 + i * 47} 74h47v44a23.5 20 0 0 1-47 0Z`)).join('') + box('d', 76, 60, 329, 16, 4) + dot('b', 144, 226, 14) + dot('v', 170, 230, 11) + dot('a', 224, 228, 13),
+    laptop: () => box('d', 106, 44, 268, 190, 12) + box('p', 118, 56, 244, 166, 4) + box('t', 118, 56, 60, 166) + lines(130, 78, [36, 26, 32, 24], 18) + box('a', 194, 74, 70, 14, 4) + [0, 1, 2, 3].map(i => lines(194, 112 + i * 26, [66]) + lines(324, 112 + i * 26, [24]) + dot(i === 1 ? 'b' : 'v', 294, 112 + i * 26, 6)).join('') + path('d', 'M70 236H410l-14 20a10 10 0 0 1-8 4H92a10 10 0 0 1-8-4Z') + box('t', 208, 236, 64, 8, 3),
+    envelope: () => path('b', 'M96 138L240 34 384 138Z') + box('p', 132, 62, 216, 170, 6) + box('a', 154, 84, 34, 24, 4) + lines(154, 130, [160, 132, 148], 16) + path('a', 'M96 138L240 226 384 138V272a12 12 0 0 1-12 12H108a12 12 0 0 1-12-12Z') + path('l2', 'M102 280L206 206M378 280L274 206'),
+    coins: () => floor + [[104, 3], [186, 5], [268, 7], [350, 9]].map(([x, n], i) => Array.from({ length: n }, (_, k) => `<rect class="${(k + i) % 2 ? 'a' : 'b'}" x="${x - 34}" y="${262 - k * 21}" width="68" height="18" rx="6"/>`).join('')).join('') + at(350, 72, 0, 1, path('vine', 'M0 18V-8') + path('v', 'M0-6C-22-6-28-20-28-30-10-32 0-22 0-6ZM0-10C0-24 10-36 28-36 28-20 16-10 0-10Z')),
+    team: () => [[96, 'b', 150], [240, 'a', 126], [384, 'v', 150], [168, 't', 176], [312, 'd', 176]].map(([x, c, y]) => path(c, `M${x - 66} 330V${y + 88}a50 50 0 0 1 50-50h32a50 50 0 0 1 50 50V330Z`) + dot('p', x, y, 38) + dot('o', x, y, 38)).join(''),
+    desk: () => at(190, 166, -8, 1, box('p', -96, -116, 192, 232, 8) + box('a', -96, -116, 26, 232, 6) + lines(-50, -78, [116, 92, 108, 70, 100, 84], 28)) + at(330, 214, 28, 1, box('b', -7, -88, 14, 150, 3) + path('d', 'M-7 62H7L0 84Z')) + dot('p', 392, 92, 48) + dot('d', 392, 92, 36) + path('o', 'M432 118q26 14 18 32'),
+    phone: () => box('d', 158, 20, 164, 320, 24) + box('p', 168, 32, 144, 320, 16) + box('t', 184, 54, 112, 74, 8) + lines(198, 76, [56, 80, 40], 16) + box('a', 212, 144, 84, 52, 12) + lines(226, 162, [54, 36], 16, 'l') + box('t', 184, 212, 76, 34, 12) + box('v', 184, 264, 112, 34, 8) + path('chk', 'M228 281l9 9 16-18') + at(376, 96, 10, 1, box('b', -44, -30, 88, 60, 12) + path('b', 'M-30 24v24l22-22Z') + lines(-24, -8, [48, 30], 16, 'l')),
+    calc: () => { let k = ''; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) k += box(x === 3 ? 'a' : 't', 152 + x * 46, 128 + y * 40, 36, 30, 6); return at(26, -10, 3, 1, box('d', 132, 28, 214, 276, 16) + box('p', 150, 46, 178, 62, 6) + path('num', 'M252 64v26M266 90h18V77H266V64h18M298 64h16v26H298Z') + k); },
+    bank: () => floor + path('a', 'M88 116L240 36 392 116Z') + dot('p', 240, 86, 14) + box('d', 88, 116, 304, 18, 3) + [0, 1, 2, 3, 4].map(i => box('p', 110 + i * 58, 134, 28, 118) + path('ray', `M${117 + i * 58} 144v98M${131 + i * 58} 144v98`)).join('') + box('d', 92, 252, 296, 14, 2) + box('b', 78, 266, 324, 14, 2),
+    van: () => floor + path('a', 'M66 96a12 12 0 0 1 12-12H272V240H66Z') + path('b', 'M272 118h62a14 14 0 0 1 12 6l40 58a14 14 0 0 1 3 8V240H272Z') + path('p', 'M292 136h36l30 46H292Z') + box('t', 98, 114, 132, 56, 8) + lines(116, 134, [70, 96], 18) + box('d', 58, 236, 338, 12, 4) + [138, 326].map(x => dot('d', x, 248, 32) + dot('p', x, 248, 14)).join('') + box('t', 376, 200, 13, 16, 3),
+    cup: () => [[128, 112, 1.1, 20], [350, 96, .8, -30], [288, 246, 1, 10]].map(([x, y, s, r]) => at(x, y, r, s, dot('p', 0, 0, 82) + dot('t', 0, 0, 60) + path('hdl', 'M46 0H82') + dot('p', 0, 0, 52) + dot('a', 0, 0, 44) + path('s', 'M0 24C-26 4-26-20-10-20-4-20 0-16 0-10 0-16 4-20 10-20 26-20 26 4 0 24Z'))).join(''),
+    clock: () => { let t = ''; for (let i = 0; i < 12; i++) t += `<path class="${i % 3 ? 'k' : 'hand'}" transform="rotate(${i * 30} 240 160)" d="M240 46v${i % 3 ? 8 : 14}"/>`; return dot('a', 240, 160, 138) + dot('p', 240, 160, 122) + path('b', 'M240 160V56A104 104 0 0 1 330 212Z') + t + path('hand', 'M240 160V82M240 160L300 194') + dot('d', 240, 160, 9); },
+    list: () => box('d', 128, 34, 224, 270, 14) + box('p', 142, 56, 196, 234, 6) + box('a', 196, 22, 88, 34, 10) + [0, 1, 2, 3, 4].map(i => (i < 3 ? box('v', 160, 80 + i * 40, 24, 24, 6) + path('chk2', `M166 ${93 + i * 40}l5 5 8-10`) : box('t', 160, 80 + i * 40, 24, 24, 6)) + lines(200, 92 + i * 40, [[108, 84, 100, 72, 96][i]])).join('')
+  };
+  /* ground, main, second */
+  const TONE = { invoice: [1, 1, 4], receipt: [4, 2, 1], calendar: [5, 5, 4], chart: [6, 1, 6], card: [3, 3, 2], shop: [1, 2, 4], laptop: [3, 1, 4], envelope: [2, 2, 4], coins: [6, 4, 2], team: [4, 2, 3], desk: [6, 3, 4], phone: [1, 1, 5], calc: [2, 2, 4], bank: [3, 3, 1], van: [4, 1, 4], cup: [2, 2, 4], clock: [5, 5, 4], list: [1, 4, 2] };
+  const cache = {};
+  return name => cache[name] || (cache[name] = `<svg class="pic" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="--t0:var(--c${TONE[name][0]});--t1:var(--c${TONE[name][1]});--t2:var(--c${TONE[name][2]})">${DRAW[name]()}</svg>`);
+})();
+const TODAY = '2026-12-28';
+const TOPIC = {
+  updates: { name: 'Product updates', about: 'What is new in Plainbook.' }, paid: { name: 'Getting paid', about: 'Invoices, reminders and payments.' },
+  tax: { name: 'Tax', about: 'GST, expenses and tax time.' }, running: { name: 'Running a business', about: 'Prices, people, plans and paperwork.' },
+  stories: { name: 'Customer stories', about: 'How other small businesses do it.' }, news: { name: 'Company news', about: 'Plainbook itself: people, prices, events.' }
+};
+const LANG = { pl: 'Polish', es: 'Spanish' };
+/* year, then: day|topic|minutes|title|one line|picture|kind of business|language */
+const P = [];
+{ let year; for (const l of RAW.trim().split('\n')) { if (l[0] === '#') { year = l.slice(1); continue; }
+  const [d, topic, min, title, line, pic, trade, lang] = l.split('|');
+  P.push({ id: `${year}-${d.slice(0, 2)}-${d.slice(2)}`, year, topic, min: +min, title, line: line || '', pic: (pic || '').replace('*', ''), trade: trade || '', lang: lang || '' }); } }
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+const EXTRA = [], get = id => P.concat(EXTRA).find(p => p.id === id);
+const read = new Set();
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+/* ---------- pieces every layout uses ---------- */
+function dateText(p, full) {
+  const id = p.id.slice(0, 10), d = ui.date.fromIso(id), m = ui.date.MONTHS[d.getMonth()];
+  if (full) return `${d.getDate()} ${m} ${p.year}`;
+  if (id === TODAY) return 'Today'; if (id === '2026-12-27') return 'Yesterday';
+  return `${d.getDate()} ${m.slice(0, 3)}` + (p.id > '2026-06-28' ? '' : ' ' + p.year);
+}
+const time = (p, full) => `<time datetime="${p.id.slice(0, 10)}">${dateText(p, full)}</time>`;
+const lng = p => p.lang ? ` lang="${p.lang}"` : '';
+const link = (p, q) => `<a class="t" href="#/post/${p.id}"${lng(p)}>${ui.mark(p.title, q || '')}</a>`;
+const line = (p, q, cls = 'line') => p.line ? `<p class="${cls}"${lng(p)}>${ui.mark(p.line, q || '')}</p>` : '';
+const meta = (p, o = {}) => `<p class="meta">${o.topic === false ? '' : `<span>${TOPIC[p.topic].name}</span>`}${o.date === false ? '' : time(p)}<span>${p.min} min read</span>${p.lang ? `<span>In ${LANG[p.lang]}</span>` : ''}</p>`;
+const picture = p => p.pic ? `<div class="frame">${PIC(p.pic)}</div>` : '';
+const seen = p => read.has(p.id) ? ' is-read' : '';
+const row = (p, o = {}) => `<li class="row${seen(p)}" data-id="${p.id}"><span class="side">${time(p)}</span><div>${link(p, o.q)}${line(p, o.q)}</div>${o.topic === false ? '' : `<span class="side">${TOPIC[p.topic].name}${p.lang ? `, in ${LANG[p.lang]}` : ''}</span>`}<span class="side">${p.min} min</span></li>`;
+const searchBox = (label = 'Search the blog') => `<div class="ui-control" role="search"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="${label}" placeholder="${label}" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear the search"><i data-ui-icon="x sm"></i></button></div>`;
+const topicTabs = (now, set = P) => `<nav class="ui-tabs topics" aria-label="Topics"><a class="ui-tab" href="#/"${now ? '' : ' aria-current="page"'}>All <span class="ui-tab__n">${set.length}</span></a>${Object.keys(TOPIC).map(t => { const n = set.filter(p => p.topic === t).length; return `<a class="ui-tab" href="#/topic/${t}"${now === t ? ' aria-current="page"' : ''}>${TOPIC[t].name} <span class="ui-tab__n">${n}</span></a>`; }).join('')}</nav>`;
+
+/* Every word has to be somewhere in the post. A hit in the title comes first, then the newest. */
+function find(q, topic, set = P) {
+  const inTopic = topic ? set.filter(p => p.topic === topic) : set;
+  if (!q.trim()) return inTopic;
+  const hit = inTopic.filter(p => ui.matches([p.title, p.line, TOPIC[p.topic].name, p.trade, p.year, LANG[p.lang] || ''].join(' '), q));
+  const inTitle = p => ui.matches(p.title, q);
+  return hit.filter(inTitle).concat(hit.filter(p => !inTitle(p)));
+}
+const nothing = (q, topic) => `<div class="ui-empty"><i data-ui-icon="search"></i><h3>Nothing about “${esc(q)}”${topic ? ` in ${TOPIC[topic].name}` : ''}</h3><p>Try one word, such as invoice, GST or hiring.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-all>Show all posts${topic ? ` in ${TOPIC[topic].name}` : ''}</button></div></div>`;
+let shownRows = 20;
+function results(q, topic) {
+  const hit = find(q, topic), where = topic ? ` in ${TOPIC[topic].name}` : '';
+  if (!hit.length) return nothing(q, topic);
+  return `<div class="found"><h2>${plural(hit.length, 'post')}${q.trim() ? ` about “${esc(q.trim())}”` : ''}${where}</h2></div><ol class="rows">${hit.slice(0, shownRows).map(p => row(p, { q })).join('')}</ol>${moreRows(hit.length)}`;
+}
+const moreRows = n => n > shownRows ? `<div class="more"><button class="ui-btn" type="button" data-more>Show ${Math.min(20, n - shownRows)} more</button><span class="ui-muted">${shownRows} of ${n}</span></div>` : '';
+
+/* ---------- the article, the same behind every layout ---------- */
+const BODY = {
+  updates: ['This is live for everybody today, on every plan. There is nothing to install and nothing to switch on.', 'You will find it where you already work: open an invoice or a quote, and the new button is next to Send. On a phone it is in the menu with three dots.', 'If something does not work the way you expect, write to us from the Help menu. A person answers, usually within two hours.'],
+  paid: ['Most invoices are not paid late out of bad will. They are paid late because somebody could not find the due date, did not know whom to ask, or was waiting for a purchase order number.', 'Put the total, the date it is due and the way to pay at the top. Send the invoice on the day the work is done, while the customer still remembers how well it went.', 'Then let a reminder go out three days before the date, and another one three days after it. Two short sentences are enough.'],
+  tax: ['Keep every record that explains a number in your tax return: the invoice, the receipt, and the line on the bank statement that belongs to both.', 'Do it once a week, not once a year. Ten receipts take five minutes. Five hundred take a weekend, and by then nobody remembers what the one for $84 was.', 'This is general information. Your accountant knows your business and has the last word.'],
+  running: ['Start with the numbers you have: what came in last month, what went out, and what is still owed to you. Three figures on one sheet beat a plan with thirty pages.', 'Change one thing at a time and give it a month. If you change five, you will never know which one helped.', 'Put a date in your calendar to look at it again. The habit matters more than the tool.'],
+  stories: ['We visited on a Tuesday, because that is when the week is at its most ordinary. The phone rang four times in the first ten minutes.', '“I used to do the invoices on Sunday nights,” the owner says. “Now they go out from the van, and I have my Sundays back.”', 'What would they tell somebody who is about to start? Begin with one thing, do it for a month, and only then add the next.'],
+  news: ['We are 41 people in two offices, and most of what we do starts with an email from one of you.', 'If you have a question about this, write to us or call. The number is at the bottom of every page.', 'Thank you for doing your books with us.']
+};
+const OPENING = {
+  '2026-12-28': ['Three days are left in the year, and there are five small jobs that are much easier now than in February. The first one takes a minute: decide how your invoice numbers start in January.', 'If you use the year in your numbers, the first invoice of 2027 is 2027-001. If you count on without the year, change nothing. Both are fine. What causes trouble is starting at 1 again without the year in front.'],
+  '2026-12-27': ['We looked at 40,000 invoices that were sent with Plainbook this year and compared the ones that were paid on time with the ones that were not. Four things made a difference, and none of them was the amount.', 'Invoices sent on the day of the work were paid eight days sooner than those sent a week later. That alone was worth more than any reminder.']
+};
+function showPost(p) {
+  read.add(p.id);
+  const near = P.filter(x => x.topic === p.topic && x !== p).slice(0, 3);
+  $('#post').innerHTML = `<a class="ui-btn ui-btn--ghost" id="back" href="${lastIndex || '#/'}" style="margin-left:-12px"><i data-ui-icon="arrow-left"></i>${BACK}</a>
+    <article><h1 tabindex="-1"${lng(p)}>${esc(p.title)}</h1>${p.line ? line(p, '', 'stand') : '<div style="height:12px"></div>'}
+    <p class="meta"><span>${TOPIC[p.topic].name}</span>${time(p, true)}<span>${p.min} min read</span>${p.lang ? `<span>In ${LANG[p.lang]}</span>` : ''}</p>${picture(p)}
+    <div class="prose">${(p.lang ? ['A volunteer wrote this one in ' + LANG[p.lang] + '. The advice in short, in English:'] : []).concat(OPENING[p.id] || [], p.id.length > 10 ? [] : BODY[p.topic]).map(t => `<p>${t}</p>`).join('')}</div></article>
+    <section class="next"><h2 class="ui-title" style="margin-bottom:12px">More in ${TOPIC[p.topic].name}</h2><ul class="rows">${near.map(x => row(x, { topic: false })).join('')}</ul></section>`;
+}
+
+/* ---------- moving between the page and a post ---------- */
+let lastIndex = null, place = null, first = true;
+const parse = h => { const m = h.match(/^#\/(\w+)\/([\w-]+)$/); return m ? { [m[1]]: m[2] } : {}; };
+function route() {
+  const r = parse(location.hash), p = r.post && get(r.post);
+  if (p) {
+    if (!$('#index').hidden && lastIndex !== null) place = { y: scrollY, id: p.id };
+    showPost(p); $('#index').hidden = true; $('#post').hidden = false; window.scrollTo(0, 0); document.title = p.title; $('#post h1').focus({ preventScroll: true });
+  } else {
+    const h = location.hash || '#/', back = place && h === lastIndex; $('#post').hidden = true; $('#index').hidden = false; document.title = TITLE;
+    if (h !== lastIndex) { lastIndex = h; shownRows = 20; render(r); if (!first) landed(r); }
+    if (back) { $$('[data-id]').filter(e => read.has(e.dataset.id)).forEach(e => e.classList.add('is-read')); window.scrollTo(0, place.y); const a = $(`#index a[href="#/post/${place.id}"]`); if (a) a.focus({ preventScroll: true }); }
+    place = null;
+  }
+  first = false;
+}
+let landed = () => window.scrollTo(0, 0);
+const again = () => render(parse(lastIndex || '#/'));
+const broken = () => `<div class="ui-empty" style="margin-top:48px"><i data-ui-icon="alert"></i><h3>The blog did not load</h3><p>The posts are still there. Check your connection and try again.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" data-retry>Try again</button></div></div>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.matches('[data-retry]')) ui.setState('default');
+  if (b.matches('[data-all]')) { const i = $('#q'); if (i) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); } }
+  if (b.matches('[data-more]')) { const n = shownRows; shownRows += 20; again(); const a = $$('#index .rows .row .t')[n]; if (a) a.focus({ preventScroll: true }); }
+});
+/* A state of the demo may open on another address */
+const START = {};
+const start = () => history.replaceState(null, '', START[ui.state] || '#/');
+document.addEventListener('ui:state', () => { lastIndex = null; place = null; first = true; start(); route(); if (!START[ui.state]) window.scrollTo(0, 0); });
+
+/* Sign-up, wherever the form stands */
+function signUp(form, done) {
+  form.noValidate = true;
+  form.addEventListener('submit', e => {
+    e.preventDefault(); const i = form.querySelector('input'), ok = /^\S+@\S+\.\S{2,}$/.test(i.value.trim()); form.querySelector('.ui-error')?.remove();
+    i.toggleAttribute('aria-invalid', !ok); if (!ok) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', 'mail-e'); (form.querySelector('.err') || form).insertAdjacentHTML('beforeend', `<p class="ui-error" id="mail-e">${ui.icon('alert', 'sm')}<span>${i.value.trim() ? 'Write the whole address, such as anna@company.example' : 'Write your email address first'}</span></p>`); i.focus(); return; }
+    done(i.value.trim());
+  });
+}
+const footForm = $('#foot-form');
+if (footForm) signUp(footForm, mail => { footForm.outerHTML = `<p style="margin:0" tabindex="-1" id="foot-done"><b>Check your inbox.</b> We sent a link to ${esc(mail)}. Press it and you are on the list.</p>`; $('#foot-done').focus(); });
+addEventListener('hashchange', route);
+/* ---------- this layout ---------- */
+const TITLE = "Resource library with filters", BACK = "All posts";
+const TRADE = { shops: 'Shops', freelancers: 'Freelancers', trades: 'Trades', cafes: 'Cafés and restaurants', agencies: 'Agencies' };
+const LENGTH = { short: ['Under 5 min', p => p.min < 5], middle: ['5 to 7 min', p => p.min >= 5 && p.min < 8], long: ['8 min or more', p => p.min > 7] };
+const GROUPS = [
+  { id: 'topic', name: 'Topic', of: p => p.topic, label: v => TOPIC[v].name, values: Object.keys(TOPIC) },
+  { id: 'trade', name: 'Type of business', of: p => p.trade, label: v => TRADE[v], values: [...new Set(P.map(p => p.trade).filter(Boolean))].sort((a, b) => P.filter(p => p.trade === b).length - P.filter(p => p.trade === a).length) },
+  { id: 'length', name: 'Time to read', of: p => Object.keys(LENGTH).find(k => LENGTH[k][1](p)), label: v => LENGTH[v][0], values: Object.keys(LENGTH) },
+  { id: 'year', name: 'Year', of: p => p.year, label: v => v, values: [...new Set(P.map(p => p.year))], top: 4 },
+  { id: 'lang', name: 'Language', of: p => p.lang || 'en', label: v => LANG[v] || 'English', values: ['en', 'pl', 'es'] }
+];
+const on = Object.fromEntries(GROUPS.map(g => [g.id, new Set()])), wide = {};
+let sort = 'new', was = null;
+$('#searchbox').innerHTML = searchBox('Search 240 posts');
+/* Values of one group add up (tax or getting paid); groups narrow each other (tax and freelancers). */
+const pass = (p, but) => GROUPS.every(g => g.id === but || !on[g.id].size || on[g.id].has(g.of(p)));
+const any = () => GROUPS.reduce((n, g) => n + on[g.id].size, 0);
+function draw(keep) {
+  const q = $('#q').value.trim(), found = find(q), list = found.filter(p => pass(p));
+  if (sort === 'new' ) list.sort((a, b) => b.id.localeCompare(a.id)); if (sort === 'old') list.sort((a, b) => a.id.localeCompare(b.id)); if (sort === 'short') list.sort((a, b) => a.min - b.min || b.id.localeCompare(a.id));
+  $('#filters').innerHTML = GROUPS.map(g => {
+    const base = found.filter(p => pass(p, g.id)), n = v => base.filter(p => g.of(p) === v).length, show = g.top && !wide[g.id] ? g.values.filter((v, i) => i < g.top || on[g.id].has(v)) : g.values;
+    return `<fieldset><legend>${g.name}</legend>${show.map(v => { const c = n(v), ticked = on[g.id].has(v), none = !c && !ticked; return `<label class="${none ? 'is-none' : ''}"><input class="ui-check" type="checkbox" data-g="${g.id}" value="${v}"${ticked ? ' checked' : ''}${none ? ' disabled' : ''}><span>${g.label(v)}</span><span>${c}</span></label>`; }).join('')}${show.length < g.values.length ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" style="margin:4px 0 0 -10px" type="button" data-wide="${g.id}">Show all ${g.values.length}</button>` : ''}</fieldset>`;
+  }).join('');
+  $('#chips').innerHTML = GROUPS.flatMap(g => [...on[g.id]].map(v => `<span class="ui-token">${g.label(v)}<button type="button" data-off="${g.id}" data-v="${v}" aria-label="Remove ${g.label(v)}">${ui.icon('x', 'sm')}</button></span>`)).join('') + (any() ? '<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-clear>Clear all</button>' : '');
+  $('#open span').textContent = any() ? `Filters, ${any()} on` : 'Filters'; $('#showthem').textContent = list.length ? `Show ${plural(list.length, 'post')}` : 'No posts fit'; $('#sheet [data-clear]').hidden = !any();
+  if (!list.length) {
+    const names = g => [...on[g.id]].length < 3 ? [...on[g.id]].map(g.label).join(' and ') : `the ${g.name.toLowerCase()} filter`;
+    const without = GROUPS.filter(g => on[g.id].size).map(g => [g, found.filter(p => pass(p, g.id)).length]).filter(([, n]) => n).sort((a, b) => a[1] - b[1])[0];
+    $('#page').innerHTML = `<div class="ui-empty"><i data-ui-icon="search"></i><h3>${q ? `Nothing about “${esc(q)}”${any() ? ' with these filters' : ''}` : 'No post fits all of these'}</h3><p>${without ? `Without ${names(without[0])} there ${without[1] === 1 ? 'is 1' : 'are ' + without[1]}.` : 'Try one word, such as invoice, GST or hiring.'}</p><div class="ui-empty__actions">${without ? `<button class="ui-btn" type="button" data-drop="${without[0].id}">Take off ${names(without[0])}</button>` : ''}<button class="ui-btn" type="button" data-everything>Show all posts</button></div></div>`;
+  } else $('#page').innerHTML = `<div class="sum"><h2>${plural(list.length, 'post')}${q ? ` about “${esc(q)}”` : ''}</h2><label>Sort<span class="ui-select ui-select--sm"><select id="sort">${[...(q ? [['best', 'Best match']] : []), ['new', 'Newest'], ['old', 'Oldest'], ['short', 'Shortest']].map(([v, t]) => `<option value="${v}"${v === sort ? ' selected' : ''}>${t}</option>`).join('')}</select></span></label></div>
+    <ol class="rows">${list.slice(0, shownRows).map(p => `<li class="item${seen(p)}" data-id="${p.id}"><h3>${link(p, q)}</h3>${line(p, q)}${meta(p)}</li>`).join('')}</ol>${moreRows(list.length)}`;
+  if (keep) { const a = $(keep); if (a) a.focus({ preventScroll: true }); }
+  return list.length;
+}
+function reset() { GROUPS.forEach(g => on[g.id].clear()); }
+function render(r) {
+  const s = ui.state;
+  if (was !== s) { was = s; reset(); sort = 'new'; $('#q').value = ''; if (s === 'filtered') { on.topic.add('paid'); on.topic.add('tax'); on.trade.add('freelancers'); } if (s === 'nothing-found') { on.trade.add('agencies'); on.topic.add('tax'); } }
+  if (r.topic && TOPIC[r.topic]) { reset(); on.topic.add(r.topic); }
+  $('.lib').classList.toggle('is-off', s === 'error'); $('#side').hidden = $('.top').hidden = s === 'error'; $('.top').style.display = s === 'error' ? 'none' : ''; $('#chips').hidden = s === 'error';
+  if (s === 'error') { $('#page').innerHTML = broken(); return; }
+  draw();
+}
+const change = keep => { shownRows = 20; ui.say(plural(draw(keep), 'post')); };
+document.addEventListener('change', e => {
+  if (e.target.id === 'sort') { sort = e.target.value; shownRows = 20; draw('#sort'); }
+  const g = e.target.dataset?.g; if (g) { on[g][e.target.checked ? 'add' : 'delete'](e.target.value); change(`[data-g="${g}"][value="${e.target.value}"]`); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.wide) { const g = GROUPS.find(x => x.id === b.dataset.wide); wide[g.id] = true; draw(`[data-g="${g.id}"][value="${g.values[g.top]}"]`); }
+  if (b.dataset.off) { on[b.dataset.off].delete(b.dataset.v); change('#chips button, #q'); }
+  if (b.dataset.drop) { on[b.dataset.drop].clear(); change('#page .t'); }
+  if ('clear' in b.dataset) { reset(); change($('#sheet').open ? '#sheet .ui-check' : '#q'); }
+  if ('everything' in b.dataset) { reset(); $('#q').value = ''; sort = 'new'; change('#q'); }
+});
+$('#q').addEventListener('input', () => { const q = $('#q').value.trim(); if (q && sort === 'new' && !draw.typed) sort = 'best'; if (!q && sort === 'best') sort = 'new'; draw.typed = !!q; change(); });
+/* One set of filters: beside the list at a desk, in a sheet on a phone. */
+const narrow = matchMedia('(max-width: 860px)'), fit = () => { (narrow.matches ? $('#sheetbody') : $('#side')).append($('#filters')); if (!narrow.matches && $('#sheet').open) $('#sheet').close(); };
+narrow.addEventListener('change', fit); fit();
+if (!location.hash && START[ui.state]) start();
+route();
+</script>
+</body>
+</html>

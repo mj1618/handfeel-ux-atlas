@@ -66,7 +66,7 @@
   const heard = (w) => w.log.filter((x) => x.yes).length;
   const due = (w) => w && (w.passed || w.log.length >= w.orders);
   const cap = (s) => s[0].toUpperCase() + s.slice(1), orders = (n) => `${n} ${n === 1 ? 'order' : 'orders'}`;
-  const plan = (what, n, by, then) => `Decide after ${orders(n)}, or on ${by}. If ${what} happens again: ${THEN[then][0].toLowerCase()}.`;
+  const plan = (what, n, by, then) => `Decide after ${orders(n)}, or on ${by} if that comes first. If it happens again, ${THEN[then][0].toLowerCase()}.`;
 
   /* The badge says watching and how far along the plan is. It gets loud when the plan is up. */
   function label(b) {
@@ -91,7 +91,7 @@
       if (up) {
         const [text] = THEN[w.then], still = heard(w) > 0;
         part = `<div class="part decide"><h2 tabindex="-1" id="head">${cap(e(w.what))}: ${still ? `${text.toLowerCase()}?` : 'is it over?'}</h2><p>${w.log.length >= w.orders ? `The ${orders(w.orders)} are done.` : `${w.by} has passed with ${w.log.length} of ${orders(w.orders)}, so there is less to go on.`}</p>${beads}
-          <div class="acts"><button type="button" class="ui-btn ${still ? 'ui-btn--primary' : ''}" data-do="then">${text}</button><button type="button" class="ui-btn ${still ? '' : 'ui-btn--primary'}" data-do="fine">It is fine</button><button type="button" class="ui-btn" data-do="again">Watch ${orders(w.orders)} more</button></div></div>`;
+          <div class="acts"><button type="button" class="ui-btn ${still ? 'ui-btn--primary' : ''}" data-do="then">${text}</button><button type="button" class="ui-btn ${still ? '' : 'ui-btn--primary'}" data-do="fine">It is fine</button><button type="button" class="ui-btn" data-do="again">Watch ${w.orders} more ${w.orders === 1 ? 'order' : 'orders'}</button></div></div>`;
       } else part = `<div class="part"><h2 tabindex="-1" id="head">Watching for ${e(w.what)}</h2><p>${e(plan(w.what, w.orders, w.by, w.then))}</p>${beads}
           <div class="acts"><button type="button" class="ui-btn" data-do="form">Change the plan</button><button type="button" class="ui-btn ui-btn--ghost" data-do="fine">Stop watching</button></div></div>
         <div class="part ask"><h2>Any ${e(w.what)} on order ${next[w.log.length % next.length]}?</h2><p>Asked after each order.</p><div class="acts"><button type="button" class="ui-btn" data-do="yes">Yes</button><button type="button" class="ui-btn" data-do="no">No</button></div></div>`;
@@ -100,7 +100,7 @@
     if (form) { sum(); }
     if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   }
-  const count = () => Number($('count').value), sum = () => { const n = count(); $('plan').textContent = plan($('what').value.trim() || 'problem', n || 1, $('by').value, $('then').value); $('less').disabled = n <= 1; $('more').disabled = n >= 20; };
+  const count = () => Number($('count').value), sum = () => { const n = count(); $('plan').textContent = ($('what').value.trim() ? `${cap($('what').value.trim())}. ` : '') + plan($('what').value.trim() || 'problem', n || 1, $('by').value, $('then').value); $('less').disabled = n <= 1; $('more').disabled = n >= 20; };
 
   const keep = (b) => ({ ...b, watch: b.watch && { ...b.watch, log: [...b.watch.log] }, said: b.said });
   function change(text, run, focus = '#head') {
@@ -120,7 +120,7 @@
     if (what === 'yes' || what === 'no') change(`Order ${next[w.log.length % next.length]}: ${what === 'yes' ? 'yes' : 'no'} ${w.what}`, (x) => { x.watch.log.push(entry(next[w.log.length % next.length], 'today', what === 'yes')); }, null), draw(due(cur().watch) ? '#head' : `[data-do="${what}"]`);
     if (what === 'then') change(`${b.name}: ${STATE[THEN[w.then][1]][0].toLowerCase()}`, (x) => { x.state = THEN[w.then][1]; x.watch = null; x.said = [STATE[x.state][0], facts]; });
     if (what === 'fine') change(`${b.name} is active`, (x) => { x.state = 'ok'; x.watch = null; x.said = ['No longer watched', facts]; });
-    if (what === 'again') change(`Watching ${b.name} for ${orders(w.orders)} more`, (x) => { x.watch = { ...x.watch, orders: x.watch.log.length + w.orders, by: BY[1][1], passed: false }; });
+    if (what === 'again') change(`Watching ${b.name} for ${w.orders} more orders`, (x) => { x.watch = { ...x.watch, orders: x.watch.log.length + w.orders, by: BY[1][1], passed: false }; });
   };
   $('who').oninput = () => form && sum();
   $('who').onsubmit = (ev) => {

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enter projects: dense data entry</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-crumbs a { padding-block: 2px; }
+  /* what gets focus is never under a bar that stays */
+  html { scroll-padding-block: 16px 88px; } @media (max-width: 860px) { html { scroll-padding-block: 72px 96px; } }
+  .desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); max-width: 1216px; width: 100%; margin-inline: auto; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-6); } .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; margin-right: auto; outline: 0; } .keep { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin: 0; padding: 0; border: 0; } .keep legend { float: left; padding: 0; color: var(--text-muted); } .keep .ui-choice { align-items: center; gap: 8px; } .keep .ui-check { margin: 0; }
+  .sheet { border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .block { display: grid; gap: 6px; align-content: start; margin: 0; padding: var(--sp-3) var(--sp-4) var(--sp-4); border: 0; min-width: 0; } .block + .block { border-left: 1px solid var(--line); } .block > legend { float: left; width: 100%; padding: 0 0 6px; font-size: var(--fs-13); font-weight: var(--fw-strong); }
+  .block .ui-field { grid-template-columns: 84px minmax(0, 1fr); gap: 2px var(--sp-3); align-items: center; } .block .ui-label { font-weight: var(--fw-regular); color: var(--text-muted); } .block .ui-field > :is(.ui-error, .ui-help) { grid-column: 2; }
+  .block :is(.ui-input, .ui-control) { height: var(--h-md); } .block .ui-control > .ui-btn { --_h: calc(var(--h-md) - 6px); }
+  .foot { display: flex; align-items: center; gap: var(--sp-4); min-height: 49px; padding: 8px var(--sp-4); border-top: 1px solid var(--line); background: var(--bg); border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px); } .foot > p { flex: 1; margin: 0; min-width: 0; } .foot .is-bad { color: var(--bad); } .foot .is-good { color: var(--good); }
+  .keys { display: flex; gap: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .keys span { display: inline-flex; align-items: center; gap: 6px; }
+  .ui-table tbody tr { cursor: pointer; } .open { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--accent); min-height: 24px; border-radius: 2px; } .open:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ui-table tr.is-new { animation: fresh 3s var(--ease-out); } @keyframes fresh { 0%, 60% { background: var(--wash-accent); } }
+  .ui-table td { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 1120px) { .keys { display: none; } }
+  @media (max-width: 1000px) { .c-hours, .c-start { display: none; } .ui-table td { max-width: 190px; } }
+  @media (max-width: 960px) { .cols { grid-template-columns: minmax(0, 1fr); } .block + .block { border: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 860px) { .head h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ui-topbar { position: static; } .foot { position: sticky; bottom: 0; z-index: 3; background: var(--surface); } }
+  @media (max-width: 640px) { .ui-table--reflow tbody tr { padding-left: 16px !important; } .sheet { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; } .foot { border-radius: 0; } .ui-tablewrap { margin-inline: calc(var(--sp-4) * -1); } .ui-table tbody tr { grid-template-columns: minmax(0, 1fr) auto !important; } .ui-table [data-m="title"], .ui-table [data-m="meta"] { grid-column: 1 !important; } .ui-table [data-m="end"], .ui-table [data-m="meta-end"] { grid-column: 2 !important; } .ui-table tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px; } .ui-table tfoot :is(td, th) { height: auto; padding: 0; } .ui-table tfoot .is-gone { display: none; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#projects"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span>Lakeside Studio</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#projects" aria-current="page">Projects</a><a class="ui-tab" href="#quotes">Quotes</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#team">Team</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Priya Nair">PN</span></div></header>
+<header class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-leave aria-label="Back to projects"><i data-ui-icon="arrow-left"></i></button><span class="ui-truncate" id="back-title">Enter projects</span></header>
+<main class="ui-page"><div class="desk">
+<div class="head"><h1 id="h">Enter projects</h1><fieldset class="keep"><legend>Keep for the next project</legend><label class="ui-choice"><input class="ui-check" type="checkbox" data-keep="who"><span>Customer</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" data-keep="start" checked><span>Start</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" data-keep="owner" checked><span>Owner</span></label></fieldset></div>
+<form class="sheet" id="form" novalidate aria-label="Project"><div class="cols">
+<fieldset class="block"><legend id="no">P-1064</legend><div class="ui-field"><label class="ui-label" for="who">Customer</label><div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input" id="who" aria-describedby="who-e"></div><div class="ui-listbox" role="listbox" aria-label="Customer"><div class="ui-option" role="option" data-code="MD" data-label="Maple Street Dental" data-value="Maple Street Dental"><span class="ui-option__text">Maple Street Dental</span><span class="ui-option__end">MD</span></div><div class="ui-option" role="option" data-code="OA" data-label="Okafor Accounting" data-value="Okafor Accounting"><span class="ui-option__text">Okafor Accounting</span><span class="ui-option__end">OA</span></div><div class="ui-option" role="option" data-code="BP" data-label="Bellbird Primary School" data-value="Bellbird Primary School"><span class="ui-option__text">Bellbird Primary School</span><span class="ui-option__end">BP</span></div><div class="ui-option" role="option" data-code="JC" data-label="Juniper Café" data-value="Juniper Café"><span class="ui-option__text">Juniper Café</span><span class="ui-option__end">JC</span></div><div class="ui-option" role="option" data-code="FN" data-label="Fitzgerald-Nakamura Property" data-value="Fitzgerald-Nakamura Property"><span class="ui-option__text">Fitzgerald-Nakamura Property</span><span class="ui-option__end">FN</span></div><div class="ui-option" role="option" data-code="HG" data-label="Harrow Street Gym" data-value="Harrow Street Gym"><span class="ui-option__text">Harrow Street Gym</span><span class="ui-option__end">HG</span></div></div></div><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="contact">Contact</label><input class="ui-input" id="contact" autocomplete="off" aria-describedby="contact-e" ><p class="ui-error" id="contact-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" autocomplete="off" aria-describedby="phone-e" inputmode="tel"><p class="ui-error" id="phone-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="ref">PO number</label><input class="ui-input" id="ref" autocomplete="off" aria-describedby="ref-e" ><p class="ui-error" id="ref-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="how">Invoice</label><div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input" id="how" aria-describedby="how-e"></div><div class="ui-listbox" role="listbox" aria-label="Invoice"><div class="ui-option" role="option" data-code="E" data-label="At the end" data-value="At the end"><span class="ui-option__text">At the end</span><span class="ui-option__end">E</span></div><div class="ui-option" role="option" data-code="H" data-label="Half first" data-value="Half first"><span class="ui-option__text">Half first</span><span class="ui-option__end">H</span></div><div class="ui-option" role="option" data-code="M" data-label="Every month" data-value="Every month"><span class="ui-option__text">Every month</span><span class="ui-option__end">M</span></div></div></div><p class="ui-error" id="how-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></fieldset>
+<fieldset class="block"><legend>Project</legend><div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" autocomplete="off" aria-describedby="name-e" ><p class="ui-error" id="name-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="type">Type</label><div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input" id="type" aria-describedby="type-e"></div><div class="ui-listbox" role="listbox" aria-label="Type"><div class="ui-option" role="option" data-code="WE" data-label="Website" data-value="Website"><span class="ui-option__text">Website</span><span class="ui-option__end">WE</span></div><div class="ui-option" role="option" data-code="OS" data-label="Online store" data-value="Online store"><span class="ui-option__text">Online store</span><span class="ui-option__end">OS</span></div><div class="ui-option" role="option" data-code="MA" data-label="Mobile app" data-value="Mobile app"><span class="ui-option__text">Mobile app</span><span class="ui-option__end">MA</span></div><div class="ui-option" role="option" data-code="BR" data-label="Branding" data-value="Branding"><span class="ui-option__text">Branding</span><span class="ui-option__end">BR</span></div><div class="ui-option" role="option" data-code="MK" data-label="Marketing" data-value="Marketing"><span class="ui-option__text">Marketing</span><span class="ui-option__end">MK</span></div></div></div><p class="ui-error" id="type-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="pages">Pages</label><input class="ui-input ui-input--num" id="pages" autocomplete="off" aria-describedby="pages-e" inputmode="numeric"><p class="ui-error" id="pages-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="langs">Languages</label><input class="ui-input ui-input--num" id="langs" autocomplete="off" aria-describedby="langs-e" inputmode="numeric"><p class="ui-error" id="langs-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="hours">Hours</label><input class="ui-input ui-input--num" id="hours" autocomplete="off" aria-describedby="hours-e" inputmode="numeric"><p class="ui-error" id="hours-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="team">People</label><input class="ui-input ui-input--num" id="team" autocomplete="off" aria-describedby="team-e" inputmode="numeric"><p class="ui-error" id="team-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></fieldset>
+<fieldset class="block"><legend>Dates and money</legend><div class="ui-field"><label class="ui-label" for="start">Start</label><div class="ui-control" data-ui-date><input class="ui-input" id="start" autocomplete="off" aria-describedby="start-e"><button tabindex="-1" class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for start"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="start-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="due">Due</label><div class="ui-control" data-ui-date><input class="ui-input" id="due" autocomplete="off" aria-describedby="due-e"><button tabindex="-1" class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for due"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="due-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="owner">Owner</label><div class="ui-combo" data-ui-combo><div class="ui-control"><input class="ui-input" id="owner" aria-describedby="owner-e"></div><div class="ui-listbox" role="listbox" aria-label="Owner"><div class="ui-option" role="option" data-code="TR" data-label="Tomas Reyna" data-value="Tomas Reyna"><span class="ui-option__text">Tomas Reyna</span><span class="ui-option__end">TR</span></div><div class="ui-option" role="option" data-code="AL" data-label="Ada Lindqvist" data-value="Ada Lindqvist"><span class="ui-option__text">Ada Lindqvist</span><span class="ui-option__end">AL</span></div><div class="ui-option" role="option" data-code="JM" data-label="Joel Marsh" data-value="Joel Marsh"><span class="ui-option__text">Joel Marsh</span><span class="ui-option__end">JM</span></div></div></div><p class="ui-error" id="owner-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="price">Price</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="price" inputmode="decimal" data-money autocomplete="off" aria-describedby="price-e"></div><p class="ui-error" id="price-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="dep">Deposit %</label><input class="ui-input ui-input--num" id="dep" autocomplete="off" aria-describedby="dep-e" inputmode="numeric"><p class="ui-error" id="dep-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></fieldset></div>
+<div class="foot"><p id="say" role="status"></p><div class="keys" id="keys"></div><button class="ui-btn ui-btn--ghost" type="button" id="back" hidden>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save and next</button></div></form>
+<div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><caption class="ui-sr">Entered today</caption><thead><tr><th>Entered today</th><th>Customer</th><th>Project</th><th>Type</th><th class="is-num c-hours">Hours</th><th class="c-start">Start</th><th>Due</th><th class="is-num">Price</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td id="n"></td><td class="is-gone" colspan="3"></td><td class="is-gone c-hours"></td><td class="is-gone c-start"></td><td class="is-gone"></td><td class="is-num" id="sum"></td></tr></tfoot></table></div>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id);
+  const holder = (id) => by(id).closest('[data-ui-date], [data-ui-combo]');
+  const num = (s) => parseFloat(String(s).replace(/[$,\s]/g, '')) || 0;
+  /* A field is read and filled the same way, whatever it is made of. */
+  const read = (id) => { const h = holder(id); return h?.matches('[data-ui-date]') ? h.uiValue ?? '' : by(id).value.trim(); };
+  const fill = (id, v) => { const h = holder(id); if (h) h.uiSet(v || (h.matches('[data-ui-date]') ? '' : null)); else by(id).value = v; };
+  const strayDate = (id) => { const h = holder(id), d = ui.date.fromIso(h.uiValue); return by(id).value.trim() !== (d ? ui.date.text(d) : ''); };
+  function fault(id, message) {
+    const input = by(id), p = by(id + '-e'), f = input.closest('.ui-field');
+    if (message) { input.setAttribute('aria-invalid', true); $('span', p).textContent = message; $$('.ui-error', f).forEach((x) => { if (x !== p) x.hidden = true; }); }
+    else input.removeAttribute('aria-invalid');
+    p.hidden = !message;
+  }
+  const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+
+  const IDS = ['who', 'contact', 'phone', 'ref', 'how', 'name', 'type', 'pages', 'langs', 'hours', 'team', 'start', 'due', 'owner', 'price', 'dep'], CODES = ['who', 'how', 'type', 'owner'];
+  const J = (no, who, name, type, pages, langs, hours, start, due, owner, price, how = 'At the end') => ({ no, who, name, type, pages, langs, hours, start, due, owner, price, how, team: '1', dep: '30', contact: '', phone: '', ref: '' });
+  const projects = [J('P-1063', 'Okafor Accounting', 'Online booking page', 'Website', '1', '1', '28', '2027-01-11', '2027-01-29', 'Tomas Reyna', '2,940.00', 'Half first'), J('P-1062', 'Fitzgerald-Nakamura Property', 'Tenant portal with maintenance requests and rent receipts', 'Mobile app', '14', '2', '34', '2027-01-18', '2027-02-05', 'Joel Marsh', '3,480.00'), J('P-1061', 'Juniper Café', 'Opening hours sign', 'Branding', '1', '1', '4', '2027-01-11', '2027-01-15', 'Tomas Reyna', '410.00'), J('P-1060', 'Juniper Café', 'New menu and price list', 'Branding', '6', '1', '12', '2027-01-11', '2027-01-20', 'Ada Lindqvist', '1,260.00')];
+  let next = 1064, fixing = null, parked = null, started = Date.now();
+  const all = () => Object.fromEntries(IDS.map((id) => [id, read(id)])), put = (v) => IDS.forEach((id) => { fault(id); fill(id, v[id] ?? ''); });
+  const tell = (text, kind = '') => { by('say').textContent = text; by('say').className = kind; };
+  const day = (v) => ui.date.text(ui.date.fromIso(v), false);
+  function rows(hot) {
+    by('rows').innerHTML = projects.map((j) => '<tr' + (j.no === hot ? ' class="is-new"' : '') + (j === fixing ? ' aria-selected="true"' : '') + '><td data-m="meta-end"><button class="open ui-num" type="button" aria-label="Correct ' + j.no + '">' + j.no + '</button></td><td data-m="meta">' + ui.escape(j.who) + '</td><td data-m="title">' + ui.escape(j.name) + '</td><td>' + j.type + '</td><td class="is-num c-hours">' + (j.hours || '–') + '</td><td class="ui-num c-start">' + day(j.start) + '</td><td class="ui-num">' + day(j.due) + '</td><td class="is-num" data-m="end">' + j.price + '</td></tr>').join('');
+    by('n').textContent = projects.length ? projects.length + (projects.length === 1 ? ' project' : ' projects') : 'Nothing yet'; by('sum').textContent = !projects.length ? '' : ui.money(projects.reduce((a, j) => a + num(j.price), 0));
+  }
+  /* Two letters are enough: an exact code wins over anything that merely contains the letters */
+  const decode = (id) => { const h = holder(id), q = by(id).value.trim().toUpperCase(), o = $$('[data-code]', h).find((x) => x.dataset.code === q); if (o) h.uiSet(o.dataset.value); return !!o; };
+  const go = (id) => { by(id).focus(); by(id).select?.(); };
+  const problem = (id) => {
+    const v = read(id), a = holder(id);
+    if (a?.matches('[data-ui-date]') && strayDate(id)) return 'Try 15/1, fri or +14';
+    if (['who', 'name', 'type', 'start', 'due', 'price'].includes(id) && !v) return 'Needed';
+    if (['pages', 'langs', 'hours', 'team', 'dep', 'price'].includes(id) && v && !/^[\d,.]+$/.test(v)) return 'Numbers only';
+    if (id === 'due' && read('start') && v < read('start')) return 'Before the start';
+    if (id === 'dep' && num(v) > 100) return 'Over 100%';
+  };
+  function save() {
+    const bad = IDS.filter((id) => { const p = problem(id); fault(id, p); return p; });
+    if (bad.length) { tell(bad.length === 1 ? '1 field to fix' : bad.length + ' fields to fix', 'is-bad'); return go(bad[0]); }
+    const v = all();
+    if (fixing) { const no = Object.assign(fixing, v).no; fixing = null; rows(no); resume(); return tell(no + ' corrected', 'is-good'); }
+    const j = { no: 'P-' + next++, ...v }; projects.unshift(j); rows(j.no); by('no').textContent = 'P-' + next;
+    put(Object.fromEntries($$('[data-keep]:checked').map((c) => [c.dataset.keep, v[c.dataset.keep]]))); fill('team', '1'); fill('dep', '30'); tell(j.no + ' saved', 'is-good'); go(read('who') ? 'name' : 'who');
+  }
+  function resume() { fixing = null; put(parked ?? {}); parked = null; by('no').textContent = 'P-' + next; by('save').textContent = 'Save and next'; by('back').hidden = true; rows(); go(IDS.find((id) => !read(id)) ?? 'name'); }
+  function correct(j) { if (!fixing) parked = all(); fixing = j; put(j); by('no').textContent = 'Correcting ' + j.no; by('save').textContent = 'Save correction'; by('back').hidden = false; rows(); tell('Your half-typed project waits'); if (!parked.name && !parked.who) tell(''); go('who'); }
+  by('form').addEventListener('keydown', (e) => {
+    const id = e.target.id, i = IDS.indexOf(id); if (i < 0 || e.isComposing) return;
+    if (e.key === 'F8') { e.preventDefault(); e.stopPropagation(); if (!projects[0]) return tell('This is the first project today'); fill(id, projects[0][id] ?? ''); fault(id); tell(projects[0][id] ? 'Copied from ' + projects[0].no : projects[0].no + ' has nothing here'); if (projects[0][id] && IDS[i + 1]) go(IDS[i + 1]); return; }
+    if (e.key === 'Escape' && fixing && !$('.ui-listbox:popover-open')) { e.preventDefault(); return resume(); }
+    if (e.key === 'Tab' && CODES.includes(id)) return void decode(id);
+    if (e.key !== 'Enter') return;
+    const hit = CODES.includes(id) && decode(id), menu = !hit && CODES.includes(id) && $('.is-active', holder(id));
+    if (menu && by(id).value.trim() && $('.ui-listbox:popover-open')) menu.click();
+    e.preventDefault(); e.stopPropagation();
+    if (e.metaKey || e.ctrlKey) { by(id).dispatchEvent(new Event('change', { bubbles: true })); by(id).blur(); return save(); }
+    const to = IDS[i + (e.shiftKey ? -1 : 1)]; if (to) go(to); else if (!e.shiftKey) { by(id).blur(); save(); }
+  }, true);
+  /* A field is judged when it is left, and never holds you there */
+  by('form').addEventListener('focusout', (e) => setTimeout(() => { const id = e.target.id; if (!IDS.includes(id)) return; const p = read(id) || (holder(id)?.matches('[data-ui-date]') && by(id).value) ? problem(id) : null; fault(id, p); if (id === 'start' && read('due')) fault('due', problem('due')); }));
+  by('form').addEventListener('submit', (e) => { e.preventDefault(); save(); }); by('back').onclick = resume;
+  by('rows').addEventListener('click', (e) => { const r = e.target.closest('tr'); if (r) correct(projects[[...by('rows').children].indexOf(r)]); });
+  $$('[data-leave]').forEach((b) => b.addEventListener('click', () => ui.toast(projects.length + ' projects are saved', { kind: 'info' })));
+  by('keys').innerHTML = [['enter', 'next'], ['shift+enter', 'back'], ['F8', 'same as last'], ['mod+enter', 'save']].map(([k, t]) => '<span><kbd class="ui-kbd">' + ui.keyText(k) + '</kbd>' + t + '</span>').join('');
+
+  rows(); put({ start: '2027-01-11', owner: 'Tomas Reyna', team: '1', dep: '30' });
+  const HALF = { who: 'Maple Street Dental', contact: 'Ines', phone: '0400 555 018', how: 'Half first', name: 'Website redesign', type: 'Website', pages: '12', langs: '1', hours: '46', team: '2', start: '2027-01-11', owner: 'Ada Lindqvist', dep: '30' };
+  if (ui.state === 'first') { projects.length = 0; next = 1051; by('no').textContent = 'P-1051'; put({ team: '1', dep: '30' }); rows(); }
+  if (ui.state === 'half') { put(HALF); }
+  if (ui.state === 'problem') { put({ ...HALF, due: '2027-01-08', price: '4850x' }); save(); }
+  if (ui.state === 'correcting') { put(HALF); correct(projects[1]); }
+});
+</script>
+</body>
+</html>

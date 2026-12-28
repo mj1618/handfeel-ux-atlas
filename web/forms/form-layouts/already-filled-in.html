@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New project: prefilled form to check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-crumbs a { padding-block: 2px; }
+  /* what gets focus is never under a bar that stays */
+  html { scroll-padding-block: 16px 88px; } @media (max-width: 860px) { html { scroll-padding-block: 72px 96px; } }
+  .col { width: min(600px, 100%); margin-inline: auto; display: grid; gap: var(--sp-6); }
+  .lead { margin: 0; color: var(--text-muted); } .lead .ui-link { border: 0; background: none; padding: 2px 0; cursor: pointer; font: inherit; }
+  .bar { display: flex; align-items: baseline; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 2px solid var(--text); } .bar h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; flex: 1; outline: 0; }
+  .asks { margin: 0; padding: 0; list-style: none; }
+  .ask { border-bottom: 1px solid var(--line); } .ask h3 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 20px; }
+  .ask__open { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-5) 0; } .ask:first-child .ask__open { padding-top: var(--sp-3); } .ask__open > * { min-width: 0; }
+  .ask blockquote { margin: 0; padding-left: var(--sp-3); border-left: 2px solid var(--line-press); color: var(--text); } .ask .why { margin: -4px 0 0; color: var(--text-muted); font-size: var(--fs-13); padding-left: 14px; }
+  .ask__in { width: 100%; } .ask__in .ui-field { max-width: 240px; } .ask__in .ui-label { position: absolute; clip-path: inset(50%); }
+  .ask__shut { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px 0; } .ask__shut > .ui-icon { color: var(--good); } .ask__shut > .ui-two { flex: 1; }
+  .sure summary { padding-inline: 0; border-top: 1px solid var(--line); min-height: 60px; } .sure summary .ui-two { font-weight: var(--fw-medium); flex: 1; }
+  .sure.ui-accordion details > ul { margin: 0; padding: 0; max-width: none; color: var(--text); list-style: none; }
+  .fact { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); } .fact label { color: var(--text-muted); } .fact .ui-input { height: var(--h-md); }
+  .end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .end > p { margin: 0; color: var(--text-muted); }
+  .letter { display: grid; gap: var(--sp-3); color: var(--text); } .letter p { margin: 0; color: var(--text); }
+  .read { display: grid; gap: var(--sp-4); } .read .ui-skel { height: 12px; }
+  .done { display: flex; gap: 10px; align-items: flex-start; } .done > .ui-icon { color: var(--good); margin-top: 6px; } .done h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; outline: 0; }
+  @media (max-width: 860px) { .topped > nav, .topped .ui-pagehead__title { display: none; } }
+  @media (max-width: 480px) { .fact { grid-template-columns: minmax(0, 1fr) auto; } .fact label { grid-column: 1 / -1; font-size: var(--fs-13); } .fact > .ui-btn { align-self: center; } .end > .ui-btn { flex: 1; } .end > p { flex: 1 0 100%; order: -1; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#projects"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span>Lakeside Studio</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#projects" aria-current="page">Projects</a><a class="ui-tab" href="#quotes">Quotes</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#team">Team</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Priya Nair">PN</span></div></header>
+<header class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-leave aria-label="Back to projects"><i data-ui-icon="arrow-left"></i></button><span class="ui-truncate" id="back-title">Check the new project</span></header>
+<main class="ui-page">
+<div class="col" id="reading" hidden><div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Reading the email</h1></div></div><p class="lead" role="status">From Ines Halloran, Sat 26 Dec. This takes about 10 seconds.</p><div class="read" aria-hidden="true"><span class="ui-skel" style="width:38%"></span><span class="ui-skel" style="width:82%"></span><span class="ui-skel" style="width:64%"></span><span class="ui-skel" style="width:46%"></span></div></div>
+<form class="col" id="form" novalidate aria-labelledby="h">
+<div class="ui-pagehead topped"><nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs"><li><a href="#projects" data-leave>Projects</a></li><li aria-current="page" id="crumb">From an email</li></ol></nav><div class="ui-pagehead__title"><h1 id="h">Check the new project</h1></div><p class="lead" style="flex-basis:100%">Filled in from Ines Halloran’s email of Sat 26 Dec. <button class="ui-link" type="button" data-ui-dialog="mail">Read the email</button></p></div>
+<section aria-labelledby="left"><div class="bar"><h2 id="left" tabindex="-1" aria-live="polite"></h2></div>
+<ol class="asks">
+<li class="ask" id="q-type"><div class="ask__open"><h3 id="type-t">Which type of project?</h3><blockquote>“… redo our website, and let people <mark>pay for a visit online</mark> …”</blockquote><p class="why">Taking payments makes it an online store.</p><div class="ask__in"><div class="ui-choices" role="radiogroup" aria-labelledby="type-t"><label class="ui-choice"><input class="ui-radio" type="radio" name="type" value="Online store" checked><span class="ui-choice__text"><span class="ui-num">Online store</span><span class="ui-small ui-muted">With payments</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="type" value="Website"><span class="ui-choice__text"><span class="ui-num">Website</span><span class="ui-small ui-muted">Without payments</span></span></label></div></div><p class="ui-error" id="type-err" hidden><i data-ui-icon="alert sm"></i><span></span></p><button class="ui-btn" type="button" data-ok="type">Looks right</button></div><div class="ask__shut" hidden><i data-ui-icon="check"></i><span class="ui-two ui-two--wrap"><small>Which type of project</small><span class="got"></span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-again="type">Change<span class="ui-sr"> which type of project</span></button></div></li>
+<li class="ask" id="q-due"><div class="ask__open"><h3 id="due-t">When is it due?</h3><blockquote>“… it has to be live <mark>before Easter</mark>, when we open the second clinic …”</blockquote><p class="why">Easter Sunday is 28 March. This is the last working day before Good Friday.</p><div class="ask__in"><div class="ui-field"><label class="ui-label" for="due">Due</label><div class="ui-control" data-ui-date><input class="ui-input" id="due" autocomplete="off" aria-describedby="due-e" data-value="2027-03-25"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar for due"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="due-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><p class="ui-error" id="due-err" hidden><i data-ui-icon="alert sm"></i><span></span></p><button class="ui-btn" type="button" data-ok="due">Looks right</button></div><div class="ask__shut" hidden><i data-ui-icon="check"></i><span class="ui-two ui-two--wrap"><small>When is it due</small><span class="got"></span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-again="due">Change<span class="ui-sr"> when is it due</span></button></div></li>
+<li class="ask" id="q-price"><div class="ask__open"><h3 id="price-t">Which price?</h3><blockquote>“… I think you said <mark>around 4,850</mark> …”</blockquote><p class="why">The quote you sent on 17 Dec says something else.</p><div class="ask__in"><div class="ui-choices" role="radiogroup" aria-labelledby="price-t"><label class="ui-choice"><input class="ui-radio" type="radio" name="price" value="$4,980.00"><span class="ui-choice__text"><span class="ui-num">$4,980.00</span><span class="ui-small ui-muted">Quote Q-218</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="price" value="$4,850.00"><span class="ui-choice__text"><span class="ui-num">$4,850.00</span><span class="ui-small ui-muted">Her email</span></span></label></div></div><p class="ui-error" id="price-err" hidden><i data-ui-icon="alert sm"></i><span></span></p><button class="ui-btn" type="button" data-ok="price">Use this</button></div><div class="ask__shut" hidden><i data-ui-icon="check"></i><span class="ui-two ui-two--wrap"><small>Which price</small><span class="got"></span></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-again="price">Change<span class="ui-sr"> which price</span></button></div></li>
+</ol></section>
+<div class="ui-accordion sure"><details id="sure"><summary><span class="ui-two"><span id="sure-n">11 filled in and sure</span><small>Customer, pages, hosting, owner</small></span></summary><ul><li class="fact"><label for="s0">Customer</label><span class="ui-two ui-two--wrap"><span class="val">Maple Street Dental</span><small>The email address is on file</small></span><input class="ui-input" id="s0" value="Maple Street Dental" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="0">Change<span class="ui-sr"> customer</span></button></li><li class="fact"><label for="s1">Contact</label><span class="ui-two ui-two--wrap"><span class="val">Ines Halloran</span><small>Signed by her</small></span><input class="ui-input" id="s1" value="Ines Halloran" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="1">Change<span class="ui-sr"> contact</span></button></li><li class="fact"><label for="s2">Email</label><span class="ui-two ui-two--wrap"><span class="val">ines@maplestreet.example</span><small>Sent from it</small></span><input class="ui-input" id="s2" value="ines@maplestreet.example" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="2">Change<span class="ui-sr"> email</span></button></li><li class="fact"><label for="s3">Phone</label><span class="ui-two ui-two--wrap"><span class="val">0400 555 018</span><small>In her signature</small></span><input class="ui-input" id="s3" value="0400 555 018" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="3">Change<span class="ui-sr"> phone</span></button></li><li class="fact"><label for="s4">Project name</label><span class="ui-two ui-two--wrap"><span class="val">Website redesign</span><small>“redo our website”</small></span><input class="ui-input" id="s4" value="Website redesign" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="4">Change<span class="ui-sr"> project name</span></button></li><li class="fact"><label for="s5">Pages</label><span class="ui-two ui-two--wrap"><span class="val">12</span><small>“about 12 pages”</small></span><input class="ui-input" id="s5" value="12" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="5">Change<span class="ui-sr"> pages</span></button></li><li class="fact"><label for="s6">Languages</label><span class="ui-two ui-two--wrap"><span class="val">1</span><small>“in English only”</small></span><input class="ui-input" id="s6" value="1" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="6">Change<span class="ui-sr"> languages</span></button></li><li class="fact"><label for="s7">Text</label><span class="ui-two ui-two--wrap"><span class="val">The customer writes it</span><small>“we write the text ourselves”</small></span><input class="ui-input" id="s7" value="The customer writes it" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="7">Change<span class="ui-sr"> text</span></button></li><li class="fact"><label for="s8">Photos</label><span class="ui-two ui-two--wrap"><span class="val">The customer sends them</span><small>“we have new photos”</small></span><input class="ui-input" id="s8" value="The customer sends them" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="8">Change<span class="ui-sr"> photos</span></button></li><li class="fact"><label for="s9">Hosting</label><span class="ui-two ui-two--wrap"><span class="val">We host it</span><small>Same as now</small></span><input class="ui-input" id="s9" value="We host it" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="9">Change<span class="ui-sr"> hosting</span></button></li><li class="fact"><label for="s10">Owner</label><span class="ui-two ui-two--wrap"><span class="val">Ada Lindqvist</span><small>Looks after this customer</small></span><input class="ui-input" id="s10" value="Ada Lindqvist" autocomplete="off" hidden><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-edit="10">Change<span class="ui-sr"> owner</span></button></li></ul></details></div>
+<div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg">Create project</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-leave>Not a project</button><p id="say"></p></div>
+</form>
+<div class="col" id="made" hidden><div class="done"><i data-ui-icon="check-circle"></i><div><h1 tabindex="-1" id="made-h">P-1064 is on the project list</h1><p class="lead" id="made-p"></p></div></div><div><button class="ui-btn" type="button" id="undo">Undo</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mail"><button class="ui-sheet__grip" type="button" data-ui-close></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">New website</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>Ines Halloran, Sat 26 Dec, 8:12 am</p><div class="letter"><p>Hello all,</p><p>We are ready to redo our website, and let people <mark>pay for a visit online</mark>. About 12 pages, in English only. We write the text ourselves and we have new photos.</p><p>It has to be live <mark>before Easter</mark>, when we open the second clinic. I think you said <mark>around 4,850</mark> when we spoke?</p><p>Thank you,<br>Ines<br>0400 555 018</p></div></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id);
+  const holder = (id) => by(id).closest('[data-ui-date], [data-ui-combo]');
+  const num = (s) => parseFloat(String(s).replace(/[$,\s]/g, '')) || 0;
+  /* A field is read and filled the same way, whatever it is made of. */
+  const read = (id) => { const h = holder(id); return h?.matches('[data-ui-date]') ? h.uiValue ?? '' : by(id).value.trim(); };
+  const fill = (id, v) => { const h = holder(id); if (h) h.uiSet(v || (h.matches('[data-ui-date]') ? '' : null)); else by(id).value = v; };
+  const strayDate = (id) => { const h = holder(id), d = ui.date.fromIso(h.uiValue); return by(id).value.trim() !== (d ? ui.date.text(d) : ''); };
+  function fault(id, message) {
+    const input = by(id), p = by(id + '-e'), f = input.closest('.ui-field');
+    if (message) { input.setAttribute('aria-invalid', true); $('span', p).textContent = message; $$('.ui-error', f).forEach((x) => { if (x !== p) x.hidden = true; }); }
+    else input.removeAttribute('aria-invalid');
+    p.hidden = !message;
+  }
+  const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+
+  const ASK = ['type', 'due', 'price'], start = { type: 'Online store', due: '2027-03-25', price: '' }, done = {};
+  const card = (id) => by('q-' + id), radio = (id) => $('[name=' + id + ']:checked')?.value ?? '';
+  const answer = (id) => (id === 'due' ? read('due') : radio(id)), words = (id) => (id === 'due' ? dateWords(done.due) : done[id]);
+  function paint() {
+    const n = ASK.filter((id) => !(id in done)).length;
+    by('left').textContent = n ? n + ' to check' : 'All checked'; by('say').textContent = n ? (n === 1 ? '1 answer' : n + ' answers') + ' still to check' : '';
+    ASK.forEach((id) => {
+      const c = card(id), shut = id in done; $('.ask__open', c).hidden = shut; $('.ask__shut', c).hidden = !shut; if (shut) $('.got', c).textContent = words(id);
+      $('[data-ok]', c).textContent = start[id] && answer(id) === start[id] && !(id === 'due' && strayDate('due')) ? 'Looks right' : 'Use this';
+    });
+  }
+  const moan = (id, text) => { by(id + '-err').hidden = !text; $('span', by(id + '-err')).textContent = text ?? ''; };
+  const into = (id) => { const c = card(id); c.scrollIntoView({ block: 'nearest' }); (id === 'due' ? by('due') : $('[name=' + id + ']:checked') ?? $('[name=' + id + ']')).focus({ preventScroll: true }); };
+  document.addEventListener('click', (e) => {
+    const ok = e.target.closest('[data-ok]')?.dataset.ok, again = e.target.closest('[data-again]')?.dataset.again;
+    if (ok) {
+      if (ok === 'due' && strayDate('due')) return moan(ok, 'Write it like 25 Mar 2027'); if (!answer(ok)) { moan(ok, ok === 'due' ? 'Say when it is due' : 'Choose one of the two'); return into(ok); }
+      moan(ok); done[ok] = answer(ok); paint(); const next = ASK.find((id) => !(id in done));
+      /* On to the next doubtful one. When there is none, to the button that ends it. */
+      if (next) $('[data-ok]', card(next)).focus({ focusVisible: false, preventScroll: true }); else $('#form .ui-btn--primary').focus({ focusVisible: false, preventScroll: true });
+    }
+    if (again) { delete done[again]; paint(); into(again); }
+  });
+  by('form').addEventListener('change', (e) => setTimeout(() => { const id = ASK.find((x) => card(x).contains(e.target)); if (id) moan(id); paint(); })); by('form').addEventListener('ui:change', () => { moan('due'); paint(); });
+  /* The sure ones: read as facts, turned into a field one at a time */
+  const facts = $$('.fact');
+  function edit(i, is) {
+    const f = facts[i], inp = $('input', f), val = $('.val', f), b = $('[data-edit]', f); if (is === !inp.hidden) return;
+    if (!is) { const v = inp.value.trim(); if (v && v !== val.textContent) { val.textContent = v; $('small', f).textContent = 'Changed by you'; } inp.value = val.textContent; }
+    inp.hidden = !is; $('.ui-two', f).hidden = is; b.firstChild.textContent = is ? 'Done' : 'Change'; if (is) { inp.focus(); inp.select(); } else b.focus({ focusVisible: false });
+  }
+  by('sure').addEventListener('click', (e) => { const b = e.target.closest('[data-edit]'); if (b) edit(+b.dataset.edit, $('input', facts[b.dataset.edit]).hidden); });
+  by('sure').addEventListener('keydown', (e) => { if (!e.target.matches('.fact input')) return; const i = facts.indexOf(e.target.closest('.fact')); if (e.key === 'Enter') { e.preventDefault(); edit(i, false); } if (e.key === 'Escape') { e.preventDefault(); e.target.value = ''; edit(i, false); } });
+  by('form').addEventListener('submit', (e) => {
+    e.preventDefault(); const first = ASK.find((id) => !(id in done)); if (first) { moan(first, 'Check this one first'); card(first).scrollIntoView({ block: 'center' }); return into(first); }
+    facts.forEach((f, i) => edit(i, false)); by('form').hidden = true; by('made').hidden = false; $('.ui-topbar .ui-truncate').textContent = 'P-1064'; by('made-p').textContent = $('.val', facts[4]).textContent + ' for ' + $('.val', facts[0]).textContent + ', due ' + words('due') + ', ' + done.price + ' before tax.'; scrollTo(0, 0); by('made-h').focus({ focusVisible: false });
+  });
+  by('undo').onclick = () => { by('made').hidden = true; by('form').hidden = false; $('.ui-topbar .ui-truncate').textContent = 'Check the new project'; by('left').focus({ focusVisible: false }); };
+  $$('[data-leave]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); by('form').inert = true; by('form').style.opacity = .5; const back = () => { by('form').inert = false; by('form').style.opacity = ''; }; ui.toast(b.textContent === 'Not a project' ? 'Marked as not a project. The email stays in the inbox' : 'Kept for later in the inbox', { kind: 'info', action: 'Undo', ms: 0, onAction: back }); }));
+
+  if (ui.state === 'corrected') { $('[value="Website"]').checked = true; done.type = 'Website'; done.due = start.due; }
+  if (ui.state === 'all-clear') { $('[value="$4,980.00"]').checked = true; Object.assign(done, start, { price: '$4,980.00' }); }
+  if (ui.state === 'sure-open') { by('sure').open = true; by('sure').scrollIntoView(); }
+  if (ui.state === 'reading') { by('form').hidden = true; by('reading').hidden = false; setTimeout(() => { by('reading').hidden = true; by('form').hidden = false; by('left').focus({ focusVisible: false }); }, 6000); }
+  paint();
+});
+</script>
+</body>
+</html>

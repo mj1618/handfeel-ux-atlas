@@ -130,6 +130,8 @@
   if (ui.state === 'some-hidden') { [2, 4, 7].forEach((id) => on.add(id)); $('#cat').value = 'Lighting'; }
   if (ui.state === 'discounted') [2, 4, 7].forEach((id) => { P[id - 1].off = 20; });
 
+  /* One message at a time: an old Undo must not undo something newer */
+  const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); };
   const seen = () => P.filter((p) => !gone.has(p.id) && (!$('#cat').value || p.category === $('#cat').value));
   const price = (p) => p.off ? `<span><b>${money(p.price * (100 - p.off) / 100)}</b> <s><span class="ui-sr">was </span>${money(p.price)}</s></span>` : `<b>${money(p.price)}</b>`;
   const card = (p) => `<li class="card${on.has(p.id) ? ' is-on' : ''}" data-id="${p.id}">${picture(p, 'pic')}<a class="name" href="#product-${p.id}">${ui.escape(p.name)}</a><p class="facts">${price(p)}${stockOf(p)}</p><label class="tick"><input class="ui-check" type="checkbox" aria-label="Select ${ui.escape(p.name)}" ${on.has(p.id) ? 'checked' : ''}></label></li>`;
@@ -172,7 +174,7 @@
   function act(change, text) {
     const ids = [...on], before = ids.map((id) => ({ ...P[id - 1] })), was = new Set(gone);
     ids.forEach((id) => change(P[id - 1])); on.clear(); last = null; const y = scrollY; draw(); scrollTo(0, y); $('.name')?.focus({ preventScroll: true });
-    ui.toast(text(ids.length), { action: 'Undo', onAction: () => { before.forEach((p) => Object.assign(P[p.id - 1], { off: undefined }, p)); gone = was; ids.forEach((id) => on.add(id)); draw(); } });
+    note(text(ids.length), { action: 'Undo', onAction: () => { before.forEach((p) => Object.assign(P[p.id - 1], { off: undefined }, p)); gone = was; ids.forEach((id) => on.add(id)); draw(); } });
   }
   $('#cut').onclick = () => { const by = off(); ui.hide($('#sale')); act((p) => { p.off = by; }, (n) => by ? `${by}% off ${things(n)}` : `Discount removed from ${things(n)}`); };
   $('#move').addEventListener('click', (e) => { const b = e.target.closest('.ui-menu__item'); if (b) act((p) => { p.category = b.textContent.trim(); }, (n) => `Moved ${things(n)} to ${b.textContent.trim()}`); });

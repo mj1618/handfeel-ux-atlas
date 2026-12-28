@@ -5,7 +5,7 @@ import { createHover } from './previews.js';
 import { createThemes } from './themes.js';
 import { createNap } from './nap.js';
 import { createDetail, fringe } from './detail.js';
-import { esc, toast, copyText } from './util.js';
+import { esc, toast, copyText, ON } from './util.js';
 
 const $ = (id) => document.getElementById(id);
 const el = { grid: $('grid'), empty: $('empty'), q: $('q'), chips: $('chips'), count: $('count'), sort: $('sort'), density: $('density'), facets: $('facets'), lineup: $('lineup'), sheet: $('sheet'), levels: $('levels'), about: $('about') };
@@ -80,7 +80,7 @@ function cardFor(item) {
     <div class="cap">
       ${r ? `<span class="score">${fringe(r, data)}<b>${r.score?.toFixed(1) ?? ''}</b><span class="vh"> out of 5 for feel</span></span>` : ''}
       <h3><a href="?c=${item.id}">${esc(item.name)}</a></h3>
-      <p class="kind"><span>${forms}</span><span>${item.origin === 'original' ? 'Original' : 'Sourced'}</span>${r?.verdict === 'needs-work' ? '<span class="warn">Needs work</span>' : ''}</p>
+      <p class="kind">${item.versionOf ? `<a class="of" href="web.html?type=${item.versionOf.id}#devices">${esc(item.versionOf.name)}, ${ON[item.form]}</a>` : `<span>${forms}</span>`}<span>${item.origin === 'original' ? 'Original' : 'Sourced'}</span>${r?.verdict === 'needs-work' ? '<span class="warn">Needs work</span>' : ''}</p>
       <p class="sum">${esc(item.summary)}</p>
       ${r?.feel ? `<p class="feel">${esc(r.feel)}</p>` : '<p class="feel untested">Not tested yet.</p>'}
     </div>`;
@@ -104,7 +104,7 @@ function webCard(li, item) {
     <div class="stage"></div>
     <div class="cap">
       <h3><a href="?c=${item.id}">${esc(item.name)}</a></h3>
-      <p class="kind"><a class="of" href="web.html?type=${item.web.id}" title="Compare all ${item.of} ways">${esc(item.web.name)}, ${item.nth} of ${item.of}</a></p>
+      <p class="kind"><a class="of" href="web.html?type=${item.web.id}" title="Compare all ${item.of} ways">${esc(item.web.name)}, ${item.nth} of ${item.of}</a>${item.versions ? `<a class="of" href="web.html?type=${item.web.id}#devices">+ ${item.versions.length} device${item.versions.length === 1 ? '' : 's'}</a>` : ''}</p>
       <p class="sum">${esc(item.summary)}</p>
       ${item.tested ? '' : '<p class="feel untested">Not tested yet.</p>'}
     </div>`;
@@ -148,15 +148,20 @@ function layout(force) {
   const H = Math.round(allWide || N === 1 ? Math.min(pair * 0.68, results.some((c) => !isWide(c)) ? 460 : 9999) : col * (state.size === 's' ? 1.5 : 1.42));
 
   const order = [], queue = [...results];
-  let room = N;
+  let room = N, row = 0;
   while (queue.length) {
+    if (room === N) row = order.length;
     const span = (c) => Math.min(N, isWide(c) ? 2 : 1);
     let i = queue.findIndex((c) => span(c) <= room);
+    // A piece that is moved up to fill a gap goes before the options of one type, never between them.
+    const type = i > 0 ? queue[0].web : null; let k = order.length;
+    if (type) while (k > row && order[k - 1].c.web === type) k--;
+    if (type && k === row && order[k - 1]?.c.web === type) i = -1;
     if (i < 0 || i > 40) { // nothing fits the gap: widen the piece before it instead of leaving a hole
       order[order.length - 1].span += room; room = N; continue;
     }
     const [c] = queue.splice(i, 1);
-    order.push({ c, span: span(c) });
+    order.splice(k, 0, { c, span: span(c) });
     room -= span(c); if (!room) room = N;
   }
 

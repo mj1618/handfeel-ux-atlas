@@ -3,11 +3,9 @@
 
 Let someone pick one thing from a list.
 
-5 options: Native select, Select with descriptions, Inline select, Cascading select, Tree select. Most useful first. Address: `selects`. Usefulness: 92 of 100. Section: Inputs. Also called: dropdown, drop-down, select box, picker, listbox, single select, option list, choice field.
-Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=selects
-
-Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
-Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+5 options, most useful first. Usefulness 92 of 100, which is how likely a normal product needs this. Also called: dropdown, drop-down, select box, picker, listbox, single select, option list, choice field.
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
@@ -16,7 +14,7 @@ Better evidence, more time and tokens. Worth asking them once per session; witho
 - If one value on a details page changes now and then, such as a status or an owner: **Inline select** (`quiet-in-the-sentence`). The page stays easy to read, with no edit mode and no Save button
 - If there are three or more levels and only the last one counts, such as a product type: **Cascading select** (`column-by-column`). People see everything beside each step, so a wrong turn is corrected in one press
 - If A whole branch is an answer too, such as all of Clothing: **Tree select** (`tree-in-a-list`). Any level can be chosen, and the number beside it shows what it covers
-- If there are more than about fifteen options, or people know the name: **Filter as you type** (`comboboxes/filter-as-you-type`). Typing three letters is faster than scrolling. With four options or fewer, show radio buttons instead
+- If there are more than about fifteen options, or people know the name: **Autocomplete combobox** (`comboboxes/filter-as-you-type`). Typing three letters is faster than scrolling. With four options or fewer, show radio buttons instead
 
 ## Compare
 
@@ -25,495 +23,35 @@ Better evidence, more time and tokens. Worth asking them once per session; witho
 | Native select | 2, or type a letter | One line of text | 1, with group headings | When the form is saved | The phone's own list | Almost none |
 | Select with descriptions | 2, or type a letter | Name, detail, price, reason | 1, with group headings | When the form is saved | Sheet from the bottom | List, keyboard, phone sheet |
 | Inline select | 2 | Name | 1 | At once, with Undo | Sheet from the bottom | List, saving, undo, refusal |
-| Cascading select | 2 to 4 | Name and count, level by level | 3 to 5 | When the form is saved | One level per screen | Columns, search, phone screens |
+| Cascading select | 2 to 4, phone up to 6 | Name and count, level by level | 3 to 5 | When the form is saved | One level per screen | Columns, search, phone screens |
 | Tree select | 2, plus 1 per branch | Name and count, indented | 2 to 5 | When the form is saved | Same tree, tall sheet | Tree, keyboard, search |
 
 ## Options
 
-### 1. Native select (`selects/system-list`)
+### 1. Native select (`system-list`)
 
-A styled field that opens the device's own list.
+A styled field that opens the device's own list. Best for: Plain names, phones, public forms, and any list you have no reason to draw yourself. Avoid when: The options differ in more than their name, or people need to see why one is off. In the test: An ordinary field that never surprises. Type two letters and it is done, but the closed field tells you nothing about the other options.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html)
 
-- Usefulness: 93 of 100
-- Best for: Plain names, phones, public forms, and any list you have no reason to draw yourself
-- Avoid when: The options differ in more than their name, or people need to see why one is off
-- Gains: Works on every device, with every assistive tool, on the first day; The best list there is on a phone, at the thumb and full width; Never cut off by a dialog, a small window or a scrolling panel
-- Costs: One line of plain text per option: no second line, no price column, no icon; The open list looks different on each system and cannot be styled reliably; No search beyond the first letters
-- Seen in: GOV.UK, Tremor (Select Native)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html (add `?state=error`, `?state=no-longer-offered`, `?state=failed-to-load`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list-phone.jpg)
+### 2. Select with descriptions (`rich-rows`)
 
-**Anatomy**
+Each option shows a second line, a price, or why it is unavailable. Best for: 5 to 15 options that differ in price, time, size or availability. Avoid when: The names are enough, or the choice is so big that people compare for minutes; show cards on the page then. In the test: Everything needed to decide is in the list, so the first look settles it. The calmest of the five for a choice with a price.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/selects/rich-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html)
 
-1. Label above the field, always visible
-2. The field: the current choice in full, an up and down arrow at the right edge. Same height, border and type as the other fields of the form
-3. The list: drawn by the system. Options grouped under headings (Asia Pacific, Europe) when there are more than about seven and a grouping people know
-4. Under the field, one line about the current choice: Arrives 2 to 5 January. This is where the second line goes that the list cannot show
-5. The same place holds the error
+### 3. Inline select (`quiet-in-the-sentence`)
 
-**Flow**
+Looks like text; click it, pick another value, and it is saved. Best for: Status, owner or priority on a details page, and sort orders in headings. Avoid when: The change costs money, sends something or needs several answers together; use a form with Save. In the test: Reads like a page, changes like a field. Saved and Undo beside the value make it safe to press.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/selects/quiet-in-the-sentence.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/quiet-in-the-sentence.html)
 
-1. Press the field. The system opens its list on the current choice
-2. Choose. The list closes, and the line below updates in the same moment
-3. Nothing is saved yet. The Save button of the form sends it, and a line beside the button says Saved
+### 4. Cascading select (`column-by-column`)
 
-**Behaviour**
+Pick a level and the next one opens in a column beside it. Best for: Three to five levels where only the last one counts and people know their way around. Avoid when: Two levels, where group headings do the job, or whole branches can be the answer. In the test: On a wide screen you always see where you are. On a phone it is clear but long, because every step up is another press.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/selects/column-by-column.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/column-by-column.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/column-by-column-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/column-by-column.html)
 
-- Use a real select element. Style only the closed field
-- Order: the way people look for it. By place, by size or by date; by alphabet only when there is no better order
-- Nothing chosen yet: a first line Choose a method that cannot be chosen again once something is picked. Never pre-select an answer to a question; pre-select only a setting that has a safe default
-- Cannot be chosen today: keep it in the list, switched off, with the reason in brackets in the text: Same-day courier, $29.00 (closed for today)
-- A fact that matters goes into the text after a comma: Standard, $9.95. One fact at most
-- A choice must never act by itself, go to another page or send the form. With a keyboard the value changes on every arrow press
-- Text in the field is 16 px on a phone, or the browser zooms in
-- From about fifteen options use a text box that narrows the list
+### 5. Tree select (`tree-in-a-list`)
 
-**States**
-
-- Filled: the name, and the line of facts below
-- Empty: Choose a method in the field, nothing below
-- Focus: 2 px accent border, no movement
-- Disabled: grey fill, no border, the value still readable, and why below: This order has been sent
-- Error, after saving with nothing chosen: red border, and below it Choose a shipping method. Focus goes to the first field with an error. The message goes as soon as something is chosen
-- No longer offered: an old record still shows its own value, first in the list, marked Road freight (ended 30 November), with a line in the warning colour: Road freight is no longer offered. Choose another method. It cannot be saved again, and leaves the list after another choice is saved
-- Failed to load: the field keeps showing the current value but is switched off, and below: We could not load the other methods. Try again. The rest of the form still works
-- Loading: the same, with Loading methods. Focus goes to the field when it is ready
-- Long text: cut at the end with an ellipsis in the closed field, in full in the open list
-
-**Keyboard**
-
-- Tab: to the field
-- Letters: jump to the option that starts with them, open or closed
-- Up and Down: the system's own way. On a Mac they open the list, elsewhere they change the value
-- Alt and Down, Space or Enter: open, depending on the system
-- Escape: close without a change
-
-**On a phone**
-
-Nothing to do: the phone shows its own wheel or list. The field is 44 px high and full width.
-
-**Accessibility**
-
-- A label element tied to the select, never only a placeholder
-- Group headings are real option groups, so they are read out
-- The line below is tied to the field as its description, and changes of price or time are also said in a polite live region
-- Errors: aria-invalid on the field, the message in the description, focus on the first field with a problem
-
-**Wording**
-
-- Label: the thing, not the act. Shipping method, not Select your shipping method
-- First line: Choose a method. Say what to choose, not Please select
-- Reasons in the list are two to four words in brackets
-
-**The same job elsewhere**
-
-- phone: The same element. iOS shows a menu or wheel, Android a dialog with radio buttons.
-- watch: Up to ten names: a list you turn through with the crown, the middle one is the choice. For numbers, the scrubber. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
-- tv: OK opens a panel at the right edge with one name per row, focus on the current one. OK chooses, Back changes nothing.
-- car: A short list with large rows. While driving, only the six most likely and voice for the rest. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/preview.jpg)
-- terminal: Arrow keys through a list under the question, with a mark before the current one, Enter to confirm. Letters narrow it.
-- home: Say it. If it is not clear, the speaker offers two names, never nine. See Voice Attention Ring (`voice-attention-ring`): Speak from anywhere in the room and a ring of light points at you, thinks, answers and shows when the mic is off. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/), [notes](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/home/voice-attention-ring/preview.jpg)
-
-**Also consider**
-
-- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg)
-- Inline select (`selects/quiet-in-the-sentence`): Looks like text; click it, pick another value, and it is saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/quiet-in-the-sentence.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence.jpg)
-- Radio button list (`choice-lists/plain-list`): Labels under a question, one line each. Click a line to select it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-
-### 2. Select with descriptions (`selects/rich-rows`)
-
-Each option shows a second line, a price, or why it is unavailable.
-
-- Usefulness: 80 of 100
-- Best for: 5 to 15 options that differ in price, time, size or availability
-- Avoid when: The names are enough, or the choice is so big that people compare for minutes; show cards on the page then
-- Gains: No trying one option after another to see what it costs; An option that is full is still seen, with the reason and the next chance; Figures stand in one column, so they compare at a glance
-- Costs: You own the list: keyboard, typing, focus, screen readers and the phone form; Fewer options fit on the screen, five or six rows and then it scrolls; The facts have to be kept true, or the list lies
-- Seen in: Ant Design (custom options and groups), Tremor Blocks (options with explanations)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html (add `?state=unavailable-reason`, `?state=long`, `?state=nothing-chosen`, `?state=error`, `?state=failed-to-load`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows-phone.jpg)
-
-**Anatomy**
-
-1. Label above the field
-2. The field: name of the choice at the left, its most important figure in grey at the right ($9.95), then the up and down arrow
-3. The list, 4 px under the field and as wide as it. Up to 400 px high, then it scrolls
-4. Row, line one: name in medium weight, figure at the right in tabular numbers, a tick at the far right for the current choice. The tick has its own column, so figures never shift
-5. Row, line two: one line of detail in grey, 13 px
-6. A row that is off: name in grey, no figure, and the second line in normal text colour says why and when it is back: Closed for today. Next one is tomorrow at 9 am
-7. Group headings stay at the top of the list while their group scrolls past
-
-**Flow**
-
-1. Press the field. The list opens with the current choice marked and scrolled to the middle
-2. Look down the figures, read the second line of the ones that fit
-3. Press a row. The list closes, and the field shows the new name and price, with the detail line under it: Arrives Wednesday 30 December
-4. Press a row that is off: the list stays open, the row is marked, and its reason is read out
-5. Press the field again, press outside or press Escape: closed, nothing changed
-6. Nothing is saved until the form is saved
-
-**Behaviour**
-
-- At most three facts per row: the name, one line, one figure. If you need more, use cards on the page
-- Show the full price where each option has its own. Where the options change one larger price, show the difference to now: +$22.00, −$14.00, Same price
-- Order by what people compare, usually price or time, and keep rows that are off in their place
-- A name too long for the row wraps to a second line. It is never cut
-- Opens above the field when there is more room there
-- Moving through the list changes nothing in the form. Only Enter, Space, Tab or a press does
-- Typed letters jump to the next name that starts with them. The same letter again goes to the next match. A pause of 0.7 s starts over
-- The closed field repeats the figure, so the form can be checked without opening anything
-
-**States**
-
-- Nothing chosen: Choose a method in grey in the field, and no figure
-- Open: the current choice has the tick and the highlight
-- Unavailable: reason in the row, as above. Arrow keys stop on it so that the reason can be read
-- Failed to load: the field keeps its value. The open list says We could not load the methods. The order stays on Standard, with a Try again button that has the focus
-- Loading: three grey rows of the right height, and the list opens in place when it is ready
-- Many: from about fifteen rows put a text box on top
-- Error on save: red border and Choose a shipping method under the field, focus on the field
-
-**Keyboard**
-
-- Down, Up, Enter or Space on the field: open on the current choice
-- Home or End on the field: open on the first or last
-- Letters on the field: open and jump
-- Down and Up: one row, stopping at the ends. Page Down and Page Up: five rows
-- Home and End: first and last
-- Enter or Space: choose
-- Tab: choose the marked row and go to the next field. On a row that is off it only closes
-- Escape: close, nothing changed, focus back on the field
-
-**On a phone**
-
-The list becomes a sheet from the bottom edge with the label as its title, a handle to pull down and a close button. Rows are about 60 px high, one line of detail each. It takes the height it needs, up to the full screen less 40 px. One press on a row chooses and closes; there is no Done button.
-
-**Accessibility**
-
-- The field is a button with aria-haspopup=listbox and aria-expanded, named by label, value and figure: Shipping method, Standard, $9.95
-- The focus goes to the list, role=listbox, and aria-activedescendant names the marked row
-- Each row is an option whose name includes the detail and the figure. The current one has aria-selected
-- Off rows have aria-disabled, stay reachable, and pressing one says why in a live region
-- Groups are role=group with a name
-- After closing, focus is back on the field and the new choice is announced
-
-**Wording**
-
-- Detail line: facts, separated by commas, no sentences: Ready 2 January, open day and night
-- Reason: what is wrong, then what would work: Too heavy at 34 kg. The limit is 20 kg
-- Write Free, not $0.00
-
-**The same job elsewhere**
-
-- phone: A sheet from the bottom edge, one press chooses and closes. See Bottom action sheet (`menus/sheet-from-below`): On a phone the actions slide up from the bottom, as large rows near the thumb. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/sheet-from-below.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/sheet-from-below.jpg)
-- tablet: The same list under the field, with 48 px rows. No sheet: the hand is already near the field.
-- tv: A panel at the right with the names. The detail of the focused one is shown large beside it, so rows stay one line.
-- kiosk: No field at all: the options fill the screen as large buttons with price and reason on them.
-- watch: Name and one figure per row, reason only after pressing. Six rows at most.
-- car: The second line disappears while driving and comes back when parked. See Driving-State List (`driving-state-list`): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/), [notes](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/preview.jpg)
-
-**Also consider**
-
-- Native select (`selects/system-list`): A styled field that opens the device's own list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg)
-- Radio cards (`choice-lists/cards-with-facts`): Each option is a card with its price and details, side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg)
-- Tree select (`selects/tree-in-a-list`): A folder tree inside a dropdown; pick any level, wide or exact. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/tree-in-a-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list.jpg)
-
-### 3. Inline select (`selects/quiet-in-the-sentence`)
-
-Looks like text; click it, pick another value, and it is saved.
-
-- Usefulness: 59 of 100
-- Best for: Status, owner or priority on a details page, and sort orders in headings
-- Avoid when: The change costs money, sends something or needs several answers together; use a form with Save
-- Gains: The page reads as text, with no boxes and no edit mode; One value changed in two presses, saved, and undone in one more; Several can stand on one page without it looking like a form
-- Costs: People who do not know it may not notice that it can be changed; Each value needs its own saving, saved and refused state; No moment to look over several changes together
-- Seen in: Atlassian (inline edit)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/quiet-in-the-sentence.html (add `?state=closed`, `?state=saved`, `?state=not-saved`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/quiet-in-the-sentence-phone.jpg)
-
-**Anatomy**
-
-1. A row on a details page: the label at the left in grey, the value beside it
-2. The value, in the type and size of the text around it, one step heavier, on a dotted underline. The dotted line is always there: without it nobody finds it
-3. On hover and focus: a light grey box around the value and a small arrow down at its right. On touch the arrow is always there
-4. The list: names only, a tick on the current one, starting 4 px under the value, at least 220 px wide
-5. Beside the value, a short message after a change: Saving, then a tick, Saved and Undo. When both do not fit it goes below the value
-6. Values that cannot be changed stand in the same list as plain text, without the dotted line
-
-**Flow**
-
-1. Read: Status, Packing
-2. Press Packing. The list opens on it
-3. Press Shipped. The list closes and the value changes at once
-4. The message beside it says Saving, then Saved, with Undo
-5. Undo puts it back the same way and then says Back to Packing
-
-**Behaviour**
-
-- Choosing saves. There is no Save button and no question
-- The value changes before the server answers. If it is refused, it goes back
-- Undo stays until the next change of this value or until the page is left. It is not on a timer
-- Choosing what is already chosen closes the list and saves nothing
-- A quick second change replaces the first; only the last answer counts
-- A choice that only changes the view (sorted by newest first) has no saved message, because nothing was saved
-- Works inside a sentence too: Assigned to Priya. There, leave the arrow out with a mouse, because the room kept for it leaves a hole between two words
-- Do not put it in a form that has its own Save button: nobody could tell which values are already saved
-
-**States**
-
-- Closed: text on a dotted line, nothing else
-- Hover or focus: grey box, pointer hand
-- Open: darker box, list below
-- Saving: the new value, and Saving beside it
-- Saved: tick, Saved, and Undo
-- Refused: the old value is back, and in red Shipped was not saved, with Try again. It stays until another try
-- Empty: the text says it and can be pressed: Nobody yet
-- An option that is off: grey, with the reason in a second line
-- May not be changed by this person: plain text without the dotted line, like Customer and Total in the demo
-
-**Keyboard**
-
-- Tab: to each value, in reading order
-- Enter, Space, Down or Up: open on the current value
-- Down and Up, Home and End, letters: move in the list
-- Enter or Space: choose and save
-- Tab: close without a change and move on. A list that saves at once must not save because somebody passed through
-- Escape: close without a change
-- After choosing, the focus is on the value, and Tab reaches Undo
-
-**On a phone**
-
-Arrow and dotted line are always shown. The value stands under its label, and the press area is 44 px high although the text is smaller. The list is a sheet from the bottom edge with the name of the value as its title.
-
-**Accessibility**
-
-- The value is a button named Status: Packing. Change
-- aria-haspopup=listbox and aria-expanded; the list works as in the select with descriptions
-- The message is a polite status: Saved, or Shipped was not saved. Undo is read with the old value: Undo, back to Packing
-- The dotted line has 3:1 contrast. Colour is not the only sign
-
-**Wording**
-
-- The value is written as people would say it: Ready to ship, not READY_TO_SHIP
-- Undo is one word beside Saved. The old value is only needed for screen readers
-- Refused: what was not saved, then the button. No apology
-
-**The same job elsewhere**
-
-- phone: A row with the value at its end; pressing the row opens the list. See Settings list with current values (`settings-pages/rows-that-show-the-value`): Each row shows what a setting is set to now. Press it to change that one thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
-- tablet: As on a computer, with arrow and dotted line always visible, and the list at the value.
-- watch: The value is a button of full width under its name. Turning the crown changes it, pressing saves.
-- tv: No text to press: a row with the value at its end, and left and right step through it.
-- voice: Say the new value: mark order 1048 as shipped. It is read back with the offer to undo.
-- email: Not possible in a message. Send the current value and a link that opens the list.
-
-**Also consider**
-
-- Native select (`selects/system-list`): A styled field that opens the device's own list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg)
-- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg)
-- Click-to-edit values (`description-lists/press-a-value`): Click a value to edit it in place. It saves by itself, with Undo in the row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/press-a-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value.jpg)
-- Reads as text, edits in place (`text-fields/edits-in-place`): The value is plain text until you press it; then the same words become a box in the same spot, and leaving saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/edits-in-place.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place.jpg)
-- saving-changes/saves-itself (not in the index yet)
-- Sentence filter (`table-filters/a-sentence`): The filter is a readable sentence, and its underlined words are menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/a-sentence.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/a-sentence.jpg)
-
-### 4. Cascading select (`selects/column-by-column`)
-
-Pick a level and the next one opens in a column beside it.
-
-- Usefulness: 51 of 100
-- Best for: Three to five levels where only the last one counts and people know their way around
-- Avoid when: Two levels, where group headings do the job, or whole branches can be the answer
-- Gains: The way there and all neighbours are visible, so a wrong turn costs one press; No indents and no folding: every list is short and starts at the top; People who know the name skip all of it with the search
-- Costs: Needs about 200 px per level side by side; a phone gets another form; Slow for people who do not know which branch their thing is in; Every level must have a name that means something
-- Seen in: Ant Design (Cascader), Mantine (Cascader)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/column-by-column.html (add `?state=first`, `?state=path-search`, `?state=branch-failed`, `?state=closed`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/column-by-column.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/column-by-column-phone.jpg)
-
-**Anatomy**
-
-1. The field: the whole path in grey, separated by slashes, and the last step in normal colour: Home and kitchen / Cookware / Saucepans
-2. The panel under it, 680 px wide and 330 px high, always the same size
-3. A search line on top, with a real example as its hint: Search, for example women shoes
-4. One column per level, side by side, equally wide, each with the name of its level on top. Columns that have nothing yet are empty but already named, so people see how many steps there are
-5. Branch row: name, arrow to the right. The open branch has a grey fill in every column
-6. End row: name, a second line with the fact that matters (18 products), a tick on the current choice
-7. An end that cannot be used: grey name, reason in normal colour: Restricted. Ask an admin to add it
-
-**Flow**
-
-1. Press the field. All columns are open on the way to the current choice
-2. Press another department. Its categories appear in the next column, the columns after it go empty. The field does not change yet
-3. Press a category, then a product type. The panel closes, and the field shows the new path
-4. Or type shoes: the columns give way to a list of full paths. Enter takes the first
-5. Escape, a press outside or the field again: closed, still the old choice
-
-**Behaviour**
-
-- Only an end can be chosen. Opening branches changes nothing, however far you go
-- If any level may be chosen, use the tree instead. Two meanings for one press (open, and choose) do not mix here
-- Columns before the pressed one keep their scroll position, columns after it start at the top
-- A branch with a single end still shows its column. Do not choose for people
-- Open on press, not on hover: hovering loses the way when the pointer cuts a corner
-- Search: every typed word must occur somewhere in the path, in any order. Ends that can be used come first, the others after them with their reason. Matching letters are marked
-- Levels that come from a server load when they are opened, with grey rows in that column only
-- Five levels at most. With six, cut a level or start from the search
-
-**States**
-
-- Nothing chosen: only the first column has rows, the field says Choose a category
-- Deep: all columns filled on the current path
-- Path search: full paths, one per row. On a phone the title counts them: 3 categories found
-- No match: No category matches “zzz”. Try a department, such as clothing
-- Unavailable end: reason in the row. Pressing it leaves the panel open and says why
-- Loading branch: grey rows in its own column only, the others stay usable
-- Failed branch: We could not load Clothing, with Try again, in its own column. When it answers, focus goes to its first row
-- Error on save: red border and Choose a category under the field
-
-**Keyboard**
-
-- Enter, Space or Down on the field: open, focus on the current choice
-- Down and Up: move in the column, and the next column follows
-- Right, Enter or Space on a branch: into the next column
-- Left: back to the branch you came from
-- Enter or Space on an end: choose and close
-- Home and End: first and last in the column
-- Any letter: goes to the search. Down in an empty search goes back to the columns
-- Escape: first clears the search, then closes without a change
-- Tab: closes and goes to the next field
-
-**On a phone**
-
-Not columns: one level per screen in a sheet that keeps one height (74% of the screen). The title says the step (Choose a product type), the line under it the way so far, and a back arrow stands at the left of the title. Pressing a branch slides the next level in from the right. It opens on the level of the current choice. Search stays on top; results show the full path on two lines. In the closed field the middle of the path is cut, never the last step.
-
-**Accessibility**
-
-- The field is a button named by label and full path, with aria-expanded. The panel is a dialog with a name
-- Each column is a listbox named Product type, in Cookware. One row in the whole panel can be reached with Tab, the arrows do the rest
-- Opening a branch says what came: Cookware, 4 to choose from
-- The search is a combobox with its own result list, and the number of results is announced
-- On a phone, focus goes to the first row of the new level, and back to the branch when returning
-
-**Wording**
-
-- Column heads: the name of the level in one word
-- Paths with a space, a slash and a space, largest first
-- Search hint: a real example that shows that two parts can be mixed
-
-**The same job elsewhere**
-
-- phone: One level per screen, with a back arrow and the way so far under the title. See Menu as the home screen (`phone-navigation/one-list-then-in`): The first screen is a list of all places. Each one opens full screen, with Back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/one-list-then-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/phone-navigation/previews/one-list-then-in.jpg)
-- tablet: Upright: two columns, the current one and the one before. Sideways: as on a computer.
-- tv: Two columns at a time. Right goes deeper, Left goes back, and the way so far stands at the top.
-- kiosk: One level per screen in large tiles, the steps on top, each of them a way back.
-- terminal: Type the path with Tab to complete each part, as with folders.
-- handheld: Scan the code on the shelf or box. Steps only when the code is missing.
-
-**Also consider**
-
-- Tree select (`selects/tree-in-a-list`): A folder tree inside a dropdown; pick any level, wide or exact. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/tree-in-a-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list.jpg)
-- Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- file-managers/pick-one-for-here (not in the index yet)
-- trees-reordering/pick-a-new-place (not in the index yet)
-
-### 5. Tree select (`selects/tree-in-a-list`)
-
-A folder tree inside a dropdown; pick any level, wide or exact.
-
-- Usefulness: 46 of 100
-- Best for: Departments, regions, categories and accounts, where the answer may be wide or exact
-- Avoid when: More than five levels, or hundreds of children in one branch
-- Gains: Broad and exact answers in the same field; Fits a narrow form and works the same way on a phone; Several branches can be open at once, to look before choosing
-- Costs: Two targets in one row, the arrow and the name, and people press the wrong one; A long scroll as soon as a few branches are open; People have to understand that a parent covers everything under it, so you must say it
-- Seen in: Ant Design (TreeSelect), KendoReact (DropDownTree), Mantine (TreeSelect)
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/tree-in-a-list.html (add `?state=collapsed`, `?state=searching`, `?state=ends-only`, `?state=error`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list-phone.jpg)
-
-**Anatomy**
-
-1. The field: way in grey, chosen level in normal colour: Home and kitchen / Cookware
-2. Under the field, what the choice covers: 62 products, everything in cookware
-3. The panel, as wide as the field and always 380 px high
-4. A search line on top. While searching, the number found stands at its end
-5. Row: arrow if it has children (its own 28 px target), name, the number of products in it at the right in grey (62), tick for the current choice
-6. 20 px of indent per level. No lines and no folder icons
-
-**Flow**
-
-1. Press the field. Only the branches on the way to the current choice are open, everything else is folded
-2. Press an arrow: that branch opens or closes. Nothing is chosen
-3. Press a name: that is the answer, at any level. The panel closes, and the line under the field says how much it covers
-4. Or search: type shoes, and Shoes shows three times, under Women, Men and Children
-5. Escape or a press outside: closed, nothing changed
-
-**Behaviour**
-
-- Decide on one rule per field and keep it. Any level: the name chooses, the arrow opens. Only ends: the whole row of a branch opens it, only the last level has a choice, and the empty field says Choose a product type
-- Opening a branch near the bottom scrolls its children into view, but never the branch itself out at the top
-- Branches people opened stay open while the panel is open. The next time it starts again from the current choice
-- Children in the order of the business (by sales, by account number), not by alphabet
-- Search: every word must occur in the path, and at least one in the name itself. Parents of a match are shown in grey and opened, and can still be chosen. A matching branch stays folded and can be opened
-- Clearing the search folds everything back as it was before
-- Never list a match without its parents: Shoes exists three times here
-- Load up to a few hundred entries at once. Above that, load a branch when it is opened, with grey rows and Try again as in column by column
-
-**States**
-
-- Partial: opened on the way to the current choice
-- Collapsed: nothing chosen yet, only the top level
-- Searching: parents grey, matches marked, 3 found at the end of the search line
-- No match: No category matches “qqq”. Check the spelling, or clear the search and look by department
-- Ends only: pressing a branch opens it, and the tick only ever stands at the last level
-- Error on save: red border and what to choose under the field
-
-**Keyboard**
-
-- Enter, Space or Down on the field: open, focus on the current choice
-- Down and Up: next and previous visible row
-- Right: open the branch, then go to its first child
-- Left: close the branch, then go to the parent
-- Enter or Space: choose, or open where only ends count
-- Home and End: first and last visible row. *: open all branches of this level
-- Any letter: goes to the search. Down goes from the search to the first match, and Enter takes it when there is only one
-- Escape: first clears the search, then closes without a change
-- Tab: closes and goes to the next field
-
-**On a phone**
-
-The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 px high, the arrow has a target of 40 by 44 px, and the indent is 18 px, so that four levels fit beside a count. Long names wrap. The keyboard only comes up when the search is pressed.
-
-**Accessibility**
-
-- role=tree with treeitems, aria-level, aria-expanded and aria-selected. One item can be reached with Tab
-- Item names carry the number: Cookware, 62 products
-- The arrow is only for the pointer; the keyboard uses Left and Right on the row itself
-- The number of matches and the reach of the choice are announced: Home and kitchen, Cookware. 62 products, everything in cookware
-
-**Wording**
-
-- Say what a level covers: 250 products, everything in home and kitchen
-- Before the first choice: Any level can be chosen
-- The number beside a row is always the same thing (products). Say which in the line under the field
-
-**The same job elsewhere**
-
-- phone: The same tree in a tall sheet. From four levels on, or with long names, one level per screen is easier: see column by column.
-- tablet: A panel beside the form that can stay open while other fields are filled in.
-- tv: Two columns: branches left, their children right. The first row on the right is All cookware.
-- terminal: Arrow keys as here, with + and - before the names. A slash starts the search.
-- voice: Say the name. If it exists more than once, the answer offers the parents: shoes for women, men or children?.
-
-**Also consider**
-
-- Cascading select (`selects/column-by-column`): Pick a level and the next one opens in a column beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/column-by-column.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/column-by-column.jpg)
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Checkbox dropdown (`multi-selects/ticks-with-a-count`): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
-- trees-reordering/folders-that-open (not in the index yet)
-- tree-tables (not in the index yet)
+A folder tree inside a dropdown; pick any level, wide or exact. Best for: Departments, regions, categories and accounts, where the answer may be wide or exact. Avoid when: More than five levels, or hundreds of children in one branch. In the test: Quick once you know that the arrow opens and the name chooses. Until then the first press can pick far too much.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/selects/tree-in-a-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/tree-in-a-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/tree-in-a-list.html)
 
 ## Pitfalls
 
@@ -530,53 +68,33 @@ The same tree in a sheet of 80% of the screen, with search on top. Rows are 48 p
 - A home-made list that ignores typing, Home, End and Escape
 - Changing the options of a second field without saying so when the first one changes
 
-## Small variations
+## Test results
 
-Not separate options. Vary these yourself.
+agent-driven browser session (Chromium), same goals on every option, each on the option's own list. Presses count clicks, taps and command keys from the closed field, not typed letters or scrolling. The keys-only goal starts with the focus on the field and was done at 1280 only. First press right means the first press inside the list. Rows were pressed partly by position, partly by name. The open list of the native select is drawn by the operating system: this browser could neither show it nor press in it, so its two mouse and touch goals have no result., 2026-12-28. Tests were done by agents, not by people.
 
-- A flag, icon or avatar at the start of each row
-- Group headings, or the last three used on top
-- A last row that does something else, such as Add a shipping method, set apart by a line
-- A None row, only where having nothing is a real answer
-- Compact height for toolbars and table cells
-- The list as wide as the field, or as wide as its longest name
-- The tick at the start or at the end of the row
-- Columns that open on hover as well as on press
-- A drawn list with names only, where the system list must match the brand
+- Best for Plain names such as country, unit or payment terms: **Native select**. The value changed with a few typed letters and no press, and it needs no code of your own. Its open list could not be tested here.
+- Best for Options that differ in price, time or availability: **Select with descriptions**. Two presses for every ordinary change at both widths, no wrong turns, and the reason for the closed option was readable before pressing it.
+- Best for A status or owner on a details page: **Inline select**. Two presses changed and saved it, one more undid it, and a refused change put itself back.
+- Best for Three levels on a wide screen where only the last one counts: **Cascading select**. No wrong turns, and looking around never changed the choice. On a phone a far branch took six presses.
+- Best for A whole branch can be the answer, or three levels on a phone: **Tree select**. A far branch took four presses on a phone against six in the columns. The price was one wrong turn at each width: a name chooses, it does not open.
 
-## Used in
+Goals:
+1. That is the wrong one. Swap it for a different one.
+2. Look at what else there is, then leave everything as it was.
+3. You know the word. Do the swap with the keys only.
+4. Get one that sits far away from the one picked now.
+5. Hard: what you want cannot be had. Find out why and end up with the next best.
 
-- form-layouts (not in the index yet)
-- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
-- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
-- Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
-- product-editors (not in the index yet)
-- booking-screen (not in the index yet)
-- accounting-screen (not in the index yet)
-- logistics-screen (not in the index yet)
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Native select | 3/3 | 0.7 | 3/3 | 6.3 | 1/1 | 2 | 1/1 | 5 | 0 |
+| Select with descriptions | 5/5 | 2.4 | 5/5 | 6.6 | 4/4 | 2.3 | 4/4 | 6.8 | 0 |
+| Inline select | 5/5 | 2.2 | 5/5 | 6.8 | 4/4 | 2.3 | 4/4 | 6.8 | 0 |
+| Cascading select | 5/5 | 3 | 5/5 | 6.4 | 4/4 | 4.5 | 4/4 | 5.3 | 0 |
+| Tree select | 5/5 | 3.8 | 4/5 | 5.6 | 4/4 | 4 | 3/4 | 5.3 | 2 |
 
-## Goes with
+## Often used with it
 
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
-- Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
-- Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md)
-- Multi-selects and tag inputs (`multi-selects`): Let someone pick several things from a list, and see what they picked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
-- saving-changes (not in the index yet)
-- Details and inline editing (`description-lists`): Show the details of one record, and let people correct them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md)
+[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md)
 
-## Sources
-
-- [Select](https://design-system.service.gov.uk/components/select/), GOV.UK Design System. A last resort in public services because some people find it very hard to use; ask a narrower question first; do not pre-select an answer to a question
-- [Select-Only Combobox Example](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/), W3C WAI. Moving through the list does not change the value; Enter, Space or Tab does, Escape keeps the old one; typed letters jump
-- [Drop-Down Usability: When You Should (and Shouldn't) Use Them](https://baymard.com/research-articles/drop-down-usability), Baymard Institute. Drop-downs suit neither fewer than five nor more than ten options; radio buttons, open text or a detected value do better there
-- [Listboxes vs. Dropdown Lists](https://www.nngroup.com/articles/listbox-dropdown/), Nielsen Norman Group. Standalone radio buttons for a small number of options, a list from about five upwards
-- [Atlassian: select examples](https://atlassian.design/components/select/examples), Atlassian. Single, clearable, multiple and asynchronous selects
-- [Atlassian: inline edit usage](https://atlassian.design/components/inline-edit/usage), Atlassian. A value that is read first and edited in place, meant for fields outside a form, with the same type and size in both views
-- [Ant Design select documentation (source)](https://raw.githubusercontent.com/ant-design/ant-design/master/components/select/index.en-US.md), Ant Design. Custom option rows and option groups; radio buttons recommended under five options
-- [Ant Design cascader documentation (source)](https://raw.githubusercontent.com/ant-design/ant-design/master/components/cascader/index.en-US.md), Ant Design. Levels in one floating layer, opened by click or hover, with search, unavailable options, loading per level, and a switch that lets any level count
-- [Ant Design tree select documentation (source)](https://raw.githubusercontent.com/ant-design/ant-design/master/components/tree-select/index.en-US.md), Ant Design. A tree in a select, folded unless told otherwise, with search and branches that load when opened
-- [Tremor documentation index](https://www.tremor.so/docs/getting-started/installation), Tremor Labs. Lists a select built on the system list next to a drawn one
-- [Tremor Blocks: filterbar](https://blocks.tremor.so/blocks/filterbar), Tremor Labs. Options that carry an explanation
-- [Mantine documentation index](https://mantine.dev/llms.txt), Mantine. Lists both a cascader and a tree select
-- [KendoReact components index](https://www.telerik.com/kendo-react-ui/components/), Progress Telerik. Lists a drop-down tree
-- [Tree View Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/), W3C WAI. Items that have children open and close; arrow keys move, open and close; a visible mark shows where the keyboard is
+Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=selects. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/selects.json

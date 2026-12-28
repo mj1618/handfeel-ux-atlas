@@ -76,7 +76,7 @@ const RULES = {
     const t = v.trim();
     if (!t.includes('@')) return { text: 'Add the @ and what comes after it.' };
     if (t.startsWith('@')) return { text: 'Add the part before the @.' };
-    if (/\s/.test(t)) return { text: 'Take out the space.', fix: [`Use ${t.replace(/\s/g, '')}`, t.replace(/\s/g, '')] };
+    if (/\s/.test(t)) return { text: 'Take out the space.', fix: ((x) => [`Use ${x}`, x])(t.replace(/\s/g, '').replace(/\.(con|cmo|ocm)$/, '.com')) };
     if (!/@[^@.]+(\.[^@.]+)+$/.test(t)) return { text: 'Add the ending, such as .com' };
     if (/\.(con|cmo|ocm)$/.test(t)) return { text: 'That ending does not exist.', fix: [`Use ${t.replace(/\.\w+$/, '.com')}`, t.replace(/\.\w+$/, '.com')] };
   } },
@@ -104,6 +104,7 @@ function paint(id, p, tick = true) {
   const by = [p && `${id}-err`, help && !p && help.id].filter(Boolean).join(' ');
   by ? input.setAttribute('aria-describedby', by) : input.removeAttribute('aria-describedby');
 }
+const atEnd = (i) => { i.focus(); if (i.type === 'text') i.setSelectionRange(i.value.length, i.value.length); }; // the cursor waits behind what is there, ready to add the missing part
 const wrong = () => ORDER.filter((id) => el(id).hasAttribute('aria-invalid'));
 let sentOnce = false;
 function count() { const n = wrong().length, l = el('left'); l.hidden = !sentOnce || !n; l.textContent = n === 1 ? '1 answer still needs fixing' : `${n} answers still need fixing`; }
@@ -134,7 +135,7 @@ form.addEventListener('submit', (e) => {
   e.preventDefault(); const b = el('send'); if (b.getAttribute('aria-busy')) return;
   sentOnce = true; ORDER.forEach((id) => { const p = problem(id, true); if (p || el(id).hasAttribute('aria-invalid')) paint(id, p); }); count();
   const first = wrong()[0];
-  if (first) { el(first).focus(); el(first).closest('.ui-field').scrollIntoView({ block: 'nearest' }); return ui.say(el('left').textContent); }
+  if (first) { atEnd(el(first)); el(first).closest('.ui-field').scrollIntoView({ block: 'nearest' }); return ui.say(el('left').textContent); }
   b.setAttribute('aria-busy', 'true');
   setTimeout(() => { b.removeAttribute('aria-busy');
     /* Only the server knows this one. It lands beside the field like any other. */

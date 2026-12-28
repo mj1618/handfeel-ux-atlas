@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New project: form with live summary</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-crumbs a { padding-block: 2px; }
+  /* what gets focus is never under a bar that stays */
+  html { scroll-padding-block: 16px 88px; } @media (max-width: 860px) { html { scroll-padding-block: 72px 96px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 560px) 400px; justify-content: center; gap: var(--sp-6) var(--sp-16); align-items: start; }
+  .two > .ui-pagehead { grid-column: 1 / -1; }
+  .form { display: grid; gap: var(--sp-8); }
+  .form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .form legend { padding: 0; margin-bottom: var(--sp-3); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .end { margin-left: auto; }
+  .size { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+  .sum { position: sticky; top: var(--sp-6); }
+  .plan { display: block; width: 100%; height: 176px; background: var(--bg); border-bottom: 1px solid var(--line); border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; }
+  .plan .stage { fill: var(--accent); } .plan .is-blank { fill: none; stroke: var(--line-field); stroke-dasharray: 4 4; }
+  .plan .week { stroke: var(--line); stroke-width: 1; } .plan text { fill: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; } .plan .name { fill: var(--text); }
+  .sum .ui-card__body { display: grid; gap: var(--sp-4); }
+  .sum h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+  .sum .ui-totals { gap: 10px var(--sp-4); } .sum .ui-totals dd { display: flex; justify-content: flex-end; gap: 8px; }
+  .sum .ui-totals small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sum .ui-totals > dt { color: var(--text); } .sum .ui-totals > .is-open, .sum .ui-totals > .is-open + dd { color: var(--text-muted); }
+  .move { color: var(--accent); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; animation: go 4s var(--ease-out) forwards; } @keyframes go { 85% { opacity: 1; } to { opacity: 0; } }
+  .when { display: grid; gap: 2px; padding: 0; margin: 0; } .when b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; }
+  .bar { display: none; }
+  @media (max-width: 1080px) { .two { gap: var(--sp-6) var(--sp-8); grid-template-columns: minmax(0, 1fr) 340px; } }
+  @media (max-width: 860px) {
+    .topped { display: none !important; } .two { grid-template-columns: minmax(0, 1fr); } .side { display: none; } main.ui-page { padding-bottom: 96px; }
+    .bar { position: fixed; inset: auto 0 0; z-index: 4; display: flex; align-items: center; gap: var(--sp-3); padding: 10px var(--sp-4) calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line-press); background: var(--surface); }
+    .bar__what { flex: 1; min-width: 0; display: grid; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; min-height: 44px; } .bar__what b { font-size: 18px; line-height: 24px; letter-spacing: -.012em; } .bar__what > span { display: flex; align-items: center; gap: 2px; font-size: var(--fs-13); color: var(--text-muted); }
+    dialog .sum { position: static; border: 0; background: none; } dialog .sum .ui-card__body { padding: var(--sp-4) 0 0; } dialog .plan { border: 0; border-radius: var(--r-lg); } dialog .sum .go { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#projects"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">L</span>Lakeside Studio</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#projects" aria-current="page">Projects</a><a class="ui-tab" href="#quotes">Quotes</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#team">Team</a></nav><div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--5" role="img" aria-label="Signed in as Priya Nair">PN</span></div></header>
+<header class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-leave aria-label="Back to projects"><i data-ui-icon="arrow-left"></i></button><span class="ui-truncate" id="back-title">New project</span></header>
+<main class="ui-page"><div class="two">
+<div class="ui-pagehead topped"><nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs"><li><a href="#projects" data-leave>Projects</a></li><li aria-current="page" id="crumb">New project</li></ol></nav><div class="ui-pagehead__title"><h1>New project</h1></div></div>
+<form class="form" id="form" novalidate aria-label="New project">
+  <fieldset id="f-type"><legend>Type</legend><div class="ui-choices--list"><label class="ui-choice"><input class="ui-radio" type="radio" name="type" value="web"><span class="ui-choice__text"><span>Website</span><span class="ui-small ui-muted">$140 a page</span></span><span class="ui-num ui-muted end">$2,400</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="type" value="store"><span class="ui-choice__text"><span>Online store</span><span class="ui-small ui-muted">$160 a page</span></span><span class="ui-num ui-muted end">$4,200</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="type" value="app"><span class="ui-choice__text"><span>Mobile app</span><span class="ui-small ui-muted">$240 a screen. The app team is free from 1 Feb</span></span><span class="ui-num ui-muted end">$7,500</span></label></div><p class="ui-error" id="type-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></fieldset>
+  <fieldset><legend>Size</legend><div class="size">
+    <div class="ui-field"><label class="ui-label" for="pages">Pages or screens</label><input class="ui-input ui-input--num" id="pages" inputmode="numeric" autocomplete="off" aria-describedby="pages-h pages-e"><p class="ui-help" id="pages-h">1 to 60</p><p class="ui-error" id="pages-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="langs">Languages</label><input class="ui-input ui-input--num" id="langs" inputmode="numeric" autocomplete="off" aria-describedby="langs-h langs-e"><p class="ui-help" id="langs-h">1 to 5, the first is included</p><p class="ui-error" id="langs-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div></fieldset>
+  <fieldset id="f-support"><legend>Support for the first year</legend><div class="ui-choices--list"><label class="ui-choice"><input class="ui-radio" type="radio" name="support" value="mail"><span class="ui-choice__text"><span>Email only</span><span class="ui-small ui-muted">Answer within two working days</span></span><span class="ui-num ui-muted end">Included</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="support" value="phone"><span class="ui-choice__text"><span>Phone and email</span><span class="ui-small ui-muted">Answer the same day</span></span><span class="ui-num ui-muted end">$600</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="support" value="any"><span class="ui-choice__text"><span>Any time</span><span class="ui-small ui-muted">Also evenings and weekends</span></span><span class="ui-num ui-muted end">$1,400</span></label></div><p class="ui-error" id="support-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></fieldset>
+  <fieldset><legend>Extras</legend><div class="ui-choices--list"><label class="ui-choice"><input class="ui-check" type="checkbox" name="extra" value="copy"><span class="ui-choice__text"><span>Copywriting</span><span class="ui-small ui-muted">We write the text</span></span><span class="ui-num ui-muted end">$980</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="extra" value="logo"><span class="ui-choice__text"><span>New logo</span></span><span class="ui-num ui-muted end">$620</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" name="extra" value="train"><span class="ui-choice__text"><span>Staff training</span><span class="ui-small ui-muted">Half a day, up to six people</span></span><span class="ui-num ui-muted end">$280</span></label></div></fieldset>
+  <fieldset><legend>Who it is for</legend><div class="ui-field"><label class="ui-label" for="who">Customer</label><div class="ui-combo" data-ui-combo data-ui-create="Add “{}” as a new customer"><div class="ui-control"><input class="ui-input" id="who" aria-describedby="who-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers"><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--1">MD</span><span class="ui-two"><span>Maple Street Dental</span><small>Customer since 2024</small></span></div><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--2">OA</span><span class="ui-two"><span>Okafor Accounting</span><small>6 projects</small></span></div><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--3">BP</span><span class="ui-two"><span>Bellbird Primary School</span><small>3 projects</small></span></div><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--5">JC</span><span class="ui-two"><span>Juniper Café</span><small>2 projects</small></span></div><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--4">FN</span><span class="ui-two"><span>Fitzgerald-Nakamura Property Management Group</span><small>New in December</small></span></div><div class="ui-option" role="option"><span class="ui-avatar ui-avatar--sm ui-avatar--6">HG</span><span class="ui-two"><span>Harrow Street Gym</span><small>1 project</small></span></div></div></div><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></fieldset>
+</form>
+<aside class="side" id="side" aria-label="Summary"><div class="ui-card sum" id="sum"><svg class="plan" id="plan" viewBox="0 0 400 176" role="img" aria-label="Schedule"></svg><div class="ui-card__body"><h2 id="what"></h2><dl class="ui-totals" id="lines"></dl><p class="when" id="when"></p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block go" type="submit" form="form">Create project</button><p class="ui-small ui-muted go" style="margin:-8px 0 0" id="need"></p></div></div></aside>
+</div></main>
+<div class="bar"><button class="bar__what" type="button" id="more" aria-haspopup="dialog"><b class="ui-num" id="bar-sum"></b><span><span id="bar-when"></span><i data-ui-icon="chevron-up sm"></i></span></button><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit" form="form">Create project</button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet"><button class="ui-sheet__grip" type="button" data-ui-close></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Summary</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="sheet-in"></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], by = (id) => document.getElementById(id);
+  const holder = (id) => by(id).closest('[data-ui-date], [data-ui-combo]');
+  const num = (s) => parseFloat(String(s).replace(/[$,\s]/g, '')) || 0;
+  /* A field is read and filled the same way, whatever it is made of. */
+  const read = (id) => { const h = holder(id); return h?.matches('[data-ui-date]') ? h.uiValue ?? '' : by(id).value.trim(); };
+  const fill = (id, v) => { const h = holder(id); if (h) h.uiSet(v || (h.matches('[data-ui-date]') ? '' : null)); else by(id).value = v; };
+  const strayDate = (id) => { const h = holder(id), d = ui.date.fromIso(h.uiValue); return by(id).value.trim() !== (d ? ui.date.text(d) : ''); };
+  function fault(id, message) {
+    const input = by(id), p = by(id + '-e'), f = input.closest('.ui-field');
+    if (message) { input.setAttribute('aria-invalid', true); $('span', p).textContent = message; $$('.ui-error', f).forEach((x) => { if (x !== p) x.hidden = true; }); }
+    else input.removeAttribute('aria-invalid');
+    p.hidden = !message;
+  }
+  const dateWords = (v) => { const d = ui.date.fromIso(v); return d ? ui.date.DAYS[d.getDay()].slice(0, 3) + ' ' + ui.date.text(d) : ''; };
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-money]') && e.target.value.trim() && !isNaN(num(e.target.value)) && /\d/.test(e.target.value)) e.target.value = num(e.target.value).toLocaleString('en-AU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+
+  /* name, fixed price, price a page, working days, first day */
+  const TYPE = { web: ['Website', 2400, 140, 10, '2027-01-11'], store: ['Online store', 4200, 160, 15, '2027-01-11'], app: ['Mobile app', 7500, 240, 25, '2027-02-01'] };
+  const SUPPORT = { mail: ['Email support', 0], phone: ['Phone and email support', 600], any: ['Support at any time', 1400] }, EXTRA = { copy: ['Copywriting', 980, 3], logo: ['New logo', 620, 2], train: ['Staff training', 280, 1] }, WORDS = 35;
+  const pick = (n) => $('[name=' + n + ']:checked')?.value, size = (id, lo, hi) => { const raw = by(id).value.trim(), n = num(raw); return !raw ? null : /^\d+$/.test(raw) && n >= lo && n <= hi ? n : NaN; };
+  const nice = (n) => n.toLocaleString('en-AU'), many = (n, one) => n + ' ' + one + (n === 1 ? '' : 's');
+  /* Working days: no weekends, and Tue 26 Jan is a holiday */
+  const after = (from, days) => { let d = ui.date.fromIso(from); while (days > 0) { d = ui.date.addDays(d, 1); if (d.getDay() % 6 && ui.date.iso(d) !== '2027-01-26') days--; } return d; };
+  function work() {
+    const kind = pick('type'), t = TYPE[kind], f = SUPPORT[pick('support')], P = size('pages', 1, 60), G = size('langs', 1, 5), xs = $$('[name=extra]:checked').map((x) => EXTRA[x.value]), unit = kind === 'app' ? 'screen' : 'page', lines = [];
+    lines.push(['type', t ? t[0] : 'Type', t ? '' : 'Choose one', t ? t[1] : null]);
+    lines.push(['pages', P ? many(P, unit) : 'Pages', !P ? 'Needs a number' : t ? '$' + t[2] + ' each' : 'Needs a type', t && P ? t[2] * P : null]);
+    lines.push(['langs', G ? many(G, 'language') : 'Languages', !G ? 'Needs a number' : G === 1 ? '' : P ? '$' + WORDS + ' a ' + unit + ' for each extra one' : 'Needs the pages', G === 1 ? 0 : G && P ? WORDS * P * (G - 1) : null]);
+    lines.push(['support', f ? f[0] : 'Support', f ? '' : 'Choose one', f ? f[1] : null]);
+    xs.forEach((x) => lines.push([x[0], x[0], '', x[1]]));
+    const open = lines.some((l) => l[3] === null), sum = lines.reduce((a, l) => a + (l[3] ?? 0), 0), from = t?.[4] ?? '2027-01-11';
+    const days = t && P && G ? t[3] + Math.ceil(P / 3) + (G - 1) * 3 + xs.reduce((a, x) => a + x[2], 0) : 0;
+    return { t, f, P, G, unit, lines, open, sum, days, from, ready: days ? after(from, days - 1) : null };
+  }
+  /* The schedule: design, build and check, one after the other, over the weeks it takes */
+  function draw(w) {
+    const x0 = 72, wide = 304, known = !!w.days, day = 864e5; let s = '', at = 0;
+    const first = ui.date.fromIso(w.from), all = known ? Math.round((w.ready - first) / day) + 1 : 1, k = wide / all, d1 = Math.max(1, Math.round(w.days * .25)), d3 = Math.max(1, Math.round(w.days * .2)), parts = [['Design', d1], ['Build', w.days - d1 - d3], ['Check', d3]];
+    if (known) for (let d = 7; d < all; d += 7) s += '<path class="week" d="M' + (x0 + d * k) + ' 20V130"/>';
+    parts.forEach(([name, n], i) => {
+      const y = 30 + i * 34; s += '<text class="name" x="20" y="' + (y + 14) + '">' + name + '</text>';
+      if (!known) { s += '<rect class="is-blank" x="' + (x0 + i * 101) + '" y="' + y + '" width="100" height="20" rx="4"/>'; return; }
+      const a = Math.round((after(w.from, at) - first) / day), b = Math.round((after(w.from, at + n - 1) - first) / day) + 1; at += n;
+      s += '<rect class="stage" x="' + (x0 + a * k) + '" y="' + y + '" width="' + Math.max(3, (b - a) * k - 1) + '" height="20" rx="4"/>';
+    });
+    s += known ? '<text x="' + x0 + '" y="156">' + ui.date.text(first, false) + '</text><text x="376" y="156" text-anchor="end">' + ui.date.text(w.ready, false) + '</text>' : '<text x="' + x0 + '" y="156">Dates come with the type and the size</text>';
+    by('plan').innerHTML = s; by('plan').setAttribute('aria-label', known ? 'Schedule: design, build and check, from ' + ui.date.text(first, false) + ' to ' + ui.date.text(w.ready, false) : 'Schedule, no dates yet');
+  }
+  let was = {}, tried = false, said;
+  function paint(quiet) {
+    const w = work(), now = {}, cash = (n) => '$' + nice(Math.round(n));
+    draw(w);
+    by('what').textContent = (w.t ? w.t[0] : 'New project') + (w.P ? ', ' + many(w.P, w.unit) : '');
+    const cell = ([k, name, sub, n]) => { now[k] = n; const d = !quiet && n !== null && k in was && was[k] !== null ? Math.round(n - was[k]) : 0; return '<dt class="' + (n === null ? 'is-open' : '') + '">' + name + (sub ? '<small>' + sub + '</small>' : '') + '</dt><dd>' + (d ? '<span class="move">' + (d > 0 ? '+' : '−') + cash(Math.abs(d)) + '</span>' : '') + '<span class="ui-num">' + (n === null ? '–' : n ? cash(n) : 'Included') + '</span></dd>'; };
+    const total = w.open ? w.sum : w.sum * 1.1, shown = w.sum ? cash(total) : '–';
+    by('lines').innerHTML = w.lines.map(cell).join('') + (w.open ? '' : '<dt>Tax, 10%</dt><dd><span class="ui-num">' + cash(w.sum * .1) + '</span></dd>') + '<div class="ui-totals__sum"><dt>' + (w.open ? 'So far, before tax' : 'Total with tax') + '</dt><dd class="ui-num">' + shown + '</dd></div>';
+    const wait = w.from === '2027-02-01' ? 'We start Mon 1 Feb, when the app team is free.' : 'We start Mon 11 Jan.';
+    by('when').innerHTML = w.days ? '<b>Ready ' + dateWords(ui.date.iso(w.ready)) + '</b><span class="ui-small ui-muted">' + wait + '</span>' : '<b class="ui-muted">No ready date yet</b>';
+    by('bar-sum').textContent = w.sum ? cash(total) : 'No price yet'; by('bar-when').textContent = !w.sum ? 'choose a type and size' : w.open ? 'so far, before tax' : 'ready ' + ui.date.text(w.ready, false);
+    by('more').setAttribute('aria-label', 'Summary, ' + by('bar-sum').textContent + ', ' + by('bar-when').textContent);
+    was = now;
+    const p = problems(w), names = Object.values(p).map((x) => x[1]); by('need').textContent = names.length ? 'Still needed: ' + names.join(', ') + '.' : ''; by('need').hidden = !names.length;
+    for (const id of ['pages', 'langs']) fault(id, Number.isNaN(w[id === 'pages' ? 'P' : 'G']) || tried ? p[id]?.[0] : null);
+    for (const id of ['type', 'support']) { by(id + '-e').hidden = !(tried && p[id]); if (p[id]) $('span', by(id + '-e')).textContent = p[id][0]; }
+    fault('who', tried ? p.who?.[0] : null);
+    if (!quiet) { clearTimeout(said); said = setTimeout(() => ui.say((w.open ? 'So far ' : 'Total ') + (w.sum ? cash(total) : 'no price') + (w.ready ? ', ready ' + ui.date.text(w.ready, false) : '')), 900); }
+    return p;
+  }
+  function problems(w) {
+    const p = {}; if (!w.t) p.type = ['Choose a type', 'type'];
+    if (!w.P) p.pages = [w.P === null ? 'Enter the number' : num(by('pages').value) > 60 ? 'Up to 60. For more, ask for a quote' : 'Enter 1 to 60', 'pages'];
+    if (!w.G) p.langs = [w.G === null ? 'Enter the number' : 'Enter 1 to 5', 'languages'];
+    if (!w.f) p.support = ['Choose the support', 'support']; if (!read('who')) p.who = ['Choose the customer, or type a new name', 'customer'];
+    return p;
+  }
+  /* A size counts when the field is left or after a short stop, so that typing 12 never shows the price of 1 */
+  let rest; by('form').addEventListener('input', (e) => { clearTimeout(rest); if (e.target.matches('#pages, #langs')) rest = setTimeout(paint, 600); else if (!e.target.matches('#who')) paint(); });
+  by('form').addEventListener('change', (e) => { if (e.target.matches('#pages, #langs')) { clearTimeout(rest); paint(); } }); by('form').addEventListener('ui:change', () => paint());
+  by('form').addEventListener('submit', (e) => {
+    e.preventDefault(); tried = true; const p = paint(true), first = Object.keys(p)[0];
+    if (first) { const el = by(first) ?? $('[name=' + first + ']'); el.closest('fieldset').scrollIntoView({ block: 'center' }); return el.focus({ preventScroll: true }); }
+    const keep = snap(), t = by('lines').querySelector('.ui-totals__sum dd').textContent;
+    tried = false; set({}); scrollTo(0, 0); ui.toast('P-1064 created for ' + keep.who + ', ' + t, { action: 'Undo', ms: 10000, onAction: () => set(keep) });
+  });
+  const snap = () => ({ type: pick('type'), support: pick('support'), pages: by('pages').value, langs: by('langs').value, extra: $$('[name=extra]:checked').map((x) => x.value), who: read('who') });
+  const set = (v) => { $$('#form input[type=radio]').forEach((r) => { r.checked = v[r.name] === r.value; }); $$('[name=extra]').forEach((x) => { x.checked = !!v.extra?.includes(x.value); }); by('pages').value = v.pages ?? ''; by('langs').value = v.langs ?? ''; fill('who', v.who ?? ''); paint(true); };
+  $$('[data-leave]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); const v = snap(); tried = false; set({}); ui.toast('This project was not saved', { kind: 'info', action: 'Bring it back', ms: 10000, onAction: () => set(v) }); }));
+  /* Phone: the same summary, lifted into a sheet */
+  by('more').onclick = () => { by('sheet-in').append(by('sum')); ui.open('sheet', by('more')); };
+  by('sheet').addEventListener('close', () => by('side').append(by('sum')));
+  matchMedia('(min-width: 861px)').addEventListener('change', (m) => m.matches && by('sheet').open && ui.close('sheet'));
+
+  const EXAMPLES = { empty: {}, partial: { type: 'web', pages: '12', langs: '1' }, complete: { type: 'web', pages: '12', langs: '2', support: 'phone', extra: ['train'], who: 'Maple Street Dental' }, 'too-many': { type: 'app', pages: '80', langs: '1', support: 'mail', who: 'Juniper Café' } };
+  set(EXAMPLES[ui.state] ?? EXAMPLES.complete);
+});
+</script>
+</body>
+</html>

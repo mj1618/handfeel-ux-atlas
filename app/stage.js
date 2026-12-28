@@ -76,7 +76,7 @@ export function createStage(el, { v, theme, width = 'desktop', drag = true, onWi
       e.preventDefault(); custom = Math.round(Math.max(320, Math.min(room(), box.offsetWidth + d))); measure();
     });
   }
-  const watch = new ResizeObserver(() => { last = ''; lay(); }); watch.observe(el);
+  const watch = new ResizeObserver(() => requestAnimationFrame(() => { last = ''; lay(); })); watch.observe(el);
   lay();
   return {
     load, set, get loaded() { return !!frame; },

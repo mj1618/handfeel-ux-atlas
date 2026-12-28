@@ -50,12 +50,18 @@
   .today { position: fixed; z-index: 4; left: 50%; bottom: var(--sp-6); translate: -50% 0; box-shadow: var(--shadow); border-color: transparent; }
   @media (max-width: 760px) {
     .split, .split.by-name { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .split:not(.by-name) #index { display: none; }
+    /* The days become one row above the list that scrolls sideways */
+    .split:not(.by-name) { gap: var(--sp-3); }
+    .split:not(.by-name) #index { position: static; grid-column: 1; min-width: 0; margin-inline: calc(var(--sp-4) * -1); }
+    .split:not(.by-name) #groups { grid-row: 2; }
+    .days { display: flex; gap: 0; overflow-x: auto; padding-inline: var(--sp-2); scrollbar-width: none; }
+    .days li { flex: none; }
+    .days button { min-height: 44px; gap: 6px; white-space: nowrap; }
     .split.by-name { grid-template-columns: minmax(0, 1fr) 44px; }
     #groups { margin-inline: calc(var(--sp-4) * -1); border-inline: 0; border-radius: 0; }
     .by-name #groups { margin-right: 0; border-right: 1px solid var(--line); }
     .by-name #index { margin-right: calc(var(--sp-4) * -1); width: calc(44px + var(--sp-4)); top: var(--sp-2); }
-    #sort { width: 100%; } #sort button { flex: 1; }
+    #sort { width: 100%; } #sort button { flex: 1; min-height: 44px; }
   }
   @media (min-width: 761px) { .today { display: none; } }
   @media (min-width: 641px) and (max-width: 760px) { #groups { margin-inline: calc(var(--sp-8) * -1); } .by-name #groups { margin-right: 0; } }
@@ -224,7 +230,7 @@ $('index').addEventListener('click', (e) => {
   jump(groups.findIndex((g) => g.id === b.dataset.to));
   $(b.dataset.to).focus({ preventScroll: true, focusVisible: e.detail === 0 });
 });
-$('today').onclick = (e) => { scrollTo({ top: 0, behavior: 'instant' }); $('day-0').focus({ preventScroll: true, focusVisible: e.detail === 0 }); };
+$('today').onclick = (e) => { scrollTo({ top: 0, behavior: 'instant' }); $('index').querySelector('.days').scrollLeft = 0; $('index').querySelector('.days').scrollLeft = 0; $('day-0').focus({ preventScroll: true, focusVisible: e.detail === 0 }); };
 $('sort').addEventListener('ui:change', (e) => { by = e.detail.value; asked = -1; scrollTo(0, 0); paint(); });
 
 /* The strip is one control: press a letter, or slide along it. A letter nobody has goes on to the next one. */

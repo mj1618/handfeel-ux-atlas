@@ -3,7 +3,7 @@ import { createStage, widthButtons } from './stage.js';
 import { loadDetails, loadSpecialist, tested, toUrl } from './webdata.js';
 import { buildFrame } from './frames.js';
 import { icon } from './icons.js';
-import { esc, safeUrl } from './util.js';
+import { esc, safeUrl, ON } from './util.js';
 
 const list = (items) => (items?.length ? `<ul class="dash">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '');
 const words = (key) => key.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
@@ -38,9 +38,10 @@ export function createTypePage({ main, kit, type: t, theme, start, onPick, onCom
       <div id="notes"></div>
     </section>
     ${n > 1 ? `<section class="t-ways" id="ways"><h2>All ${n} ways</h2>
-    <ol class="grid t-all" style="--n:${n < 3 ? n : 3}">${t.variants.map((v) => `<li class="card plain" data-id="${v.id}">
+    <ol class="grid t-all" style="--n:${n < 3 ? n : 3}">${t.variants.map((v) => `<li class="card ${v.origin === 'original' ? 'twill' : 'plain'}" data-id="${v.id}">
       <div class="stage"></div>
-      <div class="cap"><h3><a href="${link(v)}" data-pick="${v.id}">${esc(v.name)}</a></h3><p class="sum">${esc(v.idea)}</p>${v.bestFor ? `<p class="good">Good for ${esc(lower(v.bestFor))}</p>` : ''}</div></li>`).join('')}</ol></section>` : ''}
+      <div class="cap"><h3><a href="${link(v)}" data-pick="${v.id}">${esc(v.name)}</a></h3>${v.origin === 'original' ? '<p class="kind">Original idea</p>' : ''}<p class="sum">${esc(v.idea)}</p>${v.bestFor ? `<p class="good">Good for ${esc(lower(v.bestFor))}</p>` : ''}</div></li>`).join('')}</ol></section>` : ''}
+    <section class="t-ways" id="devices" tabindex="-1" hidden></section>
     <div id="deep"></div></div>`;
   const $ = (s) => main.querySelector(s), live = $('#live'), notes = $('#notes'), deep = $('#deep'), state = $('.state');
 
@@ -75,10 +76,10 @@ export function createTypePage({ main, kit, type: t, theme, start, onPick, onCom
     const other = [...v.equivalents.map((e) => ({ ref: e.ref, form: kit.formName(e.formFactor), how: e.how })), ...v.from.map((f) => ({ ref: `${f.v.type.id}/${f.v.id}`, form: f.v.type.name, how: f.v.idea }))];
     const name = (e) => { const x = kit.find(e.ref, t); return x ? option(x.v ? `${x.t.id}/${x.v.id}` : x.t.id) : `<a href="./?c=${esc(e.ref)}" data-piece="${esc(e.ref)}">${esc(words(e.ref))}</a>`; };
     const col = (title, body) => (body ? `<div><h3>${title}</h3>${body}</div>` : '');
-    notes.innerHTML = `<div class="four">${col('Good for', v.bestFor && `<p>${esc(v.bestFor)}</p>`)}${col('Not so good when', v.avoidWhen && `<p>${esc(v.avoidWhen)}</p>`)}${col('You gain', list(gains))}${col('It costs', list(costs))}</div>
+    notes.innerHTML = `${v.newIdea ? `<div class="idea"><h3>The idea</h3><p>${esc(v.newIdea)}</p></div>` : ''}<div class="four">${col('Good for', v.bestFor && `<p>${esc(v.bestFor)}</p>`)}${col('Not so good when', v.avoidWhen && `<p>${esc(v.avoidWhen)}</p>`)}${col('You gain', list(gains))}${col('It costs', list(costs))}</div>
       ${r?.feel ? `<blockquote class="t-feel">${esc(r.feel)}</blockquote><p class="fine">${r.n ? `Goals reached ${r.reached} of ${r.n}. First press right ${r.first} of ${r.n}. Ease ${r.ease.toFixed(1)} of 7. ` : ''}Written by an AI agent that used it in a real browser.</p>` : ''}
       ${fold('How it behaves, in full', specHtml(v.spec))}
-      ${fold('The same on other devices', other.length ? `<ul class="same">${other.map((e) => `<li><b>${esc(e.form)}</b><span>${name(e)}${e.how ? `<br>${esc(e.how)}` : ''}</span></li>`).join('')}</ul>` : '')}
+      ${fold('Notes for other devices', other.length ? `<ul class="same">${other.map((e) => `<li><b>${esc(e.form)}</b><span>${name(e)}${e.how ? `<br>${esc(e.how)}` : ''}</span></li>`).join('')}</ul>` : '')}
       ${v.seenIn?.length ? `<p class="fine">Seen in ${v.seenIn.map(esc).join(', ')}</p>` : ''}`;
     const st = v.states ?? []; state.hidden = st.length < 2;
     state.querySelector('select').innerHTML = st.map((s, k) => `<option value="${k ? esc(s) : ''}">${esc(words(s))}</option>`).join('');
@@ -90,6 +91,18 @@ export function createTypePage({ main, kit, type: t, theme, start, onPick, onCom
   /* ---- How agents choose, the comparison and the background ---- */
   function table(head, rows, cls = '') {
     return `<table class="${cls}"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td data-label="${esc(head[i])}">${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  function paintDevices() {
+    const list = t.devices ?? [], box = $('#devices'); if (!list.length) return;
+    box.hidden = false;
+    box.innerHTML = `<h2>On other devices</h2><ol class="grid t-devices">${list.map((c) => `<li class="card plain"><div class="stage"></div><div class="cap"><h3><a href="./?c=${c.id}">${esc(ON[c.form] ?? c.form).replace(/^./, (l) => l.toUpperCase())}</a></h3><p class="kind">${esc(c.name)}</p><p class="sum">${esc(c.idea)}</p></div></li>`).join('')}</ol>`;
+    const stages = box.querySelectorAll('.stage'), frames = list.map((c, i) => {
+      const f = buildFrame({ viewport: c.viewport ?? kit.devices[c.form].viewport, formFactors: [c.form], form: c.form }, kit.devices[c.form]);
+      if (c.preview) { const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.src = c.preview; img.onerror = () => img.remove(); f.screen.prepend(img); } else f.screen.insertAdjacentHTML('afterbegin', '<span class="soon"><small>Picture on its way</small></span>');
+      stages[i].append(f.el); return f;
+    });
+    new ResizeObserver(() => requestAnimationFrame(() => frames.forEach((f, i) => f.fit(stages[i].clientWidth - 28, stages[i].clientHeight - 20, 1)))).observe(box);
+    if (location.hash === '#devices') box.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   function deepHtml() {
     const crit = t.compare?.criteria ?? [], results = t.variants.map((v) => tested(t, v.id)), any = results.some((r) => r?.n);
@@ -122,7 +135,7 @@ export function createTypePage({ main, kit, type: t, theme, start, onPick, onCom
   new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { near = true; stage.load(); o.disconnect(); } }, { rootMargin: '30% 0px' }).observe(live);
 
   pick(start || t.variants[0].id);
-  const ready = loadDetails(t).then(() => { paintNotes(); deep.innerHTML = deepHtml(); full = true; }, (err) => { console.error(err); deep.innerHTML = '<p>The rest did not load. Check your connection and <a href="">reload</a>.</p>'; });
+  const ready = loadDetails(t).then(() => { paintNotes(); deep.innerHTML = deepHtml(); paintDevices(); full = true; }, (err) => { console.error(err); deep.innerHTML = '<p>The rest did not load. Check your connection and <a href="">reload</a>.</p>'; });
   if (start) { pick(start, true); ready.then(() => { if (scrollY && Math.abs(live.getBoundingClientRect().top) < 200) live.scrollIntoView({ block: 'start', behavior: 'instant' }); }); }
 
   return {

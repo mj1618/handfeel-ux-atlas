@@ -128,6 +128,8 @@
   if (ui.state === 'ordered') { C[1].coming = C[1].again; C[1].done = `Ordered ${C[1].again}`; C[4].draft = false; C[4].live = true; C[4].done = 'Published'; }
   if (ui.state === 'working') { C[1].busy = 'main'; C[4].busy = 'main'; }
 
+  /* One message at a time: an old Undo must not undo something newer */
+  const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); };
   const needs = (c) => !c.coming && (c.draft || (c.again && c.stock < 6));
   const fact = (c) => c.draft ? '<span>Draft, not in the shop yet</span>' : c.coming ? `<span>${c.stock} in stock</span>` : stockOf(c);
   const beside = (c) => c.draft ? `${c.stock} in stock` : c.coming ? `${c.coming} due Mon 4 Jan` : c.lasts || `${c.sold} sold in 30 days`;
@@ -154,7 +156,7 @@
       const before = { draft: c.draft, live: c.live, coming: c.coming, done: '' };
       if (c.draft) { c.draft = false; c.live = true; c.done = 'Published'; } else { c.coming = c.again; c.done = `Ordered ${c.again}`; }
       redraw(c, '.done');
-      ui.toast(c.coming ? `Ordered ${c.again}: ${c.name}` : `Published: ${c.name}`, { action: 'Undo', onAction: () => { Object.assign(c, before); redraw(c, '[data-main]'); } });
+      note(c.coming ? `Ordered ${c.again}: ${c.name}` : `Published: ${c.name}`, { action: 'Undo', onAction: () => { Object.assign(c, before); redraw(c, '[data-main]'); } });
     }, 900);
   });
   $('#grid').addEventListener('change', (e) => {
@@ -168,13 +170,13 @@
     const what = e.target.closest('[data-do]')?.dataset.do, c = menuOf; if (!what || !c) return;
     if (what === 'open') location.hash = `product-${c.id}`;
     if (what === 'price') { $('#price-of').textContent = c.name; $('#amount').value = c.price; $('#price-e').hidden = true; $('#amount').removeAttribute('aria-invalid'); ui.open('price', $('[data-more]', cardOf(c))); $('#amount').select(); }
-    if (what === 'archive') { const at = C.indexOf(c), next = C[at + 1] || C[at - 1]; C.splice(at, 1); draw(); if (next) $('.name', cardOf(next)).focus({ preventScroll: true }); ui.toast(`Archived: ${c.name}`, { action: 'Undo', onAction: () => { C.splice(at, 0, c); draw(); $('.name', cardOf(c)).focus(); } }); }
+    if (what === 'archive') { const at = C.indexOf(c), next = C[at + 1] || C[at - 1]; C.splice(at, 1); draw(); if (next) $('.name', cardOf(next)).focus({ preventScroll: true }); note(`Archived: ${c.name}`, { action: 'Undo', onAction: () => { C.splice(at, 0, c); draw(); $('.name', cardOf(c)).focus(); } }); }
   });
   $('#price-form').addEventListener('submit', (e) => {
     const n = parseFloat($('#amount').value.replace(/[$,\s]/g, ''));
     if (!(n > 0)) { e.preventDefault(); $('#price-e').hidden = false; $('#amount').setAttribute('aria-invalid', 'true'); $('#amount').setAttribute('aria-describedby', 'price-e'); $('#amount').focus(); return; }
-    const c = menuOf, before = c.price; c.price = n; const real = P.find((p) => p.id === c.id); real.price = n; redraw(c, '[data-more]');
-    ui.toast(`${c.name} is now ${money(n)}`, { action: 'Undo', onAction: () => { c.price = real.price = before; redraw(c, '[data-more]'); } });
+    const c = menuOf, before = c.price; c.price = n; const real = P.find((p) => p.id === c.id); real.price = n; setTimeout(() => redraw(c, '[data-more]'));
+    note(`${c.name} is now ${money(n)}`, { action: 'Undo', onAction: () => { c.price = real.price = before; redraw(c, '[data-more]'); } });
   });
   draw();
   if (ui.state === 'menu') addEventListener('load', () => setTimeout(() => $$('[data-more]')[1].click(), 60));

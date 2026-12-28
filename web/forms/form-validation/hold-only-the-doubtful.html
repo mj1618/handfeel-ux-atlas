@@ -27,9 +27,9 @@
   .ask .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); }
   .ask .ui-input { width: 260px; height: var(--h-md); }
   .ask .ui-error { flex-basis: 100%; margin: 0; color: var(--bad); } .ask .ui-error .ui-icon { color: inherit; }
-  .said { display: flex; align-items: center; gap: var(--sp-2); min-height: 32px; margin-block: -6px; }
+  .said { display: flex; align-items: center; gap: var(--sp-2); align-self: start; min-height: 32px; margin-block: -6px; }
   .said .ui-icon { color: var(--text-muted); } .said.is-good .ui-icon { color: var(--good); }
-  .said .ui-btn { margin-left: var(--sp-2); } .said:focus { outline: 0; }
+  .said .ui-btn { margin-left: var(--sp-2); } .said:focus, h1:focus { outline: 0; }
   .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); } .tools h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); white-space: nowrap; } .tools .ui-control { width: 240px; }
   .tools h2 .ui-icon { display: inline; vertical-align: -4px; }
   .more { margin-top: var(--sp-2); }
@@ -67,11 +67,12 @@ let phase = 'ready', showAll = false, timer, clock = '10:42';
 
 function head() {
   const h = held().length, s = sent().length, out = all.filter((r) => r.state === 'out').length, going = all.filter((r) => r.state === 'decided').length, wait = all.filter((r) => r.state === 'waiting').length;
+  const way = going ? `, ${going} on the way` : '';
   el('run').hidden = phase !== 'running'; el('bar').value = 200 - wait;
   el('lead').textContent = phase === 'ready' ? 'Any that look wrong are held for you. The rest still go.'
-    : phase === 'running' ? `${s} of 200 sent${h ? `, ${h} held for you` : ''}`
-    : phase === 'stopped' ? `Stopped. ${s} sent, ${wait} not sent yet${h ? `, ${h} held for you` : ''}.`
-    : h ? `${s} sent today${going ? `, ${going} on the way` : ''}. ${h} held, because something looks wrong.` : going ? `${s} sent, ${going} on the way.` : `All 200 dealt with. ${s} sent${out ? `, ${out} left out` : ''}.`;
+    : phase === 'running' ? `${s} of 200 sent${way}${h ? `, ${h} held for you` : ''}`
+    : phase === 'stopped' ? `Stopped. ${s} sent${way}, ${wait} not sent yet${h ? `, ${h} held for you` : ''}.`
+    : h ? `${s} sent today${way}. ${h} held, because something looks wrong.` : going ? `${s} sent, ${going} on the way.` : `All 200 dealt with. ${s} sent${out ? `, ${out} left out` : ''}.`;
   const acts = phase === 'ready' ? '<button type="button" class="ui-btn ui-btn--primary" id="go">Send 200 invoices</button>' : phase === 'running' ? '<button type="button" class="ui-btn" id="stop">Stop sending</button>' : phase === 'stopped' ? `<button type="button" class="ui-btn ui-btn--primary" id="go">Send the other ${wait}</button>` : '';
   if (el('actions').src !== acts) el('actions').innerHTML = el('actions').src = acts; // drawing Stop again at every step would swallow the press on it and drop the focus
   el('held-title').textContent = h ? `${h} held for you` : 'Nothing is held any more'; el('held-part').hidden = !asked().length;
@@ -122,10 +123,12 @@ el('find').addEventListener('input', rows); el('more').onclick = () => { showAll
 /* Sending runs on past a doubtful one: it steps aside, can be answered at once, and the count goes on. */
 function tick() {
   for (let k = 0; k < 4; k++) { const r = all.find((x) => x.state === 'waiting'); if (!r) break; if (r.doubt) { r.state = 'held'; el('held').append(item(r)); ui.say(`${r.name} is held. The rest go on`); } else r.state = 'sent'; }
-  if (!all.some((x) => x.state === 'waiting')) { phase = 'over'; clearInterval(timer); ui.say(`${sent().length} sent, ${held().length} held for you`); }
+  if (!all.some((x) => x.state === 'waiting')) { phase = 'over'; clearInterval(timer); if (document.activeElement.id === 'stop') el('title').focus({ preventScroll: true }); ui.say(`${sent().length} sent, ${held().length} held for you`); }
   head(); rows();
 }
+let turned = -1e4; // Stop appears where Send was: the second press of a double-click must not land on it
 el('actions').addEventListener('click', (e) => {
+  if (e.timeStamp - turned < 600) return; if (e.target.closest('#go, #stop')) turned = e.timeStamp;
   if (e.target.closest('#go')) { phase = 'running'; head(); rows(); el('stop').focus({ preventScroll: true }); timer = setInterval(tick, 110); ui.say('Sending 200 invoices'); }
   else if (e.target.closest('#stop')) { clearInterval(timer); phase = 'stopped'; head(); rows(); el('go').focus({ preventScroll: true }); ui.say(el('lead').textContent); }
 });

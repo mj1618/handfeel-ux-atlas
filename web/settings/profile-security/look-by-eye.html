@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appearance settings with previews</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  :is(h1, h2, h3):focus { outline: 0; }
+  .lead { margin-top: 4px; color: var(--text-muted); text-wrap: pretty; }
+  .page { width: 100%; max-width: 824px; margin-inline: auto; padding: 40px 32px 56px; }
+  @media (max-width: 640px) { .page { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } }
+  .page { max-width: 904px; }
+  .top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-4); margin-bottom: 28px; min-height: 56px; } .saved { display: flex; align-items: center; gap: 4px; min-height: 32px; color: var(--text-muted); white-space: nowrap; } .saved > .ui-icon { color: var(--good); }
+  .set { border: 0; margin: 0; padding: 0; min-width: 0; } .set + .set { margin-top: 32px; } .set legend { padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; margin-bottom: 12px; }
+  .cards { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; }
+  .opt { display: grid; gap: 10px; cursor: pointer; align-content: start; position: relative; } .opt__name { display: flex; align-items: flex-start; gap: 8px; } .opt__name .ui-radio { margin-top: 2px; } .opt small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .shot { display: block; position: relative; overflow: hidden; height: 148px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .opt:hover .shot { border-color: var(--text-muted); } .opt:has(:checked) .shot { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .opt:has(:focus-visible) .shot { outline: 2px solid var(--accent); outline-offset: 3px; } .opt .ui-radio:focus-visible { outline: 0; }
+
+  /* A small picture of the product. It takes its colours from the theme it stands for. */
+  .mini { position: absolute; inset: 0; display: grid; grid-template-columns: 27% minmax(0, 1fr); background: var(--surface); color: var(--text); font-size: 9px; line-height: 12px; text-align: left; }
+  .mini__side { display: grid; align-content: start; gap: 7px; padding: 12px 9px; background: var(--bg); border-right: 1px solid var(--border); } .mini__side i { height: 5px; border-radius: 3px; background: color-mix(in oklab, var(--text-muted) 46%, var(--bg)); } .mini__side i:nth-child(1) { width: 60%; background: var(--text); margin-bottom: 4px; } .mini__side i:nth-child(2) { width: 84%; background: var(--accent); } .mini__side i:nth-child(3) { width: 70%; } .mini__side i:nth-child(4) { width: 78%; }
+  .mini__main { padding: 11px 12px; min-width: 0; } .mini__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; font-size: 11px; font-weight: 600; } .mini__head span { padding: 2px 6px; border-radius: 4px; background: var(--primary); color: var(--on-primary); font-size: 8px; font-weight: 500; }
+  .mini__row { display: flex; justify-content: space-between; gap: 6px; padding: 4.5px 0; border-top: 1px solid var(--border); white-space: nowrap; } .mini__row span { overflow: hidden; text-overflow: ellipsis; } .mini__row em { font-style: normal; color: var(--text-muted); font-variant-numeric: tabular-nums; } .mini__row.is-late em { color: var(--bad); }
+  .mini--half { clip-path: polygon(56% 0, 100% 0, 100% 100%, 44% 100%); }
+
+  .shot--text { display: grid; place-content: center; height: 88px; padding: 0 12px; text-align: center; background: var(--surface); } .shot--text b { font-weight: var(--fw-strong); line-height: 1.35; } .shot--text span { color: var(--text-muted); line-height: 1.4; white-space: nowrap; }
+  .shot--rows { height: 132px; background: var(--surface); padding: 0 14px; font-size: var(--fs-13); } .shot--rows > span { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); white-space: nowrap; } .shot--rows > span:last-child { border-bottom: 0; } .shot--rows > span > :first-child { overflow: hidden; text-overflow: ellipsis; }
+  .lang { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+  .sample { margin-top: 16px; padding: 12px 16px; border-radius: var(--r-md); background: var(--bg); overflow-wrap: anywhere; } .sample b { font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .top { margin-bottom: 20px; flex-wrap: wrap; } .top .lead { margin-top: 2px; } .cards { gap: 14px 12px; } .cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards--1 { grid-template-columns: minmax(0, 1fr); } .cards--1 .opt { grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: center; } .cards--1 .shot { height: 92px; } .mini { width: 220px; height: 154px; zoom: .6; inset: 0 auto auto 0; } .cards--2 .shot--rows { padding: 0 10px; } .lang { grid-template-columns: minmax(0, 1fr); } .saved { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="top"><div><h1 data-t="title"></h1><p class="lead" data-t="lead"></p></div><div class="saved" id="saved" hidden></div></div>
+  <fieldset class="set"><legend data-t="theme"></legend><div class="cards cards--1" style="--n:3" id="theme"></div></fieldset>
+  <fieldset class="set"><legend data-t="size"></legend><div class="cards cards--2" style="--n:4" id="size"></div></fieldset>
+  <fieldset class="set"><legend data-t="rows"></legend><div class="cards cards--2" style="--n:2" id="rows"></div></fieldset>
+  <fieldset class="set"><legend data-t="lang"></legend><div class="lang">
+    <div class="ui-field"><label class="ui-label" for="l" data-t="l"></label><span class="ui-select"><select id="l"><option value="en-AU">English (Australia)</option><option value="en-US">English (United States)</option><option value="de">Deutsch</option><option value="fr">Français</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="d" data-t="d"></label><span class="ui-select"><select id="d"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="n" data-t="n"></label><span class="ui-select"><select id="n"></select></span></div></div>
+    <p class="sample" id="sample" aria-live="polite"></p></fieldset>
+</main>
+<script>
+(() => {
+  const id = (s) => document.getElementById(s), $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+  const I = ui.icon, esc = ui.escape;
+  /* An error sits under its field and is read out with it. */
+  const wrong = (input, text) => { const e = id(input.id + '-e'); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); e.hidden = !text; e.innerHTML = text ? I('alert', 'sm') + '<span>' + esc(text) + '</span>' : ''; if (text) { input.focus(); ui.say(text); } return !!text; };
+  const busy = (b, ms = 600) => new Promise((ok) => { if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ok(); }, ms); });
+  const T = {
+    en: { title: 'Appearance', lead: 'Only for you. Changes are saved as you make them.', theme: 'Theme', auto: 'System', autoS: 'Follows your device', light: 'Light', dark: 'Dark', size: 'Text size', s: ['Small', 'Default', 'Large', 'Extra large'], rows: 'Lists and tables', roomy: 'Comfortable', roomyS: 'Easier to read and tap', tight: 'Compact', tightS: 'More rows on the screen', lang: 'Language and formats', l: 'Language', d: 'Dates', n: 'Numbers', match: 'Same as language', orders: 'Orders', add: 'New', late: 'Late', saved: 'Saved', undo: 'Undo', order: 'Order', sample: (d, m) => `Order 1042, placed <b>${d}</b>, comes to <b>${m}</b>.` },
+    de: { title: 'Darstellung', lead: 'Nur für dich. Änderungen werden sofort gespeichert.', theme: 'Design', auto: 'System', autoS: 'Wie dein Gerät', light: 'Hell', dark: 'Dunkel', size: 'Textgröße', s: ['Klein', 'Standard', 'Groß', 'Sehr groß'], rows: 'Listen und Tabellen', roomy: 'Bequem', roomyS: 'Leichter zu lesen und zu tippen', tight: 'Kompakt', tightS: 'Mehr Zeilen auf dem Bildschirm', lang: 'Sprache und Formate', l: 'Sprache', d: 'Datum', n: 'Zahlen', match: 'Wie die Sprache', orders: 'Aufträge', add: 'Neu', late: 'Spät', saved: 'Gespeichert', undo: 'Rückgängig', order: 'Auftrag', sample: (d, m) => `Auftrag 1042 vom <b>${d}</b> über <b>${m}</b>.` },
+    fr: { title: 'Apparence', lead: 'Pour vous seulement. Les changements sont enregistrés tout de suite.', theme: 'Thème', auto: 'Système', autoS: 'Comme votre appareil', light: 'Clair', dark: 'Sombre', size: 'Taille du texte', s: ['Petite', 'Normale', 'Grande', 'Très grande'], rows: 'Listes et tableaux', roomy: 'Aérée', roomyS: 'Plus facile à lire et à toucher', tight: 'Compacte', tightS: 'Plus de lignes à l’écran', lang: 'Langue et formats', l: 'Langue', d: 'Dates', n: 'Nombres', match: 'Comme la langue', orders: 'Ventes', add: 'Créer', late: 'Retard', saved: 'Enregistré', undo: 'Annuler', order: 'Vente', sample: (d, m) => `Vente 1042 du <b>${d}</b>, <b>${m}</b> au total.` },
+  };
+  const DATES = { dmy: '28/12/2026', mdy: '12/28/2026', dots: '28.12.2026', iso: '2026-12-28' }, NUMS = { point: '1,234.50', comma: '1.234,50', space: '1 234,50' };
+  const OWN = { 'en-AU': ['dmy', 'point'], 'en-US': ['mdy', 'point'], de: ['dots', 'comma'], fr: ['dmy', 'space'] };
+  const SCALE = [13 / 14, 1, 16 / 14, 18 / 14], PEOPLE = [['Emma Clarke', '412.50'], ['Omar Haddad', '89.00'], ['Bright Dental', '1,264.00'], ['Noah Williams', '52.80']];
+  const START = document.documentElement.dataset.theme, deviceDark = matchMedia('(prefers-color-scheme: dark)');
+  let set = { theme: 'auto', size: 1, rows: 'roomy', l: 'en-AU', d: '', n: '' }, before = null;
+
+  /* The previews need the colours of a theme that is not the current one: read them from the theme file. */
+  const all = [...document.styleSheets].flatMap((s) => [...s.cssRules]), decl = (sel) => all.filter((r) => r.selectorText?.replaceAll("'", '"') === sel).map((r) => r.style.cssText).join(';');
+  const base = all.filter((r) => r.selectorText === ':root' && r.style.getPropertyValue('--primary')).map((r) => ['--primary', '--on-primary'].map((k) => `${k}:${r.style.getPropertyValue(k)}`).join(';')).join(';');
+  const colours = (key) => esc(base + ';' + decl(`html[data-theme="${key}"]`)), light = colours('plain'), dark = colours('plain-dark');
+  const mini = (css, t, cls = '') => `<span class="mini ${cls}" style="${css}"><span class="mini__side"><i></i><i></i><i></i><i></i></span><span class="mini__main"><span class="mini__head">${t.orders}<span>${t.add}</span></span>${PEOPLE.map(([p, m], i) => `<span class="mini__row${i === 2 ? ' is-late' : ''}"><span>${p}</span><em>${i === 2 ? t.late : '$' + m}</em></span>`).join('')}</span></span>`;
+  const opt = (name, value, on, shot, label, sub) => `<label class="opt">${shot}<span class="opt__name"><input class="ui-radio" type="radio" name="${name}" value="${value}"${on ? ' checked' : ''}><span>${label}${sub ? `<small>${sub}</small>` : ''}</span></span></label>`;
+
+  function draw() {
+    const t = T[set.l.slice(0, 2)], own = OWN[set.l], root = document.documentElement; root.lang = set.l;
+    /* The page itself wears the choice */
+    hf.setTheme(set.theme === 'light' ? 'plain' : set.theme === 'dark' ? 'plain-dark' : deviceDark.matches && START === 'plain' ? 'plain-dark' : START);
+    for (const [k, lh] of [[12, 16], [13, 20], [14, 20], [16, 24], [20, 28], [24, 32]]) { root.style.setProperty('--fs-' + k, Math.round(k * SCALE[set.size] * 2) / 2 + 'px'); root.style.setProperty('--lh-' + k, Math.round(lh * SCALE[set.size]) + 'px'); }
+    $$('[data-t]').forEach((e) => { e.textContent = t[e.dataset.t]; });
+    const focus = document.activeElement?.name && [document.activeElement.name, document.activeElement.value];
+    id('theme').innerHTML = opt('theme', 'auto', set.theme === 'auto', `<span class="shot" aria-hidden="true">${mini(light, t)}${mini(dark, t, 'mini--half')}</span>`, t.auto, t.autoS) + opt('theme', 'light', set.theme === 'light', `<span class="shot" aria-hidden="true">${mini(light, t)}</span>`, t.light) + opt('theme', 'dark', set.theme === 'dark', `<span class="shot" aria-hidden="true">${mini(dark, t)}</span>`, t.dark);
+    id('size').innerHTML = t.s.map((s, i) => opt('size', i, set.size === i, `<span class="shot shot--text" aria-hidden="true"><b style="font-size:${14 * SCALE[i]}px">Emma Clarke</b><span style="font-size:${13 * SCALE[i]}px">${t.order} 1042</span></span>`, s)).join('');
+    const rows = (h, n) => `<span class="shot shot--rows" aria-hidden="true">${[...PEOPLE, ['Mia Rossi', '230.00']].slice(0, n).map(([p, m]) => `<span style="height:${h}px"><span>${p}</span><span class="ui-num">$${m}</span></span>`).join('')}</span>`;
+    id('rows').innerHTML = opt('rows', 'roomy', set.rows === 'roomy', rows(44, 3), t.roomy, t.roomyS) + opt('rows', 'tight', set.rows === 'tight', rows(26, 5), t.tight, t.tightS);
+    id('l').value = set.l;
+    const fill = (el, map, mine, cur) => { el.innerHTML = `<option value="">${t.match}: ${map[mine]}</option>` + Object.entries(map).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); el.value = cur; };
+    fill(id('d'), DATES, own[0], set.d); fill(id('n'), NUMS, own[1], set.n);
+    const n = NUMS[set.n || own[1]]; id('sample').innerHTML = t.sample(DATES[set.d || own[0]], `<span class="ui-num">${set.l.startsWith('en') ? '$' + n : n + ' $'}</span>`);
+    if (focus) $(`input[name="${focus[0]}"][value="${focus[1]}"]`)?.focus({ preventScroll: true });
+    id('saved').hidden = !before; if (before) { id('saved').innerHTML = `${I('check-circle', 'sm')}<span>${t.saved}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button">${t.undo}</button>`; $('#saved button').onclick = () => { set = before; before = null; draw(); id('l').blur(); $('input[name=theme]:checked').focus({ preventScroll: true }); ui.say('Undone'); }; }
+  }
+  const change = (k, v) => { before = { ...set }; set = { ...set, [k]: v }; draw(); ui.say(T[set.l.slice(0, 2)].saved); };
+  document.addEventListener('change', (e) => { const x = e.target; if (x.name === 'theme' || x.name === 'rows') change(x.name, x.value); else if (x.name === 'size') change('size', +x.value); else if (['l', 'd', 'n'].includes(x.id)) change(x.id, x.value); });
+  deviceDark.addEventListener('change', () => set.theme === 'auto' && draw());
+  if (ui.state === 'dark') set.theme = 'dark';
+  if (ui.state === 'large-text') set.size = 3;
+  if (ui.state === 'compact') set.rows = 'tight';
+  if (ui.state === 'other-formats') set = { ...set, d: 'dots', n: 'comma' };
+  if (ui.state === 'other-language') set.l = 'de';
+  if (ui.state === 'saved') { before = { ...set }; set.theme = 'light'; }
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,171 +1,127 @@
 <!doctype html>
-<html lang="en-GB" data-today="2026-12-28">
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auto-formatting text field</title>
+<title>Auto-formatting field</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  /* The same small setting for every option of this type */
-  .frame { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
-  .tree { display: flex; align-items: center; gap: 14px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
-  .tree > svg { flex: none; width: 44px; height: 44px; border-radius: var(--r-md); background: var(--surface-2); }
-  .tree h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .tree p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
-  .fields { display: grid; gap: 24px; padding: 24px; }
-  .fields .ui-help, .fields .ui-error { min-height: 18px; }
-  .ui-label { justify-content: flex-start; }
-  .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line); }
-  .said { margin: 0; display: flex; align-items: flex-start; gap: 6px; flex: 1 1 200px; min-width: 0; }
-  .said:empty { display: none; }
-  .said .ui-icon { width: 18px; height: 18px; margin-top: 1px; color: var(--good); }
-  @media (max-width: 640px) {
-    body { background: var(--surface); }
-    .frame { padding: 0; } .frame > .ui-card { border: 0; border-radius: 0; }
-    .tree, .fields, .actions { padding-inline: 16px; }
-    .actions > .ui-btn { --_h: var(--h-xl); flex: 1 1 auto; font-size: var(--fs-16); } .said { flex-basis: 100%; }
-  }
-  /* What was understood stands beside the box, so it can come and go without moving anything */
-  .pair { display: flex; align-items: center; gap: 14px; min-height: var(--h-lg); }
-  .pair > .ui-input { flex: none; } .read { min-width: 0; font-size: var(--fs-13); line-height: 18px; }
-  .read p { margin: 0; display: flex; gap: 6px; } .read .ui-icon { margin-top: 1px; color: var(--good); } .read p + p { padding-left: 22px; display: block; }
-  .read.is-unsure .ui-icon { color: var(--warn); }
-  .read s { text-decoration: none; color: var(--text-muted); overflow-wrap: anywhere; }
-  .read .ui-btn { height: 24px; font-size: var(--fs-13); margin: -3px 0 -3px 4px; }
-  .w-phone { width: 210px; } .w-code { width: 120px; } .w-vat { width: 170px; }
+  body { background: var(--surface); }
+  .stage { max-width: 600px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 440px; margin: 0 auto; display: grid; gap: 20px; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .one > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); } }
+  .rows { display: grid; gap: 28px; }
+  .pair { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 0 16px; min-height: 44px; }
   .ui-input { font-variant-numeric: tabular-nums; }
-  @media (max-width: 640px) { .pair { display: grid; gap: 6px; } .w-phone { width: 230px; } .read:empty { display: none; } .read .ui-btn { height: 28px; margin-block: -5px; } .read .ui-btn::before { inset: -8px -4px; } }
+  .read { min-width: 0; font-size: var(--fs-13); line-height: 20px; }
+  .read p { margin: 0; display: flex; gap: 6px; } .read .ui-icon { flex: none; margin-top: 2px; color: var(--good); } .read.is-unsure .ui-icon { color: var(--warn); }
+  .was { color: var(--text-muted); overflow-wrap: anywhere; }
+  .read .ui-btn { position: relative; height: 20px; font-size: var(--fs-13); } .read .ui-btn::before { content: ""; position: absolute; inset: -4px 0; }
+  @media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 8px; } .read:empty { display: none; } .read .ui-btn { height: 24px; } .read .ui-btn::before { inset: -10px -4px; } }
 </style>
 </head>
 <body>
-<main class="frame">
+<main class="stage">
 <!-- handfeel:component:start -->
-<form class="ui-card" aria-labelledby="h" novalidate>
-  <header class="tree">
-    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 36h28" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round"/><path d="M22 36V20M22 28l5-4" stroke="var(--text-muted)" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="17" r="10.5" fill="var(--c6)"/><g fill="var(--surface)"><circle cx="18" cy="14.5" r="1.7"/><circle cx="25.5" cy="13" r="1.7"/><circle cx="22.5" cy="20.5" r="1.7"/></g></svg>
-    <div><h1 id="h">Contact for tree 14</h1><p>Bramley apple, planted 1968, beside the beehives</p></div>
-  </header>
-  <div class="fields">
-    <div class="ui-field"><label class="ui-label" for="phone">Phone number</label><p class="ui-help" id="phone-msg"></p>
-      <div class="pair"><input class="ui-input w-phone" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-msg phone-read"><div class="read" id="phone-read"></div></div></div>
-    <div class="ui-field"><label class="ui-label" for="post">Postcode</label><p class="ui-help" id="post-msg"></p>
-      <div class="pair"><input class="ui-input w-code" id="post" name="postcode" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" aria-describedby="post-msg post-read"><div class="read" id="post-read"></div></div></div>
-    <div class="ui-field"><label class="ui-label" for="vat"><span>VAT number <span class="opt">(optional)</span></span></label><p class="ui-help" id="vat-msg"></p>
-      <div class="pair"><input class="ui-input w-vat" id="vat" name="vat" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="vat-msg vat-read"><div class="read" id="vat-read"></div></div></div>
-  </div>
-  <div class="actions"><button class="ui-btn ui-btn--primary ui-btn--lg">Save contact details</button><p class="said" id="said"></p></div>
-</form>
+<div class="rows">
+  <div class="ui-field"><label class="ui-label" for="phone">Phone</label>
+    <div class="pair"><input class="ui-input" id="phone" type="tel" autocomplete="tel" aria-describedby="phone-msg phone-read"><div class="read" id="phone-read"></div></div><p class="ui-help" id="phone-msg"></p></div>
+  <div class="ui-field"><label class="ui-label" for="inv">Invoice number</label>
+    <div class="pair"><input class="ui-input" id="inv" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="inv-msg inv-read"><div class="read" id="inv-read"></div></div><p class="ui-help" id="inv-msg"></p></div>
+  <div class="ui-field"><label class="ui-label" for="web">Website</label>
+    <div class="pair"><input class="ui-input" id="web" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" aria-describedby="web-msg web-read"><div class="read" id="web-read"></div></div><p class="ui-help" id="web-msg"></p></div>
+</div>
 <!-- handfeel:component:end -->
 </main>
 <script>
 const $ = (s, r = document) => r.querySelector(s);
 
-/* ---- Reading. Each reader takes the raw text and gives { text, as, changed, unsure } or { error }. ---- */
+/* ---- Reading. Each reader takes the raw text and gives { text, as, unsure } or { error }. ---- */
 const chunk = (d, sizes) => { const out = []; let i = 0; for (const n of sizes) { if (i < d.length) out.push(d.slice(i, i + n)); i += n; } if (i < d.length) out.push(d.slice(i)); return out.join(' '); };
 const COUNTRIES = { // code: name, digits after it, how they are grouped
-  353: ['Ireland', 7, 9, [2, 3, 4]], 33: ['France', 9, 9, [1, 2, 2, 2, 2]], 49: ['Germany', 6, 11, [3, 4, 4]], 34: ['Spain', 9, 9, [3, 3, 3]], 31: ['the Netherlands', 9, 9, [1, 4, 4]],
-  48: ['Poland', 9, 9, [3, 3, 3]], 61: ['Australia', 9, 9, [3, 3, 3]], 1: ['the United States or Canada', 10, 10, [3, 3, 4]] };
-const UK = [[/^07/, 'UK mobile', [5, 6]], [/^02/, 'UK landline', [3, 4, 4]], [/^01(1|\d1)/, 'UK landline', [4, 3, 4]], [/^01/, 'UK landline', [5, 6]], [/^0[38]/, 'UK service number', [4, 3, 4]]];
+  64: ['New Zealand', 8, 10, [2, 3, 4]], 44: ['the United Kingdom', 10, 10, [4, 6]], 353: ['Ireland', 7, 9, [2, 3, 4]], 33: ['France', 9, 9, [1, 2, 2, 2, 2]], 49: ['Germany', 6, 11, [3, 4, 4]], 65: ['Singapore', 8, 8, [4, 4]], 1: ['the United States or Canada', 10, 10, [3, 3, 4]] };
 const missing = (n) => (n > 0 ? `${n === 1 ? 'one is' : `${n} are`} missing` : `${n === -1 ? 'one is' : `${-n} are`} too many`);
 
 function readPhone(raw) {
-  let s = raw.normalize('NFKC').trim().replace(/^tel:/i, ''), ext = '', added = false;
+  let s = raw.normalize('NFKC').trim().replace(/^tel:/i, ''), ext = '', note = '';
   s = s.replace(/[,;\s]*(?:extension|ext\.?|x|#)\s*(\d{1,6})$/i, (_, e) => { ext = ` ext. ${e}`; return ''; });
-  if (/\p{L}/u.test(s)) return { error: `“${s.match(/\p{L}+/u)[0]}” is not part of a phone number. Leave only the number here.` };
   if (/@/.test(s)) return { error: 'This looks like an email address. Enter a phone number.' };
+  if (/\p{L}/u.test(s)) return { error: `Leave only the number here, without “${ui.escape(s.match(/\p{L}+/u)[0])}”.` };
   const abroad = /^\s*\(?\s*(\+|00)/.test(s);
-  let d = s.replace(/\(0\)/g, abroad ? '' : '0').replace(/\D/g, ''); if (abroad && !s.includes('+')) d = d.replace(/^00/, '');
-  if (!d) return { error: 'Enter a phone number, such as 07700 900123.' };
-  if (d.startsWith('44') && (abroad || d.length === 12)) d = `0${d.slice(2).replace(/^0/, '')}`;
+  let d = s.replace(/\(0\)/g, abroad ? '' : '0').replace(/\D/g, ''); if (abroad && !s.includes('+')) d = d.replace(/^0+/, '');
+  if (!d) return { error: 'Enter a phone number, such as 0491 570 006.' };
+  if (d.startsWith('61') && (abroad || d.length === 11)) d = `0${d.slice(2).replace(/^0/, '')}`;
   else if (abroad) {
     const code = [3, 2, 1].map((n) => d.slice(0, n)).find((c) => COUNTRIES[c]);
-    if (!code) return { text: raw.trim(), as: 'We do not know this country code, so we keep the number as you typed it.', unsure: true };
+    if (!code) return { text: raw.trim(), as: 'Unknown country code, kept as typed', unsure: true };
     const [name, min, max, sizes] = COUNTRIES[code], rest = d.slice(code.length).replace(/^0/, '');
     if (rest.length < min || rest.length > max) return { error: `A number in ${name} has ${min === max ? min : `${min} to ${max}`} digits after +${code}. This one has ${rest.length}.` };
     return { text: `+${code} ${chunk(rest, sizes)}${ext}`, as: `Number in ${name}` };
-  } else if (/^[1-9]\d{9}$/.test(d)) { d = `0${d}`; added = true; }
-  const kind = UK.find(([re]) => re.test(d));
-  if (!kind) return { error: 'UK numbers start with 01, 02, 03, 07 or 08. For another country, start with + and its code.' };
-  if (d.length !== 11) return { error: `This UK number has ${d.length} digits and needs 11, so ${missing(11 - d.length)}.` };
-  return { text: chunk(d, kind[2]) + ext, as: kind[1] + (added ? ', with the 0 put back at the front' : '') };
+  } else if (/^[2-478]\d{8}$/.test(d)) { d = `0${d}`; note = ', 0 added'; }
+  if (/^13[1-9]\d{3}$/.test(d)) return { text: chunk(d, [2, 2, 2]) + ext, as: 'Australian service number' };
+  const kind = /^04|^05/.test(d) ? ['Australian mobile', [4, 3, 3]] : /^1[38]00/.test(d) ? ['Australian service number', [4, 3, 3]] : /^0[2378]/.test(d) ? ['Australian landline', null] : null;
+  if (!kind) return { error: 'Start with the area code, or with + and the country code.' };
+  if (d.length !== 10) return { error: `This number has ${d.length} digits and needs 10, so ${missing(10 - d.length)}.` };
+  return { text: (kind[1] ? chunk(d, kind[1]) : `(${d.slice(0, 2)}) ${chunk(d.slice(2), [4, 4])}`) + ext, as: kind[0] + note };
 }
-function readPost(raw) {
-  let s = raw.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, ''); const shape = /^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/;
-  if (!s) return { error: 'Enter your postcode.' };
-  if (shape.test(s)) return { text: s.replace(shape, '$1 $2') };
-  // A letter where only a number can stand is read as that number: O as 0, I and L as 1
-  const num = (t) => t.replace(/O/g, '0').replace(/[IL]/g, '1'), out = s.slice(0, -3), end = num(s.slice(-3, -2)) + s.slice(-2);
-  const fixed = [out + end, out.slice(0, -1) + num(out.slice(-1)) + end, out.slice(0, 1) + num(out.slice(1)) + end].find((t) => shape.test(t));
-  if (fixed) return { text: fixed.replace(shape, '$1 $2'), as: 'We read a letter as a number', changed: true };
-  return { error: `“${raw.trim()}” is not a full UK postcode. It should look like LK4 7QE.` };
+function readInvoice(raw) {
+  const s = raw.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, ''), d = s.replace(/^(INVOICE|INV)?(NO|NR)?/, '');
+  if (!d || /\D/.test(d)) return { error: 'An invoice number is INV and 4 digits, such as INV-2046.' };
+  if (d.length !== 4) return { error: `An invoice number has 4 digits. This has ${d.length}, so ${missing(4 - d.length)}.` };
+  return { text: `INV-${d}` };
 }
-function readVat(raw) {
-  const s = raw.normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!s) return { text: '' };
-  const d = s.replace(/^GB/, '');
-  if (/[A-Z]/.test(d)) return { error: 'A UK VAT number is GB and 9 digits. We cannot use one from another country yet.' };
-  if (d.length !== 9) return { error: `A VAT number has 9 digits and this has ${d.length}, so ${missing(9 - d.length)}.` };
-  const sum = [8, 7, 6, 5, 4, 3, 2].reduce((t, w, i) => t + w * d[i], 0), check = +d.slice(7);
-  if ((sum + check) % 97 && (sum + check + 55) % 97) return { error: 'The last two digits do not match the others, so one is probably mistyped. Compare it with the certificate.' };
-  return { text: `GB ${chunk(d, [3, 4, 2])}`, as: 'UK VAT number, the check digits match' };
+function readWeb(raw) {
+  const s = raw.trim().toLowerCase().replace(/^[a-z]+:\/+/, '').replace(/^www\./, '').replace(/\/+$/, '');
+  if (/@/.test(s)) return { error: 'This looks like an email address. Enter a website.' };
+  if (/\s/.test(s)) return { error: 'Take out the space.' };
+  if (!/^[^./]+(\.[^./]+)+(\/.*)?$/.test(s)) return { error: 'Add the ending, such as .com' };
+  return { text: s };
 }
 
-/* A message can move what is below it. So when a press ends the typing, the press lands first and the answer is shown right after. */
-let down = false, last = -1e9; addEventListener('pointerdown', () => { down = true; last = performance.now(); }, true);
-for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { down = false; last = performance.now(); }, true);
-const landed = (then) => { if (down) addEventListener('pointerup', () => setTimeout(then, 30), { once: true }); else if (performance.now() - last < 500) setTimeout(then, 30); else then(); };
+/* Pressing something else leaves the field too. The press lands first, then the answer is shown, so nothing moves under the pointer. */
+let down = false; addEventListener('pointerdown', () => { down = true; }, true);
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const landed = (then) => (down ? addEventListener('pointerup', () => setTimeout(then, 30), { once: true }) : then());
 
 /* ---- One behaviour for all three ---- */
-const plain = (s) => s.normalize('NFKC').toUpperCase().replace(/[\s().\-–/]/g, '');
 function tidy(id, hint, read) {
   const el = $(`#${id}`), msg = $(`#${id}-msg`), line = $(`#${id}-read`); let asTyped = null, kept = null;
-  const say = (error) => {
-    msg.className = error ? 'ui-error' : 'ui-help'; if (error) { msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${ui.escape(error)}</span>`; el.setAttribute('aria-invalid', 'true'); } else { msg.textContent = hint; el.removeAttribute('aria-invalid'); }
-  };
+  const say = (error) => { msg.className = error ? 'ui-error' : 'ui-help'; if (error) { msg.innerHTML = `${ui.icon('alert', 'sm')}<span>${error}</span>`; el.setAttribute('aria-invalid', 'true'); } else { msg.textContent = hint; el.removeAttribute('aria-invalid'); } };
   /* On leaving the box, or straight after pasting into an empty one */
   function leave(quiet) {
-    const raw = el.value.trim(); if (!raw) { el.value = ''; line.replaceChildren(); if (!el.hasAttribute('aria-invalid')) say(); return false; }
-    const same = asTyped && raw === asTyped.text; if (raw === kept || (same && line.firstChild)) { line.style.visibility = ''; return true; }
-    const r = read(raw); line.style.visibility = '';
-    if (r.error) { line.replaceChildren(); const was = msg.textContent; say(r.error); if (!quiet && was !== r.error) hf.announce(r.error); return false; }
-    const before = asTyped && r.text === asTyped.text ? asTyped.raw : raw; // coming back and leaving again keeps the first text
-    el.value = r.text; asTyped = { raw: before, text: r.text }; say();
-    // Moving spaces is not worth a word. Dropping, adding or changing a sign is: then what was typed is shown, with a way back.
-    const moved = r.changed || plain(before) !== plain(r.text);
+    const raw = el.value.trim(); line.style.visibility = ''; if (!raw) { el.value = ''; line.replaceChildren(); return say(); }
+    const same = asTyped && raw === asTyped.text; if (raw === kept || (same && line.firstChild)) return;
+    const r = read(raw);
+    if (r.error) { line.replaceChildren(); say(r.error); if (!quiet) ui.say(r.error); return; }
+    const before = same ? asTyped.raw : raw; el.value = r.text; asTyped = { raw: before, text: r.text }; say(); // coming back and leaving again keeps the first text
     line.className = `read${r.unsure ? ' is-unsure' : ''}`;
-    line.innerHTML = r.as || moved ? `<p>${ui.icon(r.unsure ? 'info' : 'check', 'sm')}<span>${ui.escape(r.as ?? 'Tidied')}</span>${moved ? '<button type="button" class="ui-btn ui-btn--link">Put it back</button>' : ''}</p>${moved ? `<p><s>You typed ${ui.escape(before)}</s></p>` : ''}` : '';
-    $('.ui-btn', line)?.addEventListener('click', () => {
-      kept = el.value = before; asTyped = null; line.className = 'read'; line.innerHTML = '<p><s>Kept exactly as you typed it</s></p>'; hf.announce('Put back. We keep it exactly as you typed it.'); el.focus();
-    });
-    if (!quiet && !same) hf.announce(`${r.text}. ${r.as ?? ''}`);
-    return true;
+    const mark = ui.icon(r.unsure ? 'info' : 'check', 'sm'), was = before === r.text ? '' : `<span class="was">You typed ${ui.escape(before)} <button type="button" class="ui-btn ui-btn--link" aria-label="Undo, put back ${ui.escape(before)}">Undo</button></span>`;
+    line.innerHTML = r.as || was ? `<p>${mark}<span>${r.as ? `${r.as}${was && '<br>'}` : ''}${was}</span></p>` : '';
+    $('.ui-btn', line)?.addEventListener('click', () => { kept = el.value = before; asTyped = null; line.className = 'read is-unsure'; line.innerHTML = `<p>${ui.icon('info', 'sm')}<span>Kept as you typed it</span></p>`; ui.say('Put back. It stays as you typed it.'); el.focus(); });
+    if (!quiet && !same) ui.say(`${r.text}. ${r.as ?? ''}`);
   }
   el.onblur = () => landed(() => { if (document.activeElement !== el) leave(); });
-  el.onpaste = () => { if (!el.value || el.selectionEnd - el.selectionStart === el.value.length) setTimeout(() => leave()); };
-  // While typing nothing is moved, on the page either: what was said is hidden and keeps its place. An error is only taken away, as soon as the text can be read.
-  el.oninput = () => { $('#said').textContent = ''; if (el.value.trim() !== kept) kept = null; if (!asTyped || el.value !== asTyped.text) line.style.visibility = 'hidden'; if (el.hasAttribute('aria-invalid') && (!el.value.trim() || !read(el.value).error)) say(); };
+  el.onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) leave(); };
+  el.onpaste = () => { if (!el.value || el.selectionEnd - el.selectionStart === el.value.length) setTimeout(leave); };
+  // While typing nothing moves: what was said is hidden and keeps its place. An error goes as soon as the text can be read.
+  el.oninput = () => { const v = el.value.trim(); if (v !== kept) kept = null; if (!asTyped || v !== asTyped.text) line.style.visibility = 'hidden'; if (el.hasAttribute('aria-invalid') && (!v || !read(v).error)) say(); };
   el.onchange = () => { if (document.activeElement !== el) leave(); }; // the browser filled it in
-  say();
-  return { el, leave, require(text) { if (!el.value.trim()) { say(text); return false; } return leave(true); }, set(v, go) { el.value = v; if (go) leave(true); } };
+  say(); return (v, go) => { el.value = v; if (go) leave(true); };
 }
-const phone = tidy('phone', 'Any way you like to write it. Outside the UK, start with + and the country code.', readPhone);
-const post = tidy('post', 'To tell you about work near your street.', readPost);
-const vat = tidy('vat', 'Only if a company adopts the tree.', readVat);
-$('form').onsubmit = (e) => {
-  e.preventDefault(); const ok = [phone.require('Enter a phone number, such as 07700 900123.'), post.require('Enter your postcode.'), !vat.el.value.trim() || vat.leave(true)];
-  const bad = [phone, post, vat][ok.indexOf(false)]; if (bad) return bad.el.focus();
-  $('#said').innerHTML = `${ui.icon('check-circle')}<span>Saved. We will use ${ui.escape(phone.el.value)}.</span>`; hf.announce('Saved.');
-};
+const phone = tidy('phone', 'Type it any way you like. Outside Australia, start with +.', readPhone);
+const inv = tidy('inv', 'With or without INV.', readInvoice);
+const web = tidy('web', 'Paste the whole address if you like.', readWeb);
 
 /* Demo states */
-const state = new URLSearchParams(location.search).get('state') ?? 'tidied';
-if (state === 'tidied') { phone.set('0044 (0)7700-900.123', true); post.set('lk47qe', true); }
-if (state === 'raw') { phone.set('0044 (0)7700-900.123'); post.set('lk47qe'); vat.set('123456782'); }
-if (state === 'invalid') { phone.set('07700 90012', true); post.set('LK4', true); vat.set('GB 123 4567 28', true); }
+if (ui.state === 'default') { phone('+61 (0)491-570.006', true); inv('inv2046', true); web('www.Bellbird.example/', true); }
+if (ui.state === 'as-typed') { phone('+61 (0)491-570.006'); inv('inv2046'); web('www.Bellbird.example/'); }
+if (ui.state === 'cannot-be-read') { phone('0491 570 06', true); inv('INV-20466', true); web('bellbird', true); }
 </script>
 </body>
 </html>

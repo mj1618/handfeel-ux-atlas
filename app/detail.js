@@ -99,9 +99,10 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
   const loadNotes = (id) => { if (!notes.has(id)) notes.set(id, fetch(`index/types/${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => { notes.delete(id); return null; })); return notes.get(id); };
   function webHtml(c) {
     const others = data.items.filter((x) => x.web === c.web && x !== c);
-    return `<p class="d-kind"><span><a href="web.html?type=${c.web.id}">${esc(c.web.name)}, ${c.nth} of ${c.of}</a></span>${c.tested ? '' : '<span>Not tested yet</span>'}</p>
+    return `<p class="d-kind"><span><a href="web.html?type=${c.web.id}">${esc(c.web.name)}, ${c.nth} of ${c.of}</a></span>${c.origin === 'original' ? '<span>Original</span>' : ''}${c.tested ? '' : '<span>Not tested yet</span>'}</p>
       <h2 id="d-name" tabindex="-1">${esc(c.name)}</h2>
       <p class="d-sum">${esc(c.summary)}</p>
+      ${c.option.newIdea ? `<section><h3>The idea</h3><p>${esc(c.option.newIdea)}</p></section>` : ''}
       <div class="pair use"><div><h4>Good for</h4><p>${esc(c.option.bestFor ?? '')}</p></div><div><h4>Not so good when</h4><p data-note="avoid"></p></div></div>
       <div class="pair use" data-note="trade" hidden></div>
       ${others.length ? `<section><h3>Other ways to do it</h3><p class="related">${others.map((o) => `<a href="?c=${o.id}" data-c="1">${esc(o.name)}</a>`).join('')}</p><p class="d-all"><a class="btn" href="web.html?type=${c.web.id}">Compare all ${c.of}</a></p></section>` : ''}

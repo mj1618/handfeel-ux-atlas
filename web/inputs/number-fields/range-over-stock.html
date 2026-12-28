@@ -106,7 +106,7 @@
     return { price: Math.min(199, Math.max(4, Math.round(38 * Math.exp(bell * 0.62)))) - 0.05 };
   }).filter((p) => p.price < 142 || p.price > 158).sort((a, b) => a.price - b.price);
   const inside = (lo, hi) => products.filter((s) => s.price >= lo && s.price <= hi);
-  const cash = (n) => `$${n % 1 ? fmt(n) : n.toLocaleString('en-AU')}`, many = (n) => `${n} ${n === 1 ? 'product' : 'products'}`;
+  const cash = (n) => `$${n % 1 ? fmt(n) : n.toLocaleString('en-AU')}`, many = (n) => `${n || 'No'} ${n === 1 ? 'product' : 'products'}`;
 
   let now = { lo: 20, hi: 80 }, shown = { lo: MIN, hi: MAX }, wrong = false;
   const all = (r) => r.lo <= MIN && r.hi >= MAX;
@@ -152,11 +152,10 @@
     if (a === now.lo && b === now.hi && !wrong) { $('from').value = $('from').value.trim() ? $('from').value : MIN; return draw(); }
     // The message stays until there is another one: a press on its button may be what left the field
     wrong = false; for (const x of ['from', 'to']) $(x).removeAttribute('aria-invalid');
-    const bad = (text, acts) => { wrong = true; put('from', 'bad', text, acts); if (id === 'to') { $('from').removeAttribute('aria-invalid'); $('to').setAttribute('aria-invalid', 'true'); } $('go').setAttribute('aria-disabled', 'true'); $('go').textContent = 'Show products'; };
-    if (!Number.isFinite(id === 'from' ? a : b)) return bad(`“${$(id).value.trim()}” is not a price.`, [[`Go back to ${cash(id === 'from' ? now.lo : now.hi)}`, () => { calm(); draw(); }]]);
-    if (!Number.isFinite(id === 'from' ? b : a)) return bad(`“${$(other).value.trim()}” is not a price.`);
+    const bad = (text, acts, who = id) => { wrong = true; put('from', 'bad', text, acts); if (who === 'to') { $('from').removeAttribute('aria-invalid'); $('to').setAttribute('aria-invalid', 'true'); } $('go').setAttribute('aria-disabled', 'true'); $('go').textContent = 'Show products'; };
+    for (const x of [id, other]) if (!Number.isFinite(num(x))) return bad(`“${$(x).value.trim()}” is not a price.`, [[`Go back to ${cash(x === 'from' ? now.lo : now.hi)}`, () => { calm(); draw(); }]], x);
     if (a < 0 || b < 0) return bad('A price cannot be below zero.', [['Any price', () => { calm(); now = { lo: MIN, hi: MAX }; draw(); }]]);
-    if (id === 'from' && a > MAX) return bad(`Nothing costs ${cash(a)}. The highest price is ${cash(products.at(-1).price)}.`, [[`Go back to ${cash(now.lo)}`, () => { calm(); draw(); }]]);
+    if (a > MAX) return bad(`Nothing costs ${cash(a)}. The highest price is ${cash(products.at(-1).price)}.`, [[`Go back to ${cash(now.lo)}`, () => { calm(); now = { lo: now.lo, hi: Math.max(now.lo, b) }; draw(); tell(); }]], 'from');
     if (a > b) return bad(`From (${cash(a)}) is higher than To (${cash(b)}).`, [['Swap them', () => { calm(); now = { lo: b, hi: a }; draw(); tell(); }]]);
     now = { lo: a, hi: b }; draw(); tell();
   }

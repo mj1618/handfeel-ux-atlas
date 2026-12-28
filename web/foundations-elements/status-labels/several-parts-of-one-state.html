@@ -11,10 +11,9 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   .demo { max-width: 688px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
-  .heads { display: grid; grid-template-columns: var(--left, 1fr) var(--right, 1fr); } .heads span { padding-left: 11px; }
-  thead th:first-child { border-top-left-radius: calc(var(--r-lg) - 1px); } thead th:last-child { border-top-right-radius: calc(var(--r-lg) - 1px); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-4); min-height: 68px; padding: 10px var(--sp-5); border-top: 1px solid var(--line); }
+  .heads { min-height: 40px; padding-block: 0; border-top: 0; color: var(--text-muted); font-size: var(--fs-13); } .heads > :last-child { display: grid; grid-template-columns: var(--left, auto) var(--right, auto); } .heads > :last-child span { padding-left: 13px; }
   .of { display: none; }
-  td.pairs { width: 1px; padding-block: 12px !important; }
   /* One label, two halves. Payment is always left, delivery always right, and the line between them falls in the same place in every row. */
   .pair { display: grid; grid-template-columns: var(--left, auto) var(--right, auto); padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); text-align: left; cursor: pointer; }
   .pair:is(:hover, [aria-expanded="true"]) { border-color: var(--text-muted); }
@@ -36,7 +35,7 @@
   @media (max-width: 640px) {
     .demo { padding: var(--sp-4); }
     .of { display: block; padding: var(--sp-3) var(--sp-4) 0; font-weight: var(--fw-strong); }
-    .ui-table--reflow tbody .pairs { grid-column: 1 / -1; width: auto; padding: 0 !important; margin-top: 8px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px var(--sp-4); } .heads { padding-block: 10px 0; min-height: 0; } .heads > :first-child { display: none; } .heads > :last-child { grid-template-columns: 1fr 1fr; } .heads + div > .row:first-child { border-top: 0; padding-top: 6px; }
     .pair { width: 100%; grid-template-columns: 1fr 1fr !important; } .half { min-height: 42px; white-space: normal; }
     .half .ui-status { white-space: normal; }
     .sides { grid-template-columns: 1fr; } .side + .side { border-left: 0; border-top: 1px solid var(--line); }
@@ -46,10 +45,9 @@
 <body>
 <main class="demo">
   <h1 class="ui-sr">Orders</h1>
-  <div class="ui-card">
-    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--card ui-table--reflow">
-      <thead><tr><th>Order</th><th><span class="heads"><span>Payment</span><span>Delivery</span></span></th></tr></thead>
-      <tbody id="rows"></tbody></table></div>
+  <div class="ui-card" id="wrap">
+    <div class="row heads" aria-hidden="true"><span>Order</span><span><span>Payment</span><span>Delivery</span></span></div>
+    <div id="rows"></div>
   </div>
 </main>
 <div id="pops"></div>
@@ -84,9 +82,9 @@
   }
   function draw(focus) {
     const shown = orders;
-    $('rows').innerHTML = shown.map((h) => { const c = clash(h); return `<tr><td data-m="title"><span class="ui-two"><span>${e(h.who)}</span><small class="ui-num">#${h.n}, ${cash(h.total)}</small></span></td>
-      <td class="pairs" data-m="status"${german}><button type="button" class="pair" id="pair-${h.n}" data-ui-popover="pop-${h.n}" aria-label="Order ${h.n}. Payment: ${wordM(h)}. Delivery: ${wordB(h)}.${c ? ` ${c}.` : ''}">${half(wordM(h), MONEY[h.money], badMoney(h))}${half(wordB(h), SHIP[h.ship], h.ship === 'late')}</button>
-      ${c ? `<div class="clash">${ui.icon('alert')}${c}</div>` : ''}</td></tr>`; }).join('');
+    $('rows').innerHTML = shown.map((h) => { const c = clash(h); return `<div class="row"><span class="ui-two"><span>${e(h.who)}</span><small class="ui-num">#${h.n}, ${cash(h.total)}</small></span>
+      <div${german}><button type="button" class="pair" id="pair-${h.n}" data-ui-popover="pop-${h.n}" aria-label="Order ${h.n}. Payment: ${wordM(h)}. Delivery: ${wordB(h)}.${c ? ` ${c}.` : ''}">${half(wordM(h), MONEY[h.money], badMoney(h))}${half(wordB(h), SHIP[h.ship], h.ship === 'late')}</button>
+      ${c ? `<div class="clash">${ui.icon('alert')}<span>${c}</span></div>` : ''}</div></div>`; }).join('');
     $('pops').innerHTML = shown.map((h) => { const a = act(h), c = clash(h); return `<div class="ui-popover pop" id="pop-${h.n}" popover aria-label="Order ${h.n}, ${e(h.who)}"><div class="of">${e(h.who)}, order ${h.n}</div>${c ? `<p>${ui.icon('alert')}<span>${c}. ${h.money === 'refunded' ? 'Stop the packing, or charge the customer again.' : 'Ask for the money before the order is closed.'}</span></p>` : ''}
       <div class="sides"><section class="side"><h3>Payment</h3><b>${wordM(h)}</b><span>${h.mText}</span>${a.money ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="money">${a.money[0]}</button>` : ''}</section>
       <section class="side"><h3>Delivery</h3><b>${wordB(h)}</b><span>${h.sText}</span>${a.ship ? `<button type="button" class="ui-btn ui-btn--sm" data-n="${h.n}" data-do="ship">${a.ship[0]}</button>` : ''}</section></div></div>`; }).join('');
@@ -97,7 +95,7 @@
   function fit() {
     const t = $('wrap'); t.style.removeProperty('--left'); t.style.removeProperty('--right');
     const widest = (s) => Math.ceil(Math.max(0, ...[...t.querySelectorAll(s)].map((x) => x.getBoundingClientRect().width)));
-    if (innerWidth > 640) { const l = widest('.half:first-child'), r = widest('.half:last-child'); t.style.setProperty('--left', `${Math.max(140, l)}px`); t.style.setProperty('--right', `minmax(${Math.max(150, r)}px, 1fr)`); }
+    if (innerWidth > 640) { const l = widest('.half:first-child'), r = widest('.half:last-child'); t.style.setProperty('--left', `${Math.max(140, l)}px`); t.style.setProperty('--right', `${Math.max(150, r)}px`); }
   }
   addEventListener('resize', fit);
 

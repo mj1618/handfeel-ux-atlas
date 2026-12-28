@@ -168,7 +168,7 @@ function printType({ t, options }, inFull) {
     console.log(`      best for: ${v.meta.bestFor ?? ''}${r?.ease ? `  (ease ${r.ease}/7, ${v.review.verdict})` : ''}`);
   }
   const doc = `index/types/${t.id}.md`;
-  console.log(`  everything about them: ${existsSync(path.join(ROOT, doc)) ? doc : `${t.dir}/type.json`}`);
+  console.log(`  how to choose, with a link to each option in full: ${existsSync(path.join(ROOT, doc)) ? doc : `${t.dir}/type.json`}`);
 }
 function printComponent({ m, c, score }) {
   console.log(`${m.id}  [${[[m.formFactors].flat().join(','), m.category, m.level, tierOf(m)].filter(Boolean).join(' / ')}${rated(m)}]  ${score === null ? 'untested' : `${score}/5 ${c.review.final.verdict}`}`);

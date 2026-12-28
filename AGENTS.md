@@ -23,18 +23,21 @@ node scripts/find.mjs table --app accounting
 
 Without a checkout, start at `https://mj1618.github.io/handfeel-ui-library/llms.txt`. It lists the types, and which of them a screen or a kind of app needs.
 
-**Read one file:** `index/types/<type>.md`. It has the job, how to choose, the comparison, and for every option the full behaviour: anatomy, flow, rules, states, keyboard, phone, accessibility, wording.
+**Read one short page:** `index/types/<type>.md`. It has the job, how to choose, the comparison, a paragraph and pictures per option, and what usually goes wrong.
 
 **Choose** with the "Choose" lines and the pictures. Test results come from agents, not people. The choice is yours; bring your user in only when a real product decision is open, and then `https://mj1618.github.io/handfeel-ui-library/?type=<type>&compare=<option>,<option>` shows two options live.
+
+**Open the option you chose:** `index/types/<type>/<option>.md` has its full behaviour: anatomy, flow, rules, states, keyboard, phone, accessibility, wording.
 
 **Rebuild it** with your own components and tokens: flow, order of information, states, keyboard and focus, phone form. Leave the demo code alone; it only shows the idea.
 
 | Path | What |
 |---|---|
 | `llms.txt` | Entry point |
-| `index/types/<type>.md` | Everything about one type |
+| `index/types/<type>.md` | One type, short: choose here |
+| `index/types/<type>/<option>.md` | The full behaviour of one option |
 | `index/catalog.jsonl` | One line per option (`"kind":"web"`) and per component (`"kind":"component"`), with synonyms. Grep this |
-| `index/types/<type>.json` | The same as data |
+| `index/types/<type>.json` | Everything about one type, as data |
 | `index/webkit.json` | All types and options in short |
 
 ## You need a piece for another device

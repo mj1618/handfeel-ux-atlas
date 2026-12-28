@@ -65,6 +65,13 @@ export async function loadData() {
     .sort((a, b) => (b.review?.score ?? 0) - (a.review?.score ?? 0) || (a.id < b.id ? -1 : 1)));
   groups.forEach((g, gi) => g.forEach((c, i) => { c.mix = (i + 0.5 + ((gi * 5) % 14) / 60) / g.length; c.rank = useful(c); }));
   const items = [...webItems(web, places, words), ...pieces];
+  // A piece may be a web type's version for its device. In the full view such versions are one link on the type's first card.
+  const typeOf = new Map(items.filter((c) => c.nth === 1).map((c) => [c.web.id, c]));
+  for (const c of pieces) {
+    const first = typeOf.get(c.equivalentOf); if (!first) continue;
+    c.versionOf = first.web; (first.versions ??= []).push(c);
+    c.hay.unshift([13, `${first.web.name} ${(first.web.aka ?? []).join(' | ')}`.toLowerCase()]);
+  }
 
   const facets = FACETS.map((f) => ({
     ...f, options: Object.keys(taxonomy[f.group] ?? {}).map((k) => ({ key: k, label: label(f.group, k), hint: hint(f.group, k) })),
@@ -82,11 +89,11 @@ function webItems(web, places, words) {
       const [w, h] = v.previewSize ?? [1200, 750];
       return {
         web: t, option: v, nth: i + 1, of: all.length, id: `${t.id}/${v.id}`, name: v.name, summary: v.idea ?? '', demo: v.path, path: v.path, preview: v.preview, tested: t.tested,
-        form: 'desktop', formFactors, level, tier: 'everyday', origin: 'sourced', category: place.category, usefulness: v.usefulness, rank: useful(t), mix: 0, created: t.created,
+        form: 'desktop', formFactors, level, tier: 'everyday', origin: v.origin === 'original' ? 'original' : 'sourced', category: place.category, usefulness: v.usefulness, rank: useful(t), mix: 0, created: t.created,
         domains: [], styles: [], interactions: [], aka: t.aka ?? [], tags: t.tags ?? [], related: [], sources: [],
         viewport: { w: 1200, h: Math.max(320, Math.min(v.height ?? 750, 1000)) }, picture: { w, h }, cropped: v.width !== 'full',
         hay: [[14, t.name], [12, v.name], [9, (t.aka ?? []).join(' | ')], [6, (t.tags ?? []).join(' ')], [5, `${s.name} ${words('categories', [place.category])}`],
-          [4, `${words('levels', [level])} ${t.job ?? ''} ${t.summary ?? ''}`], [3, v.idea ?? ''], [2, `${v.bestFor ?? ''} ${(v.seenIn ?? []).join(' ')}`]].map(([x, y]) => [x, y.toLowerCase()]),
+          [4, `${words('levels', [level])} ${t.job ?? ''} ${t.summary ?? ''}`], [3, `${v.idea ?? ''} ${v.newIdea ?? ''}`], [2, `${v.bestFor ?? ''} ${(v.seenIn ?? []).join(' ')}`]].map(([x, y]) => [x, y.toLowerCase()]),
       };
     }));
   });
@@ -129,7 +136,8 @@ export function query(data, state) {
   if (words.length) data.items.forEach((c) => rel.set(c, relevance(c, words)));
   const found = data.items.filter((c) => !words.length || rel.get(c) > 0);
   const passes = (c, except) => FACETS.every((f) => f.key === except || !state[f.key].length || f.of(c).some((v) => state[f.key].includes(v)));
-  const results = found.filter((c) => passes(c));
+  const folded = !words.length && !state.form.length;
+  const results = found.filter((c) => passes(c) && !(folded && c.versionOf));
 
   // A facet's own choices do not limit its own counts: picking a second device adds to the first.
   const counts = {};

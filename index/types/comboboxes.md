@@ -3,530 +3,94 @@
 
 Find one record or person in a long list by typing a little, and pick it.
 
-5 options: Filter as you type, Add it if it is missing, Pick by who is free, Look it up in a table, Paste, scan or type a code. Most useful first. Address: `comboboxes`. Usefulness: 90 of 100. Section: Inputs. Also called: combobox, autocomplete, typeahead, lookup, people picker, assignee picker, record picker, searchable select, creatable select, barcode field.
-Try them side by side: https://mj1618.github.io/handfeel-ui-library/?type=comboboxes
-
-Optional, and the user's decision: the [handfeel-ui-library skill](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
-Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+5 options, most useful first. Usefulness 90 of 100, which is how likely a normal product needs this. Also called: combobox, autocomplete, typeahead, lookup field, people picker, assignee picker, record picker, searchable select, creatable select, filter as you type, barcode field, SKU lookup.
+Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If the list is longer than about fifteen and people know part of the name: **Filter as you type** (`filter-as-you-type`). Three letters and Enter beat any amount of scrolling. Start here and add the others only when a real need shows up.
-- If new customers or items turn up while somebody is filling in the form: **Add it if it is missing** (`create-if-missing`). Leaving the form to register an owner loses the caller and the half-filled form. Showing near matches first keeps duplicates out.
-- If the question is who should do it, not who somebody is: **Pick by who is free** (`who-is-free`). A list of names hides the only thing that matters: who can start now, who is swamped and who is away.
-- If people often know a postcode, a date or a number but not the name: **Look it up in a table** (`table-lookup`). A short list cannot show eight facts side by side. Keep the typing field for the easy cases and put the table behind a button.
-- If the thing has a label and is in somebody’s hand: **Paste, scan or type a code** (`paste-or-scan-to-find`). A code has one answer, so a list is only in the way. One scan opens the record.
+- If the list has more than about 15 entries and people know part of the name: **Autocomplete combobox** (`filter-as-you-type`). A few letters and Enter. Start here and add the others when a real need shows up.
+- If new customers or items turn up while a form is being filled in: **Combobox with create option** (`create-if-missing`). Nobody has to leave the form, and similar names are shown before a duplicate is made.
+- If the question is who can take the work: **Assignee picker with availability** (`who-is-free`). Names alone hide who is available, who is full and who is away.
+- If people know a city, a postcode or a date but not the name: **Table lookup dialog** (`table-lookup`). Columns and filters find it, and look-alikes sit side by side.
+- If the thing has a barcode, or people type its exact code: **Barcode and code lookup field** (`paste-or-scan-to-find`). A code has one answer, so there is no list to read.
 
 ## Compare
 
-| Option | Best clue to have | Presses for a known record | When nothing fits | Telling namesakes apart | Help in choosing | On a phone |
-|---|---|---|---|---|---|---|
-| Filter as you type | Part of a name, owner or phone | A few letters, then Enter | Offers the nearest spelling | Second line: breed, age, owner; branch at the end | None: you know who you want | Own full screen, large rows |
-| Add it if it is missing | The full name as they say it | A few letters, then Enter | Adds the record without leaving the form | Second line: phone and animals | Warns about names that are almost the same | Own full screen, then a short form in the page |
-| Pick by who is free | Nothing, or a skill | One: the suggestion is already highlighted | Leave it to a team | Skill and photo initials | Strong: load, absence and one reasoned suggestion | Own full screen, all groups in one scroll |
-| Look it up in a table | Any fact: chip, postcode, last visit | Two or three, more to read | Says which filter to drop, with the count | Eight columns next to each other | Sorting and filters | Works, but shows two or three facts a row |
-| Paste, scan or type a code | A code on a label | None: the scan is the pick | Keeps the code for fixing, offers codes one character away | Not needed, unless two records share a code | None | Camera instead of a scanner |
+| Option | Best clue to have | Presses for a known record | When nothing fits | Telling look-alikes apart | On a phone |
+|---|---|---|---|---|---|
+| Autocomplete combobox | Part of a name or phone | Two, plus typing | Offers the nearest spelling | Company and city in the row | Full-screen list |
+| Combobox with create option | The full name | Two, plus typing | Adds it on the spot | Similar names shown first | Full-screen list, form in page |
+| Assignee picker with availability | None needed | Two, no typing | Offers a team instead | Team and status in the row | Full-screen list |
+| Table lookup dialog | Any fact, even a postcode | Two, plus typing | Names the filter to remove | Seven columns side by side | Three lines per record |
+| Barcode and code lookup field | The code itself | One scan | Offers codes one character off | Asks when two share a code | Camera replaces the scanner |
 
 ## Options
 
-### 1. Filter as you type (`comboboxes/filter-as-you-type`)
+### 1. Autocomplete combobox (`filter-as-you-type`)
 
-One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one.
+Type a few letters and the list narrows; Enter takes the highlighted row. Best for: Any list over about 15 entries where people know part of the name. Avoid when: There are fewer than ten choices: use a select or radio buttons. In the test: Quick and calm. The first row is usually right, and the line under the field confirms who was taken.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/filter-as-you-type.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html)
 
-- Usefulness: 90 of 100
-- Best for: Any list over about fifteen entries where people know part of the name
-- Avoid when: There are fewer than ten choices: show them all in a plain list
-- Gains: Fastest way to a known record, hands on the keyboard; Works the same for fifty rows and fifty thousand; One field high, fits any form
-- Costs: Useless when nobody remembers the name; Only two lines per row, so near twins need a well chosen second line; Needs care: loading, failure and unfinished text all have to be right
-- Seen in: Power Apps lookup columns, Salesforce Lightning lookups, Base UI Combobox
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html (add `?state=typing`, `?state=no-match`, `?state=loading`, `?state=failed`, `?state=chosen`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type-phone.jpg)
+### 2. Combobox with create option (`create-if-missing`)
 
-**Anatomy**
+The last row adds what you typed as a new record, after similar names. Best for: Forms where new customers, suppliers or items turn up mid-task. Avoid when: New records need approval or many required facts. In the test: Finds like the plain field, and slows down only when a name is almost somebody else’s.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/create-if-missing.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/create-if-missing.html)
 
-1. Label above the field, such as Animal
-2. Field: magnifier, text, a clear button that shows only when there is text
-3. One help line under it. Before: “Part of a name is enough. Add the owner or breed in any order.” After choosing: breed, age, last visit, branch and phone of the chosen animal
-4. List directly under the field, exactly as wide, at most 400 px high, scrolling inside
-5. Row, 48 px: name; second line breed, age and owner; branch at the right end
-6. Foot line of the list, always in sight: how many there are
+### 3. Assignee picker with availability (`who-is-free`)
 
-**Flow**
+People listed with status and workload, best choice suggested first. Best for: Giving a ticket or task to somebody in a team. Avoid when: Anyone may take it: let them claim it from a queue. In the test: Open it and the answer is already highlighted, with a reason you can check.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/who-is-free.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/who-is-free.html)
 
-1. Click the field, or press the down arrow: “Here today” shows five likely animals before anything is typed. Nothing is highlighted yet
-2. Type: the rows change about a quarter of a second after the last key. The first row is highlighted
-3. Add a second word, from the owner, breed, kind or branch, to narrow it
-4. Enter or a click takes the row. The list closes, the field reads “Biscuit, Priya Mehta”, and the help line shows the facts to check it against
-5. Come back later: a click selects the whole text and opens the list with the chosen record on top, so typing replaces it
+### 4. Table lookup dialog (`table-lookup`)
 
-**Behaviour**
+A Browse button opens a searchable table with columns and filters. Best for: Finding by city, date or number, or by several facts at once. Avoid when: People nearly always know the name: the table only slows them down. In the test: Heavier than a list, but the only one where two people with one name are told apart at a glance.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/table-lookup.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html)
 
-- Every typed word must start a word in the record, in any order. Accents, capitals and hyphens do not matter. Numbers match anywhere in the phone, chip or postcode, and the row then shows that number with the match marked
-- Order: exact name, then name starts with the first word, then name contains a word, then owner or breed. Within each: this branch first, then latest visit first
-- Matched letters are underlined and bold in both lines
-- At most 8 rows. More than that: “First 8 of 1,204. Add the owner or breed to narrow it.” For a number: “Add more digits to narrow it.”
-- Asks 100 ms after the last key. Old rows stay until new ones arrive. After 400 ms a thin moving line shows at the top of the list
-- An answer to an older question is dropped
-- Enter while an answer is still coming is remembered: if exactly one animal comes back it is taken, otherwise the list just shows
-- Records that cannot be used stay in the list, last, greyed, with the reason at the end: “Died 3 March 2026”, “Only Harbour can open this record”
-- Leaving the field never picks anything and never deletes the text. It says what is wrong instead
-- Clearing the text and leaving means: nobody chosen
+### 5. Barcode and code lookup field (`paste-or-scan-to-find`)
 
-**States**
-
-- Empty: likely records and the total in the foot line, “48,216 animals in four branches”
-- Typing: matches and the count
-- One match: highlighted, Enter takes it
-- No match: “No animal matches “biscoot””, then a row “Search for Biscuit” with the nearest existing name (up to 2 letters off, 3 for long names, from 4 letters typed)
-- Loading: old rows stay, thin moving line on top
-- Failed: “The search did not answer. What you typed is still here.” and a highlighted row “Try again”
-- Left unfinished: red help line, ““bisc” is not an animal yet. Choose one from the list, or clear the box.”
-- Chosen: name and owner in the field, facts under it
-
-**Keyboard**
-
-- Down, Up: open the list; move the highlight, going round at the ends
-- Page Down, Page Up: six rows
-- Enter: take the highlighted row; the first press highlights the first row when none is
-- Tab: take the highlighted row and go to the next field. The clear button is not a tab stop
-- Escape: close the list and keep the text; once more puts back what was chosen before
-- Home, End, Left, Right: move in the text, not in the list
-
-**On a phone**
-
-The field opens a full screen: back arrow, the text box with the keyboard up, the count directly below it, then rows of 60 px. The count sits above the rows because the keyboard covers the bottom. The arrow goes back without choosing; what was typed is still there next time.
-
-**Accessibility**
-
-- Text box with role combobox, aria-expanded, aria-controls and aria-activedescendant. Focus never leaves it
-- List is a listbox, headed groups are role group with a name, the chosen row has aria-selected
-- The count is announced half a second after typing stops: “3 animals”
-- Rows that cannot be used have aria-disabled and are skipped by the arrows; their reason is text, not only colour
-- The help line is tied to the field with aria-describedby, and aria-invalid is set when it is an error
-
-**Wording**
-
-- Placeholder names what can be typed: “Name, owner or phone”
-- Quote back what was typed when nothing matches
-- Say “First 8 of 1,204”, never only “Showing 8 results”
-- Say where the search looked: “Looked in all four branches”
-
-**The same job elsewhere**
-
-- phone: Full screen with its own text box, count on top, rows of 60 px. Built into this option.
-- terminal: Scattered letters shrink thousands of lines, with a preview beside them. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
-- watch: Recent five only, then dictation: say the name and choose from at most three.
-- tv: Letters picked with the remote are slow, so show recent and suggested first and search after two letters.
-- voice: “Book Biscuit in.” Answer with the one difference: “Priya Mehta’s beagle, or Leo Ferreira’s rabbit?”.
-
-**Also consider**
-
-- Select with descriptions (`selects/rich-rows`): Each option shows a second line, a price, or why it is unavailable. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/rich-rows.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/rich-rows.jpg)
-- Add it if it is missing (`comboboxes/create-if-missing`): The last row adds what you typed as a new record, but only after showing the names that are almost the same. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/create-if-missing.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing.jpg)
-- Pick by who is free (`comboboxes/who-is-free`): People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/who-is-free.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free.jpg)
-- Look it up in a table (`comboboxes/table-lookup`): A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg)
-- Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`): The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg)
-- Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
-- Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
-
-### 2. Add it if it is missing (`comboboxes/create-if-missing`)
-
-The last row adds what you typed as a new record, but only after showing the names that are almost the same.
-
-- Usefulness: 72 of 100
-- Best for: Forms where new customers, suppliers or items turn up in the middle of a task
-- Avoid when: New records need approval or many required facts: send a request or open the full form
-- Gains: Nobody leaves a half-filled form to register someone; Near matches and a phone check stop most duplicates before they exist; The new record needs two facts now; the rest can wait
-- Costs: Thin records that somebody has to complete later; One more row and one more decision in every search; Near-match rules need tuning to your own names
-- Seen in: Power Apps lookup columns, Salesforce Lightning lookups
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/create-if-missing.html (add `?state=near-match`, `?state=no-match`, `?state=adding`, `?state=created`, `?state=cannot-add`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/create-if-missing-phone.jpg)
-
-**Anatomy**
-
-1. Field and list as in Filter as you type. Rows show name, then phone and the animals they bring, then the branch
-2. Group “Is it one of these?” or “Almost the same name” for near matches
-3. Last row, held at the bottom edge of the list under a line, always in sight: plus sign and “Add Rosalind Achterberg as a new owner”
-4. Small form that opens in the page right under the field: First name, Last name, Mobile, Add owner, Cancel
-
-**Flow**
-
-1. Type the name as the caller says it
-2. Matches show first. When there are fewer than three, near matches follow. The add row is always last
-3. Take an existing owner as usual, or take the add row
-4. The list closes and the short form opens under the field. The name is already split and capitalised; the cursor is in Mobile
-5. Add owner: the form folds away, the field holds the new owner, the help line says “New owner, added just now. 0491 574 632 Undo”, and the cursor moves on to the next field of the form
-
-**Behaviour**
-
-- Near match: at least two words, each at most two letters (one in words of up to five letters) away from a word in the record. Closest first, three at most
-- With near matches and no real match, nothing is highlighted. The first Enter only moves to the first near match, so a quick Enter can neither pick the wrong person nor make a duplicate
-- With no match and no near match the add row is highlighted, so Enter starts adding
-- When somebody has exactly this name, the row reads “Add another Samuel Lee”
-- A typed number goes to Mobile and the names stay empty: “Add a new owner with 0491 574 632”
-- Mobile must have ten digits and start with 0. It is checked on Add, not while typing
-- If the number belongs to somebody: “Rosalind Achtenberg already has this number. Brings Juniper to Hill.” with “Use Rosalind Achtenberg” and “They share a phone, add”. These take the place of the Add button
-- Capitals are fixed only when the text was all small or all capital letters. “van”, “de” and the like stay with the last name
-- Undo removes the record and puts the name back in the field, selected
-- Typing in the field again closes the short form
-
-**States**
-
-- Empty: owners who were here today, with “Type a name or a phone number” below
-- Matches: rows, then the add row
-- Near match: “Is it one of these?”, nothing highlighted
-- No match: “No owner matches …”, add row highlighted
-- Adding: the short form in the page
-- Number taken: the warning with two choices
-- Created: “New owner, added just now” and Undo
-- May not add: a lock and “Only reception leads can add owners. Ask Wen Halloran at Hill.” in place of the add row
-
-**Keyboard**
-
-- As in Filter as you type
-- Up from the first row, or from nothing: straight to the add row
-- Enter in the short form: add
-- Escape in the short form: cancel, back to the field with the text selected
-
-**On a phone**
-
-The search is a full screen with the add row under the results. Adding closes it and opens the short form in the page, so the person sees which form they are in. Mobile brings up the number keyboard.
-
-**Accessibility**
-
-- The add row is an option like the others, so arrows and Enter reach it
-- Announces “No exact match. 2 names are almost the same.”
-- The short form is a region named New owner, focus goes to the first empty field and afterwards on to the next field of the page
-- The taken number is an alert and focus moves to “Use …”
-
-**Wording**
-
-- Name the thing and its kind: “Add Rosalind Achterberg as a new owner”, never “Create new”
-- Ask, do not warn: “Is it one of these?”
-- Say what the second fact is for: “For reminders and for when the animal is ready to go home.”
-
-**The same job elsewhere**
-
-- phone: Full screen search, then the short form in the page. Built into this option.
-- tablet: Same as desktop at a front desk; the short form can sit beside the field when there is room.
-- voice: “I have no Rosalind Achterberg. There is an Achtenberg with a dog called Juniper. Is that her?” Only then offer to add.
-
-**Also consider**
-
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Tag picker (`multi-selects/shared-tags`): Tick tags from a shared list, or type a new one; near matches are shown first. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/shared-tags.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/shared-tags.jpg)
-- form-layouts/quick-then-more (not in the index yet)
-
-### 3. Pick by who is free (`comboboxes/who-is-free`)
-
-People are listed with their load and absence, and one is suggested with the reason, so work goes to someone who can take it.
-
-- Usefulness: 64 of 100
-- Best for: Giving a job to somebody in a team, right now or this week
-- Avoid when: Anyone may take it: let them claim it from a queue
-- Gains: The usual answer is one Enter away; Work spreads out, because a full day is visible before the choice; Nobody hands an urgent job to a person on leave by accident
-- Costs: Only as good as the live data on load and absence; Showing how busy people are is sensitive: agree on it with the team first; Takes more height than names alone
-- Seen in: Dynamics 365 Field Service schedule assistant
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/who-is-free.html (add `?state=open`, `?state=all-busy`, `?state=away`, `?state=team`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/who-is-free-phone.jpg)
-
-**Anatomy**
-
-1. The job itself in two lines above the field: what, who, waiting since when
-2. Field with a person icon
-3. Group Suggested: one person and the reason, “Free now, and saw Biscuit in November”
-4. Group Free now: the rest who are free, fewest cases first
-5. Group Leave it to a team: “Anyone at Hill, 3 of 5 free. Goes to the first who takes it.”
-6. Group Busy: soonest free first, “In surgery until about 2:45 pm”
-7. Group Away: first back first, “Back Thursday” at the end of the row
-8. Row: initials with a green dot (free) or a hollow one (away), name, status and skill, number of cases with a bar on a scale of ten that turns amber from eight
-
-**Flow**
-
-1. Click the field: the list opens with the suggestion highlighted
-2. Enter takes it, or read on and choose another
-3. The help line under the field repeats what was chosen: “Free now, 3 cases today. Saw Biscuit in November.”
-4. Hand over: “Given to Dr Ines Valcourt at 1:52 pm. Undo”
-
-**Behaviour**
-
-- Suggestion: a free person who knows this animal, otherwise the free person with the fewest cases, otherwise whoever is free first. The reason is always written out
-- While the list is open, numbers and status change inside their row. Rows never move and never change group until it is opened again
-- If the chosen person takes another case before the hand-over, the help line says so and it is announced
-- Typing filters by name, team or skill and drops the groups: free first, then busy, then away, teams last
-- Somebody who is away can be chosen. A question then opens under the field: “Dr Hana Brix is back on Thursday 31 December. Biscuit is in the waiting room now.” with “Give to Dr Ines Valcourt” and “Keep Dr Hana Brix”
-- Hand over does not go through until that question is answered
-- A team has no owner until somebody takes the job, and the text says so
-- Times are estimates and are written “about 2:45 pm”
-
-**States**
-
-- Unassigned: empty field, help line “The list shows who is free and how full their day is.”
-- Open: suggestion, free, teams, busy, away
-- All busy: first group is called “Nobody is free right now” and suggests who is free first; Free now is left out; teams read “Nobody is free. Waits for the first who is.”
-- Away chosen: the question
-- Team chosen: how many are free
-- No match: “No vet or team at Hill matches …”
-
-**Keyboard**
-
-- Down opens the list with the suggestion highlighted, Enter takes it
-- Letters filter; otherwise as in Filter as you type
-
-**On a phone**
-
-Full screen with the same groups in one scroll, 60 px rows. Status text wraps instead of being cut. The question about absence stays in the page after the screen closes.
-
-**Accessibility**
-
-- On opening: “3 free now. Suggested: Dr Ines Valcourt. Free now, and saw Biscuit in November.”
-- Status is always in words; dot and bar are decoration
-- The question is an alert; pressing Hand over moves focus to its first answer
-
-**Wording**
-
-- Give the reason with a fact, not a score: “saw Biscuit in November”, never “92% match”
-- “Busy” on its own is no help: say until when
-- “Leave it to a team”, not “Unassigned”
-
-**The same job elsewhere**
-
-- phone: Full screen, same groups. Built into this option.
-- watch: The other side of it: the vet gets “Biscuit, limping, waiting room” with Take it and Not now.
-- tablet: A wall or desk view of the whole day fits better: see team-schedulers/people-across-the-day.
-
-**Also consider**
-
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- team-schedulers/who-is-here (not in the index yet)
-- triage-queues/spread-the-overdue (not in the index yet)
-- event-editors/find-a-time-for-all (not in the index yet)
-
-### 4. Look it up in a table (`comboboxes/table-lookup`)
-
-A button beside the field opens a real table with columns, sorting and filters, then brings the answer back into the form.
-
-- Usefulness: 54 of 100
-- Best for: Finding by date, place or number, or by several facts at once, and taking several at a time
-- Avoid when: People nearly always know the name: the table only slows them down
-- Gains: Any fact finds the record, not only the name; Look-alikes can be compared column by column; Several records in one go, collected over several searches
-- Costs: Covers the form, so the train of thought breaks for a moment; More to read and more to build; On a phone most columns are gone, and on a tablet the table scrolls sideways
-- Seen in: Power Apps advanced lookup, Salesforce Lightning lookups
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/table-lookup.html (add `?state=open`, `?state=filtered`, `?state=nothing-found`, `?state=many-chosen`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/table-lookup-phone.jpg)
-
-**Anatomy**
-
-1. The typing field from Filter as you type, with a button “Look up” to its right
-2. Last row in the field’s own list: “Look it up by chip, postcode or last visit”
-3. Dialog up to 1040 wide and 660 high, always the same height: title and close; search text, branch, kind, last visit and postcode in one row; the table; the foot
-4. Columns: tick, Animal, Breed and age, Owner, Phone, Postcode, Microchip, Last visit, Branch
-5. Foot: “3 animals. Press a row to use it, or tick several.” With ticks: the names as chips that can be taken off, and “Use 2 animals”
-
-**Flow**
-
-1. Type in the field and give up on the list, or go straight to Look up. The typed words come along and are selected in the search box
-2. Narrow with words and filters. The table answers at once
-3. Press a row: the dialog closes and the field is filled
-4. Or tick several, search for something else, tick more, then “Use 3 animals”: the field reads “3 animals: Biscuit, Bandit and Miso”
-
-**Behaviour**
-
-- Nothing ticked: a press on a row is the answer. As soon as one is ticked, a press on a row ticks or unticks it
-- Ticked animals stay ticked when the search changes and they are out of sight; the chips show them
-- Words as in Filter as you type. Numbers match phone, chip and postcode, and the match is marked in its own column
-- Last visit has ranges: past 30 days, past 3 months, over a year ago. Postcode matches from the start
-- Sorted by last visit, newest first. A press on a heading sorts by it, a second press turns it round
-- 50 rows, then “Show 50 more of 1,154”
-- Long text is cut with dots and shows in full on hover
-- Records that cannot be used are grey, cannot be ticked, and say why in place of their numbers
-- Opening it again from a filled field keeps the ticks of several animals
-- Escape, the cross or a press outside closes it and changes nothing
-
-**States**
-
-- Open with the words from the field
-- Filtered: the count in the foot
-- Nothing found: “No animal matches all of this. Leave one thing out:” and a button per filter that would help, with the number it gives: “Without Harbour: 1”
-- Several ticked: chips and one button
-- Too many: 50 rows and the number left
-
-**Keyboard**
-
-- Down in the search box: first row. Up from the first row: back to the search box
-- Up, Down, Home, End: rows
-- Enter: use the row, or tick it when something is ticked. In the search box: use the only match, or go to the first row
-- Space: tick
-- Cmd or Ctrl + Enter: use what is ticked
-- Escape: close, focus back on Look up
-
-**On a phone**
-
-The dialog is the whole screen. Filters fold behind a button that says how many are on. Each row becomes name and date, owner and branch, breed and age, with a large tick box. The button “Use 2 animals” is full width at the bottom.
-
-**Accessibility**
-
-- Modal dialog named “Look up an animal”, focus starts in the search box; after a choice it goes to the field, after closing back to the button
-- A real table with aria-sort on the headings; one row button at a time is in the tab order
-- The count is announced after each change, and every tick with the number so far
-- Tick boxes are named by animal and owner, so three Biscuits can be told apart
-
-**Wording**
-
-- The button is named after the result: “Use Biscuit”, “Use 2 animals”, never “OK”
-- One sentence in the foot explains both ways of choosing
-- When nothing is found, offer the way out with its number
-
-**The same job elsewhere**
-
-- phone: Whole screen, filters behind a button, two or three facts a row. Built into this option.
-- tablet: The same dialog; the kind and branch filters are worth showing as buttons for fingers.
-- terminal: One line per record with the facts in columns, filtered by typing, full record beside it. See Fuzzy Finder with Live Preview (`fuzzy-finder-preview`): Type a few scattered letters to shrink thousands of lines to the right one, with a preview following the cursor. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/fuzzy-finder-preview/preview.jpg)
-
-**Also consider**
-
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
-- Filter dropdown bar (`table-filters/row-of-dropdowns`): The usual filters sit in a row above the list; each button shows what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/row-of-dropdowns.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/row-of-dropdowns.jpg)
-- Transfer list (`multi-selects/two-lists`): Available on the left, selected on the right; move items across and put them in order. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists.jpg)
-
-### 5. Paste, scan or type a code (`comboboxes/paste-or-scan-to-find`)
-
-The field takes a scanner, a camera or a pasted number, and a complete code opens the record at once, with no list between.
-
-- Usefulness: 42 of 100
-- Best for: Counters, stock rooms and clinics where things carry a label
-- Avoid when: Records have no codes, or people only ever know names
-- Gains: No choosing: one scan, one record; Hands and eyes stay on the thing, the beep says whether it worked; Codes with spaces, dashes or small letters all work
-- Costs: Nothing to offer somebody without a label: keep a name search nearby; A wrong or shared code needs its own careful screen; Sound and camera depend on the browser’s permission
-- Seen in: Odoo Barcode
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html (add `?state=found`, `?state=unknown`, `?state=two-records`, `?state=camera-off`)
-- Pictures: [desktop](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg), [phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find-phone.jpg)
-
-**Anatomy**
-
-1. One tall field, 52 px: barcode icon, “Scan, paste or type”, button Use camera at the end
-2. Help line: “Ready for the next one. A scanner works from anywhere on this page.”
-3. Answer area directly below, with a fixed minimum height so every answer lands in the same place
-4. Record in the answer: name large, breed and age, owner and phone, today’s visit, the code that was read, one main button Check in
-5. “Checked in just now”: the last three, newest first
-6. Beep on or off in the header
-
-**Flow**
-
-1. Scan: the code is typed and sent by the scanner, one high beep, the record opens, the field is empty again and ready
-2. Press Check in: “In the waiting room since 1:52 pm. Undo” beside the button
-3. Scan the next one. The record is replaced and the one before moves to the short list
-
-**Behaviour**
-
-- The field has focus when the page opens and gets it back after every answer
-- A scanner is a very fast keyboard: six or more characters less than 50 ms apart and then Enter count as a scan, wherever the focus is
-- Paste looks up at once, using the first line. Typing waits for Enter
-- Spaces, dashes and capitals are ignored. A tag may leave out its MB. The code is written back in its normal form: MB-4071-K, 956 000 012 840 713
-- Scanning an animal that is already here says since when and does not check it in twice
-- Unknown code: two low beeps, the code stays in the field, selected, so the next scan or key replaces it
-- Codes that differ in one character are offered as rows with that character marked. They are never taken by themselves
-- Code with the wrong length: “A microchip has 15 digits. This has 4.”
-- One code on two records: both are shown with their last visit, the person chooses
-- The camera opens inside the card, closes itself after the first code, and is only asked for when the button is pressed
-
-**States**
-
-- Ready: “Nothing scanned yet. The animal opens here as soon as the code is read.”
-- Found: the record
-- Already here: Checked in, with the time and Undo
-- Unknown, with codes one character away
-- Unknown, nothing close: “Not one of ours yet” and what to do
-- Not a whole code: what a code looks like
-- Two records
-- Camera blocked: “This browser may not use the camera. Allow it next to the page address, or type the code.”
-
-**Keyboard**
-
-- Enter: look up
-- Escape: empty the field
-- Tab from the field: Use camera, then Check in
-
-**On a phone**
-
-Same order, whole width. The camera takes the place of the scanner. After Check in the keyboard stays down, so the record is not covered.
-
-**Accessibility**
-
-- “Found Biscuit, Priya Mehta. Check on the left front leg, 2:00 pm” is announced, so the beep is never the only sign
-- High and single for found, low and double for not found: different in pitch and number
-- Errors are text tied to the field with aria-describedby and aria-invalid
-- The beep can be turned off and nothing is lost
-
-**Wording**
-
-- Say what was wrong with the code, with the number: “15 digits. This has 4.”
-- “One character away”, not “Did you mean”
-- “It is still here, so you can correct it.”
-
-**The same job elsewhere**
-
-- phone: The camera is the scanner; a buzz stands in for the beep where the device allows it.
-- tablet: On a stand at the counter with a wireless scanner, the same page with a larger answer.
-- kiosk: The owner scans the tag at the door and checks in alone: one code, one large yes.
-
-**Also consider**
-
-- Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
-- point-of-sale/scan-and-find (not in the index yet)
-- stock-control/count-with-a-scanner (not in the index yet)
-- Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg)
+Scan, paste or type a code and the record opens at once, with no list. Best for: Shop counters, stock rooms and warehouses where things carry a label. Avoid when: Records have no codes, or people only know names. In the test: One action, one answer. Problems are named precisely instead of ending in “not found”.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/paste-or-scan-to-find-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/paste-or-scan-to-find.html)
 
 ## Pitfalls
 
 - Two records with the same name and nothing in the row to tell them apart.
 - Clearing the rows while the next answer loads, so the list blinks with every letter.
-- Showing “No results” when the search failed. Say that it failed and offer to try again.
+- Showing “No results” when the search failed. Say so and offer to try again.
 - An older, slower answer arriving last and replacing the right one.
-- Choosing something by itself when the person leaves the field, or silently throwing away what was typed.
-- Matching only from the start of the whole name: “mehta biscuit” has to find Biscuit, Priya Mehta.
-- Hiding records people may not use. They think the record is gone and make another. Show it, with the reason.
-- Create offered before near matches, which fills the list with duplicates.
-- A list that ends at the edge of a phone keyboard.
+- Choosing something when the person leaves the field, or throwing away what was typed.
+- Matching only from the start of the whole name: “mitchell sarah” has to find Sarah Mitchell.
+- Hiding records people may not use. They think it is gone and make another. Show it, with the reason.
+- A create row with no look at similar names, which fills the list with duplicates.
+- Enter picking Danielle Carter for somebody who typed Daniel Carter.
 
-## Small variations
+## Test results
 
-Not separate options. Vary these yourself.
+agent-driven browser session, same goals on every option. Presses count clicks, taps and command keys, not typed letters. Rows and buttons were partly pressed by position, partly by name; the city filter was set by script., 2026-12-28. Tests were done by agents, not by people.
 
-- With or without avatars or pictures
-- Group headings: recent, here today, mine
-- How many rows before “First 8 of 1,204”
-- A clear button, a chevron, or neither
-- Keyboard hints at the foot of the list
-- Assign to me as the first row of a people list
-- The chosen record as text, a chip or a small card with a link
-- A type switch in front when owners, animals and suppliers share one field
-- Finishing the word inside the field, with the added part selected
+- Best for Most forms with a long list of customers, products or projects: **Autocomplete combobox**. Two presses and a few letters at both widths, and a misspelt name still got there in three.
+- Best for Order and invoice forms where new customers turn up: **Combobox with create option**. As quick as the plain field for known people, and a quick Enter on an almost identical name took nobody by mistake.
+- Best for Assigning tickets or tasks: **Assignee picker with availability**. Two presses and no typing, with the reason shown. Choosing someone on leave was caught at once.
+- Best for Records people know by city, date or number, or with many namesakes: **Table lookup dialog**. The highest ease for telling look-alikes apart on a wide screen: seven columns side by side.
+- Best for Counters and stock rooms with labels: **Barcode and code lookup field**. One press for a known item, the fewest of all, and a damaged label was solved in two.
 
-## Used in
+Goals:
+1. You know exactly which one you want. Get it in there.
+2. Two look alike. Get the right one.
+3. The usual clue has slipped your mind; you only have another one (end of a mobile number, a department, a part code typed by hand).
+4. Hard: it is misspelt, new, off work, filtered out or damaged. Sort it out without making a mess.
+5. That was the wrong one. Swap it.
 
-- form-layouts (not in the index yet)
-- Repeating rows and line items (`line-items`): Let someone add several lines to a quote, invoice or order, with correct totals. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md)
-- invoice-editors (not in the index yet)
-- booking-screen (not in the index yet)
-- health-screen (not in the index yet)
-- crm-screen (not in the index yet)
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Autocomplete combobox | 5/5 | 2.2 | 5/5 | 6.4 | 5/5 | 2.2 | 5/5 | 6.2 | 0 |
+| Combobox with create option | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.4 | 5/5 | 6.2 | 0 |
+| Assignee picker with availability | 5/5 | 2.2 | 5/5 | 6.4 | 5/5 | 2.2 | 5/5 | 6.2 | 0 |
+| Table lookup dialog | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 5.6 | 0 |
+| Barcode and code lookup field | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 6.4 | 0 |
 
-## Goes with
+## Often used with it
 
-- Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
-- Multi-selects and tag inputs (`multi-selects`): Let someone pick several things from a list, and see what they picked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md)
-- Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
-- Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md)
-- address-fields (not in the index yet)
-- Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
+[Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Multi-selects and tag inputs](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Dialogs](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
 
-## Sources
-
-- [Combobox Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/), W3C WAI. Roles and keys: focus stays in the text box while the highlight moves, the popup may be a list, grid, tree or dialog, and four autocomplete behaviours are told apart.
-- [Use the lookup column on a row](https://learn.microsoft.com/en-us/power-apps/user/lookup-field), Microsoft. Recent rows show when the field is entered, partial text finds rows, New is shown only to people who may create, and an advanced lookup opens a sortable grid that can take several rows.
-- [Schedule assistant](https://learn.microsoft.com/en-us/dynamics365/field-service/schedule-assistant), Microsoft. Recommends who should do a job by availability, skills and place instead of listing names.
-- [Lookups](https://v1.lightningdesignsystem.com/components/lookups/), Salesforce. A lookup as its own kind of field for finding records, separate from a plain dropdown.
-- [Process receipts and deliveries with barcodes](https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/barcode/operations/receipts_deliveries.html), Odoo. Scanning a transfer or product with a scanner or the phone app opens it directly, without a search.
-- [Autocomplete | Base UI](https://base-ui.com/react/components/autocomplete.md), Base UI. Free text with suggestions and a remembered selection are two different fields: use a combobox when the value must be one of the records.
+Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=comboboxes. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.json
