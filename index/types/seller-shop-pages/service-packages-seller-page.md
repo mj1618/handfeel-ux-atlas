@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Back to the product people came from, by name
-2. Header with the services in the first line: "Lamp repairs, shades made to size, and new lamps". Facts in one line
+2. Header with the services in the first line: "Lamp repairs, shades made to size, and new lamps". Facts in one line, with the rating and "30 days to return" as links
 3. "What can we do for you?" with three cards side by side: name, price ("From" when it varies), days, one sentence, three things that are included, one thing it is not for, how often it was done
 4. Request box at the right, it stays: chosen service with price and time, one question, photo, Send request, next free start and when to pay
 5. At the left: how it goes in four steps, "Ask without a package", reviews of the services
@@ -42,12 +42,15 @@ Rebuild it with the product's own components. Not tested yet.
 - Nothing is charged when asking. The box says so under the button
 - "Lowest first" sorts by stars, then newest. Pressing a star bar shows only those reviews, and pressing it again shows all. The line beside it says how many have words, because many ratings have none
 - Ask a question opens a window with a subject (the shop, a service or one product) and one text box, and says how fast the shop usually answers. Pressed at a product or service, the subject is already filled in. Sending empty shows "Write your question first" and keeps the window open
+- When the list of reviews starts low on the screen or below it, pressing a star bar or "Lowest first" brings it up, so the effect is seen
+- The basket opens at the side with the items, delivery, total, the dates it leaves and arrives, and Go to checkout
+- Changing the package changes only the title, the question and the hint. The text field stays, so undo and the photo are kept
 
 ## States
 
 - Full until 1 March: a strip says so, the box shows that date as the next free start, and asking gives a place in the queue
 - Request sent: what was asked, then four steps with "Fernhill answers with a price and a date" as the current one
-- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January." The same date appears at every product, and the question window says when answers start again
+- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again
 - No services: "This shop only sells finished lamps", with Ask a question. The goods follow
 - Closed: the date, "Nothing is for sale any more", and until when orders are covered. "Get help with an order" is the only filled button. Goods, services, Follow and Ask are gone, the reviews stay, and three similar shops are offered
 

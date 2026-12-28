@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App layout on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  .asp { position: fixed; inset: 0; overflow: hidden; background: var(--bg); font-size: 16px; }
+  .asp button { font: inherit; color: inherit; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .asp [hidden] { display: none !important; }
+  .asp :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .asp-tab { position: absolute; inset: 0; }
+  .asp-page { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: 44px 16px 168px; background: var(--bg); touch-action: pan-y; transition: transform var(--dur-3) var(--ease-out); scrollbar-width: none; }
+  .asp-page::-webkit-scrollbar { display: none; }
+  .asp-page.is-under { transform: translateX(-26%); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility 0s var(--dur-3); }
+  .asp-page.is-off { transform: translateX(100%); }
+  .asp-page.is-drag { transition: none; box-shadow: var(--shadow); }
+  .asp-page h1 { margin: 4px 0 14px; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+  .asp-page h2 { margin: 24px 4px 8px; font-size: 15px; color: var(--text-muted); font-weight: 600; }
+  .asp-back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: 0 0 2px -6px; padding-right: 14px !important; color: var(--accent); font-weight: 600; }
+  .asp-card { border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+  .asp-row { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; width: 100%; min-height: 62px; padding: 9px 16px !important; }
+  .asp-row + .asp-row { border-top: 1px solid var(--border); }
+  .asp-row b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .asp-row small { grid-column: 1; font-size: 14px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .asp-row time { grid-row: 1 / span 2; grid-column: 2; font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .asp-facts { margin: 0; padding: 4px 16px; } .asp-facts div { padding: 11px 0; } .asp-facts div + div { border-top: 1px solid var(--border); }
+  .asp-facts dt { font-size: 14px; color: var(--text-muted); } .asp-facts dd { margin: 1px 0 0; overflow-wrap: anywhere; }
+  .asp-main { display: flex !important; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin: 0 0 14px; border-radius: 26px; background: var(--accent) !important; color: var(--on-accent) !important; font-weight: 650 !important; }
+  .asp-main.is-quiet { background: var(--surface-2) !important; color: var(--text) !important; }
+  .asp-msg { width: fit-content; max-width: 82%; margin: 0 0 8px; padding: 10px 14px; border-radius: 18px; background: var(--surface-2); } .asp-msg.is-me { margin-left: auto; background: var(--accent); color: var(--on-accent); }
+  .asp textarea { display: block; width: 100%; min-height: 96px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--text-muted); border-radius: 14px; background: var(--surface); resize: none; }
+  .asp-empty { padding: 26px 18px; } .asp-empty b { display: block; margin-bottom: 4px; } .asp-empty p { margin: 0 0 16px; color: var(--text-muted); } .asp-empty .asp-main { margin: 0; }
+  .asp-bone { height: 62px; display: grid; align-content: center; gap: 8px; padding: 0 16px; } .asp-bone i { height: 12px; border-radius: 6px; background: var(--surface-2); width: 60%; } .asp-bone i + i { width: 38%; }
+
+  /* The dock: five states come from two classes, is-min (folded) and is-away (typing). */
+  .asp-dock { position: absolute; inset: auto 0 0; height: 0; transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2); }
+  .asp-dock::before { content: ''; position: absolute; inset: auto 0 0; height: 150px; background: linear-gradient(transparent, var(--bg) 78%); pointer-events: none; transition: opacity var(--dur-2); }
+  .asp-dock.is-away { transform: translateY(170px); visibility: hidden; }
+  .asp-nav, .asp-run { position: absolute; display: flex; background: var(--surface); box-shadow: var(--shadow); transition: left var(--dur-2) var(--ease-out), right var(--dur-2) var(--ease-out), bottom var(--dur-2) var(--ease-out), height var(--dur-2) var(--ease-out); overflow: hidden; }
+  .asp-nav { left: 14px; right: 14px; bottom: 16px; height: 64px; border-radius: 32px; padding: 0 5px; align-items: center; }
+  .asp-nav button { flex: 1 1 0; min-width: 0; height: 54px; border-radius: 27px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--text-muted); transition: opacity var(--dur-1); overflow: hidden; }
+  .asp-nav button[aria-current] { color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); }
+  .asp svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .asp-run { left: 14px; right: 14px; bottom: 88px; height: 56px; border-radius: 28px; align-items: center; }
+  .asp-run > button:first-child { flex: 1; min-width: 0; height: 100%; padding-left: 20px !important; border-radius: 28px; }
+  .asp-run b, .asp-run small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .asp-run b { font-size: 15px; font-weight: 650; } .asp-run small { font-size: 14px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .asp-run > button:last-child { flex: none; width: 52px; height: 52px; margin-right: 2px; border-radius: 26px; display: grid; place-items: center; }
+  .is-min .asp-nav { right: calc(100% - 74px); height: 60px; padding: 0 3px; }
+  .is-min .asp-nav button:not([aria-current]) { flex: 0 0 0; opacity: 0; visibility: hidden; }
+  .is-min .asp-nav span { display: none; }
+  .is-min .asp-run { left: 86px; bottom: 18px; }
+  .asp-toast { position: absolute; left: 14px; right: 14px; bottom: 158px; display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 4px 6px 4px 20px; border-radius: 26px; background: var(--text); color: var(--bg); }
+  .asp-toast button { min-height: 44px; padding: 0 16px !important; font-weight: 700; }
+  .asp-toast :focus-visible { outline-color: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { .asp * { transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="asp" id="app">
+  <div id="tabs"></div>
+  <div class="asp-toast" id="toast" hidden><span></span><button type="button">Undo</button></div>
+  <div class="asp-dock" id="dock">
+    <div class="asp-run" id="run" role="group" aria-label="Running timer"><button type="button" id="runOpen"><b></b><small></small></button><button type="button" id="runBtn"></button></div>
+    <nav class="asp-nav" id="nav" aria-label="Main"></nav>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const I = { today: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>', jobs: '<path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2L15 12l-3-3z"/>', customers: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-5.5 7.500-5.500s6.500 1.500 7.500 5.500"/>', messages: '<path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>', back: '<path d="M15 5l-7 7 7 7"/>', pause: '<path d="M9 6v12M15 6v12" stroke-width="3"/>', play: '<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>' };
+  const NAMES = { today: 'Today', jobs: 'Jobs', customers: 'Customers', messages: 'Messages' };
+  const C = ['Harbour Bakery', 'Olivia Martin', 'Green Street Dental Practice and Orthodontic Centre for Families', 'Noah Fischer', 'Northside Primary School', 'Emma Taylor', 'Mill Lane Flats', 'Liam Carter', 'Station Café', 'Ava Brooks'].map((name, i) => ({ name, addr: `${12 + i * 7} ${['Mill Lane', 'Station Road', 'Green Street', 'Harbour Way'][i % 4]}`, tel: `555 01${10 + i}` }));
+  const J = ['Fix the boiler', 'Replace kitchen tap', 'Yearly gas check', 'Leak under the sink', 'New radiator in room 4', 'Shower runs cold', 'Quote for a new bathroom', 'Water meter reading', 'Dishwasher connection', 'Blocked drain', 'Thermostat does not react', 'Toilet keeps running', 'Yearly gas check', 'Outdoor tap for the garden', 'Low water pressure', 'Move a washing machine'].map((name, i) => ({ name, c: i % C.length, when: i < 5 ? ['9:00', '11:00', '1:00', '2:30', '4:00'][i] : ['Tue', 'Wed', 'Thu', 'Fri'][(i - 5) % 4] + ' ' + ['9:00', '11:00', '2:00'][i % 3] }));
+  let tab = 'today', mail = 0, timer = { job: 0, on: true, s: 2530 }, undo = null, tt;
+  const stack = {}, clock = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  const row = (go, a, b, t = '') => `<button type="button" class="asp-row" data-go="${go}"><b>${a}</b><small>${b}</small>${t ? `<time>${t}</time>` : ''}</button>`;
+  const job = (i) => row(`job:${i}`, J[i].name, C[J[i].c].name, J[i].when);
+  const root = {
+    today: () => `<h1>Today</h1><h2 style="margin-top:0">Five jobs</h2><div class="asp-card">${[0, 1, 2, 3, 4].map(job).join('')}</div><h2>To answer</h2><div class="asp-card">${row('chat', 'Olivia Martin', 'Could you come at 11:30 instead?', '8:40')}</div><h2>Parts to pick up</h2><div class="asp-card">${row('job:1', 'Mixer tap, chrome', 'For Replace kitchen tap', '1')}${row('job:4', 'Radiator 600 × 1200', 'For New radiator in room 4', '1')}${row('job:3', 'Trap and seal set', 'For Leak under the sink', '2')}</div>`,
+    jobs: () => `<h1>Jobs</h1><h2 style="margin-top:0">Today</h2><div class="asp-card">${[0, 1, 2, 3, 4].map(job).join('')}</div><h2>This week</h2><div class="asp-card">${J.slice(5).map((_, i) => job(i + 5)).join('')}</div>`,
+    customers: () => `<h1>Customers</h1><div class="asp-card">${C.map((c, i) => [c, i]).sort((a, b) => a[0].name.localeCompare(b[0].name)).map(([c, i]) => row(`cust:${i}`, c.name, c.addr)).join('')}</div>`,
+    messages: () => `<h1>Messages</h1><div class="asp-card">${mail === 1 ? '<div class="asp-bone"><i></i><i></i></div>'.repeat(3) : mail === 2 ? '<div class="asp-empty" role="alert"><b>Messages did not load</b><p>There is no connection here. Your jobs and customers are saved on this phone.</p><button type="button" class="asp-main" data-go="retry">Try again</button></div>' : row('chat', 'Olivia Martin', 'Could you come at 11:30 instead?', '8:40') + row('job:4', 'Northside Primary School', 'Room 4 is free all afternoon.', 'Mon')}</div>`,
+  };
+  const pages = {
+    job: (i) => { const j = J[i], c = C[j.c]; return `<h1>${j.name}</h1><div data-timer="${i}"></div><div class="asp-card">${row(`cust:${j.c}`, c.name, c.addr)}</div><h2>Details</h2><dl class="asp-card asp-facts"><div><dt>When</dt><dd>${j.when}</dd></div><div><dt>What they said</dt><dd>It started on Sunday evening. The side gate is open, please ring at the back door.</dd></div><div><dt>Last visit</dt><dd>14 March, 45 minutes</dd></div></dl><h2>Parts</h2><dl class="asp-card asp-facts"><div><dt>In the van</dt><dd>Seal set, valve 15 mm</dd></div><div><dt>To pick up</dt><dd>Nothing</dd></div></dl><h2>Earlier jobs here</h2><div class="asp-card">${job((i + 3) % 16)}${job((i + 6) % 16)}${job((i + 9) % 16)}</div>`; },
+    cust: (i) => { const c = C[i]; return `<h1 style="overflow-wrap:anywhere">${c.name}</h1><dl class="asp-card asp-facts"><div><dt>Address</dt><dd>${c.addr}</dd></div><div><dt>Phone</dt><dd>${c.tel}</dd></div></dl><h2>Jobs</h2><div class="asp-card">${J.map((j, k) => j.c === i ? job(k) : '').join('')}</div>`; },
+    chat: () => `<h1>Olivia Martin</h1><p class="asp-msg">Hello, the tap still drips a little.</p><p class="asp-msg is-me">I have a new one here. I can come at 11:00.</p><p class="asp-msg">Could you come at 11:30 instead?</p><textarea aria-label="Your answer" placeholder="Write an answer"></textarea><button type="button" class="asp-main" style="margin-top:10px" data-go="send">Send</button>`,
+  };
+  const TITLE = { job: (i) => J[i].name, cust: (i) => C[i].name, chat: () => 'Olivia Martin' };
+  $('nav').innerHTML = Object.keys(NAMES).map((k) => `<button type="button" data-tab="${k}">${svg(I[k])}<span>${NAMES[k]}</span></button>`).join('');
+  Object.keys(NAMES).forEach((k) => { const s = document.createElement('section'); s.className = 'asp-tab'; s.id = 't-' + k; s.setAttribute('aria-label', NAMES[k]); $('tabs').append(s); const p = page(root[k]()); p.tabIndex = -1; s.append(p); stack[k] = [{ el: p, title: NAMES[k] }]; });
+
+  function page(html) { const p = document.createElement('div'); p.className = 'asp-page'; p.innerHTML = html; let last = 0; p.addEventListener('scroll', () => { const y = Math.max(0, Math.min(p.scrollTop, p.scrollHeight - p.clientHeight)); if (y < 8) min(false); else if (y > last + 10) min(true); else if (y < last - 24) min(false); else return; last = y; }, { passive: true }); swipe(p); return p; }
+  const min = (v) => { $('dock').classList.toggle('is-min', v); const b = $('nav').querySelector('[aria-current]'); if (b) { if (v) b.setAttribute('aria-label', `${NAMES[tab]}. Show all four`); else b.removeAttribute('aria-label'); } };
+  const top = () => stack[tab][stack[tab].length - 1];
+  function show(k) {
+    if (k === tab && $('dock').classList.contains('is-min')) return min(false);
+    if (k === tab && shown) { if (stack[k].length > 1) { while (stack[k].length > 2) stack[k].splice(1, 1)[0].el.remove(); return pop(); } return top().el.scrollTo({ top: 0, behavior: hf.reducedMotion ? 'auto' : 'smooth' }); }
+    tab = k; shown = true; Object.keys(NAMES).forEach((x) => { $('t-' + x).hidden = x !== k; });
+    $('nav').querySelectorAll('button').forEach((b) => { b.removeAttribute('aria-label'); if (b.dataset.tab === k) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    min(false); if (k === 'messages' && !mail) load(2); 
+  }
+  let shown = false;
+  function load(then) { mail = 1; stack.messages[0].el.innerHTML = root.messages(); setTimeout(() => { mail = then; stack.messages[0].el.innerHTML = root.messages(); hf.announce(then === 2 ? 'Messages did not load' : 'Two messages'); }, 900); }
+  function push(kind, i) {
+    const s = stack[tab], from = top(), p = page(`<button type="button" class="asp-back" data-go="back">${svg(I.back)}<span>${from.title.length > 22 ? 'Back' : from.title}</span></button>` + pages[kind](i));
+    p.classList.add('is-off'); $('t-' + tab).append(p); const h = p.querySelector('h1'); h.tabIndex = -1; from.focus = document.activeElement; s.push({ el: p, title: TITLE[kind](i) }); drawTimer();
+    p.getBoundingClientRect(); p.classList.remove('is-off'); from.el.classList.add('is-under'); min(false); if (!hf.preview) h.focus({ preventScroll: true });
+  }
+  function pop() { const s = stack[tab]; if (s.length < 2) return; const g = s.pop(), t = top(); g.el.classList.remove('is-drag'); g.el.classList.add('is-off'); g.el.style.transform = ''; t.el.classList.remove('is-under', 'is-drag'); t.el.style.transform = ''; t.el.style.visibility = ''; setTimeout(() => g.el.remove(), hf.reducedMotion ? 0 : 420); away(false); min(false); if (!hf.preview) (t.focus?.isConnected ? t.focus : t.el).focus({ preventScroll: true }); hf.announce(t.title); }
+  // Pull a page to the right to go back. The page below comes along, so you see where you will land.
+  function swipe(p) {
+    let d = null;
+    p.addEventListener('pointerdown', (e) => { if (e.isPrimary && !/TEXTAREA/.test(e.target.tagName) && stack[tab].length > 1 && top().el === p) d = { x: e.clientX, y: e.clientY, t: e.timeStamp, on: false }; });
+    p.addEventListener('pointermove', (e) => { if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (!d.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > dx) return void (d = null); if (dx < 10) return; d.on = true; p.setPointerCapture(e.pointerId); p.classList.add('is-drag'); d.u = stack[tab][stack[tab].length - 2].el; d.u.classList.add('is-drag'); d.u.style.visibility = 'visible'; } const x = Math.max(0, dx - 10); d.dx = x; p.style.transform = `translateX(${x}px)`; d.u.style.transform = `translateX(${-26 + 26 * x / p.clientWidth}%)`; });
+    const end = (e) => { if (!d) return; const g = d; d = null; if (!g.on) return; const fast = g.dx / Math.max(1, e.timeStamp - g.t) > .5 && g.dx > 40; p.dataset.moved = '1'; setTimeout(() => delete p.dataset.moved, 50); g.u.style.boxShadow = ''; if (e.type === 'pointerup' && (g.dx > p.clientWidth * .4 || fast)) { p.getBoundingClientRect(); pop(); } else { [p, g.u].forEach((x) => { x.classList.remove('is-drag'); x.style.transform = ''; x.style.visibility = ''; }); } };
+    p.addEventListener('pointerup', end); p.addEventListener('pointercancel', end);
+    p.addEventListener('click', (e) => { if (p.dataset.moved) { e.stopPropagation(); e.preventDefault(); } }, true);
+  }
+  const away = (v) => $('dock').classList.toggle('is-away', v);
+  function drawTimer() {
+    $('run').hidden = !timer; $('toast').style.bottom = timer ? '' : '92px';
+    if (timer) { $('runOpen').innerHTML = `<b>${J[timer.job].name}</b><small>${timer.on ? '' : 'Paused at '}${clock(timer.s)}</small>`; const l = timer.on ? 'Pause' : 'Carry on'; if ($('runBtn').getAttribute('aria-label') !== l) { $('runBtn').setAttribute('aria-label', l); $('runBtn').innerHTML = svg(timer.on ? I.pause : I.play); } }
+    document.querySelectorAll('[data-timer]').forEach((n) => { const me = timer?.job === +n.dataset.timer, k = me ? 'stop' : 'start'; if (n.dataset.k !== k) { n.dataset.k = k; n.innerHTML = `<button type="button" class="asp-main ${me ? 'is-quiet' : ''}" data-go="${k}:${n.dataset.timer}">${me ? 'Finish and stop the timer' : 'Start the timer'}</button>`; } });
+  }
+  function toast(t, back) { undo = back; $('toast').hidden = false; $('toast').firstChild.textContent = t; $('toast').lastChild.hidden = !back; hf.announce(t + (back ? '. Undo is available.' : '')); clearTimeout(tt); tt = setTimeout(() => { $('toast').hidden = true; }, 6000); }
+  $('toast').lastChild.onclick = () => { undo?.(); $('toast').hidden = true; drawTimer(); };
+  $('nav').onclick = (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.tab); };
+  $('runOpen').onclick = () => { const i = timer.job; if (top().title === J[i].name) return min(false); push('job', i); };
+  $('runBtn').onclick = () => { timer.on = !timer.on; drawTimer(); hf.announce(timer.on ? 'Timer runs' : 'Timer paused'); };
+  $('tabs').addEventListener('click', (e) => {
+    const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return; const [k, i] = go.split(':');
+    if (k === 'back') pop(); else if (k === 'retry') load(3); else if (pages[k]) push(k, +i);
+    else if (k === 'start') { const was = timer && { ...timer }; timer = { job: +i, on: true, s: 0 }; drawTimer(); toast(was ? `Stopped the other at ${clock(was.s)}` : 'Timer started', () => { timer = was; }); }
+    else if (k === 'stop') { const was = { ...timer }; timer = null; drawTimer(); toast(`Stopped at ${clock(was.s)}`, () => { timer = was; }); }
+    else if (k === 'send') { const t = top().el.querySelector('textarea'), v = t.value.trim(); if (!v) return t.focus(); const m = document.createElement('p'); m.className = 'asp-msg is-me'; m.textContent = v; t.before(m); t.value = ''; hf.announce('Sent'); }
+  });
+  // While somebody types, the keyboard needs the room.
+  $('tabs').addEventListener('focusin', (e) => { if (e.target.tagName === 'TEXTAREA') away(true); });
+  $('tabs').addEventListener('focusout', (e) => { if (e.target.tagName === 'TEXTAREA') away(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (document.activeElement.tagName === 'TEXTAREA') document.activeElement.blur(); else pop(); } });
+  $('dock').addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) min(false); });
+  setInterval(() => { if (timer?.on && !hf.paused) { timer.s++; drawTimer(); } }, 1000);
+  show('today'); drawTimer();
+  if (hf.preview) {
+    show('jobs'); const p = stack.jobs[0].el, B = 'smooth'; let n = 0;
+    if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; [() => p.scrollTo({ top: 330, behavior: B }), () => {}, () => p.scrollTo({ top: 0, behavior: B }), () => show('customers'), () => show('jobs')][n++ % 5](); }, 1700);
+  }
+})();
+</script>
+</body>
+</html>

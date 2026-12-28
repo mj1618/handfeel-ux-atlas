@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Invitations, email recipients, adding a team, anything that arrives as text from somewhere else
 - Avoid when: Picks must come from a fixed list; use chips or ticks
 - Gains: Twelve people in one paste instead of twelve searches; A mistake costs one row, not the whole list; Takes people nobody has saved yet
-- Costs: The most logic to build; Two places to look: the field, and what is held back; Cannot know whether a well-formed address reaches anyone
+- Costs: The most logic to build; Two places to look: the field, and what is held back; Cannot know whether a well-formed address reaches anyone; No teams: without a list, people are found only by name or address
 - Seen in: Gmail
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/paste-a-messy-list.html (add `?state=empty`, `?state=duplicates`, `?state=many`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/paste-a-messy-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/paste-a-messy-list-phone.jpg)
@@ -37,11 +37,12 @@ Rebuild it with the product's own components.
 - Duplicates, within the paste or already in the field, go in once and are counted
 - Held back: no ending, nothing after the @, two @, two dots in a row, an unknown name, or somebody who already has an invitation
 - A held-back entry that is up to three letters from a known person gets "Use laura.gomez@example.com"
-- Undo takes back the whole paste
-- Typing: suggestions from the contacts after the first letter, six at most, or "Nobody matches “zoltan”. Type a full email address to invite somebody new." Enter, comma, semicolon, a space after a complete address, or leaving the field adds it
+- Undo takes back the whole paste. A paste also works when the cursor is not in the field, for example right after Clear all
+- Typing: suggestions from the contacts, by name or address and not by team, after the first letter, six at most, or "Nobody matches “zoltan”. Type a full email address to invite somebody new." Enter, comma, semicolon, a space after a complete address, or leaving the field adds it
 - Pressing the name on a chip turns it back into text for editing; it returns to its place
-- The field scrolls after about six rows, and what was just added is scrolled into sight
+- The field scrolls after about six rows, with part of the next row in sight, and what was just added is scrolled into sight
 - Sending is stopped while an address is broken, not because somebody was already invited
+- Clear all empties the field and the rows to check; one Undo brings both back
 
 ## States
 
@@ -63,7 +64,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-One column. Paste a list is the main way in, because pasting by long press is fiddly; where the browser does not hand over the clipboard it says "Hold a finger on the field and choose Paste.". Buttons in the rows wrap, the main button is full width.
+One column. Paste a list is the main way in, because pasting by long press is fiddly; where the browser does not hand over the clipboard it says "Hold a finger on the field and choose Paste.". The suggested address is a full-width button with Edit and Leave out under it, the main button is full width.
 
 ## Accessibility
 
@@ -91,9 +92,9 @@ One column. Paste a list is the main way in, because pasting by long press is fi
 
 ## Tested by agents, not by people
 
-- Feel: One paste does the work of a dozen searches, and it says plainly what it could not read.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 6 of 7
-- Easy: Seven names in three formats went in at once and the two duplicates were counted; Each problem has its own fix beside it; Sending too early leads to the row that needs attention
-- Hard: Two places to look: the field and the list to check; Only as good as the list you were given
+- Feel: One paste does the work of eleven searches, and it says plainly what it could not read.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.5 of 7
+- Easy: Eleven names went in with one paste, and those already there were counted; The misspelt name came with the right person to press; Sending too early leads to the row that needs attention
+- Hard: It knows no departments; Two places to look: the field and the list to check
 - Still open: The Paste a list button could not be tested with a full clipboard, because the test browser refuses it. Its fallback message was seen
 - Verdict: ship-with-caveats

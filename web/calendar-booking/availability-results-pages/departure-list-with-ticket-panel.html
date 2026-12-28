@@ -119,12 +119,13 @@ body { background: var(--surface); }
 .dayhead { margin: 0; padding: var(--sp-4) var(--sp-3) var(--sp-2); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-strong); border-bottom: 1px solid var(--line-press); }
 .dayhead:first-child { padding-top: var(--sp-2); }
 .step { width: 100%; margin: var(--sp-2) 0; }
-.panel { position: sticky; top: var(--sp-4); max-height: calc(100vh - 32px); overflow: auto; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); background: var(--surface); }
+.panel { position: sticky; top: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); background: var(--surface); }
 .panel h2 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; outline: none; }
 .panel > p { margin: 2px 0 var(--sp-4); color: var(--text-muted); }
 .panel .legs { margin-bottom: var(--sp-4); }
 .panel .ui-alert { margin-bottom: var(--sp-4); }
-.panel .sum { margin-top: var(--sp-4); }
+.panel .sum { position: sticky; bottom: 0; z-index: 2; width: auto; margin: var(--sp-4) calc(var(--sp-5) * -1) calc(var(--sp-5) * -1); padding: var(--sp-3) var(--sp-5) var(--sp-4); background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+@media (min-width: 860px) and (max-height: 719px) { .panel { max-height: calc(100vh - 32px); overflow: auto; } }
 .panel__back { display: none; }
 @media (max-width: 1023px) { .dual { grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-5); } .dep { grid-template-columns: minmax(0, 1fr) auto; } .dep__w { grid-row: 2; white-space: nowrap; } .dep__p { grid-area: 1 / 2 / 3; } }
 @media (max-width: 859px) {
@@ -279,6 +280,10 @@ async function hold(f, id, btn, notice) {
   finish(f, id);
 }
 const alertHtml = (kind, title, text) => `<div class="ui-alert ui-alert--${kind}" role="alert"><i data-ui-icon="${kind === 'bad' ? 'x-circle' : 'alert'}"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+/* the browser's Back undoes one step at a time: the held price, then the ticket page on a phone */
+const trail = []; history.scrollRestoration = 'manual';
+function stepIn(undo) { trail.push(undo); history.pushState({ depth: trail.length }, ''); }
+addEventListener('popstate', (e) => { while (trail.length > (e.state?.depth ?? 0)) trail.pop()(); });
 let backTo = null, scrolled = 0;
 function finish(f, id) {
   scrolled = scrollY; backTo = f; const dlg = byId('flight'); if (dlg?.open) dlg.close();
@@ -289,7 +294,8 @@ function finish(f, id) {
     <dl class="ui-totals"><dt>${k.name}: ${fareLine(f, id)}</dt><dd></dd><dt>${people()}, ${cash(f.price[id])} each</dt><dd></dd><div class="ui-totals__sum"><dt>Total with taxes</dt><dd>${cash(f.price[id] * S.pax)}</dd></div></dl>
     <button class="ui-btn" id="back"><i data-ui-icon="arrow-left"></i>Choose another flight</button>`;
   scrollTo(0, 0); $('h2', done).focus({ preventScroll: true });
-  $('#back').onclick = () => { done.hidden = true; $('#results').hidden = false; $('#search').hidden = false; refresh(); scrollTo(0, scrolled); ($(`[data-no="${backTo.no}"]:not([hidden])`) ?? $('#main')).focus({ preventScroll: true }); };
+  $('#back').onclick = () => history.go(-trail.length);
+  stepIn(() => { done.hidden = true; $('#results').hidden = false; $('#search').hidden = $('#results').classList.contains('is-detail'); refresh(); scrollTo(0, scrolled); (($('#search').hidden ? $('#panel h2') : $(`[data-no="${backTo.no}"]`)) ?? $('#main')).focus({ preventScroll: true }); });
 }
 
 /* one flight with its fares, over the page */
@@ -378,7 +384,7 @@ const summary = () => `${shortDay(S.date)}${after ? ` after ${clock(after)}` : '
 const pool = () => days.flatMap((d) => [...shown(d)].sort(ORDER.dep));
 const less = (n) => (n <= 6 ? n : 5);
 const wide = () => innerWidth >= 860;
-function reset() { days = [S.date]; const p = pool(), i = p.findIndex((f) => f.dep >= after); lo = i < 0 ? Math.max(0, p.length - 5) : Math.min(i, Math.max(0, p.length - 5)); hi = lo + 6; sel = p[lo] ?? null; }
+function reset() { days = [S.date]; const p = pool(), i = p.findIndex((f) => f.dep >= after); lo = i < 0 ? Math.max(0, p.length - 5) : Math.min(i, Math.max(0, p.length - 5)); hi = lo + 6; sel = (i < 0 ? p.at(-1) : p[i]) ?? null; }
 function draw() {
   const key = [S.date, S.from, S.to, after, S.direct, S.bag, S.part, [...S.air], S.pax, S.waiting.size].join(); if (key !== view) { const was = sel; reset(); view = key; const still = was && pool().slice(lo, hi).find((f) => f.no === was.no && f.iso === was.iso); if (still) sel = still; }
   const all = pool(), part = all.slice(lo, hi); hi = Math.min(hi, all.length);
@@ -396,13 +402,13 @@ function panel(note = '') {
   let id = has(fare) && !(S.bag && fare === 'basic') ? fare : low(f)?.id ?? min;
   el.innerHTML = `<button class="ui-btn ui-btn--ghost panel__back" type="button"><i data-ui-icon="arrow-left"></i>All departures</button><h2 tabindex="-1">${clock(f.dep)} to ${clock(f.arr)}${f.arr >= 1440 ? ', next day' : ''}</h2><p>${longDay(f.iso)}, ${span(f.dur)}, ${stopsIn(f)}</p>${note}${legs(f)}${fareList(f, any ? id : '', 'ticket')}
     <div class="sum">${any ? `<span class="sum__t"><b>${cash(f.price[id] * S.pax)}</b><small>Total for ${people()}</small></span><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go3"><span>Continue</span></button>` : '<span class="ui-muted">Choose another departure.</span>'}</div>`;
-  $('.panel__back').onclick = () => detail(false);
+  $('.panel__back').onclick = () => history.back();
   $$('[name=ticket]', el).forEach((r) => { r.onchange = () => { fare = id = r.value; $('.sum__t b', el).textContent = cash(f.price[id] * S.pax); }; });
   const go = byId('go3'); if (go) go.onclick = () => hold(f, id, go, (...a) => { const gone = !low(f); if (!gone) draw(); else { view = [S.date, S.from, S.to, after, S.direct, S.bag, S.part, [...S.air], S.pax, S.waiting.size].join(); draw(); } panel(alertHtml(...a)); (byId('go3') ?? $('h2', el)).focus({ preventScroll: true }); });
 }
 let listY = 0;
 function detail(on) {
-  if (wide()) return; const m = $('#results'); if (on) listY = scrollY; m.classList.toggle('is-detail', on); $('#search').hidden = on; scrollTo(0, on ? 0 : listY);
+  if (wide()) return; const m = $('#results'); if (on) listY = scrollY; m.classList.toggle('is-detail', on); $('#search').hidden = on; if (on) stepIn(() => detail(false)); scrollTo(0, on ? 0 : listY);
   (on ? $('#panel h2') : $('.dep[aria-current]'))?.focus({ preventScroll: true });
 }
 function choose(f, focus) { sel = f; draw(); if (focus) $('.dep[aria-current]').focus(); }
@@ -412,7 +418,7 @@ function init() {
   if (ui.state === 'last-of-the-day') after = 1140; byId('after').value = after; byId('after').onchange = (e) => { after = +e.target.value; refresh(); };
   byId('deps').onclick = (e) => { const b = e.target.closest('.dep'); if (!b) return; choose(flights(b.dataset.iso).find((f) => f.no === b.dataset.no), true); detail(true); };
   byId('deps').onkeydown = (e) => { const n = { ArrowDown: 1, ArrowUp: -1 }[e.key], b = e.target.closest('.dep'); if (!n || !b) return; e.preventDefault(); const all = pool(), i = all.findIndex((f) => f.no === b.dataset.no && f.iso === b.dataset.iso) + n; if (i < 0 || i >= all.length) return; if (i < lo) lo = i; if (i >= hi) hi = i + 1; choose(all[i], true); };
-  byId('earlier').onclick = () => { const h = document.documentElement.scrollHeight, y = scrollY; lo -= less(lo); draw(); if (y > 0) scrollTo(0, y + document.documentElement.scrollHeight - h); };
+  byId('earlier').onclick = () => { const h = document.documentElement.scrollHeight, y = scrollY; lo -= less(lo); draw(); if (y > 0) scrollTo(0, y + document.documentElement.scrollHeight - h); if (!lo) $('.dep').focus({ preventScroll: true }); };
   byId('later').onclick = () => { if (hi >= pool().length) { if (step(days.at(-1), 1) > LAST) return; days.push(step(days.at(-1), 1)); if (!shown(days.at(-1)).length) days.push(step(days.at(-1), 1)); } const rest = pool().length - hi; hi += less(rest); draw(); };
   addEventListener('resize', () => { if (wide() && $('#results').classList.contains('is-detail')) { $('#results').classList.remove('is-detail'); $('#search').hidden = false; } });
 }

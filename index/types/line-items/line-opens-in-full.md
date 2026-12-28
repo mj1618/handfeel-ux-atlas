@@ -37,9 +37,11 @@ Rebuild it with the product's own components.
 - A closed row only mentions what is out of the ordinary: a discount, no tax, a place, a note.
 - A new line left empty disappears when it closes.
 - Remove happens at once, with Undo that brings the line back in its place and open if it was open.
-- One press on a number box selects what is in it, so typing replaces the old number.
+- One press on a number box selects what is in it, so typing replaces the old number. A box that got the focus by itself stays selected on the first press too; the next press places the cursor.
 - One line at a time: a pasted list is not split into lines.
-- A name that looks like a code but matches nothing gets its own message: “Nothing has the code MN-24X. Pick the item, or add a price.”
+- A name that looks like a code but matches nothing gets its own message on the Item box: “Nothing has the code MN-24X. Pick the item, or add a price.”
+- Tab takes the marked product, as Enter does. A one-off name is kept as it was typed.
+- A double press on Add or Remove counts once.
 
 ## States
 
@@ -86,9 +88,9 @@ The same. Fields stand two by two, the row runs from edge to edge, and “Done, 
 
 ## Tested by agents, not by people
 
-- Feel: Reads like the finished document, and changing one line is easy; a long list goes in one form at a time.
-- Reached 6 of 10 goals, 4.8 presses on average, ease 4 of 7
-- Easy: Finished lines fold into one short row, so four lines still fit on a phone; “Done, add another” closes a line and opens the next in one press; The same form at 1280 and 390 px
-- Hard: Every change needs the line opened first; No pasting: forty rows became one name
-- Still open: A pasted list becomes one long item name.
+- Feel: Reads like the finished document. One line at a time is easy; ten in a row is a chore.
+- Reached 10 of 10 goals, 8.2 presses on average, ease 5.4 of 7
+- Easy: A pressed row opens in place with the number selected; Rare fields stay out of the way until a line is opened; The same on a desk and a phone
+- Hard: Ten codes meant opening and closing ten forms; The page moves with every line
+- Still open: A pasted list becomes one long item name.; On a phone the message with Undo covers part of the sums for a few seconds; the total stays in the bar.
 - Verdict: ship

@@ -35,7 +35,7 @@
   .alike { margin: 6px 0 0; padding: 0; list-style: none; } .alike .ui-link { min-height: 28px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
   .thumb { display: none; }
   button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-  .none { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-6) 0; max-width: 560px; } .none h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .none p { margin: 0; color: var(--text-muted); }
+  .none { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-6) 0; max-width: 560px; } .none h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .none p { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; } #al-what { overflow-wrap: anywhere; }
   @media (max-width: 860px) {
     .top { height: 56px; padding: 0 var(--sp-4); } .jobpage { padding: var(--sp-2) var(--sp-4) 112px; } .back { margin-bottom: var(--sp-2); }
     .cols2 { grid-template-columns: minmax(0, 1fr); } .jobtitle { font-size: 22px; line-height: 29px; }
@@ -99,10 +99,11 @@
   <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="apply-send"><span>Send application</span></button></div></form></dialog>
 <dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="alert" aria-labelledby="al-t"><form id="alert-f" novalidate><button class="ui-sheet__grip" type="button"></button>
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="al-t">Email me new jobs</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-  <div class="ui-dialog__body ui-stack"><p>For: <b id="al-what"></b></p>
+  <div class="ui-dialog__body ui-stack"><p>For: <b id="al-what"></b><span class="ui-small ui-muted" id="al-was" style="display:block" hidden></span></p>
+    <div class="ui-field" id="al-team-box" hidden><label class="ui-label" for="al-team">Team</label><span class="ui-select"><select id="al-team"></select></span></div>
     <div class="ui-field"><label class="ui-label" for="al-mail">Email</label><input class="ui-input" id="al-mail" type="email" value="leah@novak.example" autocomplete="email" aria-describedby="al-mail-e"><p class="ui-error" id="al-mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write an email address, such as name@mail.example</span></p></div>
     <fieldset class="ui-choices"><legend>How often</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="often" value="Mondays, if there is something new" checked><span>Mondays, if there is something new</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="often" value="on the day a job opens"><span>On the day a job opens</span></label></fieldset></div>
-  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Turn on</button></div></form></dialog>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--danger-quiet is-start" id="al-off" hidden>Turn off</button><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="al-go">Turn on</button></div></form></dialog>
 
 <script>
 /* ---- Tillworth Home, an invented furniture and lighting shop, and its open jobs. The same in every option of this type. ---- */
@@ -290,6 +291,10 @@ function drawMine() {
 }
 
 /* applying: one short form, filled in from last time */
+const drafts = {}; /* what somebody wrote and did not send yet */
+$('#apply').addEventListener('close', () => { const id = $('#apply-send').dataset.id; if (!mine.applied[id]) drafts[id] = $('#ap-why').value; });
+$('#apply').addEventListener('change', (e) => { if (e.target.name === 'cv') $('#ap-new').hidden = e.target.value !== 'new'; if (e.target.id === 'ap-file') { $('#ap-file-n').textContent = e.target.files[0]?.name || 'Choose a file'; $('#ap-file-e').hidden = true; } });
+const takeBack = (id) => { delete mine.applied[id]; refresh(id); ui.toast('Taken back. Nobody has seen it.'); setTimeout(() => ($$(`[data-apply="${id}"]`).find((el) => el.offsetParent) || $$(`[data-open="${id}"]`).find((el) => el.offsetParent))?.focus({ preventScroll: true }), 30); };
 function applyTo(id) {
   const j = job(id), d = $('#apply'), town = window.townNow?.() || ME.town, first = j.at.includes(town) ? town : j.at[0];
   $('#apply-t').textContent = `Apply: ${j.t}`;
@@ -297,23 +302,29 @@ function applyTo(id) {
     <div class="ui-field"><label class="ui-label" for="ap-name">Name</label><input class="ui-input" id="ap-name" value="${ME.first}" autocomplete="name"></div>
     <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="ap-mail">Email</label><input class="ui-input" id="ap-mail" type="email" value="${ME.mail}" autocomplete="email" aria-describedby="ap-mail-e"><p class="ui-error" id="ap-mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write an email address, such as name@mail.example</span></p></div>
     <div class="ui-field is-half"><label class="ui-label" for="ap-tel">Phone</label><input class="ui-input" id="ap-tel" type="tel" value="${ME.phone}" autocomplete="tel"></div></div>
-    <fieldset class="ui-choices"><legend>CV</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="old" checked><span class="ui-choice__text"><span>leah-novak-cv.pdf</span><span class="ui-small ui-muted">The one you sent on 14 Dec</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="none"><span class="ui-choice__text"><span>No CV</span><span class="ui-small ui-muted">We call you and ask instead</span></span></label></fieldset>
-    <div class="ui-field"><label class="ui-label" for="ap-why">Why this job? <span class="ui-label__hint">Optional, two sentences are enough</span></label><textarea class="ui-textarea" id="ap-why" maxlength="400"></textarea></div>`;
+    <fieldset class="ui-choices"><legend>CV</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="old" checked><span class="ui-choice__text"><span>leah-novak-cv.pdf</span><span class="ui-small ui-muted">The one you sent on 14 Dec</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="new"><span>Another file</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="none"><span class="ui-choice__text"><span>No CV</span><span class="ui-small ui-muted">We call you and ask instead</span></span></label></fieldset>
+    <div class="ui-field" id="ap-new" hidden><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b id="ap-file-n">Choose a file</b><span>PDF or Word, up to 10 MB</span><input type="file" id="ap-file" accept=".pdf,.doc,.docx" aria-label="Your CV" aria-describedby="ap-file-e"></label><p class="ui-error" id="ap-file-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a file, or apply without a CV</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="ap-why">Why this job? <span class="ui-label__hint">Optional, two sentences are enough</span></label><textarea class="ui-textarea" id="ap-why" maxlength="400">${esc(drafts[id] || '')}</textarea></div>`;
   $('#apply-send').dataset.id = id; ui.open('apply');
 }
 $('#apply-f').addEventListener('submit', (e) => {
   e.preventDefault(); const b = $('#apply-send'), m = $('#ap-mail'), id = b.dataset.id; if (b.getAttribute('aria-busy')) return;
   const bad = !/^\S+@\S+\.\S+$/.test(m.value); m.setAttribute('aria-invalid', bad); $('#ap-mail-e').hidden = !bad; if (bad) { m.focus(); return; }
+  const bare = $('[name="cv"]:checked').value === 'new' && !$('#ap-file').files.length; $('#ap-file-e').hidden = !bare; if (bare) { $('#ap-file').focus(); return; }
   b.setAttribute('aria-busy', 'true'); const at = $('#ap-at')?.value || job(id).at[0];
   setTimeout(() => { b.removeAttribute('aria-busy'); mine.applied[id] = { on: TODAY, at }; ui.close('apply'); refresh(id); $$(`[data-sent="${id}"]`).find((el) => el.offsetParent)?.focus({ preventScroll: true });
-    ui.toast(`Application sent: ${job(id).t}`, { action: 'Take it back', onAction() { delete mine.applied[id]; refresh(id); ui.toast('Taken back. Nobody has seen it.'); setTimeout(() => ($$(`[data-apply="${id}"]`).find((el) => el.offsetParent) || $$(`[data-open="${id}"]`).find((el) => el.offsetParent))?.focus({ preventScroll: true }), 30); } }); }, 600);
+    ui.toast(`Application sent: ${job(id).t}`, { action: 'Take it back', onAction: () => takeBack(id) }); }, 600);
 });
 
 /* an email when something new fits */
 let alertFor = null;
-function askAlert(words) { alertFor = words; $('#al-what').textContent = words; ui.open('alert'); }
+function askAlert(words) { alertFor = words; const on = mine.alert, team = window.alertTeam?.();
+  $('#al-what').textContent = words; $('#al-was').hidden = !on || on.words === words; if (on) $('#al-was').textContent = `It is on for ${on.words}. Saving changes that.`;
+  $('#al-t').textContent = on ? 'Email alert is on' : 'Email me new jobs'; $('#al-go').textContent = on ? 'Save' : 'Turn on'; $('#al-off').hidden = !on;
+  $('#al-team-box').hidden = team === undefined; $('#al-team').innerHTML = `<option value="">Any team</option>${Object.entries(TEAMS).map(([k, t]) => `<option value="${k}" ${k === (on ? on.team : team) ? 'selected' : ''}>${t[0]}</option>`).join('')}`; ui.open('alert'); }
+$('#al-off').addEventListener('click', () => { mine.alert = null; ui.close('alert'); window.redraw?.(); ui.toast('Email alert is off'); });
 $('#alert-f').addEventListener('submit', (e) => { e.preventDefault(); const m = $('#al-mail'), bad = !/^\S+@\S+\.\S+$/.test(m.value); m.setAttribute('aria-invalid', bad); $('#al-mail-e').hidden = !bad; if (bad) { m.focus(); return; }
-  mine.alert = { words: alertFor, how: $('input[name="often"]:checked').value }; ui.close('alert'); window.redraw?.(); ui.toast(`Email alert is on: ${mine.alert.how}`, { action: 'Turn off', onAction() { mine.alert = null; window.redraw?.(); } }); });
+  const team = $('#al-team-box').hidden ? '' : $('#al-team').value; mine.alert = { words: alertFor, team, how: $('input[name="often"]:checked').value }; ui.close('alert'); window.redraw?.(); ui.toast(`Email alert is on${team ? ` for ${TEAMS[team][0]}` : ''}: ${mine.alert.how}`, { action: 'Turn off', onAction() { mine.alert = null; window.redraw?.(); } }); });
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-open],[data-back],[data-save],[data-apply],[data-sent],[data-alert],[data-homepage]'); if (!b) return; const d = b.dataset;
@@ -321,7 +332,7 @@ document.addEventListener('click', (e) => {
   else if ('back' in d) closePage();
   else if (d.save) { const j = job(d.save), on = !mine.saved.has(j.id); on ? mine.saved.add(j.id) : mine.saved.delete(j.id); refresh(j.id); ui.say(on ? `${j.t} saved` : `${j.t} no longer saved`); }
   else if (d.apply) applyTo(d.apply);
-  else if (d.sent) ui.toast('Your application is in. The answer comes by email.');
+  else if (d.sent) ui.toast('Your application is in. The answer comes by email.', mine.applied[d.sent].on === TODAY ? { action: 'Take it back', onAction: () => takeBack(d.sent) } : {});
   else if (d.alert) askAlert(d.alert);
   else if ('homepage' in d) { e.preventDefault(); if (current) closePage(); scrollTo(0, 0); }
 });
@@ -353,7 +364,7 @@ $('#tabs').innerHTML = DAYS.map((k) => `<button type="button" class="ui-tab" rol
 $('#panels').innerHTML = DAYS.map((k, i) => { const p = PEOPLE[k]; return `<div class="dayin" id="d-${k}" ${i ? 'hidden' : ''}><div>${pic(k)}<blockquote>“${p.q}”</blockquote><p>${p.n}, ${p.job}</p></div><div><ol class="hours">${p.day.map(([t, x]) => `<li><time>${t}</time><span>${x}</span></li>`).join('')}</ol><button type="button" class="ui-btn go" data-open="${p.id}">Read this job: ${esc(job(p.id).t)}<i data-ui-icon="arrow-right"></i></button></div></div>`; }).join('');
 const fits = (j) => !town || j.at.includes(town) || j.at.includes(HOME);
 const line = (j) => { const c = closes(j); return `<li><a href="#${j.id}" data-open="${j.id}"><span class="name"><b>${esc(j.t)}</b>${mark(j)}</span><span>${esc(town && !j.at.includes(town) ? HOME : placeText(j, town))}</span><span class="hrs">${j.h} hours a week</span><span class="pay">${payRange(j)} <span class="ui-muted">${j.pay ? payUnit(j) : ''}</span></span><span class="end ${c.k}">${c.t}</span></a></li>`; };
-let opened = new Set(['shops']);
+let opened = new Set(['shops']), last = ''; window.alertTeam = () => opened.has(last) ? last : '';
 window.redraw = () => {
   const a = none ? [] : OPEN.filter(fits), n = a.length; $('#townbox').hidden = none;
   $('#h-jobs').textContent = none ? 'No open jobs right now' : town ? `${plural(n, 'open job')} in ${town} or from home` : plural(n, 'open job');
@@ -362,6 +373,7 @@ window.redraw = () => {
   $('#teams').innerHTML = `<div class="teams">${Object.entries(TEAMS).map(([k, [name, what]]) => { const x = a.filter((j) => j.team === k).sort((p, q) => p.t.localeCompare(q.t)); return x.length ? `<details data-k="${k}" ${opened.has(k) ? 'open' : ''}><summary><b>${name}</b><span>${what}</span><span class="r">${plural(x.length, 'job')}<i data-ui-icon="chevron-down"></i></span></summary><ul>${x.map(line).join('')}</ul></details>` : ''; }).join('')}</div><p class="foot">Nothing for you today? <button type="button" class="ui-btn" data-alert="${town ? `all jobs in ${town} or from home` : 'all jobs'}">${mine.alert ? 'Email alert is on' : 'Email me new jobs'}</button></p>`;
 };
 document.addEventListener('toggle', (e) => { const k = e.target.dataset?.k; if (k && e.target.isConnected) e.target.open ? opened.add(k) : opened.delete(k); }, true);
+document.addEventListener('click', (e) => { const s = e.target.closest('#teams summary'); if (s) last = s.parentElement.dataset.k; });
 $('#town').innerHTML = townOptions(''); $('#town').addEventListener('change', (e) => { town = e.target.value; opened = town ? new Set(Object.keys(TEAMS)) : new Set(['shops']); redraw(); ui.say($('#h-jobs').textContent); });
 const toJobs = (soft) => { $('#jobs').scrollIntoView({ block: 'start', behavior: soft && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' }); $('#h-jobs').focus({ preventScroll: true }); };
 $('#see').addEventListener('click', () => toJobs(1)); $('#see2').addEventListener('click', () => toJobs(1));

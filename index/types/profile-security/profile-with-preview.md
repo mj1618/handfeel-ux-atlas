@@ -40,6 +40,8 @@ Rebuild it with the product's own components.
 - Hidden fields are named under the card with who does see them: “Your phone is hidden here. Only store owners see it.”
 - The character counter shows the limit first, counts down from 40 left, and then says how many are too many. Typing is never cut off
 - Undo after saving puts the whole profile back, until the next change
+- Undo appears where Save was, so it ignores presses in the first second. A second press on Save must not take the save back
+- Discard can be taken back too: the bar stays with “Changes discarded” and Undo, until the next change
 - Save with an error on a phone goes back from Preview to Edit, with the focus in the field that is wrong
 
 ## States
@@ -93,8 +95,8 @@ One column. A switch at the top right, Edit / Preview, shows the form or the car
 
 ## Tested by agents, not by people
 
-- Feel: You see your own card change while you type, so Save holds no surprise.
-- Reached 9 of 9 goals, 1.6 presses on average, ease 6.6 of 7
-- Easy: The card shows who sees what before anything is saved; One Undo puts the whole profile back
-- Hard: On a phone the form and the card are never on the screen together
+- Feel: The card answers who sees this while you type. A hidden number is easy to miss if you only read the form.
+- Reached 2 of 10 goals, 0.8 presses on average, ease 1.8 of 7
+- Easy: The line under the card said at once that the number was hidden from the team; Save, Undo and Discard can all be taken back
+- Hard: The number alone was not enough: who sees it is a second field; On a phone the line about who sees it is behind Preview
 - Verdict: ship

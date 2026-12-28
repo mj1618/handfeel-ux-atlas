@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. Its lines: handle, Item with unit, “no GST” and the Optional badge at its right, Quantity, Price, Discount, Amount, menu.
 4. “Add line to Supplies” as the last row of each section.
 5. Under the table: Add section, Fold all.
-6. Totals: the usual rows and, below the double rule, “With all 2 optional lines 19,656.74”.
+6. Totals: the usual rows and, below the double rule, “With the 2 optional lines 19,656.74”.
 
 ## Flow
 
@@ -41,10 +41,12 @@ Rebuild it with the product's own components.
 - Removing a section takes its lines with it, says how many, and offers Undo for all of them.
 - A section menu holds: make every line optional, move up, move down, remove.
 - A line left empty disappears. An empty section stays and says “Nothing here yet”.
-- One press on a number box selects what is in it, so typing replaces the old number.
+- One press on a number box selects what is in it, so typing replaces the old number. A box that got the focus by itself stays selected on the first press too; the next press places the cursor.
 - Tax is changed in the row menu: “Take GST off”. On a phone it is a field in the sheet.
-- A name that looks like a code but matches nothing gets its own message: “Nothing has the code MN-24X. Pick the item, or add a price.”
+- A name that looks like a code but matches nothing gets its own message on the Item box: “Nothing has the code MN-24X. Pick the item, or add a price.”
 - In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.
+- Tab takes the marked product, as Enter does. A one-off name is kept as it was typed.
+- Several rows pasted into an Item cell, or into Item in the phone sheet, become lines of that section: item, quantity, price, discount, with Undo. The cursor goes to the first one that needs fixing. No text on the page says so.
 
 ## States
 
@@ -76,7 +78,7 @@ Section heads keep their name, number of lines and subtotal. Lines are two-line 
 ## Wording
 
 - “Optional” and “not counted”, never only grey.
-- “With all 2 optional lines” under the total, so nobody takes it for the price.
+- “With the 2 optional lines” under the total, so nobody takes it for the price.
 - Name sections in the customer’s words: Workstations, Supplies, Installation.
 
 ## The same job elsewhere
@@ -94,9 +96,9 @@ Section heads keep their name, number of lines and subtotal. Lines are two-line 
 
 ## Tested by agents, not by people
 
-- Feel: Clear to read as a proposal; entering lines is an ordinary grid with more to look at.
-- Reached 6 of 10 goals, 4.9 presses on average, ease 3.7 of 7
-- Easy: Name a section, Enter, and the first line is ready; The subtotal of the section answers a question the grand total cannot; “Not counted” keeps extras out of the total without doubt
-- Hard: The menu of a line is long, and Remove stands last in it; No pasting, although it looks like a grid
-- Still open: A pasted list is not split into lines.; No tax column at 1280; only “no GST” beside the item.
+- Feel: Reads as a proposal: headings explain the sum and extras stay outside it. Filling it in is an ordinary grid with more to look at.
+- Reached 10 of 10 goals, 4.4 presses on average, ease 5.7 of 7
+- Easy: Each section has its own Add line, so a new line lands in the right place; Folded, a long quote is four rows; Pasted rows land in the section that was open
+- Hard: Removing sits in a menu, and tax too; Two totals need a second look
+- Still open: Nothing on the page says that rows can be pasted.; No tax column at 1280; only “no GST” beside the item.
 - Verdict: ship

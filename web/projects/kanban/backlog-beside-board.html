@@ -25,7 +25,7 @@ body { margin: 0; background: var(--surface); }
 .col__n { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .col__head > .ui-btn { margin-left: auto; }
 .list { list-style: none; margin: 0; padding: 4px 8px; display: flex; flex-direction: column; gap: 8px; }
-.col > .list { flex: 1; min-height: 56px; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
+.col > .list { flex: 1; min-height: 56px; overflow-y: auto; scroll-padding: 8px; overscroll-behavior-y: contain; scrollbar-width: thin; }
 .col__foot { padding: 4px 8px 8px; }
 .add.ui-btn { width: 100%; justify-content: flex-start; color: var(--text-muted); }
 .add.ui-btn:hover { color: var(--text); }
@@ -40,7 +40,7 @@ body { margin: 0; background: var(--surface); }
 .card__open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
 .card__more.ui-btn { position: absolute; top: 5px; right: 5px; z-index: 1; opacity: 0; color: var(--text-muted); }
 .card:hover .card__more, .card:focus-within .card__more, .card__more[aria-expanded="true"] { opacity: 1; }
-.card__facts { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; height: 24px; margin-top: 6px; padding-right: 32px; overflow: hidden; /* what does not fit on the line is left out, the area first */ font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.card__facts { position: relative; pointer-events: none; /* a press goes through to the card */ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; height: 24px; margin-top: 6px; padding-right: 32px; overflow: hidden; /* what does not fit on the line is left out, the area first */ font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .card__facts > span { display: inline-flex; align-items: center; gap: 4px; height: 24px; white-space: nowrap; }
 .card__facts .ui-icon { width: 14px; height: 14px; }
 .card__facts > .ui-avatar, .card__facts > .nobody { position: absolute; top: 0; right: 0; }
@@ -75,6 +75,7 @@ body { margin: 0; background: var(--surface); }
   .col { flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always; }
   .card { padding: 12px; }
   .ui-toasts { bottom: 76px; } /* clear of the buttons at the bottom */
+  body:has(.compose) .ui-toasts { bottom: 140px; } /* and of the field for a new task */
 }
 @media (max-width: 640px), (pointer: coarse) {
   .card__more.ui-btn { opacity: 1; top: 2px; right: 2px; }
@@ -544,8 +545,9 @@ function fold(on) { open = on; $('#back').hidden = !on; $('#back').style.display
 $('#fold').onclick = () => { fold(false); $('#unfold').focus(); }; $('#unfold').onclick = () => { fold(true); $('#fold').focus(); };
 $('.tabs2').addEventListener('ui:change', (e) => { kb.dataset.show = e.detail.value; });
 $('#find').oninput = (e) => { query = e.target.value.trim(); redraw(); };
-$('#quick').onkeydown = (e) => { if (e.key !== 'Enter' || e.isComposing || !e.target.value.trim()) return; const t = T('backlog', e.target.value.trim(), '', null, null); forget(); tasks.unshift(t); e.target.value = ''; redraw(); $('#back .list').scrollTop = 0; ui.say('Added at the top of the backlog'); };
+$('#quick').onkeydown = (e) => { if (e.key !== 'Enter' || e.isComposing || !e.target.value.trim()) return; const t = T('backlog', e.target.value.trim(), '', null, null); forget(); tasks.unshift(t); e.target.value = ''; if (app.hides(t)) $('#find').value = query = ''; /* what you just wrote must show */ redraw(); $('#back .list').scrollTop = 0; ui.say('Added at the top of the backlog'); };
 const sendOn = (ids) => { const i = tasks.findIndex((t) => t.id === ids[0]), near = inCell('backlog').find((t) => tasks.indexOf(t) > i && !ids.includes(t.id)); picked.clear(); document.activeElement.blur(); move(ids, { col: 'todo' }, {}); if (near) { const el = cardEl(near.id); el && $('.card__open', el).focus({ preventScroll: true }); } };
+document.addEventListener('click', (e) => { if (e.detail && performance.now() < calm && e.target.closest?.('#back [data-card]')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 document.addEventListener('click', (e) => {
   const s = e.target.closest?.('[data-send]'), p = e.target.closest?.('[data-pick]');
   if (s && performance.now() > calm) { calm = performance.now() + 500; sendOn([s.dataset.send]); } // the next row slides under the pointer: a double-click must not send that one too

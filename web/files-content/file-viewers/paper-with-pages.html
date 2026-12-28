@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF viewer with thumbnails</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr); height: 100dvh; background: var(--bg); overflow: hidden; }
+  .bar { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; min-height: 56px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--surface); position: relative; z-index: 4; }
+  .bar > div { display: flex; align-items: center; gap: 4px; min-width: 0; } .bar__name { margin-left: 6px; } .bar__name b { display: block; font-weight: 600; } .bar__end { justify-content: flex-end; }
+  .bar__rule { width: 1px; height: 20px; margin: 0 8px; background: var(--line); }
+  .pg { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; } .pg input { width: 48px; text-align: center; padding-inline: 4px; }
+  .pct { min-width: 72px; font-variant-numeric: tabular-nums; }
+  .find { display: flex; align-items: center; gap: 2px; width: min(100%, 372px); } .find .ui-control { flex: 1; min-width: 0; } .find output { flex: none; padding: 0 6px; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .side { display: flex; flex-direction: column; width: 232px; min-height: 0; border-right: 1px solid var(--line); background: var(--surface); } .side .ui-tabs { flex: none; } .side__tabs { flex: none; padding: 0 16px; } .side__head { display: none; }
+  .side__in { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px; }
+  .thumbs { display: grid; gap: 14px; justify-items: center; margin: 0; padding: 0; list-style: none; }
+  .thumbs button { position: relative; display: block; padding: 4px; border: 0; border-radius: var(--r-md); background: none; cursor: pointer; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .thumbs button > span { display: block; padding-top: 4px; }
+  .mini { width: 127px; height: 180px; overflow: hidden; border-radius: 2px; box-shadow: 0 0 0 1px var(--line-press); background: var(--sheet); } .mini .page { zoom: .16; text-align: left; box-shadow: none; }
+  .thumbs button:hover .mini { box-shadow: 0 0 0 2px var(--line-field); } .thumbs [aria-current] { color: var(--text); font-weight: 600; } .thumbs [aria-current] .mini { box-shadow: 0 0 0 3px var(--accent); }
+  .thumbs em { position: absolute; right: -4px; top: -2px; min-width: 22px; padding: 1px 6px; border-radius: 11px; background: var(--strong); color: var(--on-strong); font-style: normal; font-size: var(--fs-12); font-weight: 600; text-align: center; }
+  .rows { display: grid; gap: 2px; margin: 0 -4px; padding: 0; list-style: none; } .rows button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 7px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 19px; text-align: left; cursor: pointer; } .rows button:hover { background: var(--wash-1); } .rows [aria-current] { background: var(--wash-accent); } .rows button > span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; } .rows mark, .rows b { font-weight: 600; } .rows small { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); }
+  .rows .is-note { position: relative; } .rows .is-note .ui-btn { position: absolute; right: 0; bottom: 2px; } .rows .is-note > button:first-child { padding-bottom: 34px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .hint { margin: 4px 4px 12px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+
+  .view { position: relative; min-width: 0; min-height: 0; } .scroll { height: 100%; overflow: auto; overscroll-behavior: contain; padding: 20px 20px 80px; } .scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .pages { display: grid; gap: 16px; justify-content: safe center; }
+  /* A sheet is white in every theme, as the file is */
+  :root { --sheet: light-dark(var(--surface), var(--text)); --ink: light-dark(var(--text), var(--bg)); --ink-2: color-mix(in oklab, var(--ink) 72%, var(--sheet)); --hair: color-mix(in oklab, var(--ink) 18%, var(--sheet)); --pen: color-mix(in oklab, var(--c4) 42%, var(--sheet)); }
+  .page { position: relative; box-sizing: border-box; width: 794px; min-height: 1123px; padding: 76px 84px 88px; background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 1px 3px color-mix(in srgb, var(--ink) 12%, transparent); font: 16px/25px Georgia, "Times New Roman", serif; zoom: var(--z, 1); scroll-margin-top: 12px; }
+  .page h2 { margin: 0 0 6px; font-size: 30px; line-height: 38px; font-weight: 700; letter-spacing: -.01em; } .page h3 { margin: 24px 0 6px; font-size: 18px; line-height: 26px; } .page h3:first-child { margin-top: 0; } .page p { margin: 0 0 10px; text-wrap: pretty; } .page .lead { margin-bottom: 26px; color: var(--ink-2); }
+  .page dl { display: grid; grid-template-columns: 190px minmax(0, 1fr); margin: 18px 0; border-top: 1px solid var(--hair); } .page dt, .page dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--hair); } .page dt { color: var(--ink-2); }
+  .page table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 21px; } .page th { text-align: left; border-bottom: 1.5px solid var(--ink); } .page :is(td, th) { padding: 7px 12px 7px 0; vertical-align: top; } .page td { border-bottom: 1px solid var(--hair); }
+  .page footer { position: absolute; left: 84px; right: 84px; bottom: 36px; display: flex; justify-content: space-between; color: var(--ink-2); font-size: 13px; line-height: 20px; } .sign { display: grid; gap: 4px; margin: 34px 0; } .sign i { padding: 0 0 4px; border-bottom: 1px solid var(--ink); font-size: 32px; line-height: 44px; }
+  ::highlight(pen) { background-color: var(--pen); color: var(--ink); } ::highlight(find) { background-color: color-mix(in oklab, var(--c1) 34%, var(--sheet)); color: var(--ink); } ::highlight(now) { background-color: var(--ink); color: var(--sheet); }
+
+  .resume { position: absolute; left: 50%; bottom: 20px; z-index: 3; translate: -50% 0; display: flex; align-items: center; gap: 4px 12px; width: max-content; max-width: calc(100% - 24px); padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--edge), var(--shadow); } .resume p { margin: 0; }
+  .pick { display: flex; gap: 2px; padding: 4px; } #m-pick { padding: 0; min-width: 0; }
+  .gate { grid-column: 1 / -1; display: grid; place-content: center; padding: 24px; overflow: auto; } .gate form { display: grid; gap: 16px; width: min(400px, calc(100vw - 32px)); } .gate h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .gate p { margin: 0; }
+  .foot { display: none; }
+  [hidden] { display: none !important; }
+  body.no-side .side { display: none; } body.is-locked > :not(.bar, .gate, script) { display: none; } body.is-locked .bar > div:not(:first-child) { visibility: hidden; } body.is-locked #b-side { display: none; }
+  /* The same words without the page shape */
+  body.is-text .pages { display: block; max-width: 680px; margin: 0 auto; } body.is-text .scroll { background: var(--surface); } body.is-text .scroll .page { width: auto; min-height: 0; padding: 0 0 20px; margin-bottom: 20px; background: none; color: var(--text); box-shadow: none; border-bottom: 1px solid var(--line); font: 17px/27px var(--font-ui); zoom: 1; --ink: var(--text); --ink-2: var(--text-muted); --hair: var(--line); --sheet: var(--surface); } body.is-text .scroll .page h2 { font-size: 24px; line-height: 32px; } body.is-text .scroll .page footer { position: static; margin-top: 16px; } body.is-text .scroll .page dl { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } body.is-text .scroll .page table { font-size: 15px; }
+  @media (max-width: 1080px) { .bar { grid-template-columns: minmax(0, 1fr) auto auto; } .side { width: 188px; } .find { width: 300px; } }
+  @media (max-width: 860px) {
+    body { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); } .bar { grid-template-columns: minmax(0, 1fr) auto; padding: 0 4px 0 16px; } .bar__mid, #b-side, #b-print, #b-find { display: none !important; } .bar__name { margin: 0; }
+    .bar.is-find { grid-template-columns: minmax(0, 1fr); padding: 0 8px; } .bar.is-find > :first-child, .bar.is-find .bar__end > :not(.find) { display: none; } .find { width: 100%; }
+    .side { position: fixed; inset: 0; z-index: 10; width: auto; border: 0; } .side__head { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px 0 16px; } .side__head h2 { margin: 0; font-size: var(--fs-16); } .thumbs { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); } .rows button { padding-block: 12px; } .side .ui-btn { min-height: 44px; } .rows .is-note > button:first-child { padding-bottom: 48px; }
+    .scroll { padding: 8px 8px 24px; } body.is-text .scroll { padding: 20px 16px 40px; } .pages { gap: 8px; } .foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px 12px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); } .foot .ui-btn { min-height: 44px; padding: 0 6px; }
+    .resume { flex-wrap: wrap; bottom: 12px; justify-content: space-between; }
+  }
+  .pg { position: relative; } .pg__e { position: absolute; top: calc(100% + 8px); left: 50%; z-index: 5; translate: -50% 0; margin: 0; padding: 8px 12px; border: 1px solid var(--bad); border-radius: var(--r-md); background: var(--surface); color: var(--text); font-size: var(--fs-13); white-space: nowrap; box-shadow: var(--shadow); }
+  @media (max-width: 700px) { :root { --toast-bottom: 76px; } }
+</style>
+</head>
+<body class="no-side">
+<header class="bar" id="bar">
+  <div><button class="ui-btn ui-btn--ghost ui-btn--icon" id="b-side" aria-label="Pages and contents" aria-expanded="true" aria-controls="side"><i data-ui-icon="sidebar"></i></button><div class="bar__name ui-truncate"><b class="ui-truncate" title="Tenancy agreement, Unit 4, 18 Wattle Street.pdf">Tenancy agreement, Unit 4, 18 Wattle Street.pdf</b></div></div>
+  <div class="bar__mid">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1" aria-label="Previous page"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1" aria-label="Next page"><i data-ui-icon="chevron-down"></i></button>
+    <form class="pg" id="pg"><input class="ui-input ui-input--sm" id="pn" inputmode="numeric" aria-label="Page number" autocomplete="off"><span id="of"></span><p class="pg__e" id="pn-e" role="alert" hidden></p></form>
+    <span class="bar__rule"></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-zoom="-1" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--ghost pct" data-ui-menu="m-zoom" id="pct" aria-label="Zoom">100%</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-zoom="1" aria-label="Zoom in"><i data-ui-icon="plus"></i></button>
+  </div>
+  <div class="bar__end">
+    <div class="find" id="find" hidden role="search"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find in this document" placeholder="Find in this document" autocomplete="off"><output id="hits" for="q"></output></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-hit="-1" aria-label="Previous place"><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-hit="1" aria-label="Next place"><i data-ui-icon="chevron-down"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="b-unfind" aria-label="Close search"><i data-ui-icon="x"></i></button></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="b-find" data-ui-tip="Find" data-ui-tip-key="mod+f"><i data-ui-icon="search"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="b-print" data-ui-tip="Print"><i data-ui-icon="printer"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="b-down" data-ui-tip="Download"><i data-ui-icon="download"></i></button>
+  </div>
+</header>
+<aside class="side" id="side" aria-label="Pages and contents">
+  <div class="side__head"><h2>Find your place</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="b-unside" aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="side__tabs"><div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" aria-controls="s-pages" data-value="pages">Pages</button><button class="ui-tab" role="tab" aria-controls="s-toc" data-value="toc">Contents</button><button class="ui-tab" role="tab" aria-controls="s-notes" data-value="notes">Notes</button></div></div>
+  <div class="side__in" id="s-pages"><ol class="thumbs" id="thumbs"></ol></div>
+  <div class="side__in" id="s-toc" hidden><ul class="rows" id="toc"></ul></div>
+  <div class="side__in" id="s-notes" hidden></div>
+</aside>
+<main class="view"><div class="scroll" id="scroll" tabindex="0" role="document" aria-label="Tenancy agreement"><div class="pages" id="pages"></div></div>
+  <div class="resume" id="resume" hidden role="status"><p>Page 7, where you stopped on 21 December</p><button class="ui-btn ui-btn--sm" id="b-first">Go to page 1</button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" id="b-stay" aria-label="Hide this message"><i data-ui-icon="x sm"></i></button></div></main>
+<nav class="foot" aria-label="Document"><button class="ui-btn" id="f-side"><span class="ui-num" id="f-n"></span></button><button class="ui-btn" id="f-text" aria-pressed="false">Text view</button><button class="ui-btn" id="f-find"><i data-ui-icon="search"></i>Find</button></nav>
+<section class="gate" id="gate" hidden><form id="unlock" novalidate><div><h1>This file has a password</h1><p class="ui-muted">Wattle Street Rentals set it on 3 March 2026. We cannot open the file without it.</p></div>
+  <div class="ui-field"><label class="ui-label" for="pw">Password of the file</label><div class="ui-control"><input class="ui-input" id="pw" type="password" autocomplete="off" aria-describedby="pw-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-help" id="pw-h">Hint from the sender: street and number in one word, such as harbour12</p><p class="ui-error" id="pw-e" hidden><i data-ui-icon="alert sm"></i><span>That is not the password. Capitals count.</span></p></div>
+  <div class="ui-row"><button class="ui-btn ui-btn--primary">Open file</button><button class="ui-btn ui-btn--ghost" type="button" id="ask">Ask the sender</button></div></form></section>
+<div class="ui-menu" id="m-zoom" popover><button class="ui-menu__item" data-z="width"><span>Fit width</span></button><button class="ui-menu__item" data-z="page"><span>Fit whole page</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-z="0.75"><span>75%</span></button><button class="ui-menu__item" data-z="1"><span>100%</span></button><button class="ui-menu__item" data-z="1.5"><span>150%</span></button><button class="ui-menu__item" data-z="2"><span>200%</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-z="text"><span>Text view</span></button></div>
+<div class="ui-popover ui-popover--flush" id="m-pick" popover="manual" aria-label="With the marked words"><div class="pick"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-pick="pen"><i data-ui-icon="edit"></i>Highlight</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-pick="note"><i data-ui-icon="chat"></i>Add note</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-pick="copy"><i data-ui-icon="copy"></i>Copy</button></div></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="d-note"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a note</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="note-q"></p><div class="ui-field"><label class="ui-label" for="note-t">Your note</label><textarea class="ui-textarea" id="note-t" rows="3" autofocus></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save note</button></div></dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape, all = (s, r = document) => [...r.querySelectorAll(s)];
+  /* ---- the document: 16 pages. '#' starts a clause, everything else is a paragraph ---- */
+  const TEXT = [
+    [`#1. The home`, `The landlord rents the home at Unit 4, 18 Wattle Street to the tenant. The home includes the storage cage marked 4 in the basement and one car space, also marked 4.`, `The tenant may use the shared garden, the laundry line on the roof and the bicycle room in the same way as everybody else in the building.`, `#2. How long`, `The agreement starts on 14 March 2026 and runs for 12 months. If nobody gives notice before 13 March 2027, it carries on from month to month under the same terms.`, `Moving in is possible from 10 am on the first day. The property manager hands over two sets of keys, one fob for the front door and one remote for the garage.`, `#3. Words used here`, `“Property manager” means Wattle Street Rentals, which acts for the landlord in everything to do with this agreement. “Notice” means a message in writing. Email counts. “Business day” means Monday to Friday, except public holidays in Victoria.`, `Where the law gives the tenant more than this agreement does, the law applies.`],
+    [`#4. Rent`, `The rent is $620 a week. It is paid monthly in advance, on the 14th of each month, as $2,694.00. The first payment covers 14 March to 13 April 2026.`, `Rent is paid by bank transfer to the account named in the welcome letter, with the reference WAT4. Other ways of paying are possible, and at least one of them is free of charge.`, `If a payment is late, the property manager writes to the tenant after 3 business days. There is no fee for being late. After 14 days the landlord may give notice as the law allows.`, `#5. Changes to the rent`, `The rent may go up once in 12 months, and not before 14 March 2027. The tenant is told in writing at least 60 days before, on the form the law sets out, with the new amount and the day it starts.`, `A tenant who thinks the new rent is too high may ask Consumer Affairs for a report within 30 days of getting the notice.`, `#6. Bond`, `The bond is $2,480.00, four weeks of rent. It is held by the bond authority, not by the landlord. The tenant gets a receipt from the authority within 15 business days.`],
+    [`#7. Getting the bond back`, `At the end, the property manager and the tenant look at the home together and compare it with the condition report on pages 10 to 15. The bond is paid back within 10 business days after both agree.`, `Money may be kept back only for damage beyond fair wear, for cleaning, for missing keys or for rent that is still owed. Each amount must be shown with a quote or a bill.`, `#8. Water, power and internet`, `The tenant pays for electricity, gas and internet, and opens these accounts in their own name. The landlord pays the council rates and the owners corporation.`, `Water use is measured by a separate meter. The tenant pays for what is used, at cost, within 28 days of getting a copy of the bill. The fixed part of the water bill is paid by the landlord.`, `The meter readings on the first day are: electricity 48,213, gas 9,066, water 1,274.`],
+    [`#9. Looking after the home`, `The tenant keeps the home reasonably clean and tells the property manager about damage as soon as they can. Small things such as light bulbs and batteries are for the tenant.`, `#10. Repairs`, `Urgent repairs are done at once. Urgent means a burst pipe, no hot water, a gas leak, a dangerous electrical fault, a broken lock, a roof that leaks badly, or an oven or toilet that does not work.`, `If the property manager cannot be reached, the tenant may arrange an urgent repair of up to $2,500 and is paid back within 7 days. Keep the bill.`, `Other repairs are done within 14 days after the tenant asks in writing. The property manager says who is coming, on which day, and in which two hours.`, `If a repair takes longer than it should, the tenant may ask for the rent to be lowered for that time.`],
+    [`#11. Changes the tenant may make`, `Without asking: picture hooks on plaster walls, curtains, a shower head that saves water, child safety gates, and anything else that can be taken away without a trace.`, `With consent in writing: painting, shelves that are screwed on, an air conditioner, planting in the ground. Consent is not refused without a good reason.`, `At the end the tenant puts things back as they were, unless both agree that a change may stay.`, `#12. Pets`, `A pet is allowed with consent in writing. The landlord has 14 days to answer. No answer means yes. One cat, named Biscuit, is agreed to from the first day.`, `#13. Smoke alarms`, `The landlord has the alarms checked every 12 months. The tenant tests them now and then, and does not take them down. The last check was on 2 March 2026.`],
+    [`#14. Visits by the landlord`, `The property manager may look at the home once every 6 months, with 7 days of notice in writing. The first such visit is not before 14 June 2026.`, `For repairs, 24 hours of notice is enough. In an emergency no notice is needed. Visits are on business days between 8 am and 6 pm, unless the tenant agrees to another time.`, `Photos taken on a visit do not show the tenant’s belongings without their consent.`, `#15. If the home is for sale`, `The tenant is told at least 14 days before the first showing. There are at most two showings a week, of one hour each. The tenant is paid $40, or one day of rent, for each showing, whichever is more.`, `A new owner takes over this agreement with all its terms.`],
+    [`#16. Living with others`, `The tenant and their guests keep noise down between 10 pm and 7 am. The rules of the building are attached to the welcome letter and are part of this agreement.`, `Another person may move in with consent in writing. Everyone who signs is responsible for the whole rent, not only for a share.`, `#17. Letting the home to someone else`, `The tenant may pass on the home, or a room in it, with consent in writing. Offering it for short stays needs consent each time.`, `#18. Ending the agreement`, `From the end of the first 12 months the tenant may leave with 28 days of notice. The landlord must give at least 90 days, and a reason that the law allows.`, `The agreement does not end by itself on 13 March 2027. One of the two has to give notice.`],
+    [`#19. Leaving early`, `A tenant who has to leave before 13 March 2027 pays the reasonable cost of finding somebody new: one week of rent for the letting fee, less the part of the year already used, and the rent until the new tenant moves in.`, `The property manager must try to find a new tenant quickly. Nothing is owed when the reason is family violence, severe hardship, or a home that cannot be lived in.`, `#20. Your details`, `Personal details are used only to manage this agreement. The tenant may ask to see them, and to have mistakes corrected. They are deleted 7 years after the agreement ends.`, `#21. When something goes wrong`, `First write to the property manager. If there is no answer within 5 business days, either side may ask the Tribunal to decide. Asking does not put the agreement at risk.`],
+  ];
+  const ROOMS = [['Entry and hall', 'Living room'], ['Kitchen', 'Dining area'], ['Main bedroom', 'Second bedroom'], ['Study', 'Laundry'], ['Bathroom', 'Toilet'], ['Balcony', 'Storage cage']];
+  const ITEMS = [['Walls', 'Clean, one filled hole beside the door'], ['Floor', 'Oak, light scratches near the window'], ['Ceiling', 'Clean, no marks'], ['Doors and handles', 'Close well, key turns'], ['Windows', 'Clean, both locks work'], ['Lights', 'All work'], ['Power points', 'Four, all work'], ['Blinds', 'Clean, cord fixed to the wall'], ['Heater', 'Works, filter cleaned February 2026']];
+  const PAGES = [
+    `<h2>Residential tenancy agreement</h2><p class="lead">For a fixed term of 12 months, starting 14 March 2026</p><dl><dt>Home</dt><dd>Unit 4, 18 Wattle Street, Northfield VIC 3990</dd><dt>Tenant</dt><dd>Daniel Okoro</dd><dt>Landlord</dt><dd>Priya Raghunathan</dd><dt>Property manager</dt><dd>Wattle Street Rentals, Imogen Hale</dd><dt>Rent</dt><dd>$620 a week, paid monthly as $2,694.00</dd><dt>Bond</dt><dd>$2,480.00, held by the bond authority</dd><dt>Included</dt><dd>One car space and one storage cage, both marked 4</dd></dl><h3>What is in this document</h3><p>Pages 2 to 9 are the terms. Pages 10 to 15 describe the condition of each room on the first day. Page 16 has the signatures.</p><p>Both sides have the right to a copy. Read the parts about rent, repairs and ending the agreement before you sign. If anything is unclear, ask first: a change in writing, signed by both, is part of the agreement.</p>`,
+    ...TEXT.map((t) => t.map((s) => s[0] === '#' ? `<h3>${s.slice(1)}</h3>` : `<p>${s}</p>`).join('')),
+    ...ROOMS.map((two, k) => (k ? '' : `<h2>Condition report</h2><p class="lead">Checked together on 13 March 2026 by Imogen Hale and Daniel Okoro</p>`) + two.map((room, j) => `<h3>${room}</h3><table><thead><tr><th style="width:30%">Part</th><th>Condition on the first day</th><th style="width:16%">Agreed</th></tr></thead><tbody>${ITEMS.filter((_, i) => (i * 5 + k * 3 + j) % 9 < (k ? 8 : 6)).map(([a, b]) => `<tr><td>${a}</td><td>${b}</td><td>Yes</td></tr>`).join('')}</tbody></table>`).join('')),
+    `<h2>Signatures</h2><p class="lead">Signed online. Each person got a copy by email.</p><div class="sign"><i>Daniel Okoro</i><span>Daniel Okoro, tenant. 3 March 2026, 7:42 pm</span></div><div class="sign"><i>P. Raghunathan</i><span>Priya Raghunathan, landlord. 4 March 2026, 9:15 am</span></div><div class="sign"><i>Imogen Hale</i><span>Imogen Hale, for Wattle Street Rentals. 4 March 2026, 9:31 am</span></div>`,
+  ];
+  PAGES.splice(9, 0); const N = PAGES.length;
+  const sheet = (i) => `<div class="page">${PAGES[i]}<footer><span>Unit 4, 18 Wattle Street</span><span>Page ${i + 1} of ${N}</span></footer></div>`;
+  $('pages').innerHTML = PAGES.map((_, i) => sheet(i).replace('<div class="page">', `<section class="page" data-p="${i}" aria-label="Page ${i + 1}">`).replace(/<\/div>$/, '</section>')).join('');
+  $('thumbs').innerHTML = PAGES.map((_, i) => `<li><button data-to="${i}" aria-label="Page ${i + 1}"><div class="mini" aria-hidden="true" inert>${sheet(i).replace(/<(\/?)h[23]/g, '<$1h6')}</div><span>${i + 1}</span></button></li>`).join('');
+  const css = document.createElement('style'); css.textContent = '.mini h6 { margin: 20px 0 6px; font-size: 20px; line-height: 28px; }'; document.head.append(css);
+  $('toc').innerHTML = all('.scroll h2, .scroll h3').filter((h) => /^\d|Condition|Sign|Residential/.test(h.textContent)).map((h) => `<li><button data-to="${h.closest('.page').dataset.p}" data-h="${esc(h.textContent)}"><span>${esc(h.textContent)}</span><span>${+h.closest('.page').dataset.p + 1}</span></button></li>`).join('');
+  $('of').textContent = `of ${N}`;
+  const scroll = $('scroll'), pages = all('.scroll .page'), still = matchMedia('(prefers-reduced-motion: reduce)'), phone = () => innerWidth <= 860;
+
+  /* ---- where you are ---- */
+  let at = 0, z = 1, mode = 'auto';
+  function here() {
+    const line = scroll.getBoundingClientRect().top + scroll.clientHeight * .4; let i = pages.findIndex((p) => p.getBoundingClientRect().bottom > line); if (i < 0) i = N - 1;
+    if (scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 2) i = N - 1; if (i !== at) { at = i; sayPage(); }
+  }
+  function sayPage() {
+    if (document.activeElement !== $('pn')) $('pn').value = at + 1; $('f-n').textContent = `Page ${at + 1} of ${N}`;
+    all('.thumbs button').forEach((b, i) => { if (i === at) { b.setAttribute('aria-current', 'page'); if (!document.body.classList.contains('no-side')) b.scrollIntoView({ block: 'nearest' }); } else b.removeAttribute('aria-current'); });
+    all('[data-step]').forEach((b) => { b.disabled = b.dataset.step < 0 ? at === 0 : at === N - 1; });
+  }
+  scroll.addEventListener('scroll', here, { passive: true });
+  function go(i, el) { i = Math.max(0, Math.min(N - 1, i)); const t = el || pages[i], y = t.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop - (el ? 24 : 12); scroll.scrollTo({ top: y, behavior: 'instant' }); at = i; sayPage(); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.to) { const i = +b.dataset.to; go(i, b.dataset.h ? all('h2, h3', pages[i]).find((h) => h.textContent === b.dataset.h) : null); if (phone()) side(false); ui.say(`Page ${i + 1}`); }
+    if (b.dataset.step) go(at + +b.dataset.step); if (b.dataset.zoom) size(near(+b.dataset.zoom)); if (b.dataset.z) b.dataset.z === 'text' ? text(true) : (text(false), size(+b.dataset.z || b.dataset.z));
+    if (b.dataset.hit) hit(+b.dataset.hit); if (b.dataset.place) { now = +b.dataset.place; paint(true); if (phone()) side(false); } if (b.dataset.drop) drop(+b.dataset.drop); if (b.dataset.pen) { const m = marks[+b.dataset.pen]; see(m.range); if (phone()) side(false); }
+  });
+  $('pg').onsubmit = (e) => { e.preventDefault(); const v = parseInt($('pn').value, 10); if (v >= 1 && v <= N) { go(v - 1); scroll.focus({ focusVisible: false }); } else { $('pn-e').textContent = `This document has pages 1 to ${N}`; $('pn-e').hidden = false; $('pn').setAttribute('aria-invalid', 'true'); $('pn').value = at + 1; $('pn').select(); } }; $('pn').onfocus = (e) => e.target.select(); $('pn').onblur = () => { $('pn').value = at + 1; pageOk(); }; $('pn').oninput = pageOk; function pageOk() { $('pn-e').hidden = true; $('pn').removeAttribute('aria-invalid'); }
+
+  /* ---- size: the line you were reading stays where it is ---- */
+  const STEPS = [.5, .67, .75, .9, 1, 1.25, 1.5, 2, 3], near = (d) => d > 0 ? STEPS.find((s) => s > z + .01) || 3 : [...STEPS].reverse().find((s) => s < z - .01) || .5;
+  function size(v) {
+    mode = v; const w = (scroll.clientWidth - (phone() ? 16 : 40)) / 794, h = (scroll.clientHeight - 32) / 1123, p = pages[at], r = p.getBoundingClientRect(), t = (scroll.getBoundingClientRect().top - r.top) / r.height;
+    z = v === 'auto' ? Math.min(w, 1) : v === 'width' ? Math.min(w, 2) : v === 'page' ? Math.min(w, h) : v; $('pages').style.setProperty('--z', z); $('pct').textContent = Math.round(z * 100) + '%';
+    const n = p.getBoundingClientRect(); scroll.scrollTop += n.top - scroll.getBoundingClientRect().top + t * n.height; all('[data-zoom]').forEach((b) => { b.disabled = b.dataset.zoom < 0 ? z <= .5 : z >= 3; });
+  }
+  function text(on) { const i = at; document.body.classList.toggle('is-text', on); $('f-text').setAttribute('aria-pressed', on); $('f-text').textContent = on ? 'Page view' : 'Text view'; $('pct').textContent = on ? 'Text' : Math.round(z * 100) + '%'; go(i); }
+  $('f-text').onclick = () => text(!document.body.classList.contains('is-text'));
+  let tap = 0; scroll.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch' || document.body.classList.contains('is-text')) return; if (e.timeStamp - tap < 300) { const r = scroll.getBoundingClientRect(), k = z > .7 ? 'width' : 1, x = (scroll.scrollLeft + e.clientX) / z; const y = e.clientY - r.top, old = z; size(k); scroll.scrollLeft = x * z - r.width / 2; scroll.scrollTop += y * (z / old - 1); tap = 0; } else tap = e.timeStamp; });
+  addEventListener('resize', () => { if (typeof mode === 'string') size(mode); });
+
+  /* ---- the panel at the side ---- */
+  function side(on) { document.body.classList.toggle('no-side', !on); $('b-side').setAttribute('aria-expanded', on); if (typeof mode === 'string') size(mode); if (on) { all('.thumbs button')[at].scrollIntoView({ block: 'center' }); if (phone()) $('b-unside').focus({ focusVisible: false }); } else if (phone()) $('f-side').focus({ focusVisible: false }); }
+  $('b-side').onclick = () => side(document.body.classList.contains('no-side')); $('f-side').onclick = () => side(true); $('b-unside').onclick = () => side(false); $('side').addEventListener('keydown', (e) => { if (e.key === 'Escape' && phone()) side(false); });
+
+  /* ---- find: marks in the text, a number on each page, and the lines themselves in the panel ---- */
+  let hits = [], now = 0; const paintSet = (name, ranges) => { if (window.CSS && CSS.highlights) ranges.length ? CSS.highlights.set(name, new Highlight(...ranges)) : CSS.highlights.delete(name); };
+  function search(word) {
+    hits = []; const w = word.trim().toLowerCase();
+    if (w.length > 1) pages.forEach((p, i) => { const walk = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n; while ((n = walk.nextNode())) { if (n.parentElement.closest('footer')) continue; const s = n.data.toLowerCase(); for (let k = s.indexOf(w); k >= 0; k = s.indexOf(w, k + w.length)) { if (k && /[a-z0-9]/.test(s[k - 1])) continue; const r = document.createRange(); r.setStart(n, k); r.setEnd(n, k + w.length); hits.push({ i, r, s: n.data, k, n: w.length }); } } });
+    now = Math.max(0, hits.findIndex((h) => h.i >= at)); all('.thumbs em').forEach((e) => e.remove());
+    all('.thumbs button').forEach((b, i) => { const n = hits.filter((h) => h.i === i).length; if (n) b.insertAdjacentHTML('beforeend', `<em aria-label="${n} found">${n}</em>`); });
+    paint(true); if (w.length > 1) ui.say(hits.length ? `${hits.length} places` : 'Not in this document'); list();
+  }
+  function paint(move) {
+    const h = hits[now]; paintSet('find', hits.filter((x) => x !== h).map((x) => x.r)); paintSet('now', h ? [h.r] : []); const typed = $('q').value.trim().length > 1;
+    $('hits').textContent = !typed ? '' : h ? `${now + 1} of ${hits.length}` : 'Not found'; all('[data-hit]').forEach((b) => { b.disabled = !h; }); if (h && move) see(h.r); all('[data-place]').forEach((b, i) => { b.toggleAttribute('aria-current', i === now); if (i === now) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest' }); } });
+  }
+  function see(r) { const b = r.getBoundingClientRect(), v = scroll.getBoundingClientRect(); if (b.top < v.top + 40 || b.bottom > v.bottom - 80) scroll.scrollTo({ top: scroll.scrollTop + b.top - v.top - v.height * .35, behavior: 'instant' }); if (b.left < v.left || b.right > v.right) scroll.scrollLeft += b.left - v.left - v.width / 2; here(); }
+  const hit = (d) => { if (!hits.length) return; now = (now + d + hits.length) % hits.length; paint(true); ui.say(`${now + 1} of ${hits.length}, page ${hits[now].i + 1}`); };
+  function list() {
+    const box = $('s-toc'), on = !$('find').hidden && $('q').value.trim().length > 1; let r = $('res');
+    if (!on) { r?.remove(); $('toc').hidden = false; tabName('Contents'); return; }
+    if (!r) { r = document.createElement('div'); r.id = 'res'; box.prepend(r); } $('toc').hidden = true; tabName('Places');
+    r.innerHTML = hits.length ? `<ul class="rows">${hits.map((h, i) => { const a = Math.max(0, h.s.lastIndexOf(' ', Math.max(0, h.k - 16)) + 1), z2 = h.s.indexOf(' ', h.k + h.n + 26); return `<li><button data-place="${i}"><span>${a ? '… ' : ''}${esc(h.s.slice(a, h.k))}<b>${esc(h.s.slice(h.k, h.k + h.n))}</b>${esc(h.s.slice(h.k + h.n, z2 < 0 ? undefined : z2))}${z2 < 0 ? '' : ' …'}</span><span>${h.i + 1}</span></button></li>`; }).join('')}</ul>` : `<p class="hint">“${esc($('q').value.trim())}” is not in this document. Try a shorter word: it finds the start of words.</p>`;
+    paint(false);
+  }
+  const tabName = (t) => { document.querySelector('[data-value="toc"]').textContent = t; };
+  const tab = (v) => { const t = document.querySelector(`.side [data-value="${v}"]`); if (t.getAttribute('aria-selected') !== 'true') t.click(); };
+  function find(on, quiet) { $('find').hidden = !on; $('b-find').hidden = on; $('bar').classList.toggle('is-find', on); if (on) { if (!quiet) { $('q').focus(); $('q').select(); } if (!phone() && !document.body.classList.contains('no-side')) tab('toc'); if ($('q').value) search($('q').value); } else { hits = []; paint(); list(); all('.thumbs em').forEach((e) => e.remove()); tab('pages'); if (!quiet) (phone() ? $('f-find') : $('b-find')).focus(); } }
+  $('b-find').onclick = $('f-find').onclick = () => find(true); $('b-unfind').onclick = () => find(false); let wait; $('q').addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => search($('q').value), 120); });
+  $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(wait); hit(e.shiftKey ? -1 : 1); } if (e.key === 'Escape') { e.preventDefault(); find(false); } });
+
+  /* ---- marking: choose words, then highlight, note or copy ---- */
+  let marks = [], picked = null;
+  function notes() {
+    paintSet('pen', marks.map((m) => m.range)); const n = marks.length; document.querySelector('[data-value="notes"]').innerHTML = `Notes${n ? ` <span class="ui-tab__n">${n}</span>` : ''}`;
+    $('s-notes').innerHTML = n ? `<ul class="rows">${marks.map((m, i) => `<li class="is-note"><button data-pen="${i}"><span>“${esc(m.text.length > 90 ? m.text.slice(0, 88) + '…' : m.text)}”</span><span>${m.i + 1}</span>${m.note ? `<small>${esc(m.note)}</small>` : ''}</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-drop="${i}">Remove</button></li>`).join('')}</ul><p class="hint" style="margin-top:12px">Only you see these. The file itself does not change.</p>` : '<p class="hint">Nothing marked yet. Select words on a page to highlight them or add a note.</p>';
+  }
+  function keep(range, note) { const i = +range.startContainer.parentElement.closest('.page').dataset.p; marks.push({ range, text: range.toString().replace(/\s+/g, ' ').trim(), note, i }); marks.sort((a, b) => a.range.compareBoundaryPoints(Range.START_TO_START, b.range)); notes(); return marks.find((m) => m.range === range); }
+  function drop(i) { const [m] = marks.splice(i, 1); notes(); ui.toast(m.note ? 'Note removed' : 'Highlight removed', { action: 'Undo', onAction() { marks.push(m); marks.sort((a, b) => a.range.compareBoundaryPoints(Range.START_TO_START, b.range)); notes(); } }); }
+  const menu = $('m-pick'), unpick = () => { if (menu.matches(':popover-open')) ui.hide(menu); };
+  function offer() { const s = getSelection(); if (!s.rangeCount || s.isCollapsed || !s.toString().trim() || !s.getRangeAt(0).startContainer.parentElement?.closest('.scroll .page') || !scroll.contains(s.getRangeAt(0).endContainer)) return unpick(); picked = s.getRangeAt(0).cloneRange(); const r = picked.getClientRects(), l = r[r.length - 1]; ui.show(menu, scroll, { at: { x: l.right - 60, y: l.bottom + 6 }, manual: true }); }
+  scroll.addEventListener('pointerup', () => setTimeout(offer, 10)); scroll.addEventListener('keyup', (e) => { if (e.shiftKey || e.key === 'Shift') offer(); }); scroll.addEventListener('scroll', unpick, { passive: true }); document.addEventListener('pointerdown', (e) => { if (!menu.contains(e.target)) unpick(); }); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') unpick(); });
+  menu.addEventListener('pointerdown', (e) => e.preventDefault());
+  menu.addEventListener('click', (e) => {
+    const k = e.target.closest('[data-pick]')?.dataset.pick; if (!k || !picked) return; unpick(); const r = picked;
+    if (k === 'copy') { navigator.clipboard?.writeText(r.toString()).catch(() => {}); ui.toast('Copied'); getSelection().removeAllRanges(); return; }
+    if (k === 'pen') { const m = keep(r); getSelection().removeAllRanges(); ui.toast('Highlighted', { action: 'Undo', onAction() { marks.splice(marks.indexOf(m), 1); notes(); } }); return; }
+    const t = r.toString().replace(/\s+/g, ' ').trim(); $('note-q').textContent = `“${t.length > 120 ? t.slice(0, 118) + '…' : t}”`; $('note-t').value = ''; ui.open('d-note');
+  });
+  $('d-note').addEventListener('close', () => { if ($('d-note').returnValue === 'save') { keep(picked, $('note-t').value.trim()); ui.toast(`Note saved on page ${marks.find((m) => m.range === picked).i + 1}`); if (!phone()) tab('notes'); } getSelection().removeAllRanges(); });
+
+  $('b-down').onclick = () => ui.toast('Tenancy agreement, Unit 4.pdf downloaded, 1.8 MB', { kind: 'good' }); $('b-print').onclick = () => ui.toast('In a product this opens the print window with all 16 pages');
+  $('b-first').onclick = () => { go(0); $('resume').hidden = true; scroll.focus({ focusVisible: false }); }; $('b-stay').onclick = () => { $('resume').hidden = true; scroll.focus({ focusVisible: false }); };
+  document.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('is-locked') || document.querySelector('dialog[open]')) return;
+    if (ui.isKey(e, 'mod+f') && document.activeElement !== $('q')) { e.preventDefault(); return find(true); }
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [role="tab"], .ui-menu')) return;
+    if (e.key === '/') { e.preventDefault(); find(true); } else if (e.key === 'ArrowRight') go(at + 1); else if (e.key === 'ArrowLeft') go(at - 1); else if (e.key === 'Home') { e.preventDefault(); go(0); } else if (e.key === 'End') { e.preventDefault(); go(N - 1); } else if (e.key === '+' || e.key === '=') size(near(1)); else if (e.key === '-') size(near(-1)); else if (e.key === '0') size('auto');
+  });
+  $('unlock').onsubmit = (e) => { e.preventDefault(); const ok = $('pw').value === 'wattle18'; $('pw-e').hidden = ok; $('pw').setAttribute('aria-invalid', !ok); if (ok) { lock(false); side(!phone()); go(0); scroll.focus({ focusVisible: false }); ui.say('File opened'); } else $('pw').focus(); };
+  $('ask').onclick = () => ui.toast('Imogen Hale was asked for the password');
+  function lock(on) { document.body.classList.toggle('is-locked', on); $('gate').hidden = !on; }
+  const words = (p, a) => { const w = document.createTreeWalker(pages[p], NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const k = n.data.indexOf(a); if (k >= 0) { const r = document.createRange(); r.setStart(n, k); r.setEnd(n, k + a.length); return r; } } };
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    const s = ui.state; lock(s === 'locked'); $('resume').hidden = s !== 'resume'; marks = []; notes(); $('q').value = ''; find(false, true); text(false); if (s === 'locked') return;
+    mode = 'auto'; side(!phone()); size('auto'); go(s === 'resume' ? 6 : 0);
+    if (s === 'search') { $('q').value = 'rent'; go(2); find(true, true); }
+    if (s === 'marked') { keep(words(4, 'may arrange an urgent repair of up to $2,500')); keep(words(8, 'one week of rent for the letting fee'), 'Ask Imogen how the unused part is worked out.'); keep(words(7, 'the tenant may leave with 28 days of notice'), 'From 14 March 2027.'); tab('notes'); see(marks[1].range); }
+    if (s === 'text') text(true);
+  }));
+</script>
+</body>
+</html>

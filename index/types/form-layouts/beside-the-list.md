@@ -43,6 +43,7 @@ Rebuild it with the product's own components.
 - A day typed without its year is the next one coming: "19 feb" in December is next February. The box shows the whole date as soon as it is left
 - Words in the price, such as "about 5k", stay as they were typed and get "Use numbers only". Only a number is rewritten as 4,850.00
 - A new project needs a name and a customer. Previous and next wait until it is created. Closing it untouched removes the row, and closing it with something typed asks "Create this project first?"
+- After creating, the main button says "Next" in the same place. It waits half a second, so a double press does not jump to another record
 
 ## States
 
@@ -94,9 +95,8 @@ The panel covers the whole screen and the list waits behind it. The head keeps "
 
 ## Tested by agents, not by people
 
-- Feel: Made for going through records. Fix, Save and next, fix, without leaving the list.
-- Reached 8 of 10 goals, 2.4 presses on average, ease 5.6 of 7
-- Easy: Two presses to fill in a missing due date; The next record opens with the cursor in its first gap; Closing with changes asks once, in the panel, and names the record
-- Hard: Nothing new can be created here; On a phone the list is hidden while the form is open
-- Still open: Needs another way to create a record
-- Verdict: ship-with-caveats
+- Feel: The best way to clean up a list: fix, Save and next, fix.
+- Reached 10 of 10 goals, 5.4 presses on average, ease 6.2 of 7
+- Easy: Gaps are named in the list, and three records were put right without closing the form; Closing with changes asks once and names the record; A new record can be made in the same panel
+- Hard: The cursor starts in the first empty field, which may not be the gap you came for; On a phone the form covers the list
+- Verdict: ship

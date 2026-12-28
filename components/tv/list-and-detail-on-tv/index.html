@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List and detail on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lv { position: relative; width: 100%; height: 100%; min-height: 720px; overflow: hidden; background: var(--bg); color: var(--text); display: grid; grid-template-columns: 500px 1fr; grid-template-rows: 128px minmax(0, 1fr); user-select: none; -webkit-user-select: none; }
+  .lv button { border: 0; margin: 0; background: none; color: inherit; text-align: left; cursor: pointer; } .lv button:focus, .lv button:focus-visible { outline: 0; }
+  .lv-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 34px 64px 14px; } .lv-top h1 { margin: 0 34px 0 24px; font-size: 40px; line-height: 48px; font-weight: 750; letter-spacing: -.01em; }
+  .lv-top button { height: 60px; padding: 0 26px; border-radius: 30px; font-size: 26px; font-weight: 550; color: var(--text-muted); } .lv-top .is-chosen { background: var(--surface-2); color: var(--text); }
+  .lv .is-focus { background: var(--text) !important; color: var(--bg) !important; box-shadow: var(--shadow); } .lv .is-focus * { color: inherit !important; }
+  .lv-list { position: relative; overflow: hidden; margin-left: 48px; } .lv-in { padding: 0 16px; transition: transform var(--dur-2) var(--ease-out); }
+  .lv-row { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; width: 100%; height: 98px; padding: 0 24px; border-radius: 16px; } .lv-row b { font-size: 28px; line-height: 36px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lv-row small { font-size: 24px; line-height: 32px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* The row whose item is shown keeps a tint while the buttons on the right have the focus. */
+  .lv-row.is-open { background: var(--surface-2); }
+  .lv-fade { position: absolute; inset: auto 0 0; height: 64px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .lv-item { padding: 0 64px 40px 40px; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .lv-pic { height: 224px; flex: 0 1 auto; min-height: 140px; border-radius: 22px; overflow: hidden; } .lv-pic svg { display: block; width: 100%; height: 100%; } .lv-pic.is-in, .lv-text.is-in { animation: lv-in var(--dur-3) var(--ease-out); } @keyframes lv-in { from { opacity: 0; transform: translateY(8px); } }
+  .lv-item h2 { margin: 18px 0 2px; font-size: 38px; line-height: 46px; font-weight: 750; letter-spacing: -.01em; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .lv-facts { margin: 0 0 8px; font-size: 26px; line-height: 34px; color: var(--text-muted); }
+  .lv-text p { margin: 0 0 8px; font-size: 26px; line-height: 35px; } .lv-text { flex: none; margin-bottom: 14px; }
+  .lv-sk { height: 22px; margin: 14px 0; border-radius: 11px; background: var(--surface-2); }
+  .lv-acts { margin-top: auto; display: flex; align-items: center; gap: 16px; } .lv-acts button { height: 72px; padding: 0 34px; border-radius: 36px; font-size: 28px; font-weight: 650; background: var(--surface-2); white-space: nowrap; }
+  .lv-tip { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 24px; color: var(--text-muted); visibility: hidden; } .lv-tip svg { width: 24px; height: 34px; } .in-item .lv-tip { visibility: visible; }
+  .lv-none { grid-column: 1 / -1; padding: 60px 88px; font-size: 28px; line-height: 40px; color: var(--text-muted); } .lv-none b { display: block; font-size: 40px; line-height: 52px; color: var(--text); }
+  .lv-play { position: absolute; z-index: 5; inset: 0; background: var(--text); color: var(--bg); display: flex; flex-direction: column; justify-content: flex-end; padding: 64px 88px; } .lv-play[hidden] { display: none; } .lv-play b { font-size: 48px; line-height: 60px; } .lv-play p { margin: 8px 0 28px; font-size: 28px; } .lv-play i { display: block; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--bg) var(--at, 4%), color-mix(in oklab, var(--bg) 30%, transparent) 0); }
+  @media (prefers-reduced-motion: reduce) { .lv * { transition: none !important; animation: none !important; } }
+</style>
+<main class="lv" id="lv">
+  <header class="lv-top"><h1>Classes</h1><div id="tabs" role="group" aria-label="Show" style="display:flex;gap:8px"></div></header>
+  <section class="lv-list" id="view" aria-label="Classes"><div class="lv-in" id="rows"></div><div class="lv-fade"></div></section>
+  <section class="lv-item" id="item" aria-label="Chosen class"></section>
+  <section class="lv-play" id="play" role="dialog" aria-modal="true" aria-label="Playing" hidden></section>
+</main>
+<script>
+/* Classes in a fitness app. name | minutes | kind | level | teacher | what it is | what you need | what happens */
+const C = `Morning yoga|20|yoga|Easy|Ana Ruiz|Slow stretches to wake up your back and shoulders. Good before breakfast.|A mat|
+Full body strength|35|strength|Medium|Marcus Bell|Three rounds of squats, presses and rows, with a minute of rest between them.|Two light weights|
+Ten-minute core|10|strength|Medium|Marcus Bell|Five exercises on the floor, forty seconds each. Nothing to set up.|A mat|
+Hill ride|45|cycling|Hard|Joanna Lind|Four long climbs. You set the resistance, she counts you up each one.|An exercise bike|slow
+Desk break stretch|8|stretch|Easy|Ana Ruiz|For neck, wrists and hips after hours of sitting. You can stay in your work clothes.|A chair|
+First steps in yoga|25|yoga|Easy|Tom Okafor|Twelve basic poses, shown slowly and from two sides.|A mat|
+Upper body with bands|30|strength|Medium|Priya Nair|Arms, chest and back with one long band. Joints stay relaxed.|A long band|fail
+Evening wind-down|15|stretch|Easy|Ana Ruiz|Quiet floor stretches and slow breathing before bed.|A mat|gone
+Interval ride|20|cycling|Hard|Joanna Lind|Twenty seconds fast, forty seconds easy, twelve times.|An exercise bike|
+Strength for runners and everybody who sits a lot during the week|40|strength|Medium|Marcus Bell|Hips, calves and balance. One leg at a time, so that both work equally.|A step or a low chair|`.split('\n').map((l) => l.split('|'));
+const KINDS = { yoga: ['Balance yoga', 'Power yoga', 'Yoga for the back', 'Sunday yoga', 'Yoga in a chair', 'Hip openers', 'Yoga before a run', 'Breathing and balance'], strength: ['Legs and balance', 'Push and pull', 'Kettlebell basics', 'Arms in fifteen', 'Slow strength', 'Strength with a partner', 'Back and shoulders', 'Lower body burn'], cycling: ['Coast road ride', 'Recovery ride', 'Tempo ride', 'Beginner ride', 'Sprint ladder', 'Long steady ride', 'Hills and flats', 'Rhythm ride'], stretch: ['Feet and ankles', 'Shoulders and neck', 'After the ride', 'Hamstring help', 'Full body stretch', 'Travel stretch', 'Lower back relief', 'Stretch and breathe'] };
+const ABOUT = { yoga: ['A steady flow with time to find each pose.', 'A mat'], strength: ['Simple moves with good form, shown from the side as well.', 'Two weights'], cycling: ['Changes of pace with clear counts, so you never have to watch the clock.', 'An exercise bike'], stretch: ['Hold each stretch for thirty seconds and let go slowly.', 'A mat'] }, WHO = ['Ana Ruiz', 'Marcus Bell', 'Joanna Lind', 'Tom Okafor', 'Priya Nair'];
+for (let i = 0; i < 8; i++) for (const [j, k] of Object.keys(KINDS).entries()) C.push([KINDS[k][i], String([15, 20, 30, 45, 10, 25][(i * 3 + j) % 6]), k, ['Easy', 'Medium', 'Hard'][(i + j) % 3], WHO[(i + j * 2) % 5], ABOUT[k][0], ABOUT[k][1], '']);
+const ALL = C.map(([name, min, kind, level, who, about, need, how], id) => ({ id, name, min: +min, kind, level, who, about, need, how, saved: false, seen: 0 }));
+const COLOR = { yoga: 'var(--c1)', strength: 'var(--c2)', cycling: 'var(--c3)', stretch: 'var(--c6)' };
+const DRAW = {
+  yoga: '<circle cx="520" cy="84" r="52" fill="var(--bg)" opacity=".55"/><path d="M60 196h560" stroke-width="12"/><circle cx="336" cy="58" r="20" fill="currentColor" stroke="none"/><path d="M336 90v52M336 104l-62-44M336 104l62-44M336 142l-74 42h148z" fill="none" stroke-width="22"/>',
+  strength: '<path d="M196 112h288" stroke-width="16"/><path d="M196 58v108M160 74v76M484 58v108M520 74v76" stroke-width="28"/>',
+  cycling: '<circle cx="240" cy="140" r="58" stroke-width="12"/><circle cx="444" cy="140" r="58" stroke-width="12"/><path d="m240 140 56-76h112l36 76M296 64l44 76h-100M340 140l68-76M280 44h36M404 64l-8-28h34" stroke-width="12"/>',
+  stretch: '<path d="M60 196h560" stroke-width="12"/><circle cx="246" cy="112" r="20" fill="currentColor" stroke="none"/><path d="M430 178c-20-70-90-90-160-44M430 178H240M290 128l-66 50" stroke-width="22"/>' };
+const TABS = [['All', () => true], ['Under 20 minutes', (c) => c.min < 20], ['Saved', (c) => c.saved]], $ = (id) => document.getElementById(id);
+/* zone: tabs | list | item | play. The row of every tab is remembered. */
+let zone = 'list', tab = 0, tabAt = 0, places = [0, 0, 0], act = 0, shown = ALL, restT = 0, sayT = 0, guard = 0, state = {};
+const at = () => places[tab], cur = () => shown[at()], how = (c) => state[c.id] ?? c.how;
+const line = (c) => `${c.min} min, ${c.level.toLowerCase()}${c.seen ? ', started' : ''}`;
+
+function paintTabs() { $('tabs').innerHTML = TABS.map(([t], i) => `<button tabindex="-1" data-t="${i}" aria-pressed="${i === tab}" class="${i === tab ? 'is-chosen' : ''}">${t}</button>`).join(''); }
+function paintList() { shown = ALL.filter(TABS[tab][1]).filter((c) => !c.hidden); places[tab] = Math.max(0, Math.min(at(), shown.length - 1)); $('rows').innerHTML = shown.map((c, i) => `<button class="lv-row" tabindex="-1" data-i="${i}"><b>${c.name}</b><small>${line(c)}</small></button>`).join(''); $('view').style.visibility = shown.length ? '' : 'hidden'; paintItem(); }
+/* Title and facts change with every press. The picture and the text wait until the focus rests, so running down the list stays calm. */
+function paintItem(rested) {
+  const c = cur(); clearTimeout(restT);
+  if (!c) { $('item').innerHTML = ''; if (!$('none')) $('lv').insertAdjacentHTML('beforeend', '<div class="lv-none" id="none" style="grid-row:2"><b>Nothing saved yet</b>Choose “Save for later” next to a class, and it waits for you here.</div>'); return; }
+  $('none')?.remove(); const h = how(c), wait = !rested || h === 'slow';
+  const text = h === 'gone' ? '<p>This class was taken down on 20 December. Desk break stretch is close to it.</p>' : h === 'fail' && !wait ? '<p>The description did not load. The class itself may still play.</p>' : wait ? '<div class="lv-sk"></div><div class="lv-sk" style="width:70%"></div>' : `<p>${c.about}</p><p>You need: ${c.need.toLowerCase()}. With ${c.who}.</p>`;
+  $('item').innerHTML = `<div class="lv-pic${rested ? ' is-in' : ''}" style="background:color-mix(in oklab, ${COLOR[c.kind]} ${rested ? 34 : 16}%, var(--surface))">${rested ? `<svg viewBox="0 0 680 224" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="color:color-mix(in oklab, ${COLOR[c.kind]} 80%, var(--text))" aria-hidden="true">${DRAW[c.kind]}</svg>` : ''}</div><h2>${c.name}</h2><p class="lv-facts">${c.min} minutes, ${c.level.toLowerCase()}</p><div class="lv-text">${text}</div><div class="lv-acts">${acts(c).map(([t]) => `<button tabindex="-1">${t}</button>`).join('')}${acts(c).length > 2 ? '' : `<span class="lv-tip"><svg viewBox="0 0 24 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 7-7 7 7M5 23l7 7 7-7"/></svg>Other classes</span>`}</div>`;
+  if (!rested) restT = setTimeout(() => { paintItem(true); focus(); if (how(cur()) === 'slow') restT = setTimeout(() => { state[c.id] = ''; paintItem(true); focus(); }, 1500); }, 260);
+}
+const acts = (c) => how(c) === 'gone' ? [['Take it off the list', () => { c.hidden = true; c.saved = false; zone = 'list'; act = 0; paintList(); }]] : [[c.seen ? 'Carry on' : 'Start', () => play(c)], [c.saved ? 'Saved' : 'Save for later', () => { c.saved = !c.saved; hf.announce(c.saved ? `${c.name} is saved` : `${c.name} is no longer saved`); if (tab === 2) { zone = 'list'; act = 0; paintList(); if (!shown.length) { zone = 'tabs'; tabAt = 2; } } else paintItem(true); }], ...(how(c) === 'fail' ? [['Try again', () => { state[c.id] = ''; act = 0; paintItem(true); }]] : [])];
+function focus() {
+  document.querySelectorAll('.is-focus, .is-open').forEach((e) => e.classList.remove('is-focus', 'is-open')); $('lv').classList.toggle('in-item', zone === 'item');
+  const row = $('rows').children[at()], b = zone === 'tabs' ? $('tabs').children[tabAt] : zone === 'list' ? row : zone === 'item' ? $('item').querySelectorAll('.lv-acts button')[act] : null;
+  row?.classList.add('is-open'); if (b) { b.classList.add('is-focus'); if (!hf.preview) b.focus({ preventScroll: true }); }
+  if (row) { const most = Math.max(0, $('rows').scrollHeight - $('view').clientHeight + 72), y = Math.min(most, Math.max(0, row.offsetTop - 196)); $('rows').style.transform = `translateY(${-y}px)`; }
+}
+function step(d) { const to = at() + d; if (to < 0 || to >= shown.length) return false; places[tab] = to; act = Math.min(act, acts(cur()).length - 1); paintItem(); if (zone === 'item') { act = Math.min(act, acts(cur()).length - 1); hf.announce(cur().name); } focus(); return true; }
+function choose(i) { tabAt = i; if (i !== tab) { tab = i; paintTabs(); paintList(); } focus(); }
+function play(c) { zone = 'play'; $('play').hidden = false; $('play').innerHTML = `<b>${c.name}</b><p>${c.seen ? 'Carrying on where you stopped.' : 'Starting.'} Press Back to stop.</p><i style="--at:${c.seen ? 12 : 3}%"></i>`; c.seen = 1; hf.announce(`${c.name} is playing. Press Back to stop`); if (!hf.preview) document.activeElement?.blur(); }
+function stop() { const c = cur(); $('play').hidden = true; zone = 'item'; act = 0; $('rows').children[at()].querySelector('small').textContent = line(c); paintItem(true); focus(); }
+function key(k) {
+  if (zone === 'play') { if (k === 'Escape') stop(); return; }
+  const v = k === 'ArrowDown' ? 1 : k === 'ArrowUp' ? -1 : 0, h = k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0;
+  if (zone === 'tabs') { if (h) return choose(Math.max(0, Math.min(2, tabAt + h))); if ((v > 0 || k === 'Enter') && shown.length) { zone = 'list'; focus(); } return; }
+  if (v) { if (!step(v) && v < 0) { zone = 'tabs'; tabAt = tab; focus(); } return; }
+  if (zone === 'list') { if (h > 0 || k === 'Enter') { zone = 'item'; act = 0; guard = Date.now(); focus(); } else if (k === 'Escape') { zone = 'tabs'; tabAt = tab; focus(); } return; }
+  if (h) { const n = acts(cur()).length; if (act + h < 0) zone = 'list'; else act = Math.min(n - 1, act + h); return focus(); }
+  if (k === 'Escape') { zone = 'list'; return focus(); }
+  if (k === 'Enter' && Date.now() - guard > 400) { guard = Date.now(); acts(cur())[act][1](); focus(); } /* a double press on a row must not start the class */
+}
+addEventListener('keydown', (e) => { if (/^(Arrow|Enter|Escape)/.test(e.key)) { e.preventDefault(); if (!(e.repeat && !e.key.startsWith('Arrow'))) key(e.key); } else if (e.key === 'Tab') { e.preventDefault(); if (zone !== 'play') { zone = shown.length ? { tabs: 'list', list: 'item', item: 'tabs' }[zone] : 'tabs'; tabAt = tab; act = 0; focus(); } } });
+$('lv').addEventListener('click', (e) => { const b = e.target.closest('button'); if (zone === 'play') return stop(); if (!b) return; if (b.dataset.t) { zone = 'tabs'; return choose(+b.dataset.t); } if (b.dataset.i) { const same = +b.dataset.i === at(); zone = 'list'; places[tab] = +b.dataset.i; if (!same) paintItem(); return focus(); } act = [...b.parentElement.querySelectorAll('button')].indexOf(b); zone = 'item'; guard = 0; key('Enter'); });
+addEventListener('wheel', (e) => { if (zone === 'list' || zone === 'item') { if (Date.now() - sayT > 90) { sayT = Date.now(); step(Math.sign(e.deltaY)); } } }, { passive: true });
+places[0] = hf.preview ? 1 : 0; paintTabs(); paintList(); paintItem(true); focus();
+if (hf.preview) { const run = ['ArrowDown', 'ArrowDown', 'ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'ArrowUp', 'ArrowUp', 'ArrowUp']; let k = 0; state[3] = ''; state[6] = ''; setInterval(() => { if (!hf.paused && !document.hidden) key(run[k++ % run.length]); }, 1600); }
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

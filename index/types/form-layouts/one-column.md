@@ -94,8 +94,8 @@ The same column at full width. Fields are 44 px high with 16 px text. Start and 
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to work out. Top to bottom, one button at the end, and the answer page says what was saved.
-- Reached 10 of 10 goals, 4 presses on average, ease 6.4 of 7
-- Easy: One order for reading, Tab and thumb, the same at both widths; Every missing answer gets its message, and the cursor stands in the first; After saving, the record is shown with a way to change it or add another
-- Hard: The end of the form and its button are out of view at 1280 x 800 and on a phone; Eight presses for a full record, twice as many as the quick window
+- Feel: Nothing to work out. Read down, press the one button, and see on the next page what was saved.
+- Reached 10 of 10 goals, 5.4 presses on average, ease 6 of 7
+- Easy: The same order for eyes, Tab and thumb at both widths; A press with gaps marks them all, counts them beside the button and puts the cursor in the first; The answer page shows the record and can be changed from there
+- Hard: The button is below the edge of the screen at both widths until you scroll; The most typing for a quick note: six answers are needed
 - Verdict: ship

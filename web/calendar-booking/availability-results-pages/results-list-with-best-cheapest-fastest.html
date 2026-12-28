@@ -280,6 +280,10 @@ async function hold(f, id, btn, notice) {
   finish(f, id);
 }
 const alertHtml = (kind, title, text) => `<div class="ui-alert ui-alert--${kind}" role="alert"><i data-ui-icon="${kind === 'bad' ? 'x-circle' : 'alert'}"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+/* the browser's Back undoes one step at a time: the held price, then the ticket page on a phone */
+const trail = []; history.scrollRestoration = 'manual';
+function stepIn(undo) { trail.push(undo); history.pushState({ depth: trail.length }, ''); }
+addEventListener('popstate', (e) => { while (trail.length > (e.state?.depth ?? 0)) trail.pop()(); });
 let backTo = null, scrolled = 0;
 function finish(f, id) {
   scrolled = scrollY; backTo = f; const dlg = byId('flight'); if (dlg?.open) dlg.close();
@@ -290,7 +294,8 @@ function finish(f, id) {
     <dl class="ui-totals"><dt>${k.name}: ${fareLine(f, id)}</dt><dd></dd><dt>${people()}, ${cash(f.price[id])} each</dt><dd></dd><div class="ui-totals__sum"><dt>Total with taxes</dt><dd>${cash(f.price[id] * S.pax)}</dd></div></dl>
     <button class="ui-btn" id="back"><i data-ui-icon="arrow-left"></i>Choose another flight</button>`;
   scrollTo(0, 0); $('h2', done).focus({ preventScroll: true });
-  $('#back').onclick = () => { done.hidden = true; $('#results').hidden = false; $('#search').hidden = false; refresh(); scrollTo(0, scrolled); ($(`[data-no="${backTo.no}"]:not([hidden])`) ?? $('#main')).focus({ preventScroll: true }); };
+  $('#back').onclick = () => history.go(-trail.length);
+  stepIn(() => { done.hidden = true; $('#results').hidden = false; $('#search').hidden = $('#results').classList.contains('is-detail'); refresh(); scrollTo(0, scrolled); ($(`[data-no="${backTo.no}"]:not([hidden])`) ?? $('#main')).focus({ preventScroll: true }); });
 }
 
 /* one flight with its fares, over the page */

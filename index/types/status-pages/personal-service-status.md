@@ -4,7 +4,7 @@
 Signed in, it says whether you are affected, and shows only the services you use.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Business customers of a large service who use some of its parts in some places, and lose money while it is broken.
 - Avoid when: Visitors have no account, or you cannot tell which customers a problem touches.
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. What was hit, if there is something to do: "7 customers have not paid yet" with a button for all and one on each line
 4. "Where you sell": each shop with its own state
 5. "Services you use", and "Show 2 you do not use"
-6. Right, 300 px: latest update, planned work that affects you, past problems that affected you, and who gets told
+6. Right, 300 px: latest update with "Read all 3 updates", planned work that affects you, past problems that affected you (each line opens to the details), and who gets told
 
 ## Flow
 
@@ -39,6 +39,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Services come from use in the last 90 days. The others are hidden, not left out
 - Links leave when the toast closes after 6 seconds; Undo until then stops them
 - If signing in or the usage data fails, the page becomes the public status and says so. It never guesses "not affected"
+- Get updates has the address of the account filled in and needs no confirming link: the toast says "Saved. We write to" and the address. It offers this problem, every service, or some
+- "Who we tell" says that the address hears when something breaks and when it works again, so most people need not press anything
 
 ## States
 
@@ -83,3 +85,12 @@ One column: answer, unpaid orders with a full-width button on each, shops, servi
 - [Service status by region](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/service-by-region-grid.md): A table with services down and regions across; only cells with trouble have colour.
 - [Alert box](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages/note-in-the-section.md) in Alerts and inline messages: A box above the content with an icon, a title, one line of text and an action.
 - [Task-first dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/what-needs-you.md) in Dashboards: A short list of things to do, each with its button. Figures come after.
+
+## Tested by agents, not by people
+
+- Feel: Talks about your shop, not about a service. The unpaid orders make it a place to act.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.5 of 7
+- Easy: Your own numbers in the first sentence; The address is filled in, so following needs no typing; Only plans and past problems that touch your account
+- Hard: On a phone the latest news comes after orders, shops and services; The bell has no word beside it
+- Still open: Needs a public page behind it for the hours in which signing in fails. The signed-out state shows how
+- Verdict: ship-with-caveats

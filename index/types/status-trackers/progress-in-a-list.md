@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Staff who watch dozens of orders, repairs, applications or shipments and must find the ones in trouble.
 - Avoid when: A customer looks at one order of their own: give them the tracker itself.
 - Gains: Trouble is found without opening anything; Counts at the top are also the filters; The full tracker opens in place
-- Costs: Every item must have the same number of stages; A small bar needs its stage name beside it; Only as good as the expected dates behind it; On a phone the last update needs one press for each order
+- Costs: Every item must have the same number of stages; A small bar needs its stage name beside it; Only as good as the expected dates behind it; On a phone the last update needs one press for each order that is on time
 - Seen in: AfterShip
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/progress-in-a-list.html (add `?state=late`, `?state=open`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/progress-in-a-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/status-trackers/previews/progress-in-a-list-phone.jpg)
@@ -22,14 +22,14 @@ Rebuild it with the product's own components.
 4. Progress: five segments, filled up to the current stage, and the name of the stage under them
 5. Arrives: the date and time window, or "2 days late" in red with the old date under it
 6. Arrow at the end of the row that opens it
-7. Open row: the full milestone tracker with the last update and its time at the current stage, then Ask the courier (only when late or quiet), Write to the customer, Open order
+7. Open row: the full milestone tracker with the last update and its time at the current stage, then Ask the courier (only when late or quiet) and Write to the customer. In a product add a link to the order page
 
 ## Flow
 
 1. Open the page: late orders are on top, then those without news
 2. Press the Late figure to see only those
 3. Press a row: the tracker and the actions open under it
-4. Press Ask the courier: the button changes to "Courier asked today, 2:52 pm" and cannot be pressed again that day
+4. Press Ask the courier: the button changes to "Courier asked today, 2:52 pm" and cannot be pressed again that day. Write to the customer opens a dialog with a first draft: how late, the new day if there is one, what you are doing. Once sent, the row says when you wrote
 5. Press the row again to close it, or another row to open that one instead
 
 ## Behaviour
@@ -62,14 +62,14 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Each row becomes a card: name with the arrow, the bar at full width, then the stage at the left and the arrival at the right. The last update shows in the row only when there has been no news. For the others, open the row. The figures scroll sideways.
+Each row becomes a card: name with the arrow, the bar at full width, then the stage at the left and the arrival at the right. The last update shows in the row only when the order is late or has had no news. For the others, open the row. The figures scroll sideways.
 
 ## Accessibility
 
 - The figures are tabs that control the list
 - Each row is one button with aria-expanded, and focus stays on it when it opens
 - The bar is hidden from screen readers. "On the way, step 3 of 5" is read instead
-- Late and no news are words as well as colours
+- Late and no news are words as well as colours. What you did is shown in the row and announced, not put in a toast that covers the next button
 
 ## Wording
 

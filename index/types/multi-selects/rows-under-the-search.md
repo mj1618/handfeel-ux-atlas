@@ -81,9 +81,9 @@ Same order. Avatars are left out and the role select is narrower, so name and em
 
 ## Tested by agents, not by people
 
-- Feel: The clearest picture of who is in and with which role. It asks for a page of its own.
-- Reached 10 of 10 goals, 2.7 presses on average, ease 5.9 of 7
-- Easy: A removed row becomes Undo in the same place; Picking somebody twice leads to their row instead of adding them again; Works the same on a phone
-- Hard: A whole team is one search per person; Thirteen people no longer fit on one screen
-- Still open: No way to add a whole team at once
+- Feel: The clearest picture of who is in and with which role. It asks for a page of its own, and for patience with many.
+- Reached 10 of 10 goals, 4.8 presses on average, ease 5.3 of 7
+- Easy: A removed row becomes Undo in the same place; "Already added" shows before a second try; Works the same on a phone
+- Hard: A whole team, or a list of names, is one search per person; Twelve people no longer fit on one screen
+- Still open: No way to add a whole team or a pasted list at once
 - Verdict: ship

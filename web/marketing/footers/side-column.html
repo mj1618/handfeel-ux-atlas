@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Side column footer</title>
+<title>Sidebar footer</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -31,7 +31,7 @@
   .cookie { display: grid; gap: 4px; padding-block: 12px; border-top: 1px solid var(--line); } .cookie:first-child { border-top: 0; padding-top: 0; } .cookie .ui-choice { font-weight: var(--fw-medium); } .cookie p { margin: 0; }
   @container (max-width: 640px) {
     .wrap { padding-inline: 16px; }
-    .legal { gap: 0 20px; padding-block: 8px 16px; } .legal ul { width: 100%; } .legal :is(a, .linkish) { min-height: 44px; } .legal .last { margin-left: 0; width: 100%; }
+    .legal { gap: 0 20px; padding-block: 8px 16px; } .legal ul { width: 100%; } .legal :is(a, .linkish) { min-height: 44px; } .legal .last { margin-left: 0; }
   }
   @media (max-width: 640px) { .wrap { padding-inline: 16px; } .end { padding-block: 20px 28px; } .goods { grid-template-columns: minmax(0, 1fr); } .goods li:nth-child(n + 3) { display: none; } .end .back { min-height: 44px; } }
   .bar { display: none; }
@@ -98,8 +98,8 @@
     returns: () => ['Returns and refunds', 'Send anything back within 30 days, also when it has been put together.', rows([['Parcels', 'Free label by email'], ['Furniture', 'We pick it up for free'], ['Your money', 'Back within 5 working days']])],
     track: () => ['Track an order', 'Two orders are on their way.', rows([['Order 4182, standing desk', 'Arrives Wed 30 Dec'], ['Order 4190, copy paper', 'Arrives Mon 4 Jan']])],
     invoice: () => ['Pay by invoice', 'Companies can pay within 30 days. Ask once and it applies to every order.', rows([['Limit to start with', price(2000)], ['Decision', 'Within one working day']])],
-    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '5550 0142'], ['Email', 'help@northline.example'], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm']])],
-    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', '14 Mill Lane, Westbridge'], ['Today, public holiday', '9 am to 4 pm']])],
+    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '<a class="ui-link" href="tel:55500142">5550 0142</a>'], ['Email', '<a class="ui-link" href="mailto:help@northline.example">help@northline.example</a>'], ['Showroom', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm']])],
+    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm']])],
     directions: () => ['Directions to the showroom', '14 Mill Lane, Westbridge. The entrance is on the canal side.', rows([['Train', 'Westbridge station, 6 minutes on foot'], ['Bus', '12 and 40 to Canal Street'], ['Car', 'Free parking behind the building']])],
     about: () => ['About Northline', 'We have supplied offices in Westbridge since 1998. Today 84 people work here.', ''],
     business: () => ['Business accounts', 'One account for the whole team, with spending limits and one invoice a month.', rows([['Costs', 'Nothing'], ['For', 'Companies with 2 or more people']])],
@@ -108,7 +108,7 @@
     privacy: () => ['Privacy', 'What we store about you, why, and for how long. Last changed on 1 October 2026.', ''],
     accessibility: () => ['Accessibility', 'What works with a keyboard and a screen reader, what does not yet, and how to tell us.', ''],
     shortcuts: () => ['Keyboard shortcuts', 'They work on every page while you are not typing.', rows([['New order', 'N'], ['Search', '/'], ['Orders', 'G, then O']])],
-    help: () => ['Help', 'Search the help pages, or call 5550 0142.', rows([['Asked most', 'Where is my order?'], ['Then', 'How do I send something back?']])],
+    help: () => ['Help', 'What people ask most. For anything else, call or write.', rows([['Where is my order?', link('track', 'Track an order')], ['How do I send something back?', link('returns', 'Returns and refunds')], ['Can I talk to somebody?', link('contact', 'Contact us')]].map(([q, a]) => [q, a.replace('<a', '<a class="ui-link"')]))],
   };
   const RANGE = { chairs: 'Office chairs', desks: 'Desks and tables', storage: 'Storage', lamps: 'Lamps', monitors: 'Monitors', keyboards: 'Keyboards and mice', headsets: 'Headsets', printers: 'Printers', paper: 'Copy paper', ink: 'Ink and toner', pens: 'Pens and markers', notebooks: 'Notebooks', coffee: 'Coffee and mugs', cleaning: 'Cleaning', products: 'All products' };
   const page = (id) => (PAGES[id] ? PAGES[id]() : RANGE[id] ? [RANGE[id], 'Delivered in two days.', goods()] : null);
@@ -125,7 +125,7 @@
       const p = page(id); here = p ? id : '';
       main.innerHTML = `<div class="wrap end">${p ? `<a class="back" href="#home"><i data-ui-icon="chevron-left sm"></i>Back to ${name}</a><h1 tabindex="-1">${p[0]}</h1><p class="lead">${p[1]}</p>${p[2]}` : home()}</div>`;
       $$('.foot a[href^="#"]', root).forEach((a) => { if (p && a.hash === `#${id}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-      after(here); if (focus) { if (routed) scrollTo(0, 0); $('h1, h2', main)?.focus({ preventScroll: true, focusVisible: false }); }
+      after(here); if (focus) { if (routed) scrollTo(0, 0); else if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' }); $('h1, h2', main)?.focus({ preventScroll: true, focusVisible: false }); }
     };
     if (routed) addEventListener('hashchange', () => draw(location.hash.slice(1), true));
     root.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || routed) return; e.preventDefault(); draw(a.hash.slice(1), true); });
@@ -155,7 +155,7 @@
   }
   const near = () => { const m = $('#more'); if (m && m.getBoundingClientRect().top < innerHeight + 200) load(); };
   addEventListener('scroll', near, { passive: true });
-  const links = `<ul>${[['delivery', 'Delivery'], ['returns', 'Returns'], ['contact', 'Contact'], ['about', 'About us'], ...LEGAL].map(([id, t]) => `<li>${link(id, t)}</li>`).join('')}<li><button type="button" class="linkish" data-ui-dialog="cookies">Cookie settings</button></li></ul><p><a href="tel:55500142">5550 0142</a>, until 4 pm today</p><p>© 2026 Northline Office Supplies</p>`;
+  const links = (menu) => `<ul>${[['delivery', 'Delivery'], ['returns', 'Returns'], ...(menu ? [] : [['track', 'Track an order']]), ['contact', 'Contact'], ['about', 'About us'], ...LEGAL].map(([id, t]) => `<li>${link(id, t)}</li>`).join('')}<li><button type="button" class="linkish" data-ui-dialog="cookies">Cookie settings</button></li></ul><p><a href="tel:55500142">5550 0142</a>, until 4 pm today</p><p>© 2026 Northline Office Supplies</p>`;
   PAGES.checkout = () => ['Check out', 'Two mesh office chairs, $378.00 with free delivery.', rows([['Arrives', 'Wednesday 30 December'], ['Deliver to', '9 Orchard Street, Westbridge']])];
   let kept = 0;
   document.addEventListener('click', (e) => {
@@ -163,7 +163,7 @@
     const a = e.target.closest('a[href^="#"], [onclick]'); if (a) { if ($('.list')) kept = scrollY; if (a.closest('dialog')) ui.close('menu'); }
   }, true);
   addEventListener('DOMContentLoaded', () => {
-    $$('[data-foot]').forEach((f) => { f.innerHTML = links; });
+    $$('[data-foot]').forEach((f) => { f.innerHTML = links(f.closest('dialog')); });
     // Coming back puts the list where it was, with everything that had been loaded
     sites.push(site($('#one'), { home: list, name: 'all products', routed: true, after: (id) => { if (!id) requestAnimationFrame(() => { if (kept) scrollTo(0, kept); near(); }); } }));
     // On a phone the links are in the menu, so that is what its picture shows

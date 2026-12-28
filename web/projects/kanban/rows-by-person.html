@@ -25,7 +25,7 @@ body { margin: 0; background: var(--surface); }
 .col__n { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .col__head > .ui-btn { margin-left: auto; }
 .list { list-style: none; margin: 0; padding: 4px 8px; display: flex; flex-direction: column; gap: 8px; }
-.col > .list { flex: 1; min-height: 56px; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
+.col > .list { flex: 1; min-height: 56px; overflow-y: auto; scroll-padding: 8px; overscroll-behavior-y: contain; scrollbar-width: thin; }
 .col__foot { padding: 4px 8px 8px; }
 .add.ui-btn { width: 100%; justify-content: flex-start; color: var(--text-muted); }
 .add.ui-btn:hover { color: var(--text); }
@@ -40,7 +40,7 @@ body { margin: 0; background: var(--surface); }
 .card__open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
 .card__more.ui-btn { position: absolute; top: 5px; right: 5px; z-index: 1; opacity: 0; color: var(--text-muted); }
 .card:hover .card__more, .card:focus-within .card__more, .card__more[aria-expanded="true"] { opacity: 1; }
-.card__facts { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; height: 24px; margin-top: 6px; padding-right: 32px; overflow: hidden; /* what does not fit on the line is left out, the area first */ font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.card__facts { position: relative; pointer-events: none; /* a press goes through to the card */ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; height: 24px; margin-top: 6px; padding-right: 32px; overflow: hidden; /* what does not fit on the line is left out, the area first */ font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .card__facts > span { display: inline-flex; align-items: center; gap: 4px; height: 24px; white-space: nowrap; }
 .card__facts .ui-icon { width: 14px; height: 14px; }
 .card__facts > .ui-avatar, .card__facts > .nobody { position: absolute; top: 0; right: 0; }
@@ -75,6 +75,7 @@ body { margin: 0; background: var(--surface); }
   .col { flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always; }
   .card { padding: 12px; }
   .ui-toasts { bottom: 76px; } /* clear of the buttons at the bottom */
+  body:has(.compose) .ui-toasts { bottom: 140px; } /* and of the field for a new task */
 }
 @media (max-width: 640px), (pointer: coarse) {
   .card__more.ui-btn { opacity: 1; top: 2px; right: 2px; }
@@ -99,9 +100,9 @@ body { margin: 0; background: var(--surface); }
 .lane { user-select: none; } /* a drag that starts beside a card must not select the names */
 .cell { display: flex; flex-direction: column; min-width: 0; margin: 4px 4px 4px 0; border-radius: var(--r-md); background: var(--bg); transition: background var(--dur-1); }
 .cell > .list { padding: 4px 4px 0; gap: 4px; flex: 0 0 auto; }
-.cell .card { padding: 8px 10px; }
+.cell .card { padding: 8px 10px; scroll-margin: 50px 8px 12px 192px; } /* keys never leave the card behind the names and the headings, which stay put */
 .cell .card__open { font-size: var(--fs-13); line-height: 18px; }
-.cell .card__facts { margin-top: 2px; padding-right: 0; }
+.cell .card__facts { margin-top: 2px; padding-right: 0; } .cell .card__facts:empty { display: none; }
 .cell__label { display: none; }
 .cell__foot { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 2px 4px; min-height: 32px; }
 .cell .add.ui-btn { height: 28px; opacity: 0; font-size: var(--fs-13); }
@@ -124,7 +125,7 @@ body { margin: 0; background: var(--surface); }
   .cell__label { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 2px 0 12px; font-size: var(--fs-13); font-weight: var(--fw-medium); }
   .cell__label .col__n { margin: 0 auto 0 6px; font-weight: var(--fw-regular); }
   .cell > .list { padding-top: 0; }
-  .cell .card { padding: 12px; } .cell .card__open { font-size: var(--fs-14); line-height: 20px; }
+  .cell .card { padding: 12px; scroll-margin: 72px 8px 12px; } .cell .card__open { font-size: var(--fs-14); line-height: 20px; }
   .cell__foot { min-height: 0; padding: 0 4px; } .cell__foot > .add { display: none; }
 }
 </style>
@@ -495,6 +496,7 @@ function openAdd(foot, to) {
   foot.innerHTML = `<form class="compose"><textarea class="ui-textarea" aria-label="New task in ${colName(to.col)}" placeholder="What needs doing?"></textarea><div class="compose__row"><button class="ui-btn ui-btn--sm" type="submit">Add task</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button">Close</button></div></form>`;
   const form = $('form', foot), box = $('textarea', form), shut = () => { foot.uiShut = null; foot.innerHTML = old; };
   const lines = () => box.value.split('\n').map((s) => s.trim()).filter(Boolean);
+  const home = () => [$('[data-add]', foot), $('[data-add2]', foot.closest('[data-zone]'))].find((b) => b?.offsetParent)?.focus(); // a phone has the button at the top of the cell
   foot.uiShut = shut;
   box.oninput = () => { $('[type=submit]', form).textContent = lines().length > 1 ? `Add ${lines().length} tasks` : 'Add task'; };
   form.onsubmit = (e) => {
@@ -505,8 +507,8 @@ function openAdd(foot, to) {
     const list = listAt(to.col, to.lane); if (list) list.scrollTop = list.scrollHeight;
     ui.say(names.length > 1 ? `${names.length} tasks added to ${colName(to.col)}` : `Added to ${colName(to.col)}`);
   };
-  box.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } if (e.key === 'Escape') { e.preventDefault(); shut(); $('[data-add]', foot)?.focus(); } };
-  $('[type=button]', form).onclick = () => { shut(); $('[data-add]', foot)?.focus(); };
+  box.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } if (e.key === 'Escape') { e.preventDefault(); shut(); home(); } };
+  $('[type=button]', form).onclick = () => { shut(); home(); };
   box.focus({ preventScroll: true }); form.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-add]'); if (b) openAdd(b.closest('[data-foot]'), cellOf(b)); });
@@ -520,6 +522,7 @@ const ROWS = {
 };
 app.lanes = () => ROWS[rows].lanes; app.laneOf = (t) => ROWS[rows].of(t); app.setLane = (t, l) => ROWS[rows].set(t, l); app.laneName = (l) => ROWS[rows].name(l);
 app.folded = (l) => foldedLanes.has(l); app.unfold = (l) => { if (foldedLanes.delete(l)) frame(); };
+app.fresh = (t) => all.add(t.col + app.laneOf(t)); // what you just wrote never hides behind "more"
 app.face = (t) => rows === 'person' ? '' : avatar(t.who);
 const plain = app.facts; app.facts = (t) => plain(rows === 'person' ? t : { ...t, high: false });
 app.reveal = (t) => { if (!t) return; app.unfold(app.laneOf(t)); const l = inCell(t.col, app.laneOf(t)); if (l.indexOf(t) >= MAX && l.length > MAX + 1) { all.add(t.col + app.laneOf(t)); app.draw(); rove(); } };
@@ -555,10 +558,10 @@ document.addEventListener('click', (e) => {
   else if ((b = hit('[data-rest]'))) { const [c, l] = b.dataset.rest.split('|'); all.add(c + l); redraw(); goTo(inCell(c, l)[MAX]); }
   else if ((b = hit('[data-add2]'))) openAdd($('[data-foot]', b.closest('.cell')), cellOf(b));
 });
-$('#new').onclick = () => { const l = app.lanes()[0]; app.unfold(l); $('#lanes').scrollTop = 0; openAdd($(`[data-row="${l}"] [data-col="todo"] [data-foot]`), { col: 'todo', lane: l }); };
+$('#new').onclick = () => { const l = rows === 'priority' ? 'normal' : 'nobody'; app.unfold(l); if (l === app.lanes()[0]) $('#lanes').scrollTop = 0; openAdd($(`[data-row="${l}"] [data-col="todo"] [data-foot]`), { col: 'todo', lane: l }); };
 
 const setUp = {
-  folded() { PEOPLE.forEach((p) => foldedLanes.add(p.id)); },
+  folded() { PEOPLE.forEach((p) => foldedLanes.add(p.id)); if (small.matches) foldedLanes.add('nobody'); },
   'by-priority'() { rows = 'priority'; $$('[data-rows]').forEach((x) => x.setAttribute('aria-checked', x.dataset.rows === rows)); $('[data-ui-menu="rows"] [data-ui-label]').textContent = 'Priority'; },
   'all-assigned'() { tasks.forEach((t, n) => { t.who ??= ['sw', 'ik', 'sw'][n % 3]; }); },
 };

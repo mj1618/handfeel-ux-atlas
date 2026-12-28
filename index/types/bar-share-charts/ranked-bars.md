@@ -4,12 +4,12 @@
 One bar per thing, longest first, with its name and figure on the same row.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Comparing up to about 15 things by one number: products, categories, sales people, pages, reasons.
 - Avoid when: The question is about time (use a line), or about the parts of one whole.
 - Gains: Read in seconds, with nothing to learn; Long names and exact figures fit; It is a table, so screen readers and copying work
-- Costs: Shows one number per thing; Long lists need a limit and a rest line; A share of the whole is written, not seen
+- Costs: Shows one number per thing; Long lists need a limit and a rest line; A share of the whole is written, not seen; Shows what fell, but not the products inside it
 - Seen in: Datawrapper (bar chart), Tremor (bar lists), Pipedrive (bar and column charts), PostHog (total value bars)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/ranked-bars.html (add `?state=compared`, `?state=many`, `?state=empty`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/ranked-bars.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/ranked-bars-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Something without last year says New, not a percentage. A figure that dropped below zero says Below zero
 - Going from products to categories starts at the first ten again. Turning the comparison off returns Grew most and Fell most to Largest first
 - Never cut a very long bar. If one giant flattens the rest, the figures carry the comparison, or show it on its own
+- The title follows the order: with products sorted by Fell most it names the one that fell the most
 
 ## States
 
@@ -90,3 +91,11 @@ Each row has two lines: name, figure and share (or change) on the first, a 12 px
 - [Bars with one-off orders marked](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-off-orders-apart.md): Striped parts are single large orders. Switch them off and the ranking changes.
 - [Stacked share bar](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a table that happens to have bars. The answer is there before you look for a control.
+- Reached 8 of 12 goals, 1 presses on average, ease 4.3 of 7
+- Easy: Top, bottom, share and exact figure without a press; Fell most also turns the comparison on
+- Hard: Rows look as if they might open, but there is nothing inside; The change is in percent, never in dollars
+- Verdict: ship

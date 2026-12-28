@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard in a phone app</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  body { overflow: hidden; }
+  .dph { position: fixed; inset: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 16px/1.35 var(--font-ui); }
+  .dph button { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .dph :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .dph-pager { position: absolute; inset: 0 0 82px; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+  .dph-pager.dragging { scroll-snap-type: none; user-select: none; -webkit-user-select: none; cursor: grabbing; }
+  .dph-pager::-webkit-scrollbar, .dph-page::-webkit-scrollbar { display: none; }
+  .dph-page { flex: 0 0 100%; min-width: 0; height: 100%; overflow-y: auto; scroll-snap-align: start; scroll-snap-stop: always; padding: 52px 16px 24px; scrollbar-width: none; overscroll-behavior-y: contain; }
+  .dph-in { transition: transform var(--dur-2) var(--ease-out); } .dph-in.pulling { transition: none; } .dph-in.pulling .dph-pull span { opacity: 1; }
+  .dph-pull { height: 0; position: relative; } .dph-pull span { opacity: 0; position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 14px; color: var(--text-muted); }
+  .dph-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .dph h1 { margin: 0; font-size: 30px; line-height: 36px; letter-spacing: -.025em; }
+  .dph-fresh { flex: none; display: flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; font-size: 14px !important; color: var(--text-muted) !important; }
+  .dph-fresh.on svg { animation: dph-spin .9s linear infinite; } @keyframes dph-spin { to { transform: rotate(360deg); } }
+  .dph h2 { margin: 20px 0 8px; font-size: 17px; line-height: 22px; font-weight: 650; }
+  .dph h2 small { font-size: 14px; font-weight: 400; color: var(--text-muted); margin-left: 4px; }
+  .dph-do { padding: 13px 14px 14px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--text); }
+  .dph-do + .dph-do { margin-top: 10px; }
+  .dph-do.done { box-shadow: inset 0 0 0 1px var(--border); }
+  .dph-do b { display: block; font-size: 17px; line-height: 22px; font-weight: 650; }
+  .dph-do p { margin: 3px 0 11px; font-size: 15px; line-height: 20px; color: var(--text-muted); }
+  .dph-do div { display: flex; gap: 8px; }
+  .dph-do.done div { justify-content: flex-end; margin-top: -4px; } .dph-do.done p { margin-bottom: 4px; }
+  .dph .dph-go { min-height: 46px; padding: 0 18px; border-radius: 23px; background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  .dph .dph-alt { min-height: 46px; padding: 0 16px; border-radius: 23px; background: var(--surface-2); font-weight: 600; }
+  .dph-none { padding: 16px; border-radius: 16px; background: var(--surface-2); font-size: 15px; } .dph-none b { display: block; font-size: 17px; }
+  .dph-more { display: block; width: 100%; min-height: 46px; margin-top: 6px; text-align: center !important; color: var(--accent) !important; font-weight: 600 !important; }
+  .dph-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dph-fig { min-width: 0; min-height: 104px; padding: 11px 13px 12px !important; border-radius: 16px; background: var(--surface) !important; display: flex; flex-direction: column; }
+  .dph-fig span { font-size: 15px; line-height: 20px; } .dph-fig strong { font-size: 30px; line-height: 36px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .dph-fig small { font-size: 14px; line-height: 18px; color: var(--text-muted); } .dph .up { color: var(--good); font-weight: 650; } .dph .down { color: var(--bad); font-weight: 650; } .dph-fig .old { color: var(--warn); font-weight: 600; }
+  .dph.load .dph-fig strong, .dph.load .dph-fig small { color: transparent; background: var(--surface-2); border-radius: 8px; align-self: flex-start; } .dph.load .dph-fig small * { color: transparent; }
+  .dph-list { border-radius: 16px; background: var(--surface); overflow: hidden; } .dph-list > * + * { border-top: 1px solid var(--border) !important; }
+  .dph-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; width: 100%; min-height: 52px; padding: 8px 14px !important; }
+  .dph-row time, .dph-row em { font-style: normal; font-size: 14px; font-variant-numeric: tabular-nums; } .dph-row em { text-align: right; } .dph-row small { display: block; font-size: 14px; color: var(--text-muted); } .dph-row small.down { font-weight: 600; }
+  .dph-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 82px; padding: 6px 6px 22px; display: flex; gap: 2px; background: var(--surface); border-top: 1px solid var(--border); }
+  .dph-bar button { flex: 1 1 auto; position: relative; padding: 0 7px; border-radius: 14px; font-size: 14px; font-weight: 550; text-align: center; white-space: nowrap; color: var(--text-muted); }
+  .dph-bar [aria-selected=true] { background: var(--surface-2); color: var(--text); font-weight: 700; }
+  .dph-bar i { display: inline-block; min-width: 20px; height: 20px; margin-left: 5px; padding: 0 5px; border-radius: 10px; background: var(--bad); color: var(--bg); font: 700 13px/20px var(--font-ui); }
+  .dph-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .45); transition: opacity var(--dur-2); } .dph-shade.shut { opacity: 0; pointer-events: none; }
+  .dph-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 88%; overflow-y: auto; padding: 0 18px 34px; border-radius: 24px 24px 0 0; background: var(--surface); box-shadow: var(--shadow); transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); scrollbar-width: none; outline: none; }
+  .dph-sheet.shut { transform: translateY(102%); visibility: hidden; } .dph-sheet:not(.shut) { transition: transform var(--dur-3) var(--ease-out); } .dph-sheet.pulling { transition: none; }
+  .dph-grab { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 22px 0 4px; background: var(--surface); touch-action: none; cursor: grab; }
+  .dph-grab::before { content: ''; position: absolute; left: 50%; top: 9px; width: 38px; height: 5px; margin-left: -19px; border-radius: 3px; background: var(--border); }
+  .dph-grab h3 { margin: 0; font-size: 20px; line-height: 26px; } .dph-grab button { min-height: 44px; padding: 0 0 0 16px; color: var(--accent); font-weight: 650; }
+  .dph-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; } .dph-big strong { font-size: 46px; line-height: 50px; letter-spacing: -.035em; font-variant-numeric: tabular-nums; } .dph-big span { font-size: 15px; }
+  .dph-chart { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); height: 150px; margin: 14px 0 4px; touch-action: pan-y; cursor: pointer; border-radius: 8px; }
+  .dph-chart div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-size: 13px; line-height: 18px; color: var(--text-muted); border-radius: 10px; }
+  .dph-chart div > span { position: relative; width: 26px; flex: 1; } .dph-chart u, .dph-chart s { position: absolute; bottom: 0; border-radius: 4px 4px 0 0; } .dph-chart s { left: -4px; right: -4px; height: 3px; border-radius: 2px; background: var(--text); margin-bottom: -1px; } .dph-chart u { left: 0; right: 0; min-height: 2px; background: var(--c1); }
+  .dph-chart .on { background: var(--surface-2); color: var(--text); font-weight: 700; }
+  .dph-read { min-height: 40px; margin: 6px 0 0; font-size: 15px; line-height: 20px; } .dph-read small { display: block; color: var(--text-muted); font-size: 14px; }
+  .dph-read u { display: inline-block; width: 16px; height: 3px; border-radius: 2px; background: var(--text); vertical-align: 4px; margin-right: 5px; text-decoration: none; }
+  .dph-sheet h4 { margin: 16px 0 2px; font-size: 15px; } .dph-by { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 7px 0 !important; border-top: 1px solid var(--border) !important; }
+  .dph-by em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; } .dph-by em small, .dph-by small { font-size: 14px; color: var(--text-muted); } button.dph-by span { color: var(--accent); font-weight: 600; }
+  .dph-ask { width: 100%; min-height: 60px; padding: 9px 0 !important; border-top: 1px solid var(--border) !important; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; } .dph-ask b { display: block; } .dph-ask small { font-size: 14px; color: var(--text-muted); } .dph-ask em { font-style: normal; font-weight: 650; color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .dph * { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="dph" id="dph">
+  <div class="dph-pager" id="dph-pager"></div>
+  <div class="dph-bar" id="dph-bar" role="tablist" aria-label="Studio"></div>
+  <div class="dph-shade shut" id="dph-shade"></div>
+  <section class="dph-sheet shut" id="dph-sheet" role="dialog" aria-modal="true" tabindex="-1" inert></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dph-' + id), root = document.getElementById('dph');
+  const DAYS = ['Tuesday 9', 'Wednesday 10', 'Thursday 11', 'Friday 12', 'Saturday 13', 'Sunday 14', 'Monday 15'];
+  /* bookings, income, full classes, no-shows: per day, then per class [this week, the week before] */
+  const S = [
+    { name: 'Hillside', held: 16, d: [[38, 776, 0, 1], [29, 580, 0, 1], [33, 674, 0, 3], [24, 480, 0, 1], [18, 360, 1, 0], [30, 624, 1, 1], [43, 886, 0, 1]], w: [[44, 898, 1, 0], [30, 600, 0, 1], [40, 820, 0, 4], [23, 460, 0, 0], [18, 360, 1, 0], [27, 566, 0, 2], [43, 882, 0, 3]],
+      by: [['Vinyasa', [85, 1700, 1, 3], [97, 1940, 2, 3]], ['Evening vinyasa', [61, 1220, 0, 1], [63, 1260, 0, 5]], ['Yin yoga', [40, 880, 0, 3], [43, 946, 0, 0]], ['Friday stretch', [11, 220, 0, 1], [8, 160, 0, 0]], ['Sunday yoga', [18, 360, 1, 0], [14, 280, 0, 2]]] },
+    { name: 'Wharf Street', held: 13, d: [[37, 688, 1, 2], [36, 698, 0, 5], [19, 364, 0, 1], [14, 252, 0, 0], [15, 300, 0, 0], [0, 0, 0, 0], [37, 690, 0, 5]], w: [[39, 726, 1, 2], [38, 734, 0, 2], [23, 440, 0, 1], [12, 216, 0, 0], [14, 280, 0, 0], [0, 0, 0, 0], [41, 764, 1, 2]],
+      by: [['Morning yoga', [48, 960, 0, 10], [48, 960, 0, 3]], ['Lunchtime yoga', [54, 972, 0, 2], [58, 1044, 0, 3]], ['Evening stretch', [30, 540, 1, 1], [32, 576, 2, 1]], ['Power yoga', [26, 520, 0, 0], [29, 580, 0, 0]]] },
+    { name: 'Old Bakery', held: 11, d: [[17, 299, 0, 1], [16, 279, 0, 0], [15, 255, 0, 2], [9, 162, 0, 1], [19, 341, 0, 2], [0, 0, 0, 0], [20, 330, 0, 1]], w: [[21, 367, 0, 1], [18, 313, 0, 0], [17, 287, 1, 0], [8, 144, 0, 0], [22, 396, 0, 0], [0, 0, 0, 0], [18, 296, 0, 0]],
+      by: [['Gentle yoga', [26, 468, 0, 2], [25, 450, 0, 0]], ['Beginners', [36, 612, 0, 2], [41, 697, 0, 1]], ['Chair yoga for stiff backs and sore knees', [20, 320, 0, 0], [22, 352, 1, 0]], ['Yoga for pregnancy', [5, 95, 0, 2], [5, 95, 0, 0]], ['Parents and babies', [9, 171, 0, 1], [11, 209, 0, 0]]] },
+  ];
+  const add = (rows) => rows.reduce((t, r) => t.map((v, i) => v + r[i]), [0, 0, 0, 0]);
+  const P = [{ name: 'All studios', tab: 'All', held: 40, d: DAYS.map((_, i) => add(S.map((s) => s.d[i]))), w: DAYS.map((_, i) => add(S.map((s) => s.w[i]))), by: S.map((s) => [s.name, add(s.d), add(s.w)]) }, ...S];
+  const n0 = (n) => n.toLocaleString('en-AU');
+  const M = [{ name: 'Bookings', less: 'fewer', good: 1 }, { name: 'Income', less: 'less', good: 1, money: 1 }, { name: 'Full classes', less: 'fewer', good: 1 }, { name: 'No-shows', less: 'fewer', good: -1 }];
+  const show = (m, n) => (M[m].money ? '$' : '') + n0(n);
+  function verdict(m, now, was) {
+    const d = now - was; if (!d) return ['', 'The same as the week before'];
+    const word = `${show(m, Math.abs(d))} ${d < 0 ? M[m].less : 'more'}`;
+    if (Math.abs(d) / Math.max(1, was) < .07 || Math.abs(d) < 2) return ['', word];
+    return [d * M[m].good > 0 ? 'up' : 'down', word];
+  }
+  const free = [['Rosamund Achterberg', 'Free tonight, has taught this class 6 times'], ['Ngaire Pohatu', 'Free from 2 pm, lives near Hillside'], ['Saskia Lindqvist', 'Free tonight, taught at 7 am today']];
+  const free2 = [['Dimity Falk', 'Free tonight, taught weeks 1 and 2'], ['Ngaire Pohatu', 'Free from 2 pm, teaches beginners on request']];
+  const T = [
+    { at: 1, title: 'Find a teacher for Evening vinyasa', why: 'Tonight 5:45 pm, Hillside. 16 people are booked, and Ines is ill.', people: free },
+    { at: 3, title: 'Find a teacher for Beginners', why: 'Tonight 7:15 pm, Old Bakery. 10 people are booked, and Callum is hurt.', people: free2 },
+    { at: 0, title: 'Get paid for 4 memberships', why: 'By Friday. $316 in total. Their cards have run out.', go: 'Send 4 payment links', sent: true, said: 'Sent 4 payment links. Nobody has paid yet.' },
+    { at: 0, title: 'Answer Theo’s leave request', why: 'By Monday. 29 March to 4 April, 8 classes. Somebody is free for 6 of them.', go: 'Approve leave', said: 'Approved. 2 classes still need a teacher.' },
+  ];
+  const TODAY = [['12:15 pm', 'Lunchtime yoga', 2, '11 of 16'], ['5:45 pm', 'Evening vinyasa', 1, '16 of 18', 0], ['6:00 pm', 'Evening stretch', 2, 'Full'], ['7:15 pm', 'Beginners', 3, '10 of 12', 1], ['7:30 pm', 'Yin yoga', 1, '12 of 18']];
+  let page = 0, all = false, clock = 550, checks = 0, fail = false, busy = false, day = 6, open = null, from = null, stamp = 0;
+  const time = () => `${Math.floor(clock / 60)}:${String(clock % 60).padStart(2, '0')} am`;
+  const mine = (p) => T.map((t, i) => [t, i]).filter(([t]) => p === 0 || t.at === p), left = (p) => mine(p).filter(([t]) => !t.done).length;
+
+  function card([t, i]) {
+    if (t.done) return `<article class="dph-do done" data-card="${i}" tabindex="-1"><b>${t.title}</b><p>${t.done}</p>${t.sent ? '' : `<div><button type="button" class="dph-alt" data-undo="${i}">Undo</button></div>`}</article>`;
+    const name = t.people && t.people[0][0].split(' ')[0];
+    return `<article class="dph-do" data-card="${i}"><b>${t.title}</b><p>${t.why}</p><div><button type="button" class="dph-go" data-go="${i}">${t.people ? `Ask ${name}` : t.go}</button>${t.people ? `<button type="button" class="dph-alt" data-who="${i}">Someone else</button>` : ''}</div></article>`;
+  }
+  function fig(p, m) {
+    const now = add(P[p].d)[m], was = add(P[p].w)[m], [tone, word] = verdict(m, now, was), old = fail && m === 1;
+    return `<button type="button" class="dph-fig" data-fig="${m}"><span>${M[m].name}</span><strong>${show(m, now)}${m === 2 ? `<small> of ${P[p].held}</small>` : ''}</strong>${old ? '<small class="old">From 6 am. Try again</small>' : `<small><span class="${tone}" style="font-size:14px">${tone ? (tone === 'up' ? 'Better: ' : 'Worse: ') : ''}</span>${word}</small>`}</button>`;
+  }
+  function body(p) {
+    const list = mine(p), cut = p === 0 && !all && list.length > 2, vis = cut ? list.slice(0, 2) : list, n = left(p);
+    return `<div class="dph-in"><div class="dph-pull" aria-hidden="true"><span>Pull down to check again</span></div><header class="dph-head"><h1>${P[p].name}</h1><button type="button" class="dph-fresh ${busy ? 'on' : ''}" data-fresh aria-label="Updated ${time()}. Check again">${busy ? 'Checking' : time()}<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9a6 6 0 1 1-1.8-4.3L15 6.4M15 2.6v3.8h-3.8"/></svg></button></header>
+      ${list.length ? `<h2 style="margin-top:0">${n ? `${n} to do` : 'All done'}</h2>${vis.map(card).join('')}${cut ? `<button type="button" class="dph-more" data-all>Show ${list.length - 2} more, due this week</button>` : ''}` : `<div class="dph-none"><b>Nothing to do here</b>All of today’s classes have a teacher.</div>`}
+      <h2>Last 7 days <small>against the week before</small></h2><div class="dph-figs">${[0, 3, 1, 2].map((m) => fig(p, m)).join('')}</div>
+      <h2>Still to come today</h2><div class="dph-list">${TODAY.filter((c) => p === 0 || c[2] === p).map(([t, c, at, b, need]) => `<div class="dph-row"><time>${t}</time><span>${c}<small class="${need !== undefined && !T[need].done ? 'down' : ''}">${need === undefined ? P[at].name : T[need].done ? `Asked ${T[need].who}, no answer yet` : 'No teacher yet'}</small></span><em>${b}</em></div>`).join('')}</div></div>`;
+  }
+  function tabs() {
+    $('bar').innerHTML = P.map((p, i) => `<button type="button" role="tab" id="dph-t${i}" aria-controls="dph-p${i}" aria-selected="${i === page}" tabindex="${i === page ? 0 : -1}" data-page="${i}" ${left(i) ? `aria-label="${p.tab || p.name}, ${left(i)} to do"` : ''}>${p.tab || p.name}${left(i) ? `<i>${left(i)}</i>` : ''}</button>`).join('');
+  }
+  function draw() {
+    root.classList.toggle('load', busy);
+    if (!$('pager').children.length) $('pager').innerHTML = P.map((p, i) => `<section class="dph-page" id="dph-p${i}" role="tabpanel" aria-label="${p.name}"></section>`).join('');
+    P.forEach((_, i) => { $('p' + i).innerHTML = body(i); $('p' + i).inert = i !== page; });
+    tabs();
+  }
+  function mark(i) { if (i === page) return; const f = $('bar').contains(document.activeElement); page = i; [...$('pager').children].forEach((c, k) => { c.inert = k !== i; }); tabs(); if (f) $('t' + i).focus({ preventScroll: true }); if (!hf.preview) hf.announce(P[i].name); }
+  function go(i, soft = true) { i = Math.max(0, Math.min(3, i)); mark(i); $('pager').scrollTo({ left: i * $('pager').clientWidth, behavior: soft && !hf.reducedMotion ? 'smooth' : 'auto' }); }
+
+  function settle(i, words, who) { T[i].done = words; T[i].who = who; stamp = performance.now(); draw(); hf.announce(words); $('p' + page).querySelector(`[data-undo="${i}"], [data-card="${i}"]:not(:has([data-undo]))`)?.focus({ preventScroll: true }); }
+  const ask = (i, who) => settle(i, `Asked ${who} at ${time()}. No answer yet.`, who.split(' ')[0]);
+  function check() {
+    if (busy) return; busy = true; checks++; draw(); hf.announce('Checking');
+    setTimeout(() => { busy = false; clock += 2; fail = checks % 2 === 0; draw(); hf.announce(fail ? 'Income could not be checked. The figure is from 6:00 am.' : `Up to date, ${time()}`); if (open?.fig !== undefined) sheetFig(open.fig); }, 900);
+  }
+
+  /* ---- the sheet: a figure day by day, or the people who are free ---- */
+  const top = (t) => `<div class="dph-grab"><h3>${t}</h3><button type="button" data-shut>Close</button></div>`;
+  function sheet(html, name, what) {
+    if (!open) from = document.activeElement; open = what; $('sheet').innerHTML = html; $('sheet').setAttribute('aria-label', name); $('sheet').scrollTop = 0; $('sheet').style.transform = '';
+    $('sheet').classList.remove('shut'); $('shade').classList.remove('shut'); $('sheet').inert = false; $('pager').inert = $('bar').inert = true; if (!hf.preview) $('sheet').focus({ preventScroll: true });
+  }
+  function shut() { if (!open) return; const key = open.fig !== undefined ? `[data-fig="${open.fig}"]` : `[data-who="${open.who}"]`; open = null; $('sheet').style.transform = ''; $('sheet').classList.add('shut'); $('shade').classList.add('shut'); $('sheet').inert = true; $('pager').inert = $('bar').inert = false; if (!hf.preview) (from?.isConnected ? from : $('p' + page).querySelector(key))?.focus({ preventScroll: true }); }
+  function read(m) { const p = P[page], a = p.d[day][m], b = p.w[day][m], wd = DAYS[day].split(' ')[0]; return `<b>${DAYS[day]} March: ${show(m, a)}</b><small><u></u>The ${wd} before: ${show(m, b)}</small>`; }
+  function sheetFig(m) {
+    const p = P[page], now = add(p.d)[m], was = add(p.w)[m], [tone, word] = verdict(m, now, was), peak = Math.max(1, ...p.d.map((d) => d[m]), ...p.w.map((d) => d[m]));
+    const by = p.by.filter((b) => b[1][m] || b[2][m]).sort((a, b) => (a[1][m] - a[2][m] - b[1][m] + b[2][m]) * M[m].good);
+    sheet(`${top(`${M[m].name}, ${p.name}`)}<div class="dph-big"><strong>${show(m, now)}</strong><span><span class="${tone}">${tone ? (tone === 'up' ? 'Better: ' : 'Worse: ') : ''}</span>${word}${now === was ? '' : ' than the week before'}</span></div>${fail && m === 1 ? '<p class="dph-read" style="color:var(--warn);font-weight:600">Could not check since 6:00 am. This figure may be too low.</p>' : ''}
+      <div class="dph-chart" id="dph-chart" role="slider" tabindex="0" aria-label="Day" aria-valuemin="1" aria-valuemax="7">${p.d.map((d, i) => `<div><span><u style="height:${d[m] / peak * 100}%"></u><s style="bottom:${p.w[i][m] / peak * 100}%"></s></span>${DAYS[i].slice(0, 3)}</div>`).join('')}</div><p class="dph-read" id="dph-read"></p>
+      <h4>${page ? 'By class' : 'By studio'}, what changed for the worse first</h4>${by.map((b) => { const [t, w] = verdict(m, b[1][m], b[2][m]), at = P.findIndex((x) => x.name === b[0]); const inside = `<span>${b[0]}</span><em>${show(m, b[1][m])} <small class="${t}">${w.replace(' as the week before', '')}</small></em>`; return page ? `<div class="dph-by">${inside}</div>` : `<button type="button" class="dph-by" data-to="${at}">${inside}</button>`; }).join('') || '<div class="dph-by">None in these two weeks</div>'}`, `${M[m].name}, last 7 days`, { fig: m });
+    pick(day);
+  }
+  function pick(i) { day = Math.max(0, Math.min(6, i)); const c = $('chart'); [...c.children].forEach((d, k) => d.classList.toggle('on', k === day)); $('read').innerHTML = read(open.fig); c.setAttribute('aria-valuenow', day + 1); c.setAttribute('aria-valuetext', $('read').textContent); }
+  function sheetWho(i) { sheet(`${top('Who can teach?')}<p class="dph-read" style="min-height:0;margin:0 0 10px;color:var(--text-muted)">${T[i].title.replace('Find a teacher for ', '')}. ${T[i].why.split('.')[0]}.</p>${T[i].people.map(([n, w]) => `<button type="button" class="dph-ask" data-ask="${n}"><span><b>${n}</b><small>${w}</small></span><em>Ask</em></button>`).join('')}`, 'Who can teach?', { who: i }); }
+
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (e.target === $('shade')) return shut(); if (!b || moved) return; const d = b.dataset;
+    if ('page' in d) return go(+d.page); if ('fresh' in d) return check(); if ('shut' in d) return shut();
+    if ('all' in d) { all = true; draw(); $('p0').querySelector('[data-card="2"] button')?.focus({ preventScroll: true }); return; }
+    if ('go' in d) { const t = T[d.go]; return t.people ? ask(+d.go, t.people[0][0]) : settle(+d.go, t.said); }
+    if ('undo' in d) { if (performance.now() - stamp < 450) return; T[d.undo].done = ''; draw(); hf.announce('Undone'); $('p' + page).querySelector(`[data-go="${d.undo}"]`)?.focus({ preventScroll: true }); return; }
+    if ('who' in d) return sheetWho(+d.who); if ('ask' in d) { const i = open.who; shut(); return ask(i, d.ask); }
+    if ('fig' in d) { if (fail && d.fig === '1') return check(); day = 6; return sheetFig(+d.fig); }
+    if ('to' in d) { const m = open.fig; go(+d.to, false); sheetFig(m); $('sheet').focus({ preventScroll: true }); }
+  });
+  addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (e.key === 'Escape') return shut();
+    if (step && e.target === $('chart')) { e.preventDefault(); return pick(day + step); }
+    if (step && !open && (e.target.closest?.('[role=tab]') || e.target === document.body)) { e.preventDefault(); go(page + step); }
+  });
+  /* the page under the finger decides which tab is on */
+  $('pager').addEventListener('scroll', () => { const w = $('pager').clientWidth, i = Math.round($('pager').scrollLeft / w); if (!aim && Math.abs($('pager').scrollLeft - i * w) < 3) mark(i); });
+  addEventListener('resize', () => go(page, false));
+  let aim = 0, moved = false, m0 = null;
+  /* a mouse can drag the page sideways too */
+  $('pager').addEventListener('pointerdown', (e) => { moved = false; if (e.pointerType === 'mouse' && !e.button) m0 = { x: e.clientX, s: $('pager').scrollLeft, id: e.pointerId }; });
+  addEventListener('pointermove', (e) => { if (!m0) return; const dx = e.clientX - m0.x; if (!moved && Math.abs(dx) < 8) return; if (!moved) { moved = true; aim = 1; $('pager').classList.add('dragging'); } $('pager').scrollLeft = m0.s - dx; });
+  const drop = (e) => { if (!m0) return; const dx = e.clientX - m0.x; m0 = null; if (!moved) return; aim = 0; $('pager').classList.remove('dragging'); go(e.type === 'pointerup' && Math.abs(dx) > 60 ? page - Math.sign(dx) : page); setTimeout(() => { moved = false; }, 0); };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  /* pull down at the top checks again */
+  let t0 = null; const inner = () => $('p' + page).querySelector('.dph-in');
+  $('pager').addEventListener('touchstart', (e) => { moved = false; const t = e.touches[0]; t0 = e.touches.length === 1 && $('p' + page).scrollTop <= 0 && !busy ? { x: t.clientX, y: t.clientY, on: false } : null; }, { passive: true });
+  $('pager').addEventListener('touchmove', (e) => { if (!t0) return; const t = e.touches[0], dy = t.clientY - t0.y, dx = Math.abs(t.clientX - t0.x); if (!t0.on) { if (dy < -6 || dx > 10) { t0 = null; return; } if (dy < 10) return; t0.on = true; } e.preventDefault(); t0.d = Math.min(110, dy * .5); const n = inner(); n.classList.add('pulling'); n.style.transform = `translateY(${t0.d}px)`; n.querySelector('.dph-pull span').textContent = t0.d > 52 ? 'Let go to check again' : 'Pull down to check again'; }, { passive: false });
+  const letGo = (e) => { if (!t0?.on) { t0 = null; return; } const d = t0.d, n = inner(); t0 = null; n.classList.remove('pulling'); n.style.transform = ''; if (e.type === 'touchend' && d > 52) check(); };
+  $('pager').addEventListener('touchend', letGo); $('pager').addEventListener('touchcancel', letGo);
+  /* the sheet follows the finger down; a day follows it sideways */
+  let s0 = null; const at = (e) => { const r = $('chart').getBoundingClientRect(); pick(Math.floor((e.clientX - r.left) / r.width * 7)); };
+  $('sheet').addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.dph-chart')) { s0 = { chart: true }; at(e); $('chart').setPointerCapture(e.pointerId); }
+    else if (e.target.closest('.dph-grab') && !e.target.closest('button')) { s0 = { y: e.clientY, d: 0 }; $('sheet').setPointerCapture(e.pointerId); $('sheet').classList.add('pulling'); }
+  });
+  $('sheet').addEventListener('pointermove', (e) => { if (!s0) return; if (s0.chart) return at(e); s0.d = Math.max(0, e.clientY - s0.y); $('sheet').style.transform = `translateY(${s0.d}px)`; });
+  const end = (e) => { if (!s0) return; const s = s0; s0 = null; if (s.chart) return; $('sheet').classList.remove('pulling'); if (e.type === 'pointerup' && s.d > 90) shut(); else $('sheet').style.transform = ''; };
+  $('sheet').addEventListener('pointerup', end); $('sheet').addEventListener('pointercancel', end);
+
+  draw();
+  if (hf.preview) { let k = 0; setInterval(() => { if (!hf.paused && !hf.reducedMotion) go([1, 2, 1, 0][k++ % 4]); }, 2800); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

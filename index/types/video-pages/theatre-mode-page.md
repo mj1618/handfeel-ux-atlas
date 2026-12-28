@@ -86,3 +86,4 @@ There is no larger width to gain: the film goes edge to edge in 16:9 with its co
 ## Also consider
 
 - [Watch page with up next list](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-up-next-list.md): The player and its facts on the left, a list of what to watch next on the right.
+- [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md) in File viewers, galleries and players: Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.

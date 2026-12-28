@@ -78,12 +78,13 @@ The month fits the width, with short words: “None”, “4”, a tick with “
 
 - phone: A reminder in the evening that opens the sheet for that one day.
 - watch: One question at the end of the day: “7.5 h for today?”, with yes or change.
-- kiosk: Clocking in at the door, so that no gap arises.
+- kiosk: Clocking in at the door, so that no gap arises. See [Time tracking and timesheets](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
 - panel: A round of readings on a machine, with the missed ones listed first.
 - voice: “Log seven and a half hours for Wednesday” fills the gap.
 
 ## Also consider
 
+- [Time tracking and timesheets](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
 - [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md): Four to six weeks as a grid of days, with the names of events in each day.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
 

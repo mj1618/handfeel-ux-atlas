@@ -9,14 +9,14 @@ Rebuild it with the product's own components.
 - Best for: Long, careful choices where the order counts: columns of a report, a call rota, approval steps
 - Avoid when: Quick picks, fewer than about 20 options, or a narrow panel
 - Gains: Shows what is left out, which no other option does; Order is part of the choice; A whole team in one go: search, tick all, Add
-- Costs: Half a page, and a different form on a phone; Two steps to pick by eye: tick, then Add; More work than a quick choice deserves
+- Costs: Half a page, and a different form on a phone; Two steps to pick by eye: tick, then Add; More work than a quick choice deserves; Names from an email go in one by one
 - Seen in: PatternFly dual list selector, Salesforce dueling picklist
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/two-lists.html (add `?state=start`, `?state=everyone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/two-lists-phone.jpg)
 
 ## Anatomy
 
-1. Left list: heading with a tick for all of them and "Available 36", search, rows with a checkbox, name and team
+1. Left list: heading with a tick for all of them and "Available 36" (during a search "Available 5 of 36"), search, rows with a checkbox, name and team
 2. Middle: Add and Remove, with the number that will move: "Add 3"
 3. Right list: the same tick for all, "Selected 6", then To the top, up and down
 4. Right rows: checkbox, number, name, team, and a grip for dragging
@@ -87,8 +87,8 @@ Under 760 px it is one list with two views: "All 42", where a tick adds and remo
 ## Tested by agents, not by people
 
 - Feel: Slow but sure. You see both sides and the order, and pay for it with half a page.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 6.1 of 7
-- Easy: The only one that shows who is left out; The number on Add and Remove says what will happen; Moving, removing and adding all work from the keyboard and can be undone
-- Hard: Two steps to pick by eye; On a phone it becomes a different component, without the two lists side by side
-- Still open: After Add, focus is in the right list, where typing does not search
+- Reached 10 of 10 goals, 5.6 presses on average, ease 5.4 of 7
+- Easy: The only one that shows who is left out; The number on Add and Remove says what will happen; Adding, moving and removing work from the keyboard and can be undone
+- Hard: Two steps to pick by eye; On a phone, eleven names took 23 taps
+- Still open: After Add, focus is in the right list, where typing does not search; On a phone the search text stays after a tick and has to be cleared by hand
 - Verdict: ship

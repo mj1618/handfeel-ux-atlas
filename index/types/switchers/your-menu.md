@@ -3,7 +3,7 @@
 
 Press your picture for your profile, theme, notifications and Sign out.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Every product people sign in to. Build this one first.
@@ -21,7 +21,7 @@ Rebuild it with the product's own components.
 3. The person: Your profile, Notifications with its value, Theme with its value, Keyboard shortcuts. At the foot of a sidebar this group is headed by the email.
 4. Only if the product has no other place for it: a group named after the company with Company settings, Team members, Plan and billing.
 5. Several accounts: Your profile, then Switch account with every other account by name and email, then Add another account.
-6. Last, after a line: Sign out. With several accounts: Sign out of this one, then Sign out of all accounts.
+6. Last, after a line: Sign out. With several accounts: Sign out of this account, then Sign out of all accounts.
 
 ## Flow
 
@@ -57,6 +57,7 @@ Rebuild it with the product's own components.
 - Up on the picture: open on the last row
 - Up, Down, Home, End, first letter: move
 - Enter on a row with a value: open its choices, Escape closes only the choices
+- Choices that are folded away are skipped
 - Escape: close, focus back on the picture
 - Tab: close and move on
 
@@ -92,8 +93,8 @@ The same menu with rows of 44 px. In a native app it is a page of its own behind
 
 ## Tested by agents, not by people
 
-- Feel: Calm and familiar. It answers who am I and lets me sign out. It says little about which company this is.
-- Reached 8 of 10 goals, 1.8 presses on average, ease 4.6 of 7
-- Easy: Two logins of the same person are told apart by their email; Signing out with unsaved work names the invoice and offers to save it; Theme and notifications change without leaving the menu
-- Hard: Moving to another company: that is not in here; Behind a picture alone you see neither email nor company until you press
+- Feel: Calm and familiar. Who am I and signing out take one or two presses. It does not lead to another company.
+- Reached 8 of 10 goals, 1.2 presses on average, ease 4.8 of 7
+- Easy: Signing out with unsaved work names the invoice and offers to save it; Two logins of one person are told apart by their email; Theme and notifications change without leaving the menu
+- Hard: A company cannot be changed here; The picture alone shows neither email nor company
 - Verdict: ship

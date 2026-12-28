@@ -19,12 +19,12 @@ A new idea of this library, not seen in a product yet. Job sites filter by words
 
 1. Header as on every layout
 2. Left, 348 px, stays in view: "When can you work?", a grid of seven days by four parts (morning 6 to 12, afternoon 12 to 5, evening 5 to 10, night 10 to 6)
-3. Under it four quick fills: School hours, Evenings, Weekends, Clear. Then Near and Within. Then how to read the shifts
+3. Under it four quick fills: School hours, Evenings, Weekends, Clear. Then Near and Within, "Email me new jobs that fit", and how to read the shifts
 4. Right, first part: "6 jobs fit your week", with the names of the days over seven columns
 5. Row: title; town and distance; hours and pay for the week; at the right the seven days, with from and to in each day that has a shift
 6. A day is filled when you are free for a fixed shift, outlined in the accent colour when you are free and the job needs only some of these days, hatched when you are not free, and a dash when there is no shift
 7. Second part: "6 almost fit", the same rows, each with a line that names what is in the way: "Thursday does not fit"
-8. Last line: how many more jobs near you need other times
+8. Last line: how many more jobs near you need other times. Press it, and they open as a plain list with their days and times
 9. The job itself reads the same in every layout: title and team; Apply and Save; pay, hours, place and closing date in two rows; one sentence; what you do; what you need, with "good to have" apart; what you get; what happens after you apply, with times
 
 ## Flow
@@ -37,7 +37,7 @@ A new idea of this library, not seen in a product yet. Job sites filter by words
 ## Behaviour
 
 - A shift needs a part of the day when it takes up more than one hour of it. So 9 to 5:30 needs morning and afternoon, not evening. The page says that shifts can run up to an hour over
-- School hours is stricter: weekdays between 9 am and 3 pm by the clock. Any press in the grid ends that
+- School hours is stricter: weekdays between 9 am and 3 pm by the clock. The grid then says "9 to 12" and "12 to 3", the button stays pressed, and any press in the grid ends that
 - Fixed days: all must fit. "Any 3 days": it fits when at least three of its days are free
 - Almost fit: exactly one day short
 - Order: highest pay for the week first, at the lower end, before tax. Pay that is not stated comes last
@@ -47,7 +47,8 @@ A new idea of this library, not seen in a product yet. Job sites filter by words
 - One job in many towns is one entry: "11 towns", or two names with "or". With a town chosen it shows that town. The town is picked again in the application form, already set to the right one
 - Pay is shown in the unit it is paid in, as a range, plus "About $600 a week before tax, at the lower end" on the job. For comparing, a year is divided by 52 weeks of 38 hours
 - Applied jobs show "Applied 14 Dec" and saved ones "Saved" in the list. "My jobs" at the top right lists both, with the date an answer is due
-- Apply opens one short form: town if there are several, name, email, phone, the CV from last time or none, and an optional reason of 400 characters. After sending, the button becomes "Applied today" and a message offers "Take it back" for six seconds
+- The alert opens a small form that says what it is for, with an email address and Mondays or the same day. While it is on, the button says so with a tick, and opens the same form with "Turn off"
+- Apply opens one short form: town if there are several, name, email, phone, the CV from last time, another file or none, and an optional reason of 400 characters. A reason that was typed is still there after closing the form. After sending, the button becomes "Applied today" and a message offers "Take it back"; pressing "Applied today" offers it again
 - Back returns to the same place in the list, with the focus on the job that was open. Every job has its own address
 
 ## States

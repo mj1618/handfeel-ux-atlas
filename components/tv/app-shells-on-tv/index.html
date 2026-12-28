@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App layout on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  .atv { position: fixed; inset: 0; overflow: hidden; background: var(--bg); font-size: 26px; line-height: 1.25; }
+  .atv button { font: inherit; color: inherit; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
+  .atv button:focus { outline: none; }
+  .atv [hidden] { display: none !important; }
+  .atv svg { width: 34px; height: 34px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .atv-main { position: absolute; inset: 0 0 0 126px; overflow: hidden; }
+  .atv-roll { padding: 36px 0 0 22px; transition: transform var(--dur-2) var(--ease-out); }
+  .atv-roll h1 { margin: 0 0 14px; font-size: 44px; letter-spacing: -.02em; line-height: 1.15; }
+  .atv-row { height: 268px; } .atv-row h2 { margin: 0 0 14px; font-size: 26px; font-weight: 600; color: var(--text-muted); }
+  .atv-line { display: flex; gap: 26px; transition: transform var(--dur-2) var(--ease-out); }
+  .atv-card { flex: none; width: 262px; } .atv-art { display: block; height: 148px; border-radius: 14px; overflow: hidden; } .atv-art svg { width: 100%; height: 100%; stroke: none; }
+  .atv-card span:last-child { display: block; margin-top: 10px; font-size: 24px; font-weight: 550; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .atv-card.is-cur .atv-art { box-shadow: 0 0 0 5px var(--bg), 0 0 0 11px var(--accent); } .atv-card.is-cur span:last-child { font-weight: 750; color: var(--accent); }
+  .atv-side { position: absolute; inset: 0 auto 0 0; width: 120px; padding: 32px 0 32px 32px; display: flex; flex-direction: column; gap: 6px; background: var(--bg); transition: width var(--dur-2) var(--ease-out); overflow: hidden; }
+  .atv-side button { display: flex; align-items: center; gap: 22px; width: 68px; height: 68px; padding: 0 17px; border-radius: 18px; white-space: nowrap; font-weight: 600; color: var(--text-muted); overflow: hidden; }
+  .atv-side button:last-child { margin-top: auto; }
+  .atv-side [aria-current] { color: var(--accent); box-shadow: inset 5px 0 0 var(--accent); border-radius: 6px 18px 18px 6px; }
+  .is-menu .atv-side { width: 380px; background: var(--surface); box-shadow: var(--shadow); } .is-menu .atv-side button { width: 316px; color: var(--text); }
+  .atv .is-cur:is(.atv-side *), .atv-btn.is-cur { background: var(--accent) !important; color: var(--on-accent) !important; box-shadow: none !important; }
+  .atv-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .55); opacity: 0; visibility: hidden; transition: opacity var(--dur-2), visibility var(--dur-2); } .is-menu .atv-shade { opacity: 1; visibility: visible; }
+  .atv-none { max-width: 760px; margin-top: 26px; } .atv-none b { font-size: 32px; } .atv-none p { margin: 8px 0 26px; color: var(--text-muted); }
+  .atv-btn { min-height: 72px; padding: 0 34px !important; border-radius: 36px; background: var(--surface) !important; box-shadow: inset 0 0 0 3px var(--border); font-weight: 650 !important; }
+  .atv-film { position: absolute; inset: 0; background: var(--bg); padding: 56px 72px; display: grid; grid-template-columns: 1fr 520px; gap: 56px; align-items: center; }
+  .atv-film .atv-art { height: 293px; border-radius: 22px; } .atv-film h1 { margin: 0 0 8px; font-size: 54px; line-height: 1.08; letter-spacing: -.025em; } .atv-film p { margin: 0 0 14px; color: var(--text-muted); } .atv-film .t { color: var(--text); font-size: 28px; }
+  .atv-acts { display: grid; gap: 14px; justify-items: start; margin-top: 30px; } .atv-acts button { min-width: 360px; }
+  .atv-toast { position: absolute; right: 56px; bottom: 36px; padding: 16px 28px; border-radius: 18px; background: var(--text); color: var(--bg); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .atv * { transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="atv" id="app">
+  <main class="atv-main" id="main"><div class="atv-roll" id="roll"></div></main>
+  <div class="atv-shade" id="shade"></div>
+  <nav class="atv-side" id="side" aria-label="Main"></nav>
+  <section class="atv-film" id="film" hidden></section>
+  <div class="atv-toast" id="toast" hidden></div>
+</div>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const M = [['search', 'Search', '<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>'], ['home', 'Home', '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'], ['live', 'Live TV', '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/>'], ['films', 'Films', '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M16 5v14M4 10h4M4 14h4M16 10h4M16 14h4"/>'], ['series', 'Series', '<rect x="6" y="9" width="14" height="10" rx="2"/><path d="M4 15V7a2 2 0 0 1 2-2h11"/>'], ['list', 'My list', '<path d="M6 4h12v16l-6-4-6 4z"/>'], ['settings', 'Settings', '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>']];
+  const F = ['The Long Way Home', 'Kitchen on the Corner', 'Night Train', 'Snow in April', 'The Lighthouse Keeper’s Daughter and the Winter Storm', 'City of Bridges', 'Two Brothers', 'The Last Ferry', 'High Ground', 'Summer School', 'Behind the Hills', 'Coast Road', 'The Garden Year', 'Old Friends', 'North Wind', 'Market Day'];
+  const L = ['Evening News', 'Football: Rovers v United', 'Cooking Live', 'World Weather', 'Concert Hall', 'Kids’ Hour'];
+  const R = { home: [['Carry on watching', [2, 9, 5]], ['New this week', [0, 3, 6, 8, 10, 12, 14]], ['Because you watched Night Train', [7, 4, 11, 1, 13, 15]]], live: [['On now', L.map((_, i) => 100 + i)], ['Later tonight', [102, 104, 101, 105]]], films: [['New films', [0, 3, 4, 7, 10, 14]], ['Family', [9, 12, 6, 13]], ['Exciting', [2, 8, 11, 15, 5]]], series: [['New episodes', [1, 5, 12, 15, 13]], ['Short episodes', [9, 6, 11]]] };
+  const T = (i) => (i >= 100 ? L[i - 100] : F[i]);
+  function art(i) { const c = 1 + i % 6, d = 1 + (i * 5 + 2) % 6, x = 40 + (i * 53) % 180, h = 60 + (i * 29) % 40; return `<span class="atv-art"><svg viewBox="0 0 262 148" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h262v148H0z" fill="color-mix(in oklab, var(--c${c}) 55%, #fff)"/><circle cx="${x}" cy="${h - 14}" r="${18 + i % 4 * 5}" fill="#fff" opacity=".75"/><path d="M0 ${h + 26}Q60 ${h - 12} 130 ${h + 18}T262 ${h + 4}V148H0z" fill="var(--c${c})"/><path d="M0 ${h + 52}Q80 ${h + 18} 150 ${h + 48}T262 ${h + 34}V148H0z" fill="color-mix(in oklab, var(--c${d}) 60%, #000)"/></svg></span>`; }
+  let page = 'home', menu = false, mi = 1, film = null, fi = 0, found = null, word = '', tt;
+  const mine = [], pos = {}; // the row and card you were on, for every page
+  const rows = () => (page === 'list' ? (mine.length ? [[mine.length === 1 ? '1 saved' : `${mine.length} saved`, mine]] : []) : page === 'search' ? (found?.length ? [[`For “${word}”`, found]] : []) : R[page] || []);
+  const p = () => (pos[page] ||= { r: 0, c: [] }), col = () => Math.min(p().c[p().r] || 0, (rows()[p().r]?.[1].length || 1) - 1);
+  $('side').innerHTML = M.map((m, i) => `<button type="button" data-i="${i}" aria-label="${m[1]}">${svg(m[2])}<span aria-hidden="true">${m[1]}</span></button>`).join('');
+  function none() {
+    if (page === 'list') return ['Nothing saved yet', 'Open a film or series and choose Add to my list. It will wait for you here.', 'Look at films'];
+    if (page === 'search') return [found ? `Nothing called “${word}”` : 'Say what you want to watch', 'Hold the microphone button and say a title, for example “Night Train”. You can also type it on your phone.', 'Look at films'];
+    return ['Settings', 'Sound, subtitles and accounts open here. This demo stops at the door.', 'Back to Home'];
+  }
+  function draw() { // the page
+    const r = rows(); $('roll').innerHTML = `<h1>${M.find((m) => m[0] === page)[1]}</h1>` + (r.length ? r.map((x, i) => `<section class="atv-row" aria-label="${x[0]}"><h2>${x[0]}</h2><div class="atv-line">${x[1].map((f, j) => `<button type="button" class="atv-card" data-r="${i}" data-c="${j}" tabindex="-1">${art(f)}<span>${T(f)}</span></button>`).join('')}</div></section>`).join('') : (([a, b, c]) => `<div class="atv-none"><b>${a}</b><p>${b}</p><button type="button" class="atv-btn" id="other">${c}</button></div>`)(none()));
+    if (r.length && p().r >= r.length) p().r = r.length - 1; mark();
+  }
+  function mark() { // the focus, and what has to move to keep it in view
+    $('app').classList.toggle('is-menu', menu); $('film').hidden = film === null; $('main').inert = menu || film !== null; $('side').inert = film !== null;
+    $('app').querySelectorAll('.is-cur').forEach((n) => n.classList.remove('is-cur'));
+    [...$('side').children].forEach((b, i) => { b.tabIndex = menu && i === mi ? 0 : -1; if (M[i][0] === page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    let f;
+    const line = $('roll').querySelectorAll('.atv-line')[p().r];
+    if (line) { line.style.transform = `translateX(${-Math.max(0, col() - 2) * 288}px)`; $('roll').style.transform = `translateY(${p().r ? -(p().r * 268 + 72) : 0}px)`; } else $('roll').style.transform = '';
+    if (film !== null) f = $('film').querySelectorAll('button')[fi]; else if (menu) f = $('side').children[mi]; else f = line ? line.children[col()] : $('other');
+    f.classList.add('is-cur'); if (!hf.preview) f.focus({ preventScroll: true });
+  }
+  function open(k) { page = k; menu = false; draw(); hf.announce(M.find((m) => m[0] === k)[1]); }
+  function toMenu() { menu = true; mi = M.findIndex((m) => m[0] === page); mark(); }
+  function drawFilm() { const live = film >= 100, on = mine.includes(film); $('film').setAttribute('aria-label', T(film)); $('film').innerHTML = `<div><h1>${T(film)}</h1><p>${live ? 'On now, until 9:00' : `${2019 + film % 7} · ${88 + film * 3} minutes · from age ${film % 3 * 6}`}</p><p class="t">${live ? 'You can go back to the start.' : 'A quiet story about people who meet again after many years.'}</p><div class="atv-acts"><button type="button" class="atv-btn" data-a="play">${live ? 'Watch now' : [2, 9, 5].includes(film) ? 'Carry on from 0:34' : 'Play'}</button><button type="button" class="atv-btn" data-a="list">${on ? 'Take off my list' : 'Add to my list'}</button></div></div>${art(film)}`; }
+  function toast(t) { $('toast').textContent = t; $('toast').hidden = false; hf.announce(t); clearTimeout(tt); tt = setTimeout(() => { $('toast').hidden = true; }, 4000); }
+  function ok() {
+    if (film !== null) { if (fi === 0) return toast(`Playing ${T(film)}`); const i = mine.indexOf(film); if (i < 0) mine.unshift(film); else mine.splice(i, 1); toast(i < 0 ? 'Added to my list' : 'Taken off my list'); drawFilm(); return mark(); }
+    if (menu) return open(M[mi][0]);
+    const r = rows(); if (!r.length) return open(page === 'settings' ? 'home' : 'films');
+    film = r[p().r][1][col()]; fi = 0; drawFilm(); mark();
+  }
+  function back() {
+    if (film !== null) { film = null; return draw(); }
+    if (!menu) return toMenu();
+    if (page !== 'home') return open('home');
+    toast('Press the Home button to leave the app');
+  }
+  function move(k) {
+    if (film !== null) { if (k === 'ArrowDown') fi = 1; if (k === 'ArrowUp') fi = 0; return mark(); }
+    if (menu) { if (k === 'ArrowDown') mi = Math.min(M.length - 1, mi + 1); if (k === 'ArrowUp') mi = Math.max(0, mi - 1); if (k === 'ArrowRight') menu = false; return mark(); }
+    const r = rows(), s = p(); if (k === 'ArrowLeft' && (!r.length || !col())) return toMenu(); if (!r.length) return;
+    if (k === 'ArrowLeft') s.c[s.r] = col() - 1; if (k === 'ArrowRight') s.c[s.r] = Math.min(r[s.r][1].length - 1, col() + 1);
+    if (k === 'ArrowDown') s.r = Math.min(r.length - 1, s.r + 1); if (k === 'ArrowUp') s.r = Math.max(0, s.r - 1); mark();
+  }
+  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (/^Arrow/.test(e.key)) { e.preventDefault(); move(e.key); } else if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) ok(); } else if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); back(); } });
+  $('app').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return void (menu && e.target === $('shade') && (menu = false, mark())); const d = b.dataset; if (d.i) { mi = +d.i; menu = true; } else if (d.r) { p().r = +d.r; p().c[d.r] = +d.c; } else if (d.a) fi = d.a === 'play' ? 0 : 1; ok(); });
+  hf.on('voice', (t) => { const w = t.toLowerCase().replace(/^(go to|open|show me|show|play|find|search for|search)\s+/, '').trim(), m = M.find((x) => w === x[1].toLowerCase() || w === x[0]); film = null; if (m) return open(m[0]); word = w; found = [...F.keys()].filter((i) => F[i].toLowerCase().includes(w)).concat([...L.keys()].filter((i) => L[i].toLowerCase().includes(w)).map((i) => i + 100)); pos.search = null; open('search'); hf.announce(found.length ? `${found.length} found for ${w}` : `Nothing called ${w}`); });
+  if (hf.preview) { p().c[0] = 1; menu = true; mi = 3; let n = 0; if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; [() => move('ArrowUp'), () => move('ArrowUp'), ok, () => move('ArrowRight'), () => move('ArrowLeft'), toMenu, () => move('ArrowDown'), () => move('ArrowDown')][n++ % 8](); }, 1400); }
+  draw();
+})();
+</script>
+</body>
+</html>

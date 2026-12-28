@@ -4,7 +4,7 @@
 One project fills the window; go on with arrows, keys or a swipe.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Photographers, film makers, interiors and fashion: a few excellent large pictures.
 - Avoid when: People need to compare, look for one kind of work, or have a slow line.
@@ -29,11 +29,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The first and best picture is there at once.
 2. Press Next, the Right arrow key, or swipe left: the next one fades in.
-3. Press “About this project”: the panel opens, and the picture moves over so that nothing of interest is behind it. Press a small picture to put it on the stage.
+3. Press “About this project”: the panel opens, and the picture moves over, with a 20 px gap, so that nothing of it is behind the panel. Press a small picture to put it on the stage.
 4. Go on with the panel open: it changes with the slide.
 5. Press “All projects” to see everything, and press one to jump there.
 6. After the last project Next leads to contact, not back to the first.
-7. “Ask about your project” opens a small window: name, email, an optional text, and the projects already opened, as tokens that can be taken off. The slide you are on is already among them.
+7. “Ask about your project” opens a small window: name, email, an optional text, and the last five projects you opened, as tokens that can be taken off. What you typed is still there if you close it and come back. The slide you are on is already among them.
 
 ## Behaviour
 
@@ -93,3 +93,12 @@ The picture fills the screen, cropped around the point you chose for it. The who
 - [Full-width visual story (scrollytelling)](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/full-width-visual-story.md) in Article and blog post pages: One large picture stays and changes while short texts scroll over it.
 - [Previous and next record](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
 - [Photo-led one-page site](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/photo-led-one-page-site.md) in Small business website pages: Large photos of the place and the work, with a booking bar that stays in view.
+
+## Tested by agents, not by people
+
+- Feel: Each job gets the whole window; looking is a pleasure, looking for something is slow.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5 of 7
+- Easy: Writing about the job on screen took one press, and it was already attached; The arrow keys, swipes and both ends behaved; the About panel stays open from slide to slide
+- Hard: Five presses to see six jobs, unless you find All projects; Cost and result are behind About on every slide; On a phone the wide library picture shows one of its three seats
+- Still open: Wide pictures lose more than half on a phone until the whole-picture button is pressed
+- Verdict: ship-with-caveats

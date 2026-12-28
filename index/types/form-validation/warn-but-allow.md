@@ -93,7 +93,7 @@ The last bills come above the form. The box is as wide as the field and its two 
 ## Tested by agents, not by people
 
 - Feel: It asks a fair question, shows the usual figure, and takes yes for an answer.
-- Reached 10 of 10 goals, 1.7 presses on average, ease 6.8 of 7
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.8 of 7
 - Easy: Both buttons name the amount, so the choice is read off the button; The last bills are beside the question; A true error looks clearly different and has no Keep
 - Hard: Save does not go through while a question is open, so it is not free of friction; The product has to know what is usual
 - Verdict: ship

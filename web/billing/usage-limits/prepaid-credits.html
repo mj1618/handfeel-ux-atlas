@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepaid credit with auto top-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .ui-page { max-width: 944px; margin-inline: auto; width: 100%; }
+  .ui-pagehead > .ui-pagehead__title { flex: 1 1 260px; }
+  .ui-pagehead__lead { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+  .bar { position: relative; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+  .bar > i { display: block; height: 100%; min-width: 0; transition: width var(--dur-3) var(--ease-out); }
+  .bar .is-used { background: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+  .bar .is-warn { background: var(--warn); } .bar .is-bad { background: var(--bad); } .bar .is-new { background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+  @media (forced-colors: active) { .bar { border: 1px solid; } .bar > i { background: Highlight; } }
+  .bal { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4) var(--sp-8); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .bal b { display: block; font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.022em; font-variant-numeric: tabular-nums; } .bal .lab { color: var(--text-muted); } .bal .say { margin-top: 2px; text-wrap: pretty; }
+  .bal.is-bad b { color: var(--bad); } .bal.is-warn b { color: var(--warn); }
+  .auto { display: grid; gap: var(--sp-4); padding-block: var(--sp-2); } .auto .ui-choice { align-items: center; } .auto h2 { display: block; }
+  .rule { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) 10px; } .rule label { display: contents; } .rule .ui-control { width: 104px; flex: none; }
+  .mo { display: none; }
+  .auto .next { color: var(--text-muted); text-wrap: pretty; } .auto .ui-error { margin: 0; }
+  .hist td:last-child, .hist th:last-child { width: 140px; } .in { font-weight: var(--fw-strong); }
+  .pick .ui-choice { align-items: center; } .pick .ui-choice > .ui-num { font-weight: var(--fw-strong); min-width: 72px; } .pick .ui-choice > .ui-small { flex: 1; text-align: right; color: var(--text-muted); }
+  @media (max-width: 640px) { .mo { display: inline; } .rule .wide { display: none; } .bal { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .bal .ui-btn { width: 100%; } .rule > span { flex: 1 1 auto; } .rule label { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); width: 100%; } .rule .ui-control { width: 128px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" id="me" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#billing">Billing</a></li><li aria-current="page">Credit</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Credit</h1></div>
+    <p class="ui-pagehead__lead">You pay in advance for text reminders and for automation runs above 5,000. Your plan is paid separately.</p>
+  </header>
+  <div id="note" tabindex="-1" hidden></div>
+  <section class="bal" id="bal" aria-label="Credit left"><div><p class="lab">Credit left</p><b id="sum"></b><p class="say" id="say"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="add" id="more">Add credit</button></section>
+  <section class="auto" aria-labelledby="auto-t">
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><h2 id="auto-t">Auto top-up</h2><span class="ui-small ui-muted">Adds credit from your card before it runs out</span></span></label>
+    <form class="ui-stack" id="rules" novalidate>
+      <div class="rule"><label><span>When credit is below</span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" id="low" autocomplete="off"></span></label><label><span>add</span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" id="plus" autocomplete="off"></span></label><label><span><span class="wide">but at most</span><span class="mo">each month at most</span></span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" id="max" autocomplete="off"></span></label><span class="wide">a month</span></div>
+      <p class="ui-error" id="err" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+      <p class="next" id="next"></p>
+      <div class="ui-row" id="acts" hidden><button class="ui-btn ui-btn--primary">Save top-up</button><button class="ui-btn" type="button" id="undo">Discard</button></div>
+    </form>
+  </section>
+  <section aria-labelledby="h-t"><div class="ui-heading ui-heading--rule"><h2 id="h-t">In and out</h2></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow hist"><thead><tr><th>Date</th><th>What</th><th class="is-num">Amount</th><th class="is-num">Credit after</th></tr></thead><tbody id="hist"></tbody></table></div><p class="ui-muted" id="none" hidden>Nothing yet. Every top-up and every day of use is listed here.</p></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="add" aria-labelledby="add-t">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="add-t">Add credit</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-choices ui-choices--list pick" role="radiogroup" aria-label="Amount" id="packs"></div>
+    <div class="ui-field" id="own-f" hidden><label class="ui-label" for="own">Other amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="own" inputmode="decimal" autocomplete="off" aria-describedby="own-h"><span class="ui-control__affix">AUD</span></div><p class="ui-help" id="own-h">From $10 to $500</p></div>
+    <p class="ui-small ui-muted" id="fine"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pay"></button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, MONTHS } = ui.date, day = (n) => { const d = addDays(today(), n); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const num = (n) => Math.round(n).toLocaleString('en-AU'), money = (n) => ui.money(n), some = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
+const RESET = 12; // 9 January, counted from today, 28 December
+const TEXT = .08, r2 = (n) => Math.round(n * 100) / 100;
+let S, pace, bal, on, rule, card, topped, waiting, hist;
+// pace: text reminders a day. Extra runs start when the 5,000 in the plan are used, about 31 December
+const spend = (n) => pace * TEXT * n + 2.2 * Math.max(0, n - 820 / 220), until = (sum) => { for (let n = 0; n < 60; n++) if (spend(n + 1) > sum) return n; return 60; };
+const lasts = (sum) => { const n = until(sum); return n >= 60 ? 'for more than two months' : n ? `until about ${day(n)}` : 'only for today'; };
+const parse = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+\.?\d{0,2}$/.test(s) ? +s : NaN; };
+const short = (n) => money(n).replace('.00', '');
+function start(s) {
+  S = s; pace = ({ low: 530, empty: 550, declined: 510, 'monthly-max': 1506 }[s] ?? 386) / 19; bal = { low: 4.16, empty: 0, declined: 8.32, 'monthly-max': 7.2, first: 0 }[s] ?? 18.4; on = !['low', 'empty', 'first'].includes(s); rule = { low: 10, plus: 40, max: 120 }; card = 'Visa ending 4471'; topped = s === 'monthly-max' ? 120 : 0; waiting = s === 'empty' ? 14 : 0;
+  hist = []; if (s !== 'first') {
+    const line = (d, n) => [d, `${num(n)} text reminders`, -n * TEXT]; let l;
+    if (s === 'monthly-max') l = [line('27 December', 96), line('22 to 26 December', 420), ['21 December', 'Auto top-up, Visa ending 4471', 40], line('16 to 20 December', 500), ['15 December', 'Auto top-up, Visa ending 4471', 40], line('11 to 14 December', 490), ['10 December', 'Auto top-up, Visa ending 4471', 40]];
+    else l = [line('27 December', 22), line('26 December', 14), line('25 December', 3), line('24 December', 31), line('9 to 23 December', { low: 460, empty: 480, declined: 440 }[s] ?? 316), ['8 December', on ? 'Auto top-up, Visa ending 4471' : 'Added by Imogen Kaur, Visa ending 4471', 40], line('7 December', 18)];
+    if (s === 'declined') l.unshift(['27 December', 'Auto top-up declined, Visa ending 4471', 0]);
+    let b = bal; hist = l.map(([d, w, a]) => { const r = [d, w, a, b]; b = r2(b - a); return r; });
+  }
+  note(); if (s === 'low') note('warn', 'alert', 'Your credit runs out soon', 'At zero, text reminders and extra automation runs stop. Email reminders go on.');
+  if (s === 'empty') note('bad', 'x-circle', 'Text reminders stopped today at 10:40 am', 'There is no credit left. 14 reminders are waiting and go out as soon as you add credit. Boards, tasks and email reminders work as usual.');
+  if (s === 'declined') note('bad', 'x-circle', 'Auto top-up did not work', `Your bank declined Visa ending 4471 yesterday. Nothing was charged. Your credit lasts ${lasts(bal)}.`, '<button class="ui-btn" id="retry">Try the card again</button>');
+  if (s === 'monthly-max') note('warn', 'alert', 'Auto top-up has reached $120 this month', 'Nothing more is added before 9 January. Add credit yourself, or raise the most it may add.');
+  fields(); draw();
+}
+function note(kind, icon, title, text, btn = '') { const n = $('#note'); n.hidden = !title; n.innerHTML = title ? `<div class="ui-alert ui-alert--${kind}"><i data-ui-icon="${icon}"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div>${btn}</div>` : ''; }
+function fields() { for (const k of ['low', 'plus', 'max']) { $(`#${k}`).value = rule[k]; $(`#${k}`).removeAttribute('aria-invalid'); } $('#err').hidden = true; }
+const typed = () => ({ low: parse($('#low').value), plus: parse($('#plus').value), max: parse($('#max').value) });
+function draw() {
+  $('#sum').textContent = money(bal); $('#bal').className = `bal${bal <= 0 && S !== 'first' ? ' is-bad' : bal < 10 && S !== 'first' ? ' is-warn' : ''}`;
+  $('#say').textContent = S === 'first' && !bal ? 'Text reminders start when you add credit.' : bal <= 0 ? 'Nothing that costs credit is running.' : `About ${num(bal / TEXT)} text reminders. At this pace it lasts ${lasts(bal)}${on && S !== 'declined' && topped + rule.plus <= rule.max ? ' without a top-up' : ''}.`;
+  $('#auto').checked = on; $('#rules').hidden = !on; next();
+  $('#hist').innerHTML = hist.map(([d, w, a, b]) => `<tr><td data-m="meta" class="ui-num">${d}</td><td data-m="title">${w}</td><td class="is-num${a > 0 ? ' in' : ''}" data-m="end">${a ? (a > 0 ? '+' : '') + money(a) : 'Not charged'}</td><td class="is-num" data-m="meta-end">${money(b)}</td></tr>`).join(''); $('#wrap').hidden = !hist.length; $('#none').hidden = !!hist.length;
+}
+function next() {
+  const t = typed(), ok = t.low >= 0 && t.plus >= 10 && t.max >= t.plus, room = t.max - topped, changed = on && ['low', 'plus', 'max'].some((k) => t[k] !== rule[k]); $('#acts').hidden = !changed;
+  const n = until(Math.max(0, bal - t.low)); $('#next').hidden = !ok;
+  $('#next').textContent = room < t.plus ? `${short(topped)} was added this month, so there is no top-up before 9 January.` : `${S === 'declined' ? 'We try again when you change the card or press the button above.' : bal < t.low ? `${changed ? 'As soon as you save' : 'Now'}, ${money(t.plus)} is added.` : `Next one ${n < 60 ? `about ${day(n)}` : 'in more than two months'}, ${money(t.plus)} from ${card}.`} ${topped ? `${short(topped)} was added this month.` : ''}`;
+}
+function check() { const t = typed(), bad = !(t.low >= 0) ? ['low', 'Enter an amount like 10'] : !(t.plus >= 10) ? ['plus', 'Add at least $10 each time'] : !(t.max >= t.plus) ? ['max', `The most for a month must be ${short(t.plus)} or more`] : null; for (const k of ['low', 'plus', 'max']) bad?.[0] === k ? $(`#${k}`).setAttribute('aria-invalid', 'true') : $(`#${k}`).removeAttribute('aria-invalid'); $('#err').hidden = !bad; if (bad) $('#err span').textContent = bad[1]; return bad; }
+function put(sum, what) { const sent = waiting; bal = r2(bal + sum); hist.unshift(['Today', what, sum, bal]); if (sent) { bal = r2(bal - sent * TEXT); hist.unshift(['Today', `${sent} text reminders that were waiting`, -sent * TEXT, bal]); waiting = 0; } return sent; }
+function refill() { if (on && S !== 'declined' && bal < rule.low && topped + rule.plus <= rule.max) { topped += rule.plus; const sent = put(rule.plus, `Auto top-up, ${card}`); note('good', 'check-circle', `${money(rule.plus)} was added`, `From ${card}, because your credit was below ${short(rule.low)}.${sent ? ` ${sent} waiting reminders were sent.` : ''}`); } }
+function amount() { const v = $('[name=sum]:checked')?.value; return v === 'own' ? parse($('#own').value) : +v; }
+function label() { const a = amount(), own = $('[name=sum]:checked').value === 'own'; $('#own-f').hidden = !own; $('#pay').textContent = a >= 10 && a <= 500 ? `Pay ${money(a)}` : 'Pay'; }
+
+document.addEventListener('ui:state', () => start(ui.state));
+$('#auto').addEventListener('change', (e) => { on = e.target.checked; fields(); if (on) { ui.toast(`Auto top-up is on: ${short(rule.plus)} below ${short(rule.low)}, at most ${short(rule.max)} a month`, { kind: 'good', action: 'Undo', onAction() { on = false; draw(); } }); } else ui.toast('Auto top-up is off', { action: 'Undo', onAction() { on = true; draw(); } }); draw(); });
+$('#rules').addEventListener('input', () => { if (!$('#err').hidden) check(); next(); });
+$('#rules').addEventListener('submit', (e) => { e.preventDefault(); const bad = check(); if (bad) return $(`#${bad[0]}`).focus(); rule = typed(); if (S === 'monthly-max' && topped + rule.plus <= rule.max) note(); refill(); fields(); draw(); $('#plus').focus({ preventScroll: true }); ui.toast('Auto top-up saved', { kind: 'good' }); });
+$('#undo').addEventListener('click', () => { fields(); next(); $('#low').focus(); });
+$('#add').addEventListener('ui:open', () => { $('#packs').innerHTML = [20, 50, 100].map((n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="sum" value="${n}"${n === 50 ? ' checked' : ''}><span class="ui-num">${short(n)}</span><span class="ui-small">Lasts ${lasts(bal + n - waiting * TEXT)}</span></label>`).join('') + '<label class="ui-choice"><input class="ui-radio" type="radio" name="sum" value="own"><span>Other amount</span></label>'; $('#fine').textContent = `Charged now to ${card}. Credit stays valid for 12 months.${waiting ? ` ${waiting} waiting reminders go out straight away, for ${money(waiting * TEXT)}.` : ''}`; $('#own').value = ''; $('#own').removeAttribute('aria-invalid'); label(); });
+$('#add').addEventListener('input', (e) => { label(); if (e.target.value === 'own' && e.target.name === 'sum') $('#own').focus(); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.hasAttribute('aria-busy')) return;
+  if (b.id === 'pay') { const a = amount(); if (!(a >= 10 && a <= 500)) { $('#own').setAttribute('aria-invalid', 'true'); $('#own').focus(); return; } b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); const sent = put(a, `Added by Imogen Kaur, ${card}`); if (S === 'first' || S === 'empty' || S === 'low') S = 'enough'; ui.close('add'); draw(); note('good', 'check-circle', `${money(a)} was added`, `${sent ? `${sent} waiting reminders were sent. ` : ''}Your credit lasts ${lasts(bal)}.${on ? '' : ' Turn on auto top-up and you need not think of it again.'}`); $('#note').focus(); }, 700); }
+  if (b.id === 'retry') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { S = 'enough'; refill(); draw(); $('#note').focus(); }, 900); }
+});
+</script>
+</body>
+</html>

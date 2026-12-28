@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank reconciliation workspace</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1264px; width: 100%; margin-inline: auto; } .page > * { min-width: 0; }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-muted); overflow-wrap: anywhere; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+  .linkish { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; border-radius: 4px; } .linkish:hover { text-decoration-color: currentColor; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (max-width: 640px) { .linkish { min-height: 44px; } }
+  /* ---- this option ---- */
+  .page { gap: 16px; padding-bottom: 88px; } .period { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+  .tally { position: sticky; top: 0; z-index: 4; display: grid; grid-template-columns: repeat(3, auto) minmax(180px, 1fr); gap: 0 40px; align-items: center; padding: 10px 0; margin: 0; background: var(--surface); border-block: 1px solid var(--line); } .tally div { display: grid; min-width: 0; } .tally dt { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .tally dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; font-variant-numeric: tabular-nums; white-space: nowrap; } .tally .prog { justify-self: end; width: min(100%, 280px); gap: 6px; } .tally .prog p { margin: 0; display: flex; justify-content: space-between; font-size: var(--fs-13); } .tally .prog b { font-weight: var(--fw-strong); }
+  .cols, .line { display: grid; grid-template-columns: 60px minmax(0, 1.05fr) 104px 104px minmax(0, 1.35fr) 92px; } .cols { padding: 0 0 6px; font-size: var(--fs-13); color: var(--text-muted); border-bottom: 1px solid var(--line-press); } .cols > *, .line > * { padding-inline: 8px; min-width: 0; } .cols > :first-child, .line > :first-child { padding-left: 12px; } .cols .r, .line .r { text-align: right; } .cols > :nth-child(5), .line > .book { padding-left: 24px; }
+  .lines { list-style: none; margin: 0; padding: 0; } .lines > li { border-bottom: 1px solid var(--line); scroll-margin-block: 84px 80px; } .line { min-height: 44px; align-items: center; cursor: pointer; } .line:hover { background: var(--wash-1); } .is-cur > .line { background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); }
+  .line .when { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .line .pay { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); } .line .book { display: flex; gap: 0 10px; align-items: baseline; align-self: stretch; align-items: center; border-left: 1px solid var(--line-press); white-space: nowrap; } .line .book > span { overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; } .line .book small { flex: 1 10 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-13); color: var(--text-muted); } .line .act { text-align: right; padding-right: 4px; } .line .act .ui-btn { width: 76px; }
+  .is-done > .line :is(.pay, .sum, .book) { color: var(--text-muted); font-weight: var(--fw-regular); } .is-done .book .ui-icon { color: var(--good); flex: none; } .ask { color: var(--warn); }
+  .panel { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 8px 0; padding: 12px 0 20px; background: var(--wash-accent); box-shadow: inset 2px 0 var(--accent); } .panel > * { min-width: 0; } .panel .from { padding: 4px 12px 0 80px; display: grid; gap: 6px; align-content: start; font-size: var(--fs-13); } .panel .from p { margin: 0; } .panel .to { padding: 0 12px 0 12px; display: grid; gap: 12px; }
+  .opts { display: grid; gap: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); overflow: hidden; } .opt { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; gap: 2px 12px; align-items: center; padding: 8px 12px; min-height: 44px; cursor: pointer; border-top: 1px solid var(--line); } .opt:first-child { border: 0; } .opt:hover { background: var(--wash-1); } .opt small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .opt .ui-select { min-width: 0; }
+  .go { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .go .rest { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr) 140px 32px; gap: 8px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); } .part:first-child { border: 0; } .part > * { min-width: 0; }
+  .keys { position: fixed; inset: auto 0 0; z-index: 4; display: flex; justify-content: center; gap: 8px 20px; padding: 8px 32px; background: var(--surface); border-top: 1px solid var(--line); font-size: var(--fs-13); color: var(--text-muted); } .keys[hidden] { display: none; } .keys span { display: inline-flex; gap: 6px; align-items: center; }
+  .agree { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 4px 0 8px; } .agree h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); display: flex; gap: 8px; align-items: center; } .agree h2 .ui-icon { color: var(--good); } .agree p { margin: 2px 0 0; color: var(--text-muted); } .none { padding: 32px 12px; color: var(--text-muted); }
+  @media (max-width: 860px) {
+    .page { padding-bottom: 40px; } .keys, .cols { display: none; } .tally { top: 56px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; } .tally dd { font-size: 15px; line-height: 22px; } .tally .prog { grid-column: 1 / -1; width: 100%; }
+    .line { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; } .line > .line > * { padding: 0; } .line > :is(.when, .pay, .r, .book, .act) { padding: 0; } .line .pay { grid-area: 1 / 1; } .line .r { grid-row: 1; grid-column: 2; } .line .r:empty { display: none; } .line .out::before { content: "−"; } .line .in::before { content: "+"; } .line .when { grid-area: 2 / 1; padding: 0 !important; } .line .book { grid-area: 3 / 1; border: 0; flex-wrap: wrap; white-space: normal; padding: 4px 0 0 !important; align-items: baseline; } .line .book small { flex: 1 1 100%; white-space: normal; } .line .act { grid-area: 2 / 2 / 4 / 3; align-self: end; } .line .act .ui-btn { min-height: 44px; width: 84px; }
+    .is-cur > .line { padding-inline: 12px; margin-inline: -12px; } .panel { grid-template-columns: minmax(0, 1fr); padding: 0 12px 16px; margin-inline: -12px; gap: 12px; } .panel .from, .panel .to { padding: 0; } .go .ui-btn { min-height: 44px; } .tools .ui-toolbar__end { flex: 1; } .tools .ui-btn { width: 100%; } .lines > li { scroll-margin-block: 190px 16px; }
+  }
+  @media (max-width: 640px) { .opt { grid-template-columns: 20px minmax(0, 1fr) auto; } .opt kbd, .go kbd { display: none; } .part { grid-template-columns: minmax(0, 1fr) 44px; } .part > :first-child { grid-column: 1 / -1; } .tools .ui-tabs { flex: 1 0 100%; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Hollowell Cabinets</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" data-away>Home</a><a class="ui-tab" href="#x" data-away>Invoices</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#top" aria-current="page">Bank</a><a class="ui-tab" href="#x" data-away>Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--5">NH</span><span>Noor</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Hollowell Cabinets</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Invoices</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="file"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#top" aria-current="page" data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="pie"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Reconcile</h1></div><div class="ui-pagehead__lead period"><span>Everyday account 4471</span><span>1 to 27 December 2026</span></div></header>
+  <dl class="tally" id="tally"></dl>
+  <div id="agree" hidden></div>
+  <div class="ui-toolbar tools"><div class="ui-tabs" role="tablist" aria-label="Show"><button class="ui-tab" role="tab" aria-controls="lines" data-value="all">To do <span class="ui-tab__n" id="n-all"></span></button><button class="ui-tab" role="tab" aria-controls="lines" data-value="need">Need a look <span class="ui-tab__n" id="n-need"></span></button><button class="ui-tab" role="tab" aria-controls="lines" data-value="wait">Asked Ruth <span class="ui-tab__n" id="n-wait"></span></button><button class="ui-tab" role="tab" aria-controls="lines" data-value="done">Done <span class="ui-tab__n" id="n-done"></span></button></div>
+    <div class="ui-toolbar__end"><button class="ui-btn ui-btn--primary" id="bulk"></button></div></div>
+  <section aria-label="Bank lines"><div class="cols" id="cols" aria-hidden="true"><span>Date</span><span>From the bank</span><span class="r">Out</span><span class="r">In</span><span>In your books</span><span></span></div><ul class="lines" id="lines"></ul></section>
+</main>
+<div class="keys" aria-hidden="true"><span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> move</span><span><kbd class="ui-kbd">Enter</kbd> OK and next</span><span><kbd class="ui-kbd">1</kbd> to <kbd class="ui-kbd">4</kbd> choose</span><span><kbd class="ui-kbd">S</kbd> split</span><span><kbd class="ui-kbd">A</kbd> ask Ruth</span><span><kbd class="ui-kbd">Z</kbd> undo</span></div>
+<script>
+// Hollowell Cabinets makes kitchens, five people. Ruth owns it, Noor keeps the books on Mondays. Today is Monday 28 December 2026.
+// All options show the same bank balance, invoices and bills.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, money = ui.money, D = ui.date, sumOf = (a, f = (x) => x) => Math.round(a.reduce((t, x) => t + f(x), 0) * 100) / 100;
+const dm = (iso) => D.text(D.fromIso(iso), false), dow = (iso) => D.DAYS[D.fromIso(iso).getDay()], wdm = (iso) => `${dow(iso).slice(0, 3)} ${dm(iso)}`, plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const TODAY = D.iso(D.today()), daysTo = (iso) => Math.round((D.fromIso(iso) - D.fromIso(TODAY)) / 864e5);
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+
+const BANK = 24860.35, ACCTS = ['Bank fees', 'Cleaning and waste', 'Drawings, Ruth', 'Fuel', 'Insurance', 'Interest earned', 'Marketing', 'Materials', 'Office and post', 'Parking and tolls', 'Rent', 'Software', 'Staff meals', 'Tools', 'Van repairs', 'Work clothes'];
+const LINES = [], add = (day, p, code, s, book, why, opts) => LINES.push({ d: `2026-12-${String(day).padStart(2, '0')}`, p, code, s, book, why, opts });
+// 41 lines the books already know
+const inv = (day, p, no, s) => add(day, p, `${p.toUpperCase().slice(0, 18)} ${no.replace('-', '')}`, s, `${no}, ${p}`, 'Same amount, and the number is in the bank text');
+const bill = (day, p, no, s) => add(day, p, `${p.toUpperCase().slice(0, 18)} ${no}`, -s, `Bill ${no}, ${p}`, 'Same amount and name'), usual = (day, p, code, s, acct, n) => add(day, p, code, -s, acct, `Same as the last ${n} times`);
+bill(1, 'Linden Street Property', 'DEC', 3300); inv(1, 'Ashgrove Dental', 'INV-191', 7480); usual(1, 'Orchard Fuel', 'ORCHARD FUEL 0417 COBURG', 84.2, 'Fuel', 31); usual(2, 'Citypass Tolls', 'CITYPASS AUTO TOPUP', 50, 'Parking and tolls', 18); bill(2, 'Northside Timber', 'NT-5402', 3186.4);
+add(3, 'Pay, five people', 'PAYROLL 03DEC', -9850, 'Pay run, 3 December', 'Same amount and date'); usual(3, 'Draftline', 'DRAFTLINE SOFTWARE', 74, 'Software', 11); bill(3, 'Deskline Phone and Internet', 'D-0137', 129); inv(4, 'Sandpiper Cafe Group', 'INV-193', 3465); usual(4, 'Orchard Fuel', 'ORCHARD FUEL 0417 COBURG', 91.75, 'Fuel', 32);
+bill(7, 'Coatwell Finishing', 'CF-861', 1144); inv(7, 'Bluebell Early Learning', 'INV-195', 1078); usual(7, 'Citypass Tolls', 'CITYPASS AUTO TOPUP', 50, 'Parking and tolls', 19); add(8, 'Transfer to Tax savings', 'INTERNET TRANSFER 8820', -2000, 'Transfer to Tax savings', 'The same amount arrived there that day'); bill(8, 'Brimbank Hardware', '1154', 388.6); usual(9, 'Orchard Fuel', 'ORCHARD FUEL 0417 COBURG', 186.4, 'Fuel', 33); inv(9, 'Regional Institute for Adult Education and Training', 'INV-196', 6050);
+usual(10, 'Paperbark Accounts', 'PAPERBARK MONTHLY', 62, 'Software', 14); bill(10, 'Northside Timber', 'NT-5438', 2745.9); inv(11, 'Priya and Tom Lockyer', 'INV-197', 1320); usual(11, 'Union Street Parking', 'UNION ST PARKING', 12, 'Parking and tolls', 9); usual(14, 'Orchard Fuel', 'ORCHARD FUEL 0417 COBURG', 88.1, 'Fuel', 34); usual(14, 'Citypass Tolls', 'CITYPASS AUTO TOPUP', 50, 'Parking and tolls', 20); inv(15, 'Marchbanks Catering', 'INV-199', 935);
+bill(15, 'Kestrel Insurance', 'K-2170', 412.5); bill(16, 'Stoneline Benchtops', 'SB-297', 3960); usual(16, 'Union Street Parking', 'UNION ST PARKING', 12, 'Parking and tolls', 10); add(17, 'Pay, five people', 'PAYROLL 17DEC', -9850, 'Pay run, 17 December', 'Same amount and date'); inv(17, 'Ashgrove Dental', 'INV-200', 8250); bill(18, 'Brimbank Hardware', '1181', 274.35); usual(18, 'Orchard Fuel', 'ORCHARD FUEL 0417 COBURG', 79.6, 'Fuel', 35);
+inv(18, 'Bellbird Primary School', 'INV-202', 5225); bill(21, 'Coatwell Finishing', 'CF-870', 990); usual(21, 'Citypass Tolls', 'CITYPASS AUTO TOPUP', 50, 'Parking and tolls', 21); inv(22, 'Second Street Bakery', 'INV-209', 2090); usual(22, 'Union Street Parking', 'UNION ST PARKING', 18, 'Parking and tolls', 11); usual(23, 'Orchard Fuel', 'ORCHARD FUEL 0417 COBURG', 93.45, 'Fuel', 36); usual(23, 'Cleanaway North', 'CLEANAWAY NORTH DEC', 148.5, 'Cleaning and waste', 12);
+add(24, 'Petrel Insurance', 'PETREL INS PAYMENTS', 4620, 'INV-206, Petrel Insurance', 'Same amount and name'); add(24, 'Account fee', 'MONTHLY ACCOUNT FEE', -10, 'Bank fees', 'Same as the last 24 times'); bill(24, 'Northside Timber', 'NT-5490', 1870.25);
+const SURE = LINES.length; // 22 that somebody has to look at
+const guess = (day, p, code, s, a, b) => add(day, p, code, s, a, 'First payment to them, so this is a guess', [{ t: a, sub: 'The best guess from the name' }, { t: b }]);
+guess(2, 'Moreton Glass', 'MORETON GLASS PRESTON', -412.5, 'Materials', 'Tools'); guess(3, 'Swiftpost', 'SWIFTPOST COBURG 3058', -38.2, 'Office and post', 'Marketing');
+add(4, 'Deskline Phone and Internet', 'DESKLINE PH NET D-0137', -129, null, 'Looks charged twice', [{ t: 'Money to come back from Deskline', sub: 'Bill D-0137 was already paid on 3 December' }, { t: 'Office and post', sub: 'If it is a different service' }]);
+guess(7, 'Inkwell Print', 'INKWELL PRINT PTY', -132, 'Marketing', 'Office and post');
+add(8, 'Bellbird Primary School', 'BELLBIRD PS ACCTS', 704, null, 'Two invoices fit', [{ t: 'INV-194, art room hooks', sub: 'Sent 9 November, due 9 December', n: 704 }, { t: 'INV-198, library step stools', sub: 'Sent 20 November, due 20 December', n: 704 }]);
+guess(9, 'Merri Tool Shed', 'MERRI TOOL SHED 22', -96.9, 'Tools', 'Materials');
+add(10, 'CityWide Motors', 'CITYWIDE MOTORS INV 7741', -1180, null, 'Nothing found', [{ t: 'Van repairs', sub: 'All of it' }, { t: 'Drawings, Ruth', sub: 'All of it' }]);
+add(10, 'Tern Travel', 'TERN TRAVEL OCT WORK', 1386, null, '$54.00 less than INV-192', [{ t: 'INV-192, and leave $54.00 owing', sub: 'Tern Travel still owes the rest', n: 1440 }, { t: 'INV-192, and write off $54.00', sub: 'Goes to Bank fees', n: 1440 }]);
+guess(11, 'Sparrow Cafe', 'SPARROW CAFE 118', -42.5, 'Staff meals', 'Drawings, Ruth'); add(12, 'Harbour Marine', 'HARBOUR MARINE WILLIAMST', -240, null, 'Nothing found', []);
+add(14, 'Brimbank Hardware', 'BRIMBANK HARDWARE NOV ACCT', -1912.35, null, 'Three bills add up', [{ t: 'Bills 1162, 1171 and 1178', sub: '$640.20 + $518.75 + $753.40', n: 1912.35 }, { t: 'Materials', sub: 'Without a bill' }]);
+guess(15, 'Safeline Boots', 'SAFELINE BOOTS THOMASTN', -189, 'Work clothes', 'Tools'); guess(16, 'Allied Locks', 'ALLIED LOCKS', -57.3, 'Materials', 'Tools'); add(16, 'Cash machine', 'ATM 0092 SYDNEY RD', -200, null, 'Nothing found', []);
+guess(17, 'Coburg Transfer Station', 'MERRI-BEK WASTE', -61, 'Cleaning and waste', 'Materials'); guess(18, 'Lumen Lighting', 'LUMEN LIGHTING ONLINE', -342, 'Materials', 'Tools'); guess(21, 'Merri Timber Yard', 'MERRI TIMBER YARD', -214.9, 'Materials', 'Tools'); add(21, 'Deposit', 'DEP 44120 BRANCH 0311', 350, null, 'Nothing found', []);
+guess(22, 'Vale Flowers', 'VALE FLOWERS', -85, 'Marketing', 'Drawings, Ruth'); guess(22, 'Foam and Fabric House', 'FOAM FABRIC HOUSE', -74, 'Materials', 'Tools'); guess(23, 'Fairfield Bakehouse', 'FAIRFIELD BAKEHOUSE', -68.4, 'Staff meals', 'Drawings, Ruth'); guess(24, 'Interest', 'CREDIT INTEREST', 6.12, 'Interest earned', 'Bank fees');
+LINES.forEach((l, i) => { l.id = i + 1; l.sure = i < SURE; l.pick = l.opts?.length && l.book ? 0 : null; }); LINES.sort((a, b) => a.d.localeCompare(b.d) || a.id - b.id);
+let tab = 'all', cur = null, open = false, held = new Set(), log = [], last = 0;
+const get = (id) => LINES.find((l) => l.id === +id), ready = (l) => l.split ? rest(l) === 0 && l.split.every((p) => p.a) : l.sure || l.pick !== null, rest = (l) => sumOf([Math.abs(l.s), ...l.split.map((p) => -p.n)]);
+const words = (l) => l.split ? l.split.map((p) => `${p.a} ${money(p.n, '')}`).join(', ') : l.sure ? l.book : l.pick === 'x' ? l.other : l.pick !== null ? l.opts[l.pick].t : null;
+const inTab = (l) => tab === 'done' ? l.done : l.done || (l.ask && tab !== 'wait') ? held.has(l.id) : tab === 'all' ? true : tab === 'need' ? !l.sure : !!l.ask;
+const view = () => LINES.filter(inTab), todo = () => view().filter((l) => !l.done && !(l.ask && tab !== 'wait'));
+
+function head() {
+  const leftL = LINES.filter((l) => !l.done), diff = sumOf(leftL, (l) => l.s), n = LINES.length - leftL.length;
+  $('#tally').innerHTML = `<div><dt>Bank, 27 Dec</dt><dd>${money(BANK)}</dd></div><div><dt>Your books</dt><dd>${money(sumOf([BANK, -diff]))}</dd></div><div><dt>Difference</dt><dd>${money(diff)}</dd></div><div class="prog"><p><b>${leftL.length ? `${leftL.length} left` : 'Nothing left'}</b><span class="ui-muted">${n} of ${LINES.length} done</span></p><progress class="ui-progress" max="${LINES.length}" value="${n}" aria-label="Lines done"></progress></div>`;
+  $('#n-all').textContent = LINES.filter((l) => !l.done && !l.ask).length; $('#n-need').textContent = LINES.filter((l) => !l.done && !l.ask && !l.sure).length; $('#n-wait').textContent = LINES.filter((l) => !l.done && l.ask).length; $('#n-done').textContent = n;
+  const s = LINES.filter((l) => l.sure && !l.done).length; $('#bulk').hidden = !s || tab !== 'all'; $('#bulk').textContent = `OK ${s === 1 ? 'the sure match' : `all ${s} sure matches`}`;
+  const all = !leftL.length; $('.keys').hidden = all; $('#agree').hidden = !all; if (all && !$('#agree').innerHTML) $('#agree').innerHTML = `<div class="agree"><div><h2 tabindex="-1">${ui.icon('check-circle')}Bank and books agree</h2><p>Both say ${money(BANK)} on 27 December. The next lines arrive tomorrow morning.</p></div><button class="ui-btn ui-btn--primary" id="close">Lock up to 27 December</button></div>`;
+  if (!all) $('#agree').innerHTML = '';
+}
+const amount = (l) => `<span class="r sum out">${l.s < 0 ? money(-l.s, '') : ''}</span><span class="r sum in">${l.s > 0 ? money(l.s, '') : ''}</span>`;
+function rowHtml(l) {
+  const w = words(l), isCur = cur === l.id, off = l.done || (l.ask && tab !== 'wait'), n = `${l.p}, ${money(Math.abs(l.s))} ${l.s < 0 ? 'out' : 'in'}`;
+  const book = l.done ? `${ui.icon('check', 'sm')}<span>${esc(w)}</span>` : l.ask ? `<span>Waiting for Ruth</span><small>${esc(l.ask)}</small>` : l.sure ? `<span>${esc(w)}</span><small>${esc(l.why)}</small>` : `<span>${esc(w || l.why)}</span><small>${w ? (l.split || l.pick !== 0 || !l.book ? 'Your choice' : 'Guess') : ''}</small>`;
+  const act = off ? `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-undo="${l.id}" aria-label="Undo ${esc(n)}">Undo</button>` : ready(l) ? `<button class="ui-btn ui-btn--sm" data-ok="${l.id}" aria-label="OK ${esc(n)}, ${esc(w)}">OK</button>` : `<button class="ui-btn ui-btn--sm" data-open="${l.id}" aria-expanded="${isCur && open}" aria-label="Choose for ${esc(n)}">Choose</button>`;
+  return `<li data-id="${l.id}" class="${isCur ? 'is-cur ' : ''}${off ? 'is-done' : ''}"><div class="line"><span class="when">${dm(l.d)}</span><span class="pay">${esc(l.p)}</span>${amount(l)}<span class="book">${book}</span><span class="act">${act}</span></div>${isCur && open && !off ? panel(l) : ''}</li>`;
+}
+function panel(l) {
+  const acct = (v, k, label) => `<span class="ui-select ui-select--sm"><select data-k="${k}" aria-label="${label}"><option value="">Choose an account</option>${ACCTS.map((a) => `<option ${a === v ? 'selected' : ''}>${a}</option>`).join('')}</select></span>`;
+  const from = `<div class="from"><p class="code">${esc(l.code)}</p><p class="ui-muted">${wdm(l.d)}, ${l.s < 0 ? 'paid by card or transfer' : 'received'}</p></div>`;
+  if (l.split) { const r = rest(l); return `<div class="panel">${from}<div class="to"><div class="opts" role="group" aria-label="Split ${money(Math.abs(l.s))}">${l.split.map((p, i) => `<div class="part" data-part="${i}">${acct(p.a, 'a', `Part ${i + 1}, account`)}<div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-k="n" inputmode="decimal" value="${p.n ? money(p.n, '') : ''}" placeholder="0.00" aria-label="Part ${i + 1}, amount"></div>${l.split.length > 2 ? `<button class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--icon" data-droppart="${i}" aria-label="Remove part ${i + 1}"><i data-ui-icon="x sm"></i></button>` : '<span></span>'}</div>`).join('')}</div>
+    <div class="go"><button class="ui-btn ui-btn--sm" data-ok="${l.id}" id="splitOk" ${ready(l) ? '' : 'disabled'}>OK and next</button><button class="ui-btn ui-btn--sm" data-addpart>Add a part</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-unsplit>Do not split</button><span class="rest" id="rest">${restWords(r)}</span></div></div></div>`; }
+  const o = l.sure ? [] : l.opts;
+  return `<div class="panel">${from}<div class="to">${l.sure ? `<p style="margin:4px 0 0">${esc(l.book)}. ${esc(l.why)}.</p>` : `<div class="opts" role="radiogroup" aria-label="What is it?">${o.map((x, i) => `<label class="opt"><input class="ui-radio" type="radio" name="o${l.id}" value="${i}" ${l.pick === i ? 'checked' : ''}><span>${esc(x.t)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span><span class="sum">${x.n ? money(x.n) : ''}</span><kbd class="ui-kbd">${i + 1}</kbd></label>`).join('')}<div class="opt" style="cursor:default"><span></span>${acct(l.pick === 'x' ? l.other : '', 'other', o.length ? 'Another account' : 'Account')}<span></span><kbd class="ui-kbd">${o.length + 1}</kbd></div></div>`}
+    <div class="go">${l.sure ? '' : `<button class="ui-btn ui-btn--sm" data-ok="${l.id}" id="pOk" ${ready(l) ? '' : 'disabled'}>OK and next</button>`}<button class="ui-btn ui-btn--sm" data-split>Split</button>${l.sure ? '<button class="ui-btn ui-btn--sm" data-wrong>Not this</button>' : ''}<button class="ui-btn ui-btn--sm" data-ask>Ask Ruth</button></div></div></div>`;
+}
+const restWords = (r) => r === 0 ? 'Adds up' : r > 0 ? `${money(r)} still to place` : `${money(-r)} too much`;
+function draw() { head(); const v = view(); $('#cols').hidden = !v.length; $('#lines').innerHTML = v.length ? v.map(rowHtml).join('') : `<li class="none" style="border:0">${{ all: LINES.some((l) => l.ask && !l.done) ? 'Only the lines Ruth is looking at are left.' : 'No line is waiting.', need: 'No line needs a look.', wait: 'You have not asked Ruth anything.', done: 'Nothing is done yet.' }[tab]}</li>`; }
+function redrawRow(l) { const li = $(`li[data-id="${l.id}"]`); if (li) li.outerHTML = rowHtml(l); }
+const btn = (id) => $(`li[data-id="${id}"] .act button`);
+function go(id, opt = {}) { const was = cur && get(cur); cur = id ? +id : null; const l = cur && get(cur); open = !!l && (opt.open ?? !l.sure) && !l.done; if (was && was !== l) redrawRow(was); if (l) { redrawRow(l); if (opt.focus !== false) btn(cur)?.focus({ preventScroll: true }); $(`li[data-id="${cur}"]`)?.scrollIntoView({ block: 'nearest' }); } }
+function next(l) { const v = view(), i = v.indexOf(l), t = todo(), n = v.slice(i + 1).find((x) => t.includes(x)) || t[0]; if (n) go(n.id); else { cur = null; draw(); ($('#agree h2') || $('h1')).focus(); } }
+function ok(id, mouse) {
+  const l = get(id); if (!ready(l) || l.done) return; if (mouse && performance.now() - last < 400) return; last = performance.now();
+  l.done = true; const asked = l.ask; l.ask = null; held.add(l.id); log.push([[l, asked]]); redrawRow(l); head(); ui.say(`${l.p}: ${words(l)}. ${LINES.filter((x) => !x.done).length} left`); next(l);
+}
+function undo(entry) { if (!entry) return ui.toast('Nothing to undo', { kind: 'info' }); entry.forEach(([l, a]) => { l.done = false; l.ask = a || null; held.delete(l.id); }); draw(); if (entry.length === 1) go(entry[0][0].id); }
+function split(l) { l.split = [{ a: l.sure ? '' : typeof l.pick === 'number' ? l.opts[l.pick].t : '', n: 0 }, { a: '', n: 0 }]; go(l.id, { open: true, focus: false }); $('.part select').focus(); }
+function ask(l) { l.ask = `What was ${money(Math.abs(l.s))} at ${l.p}?`; held.add(l.id); log.push([[l, null]]); redrawRow(l); head(); ui.toast(`Ruth gets the question about ${l.p}`, { action: 'Undo', onAction() { log.pop(); l.ask = null; held.delete(l.id); draw(); go(l.id); } }); next(l); }
+
+$('#lines').addEventListener('click', (e) => {
+  const li = e.target.closest('li[data-id]'), b = e.target.closest('button'); if (!li) return; const l = get(li.dataset.id);
+  if (!b) { if (e.target.closest('.line') && !(getSelection() + '')) go(l.id, { open: cur === l.id ? !open : true }); return; }
+  const d = b.dataset; if (d.ok) ok(d.ok, e.detail > 0); else if (d.open) go(l.id, { open: !(cur === l.id && open) }); else if (d.undo) { const i = log.findIndex((g) => g.length === 1 && g[0][0] === l); if (i >= 0) log.splice(i, 1); l.done = false; l.ask = null; held.delete(l.id); draw(); if (inTab(l)) go(l.id); else btn(view()[0]?.id)?.focus(); }
+  else if ('split' in d) split(l); else if ('ask' in d) ask(l); else if ('wrong' in d) { l.sure = false; l.book = null; l.why = 'You said it is something else'; l.opts = []; l.pick = null; head(); go(l.id, { open: true, focus: false }); $('.panel select').focus(); }
+  else if ('addpart' in d) { l.split.push({ a: '', n: Math.max(0, rest(l)) }); redrawRow(l); $$('.part select').at(-1).focus(); } else if (d.droppart) { l.split.splice(+d.droppart, 1); redrawRow(l); $('[data-addpart]').focus(); } else if ('unsplit' in d) { l.split = null; redrawRow(l); $('[data-split]').focus(); }
+});
+const tidy = (l) => { const w = ready(l), a = $(`li[data-id="${l.id}"]`); ['#pOk', '#splitOk'].forEach((s) => { const b = $(s, a); if (b) b.disabled = !w; }); const c = $('.act', a), t = document.createElement('ul'); t.innerHTML = rowHtml(l); c.innerHTML = $('.act', t).innerHTML; $('.book', a).innerHTML = $('.book', t).innerHTML; if (l.split) $('#rest').textContent = restWords(rest(l)); };
+const num = (s) => { const n = parseFloat(String(s).replace(/[$,\s]/g, '')); return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0; };
+$('#lines').addEventListener('input', (e) => { const l = cur && get(cur); if (e.target.dataset.k === 'n' && l) { const i = +e.target.closest('.part').dataset.part; l.split[i].n = num(e.target.value); if (l.split.length === 2) { const o = 1 - i, r = Math.max(0, sumOf([Math.abs(l.s), -l.split[i].n])); l.split[o].n = r; $$('.part input')[o].value = r ? money(r, '') : ''; } tidy(l); } });
+$('#lines').addEventListener('change', (e) => { const l = cur && get(cur), t = e.target; if (!l) return; if (t.type === 'radio') { l.pick = +t.value; const s = $('.opts select'); if (s) s.value = ''; } else if (t.dataset.k === 'other') { l.pick = t.value ? 'x' : null; l.other = t.value; $$('.opts input[type=radio]').forEach((r) => { r.checked = false; }); } else if (t.dataset.k === 'a') l.split[+t.closest('.part').dataset.part].a = t.value; else if (t.dataset.k === 'n') t.value = num(t.value) ? money(num(t.value), '') : ''; tidy(l); });
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]')) return; const t = e.target, typing = t.matches('input:not([type=radio]), select, textarea'), l = cur && get(cur), v = view();
+  if (e.key === 'Escape' && open) { open = false; redrawRow(l); btn(l.id)?.focus(); return; }
+  if (e.key === 'Enter' && typing && l && ready(l) && t.tagName === 'INPUT') { e.preventDefault(); ok(l.id); return; }
+  if (e.key === 'Enter' && t.type === 'radio' && l && ready(l)) { e.preventDefault(); ok(l.id); return; }
+  if (typing || t.closest('[role=tablist]')) return;
+  if (['ArrowDown', 'ArrowUp'].includes(e.key) && t.type !== 'radio' && v.length) { e.preventDefault(); const i = v.indexOf(l); go(v[i < 0 ? 0 : Math.min(v.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)))].id); }
+  else if (/^[1-4]$/.test(e.key) && l && open && !l.sure && !l.split) { const n = +e.key - 1; if (l.opts[n]) { l.pick = n; redrawRow(l); btn(l.id).focus(); } else if (n === l.opts.length) $('.panel select').focus(); }
+  else if (e.key.toLowerCase() === 's' && l && !l.done) { e.preventDefault(); split(l); } else if (e.key.toLowerCase() === 'a' && l && !l.done && !l.ask) ask(l); else if (e.key.toLowerCase() === 'z') undo(log.pop());
+});
+$('#top').addEventListener('ui:change', (e) => { if (!e.target.closest?.('.tools') || e.detail.value === tab) return; tab = e.detail.value; held.clear(); cur = null; open = false; draw(); });
+document.addEventListener('click', (e) => { if (e.target.id === 'bulk') { const s = LINES.filter((l) => l.sure && !l.done), entry = s.map((l) => [l, l.ask]); s.forEach((l) => { l.done = true; l.ask = null; }); held.clear(); cur = null; open = false; log.push(entry); draw(); const n = todo()[0]; if (n) go(n.id); ui.toast(`${s.length} lines are done. ${LINES.filter((l) => !l.done).length} need a look`, { ms: 10000, action: 'Undo', onAction() { log.splice(log.indexOf(entry), 1); undo(entry); } }); }
+  if (e.target.id === 'close') { e.target.outerHTML = `<span class="ui-status ui-status--done" id="locked" tabindex="-1">Locked by Noor, today</span>`; $('#locked').focus(); $$('#lines .act button').forEach((b) => { b.hidden = true; }); ui.toast('December is locked up to the 27th', { action: 'Unlock', onAction() { $('#agree').innerHTML = ''; draw(); } }); } });
+
+if (ui.state === 'done') { LINES.forEach((l) => { if (!l.sure && l.pick === null) { if (l.opts.length) l.pick = 0; else { l.pick = 'x'; l.other = { 'Harbour Marine': 'Drawings, Ruth', 'Cash machine': 'Drawings, Ruth' }[l.p] || 'Interest earned'; } } if (l.p === 'CityWide Motors') l.split = [{ a: 'Van repairs', n: 860 }, { a: 'Drawings, Ruth', n: 320 }]; l.done = true; }); tab = 'done'; }
+if (ui.state === 'two-fit' || ui.state === 'split-line') { LINES.forEach((l) => { if (l.sure) l.done = true; }); tab = 'need'; }
+$(`.tools [data-value="${tab}"]`).setAttribute('aria-selected', 'true'); draw();
+const at = (name) => LINES.find((l) => l.p === name && !l.sure);
+if (ui.state === 'two-fit') go(at('Bellbird Primary School').id, { focus: false });
+else if (ui.state === 'split-line') { const l = at('CityWide Motors'); l.split = [{ a: 'Van repairs', n: 860 }, { a: 'Drawings, Ruth', n: 320 }]; go(l.id, { focus: false }); }
+else if (ui.state !== 'done') go(LINES[0].id, { focus: false });
+if (LINES.length !== 63 || SURE !== 41) console.error('lines', LINES.length, SURE);
+</script>
+</body>
+</html>

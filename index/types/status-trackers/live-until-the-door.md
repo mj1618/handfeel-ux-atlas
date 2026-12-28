@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Time left as the largest text: "11 to 18 min". Under it the clock times: between 3:03 pm and 3:10 pm
 2. A bar with one part for each stop, and "3 stops before you"
-3. Driver: first name, vehicle and number plate, call button
+3. Driver: first name, vehicle and number plate, and a call button with the number written on it, so it also helps on a computer
 4. Where to leave it, with a Change button
 5. Map: the route, driven part grey and the rest coloured, stops as rings, a van and your address
 6. Label on the map: "Position from 5 seconds ago"
@@ -27,9 +27,9 @@ Rebuild it with the product's own components.
 
 1. The link in the text message opens the page once the van has left for the last stops
 2. The van glides to each new position. Minutes, stops and clock times change with it
-3. Press Change to say where to leave it and add a note. It is confirmed: "Sam has your answer."
+3. Press Change to say where to leave it and add a note. It is confirmed under the choice: "Sam has your answer." Without a signal it says that he gets it when he has reception again
 4. At about a minute, the time changes to "Arriving now"
-5. After the handover the map goes away. The page shows when and where, a photo, who signed, and Report a problem
+5. After the handover the map goes away. The page shows when and where, a photo, and Report a problem: missing, damaged or in the wrong place
 
 ## Behaviour
 
@@ -46,7 +46,7 @@ Rebuild it with the product's own components.
 
 - On the way: three stops before you
 - Near: "You are next", 1 to 2 minutes
-- Arrived: photo, time, place, who signed
+- Arrived: photo, time and the place you chose. After a report: what you said and when the answer comes
 - Signal lost: "About 3:05 pm", a guess with its range, notice, van as an outline with "Last seen here 9 minutes ago"
 - Too early: "The map opens when the van is on its way to you", with the stages
 - Map cannot load: everything at the left works without it

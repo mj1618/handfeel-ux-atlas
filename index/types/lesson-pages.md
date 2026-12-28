@@ -9,28 +9,28 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If you teach a course of many lessons and people must see how something is done: **Video lesson with outline** (`video-lesson-with-outline`). It is the form everybody knows from course sites, and the next lesson is always in view.
-- If the subject is rules, theory or policy, or people will come back to look something up: **Reading lesson page** (`reading-lesson-page`). It can be searched, skimmed, printed and corrected in minutes. Start here if you have no budget for film.
-- If the skill can be practised and checked on the screen: code, sums, spreadsheets, a language: **Split-screen lesson with exercise** (`split-screen-lesson-with-exercise`). They do it while they learn it, and every mistake gets its own answer.
-- If people have five minutes between two jobs, mostly on a phone: **Card-by-card lesson** (`card-by-card-lesson`). One small step fills the screen, stopping costs nothing, and missed questions come back.
-- If a group can meet at one time and will have questions you cannot foresee: **Live class page** (`live-class-page`). Questions are answered on the spot, and the same address holds the recording for the others.
-- If you want film and practice: **Video lesson with outline** (`video-lesson-with-outline`). Keep the film under about six minutes and end it on the exercise. Use the split screen when the exercise is longer than the film.
+- If you teach a course of many lessons and people must see how something is done: **Video lesson with outline** (`video-lesson-with-outline`). It is the form everybody knows from course sites. Video, transcript, practice and the next lesson are on one page.
+- If the subject is rules, theory or policy, or people will come back to look something up: **Reading lesson page** (`reading-lesson-page`). One press leads to any part, and it can be searched, printed and corrected in minutes. Start here if you have no budget for video.
+- If the skill can be practised and checked on the screen: code, sums, spreadsheets, a language: **Split-screen lesson with exercise** (`split-screen-lesson-with-exercise`). The first press is already the exercise, and every mistake gets its own answer.
+- If people have five minutes between two jobs, mostly on a phone: **Card-by-card lesson** (`card-by-card-lesson`). One small step fills the screen, leaving keeps the card, and missed questions come back. It takes the most presses, so keep it to about 13 cards.
+- If a group can meet at one time and will have questions you cannot foresee: **Live class page** (`live-class-page`). A question reaches the teacher in two presses and is answered while it matters. Practice and looking up wait for the recording at the same address.
+- If you want video and practice: **Video lesson with outline** (`video-lesson-with-outline`). Keep the video under about six minutes and end it on the exercise. Use the split screen when the exercise is longer than the video.
 
 ## Compare
 
 | Option | What fills the first screen | What the learner does | Finding one point again | Moving on | On a phone | Work to make and correct |
 |---|---|---|---|---|---|---|
-| Video lesson with outline | Film, with all lessons beside it | Watches, then practises in a tab | Good: transcript and chapter marks | Next lesson always in view | Good: film stays on top | High: a change means filming again |
+| Video lesson with outline | Video, with all lessons beside it | Watches, then practises in a tab | Good: transcript and chapter marks | Next lesson right under the video | Good: video stays on top | High: a change means filming again |
 | Reading lesson page | Title and the first part | Reads, answers two short checks | Best: headings, search, print | Next lesson at the very end | Good: one long column | Lowest: edit the text |
-| Split-screen lesson with exercise | Task left, working sheet right | Works from the first minute | Weak: spread over the steps | Go on appears when solved | Fair: switch between two sides | Highest: every mistake needs an answer |
-| Card-by-card lesson | One step and one button | Taps on, answers, practises once | Weak: turn the cards back | One button, each time | Best: made for the thumb | Medium: many short texts |
-| Live class page | Teacher’s screen and the questions | Listens, asks, answers a poll | Good, but only in the recording | When the class ends | Fair: questions below the stage | A teacher’s hour, each time |
+| Split-screen lesson with exercise | Task left, working sheet right | Works from the first minute | Fair: one press on the step | Continue appears when solved | Fair: switch between two sides | Highest: every mistake needs an answer |
+| Card-by-card lesson | One step and one button | Taps on, answers, practises once | Fair: a list of parts jumps | One button, each time | Best: made for the thumb | Medium: many short texts |
+| Live class page | Teacher’s screen and the questions | Listens, asks, answers a poll | No, not before the recording | When the class ends | Fair: questions below the stage | A teacher’s hour, each time |
 
 ## Options
 
 ### 1. Video lesson with outline (`video-lesson-with-outline`)
 
-The film on top, its transcript, practice and notes in tabs, all lessons beside it. Best for: Courses of many short lessons where people have to see how it is done: software, tools, hand skills, sales talks. Avoid when: Content changes every month, or people come back to look up single facts.
+The video on top, its transcript, practice and notes in tabs, all lessons beside it. Best for: Courses of many short lessons where people have to see how it is done: software, tools, hand skills, sales talks. Avoid when: Content changes every month, or people come back to look up single facts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/video-lesson-with-outline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/video-lesson-with-outline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/video-lesson-with-outline.html)
 
 ### 2. Reading lesson page (`reading-lesson-page`)
@@ -55,16 +55,18 @@ The teacher’s screen large, questions and people beside it, the recording ther
 
 ## Pitfalls
 
-- The next film starts by itself. People who wanted to practise are pulled along, and lessons count as done that nobody watched.
+- The next video starts by itself. People who wanted to practise are pulled along, and lessons count as done that nobody watched.
 - Opening a lesson marks it as done. Mark it when the practice is right, or when the person says so.
-- Film without words on it. Many people watch in an office or on a train without sound. Captions are on until they turn them off.
-- The transcript is a file to download. Put it under the film, mark the sentence being said, and let a press jump there.
+- Video without words on it. Many people watch in an office or on a train without sound. Captions are on until they turn them off.
+- The transcript is a file to download. Put it under the video, mark the sentence being said, and let a press jump there.
 - "Wrong, try again" and nothing else. Say what this answer would do and why it fails.
 - A lock until the answer is right. After two or three misses, show the answer and let people go on.
 - Notes without a place. Three weeks later nobody knows what "do this for freight" was about.
 - The place is lost on another device, or after the connection drops. Save it every few seconds and say where it goes on from.
 - A lesson changes and all its marks are reset. Keep it done, say what is new, and lead there.
-- Next is offered twice as loudly as practice. Put practice first at the end of a film, and next lesson after it.
+- Next is offered twice as loudly as practice. Put practice first at the end of a video, and next lesson after it.
+- A double press on Continue turns two steps, and the skipped one is never seen. Take the first press only.
+- The lesson teaches a key or a gesture that does nothing in its own exercise. Whatever the text tells people to press has to work there.
 
 ## Often used with it
 

@@ -4,11 +4,11 @@
 A sortable list of project names; the picture beside it follows the row you are on.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Long careers, practices with 20 to 200 projects, writers and directors, and projects without pictures.
 - Avoid when: You have ten strong pictures and nobody knows your name yet.
-- Gains: The whole record on one page; Sort by kind, place or year, and compare the facts; Projects without a picture do not look broken; Loads one large picture, not forty
+- Gains: The whole record on one page; Cost, size and time of any project by pointing, without a press; Sort by kind, place or year, and compare the facts; Projects without a picture do not look broken
 - Costs: Pictures come second, and one at a time; Names mean little to people who do not know the work; The idea depends on a pointer; a phone needs another form
 - Seen in: OMA (projects by name), Snøhetta (list as one of three views), Squarespace sites (titles with hover images)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/text-list-with-image-preview.html (add `?state=previewed`, `?state=sorted-by-kind`, `?state=project-open`)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Heading with the number: “All 28 projects since 2014”. One sentence: point to see it, press to open it, the others have no pictures yet.
 3. Table at the left (seven twelfths): Project, Kind, Place, Year. Rows of 44 px with a hairline between them. Names with a picture are bold links, the others are plain text.
 4. Picture at the right (five twelfths), in its natural shape, staying in view while the list scrolls; under it the name, one sentence, size, cost and time.
-5. Work you may not show: a lock beside the name and the reason under it.
+5. Work you may not show: a lock beside the name, and under it “The owners asked us not to show it”.
 6. Page end: two short texts about the studio, then email, phone, who answers and by when.
 7. A project page is the same for every way in: Back, name, one sentence, large picture, six facts in a row (place, year, size, building cost, time on site, who for), three short texts (what they needed, what we did, how it turned out), a closer picture, the picture from before, a plan, credits, then Previous and Next by name.
 
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. Rows without a picture change nothing. The last picture stays, with its name below it.
 4. Press a heading to sort; press it again to turn the order round.
 5. Press a row: the project page opens. Going back leads to the same row.
-6. “Ask about your project” opens a small window: name, email, an optional text, and the projects already opened, as tokens that can be taken off.
+6. “Ask about your project” opens a small window: name, email, an optional text, and the last five projects you opened, as tokens that can be taken off. What you typed is still there if you close it and come back.
 
 ## Behaviour
 
@@ -60,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Nobody can point, so the picture moves into the row: 96 by 72 px at the left, then name, place and year. Rows without a picture are plain text. The headings become a row of sort buttons.
+Nobody can point, so the picture moves into the row: 96 by 72 px at the left, then name, kind, place and year, so that sorting by kind can be understood. Rows without a picture are plain text. The headings become a row of sort buttons.
 
 ## Accessibility
 
@@ -87,3 +87,12 @@ Nobody can point, so the picture moves into the row: 96 by 72 px at the left, th
 - [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
 - [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 - [Blog list by year](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/dated-text-list.md) in Blog and news front pages: All posts as plain dated rows under their year, with no pictures.
+
+## Tested by agents, not by people
+
+- Feel: Fast and calm with a mouse; on a phone it becomes a plain list with small pictures.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.3 of 7
+- Easy: Pointing at the bakery showed picture, cost and time without a press; Up and Down go through the names, and the picture follows; Sorting by kind put all 28 jobs in groups, also those without pictures
+- Hard: Six jobs are seen one after another, never together; No result in the list: the proof is on the project page; On a phone nothing can be pointed at, so cost needs a press
+- Still open: Costs show in the preview but cannot be sorted
+- Verdict: ship

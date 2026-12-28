@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock-in kiosk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .warn { color: var(--warn); } .bad { color: var(--bad); }
+  .kiosk { display: grid; grid-template-columns: 296px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+  .side { display: flex; flex-direction: column; gap: var(--sp-6); padding: 32px; background: var(--surface-2); border-right: 1px solid var(--line); position: sticky; top: 0; height: 100vh; height: 100dvh; }
+  .side h1 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .now { font: var(--fw-strong) 56px/60px var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .now small { font-size: var(--fs-20); letter-spacing: 0; font-weight: var(--fw-regular); }
+  .side dl { margin: 0; display: grid; gap: 6px; } .side dl div { display: flex; justify-content: space-between; } .side dd { margin: 0; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .net { margin-top: auto; } .net b { display: flex; align-items: center; gap: 6px; } .net p { margin-top: 4px; }
+  .stage { padding: 32px; display: grid; align-content: start; min-width: 0; }
+  .stage h2 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } .stage h2:focus { outline: 0; }
+  .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(196px, 100%), 1fr)); gap: 10px; margin-top: 20px; }
+  .names button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 80px; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: inherit; text-align: left; cursor: pointer; }
+  .names button:hover { background: var(--wash-1); } .names button:active { background: var(--wash-3); }
+  .names .ui-avatar { flex: none; } .names b { display: block; font-size: var(--fs-16); line-height: 20px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .names small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .names .is-in small { color: var(--good); font-weight: var(--fw-medium); } .names .is-break small { color: var(--warn); font-weight: var(--fw-medium); }
+  .one { width: 100%; max-width: 560px; margin: 24px auto 0; display: grid; gap: var(--sp-6); }
+  .hello { display: flex; align-items: center; gap: var(--sp-4); } .hello p { color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; }
+  .big { display: grid; gap: 12px; } .big--two { grid-template-columns: 1fr 1fr; }
+  .big .ui-btn { height: auto; min-height: 112px; padding: 16px; font-size: 24px; line-height: 30px; border-radius: var(--r-lg); white-space: normal; flex-direction: column; gap: 4px; } .big .ui-btn small { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); } .big .ui-btn .ui-icon { width: 28px; height: 28px; }
+  .big--choice .ui-btn { min-height: 72px; font-size: var(--fs-20); line-height: 26px; }
+  .facts { border-top: 1px solid var(--line); margin: 0; } .facts div { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; border-bottom: 1px solid var(--line); font-size: var(--fs-16); } .facts dt { color: var(--text-muted); } .facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .facts .sum { font-weight: var(--fw-strong); } .facts .sum dt { color: inherit; }
+  .pin { width: min(100%, 304px); margin: 0 auto; display: grid; gap: var(--sp-5); justify-items: center; text-align: center; }
+  .dots { display: flex; gap: 14px; height: 16px; } .dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line-field); } .dots i.on { background: var(--text); border-color: var(--text); }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; } .keys .ui-btn { height: 68px; font-size: 26px; font-variant-numeric: tabular-nums; border-radius: var(--r-lg); padding: 0; }
+  .msg { min-height: 20px; }
+  .done { justify-items: center; text-align: center; padding-top: 40px; } .done > .ui-icon { width: 64px; height: 64px; color: var(--good); } .done h2 { font-size: 32px; line-height: 40px; } .done .facts { width: 100%; } .done p { color: var(--text-muted); font-size: var(--fs-16); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; } .row .ui-btn { flex: 1; min-height: 52px; font-size: var(--fs-16); }
+  .set { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; text-align: center; } .set b { font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; min-width: 150px; } .set .ui-btn { min-height: 64px; font-size: var(--fs-16); }
+  @media (max-width: 960px) {
+    .kiosk { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .side { position: static; height: auto; flex-flow: row wrap; align-items: center; gap: 4px 20px; padding: 14px 20px; border-right: 0; border-bottom: 1px solid var(--line); } .side dl { display: none; } .now { order: 2; margin-left: auto; font-size: 32px; line-height: 40px; } .now small { font-size: var(--fs-16); } .net { margin: 0; order: 3; flex-basis: 100%; }
+    .stage { padding: 20px; } .one { margin-top: 12px; }
+  }
+  @media (max-width: 640px) { .stage { padding: 16px; } .side { padding: 10px 16px; } .hello .ui-avatar { display: none; } .names { gap: 8px; } .names button { min-height: 64px; } .big .ui-btn { min-height: 128px; } .big--choice .ui-btn { min-height: 64px; } .done { padding-top: 24px; } .done h2 { font-size: var(--fs-24); line-height: 32px; } .set { gap: 8px; } .set b { min-width: 116px; font-size: var(--fs-24); } }
+</style>
+</head>
+<body>
+<div class="kiosk">
+  <header class="side"><div><h1>Workshop</h1><span class="ui-muted">Monday 28 December</span></div><div class="now" id="now"></div>
+    <dl><div><dt>Working</dt><dd id="n-in"></dd></div><div><dt>On a break</dt><dd id="n-br"></dd></div><div><dt>Not in yet</dt><dd id="n-out"></dd></div></dl>
+    <div class="net" id="net" role="status"></div></header>
+  <main class="stage" id="stage"></main>
+</div>
+<div class="ui-menu ui-menu--sheet" id="jobs" popover aria-label="Job"></div>
+<script>
+{
+  /* ---- the same company, jobs and week in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const JOBS = {
+    library: ['Library refit', 'Bellbird Primary School'], dental: ['Dental surgery fit-out', 'Okafor Dental'],
+    office: ['Level 3 office and meeting rooms', 'Pell and Rowe Accountants'], counter: ['Shop counter repair', 'Corner Street Bakery'], admin: ['Meetings and admin', 'Not billable']
+  };
+  const jobLine = (k) => `${JOBS[k][0]}, ${k === 'admin' ? 'not billable' : JOBS[k][1]}`;
+  const two = (n) => String(n).padStart(2, '0'), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  /* 450 is 7:30 */
+  const len = (m) => `${m < 0 ? '−' : ''}${Math.floor(Math.abs(m) / 60)}:${two(Math.round(Math.abs(m)) % 60)}`;
+  /* 7.5, 7,5, 7:30, 730, 7h 30m, 90m: minutes. Nothing: 0. Not understood: NaN */
+  const readLen = (text) => {
+    const t = text.trim().toLowerCase().replace(',', '.'); let m;
+    if (!t) return 0;
+    if ((m = t.match(/^(\d{1,2}):([0-5]?\d)$/)) || (m = t.match(/^(\d{1,2})([0-5]\d)$/))) return +m[1] * 60 + +m[2];
+    if ((m = t.match(/^(\d{0,2}(?:\.\d+)?)$/))) return Math.round(+m[1] * 60);
+    if ((m = t.match(/^(?:(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?)?\s*(?:(\d+)\s*(?:m|min|mins|minutes)?)?$/)) && (m[1] || m[2])) return Math.round(+(m[1] ?? 0) * 60 + +(m[2] ?? 0));
+    return NaN;
+  };
+  /* 545 is 9:05 am */
+  const clock = (m) => { const d = ((Math.round(m) % 1440) + 1440) % 1440, c = Math.floor(d / 60); return `${c % 12 || 12}:${two(d % 60)} ${c < 12 ? 'am' : 'pm'}`; };
+  /* 9, 430p, 16:30, 4.30 pm: minutes after midnight. Without am or pm: the one nearer to `near` */
+  const readClock = (text, near = 720) => {
+    const m = text.trim().toLowerCase().match(/^(\d{1,2})(?:[:.]?([0-5]\d))?\s*(a|p)?\.?m?\.?$/); if (!m || +m[1] > 23) return NaN;
+    let v = +m[1] * 60 + +(m[2] ?? 0); if (m[3]) return +m[1] > 12 || !+m[1] ? NaN : (+m[1] % 12) * 60 + +(m[2] ?? 0) + (m[3] === 'p' ? 720 : 0);
+    return +m[1] < 13 && +m[1] > 0 && Math.abs((v + 720) % 1440 - near) < Math.abs(v % 1440 - near) ? (v + 720) % 1440 : v;
+  };
+  const PEOPLE = ['Aisha Rahman', 'Alexander Papadopoulos-Winter', 'Ansel Moreau', 'Ben Carter', 'Daniel Okoro', 'Edda Lindqvist', 'Grace Lin', 'Hana Suzuki', 'Jack Turner', 'Leon Fischer', 'Lucia Fernandez',
+    'Malik Osei', 'Marcus Bell', 'Maya Cohen', 'Noor Haidari', 'Oliver Grant', 'Peter Kowalski', 'Priya Raghunathan', 'Ruby Nguyen', 'Sam Whitlock', 'Sofia Marino', 'Tom Becker'];
+  const face = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${1 + (PEOPLE.indexOf(n) % 6)}" aria-hidden="true">${n.split(' ').map((w) => w[0]).join('')}</span>`;
+  const firstName = (n) => n.split(' ')[0];
+
+  const S = ui.state, t0 = performance.now(), BEGIN = { working: 604, break: 624, 'clock-out': 931 }[S] ?? 418;
+  const now = () => BEGIN + Math.floor((performance.now() - t0) / 60000);
+  const ME = 'Ansel Moreau', phone = () => innerWidth <= 640, own = phone() && S !== 'pin' && S !== 'offline'; // on your own phone there is no list and no PIN
+  const crew = {};
+  PEOPLE.forEach((n, i) => { crew[n] = { name: n, state: 'out', from: 0, pause: 0, taken: 0, job: ['library', 'dental', 'office'][i % 3], plan: [420, 930] }; });
+  const come = (n, from, more = {}) => Object.assign(crew[n], { state: 'in', from }, more);
+  ['Ben Carter', 'Daniel Okoro', 'Jack Turner', 'Leon Fischer', 'Noor Haidari', 'Ruby Nguyen'].forEach((n, i) => come(n, 391 + i * 4));
+  crew['Maya Cohen'].state = 'leave';
+  if (BEGIN > 420) { PEOPLE.forEach((n, i) => { if (crew[n].state === 'out') come(n, 412 + (i * 3) % 11); }); Object.assign(crew['Jack Turner'], { state: 'break', pause: BEGIN - 6 }); come(ME, 418, S === 'clock-out' ? { taken: 0 } : {}); }
+  if (S === 'break') Object.assign(crew[ME], { state: 'break', pause: 602 });
+  if (S === 'forgot-clock-out') crew[ME].open = { day: 'Thursday', from: 415, usual: 930 };
+  crew['Edda Lindqvist'].open = BEGIN < 420 ? { day: 'Thursday', from: 411, usual: 930 } : null;
+  let line = S !== 'offline', wait = S === 'offline' ? 3 : 0, who = null, pin = '', tries = 3, timer = 0, undo = null;
+  const stage = $('#stage'), greet = () => (now() < 720 ? 'Good morning' : now() < 1050 ? 'Good afternoon' : 'Good evening');
+  const worked = (p, to = now()) => to - p.from - p.taken - (p.state === 'break' ? to - p.pause : 0);
+  const says = (p) => ({ in: `In since ${clock(p.from)}`, break: `On a break since ${clock(p.pause)}`, out: 'Not in yet', leave: 'On leave', gone: `Out at ${clock(p.to ?? 0)}` })[p.state];
+
+  function side() {
+    const [t, ap] = clock(now()).split(' '); $('#now').innerHTML = `${t} <small>${ap}</small>`; const c = (s) => PEOPLE.filter((n) => crew[n].state === s).length;
+    $('#n-in').textContent = c('in'); $('#n-br').textContent = c('break'); $('#n-out').textContent = c('out');
+    const html = line ? '' : `<b>${icon('offline', 'sm')} No connection</b><p class="ui-small">You can still clock in and out. ${wait ? `${many(wait, 'entry', 'entries')} ${wait === 1 ? 'is' : 'are'} kept on this tablet and sent later.` : ''}</p>`; if ($('#net').dataset.now !== html) { $('#net').innerHTML = html; $('#net').dataset.now = html; }
+  }
+  function show(html, focus = 'h2') { clearInterval(timer); stage.innerHTML = html; side(); scrollTo(0, 0); const f = $(focus, stage); if (f) { if (f.matches('h2')) f.tabIndex = -1; f.focus({ preventScroll: true }); } }
+  function names() {
+    if (own) { person(ME); return; }
+    who = null; pin = ''; tries = 3; toast.clear();
+    show(`<h2>Tap your name</h2><div class="names">${PEOPLE.map((n) => { const p = crew[n]; return `<button data-who="${h(n)}" class="${{ in: 'is-in', break: 'is-break' }[p.state] ?? ''}">${face(n, 'lg')}<span><b>${h(n)}</b><small>${says(p)}</small></span></button>`; }).join('')}</div>`);
+  }
+  function askPin(n, said = '') {
+    who = n; pin = '';
+    show(`<div class="one"><div><button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="names" style="margin-left:-14px">${icon('arrow-left')}Not ${h(firstName(n))}?</button></div><div class="pin"><div><h2>${h(n)}</h2><p class="ui-muted">Your 4 digits</p></div><div class="dots" role="img" aria-label="No digits yet">${'<i></i>'.repeat(4)}</div><p class="msg bad" role="alert" id="msg">${said}</p>
+      <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => `<button class="ui-btn" data-key="${k}">${k}</button>`).join('')}<button class="ui-btn" style="font-size:var(--fs-16)" data-do="lost">Forgot</button><button class="ui-btn" data-key="0">0</button><button class="ui-btn" data-do="less" aria-label="Delete last digit">${icon('arrow-left')}</button></div><p class="ui-small ui-muted">In this demo any 4 digits work, only 0000 is wrong.</p></div></div>`);
+  }
+  function digit(k) {
+    if (pin.length > 3) return; if (k === '') pin = pin.slice(0, -1); else pin += k; $$('.dots i').forEach((d, i) => d.classList.toggle('on', i < pin.length)); $('.dots').setAttribute('aria-label', `${pin.length} of 4 digits`); if (k !== '') $('#msg').textContent = '';
+    if (pin.length === 4) setTimeout(() => { if (pin !== '0000') { person(who); return; } tries--; pin = ''; $$('.dots i').forEach((d) => d.classList.remove('on')); $('#msg').textContent = tries ? `That is not right. ${many(tries, 'more try', 'more tries')}.` : 'Too many tries. Ask Imogen Kerr, or wait 5 minutes.'; if (!tries) $$('.keys .ui-btn').forEach((b) => { b.disabled = true; }); }, 160);
+  }
+  const head = (p, text) => `<div class="hello">${face(p.name, 'xl')}<div><h2>${greet()}, ${h(firstName(p.name))}</h2><p>${text}</p></div></div>`;
+  const leave = () => (own ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="names">Cancel</button>`);
+  function person(n) {
+    who = n; const p = crew[n];
+    if (p.open) { forgot(); return; }
+    if (p.state === 'in') show(`<div class="one">${head(p, `You have worked ${len(worked(p))}, since ${clock(p.from)}`)}<div class="big big--two"><button class="ui-btn" data-do="pause">${icon('pause')}Start break</button><button class="ui-btn ui-btn--primary" data-do="out">${icon('logout')}Clock out</button></div><dl class="facts"><div><dt>Job</dt><dd><button class="ui-btn" data-ui-menu="jobs">${h(JOBS[p.job][0])}${icon('chevron-down', 'sm')}</button></dd></div><div><dt>Planned</dt><dd>${clock(p.plan[0])} to ${clock(p.plan[1])}</dd></div><div><dt>Break so far</dt><dd>${len(p.taken)}</dd></div></dl>${leave()}</div>`);
+    else if (p.state === 'break') show(`<div class="one">${head(p, `On a break since ${clock(p.pause)}`)}<div class="big"><button class="ui-btn ui-btn--primary" data-do="resume">${icon('play')}End break<small>${len(now() - p.pause)} so far, 0:30 planned</small></button></div><button class="ui-btn ui-btn--lg" data-do="out">Clock out instead</button>${leave()}</div>`);
+    else if (S === 'away' && !p.far) far();
+    else show(`<div class="one">${head(p, p.state === 'leave' ? 'You are on leave today' : p.state === 'gone' ? `You clocked out at ${clock(p.to)}` : `You are planned ${clock(p.plan[0])} to ${clock(p.plan[1])}`)}<div class="big"><button class="ui-btn ui-btn--primary" data-do="in">${icon('play')}Clock in<small>${own ? 'You are at the workshop' : 'Workshop'}</small></button></div><dl class="facts"><div><dt>Job</dt><dd><button class="ui-btn" data-ui-menu="jobs">${h(JOBS[p.job][0])}${icon('chevron-down', 'sm')}</button></dd></div></dl>${leave()}</div>`);
+  }
+  function far() {
+    show(`<div class="one"><div><h2>You seem to be 2.1 km from the workshop</h2><p class="ui-muted" style="font-size:var(--fs-16)">Say why, and you are clocked in. Imogen sees the reason.</p></div><div class="big big--choice">${['I am at another job', 'I am picking up materials', 'The location is wrong'].map((t) => `<button class="ui-btn" data-far="${t}">${t}</button>`).join('')}</div>${own ? `<button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="again">Look for my location again</button>` : leave()}</div>`);
+  }
+  function forgot(at) {
+    const p = crew[who], o = p.open; o.at ??= o.usual;
+    show(at ? `<div class="one"><div><h2>When did you finish on ${o.day}?</h2><p class="ui-muted" style="font-size:var(--fs-16)">You clocked in at ${clock(o.from)}.</p></div><div class="set"><button class="ui-btn" data-set="-15">15 min earlier</button><b role="status">${clock(o.at)}</b><button class="ui-btn" data-set="15">15 min later</button></div><div class="big"><button class="ui-btn ui-btn--primary" style="min-height:80px" data-do="closed">Finished at ${clock(o.at)}</button></div></div>`
+      : `<div class="one"><div><h2>You did not clock out on ${o.day}</h2><p class="ui-muted" style="font-size:var(--fs-16)">You clocked in at ${clock(o.from)}. You usually finish at ${clock(o.usual)}. When did you finish?</p></div><div class="big big--two"><button class="ui-btn ui-btn--primary" data-do="closed">${clock(o.usual)}</button><button class="ui-btn" data-do="other">Another time</button></div><p class="ui-muted">Imogen sees that this was filled in afterwards.</p>${leave()}</div>`);
+  }
+  function takeBreak() { show(`<div class="one"><div><h2>Did you take a break today?</h2><p class="ui-muted" style="font-size:var(--fs-16)">You worked ${len(worked(crew[who]))} and no break was recorded.</p></div><div class="big big--two"><button class="ui-btn" data-break="30">Yes, 30 minutes</button><button class="ui-btn" data-break="0">No break</button></div>${leave()}</div>`); }
+  function receipt(title, facts, text = '') {
+    if (!line) { wait++; text = 'Kept on this tablet, and sent when the connection is back.'; }
+    toast.clear(); let left = 6; show(`<div class="one done">${icon('check-circle')}<div><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}</div>${facts.length ? `<dl class="facts">${facts.map(([a, b, c]) => `<div${c ? ' class="sum"' : ''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}<div class="row" style="width:100%"><button class="ui-btn" data-do="undo">That was wrong, undo</button><button class="ui-btn ui-btn--primary" data-do="names" id="ok">${own ? 'Done' : `Done <span class="ui-num" id="left">(${left})</span>`}</button></div></div>`);
+    if (!own) timer = setInterval(() => { if (stage.matches(':hover') && matchMedia('(hover: hover)').matches && $('[data-do="undo"]:hover')) return; left--; const l = $('#left'); if (l) l.textContent = `(${left})`; if (left <= 0) names(); }, 1000);
+  }
+  function act(k) {
+    const p = crew[who], before = p && { ...p, open: p.open && { ...p.open } }, w = wait, keep = () => { undo = () => { crew[before.name] = before; wait = w; person(before.name); }; };
+    if (k === 'names') names(); else if (k === 'less') digit(''); else if (k === 'undo') { clearInterval(timer); undo(); }
+    else if (k === 'lost') { $('#msg').textContent = 'A new PIN was sent to your phone.'; }
+    else if (k === 'again') { ui.say('Looking'); setTimeout(far, 300); toast('Still 2.1 km away'); }
+    else if (k === 'in') { keep(); Object.assign(p, { state: 'in', from: now(), taken: 0 }); receipt(`Clocked in at ${clock(now())}`, [['Job', h(JOBS[p.job][0])], ...(p.far ? [['Away because', h(p.far)]] : []), ['Planned finish', clock(p.plan[1])]]); }
+    else if (k === 'pause') { keep(); Object.assign(p, { state: 'break', pause: now() }); receipt(`Break started at ${clock(now())}`, [], 'Come back here to end it.'); }
+    else if (k === 'resume') { keep(); const n = now() - p.pause; p.taken += n; p.state = 'in'; receipt('Welcome back', [['Break', len(n)], ['Worked so far', len(worked(p))]]); }
+    else if (k === 'out') { if (p.state === 'break') { p.taken += now() - p.pause; p.state = 'in'; } if (!p.taken && worked(p) > 300) { takeBreak(); return; } goOut(before); }
+    else if (k === 'other') forgot(true);
+    else if (k === 'closed') { const o = p.open; p.open = null; person(who); toast(`${o.day} saved: finished at ${clock(o.at)}`, { action: 'Undo', onAction() { p.open = o; person(p.name); } }); }
+  }
+  function goOut(before) { const p = crew[who], w = wait; undo = () => { crew[before.name] = before; wait = w; person(before.name); }; const n = worked(p); Object.assign(p, { state: 'gone', to: now() }); receipt(`Clocked out at ${clock(now())}`, [['Clocked in', clock(p.from)], ['Break', len(p.taken)], ['Worked today', len(n), true]]); }
+  stage.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.who) { tries = 3; askPin(b.dataset.who); } else if (b.dataset.key) digit(b.dataset.key); else if (b.dataset.do) act(b.dataset.do);
+    else if (b.dataset.far) { crew[who].far = b.dataset.far.replace(/^I am /, '').replace(/^./, (c) => c.toUpperCase()); act('in'); }
+    else if (b.dataset.set) { const o = crew[who].open; o.at = Math.min(1435, Math.max(o.from + 15, o.at + +b.dataset.set)); forgot(true); $(`[data-set="${b.dataset.set}"]`).focus(); }
+    else if (b.dataset.break) { const p = crew[who], before = { ...p }; p.taken = +b.dataset.break; goOut(before); }
+  });
+  addEventListener('keydown', (e) => { if ($('.keys') && !e.metaKey && !e.ctrlKey) { if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === 'Backspace') digit(''); } if (e.key === 'Escape' && !own && who && !$('.ui-menu:popover-open')) names(); });
+  $('#jobs').innerHTML = Object.entries(JOBS).map(([k, [a, b]]) => `<button class="ui-menu__item" data-job="${k}"><span class="ui-two"><span>${h(a)}</span><small>${h(b)}</small></span></button>`).join('');
+  $('#jobs').addEventListener('click', (e) => { const b = e.target.closest('[data-job]'); if (!b) return; const p = crew[who]; p.job = b.dataset.job; $('[data-ui-menu="jobs"]').innerHTML = `${h(JOBS[p.job][0])}${icon('chevron-down', 'sm')}`; if (p.state === 'in') toast(`Now on ${JOBS[p.job][0]}, since ${clock(now())}`); });
+  /* an open screen on a shared tablet goes back to the names by itself */
+  let touched = performance.now(); ['pointerdown', 'keydown', 'pointermove'].forEach((k) => addEventListener(k, () => { touched = performance.now(); }));
+  setInterval(() => { side(); if (!own && who && S === 'default' && performance.now() - touched > 30000) names(); }, 5000);
+  if (S === 'pin') askPin(ME); else if (['clock-in', 'working', 'break', 'clock-out', 'forgot-clock-out', 'away'].includes(S)) { who = ME; if (S === 'clock-out') act('out'); else person(ME); } else names();
+}
+</script>
+</body>
+</html>

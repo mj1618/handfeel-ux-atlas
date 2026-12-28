@@ -4,12 +4,12 @@
 Larger share, larger block. Press a block to see what is inside it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two or three levels with many parts: costs, storage, products in categories, pages in sections.
 - Avoid when: People need to compare exactly, there is one level only, or amounts can be negative.
 - Gains: Hundreds of things fit in one picture; Large things are found without reading; Category, kind and product with the same single press
-- Costs: Areas are hard to compare; the list has to do that; Small blocks have no room for a name; Negative amounts have no block
+- Costs: Areas are hard to compare; the list has to do that; Small blocks have no room for a name; Negative amounts have no block; Shows sizes only: what grew or fell needs another chart
 - Seen in: amCharts (drill-down treemap), Splunk (small blocks collected in one), Kibana (treemap)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/blocks-you-enter.html (add `?state=inside`, `?state=products`, `?state=many-products`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/blocks-you-enter.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/blocks-you-enter-phone.jpg)
@@ -34,8 +34,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Shares are always of the level you are in; the trail and the line under the title give its total
 - Blocks are laid out as close to squares as possible, and keep that place until the level or the width changes
-- A label is shown only if it fits whole: name with amount and share, name and share in small type, name, share alone, or nothing. Never cut off
-- Two or more blocks too small to press become one grey block, 16 smaller products, which opens like any other. It always comes last
+- A label is shown only if it fits whole, measured after it is drawn: name with amount and share, name and share in small type, name, share alone, or nothing. Never cut off
+- Two or more blocks too small to read or press become one grey block, 16 smaller products, which opens like any other. It always comes last. On a phone the limit is lower, or the grey block would swallow most of the map
 - Products are not buttons, because nothing is inside them
 - One colour. A second meaning, such as growth, can be given to the colour if there is a key
 - The list scrolls by itself when it is longer than the map
@@ -56,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The map is 340 px high with the list below it at full length. Small blocks have no names there, so the list is the easier way in; both open the same thing.
+The map is 340 px high with the list below it at full length. Small blocks have no names there, and with all products most show only a percentage, so the list is the easier way in; both open the same thing.
 
 ## Accessibility
 
@@ -83,3 +83,12 @@ The map is 340 px high with the list below it at full length. Small blocks have 
 
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Stacked share bar](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
+
+## Tested by agents, not by people
+
+- Feel: Pleasant to walk through. Map and list light up together, and the way back is always clear.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 3.3 of 7
+- Easy: The same press goes down each level, Escape goes up; Focus returns to the block you left
+- Hard: Similar blocks need the list to be ranked; On a phone, most blocks of the product view have no name
+- Still open: On a phone the map of all products shows mostly percentages; the list below carries it
+- Verdict: ship-with-caveats

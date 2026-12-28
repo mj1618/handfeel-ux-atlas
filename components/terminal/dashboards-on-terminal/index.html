@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live dashboard in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .dte { height: 100%; padding: 8px 1ch 6px; overflow: hidden; display: grid; grid-template-rows: 22px minmax(0, 1fr) 22px 22px; background: var(--bg); color: var(--text); font: 15px/22px var(--font-mono); cursor: default; user-select: none; -webkit-user-select: none; }
+  .dte-top, .dte-keys, .dte-say { white-space: pre; overflow: hidden; } .dte-top { display: flex; justify-content: space-between; gap: 2ch; }
+  .dte .dim, .dte-keys { color: var(--text-muted); } .dte .bad { color: var(--bad); } .dte .good { color: var(--good); } .dte .warn { color: var(--warn); } .dte .inv { background: var(--warn); color: var(--bg); } .dte .key { color: var(--accent); font-weight: 700; } .dte b { font-weight: 700; }
+  .dte-grid { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 39ch; grid-template-rows: auto 199px minmax(0, 1fr); column-gap: 1ch; }
+  .dte-p { position: relative; min-width: 0; min-height: 0; margin-top: 11px; border: 1px solid var(--border); padding: 11px 1ch 0; outline: 0; overflow: visible; } .dte-p > h2 { position: absolute; left: 1ch; top: -12px; margin: 0; padding: 0 .5ch; background: var(--bg); font: inherit; white-space: pre; } .dte-p > h2 i { font-style: normal; color: var(--text-muted); }
+  .dte-p.now { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .dte-p.now > h2 { color: var(--accent); font-weight: 700; }
+  .dte-p > div { height: 100%; overflow: hidden; } .dte-p div > div { white-space: pre; overflow: hidden; text-overflow: ellipsis; height: 22px; }
+  .dte-p[data-p="1"], .dte-p[data-p="4"] { grid-column: 1 / -1; }
+  .dte .at { background: var(--surface-2); } .dte .now .at { background: var(--accent); color: var(--on-accent); } .dte .now .at * { color: inherit; }
+  .dte-grid.zoom { display: block; } .dte-grid.zoom .dte-p { display: none; } .dte-grid.zoom .dte-p.now { display: block; height: calc(100% - 11px); }
+  .dte-keys button { all: unset; cursor: pointer; } .dte-keys button + button { margin-left: 2ch; } .dte-keys b { color: var(--text); } .dte-keys button:focus-visible { outline: 2px solid var(--accent); }
+  .dte-ask { background: var(--warn); color: var(--bg); padding: 0 1ch; font-weight: 700; }
+  .dte-help { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 11px 3ch; border: 1px solid var(--accent); background: var(--bg); white-space: pre; outline: 0; } .dte-help[hidden] { display: none; }
+  @media (max-width: 860px) { .dte-grid { grid-template-columns: minmax(0, 1fr); } .dte-p[data-p="3"] { display: none; } }
+</style>
+
+<main class="dte" id="dte">
+  <div class="dte-top" id="dte-top"></div>
+  <div class="dte-grid" id="dte-grid">
+    <section class="dte-p" data-p="1" tabindex="0" role="listbox" aria-label="Needs you"><h2></h2><div role="presentation"></div></section>
+    <section class="dte-p" data-p="2" tabindex="0" role="listbox" aria-label="Services"><h2></h2><div role="presentation"></div></section>
+    <section class="dte-p" data-p="3" tabindex="0" role="img" aria-label="Requests in the last hour"><h2></h2><div></div></section>
+    <section class="dte-p" data-p="4" tabindex="0" role="region" aria-label="Log"><h2></h2><div></div></section>
+  </div>
+  <div class="dte-say" id="dte-say"></div>
+  <div class="dte-keys" id="dte-keys"></div>
+  <div class="dte-help" id="dte-help" role="dialog" aria-label="Keys" tabindex="-1" hidden></div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dte-' + id), panes = [...$('grid').children], esc = (s) => s.replace(/[&<]/g, (c) => (c === '&' ? '&amp;' : '&lt;'));
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const svc = (name, req, err, ms, up = true) => ({ name, req, base: req, err, eb: err, ms, mb: ms, up, state: up ? 'running' : 'stopped', hist: Array.from({ length: 60 }, (_, i) => up || i < 56 ? Math.max(0, req * (.78 + .22 * Math.sin(i / 9) + (rnd() - .5) * .22)) : 0), log: [], skip: 0 });
+  const S = [svc('website', 1240, .1, 84), svc('checkout', 186, .4, 210), svc('search', 412, .2, 46), svc('payments', 94, .3, 320), svc('emails', 58, 0, 12, false), svc('images', 730, .1, 31)];
+  const paths = { website: ['GET /', 'GET /products', 'GET /products/linen-shirt', 'GET /basket'], checkout: ['POST /orders', 'GET /delivery-options', 'POST /address'], search: ['GET /search?q=towel', 'GET /search?q=mug', 'GET /suggest?q=li'], payments: ['POST /charges', 'GET /charges/4821', 'POST /refunds'], emails: ['sent order-confirmed', 'sent parcel-on-its-way', 'sent password-reset'], images: ['GET /img/shirt-800.webp', 'GET /img/mug-400.webp'] };
+  let t = 14 * 3600 + 41 * 60 + 7, pane = 1, at = 0, need = 0, zoom = false, paused = false, lost = 0, ask = null, wait = 214, disk = 91, errs = false, msg = '', msgT = 0, n = 0, back = 0;
+  const hms = (s) => [s / 3600, s / 60 % 60, s % 60].map((x) => String(Math.floor(x)).padStart(2, '0')).join(':');
+  const pad = (s, w) => String(s).padEnd(w).slice(0, w), num = (s, w) => String(s).padStart(w);
+  const mail = S[4], stopped = t - 252;
+  const NEED = () => [mail.up ? null : { svc: 4, key: 'r', text: mail.state === 'starting' ? 'emails is starting again' : 'emails has stopped', why: mail.state === 'starting' ? 'about 3 seconds' : `for ${Math.floor((t - stopped) / 60)} min, ${wait} emails wait`, act: mail.state === 'starting' ? '' : 'restart' }, disk > 85 ? { svc: null, key: 'c', text: `disk is ${disk}% full`, why: 'full in about 6 days', act: 'clear old logs' } : null].filter(Boolean);
+  function line(s, q) { const bad = q < s.err / 100, p = paths[s.name][Math.floor(rnd() * paths[s.name].length)]; return { t, bad, x: s.name === 'emails' ? `${p}  order ${4700 + Math.floor(rnd() * 200)}` : `${p}  ${bad ? '500 timed out' : `200  ${Math.max(4, Math.round(s.ms * (.6 + rnd() * .9)))} ms`}` }; }
+  S.forEach((s) => { const keep = t; for (let i = 40; i; i--) { t = keep - i * 2 - (s.up ? 0 : 252); s.log.push(line(s, i % 17 === 5 ? 0 : rnd())); } if (!s.up) { s.log.push({ t: stopped - 1, bad: 1, x: 'cannot reach mail server: connection refused' }, { t: stopped, bad: 1, x: 'gave up after 5 tries, stopped' }); } t = keep; });
+  const BAR = ' ▁▂▃▄▅▆▇█', spark = (h) => { const m = Math.max(1, ...h); return h.map((v) => BAR[Math.max(v > 0 ? 1 : 0, Math.round(v / m * 8))]).join(''); };
+  const CH = (() => { const s = document.createElement('span'); s.textContent = '0'.repeat(50); s.style.position = 'absolute'; document.getElementById('dte').append(s); const w = s.getBoundingClientRect().width / 50; s.remove(); return w; })();
+
+  function set(p, title, rows) { panes[p - 1].firstElementChild.innerHTML = `${p} ${title}`; panes[p - 1].lastElementChild.innerHTML = rows.join(''); }
+  function draw() {
+    const need1 = NEED(), s = S[at]; need = Math.max(0, Math.min(need1.length - 1, need));
+    panes.forEach((p, i) => p.classList.toggle('now', i + 1 === pane)); $('grid').classList.toggle('zoom', zoom);
+    $('top').innerHTML = `<span><b>shop</b> production  ${lost ? '<span class="warn">state unknown</span>' : need1.length ? `<span class="bad">${need1.length} ${need1.length === 1 ? 'needs' : 'need'} you</span>` : '<span class="good">all running</span>'}</span><span>${lost ? `<span class="inv"> no answer since ${hms(lost)}, figures are old </span>` : paused ? '<span class="inv"> paused, p goes on </span>' : '<span class="good">live</span>'}  ${hms(t)}</span>`;
+    set(1, `Needs you <i>${need1.length}</i>`, need1.length ? need1.map((x, i) => `<div role="option" id="dte-n${i}" data-need="${i}" aria-selected="${i === need}" class="${i === need ? 'at' : ''}"><b class="${x.svc === 4 ? 'bad' : 'warn'}">${x.svc === 4 ? '■' : '▲'} ${pad(x.text, 26)}</b>${pad(x.why, 34)}${x.act ? `<span class="key">${x.key}</span> ${x.act}` : ''}</div>`) : ['<div class="dim" role="presentation">Nothing. What stops or fills up is listed here.</div>']);
+    const wide = panes[1].clientWidth / CH, sp = Math.max(8, Math.min(60, Math.floor(wide) - 54));
+    set(2, 'Services', [`<div class="dim" role="presentation">  ${pad('name', 11)}${pad('state', 10)}${num('per min', 8)}${num('errors', 9)}${num('answer', 9)}  last ${sp} min</div>`, ...S.map((x, i) => `<div role="option" id="dte-s${i}" data-svc="${i}" aria-selected="${i === at}" class="${i === at ? 'at' : ''}">${x.up ? '<span class="good">●</span>' : x.state === 'starting' ? '<span class="warn">◐</span>' : '<span class="bad">■</span>'} ${pad(x.name, 11)}<span class="${x.up ? 'dim' : 'bad'}">${pad(x.state, 10)}</span>${num(x.up ? Math.round(x.req) : '-', 8)}<span class="${x.err > 2 ? 'bad' : ''}">${num(x.up ? x.err.toFixed(1) + '%' : '-', 9)}</span>${num(x.up ? Math.round(x.ms) + ' ms' : '-', 9)}  <span class="dim">${spark(x.hist.slice(-sp))}</span></div>`)]);
+    const box = panes[2].lastElementChild, H = Math.max(4, Math.floor(box.clientHeight / 22) - 2), W = Math.max(20, Math.floor(box.clientWidth / CH) - 6), h = Array.from({ length: W }, (_, i) => s.hist[Math.floor(i / W * 60)]), top = Math.max(1, ...h);
+    set(3, `${s.name} <i>per min, last hour</i>`, [...Array.from({ length: H }, (_, r) => `<div><span class="dim">${num(r === 0 ? Math.round(top) : r === H - 1 ? 0 : '', 5)}</span> <span class="${s.up ? 'good' : 'bad'}">${h.map((v) => { const k = v / top * H * 8 - (H - 1 - r) * 8; return BAR[Math.max(0, Math.min(8, Math.round(k)))]; }).join('')}</span></div>`), `<div class="dim">      ${pad(hms(t - 3600).slice(0, 5), W - 3)}now</div>`]);
+    panes[2].setAttribute('aria-label', `Requests per minute to ${s.name} in the last hour: now ${Math.round(s.req)}, at most ${Math.round(top)}`);
+    const rows = Math.max(1, Math.floor(panes[3].lastElementChild.clientHeight / 22)), l = s.log.filter((x) => !errs || x.bad); back = Math.max(0, Math.min(back, l.length - rows));
+    const vis = l.slice(Math.max(0, l.length - rows - back), l.length - back);
+    set(4, `Log: ${s.name}${errs ? ' <i>errors only, e shows all</i>' : ''}${back ? ` <i>${back} newer below</i>` : ''}`, vis.length ? vis.map((x) => `<div><span class="dim">${hms(x.t)}</span>  <span class="${x.bad ? 'bad' : ''}">${x.bad ? 'error  ' : 'ok     '}${esc(x.x)}</span></div>`) : ['<div class="dim">No errors in the last lines.</div>']);
+    [[0, 'n', need, need1.length], [1, 's', at, 1]].forEach(([p, k, i, has]) => has ? panes[p].setAttribute('aria-activedescendant', `dte-${k}${i}`) : panes[p].removeAttribute('aria-activedescendant'));
+    $('say').innerHTML = ask ? `<span class="dte-ask">${ask.q}  y yes  n no</span>` : msg;
+    const a = act(), K = ask ? [['y', 'yes'], ['n', 'no']] : [['1-4', 'pane'], pane < 3 ? ['↑↓', 'choose'] : pane === 4 ? ['↑↓', 'scroll'] : null, ['enter', zoom ? 'back to all' : 'full screen'], a ? [a.key, a.act] : null, ['e', errs ? 'all lines' : 'errors only'], ['p', paused ? 'go on' : 'pause'], ['?', 'keys']].filter(Boolean);
+    const html = K.map(([k, w]) => `<button type="button" tabindex="-1" data-k="${k}"><b>${k}</b> ${w}</button>`).join(''); if ($('keys').dataset.h !== html) { $('keys').innerHTML = html; $('keys').dataset.h = html; }
+  }
+  /* what can be done here: to the marked line above, or to the chosen service */
+  function act() { const l = NEED(); if (pane === 1) return l[need]?.act ? l[need] : null; const s = S[at]; return s.state === 'starting' ? null : { key: 'r', act: `restart ${s.name}`, svc: at }; }
+  function tell(t, c = 'good') { msg = `<span class="${c}">${t}</span>`; msgT = n + 12; hf.announce(t.replace(/<[^>]+>/g, '')); }
+  function restart(s) {
+    if (lost) return tell('No connection: nothing was restarted', 'bad'); s.up = false; s.state = 'starting'; s.log.push({ t, x: 'starting' }); tell(`${s.name} is starting`);
+    setTimeout(() => { s.up = true; s.state = 'running'; s.log.push({ t, x: s === mail ? `connected, sending ${wait} waiting emails` : 'ready' }); if (s === mail) wait = 0; tell(`${s.name} is running again`); draw(); }, 3000);
+  }
+  function key(k) {
+    if (!$('help').hidden) { $('help').hidden = true; focus(pane); return true; }
+    if (ask) { const a = ask; if (!/^(y|n|escape|enter)$/i.test(k)) return false; ask = null; if (/y/i.test(k)) a.run(); else tell('Nothing was changed', 'dim'); return true; }
+    const l = NEED();
+    if (/^[1-4]$/.test(k)) { focus(+k); return true; }
+    if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'j' || k === 'k') { const d = k === 'ArrowDown' || k === 'j' ? 1 : -1; if (pane === 1) need = Math.max(0, Math.min(l.length - 1, need + d)); else if (pane === 2) { at = Math.max(0, Math.min(S.length - 1, at + d)); back = 0; } else if (pane === 4) back -= d; else return false; if (pane === 1 && l[need]?.svc) { at = l[need].svc; back = 0; } return true; }
+    if (k === 'Enter') { zoom = !zoom; return true; } if (k === 'Escape') { if (zoom) zoom = false; else back = 0; return true; }
+    const a = act();
+    if (k === 'r' && a?.key === 'r') { const s = S[a.svc]; ask = { q: s.up ? `Restart ${s.name}? It is away for about 3 seconds.` : `Restart ${s.name}? ${wait} emails go out at once.`, run: () => restart(s) }; hf.announce(`${ask.q} y or n`); return true; }
+    if (k === 'c' && a?.key === 'c') { ask = { q: 'Delete logs older than 30 days? This frees 38 GB and cannot be undone.', run: () => { if (lost) return tell('No connection: nothing was deleted', 'bad'); disk = 72; tell('Old logs deleted. The disk is 72% full'); } }; hf.announce(`${ask.q} y or n`); return true; }
+    if (k === 'r' || k === 'c') { tell(k === 'c' ? 'Choose the disk line in pane 1 first' : 'Nothing to restart on this line', 'dim'); return true; }
+    if (k === 'e') { errs = !errs; back = 0; return true; } if (k === 'p') { paused = !paused; hf.announce(paused ? 'Paused' : 'Live again'); return true; }
+    if (k === 'n') { lost = lost ? 0 : t; hf.announce(lost ? 'No answer, figures are old' : 'Connected again'); return true; }
+    if (k === '?') { $('help').innerHTML = [['1 to 4, tab', 'go to a pane'], ['↑ ↓, j k', 'choose a line, or scroll the log'], ['enter, esc', 'one pane on the full screen, and back'], ['r', 'restart the chosen service'], ['c', 'clear old logs, on the disk line'], ['e', 'only errors in the log'], ['p', 'hold everything still'], ['any key', 'closes this']].map(([a, b]) => `<span class="key">${a.padEnd(13)}</span>${b}`).join('\n'); $('help').hidden = false; $('help').focus(); return true; }
+    return false;
+  }
+  function focus(p) { if (getComputedStyle(panes[p - 1]).display === 'none' && !zoom) return; pane = p; draw(); if (!hf.preview) panes[p - 1].focus({ preventScroll: true }); }
+  addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === 'Enter' && e.target.closest?.('button')) return; if (key(e.key)) { e.preventDefault(); draw(); } });
+  $('grid').addEventListener('focusin', (e) => { const p = panes.indexOf(e.target.closest('.dte-p')) + 1; if (p && p !== pane) { pane = p; if (p === 1 && NEED()[need]?.svc) at = NEED()[need].svc; draw(); } });
+  $('grid').addEventListener('click', (e) => { const a = e.target.closest('[data-svc],[data-need]'); if (a?.dataset.svc) { at = +a.dataset.svc; back = 0; } else if (a) { need = +a.dataset.need; at = NEED()[need].svc ?? at; } draw(); });
+  $('grid').addEventListener('dblclick', () => { zoom = !zoom; draw(); });
+  $('grid').addEventListener('wheel', (e) => { if (pane === 4) { back -= Math.sign(e.deltaY) * 2; draw(); } }, { passive: true });
+  $('keys').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = { '1-4': String(pane % 4 + 1), '↑↓': 'ArrowDown', enter: 'Enter' }[b.dataset.k] || b.dataset.k; key(k); draw(); if ($('help').hidden) panes[pane - 1].focus({ preventScroll: true }); });
+  addEventListener('resize', draw);
+  setInterval(() => {
+    if (hf.paused) return; n++; t++; if (msg && n > msgT) msg = '';
+    if (!lost && !paused) S.forEach((s) => { if (!s.up) { if (s === mail && n % 5 === 0 && s.state === 'stopped') wait++; return; } s.req = Math.max(1, s.req * .7 + s.base * (.85 + rnd() * .3) * .3); s.ms = s.ms * .7 + s.mb * (.8 + rnd() * .4) * .3; s.err = Math.max(0, s.eb * (.6 + rnd() * .8)); if (rnd() > .35) s.log.push(line(s, rnd() * .6)); if (s.log.length > 300) s.log.shift(); if (n % 60 === 0) s.hist = [...s.hist.slice(1), s.req]; });
+    draw();
+  }, 1000);
+  at = 4; draw(); document.fonts?.ready.then(draw);
+  if (!hf.preview) { const start = () => { if (document.activeElement === document.body && window.parent === window) panes[0].focus({ preventScroll: true }); }; start(); }
+  else { pane = 2; let k = 0; setInterval(() => { if (!hf.paused && !hf.reducedMotion) { at = [0, 1, 3, 4][k++ % 4]; draw(); } }, 2200); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

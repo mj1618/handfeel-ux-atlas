@@ -3,7 +3,7 @@
 
 Tabs show only messages, orders, money or files, and keep your place in time.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Long customer or patient histories with three to six kinds of events.
@@ -85,8 +85,8 @@ The tabs scroll sideways and the last one is cut off to show it. Date and time s
 
 ## Tested by agents, not by people
 
-- Feel: Quick for one kind of thing. You land at the same date after changing the tab, and a thin line says so.
-- Reached 8 of 8 goals, 0.5 presses on average, ease 5.9 of 7
-- Easy: One press on Money brings payments from November to July onto one screen; The month list shows how many events each month has
-- Hard: One question that touches two kinds needs two tabs; At 390 px the Files tab is half cut off and its count is hidden
+- Feel: The quickest way into the past: one press, and the right kind of event from March to December is on one or two screens.
+- Reached 10 of 14 goals, 0.1 presses on average, ease 5.1 of 7
+- Easy: The bill from July and "5 days late" took one press on Money, without scrolling; After a change of tab a thin line says where you were
+- Hard: What comes next is only in a note; At 390 px the Files tab is half cut off and its count is hidden
 - Verdict: ship

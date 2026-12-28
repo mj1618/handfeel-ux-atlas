@@ -35,17 +35,17 @@
   {
    "if": "You need an address and have no address service",
    "use": "address-form",
-   "because": "It works for every address in every country. The other options fall back to it."
+   "because": "It took every address we tried, also a brand-new house. The other options fall back to it."
   },
   {
    "if": "New customers enter an address, and speed matters",
    "use": "search-then-check",
-   "because": "A few letters fill in all the fields, and everything stays editable."
+   "because": "About eight letters fill in all the fields, spelled right, and everything stays editable."
   },
   {
    "if": "People sign in and order again",
    "use": "saved-first",
-   "because": "The usual address is already selected. Open the form only for a new one."
+   "because": "One press for the usual address, three to switch to another one."
   },
   {
    "if": "Your customers are in the United Kingdom or the Netherlands",
@@ -55,12 +55,17 @@
   {
    "if": "A wrong address costs you a parcel",
    "use": "suggested-correction",
-   "because": "It checks what was entered in any way, and asks only when something differs."
+   "because": "The only one that catches slips in a fully typed address. Put it after any other option."
   },
   {
-   "if": "Staff copy addresses, or the place has no address",
+   "if": "Staff copy addresses from emails and chats",
    "use": "paste-and-split",
-   "because": "Pasting saves staff the typing. For a gate, a field or a site use the map pin picker."
+   "because": "One paste fills the fields, and lines that fit nowhere are kept for the delivery note."
+  },
+  {
+   "if": "The exact gate or door matters, or there is no address",
+   "use": "point-on-the-map",
+   "because": "The only one that saves a point as well as an address."
   }
  ],
  "compare": {
@@ -83,7 +88,7 @@
    ],
    "search-then-check": [
     "Type a little, pick",
-    "About 7 characters",
+    "About 8 characters",
     "Yes, by picking a real one",
     "Manual entry",
     "List hangs under the field",
@@ -118,12 +123,12 @@
     "None, if complete",
     "No, only missing parts",
     "Works for any text",
-    "Clumsy: long page",
+    "Long page, button far down",
     "Rules to read text"
    ],
    "point-on-the-map": [
     "Drag a map under a pin",
-    "None",
+    "A few letters, or none",
     "Shows the nearest address",
     "Best",
     "Works, map takes half",
@@ -170,7 +175,7 @@
   "selects",
   "form-layouts",
   "form-validation",
-  "maps",
+  "map-search-pages",
   "rates-zones"
  ],
  "sources": [
@@ -423,7 +428,7 @@
     ],
     "costs": [
      "Needs a paid address service, with a price per search",
-     "Flat numbers are often missing from the data",
+     "A new building is not in the data, and then it is a form again",
      "A wrong pick fills four fields at once"
     ]
    },
@@ -445,8 +450,8 @@
     "flow": [
      "Type 14 mill in the address field: the list opens",
      "Pick a house: address, town and postcode fill in and the list closes",
-     "Pick a building with flats: the same list now shows the flats, with a back row on top. Pick Flat 5: everything fills in, the flat too",
-     "My flat is not listed: the rest fills in and the cursor goes to the flat field",
+     "Pick a building with flats: the field now says 14 Mill Lane, and the same list shows its flats, with a back row on top. Type 5 or press Flat 5: everything fills in, the flat too",
+     "A flat that is not listed: type its number and take Use “Flat 12”, it is not listed. Or press My flat is not listed, and the cursor goes to the flat field",
      "Enter the address manually: the list closes, the typed text stays, the cursor goes to the next empty field",
      "Undo puts back what was in the fields before"
     ],
@@ -455,8 +460,9 @@
      "Only addresses of the chosen country",
      "Order: best match first, and among equals the nearest to the person or the shop. Never alphabetical",
      "Every typed word has to start a word of the address. If nothing fits, one wrong letter per word is allowed: 14 mlil finds Mill Lane",
-     "A flat typed first, Flat 5, 14 mill lane, is taken off for the search and put into the flat field. It is never lost",
-     "A pick never empties a flat field that was filled by hand",
+     "A flat typed first, flat 5 14 mill lane, is taken off for the search. The row then reads Flat 5, 14 Mill Lane, and one press fills in everything",
+     "Inside a building, typing searches only its flats. Taking away the comma after the street goes back to the streets",
+     "A pick never empties a flat field that was filled by hand. It does clear the flat that an earlier pick put there, so Flat 5 does not travel to the next address",
      "Choosing manual entry after an earlier pick clears what that pick filled in, unless somebody changed it",
      "No row is chosen at first, so Enter does not take an address nobody looked at",
      "The list stays closed after a pick until somebody types again",
@@ -466,7 +472,7 @@
     "states": [
      "Empty: a plain address form with a search icon in the first field",
      "Results: up to five rows plus Enter the address manually",
-     "Flats: a back row with the building, then its flats, then My flat is not listed",
+     "Flats: a back row with the building, then its flats, then My flat is not listed. Nothing fits: Use “Flat 12”, it is not listed",
      "Filled in: four fields and the line with Undo",
      "No match: No match. New buildings can take a few months to show up here. And the manual row",
      "Service down: Suggestions are not available right now. Your typing is kept. And the manual row"
@@ -474,11 +480,11 @@
     "keyboard": [
      "Down, Up: move through the rows, round at the ends",
      "Enter: take the row, or open its flats",
-     "Left or Escape inside the flats: back to the buildings",
+     "Escape inside the flats, or Left before anything is typed: back to the buildings, with the first text",
      "Escape in the list: close it, keep the text",
      "Tab: leave the field and close the list"
     ],
-    "phone": "The same list under the field, rows 56 px high. Scroll the field to the top of the screen when it gets focus, so three rows show above the keyboard. The list may cover the fields below, never the field itself.",
+    "phone": "The same list under the field, rows 56 px high. The list may cover the fields below, never the field itself. In your product also scroll the field to the top of the screen on focus, so three rows show above the keyboard. The demo does not do that.",
     "a11y": [
      "The field is a combobox with aria-expanded and aria-controls; the rows are options and the current one is aria-activedescendant",
      "The number of results is announced, and after a pick the whole address",
@@ -560,7 +566,8 @@
     "costs": [
      "Needs an account and a place to keep the addresses",
      "Old addresses pile up and get picked by mistake",
-     "A long list pushes the button down the page"
+     "A long list pushes the button down the page",
+     "A typing error in a saved address comes back with every order"
     ]
    },
    "seenIn": [
@@ -580,7 +587,7 @@
     "flow": [
      "The default address is selected. Press Deliver to Home and it is done",
      "Pick another row: the button changes to Deliver to Work",
-     "Add a new address: the row opens into a form. Use this address adds it and selects it",
+     "Add a new address: the row opens into a form. Use this address adds it and selects it. Press the main button to send it there",
      "Edit: the row itself turns into the form, with Save changes, Cancel and Delete",
      "After the main button the list folds into one block: Deliver to, the address, Change"
     ],
@@ -593,8 +600,10 @@
      "Delete works at once and offers Undo for 6 seconds. If the default is deleted, the first address that works takes over",
      "A place without a name is called by its street",
      "While a form is open the main button is hidden, so half an address is never left behind",
+     "Changing the billing tick or searching never touches an open form or the search text",
      "Editing an address changes future orders only. Orders already placed keep their copy",
-     "The search looks at name, person, street and postcode"
+     "The search looks at name, person, street and postcode",
+     "The postcode is written properly, and half a postcode gets an error"
     ],
     "states": [
      "Several: the default is selected",
@@ -649,7 +658,7 @@
    "alternatives": [
     "choice-lists/cards-with-facts",
     "address-fields/search-then-check",
-    "checkouts/known-customer"
+    "checkouts/returning-customer-checkout"
    ],
    "states": [
     "several",
@@ -715,7 +724,7 @@
     "flow": [
      "Type the postcode, press Enter or Find address",
      "The list opens under it. The cursor is in the number field on a computer",
-     "Type 14 to narrow the list, press the address",
+     "Type 5 to narrow the list to Flat 5, press it or Enter",
      "The list and the search are replaced by the address",
      "Change goes back to the list. Edit opens the address as fields"
     ],
@@ -744,7 +753,7 @@
      "Enter on a row: choose it",
      "Enter in the number field: choose, when one address is left"
     ],
-    "phone": "Field and button on one line. The list is 300 px high with rows of 48 px and scrolls inside. The keyboard does not open by itself after the search, so the list can be seen.",
+    "phone": "Field and button on one line. The list is 300 px high with rows of 48 px and scrolls inside. The keyboard does not open by itself after the search, so the list can be seen. Narrowing it takes one more tap.",
     "a11y": [
      "The heading names the list, and the count is announced",
      "Rows are buttons with the whole address as their name",
@@ -842,7 +851,7 @@
      "Fill in the form and press Continue. The check takes under a second",
      "Right already: the address is accepted and nothing is asked",
      "Close match: the two cards. One press on either finishes it",
-     "A block of flats without a flat number: one question, Which flat?, with There is no flat number as the way out",
+     "A block of flats without a flat number: one question, Which flat?, with There is no flat number as the way out. If something else was wrong too, the two cards follow",
      "No match: We cannot find this address, with Edit the address and It is correct, use it",
      "Edit goes back to the form with everything still in it"
     ],
@@ -852,13 +861,14 @@
      "Never change the house number or the flat in a suggestion. If these differ, treat it as no match",
      "Never drop the flat number because the service does not know it",
      "Keeping your own version always works. Flag the order for the team, not for the customer",
-     "Ask once. The same address is not questioned a second time in this order",
+     "Ask once. An address that was kept is not questioned again when the form is sent unchanged",
      "If the service does not answer in 3 seconds, let the address through and check it later",
-     "Both versions are stored, with who decided"
+     "Both versions are stored, with who decided",
+     "Flat 5, 14 Mill Lane typed into the address field is split into flat and address before the check"
     ],
     "states": [
      "Suggestion: two cards",
-     "Missing flat: one field and a way out",
+     "Missing flat: one field, a way out, and Edit the address",
      "Not found: the address as typed and two buttons",
      "Changed: the address with Changed to the suggested address",
      "Kept: the address with Kept as you entered it",
@@ -945,7 +955,8 @@
     "costs": [
      "The split is a guess, and somebody has to look at it",
      "Takes more room than a form alone",
-     "Rules for every country take work"
+     "Rules for every country take work",
+     "Copies mistakes as they are: a wrong postcode in the email goes into the order"
     ]
    },
    "seenIn": [
@@ -963,14 +974,14 @@
      "Copy the text from the mail, greeting and all, and paste it",
      "The fields fill in at once. The used words are shaded in the text",
      "Look at the fields. Focus one and its words light up in the text",
-     "Add to on a leftover line: choose Delivery note, Company, Flat, Name or Town",
+     "Add to on a leftover line: choose Delivery note, Company, Address, Flat, Name or Town",
      "Save address"
     ],
     "behaviour": [
-     "Splits again after every change of the text. A field that was changed by hand is left alone",
+     "Splits again after every change of the text. A field that was changed by hand is left alone, until a new text is pasted over the old one",
      "Pasting works anywhere on the page, also when no field has the focus",
      "A whole address pasted into a single field is split as well: it has a line break or two commas",
-     "Order of reading: postcode, phone, flat and street first, by their pattern. Then the line after the street is the town, the lines before it are name and company",
+     "Order of reading: postcode, phone, flat and street first, by their pattern. Then the line after the street is the town, the lines before it are name and company. If no street is recognised, as in Plot 3, Orchard Way, the last line before the postcode is the town and the one before it the address",
      "Greetings and lines ending in a colon are not listed. Everything else without a place is",
      "The postcode is written properly: ax42ln becomes AX4 2LN",
      "Two addresses in one text: a choice on top, Flat 5, 14 Mill Lane or 2nd floor, 51 High Street. The first is selected",
@@ -1061,7 +1072,8 @@
     "costs": [
      "Slower than typing, and hard on a small screen",
      "People misjudge where they are on a map",
-     "Needs a map service, and a typed way for people who cannot use the map"
+     "Needs a map service, and a typed way for people who cannot use the map",
+     "A flat number has no field of its own, only the note"
     ]
    },
    "seenIn": [
@@ -1095,7 +1107,9 @@
      "Outside the delivery area the map is shaded, the text says by how far, and the main button becomes Move to the nearest spot we reach",
      "Use my location is only asked for on that press. It shows how exact it is and leaves the pin movable",
      "The page scrolls with the wheel. Zoom needs Ctrl or Cmd with the wheel, two fingers, or the buttons",
-     "The note holds 140 characters"
+     "The note holds 140 characters",
+     "A note belongs to its place. Choosing another place in the search removes it, with Undo",
+     "The search matches the start of each word. A misspelled street finds nothing"
     ],
     "states": [
      "Pin at the address",
@@ -1152,9 +1166,9 @@
     }
    ],
    "alternatives": [
-    "maps/one-place",
     "address-fields/search-then-check",
-    "rates-zones/places-with-rates"
+    "rates-zones/places-with-rates",
+    "map-search-pages/split-map-and-list"
    ],
    "states": [
     "at-address",

@@ -3,60 +3,60 @@
 
 Judge somebody’s work in a minute, and get in touch.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: work samples, our work page, project gallery, designer portfolio, photography site, agency work page, showcase, projects page.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: work samples, our work page, project gallery, designer portfolio, photography site, agency work page, showcase, projects page, project matcher, selected work.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If the work can be judged by sight, and you are not sure which layout to take: **Project thumbnail grid** (`project-thumbnail-grid`). Range and quality show in one look, and everybody knows how to use it. Six to twelve pieces are enough.
 - If clients buy how you think, and one job is worth a lot to you: **Selected case studies** (`selected-case-studies`). Problem, work and result stand next to the picture, so nobody has to open anything to be convinced.
-- If you change things that existed: renovation, gardens, repair, cleaning, dental work: **Before and after gallery** (`before-and-after-gallery`). The difference is the proof, and it is seen in a second. You need both pictures from the same spot.
+- If you change things that existed: renovation, gardens, repair, cleaning, dental work: **Before and after gallery** (`before-and-after-gallery`). The difference is the proof, and it is seen without a press. You need both pictures from the same spot.
 - If the pictures are the product: photographs, film, interiors: **Full-screen slideshow portfolio** (`full-screen-slideshow-portfolio`). Nothing competes with the picture. Keep it under about fifteen, and always offer the overview.
-- If visitors ask “have you done one like mine, and what did it cost?”: **Projects like yours** (`projects-like-yours`). It answers just that, and says so when the answer is no. Only if you will publish costs.
-- If you have a long record, and many projects have no good picture: **Text list with image preview** (`text-list-with-image-preview`). Fifty names fit on one page and can be sorted. Missing pictures do not leave holes.
+- If visitors ask “have you done one like mine, and what did it cost?”: **Project matcher** (`projects-like-yours`). It ranks by kind, budget and hard part, says when nothing fits, and writes the enquiry. Only if you will publish costs.
+- If you have a long record, and many projects have no good picture: **Text list with image preview** (`text-list-with-image-preview`). Fifty names fit on one page and can be sorted. With a mouse, pointing at a name shows picture and cost, without a press.
 
 ## Compare
 
 | Option | What you see first | Finding one like yours | How much it explains | Projects it suits | On a phone | Needs from you |
 |---|---|---|---|---|---|---|
-| Project thumbnail grid | Six pictures side by side | By eye, or one filter | Little until you open one | 6 to 30 | One large, then two columns | One good picture each |
+| Project thumbnail grid | Six pictures side by side | By eye, or one filter | Name, kind and place only | 6 to 30 | One large, then two columns | One good picture each |
 | Selected case studies | One picture and its story | Only if it is among four | Most: problem, work, result | 3 to 5 in full | Long: about two screens each | Good writing and real results |
 | Before and after gallery | Old and new in one picture | By eye, one after another | The change, cost and time | 4 to 20 | Drag with a thumb, full width | Two pictures from one spot |
-| Full-screen slideshow portfolio | One picture, the whole window | Slow: one at a time | Name only; the rest behind About | 5 to 15 | Swipe; wide pictures are cut | Excellent large pictures |
-| Projects like yours | Your plan next to the closest | Direct: three answers | Why it fits, cost and time | 8 to 60 | Form first, then the closest | Costs you will publish |
-| Text list with image preview | Names, and one picture | Sort by kind, place or year | Little: name, place, year | 20 to 200 | Small pictures inside the rows | Only names; pictures are optional |
+| Full-screen slideshow portfolio | One picture, the whole window | One at a time, or the overview | Name only; the rest behind About | 5 to 15 | Swipe; wide pictures are cut | Excellent large pictures |
+| Project matcher | Your plan next to the closest | Direct: three answers | Why it fits, cost and time | 8 to 60 | Form first, then the closest | Costs you will publish |
+| Text list with image preview | Names, and one picture | Sort by kind, place or year | One line, cost, time by pointing | 20 to 200 | Small pictures inside the rows | Only names; pictures are optional |
 
 ## Options
 
 ### 1. Project thumbnail grid (`project-thumbnail-grid`)
 
-All projects as pictures of one size, each opening its own page. Best for: Studios, builders, designers and makers whose work can be judged by sight. Avoid when: The work is writing, code or advice, or most projects have no good picture.
+All projects as pictures of one size, each opening its own page. Best for: Studios, builders, designers and makers whose work can be judged by sight. Avoid when: The work is writing, code or advice, or most projects have no good picture. In the test: Nothing to learn: twelve jobs seen in two or three screens, and every tile did what I expected.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/project-thumbnail-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/project-thumbnail-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/project-thumbnail-grid.html)
 
 ### 2. Selected case studies (`selected-case-studies`)
 
-Three to five projects told in full on the page, each beside a large picture. Best for: Agencies, consultants, product designers and architects, where one client is worth weeks of writing. Avoid when: You have many small works, or cannot say what changed for the client.
+Three to five projects told in full on the page, each beside a large picture. Best for: Agencies, consultants, product designers and architects, where one client is worth weeks of writing. Avoid when: You have many small works, or cannot say what changed for the client. In the test: The most convincing: a figure and three short texts beside the picture, nothing to open.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/selected-case-studies.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/selected-case-studies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/selected-case-studies.html)
 
 ### 3. Before and after gallery (`before-and-after-gallery`)
 
-Each project is one picture with a handle; drag it to see the old state. Best for: Builders, landscapers, restorers, cleaners, dentists and anyone else who changes what is there. Avoid when: You make new things, or have no picture from the same spot.
+Each project is one picture with a handle; drag it to see the old state. Best for: Builders, landscapers, restorers, cleaners, dentists and anyone else who changes what is there. Avoid when: You make new things, or have no picture from the same spot. In the test: The change is seen at once, and cost and time stand right under it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/before-and-after-gallery.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/before-and-after-gallery.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/before-and-after-gallery-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/before-and-after-gallery.html)
 
 ### 4. Full-screen slideshow portfolio (`full-screen-slideshow-portfolio`)
 
-One project fills the window; go on with arrows, keys or a swipe. Best for: Photographers, film makers, interiors and fashion: a few excellent large pictures. Avoid when: People need to compare, look for one kind of work, or have a slow line.
+One project fills the window; go on with arrows, keys or a swipe. Best for: Photographers, film makers, interiors and fashion: a few excellent large pictures. Avoid when: People need to compare, look for one kind of work, or have a slow line. In the test: Each job gets the whole window; looking is a pleasure, looking for something is slow.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/full-screen-slideshow-portfolio.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/full-screen-slideshow-portfolio.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/full-screen-slideshow-portfolio-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/full-screen-slideshow-portfolio.html)
 
-### 5. Projects like yours (`projects-like-yours`)
+### 5. Project matcher (`projects-like-yours`)
 
-New idea, not seen in a product yet. Say what you plan and the budget; the closest projects come first, with the reason. Best for: Builders, architects, agencies and event firms with mixed work, whose visitors ask what theirs would cost. Avoid when: You will not publish costs, have fewer than eight projects, or do one kind of work.
+New idea, not seen in a product yet. Say what you plan and the budget; the closest projects come first, with the reason. Best for: Builders, architects, agencies and event firms with mixed work, whose visitors ask what theirs would cost. Avoid when: You will not publish costs, have fewer than eight projects, or do one kind of work. In the test: Feels like an answer to my question, though the form comes before the work.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/projects-like-yours.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/projects-like-yours.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/projects-like-yours-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/projects-like-yours.html)
 
 ### 6. Text list with image preview (`text-list-with-image-preview`)
 
-A sortable list of project names; the picture beside it follows the row you are on. Best for: Long careers, practices with 20 to 200 projects, writers and directors, and projects without pictures. Avoid when: You have ten strong pictures and nobody knows your name yet.
+A sortable list of project names; the picture beside it follows the row you are on. Best for: Long careers, practices with 20 to 200 projects, writers and directors, and projects without pictures. Avoid when: You have ten strong pictures and nobody knows your name yet. In the test: Fast and calm with a mouse; on a phone it becomes a plain list with small pictures.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/text-list-with-image-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/text-list-with-image-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/text-list-with-image-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/text-list-with-image-preview.html)
 
 ## Pitfalls
@@ -72,8 +72,35 @@ A sortable list of project names; the picture beside it follows the row you are 
 - Coming back from a project to the top of the page instead of to where you were.
 - Results without a number or a source, such as “the client loved it”.
 
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for Most studios and makers, above all when range and taste are what sells: **Project thumbnail grid**. Six different jobs were seen with no press at either width (ease 7). The slideshow needed five presses for the same.
+- Best for Expensive work, where a client must be convinced before calling: **Selected case studies**. The only page where proof with a number stood on the first screen: no press and no scroll, ease 7 at both widths.
+- Best for Renovation, repair, gardens and other work that changes something: **Before and after gallery**. Cost, change and a job within a fixed budget were all found by scrolling alone, with no press at either width.
+- Best for A few excellent pictures, or showing work in a meeting: **Full-screen slideshow portfolio**. Writing about the job on the screen took one press; every other page needed two. Finding a certain job took three.
+- Best for Visitors who ask what a job like theirs would cost: **Project matcher**. The idea held up: it ranked jobs against a budget, said when the closest cost 65% more, and wrote the message. Others showed costs sooner but did not compare them.
+- Best for A long record, read mostly on a computer: **Text list with image preview**. All 28 jobs in one table; picture and cost of any of them by pointing, with no press. On a phone cost took one press each.
+
+Goals:
+1. See if they have done a place that sells food, and what the owners spent
+2. Get a feel for their taste: look at six different jobs
+3. Find proof with a number in it that a job made things better for somebody
+4. Hard: 100 thousand is all I have. Find something of theirs it would have paid for
+5. Write to them so that they know which job I liked
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Project thumbnail grid | 5/5 | 1 | 5/5 | 5.4 | 5/5 | 1 | 5/5 | 5.6 | 0 |
+| Selected case studies | 5/5 | 0.8 | 5/5 | 5 | 5/5 | 0.8 | 5/5 | 4.2 | 0 |
+| Before and after gallery | 5/5 | 0.4 | 5/5 | 6.2 | 5/5 | 0.4 | 5/5 | 5.8 | 0 |
+| Full-screen slideshow portfolio | 5/5 | 2.6 | 5/5 | 5 | 5/5 | 2.6 | 5/5 | 5 | 0 |
+| Project matcher | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 5.6 | 0 |
+| Text list with image preview | 5/5 | 0.6 | 5/5 | 5.6 | 5/5 | 1 | 5/5 | 5 | 0 |
+
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Public profile pages](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md)
+[Landing pages](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Case study and customer story pages](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages.md), [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md), [About pages](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages.md), [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [Public profile pages](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages.md), [Footers](https://mj1618.github.io/handfeel-ui-library/index/types/footers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=portfolio-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.json

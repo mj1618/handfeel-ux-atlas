@@ -85,6 +85,7 @@ Numbers first, then the answer, then the other plans. A bar at the bottom keeps 
 - [Pricing cards](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/three-cards.md): Two to four plans side by side, each with price, limits and a button.
 - [Slider with number input](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields/slider-with-number.md) in Number, money and slider fields: Drag for a rough number or type the exact one; the result updates as you go.
 - [Base plan plus add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/base-plus-add-ons.md): Tick the features you want and watch the total add up.
+- [Spending limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/your-own-ceiling.md) in Usage and limits: You type the most you want to spend a month, when to be told, and what stops at the limit.
 
 ## Tested by agents, not by people
 

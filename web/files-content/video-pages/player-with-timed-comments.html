@@ -66,7 +66,7 @@
   .none { padding: var(--sp-10) var(--sp-6); text-align: center; } .none h3 { margin: 0 0 4px; font-size: var(--fs-16); } .none p { margin: 0; color: var(--text-muted); }
   @media (max-width: 860px) {
     .talk { display: block; padding-bottom: 96px; } .left { padding: 0; display: contents; } .left > :not(.pl) { margin-inline: var(--sp-4); } .left .pl .pl-film { max-height: none; } .talk .pl { position: sticky; z-index: 6; top: 0; border-radius: 0; } .left .about { display: none; } .right { display: block; margin-top: var(--sp-4); border: 0; border-top: 1px solid var(--line); } .cs { overflow: visible; padding: var(--sp-2) var(--sp-1); } .top { padding-left: var(--sp-4); }
-    .new { position: fixed; z-index: 7; left: 0; right: 0; bottom: 0; padding: var(--sp-2) var(--sp-4) var(--sp-3); } .new textarea { height: 44px; } .c .at { min-height: 32px; } .up { display: none; } .face { height: 40px; width: 32px; margin-left: -16px; bottom: -4px; padding-bottom: 6px; } .faces { height: 38px; }
+    .new { position: fixed; z-index: 7; left: 0; right: 0; bottom: 0; padding: var(--sp-2) var(--sp-4) var(--sp-3); } .new textarea { height: 44px; } .c .at { min-height: 32px; } .left > .up { margin-top: var(--sp-3); } .up a { display: inline-block; padding-block: 11px; } .face { height: 40px; width: 32px; margin-left: -16px; bottom: -4px; padding-bottom: 6px; } .faces { height: 38px; }
   }
 
   /* The film: always light, in the theme's own colours. --night and --day keep the player dark in every theme. */
@@ -95,7 +95,7 @@
   <div class="left">
     <div id="player"></div>
     <div class="title"><div><h1>Shipping prices that don’t lose you money</h1><p class="facts"><span>Shop Sessions, no. 21</span><span>With Malik Osei</span><span>26 November 2026</span></p></div><div class="acts"><button class="ui-btn" type="button" data-save aria-pressed="false"><i data-ui-icon="bookmark"></i><span>Save</span></button><button class="ui-btn" type="button" data-ui-popover="share" data-ui-align="end"><i data-ui-icon="link"></i><span>Share</span></button></div></div>
-    <p class="about" id="about"></p><p class="up ui-muted">Next session: <a class="ui-link" href="#x" data-away id="after"></a></p>
+    <p class="about" id="about"></p><p class="up ui-muted">Next session: <a class="ui-link" href="#x" id="after"></a></p>
   </div>
   <section class="right" aria-labelledby="c-title">
     <div class="top"><h2 id="c-title">Comments <span class="ui-muted" style="font-weight:400" id="count"></span></h2><button class="ui-btn ui-btn--ghost" type="button" data-ui-menu="which" data-ui-align="end"><span data-ui-label>All</span><i data-ui-icon="chevron-down sm"></i></button></div>
@@ -180,7 +180,7 @@ P: Let us finish with three things you can do this week. Malik?
 M: One. Take ten parcels and write down the four costs. Postage, box, time and mistakes. It takes about an hour.
 M: Two. Take your average order, add a quarter, and make that your amount for free shipping. Then check that you still earn something.
 M: Three. Put the line on your product page. Price, and free over how much.
-P: The sheet Malik uses is under this recording. Copy it and put in your own numbers.
+P: The sheet Malik uses is with our templates. Copy it and put in your own numbers.
 P: Next time we talk about photos you can take with your phone. Malik, thank you.
 M: Thank you. Go and weigh something.
 `;
@@ -269,7 +269,7 @@ const SLIDES = {
   todo: (b) => T(70, 128, 46, 'This week', 'b') + [['Weigh ten parcels', 'Postage, box, time, mistakes', .13], ['Set your amount', 'Average order plus a quarter', .31], ['Add the line', 'Price, and free over how much', .51]].map((r, i) => on(b, r[2], `<circle class="f1" cx="98" cy="${222 + i * 128}" r="28"/><path class="tick" d="M85 ${222 + i * 128}l9 9 17-19"/>` + T(150, 220 + i * 128, 40, r[0], 'b') + T(150, 260 + i * 128, 27, r[1], 'm'))).join('')
 };
 const partAt = (t) => PARTS[Math.max(0, PARTS.findLastIndex((p) => t >= p.at))];
-const cueAt = (t) => CUES[Math.max(0, CUES.findLastIndex((c) => t >= c.at - .05))];
+const cueAt = (t) => { const c = CUES[Math.max(0, CUES.findLastIndex((x) => t >= x.at - .05))], p = partAt(t).i; return c.part < p ? CUES.find((x) => x.part === p) : c; }; /* the first second of a part belongs to it already */
 const slide = (t) => { const p = partAt(t); return SLIDES[p.slide]((t - p.at) / (p.end - p.at)); };
 const speaker = (who, mouth, shut) => `<rect class="room" x="820" width="460" height="720"/><path class="wall" d="M820 470H1280V720H820Z"/><path class="shelf" d="M862 168H1238v10H862zM884 96h22v72h-22zM910 108h18v60h-18zM932 90h24v78h-24zM1160 118h52v50h-52z"/><g transform="translate(850 196) scale(1)">${person(WHO[who].look, mouth, shut)}</g><rect class="tag" x="844" y="24" width="${WHO[who].name.length * 12.6 + 36}" height="46" rx="8"/><text x="861" y="55" font-size="26" class="tagt">${WHO[who].name}</text>`;
 /* A still from our recording, or the title picture of another session. */
@@ -346,7 +346,7 @@ function Player(root, o = {}) {
     segs.innerHTML = ps.map((p) => `<i style="flex:${p.end - p.at}" data-a="${p.at}" data-b="${p.end}"></i>`).join(''); $('.pl-time span', root).textContent = ` / ${fmt(P.sec)}`; paint();
   }
   const actions = { play: P.toggle, back: () => P.seek(P.t - 10), fwd: () => P.seek(P.t + 10), mute: P.mute, cc: () => P.setCaptions(!P.captions), full: P.full };
-  root.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b && actions[b.dataset.p]) actions[b.dataset.p](); if (e.target.closest('.pl-hit')) P.toggle(); });
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b && actions[b.dataset.p]) actions[b.dataset.p](); if (e.target.closest('.pl-hit') && e.detail < 2) P.toggle(); }); /* a double press is one press */
   range.addEventListener('input', () => P.seek(+range.value));
   range.addEventListener('keydown', (e) => { const by = { ArrowLeft: -5, ArrowRight: 5, PageDown: -30, PageUp: 30 }[e.key]; if (by && !e.altKey) { e.preventDefault(); P.seek(P.t + by); } if (e.key === ' ') { e.preventDefault(); P.toggle(); } });
   const line = $('.pl-line', root);
@@ -368,7 +368,7 @@ function Player(root, o = {}) {
   $('#speeds').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) P.setRate(+b.dataset.r); });
   P.step = (d) => { const ps = parts(); if (!ps.length) return; const i = partAt(P.t).i; P.seek(d < 0 && P.t - ps[i].at > 3 ? ps[i].at : (ps[i + d] ?? ps[i]).at); };
   document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=range]), textarea, select, dialog, [popover], [role=tablist]')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=range], [type=checkbox]), textarea, select, dialog, [popover], [role=tablist]')) return;
     const press = e.target.closest('button, a, summary, input'), k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     const act = { k: P.toggle, j: actions.back, l: actions.fwd, n: () => P.step(1), p: () => P.step(-1), c: () => !B('cc').disabled && actions.cc(), m: P.mute, f: P.full, '?': () => ui.open('keys'), '<': () => P.setRate(SPEEDS[Math.max(0, SPEEDS.indexOf(P.rate) - 1)]), '>': () => P.setRate(SPEEDS[Math.min(5, SPEEDS.indexOf(P.rate) + 1)]), ...(press ? {} : { ' ': P.toggle, ArrowLeft: () => P.seek(P.t - 5), ArrowRight: () => P.seek(P.t + 5) }) }[k];
     if (act) { e.preventDefault(); act(); }
@@ -386,19 +386,34 @@ function wireWords(el, P, jumped) {
   P.on((type) => { if (/cue|seek|play|load|end/.test(type)) mark(); }); mark();
 }
 const shareUrl = (t, n = NOW) => `learn.harrow.example/s/${n}${t ? `?t=${Math.floor(t)}` : ''}`;
-function wireShare(P) { /* the link starts at the moment you are looking at, unless you say otherwise */
+function wireShare(P, of = () => P) { /* the link starts at the moment you are looking at, unless you say otherwise */
   const box = $('#share'); if (!box) return; const at = $('#share-at'), url = $('#share-url');
-  const fill = () => { $('#share-t').textContent = fmt(P.t); url.value = shareUrl(at.checked ? P.t : 0, P.n); };
-  document.addEventListener('ui:open', fill); box.addEventListener('toggle', () => { at.checked = P.t > 1; at.disabled = P.t <= 1; fill(); }); at.addEventListener('change', fill);
+  const fill = () => { const { n, t } = of(); $('#share-t').textContent = fmt(t); url.value = shareUrl(at.checked ? t : 0, n); };
+  document.addEventListener('ui:open', fill); box.addEventListener('toggle', () => { const { t } = of(); at.checked = t > 1; at.disabled = t <= 1; fill(); }); at.addEventListener('change', fill);
+}
+/* The next session opens in the same page, at its own address, so the Back button returns to the one before */
+const nextOf = (n) => SESSIONS.filter((s) => s.n > n).sort((a, b) => a.n - b.n); /* the series goes on in its own order */
+const factsOf = (n) => `<span>Shop Sessions, no. ${n}</span><span>With ${session(n).guest}</span><span>${session(n).date}</span>`;
+function wireNext(P, shown) {
+  let now = NOW;
+  const go = (n, play, back) => {
+    const s = session(n); if (P.t > 5) session(now).seen = P.ended ? 1 : P.t / P.sec; now = n; if (!back) history.pushState(null, '', `#${n}`);
+    P.load(n, s.seen < 1 ? s.seen * s.sec : 0); $('h1').textContent = document.title = s.title; $('.facts').innerHTML = factsOf(n); $('#about').textContent = n === NOW ? ABOUT : s.line; shown(n, n === NOW); scrollTo({ top: 0 }); if (play) P.play();
+  };
+  addEventListener('popstate', () => { const n = +location.hash.slice(1) || NOW; if (n !== now && session(n)) go(n, false, true); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-next], [data-replay]'); if (!b) return; e.preventDefault(); 'replay' in b.dataset ? P.seek(0, true) : go(+b.dataset.next, true); });
+  P.on((type) => { if (type !== 'end') return; const s = nextOf(now)[0]; P.cover(`${s ? `<p class="q">Next in Shop Sessions</p><h2>${ui.escape(s.title)}</h2><p class="q">With ${s.guest}, ${mins(s.sec)}</p>` : '<h2>That was the newest session</h2>'}<div class="ui-row" style="flex-wrap:wrap;justify-content:center">${s ? `<button class="ui-btn ui-btn--primary" type="button" data-next="${s.n}">Play next</button>` : ''}<button class="ui-btn" type="button" data-replay>Watch again</button></div>`); });
 }
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-save]'); if (!b) return; const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); $('span', b).textContent = v ? 'Saved' : 'Save'; ui.say(v ? 'Saved to your list' : 'Taken off your list'); });
 
 /* ---- This layout ---- */
-const player = Player($('#player'), { keys: [['Comment here', 'R']] }); $('#about').textContent = ABOUT; $('#after').textContent = `${session(22).title}, ${mins(session(22).sec)}`; wireShare(player);
+const player = Player($('#player'), { keys: [['Comment here', 'R']] }); $('#about').textContent = ABOUT; wireShare(player);
+const upNext = (n) => { const s = nextOf(n)[0]; $('.up').hidden = !s; if (s) { $('#after').dataset.next = s.n; $('#after').textContent = `${s.title}, ${mins(s.sec)}`; } }; upNext(NOW);
+const TALKS = {}; wireNext(player, (n) => { TALKS[n] ??= []; COMMENTS = TALKS[n]; answering = 0; lit = ''; resume = false; leave(false); upNext(n); draw(); $('#cs').scrollTop = 0; });
 const AT = (words) => Math.floor(CUES.find((c) => c.text.includes(words)).at) + 1, ME = 'Hannah Cole';
 const C = (who, c, at, text, answers = [], mine) => ({ id: ++C.n, who, c, at, text, answers, mine }); C.n = 0;
-const COMMENTS = ui.state === 'empty' ? [] : [
+let COMMENTS = ui.state === 'empty' ? [] : [
   C('Tom Ashby', 2, AT('$9.80 for one kilo'), 'Is that with GST or without?', [['Malik Osei', 1, 'Without. With GST it is $10.78.']]),
   C('Wei Tan', 6, AT('Five minutes, at'), 'We pack in batches of 20 and got it down to three minutes. Worth trying before you raise the price.'),
   C(ME, 4, AT('You can mix them'), 'This is what we do now. $9 up to $80, free above it.', [['Priya Raghunathan', 5, 'Good. Did your average order change?']], true),
@@ -408,13 +423,15 @@ const COMMENTS = ui.state === 'empty' ? [] : [
   C('Wei Tan', 6, AT('Then it was 22 out of 100'), 'How many weeks did you measure?'),
   C('Tom Ashby', 2, AT('and it comes off the refund'), 'Check the rules where you sell. In some countries you have to refund the first shipping too.')
 ];
+TALKS[NOW] = COMMENTS;
 const ANN = { near: 6 }, face = (who, c, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${c}" aria-hidden="true">${who.split(' ').map((w) => w[0]).join('')}</span>`;
 let which = 'all', held = null, answering = 0;
 player.root.insertBefore(Object.assign(document.createElement('div'), { className: 'faces', id: 'faces' }), $('.pl-bar', player.root));
 function draw() {
+  const half = $('.answer textarea')?.value; /* an answer you are writing survives */
   COMMENTS.sort((a, b) => a.at - b.at); const list = COMMENTS.filter((c) => which === 'all' || (which === 'open' ? !c.answers.length && !c.mine : c.mine));
-  $('#count').textContent = list.length || ''; $('#faces').innerHTML = COMMENTS.map((c) => `<button class="face" type="button" style="left:${c.at / LENGTH * 100}%" data-go="${c.id}" tabindex="-1" aria-label="${c.who} at ${fmt(c.at)}">${face(c.who, c.c, 'xs')}</button>`).join(''); $('#faces').hidden = !COMMENTS.length;
-  $('#cs').innerHTML = list.map((c) => `<li class="c" data-id="${c.id}">${face(c.who, c.c)}<div><div class="h"><b>${c.who}</b><button class="at" type="button" data-go="${c.id}" aria-label="Play from ${fmt(c.at)}">${fmt(c.at)}</button></div><p>${ui.escape(c.text)}</p>${c.answers.map(([who, k, text]) => `<div class="re">${face(who, k, 'xs')}<div><div class="h"><b>${who}</b>${who === 'Malik Osei' ? '<span>Speaker</span>' : ''}</div><p>${ui.escape(text)}</p></div></div>`).join('')}${answering === c.id ? `<form class="answer" data-form="${c.id}"><textarea class="ui-textarea" aria-label="Your answer to ${c.who}" style="min-height:64px"></textarea><div class="ui-row"><button class="ui-btn ui-btn--sm ui-btn--primary" type="submit">Answer</button><button class="ui-btn ui-btn--sm" type="button" data-noanswer>Cancel</button></div></form>` : `<div class="f"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-answer="${c.id}" aria-label="Answer ${c.who}">Answer</button>${c.mine ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-del="${c.id}">Delete</button>` : ''}</div>`}</div></li>`).join('') || `<li class="none">${COMMENTS.length ? `<h3>Nothing here</h3><p>${which === 'open' ? 'Every comment has an answer.' : 'You have not commented on this session.'}</p>` : '<h3>No comments yet</h3><p>Pause where you have a question and write it below. It stays at that moment.</p>'}</li>`; near(true);
+  $('#count').textContent = list.length || ''; $('#faces').innerHTML = COMMENTS.map((c) => `<button class="face" type="button" style="left:${c.at / player.sec * 100}%" data-go="${c.id}" tabindex="-1" aria-label="${c.who} at ${fmt(c.at)}">${face(c.who, c.c, 'xs')}</button>`).join(''); $('#faces').hidden = !COMMENTS.length;
+  $('#cs').innerHTML = list.map((c) => `<li class="c" data-id="${c.id}">${face(c.who, c.c)}<div><div class="h"><b>${c.who}</b><button class="at" type="button" data-go="${c.id}" aria-label="Play from ${fmt(c.at)}">${fmt(c.at)}</button></div><p>${ui.escape(c.text)}</p>${c.answers.map(([who, k, text]) => `<div class="re">${face(who, k, 'xs')}<div><div class="h"><b>${who}</b>${who === 'Malik Osei' ? '<span>Speaker</span>' : ''}</div><p>${ui.escape(text)}</p></div></div>`).join('')}${answering === c.id ? `<form class="answer" data-form="${c.id}"><textarea class="ui-textarea" aria-label="Your answer to ${c.who}" style="min-height:64px"></textarea><div class="ui-row"><button class="ui-btn ui-btn--sm ui-btn--primary" type="submit">Answer</button><button class="ui-btn ui-btn--sm" type="button" data-noanswer>Cancel</button></div></form>` : `<div class="f"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-answer="${c.id}" aria-label="Answer ${c.who}">Answer</button>${c.mine ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-del="${c.id}">Delete</button>` : ''}</div>`}</div></li>`).join('') || `<li class="none">${COMMENTS.length ? `<h3>Nothing here</h3><p>${which === 'open' ? 'Every comment has an answer.' : 'You have not commented on this session.'}</p>` : '<h3>No comments yet</h3><p>Pause where you have a question and write it below. It stays at that moment.</p>'}</li>`; if (half && $('.answer textarea')) $('.answer textarea').value = half; near(true);
 }
 /* A comment lights up from one second before its moment until six seconds after it */
 let lit = '', userScroll = -1e5; $('#cs').addEventListener('wheel', () => { userScroll = performance.now(); }, { passive: true }); addEventListener('touchmove', () => { userScroll = performance.now(); }, { passive: true });
@@ -429,15 +446,15 @@ $('#drop').onclick = () => leave(true);
 say.addEventListener('blur', () => setTimeout(() => { if (!say.value.trim() && held !== null && !form.contains(document.activeElement)) leave(false); }, 120));
 form.addEventListener('submit', (e) => { e.preventDefault(); const text = say.value.trim(); if (!text) return say.focus(); const c = C(ME, 4, held, text, [], true); COMMENTS.push(c); which = 'all'; $$('#which [data-w]').forEach((b) => b.setAttribute('aria-checked', b.dataset.w === 'all')); $('[data-ui-menu="which"] [data-ui-label]').textContent = 'All'; leave(true); draw(); const el = $(`.c[data-id="${c.id}"]`), box = $('#cs'); if (innerWidth > 860) box.scrollTop += el.getBoundingClientRect().top - box.getBoundingClientRect().top - 80; else scrollBy(0, el.getBoundingClientRect().top - player.root.offsetHeight - 24); ui.toast(`Comment added at ${fmt(c.at)}`, { action: 'Undo', onAction: () => drop(c) }); });
 say.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } if (e.key === 'Escape') leave(true); });
-const drop = (c) => { COMMENTS.splice(COMMENTS.indexOf(c), 1); draw(); };
+const drop = (c) => { const home = Object.values(TALKS).find((l) => l.includes(c)); home?.splice(home.indexOf(c), 1); draw(); };
 document.addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]'), a = e.target.closest('[data-answer]'), del = e.target.closest('[data-del]'), w = e.target.closest('[data-w]'), card = e.target.closest('.c');
   if (a) { answering = +a.dataset.answer; player.pause(); draw(); $('.answer textarea').focus(); } else if (e.target.closest('[data-noanswer]')) { const id = answering; answering = 0; draw(); $(`[data-answer="${id}"]`)?.focus(); }
-  else if (del) { const c = COMMENTS.find((x) => x.id === +del.dataset.del); drop(c); ui.toast('Comment deleted', { action: 'Undo', onAction: () => { COMMENTS.push(c); draw(); } }); }
+  else if (del) { const c = COMMENTS.find((x) => x.id === +del.dataset.del), home = COMMENTS; drop(c); ui.toast('Comment deleted', { action: 'Undo', onAction: () => { home.push(c); draw(); } }); }
   else if (w) { which = w.dataset.w; draw(); } else if (go || (card && getSelection().isCollapsed && !e.target.closest('form'))) { const c = COMMENTS.find((x) => x.id === +(go?.dataset.go ?? card.dataset.id)); const el = $(`.c[data-id="${c.id}"]`), box = $('#cs'); player.seek(c.at - 1, true); if (go?.classList.contains('face') && el) { userScroll = -1e5; near(true); } }
 });
 $('#cs').addEventListener('submit', (e) => { e.preventDefault(); const f = e.target, text = $('textarea', f).value.trim(); if (!text) return; const id = +f.dataset.form; COMMENTS.find((c) => c.id === id).answers.push([ME, 4, text]); answering = 0; draw(); $(`[data-answer="${id}"]`)?.focus({ preventScroll: true }); ui.say('Answer added'); });
-document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey && !e.target.closest('input:not([type=range]), textarea, dialog, [popover]')) { e.preventDefault(); say.focus(); } });
+document.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'r' && !e.metaKey && !e.ctrlKey && !e.target.closest('input:not([type=range], [type=checkbox]), textarea, dialog, [popover]')) { e.preventDefault(); say.focus(); } });
 draw(); stamp();
 if (ui.state === 'default' || !ui.state) { player.seek(AT('Take the average order and add') + 2); }
 if (ui.state === 'playing') { player.seek(AT('We keep 45 cents') - 1); player.play(); near(true); }

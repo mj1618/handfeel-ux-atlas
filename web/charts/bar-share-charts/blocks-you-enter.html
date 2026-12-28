@@ -86,7 +86,7 @@
   }
   /* What is shown at a level: largest first. Two or more blocks too small to press become one. */
   function shown(node) {
-    const list = node.parts.filter((p) => p.v > 0).sort((a, b) => b.v - a.v), px = map.clientWidth * map.clientHeight / sum(list), tiny = list.filter((p) => p.v * px < (node.name === 'All products' ? 3600 : 1300)); if (tiny.length < 2 || tiny.length === list.length) return list;
+    const list = node.parts.filter((p) => p.v > 0).sort((a, b) => b.v - a.v), px = map.clientWidth * map.clientHeight / sum(list), tiny = list.filter((p) => p.v * px < (node.name === 'All products' && map.clientWidth > 480 ? 3600 : 1300)); if (tiny.length < 2 || tiny.length === list.length) return list;
     return [...list.filter((p) => !tiny.includes(p)), { name: `${tiny.length} smaller ${tiny[0].parts ? 'categories' : 'products'}`, v: sum(tiny), was: sum(tiny, 'was'), parts: tiny, rest: true }];
   }
   function layer(node) {
@@ -97,12 +97,12 @@
       const [tight, can, num] = [[0, 1, 1], [1, 1, 1], [1, 1, 0]].find(([t, , f]) => { const px = t ? 6.6 : 7.6, line = t ? 15 : 18, room = w - (t ? 14 : 22); return long * px <= room && Math.ceil(i.name.length * px / room) * line + (f ? line : 0) + (t ? 10 : 16) <= h; }) ?? [1, 0, w > 38 && h > 24];
       const subs = i.parts && !i.rest ? squares(i.parts.filter((p) => p.v > 0).sort((a, b) => b.v - a.v), w - 2, h - 2).map((s) => `<span class="sub" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px"></span>`).join('') : '';
       const label = can ? `<span class="cap"><b>${esc(i.name)}</b>${num ? `<span>${w > 150 && !tight ? `${dollars(i.v)}, ` : ''}${share(i.v, node.v)}</span>` : ''}</span>` : num ? `<span class="cap"><span>${share(i.v, node.v).replace('under ', '<')}</span></span>` : '';
-      return `<${tag} class="cell${tight ? ' is-tight' : ''}${i.rest ? ' is-rest' : ''}" ${i.parts ? `type="button" tabindex="${n ? -1 : 0}" aria-label="${esc(i.name)}, ${dollars(i.v)}, ${share(i.v, node.v)}. Open"` : ''} data-n="${esc(i.name)}" style="left:${x}px;top:${y}px;width:${Math.max(1, w - 2)}px;height:${Math.max(1, h - 2)}px">${subs}${label}</${tag}>`; }).join(''); return el;
+      return `<${tag} class="cell${tight ? ' is-tight' : ''}${i.rest ? ' is-rest' : ''}" ${i.parts ? `type="button" tabindex="${n ? -1 : 0}" aria-label="${esc(i.name)}, ${dollars(i.v)}, ${share(i.v, node.v)}. Open"` : ''} data-n="${esc(i.name)}" data-p="${share(i.v, node.v).replace('under ', '<')}" style="left:${x}px;top:${y}px;width:${Math.max(1, w - 2)}px;height:${Math.max(1, h - 2)}px">${subs}${label}</${tag}>`; }).join(''); return el;
   }
   /* Measured, not guessed: a label that does not fit whole gets smaller, then loses the figure, then the name. */
   function fit(el) {
     $$('.cell', el).forEach((c) => { const cap = $('.cap', c); if (!cap) return; const spills = () => cap.offsetHeight > c.clientHeight || cap.scrollWidth > Math.min(cap.clientWidth, c.clientWidth); if (!spills()) return; c.classList.add('is-tight'); if (!spills()) return;
-      const b = $('b', cap), s = $(':scope > span', cap); if (b && s) { cap.replaceChildren(b); if (!spills()) return; cap.replaceChildren(s); if (!spills()) return; } cap.hidden = true; });
+      const b = $('b', cap), s = document.createElement('span'); s.textContent = c.dataset.p; if (b) { cap.replaceChildren(b); if (!spills()) return; } cap.replaceChildren(s); cap.hidden = spills(); });
   }
   const rectOf = (c) => ({ x: c.offsetLeft, y: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight }), inTo = (r) => `translate(${r.x}px, ${r.y}px) scale(${r.w / map.clientWidth}, ${r.h / map.clientHeight})`, cellOf = (n, el = map) => $$('.cell', el).find((c) => c.dataset.n === n);
   function words() {

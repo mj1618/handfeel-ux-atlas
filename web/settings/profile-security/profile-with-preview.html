@@ -122,7 +122,7 @@
   let saved = { full: 'Olivia Bennett', shown: 'Olivia', role: 'Customer support lead', phone: '02 5550 0186', vis: 'owners', about: 'I look after returns and large orders. Monday to Thursday, 8 am to 4 pm.', photo: STAFF };
   if (ui.state === 'no-photo') saved = { ...saved, photo: null, role: '', about: '', phone: '' };
   if (ui.state === 'long-name') saved = { ...saved, full: 'Alexandra Konstantinopoulos-Fairweather', shown: 'Alexandra', role: 'Customer support and returns coordinator, Asia Pacific', photo: null };
-  let draft = { ...saved }, was = null, gone = null, crop = null, by = 'team';
+  let draft = { ...saved }, was = null, gone = null, savedAt = 0, crop = null, by = 'team';
 
   const initials = (n) => { const w = n.trim().split(/\s+/); return ((w[0]?.[0] ?? '') + (w.length > 1 ? w.at(-1)[0] : '')).toUpperCase(); };
   const box = (p) => `width:${p.z * Math.max(1, p.r) * 100}%;height:${p.z * Math.max(1, 1 / p.r) * 100}%;left:${p.x}%;top:${p.y}%`;
@@ -187,9 +187,10 @@
     if (long > 0) bad = wrong(id('about'), `Take out ${long} ${long === 1 ? 'character' : 'characters'}. There is room for ${MAX}.`);
     if (!draft.full.trim()) bad = wrong(id('full'), 'Type your name, so your team knows who you are.');
     if (bad) return;
-    await busy(id('save')); gone = null; was = saved; saved = { ...draft }; bar(true); id('undo').focus({ preventScroll: true });
+    await busy(id('save')); gone = null; savedAt = performance.now(); was = saved; saved = { ...draft }; bar(true); id('undo').focus({ preventScroll: true });
   };
-  id('undo').onclick = () => { if (gone && !changed().length) { draft = gone; gone = null; draw(); ui.say('Your changes are back.'); } else if (was && !changed().length) { saved = was; was = null; draft = { ...saved }; draw(); ui.say('Your old profile is back.'); } else { gone = draft; draft = { ...saved }; wrongQuiet('full'); wrongQuiet('about'); draw(); ui.say('Changes discarded.'); } (id('full').offsetParent ? id('full') : $('#views [aria-pressed="true"]')).focus({ preventScroll: true }); };
+  /* Undo comes where Save was: an impatient second press on Save must not take the save back */
+  id('undo').onclick = () => { if (was && !changed().length && performance.now() - savedAt < 900) return; if (gone && !changed().length) { draft = gone; gone = null; draw(); ui.say('Your changes are back.'); } else if (was && !changed().length) { saved = was; was = null; draft = { ...saved }; draw(); ui.say('Your old profile is back.'); } else { gone = draft; draft = { ...saved }; wrongQuiet('full'); wrongQuiet('about'); draw(); ui.say('Changes discarded.'); } (id('full').offsetParent ? id('full') : $('#views [aria-pressed="true"]')).focus({ preventScroll: true }); };
 
   const start = (p) => { crop = { ...p }; photo(true); preview(); bar(); };
   const refuse = (t) => { const e = id('photo-e'); id('photo-h').hidden = true; e.hidden = false; e.innerHTML = I('alert', 'sm') + `<span>${esc(t)}</span>`; };

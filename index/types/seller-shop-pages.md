@@ -12,7 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If sellers have twenty things or more, and visitors want to see the rest of the range: **Storefront with product grid** (`seller-storefront-with-product-grid`). Goods with prices start in the first screen, with kinds and search beside them. It is the safe default, and it needs no work from the seller.
 - If sellers differ: some have goods, some services, some a long story, and most have many reviews: **Seller page with tabs** (`seller-page-with-tabs`). One frame fits all of them. An empty tab is left out, and each kind of content gets its own tools and its own address.
 - If a mistake would hurt: used, expensive or breakable goods, or a seller nobody knows: **Reviews-first seller page** (`reviews-first-seller-page`). Score, spread and the newest words come before anything the seller says, and the lowest reviews are one press away.
-- If most people only want a quick check of the seller while they look at one product: **Seller panel on the product page** (`seller-panel-on-product-page`). The product and its buy button never leave the screen. Keep a full shop page behind the link for everybody else.
+- If most people only want a quick check of the seller while they look at one product: **Seller panel on the product page** (`seller-panel-on-product-page`). The product and its buy button never leave the screen, and everything they sell opens in the same panel. Keep a full shop page as well, because a panel has no address to share.
 - If the seller repairs, teaches or makes to order, and the price depends on what the customer has: **Service packages page** (`service-packages-seller-page`). Two or three packages say what it costs and how long it takes, and the request goes out from the same screen.
 - If the work explains the price: handmade, food, small series: **Maker story page** (`maker-story-page`). It shows how a thing is made next to the thing itself. Allow it only when the seller has real pictures and words.
 
@@ -23,9 +23,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Storefront with product grid | Who it is, first products | Fair: link, then Lowest first | Best: kinds and search at once | Good: goods speak for it | Fair: reviews far below goods | None: fills itself |
 | Seller page with tabs | Cover, name, first products | Good: tab, then Lowest first | Good: kinds and search | Good: empty tabs disappear | Best: short, last tab hidden | Low: one cover picture |
 | Reviews-first seller page | Score, spread, newest review | Best: one press | Fair: four, then further down | Weak: promises replace the score | Fair: score, then a long page | Low: answer the reviews |
-| Seller panel on the product page | The product and the check | Good: lowest one is shown | Weak: four extras, then link | Fair: product still leads | Good: sheet over the product | None: fills itself |
-| Service packages page | Packages, prices, days | Good: repairs only, Lowest first | Weak: goods come last | Weak: nothing to show | Good: request button stays | Medium: packages and dates |
-| Maker story page | A face and a reason | Fair: one low, then all | Weak: after the story | Fair: words, no proof | Weak: longest scroll | High: pictures and words |
+| Seller panel on the product page | The product and the check | Good: lowest one is shown | Fair: four extras, then a list | Fair: product still leads | Good: sheet over the product | None: fills itself |
+| Service packages page | Packages, prices, days | Good: repairs only, Lowest first | Weak: far down, no link | Weak: nothing to show | Good: request button stays | Medium: packages and dates |
+| Maker story page | A face and a reason | Fair: one low, then all | Weak: after the story | Fair: words, a small rating | Weak: longest scroll | High: pictures and words |
 
 ## Options
 

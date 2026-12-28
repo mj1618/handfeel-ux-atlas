@@ -13,7 +13,7 @@
   .kbv [hidden] { display: none !important; }
   .kbv button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
   .kbv-head { display: flex; justify-content: space-between; align-items: center; min-height: 64px; margin-bottom: 20px; }
-  .kbv-head h1 { margin: 0; font-size: 38px; line-height: 46px; font-weight: 700; } .kbv-head span { font-size: 26px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .kbv-head h1 { margin: 0; font-size: 38px; line-height: 46px; font-weight: 700; } .kbv-head h1 { flex: none; } .kbv-line { font-size: 26px; line-height: 32px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .kbv-line b, .kbv-line em { display: block; font-weight: 400; font-style: normal; } .kbv-head .kbv-line { flex: 1; margin: 0 0 0 40px; text-align: right; } .kbv-head .kbv-line + button { flex: none; margin-left: 32px; }
   .kbv .kbv-start, .kbv .kbv-end button { height: 64px; padding: 0 32px; border-radius: 32px; background: var(--surface-2); font-size: 26px; font-weight: 600; outline: 0; transition: transform var(--dur-1); }
   .kbv .kbv-start:focus, .kbv .kbv-end button:focus { background: var(--accent); color: var(--on-accent); transform: scale(1.05); }
   .kbv-cols { flex: 1; min-height: 0; display: flex; gap: 20px; }
@@ -22,7 +22,7 @@
   .kbv-card { padding: 16px 18px; margin-bottom: 12px; border-radius: 14px; background: var(--surface); }
   .kbv-card strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 24px; line-height: 30px; font-weight: 600; overflow-wrap: anywhere; }
   .kbv-card small { display: block; font-size: 24px; line-height: 32px; color: var(--text-muted); } .kbv-card small.bad { color: var(--bad); font-weight: 600; }
-  .kbv .kbv-undo { min-height: 40px; font-size: 26px; color: var(--text-muted); }
+  .kbv-end .kbv-line { min-height: 64px; font-size: 26px; line-height: 32px; }
   .kbv-more { padding: 2px 18px; font-size: 24px; color: var(--text-muted); }
   /* the walk: one column is wide, the others step back */
   .kbv.walk .kbv-col { flex-grow: .62; } .kbv.walk .kbv-col.now { flex-grow: 3.2; } .kbv.walk .kbv-col.now h2 { border-color: var(--accent); }
@@ -33,7 +33,7 @@
   .kbv-item.y { background: transparent; box-shadow: inset 0 0 0 3px var(--border); } .kbv-item.y strong { color: var(--text-muted); }
   .kbv-item.at { padding: 24px 28px 24px; box-shadow: 0 0 0 5px var(--accent); } .kbv-item.at strong { font-size: 38px; line-height: 46px; } .kbv-item.at small { font-size: 28px; line-height: 38px; }
   .kbv-acts { display: flex; gap: 14px; margin-top: 18px; }
-  .kbv .kbv-acts button { height: 62px; padding: 0 26px; border-radius: 31px; background: var(--surface-2); font-size: 26px; font-weight: 600; white-space: nowrap; outline: 0; } .kbv .kbv-acts button.at { background: var(--accent); color: var(--on-accent); }
+  .kbv .kbv-acts button { height: 62px; padding: 0 22px; border-radius: 31px; background: var(--surface-2); font-size: 26px; font-weight: 600; white-space: nowrap; outline: 0; } .kbv .kbv-acts button.at { background: var(--accent); color: var(--on-accent); }
   .kbv-end { flex: 1; display: grid; align-content: center; justify-items: start; gap: 14px; } .kbv-end h2 { margin: 0 0 8px; font-size: 54px; line-height: 62px; } .kbv-end p { margin: 0; font-size: 30px; line-height: 40px; max-width: 1000px; } .kbv-end p b { color: var(--text-muted); font-weight: 500; } .kbv-end div { display: flex; gap: 16px; margin-top: 24px; }
   @media (prefers-reduced-motion: reduce) { .kbv * { transition: none !important; } }
 </style>
@@ -52,27 +52,34 @@
     [C('Choose a web address', 'Tom', 0), C('List the old pages', 'Ana', 0), C('Pick a hosting plan', 'Leo', 0)],
   ];
   const days = (n) => n === 1 ? '1 day' : `${n} days`;
-  const meta = (k, c) => c === 3 ? k.who : k.why ? `${k.who}. Stuck, ${k.why}` : `${k.who || 'Nobody yet'}${c ? `, ${days(k.days)}` : ''}`;
+  const meta = (k, c) => c === 3 ? k.who : k.why ? `${k.who || 'Nobody yet'}. Stuck, ${k.why}` : `${k.who || 'Nobody yet'}${c ? `, ${days(k.days)}` : ''}`;
   /* view: wall (left alone on the wall), walk (stand-up), end. The walk goes right to left, nearest to done first. */
   let back = null, backT, note = '', noteT, open = false, still = 0, view = 'wall', col = 2, row = 0, acts = -1, log = [];
-  const ACTS = (c) => [`Move to ${COLS[c + 1]}`, 'Stuck', 'Talk after'];
+  /* what OK does now, in the same words on the button, for a screen reader and by voice */
+  const ACTS = () => [`Move to ${COLS[col + 1]}`, now().why ? 'Not stuck' : 'Stuck', now().after ? 'No talk after' : 'Talk after'];
+  const short = (t, n = 36) => t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n)) + '…';
+  const calm = () => { still = performance.now() + 500; }; /* what has just opened under the finger ignores presses */
   const walk = () => [2, 1, 0].flatMap((c) => board[c].map((k) => [c, k]));
   const say = (t) => { if (!hf.preview) hf.announce(t); };
+  /* the last answer with its way back, and below it what voice did not take as a command. Both can show at once */
+  function line() {
+    const l = app.querySelector('.kbv-line'); if (!l) return;
+    l.innerHTML = (back ? `<b>${esc(back.text)}. Press Back to undo</b>` : '') + (note ? `<em>${esc(note)}</em>` : '') || (view === 'walk' ? `Card ${walk().findIndex(([, k]) => k === now()) + 1} of ${walk().length}` : '');
+  }
   function draw() {
     app.className = 'kbv' + (view === 'walk' ? ' walk' : '');
     const cols = app.querySelector('.kbv-cols');
     if (view === 'end') return end();
-    const all = walk(), at = view === 'walk' && all.findIndex(([, k]) => k === board[col][row]);
-    const head = view === 'wall' ? `<h1>Website relaunch</h1><button class="kbv-start">${open ? 'Carry on stand-up' : 'Start stand-up'}</button>` : `<h1>Stand-up</h1><span>${note ? esc(note) : back ? `${esc(back.text)}. Press Back to undo` : `Card ${at + 1} of ${all.length}`}</span>`;
+    const head = `<h1>${view === 'wall' ? 'Website relaunch' : 'Stand-up'}</h1><span class="kbv-line"></span>${view === 'wall' ? `<button class="kbv-start">${begin()}</button>` : ''}`;
     const colsHtml = COLS.map((name, c) => {
       const n = board[c].length, over = c === 1 && n > LIMIT, h = `<h2>${name}<b class="${over ? 'over' : ''}">${n}</b></h2>`;
-      if (view === 'wall') { const show = board[c].slice(0, 5); return [c, h + show.map((k) => `<div class="kbv-card"><strong>${esc(k.t)}</strong><small class="${k.why ? 'bad' : ''}">${k.why ? `${k.who}, stuck ${days(k.days)}` : meta(k, c)}</small></div>`).join('') + (n > show.length ? `<div class="kbv-more">${n - show.length} more</div>` : '')]; }
+      if (view === 'wall') { const show = board[c].slice(0, 5); return [c, h + show.map((k) => `<div class="kbv-card"><strong>${esc(k.t)}</strong><small class="${k.why ? 'bad' : ''}">${k.why ? `${k.who || 'Nobody yet'}, stuck ${days(k.days)}` : meta(k, c)}</small></div>`).join('') + (n > show.length ? `<div class="kbv-more">${n - show.length} more</div>` : '')]; }
       if (c !== col) return [c, h + `<div class="kbv-dots" aria-hidden="true">${board[c].slice(0, 9).map((k) => `<i class="${k.why ? 'bad' : k.moved ? 'moved' : k.seen ? 'y' : ''}"></i>`).join('')}</div>`];
       const from = Math.max(0, Math.min(row - 1, n - 4)); /* the card being talked about stays near the top */
-      return [c, h + board[c].slice(from, from + 5).map((k, j) => { const i = from + j, here = i === row; return `<div class="kbv-item ${here ? 'at' : ''} ${k.seen && !here ? 'y' : ''}" data-row="${i}" ${here ? 'aria-current="true"' : ''}><strong>${esc(k.t)}</strong><small class="${k.why ? 'bad' : ''}">${meta(k, c)}${here && c && !k.why ? ` in ${COLS[c]}` : ''}${k.after ? '. Talk after' : ''}</small>${here && acts >= 0 ? `<div class="kbv-acts">${ACTS(c).map((a, x) => `<button data-act="${x}" class="${x === acts ? 'at' : ''}">${x === 1 && k.why ? 'Not stuck' : a}</button>`).join('')}</div>` : ''}</div>`; }).join('') + (from + 5 < n ? `<div class="kbv-more">${n - from - 5} more</div>` : '') || h];
+      return [c, h + board[c].slice(from, from + 5).map((k, j) => { const i = from + j, here = i === row; return `<div class="kbv-item ${here ? 'at' : ''} ${k.seen && !here ? 'y' : ''}" data-row="${i}" ${here ? `aria-current="true" role="group" aria-label="${esc(k.t)}" ${acts < 0 ? 'tabindex="0"' : ''}` : ''}><strong>${esc(k.t)}</strong><small class="${k.why ? 'bad' : ''}">${meta(k, c)}${here && c && !k.why ? ` in ${COLS[c]}` : ''}${k.after ? '. Talk after' : ''}</small>${here && acts >= 0 ? `<div class="kbv-acts">${ACTS().map((a, x) => `<button data-act="${x}" class="${x === acts ? 'at' : ''}" tabindex="${x === acts ? 0 : -1}">${a}</button>`).join('')}</div>` : ''}</div>`; }).join('') + (from + 5 < n ? `<div class="kbv-more">${n - from - 5} more</div>` : '') || h];
     });
     if (!cols) app.innerHTML = `<header class="kbv-head"></header><div class="kbv-cols">${COLS.map((n) => `<section class="kbv-col" aria-label="${n}"></section>`).join('')}</div>`;
-    app.querySelector('.kbv-head').innerHTML = head;
+    app.querySelector('.kbv-head').innerHTML = head; line();
     app.querySelectorAll('.kbv-col').forEach((s, c) => { s.className = 'kbv-col' + (view === 'walk' && c === col ? ' now' : ''); s.innerHTML = colsHtml[c][1]; });
     /* never cut a card in half: on the walk, the ones below go first and are counted, then the ones already talked about above */
     app.querySelectorAll('.kbv-col').forEach((s, c) => {
@@ -80,20 +87,22 @@
       const count = () => { const last = all().at(-1), below = board[c].length - (view === 'walk' && c === col ? +last.dataset.row + 1 : all().length); let m = s.querySelector('.kbv-more'); if (!below) return m?.remove(); if (!m) { m = document.createElement('div'); m.className = 'kbv-more'; s.append(m); } m.textContent = `${below} more`; };
       while (over() && all().length > 1) { const l = all(); (l.at(-1).classList.contains('at') ? l[0] : l.at(-1)).remove(); count(); }
     });
-    if (view === 'wall' && !hf.preview) app.querySelector('.kbv-start').focus({ preventScroll: true });
+    /* the ring, the browser's focus and what OK does are one and the same */
+    if (!hf.preview) (app.querySelector('.kbv-start, .kbv-acts .at') || app.querySelector('.kbv-item.at'))?.focus({ preventScroll: true });
   }
+  const begin = () => open ? 'Carry on stand-up' : 'Start stand-up';
   function end() {
-    const g = (x) => log.filter((l) => l[0] === x).map((l) => l[1]), list = (a) => a.length ? a.map(esc).join(', ') : 'none', stuck = [...board[1], ...board[2], ...board[0]].filter((k) => k.why).map((k) => `${k.t} (${k.who || 'nobody yet'})`), after = board.flat().filter((k) => k.after).map((k) => `${k.t} (${k.who || 'nobody yet'})`);
-    app.innerHTML = `<div class="kbv-end"><h2>That was every card</h2><p><b>Moved:</b> ${list(g('moved'))}</p><p><b>Stuck:</b> ${list(stuck)}</p><p><b>Talk after:</b> ${list(after)}</p><div><button data-end="wall">Back to the board</button><button data-end="walk">Walk again</button></div><p class="kbv-undo">${back ? `${esc(back.text)}. Press Back to undo` : ''}</p></div>`;
-    open = false; still = performance.now() + 500; if (!hf.preview) app.querySelector('button').focus(); say(`${back ? `${back.text}. ` : ''}That was every card`);
+    const g = (x) => log.filter((l) => l[0] === x).map((l) => l[1]), list = (a) => a.length ? a.map(esc).join(', ') : 'none', missed = walk().map(([, k]) => k).filter((k) => !k.seen), title = missed.length ? `${missed.length === 1 ? '1 card was' : `${missed.length} cards were`} skipped` : 'That was every card', stuck = [...board[1], ...board[2], ...board[0]].filter((k) => k.why).map((k) => `${k.t} (${k.who || 'nobody yet'})`), after = board.flat().filter((k) => k.after).map((k) => `${k.t} (${k.who || 'nobody yet'})`);
+    app.innerHTML = `<div class="kbv-end"><h2>${title}</h2>${missed.length ? `<p><b>Skipped:</b> ${list(missed.slice(0, 3).map((k) => short(k.t)))}${missed.length > 3 ? ` and ${missed.length - 3} more` : ''}</p>` : ''}<p><b>Moved:</b> ${list(g('moved'))}</p><p><b>Stuck:</b> ${list(stuck)}</p><p><b>Talk after:</b> ${list(after)}</p><div><button data-end="wall">Back to the board</button><button data-end="walk">Walk again</button></div><p class="kbv-line"></p></div>`;
+    line(); open = false; calm(); if (!hf.preview) app.querySelector('button').focus(); say(`${back ? `${back.text}. ` : ''}${title}`);
   }
   const now = () => board[col][row];
-  const hint = (t) => { note = t; draw(); say(t); clearTimeout(noteT); noteT = setTimeout(() => { note = ''; if (view === 'walk') draw(); }, 4000); };
+  const hint = (t) => { note = t; line(); say(t); clearTimeout(noteT); noteT = setTimeout(() => { note = ''; line(); }, 6000); };
   /* every answer can be taken back for 8 seconds, always the latest one */
-  function undoable(text, go) { clearTimeout(backT); clearTimeout(noteT); note = ''; back = { text, go }; backT = setTimeout(() => { back = null; if (view === 'walk') draw(); else if (view === 'end') app.querySelector('.kbv-undo').textContent = ''; }, 8000); }
-  function undo() { const b = back; back = null; clearTimeout(backT); b.go(); acts = -1; open = true; view = 'walk'; if (!app.querySelector('.kbv-cols')) app.innerHTML = ''; draw(); say('Undone'); tell(); }
-  const wall = () => { view = 'wall'; back = null; note = ''; acts = -1; clearTimeout(backT); clearTimeout(noteT); if (!app.querySelector('.kbv-cols')) app.innerHTML = ''; draw(); say('Whole board'); };
-  function tell() { const k = now(); say(`${k.t}. ${meta(k, col)}`); }
+  function undoable(text, go) { clearTimeout(backT); clearTimeout(noteT); note = ''; back = { text, go }; backT = setTimeout(() => { back = null; line(); }, 8000); }
+  function undo() { const b = back; back = null; clearTimeout(backT); b.go(); acts = -1; open = true; view = 'walk'; if (!app.querySelector('.kbv-cols')) app.innerHTML = ''; draw(); hint(`Undone. ${short(now().t)} is in ${COLS[col]}${now().why ? ', stuck' : ''}${now().after ? ', talk after' : ''}`); }
+  const wall = () => { view = 'wall'; back = null; note = ''; acts = -1; clearTimeout(backT); clearTimeout(noteT); if (!app.querySelector('.kbv-cols')) app.innerHTML = ''; calm(); draw(); say('Whole board'); };
+  function tell(first = '') { const k = now(); say(`${first}${k.t}. ${meta(k, col)}`); }
   function start() { back = null; note = ''; view = 'walk'; if (open && now()) { draw(); return tell(); } open = true; log = []; board.flat().forEach((k) => { k.seen = k.moved = 0; }); acts = -1; col = [2, 1, 0].find((c) => board[c].length) ?? 0; row = 0; if (!walk().length) { view = 'end'; } draw(); if (view === 'walk') tell(); }
   function step(d) {
     if (now()) now().seen = 1; acts = -1; note = '';
@@ -101,38 +110,70 @@
     else if (row > 0) row--; else { let c = col + 1; while (c < 3 && !board[c].length) c++; if (c > 2) return draw(); col = c; row = board[c].length - 1; }
     draw(); tell();
   }
-  function side(d) { let c = col + d; while (c >= 0 && c < 3 && !board[c].length) c += d; if (c > 2) return hint('Done cards are not talked about'); if (c < 0) return; now().seen = 1; note = ''; col = c; row = 0; draw(); say(COLS[c]); tell(); }
+  function side(d) { let c = col + d; while (c >= 0 && c < 3 && !board[c].length) c += d; if (c > 2) return hint('Done cards are not talked about'); if (c < 0) return; now().seen = 1; note = ''; acts = -1; col = c; row = 0; draw(); tell(`${COLS[c]}. `); }
   function act(x) {
-    const k = now(); acts = -1;
+    const k = now(); acts = -1; calm();
     if (x === 0) { const from = col, was = { ...k }, r0 = row;
-      undoable(`Moved to ${COLS[col + 1]}`, () => { const to = board[from + 1].indexOf(k); board[from + 1].splice(to, 1); Object.assign(k, was); board[from].splice(r0, 0, k); log.pop(); col = from; row = r0; });
-      board[col].splice(row, 1); board[col + 1].unshift(k); k.why = ''; k.days = 0; k.seen = k.moved = 1; log.push(['moved', `${k.t} to ${COLS[col + 1]}`]); say(`Moved to ${COLS[col + 1]}`);
-      if (row >= board[col].length) { let c = col; row = 0; if (!board[c].length || walk().every(([q, z]) => q !== c || z.seen)) c--; else row = board[c].length - 1; if (row === 0) { while (c >= 0 && !board[c].length) c--; if (c < 0) { view = 'end'; return draw(); } col = c; } } }
+      undoable(`${short(k.t)} moved to ${COLS[col + 1]}`, () => { const to = board[from + 1].indexOf(k); board[from + 1].splice(to, 1); Object.assign(k, was); board[from].splice(r0, 0, k); log.pop(); col = from; row = r0; });
+      board[col].splice(row, 1); board[col + 1].unshift(k); k.why = ''; k.days = 0; k.seen = k.moved = 1; log.push(['moved', `${k.t} to ${COLS[col + 1]}`]);
+      if (row >= board[col].length) { let c = col; row = 0; if (!board[c].length || walk().every(([q, z]) => q !== c || z.seen)) c--; else row = board[c].length - 1; if (row === 0) { while (c >= 0 && !board[c].length) c--; if (c < 0) { view = 'end'; return draw(); } col = c; } }
+      draw(); return tell(`${back.text}. Next, `); }
     if (x) {
       const was = { why: k.why, after: k.after }, c = col, r = row; if (x === 1) k.why = k.why ? '' : 'needs help'; else k.after = !k.after;
-      undoable(x === 1 ? (k.why ? 'Marked as stuck' : 'Not stuck any more') : k.after ? 'On the list to talk about after' : 'Taken off the list', () => { Object.assign(k, was); col = c; row = r; }); say(back.text);
+      undoable(`${short(k.t)}: ${x === 1 ? (k.why ? 'stuck' : 'not stuck any more') : k.after ? 'talk after' : 'no talk after'}`, () => { Object.assign(k, was); col = c; row = r; }); say(back.text);
     }
     draw();
   }
   addEventListener('keydown', (e) => {
     const k = e.key; if (!/^(Arrow|Enter|Escape| )/.test(k)) return;
-    if (view === 'wall') { if (k === 'Enter' || k === ' ') { e.preventDefault(); if (!e.repeat) start(); } else if (k.startsWith('Arrow')) { e.preventDefault(); app.querySelector('.kbv-start').focus(); } return; }
+    if (view === 'wall') { if (k === 'Enter' || k === ' ') { e.preventDefault(); if (!e.repeat && performance.now() > still) start(); } else if (k.startsWith('Arrow')) { e.preventDefault(); app.querySelector('.kbv-start').focus(); } return; }
     if (k === 'Escape' && e.repeat) return e.preventDefault();
     if (view === 'end') { const b = [...app.querySelectorAll('.kbv-end button')], i = b.indexOf(document.activeElement); if (k === 'Escape') { if (back) undo(); else wall(); } else if (/Left|Right/.test(k)) { e.preventDefault(); b[k === 'ArrowRight' ? 1 : 0].focus(); } else if (k.startsWith('Arrow')) e.preventDefault(); else if (e.repeat || performance.now() < still) e.preventDefault(); /* the OK that moved the last card must not press a button here */ else if (i < 0) { e.preventDefault(); b[0].focus(); } return; }
     e.preventDefault();
-    if (acts >= 0) { if (k === 'ArrowRight') acts = Math.min(2, acts + 1); else if (k === 'ArrowLeft') acts = Math.max(0, acts - 1); else if (k === 'Escape') acts = -1; else if (k === 'Enter' || k === ' ') { if (!e.repeat && performance.now() > still) act(acts); return; } else { step(k === 'ArrowDown' ? 1 : -1); return; } draw(); if (acts >= 0) say(acts === 1 && now().why ? 'Not stuck' : ACTS(col)[acts]); return; }
+    if (acts >= 0) { if (k === 'ArrowRight') acts = Math.min(2, acts + 1); else if (k === 'ArrowLeft') acts = Math.max(0, acts - 1); else if (k === 'Escape') acts = -1; else if (k === 'Enter' || k === ' ') { if (!e.repeat && performance.now() > still) act(acts); return; } else { step(k === 'ArrowDown' ? 1 : -1); return; } draw(); if (acts >= 0) say(ACTS()[acts]); return; }
     if (k === 'ArrowDown') step(1); else if (k === 'ArrowUp') step(-1); else if (k === 'ArrowLeft') side(-1); else if (k === 'ArrowRight') side(1);
-    else if (k === 'Escape') { if (back) undo(); else wall(); } else if (!e.repeat) { acts = 0; note = ''; still = performance.now() + 350; /* a double press only opens */ draw(); say(ACTS(col)[0]); }
+    else if (k === 'Escape') { if (back) undo(); else wall(); } else if (!e.repeat && performance.now() > still) { acts = 0; note = ''; calm(); draw(); say(ACTS()[0]); }
   });
+  app.addEventListener('mousedown', (e) => e.preventDefault()); /* a click beside a button must not take the focus off the ring */
   app.addEventListener('click', (e) => {
-    const b = e.target.closest('button'), it = e.target.closest('.kbv-item');
+    const b = e.target.closest('button'), it = e.target.closest('.kbv-item'); if (performance.now() < still) return;
     if (b?.classList.contains('kbv-start')) start();
-    else if (b?.dataset.end) { app.innerHTML = ''; if (b.dataset.end === 'walk') start(); else wall(); }
+    else if (b?.dataset.end) leave(b.dataset.end);
     else if (b?.dataset.act) act(+b.dataset.act);
-    else if (it) { const r = +it.dataset.row; if (r === row) acts = acts < 0 ? 0 : -1; else { now().seen = 1; row = r; acts = -1; } draw(); }
-    else { const c = [...app.querySelectorAll('.kbv-col')].indexOf(e.target.closest('.kbv-col')); if (view === 'walk' && c >= 0 && c < 3 && c !== col && board[c].length) { col = c; row = 0; acts = -1; draw(); } }
+    else if (it) { const r = +it.dataset.row; if (r === row) { acts = acts < 0 ? 0 : -1; calm(); } else { now().seen = 1; row = r; acts = -1; } draw(); }
+    else { const c = [...app.querySelectorAll('.kbv-col')].indexOf(e.target.closest('.kbv-col')); if (view === 'walk' && c >= 0 && c < 3 && c !== col && board[c].length) { now().seen = 1; col = c; row = 0; acts = -1; draw(); } }
   });
-  hf.on('voice', (t) => { t = t.toLowerCase(); if (view !== 'walk') { if (/start|stand/.test(t)) start(); return; } if (/undo/.test(t)) { if (back) undo(); else hint('Nothing to undo'); } else if (/next/.test(t)) step(1); else if (/back|previous/.test(t)) step(-1); else if (/stuck/.test(t)) act(1); else if (/after|later/.test(t)) act(2); else if (/move|done/.test(t)) act(0); else hint('Say “next”, “move it”, “stuck” or “talk after”'); });
+  app.addEventListener('focusin', (e) => { const x = e.target.dataset.act; if (x === undefined || +x === acts) return; acts = +x; app.querySelectorAll('.kbv-acts button').forEach((b, i) => { b.classList.toggle('at', i === acts); b.tabIndex = i === acts ? 0 : -1; }); });
+  const leave = (to) => { app.innerHTML = ''; if (to === 'walk') { calm(); start(); } else wall(); };
+
+  /* Voice in a room full of talk. Only a phrase that is a command from its first word to its last one does something, and only to the card
+     with the ring. Talk that shares a word with a command gets a line that says what to say. All other talk is left alone. */
+  const plain = (t) => t.toLowerCase().replace(/[’‘`]/g, "'").replace(/[^\p{L}\p{N}'?]+/gu, ' ').trim();
+  function hear(raw) {
+    const s = plain(raw).replace(/^(?:ok|okay|please) /, '').replace(/ (?:please|now)$/, ''), is = (re) => new RegExp(`^(?:${re})$`).test(s), few = s.split(' ').length < 3;
+    const START = '(?:start|begin|carry on|continue)(?: with)? (?:the )?stand ?up', UNDO = 'undo(?: that| it| the last answer)?';
+    if (view === 'wall') { if (is(START)) start(); else if (/stand ?up/.test(s) || is(`start|begin|carry on|next(?: card)?|previous card|${UNDO}`)) hint(`Say “${begin().toLowerCase()}”`); return; }
+    if (is(UNDO)) return back ? undo() : hint('Nothing to undo');
+    if (view === 'end') { if (is('(?:show|back to) the board')) leave('wall'); else if (is('walk again')) leave('walk'); else if (few || /undo|board|walk/.test(s)) hint(`Say ${back ? '“undo”, ' : ''}“back to the board” or “walk again”`); return; }
+    const k = now(), name = short(k.t), to = COLS[col + 1], it = `(?:it|this|that|this card|the card|${plain(k.t).replace(/\?/g, '\\?')})`, other = board.flat().find((c) => c !== k && s.includes(plain(c.t)));
+    if (is('next|next one|(?:the |go to the )?next card')) return step(1);
+    if (is('previous|(?:the |go to the )?previous card')) return step(-1);
+    if (other) return hint(`Nothing changed. ${short(other.t)} is not the card on screen`);
+    const move = s.match(new RegExp(`^move (?:${it}(?: on)?|(?:${it} )?to (?:the )?(to do|doing|review|done)(?: column)?)$`));
+    if (move) return move[1] && move[1] !== to.toLowerCase() ? hint(`Nothing changed. ${name} goes to ${to} next. Say “move it to ${to}”`) : act(0);
+    const label = acts >= 0 && ACTS().findIndex((a) => plain(a) === s); /* with the choices open, their own words are enough */
+    if (label > 0) return act(label);
+    if (is(`mark ${it}(?: as)? stuck`)) return k.why ? hint(`${name} is already stuck`) : act(1);
+    if (is(`mark ${it}(?: as)? not stuck(?: any ?more)?`)) return k.why ? act(1) : hint(`${name} is not stuck`);
+    if (is(`talk after|talk about ${it} (?:after|later)`)) return k.after ? hint(`${name} is already on the list to talk about after`) : act(2);
+    if (is(`no talk after|do not talk about ${it} after`)) return k.after ? act(2) : hint(`${name} is not on the list to talk about after`);
+    if (/\b(?:stuck|unstuck|blocked)\b/.test(s)) hint(`Nothing changed. For ${name}, say “mark it ${k.why ? 'not ' : ''}stuck”`);
+    else if (/\b(?:after|later)\b/.test(s)) hint(`Nothing changed. For ${name}, say “${k.after ? 'no ' : ''}talk after”`);
+    else if (/\b(?:move|moved|moving|done|doing|review)\b/.test(s)) hint(`Nothing changed. To move ${name}, say “move it to ${to}”`);
+    else if (/\b(?:next|back|previous|undo|skip|card)\b/.test(s)) hint('Nothing changed. Say “next card”, “previous card” or “undo”');
+    else if (few) hint(`Say “next card”, “move it to ${to}”, “mark it stuck” or “talk after”`);
+  }
+  hf.on('voice', hear);
   draw();
 
   if (hf.preview) {

@@ -4,7 +4,7 @@
 Coming work in a month calendar, with what stops, how long, and Add to calendar.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Customers who plan around it: shops with sales, banks, clinics, teams in several time zones.
 - Avoid when: You have planned work less than about once a month, or can do it without stopping anything.
@@ -16,10 +16,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. One line on top: what is broken now, or the work that is under way
+1. On top: what is broken now with the expected end, "Read all 3 updates" and "Follow this problem"; or the work that is under way
 2. Title with "Next: Sunday 3 January, 2:00 to 4:00 am"; at the right Service, Time zone and Copy calendar link
 3. Left: month name with arrows, a month from Monday to Sunday, each piece of work as a small button with its start and what is affected
 4. Right, 340 px: the chosen work: what is affected, name, date and time, length and region, What stops, What keeps working, What to do before, Add to calendar, Remind me by email
+5. Below: one line for the last problem, which opens to the five before today
 
 ## Flow
 
@@ -37,7 +38,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Work that moves leaves a dashed entry on the old day, "Moved to 12 Jan", which leads to the new one. The panel gives the reason and asks people to delete the old entry. Subscribed calendars move by themselves
 - While work is under way, the line on top and the panel show the time left
 - Months can be turned from the present one to three months ahead
-- Reminders go out two days before. Work is announced at least 7 days ahead
+- Remind me by email offers only this work: two days before, at the start and at the end. Work is announced at least 7 days ahead
+- Get updates: email, then what to hear about. Opened from a problem it offers "Only this problem, until it is solved" and has chosen it; opened from the header, "Every service" is chosen. Third choice: only the services you pick, at least one
+- At the last month the arrow goes grey and the focus moves to the other arrow
 
 ## States
 
@@ -84,3 +87,12 @@ No month grid. A list by month: date and time first, what is affected below. The
 - [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md) in Banners and site-wide notices: Announces a date and time, then changes its words before, during and after the event.
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
 - [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
+
+## Tested by agents, not by people
+
+- Feel: Clear and complete about what is coming, but the wrong page to land on when something is broken.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.1 of 7
+- Easy: The next date, what stops and what to do before are open on arrival; One press puts a date into your own calendar; Changing the time zone moves the entries to the right day
+- Hard: Today's trouble is only a box above the calendar; Most squares are empty
+- Still open: Use it beside a status page, not instead of one
+- Verdict: ship-with-caveats

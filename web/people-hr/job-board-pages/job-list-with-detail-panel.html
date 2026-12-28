@@ -35,7 +35,7 @@
   .alike { margin: 6px 0 0; padding: 0; list-style: none; } .alike .ui-link { min-height: 28px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; }
   .thumb { display: none; }
   button.ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-  .none { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-6) 0; max-width: 560px; } .none h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .none p { margin: 0; color: var(--text-muted); }
+  .none { display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-6) 0; max-width: 560px; } .none h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .none p { margin: 0; color: var(--text-muted); overflow-wrap: anywhere; } #al-what { overflow-wrap: anywhere; }
   @media (max-width: 860px) {
     .top { height: 56px; padding: 0 var(--sp-4); } .jobpage { padding: var(--sp-2) var(--sp-4) 112px; } .back { margin-bottom: var(--sp-2); }
     .cols2 { grid-template-columns: minmax(0, 1fr); } .jobtitle { font-size: 22px; line-height: 29px; }
@@ -59,12 +59,13 @@
   .dbody { max-width: 800px; padding: 0 var(--sp-8) var(--sp-12) var(--sp-10); }
   .walk { display: flex; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-8); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
   .left .none { padding: var(--sp-6) var(--sp-4) var(--sp-6) var(--sp-8); } .nojob { padding: var(--sp-12) var(--sp-10); color: var(--text-muted); }
+  #bell2 { display: none; }
   .step { display: flex; align-items: center; gap: var(--sp-1); } .step span { margin-right: var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
   @media (max-width: 1040px) { .split { grid-template-columns: 340px minmax(0, 1fr); } .bar { grid-template-columns: minmax(140px, 1fr) 150px 160px auto; } .cols2 { grid-template-columns: minmax(0, 1fr); } .dhead, .dbody { padding-left: var(--sp-6); padding-right: var(--sp-5); } }
   @media (max-width: 860px) {
     .split { display: block; height: auto; } .left { border: 0; } .right { display: none; }
     .bar { grid-template-columns: 1fr 1fr; padding: var(--sp-3) var(--sp-4); } .bar .ui-control { grid-column: 1 / -1; } .bar > .ui-btn { display: none; }
-    .left > header { position: sticky; top: 56px; z-index: 3; background: var(--surface); padding: 2px var(--sp-2) 2px var(--sp-4); } .left h1 { font-size: var(--fs-16); } .sort .ui-select { width: 156px; }
+    .left > header { position: sticky; top: 56px; z-index: 3; background: var(--surface); padding: 2px var(--sp-2) 2px var(--sp-4); gap: 0; } .left h1 { font-size: var(--fs-16); flex: 1; } #bell2 { display: inline-flex; padding: 0 var(--sp-2); } .sort .ui-select { width: 148px; }
     .items { overflow: visible; } .items a { padding: 12px var(--sp-4); } .items b { font-size: var(--fs-16); line-height: 22px; } .items a[aria-current] { background: none; } .items a[aria-current] span:not(.soon):not(.mark) { color: var(--text-muted); } .items .read[aria-current] b { font-weight: var(--fw-regular); } .left .none { padding: var(--sp-6) var(--sp-4); }
     .pagebar { display: flex; align-items: center; justify-content: space-between; margin: 0 -8px 0 0; }
   }
@@ -80,7 +81,7 @@
   <div class="bar" role="search"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Job or skill" aria-label="Job or skill" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
     <span class="ui-select"><select id="town" aria-label="Where"></select></span><span class="ui-select"><select id="time" aria-label="Hours"><option value="">Full or part time</option><option value="full">Full time</option><option value="part">Part time</option></select></span>
     <button type="button" class="ui-btn ui-btn--lg" id="bell"></button></div>
-  <section class="left" aria-label="Jobs"><header><h1 tabindex="-1" id="count"></h1><label class="sort"><span class="ui-sr">Order</span><span class="ui-select ui-select--sm"><select id="sort"><option value="new">Newest first</option><option value="end">Closing first</option><option value="pay">Highest pay</option></select></span></label></header>
+  <section class="left" aria-label="Jobs"><header><h1 tabindex="-1" id="count"></h1><button type="button" class="ui-btn ui-btn--ghost" id="bell2"></button><label class="sort"><span class="ui-sr">Order</span><span class="ui-select ui-select--sm"><select id="sort"><option value="best" hidden disabled>Best match</option><option value="new">Newest first</option><option value="end">Closing first</option><option value="pay">Highest pay</option></select></span></label></header>
     <ul class="items" id="items"></ul></section>
   <section class="right" id="right" tabindex="0" aria-label="The chosen job"></section>
 </div>
@@ -93,10 +94,11 @@
   <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="apply-send"><span>Send application</span></button></div></form></dialog>
 <dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="alert" aria-labelledby="al-t"><form id="alert-f" novalidate><button class="ui-sheet__grip" type="button"></button>
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="al-t">Email me new jobs</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-  <div class="ui-dialog__body ui-stack"><p>For: <b id="al-what"></b></p>
+  <div class="ui-dialog__body ui-stack"><p>For: <b id="al-what"></b><span class="ui-small ui-muted" id="al-was" style="display:block" hidden></span></p>
+    <div class="ui-field" id="al-team-box" hidden><label class="ui-label" for="al-team">Team</label><span class="ui-select"><select id="al-team"></select></span></div>
     <div class="ui-field"><label class="ui-label" for="al-mail">Email</label><input class="ui-input" id="al-mail" type="email" value="leah@novak.example" autocomplete="email" aria-describedby="al-mail-e"><p class="ui-error" id="al-mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write an email address, such as name@mail.example</span></p></div>
     <fieldset class="ui-choices"><legend>How often</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="often" value="Mondays, if there is something new" checked><span>Mondays, if there is something new</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="often" value="on the day a job opens"><span>On the day a job opens</span></label></fieldset></div>
-  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Turn on</button></div></form></dialog>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn ui-btn--danger-quiet is-start" id="al-off" hidden>Turn off</button><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="al-go">Turn on</button></div></form></dialog>
 
 <script>
 /* ---- Tillworth Home, an invented furniture and lighting shop, and its open jobs. The same in every option of this type. ---- */
@@ -284,6 +286,10 @@ function drawMine() {
 }
 
 /* applying: one short form, filled in from last time */
+const drafts = {}; /* what somebody wrote and did not send yet */
+$('#apply').addEventListener('close', () => { const id = $('#apply-send').dataset.id; if (!mine.applied[id]) drafts[id] = $('#ap-why').value; });
+$('#apply').addEventListener('change', (e) => { if (e.target.name === 'cv') $('#ap-new').hidden = e.target.value !== 'new'; if (e.target.id === 'ap-file') { $('#ap-file-n').textContent = e.target.files[0]?.name || 'Choose a file'; $('#ap-file-e').hidden = true; } });
+const takeBack = (id) => { delete mine.applied[id]; refresh(id); ui.toast('Taken back. Nobody has seen it.'); setTimeout(() => ($$(`[data-apply="${id}"]`).find((el) => el.offsetParent) || $$(`[data-open="${id}"]`).find((el) => el.offsetParent))?.focus({ preventScroll: true }), 30); };
 function applyTo(id) {
   const j = job(id), d = $('#apply'), town = window.townNow?.() || ME.town, first = j.at.includes(town) ? town : j.at[0];
   $('#apply-t').textContent = `Apply: ${j.t}`;
@@ -291,23 +297,29 @@ function applyTo(id) {
     <div class="ui-field"><label class="ui-label" for="ap-name">Name</label><input class="ui-input" id="ap-name" value="${ME.first}" autocomplete="name"></div>
     <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="ap-mail">Email</label><input class="ui-input" id="ap-mail" type="email" value="${ME.mail}" autocomplete="email" aria-describedby="ap-mail-e"><p class="ui-error" id="ap-mail-e" hidden><i data-ui-icon="alert sm"></i><span>Write an email address, such as name@mail.example</span></p></div>
     <div class="ui-field is-half"><label class="ui-label" for="ap-tel">Phone</label><input class="ui-input" id="ap-tel" type="tel" value="${ME.phone}" autocomplete="tel"></div></div>
-    <fieldset class="ui-choices"><legend>CV</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="old" checked><span class="ui-choice__text"><span>leah-novak-cv.pdf</span><span class="ui-small ui-muted">The one you sent on 14 Dec</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="none"><span class="ui-choice__text"><span>No CV</span><span class="ui-small ui-muted">We call you and ask instead</span></span></label></fieldset>
-    <div class="ui-field"><label class="ui-label" for="ap-why">Why this job? <span class="ui-label__hint">Optional, two sentences are enough</span></label><textarea class="ui-textarea" id="ap-why" maxlength="400"></textarea></div>`;
+    <fieldset class="ui-choices"><legend>CV</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="old" checked><span class="ui-choice__text"><span>leah-novak-cv.pdf</span><span class="ui-small ui-muted">The one you sent on 14 Dec</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="new"><span>Another file</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="cv" value="none"><span class="ui-choice__text"><span>No CV</span><span class="ui-small ui-muted">We call you and ask instead</span></span></label></fieldset>
+    <div class="ui-field" id="ap-new" hidden><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b id="ap-file-n">Choose a file</b><span>PDF or Word, up to 10 MB</span><input type="file" id="ap-file" accept=".pdf,.doc,.docx" aria-label="Your CV" aria-describedby="ap-file-e"></label><p class="ui-error" id="ap-file-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a file, or apply without a CV</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="ap-why">Why this job? <span class="ui-label__hint">Optional, two sentences are enough</span></label><textarea class="ui-textarea" id="ap-why" maxlength="400">${esc(drafts[id] || '')}</textarea></div>`;
   $('#apply-send').dataset.id = id; ui.open('apply');
 }
 $('#apply-f').addEventListener('submit', (e) => {
   e.preventDefault(); const b = $('#apply-send'), m = $('#ap-mail'), id = b.dataset.id; if (b.getAttribute('aria-busy')) return;
   const bad = !/^\S+@\S+\.\S+$/.test(m.value); m.setAttribute('aria-invalid', bad); $('#ap-mail-e').hidden = !bad; if (bad) { m.focus(); return; }
+  const bare = $('[name="cv"]:checked').value === 'new' && !$('#ap-file').files.length; $('#ap-file-e').hidden = !bare; if (bare) { $('#ap-file').focus(); return; }
   b.setAttribute('aria-busy', 'true'); const at = $('#ap-at')?.value || job(id).at[0];
   setTimeout(() => { b.removeAttribute('aria-busy'); mine.applied[id] = { on: TODAY, at }; ui.close('apply'); refresh(id); $$(`[data-sent="${id}"]`).find((el) => el.offsetParent)?.focus({ preventScroll: true });
-    ui.toast(`Application sent: ${job(id).t}`, { action: 'Take it back', onAction() { delete mine.applied[id]; refresh(id); ui.toast('Taken back. Nobody has seen it.'); setTimeout(() => ($$(`[data-apply="${id}"]`).find((el) => el.offsetParent) || $$(`[data-open="${id}"]`).find((el) => el.offsetParent))?.focus({ preventScroll: true }), 30); } }); }, 600);
+    ui.toast(`Application sent: ${job(id).t}`, { action: 'Take it back', onAction: () => takeBack(id) }); }, 600);
 });
 
 /* an email when something new fits */
 let alertFor = null;
-function askAlert(words) { alertFor = words; $('#al-what').textContent = words; ui.open('alert'); }
+function askAlert(words) { alertFor = words; const on = mine.alert, team = window.alertTeam?.();
+  $('#al-what').textContent = words; $('#al-was').hidden = !on || on.words === words; if (on) $('#al-was').textContent = `It is on for ${on.words}. Saving changes that.`;
+  $('#al-t').textContent = on ? 'Email alert is on' : 'Email me new jobs'; $('#al-go').textContent = on ? 'Save' : 'Turn on'; $('#al-off').hidden = !on;
+  $('#al-team-box').hidden = team === undefined; $('#al-team').innerHTML = `<option value="">Any team</option>${Object.entries(TEAMS).map(([k, t]) => `<option value="${k}" ${k === (on ? on.team : team) ? 'selected' : ''}>${t[0]}</option>`).join('')}`; ui.open('alert'); }
+$('#al-off').addEventListener('click', () => { mine.alert = null; ui.close('alert'); window.redraw?.(); ui.toast('Email alert is off'); });
 $('#alert-f').addEventListener('submit', (e) => { e.preventDefault(); const m = $('#al-mail'), bad = !/^\S+@\S+\.\S+$/.test(m.value); m.setAttribute('aria-invalid', bad); $('#al-mail-e').hidden = !bad; if (bad) { m.focus(); return; }
-  mine.alert = { words: alertFor, how: $('input[name="often"]:checked').value }; ui.close('alert'); window.redraw?.(); ui.toast(`Email alert is on: ${mine.alert.how}`, { action: 'Turn off', onAction() { mine.alert = null; window.redraw?.(); } }); });
+  const team = $('#al-team-box').hidden ? '' : $('#al-team').value; mine.alert = { words: alertFor, team, how: $('input[name="often"]:checked').value }; ui.close('alert'); window.redraw?.(); ui.toast(`Email alert is on${team ? ` for ${TEAMS[team][0]}` : ''}: ${mine.alert.how}`, { action: 'Turn off', onAction() { mine.alert = null; window.redraw?.(); } }); });
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-open],[data-back],[data-save],[data-apply],[data-sent],[data-alert],[data-homepage]'); if (!b) return; const d = b.dataset;
@@ -315,7 +327,7 @@ document.addEventListener('click', (e) => {
   else if ('back' in d) closePage();
   else if (d.save) { const j = job(d.save), on = !mine.saved.has(j.id); on ? mine.saved.add(j.id) : mine.saved.delete(j.id); refresh(j.id); ui.say(on ? `${j.t} saved` : `${j.t} no longer saved`); }
   else if (d.apply) applyTo(d.apply);
-  else if (d.sent) ui.toast('Your application is in. The answer comes by email.');
+  else if (d.sent) ui.toast('Your application is in. The answer comes by email.', mine.applied[d.sent].on === TODAY ? { action: 'Take it back', onAction: () => takeBack(d.sent) } : {});
   else if (d.alert) askAlert(d.alert);
   else if ('homepage' in d) { e.preventDefault(); if (current) closePage(); scrollTo(0, 0); }
 });
@@ -325,20 +337,25 @@ drawMine();
 /* ---- this option ---- */
 const now = { q: '', town: '', time: '', sort: 'new', id: null }, read = new Set(), wide = () => innerWidth > 860;
 window.townNow = () => now.town; window.BACK = 'Jobs';
-const text = (j) => [j.t, TEAMS[j.team][0], j.line, ...j.do, ...j.need, ...j.at].join(' ');
-const order = { new: (a, b) => b.on.localeCompare(a.on), end: (a, b) => (a.by || '9').localeCompare(b.by || '9'), pay: (a, b) => perHour(b) - perHour(a) };
+/* words people type that the job does not print */
+const ALSO = { 'sales-assistant': 'retail cashier till', 'sales-assistant-school-hours': 'retail cashier parents mum dad term time', 'weekend-sales-assistant': 'retail saturday student', 'store-manager': 'retail', 'assistant-store-manager': 'retail deputy', 'cafe-team-member': 'cafe barista waiter waitress kitchen food', 'evening-stock-assistant': 'shelf filler', 'early-stock-assistant': 'shelf filler', 'warehouse-team-member-nights': 'picker packer', 'warehouse-team-member-early': 'picker packer', 'weekend-warehouse-team-member': 'picker packer', 'delivery-driver': 'van lorry courier', 'transport-planner': 'logistics', 'furniture-assembler': 'carpenter fitter', 'customer-care-adviser': 'call centre customer service support', 'customer-care-adviser-part-time': 'call centre customer service support', 'customer-care-adviser-evenings': 'call centre customer service support', 'customer-care-team-leader': 'call centre customer service manager', 'payroll-officer': 'accounts finance', 'management-accountant': 'finance accounting', 'people-adviser': 'hr human resources', 'receptionist': 'admin front desk secretary', 'senior-front-end-developer': 'software engineer programmer coder web it', 'data-analyst': 'software sql reporting it', 'it-support-technician': 'software help desk computer', 'product-designer': 'software ux ui web', 'product-photographer': 'photography photos', 'copywriter-product-pages': 'writer content editor' };
+const said = (j) => [ALSO[j.id], isPart(j) ? 'part time' : 'full time', j.at.includes(HOME) || j.mix ? 'remote work from home' : ''].join(' ');
+/* the title first, then what people call it, then a word somewhere in the text */
+const rank = (j, q) => ui.matches(j.t, q) ? 0 : ui.matches(`${j.t} ${said(j)}`, q) ? 1 : 2;
+const text = (j) => [j.t, TEAMS[j.team][0], j.line, ...j.do, ...j.need, ...j.at, said(j)].join(' ');
+const order = { best: (a, b) => rank(a, now.q) - rank(b, now.q) || b.on.localeCompare(a.on), new: (a, b) => b.on.localeCompare(a.on), end: (a, b) => (a.by || '9').localeCompare(b.by || '9'), pay: (a, b) => perHour(b) - perHour(a) };
 const shown = () => OPEN.filter((j) => (!now.q || ui.matches(text(j), now.q)) && (!now.town || j.at.includes(now.town) || j.at.includes(HOME)) && (!now.time || (now.time === 'part') === isPart(j))).sort((a, b) => order[now.sort](a, b) || a.t.localeCompare(b.t));
 const words = () => [now.q && `“${now.q}”`, now.time ? `${now.time}-time jobs` : now.q ? '' : 'all jobs', now.town && `in ${now.town} or from home`].filter(Boolean).join(' ');
 const item = (j) => { const c = closes(j), here = j.id === now.id; return `<li><a href="#${j.id}" data-open="${j.id}" class="${read.has(j.id) ? 'read' : ''}" ${here ? 'aria-current="true"' : ''}><b>${now.q ? ui.mark(j.t, now.q) : esc(j.t)}</b><span>${esc(now.town && !j.at.includes(now.town) ? HOME : placeText(j, now.town))}</span><span class="r">${j.h} hours a week</span><span>${payRange(j)} ${j.pay ? payUnit(j) : ''}</span><span class="r ${c.k}">${mark(j) || c.t}</span></a></li>`; };
 function drawList() {
   const a = shown();
   $('#count').textContent = plural(a.length, 'job');
-  $('#items').innerHTML = (now.id && job(now.id).closed ? item(job(now.id)) : '') + a.map(item).join('') || `<li><div class="none"><h2>No job fits</h2><p>Nothing for ${esc(words())}.</p><button type="button" class="ui-btn" id="clear">Show all ${OPEN.length} jobs</button></div></li>`;
-  $('#bell').innerHTML = `<i data-ui-icon="${mine.alert ? 'check' : 'mail'}"></i>${mine.alert ? 'Email alert is on' : 'Email me new jobs'}`; $('#bell').dataset.alert = words();
+  $('#items').innerHTML = (now.id && job(now.id).closed ? item(job(now.id)) : '') + a.map(item).join('') || `<li><div class="none"><h2>No job fits</h2><p>Nothing for ${esc(words())}.</p><button type="button" class="ui-btn" id="clear">Show all ${OPEN.length} jobs</button><button type="button" class="ui-btn ui-btn--link" data-alert="${esc(words())}">Email me when one opens</button></div></li>`;
+  $('#bell').innerHTML = `<i data-ui-icon="${mine.alert ? 'check' : 'mail'}"></i>${mine.alert ? 'Email alert is on' : 'Email me new jobs'}`; $('#bell').dataset.alert = $('#bell2').dataset.alert = words(); $('#bell2').innerHTML = `<i data-ui-icon="${mine.alert ? 'check' : 'mail'}"></i>${mine.alert ? 'Alert on' : 'Email me'}`; $('#bell2').setAttribute('aria-label', mine.alert ? 'Alert on, change it' : 'Email me new jobs');
 }
 function drawRight(top) {
   const j = now.id && job(now.id), a = shown(), i = a.findIndex((x) => x.id === now.id), r = $('#right'), y = r.scrollTop;
-  r.innerHTML = j ? `<div class="dhead"><div><h2 class="jobtitle" tabindex="-1">${esc(j.t)}</h2><p>${TEAMS[j.team][0]}, Tillworth Home</p></div><div class="jobacts">${applyBtn(j)}${saveBtn(j, 1)}</div></div><div class="dbody"><article class="jobtext">${jobText(j, { h: 'h2', head: false })}</article>${i > -1 && a[i + 1] ? `<div class="walk"><span class="ui-muted">Next in the list</span><button type="button" class="ui-btn" data-next>${esc(a[i + 1].t)}<i data-ui-icon="arrow-right"></i></button></div>` : ''}</div>` : '<p class="nojob">Choose a job at the left to read it here.</p>';
+  r.innerHTML = j ? `<div class="dhead"><div><h2 class="jobtitle" tabindex="-1">${esc(j.t)}</h2><p>${TEAMS[j.team][0]}, Tillworth Home</p></div><div class="jobacts">${applyBtn(j)}${saveBtn(j, 1)}</div></div><div class="dbody"><article class="jobtext">${jobText(j, { h: 'h2', head: false })}</article>${i > -1 && a[i + 1] ? `<div class="walk"><span class="ui-muted">Next in the list</span><button type="button" class="ui-btn" data-next>${esc(a[i + 1].t)}<i data-ui-icon="arrow-right"></i></button></div>` : ''}</div>` : a.length ? '<p class="nojob">Choose a job at the left to read it here.</p>' : '';
   r.scrollTop = top ? 0 : y;
 }
 window.redraw = () => { const f = document.activeElement?.dataset?.open; drawList(); drawRight(false); if (f) $(`#items [data-open="${f}"]`)?.focus({ preventScroll: true }); };
@@ -358,13 +375,14 @@ const go = (by) => { const a = shown(), i = a.findIndex((x) => x.id === (current
 $('#items').addEventListener('keydown', (e) => { const k = { ArrowDown: 1, ArrowUp: -1, j: 1, k: -1 }[e.key]; if (k && wide()) { e.preventDefault(); go(k); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); const a = shown(); choose(a[e.key === 'Home' ? 0 : a.length - 1].id, true); } else if (e.key === 'Enter' && wide() && e.target.dataset.open) { e.preventDefault(); choose(e.target.dataset.open); $('#right .jobtitle').focus({ preventScroll: true }); } });
 $('#right').addEventListener('scroll', (e) => e.target.classList.toggle('moved', e.target.scrollTop > 4), { passive: true });
 $('#right').addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#items [aria-current]')?.focus(); });
-document.addEventListener('click', (e) => { const s = e.target.closest('[data-step]'); if (s) go(+s.dataset.step); if (e.target.closest('[data-next]')) { go(1); $('#right .jobtitle').focus({ preventScroll: true }); } if (e.target.closest('#clear')) { Object.assign(now, { q: '', town: '', time: '' }); $('#q').value = $('#town').value = $('#time').value = ''; change(); $('#q').focus(); } });
+document.addEventListener('click', (e) => { const s = e.target.closest('[data-step]'); if (s) go(+s.dataset.step); if (e.target.closest('[data-next]')) { go(1); $('#right .jobtitle').focus({ preventScroll: true }); } if (e.target.closest('#clear')) { Object.assign(now, { q: '', town: '', time: '' }); $('#q').value = $('#town').value = $('#time').value = ''; byWord(); change(); $('#q').focus(); } });
+function byWord() { const o = $('#sort option'); o.hidden = o.disabled = !now.q; if (now.q ? now.sort === 'new' : now.sort === 'best') { now.sort = now.q ? 'best' : 'new'; } $('#sort').value = now.sort; }
 function change() { const a = shown(); if (!a.some((j) => j.id === now.id)) { now.id = wide() && a[0] ? a[0].id : null; } drawList(); $('#items').scrollTop = 0; drawRight(true); ui.say(plural(a.length, 'job')); }
 $('#town').innerHTML = townOptions('');
-let wait; $('#q').addEventListener('input', (e) => { clearTimeout(wait); wait = setTimeout(() => { now.q = e.target.value.trim(); change(); }, 200); });
+let wait; $('#q').addEventListener('input', (e) => { clearTimeout(wait); wait = setTimeout(() => { now.q = e.target.value.trim(); byWord(); change(); }, 200); });
 for (const k of ['town', 'time', 'sort']) $('#' + k).addEventListener('change', (e) => { now[k] = e.target.value; change(); });
 addEventListener('resize', () => { if (current && wide()) { const id = current; closePage(false); choose(id); } });
-function start(s) { Object.assign(now, { q: '', town: '', time: '', sort: 'new', id: null }); $('#q').value = s === 'no-match' ? 'florist' : ''; now.q = $('#q').value; const id = { applied: 'assistant-store-manager', closed: 'area-manager-west', chosen: 'kitchen-design-consultant' }[s] || shown()[0]?.id; drawList(); if (id && (wide() || s && s !== 'default')) wide() ? choose(id) : openJob(id); else drawRight(true); }
+function start(s) { Object.assign(now, { q: '', town: '', time: '', sort: 'new', id: null }); $('#q').value = s === 'no-match' ? 'florist' : ''; now.q = $('#q').value; byWord(); const id = { applied: 'assistant-store-manager', closed: 'area-manager-west', chosen: 'kitchen-design-consultant' }[s] || shown()[0]?.id; drawList(); if (id && (wide() || s && s !== 'default')) wide() ? choose(id) : openJob(id); else drawRight(true); }
 document.addEventListener('ui:state', () => { closePage(false); start(ui.state); }); start(ui.state);
 </script>
 </body>

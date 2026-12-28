@@ -3,7 +3,7 @@
 
 The same event many times in a row becomes one line with a count.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Histories written by machines: tracking, syncs, reminders, email opens.
@@ -87,8 +87,8 @@ The first and last time move under the last value, the arrow stays at the right.
 
 ## Tested by agents, not by people
 
-- Feel: Calm. 64 events read like 17, and the stop between 35 location updates is still the first thing seen.
-- Reached 8 of 8 goals, 0.3 presses on average, ease 6 of 7
-- Easy: The delay stands alone between two groups of location updates; A group opens in place and closes with the same press; An open group stays open while new events arrive
-- Hard: With the switch off, the delay is pushed far below the first screen; What is still to come is only in a note
+- Feel: Calm. 64 events read like 17, and the one delay stands out between the location updates.
+- Reached 10 of 14 goals, 0.1 presses on average, ease 4.5 of 7
+- Easy: The delay is on the first screen at both widths; A group opens in place, and the focus goes on to the entries that were added
+- Hard: With the switch off, the delay is pushed far below the first screen; What comes next is only in a note
 - Verdict: ship

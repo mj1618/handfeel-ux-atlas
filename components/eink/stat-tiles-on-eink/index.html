@@ -17,10 +17,10 @@
   .foe-row dt { font-size: 19px; line-height: 24px; } .foe-row .n { grid-row: 2 / span 2; margin: 0; font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: lining-nums tabular-nums; }
   .foe-row .w { margin: 0; grid-column: 2; grid-row: 1; font-size: 19px; line-height: 24px; } .foe-row .w b { font-size: 20px; } .foe-row .b { margin: 6px 0 0; grid-column: 2; grid-row: 2 / span 2; display: grid; grid-template-columns: 1fr; gap: 5px; font-size: 15px; line-height: 20px; }
   .foe-bar { display: grid; grid-template-columns: 1fr 104px; align-items: center; gap: 8px; } .foe-bar i { height: 18px; border: 2px solid var(--text); } .foe-bar i.now { background: var(--text); } .foe-bar span { font-variant-numeric: lining-nums; }
-  .foe-note { margin: 10px 0 0; font-size: 16px; }
+  .foe-note { margin: 10px 0 0; font-size: 16px; line-height: 21px; } .foe-row dt small { font-size: 15px; }
   .foe-turn { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--text); } .foe-turn button { min-height: 52px; border: 0; background: none; font-size: 18px; cursor: pointer; } .foe-turn button + button { border-left: 2px solid var(--text); } .foe-turn button[aria-checked=true] { background: var(--text); color: var(--bg); font-weight: 700; } .foe button:focus-visible { outline: 4px solid var(--text); outline-offset: 3px; position: relative; z-index: 1; }
   .foe-count { min-height: 44px; margin: -12px -8px -10px 0; padding: 0 8px; border: 0; background: none; font-size: 17px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-  .foe-blink { position: absolute; inset: 0; z-index: 5; background: var(--text); } .foe-blink[hidden] { display: none; }
+  .foe-blink { position: absolute; inset: 0; z-index: 5; background: var(--text); pointer-events: none; } .foe-blink[hidden] { display: none; }
 </style>
 
 <main class="foe" id="foe">
@@ -39,12 +39,12 @@
   /* One sheet a morning. The lead says the one thing to know, in a sentence. Rows: now, the same days last year, which way is good. */
   const SHEETS = [
     { note: 'Against the same day last year.', lead: 'Sunday was quieter than last year. Nothing else stands out.', rows: [['Sales', 1342, 2025, 1, 1], ['Orders', 20, 27, 1], ['Returns', 1, 1, -1], ['Waiting to be sent', 38, 36, -1]] },
-    { lead: 'Sales were the same as last year, from fewer orders.', rows: [['Sales', 9961, 9791, 1, 1], ['Orders', 130, 150, 1], ['Returns', 5, 4, -1], ['Newsletter sign-ups', 18, null, 1]] },
+    { lead: 'Sales were about the same as last year, from fewer orders.', rows: [['Sales', 9961, 9791, 1, 1], ['Orders', 130, 150, 1], ['Returns', 5, 4, -1], ['Newsletter sign-ups', 18, null, 1]] },
     { lead: 'Sales are ahead of last December. Returns are up too.', rows: [['Sales', 47502, 42953, 1, 1], ['Orders', 603, 641, 1], ['Returns', 26, 18, -1], ['Newsletter sign-ups', 60, null, 1]] }
   ];
-  let at = 2, to = 2, time = '7:00 am', counts = 0, busy = false, counting = false;
+  let at = 2, to = 2, time = '7:00 am', news = '', said = '', counts = 0, busy = false, flashed = -1000, counting = false;
   const val = (n, money) => (money ? '$' : '') + n0(n);
-  function row([name, now, was, good, money]) {
+  function row([name, now, was, good, money, before]) {
     let w, bars;
     if (was === null) { w = '<b>New.</b> Started in March'; bars = 'Nothing to compare with until next year.'; }
     else {
@@ -53,27 +53,48 @@
       const top = Math.max(now, was);
       bars = [[now, 'now'], [was, '']].map(([n, c]) => `<div class="foe-bar"><i class="${c}" style="width:${Math.max(2, n / top * 100)}%"></i><span>${c ? '2026' : '2025: ' + val(n, money)}</span></div>`).join('');
     }
-    return `<div class="foe-row"><dt>${name}</dt><dd class="n">${val(now, money)}</dd><dd class="w">${w}</dd><dd class="b">${bars}</dd></div>`;
+    return `<div class="foe-row"><dt>${name}${before == null ? '' : ` <small>was ${val(before, money)}</small>`}</dt><dd class="n">${val(now, money)}</dd><dd class="w">${w}</dd><dd class="b">${bars}</dd></div>`;
   }
   function print() {
-    const s = SHEETS[at]; $('when').textContent = `Monday 28 December, counted at ${time}`; $('lead').textContent = s.lead; $('note').textContent = s.note || 'Against the same days last year.'; $('rows').innerHTML = s.rows.map(row).join('');
+    const s = SHEETS[at]; $('when').textContent = `Monday 28 December, counted at ${time}`; $('lead').textContent = s.lead; $('note').innerHTML = `${news ? `<b>${news}</b> ` : ''}${s.note || 'Against the same days last year.'}`; $('rows').innerHTML = s.rows.map(row).join('');
     [...$('turn').children].forEach((b, i) => { b.setAttribute('aria-checked', i === at); b.tabIndex = i === at ? 0 : -1; });
   }
   /* Paper cannot fade: it goes black once, then the new sheet is there. */
-  function sheet(i, focus, first = '') {
-    if (i < 0 || i > 2) return; to = i; if (busy) return; busy = true;   // a press during the flash still counts $('blink').hidden = hf.reducedMotion;
-    setTimeout(() => { at = to; print(); $('blink').hidden = true; busy = false; if (focus) $('turn').children[at].focus({ preventScroll: true }); if (!hf.preview) hf.announce(first + SHEETS[at].lead); }, hf.reducedMotion ? 0 : 140);
+  const calm = () => hf.reducedMotion;
+  function sheet(i, first = '') {
+    if (i < 0 || i > 2 || (i === to && !first)) return;
+    to = i; said = first || said;
+    if (busy) return;   // a press during the flash still counts
+    busy = true;
+    const gap = calm() ? 0 : flashed + 350 - performance.now();   // never more than three flashes in a second
+    if (gap > 0) setTimeout(flash, gap); else flash();
   }
-  $('turn').addEventListener('click', (e) => { const i = [...$('turn').children].indexOf(e.target); if (i >= 0) sheet(i, true); });
+  function flash() {
+    flashed = performance.now();
+    $('blink').hidden = calm();
+    setTimeout(() => {
+      at = to; print(); $('blink').hidden = true; busy = false;
+      if ($('turn').contains(document.activeElement)) $('turn').children[at].focus({ preventScroll: true });   // the focus stays with the chosen sheet
+      if (!hf.preview) hf.announce(said + SHEETS[at].lead); said = '';
+    }, calm() ? 0 : 140);
+  }
+  /* The second count finds one late order, which is in all three sheets. Later counts find nothing. */
+  const LATE = { Sales: 24, Orders: 1, 'Waiting to be sent': 1 };
+  function recount() {
+    const old = time, late = counts === 2; time = `7:${18 + counts} am`;
+    SHEETS.forEach((s) => s.rows.forEach((r) => { const add = late && LATE[r[0]]; r[5] = add ? r[1] : null; if (add) r[1] += add; }));
+    news = late ? `New since ${old}: one late order from Sunday, $24.` : `Nothing new since ${old}.`;
+  }
+  $('turn').addEventListener('click', (e) => { const i = [...$('turn').children].indexOf(e.target); if (i >= 0) sheet(i); });
   $('count').addEventListener('click', () => {
     if (counting) return; counting = true; $('count').textContent = 'Counting…';
     setTimeout(() => {
       counting = false; counts++;
       if (counts === 1) { $('count').textContent = 'No connection. Try again'; hf.announce(`No connection. The sheet is still from ${time}`); return; }
-      time = '7:20 am'; $('count').textContent = 'Count again'; sheet(to, false, 'Counted at 7:20 am. ');
+      recount(); $('count').textContent = 'Count again'; sheet(to, `Counted at ${time}. ${news} `);
     }, 1200);
   });
-  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); sheet(to + d, $('turn').contains(document.activeElement)); } });
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); sheet(to + d); } });
   let x = null, y = 0; addEventListener('pointerdown', (e) => { x = e.button ? null : e.clientX; y = e.clientY; }); addEventListener('pointerup', (e) => { const d = x === null ? 0 : e.clientX - x; if (Math.abs(d) > 60 && Math.abs(d) > Math.abs(e.clientY - y)) sheet(to + (d < 0 ? 1 : -1)); x = null; }); addEventListener('pointercancel', () => { x = null; });
   print();
   if (hf.preview && !hf.reducedMotion) { let t, i = 2; const run = () => { t = setInterval(() => { i = (i + 1) % 3; sheet(i); }, 5000); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.paused) run(); }

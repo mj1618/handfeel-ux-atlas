@@ -91,3 +91,4 @@ The player stays at the top, the search field sticks under it, and the text scro
 
 - [Recording split into chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md): The recording is a list of named parts with pictures. Press one to play only that.
 - [Player with timed comments](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-timed-comments.md): Comments hang at their second: faces on the time line, the talk beside the video.
+- [Audio player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.

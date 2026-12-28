@@ -68,7 +68,7 @@
       const top = all.lastIndexOf('\n\n', out.code.a), near = pieces.filter((p) => p.a > top && p.b <= out.code.a && !TALK.test(p.t) && !FIRM.test(p.t)), last = near.at(-1);
       const cut = last ? last.t.lastIndexOf(',') : -1, piece = (p, i, j) => { const raw = p.t.slice(i, j), t = raw.trim(); return { v: t, a: p.a + i + raw.indexOf(t), b: p.a + i + raw.indexOf(t) + t.length }; };
       if (near.length > 1) { const a = near.at(-2); out.town = piece(last, 0, last.t.length); out.line1 = piece(a, 0, a.t.length); pieces = pieces.filter((p) => p !== a && p !== last); }
-      else if (cut > 0) { out.town = piece(last, cut + 1, last.t.length); out.line1 = piece(last, 0, cut); pieces = pieces.filter((p) => p !== last); }
+      else if (cut > 0) { out.town = piece(last, cut + 1, last.t.length); const who = /^([A-Z][\w'.-]+(?: [A-Z][\w'.-]+){1,3}),(?=.*\d)/.exec(last.t.slice(0, cut))?.[1].length ?? 0; if (who) out.name = piece(last, 0, who); out.line1 = piece(last, who && who + 1, cut); pieces = pieces.filter((p) => p !== last); }
     }
     const anchor = out.line1?.a ?? out.code?.a;
     const left = pieces.filter((p) => {

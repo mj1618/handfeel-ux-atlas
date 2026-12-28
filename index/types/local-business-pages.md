@@ -14,7 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If most visitors are regulars, or come from a link in a text or a profile: **Booking calendar on the home page** (`booking-first-page`). They know the place. Two presses and two fields book one of the next five days.
 - If the look decides, and you have six good photographs of your own: **Photo-led one-page site** (`photo-led-one-page-site`). Pictures do what words cannot, as long as each one leads to a price and a button.
 - If every job has its own price: **Request a quote page** (`request-a-quote-page`). The usual cost shows before anybody asks, and the answer has a stated time. The other pages only say "from $280" and send people to the phone.
-- If people turn up without an appointment and wait: **Walk-in page with live wait times** (`walk-in-wait-times-page`). They pick the quieter branch and queue from home in two presses. Only with somebody who keeps the list right.
+- If people turn up without an appointment and wait: **Walk-in page with live wait times** (`walk-in-wait-times-page`). They pick the quieter branch and queue from home with two presses and two fields. Only with somebody who keeps the list right.
 
 ## Compare
 

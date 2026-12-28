@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App layout in a terminal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; background: var(--bg); }
+  .atm { position: fixed; inset: 0 auto 0 0; width: 100%; display: flex; flex-direction: column; padding: 10px 12px 8px; background: var(--bg); font: 15px/22px var(--font-mono); white-space: pre; }
+  .atm-mid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 0 10px; }
+  .atm-left { min-height: 0; display: flex; flex-direction: column; gap: 4px; }
+  .atm-b { position: relative; min-height: 0; margin-top: 11px; border: 1px solid var(--text-muted); border-radius: 5px; padding: 11px 4px 6px; outline: none; }
+  .atm-b > h2 { position: absolute; left: 10px; top: -11px; margin: 0; padding: 0 6px; background: var(--bg); font: inherit; color: var(--text-muted); max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; } .atm-b > h2 b { font-weight: 700; }
+  .atm-b.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .atm-b.is-on > h2 { color: var(--accent); font-weight: 700; }
+  .atm-left .atm-b { flex: 0 1 112px; } .atm-left .atm-b.is-on, .atm-left .atm-b.was-on { flex: 1 1 200px; }
+  .atm-s { height: 100%; height: round(down, 100%, 22px); overflow-y: auto; scrollbar-width: none; } .atm-s::-webkit-scrollbar { display: none; }
+  .atm-r { padding: 0 7px; overflow: hidden; text-overflow: ellipsis; cursor: pointer; display: flex; gap: 1ch; } .atm-r > span:first-of-type { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .atm-r.is-cur { background: var(--surface-2); } .is-on .atm-r.is-cur { background: var(--accent); color: var(--on-accent); } .is-on .atm-r.is-cur * { color: inherit !important; }
+  .atm-m { color: var(--text-muted); } .atm-g { color: var(--good); } .atm-x { color: var(--bad); font-weight: 700; } .atm-w { color: var(--warn); } .atm-a { color: var(--accent); font-weight: 700; }
+  .atm-main { padding-left: 12px; padding-right: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .atm-tabs { white-space: pre; color: var(--text-muted); overflow: hidden; } .atm-tabs span { cursor: pointer; padding: 0 1ch; margin-right: 1ch; } .atm-tabs .on { background: var(--surface-2); color: var(--text); font-weight: 700; }
+  .atm-foot { flex: none; min-height: 24px; margin-top: 8px; display: flex; gap: 2ch; overflow: hidden; } .atm-foot b { color: var(--accent); } .atm-foot > span { flex: none; } .atm-foot input { flex: 0 1 22ch; min-width: 0; font: inherit; border: 0; background: none; padding: 0; outline: none; }
+  .atm-top { display: none; flex: none; overflow: hidden; }
+  .is-max .atm-mid, .is-thin .atm-mid { grid-template-columns: minmax(0, 1fr); }
+  .is-max .atm-b:not(.is-on), .is-thin .atm-b:not(.is-on), .is-max.on-main .atm-left, .is-thin.on-main .atm-left { display: none; } .is-thin .atm-top { display: block; }
+  .atm-help { position: absolute; inset: 40px 8%; z-index: 3; padding: 20px 26px; overflow-y: auto; background: var(--surface); border: 1px solid var(--accent); border-radius: 5px; box-shadow: var(--shadow); } .atm-help b { display: inline-block; width: 12ch; color: var(--accent); }
+  .atm-z { position: fixed; right: 12px; bottom: 8px; z-index: 9; display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--text); color: var(--bg); font: 13px var(--font-ui); } .atm-z button { height: 28px; min-width: 40px; border: 0; border-radius: 6px; background: none; cursor: pointer; } .atm-z [aria-pressed=true] { background: var(--bg); color: var(--text); } .atm-z :focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="atm" id="app">
+  <div class="atm-top atm-tabs" id="top" aria-hidden="true"></div>
+  <div class="atm-mid"><div class="atm-left" id="left"></div><section class="atm-b" id="p0" tabindex="-1" aria-labelledby="h0"><h2 id="h0"></h2><div class="atm-s atm-main" id="main"></div></section></div>
+  <div class="atm-foot" id="foot"></div>
+  <div class="atm-help" id="help" role="dialog" aria-label="Keys" tabindex="-1" hidden></div>
+</main>
+<!-- handfeel:component:end -->
+<div class="atm-z" id="z" role="group" aria-label="Terminal width"></div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), esc = (s) => String(s).replace(/[&<]/g, (c) => ({ '&': '&amp;', '<': '&lt;' })[c]);
+  const P = [null,
+    { n: 'Services', r: [['web', 'up', 'g'], ['orders-api', 'up', 'g'], ['payments', 'slow', 'w'], ['mail-sender', 'up', 'g'], ['search', 'down', 'x'], ['image-resizer-for-product-photos-and-thumbnails', 'up', 'g'], ['reports', 'up', 'g'], ['backup', 'up', 'g'], ['login', 'up', 'g']], t: ['Logs', 'Settings', 'Events'], k: [['r', 'restart']] },
+    { n: 'Deploys', r: [['#812 orders-api', '10:02', 'm'], ['#811 web', '9:40', 'm'], ['#810 payments', '9:31', 'm'], ['#809 web', 'Mon', 'm'], ['#808 login', 'Mon', 'm'], ['#807 reports', 'Fri', 'm'], ['#806 web', 'Fri', 'm']], t: ['Changes', 'Output'], k: [['b', 'go back to this one']] },
+    { n: 'Alerts', r: [['search does not answer', '4 min', 'x'], ['payments slower than 2 s', '31 min', 'w']], t: ['Why', 'History'], k: [['m', 'mark as seen']] },
+    { n: 'Jobs', r: [], t: ['Output'], k: [] }];
+  let on = 1, last = 1, max = false, thin = false, cmd = null, msg = '', mt, retried = false, seen = new Set();
+  const cur = [0, 0, 0, 0, 0], tab = [0, 0, 0, 0, 0], sc = {};
+  $('left').innerHTML = [1, 2, 3, 4].map((i) => `<section class="atm-b" id="p${i}" tabindex="-1" data-p="${i}" aria-labelledby="h${i}"><h2 id="h${i}"></h2><div class="atm-s" role="listbox" aria-labelledby="h${i}"></div></section>`).join('');
+  function text() {
+    const p = P[last], r = p.r[cur[last]], t = p.t[tab[last]]; if (!r) return '<span class="atm-m">No jobs are running.\nA job shows up here while it runs, for example a backup.</span>'; const n = r[0];
+    if (t === 'Logs') { if (n === 'search' && !retried) return `<span class="atm-x">Could not read the logs of search.</span>\nIt did not answer within 5 seconds.\n\n<span class="atm-a">Enter</span> tries again`; return Array.from({ length: 40 }, (_, i) => { const s = 41 * 60 + 12 - i * 7, bad = (n === 'payments' && i % 5 === 1) || (n === 'search' && i < 3); return `<span class="atm-m">10:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}</span> ${bad ? `<span class="atm-${n === 'search' ? 'x' : 'w'}">${n === 'search' ? 'stopped: disk is full' : `took ${2100 + i * 13} ms`}</span>` : ['GET /orders 200 34 ms', 'GET /items 200 12 ms', 'POST /orders 201 88 ms', 'health check ok'][(i + n.length) % 4]}`; }).join('\n'); }
+    if (t === 'Settings') return `<span class="atm-m">name</span>       ${esc(n)}\n<span class="atm-m">copies</span>     ${n === 'web' ? 4 : 2}\n<span class="atm-m">memory</span>     512 MB\n<span class="atm-m">region</span>     west\n<span class="atm-m">version</span>    4.${n.length}.1`;
+    if (t === 'Events') return `<span class="atm-m">10:02</span> new version started\n<span class="atm-m">10:02</span> health check passed\n<span class="atm-m">9:58</span>  old version stopped`;
+    if (t === 'Changes') return `<span class="atm-a">${esc(n)}</span>\nby Ava Brooks\n\n  Show the delivery date on the order\n  Fix rounding of sales tax\n\n<span class="atm-m">3 files,</span> <span class="atm-g">+41</span> <span class="atm-x">-12</span>`;
+    if (t === 'Output') return 'build    18 s  <span class="atm-g">ok</span>\ntest     52 s  <span class="atm-g">ok</span>\ndeploy    9 s  <span class="atm-g">ok</span>';
+    if (t === 'Why') return `<span class="atm-${r[2]}">${esc(n)}</span>\n\n${cur[3] ? 'One in five payments takes longer than 2 seconds.\nStarted after deploy #810.' : 'Its disk has been full since 10:37.\nCustomers see no results when they search.'}\n\n<span class="atm-m">Look at</span> ${cur[3] ? 'payments' : 'search'}<span class="atm-m">, press</span> <span class="atm-a">Enter</span>`;
+    return '<span class="atm-m">Tue</span>  10:37 started\n<span class="atm-m">Fri</span>  8:12 to 8:20';
+  }
+  function draw() {
+    $('app').className = `atm${max ? ' is-max' : ''}${thin ? ' is-thin' : ''}${on ? '' : ' on-main'}`;
+    for (let i = 1; i < 5; i++) { const p = P[i], s = $('p' + i); s.className = `atm-b${on === i ? ' is-on' : ''}${!on && last === i ? ' was-on' : ''}`; s.firstChild.innerHTML = `<b>${i}</b> ${p.n}${i === 3 ? ` <span class="atm-x">${p.r.length - seen.size || ''}</span>` : ''}`; const l = s.lastChild; l.innerHTML = p.r.length ? p.r.map((r, k) => `<div class="atm-r${k === cur[i] ? ' is-cur' : ''}" role="option" id="o${i}-${k}" aria-selected="${k === cur[i]}" data-k="${k}"><span>${esc(r[0])}</span><span class="atm-${r[2]}">${i === 3 && seen.has(k) ? 'seen' : r[1]}</span></div>`).join('') : '<div class="atm-r atm-m">none running</div>'; s.setAttribute('aria-activedescendant', p.r.length ? `o${i}-${cur[i]}` : ''); const c = l.children[cur[i]]; if (c) { const y = c.offsetTop - l.offsetTop; if (y < l.scrollTop) l.scrollTop = y; else if (y + 22 > l.scrollTop + l.clientHeight) l.scrollTop = y + 22 - l.clientHeight; } }
+    const p = P[last], key = `${last}-${cur[last]}-${tab[last]}`; $('p0').className = `atm-b${on ? '' : ' is-on'}`; $('h0').innerHTML = `<b>0</b> ${esc(p.r[cur[last]]?.[0] || p.n)}`;
+    $('main').innerHTML = (p.t.length > 1 ? `<div class="atm-tabs">${p.t.map((t, i) => `<span class="${i === tab[last] ? 'on' : ''}" data-t="${i}">${t}</span>`).join('')}</div>\n` : '') + text(); $('main').scrollTop = sc[key] || 0;
+    $('top').innerHTML = [1, 2, 3, 4].map((i) => `<span class="${i === on ? 'on' : ''}" data-g="${i}">${i} ${P[i].n}</span>`).join(''); foot();
+  }
+  function foot() {
+    if (cmd !== null) { if (!$('cmd')) { $('foot').innerHTML = '<b>:</b><input id="cmd" aria-label="Go to" autocomplete="off" spellcheck="false"><span class="atm-m" id="sug"></span>'; $('cmd').oninput = sug; $('cmd').focus(); } return sug(); }
+    const k = on ? [['↑↓', 'move'], ['Enter', 'open'], ...P[on].k] : [['↑↓', 'scroll'], ['Esc', 'back']]; if (P[last].t.length > 1) k.push(['[ ]', 'tab']); k.push([':', 'go to'], ['z', max ? 'smaller' : 'larger'], ['?', 'all keys']); const w = $('app').clientWidth;
+    $('foot').innerHTML = msg ? `<span class="atm-g" role="status">${esc(msg)}</span>` : (w < 640 ? k.filter((x) => 'move open scroll back'.includes(x[1])).concat([['1-4', 'panes'], ['?', 'keys']]) : k).map(([a, b]) => `<span><b>${a}</b> ${b}</span>`).join('');
+  }
+  const places = () => P.flatMap((p, i) => (p ? [[p.n.toLowerCase(), i, null], ...p.r.map((r, k) => [r[0].toLowerCase(), i, k])] : []));
+  const hit = (v) => { const q = v.trim().toLowerCase(), l = places(); return q ? l.find((x) => x[0].startsWith(q)) || l.find((x) => x[0].includes(q)) : null; };
+  function sug() { const v = $('cmd').value, h = hit(v); $('sug').textContent = !v ? 'services, deploys, alerts, jobs or a name' : h ? `→ ${P[h[1]].n}${h[2] === null ? '' : ' › ' + h[0]}` : 'nothing with that name'; }
+  const focus = () => { if (!hf.preview) $('p' + on).focus({ preventScroll: true }); };
+  function go(i, k) { if (i) last = i; if (k != null) cur[i] = k; on = i; draw(); focus(); }
+  function say(t) { msg = t; foot(); hf.announce(t); clearTimeout(mt); mt = setTimeout(() => { msg = ''; if (cmd === null) foot(); }, 3500); }
+  function closeCmd() { cmd = null; $('foot').innerHTML = ''; draw(); focus(); }
+  function keep() { sc[`${last}-${cur[last]}-${tab[last]}`] = $('main').scrollTop; }
+  $('main').addEventListener('scroll', keep);
+  function help(v) { $('help').hidden = !v; if (v) { $('help').innerHTML = '<b>1 2 3 4</b>go to that pane\n<b>0</b>go to the large pane\n<b>Tab</b>next pane\n<b>↑ ↓ or j k</b>move or scroll\n<b>Enter</b>open what is marked\n<b>Esc</b>one step back\n<b>[ ]</b>other tab of the large pane\n<b>:</b>type where to go\n<b>z</b>one pane on the whole screen\n<b>r b m</b>restart, go back, mark as seen\n\n<span class="atm-m">Any key closes this.</span>'; $('help').focus({ preventScroll: true }); } else focus(); }
+  function enter() { if (!on) { if (last === 1 && P[1].r[cur[1]][0] === 'search' && !retried && !tab[1]) { retried = true; draw(); hf.announce('Logs of search'); } return; } if (last === 3) return go(1, cur[3] ? 2 : 4); go(0); }
+  function step(d) { if (!on) { $('main').scrollTop += d * 44; return; } const n = P[on].r.length; if (!n) return; cur[on] = Math.max(0, Math.min(n - 1, cur[on] + d)); draw(); }
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('.atm-z')) return; const k = e.key;
+    if (cmd !== null) { if (k === 'Escape') { e.preventDefault(); closeCmd(); } else if (k === 'Enter') { e.preventDefault(); const h = hit($('cmd').value); if (h) { closeCmd(); go(h[1], h[2]); } } else if (k === 'Tab') e.preventDefault(); return; }
+    if (!$('help').hidden) { e.preventDefault(); return help(false); }
+    const f = { ArrowDown: () => step(1), j: () => step(1), ArrowUp: () => step(-1), k: () => step(-1), ArrowRight: () => on && enter(), l: () => on && enter(), ArrowLeft: () => !on && go(last), h: () => !on && go(last), Enter: enter, Escape: () => (!on ? go(last) : max && (max = false, draw())), z: () => { max = !max; draw(); }, '?': () => help(true), ':': () => { cmd = ''; foot(); }, Tab: () => go(e.shiftKey ? (on + 4) % 5 : (on + 1) % 5), ']': () => { tab[last] = (tab[last] + 1) % P[last].t.length; draw(); }, '[': () => { const n = P[last].t.length; tab[last] = (tab[last] + n - 1) % n; draw(); },
+      r: () => last === 1 && say(`${P[1].r[cur[1]][0]} is restarting`), b: () => last === 2 && say(`Going back to ${P[2].r[cur[2]][0]}`), m: () => { if (last !== 3) return; seen.add(cur[3]); draw(); say('Marked as seen. The problem is still there.'); } }[k] || (/^[0-4]$/.test(k) && (() => go(+k)));
+    if (f) { e.preventDefault(); f(); }
+  });
+  $('app').addEventListener('click', (e) => { const g = e.target.closest('[data-g]'), t = e.target.closest('[data-t]'), r = e.target.closest('[data-k]'), p = e.target.closest('.atm-b'); if (e.target.closest('#help')) return help(false); if (g) return go(+g.dataset.g); if (t) { tab[last] = +t.dataset.t; draw(); return go(0); } if (!p) return; const i = +p.id.slice(1); if (r && on === i && cur[i] === +r.dataset.k) return enter(); go(i, r ? +r.dataset.k : null); });
+  new ResizeObserver(() => { const v = $('app').clientWidth < 640; if (v !== thin) thin = v; draw(); }).observe($('app'));
+  const W = [['120', '100%'], ['80', '760px'], ['50', '480px']]; let w = 0;
+  if (hf.preview) $('z').remove(); else { const dz = () => { $('z').innerHTML = W.map((x, i) => `<button type="button" aria-pressed="${i === w}" aria-label="${x[0]} columns">${x[0]}</button>`).join(''); }; dz(); $('z').onclick = (e) => { const i = [...$('z').children].indexOf(e.target.closest('button')); if (i < 0) return; w = i; $('app').style.width = W[i][1]; dz(); focus(); }; }
+  if (hf.preview) { cur[1] = 2; let n = 0; if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; [() => step(-1), () => go(2), () => step(1), () => go(3), () => go(0), () => go(1, 2)][n++ % 6](); }, 1700); }
+  draw(); focus();
+})();
+</script>
+</body>
+</html>

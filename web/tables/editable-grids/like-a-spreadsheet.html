@@ -23,7 +23,7 @@
   .c.sel.lead { background: var(--surface); }
   .c.bad { color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); } .c.bad.cur { box-shadow: inset 0 0 0 2px var(--bad); } .c.fill { box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
   .et { border-top: 2px solid var(--accent); } .eb { border-bottom: 2px solid var(--accent) !important; } .el { border-left: 2px solid var(--accent); } .er { border-right: 2px solid var(--accent) !important; }
-  .grab { position: absolute; right: -5px; bottom: -5px; width: 10px; height: 10px; padding: 0; border: 1.5px solid var(--surface); background: var(--accent); z-index: 3; cursor: crosshair; touch-action: none; } .grab::after { content: ""; position: absolute; inset: -8px; }
+  .grab { position: absolute; right: -5px; bottom: -5px; width: 10px; height: 10px; padding: 0; border: 1.5px solid var(--surface); background: var(--accent); z-index: 1; cursor: crosshair; touch-action: none; } .grab::after { content: ""; position: absolute; inset: -8px; }
   #ed { position: absolute; z-index: 4; height: 34px; padding: 0 9px; border: 0; outline: 2px solid var(--accent); background: var(--surface); color: var(--text); font: inherit; box-shadow: var(--shadow); user-select: text; -webkit-user-select: text; } #ed.n { text-align: right; } #ed[aria-invalid=true] { outline-color: var(--bad); }
   #tip { position: fixed; z-index: 9; padding: 5px 9px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); pointer-events: none; white-space: nowrap; }
   .foot { display: flex; align-items: center; gap: 4px 6px; min-height: 44px; padding: 4px 16px; font-size: var(--fs-13); } .foot p { margin: 0 auto 0 0; color: var(--text-muted); min-width: 0; } .foot .sums { display: flex; flex-wrap: wrap; gap: 2px; } .foot .sums b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin-left: 4px; }
@@ -67,7 +67,7 @@
   const rows = RAW.map((r, i) => ({ id: i + 1, name: r[0], opt: r[1], sku: r[2], supplier: r[3], cost: r[4], price: r[5], stock: r[6], low: r[7], status: i === 10 ? 'Draft' : 'Active', online: i !== 10 }));
   const byId = (id) => rows.find((r) => r.id === +id), full = (r) => (r.opt ? `${r.name}, ${r.opt}` : r.name);
   const money = (n) => ui.money(n), cents = (n) => Math.round(n * 100) / 100, esc = ui.escape;
-  const margin = (price, cost) => `${Math.round((1 - cost / price) * 100)}%`.replace('-', '−');
+  const margin = (price, cost) => (price < cost ? 'Loss' : `${Math.round((1 - cost / price) * 100)}%`);
   const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   /* What was typed, as a value or as a reason. "19.50" and "$19.50" set; "+5%", "+1.50" and "-2" count from the value there now. */
   const readPrice = (text, now) => {
@@ -75,6 +75,7 @@
     if (!t) return { why: 'A price is needed. Type one, or press Esc to put it back.' };
     if (!m || (m[3] && !m[1])) return { why: `“${text.trim()}” is not a price. Type it like 19.50.` };
     const n = +m[2], v = cents(!m[1] ? n : now + (m[1] === '-' ? -1 : 1) * (m[3] ? now * n / 100 : n));
+    if (v > 99999) return { why: 'That is more than $99,999. Check the number.' };
     return v > 0 ? { value: v } : { why: 'A price has to be more than zero.' };
   };
   const readCount = (text, now) => {
@@ -83,6 +84,7 @@
     if (/^\d+\.\d+$/.test(t)) return { why: `Whole items only. Type ${Math.floor(+t)} or ${Math.ceil(+t)}.` };
     if (!m) return { why: `“${text.trim()}” is not a number.` };
     const v = !m[1] ? +m[2] : now + (m[1] === '-' ? -1 : 1) * +m[2];
+    if (v > 99999) return { why: 'That is more than 99,999. Check the number.' };
     return v >= 0 ? { value: v } : { why: `There are only ${now}, so ${m[2]} cannot come off.` };
   };
   /* 340 products, or 5,000 to show that size does not matter: only the rows on screen exist */
@@ -97,7 +99,7 @@
   const id = (r, k) => `${r}.${k}`, S = () => ({ r1: Math.min(a.r, f.r), r2: Math.max(a.r, f.r), c1: Math.min(a.c, f.c), c2: Math.max(a.c, f.c) }), size = () => { const s = S(); return (s.r2 - s.r1 + 1) * (s.c2 - s.c1 + 1); };
   const text = (r, k) => bad.get(id(r, k))?.text ?? (k === 'margin' ? margin(G[r].price, G[r].cost) : k === 'price' || k === 'cost' ? G[r][k].toFixed(2) : String(G[r][k] ?? ''));
   const read = (r, k, t) => {
-    t = t.trim(); if (k === 'price' || k === 'cost') { const x = readPrice(t, G[r][k]); return x.why ? { why: x.why.replace(' Type one, or press Esc to put it back.', '') } : x; } if (k === 'stock' || k === 'low') return readCount(t, G[r][k]);
+    t = t.trim(); if (k === 'price' || k === 'cost') { const x = readPrice(t, G[r][k]); if (!x.why && k === 'price' && x.value < G[r].cost) return { why: `Below cost, which is ${money(G[r].cost)}.` }; return x.why ? { why: x.why.replace(' Type one, or press Esc to put it back.', '') } : x; } if (k === 'stock' || k === 'low') return readCount(t, G[r][k]);
     if (k === 'status') { const v = ['Active', 'Draft', 'Archived'].find((s) => t && s.toLowerCase().startsWith(t.toLowerCase())); return v ? { value: v } : { why: 'Status is Active, Draft or Archived.' }; }
     return t || k !== 'name' ? { value: t } : { why: 'A product needs a name.' };
   };
@@ -146,11 +148,11 @@
     if (step.length) { undo.push({ step, name, a: { ...a }, f: { ...f } }); redo.length = 0; saved(); }
     paint(); return { done: list.length - locked - no, no, locked, step: step.length ? undo.at(-1) : null };
   }
-  function back(from, to, way) { const u = from.pop(); if (!u) return; u.step.forEach((x) => { const i = id(x.r, x.k), b = way ? x.b2 : x.b; G[x.r][x.k] = way ? x.v2 : x.v; if (b) bad.set(i, b); else bad.delete(i); }); to.push(u); a = { ...u.a }; f = { ...u.f }; saved(); show(); paint(); ui.say(`${way ? 'Done again' : 'Undone'}: ${u.name}`); }
+  function back(from, to, way) { const u = from.pop(); if (!u) return; closeToasts(); u.step.forEach((x) => { const i = id(x.r, x.k), b = way ? x.b2 : x.b; G[x.r][x.k] = way ? x.v2 : x.v; if (b) bad.set(i, b); else bad.delete(i); }); to.push(u); a = { ...u.a }; f = { ...u.f }; saved(); show(); paint(); ui.say(`${way ? 'Done again' : 'Undone'}: ${u.name}`); }
   const each = (fn) => { const s = S(), l = []; for (let r = s.r1; r <= s.r2; r++) for (let c = s.c1; c <= s.c2; c++) l.push(fn(r, c, s)); return l; };
   const closeToasts = () => $$('.ui-toast [data-ui-dismiss]').forEach((b) => b.click());
   const tell = (x, what) => { const p = [`${what} ${plural(x.done, 'cell')}`]; if (x.no) p.push(`${x.no} not accepted`); if (x.locked) p.push(`${x.locked} locked, left as they are`); closeToasts(); ui.toast(p.join('. '), { kind: x.no ? 'warn' : undefined, ...(x.step && { action: 'Undo', onAction: () => { const i = undo.indexOf(x.step); if (i < 0) return; undo.push(...undo.splice(i, 1)); back(undo, redo); } }) }); };
-  function fillDown() { const s = S(); if (s.r1 === s.r2) { ui.toast('Select the cells below as well, then fill down'); return; } tell(put(each((r, c) => ({ r, k: COLS[c].k, text: text(s.r1, COLS[c].k) })).filter((x) => x.r !== s.r1), 'fill down'), 'Filled'); }
+  function fillDown() { const s = S(); if (s.r1 === s.r2) { ui.toast(innerWidth <= 860 ? 'Drag the round handle over the cells below first' : 'Select the cells below as well, then fill down', { kind: 'info' }); return; } tell(put(each((r, c) => ({ r, k: COLS[c].k, text: text(s.r1, COLS[c].k) })).filter((x) => x.r !== s.r1), 'fill down'), 'Filled'); }
   function fill(to) {
     const s = S(), h = s.r2 - s.r1 + 1, l = [], from = to > s.r2 ? s.r2 + 1 : to, end = to > s.r2 ? to : s.r1 - 1; if (to >= s.r1 && to <= s.r2) return;
     for (let r = from; r <= end; r++) for (let c = s.c1; c <= s.c2; c++) l.push({ r, k: COLS[c].k, text: text(s.r1 + ((r - s.r1) % h + h) % h, COLS[c].k) });
@@ -215,16 +217,17 @@
   $('#undo').onclick = () => { back(undo, redo); sc.focus({ preventScroll: true }); }; $('#redo').onclick = () => { back(redo, undo, true); sc.focus({ preventScroll: true }); };
   $('#down').onclick = $('#down2').onclick = () => { fillDown(); sc.focus({ preventScroll: true }); };
   const line = $('#value'); const useLine = () => { const k = COLS[a.c].k; if (line.value !== text(a.r, k)) put([{ r: a.r, k, text: line.value }], 'typing'); };
-  line.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); useLine(); if (!bad.has(id(a.r, COLS[a.c].k)) && a.r < N - 1) { a = { r: a.r + 1, c: a.c }; f = { ...a }; show(); } paint(); line.value = text(a.r, COLS[a.c].k); line.select(); } if (e.key === 'Escape') { line.value = text(a.r, COLS[a.c].k); line.blur(); } }); line.addEventListener('blur', () => { useLine(); foot(); });
+  let fresh = false; line.addEventListener('focus', () => { fresh = true; }); line.addEventListener('click', () => { if (fresh) line.select(); fresh = false; }); // the first tap selects all, so typing replaces
+  line.addEventListener('keydown', (e) => { fresh = false; if (e.key === 'Enter') { e.preventDefault(); useLine(); if (!bad.has(id(a.r, COLS[a.c].k)) && a.r < N - 1) { a = { r: a.r + 1, c: a.c }; f = { ...a }; show(); } paint(); line.value = text(a.r, COLS[a.c].k); line.select(); } if (e.key === 'Escape') { line.value = text(a.r, COLS[a.c].k); line.blur(); } }); line.addEventListener('blur', () => { useLine(); foot(); });
   document.addEventListener('click', (e) => { if (!e.target.closest('#gobad')) return; const at0 = [...bad.keys()].map((x) => { const [r, k] = x.split('.'); return { r: +r, c: COLS.findIndex((c) => c.k === k) }; }).sort((x, y) => x.r - y.r || x.c - y.c), next = at0.find((x) => x.r > a.r || (x.r === a.r && x.c > a.c)) ?? at0[0]; sel(next.r, next.c); sc.focus({ preventScroll: true }); });
 
-  if (ui.state === 'default') { a = { r: 2, c: 4 }; f = { r: 9, c: 4 }; }
+  if (['default', 'block'].includes(ui.state)) { a = { r: 2, c: 4 }; f = { r: 9, c: 4 }; }
   if (ui.state === 'filling') { a = { r: 2, c: 7 }; f = { ...a }; fillTo = 11; }
   if (ui.state === 'pasted') { a = { r: 2, c: 4 }; f = { ...a }; }
   if (ui.state === 'five-thousand') { a = { r: 0, c: 6 }; f = { r: N - 1, c: 6 }; }
   paint();
   if (ui.state === 'pasted') paste('19.50\t70%\t12\n19.50\t70%\t30\n26.00\t72%\tabout 50\nTBC\t72%\t22\n34.00\t71%\t60\n34.00\t71%\t38');
-  if (ui.state === 'default') $('#saved').textContent = 'All changes saved';
+  if (['default', 'block'].includes(ui.state)) $('#saved').textContent = 'All changes saved';
   addEventListener('load', () => { if (innerWidth <= 860) { const was = f; f = a; show(); f = was; } paint(); if (window.parent === window) sc.focus({ preventScroll: true }); });
 }
 </script>

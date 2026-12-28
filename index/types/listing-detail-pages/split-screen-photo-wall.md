@@ -68,7 +68,7 @@ No split. Pictures swipe sideways on top, then title, plan, facts and the rest. 
 
 ## The same job elsewhere
 
-- phone: Pictures swipe on top, the plan opens a room as a large picture.
+- phone: Pictures swipe on top, the plan opens a room as a large picture. See [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
 - tablet: The best device for it: landscape keeps both sides, each with its own finger. See [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - tv: Pictures fill the screen, the details slide in from the right on demand.
 

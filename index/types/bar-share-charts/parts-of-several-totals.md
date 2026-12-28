@@ -4,12 +4,12 @@
 One column per total, split into the same few parts, stacked or side by side.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two questions at once: sales by category and channel, tickets by team and kind, hours by project and person.
 - Avoid when: There are more than four parts or about eight totals: use rows, small charts or a table.
 - Gains: Totals and their parts in one picture; Three arrangements answer three questions with the same data; Any part can be put at the bottom and compared exactly
-- Costs: Only the bottom part of a stack is easy to compare; Needs a key and four colours that everybody can tell apart; Exact figures need a press or the table
+- Costs: Only the bottom part of a stack is easy to compare; Needs a key and four colours that everybody can tell apart; Exact figures need a press or the table; Says nothing about change, or about the share of the grand total
 - Seen in: PostHog (bar and stacked bar), ThoughtSpot (stacked columns, Stack 100%), Datawrapper (stacked columns)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/parts-of-several-totals.html (add `?state=side-by-side`, `?state=shares`, `?state=one-part-first`, `?state=table`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/parts-of-several-totals.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/parts-of-several-totals-phone.jpg)
@@ -88,3 +88,12 @@ The columns become rows: name, part and total ($178k of $318k) on one line, the 
 - [Stacked share bar](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
+
+## Tested by agents, not by people
+
+- Feel: Dense but calm. Moving one channel to the bottom makes an untidy stack easy to compare.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 3 of 7
+- Easy: The only option that crosses two questions; The box with all parts and the total; The table has every figure
+- Hard: Shares is easily taken for the share of all sales; Side by side has no figures on the columns until you point
+- Still open: Side by side shows figures only in the box and the table
+- Verdict: ship

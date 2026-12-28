@@ -39,15 +39,15 @@ Rebuild it with the product's own components. Not tested yet.
 - A count is what pressing it would give with every other group kept. A choice that gives 0 is switched off, unless it is already on
 - Pay compares the lower end of the range with the limit
 - Within is switched off until a town is chosen. Jobs done from home fit every town
-- Choosing a town changes the order to nearest first; taking it away returns to newest first. Other orders: closing first, highest pay
-- Search needs all words, in title, team, tasks or requirements. Hits are marked
+- Choosing a town changes the order to nearest first, typing a word to best match first; taking them away returns to newest first. Other orders: closing first, highest pay
+- Search needs all words, in title, team, town, tasks or requirements, or in other words people use for the job, so "programmer" finds the developer. Hits are marked
 - Any change starts again at the first 10. "Show 10 more" adds below and moves the focus to the first new one
-- The alert takes the search in words, "part time, $30 an hour or more, within 20 km of Millbrook", an email address, and Mondays or the same day
+- The alert takes the search in words, "part time, $30 an hour or more, within 20 km of Millbrook", an email address, and Mondays or the same day. While it is on, the same button opens it with "Turn off"
 - Words, town and filters live in the address, so a search can be sent
 - One job in many towns is one entry: "11 towns", or two names with "or". With a town chosen it shows that town. The town is picked again in the application form, already set to the right one
 - Pay is shown in the unit it is paid in, as a range, plus "About $600 a week before tax, at the lower end" on the job. For comparing, a year is divided by 52 weeks of 38 hours
 - Applied jobs show "Applied 14 Dec" and saved ones "Saved" in the list. "My jobs" at the top right lists both, with the date an answer is due
-- Apply opens one short form: town if there are several, name, email, phone, the CV from last time or none, and an optional reason of 400 characters. After sending, the button becomes "Applied today" and a message offers "Take it back" for six seconds
+- Apply opens one short form: town if there are several, name, email, phone, the CV from last time, another file or none, and an optional reason of 400 characters. A reason that was typed is still there after closing the form. After sending, the button becomes "Applied today" and a message offers "Take it back"; pressing "Applied today" offers it again
 - Back returns to the same place in the list, with the focus on the job that was open. Every job has its own address
 
 ## States
@@ -69,7 +69,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The search band stacks. Under it a bar with "Filters, 2 on" and the order stays in view. Filters open in a sheet from the bottom with "Show 12 jobs" always in reach, the number changing with each tick. Pay and hours move under the text of each result. The job is a page of its own with a bar at the bottom: Apply, wide, and the bookmark.
+The search band stacks. Under it a bar with "Filters, 2 on" and the order stays in view. Filters open in a sheet from the bottom with "Show 12 jobs" always in reach, the number changing with each tick. Pay and hours move under the text of each result. The alert button stays beside the total. The job is a page of its own with a bar at the bottom: Apply, wide, and the bookmark.
 
 ## Accessibility
 

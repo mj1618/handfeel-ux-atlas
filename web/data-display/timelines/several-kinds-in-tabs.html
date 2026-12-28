@@ -38,10 +38,10 @@
   .bar .top { margin-bottom: var(--sp-2); }
   .month { margin: 0; padding: var(--sp-5) 0 var(--sp-3); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
   .what b { font-weight: var(--fw-medium); }
-  .panel .here { display: flex; align-items: center; gap: var(--sp-3); margin: 0 0 var(--sp-4); font-size: var(--fs-13); line-height: 20px; color: var(--accent); font-weight: var(--fw-medium); } .here::after { content: ""; flex: 1; height: 1px; background: var(--accent); }
+  .panel .here { display: flex; align-items: center; gap: var(--sp-3); margin: 0 0 var(--sp-4); padding-top: 8px; font-size: var(--fs-13); line-height: 20px; color: var(--accent); font-weight: var(--fw-medium); } .here::after { content: ""; flex: 1; height: 1px; background: var(--accent); }
   .panel:focus-visible { outline-offset: 4px; }
   .foot { padding: var(--sp-6) 0; color: var(--text-muted); font-size: var(--fs-13); }
-  .room { height: 60vh; }
+  .room { height: calc(100vh - 230px); }
   .ui-menu { max-height: 320px; overflow: auto; } .ui-menu__item > span { white-space: nowrap; } .ui-menu__item > .ui-option__end { flex: none; font-variant-numeric: tabular-nums; }
   .at i { font-style: normal; }
   @media (max-width: 640px) { .bar .ui-tab { height: 44px; } .at { text-align: right; } .at i { display: none; } .at span { display: block; } .bar { margin-inline: calc(-1 * var(--sp-4)); padding-inline: var(--sp-4); } }
@@ -145,7 +145,7 @@
     const lis = $$('#panel li'), same = id && lis.find((li) => li.dataset.id === id), hit = same || lis.find((li) => li.dataset.at <= at) || lis[lis.length - 1];
     if (!same && hit) { const d = dOf(at), t = `You were at ${d.getDate()} ${MONTHS[d.getMonth()]}`; const p = document.createElement('p'); p.className = 'here'; p.textContent = t; const ol = hit.closest('ol'), before = [...ol.children].indexOf(hit);
       if (before === 0) ol.closest('section').before(p); else { const second = ol.cloneNode(false); second.append(...[...ol.children].slice(before)); ol.after(p, second); p.style.marginTop = 'var(--sp-5)'; }
-      scrollToEl(p, 8); ui.say(`${KINDS.find((x) => x[0] === kind)[1]}, from ${shortDay(hit.dataset.at)}`); } else if (hit) scrollToEl(hit);
+      scrollToEl(p, 0); ui.say(`${KINDS.find((x) => x[0] === kind)[1]}, from ${shortDay(hit.dataset.at)}`); } else if (hit) scrollToEl(hit);
   };
   $('#tabs').addEventListener('ui:change', (e) => { if (e.detail.value === kind) return; const atTop = scrollY < 24, t = top(); if (!here) here = t && { at: t.dataset.at, id: t.dataset.id };
     kind = e.detail.value; draw(); if (atTop) { quiet = Date.now() + 200; scrollTo(0, 0); where(); here = null; } else if (here) land(here.at, here.id); });

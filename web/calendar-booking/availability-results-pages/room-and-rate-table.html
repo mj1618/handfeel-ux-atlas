@@ -295,6 +295,10 @@ async function hold(f, id, btn, notice) {
   finish(f, id);
 }
 const alertHtml = (kind, title, text) => `<div class="ui-alert ui-alert--${kind}" role="alert"><i data-ui-icon="${kind === 'bad' ? 'x-circle' : 'alert'}"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div></div>`;
+/* the browser's Back undoes one step at a time: the held price, then the ticket page on a phone */
+const trail = []; history.scrollRestoration = 'manual';
+function stepIn(undo) { trail.push(undo); history.pushState({ depth: trail.length }, ''); }
+addEventListener('popstate', (e) => { while (trail.length > (e.state?.depth ?? 0)) trail.pop()(); });
 let backTo = null, scrolled = 0;
 function finish(f, id) {
   scrolled = scrollY; backTo = f; const dlg = byId('flight'); if (dlg?.open) dlg.close();
@@ -305,7 +309,8 @@ function finish(f, id) {
     <dl class="ui-totals"><dt>${k.name}: ${fareLine(f, id)}</dt><dd></dd><dt>${people()}, ${cash(f.price[id])} each</dt><dd></dd><div class="ui-totals__sum"><dt>Total with taxes</dt><dd>${cash(f.price[id] * S.pax)}</dd></div></dl>
     <button class="ui-btn" id="back"><i data-ui-icon="arrow-left"></i>Choose another flight</button>`;
   scrollTo(0, 0); $('h2', done).focus({ preventScroll: true });
-  $('#back').onclick = () => { done.hidden = true; $('#results').hidden = false; $('#search').hidden = false; refresh(); scrollTo(0, scrolled); ($(`[data-no="${backTo.no}"]:not([hidden])`) ?? $('#main')).focus({ preventScroll: true }); };
+  $('#back').onclick = () => history.go(-trail.length);
+  stepIn(() => { done.hidden = true; $('#results').hidden = false; $('#search').hidden = $('#results').classList.contains('is-detail'); refresh(); scrollTo(0, scrolled); ($(`[data-no="${backTo.no}"]:not([hidden])`) ?? $('#main')).focus({ preventScroll: true }); });
 }
 
 /* one flight with its fares, over the page */
@@ -408,7 +413,7 @@ if (rooms) { window.summary = () => `18 to 20 Feb, ${guests()}`; window.subline 
 function cell(o) { return `<button class="fare" type="button" data-no="${o.row}" data-fare="${o.id}" aria-pressed="${sel?.row === o.row && sel?.id === o.id}" aria-label="${o.label}"><span class="fare__n">${o.name}</span><b>${cash(o.total)}</b>${o.note ? `<small class="${o.few ? 'is-few' : ''}">${o.note}</small>` : ''}</button>`; }
 function draw(list) {
   byId('head').innerHTML = `<tr><th scope="col">${rooms ? 'Room' : 'Flight'}</th>${COLS.map((k) => `<th scope="col"><b>${k.name}</b></th>`).join('')}</tr><tr class="cond"><td></td>${COLS.map((k) => `<td><ul>${k.what.map((w, i) => `<li class="${k.ok[i] ? 'is-yes' : ''}">${yes(k.ok[i])}<span>${w}</span></li>`).join('')}</ul></td>`).join('')}</tr>`;
-  byId('whats').innerHTML = COLS.map((k) => `<div><dt>${k.name}</dt><dd>${k.what.join(', ')}</dd></div>`).join('');
+  byId('whats').innerHTML = COLS.map((k) => `<div><dt>${k.name}</dt><dd>${k.what.map((w, i) => (i ? w.replace(/^[A-Z]/, (c) => c.toLowerCase()) : w)).join(', ')}</dd></div>`).join('');
   if (rooms) drawRooms(); else {
     $('#sort').value = sort; const price = (f, k) => (f.left[k] >= S.pax ? f.price[k] * S.pax : Infinity);
     const min = Object.fromEntries(COLS.map((k) => [k.id, Math.min(...list.map((f) => price(f, k.id)))]));
@@ -436,11 +441,12 @@ function drawPick(note = '') {
 async function holdRoom(go, what, price) {
   go.setAttribute('aria-busy', 'true'); await wait(700); const y = scrollY; $('#results').hidden = $('#search').hidden = true; const done = $('#done'); done.hidden = false;
   done.innerHTML = `<h2 tabindex="-1">Room held until 3:20 pm</h2><p>Nothing has been charged. Next come the guests’ names.</p><dl class="ui-totals"><dt>${what}</dt><dd></dd><dt>Thursday 18 to Saturday 20 February</dt><dd>2 nights</dd><div class="ui-totals__sum"><dt>Total with taxes</dt><dd>${cash(price)}</dd></div></dl><button class="ui-btn" id="back"><i data-ui-icon="arrow-left"></i>Choose another room</button>`;
-  scrollTo(0, 0); $('h2', done).focus({ preventScroll: true }); $('#back').onclick = () => { done.hidden = true; $('#results').hidden = $('#search').hidden = false; refresh(); scrollTo(0, y); byId('go2').focus({ preventScroll: true }); };
+  scrollTo(0, 0); $('h2', done).focus({ preventScroll: true }); $('#back').onclick = () => history.back();
+  stepIn(() => { done.hidden = true; $('#results').hidden = $('#search').hidden = false; refresh(); scrollTo(0, y); byId('go2').focus({ preventScroll: true }); });
 }
 function showChanged(f, note) { sel = { row: f.no, id: 'basic' }; refresh(); drawPick(note); }
 function init() {
-  byId('cells').onclick = (e) => { const b = e.target.closest('.fare'); if (!b) return; const same = sel && sel.row === b.dataset.no && sel.id === b.dataset.fare; sel = same ? null : { row: b.dataset.no, id: b.dataset.fare }; refresh(); $(`.fare[data-no="${b.dataset.no}"][data-fare="${b.dataset.fare}"]`)?.focus({ preventScroll: true }); if (sel) ui.say(`Chosen: ${$('.sum__w', byId('pick')).textContent}`); };
+  byId('cells').onclick = (e) => { const b = e.target.closest('.fare'); if (!b) return; const same = sel && sel.row === b.dataset.no && sel.id === b.dataset.fare; sel = same ? null : { row: b.dataset.no, id: b.dataset.fare }; refresh(); $(`.fare[data-no="${b.dataset.no}"][data-fare="${b.dataset.fare}"]`)?.focus({ preventScroll: true }); if (sel) ui.say(`Chosen: ${[...$('.sum__w', byId('pick')).children].map((x) => x.textContent).join('. ')}. ${$('.sum__p b', byId('pick')).textContent}`); };
   byId('cells').onkeydown = (e) => { const b = e.target.closest('.fare'), n = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!b || !n) return; e.preventDefault();
     const td = b.parentElement; let tr = td.parentElement, i = td.cellIndex; for (let k = 0; k < 20; k++) { tr = n[0] < 0 ? tr.previousElementSibling : n[0] ? tr.nextElementSibling : tr; i += n[1]; const x = tr?.cells[i]; if (!x) return; const to = $('.fare', x); if (to) return to.focus(); } };
   $('#sort').onchange = (e) => { sort = e.target.value; refresh(); };

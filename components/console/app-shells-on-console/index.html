@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App layout on a console</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  .aco { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--bg); font-size: 18px; line-height: 1.25; }
+  .aco button { font: inherit; color: inherit; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
+  .aco button:focus { outline: none; } .aco [hidden] { display: none !important; }
+  .aco-top { flex: none; display: flex; align-items: center; gap: 8px; height: 68px; padding: 0 28px; border-bottom: 2px solid var(--border); }
+  .aco-k { flex: none; min-width: 40px; height: 28px; padding: 0 8px; display: grid; place-items: center; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--text-muted); color: var(--text-muted); font-size: 14px; font-weight: 700; }
+  .aco-top nav { display: flex; gap: 4px; } .aco-top nav button { height: 46px; padding: 0 20px; border-radius: 12px; font-weight: 650; font-size: 19px; color: var(--text-muted); } .aco-top [aria-current] { background: var(--text) !important; color: var(--bg) !important; }
+  .aco-find { margin-left: auto; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-radius: 20px; background: color-mix(in oklab, var(--accent) 14%, var(--bg)); font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; } .aco-find.is-ok { background: var(--good); color: var(--bg); }
+  .aco-find i { width: 14px; height: 14px; border-radius: 7px; border: 3px solid var(--accent); border-right-color: transparent; animation: aco 1s linear infinite; } @keyframes aco { to { rotate: 360deg; } }
+  .aco-mid { position: relative; flex: 1; min-height: 0; padding: 22px 28px; overflow: hidden; }
+  .aco-mid h1 { margin: 0 0 16px; font-size: 30px; letter-spacing: -.02em; line-height: 1.1; } .aco-mid h1 small { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--text-muted); }
+  .aco-play { height: 100%; display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 16px; } .aco-play > :first-child { grid-row: 1 / -1; }
+  .aco-t { position: relative; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 16px; overflow: hidden; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); padding: 16px 20px !important; min-width: 0; }
+  .aco-t b { font-size: 21px; line-height: 1.15; } .aco-t small, .aco-r small { font-size: 16px; color: var(--text-muted); }
+  .aco-t.is-big { padding: 0 !important; } .aco-t.is-big svg { flex: 1; min-height: 0; width: 100%; } .aco-t.is-big > span { padding: 16px 22px 18px; } .aco-t.is-big b { display: block; font-size: 28px; letter-spacing: -.02em; } .aco-t.is-big small { font-size: 18px; }
+  .aco .is-cur { box-shadow: 0 0 0 3px var(--bg), 0 0 0 8px var(--accent) !important; z-index: 1; }
+  .aco-rows { display: grid; gap: 12px; } .aco-r { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 62px; padding: 8px 20px !important; border-radius: 14px; background: var(--surface) !important; box-shadow: inset 0 0 0 1px var(--border); } .aco-r b { display: block; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .aco-r > span { min-width: 0; } .aco-r em { font-style: normal; font-weight: 600; }
+  .aco-cars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; } .aco-cars .aco-t { height: 168px; padding: 12px 16px !important; } .aco-cars svg { flex: 1; min-height: 0; width: 100%; } .aco-cars b { font-size: 18px; }
+  .aco-one { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; height: 100%; } .aco-one > svg { width: 100%; height: 100%; border-radius: 16px; } .aco-one p { margin: 0 0 18px; color: var(--text-muted); } .aco-one .aco-rows { margin-top: 22px; } .aco-one .aco-r { min-height: 54px; font-weight: 650; }
+  .aco-fr { position: absolute; inset: 0 0 0 auto; width: 340px; padding: 22px 24px; background: var(--surface); box-shadow: var(--shadow); z-index: 3; transition: transform var(--dur-2) var(--ease-out), visibility var(--dur-2); } .aco-fr.is-off { transform: translateX(110%); visibility: hidden; } .aco-fr h2 { margin: 0 0 14px; font-size: 24px; } .aco-fr .aco-r { background: var(--bg) !important; }
+  .aco-foot { flex: none; display: flex; align-items: center; gap: 26px; height: 54px; padding: 0 28px; background: var(--surface-2); font-size: 16px; font-weight: 600; } .aco-foot button { display: flex; align-items: center; gap: 9px; min-height: 44px; } .aco-foot i { font-style: normal; width: 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--text); font-size: 14px; font-weight: 700; } .aco-foot span:last-child { margin-left: auto; color: var(--good); }
+  @media (prefers-reduced-motion: reduce) { .aco * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<div class="aco" id="app">
+  <header class="aco-top"><span class="aco-k" aria-hidden="true">LB</span><nav id="tabs" aria-label="Main"></nav><span class="aco-k" aria-hidden="true">RB</span><div class="aco-find" id="find" hidden></div></header>
+  <main class="aco-mid"><div id="page" style="height:100%"></div><aside class="aco-fr is-off" id="friends" aria-label="Friends"></aside></main>
+  <footer class="aco-foot" id="foot"></footer>
+</div>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const road = (c, d) => `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h400v220H0z" fill="color-mix(in oklab, var(--c${c}) 45%, #fff)"/><circle cx="300" cy="62" r="28" fill="#fff" opacity=".8"/><path d="M0 120l90-52 70 40 80-58 160 74v96H0z" fill="var(--c${c})"/><path d="M0 132h400v88H0z" fill="color-mix(in oklab, var(--c${d}) 55%, #000)"/><path d="M190 132h16l90 88H88z" fill="#3a3d42"/><path d="M197 140h3l3 18h-9zM194 168h9l5 34h-19z" fill="#fff"/></svg>`;
+  const car = (c) => `<svg viewBox="0 0 160 70" aria-hidden="true"><path d="M12 50c0-10 6-14 20-16l20-14c4-3 8-4 14-4h26c7 0 11 1 16 5l16 13c16 1 24 4 24 16v4H12z" fill="var(--c${c})"/><path d="M58 32l12-10h14v10zM90 22h8c4 0 7 1 10 3l9 7H90z" fill="var(--surface)"/><circle cx="42" cy="54" r="11" fill="#2b2e33"/><circle cx="120" cy="54" r="11" fill="#2b2e33"/><circle cx="42" cy="54" r="4" fill="#cfd3d8"/><circle cx="120" cy="54" r="4" fill="#cfd3d8"/></svg>`;
+  const T = [['play', 'Play'], ['events', 'Events'], ['garage', 'Garage'], ['me', 'Profile']], CAR = [['Hatchback', 'Speed 62', 2], ['Coupé', 'Speed 71', 1], ['Van', 'Speed 48', 6], ['Buggy', 'Speed 66', 4], ['Roadster', 'Speed 78', 3], ['City car', 'Speed 55', 5]];
+  const EV = [['Coast Cup', 'Ends in 2 days', '3 of 5 races'], ['Night races', 'Every evening at 8:00', 'Not started'], ['Small cars only', 'Ends on Sunday', '1 of 4 races'], ['The very long weekend endurance race', 'Starts on Friday', 'From level 20']];
+  const root = {
+    play: () => `<div class="aco-play"><button type="button" class="aco-t is-big" data-go="season">${road(1, 6)}<span><b>Carry on with the season</b><small>Race 4 of 10, Harbour Road</small></span></button><button type="button" class="aco-t" data-go="online"><b>Race online</b><small>${find ? 'Looking for players' : 'With 7 others'}</small></button><button type="button" class="aco-t" data-go="quick"><b>Quick race</b><small>Any road, any car</small></button><button type="button" class="aco-t" data-go="time"><b>Against the clock</b><small>Your best: 1:42.8</small></button></div>`,
+    events: () => `<h1>Events</h1><div class="aco-rows">${EV.map((e, i) => `<button type="button" class="aco-r" data-go="ev${i}"><span><b>${e[0]}</b><small>${e[1]}</small></span><em>${e[2]}</em></button>`).join('')}</div>`,
+    garage: () => `<h1>Garage</h1><div class="aco-cars">${CAR.map((c, i) => `<button type="button" class="aco-t" data-go="car${i}">${car(c[2])}<b>${c[0]}</b><small>${i === mine ? 'You drive this one' : c[1]}</small></button>`).join('')}</div>`,
+    me: () => `<h1>Profile</h1><div class="aco-rows">${[['Level 18', '340 points to level 19', ''], ['Races won', 'Since you started', '46'], ['Medals', 'Newest: Rain driver', '12 of 40'], ['Settings', 'Difficulty, picture, sound, controls', '']].map((r, i) => `<button type="button" class="aco-r" data-go="me${i}"><span><b>${r[0]}</b><small>${r[1]}</small></span><em>${r[2]}</em></button>`).join('')}</div>`,
+  };
+  const deep = (k) => { const n = +k.slice(-1), c = CAR[n], e = EV[n]; const m = k.startsWith('car') ? ['Garage', c[0], c[1], [n === mine ? 'You drive this one' : 'Drive this car', 'Change the colour']] : k.startsWith('ev') ? ['Events', e[0], n === 3 ? 'Opens at level 20. You are at level 18.' : `${e[1]}. ${e[2]}.`, n === 3 ? ['Go back'] : ['Start the next race', 'See the results']] : k.startsWith('me') ? ['Profile', ['Level 18', 'Races won', 'Medals', 'Settings'][n], 'This demo stops here.', ['Go back']] : { season: ['Play', 'Harbour Road', 'Race 4 of 10. Three laps, light rain.', ['Start the race', 'Change car']], quick: ['Play', 'Quick race', 'Forest Loop, three laps, dry.', ['Start the race', 'Another road']], time: ['Play', 'Against the clock', 'Your best: 1:42.8 on Harbour Road.', ['Start the race', 'Another road']] }[k]; return `<div class="aco-one"><div><h1><small>${m[0]}</small>${m[1]}</h1><p>${m[2]}</p><div class="aco-rows">${m[3].map((x, i) => `<button type="button" class="aco-r" data-do="${i}">${x}</button>`).join('')}</div></div>${k.startsWith('car') ? `<svg viewBox="0 0 160 110" aria-hidden="true"><path d="M0 0h160v110H0z" fill="var(--surface-2)"/><g transform="translate(0 22)">${car(c[2]).replace(/<\/?svg[^>]*>/g, '')}</g></svg>` : road(1 + (k.charCodeAt(0) + n || 3) % 6, 6)}</div>`; };
+  const FR = [['Mia', 'In a race, lap 2', 1], ['Leo', 'In the garage', 1], ['Ava', 'Online, other game', 1], ['Jack', 'Last seen yesterday', 0]];
+  let tab = 'play', mine = 0, find = null, friends = false, note = '', nt, asked = new Set();
+  const at = { play: { r: 0 }, events: { r: 0 }, garage: { r: 0 }, me: { r: 0 } }; // open page and focus, per tab
+  $('tabs').innerHTML = T.map((t) => `<button type="button" data-tab="${t[0]}" tabindex="-1">${t[1]}</button>`).join('');
+  const box = () => (friends ? $('friends') : $('page')), items = () => [...box().querySelectorAll('button')];
+  let fr = 0;
+  const idx = (v) => { const a = at[tab], k = friends ? 'f' : a.open ? 'd' : 'r'; if (v !== undefined) k === 'f' ? (fr = v) : (a[k] = v); return k === 'f' ? fr : a[k] || 0; };
+  function draw() {
+    const a = at[tab]; [...$('tabs').children].forEach((b) => (b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+    $('page').innerHTML = a.open ? deep(a.open) : root[tab](); $('page').inert = friends; $('friends').inert = !friends; $('friends').classList.toggle('is-off', !friends);
+    $('friends').innerHTML = `<h2>Friends</h2><div class="aco-rows">${FR.map((f, i) => `<button type="button" class="aco-r" data-fr="${i}"><span><b>${f[0]}</b><small>${asked.has(i) ? 'Invited' : f[1]}</small></span></button>`).join('')}</div>`; mark(); drawFind();
+  }
+  function mark() {
+    const l = items(), b = l[Math.min(idx(), l.length - 1)]; $('app').querySelectorAll('.is-cur').forEach((x) => x.classList.remove('is-cur')); b.classList.add('is-cur'); if (!hf.preview) b.focus({ preventScroll: true });
+    const h = friends ? [['A', FR[fr][2] ? asked.has(fr) ? 'Take invitation back' : 'Invite' : 'Not online'], ['B', 'Close friends']] : [['A', 'Select'], ...(at[tab].open ? [['B', 'Back']] : []), ['Y', 'Friends']]; if (find) h.push(['X', 'Stop looking']);
+    $('foot').innerHTML = h.map(([k, t]) => `<button type="button" tabindex="-1" data-key="${k}"><i>${k}</i>${t}</button>`).join('') + `<span>${note}</span>`;
+  }
+  function drawFind() { const f = $('find'); f.hidden = !find; if (find) { f.classList.toggle('is-ok', !!find.ok); f.innerHTML = find.ok ? 'Race found. Starts in ' + Math.max(0, 26 - find.s) : `<i></i>Looking for players 0:${String(find.s).padStart(2, '0')}`; } }
+  function say(t) { note = t; hf.announce(t); clearTimeout(nt); nt = setTimeout(() => { note = ''; mark(); }, 4000); }
+  function go(d) { const i = T.findIndex((t) => t[0] === tab); friends = false; tab = T[(i + d + T.length) % T.length][0]; draw(); hf.announce(T.find((t) => t[0] === tab)[1]); }
+  function ok() {
+    const b = items()[idx()], d = b.dataset, a = at[tab];
+    if (d.fr) { const i = +d.fr; if (!FR[i][2]) say(`${FR[i][0]} is not online`); else { asked.has(i) ? asked.delete(i) : asked.add(i); say(asked.has(i) ? `${FR[i][0]} is invited` : 'Invitation taken back'); } return draw(); }
+    if (d.go === 'online') { if (!find) { find = { s: 0 }; say('You can look around while we search'); } return draw(); }
+    if (d.go) { a.open = d.go; a.d = 0; return draw(); }
+    if (a.open.startsWith('car') && d.do === '0') { mine = +a.open.slice(3); say(`You drive the ${CAR[mine][0].toLowerCase()}`); return draw(); }
+    if (b.textContent === 'Go back') return back(); if (b.textContent === 'Change car') { tab = 'garage'; at.garage.open = null; return draw(); } say(d.do === '0' ? 'The race would start now' : 'This demo stops here'); mark();
+  }
+  function back() { if (friends) friends = false; else if (at[tab].open) at[tab].open = null; else { say('You are on the first page'); return mark(); } draw(); }
+  function stop() { if (!find) return; find = null; say('Stopped looking'); draw(); }
+  // Go to the nearest button in the direction pressed, so every page may have its own grid.
+  function move(dx, dy) { const l = items(), c = l[idx()].getBoundingClientRect(); let best = -1, m = 1e9; l.forEach((b, i) => { const r = b.getBoundingClientRect(), a = dx ? (dx > 0 ? r.left - c.right : c.left - r.right) : dy > 0 ? r.top - c.bottom : c.top - r.bottom; if (a < -2) return; const o = dx ? Math.max(0, r.top - c.bottom, c.top - r.bottom) * 9 + Math.abs(r.top - c.top) : Math.max(0, r.left - c.right, c.left - r.right) * 9 + Math.abs(r.left - c.left); if (a + o < m) { m = a + o; best = i; } }); if (best < 0 && dy && box().querySelector('.aco-rows')) best = dy > 0 ? 0 : l.length - 1; if (best >= 0) { idx(best); mark(); } }
+  addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key, d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[k]; if (d) { e.preventDefault(); move(...d); } else if (k === 'Enter') { e.preventDefault(); if (!e.repeat) ok(); } else if (k === 'Escape') { e.preventDefault(); back(); } else if (k === 'q') go(-1); else if (k === 'e') go(1); else if (k === 'y') { friends = !friends; draw(); } else if (k === 'x') stop(); });
+  $('app').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.tab) { friends = false; tab = b.dataset.tab; return draw(); } if (b.dataset.key) return ({ A: ok, B: back, X: stop, Y: () => { friends = true; draw(); } })[b.dataset.key](); const i = items().indexOf(b); if (i >= 0) { idx(i); ok(); } });
+  setInterval(() => { if (!find || hf.paused) return; find.s++; if (find.s === 16) { find.ok = true; hf.announce('Race found. It starts in 10 seconds'); } if (find.s > 26) { find = null; say('The race would start now'); draw(); } else drawFind(); }, 1000);
+  if (hf.preview) { find = { s: 4 }; let n = 0; if (!hf.reducedMotion) setInterval(() => { if (hf.paused) return; if (find) find.s %= 14; else find = { s: 0 }; [() => move(1, 0), () => go(1), () => move(0, 1), () => go(1), () => move(1, 0), () => go(-1), () => go(-1), () => move(-1, 0)][n++ % 8](); }, 1500); }
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -36,7 +36,7 @@
     .side { display: none; } .body { overflow: visible; }
     .bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
     .pg { padding: 20px 16px 40px; }
-    .pg .ui-table--reflow tbody tr { padding-inline: 0; }
+    .pg .ui-table--reflow tbody tr { padding-inline: 0; column-gap: 0; } .pg .ui-table--reflow :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; }
     .draft { flex-wrap: wrap; } .draft .ui-field { flex: 1 0 100% !important; }
   }
   /* ---- this option ---- */
@@ -48,6 +48,7 @@
   .pick__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
   .pick__who { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
   .pick .join { padding: 12px 16px; min-height: 64px; display: flex; align-items: center; gap: 12px; } .pick .join > .ui-two { flex: 1; } .pick .join .ui-btn { flex: none; }
+  .pick .ui-listbox__none { margin: 0; padding: 20px 16px; }
   .pick__h { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
   .back { margin-bottom: 4px; justify-content: flex-start; }
   @media (max-width: 767px) { .pick { padding: 24px 16px 32px; } .pick .ui-list { max-height: none; } .bar b { flex: 1; min-width: 0; } .pick__foot > .ui-btn { margin-left: -12px; } .pick__foot > .ui-choice { min-height: 44px; } }
@@ -127,7 +128,7 @@ document.addEventListener('click', (e) => {
   if ('drop' in t.dataset) { delete drafts[app.co]; go(app.co); }
   if (t.dataset.say) ui.toast(t.dataset.say);
 });
-document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) drafts[app.co][e.target.name] = e.target.value; });
+document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) { drafts[app.co][e.target.name] = e.target.value; e.target.removeAttribute('aria-invalid'); } });
 document.addEventListener('submit', (e) => {
   if (!e.target.closest('[data-draft]')) return; e.preventDefault(); const d = drafts[app.co], sum = parseFloat(d.sum.replace(/[,$]/g, ''));
   const bad = !d.who.trim() ? 'who' : !(sum > 0) ? 'sum' : ''; if (bad) { const f = $(`#d-${bad}`); f.setAttribute('aria-invalid', true); f.focus(); return ui.toast(bad === 'who' ? 'Add the customer' : 'Add an amount above zero', { kind: 'bad' }); }
@@ -145,7 +146,7 @@ function pick({ focus } = {}) {
   const who = '<p class="pick__who">Signed in as priya@ravelin.example. <button class="ui-btn ui-btn--link" type="button" data-say="The sign-in page opens here">Use another account</button></p>';
   const invite = invited ? `<section><h2 class="pick__h">Invitation</h2><div class="ui-card join">${face('cedar', 'lg')}<span class="ui-two"><span>Cedar Dental</span><small>Tom Becker invited you</small></span><button class="ui-btn" type="button" data-join>Join</button></div></section>` : '';
   if (!mine.length) $('#pick').innerHTML = `<div><h1 tabindex="-1">You are not in a company yet</h1><p class="pick__lead">Ask a colleague to invite priya@ravelin.example, or start your own.</p></div>${invite}<div><button class="ui-btn${invited ? '' : ' ui-btn--primary'}" type="button" data-say="The form for a new company opens here">Add a company</button></div>${who}`;
-  else $('#pick').innerHTML = `<div><h1 tabindex="-1">Choose a company</h1><p class="pick__lead">You can change it at any time.</p></div>${mine.length > 8 ? `<div class="ui-control">${ui.icon('search')}<input class="ui-input" type="search" id="q" aria-label="Find a company or town" placeholder="Find a company or town" autocomplete="off"></div>` : ''}
+  else $('#pick').innerHTML = `<div><h1 tabindex="-1">Choose a company</h1><p class="pick__lead">You can change it at any time.</p></div>${mine.length > 8 ? `<div class="ui-control">${ui.icon('search')}<input class="ui-input" type="search" id="q" aria-label="Find a company or town" placeholder="Find a company or town" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear">${ui.icon('x', 'sm')}</button></div>` : ''}
     <div class="ui-card" id="card"><ul class="ui-list">${mine.map(line).join('')}</ul><p class="ui-listbox__none" id="none" role="status" hidden></p></div>${invite}
     <div class="pick__foot"><label class="ui-choice"><input class="ui-check" type="checkbox" id="skip"${skip ? ' checked' : ''}><span>Open the last company straight away next time</span></label><button class="ui-btn ui-btn--ghost" type="button" data-say="The form for a new company opens here">${ui.icon('plus', 'sm')}Add a company</button></div>${who}`;
   if (focus) $('#pick h1').focus({ preventScroll: true });

@@ -4,14 +4,14 @@
 Shows delivery cost, return time and phone as answers. Press one for the details.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/footers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Everywhere else the footer lists names of pages: somebody who wants to know how long they can return a chair leaves the chair to read a policy. Here the link is the answer, and pressing it adds what it means for the product on the page. Closest things: checkouts that open whole policies in a window from the footer, and accordions with the value in the row. It could fail when the facts and the policy disagree, or when people take the row for advertising and skip it.
 
 - Best for: Shops and services where the same five questions decide whether people buy.
 - Avoid when: Terms differ by customer or change often, or there are no questions that everybody asks.
 - Gains: Most answers are read without any press; The product page stays open; Says what the terms mean for this product
-- Costs: Holds five topics, other links need the small print; Facts must come from the shop settings or they go wrong; New to people who expect columns of links
+- Costs: Holds five topics, other links need the small print; Facts must come from the shop settings or they go wrong; New to people who expect columns of links; Calling takes two presses, because the cell opens first
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/quick-answers.html (add `?state=closed`, `?state=order-found`, `?state=order-not-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/quick-answers.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/quick-answers-phone.jpg)
 
@@ -28,7 +28,7 @@ A new idea of this library, not seen in a product yet. Everywhere else the foote
 1. Read the row. For most people that is the end of it
 2. Press Returns: the panel opens below and says You can send this chair back until 29 January
 3. Press another cell: its panel takes the same place. Press the same cell: it closes
-4. Where is my order?: type the order number, press Find it, and the arrival date stands there
+4. Where is my order?: type the order number, press Find it, and the arrival date stands there. Below it: No number? Sign in to see your orders
 
 ## Behaviour
 
@@ -39,6 +39,7 @@ A new idea of this library, not seen in a product yet. Everywhere else the foote
 - Opening scrolls only as far as needed to see the panel
 - The order look-up shows the product and the day, never a name or an address
 - Leave closed when the page opens. The demo starts with Returns open to show how it works
+- The look-up takes the digits out of whatever is typed: order #4182 works
 
 ## States
 
@@ -83,3 +84,12 @@ The cells become a list: question left, answer right, 60 px or higher. The panel
 - [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
 - [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md) in Accordions and show more: A stack of headings. Press one to open its text below it; several can be open.
 - [FAQ pages](https://mj1618.github.io/handfeel-ui-library/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
+
+## Tested by agents, not by people
+
+- Feel: The return period was read before anything was pressed. The number looks ready to call, but opens a panel first.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 5.8 of 7
+- Easy: 30 days, free is in sight, also with everything closed; The order look-up accepts order #4182 and says what to do without a number
+- Hard: Calling takes two presses; Visiting hours are on another page
+- Still open: Signing in is skipped in the demo: the link goes straight to the orders
+- Verdict: ship

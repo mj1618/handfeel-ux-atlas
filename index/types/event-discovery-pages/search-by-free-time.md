@@ -97,4 +97,4 @@ The sentence becomes a small form of three lines. The hour line spans the full w
 - [Event list by day](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
 - [Events map with a list](https://mj1618.github.io/handfeel-ui-library/index/types/event-discovery-pages/events-map-with-list.md): A map with the number of events at each place, and beside it a list of what the map shows.
 - [Travel-time search](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/travel-time-search.md) in Map and list search pages: Say where you need to be and how fast. The map shows every place that works.
-- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: No calendar: the next few free times as large buttons, and more on request.
+- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.

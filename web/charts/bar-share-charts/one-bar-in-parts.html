@@ -107,10 +107,10 @@
   }
   function place() { const W = strip.clientWidth, all = sum(parts); let x = 0; labels.innerHTML = parts.map((p, i) => { const w = p.v / all * W, at = x; x += w; return w < 44 ? '' : `<span class="ui-truncate" style="left:${at}px;max-width:${w - 8}px"><b>${p.pc}%</b>${w > 96 || p.name.length * 7 < w ? esc(p.name) : ''}</span>`; }).join(''); }
   function light(i) { const on = i ?? held, p = parts[on]; chart.classList.toggle('has-focus', on !== null); $$('[data-i]', chart).forEach((e) => { const is = +e.dataset.i === on; e.classList.toggle('is-on', is); $('.dot', e)?.classList.toggle('is-on', is); if (e.hasAttribute('aria-pressed')) e.setAttribute('aria-pressed', String(+e.dataset.i === held)); });
-    $('#big b').textContent = dollars(p ? p.v : TOTAL); $('#big span').textContent = p ? `${p.name}, ${p.pc}% of the total` : `${change(TOTAL, WAS)} on the same days of 2025`; }
+    $('#big b').textContent = dollars(p ? p.v : TOTAL); $('#big span').textContent = p ? `${p.name}, ${p.pc}% of the total, ${change(p.v, p.was)} on 2025` : `${change(TOTAL, WAS)} on the same days of 2025`; }
   const which = (e) => { const el = e.target.closest?.('[data-i]'); return el ? +el.dataset.i : null; };
   chart.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') light(which(e)); }); chart.addEventListener('pointerleave', () => light(null));
-  chart.addEventListener('click', (e) => { const i = which(e); if (i === null) return; const b = e.target.closest('button'); if (b?.hasAttribute('aria-expanded')) { open = !open; b.setAttribute('aria-expanded', String(open)); $('#inner').hidden = !open; held = open ? i : null; } else held = held === i ? null : i; light(null); });
+  chart.addEventListener('click', (e) => { const i = which(e); if (i === null) return; if (parts[i].rest) { const b = $('.row[aria-expanded]', rows); open = !open; b.setAttribute('aria-expanded', String(open)); $('#inner').hidden = !open; held = open ? i : null; } else held = held === i ? null : i; light(null); });
   chart.addEventListener('keydown', (e) => { const all = $$('button.row', chart), i = all.indexOf(document.activeElement); const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (to !== undefined && all[to]) { e.preventDefault(); all[to].focus(); } if (e.key === 'Escape' && held !== null) { e.preventDefault(); held = null; light(null); } });
   onPick('what', (v) => { what = v; held = null; open = false; build(); });
   if (ui.state === 'everything-else-open') { what = 'cat'; open = true; press('what', 'cat'); }

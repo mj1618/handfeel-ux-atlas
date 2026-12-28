@@ -48,8 +48,8 @@ Rebuild it with the product's own components.
 - Waiting
 - Away: "Nina Castellano is away until Monday 4 January", with Ask Lucy Tran as the main button, and the likely day with her compared with waiting
 - Refused: red cross, the reason, Change and send again, Withdraw
-- Approved: a check in the header, who sent the order and when, Open the order
-- Withdrawn: "Nobody has to do anything", with Undo
+- Approved: a check in the header, who sent the order and when. No buttons, because nothing is left to do
+- Withdrawn: a plain document icon, "Nobody has to do anything", with Undo and a lasting Change and send again
 - No permission to remind: the chain without buttons
 - Person has left the company: the step says so and goes to their manager
 

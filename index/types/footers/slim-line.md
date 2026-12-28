@@ -4,12 +4,12 @@
 One quiet line with five or six small links, and whether everything is working.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/footers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Signed-in products, admin pages, sign-in pages and checkouts.
 - Avoid when: Visitors arrive from a search and need the footer to find their way around.
 - Gains: Takes one line, so the work keeps the page; Answers "is it me or is it them" on the spot; In a checkout nothing leads away from paying
-- Costs: Easy to overlook; Only five or six links fit; The status is worse than nothing when it is not true
+- Costs: Easy to overlook; Only five or six links fit, so calling or visiting goes through Help; The status is worse than nothing when it is not true
 - Seen in: Mastodon, GitHub Docs, GOV.UK
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/slim-line.html (add `?state=something-wrong`, `?state=checkout`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/slim-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/slim-line-phone.jpg)
@@ -23,9 +23,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Flow
 
-1. Press the status: a small panel lists each part of the service, when it was checked, and the version
-2. Copy for support puts version, date and time on the clipboard
-3. In a checkout a link opens its text in a dialog over the page. Closing it brings back the payment as it was
+1. Help opens a short page: where is my order, how do I send something back, can I talk to somebody, each with a link
+2. Press the status: a small panel lists each part of the service, when it was checked, and the version
+3. Copy for support puts version, date and time on the clipboard
+4. In a checkout a link opens its text in a dialog over the page. Closing it brings back the payment as it was
 
 ## Behaviour
 
@@ -74,5 +75,14 @@ Two lines: status or phone number on the first, links on the second. Every link 
 ## Also consider
 
 - [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
-- [Side column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/side-column.md): The footer links stand in the side column, in sight while the list keeps loading.
+- [Sidebar footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/side-column.md): The footer links stand in the sidebar, in sight while the list keeps loading.
 - [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md) in Service status pages: One sentence says how things are; below it, a line for each service with its state.
+
+## Tested by agents, not by people
+
+- Feel: Stays out of the way. It answers "is it broken" at once, and everything else goes through Help.
+- Reached 10 of 10 goals, 2.4 presses on average, ease 4.8 of 7
+- Easy: Says what is not working without opening anything; In a checkout, terms open on top and the payment is still there
+- Hard: No address, hours or number in the signed-in line; It stands or falls with a good Help page
+- Still open: The Help page in the demo is three questions, not a real help centre
+- Verdict: ship

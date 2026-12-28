@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar time entry</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .warn { color: var(--warn); } .bad { color: var(--bad); }
+  #page { gap: var(--sp-4); max-width: 1200px; --hour: 46px; }
+  .week { display: flex; align-items: center; gap: var(--sp-2); } .week > span { min-width: 152px; text-align: center; font-weight: var(--fw-medium); }
+  .sums { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-6); } .sums b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); } .legend span { display: flex; align-items: center; gap: 8px; } .legend i { width: 18px; height: 14px; border-radius: 3px; background: color-mix(in oklab, var(--accent) 18%, var(--surface)); } #k-ghost[hidden] { display: none; } .legend i.ghost { background: none; border: 1px dashed var(--line-field); }
+  .cal { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+  .heads, .cols { display: grid; grid-template-columns: 60px repeat(5, minmax(0, 1fr)); }
+  .heads { border-bottom: 1px solid var(--line-press); } .heads > div { padding: 8px 10px; border-left: 1px solid var(--line); min-width: 0; } .heads > div:first-child { border: 0; } .heads h2 { font-size: var(--fs-14); line-height: 20px; } .heads p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .heads p.warn { color: var(--warn); }
+  .hours span { display: block; height: var(--hour); padding-right: 8px; text-align: right; font-size: var(--fs-12); line-height: 16px; translate: 0 -8px; color: var(--text-muted); white-space: nowrap; } .hours span:first-child { visibility: hidden; }
+  .col { position: relative; height: calc(var(--hour) * 11); border-left: 1px solid var(--line); background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--hour) - 1px), var(--line) calc(var(--hour) - 1px) var(--hour)); touch-action: pan-y; cursor: cell; user-select: none; -webkit-user-select: none; }
+  .col.is-off { background: color-mix(in oklab, var(--surface-2) 55%, var(--surface)); cursor: default; } .col.is-off p { padding: 12px; color: var(--text-muted); } .is-locked .col { cursor: default; }
+  .e { position: absolute; z-index: 1; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; padding: 4px 8px; border: 0; border-radius: 6px; overflow: hidden; text-align: left; font-size: var(--fs-13); line-height: 17px; color: var(--text); background: color-mix(in oklab, var(--accent) 16%, var(--surface)); box-shadow: 0 0 0 1px var(--surface); cursor: grab; touch-action: pan-y; }
+  .e b, .e small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .e b { font-weight: var(--fw-medium); } .e small { font-size: var(--fs-12); font-variant-numeric: tabular-nums; }
+  .e.thin.thin { padding-block: 0; justify-content: center; } .e.thin b { line-height: 15px; }
+  .e.tall b { white-space: normal; } .e:hover { background: color-mix(in oklab, var(--accent) 24%, var(--surface)); } .e:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 3; }
+  .e.ghost { background: var(--surface); border: 1px dashed var(--line-field); box-shadow: none; cursor: pointer; padding: 3px 7px; } .e.ghost:hover { background: var(--wash-2); } .e.ghost u { color: var(--accent); text-underline-offset: 3px; font-weight: var(--fw-medium); }
+  .e.twice { box-shadow: inset 0 0 0 1px var(--warn); } .e.is-drag { z-index: 4; cursor: grabbing; box-shadow: 0 0 0 2px var(--accent), var(--shadow); } .e.is-new { background: var(--primary); color: var(--on-primary); }
+  .e .grip { position: absolute; inset: auto 0 0; height: 8px; cursor: ns-resize; } .is-locked .e { cursor: default; }
+  .strip { display: none; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line-press); }
+  .strip button { min-height: 60px; padding: 6px 0; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; cursor: pointer; font-variant-numeric: tabular-nums; } .strip b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 20px; } .strip [aria-pressed="true"] { box-shadow: inset 0 -2px var(--accent); color: var(--text); }
+  @media (min-width: 641px) { #form { width: 340px; } } #form form { display: grid; gap: var(--sp-4); } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .foot { display: flex; align-items: center; gap: var(--sp-2); } .foot output { flex: 1; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) {
+    #page { --hour: 60px; padding-bottom: 96px; } .strip { display: grid; } .heads { display: none; } .cols { grid-template-columns: 52px minmax(0, 1fr); } .col:not(.is-day) { display: none; } .cal { border-width: 0 0 1px; border-radius: 0; }
+    .ui-pagehead__actions { width: 100%; } .week { flex: 1; } .week > span { flex: 1; min-width: 0; } #add { position: fixed; right: 16px; bottom: 16px; z-index: 5; min-height: 48px; box-shadow: var(--shadow); } .e { font-size: var(--fs-14); }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Time</h1><span id="badge"></span></div><div class="ui-pagehead__actions"><div class="week"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><span id="which" role="status"></span><button class="ui-btn ui-btn--icon" id="next" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Add time</button></div></header>
+  <div class="sums"><p><b id="total"></b> <span class="ui-muted">of 40:00 this week</span></p><div class="legend"><span><i></i>Logged</span><span id="k-ghost"><i class="ghost"></i>In your calendar, not logged</span></div></div>
+  <div class="cal" id="cal"></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="form" popover aria-label="Time"></div>
+<script>
+{
+  /* ---- the same company, jobs and week in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const JOBS = {
+    library: ['Library refit', 'Bellbird Primary School'], dental: ['Dental surgery fit-out', 'Okafor Dental'],
+    office: ['Level 3 office and meeting rooms', 'Pell and Rowe Accountants'], counter: ['Shop counter repair', 'Corner Street Bakery'], admin: ['Meetings and admin', 'Not billable']
+  };
+  const jobLine = (k) => `${JOBS[k][0]}, ${k === 'admin' ? 'not billable' : JOBS[k][1]}`;
+  const two = (n) => String(n).padStart(2, '0'), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  /* 450 is 7:30 */
+  const len = (m) => `${m < 0 ? '−' : ''}${Math.floor(Math.abs(m) / 60)}:${two(Math.round(Math.abs(m)) % 60)}`;
+  /* 7.5, 7,5, 7:30, 730, 7h 30m, 90m: minutes. Nothing: 0. Not understood: NaN */
+  const readLen = (text) => {
+    const t = text.trim().toLowerCase().replace(',', '.'); let m;
+    if (!t) return 0;
+    if ((m = t.match(/^(\d{1,2}):([0-5]?\d)$/)) || (m = t.match(/^(\d{1,2})([0-5]\d)$/))) return +m[1] * 60 + +m[2];
+    if ((m = t.match(/^(\d{0,2}(?:\.\d+)?)$/))) return Math.round(+m[1] * 60);
+    if ((m = t.match(/^(?:(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?)?\s*(?:(\d+)\s*(?:m|min|mins|minutes)?)?$/)) && (m[1] || m[2])) return Math.round(+(m[1] ?? 0) * 60 + +(m[2] ?? 0));
+    return NaN;
+  };
+  /* 545 is 9:05 am */
+  const clock = (m) => { const d = ((Math.round(m) % 1440) + 1440) % 1440, c = Math.floor(d / 60); return `${c % 12 || 12}:${two(d % 60)} ${c < 12 ? 'am' : 'pm'}`; };
+  /* 9, 430p, 16:30, 4.30 pm: minutes after midnight. Without am or pm: the one nearer to `near` */
+  const readClock = (text, near = 720) => {
+    const m = text.trim().toLowerCase().match(/^(\d{1,2})(?:[:.]?([0-5]\d))?\s*(a|p)?\.?m?\.?$/); if (!m || +m[1] > 23) return NaN;
+    let v = +m[1] * 60 + +(m[2] ?? 0); if (m[3]) return +m[1] > 12 || !+m[1] ? NaN : (+m[1] % 12) * 60 + +(m[2] ?? 0) + (m[3] === 'p' ? 720 : 0);
+    return +m[1] < 13 && +m[1] > 0 && Math.abs((v + 720) % 1440 - near) < Math.abs(v % 1440 - near) ? (v + 720) % 1440 : v;
+  };
+
+  const S = ui.state, A = 420, B = 1080, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], STEP = 15;
+  let id = 0; const E = (day, from, to, job, what = '') => ({ id: ++id, day, from, to, job, what }), G = (...a) => ({ ...E(...a), ghost: true });
+  const weeks = [
+    { from: '2026-12-14', locked: true, off: {}, list: [E(0, 510, 750, 'library'), E(0, 780, 960, 'dental'), E(0, 960, 1020, 'admin'), E(1, 510, 720, 'library'), E(1, 750, 930, 'dental'), E(1, 930, 990, 'office'), E(1, 990, 1020, 'admin'), E(2, 510, 690, 'library'), E(2, 720, 960, 'dental'), E(2, 960, 1020, 'office'), E(3, 510, 750, 'library'), E(3, 780, 960, 'dental'), E(3, 960, 1020, 'admin'), E(4, 510, 750, 'dental'), E(4, 780, 900, 'library'), E(4, 900, 960, 'office'), E(4, 960, 1020, 'admin')] },
+    { from: '2026-12-21', off: { 4: 'Public holiday' }, list: [E(0, 510, 570, 'admin', 'Monday meeting'), E(0, 570, 780, 'library', 'Shelving drawings'), E(0, 810, 960, 'dental', 'Site visit'), E(0, 960, 1020, 'office'), E(1, 510, 570, 'admin'), E(1, 570, 810, 'library', 'Shelving drawings'), E(1, 840, 1020, 'dental', 'Quote for the reception desk'),
+      E(2, 510, 630, 'library'), E(2, 630, 750, 'dental', 'Second site visit'), E(2, 780, 930, 'dental'), E(2, 930, 1020, 'office'), E(3, 510, 600, 'dental', 'Call with the plumber'), E(3, 600, 690, 'library', 'Order the shelving'), G(3, 780, 840, 'office', 'Site meeting, Pell and Rowe'), G(3, 870, 990, 'counter', 'Measure up, Corner Street Bakery')] },
+    { from: '2026-12-28', off: { 4: 'Public holiday' }, list: [G(0, 510, 540, 'admin', 'Monday meeting'), G(0, 630, 720, 'dental', 'Site visit, Okafor Dental'), G(1, 540, 600, 'library', 'Call with Bellbird Primary School'), G(2, 840, 930, 'office', 'Handover, Pell and Rowe')] }];
+  let at = S === 'empty' ? 2 : S === 'locked' ? 0 : 1, day = S === 'empty' || S === 'locked' ? 0 : S === 'overlap' ? 2 : 3, draft = null, lastJob = 'library', cur = null;
+  if (S === 'overlap') weeks[1].list.find((e) => e.day === 2 && e.from === 780).from = 720;
+  const W = () => weeks[at], real = () => W().list.filter((e) => !e.ghost), one = () => $('.strip').offsetParent !== null;
+  const date = (d) => D.addDays(D.fromIso(W().from), d), short = (d) => D.text(date(d), false), span = (a, b) => { const x = clock(a), y = clock(b); return `${x.slice(-2) === y.slice(-2) ? x.slice(0, -3) : x} – ${y}`; };
+  const sum = (d) => real().filter((e) => e.day === d && e !== draft).reduce((n, e) => n + e.to - e.from, 0) + (W().off[d] ? 480 : 0);
+  const twice = (d) => { const es = real().filter((e) => e.day === d); let n = 0; es.forEach((a, i) => es.slice(i + 1).forEach((b) => { n += Math.max(0, Math.min(a.to, b.to) - Math.max(a.from, b.from)); })); return n; };
+  const past = (d) => date(d) < D.today();
+
+  function place(es) { /* entries that touch in time share the width */
+    const out = []; let group = [], end = 0; const flush = () => { const lanes = []; group.forEach((e) => { let l = lanes.findIndex((t) => t <= e.from); if (l < 0) l = lanes.length; lanes[l] = e.to; out.push([e, l]); }); out.slice(-group.length).forEach((o) => o.push(lanes.length)); group = []; };
+    [...es].sort((a, b) => a.from - b.from || b.to - a.to).forEach((e) => { if (group.length && e.from >= end) { flush(); end = 0; } group.push(e); end = Math.max(end, e.to); }); if (group.length) flush(); return out;
+  }
+  const box = (e, l = 0, n = 1) => `top:calc(var(--hour) * ${(e.from - A) / 60} + 1px);height:calc(var(--hour) * ${(e.to - e.from) / 60} - 2px);left:calc(${(l / n) * 100}% + 3px);width:calc(${100 / n}% - 6px)`;
+  function item(e, l, n) {
+    const t = e.to - e.from, job = JOBS[e.job][0], dup = !e.ghost && real().some((x) => x !== e && x.day === e.day && x.from < e.to && x.to > e.from);
+    if (e.ghost) return `<button class="e ghost${t >= 75 ? ' tall' : ''}${t < 45 ? ' thin' : ''}" style="${box(e, l, n)}" data-log="${e.id}" aria-label="In your calendar: ${h(e.what)}, ${DAYS[e.day]} ${span(e.from, e.to)}. Log ${len(t)}"><b>${h(e.what)}</b>${t >= 45 ? `<small><u>Log ${len(t)}</u></small>` : ''}</button>`;
+    return `<button class="e${t >= 75 ? ' tall' : ''}${t < 45 ? ' thin' : ''}${dup ? ' twice' : ''}${e === draft ? ' is-new' : ''}" style="${box(e, l, n)}" data-e="${e.id}" aria-label="${h(job)}${e.what ? `, ${h(e.what)}` : ''}, ${DAYS[e.day]} ${span(e.from, e.to)}, ${len(t)}${dup ? ', overlaps another entry' : ''}"${W().locked ? ' aria-disabled="true"' : ''}><b>${h(job)}</b>${t >= 45 ? `<small>${len(t)}${e.what ? `, ${h(e.what)}` : ''}</small>` : ''}${W().locked ? '' : '<span class="grip"></span>'}</button>`;
+  }
+  function draw() {
+    const w = W(), a = D.fromIso(w.from), b = date(6), m = (x) => D.MONTHS[x.getMonth()]; $('#which').textContent = a.getMonth() === b.getMonth() ? `${a.getDate()} – ${b.getDate()} ${m(b)}` : `${a.getDate()} ${m(a).slice(0, 3)} – ${b.getDate()} ${m(b).slice(0, 3)}`;
+    $('#prev').disabled = !at; $('#next').disabled = at === 2; $('#add').hidden = !!w.locked; $('#badge').innerHTML = w.locked ? '<span class="ui-status ui-status--done">Approved, locked</span>' : '';
+    $('#k-ghost').hidden = !w.list.some((e) => e.ghost); $('#total').textContent = len(DAYS.reduce((n, _, d) => n + sum(d), 0));
+    const info = (d) => { const s = sum(d), x = twice(d), miss = !w.off[d] && past(d) && s < 480; return x ? [`${len(s)}, ${len(x)} twice`, true] : miss ? [`${len(s)}, ${len(480 - s)} missing`, true] : [s ? len(s) : '–', false]; };
+    $('#cal').classList.toggle('is-locked', !!w.locked);
+    $('#cal').innerHTML = `<div class="strip" role="group" aria-label="Day">${DAYS.map((n, d) => `<button id="t-${d}" data-day="${d}" aria-pressed="${d === day}" aria-label="${n} ${short(d)}, ${len(sum(d))}">${n.slice(0, 3)}<b>${date(d).getDate()}</b><span${info(d)[1] ? ' class="warn"' : ''}>${sum(d) ? len(sum(d)) : '–'}</span></button>`).join('')}</div>
+      <div class="heads"><div></div>${DAYS.map((n, d) => `<div><h2>${n.slice(0, 3)} ${date(d).getDate()}</h2><p${info(d)[1] ? ' class="warn"' : ''}>${info(d)[0]}</p></div>`).join('')}</div>
+      <div class="cols"><div class="hours" aria-hidden="true">${Array.from({ length: 11 }, (_, i) => `<span>${clock(A + i * 60).replace(':00', '')}</span>`).join('')}</div>${DAYS.map((n, d) => `<div class="col${w.off[d] ? ' is-off' : ''}${d === day ? ' is-day' : ''}" id="c-${d}" data-col="${d}" role="group" aria-label="${n} ${short(d)}">${w.off[d] ? `<p>${w.off[d]}<br>8:00, filled in for you</p>` : place(w.list.filter((e) => e.day === d)).map((p) => item(...p)).join('')}</div>`).join('')}</div>`;
+  }
+  const find = (i) => W().list.find((e) => e.id === +i), focus = (e) => $(`[data-e="${e?.id}"]`)?.focus({ preventScroll: true });
+  const snap = () => { const w = W(), l = w.list.map((e) => ({ ...e })); return () => { w.list = l; draw(); }; };
+
+  function open(e) {
+    const p = $('#form'), isNew = e === draft; cur = e;
+    p.innerHTML = `<form><div class="ui-field"><label class="ui-label" for="f-j">Job</label><span class="ui-select"><select id="f-j">${Object.entries(JOBS).map(([k, [a]]) => `<option value="${k}"${k === e.job ? ' selected' : ''}>${h(a)}</option>`).join('')}</select></span></div>
+      <div class="ui-field"><label class="ui-label" for="f-w">What <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="f-w" value="${h(e.what)}" autocomplete="off"></div>
+      <div><div class="pair"><div class="ui-field"><label class="ui-label" for="f-a">From</label><input class="ui-input" id="f-a" value="${clock(e.from)}" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="f-b">To</label><input class="ui-input" id="f-b" value="${clock(e.to)}" autocomplete="off"></div></div><p class="ui-help" id="f-h" role="status" style="margin-top:8px"></p></div>
+      <div class="foot"><output id="f-n"></output>${isNew ? '<button class="ui-btn" type="button" id="f-x">Cancel</button>' : '<button class="ui-btn ui-btn--danger-quiet" type="button" id="f-d">Delete</button>'}<button class="ui-btn ui-btn--primary">${isNew ? 'Log time' : 'Save'}</button></div></form>`;
+    const read = () => [readClock($('#f-a').value, e.from), readClock($('#f-b').value, e.to)];
+    const show = () => { const [a, b] = read(), ok = b > a && a >= A && b <= B, o = ok && real().find((x) => x !== e && x.day === e.day && x.from < b && x.to > a); $('#f-n').textContent = ok ? len(b - a) : ''; $('#f-h').className = ok ? 'ui-help warn' : 'ui-error'; $('#f-h').textContent = !ok ? (b <= a ? 'The end has to be after the start' : 'Write a time from 7 am to 6 pm') : o ? `Overlaps ${JOBS[o.job][0]} by ${len(Math.min(b, o.to) - Math.max(a, o.from))}` : ''; return ok; };
+    $('form', p).oninput = show; show();
+    $('form', p).onsubmit = (x) => { x.preventDefault(); if (!show()) { $('#f-b').focus(); return; } const [a, b] = read(); Object.assign(e, { job: $('#f-j').value, what: $('#f-w').value.trim(), from: a, to: b }); lastJob = e.job; draft = null; cur = null; ui.hide(p); draw(); focus(e); ui.say(`${JOBS[e.job][0]} ${len(b - a)}. ${DAYS[e.day]} ${len(sum(e.day))}`); };
+    if (isNew) $('#f-x').onclick = () => ui.hide(p); else $('#f-d').onclick = () => { cur = null; ui.hide(p); remove(e); };
+    const by = $(`[data-e="${e.id}"]`); by.scrollIntoView({ block: 'nearest' }); ui.show(p, by, { side: 'right' }); $('#f-j').focus();
+  }
+  $('#form').addEventListener('toggle', (e) => { if (e.newState === 'closed' && draft && cur === draft) { const w = W(); w.list = w.list.filter((x) => x !== draft); draft = null; cur = null; draw(); if (document.activeElement === document.body) $('#add').focus({ preventScroll: true }); } });
+  function remove(e) { const back = snap(), w = W(); w.list = w.list.filter((x) => x !== e); draw(); $('#add').focus({ preventScroll: true }); toast(`${JOBS[e.job][0]}, ${len(e.to - e.from)} deleted`, { action: 'Undo', onAction: back }); }
+  function create(d, from, to) { draft = E(d, from, to, lastJob); W().list.push(draft); day = d; draw(); open(draft); }
+  function log(g) { const back = snap(); g.ghost = false; draw(); focus(g); toast(`${len(g.to - g.from)} logged on ${JOBS[g.job][0]}`, { action: 'Undo', onAction: back }); }
+  /* the first free hour of the day */
+  function gap(d) { const es = real().filter((e) => e.day === d).sort((a, b) => a.from - b.from); let t = 510; for (const e of es) { if (e.from - t >= 30) break; t = Math.max(t, e.to); } t = Math.min(t, B - 30); const next = es.find((e) => e.from >= t); return [t, Math.min(t + 60, next?.from ?? B, B)]; }
+
+  /* ---- draw, move and pull with a mouse or pen. A finger taps, so that the page can still scroll ---- */
+  let drag = null, moved = 0;
+  const atY = (col, y) => A + ((y - col.getBoundingClientRect().top) / col.offsetHeight) * (B - A), snapTo = (m) => Math.round(m / STEP) * STEP;
+  $('#cal').addEventListener('pointerdown', (x) => {
+    moved = 0; if (W().locked || x.button || x.pointerType === 'touch') return; const col = x.target.closest('.col'), el = x.target.closest('[data-e]'); if (!col || col.classList.contains('is-off') || x.target.closest('[data-log]')) return;
+    const m = atY(col, x.clientY);
+    if (el) { const e = find(el.dataset.e); drag = { kind: x.target.closest('.grip') ? 'pull' : 'move', e, el, from: e.from, to: e.to, day: e.day, grab: m - e.from, back: snap() }; }
+    else drag = { kind: 'new', col, start: Math.floor(m / STEP) * STEP };
+    drag.x = x.clientX; drag.y = x.clientY;
+  });
+  addEventListener('pointermove', (x) => {
+    if (!drag) return; if (!moved && Math.hypot(x.clientX - drag.x, x.clientY - drag.y) < 5) return; if (!moved) { moved = 1; document.documentElement.style.cursor = drag.kind === 'move' ? 'grabbing' : 'ns-resize'; }
+    const over = $$('.col:not(.is-off)').find((c) => { const r = c.getBoundingClientRect(); return x.clientX >= r.left && x.clientX < r.right; });
+    if (drag.kind === 'new') {
+      const m = Math.min(B, Math.max(A, atY(drag.col, x.clientY))); drag.a = Math.min(drag.start, Math.floor(m / STEP) * STEP); drag.b = Math.max(drag.start + STEP, Math.ceil(m / STEP) * STEP);
+      if (!drag.el) { drag.el = document.createElement('div'); drag.el.className = 'e is-new'; drag.col.append(drag.el); } drag.el.style.cssText = box({ from: drag.a, to: drag.b }); drag.el.innerHTML = `<b>${len(drag.b - drag.a)}</b>${drag.b - drag.a >= 45 ? `<small>${span(drag.a, drag.b)}</small>` : ''}`; return;
+    }
+    const e = drag.e, col = drag.kind === 'move' ? over ?? drag.el.parentElement : drag.el.parentElement; let from = e.from, to = e.to; const m = atY(col, x.clientY);
+    if (drag.kind === 'move') { const n = drag.to - drag.from; from = Math.min(B - n, Math.max(A, snapTo(m - drag.grab))); to = from + n; } else to = Math.min(B, Math.max(from + STEP, snapTo(m)));
+    if (col !== drag.el.parentElement) col.append(drag.el); Object.assign(e, { from, to, day: +col.dataset.col }); drag.el.classList.add('is-drag'); drag.el.style.cssText = box(e); const s = $('small', drag.el); if (s) s.textContent = `${len(to - from)}, ${span(from, to)}`;
+  });
+  const drop = (keep) => { if (!drag) return; const d = drag; drag = null; document.documentElement.style.cursor = ''; if (!moved) return; if (d.kind === 'new') { d.el?.remove(); if (keep) create(+d.col.dataset.col, d.a, d.b); return; }
+    if (!keep) { d.back(); return; } day = d.e.day; draw(); focus(d.e); toast(`${DAYS[d.e.day]}, ${span(d.e.from, d.e.to)}, ${len(d.e.to - d.e.from)}`, { action: 'Undo', onAction: d.back }); };
+  addEventListener('pointerup', () => drop(true)); addEventListener('pointercancel', () => drop(false));
+  $('#cal').addEventListener('click', (x) => {
+    if (moved) { moved = 0; return; } const t = x.target.closest('button'), col = x.target.closest('.col');
+    if (t?.dataset.day) { day = +t.dataset.day; draw(); $(`#t-${day}`).focus(); } else if (t?.dataset.log) log(find(t.dataset.log)); else if (t?.dataset.e) { if (W().locked) toast('This week is approved. Ask Imogen Kerr to open it again.'); else open(find(t.dataset.e)); }
+    else if (col && !W().locked && !col.classList.contains('is-off')) { const a = Math.min(B - 60, Math.floor(atY(col, x.clientY) / 30) * 30), next = real().filter((e) => e.day === +col.dataset.col && e.from > a).sort((p, q) => p.from - q.from)[0]; create(+col.dataset.col, a, Math.min(a + 60, next?.from ?? B)); }
+  });
+  addEventListener('keydown', (x) => {
+    if (x.key === 'Escape' && drag) { drop(false); moved = 1; return; }
+    const t = document.activeElement; if (t?.dataset.day && /^Arrow(Left|Right)$/.test(x.key)) { x.preventDefault(); day = (day + (x.key === 'ArrowRight' ? 1 : 4)) % 5; draw(); $(`#t-${day}`).focus(); return; }
+    if (!t?.dataset.e || W().locked) return; const e = find(t.dataset.e), old = { ...e };
+    if (x.key === 'Delete' || x.key === 'Backspace') { x.preventDefault(); remove(e); return; }
+    if (!x.altKey || !/^Arrow/.test(x.key)) return; x.preventDefault(); const v = { ArrowUp: -STEP, ArrowDown: STEP }[x.key];
+    if (v && x.shiftKey) e.to = Math.min(B, Math.max(e.from + STEP, e.to + v)); else if (v && e.from + v >= A && e.to + v <= B) { e.from += v; e.to += v; } else if (!v) { let d = e.day; const s = x.key === 'ArrowRight' ? 1 : -1; do d += s; while (W().off[d]); if (d >= 0 && d < 5) e.day = day = d; }
+    if (old.from !== e.from || old.to !== e.to || old.day !== e.day) { draw(); focus(e); ui.say(`${DAYS[e.day]} ${span(e.from, e.to)}, ${len(e.to - e.from)}`); }
+  });
+  $('#add').onclick = () => { const d = one() ? day : [0, 1, 2, 3, 4].find((n) => !W().off[n] && sum(n) < 480) ?? 0; if (W().off[d]) { toast('Friday is a public holiday'); return; } create(d, ...gap(d)); };
+  $('#prev').onclick = () => { toast.clear(); at--; day = 0; draw(); }; $('#next').onclick = () => { toast.clear(); at++; day = 0; draw(); };
+  draw(); if (S === 'new-entry') requestAnimationFrame(() => create(3, 690, 750));
+}
+</script>
+</body>
+</html>

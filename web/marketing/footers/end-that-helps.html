@@ -11,6 +11,8 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   /* ---- Shared by every option of this type: the end of a page of the shop, and the small print ---- */
+  /* a note stands above the last line, never on the link that was just pressed */
+  :root { --toast-bottom: 72px; } @media (max-width: 640px) { :root { --toast-bottom: 84px; } }
   body { background: var(--surface); }
   .site { display: flex; flex-direction: column; min-height: 100dvh; } .site > :is(main, .main) { flex: 1 0 auto; }
   .wrap { width: 100%; max-width: 1168px; margin-inline: auto; padding-inline: 24px; }
@@ -31,7 +33,7 @@
   .cookie { display: grid; gap: 4px; padding-block: 12px; border-top: 1px solid var(--line); } .cookie:first-child { border-top: 0; padding-top: 0; } .cookie .ui-choice { font-weight: var(--fw-medium); } .cookie p { margin: 0; }
   @container (max-width: 640px) {
     .wrap { padding-inline: 16px; }
-    .legal { gap: 0 20px; padding-block: 8px 16px; } .legal ul { width: 100%; } .legal :is(a, .linkish) { min-height: 44px; } .legal .last { margin-left: 0; width: 100%; }
+    .legal { gap: 0 20px; padding-block: 8px 16px; } .legal ul { width: 100%; } .legal :is(a, .linkish) { min-height: 44px; } .legal .last { margin-left: 0; }
   }
   @media (max-width: 640px) { .wrap { padding-inline: 16px; } .end { padding-block: 20px 28px; } .goods { grid-template-columns: minmax(0, 1fr); } .goods li:nth-child(n + 3) { display: none; } .end .back { min-height: 44px; } }
   .article { max-width: 720px; } .article ol { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; } .article .old { margin: 16px 0 0; }
@@ -41,10 +43,10 @@
   .yn { display: flex; gap: 8px; margin-top: 12px; } .yn .ui-btn { min-width: 88px; }
   .why { display: grid; gap: 12px; margin-top: 12px; } .why .ui-choices { margin: 0; } .why .ui-textarea { min-height: 72px; } .why .ui-row { flex-wrap: wrap; }
   .done { display: flex; gap: 10px; margin-top: 12px; } .done > .ui-icon { flex: none; color: var(--good); }
-  .next { display: grid; margin: 8px 0 0; padding: 0; list-style: none; } .next li + li { border-top: 1px solid var(--line); } .next a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-block: 8px; } .next a > span:first-child { flex: 1; min-width: 0; } .next .ui-icon { color: var(--text-muted); flex: none; } .next small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .next b { font-weight: var(--fw-medium); }
-  .person { display: grid; gap: 2px; margin-top: 12px; } .person a { display: inline-flex; align-items: center; min-height: 28px; font-weight: var(--fw-medium); } .rule { border-top: 1px solid var(--line); }
+  .next { display: grid; margin: 8px 0 0; padding: 0; list-style: none; } .next li + li { border-top: 1px solid var(--line); } .next a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-block: 8px; } .next a > span:first-child { flex: 1; min-width: 0; } .next .ui-icon { color: var(--text-muted); flex: none; } .next small { display: inline-block; width: 100%; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .next b { font-weight: var(--fw-medium); }
+  .person { display: grid; margin-top: 8px; } .person a { display: block; padding-block: 8px; font-weight: var(--fw-medium); line-height: 20px; } .person small { display: inline-block; width: 100%; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); line-height: 18px; } .person p + p { border-top: 1px solid var(--line); } .foot .done .linkish { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .rule { border-top: 1px solid var(--line); }
   @container (max-width: 900px) { .help { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ask { grid-column: 1 / -1; } }
-  @container (max-width: 640px) { .help { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px; } .yn .ui-btn { flex: 1; min-height: 48px; } .why .ui-choices { gap: 0; } .why .ui-choice { min-height: 44px; align-items: center; } .next a { min-height: 56px; } .person a { display: flex; align-items: center; min-height: 44px; } }
+  @container (max-width: 640px) { .help { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px; } .yn .ui-btn { flex: 1; min-height: 48px; } .why .ui-choices { gap: 0; } .why .ui-choice { min-height: 44px; align-items: center; } .next a { min-height: 56px; } }
 </style>
 </head>
 <body>
@@ -61,7 +63,7 @@
   <div class="wrap help">
     <section class="ask" aria-labelledby="ask-t"><h2 id="ask-t" tabindex="-1">Did this answer your question?</h2><div id="ask"></div></section>
     <section aria-labelledby="next-t"><h2 id="next-t">Most people go here next</h2><ul class="next" id="next"></ul></section>
-    <section aria-labelledby="person-t"><h2 id="person-t">Ask a person</h2><div class="person"><p><a href="tel:55500142">Call 5550 0142</a></p><p class="ui-small ui-muted">Until 4 pm today, about 2 minutes’ wait</p><p style="margin-top:8px"><a href="#contact">Send a message</a></p><p class="ui-small ui-muted">Answer within one working day</p></div></section>
+    <section aria-labelledby="person-t"><h2 id="person-t">Ask a person</h2><div class="person"><p><a href="tel:55500142">Call 5550 0142 <small>Until 4 pm today, about a minute’s wait</small></a></p><p><a href="#contact">Send a message <small>Answer within one working day</small></a></p></div></section>
   </div>
   <div class="rule"><div class="wrap" id="legal"></div></div>
 </footer></div>
@@ -92,8 +94,8 @@
     returns: () => ['Returns and refunds', 'Send anything back within 30 days, also when it has been put together.', rows([['Parcels', 'Free label by email'], ['Furniture', 'We pick it up for free'], ['Your money', 'Back within 5 working days']])],
     track: () => ['Track an order', 'Two orders are on their way.', rows([['Order 4182, standing desk', 'Arrives Wed 30 Dec'], ['Order 4190, copy paper', 'Arrives Mon 4 Jan']])],
     invoice: () => ['Pay by invoice', 'Companies can pay within 30 days. Ask once and it applies to every order.', rows([['Limit to start with', price(2000)], ['Decision', 'Within one working day']])],
-    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '5550 0142'], ['Email', 'help@northline.example'], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm']])],
-    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', '14 Mill Lane, Westbridge'], ['Today, public holiday', '9 am to 4 pm']])],
+    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '<a class="ui-link" href="tel:55500142">5550 0142</a>'], ['Email', '<a class="ui-link" href="mailto:help@northline.example">help@northline.example</a>'], ['Showroom', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm']])],
+    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm']])],
     directions: () => ['Directions to the showroom', '14 Mill Lane, Westbridge. The entrance is on the canal side.', rows([['Train', 'Westbridge station, 6 minutes on foot'], ['Bus', '12 and 40 to Canal Street'], ['Car', 'Free parking behind the building']])],
     about: () => ['About Northline', 'We have supplied offices in Westbridge since 1998. Today 84 people work here.', ''],
     business: () => ['Business accounts', 'One account for the whole team, with spending limits and one invoice a month.', rows([['Costs', 'Nothing'], ['For', 'Companies with 2 or more people']])],
@@ -102,7 +104,7 @@
     privacy: () => ['Privacy', 'What we store about you, why, and for how long. Last changed on 1 October 2026.', ''],
     accessibility: () => ['Accessibility', 'What works with a keyboard and a screen reader, what does not yet, and how to tell us.', ''],
     shortcuts: () => ['Keyboard shortcuts', 'They work on every page while you are not typing.', rows([['New order', 'N'], ['Search', '/'], ['Orders', 'G, then O']])],
-    help: () => ['Help', 'Search the help pages, or call 5550 0142.', rows([['Asked most', 'Where is my order?'], ['Then', 'How do I send something back?']])],
+    help: () => ['Help', 'What people ask most. For anything else, call or write.', rows([['Where is my order?', link('track', 'Track an order')], ['How do I send something back?', link('returns', 'Returns and refunds')], ['Can I talk to somebody?', link('contact', 'Contact us')]].map(([q, a]) => [q, a.replace('<a', '<a class="ui-link"')]))],
   };
   const RANGE = { chairs: 'Office chairs', desks: 'Desks and tables', storage: 'Storage', lamps: 'Lamps', monitors: 'Monitors', keyboards: 'Keyboards and mice', headsets: 'Headsets', printers: 'Printers', paper: 'Copy paper', ink: 'Ink and toner', pens: 'Pens and markers', notebooks: 'Notebooks', coffee: 'Coffee and mugs', cleaning: 'Cleaning', products: 'All products' };
   const page = (id) => (PAGES[id] ? PAGES[id]() : RANGE[id] ? [RANGE[id], 'Delivered in two days.', goods()] : null);
@@ -119,7 +121,7 @@
       const p = page(id); here = p ? id : '';
       main.innerHTML = `<div class="wrap end">${p ? `<a class="back" href="#home"><i data-ui-icon="chevron-left sm"></i>Back to ${name}</a><h1 tabindex="-1">${p[0]}</h1><p class="lead">${p[1]}</p>${p[2]}` : home()}</div>`;
       $$('.foot a[href^="#"]', root).forEach((a) => { if (p && a.hash === `#${id}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-      after(here); if (focus) { if (routed) scrollTo(0, 0); $('h1, h2', main)?.focus({ preventScroll: true, focusVisible: false }); }
+      after(here); if (focus) { if (routed) scrollTo(0, 0); else if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' }); $('h1, h2', main)?.focus({ preventScroll: true, focusVisible: false }); }
     };
     if (routed) addEventListener('hashchange', () => draw(location.hash.slice(1), true));
     root.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || routed) return; e.preventDefault(); draw(a.hash.slice(1), true); });
@@ -163,7 +165,7 @@
     if (b.dataset.do === 'change') answers[here] = {};
     ask(b.dataset.do === 'no' ? '[name="why"]' : true);
   });
-  $('.ask').addEventListener('input', (e) => { const a = answers[here]; if (e.target.name === 'why') { a.why = Number(e.target.value); if (a.error) { a.error = ''; $('.why > .ui-error')?.remove(); } } else a.text = e.target.value; });
+  $('.ask').addEventListener('input', (e) => { const a = answers[here]; if (e.target.name === 'why') a.why = Number(e.target.value); else a.text = e.target.value; if (a.error) { a.error = ''; $('.why > .ui-error')?.remove(); } });
   $('.ask').addEventListener('submit', (e) => {
     e.preventDefault(); const a = answers[here], b = $('button', e.target.querySelector('.ui-row'));
     if (b.getAttribute('aria-busy') === 'true') return;
@@ -177,7 +179,7 @@
     if (ui.state === 'answered-no') answers[''] = { useful: false };
     if (lost) answers[''] = { useful: false, why: 2, text: 'The label page asks for a password.', error: NOT_SENT };
     if (ui.state === 'answered-yes') answers[''] = { useful: true, sent: true };
-    sites.push(site($('#one'), { home: article, name: 'Send something back', routed: true, after: (id) => { here = id; ask(); $('#next').innerHTML = (NEXT[id] ?? NEXT.other).map(([to, t, sub]) => `<li><a href="#${to}"><span><b>${t}</b><small>${sub}</small></span><i data-ui-icon="chevron-right sm"></i></a></li>`).join(''); } }));
+    sites.push(site($('#one'), { home: article, name: 'Send something back', routed: true, after: (id) => { here = id; ask(); $('#next').innerHTML = (NEXT[id] ?? NEXT.other).map(([to, t, sub]) => `<li><a href="#${to}"><span><b>${t}</b> <small>${sub}</small></span><i data-ui-icon="chevron-right sm"></i></a></li>`).join(''); } }));
   });
 })();
 </script>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spending limit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .ui-page { max-width: 944px; margin-inline: auto; width: 100%; }
+  .ui-pagehead > .ui-pagehead__title { flex: 1 1 260px; }
+  .ui-pagehead__lead { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+  .bar { position: relative; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+  .bar > i { display: block; height: 100%; min-width: 0; transition: width var(--dur-3) var(--ease-out); }
+  .bar .is-used { background: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+  .bar .is-warn { background: var(--warn); } .bar .is-bad { background: var(--bad); } .bar .is-new { background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+  @media (forced-colors: active) { .bar { border: 1px solid; } .bar > i { background: Highlight; } }
+  .now { display: grid; gap: var(--sp-3); }
+  .now .sum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--sp-6); font-variant-numeric: tabular-nums; } .now .sum > :first-child { font-size: var(--fs-16); color: var(--text-muted); } .now .sum b { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; color: var(--text); margin-right: 4px; } .now .sum .fc { text-wrap: pretty; }
+  .track { position: relative; padding-bottom: 26px; } .track .bar { height: 12px; border-radius: 6px; }
+  .track span { position: absolute; top: -3px; translate: -50% 0; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); padding-top: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; } .track span::before { content: ""; position: absolute; top: 0; left: 50%; width: 2px; height: 18px; margin-left: -1px; background: var(--text); box-shadow: 0 0 0 1px var(--surface); } .track span.is-end { translate: -100% 0; } .track span.is-end::before { left: auto; right: 0; }
+  .cost { width: 100%; } .cost td:not(:first-child), .cost th:not(:first-child) { text-align: right; } .cost td { font-variant-numeric: tabular-nums; } .cost .ui-two > * { white-space: normal; }
+  .form { display: grid; gap: var(--sp-6); }
+  .set { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--sp-3) var(--sp-8); padding-top: var(--sp-6); border-top: 1px solid var(--line); } .set > div:first-child p { margin-top: 2px; color: var(--text-muted); text-wrap: pretty; } .set h2 { font-size: var(--fs-14); line-height: 20px; }
+  .form > .set:first-child { border-top: 0; padding-top: 0; }
+  .set .ui-control { max-width: 220px; } .set .ui-help, .set .ui-error { margin-top: var(--sp-2); }
+  .tell { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); } .tell .ui-choice { min-width: 0; } .tell .ui-choice small { color: var(--text-muted); font-size: var(--fs-13); }
+  .stops { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2) var(--sp-6); margin-top: var(--sp-4); } .stops h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .stops ul { padding: 0; list-style: none; } .stops li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; padding: 3px 0; } .stops li .ui-icon { margin-top: 2px; color: var(--text-muted); }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .set { grid-template-columns: minmax(0, 1fr); } .set .ui-control { max-width: none; } .tell { display: grid; gap: var(--sp-1); } .tell .ui-choice { min-height: 44px; align-items: center; } .stops { grid-template-columns: minmax(0, 1fr); } .track span:not(.is-end):not(.is-mid) { font-size: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" id="me" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#billing">Billing</a></li><li aria-current="page">Spending limit</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Spending limit</h1></div>
+    <p class="ui-pagehead__lead">Pro costs $48.00 a month. This limit is for what you use on top of it.</p>
+  </header>
+  <div id="note" tabindex="-1" hidden></div>
+  <section class="now" id="now" aria-label="This month"></section>
+  <form class="form" id="form" novalidate>
+    <div class="set"><div><h2 id="l-amt">Most to spend a month</h2><p>From the 9th to the 8th</p></div>
+      <div class="ui-field"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-labelledby="l-amt" aria-describedby="amt-h amt-e"><span class="ui-control__affix">AUD</span></div>
+        <p class="ui-error" id="amt-e" hidden><i data-ui-icon="alert sm"></i><span></span></p><p class="ui-help" id="amt-h"></p></div></div>
+    <div class="set"><div><h2 id="l-tell">Tell me before</h2><p>By email and in Worklist</p></div>
+      <div class="tell" role="group" aria-labelledby="l-tell" id="tell"></div></div>
+    <div class="set"><div><h2 id="l-end">When the limit is reached</h2></div>
+      <div><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="l-end"><label class="ui-choice"><input class="ui-radio" type="radio" name="end" value="stop"><span class="ui-choice__text"><span>Stop what costs extra</span><span class="ui-small ui-muted">The bill stays under the limit</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="end" value="tell"><span class="ui-choice__text"><span>Keep going and tell me</span><span class="ui-small ui-muted">The bill can go over the limit</span></span></label></div>
+        <div class="stops" id="stops"></div></div></div>
+    <div class="end"><button class="ui-btn ui-btn--primary" id="set">Set limit</button><button class="ui-btn ui-btn--link" type="button" id="drop">Remove the limit</button></div>
+    <div class="ui-savebar" id="bar" hidden><p>Your new limit is not saved yet</p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="save">Save limit</button></div>
+  </form>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="raise" aria-labelledby="raise-t">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="raise-t">Raise the limit</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="new">New limit a month</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="new" inputmode="decimal" value="90.00" aria-describedby="new-h"><span class="ui-control__affix">AUD</span></div><p class="ui-help" id="new-h"></p></div>
+    <div class="ui-choices" role="radiogroup" aria-label="For how long"><label class="ui-choice"><input class="ui-radio" type="radio" name="long" value="once" checked><span id="once-t"></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="long" value="always"><span>From now on</span></label></div>
+    <label class="ui-choice" id="late-l"><input class="ui-check" type="checkbox" id="late" checked><span>Send the 14 waiting reminders now, for $1.12</span></label>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="up">Raise the limit</button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, MONTHS } = ui.date, day = (n) => { const d = addDays(today(), n); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const num = (n) => Math.round(n).toLocaleString('en-AU'), money = (n) => ui.money(n), some = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
+const RESET = 12; // 9 January, counted from today, 28 December
+const TEXT = .08, RUN = .01, ALERTS = [50, 75, 90];
+let S, saved, draft, texts, over, waiting, back;
+const spent = () => Math.round((texts * TEXT + over * RUN) * 100) / 100, r2 = (n) => Math.round(n * 100) / 100;
+const parse = (t) => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d*\.?\d{0,2}$/.test(s) && s && s !== '.' ? +s : NaN; };
+// Texts go on at the same pace. Extra runs start when the 5,000 in the plan are used.
+const daily = () => ({ t: texts / 19 * TEXT, r: 220 * RUN, free: over ? 0 : 820 / 220 });
+const at = (n) => { const { t, r, free } = daily(); return spent() + t * n + r * Math.max(0, n - free); };
+const reach = (limit) => { for (let n = 0; n < RESET; n++) if (at(n + 1) >= limit) return n; return -1; };
+function start(s) {
+  S = s; back = null; waiting = s === 'stopped' ? 14 : 0; texts = { near: 640, stopped: 704 }[s] ?? 386; over = { near: 310, stopped: 368 }[s] ?? 0;
+  saved = s === 'none' ? null : { amt: 60, tell: [75, 90], end: 'stop' }; reset(); note();
+  if (s === 'near') note('warn', 'alert', `${money(60 - spent())} left before your limit`, `At this pace you reach $60.00 ${reach(60) ? `about ${day(reach(60))}` : 'today'}. Then text reminders and extra automation runs stop.`, 'Raise the limit');
+  if (s === 'stopped') note('bad', 'x-circle', 'Limit reached today at 10:40 am', 'Text reminders and extra automation runs have stopped until 9 January. 14 reminders are waiting. Boards, tasks and files work as usual.', 'Raise the limit');
+}
+function note(kind, icon, title, text, btn) { const n = $('#note'); n.hidden = !title; n.innerHTML = title ? `<div class="ui-alert ui-alert--${kind}"><i data-ui-icon="${icon}"></i><div class="ui-alert__body"><p class="ui-alert__title">${title}</p><p>${text}</p></div>${btn ? `<button class="ui-btn ui-btn--primary" data-ui-dialog="raise">${btn}</button>` : ''}</div>` : ''; }
+function reset() { draft = saved ? { ...saved, tell: [...saved.tell] } : { amt: NaN, tell: [75, 90], end: 'stop' }; $('#amt').value = saved ? draft.amt.toFixed(2) : ''; $(`[name=end][value=${draft.end}]`).checked = true; $('#amt-e').hidden = true; $('#amt').removeAttribute('aria-invalid'); tell(); now(); form(); }
+function tell() { $('#tell').innerHTML = ALERTS.map((p) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${p}"${draft.tell.includes(p) ? ' checked' : ''}><span>At ${p}% <small data-p="${p}"></small></span></label>`).join('') + '<label class="ui-choice"><input class="ui-check" type="checkbox" checked disabled><span>At the limit <small>always</small></span></label>'; }
+function now() {
+  const s = spent(), L = saved?.amt, full = L && s >= L, near = L && s / L >= .75, d = L ? reach(L) : -1, end = Math.round(at(RESET));
+  const fc = !L ? `At this pace it is about ${ui.money(end).replace('.00', '')} by 8 January.` : full ? '' : d >= 0 ? `At this pace you reach ${money(L)} ${d ? `about ${day(d)}` : 'today'}, ${some(RESET - d, 'day', 'days')} early.` : `At this pace it is about $${end} by 8 January. That is within your limit.`;
+  $('#now').innerHTML = `<div class="sum"><p><b>${money(s)}</b> ${L ? `of ${money(L)} used` : 'extra so far, no limit'}</p><p class="fc">${fc}</p></div>${L ? `<div class="track"><div class="bar" role="meter" aria-label="Extra spending this month" aria-valuemin="0" aria-valuemax="${L}" aria-valuenow="${Math.min(s, L)}" aria-valuetext="${money(s)} of ${money(L)}"><i class="is-used${full ? ' is-bad' : near ? ' is-warn' : ''}" style="width:${Math.min(100, s / L * 100)}%"></i></div>${saved.tell.map((p) => `<span class="${p === 75 ? 'is-mid' : ''}" style="left:${p}%">${money(L * p / 100)}</span>`).join('')}<span class="is-end" style="left:100%">${saved.end === 'stop' ? 'Stops' : 'Limit'}</span></div>` : ''}
+    <table class="ui-table cost"><thead><tr><th>What costs extra</th><th>Used</th><th>Amount</th></tr></thead><tbody><tr><td><span class="ui-two"><span>Text reminders</span><small>8 cents each</small></span></td><td>${num(texts)}</td><td>${money(texts * TEXT)}</td></tr><tr><td><span class="ui-two"><span>Automation runs above 5,000</span><small>1 cent each</small></span></td><td>${num(over)}</td><td>${money(over * RUN)}</td></tr></tbody></table>`;
+}
+function form() {
+  const a = draft.amt, ok = a > 0, s = spent(), d = ok ? reach(a) : -1, changed = !saved || a !== saved.amt || draft.end !== saved.end || String([...draft.tell].sort()) !== String([...saved.tell].sort());
+  $('#amt-h').textContent = !ok || (saved && a === saved.amt && draft.end === saved.end) ? 'You spent $38.00 extra in October and $44.00 in November.' : a <= s ? `You have already spent ${money(s)}. ${draft.end === 'stop' ? 'What costs extra stops as soon as you save.' : 'You are told as soon as you save.'}` : d >= 0 ? `At this pace you reach it ${d ? `about ${day(d)}` : 'today'}. A month like this one costs about $${Math.round(at(RESET))}.` : `Enough for this month, about $${Math.round(at(RESET))} at this pace.`;
+  $$('#tell small[data-p]').forEach((x) => { x.textContent = ok ? `${money(a * x.dataset.p / 100)}${saved && a === saved.amt && s >= a * x.dataset.p / 100 ? ', reached' : ''}` : ''; });
+  const li = (icon, t) => `<li>${ui.icon(icon, 'sm')}<span>${t}</span></li>`, stop = draft.end === 'stop';
+  $('#stops').innerHTML = `<div><h3>${stop ? 'Stops until the 9th' : 'Goes on, and costs extra'}</h3><ul>${li(stop ? 'pause' : 'plus', stop ? 'Text reminders. They wait, and email goes out instead' : 'Text reminders, 8 cents each')}${li(stop ? 'pause' : 'plus', stop ? 'Automation runs above 5,000' : 'Automation runs above 5,000, 1 cent each')}</ul></div><div><h3>Always works</h3><ul>${li('check', 'Boards, tasks, comments and files')}${li('check', 'The 5,000 runs in your plan')}</ul></div>${stop ? '<p class="ui-small ui-muted" style="grid-column:1/-1">We count every few minutes, so the bill can end up to $1.00 over.</p>' : ''}`;
+  $('#set').hidden = !!saved; $('#drop').hidden = !saved; $('#bar').hidden = !changed || !saved;
+}
+function check() { const bad = !(draft.amt > 0); $('#amt-e').hidden = !bad; $('#amt').toggleAttribute('aria-invalid', bad); if (bad) { $('#amt').setAttribute('aria-invalid', 'true'); $('#amt-e span').textContent = $('#amt').value.trim() ? 'Enter an amount like 60 or 60.00' : 'Enter the most you want to spend, such as 60'; } return !bad; }
+document.addEventListener('ui:state', () => start(ui.state));
+$('#amt').addEventListener('input', (e) => { draft.amt = parse(e.target.value); if (draft.amt > 0) check(); form(); });
+$('#amt').addEventListener('blur', (e) => { if (e.target.value.trim() && check()) e.target.value = draft.amt.toFixed(2); });
+$('#tell').addEventListener('change', () => { draft.tell = $$('#tell input[value]:checked').map((x) => +x.value).filter(Boolean); form(); });
+$$('[name=end]').forEach((x) => x.addEventListener('change', () => { draft.end = x.value; form(); }));
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault(); if (!check()) return $('#amt').focus();
+  saved = { ...draft, tell: [...draft.tell] }; now(); form(); const s = spent(), stop = saved.end === 'stop';
+  if (s >= saved.amt) note(stop ? 'bad' : 'warn', stop ? 'x-circle' : 'alert', stop ? 'What costs extra has stopped' : 'You are over your limit', `You have spent ${money(s)} and the limit is ${money(saved.amt)}. ${stop ? 'It starts again on 9 January, or when you raise the limit.' : 'Everything goes on.'}`, 'Raise the limit'); else note();
+  $('#amt').focus({ preventScroll: true }); ui.toast(`Limit saved: ${money(saved.amt)} a month`, { kind: 'good' });
+});
+$('#undo').addEventListener('click', () => { reset(); $('#amt').focus(); });
+$('#drop').addEventListener('click', () => { const was = saved, n = $('#note').innerHTML; saved = null; reset(); note(); $('#amt').focus(); ui.toast('The limit is off. Extra use is no longer stopped', { kind: 'warn', action: 'Undo', ms: 10000, onAction() { saved = was; reset(); $('#note').innerHTML = n; $('#note').hidden = !n; } }); });
+const raiseHint = () => { const v = parse($('#new').value), s = spent() + (waiting && $('#late').checked ? waiting * TEXT : 0), d = v > 0 ? reach(v) : -1; $('#new-h').textContent = !(v > spent()) ? `Enter more than ${money(spent())}, which is already spent.` : d >= 0 ? `At this pace that lasts until ${d ? `about ${day(d)}` : 'today'}.` : `Enough until 8 January, about $${Math.round(at(RESET) + s - spent())} at this pace.`; $('#up').textContent = v > spent() ? `Raise to ${money(v)}` : 'Raise the limit'; return v > spent(); };
+$('#raise').addEventListener('ui:open', () => { $('#late-l').hidden = !waiting; $('#once-t').textContent = `Only until 8 January, then ${money(saved.amt)} again`; $('#new').value = String(Math.max(20, Math.ceil(at(RESET) / 10) * 10)) + '.00'; raiseHint(); });
+$('#raise').addEventListener('input', raiseHint);
+$('#up').addEventListener('click', () => {
+  if (!raiseHint()) return $('#new').focus(); const v = parse($('#new').value), was = money(saved.amt), once = $('[name=long]:checked').value === 'once', sent = waiting && $('#late').checked ? waiting : 0;
+  saved.amt = v; texts += sent; waiting = 0; reset(); ui.close('raise'); note('good', 'check-circle', `Your limit is ${money(v)}${once ? ' until 8 January' : ' a month from now on'}`, `${sent ? `${sent} waiting reminders were sent. ` : ''}Text reminders and extra automation runs ${S === 'stopped' ? 'work again' : 'go on'}.${once ? ` From 9 January it is ${was} again.` : ''}`); setTimeout(() => $('#note').focus(), 0);
+});
+</script>
+</body>
+</html>

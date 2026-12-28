@@ -3,7 +3,7 @@
 
 No switching: each new bill has a Company field that says where it is saved.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Creating things for several companies in one go, such as a pile of bills, posts or tasks.
@@ -81,13 +81,14 @@ One column. The list of companies is a sheet from the bottom, and Save, with the
 ## Also consider
 
 - [Workspace dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/short-list.md): Press the company name, pick another, and stay on the same page.
+- [Switcher with All workspaces](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
 - [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md): Let someone pick one thing from a list.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 
 ## Tested by agents, not by people
 
-- Feel: The save button names the company, so the costly mistake is visible at the moment it counts.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 6.4 of 7
-- Easy: Typed things stay when the company changes; A bill in the wrong company is moved in two presses; It asks when a supplier belongs to another company
-- Hard: One more field to check in every form; It only covers entering things, not reading or following up
+- Feel: The save button names the company, so the costly mistake is visible when it counts.
+- Reached 8 of 10 goals, 1.4 presses on average, ease 5.8 of 7
+- Easy: Typed things stay when the company changes; A saved bill can be moved, with Undo; It asks when a supplier belongs to another company
+- Hard: One more field to check in every form; It covers entering things, not reading or following up
 - Verdict: ship

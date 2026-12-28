@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly timesheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .warn { color: var(--warn); } .bad { color: var(--bad); }
+  #page { gap: var(--sp-5); max-width: 1200px; }
+  .week { display: flex; align-items: center; gap: var(--sp-2); }
+  .week > span { min-width: 184px; text-align: center; font-weight: var(--fw-medium); }
+  .grid { table-layout: fixed; border-top: 1px solid var(--line); }
+  .grid thead th { height: 52px; line-height: 18px; }
+  .grid thead .is-num b { display: block; color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-strong); }
+  .grid :is(th, td) { padding-inline: 8px; } .grid :is(th, td):first-child { padding-left: 0; }
+  .grid :is(td, tfoot th):not(:first-child, .act) { border-left: 1px solid var(--line); }
+  .grid td.cell { padding: 0; position: relative; }
+  .grid tbody tr:hover { background: none; }
+  .grid .off { background: color-mix(in oklab, var(--surface-2) 55%, var(--surface)); }
+  .grid input.ui-cell { height: 51px; min-height: 0; padding: 0 12px; }
+  .grid input::placeholder, .day input::placeholder { color: var(--text-muted); }
+  .grid input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--bad); }
+  .cell.has-note::after { content: ""; position: absolute; top: 0; right: 0; border: 5px solid; border-color: var(--accent) var(--accent) transparent transparent; }
+  .grid tfoot :is(th, td) { height: 52px; border-top: 1px solid var(--line-press); line-height: 18px; vertical-align: middle; }
+  .grid tfoot small { display: block; font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); } .grid tfoot small.warn { color: var(--warn); }
+  .grid .locked { padding-right: 12px; color: var(--text-muted); }
+  .grid .act { width: 36px; padding: 0; text-align: right; }
+  .under { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; }
+  .adds { display: flex; flex-wrap: wrap; gap: var(--sp-2); min-width: 0; }
+  .note { flex: 1 1 380px; display: flex; align-items: center; gap: var(--sp-3); min-height: 36px; justify-content: flex-end; min-width: 0; }
+  .note label { font-size: var(--fs-13); color: var(--text-muted); } .note .ui-input { flex: 0 1 300px; } .note .ui-error { margin: 0; }
+  .asks { border-top: 1px solid var(--line); } .asks li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .asks li > span:first-of-type { flex: 1 1 280px; min-width: 0; } .asks li > .ui-icon { color: var(--warn); flex: none; }
+  .send { display: flex; align-items: center; gap: var(--sp-4); } .send p { flex: 1; min-width: 0; }
+  .send b { font-size: var(--fs-20); line-height: 26px; font-variant-numeric: tabular-nums; }
+  .phone { display: none; }
+  .strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--line-press); }
+  .strip button { min-width: 0; min-height: 60px; padding: 6px 0; border: 0; background: none; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .strip button b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 20px; } .strip button[aria-selected="true"] { box-shadow: inset 0 -2px var(--accent); color: var(--text); }
+  .day li { display: flex; align-items: center; gap: var(--sp-3); min-height: 64px; border-bottom: 1px solid var(--line); } .day li > .ui-two { flex: 1; } .day .ui-input { width: 88px; flex: none; }
+  .day .sum { min-height: 48px; font-weight: var(--fw-strong); } .day .sum span:last-child { margin-left: auto; }
+  @media (max-width: 960px) {
+    .grid { display: none; } .phone { display: grid; gap: 0; }
+    .note { justify-content: stretch; flex-wrap: wrap; } .note .ui-input { flex: 1 1 200px; }
+  }
+  @media (max-width: 640px) {
+    html { scroll-padding-bottom: 96px; }
+    #page { gap: var(--sp-4); padding-bottom: 88px; } .week { width: 100%; } .week > span { flex: 1; min-width: 0; } .ui-pagehead__actions { width: 100%; }
+    .adds { width: 100%; } .adds .ui-btn { flex: 1; } .asks li > .ui-icon { align-self: flex-start; } .asks .ui-btn { flex: 1; } .asks li > span:first-of-type { flex: 1 1 calc(100% - 48px); }
+    .send { position: fixed; inset: auto 0 0; z-index: 3; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line-press); } .send p > span { display: block; font-size: var(--fs-12); line-height: 16px; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Timesheet</h1><span id="badge"></span></div>
+    <div class="ui-pagehead__actions"><div class="week"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><span id="which" role="status"></span><button class="ui-btn ui-btn--icon" id="next" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div></div>
+  </header>
+  <div id="banner"></div>
+  <div id="sheet"></div>
+  <div class="under" id="under">
+    <div class="adds"><button class="ui-btn" data-ui-menu="jobs" id="add"><i data-ui-icon="plus"></i>Add a job</button><button class="ui-btn" id="copy"><i data-ui-icon="copy"></i>Copy jobs from last week</button></div>
+    <div class="note" id="note"></div>
+  </div>
+  <section aria-labelledby="ask-h" id="ask" hidden><h2 class="ui-small ui-muted" id="ask-h" style="font-weight:500;padding-bottom:8px">Before you send it</h2><ul class="asks" id="asks"></ul></section>
+  <div class="send" id="send" data-ui-foot><p><b id="total"></b> <span class="ui-muted" id="of"></span></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Send for approval</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="jobs" popover aria-label="Add a job"></div>
+<div class="ui-menu ui-menu--sheet" id="why" popover aria-label="Why hours are missing"><div class="ui-menu__label">The missing hours were</div><button class="ui-menu__item"><span>Annual leave</span></button><button class="ui-menu__item"><span>Sick leave</span></button><button class="ui-menu__item"><span>Unpaid time off</span></button></div>
+<script>
+{
+  /* ---- the same company, jobs and week in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const JOBS = {
+    library: ['Library refit', 'Bellbird Primary School'], dental: ['Dental surgery fit-out', 'Okafor Dental'],
+    office: ['Level 3 office and meeting rooms', 'Pell and Rowe Accountants'], counter: ['Shop counter repair', 'Corner Street Bakery'], admin: ['Meetings and admin', 'Not billable']
+  };
+  const jobLine = (k) => `${JOBS[k][0]}, ${k === 'admin' ? 'not billable' : JOBS[k][1]}`;
+  const two = (n) => String(n).padStart(2, '0'), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  /* 450 is 7:30 */
+  const len = (m) => `${m < 0 ? '−' : ''}${Math.floor(Math.abs(m) / 60)}:${two(Math.round(Math.abs(m)) % 60)}`;
+  /* 7.5, 7,5, 7:30, 730, 7h 30m, 90m: minutes. Nothing: 0. Not understood: NaN */
+  const readLen = (text) => {
+    const t = text.trim().toLowerCase().replace(',', '.'); let m;
+    if (!t) return 0;
+    if ((m = t.match(/^(\d{1,2}):([0-5]?\d)$/)) || (m = t.match(/^(\d{1,2})([0-5]\d)$/))) return +m[1] * 60 + +m[2];
+    if ((m = t.match(/^(\d{0,2}(?:\.\d+)?)$/))) return Math.round(+m[1] * 60);
+    if ((m = t.match(/^(?:(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?)?\s*(?:(\d+)\s*(?:m|min|mins|minutes)?)?$/)) && (m[1] || m[2])) return Math.round(+(m[1] ?? 0) * 60 + +(m[2] ?? 0));
+    return NaN;
+  };
+  /* 545 is 9:05 am */
+  const clock = (m) => { const d = ((Math.round(m) % 1440) + 1440) % 1440, c = Math.floor(d / 60); return `${c % 12 || 12}:${two(d % 60)} ${c < 12 ? 'am' : 'pm'}`; };
+  /* 9, 430p, 16:30, 4.30 pm: minutes after midnight. Without am or pm: the one nearer to `near` */
+  const readClock = (text, near = 720) => {
+    const m = text.trim().toLowerCase().match(/^(\d{1,2})(?:[:.]?([0-5]\d))?\s*(a|p)?\.?m?\.?$/); if (!m || +m[1] > 23) return NaN;
+    let v = +m[1] * 60 + +(m[2] ?? 0); if (m[3]) return +m[1] > 12 || !+m[1] ? NaN : (+m[1] % 12) * 60 + +(m[2] ?? 0) + (m[3] === 'p' ? 720 : 0);
+    return +m[1] < 13 && +m[1] > 0 && Math.abs((v + 720) % 1440 - near) < Math.abs(v % 1440 - near) ? (v + 720) % 1440 : v;
+  };
+
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], FULL = 480;
+  const R = (job, ...min) => ({ job, min: [...min, ...Array(7 - min.length).fill(0)], notes: {} });
+  const weeks = [
+    { from: '2026-12-14', status: 'approved', off: {}, why: {}, rows: [R('library', 240, 210, 180, 240, 120), R('dental', 180, 180, 240, 180, 240), R('office', 0, 60, 60, 0, 60), R('admin', 60, 30, 0, 60, 60)] },
+    { from: '2026-12-21', status: 'open', off: { 4: 'Public holiday' }, why: {}, rows: [R('library', 210, 240, 120, 90), R('dental', 150, 180, 270, 90), R('office', 60, 0, 90, 0), R('admin', 60, 60)] },
+    { from: '2026-12-28', status: 'open', off: { 4: 'Public holiday' }, why: {}, rows: [] }];
+  weeks[1].rows[1].notes[2] = 'Second visit, the plumber moved the basin';
+  let at = 1, day = 3, last = null, bad = null;
+  if (ui.state === 'empty' || ui.state === 'copied') { at = 2; day = 0; }
+  if (ui.state === 'odd') { weeks[1].rows[0].min[2] = 480; weeks[1].rows[1].min[3] = 390; day = 2; }
+  if (ui.state === 'sent') { weeks[1].status = 'sent'; weeks[1].why[3] = 'Annual leave'; }
+  const W = () => weeks[at], date = (d) => D.addDays(D.fromIso(W().from), d), short = (d) => D.text(date(d), false);
+  const isOver = (d) => date(d) < D.today(), today = (d) => D.iso(date(d)) === D.iso(D.today());
+  const sum = (d) => W().rows.reduce((n, r) => n + r.min[d], 0) + (W().off[d] ? FULL : 0), all = () => DAYS.reduce((n, _, d) => n + sum(d), 0);
+  const live = () => W().status === 'open';
+  const label = (w) => { const a = D.fromIso(w.from), b = D.addDays(a, 6), m = (x) => D.MONTHS[x.getMonth()]; return a.getMonth() === b.getMonth() ? `${a.getDate()} – ${b.getDate()} ${m(b)}` : `${a.getDate()} ${m(a).slice(0, 3)} – ${b.getDate()} ${m(b).slice(0, 3)}`; };
+
+  function cellInput(r, d, where) {
+    const row = W().rows[r];
+    return `<input class="${where === 'g' ? 'ui-cell ui-cell--num' : 'ui-input ui-input--num'}" id="${where}-${r}-${d}" data-r="${r}" data-d="${d}" inputmode="${where === 'g' ? 'text' : 'decimal'}" autocomplete="off" placeholder="${where === 'g' ? '' : '0:00'}" value="${row.min[d] ? len(row.min[d]) : ''}" aria-label="${h(JOBS[row.job][0])}, ${DAYS[d]} ${short(d)}">`;
+  }
+  /* the whole sheet: only when the week, its rows or its state change. Typing never comes here */
+  function draw() {
+    const w = W(), on = live(); last = null; bad = null;
+    $('#which').textContent = label(w); $('#prev').disabled = at === 0; $('#next').disabled = at === weeks.length - 1;
+    $('#badge').innerHTML = w.status === 'approved' ? '<span class="ui-status ui-status--done">Approved</span>' : w.status === 'sent' ? '<span class="ui-status ui-status--part">Waiting for Imogen</span>' : at === 1 ? '<span class="ui-badge ui-badge--warn">Due today, 5 pm</span>' : '';
+    $('#banner').innerHTML = w.status === 'sent' ? `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Sent to Imogen Kerr today at 4:41 pm</p><p>You can take it back until she approves it.</p></div><button class="ui-btn ui-btn--sm" id="back">Take back</button></div>`
+      : w.status === 'approved' ? `<p class="ui-small ui-muted">Approved by Imogen Kerr on 21 December. Ask her to open it again if something is wrong.</p>` : '';
+    $('#under').hidden = !on || !w.rows.length; $('#go').hidden = !on; $('#send').hidden = !w.rows.length; $('#banner').hidden = !$('#banner').innerHTML;
+    const off = (d) => (d > 4 || w.off[d] ? ' off' : '');
+    $('#sheet').innerHTML = !w.rows.length ? `<div class="ui-empty"><i>${ui.art('calendar')}</i><h3>No hours in this week yet</h3><p>Start with the jobs you had last week, then type the hours day by day.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="copy2">Copy jobs from last week</button><button class="ui-btn" data-ui-menu="jobs">Add a job</button></div></div>`
+      : `<table class="ui-table grid"><colgroup><col><col span="7" style="width:9%"><col style="width:9%">${on ? '<col style="width:36px">' : ''}</colgroup><thead><tr><th scope="col">Job</th>${DAYS.map((n, d) => `<th scope="col" class="is-num${off(d)}"${today(d) ? ' aria-current="date"' : ''}>${n.slice(0, 3)}<b>${date(d).getDate()}</b></th>`).join('')}<th scope="col" class="is-num">Week</th>${on ? '<th class="act"><span class="ui-sr">Remove</span></th>' : ''}</tr></thead>
+      <tbody>${w.rows.map((r, i) => `<tr><th scope="row"><span class="ui-two"><span>${h(JOBS[r.job][0])}</span><small>${h(JOBS[r.job][1])}</small></span></th>${r.min.map((m, d) => on ? `<td class="cell${off(d)}${r.notes[d] ? ' has-note' : ''}">${cellInput(i, d, 'g')}</td>` : `<td class="is-num locked${off(d)}">${m ? len(m) : ''}</td>`).join('')}<td class="is-num" id="r-${i}"></td>${on ? `<td class="act"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-drop="${i}" aria-label="Remove ${h(JOBS[r.job][0])}">${icon('x', 'sm')}</button></td>` : ''}</tr>`).join('')}
+      ${Object.keys(w.off).length ? `<tr><th scope="row"><span class="ui-two"><span>Public holiday</span><small>Filled in for you</small></span></th>${DAYS.map((_, d) => `<td class="is-num locked${off(d)}">${w.off[d] ? len(FULL) : ''}</td>`).join('')}<td class="is-num">${len(FULL * Object.keys(w.off).length)}</td>${on ? '<td class="act"></td>' : ''}</tr>` : ''}</tbody>
+      <tfoot><tr><th scope="row">Total</th>${DAYS.map((_, d) => `<td class="is-num${off(d)}" id="d-${d}"></td>`).join('')}<td class="is-num" id="w-sum"></td>${on ? '<td class="act"></td>' : ''}</tr></tfoot></table>
+      <div class="phone"><div class="strip" role="tablist" aria-label="Day">${DAYS.map((n, d) => `<button role="tab" id="t-${d}" data-day="${d}" aria-controls="day" aria-label="${n} ${short(d)}">${n.slice(0, 3)}<b>${date(d).getDate()}</b><span id="s-${d}"></span></button>`).join('')}</div><ul class="day" id="day" role="tabpanel"></ul></div>`;
+    $('#ask').hidden = true; if (w.rows.length) drawDay(); totals(); note();
+  }
+  function drawDay() {
+    const w = W();
+    $$('.strip button').forEach((b) => { const on = +b.dataset.day === day; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    $('#day').setAttribute('aria-labelledby', `t-${day}`);
+    $('#day').innerHTML = (w.off[day] ? `<li><span class="ui-two"><span>${w.off[day]}</span><small>Filled in for you</small></span><span class="ui-num">${len(FULL)}</span></li>` : '')
+      + w.rows.map((r, i) => `<li><span class="ui-two"><span>${h(JOBS[r.job][0])}</span><small>${h(JOBS[r.job][1])}</small></span>${live() ? cellInput(i, day, 'p') : `<span class="ui-num">${r.min[day] ? len(r.min[day]) : '–'}</span>`}</li>`).join('')
+      + `<li class="sum"><span>${DAYS[day]}</span><span class="ui-num" id="day-sum"></span></li>`;
+  }
+  /* every figure that depends on the hours */
+  function totals() {
+    const w = W(), n = all();
+    if (w.rows.length) {
+      w.rows.forEach((r, i) => { $(`#r-${i}`).textContent = len(r.min.reduce((a, b) => a + b, 0)); });
+      DAYS.forEach((name, d) => {
+        const s = sum(d), miss = d < 5 && isOver(d) && s < FULL && !w.why[d] ? FULL - s : 0;
+        $(`#d-${d}`).innerHTML = s ? `${len(s)}${miss ? `<small class="warn">${len(miss)} missing</small>` : w.why[d] ? `<small>${h(w.why[d])}</small>` : ''}` : miss ? `<small class="warn">${len(miss)} missing</small>` : '';
+        const p = $(`#s-${d}`); p.textContent = s ? len(s) : '–'; p.className = miss ? 'warn' : '';
+        if (d === day) $('#day-sum').innerHTML = `${len(s)}${miss ? ` <span class="warn" style="font-weight:400">${len(miss)} missing</span>` : ''}`;
+      });
+      $('#w-sum').textContent = len(n);
+    }
+    $('#total').textContent = len(n); const away = [0, 1, 2, 3, 4].filter((d) => w.why[d] && sum(d) < FULL); $('#of').textContent = `of ${len(FULL * 5)}${away.length ? `, ${len(away.reduce((s, d) => s + FULL - sum(d), 0))} off` : ' this week'}`;
+    /* what does not look right, with the answers beside it */
+    const asks = [];
+    if (live()) for (let d = 0; d < 7; d++) {
+      const s = sum(d);
+      if (s > 720 && !w.why[`long${d}`]) asks.push([d, `<b>${DAYS[d]} has ${len(s)}.</b> Is that right?`, `<button class="ui-btn ui-btn--sm" data-right="${d}">Yes, it is right</button>`]);
+      if (d < 5 && isOver(d) && s < FULL && !w.why[d]) asks.push([d, `<b>${DAYS[d]} has ${s ? len(s) : 'no hours'}${s ? ` of ${len(FULL)}` : ''}.</b> ${len(FULL - s)} is missing.`, `<button class="ui-btn ui-btn--sm" data-ui-menu="why" data-why="${d}">I was off${icon('chevron-down', 'sm')}</button>`]);
+    }
+    const html = w.rows.length ? asks.map(([d, t, b]) => `<li>${icon('alert')}<span>${t}</span><button class="ui-btn ui-btn--sm" data-go="${d}">Go to ${DAYS[d]}</button>${b}</li>`).join('') : '';
+    if ($('#asks').dataset.now !== html) { $('#asks').innerHTML = html; $('#asks').dataset.now = html; }
+    $('#ask').hidden = !html;
+  }
+  /* one line under the sheet belongs to the cell in use: its note, or what could not be read */
+  function note() {
+    const box = $('#note'); if (!live() || !W().rows.length) { box.innerHTML = ''; return; }
+    if (bad) { box.innerHTML = `<p class="ui-error" role="alert">${icon('alert', 'sm')}<span>${bad}</span></p>`; return; }
+    if (!last) { box.innerHTML = '<span class="ui-small ui-muted">Write 7:30, 7.5 or 7h 30m</span>'; return; }
+    const [r, d] = last, row = W().rows[r];
+    box.innerHTML = `<label for="n">Note for ${DAYS[d]}, ${h(JOBS[row.job][0])}</label><input class="ui-input" id="n" maxlength="120" value="${h(row.notes[d] ?? '')}">`;
+    $('#n').oninput = (e) => { row.notes[d] = e.target.value.trim(); $(`#g-${r}-${d}`).parentElement.classList.toggle('has-note', !!row.notes[d]); };
+  }
+  function commit(el) {
+    const r = +el.dataset.r, d = +el.dataset.d, row = W().rows[r], v = readLen(el.value), others = sum(d) - row.min[d];
+    const wrong = Number.isNaN(v) ? `“${h(el.value.trim())}” is not a length of time. Write 7:30, 7.5 or 7h 30m.` : v + others > 1440 ? `${DAYS[d]} would have ${len(v + others)}. A day has 24 hours.` : null;
+    el.setAttribute('aria-invalid', !!wrong);
+    if (wrong) { bad = wrong; note(); return; }
+    bad = null; if (v !== row.min[d]) { row.min[d] = v; delete W().why[`long${d}`]; if (sum(d) >= FULL) delete W().why[d]; ui.say(`${DAYS[d]} ${len(sum(d))}`); }
+    for (const w of ['g', 'p']) { const twin = $(`#${w}-${r}-${d}`); if (twin) { twin.value = v ? len(v) : ''; twin.removeAttribute('aria-invalid'); } }
+    totals(); note();
+  }
+  const sheet = $('#sheet');
+  sheet.addEventListener('focusin', (e) => { const el = e.target; if (!el.dataset.r) return; last = [+el.dataset.r, +el.dataset.d]; el.select(); if (el.getAttribute('aria-invalid') === 'true') commit(el); else { bad = null; note(); } });
+  sheet.addEventListener('change', (e) => { if (e.target.dataset.r) commit(e.target); });
+  sheet.addEventListener('keydown', (e) => {
+    const el = e.target; if (!el.dataset.r) { if (el.dataset.day && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); goDay((day + (e.key === 'ArrowRight' ? 1 : 6)) % 7); $(`#t-${day}`).focus(); } return; }
+    const r = +el.dataset.r, d = +el.dataset.d, where = el.id[0], whole = el.selectionStart === 0 && el.selectionEnd === el.value.length;
+    const go = { ArrowUp: [-1, 0], ArrowDown: [1, 0], Enter: [e.shiftKey ? -1 : 1, 0], ArrowLeft: (whole || el.selectionEnd === 0) && where === 'g' ? [0, -1] : 0, ArrowRight: (whole || el.selectionStart === el.value.length) && where === 'g' ? [0, 1] : 0 }[e.key];
+    if (e.key === 'Escape') { const m = W().rows[r].min[d]; el.value = m ? len(m) : ''; el.removeAttribute('aria-invalid'); bad = null; note(); el.select(); return; }
+    if (!go) return; e.preventDefault();
+    const to = $(`#${where}-${r + go[0]}-${d + go[1]}`); commit(el); if (el.getAttribute('aria-invalid') === 'true') { el.select(); return; } if (to) to.focus(); else el.select();
+  });
+  function goDay(d) { day = d; drawDay(); totals(); note(); }
+  function copyJobs() {
+    const w = W(), before = [...w.rows], have = new Set(w.rows.map((r) => r.job)), more = (weeks[at - 1]?.rows ?? []).filter((r) => !have.has(r.job)).map((r) => R(r.job));
+    if (!more.length) { toast('All jobs from last week are already here'); return; }
+    w.rows.push(...more); draw(); first(before.length);
+    toast(`${many(more.length, 'job')} copied, without hours`, { action: 'Undo', onAction() { w.rows = before; draw(); } });
+  }
+  const first = (r) => ($(`#g-${r}-${day}`)?.offsetParent ? $(`#g-${r}-${day}`) : $(`#p-${r}-${day}`))?.focus();
+  $('#jobs').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; const have = new Set(W().rows.map((r) => r.job)); const left = Object.keys(JOBS).filter((j) => !have.has(j));
+    $('#jobs').innerHTML = left.length ? left.map((j) => `<button class="ui-menu__item" data-job="${j}"><span class="ui-two"><span>${h(JOBS[j][0])}</span><small>${h(JOBS[j][1])}</small></span></button>`).join('') : '<p class="ui-menu__none">All your jobs are in the sheet</p>'; });
+  $('#jobs').addEventListener('click', (e) => { const b = e.target.closest('[data-job]'); if (!b) return; W().rows.push(R(b.dataset.job)); draw(); setTimeout(() => first(W().rows.length - 1), 60); });
+  let whyDay = 0;
+  $('#why').addEventListener('click', (e) => { const b = e.target.closest('.ui-menu__item'); if (!b) return; const w = W(), d = whyDay; w.why[d] = b.textContent.trim(); totals(); setTimeout(() => $('#go').focus(), 60); toast(`${DAYS[d]}: ${len(FULL - sum(d))} ${w.why[d].toLowerCase()}`, { action: 'Undo', onAction() { delete w.why[d]; totals(); } }); });
+  addEventListener('click', (e) => {
+    const b = e.target.closest?.('button'); if (!b) return; const w = W();
+    if (b.id === 'prev' || b.id === 'next') { toast.clear(); at += b.id === 'next' ? 1 : -1; draw(); }
+    else if (b.id === 'copy' || b.id === 'copy2') copyJobs();
+    else if (b.dataset.day) goDay(+b.dataset.day);
+    else if (b.dataset.drop) { const i = +b.dataset.drop, row = w.rows[i]; w.rows.splice(i, 1); draw(); $('#add').focus(); toast(`${JOBS[row.job][0]} removed`, { action: 'Undo', onAction() { w.rows.splice(i, 0, row); draw(); } }); }
+    else if (b.dataset.go) { const d = +b.dataset.go; day = d; drawDay(); totals(); first(0); }
+    else if (b.dataset.right) { w.why[`long${b.dataset.right}`] = true; totals(); $('#go').focus(); }
+    else if (b.id === 'back') { w.status = 'open'; draw(); $('#go').focus(); }
+    else if (b.id === 'go') {
+      const wrong = $$('#sheet [aria-invalid="true"]').find((x) => x.offsetParent); if (wrong) { wrong.focus(); toast('One cell cannot be read. Correct it first.', { kind: 'warn' }); return; }
+      const n = $$('#asks li').length; if (n) { $('#asks .ui-btn').focus(); $('#asks').scrollIntoView({ block: 'nearest' }); ui.say(`${many(n, 'question')} first`); toast(`Answer ${many(n, 'question')} first`, { kind: 'warn' }); return; }
+      if (at === 2) { toast('This week is not over yet. You can send it on Sunday.'); return; }
+      toast.clear(); w.status = 'sent'; draw(); $('#back').focus();
+    }
+  });
+  addEventListener('click', (e) => { const b = e.target.closest?.('[data-why]'); if (b) whyDay = +b.dataset.why; }, true);
+  draw(); if (ui.state === 'copied') copyJobs();
+}
+</script>
+</body>
+</html>

@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 1. Look down the first column for who has a lot, and along the top row for what nobody has
 2. Drag a card to any cell. The note says both changes: "Moved to In progress, given to Ana Ferreira"
 3. Press a name to fold that row. It then shows only numbers per column
-4. Point at a cell and press Add task: the new task has that person and status
+4. Point at a cell and press Add task: the new task has that person and status. Add task at the top gives it to nobody, or to Normal when the rows are priorities
 5. Switch Rows to Priority to see the same tasks as High and Normal
 
 ## Behaviour
@@ -37,7 +37,7 @@ Rebuild it with the product's own components.
 - Dropping in another row changes the person (or the priority), in another column the status, in both both. One Undo takes back both
 - A mouse lifts a card after 4 px of movement. A finger holds it for 0.3 seconds first, so a normal swipe still scrolls
 - While you drag, a space of the card's height opens where it will land and the column is tinted. The other cards slide there in 0.18 seconds, or jump with reduced motion
-- A cell shows up to four cards. From five on it shows three and "2 more"
+- A cell shows up to four cards. From five on it shows three and "2 more". A cell you add to opens fully, so a new task is never behind that button
 - The whole board scrolls as one. Cells do not scroll on their own
 - A folded row still takes cards: they land at the top of that cell
 
@@ -69,6 +69,7 @@ The table turns into one list of people. Unassigned is open and everybody else i
 - The fold button says whether it is open
 - Carrying a card announces column, person and place: "In progress, Ana Ferreira, 1 of 2"
 - Column names are headings
+- A card reached by keyboard scrolls clear of the names and column heads that stay in view
 
 ## Wording
 

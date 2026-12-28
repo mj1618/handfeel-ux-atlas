@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - Choices count at once. A typed number counts 0.6 seconds after the last key, or when the field is left, so that typing 12 never shows the price of 1
 - Price: a fixed amount for the type, an amount for each page, $35 a page for each extra language, then support and extras. What costs nothing says "Included"
 - Ready: 10, 15 or 25 working days for the type, one more for every 3 pages, 3 for each extra language, without weekends and the holiday on 26 January. Apps start on 1 February, when the team is free, and the summary says so
-- More than 60 pages gets its message at once, and the amounts that depend on it become dashes
+- More than 60 pages gets its message at once, "Over 60, ask for a quote", in the place of the help line. The fields below do not move, so the next press lands. The amounts that depend on it become dashes
 - Lines keep their order: type, pages, languages, support, extras as listed in the form, tax, total
 - A start date moves the schedule and the ready date. Empty means as soon as the team is free. A weekend or holiday becomes the next working day, and a day before the team is free is refused: "The team is free from Mon 11 Jan"
 - A new customer name typed and left without pressing the list is kept. When only one known name fits, that one is taken
@@ -90,9 +90,9 @@ The summary leaves the page. A bar at the bottom shows the amount, "so far, befo
 
 ## Tested by agents, not by people
 
-- Feel: Trying answers is pleasant, because price and ready date follow at once and stay in view.
-- Reached 8 of 10 goals, 3.4 presses on average, ease 4.8 of 7
-- Easy: The total and the date are in sight while every answer is given, on a phone in the bottom bar; Still needed names what is missing before anything is pressed
-- Hard: A wanted deadline cannot be typed in, only reached by changing answers; On a phone the breakdown is one press away in a sheet
-- Still open: No field for a deadline the customer asked for
+- Feel: Good for finding a price that suits: every answer moves the total and the ready date.
+- Reached 10 of 10 goals, 4.8 presses on average, ease 5.5 of 7
+- Easy: Total and ready date stay in sight, on a phone in the bottom bar; Still needed names what is missing before anything is pressed; A start date moves the whole schedule
+- Hard: A price or deadline somebody asked for cannot be typed, only reached by trying answers; On a phone the lines behind the total are in a sheet
+- Still open: On a screen 360 px wide the message about too many pages takes two lines and moves the fields below by one line
 - Verdict: ship-with-caveats

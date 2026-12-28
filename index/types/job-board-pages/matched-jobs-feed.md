@@ -18,12 +18,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Header as on every layout
 2. Title: "15 jobs for you", and the order in words: best fit first
-3. Card: title, "Fits 5 of 6" at the right, then team, town, pay and closing date in one line
-4. Reasons: first what does not fit, with a warning sign and your own limit beside it. Then what fits. Then questions only the person can answer: "Is this you? You can lift 20 kg"
-5. Buttons: Read the job, Save, and at the far right "Not for me"
-6. At the right "What you want": town, distance, hours from and to, lowest pay, nights, Sundays, and what is known from an earlier application
-7. After the cards: "24 other open jobs, and why they are not above", grouped by reason with counts. Each group opens to the jobs
-8. The job itself reads the same in every layout: title and team; Apply and Save; pay, hours, place and closing date in two rows; one sentence; what you do; what you need, with "good to have" apart; what you get; what happens after you apply, with times
+3. At the right of the title "Email me new ones"
+4. Card: title, "Fits 5 of 6" at the right, then team, town, pay and closing date in one line
+5. Reasons: first what does not fit, with a warning sign and your own limit beside it. Then what fits. Then questions only the person can answer: "Is this you? You can lift 20 kg"
+6. Buttons: Read the job, Save, and at the far right "Not for me"
+7. At the right "What you want": town, distance, hours from and to, lowest pay, nights, Sundays, and what is known from an earlier application
+8. After the cards: "24 other open jobs, and why they are not above", grouped by reason with counts. Each group opens to the jobs
+9. The job itself reads the same in every layout: title and team; Apply and Save; pay, hours, place and closing date in two rows; one sentence; what you do; what you need, with "good to have" apart; what you get; what happens after you apply, with times
 
 ## Flow
 
@@ -41,11 +42,12 @@ Rebuild it with the product's own components. Not tested yet.
 - "Not for me" takes the job out for good. The line stays where the card was until the next change, with Undo, so nothing jumps under the pointer
 - Reasons: too far, pay is too low, wrong hours, not my kind of work. Each may offer one change to what you want, and changes nothing by itself
 - Jobs already applied for are not shown again
+- The alert opens a small form that says what it is for, with an email address and Mondays or the same day. While it is on, the button says so with a tick, and opens the same form with "Turn off"
 - What people want is private. Never pass it on, and say so
 - Never use age, name, address or gaps between jobs, and never show a percentage nobody can explain
 - One job in many towns is one entry: "11 towns", or two names with "or". With a town chosen it shows that town. The town is picked again in the application form, already set to the right one
 - Pay is shown in the unit it is paid in, as a range, plus "About $600 a week before tax, at the lower end" on the job. For comparing, a year is divided by 52 weeks of 38 hours
-- Apply opens one short form: town if there are several, name, email, phone, the CV from last time or none, and an optional reason of 400 characters. After sending, the button becomes "Applied today" and a message offers "Take it back" for six seconds
+- Apply opens one short form: town if there are several, name, email, phone, the CV from last time, another file or none, and an optional reason of 400 characters. A reason that was typed is still there after closing the form. After sending, the button becomes "Applied today" and a message offers "Take it back"; pressing "Applied today" offers it again
 - Back returns to the same place in the list, with the focus on the job that was open. Every job has its own address
 
 ## States
@@ -66,7 +68,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-What you want becomes one line, "Millbrook, 20 km, 15 to 30 hours, $28", with Change, which opens a sheet. The reasons stand in one column. Buttons share one row: Read, bookmark, Not for me.
+"Email me new ones" stays beside the title. What you want becomes one line, "Millbrook, 20 km, 15 to 30 hours, $28", with Change, which opens a sheet. The reasons stand in one column. Buttons share one row: Read, bookmark, Not for me.
 
 ## Accessibility
 

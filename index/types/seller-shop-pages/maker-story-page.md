@@ -9,24 +9,24 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Handmade goods, food and small series, where the way it is made explains the price.
 - Avoid when: The seller resells goods, has no pictures of the work, or people come back often.
 - Gains: Gives a reason for the price; Buyers see a person before they see a shop; Each step shows a thing that is made this way, with Add; Hard to copy for a seller who makes nothing
-- Costs: The slowest way to the goods and the longest page; Needs real pictures and somebody who can write; The same story bores people on their second visit; The rating is a small line, not proof
+- Costs: The slowest way to the goods and the longest page; Needs real pictures and somebody who can write; The same story bores people on their second visit; The rating is a small line, and the reviews come last
 - Seen in: Amazon Handmade: maker profiles with inspiration, way of working and products, Etsy: the About part of a shop, with story, pictures and team
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/maker-story-page.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/maker-story-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/maker-story-page-phone.jpg)
 
 ## Anatomy
 
-1. First screen: picture of the maker at work at the left (55%), and at the right name and place, a headline in the words of the maker, two short paragraphs, the person with role, then "See all 48 things" (filled), Ask a question, Follow, More
+1. First screen: picture of the maker at work at the left (55%), and at the right name and place with the rating and "30 days to return" under it as links, a headline in the words of the maker, two short paragraphs, the person with role, then "See all 48 items" (filled), Ask a question, Follow, More
 2. Four steps, picture and text changing sides: what happens, why it matters to the buyer, and one product "Made this way" with price and Add
 3. Everything for sale: kinds, search, order, grid with four in a row
 4. Three reviews: the newest, the newest low one and one about a repair. "Read all reviews" opens the list in the same place
 5. Repairs, the people, delivery and returns
-6. Bar at the bottom once the first screen is gone: rating, sales, since when, sending time, and "See all 48 things"
+6. Bar at the bottom once the first screen is gone: rating, sales, since when, sending time, and "See all 48 items"
 
 ## Flow
 
 1. Read the headline and the first lines.
-2. Scroll through the steps, or press "See all 48 things" at any time.
+2. Scroll through the steps, or press "See all 48 items" at any time.
 3. Add a thing from the story, or open it.
 4. Read three reviews, then all of them if needed.
 
@@ -41,10 +41,12 @@ Rebuild it with the product's own components. Not tested yet.
 - A product opens over the page with its price, size, delivery dates and the newest and the lowest review of it. Closing returns to the same spot
 - Ask a question opens a window with a subject (the shop, a service or one product) and one text box, and says how fast the shop usually answers. Pressed at a product or service, the subject is already filled in. Sending empty shows "Write your question first" and keeps the window open
 - Follow works at once and turns into a plain "Following" with a tick. Pressing again stops it. More holds Copy link, Delivery and business details, and Report
+- When the list of reviews starts low on the screen or below it, pressing a star bar or "Lowest first" brings it up, so the effect is seen
+- The basket opens at the side with the items, delivery, total, the dates it leaves and arrives, and Go to checkout
 
 ## States
 
-- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January." The same date appears at every product, and the question window says when answers start again
+- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again
 - Sold out: a strip gives the date of the next batch. What can still be bought moves to the front, the rest keeps its price with "Sold out" on the picture, and Add becomes "Tell me"
 - New shop with little to tell: headline, one paragraph, the products as the picture. No steps and no empty places, and the block about the opening day
 - Closed: the strip stands above the picture, the headline is in the past tense, and "Get help with an order" is the filled button. The steps and the bar are gone
@@ -58,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Picture of 250 px on top, then name, headline and text. "See all 48 things" across the full width. In the steps the picture is always above its text. The bar holds the rating and the button.
+Picture of 250 px on top, then name, headline and text. "See all 48 items" across the full width. In the steps the picture is always above its text. The bar holds the rating and the button.
 
 ## Accessibility
 

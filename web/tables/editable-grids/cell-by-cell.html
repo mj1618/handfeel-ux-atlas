@@ -106,7 +106,7 @@
   const rows = RAW.map((r, i) => ({ id: i + 1, name: r[0], opt: r[1], sku: r[2], supplier: r[3], cost: r[4], price: r[5], stock: r[6], low: r[7], status: i === 10 ? 'Draft' : 'Active', online: i !== 10 }));
   const byId = (id) => rows.find((r) => r.id === +id), full = (r) => (r.opt ? `${r.name}, ${r.opt}` : r.name);
   const money = (n) => ui.money(n), cents = (n) => Math.round(n * 100) / 100, esc = ui.escape;
-  const margin = (price, cost) => `${Math.round((1 - cost / price) * 100)}%`.replace('-', '−');
+  const margin = (price, cost) => (price < cost ? 'Loss' : `${Math.round((1 - cost / price) * 100)}%`);
   const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   /* What was typed, as a value or as a reason. "19.50" and "$19.50" set; "+5%", "+1.50" and "-2" count from the value there now. */
   const readPrice = (text, now) => {
@@ -114,6 +114,7 @@
     if (!t) return { why: 'A price is needed. Type one, or press Esc to put it back.' };
     if (!m || (m[3] && !m[1])) return { why: `“${text.trim()}” is not a price. Type it like 19.50.` };
     const n = +m[2], v = cents(!m[1] ? n : now + (m[1] === '-' ? -1 : 1) * (m[3] ? now * n / 100 : n));
+    if (v > 99999) return { why: 'That is more than $99,999. Check the number.' };
     return v > 0 ? { value: v } : { why: 'A price has to be more than zero.' };
   };
   const readCount = (text, now) => {
@@ -122,6 +123,7 @@
     if (/^\d+\.\d+$/.test(t)) return { why: `Whole items only. Type ${Math.floor(+t)} or ${Math.ceil(+t)}.` };
     if (!m) return { why: `“${text.trim()}” is not a number.` };
     const v = !m[1] ? +m[2] : now + (m[1] === '-' ? -1 : 1) * +m[2];
+    if (v > 99999) return { why: 'That is more than 99,999. Check the number.' };
     return v >= 0 ? { value: v } : { why: `There are only ${now}, so ${m[2]} cannot come off.` };
   };
   /* ---- moving between cells and opening one: one cell has the focus, at most one is open ---- */
@@ -208,7 +210,7 @@
   function status() {
     const n = bad.size, s = $('#saved');
     s.innerHTML = n ? `<button class="ui-btn ui-btn--sm ui-btn--danger-quiet" id="gobad">${ui.icon('alert', 'sm')}${n} not saved, show</button>` : waiting && offline ? `${ui.icon('offline', 'sm')}${plural(waiting, 'change')} waiting for a connection` : waiting ? 'Saving' : undo.length ? `${ui.icon('check', 'sm')}All changes saved` : '';
-    $('#undo').disabled = !undo.length;
+    $('#undo').disabled = !undo.length && !n;
   }
   function save(r, k, value, back) {
     const from = r[k]; if (from === value) return;
@@ -260,6 +262,8 @@
     else if (e.target.closest('[data-keep]')) { const td = grid.editor?.td ?? grid.current; const mine = e.target.closest('[data-keep]').dataset.keep; if (grid.editor) grid.cancel(); if (mine) save(rowOf(td), 'price', +mine); hush(); td.focus(); }
   });
   function goBack() {
+    const last = [...bad.keys()].at(-1); // a refused value is the newest thing on the screen: it goes first
+    if (last) { const [id, k] = last.split('.'), r = byId(id), td = cellOf(r, k); bad.delete(last); hush(); paint(td); paint(cellOf(r, 'margin')); status(); td.focus(); return ui.say(`${NAMES[k]} put back`); }
     const u = undo.pop(); if (!u) return; const td = cellOf(u.r, u.k);
     if (u.was) { Object.assign(u.r, u.was); paint(td); } else save(u.r, u.k, u.from, true);
     status(); td.focus(); ui.say(`${NAMES[u.k]} put back`);
@@ -269,7 +273,7 @@
 
   addEventListener('load', () => {
     const quiet = window.parent !== window, price = cellOf(list[2], 'price');
-    if (ui.state === 'default') grid.open(price, '19.50', true);
+    if (['default', 'editing'].includes(ui.state)) grid.open(price, '19.50', true);
     if (ui.state === 'refused') { grid.open(price, '4.20', true); setTimeout(() => { grid.finish(); cellOf(list[2], 'price').focus({ preventScroll: true }); }, 50); }
     if (ui.state === 'locked') { cellOf(list[2], 'cost').focus({ preventScroll: true }); grid.aim(cellOf(list[2], 'cost'), false); tell(cellOf(list[2], 'cost'), `<p>${WHY.cost}</p>`); }
     if (ui.state === 'someone-else') { list[2].price = 19; paint(price); grid.open(price, '19.50', true); tell(price, `<p>Priya set this to $19.00 while you were typing.</p><div class="ui-row"><button class="ui-btn ui-btn--sm" data-keep="19.5">Use my $19.50</button><button class="ui-btn ui-btn--sm" data-keep="">Keep $19.00</button></div>`); }

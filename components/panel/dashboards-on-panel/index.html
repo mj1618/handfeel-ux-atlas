@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant overview on a control panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  body { overflow: hidden; }
+  .dpa { position: fixed; inset: 0; padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: 40px minmax(0, 1fr); gap: 12px 14px; background: var(--surface-2); color: var(--text); font: 15px/1.3 var(--font-ui); font-variant-numeric: tabular-nums; }
+  .dpa button { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .dpa-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; } .dpa h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; } .dpa-top time { font-size: 20px; font-weight: 600; }
+  .dpa-left { position: relative; min-height: 0; }
+  .dpa-all { position: absolute; inset: 0; display: grid; grid-template-rows: 24px repeat(4, minmax(0, 1fr)) 92px; gap: 8px; }
+  .dpa-row, .dpa-heads { display: grid; grid-template-columns: 140px 188px repeat(5, minmax(0, 1fr)); gap: 14px; align-items: center; padding: 0 16px !important; width: 100%; }
+  .dpa-heads { font-size: 14px; color: var(--text-muted); align-items: end; }
+  .dpa .dpa-row { background: var(--surface); border-radius: 6px; } .dpa .at { box-shadow: 0 0 0 3px var(--text); } .dpa button:focus { outline: none; } .dpa button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .dpa-row > span:first-child b { display: block; font-size: 20px; line-height: 26px; }
+  .dpa-st { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; } .dpa-st.p1 { padding: 2px 8px; margin-left: -8px; border-radius: 4px; background: var(--bad); color: var(--bg); font-weight: 700; } .dpa-st.p2 { color: var(--warn); font-weight: 700; } .dpa-st.off { color: var(--text-muted); }
+  .dpa-out b { font-size: 20px; } .dpa-out small { font-size: 14px; color: var(--text-muted); } .dpa-bar { position: relative; display: block; height: 14px; margin: 5px 0 3px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); } .dpa-bar i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--text) 45%, var(--surface)); } .dpa-bar u { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--text); }
+  /* one measurement: the shaded middle is where it should be, the pointer is where it is */
+  .dpa-m { display: block; } .dpa-m em { display: block; font-style: normal; font-size: 16px; line-height: 20px; white-space: nowrap; } .dpa-m small { display: block; font-size: 14px; line-height: 18px; min-height: 18px; white-space: nowrap; }
+  .dpa-band { position: relative; display: block; height: 14px; margin: 3px 0; border-bottom: 2px solid var(--text-muted); } .dpa-band i { position: absolute; left: 30%; right: 30%; top: 0; bottom: 0; background: color-mix(in srgb, var(--info) 28%, var(--surface)); } .dpa-band u { position: absolute; top: -1px; width: 0; height: 0; margin-left: -7px; border: 7px solid transparent; border-top: 13px solid var(--text); border-bottom: 0; }
+  .dpa-m.p1 em, .dpa-m.p1 small { color: var(--bad); font-weight: 700; } .dpa-m.p2 em, .dpa-m.p2 small { color: var(--warn); font-weight: 700; } .dpa-m.p1 u { border-top-color: var(--bad); } .dpa-m.p2 u { border-top-color: var(--warn); } .dpa-m.off { color: var(--text-muted); } .dpa-m.off .dpa-band { border-bottom-style: dashed; }
+  .dpa-utils { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .dpa .dpa-utils button { padding: 8px 16px; background: var(--surface); border-radius: 6px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8px; min-width: 0; } .dpa-utils b { font-size: 16px; }
+  /* alarms: always there, highest first */
+  .dpa-alarms { min-height: 0; display: flex; flex-direction: column; padding: 12px; background: var(--surface); border-radius: 6px; overflow-y: auto; } .dpa h2 { margin: 0 0 8px; font-size: 17px; }
+  .dpa-al { padding: 12px 0; border-top: 1px solid var(--border); } .dpa-al b { display: flex; gap: 9px; align-items: flex-start; font-size: 17px; line-height: 22px; } .dpa-al p { margin: 3px 0 10px 27px; font-size: 15px; } .dpa-al div { display: flex; gap: 8px; margin-left: 27px; }
+  .dpa-al button { min-height: 46px; padding: 0 16px; border-radius: 6px; font-weight: 650; background: var(--surface-2); } .dpa-al .see { background: var(--text); color: var(--bg); } .dpa-al .was { align-self: center; color: var(--text-muted); font-size: 15px; }
+  .dpa-mk { flex: none; width: 18px; height: 18px; margin-top: 2px; } .dpa-mk.p1 { color: var(--bad); } .dpa-mk.p2 { color: var(--warn); } .dpa-mk.p3 { color: var(--info); } .p1 > .dpa-mk { color: inherit; margin: 0; width: 14px; height: 14px; }
+  .dpa-news { margin-top: auto; padding-top: 12px; font-size: 15px; color: var(--text-muted); } .dpa-foot { margin: 10px 0 0; font-size: 14px; color: var(--text-muted); }
+  /* one line, opened over the overview */
+  .dpa-one { position: absolute; inset: 0; padding: 16px 20px 18px; background: var(--surface); border-radius: 6px; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); gap: 14px; transition: opacity var(--dur-1), visibility var(--dur-1); } .dpa-one.shut { opacity: 0; visibility: hidden; } .dpa-one > header { display: flex; align-items: center; gap: 18px; } .dpa-one > header h2 { margin: 0; font-size: 24px; } .dpa .dpa-back { margin-left: auto; min-height: 48px; padding: 0 20px; border-radius: 6px; background: var(--text); color: var(--bg); font-weight: 650; }
+  .dpa-chain { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; } .dpa-chain > div { position: relative; min-height: 78px; padding: 10px 12px; border: 2px solid var(--text-muted); border-radius: 4px; } .dpa-chain > div + div::before { content: ''; position: absolute; right: 100%; top: 50%; width: 26px; margin-right: 2px; height: 3px; background: var(--text-muted); } .dpa-chain b { display: block; font-size: 17px; } .dpa-chain .p1 { background: var(--bad); border-color: var(--bad); color: var(--bg); } .dpa-chain .p2 { border-color: var(--warn); } .dpa-chain .p2 span { color: var(--warn); font-weight: 700; }
+  .dpa-five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; } .dpa-five > div > span { font-size: 14px; color: var(--text-muted); }
+  .dpa-low { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 26px; min-height: 0; } .dpa-low h3 { margin: 0 0 6px; font-size: 16px; } .dpa-low h3 small { font-weight: 400; color: var(--text-muted); font-size: 14px; } .dpa-low ol { margin: 0; padding-left: 20px; font-size: 16px; } .dpa-low li + li { margin-top: 8px; } .dpa-trend { display: grid; grid-template-rows: auto minmax(0, 1fr) 20px; min-height: 0; } .dpa-trend svg { width: 100%; height: 100%; min-height: 0; display: block; } .dpa-trend > span { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); }
+  @media (prefers-reduced-motion: reduce) { .dpa * { transition: none !important; } }
+</style>
+
+<main class="dpa" id="dpa">
+  <header class="dpa-top"><h1>Bottling plant</h1><time id="dpa-time"></time></header>
+  <div class="dpa-left">
+    <section class="dpa-all" id="dpa-all" aria-label="All lines"></section>
+    <section class="dpa-one shut" id="dpa-one" inert></section>
+  </div>
+  <aside class="dpa-alarms" id="dpa-alarms" aria-label="Alarms"></aside>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dpa-' + id), n0 = (n) => Math.round(n).toLocaleString('en-AU');
+  /* what each measurement should be: lowest and highest normal value */
+  const M = [['Speed', 'per min', 100, 130, 0], ['Fill', 'ml', 498, 506, 0], ['Rejects', '%', 0, 1, 1], ['Cooler', '°C', 2, 5, 1], ['Air', 'bar', 5.5, 7, 1]];
+  const L = [
+    { name: 'Line 1', state: 'Running', made: 28400, due: 28000, plan: 48000, v: [119, 502, .4, 3.4, 6.2] },
+    { name: 'Line 2', state: 'Running', made: 25900, due: 26400, plan: 48000, v: [112, 501, .6, 8.6, 6.1] },
+    { name: 'Line 3', state: 'Stopped', made: 19700, due: 26000, plan: 44000, v: [0, 502, .5, 3.8, 6.3], stop: 1 },
+    { name: 'Line 4', state: 'Cleaning', made: 14000, due: 14000, plan: 24000, v: [0, null, null, null, 6.0], clean: 1 },
+  ];
+  const U = [{ name: 'Cooling water', unit: '°C', v: 6.2, lo: 5, hi: 8 }, { name: 'Air supply', unit: 'bar', v: 6.4, lo: 6, hi: 7.5 }, { name: 'Syrup tank', unit: '%', v: 58, lo: 30, hi: 90 }, { name: 'Waste water', unit: 'pH', v: null, lo: 6, hi: 9, last: '7.1 at 2:12 pm' }];
+  let A = [
+    { p: 1, on: 2, t: 'Line 3 stopped', why: 'Capper jammed at 2:31 pm. Nothing is made.' }, { p: 2, on: 1, t: 'Line 2 cooler too warm', why: 'Should be 2 to 5 °C. Rising since 2:24 pm.', at: 3 }, { p: 3, on: 7, t: 'Waste water: no signal', why: 'Last value 7.1 pH at 2:12 pm.' },
+  ];
+  const STEPS = ['Rinser', 'Filler', 'Capper', 'Labeller', 'Packer'];
+  const DO = { 2: ['Clear the caps in the capper.', 'Close its door until it clicks.', 'Start the line from its own panel.'], 1: ['Check that the cooler door is shut.', 'Check that the pump runs.', 'Stop filling if it goes above 10 °C.'], 0: ['Look at the last rejected bottles.', 'Check the camera above the labeller for dirt.'], 3: ['Nothing. Cleaning ends at 3:30 pm.'] };
+  let at = 0, open = false, mins = 881, n = 0, turn = 0, news = '', stamp = 0;
+  const clock = (m = mins) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} pm`;
+  const mark = (p) => `<svg class="dpa-mk p${p}" viewBox="0 0 18 18" role="img" aria-label="${['', 'Urgent', 'Soon', 'Check'][p]}"><path fill="currentColor" d="${['', 'M1 1h16v16H1z', 'M9 1l8.500 16H.5z', 'M9 0l9 9-9 9-9-9z'][p]}"/></svg>`;
+  const pos = (v, lo, hi) => Math.max(4, Math.min(96, 30 + (v - lo) / (hi - lo) * 40)), fmt = (v, i) => (i === 2 || i > 2 ? v.toFixed(1) : Math.round(v));
+  function meter(i, k, full) {
+    const l = L[i], m = M[k], v = l.v[k]; if (v === null || (l.clean && k === 0)) return '<span class="dpa-m off"><em>–</em><span class="dpa-band"><i></i></span><small>Not in use</small></span>';
+    const a = A.find((x) => x.on === i && x.at === k), bad = v < m[2] || v > m[3], hit = a ? a.p : l.stop && k === 0 ? 1 : 0;
+    return `<span class="dpa-m ${hit ? 'p' + hit : ''}"><em>${fmt(v, k)} ${k || full ? m[1] : ''}</em><span class="dpa-band"><i></i><u style="left:${pos(v, m[2], m[3])}%"></u></span><small>${l.stop && k === 0 ? 'Stopped' : bad ? (v > m[3] ? 'Too high' : 'Too low') : ''}</small></span>`;
+  }
+  const state = (i) => { const a = A.filter((x) => x.on === i).sort((x, y) => x.p - y.p)[0], l = L[i]; return `<span class="dpa-st ${a ? 'p' + a.p : l.clean ? 'off' : ''}">${a ? mark(a.p) : ''}${l.state}${l.clean ? ' to 3:30' : a && !l.stop ? ', check' : ''}</span>`; };
+  function output(l) { const d = l.made - l.due, big = Math.abs(d) / l.due > .1; return `<span class="dpa-out"><b>${n0(l.made)}</b> <small>of ${n0(l.plan)}</small><span class="dpa-bar"><i style="width:${l.made / l.plan * 100}%"></i><u style="left:${l.due / l.plan * 100}%"></u></span><small style="${big ? 'color:var(--bad);font-weight:700' : ''}">${Math.abs(d) < 60 ? 'On plan' : `${n0(Math.abs(d))} ${d < 0 ? 'behind' : 'ahead'}`}</small></span>`; }
+  function unit(j) { const u = U[j], a = A.find((x) => x.on === j + 4); return `<b>${u.name}</b><span class="dpa-m ${u.v === null ? 'off' : ''}"><em>${u.v === null ? '–' : `${u.unit === '%' ? Math.round(u.v) : u.v.toFixed(1)} ${u.unit}`}</em><span class="dpa-band"><i></i>${u.v === null ? '' : `<u style="left:${pos(u.v, u.lo, u.hi)}%"></u>`}</span><small style="${a ? 'color:var(--info);font-weight:700' : ''}">${u.v === null ? 'No signal' : ''}</small></span>`; }
+  /* the last hour of what went wrong, or of the speed */
+  const trend = (l, i, w) => Array.from({ length: 61 }, (_, k) => w === 3 ? 3.5 + Math.sin(k / 4) * .15 + Math.max(0, k - 43) * .3 : w === 2 ? (k > 58 ? 2.8 : .4 + Math.sin(k / 3) * .08) : l.clean ? (k > 38 ? 0 : 112) : l.stop && k > 50 ? 0 : 114 + Math.sin(k / 5 + i) * 5 + Math.sin(k * 1.9) * 2);
+  function one() {
+    if (at > 3) { const u = U[at - 4], a = A.find((x) => x.on === at); return `<header><h2>${u.name}</h2><button type="button" class="dpa-back" data-back>All lines</button></header><p style="margin:0;font-size:34px;font-weight:700">${u.v === null ? 'No signal' : `${u.v.toFixed(1)} ${u.unit}`}</p><p style="margin:0;font-size:17px">${u.v === null ? `Last value ${u.last}. ` : ''}Should be ${u.lo} to ${u.hi} ${u.unit}.</p><div style="font-size:17px">${a ? '<b>Do this</b><ol><li>Read the meter by hand, at the outlet.</li><li>Check the cable of the sensor.</li></ol>' : 'Nothing to do.'}</div>`; }
+    const l = L[at], a = A.find((x) => x.on === at), w = a?.at ?? 0, T = trend(l, at, w), top = [150, 0, 4, 10][w], y = (v) => (149 - v / top * 148).toFixed(1), hurt = l.stop ? 2 : a ? (a.at === 3 ? 1 : 3) : -1;
+    return `<header><h2>${l.name}</h2>${state(at)}<button type="button" class="dpa-back" data-back>All lines</button></header>
+      <div class="dpa-chain">${STEPS.map((s, k) => `<div class="${k === hurt ? 'p' + a.p : ''}"><b>${s}</b><span>${l.clean ? 'Cleaning' : l.stop ? ['Waiting', 'Waiting', 'Jammed', 'Empty', 'Empty'][k] : k === hurt ? (a.at === 3 ? 'Cooler too warm' : 'Many rejects') : 'Running'}</span></div>`).join('')}</div>
+      <div class="dpa-five">${M.map((m, k) => `<div><span>${m[0]}, ${k === 2 ? `up to ${m[3]}` : `${m[2]} to ${m[3]}`}</span>${meter(at, k, true)}</div>`).join('')}</div>
+      <div class="dpa-low"><div class="dpa-trend"><h3>${['Bottles per minute', '', 'Rejects in %', 'Cooler in °C'][w]} <small>shaded: where it should be</small></h3><svg viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="The last hour. Now ${fmt(l.v[w], w)}, should be ${M[w][2]} to ${M[w][3]}"><rect x="0" y="${y(M[w][3])}" width="600" height="${y(M[w][2]) - y(M[w][3])}" fill="color-mix(in srgb, var(--info) 28%, var(--surface))"/><path d="M0 149h600" stroke="var(--text-muted)"/><path d="M${T.map((v, k) => `${k * 10} ${y(v)}`).join('L')}" fill="none" stroke="var(--text)" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg><span><span>${clock(mins - 60)}</span><span>Now</span></span></div><div><h3>${a || l.clean ? 'Do this' : 'Nothing to do'}</h3>${a || l.clean ? `<ol>${(l.clean ? DO[3] : DO[at]).map((x) => `<li>${x}</li>`).join('')}</ol>` : 'All values are normal.'}</div></div>`;
+  }
+  function draw() {
+    const f = document.activeElement, key = f?.dataset?.i !== undefined ? `[data-i="${f.dataset.i}"]` : f?.dataset?.seen !== undefined ? `[data-go="${f.dataset.seen}"]` : f?.dataset?.go !== undefined ? `[data-go="${f.dataset.go}"]` : f?.dataset?.back !== undefined ? '[data-back]' : '';
+    $('time').textContent = clock();
+    $('all').innerHTML = `<div class="dpa-heads"><span></span><span>Bottles, | is plan by now</span>${M.map((m, k) => `<span>${m[0]}${k ? '' : ' / min'}</span>`).join('')}</div>${L.map((l, i) => `<button type="button" class="dpa-row ${at === i ? 'at' : ''}" data-i="${i}" tabindex="${at === i ? 0 : -1}"><span><b>${l.name}</b>${state(i)}</span>${output(l)}${M.map((_, k) => meter(i, k)).join('')}</button>`).join('')}<div class="dpa-utils">${U.map((_, j) => `<button type="button" class="${at === j + 4 ? 'at' : ''}" data-i="${j + 4}" tabindex="${at === j + 4 ? 0 : -1}">${unit(j)}</button>`).join('')}</div>`;
+    $('all').inert = open; $('all').style.visibility = open ? 'hidden' : ''; $('one').inert = !open; $('one').classList.toggle('shut', !open); if (open) { $('one').innerHTML = one(); $('one').setAttribute('aria-label', (at < 4 ? L[at] : U[at - 4]).name); }
+    const l = A.slice().sort((x, y) => x.p - y.p);
+    $('alarms').innerHTML = `<h2>${l.length ? `${l.length} ${l.length === 1 ? 'alarm' : 'alarms'}` : 'No alarms'}</h2>${l.map((a) => `<div class="dpa-al"><b>${mark(a.p)}${a.t}</b><p>${a.why}</p><div><button type="button" class="${a.seen ? '' : 'see'}" data-go="${a.on}">Show</button>${a.seen ? `<span class="was">Seen at ${a.seen}</span>` : `<button type="button" data-seen="${a.on}">I have seen it</button>`}</div></div>`).join('') || '<p style="margin:0;font-size:16px">All lines and supplies are where they should be, or stopped on purpose.</p>'}${news ? `<p class="dpa-news">${news}</p>` : ''}`;
+    if (key && document.activeElement === document.body && !hf.preview) document.getElementById('dpa').querySelector(key)?.focus({ preventScroll: true });
+  }
+  const focus = () => { if (!hf.preview) (open ? $('one').querySelector('[data-back]') : $('all').querySelector(`[data-i="${at}"]`))?.focus({ preventScroll: true }); };
+  function show(on, i = at) { at = i; open = on; stamp = performance.now(); draw(); focus(); hf.announce(on ? `${$('one').getAttribute('aria-label')} opened` : 'All lines'); }
+  function step(d) { const to = Math.max(0, Math.min(7, at + d)); if (to === at) return; at = to; draw(); focus(); if (open) hf.announce($('one').getAttribute('aria-label')); }
+  document.getElementById('dpa').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if ('back' in d) { if (performance.now() - stamp > 350) show(false); return; } if (d.i !== undefined) return show(true, +d.i); if (d.go !== undefined) return show(true, +d.go);
+    if (d.seen !== undefined) { const a = A.find((x) => x.on === +d.seen); a.seen = clock(); draw(); hf.announce(`${a.t}: marked as seen. The alarm stays until it is solved.`); }
+  });
+  addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY; while (Math.abs(turn) >= 40) { const d = Math.sign(turn); turn -= d * 40; step(d); } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); return step(d); }
+    if (e.key === 'Escape' && open) return show(false);
+    if (e.key === 'Enter' && document.activeElement === document.body) return show(!open);
+    if (e.key === 'n') { const i = A.findIndex((x) => x.on === 0); if (i < 0) { L[0].v[2] = 2.8; A.push({ p: 2, on: 0, at: 2, t: 'Line 1 rejects too high', why: `Should be under 1 %. Since ${clock()}.` }); hf.announce('New alarm: Line 1 rejects too high'); } else { A.splice(i, 1); L[0].v[2] = .4; news = `${clock()}: Line 1 rejects normal again`; } draw(); }
+  });
+  const base = L.map((l) => l.v.slice());
+  setInterval(() => {
+    if (hf.paused) return; n++;
+    L.forEach((l, i) => { l.v = l.v.map((v, k) => v === null || !base[i][k] ? v : Math.abs(v - base[i][k]) > base[i][k] * .5 ? v : base[i][k] * (1 + Math.sin(n * (.7 + k * .13) + i) * [.012, .001, .06, .008, .008][k])); if (l.v[0]) { l.made += 2; l.due += 2; } else if (l.stop) l.due += 2; });
+    if (n % 20 === 0) mins++;
+    if (n === 90 && L[2].stop) { const l = L[2]; l.stop = 0; l.state = 'Running'; base[2][0] = l.v[0] = 118; A = A.filter((a) => a.on !== 2); news = `${clock()}: Line 3 runs again. The capper was cleared.`; hf.announce('Line 3 runs again'); }
+    draw();
+  }, 1000);
+  at = 2; draw();
+  if (hf.preview) { let k = 0; setInterval(() => { if (!hf.paused && !hf.reducedMotion) { open = k++ % 2 === 0; draw(); } }, 3600); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

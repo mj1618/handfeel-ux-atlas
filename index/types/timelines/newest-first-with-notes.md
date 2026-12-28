@@ -3,7 +3,7 @@
 
 A box on top adds your note or call to the same line as the system events.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers, orders, tickets and deals that several people work on.
@@ -23,14 +23,14 @@ Rebuild it with the product's own components.
 5. System line: icon, bold sentence, quiet detail, time. No box
 6. Team note or call: avatar and a grey card with name, "Team note", time and text
 7. Message from the customer: avatar and a white card with an outline
-8. On your own notes a menu with Edit note and Delete note
+8. On your own notes and calls a menu with Edit and Delete. The words name the thing: "Edit note", "Edit call"
 9. At the bottom "Show 20 earlier" and "11 of 45"
 
 ## Flow
 
 1. Press the box: it grows to three lines and shows its foot
 2. Type and press "Add note": the box empties and closes, the note appears under Today with a tint that fades in 1.8 seconds
-3. Choose Call: the button says "Log call" and a list asks when: Just now, 1 hour ago, Yesterday. The call goes to that time in the line, not to the top
+3. Choose Call: the button says "Log call", the cursor goes back into the box, and a list asks when: Just now, 1 hour ago, Yesterday. The call goes to that time in the line, not to the top
 4. Press a time: the full date, the time zone, how long ago and who or what added it
 5. Edit your note in its card. It then says "Edited"; press that to read what it said before
 6. Delete a note: it goes at once, and a message offers Undo
@@ -45,6 +45,7 @@ Rebuild it with the product's own components.
 - If you write while the filter hides notes, the filter goes back to All activity so you see your note.
 - Notes over 320 characters show 4 lines and "Show more".
 - 11 events at first, 20 more per press.
+- Text you are editing in a card is kept when the list is drawn again, for example after changing the filter. The menu of that card is away until you save or cancel.
 
 ## States
 
@@ -58,7 +59,7 @@ Rebuild it with the product's own components.
 ## Keyboard
 
 - Tab: filter, box, then the events
-- Ctrl or Cmd+Enter in the box: adds the note
+- Ctrl or Cmd+Enter: adds the note, or saves the one being edited
 - Escape in the box: leaves it. An empty box folds up, a box with text stays open
 - Escape while editing: cancels
 - After adding, the focus is on the new note
@@ -100,8 +101,8 @@ The avatar beside the box goes away. In the open box the line about who sees it 
 ## Tested by agents, not by people
 
 - Feel: Reads like a shared notebook. What people wrote stands out from what the system wrote.
-- Reached 8 of 8 goals, 0.3 presses on average, ease 5.8 of 7
-- Easy: Adding a note takes one press, typing and one press, also with the keyboard alone; A double press on Add note adds one note; "Edited" shows the earlier words
-- Hard: A plan is only known if somebody wrote it down, and then without a date; Every time is a stop for the Tab key: 17 stops before the button for more
+- Reached 12 of 14 goals, 0.6 presses on average, ease 5.6 of 7
+- Easy: A note takes one press, typing and one press; A double press on Add note adds one note; A logged call goes to the time it took place, and an edited note shows its earlier words
+- Hard: What comes next is only known because a colleague wrote it down; A bill from July is almost four screens down
 - Still open: Many Tab stops, because each time is a button with the exact date
 - Verdict: ship

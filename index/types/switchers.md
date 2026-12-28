@@ -4,17 +4,19 @@
 Show people which account or company they are in, and let them change it safely.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 83 of 100, which is how likely a normal product needs this. Also called: account menu, user menu, profile menu, avatar menu, org switcher, organization switcher, team switcher, workspace switcher, tenant switcher, store switcher, company switcher, impersonation banner, view as customer, test mode, sandbox banner, sign out.
+8 options, most useful first. Usefulness 83 of 100, which is how likely a normal product needs this. Also called: account menu, user menu, profile menu, avatar menu, org switcher, organization switcher, team switcher, workspace switcher, tenant switcher, store switcher, company switcher, impersonation banner, view as customer, test mode, sandbox banner, sign out, all locations, all stores, multi-store admin, location switcher, scope switcher, organization picker, switch account.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If people sign in at all: **Account menu** (`your-menu`). It holds email, profile and Sign out. It does not change company, so add one of the others.
 - If people belong to two to ten companies: **Workspace dropdown** (`short-list`). The whole list fits in one menu, and the name stays on screen.
+- If one owner or team runs all of them and asks what waits everywhere: **Switcher with All workspaces** (`all-or-one`). One list holds everything, and picking a company narrows it without losing the page.
 - If people look after more than ten: **Searchable workspace switcher** (`find-among-many`). A few letters are quicker than scrolling, and starred or recent ones need none.
 - If pressing the same button means something else here: **Mode banner (test or view-as)** (`marked-mode`). Test data and viewing as a customer must be impossible to miss.
 - If all of them bring in new things all day: **Workspace rail** (`workspace-rail`). It shows where something is new, one press away on a wide screen, two on a phone.
 - If people enter many things for different companies: **Workspace field in the form** (`create-in-field`). Each record says where it goes, so nothing needs switching.
+- If people arrive with several companies and no last one to open: **Workspace picker page** (`picker-page`). One press on a large row at sign-in. Pair it with a dropdown for changes later.
 
 ## Compare
 
@@ -24,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Workspace dropdown | The company name | Two to ten | Two | No | Name always on screen | Sheet from the bottom |
 | Mode banner (test or view-as) | A switch, then Leave | One special mode | One to leave, no company change | No | Strongest: band, edge and words | Band in two lines |
 | Searchable workspace switcher | The name, then letters | Ten to thousands | Two, or letters and Enter | Yes, when opened | Town beside equal names | Tall sheet with search |
+| Switcher with All workspaces | All, or one company | Two to dozens, same owner | Two | Yes, all in one list | Weaker: company named on every record | Company on every row |
 | Workspace picker page | A row on a full page | Two to about fifty | Two, lands on Home | No | Chosen on purpose every time | Same page, full width |
 | Workspace field in the form | A field in the form | Two to dozens | Two, per record | One list for all | Place named on the button | Save button names the place |
 | Workspace rail | A picture in the strip | Three to ten | One, on a phone two | Yes, always | Weak: two letters until hover | Drawer with names and counts |
@@ -32,7 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Account menu (`your-menu`)
 
-Press your picture for your profile, theme, notifications and Sign out. Best for: Every product people sign in to. Build this one first. Avoid when: The settings belong to the company, not to the person. Group those apart or keep them in settings. In the test: Calm and familiar. It answers who am I and lets me sign out. It says little about which company this is.
+Press your picture for your profile, theme, notifications and Sign out. Best for: Every product people sign in to. Build this one first. Avoid when: The settings belong to the company, not to the person. Group those apart or keep them in settings. In the test: Calm and familiar. Who am I and signing out take one or two presses. It does not lead to another company.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/your-menu.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/your-menu.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/your-menu-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/your-menu.html)
 
 ### 2. Workspace dropdown (`short-list`)
@@ -42,27 +45,32 @@ Press the company name, pick another, and stay on the same page. Best for: Two t
 
 ### 3. Mode banner (test or view-as) (`marked-mode`)
 
-A coloured band and edge say you are in test mode or viewing as a customer. Best for: Test data, viewing as a customer, an old version: places where pressing means something else than usual. Avoid when: All places are equal. A band that is always there is no longer seen. It does not change company: use it on top of a dropdown. In the test: Impossible to miss. Band, edge and words say it is not the real thing, and Leave is always there.
+A coloured band and edge say you are in test mode or viewing as a customer. Best for: Test data, viewing as a customer, an old version: places where pressing means something else than usual. Avoid when: All places are equal. A band that is always there is no longer seen. It does not change company: use it on top of a dropdown. In the test: Impossible to miss: band, edge and words. Leave is always in the same place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/marked-mode.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/marked-mode.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/marked-mode-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/marked-mode.html)
 
 ### 4. Searchable workspace switcher (`find-among-many`)
 
-Type two letters to find one of many companies, or pick a starred or recent one. Best for: Accountants, agencies, support teams and groups with more than about ten workspaces. Avoid when: There are fewer than ten. Then the search field only stands in the way of the list. In the test: As quick with 64 as with four. Starred and recent ones cover most moves, letters do the rest.
+Type two letters to find one of many companies, or pick a starred or recent one. Best for: Accountants, agencies, support teams and groups with more than about ten workspaces. Avoid when: There are fewer than ten. Then the search field only stands in the way of the list. In the test: As quick with 64 as with four. Recent and starred ones cover most moves, letters do the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/find-among-many.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/find-among-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/find-among-many-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/find-among-many.html)
 
-### 5. Workspace picker page (`picker-page`)
+### 5. Switcher with All workspaces (`all-or-one`)
 
-After sign-in, a full page asks which company to open. Best for: The first page after sign-in for people with several workspaces, and for links that do not say which one. Avoid when: Nearly everybody has one workspace, or always opens the same. Then open the last one straight away. In the test: A clear start: large rows, nothing else to do. Later it is a detour, because every change ends on Home.
+Start with all companies in one list, or pick one to narrow the same page. Best for: One owner or team with several shops, sites or brands, who asks every morning what waits in any of them. Avoid when: The workspaces must stay apart, such as clients of different owners who may not see each other. Then nothing should ever show them together. In the test: One list answers what waits anywhere. It asks for the company at the moment it matters.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/all-or-one.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/all-or-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/all-or-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/all-or-one.html)
+
+### 6. Workspace picker page (`picker-page`)
+
+After sign-in, a full page asks which company to open. Best for: The first page after sign-in for people with several workspaces, and for links that do not say which one. Avoid when: Nearly everybody has one workspace, or always opens the same. Then open the last one straight away. In the test: A clear start: large rows and nothing else to do. Later it is a detour, because every change ends on Home.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/picker-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/picker-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/picker-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/picker-page.html)
 
-### 6. Workspace field in the form (`create-in-field`)
+### 7. Workspace field in the form (`create-in-field`)
 
-No switching: each new bill has a Company field that says where it is saved. Best for: Creating things for several companies in one go, such as a pile of bills, posts or tasks. Avoid when: Most work is reading and following up inside one company. Then switch the whole app. In the test: The save button names the company, so the costly mistake is visible at the moment it counts.
+No switching: each new bill has a Company field that says where it is saved. Best for: Creating things for several companies in one go, such as a pile of bills, posts or tasks. Avoid when: Most work is reading and following up inside one company. Then switch the whole app. In the test: The save button names the company, so the costly mistake is visible when it counts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/create-in-field.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/create-in-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/create-in-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/create-in-field.html)
 
-### 7. Workspace rail (`workspace-rail`)
+### 8. Workspace rail (`workspace-rail`)
 
-All your companies stay in a strip at the left, with a count of what is new in each. Best for: Three to about ten workspaces that are all live at the same time, such as chat, support and inboxes. Avoid when: People stay in one workspace for hours, or have more than ten. The strip costs width and shows only initials. In the test: Fastest for going back and forth: one press, and each company is as you left it. The letters need learning.
+All your companies stay in a strip at the left, with a count of what is new in each. Best for: Three to about ten workspaces that are all live at the same time, such as chat, support and inboxes. Avoid when: People stay in one workspace for hours, or have more than ten. The strip costs width and shows only initials. In the test: Fastest for going back and forth on a wide screen. The letters need learning.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/workspace-rail.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/workspace-rail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/workspace-rail-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/workspace-rail.html)
 
 ## Pitfalls
@@ -77,38 +85,41 @@ All your companies stay in a strip at the left, with a count of what is new in e
 - Viewing as a customer still sends mails, marks messages as read or counts as their visit.
 - Sign out next to an often used row, or without asking when typed work would be lost.
 - Two companies whose pictures show the same initials, in a place where only the picture is visible.
+- An All view that quietly picks a company when something is created, or adds up two currencies as one figure.
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Two to ten companies, changed now and then: **Workspace dropdown**. All five goals reached, two presses for every move, and you stay on the same page. The best start for most products.
-- Best for More than ten companies: **Searchable workspace switcher**. The same two presses with 64 companies. Typing nor gee left exactly one of two with the same name.
-- Best for Going back and forth all day, with news in all of them: **Workspace rail**. One press there and one press back on a wide screen, and each kept its page. On a phone it needs two, like the dropdown.
-- Best for Entering many bills, posts or tasks for several companies: **Workspace field in the form**. The save button names the company, typed things stay when it changes, and a wrong one was moved in two presses.
+- Best for Two to ten companies, changed now and then: **Workspace dropdown**. Two presses to the right one of two equal names, on the same page, and a half typed invoice was one press away. The best start for most products.
+- Best for One owner of several companies who asks what waits in any of them: **Switcher with All workspaces**. Nothing to open one by one: 8 overdue in 4 companies in one list. Two presses narrow it, and page and filter stay.
+- Best for More than ten companies: **Searchable workspace switcher**. The same two presses with 64 companies. Typing northside and Enter opened the other one of two equal names.
+- Best for Entering many bills for several companies: **Workspace field in the form**. Two presses change the company and what was typed stays. The save button names the place, and a wrong one can be moved.
+- Best for Going back and forth all day, with news in all of them: **Workspace rail**. One press there and one back on a wide screen. On a phone it needs two, like the dropdown.
 - Best for Choosing at sign-in: **Workspace picker page**. One press, with town and last visit in view. Weaker later: every change ends on Home.
-- Best for Test data, or looking as a customer: **Mode banner (test or view-as)**. One press to get out from any page. It does not change company, so two of five goals were out of reach.
-- Best for Who am I, and signing out: **Account menu**. Tells two logins of one person apart, and saved the open draft before signing out. It did not lead to another company.
+- Best for Test data, or looking as a customer: **Mode banner (test or view-as)**. Clear at a glance, and one press to get out. It does not change company, so add a dropdown.
+- Best for Who am I, and signing out: **Account menu**. The only one that signs you out, in two presses, and it saved the open draft first. It does not change company.
 
 Goals:
-1. Before I touch anything: whose figures am I about to change?
-2. Carry on in the decorating firm I also look after, and be sure I got there.
-3. Hard: two of them are called the same. Get me into the other one, not its twin.
-4. That was the wrong one. Put me back where I was.
-5. I was halfway through typing something when I had to move. Do not lose it.
+1. Whose books am I looking at right now? Tell me without pressing anything.
+2. Hard: get me into the other cafe, the one with the same name, and be sure it is not this one.
+3. Take me back to where I was.
+4. I am halfway through typing something and it must end up with the right business, not lost.
+5. A colleague borrows my laptop. Make sure they cannot see my things.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Account menu | 4/5 | 1.8 | 4/5 | 4.6 | 4/5 | 1.8 | 4/5 | 4.6 | 2 |
-| Workspace dropdown | 5/5 | 1.8 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 6.6 | 0 |
-| Mode banner (test or view-as) | 3/5 | 1 | 3/5 | 4.2 | 3/5 | 1.2 | 3/5 | 4 | 4 |
-| Searchable workspace switcher | 5/5 | 1.8 | 5/5 | 6.4 | 5/5 | 1.8 | 5/5 | 6.4 | 0 |
-| Workspace picker page | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 6 | 0 |
-| Workspace field in the form | 5/5 | 1.6 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 6.4 | 0 |
-| Workspace rail | 5/5 | 1 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 6.2 | 0 |
+| Account menu | 4/5 | 1.2 | 4/5 | 4.8 | 4/5 | 1.2 | 4/5 | 4.8 | 2 |
+| Workspace dropdown | 4/5 | 1.6 | 4/5 | 5.8 | 4/5 | 1.6 | 4/5 | 5.8 | 2 |
+| Mode banner (test or view-as) | 3/5 | 0.6 | 3/5 | 4.6 | 3/5 | 1 | 3/5 | 4.6 | 4 |
+| Searchable workspace switcher | 4/5 | 1.6 | 4/5 | 5.6 | 4/5 | 1.6 | 4/5 | 5.6 | 2 |
+| Switcher with All workspaces | 4/5 | 1.6 | 4/5 | 5.4 | 4/5 | 1.6 | 4/5 | 5.4 | 2 |
+| Workspace picker page | 5/5 | 1.4 | 5/5 | 5.8 | 5/5 | 1.4 | 5/5 | 5.8 | 0 |
+| Workspace field in the form | 4/5 | 1.4 | 4/5 | 5.8 | 4/5 | 1.4 | 4/5 | 5.8 | 2 |
+| Workspace rail | 4/5 | 0.8 | 4/5 | 5.2 | 4/5 | 1.8 | 4/5 | 5.4 | 2 |
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md)
+[App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md), [App home pages](https://mj1618.github.io/handfeel-ui-library/index/types/app-home-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Menus](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [People and avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [Team members and invitations](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [Dashboards](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=switchers. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.json

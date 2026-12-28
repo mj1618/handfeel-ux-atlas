@@ -4,7 +4,7 @@
 Show what has happened to something, and what comes next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-7 options, most useful first. Usefulness 76 of 100, which is how likely a normal product needs this. Also called: activity feed, activity log, history, event log, activity stream, audit trail, case history, vertical timeline, customer timeline, order timeline, milestones, chronology.
+8 options, most useful first. Usefulness 76 of 100, which is how likely a normal product needs this. Also called: activity feed, activity log, history, event log, activity stream, audit trail, case history, vertical timeline, customer timeline, order timeline, milestones, chronology, waiting time, time in status, elapsed time between events.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If machines write most of the events: **Timeline with collapsed repeats** (`repeats-folded`). Forty location updates take one line, and the one problem between them is still seen.
 - If the history has more than about 30 events of three or more kinds: **Timeline with type tabs** (`several-kinds-in-tabs`). One press leaves only payments, or only messages, and keeps the place in time.
 - If there are few events and the gaps between the dates matter: **Horizontal timeline** (`horizontal-timeline`). Distance shows time. A vertical list gives a day and a year the same space.
+- If a complaint, claim or job is late and somebody asks why: **Timeline with waiting times** (`waiting-times`). It says how long each wait was, who it was waiting for, and whose turn it is now.
+- If one email or call belongs to a customer, an order and an invoice at once: **Shared event across timelines** (`one-thing-many-histories`). It is one event with links, so nobody files copies, and one press opens the order it is about.
 
 ## Compare
 
@@ -26,13 +28,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Timeline with collapsed repeats | Hides noise, keeps problems | Hundreds a day | Newest first | Open a group | Very good | Medium: grouping rules |
 | Timeline with type tabs | Shows one kind in one press | 30 to 1,000 events | Newest first | Switch kind, jump to month | Good, tabs scroll sideways | Medium: keeping the place |
 | Horizontal timeline | Shows gaps between dates | Milestones, 3 to 15 per view | Left to right | Zoom, step through | Weak: dots without labels | Large: labels must not collide |
+| Timeline with waiting times | Shows why it took so long | One case, 5 to 30 events | Newest first | See whose days, correct a wait | Good, bands wrap to two lines | Medium: needs true statuses |
 | Shared event across timelines | One event, no copies | Mail and calls about several records | Newest first | Follow links, refile | Works, fewer events per screen | Large: links between records |
 
 ## Options
 
 ### 1. Basic vertical timeline (`vertical-timeline`)
 
-Events run down a line, each with what happened and when. Best for: Order history, delivery history, account history: anything that is only read. Avoid when: People need to add notes or find one event among hundreds. In the test: Plain and quick to read. It answers "what happened?" and has nothing to say about what comes next.
+Events run down a line, each with what happened and when. Best for: Order history, delivery history, account history: anything that is only read. Avoid when: People need to add notes or find one event among hundreds. In the test: Plain and quick. It says what happened and nothing about what comes next.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/vertical-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/vertical-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/vertical-timeline.html)
 
 ### 2. Activity timeline with notes (`newest-first-with-notes`)
@@ -42,17 +45,17 @@ A box on top adds your note or call to the same line as the system events. Best 
 
 ### 3. Timeline with upcoming events (`next-above-past`)
 
-Planned events stand above a Now line and move below it when done. Best for: Records with calls, visits, deliveries and due dates: sales, care, bookings, projects. Avoid when: Nothing is ever planned, or people plan across many records: use a task list. In the test: The Now line makes sense at once. It is the only list that gives a clear answer about what is still to come.
+Planned events stand above a Now line and move below it when done. Best for: Records with calls, visits, deliveries and due dates: sales, care, bookings, projects. Avoid when: Nothing is ever planned, or people plan across many records: use a task list. In the test: The Now line makes sense at once. The nearest task stands right above it, with a button to finish it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/next-above-past.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/next-above-past-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/next-above-past.html)
 
 ### 4. Timeline with collapsed repeats (`repeats-folded`)
 
-The same event many times in a row becomes one line with a count. Best for: Histories written by machines: tracking, syncs, reminders, email opens. Avoid when: There are few events, or every single entry matters: use a log. In the test: Calm. 64 events read like 17, and the stop between 35 location updates is still the first thing seen.
+The same event many times in a row becomes one line with a count. Best for: Histories written by machines: tracking, syncs, reminders, email opens. Avoid when: There are few events, or every single entry matters: use a log. In the test: Calm. 64 events read like 17, and the one delay stands out between the location updates.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/repeats-folded.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/repeats-folded.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/repeats-folded-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/repeats-folded.html)
 
 ### 5. Timeline with type tabs (`several-kinds-in-tabs`)
 
-Tabs show only messages, orders, money or files, and keep your place in time. Best for: Long customer or patient histories with three to six kinds of events. Avoid when: There are under 30 events, or one kind only. In the test: Quick for one kind of thing. You land at the same date after changing the tab, and a thin line says so.
+Tabs show only messages, orders, money or files, and keep your place in time. Best for: Long customer or patient histories with three to six kinds of events. Avoid when: There are under 30 events, or one kind only. In the test: The quickest way into the past: one press, and the right kind of event from March to December is on one or two screens.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/several-kinds-in-tabs.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/several-kinds-in-tabs.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/several-kinds-in-tabs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/several-kinds-in-tabs.html)
 
 ### 6. Horizontal timeline (`horizontal-timeline`)
@@ -60,9 +63,14 @@ Tabs show only messages, orders, money or files, and keep your place in time. Be
 Events sit left to right on a date scale, so gaps between them are visible. Best for: Milestones of an order, contract or project, and a year at a glance. Avoid when: Events have long texts, or there are dozens a day: use a vertical one. In the test: Shows the rhythm of a customer in one picture. Good for dates and gaps, poor for detail.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/horizontal-timeline.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/horizontal-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/horizontal-timeline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/horizontal-timeline.html)
 
-### 7. Shared event across timelines (`one-thing-many-histories`)
+### 7. Timeline with waiting times (`waiting-times`)
 
-One email or call shows on several records, with links to each of them. Best for: Mail and calls that concern a customer, a person, an order and an invoice at once. Avoid when: Each event has exactly one owner. In the test: Links do real work: one press from an event to the full story of its order, and one press back to the same place.
+New idea, not seen in a product yet. Between events it says how long nothing happened, and who it was waiting for. Best for: Complaints, claims, repairs, building jobs and late orders, where the question is why it took so long. Avoid when: Statuses are not kept up to date, or nobody waits for anybody: then a plain vertical timeline is enough. In the test: Answers "why did it take so long?" straight away. The idea held up: no other option could name the longest wait and who it was for.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/waiting-times.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/waiting-times.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/waiting-times-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/waiting-times.html)
+
+### 8. Shared event across timelines (`one-thing-many-histories`)
+
+One email or call shows on several records, with links to each of them. Best for: Mail and calls that concern a customer, a person, an order and an invoice at once. Avoid when: Each event has exactly one owner. In the test: The links do real work: one press from an event to the full story of its order, and one press back to the same place.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/one-thing-many-histories.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/one-thing-many-histories.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/one-thing-many-histories-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/one-thing-many-histories.html)
 
 ## Pitfalls
@@ -77,37 +85,43 @@ One email or call shows on several records, with links to each of them. Best for
 - A correction overwrites the past. Mark it as edited and keep the old text.
 - The timeline is the only place that says what must be done today.
 - Saying "No activity" when loading has failed.
+- Days are counted for a turn that nobody recorded. Say "not known" instead of guessing whose fault a wait was.
 
 ## Test results
 
-agent-driven browser session, same goals on every option; scrolling is not counted as a press, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option; scrolling is not counted as a press; the basic timeline was used in its page form, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for People ask what is still to come: **Timeline with upcoming events**. The only option that gave day, hour and days to go without a press at both widths. The plain vertical timeline did not answer it, and four others had it only in a note.
-- Best for Reading what happened, on any screen: **Basic vertical timeline**. Last event and delay found with 0 presses at 1280 and 390 px, with the least to build.
-- Best for A team that leaves remarks on a record: **Activity timeline with notes**. Notes and emails stand out as cards, and a note was added with the keyboard alone.
-- Best for Histories full of automatic updates: **Timeline with collapsed repeats**. 64 events took 17 lines, and the one delay stayed visible on the first screen.
-- Best for Looking up one kind of thing in a long history: **Timeline with type tabs**. One press on Money put the payments from November to July on one screen. A question about two kinds took two presses.
-- Best for Seeing gaps, dates and plans on a wide screen: **Horizontal timeline**. The next delivery and its date were seen without a press at 1280 px. At 390 px the hard goal took 3 presses, the most of all.
-- Best for One event that belongs to several records: **Shared event across timelines**. One press went from an event to the order it belongs to, and Back returned to the same event.
+- Best for People ask what to do next: **Timeline with upcoming events**. The only one that gave the next task with its hour and a button to finish it, without a press at 1280 and 390 px. In four others it was only in a note, in the plain timeline not at all.
+- Best for Reading what happened, on any screen: **Basic vertical timeline**. Delivery, deposit and delay were found with 0 presses at both widths, all on the first screen, with the least to build.
+- Best for A team that leaves remarks on a record: **Activity timeline with notes**. The only one where word could be left for a colleague: 2 presses and the typing, at both widths.
+- Best for Finding one kind of thing in a long history: **Timeline with type tabs**. The bill from July took 1 press and no scrolling. The lists needed 1 or 2 presses and 2 to 5 screens of scrolling.
+- Best for Histories full of automatic updates: **Timeline with collapsed repeats**. 64 events took 17 lines, and the one delay stayed on the first screen at both widths.
+- Best for Explaining why something took so long: **Timeline with waiting times**. The only one that answered the hard goal: 7 days, waiting for us, without a press. In all others the dates had to be compared, and nobody was named.
+- Best for Seeing dates, gaps and plans on a wide screen: **Horizontal timeline**. At 1280 px the next delivery took 0 presses and the July payment 2. At 390 px the same payment took 7.
+- Best for One event that belongs to several records: **Shared event across timelines**. One press went from the delivery to its order, where the delay was, and one press back to the same event.
 
 Goals:
-1. What was the very last thing that took place with these people?
-2. Did the furniture get there, and did anything hold it up?
-3. What do we still have to bring them, and on which day?
-4. Hard: some weeks ago they bought something else. What was it, and have they settled the bill?
+1. When did the goods reach the buyer, and who took them?
+2. What is the next thing we have to do for them, and when?
+3. What sum have they put down so far, and on which day?
+4. Did something go wrong on the trip, and how much time was lost?
+5. Hard: which pause between two steps was the longest, and who was everybody held up by?
+6. Go back to the middle of the year: did they settle that bill in time?
+7. Leave word for a colleague about what the buyer just told you.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Basic vertical timeline | 3/4 | 0.3 | 3/4 | 5.5 | 3/4 | 0.3 | 3/4 | 5.5 | 0 |
-| Activity timeline with notes | 4/4 | 0.3 | 4/4 | 6 | 4/4 | 0.3 | 4/4 | 5.5 | 0 |
-| Timeline with upcoming events | 4/4 | 0.3 | 4/4 | 6.3 | 4/4 | 0.3 | 4/4 | 5.5 | 0 |
-| Timeline with collapsed repeats | 4/4 | 0.3 | 4/4 | 6 | 4/4 | 0.3 | 4/4 | 6 | 0 |
-| Timeline with type tabs | 4/4 | 0.5 | 4/4 | 6 | 4/4 | 0.5 | 4/4 | 5.8 | 0 |
-| Horizontal timeline | 3/4 | 0.5 | 3/4 | 5.5 | 3/4 | 1 | 3/4 | 4.5 | 0 |
-| Shared event across timelines | 4/4 | 0.5 | 4/4 | 5.5 | 4/4 | 0.5 | 4/4 | 5 | 0 |
+| Basic vertical timeline | 4/7 | 0.3 | 4/7 | 4.6 | 4/7 | 0.3 | 4/7 | 4.6 | 0 |
+| Activity timeline with notes | 6/7 | 0.6 | 6/7 | 5.7 | 6/7 | 0.6 | 6/7 | 5.4 | 0 |
+| Timeline with upcoming events | 5/7 | 0.4 | 5/7 | 5.1 | 5/7 | 0.4 | 5/7 | 4.3 | 2 |
+| Timeline with collapsed repeats | 5/7 | 0.1 | 5/7 | 4.7 | 5/7 | 0.1 | 5/7 | 4.3 | 0 |
+| Timeline with type tabs | 5/7 | 0.1 | 5/7 | 5.1 | 5/7 | 0.1 | 5/7 | 5 | 0 |
+| Horizontal timeline | 5/7 | 0.4 | 5/7 | 5.3 | 5/7 | 1.3 | 5/7 | 4.3 | 1 |
+| Timeline with waiting times | 5/7 | 0.7 | 5/7 | 4.7 | 5/7 | 0.7 | 5/7 | 4.4 | 2 |
+| Shared event across timelines | 5/7 | 0.3 | 5/7 | 4.6 | 5/7 | 0.3 | 5/7 | 4.1 | 0 |
 
 ## Often used with it
 
-[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
+[Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ui-library/index/types/shop-orders-screen.md), [Accounting screens](https://mj1618.github.io/handfeel-ui-library/index/types/accounting-screen.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ui-library/index/types/comments.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=timelines. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.json

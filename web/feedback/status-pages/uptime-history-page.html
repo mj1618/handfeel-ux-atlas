@@ -200,7 +200,7 @@ const show = (o, focus = true) => { open = o; hideTip(); draw(); if (o && focus)
 const hideTip = () => { $('.tip')?.remove(); };
 hist.addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]'), el = e.target.closest('.strip');
-  if (e.target.closest('[data-shut]')) { const s = open.s; open = null; draw(); strip(s).focus(); } else if (go) show({ s: open.s, i: +go.dataset.go }); else if (el) { const h = hit(el, e.clientX, e.pointerType === 'touch' ? 16 : 3); show(open && open.s === h.s && open.i === h.i ? null : h); }
+  if (e.target.closest('[data-shut]')) { const s = open.s; open = null; draw(); strip(s).focus(); } else if (go) show({ s: open.s, i: +go.dataset.go }); else if (el) { const h = hit(el, e.clientX, e.pointerType === 'touch' ? 16 : 3); show(open && open.s === h.s && open.i === h.i ? null : h); strip(h.s).focus(); }
 });
 hist.addEventListener('pointermove', (e) => { const el = e.target.closest('.strip'); if (!el || e.pointerType === 'touch') return hideTip(); const h = hit(el, e.clientX, 3), r = el.getBoundingClientRect(); let t = $('.tip'); if (!t || t.parentNode !== el) { hideTip(); t = document.createElement('span'); t.className = 'tip'; el.append(t); }
   t.textContent = `${day(D0 + h.i * 864e5, SYD, true)}: ${dayOf(h.s, h.i).say}`; const half = t.offsetWidth / 2; t.style.left = `${Math.max(half, Math.min(r.width - half, (h.i - N + range + .5) * r.width / range))}px`; });

@@ -193,7 +193,7 @@ document.addEventListener('click', (e) => {
   if (ev) { pick = ev.dataset.id; if (ev.dataset.old !== undefined) { const q = parts(works().find((x) => x.id === pick).a, off()); month = q.y * 12 + q.m; } draw(); $(`.ev[data-id="${pick}"]:not([data-old])`).focus(); ui.say($('#panel h2').textContent + ', ' + $('#panel .when').textContent); }
   if (ics) { const p = works().find((x) => x.id === ics.dataset.ics); download(`harrow-${p.id}.ics`, 'text/calendar', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Harrow//Status//EN', 'BEGIN:VEVENT', `UID:${p.id}@status.harrow.example`, `DTSTAMP:${stamp(NOW)}`, `DTSTART:${stamp(p.a)}`, `DTEND:${stamp(p.b)}`, `SUMMARY:Harrow: ${short(p.off).replace(/,/g, '\\,')} off`, `DESCRIPTION:${(p.stops + ' ' + p.keeps).replace(/,/g, '\\,')}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')); ui.toast(`harrow-${p.id}.ics saved. Open it to add the time to your calendar`); }
 });
-const step = (n) => { month += n; draw(); }; $('#prev').onclick = () => step(-1); $('#nextm').onclick = () => step(1);
+const step = (n) => { month += n; draw(); if ($('#nextm').disabled) $('#prev').focus(); if ($('#prev').disabled) $('#nextm').focus(); }; $('#prev').onclick = () => step(-1); $('#nextm').onclick = () => step(1);
 $('#zone').onchange = (e) => { zone = +e.target.value; month = null; draw(); }; $('#svc').onchange = (e) => { only = e.target.value; month = null; draw(); };
 function state() {
   // While the work of 3 January is under way, the card trouble of 28 December is the last problem.

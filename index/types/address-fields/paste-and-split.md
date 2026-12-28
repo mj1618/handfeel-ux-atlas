@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Staff who take orders by email, phone notes or chat and copy addresses all day
 - Avoid when: Customers type their own address, for whom the browser fills it in
 - Gains: One paste instead of seven; Works without an address service; Nothing is lost: what found no place is listed
-- Costs: The split is a guess, and somebody has to look at it; Takes more room than a form alone; Rules for every country take work
+- Costs: The split is a guess, and somebody has to look at it; Takes more room than a form alone; Rules for every country take work; Copies mistakes as they are: a wrong postcode in the email goes into the order
 - Seen in: Pirate Ship
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/paste-and-split.html (add `?state=empty`, `?state=two-addresses`, `?state=incomplete`, `?state=nothing-found`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/paste-and-split.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/paste-and-split-phone.jpg)
@@ -26,15 +26,15 @@ Rebuild it with the product's own components. Not tested yet.
 1. Copy the text from the mail, greeting and all, and paste it
 2. The fields fill in at once. The used words are shaded in the text
 3. Look at the fields. Focus one and its words light up in the text
-4. Add to on a leftover line: choose Delivery note, Company, Flat, Name or Town
+4. Add to on a leftover line: choose Delivery note, Company, Address, Flat, Name or Town
 5. Save address
 
 ## Behaviour
 
-- Splits again after every change of the text. A field that was changed by hand is left alone
+- Splits again after every change of the text. A field that was changed by hand is left alone, until a new text is pasted over the old one
 - Pasting works anywhere on the page, also when no field has the focus
 - A whole address pasted into a single field is split as well: it has a line break or two commas
-- Order of reading: postcode, phone, flat and street first, by their pattern. Then the line after the street is the town, the lines before it are name and company
+- Order of reading: postcode, phone, flat and street first, by their pattern. Then the line after the street is the town, the lines before it are name and company. If no street is recognised, as in Plot 3, Orchard Way, the last line before the postcode is the town and the one before it the address
 - Greetings and lines ending in a colon are not listed. Everything else without a place is
 - The postcode is written properly: ax42ln becomes AX4 2LN
 - Two addresses in one text: a choice on top, Flat 5, 14 Mill Lane or 2nd floor, 51 High Street. The first is selected

@@ -220,8 +220,10 @@
     if (o.width) el.style.minWidth = `${b.width}px`;
     const gap = 4, s = shown.get(el), under = innerHeight - b.bottom - gap - 8, over = b.top - gap - 8, was = el.scrollTop;
     if (el.uiMax) { el.style.maxHeight = ''; el.uiMax = false; }
+    // Held in place by the page's own CSS, as a sheet on a phone: its height is not ours to change.
+    const ease = el.style.transition; el.style.transition = 'none'; el.style.top = '-9999px'; const held = getComputedStyle(el).top !== '-9999px'; el.style.transition = ease;
     // When it fits on neither side, a list that scrolls gets shorter instead of covering its own button.
-    if (!o.at && !o.side && el.offsetHeight > Math.max(under, over) && Math.max(under, over) > 120 && !el.style.maxHeight && /auto|scroll/.test(getComputedStyle(el).overflowY)) { el.style.maxHeight = `${Math.floor(Math.max(under, over))}px`; el.uiMax = true; }
+    if (!held && !o.at && !o.side && el.offsetHeight > Math.max(under, over) && Math.max(under, over) > 120 && !el.style.maxHeight && /auto|scroll/.test(getComputedStyle(el).overflowY)) { el.style.maxHeight = `${Math.floor(Math.max(under, over))}px`; el.uiMax = true; }
     if (el.scrollTop !== was) el.scrollTop = was;
     const w = el.offsetWidth, h = el.offsetHeight;
     let x = o.align === 'end' ? b.right - w : b.left, y = b.bottom + gap;
@@ -554,11 +556,15 @@
   /** Today, or <html data-today="2026-12-28"> so that a demo always shows the same day. */
   const today = () => fromIso(html.dataset.today) ?? (() => { const n = new Date(); return day(n.getFullYear(), n.getMonth(), n.getDate()); })();
   const dateText = (d, year = true) => (d ? `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}` : '');
-  /** '28 Dec', '28/12/26', '2026-12-28', 'today', 'tomorrow', 'fri', '+7', 'in 3 weeks'. Day first. null when it makes no sense.
+  /** '28 Dec', '28/12/26', '2026-12-28', 'wed 23 june', 'today', 'tomorrow', 'fri', '+7', 'in 3 weeks'. Day first. null when it makes no sense.
       from: '2026-12-28', the first day allowed. A date without a year is then the first one from that day on. */
   function parseDate(text, from) {
     const s = text.trim().toLowerCase().replace(/(\d)(st|nd|rd|th)\b/, '$1').replace(/,/g, ' '), now = today(); let m;
     if (!s) return null; if (fromIso(s)) return fromIso(s);
+    if ((m = /^(sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:s|nesday)?|thu(?:rs?(?:day)?)?|fri(?:day)?|sat(?:urday)?)\.?\s+(?=\d)/.exec(s))) { // 'wed 23 june': without a year the next one that is a Wednesday; a weekday that does not fit is not a date
+      const rest = s.slice(m[0].length), d = parseDate(rest, from), fits = (x) => DAYS[x.getDay()].toLowerCase().startsWith(m[1].slice(0, 3)); if (!d || fits(d)) return d;
+      const later = day(d.getFullYear() + 1, d.getMonth(), d.getDate()); return /^\d+[\s/.-]+\d+$|[a-z]$/.test(rest) && later.getDate() === d.getDate() && fits(later) ? later : null;
+    }
     if (s in { today: 1, tomorrow: 1, yesterday: 1 }) return addDays(now, { today: 0, tomorrow: 1, yesterday: -1 }[s]);
     if ((m = /^(?:\+|in )\s*(\d+)\s*(d|days?|w|weeks?|m|months?)?$/.exec(s))) return m[2]?.[0] === 'm' ? addMonths(now, +m[1]) : addDays(now, m[1] * (m[2]?.[0] === 'w' ? 7 : 1));
     const w = DAYS.findIndex((d) => s.length > 2 && d.toLowerCase().startsWith(s.replace(/^next /, ''))); if (w >= 0) return addDays(now, (w - now.getDay() + 7) % 7 || 7);
@@ -776,18 +782,22 @@
     for (const p of found) {
       if (w.contains(p) || !p.getClientRects().length || behindModal(p)) continue;
       const b = p.getBoundingClientRect();
-      if (b.bottom > r.top && b.top < H && b.left < r.right && b.right > r.left && (b.top < r.bottom || low(b))) up = Math.max(up, H - b.top);
+      if (b.bottom > r.top && b.top < H && b.left < r.right && b.right > r.left && (b.top < r.bottom || low(b)) && r.bottom - b.top > -8) up = Math.max(up, r.bottom - b.top + 24);
     }
     if (up > 0 && up < H * 0.5) w.style.setProperty('--toast-lift', `${Math.round(up)}px`);
   }
   const scrolls = (el) => { for (let p = el.parentElement; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight + 1 && (p === html || /auto|scroll/.test(getComputedStyle(p).overflowY))) return true; return false; };
   addEventListener('resize', () => { const w = $('.ui-toasts'); if (w?.children.length) lift(w); });
 
+  // What was pressed last: often it is taken away or drawn again before the message about it comes.
+  let lastPress = null;
+  document.addEventListener('click', (e) => { const b = e.target.closest?.('button, a[href], input, [tabindex]'); if (b && !b.closest('.ui-toasts')) lastPress = { was: remember(b), at: performance.now() }; }, true);
+
   function toast(text, { kind = 'good', action, onAction, ms = 6000, replace, at, width } = {}) {
     const host = $$('dialog:modal').at(-1) ?? document.body; let w = $('.ui-toasts');
     if (!w) { w = document.createElement('div'); w.className = 'ui-toasts'; w.setAttribute('role', 'region'); w.setAttribute('aria-label', 'Messages'); w.setAttribute('popover', 'manual'); }
     if (w.parentNode !== host) host.append(w);
-    let back = remember(document.activeElement); // for when Undo or the cross goes away with the focus on it
+    let back = remember(document.activeElement) ?? (lastPress && performance.now() - lastPress.at < 5000 ? lastPress.was : null); // for when Undo or the cross goes away with the focus on it
     [...w.children].filter((x) => replace === true || (replace && x.uiName === replace) || (action && x.uiUndo && replace !== false)).forEach((x) => (x.uiOff ? x.uiOff() : x.remove()));
     if (!isOpen(w)) w.showPopover();
     const spot = at ?? html.dataset.uiToasts ?? ''; if (spot) w.dataset.uiAt = spot; else w.removeAttribute('data-ui-at');

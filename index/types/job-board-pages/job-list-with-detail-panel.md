@@ -33,8 +33,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Orders: newest first, closing first, highest pay (by the upper end)
-- Search looks in title, team, tasks and requirements, 200 ms after the last key. All words must be there. Hits in titles are marked
+- Orders: newest first, closing first, highest pay (by the upper end). While there is a word in the search, best match comes first: titles, then other words for the job, then team, then the text
+- Search looks in title, team, town, tasks and requirements, and in other words people use for the job, so "programmer" finds the developer. It runs 200 ms after the last key. All words must be there. Hits in titles are marked
 - If the open job no longer fits a new search, the first one that does opens. If it still fits, it stays open
 - A title is bold until it was opened once, then regular
 - The chosen row has a tinted background and scrolls into view only when it is outside
@@ -43,12 +43,13 @@ Rebuild it with the product's own components. Not tested yet.
 - One job in many towns is one entry: "11 towns", or two names with "or". With a town chosen it shows that town. The town is picked again in the application form, already set to the right one
 - Pay is shown in the unit it is paid in, as a range, plus "About $600 a week before tax, at the lower end" on the job. For comparing, a year is divided by 52 weeks of 38 hours
 - Applied jobs show "Applied 14 Dec" and saved ones "Saved" in the list. "My jobs" at the top right lists both, with the date an answer is due
-- Apply opens one short form: town if there are several, name, email, phone, the CV from last time or none, and an optional reason of 400 characters. After sending, the button becomes "Applied today" and a message offers "Take it back" for six seconds
+- The alert opens a small form that says what it is for, with an email address and Mondays or the same day. While it is on, the button says so with a tick, and opens the same form with "Turn off"
+- Apply opens one short form: town if there are several, name, email, phone, the CV from last time, another file or none, and an optional reason of 400 characters. A reason that was typed is still there after closing the form. After sending, the button becomes "Applied today" and a message offers "Take it back"; pressing "Applied today" offers it again
 - Every job has its own address, and opening one puts it into the panel with the list beside it
 
 ## States
 
-- No match: the list says "No job fits" with the words that were searched and "Show all 39 jobs". The panel says to choose a job
+- No match: the list says "No job fits" with the words that were searched, "Show all 39 jobs" and "Email me when one opens". The panel stays empty
 - Applied: the button reads "Applied 14 Dec", and a notice says for which town and when the answer comes
 - Closed job, reached from an old link or from My jobs: the text stays readable, a notice says "This job closed on Tue 22 Dec" and names three open jobs in the same team. There is no Apply button, and it sits above the list while it is open, outside the count
 - Loading above one second: grey rows at the left. When only a job loads, the list stays usable and the panel shows grey lines
@@ -64,7 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two pages. The list takes the whole width. A job opens as its own page with "3 of 39" and arrows to the job before and after, so nobody has to go back between jobs. Back returns to the row last read. Apply sits at the bottom.
+Two pages. The list takes the whole width, with "Email me" beside the number of jobs. A job opens as its own page with "3 of 39" and arrows to the job before and after, so nobody has to go back between jobs. Back returns to the row last read. Apply sits at the bottom.
 
 ## Accessibility
 

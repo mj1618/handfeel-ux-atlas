@@ -348,8 +348,10 @@
       <ul class="grid" aria-label="Projects" aria-busy="${slow}">${list().map(tile).join('')}</ul>${kind === 'all' ? earlierHtml() : ''}${siteEnd()}</main>`; };
   app.addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (!b) return; const x = $('.bar').scrollLeft; kind = b.dataset.kind; draw(); $('.bar').scrollLeft = x; const now = $(`[data-kind="${kind}"]`); now.focus({ preventScroll: true }); now.scrollIntoView({ inline: 'nearest', block: 'nearest' }); ui.say(`${list().length} projects`); });
   const set = (s) => { slow = s === 'loading'; kind = s === 'filtered' ? 'homes' : 'all'; if (s === 'project-open') show('garden', { push: false, focus: false }); else show(null, { push: false, focus: false }); if (slow) setTimeout(() => { if (ui.state === 'loading') { slow = false; draw(); } }, 6000); };
-  document.addEventListener('ui:state', () => set(ui.state));
-  set(ui.state); /* the address of a project opens that project */ if ((ui.state === 'default' || !ui.state) && SHOWN.some((p) => '#' + p.id === location.hash)) show(location.hash.slice(1), { push: false, focus: false });
+  /* the address of a project opens that project */
+  const came = location.hash, arrive = () => { set(ui.state); if (ui.state !== 'default' || location.hash !== came) return; if (SHOWN.some((p) => '#' + p.id === came)) show(came.slice(1), { push: false, focus: false }); };
+  document.addEventListener('ui:state', arrive);
+  arrive();
 }
 </script>
 </body>

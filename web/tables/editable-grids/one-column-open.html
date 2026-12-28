@@ -32,7 +32,8 @@
     .enter tbody tr:has(:focus) { box-shadow: 0 0 0 100vmax var(--wash-accent); clip-path: inset(0 -100vmax); }
     .enter .is-new { grid-column: 2; grid-row: 1 / span 2; } .enter .is-new .ui-control { width: 124px; height: 48px; } .enter .c2, .enter .c4 { grid-column: 1; font-size: var(--fs-13); color: var(--text-muted); } .enter .c5 { grid-column: 1; } .enter .c4, .enter .c5 { grid-row: 3; } .enter .c5 { grid-column: 2; text-align: right !important; }
     .enter .c2::before { content: attr(data-was) " "; } .enter .c4:empty { display: none; }
-    .bar .ui-control { width: 100%; } .bar .ui-segment { margin-left: 0; width: 100%; } .bar .ui-segment button { flex: 1; } .foot .hint { display: none; } #next { display: inline-flex; margin-left: auto; min-width: 104px; } .foot .ui-progress { max-width: none; }
+    .foot:has(#tocheck:not([hidden])) .ui-progress { display: none; } .say button { display: flex; margin-top: 4px; }
+    .bar .ui-control { width: 100%; } .bar .ui-kbd { display: none; } .foot { margin-inline: -16px; padding-inline: 16px; } .bar .ui-segment { margin-left: 0; width: 100%; } .bar .ui-segment button { flex: 1; } .foot .hint { display: none; } #next { display: inline-flex; margin-left: auto; min-width: 104px; } .foot .ui-progress { max-width: none; }
   }
   .ui-toasts { bottom: 100px; }
 </style>
@@ -49,7 +50,7 @@
       <thead><tr><th>Product</th><th class="is-num" id="h-was">In stock</th><th class="is-num" id="h-new">Counted</th><th class="is-num" id="h-dif">Difference</th><th></th></tr></thead>
       <tbody id="body"></tbody></table></div>
     <p class="none" id="none" hidden></p>
-    <div class="foot"><p class="ui-num" id="count"></p><progress class="ui-progress" id="prog" max="1" value="0" aria-label="Entered so far"></progress><p class="ui-small ui-muted hint">Enter saves and goes to the next row</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next<i data-ui-icon="arrow-down sm"></i></button></div>
+    <div class="foot"><p class="ui-num" id="count"></p><progress class="ui-progress" id="prog" max="1" value="0" aria-label="Entered so far"></progress><button class="ui-btn ui-btn--sm" id="tocheck" hidden></button><p class="ui-small ui-muted hint">Enter saves and goes to the next row</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next<i data-ui-icon="arrow-down sm"></i></button></div>
   </div>
 </main>
 <script>
@@ -71,7 +72,7 @@
   const rows = RAW.map((r, i) => ({ id: i + 1, name: r[0], opt: r[1], sku: r[2], supplier: r[3], cost: r[4], price: r[5], stock: r[6], low: r[7], status: i === 10 ? 'Draft' : 'Active', online: i !== 10 }));
   const byId = (id) => rows.find((r) => r.id === +id), full = (r) => (r.opt ? `${r.name}, ${r.opt}` : r.name);
   const money = (n) => ui.money(n), cents = (n) => Math.round(n * 100) / 100, esc = ui.escape;
-  const margin = (price, cost) => `${Math.round((1 - cost / price) * 100)}%`.replace('-', '−');
+  const margin = (price, cost) => (price < cost ? 'Loss' : `${Math.round((1 - cost / price) * 100)}%`);
   const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   /* What was typed, as a value or as a reason. "19.50" and "$19.50" set; "+5%", "+1.50" and "-2" count from the value there now. */
   const readPrice = (text, now) => {
@@ -79,6 +80,7 @@
     if (!t) return { why: 'A price is needed. Type one, or press Esc to put it back.' };
     if (!m || (m[3] && !m[1])) return { why: `“${text.trim()}” is not a price. Type it like 19.50.` };
     const n = +m[2], v = cents(!m[1] ? n : now + (m[1] === '-' ? -1 : 1) * (m[3] ? now * n / 100 : n));
+    if (v > 99999) return { why: 'That is more than $99,999. Check the number.' };
     return v > 0 ? { value: v } : { why: 'A price has to be more than zero.' };
   };
   const readCount = (text, now) => {
@@ -87,6 +89,7 @@
     if (/^\d+\.\d+$/.test(t)) return { why: `Whole items only. Type ${Math.floor(+t)} or ${Math.ceil(+t)}.` };
     if (!m) return { why: `“${text.trim()}” is not a number.` };
     const v = !m[1] ? +m[2] : now + (m[1] === '-' ? -1 : 1) * +m[2];
+    if (v > 99999) return { why: 'That is more than 99,999. Check the number.' };
     return v >= 0 ? { value: v } : { why: `There are only ${now}, so ${m[2]} cannot come off.` };
   };
   let k = 'stock', view = 'all';
@@ -99,7 +102,7 @@
     const e = E().get(r.id) ?? {}, d = e.value != null ? cents(e.value - was(r)) : null, sign = d > 0 ? '+' : '−';
     const dif = d == null ? '' : !d ? '<span class="ui-muted">Same</span>' : k === 'stock' ? `${sign}${Math.abs(d)}` : `${sign}${money(Math.abs(d))} <span class="ui-muted">${sign}${Math.round(Math.abs(d) / was(r) * 100)}%</span>`;
     const say = e.why ? `<span class="say say--bad" id="s${r.id}">${esc(e.why)}</span>` : e.odd ? `<span class="say say--warn" id="s${r.id}">${esc(e.odd)} <button class="ui-btn ui-btn--sm" data-sure="${r.id}">Yes, ${said(e.value)}</button></span>` : '';
-    const end = e.why ? '' : e.busy ? '<span class="done"><span class="ui-spinner" role="img" aria-label="Saving"></span></span>' : e.value != null ? `<span class="done">${ui.icon('check', 'sm')}Saved</span>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-same="${r.id}" aria-label="${k === 'stock' ? 'Same as before' : 'Keep the price'}, ${esc(full(r))}">${k === 'stock' ? 'Same' : 'Keep'}</button>`;
+    const end = e.why ? '' : e.busy ? '<span class="done"><span class="ui-spinner" role="img" aria-label="Saving"></span></span>' : e.value != null ? `<span class="done">${ui.icon('check', 'sm')}Saved</span>` : `<button class="ui-btn ui-btn--sm" data-same="${r.id}" aria-label="${k === 'stock' ? 'Same as before' : 'Keep the price'}, ${esc(full(r))}">${k === 'stock' ? 'Same' : 'Keep'}</button>`;
     return { say, cells: { 2: said(was(r)), 4: dif, 5: end }, cls: e.why ? 'is-bad' : e.odd ? 'is-odd' : '' };
   }
   const shown = () => rows.filter((r) => { const e = E().get(r.id); return view === 'all' || (view === 'left' ? !taken(r) || body.querySelector(`[data-id="${r.id}"]:focus-within`) : e?.odd || e?.why); });
@@ -118,18 +121,34 @@
     const n = [...E().values()].filter((e) => e.value != null).length, odd = [...E().values()].filter((e) => e.odd || e.why).length, dif = rows.filter((r) => taken(r) && E().get(r.id).value !== was(r)).length;
     $('#count').innerHTML = n === rows.length ? `<b>All ${n} entered</b>, ${dif} changed` : `<b>${n} of ${rows.length}</b> entered`; $('#prog').max = rows.length; $('#prog').value = n;
     $$('#show button').forEach((b) => { const c = b.value === 'all' ? rows.length : b.value === 'left' ? rows.length - n : odd; b.innerHTML = `${{ all: 'All', left: 'To do', check: 'To check' }[b.value]} <span class="ui-num">${c}</span>`; });
+    $('#tocheck').hidden = !odd || view === 'check'; $('#tocheck').textContent = `${odd} to check`;
     const no = [...E().values()].filter((e) => e.why).length; $('#saved').textContent = [...E().values()].some((e) => e.busy) ? 'Saving' : no ? `${no} not saved` : n ? 'All entries saved' : '';
   }
+  /* Each change is remembered with what stood there before, so Undo goes back one row at a time */
+  const past = [];
+  const note = (r, was) => past.push({ k, r, was });
+  function goBack() {
+    const u = past.pop(); if (!u) return; const m = ent[u.k]; if (u.was) m.set(u.r.id, { ...u.was, busy: false }); else m.delete(u.r.id);
+    if (u.k !== k) { k = u.k; $$('#what button').forEach((b) => b.setAttribute('aria-pressed', b.value === k)); heads(); view = 'all'; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.value === 'all')); draw(); }
+    if (!input(u.r)) { view = 'all'; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.value === 'all')); draw(); }
+    input(u.r).value = u.was?.text ?? ''; patch(u.r); input(u.r).focus(); input(u.r).select(); ui.say(`${full(u.r)} put back`);
+  }
+  document.addEventListener('keydown', (e) => {
+    if (!ui.isKey(e, 'mod+z')) return; const el = e.target;
+    if (el.matches('input') && (el.id === 'find' ? el.value : el.value !== (E().get(of(el).id)?.text ?? ''))) return; // half typed: the browser takes back the typing
+    e.preventDefault(); goBack();
+  });
   /* true when the row is fine to leave */
   function take(r, text, sure) {
     const old = E().get(r.id), t = text.trim();
     if (old && old.text === t && !sure) return !old.why;
-    if (!t) { if (old) { E().delete(r.id); patch(r); } return true; }
+    if (!t) { if (old) { note(r, old); E().delete(r.id); patch(r); } return true; }
     const a = t === '=' ? { value: was(r) } : k === 'stock' ? readCount(t, was(r)) : readPrice(t, was(r));
     if (!a.why && k === 'price' && a.value < r.cost) a.why = `Below cost, which is ${money(r.cost)}.`;
+    if (!sure) note(r, old);
     if (a.why) { E().set(r.id, { text: t, why: a.why }); patch(r); ui.say(a.why); return false; }
     const w = was(r), far = k === 'stock' ? a.value > w * 4 && a.value - w > 30 : a.value > w * 1.5 || a.value < w * .6, times = Math.round(a.value / (w || 1));
-    const e = { text: k === 'stock' ? String(a.value) : a.value.toFixed(2), value: a.value, busy: true, odd: far && !sure ? (k === 'stock' ? (w ? `${times} times the old number. Is that right?` : 'It was 0 before. Is that right?') : `That is ${a.value > w ? 'up' : 'down'} ${Math.round(Math.abs(a.value - w) / w * 100)}%. Is that right?`) : '' };
+    const e = { text: k === 'stock' ? String(a.value) : a.value.toFixed(2), value: a.value, busy: true, odd: far && !sure ? (k === 'stock' ? (w ? `${times.toLocaleString('en-AU')} times the old number. Is that right?` : 'It was 0 before. Is that right?') : `That is ${a.value > w ? 'up' : 'down'} ${Math.round(Math.abs(a.value - w) / w * 100)}%. Is that right?`) : '' };
     const m = E(); m.set(r.id, e); if (input(r)) input(r).value = e.text; patch(r); if (e.odd) ui.say(e.odd);
     setTimeout(() => { e.busy = false; if (E() === m && m.get(r.id) === e) patch(r); }, 500); return true;
   }
@@ -143,8 +162,12 @@
     else if (e.key === 'Escape') { const x = E().get(r.id); e.target.value = x && !x.why ? x.text : ''; if (x?.why) { E().delete(r.id); patch(r); } e.target.select(); }
   });
   body.addEventListener('focusout', (e) => { if (e.target.matches('.ui-input') && document.hasFocus()) take(of(e.target), e.target.value); });
-  let last = null; body.addEventListener('focusin', (e) => { if (e.target.matches('.ui-input')) last = e.target; });
+  /* The press that enters a field selects its value, so typing replaces it. A second press places the cursor. */
+  let entered = null; body.addEventListener('pointerdown', (e) => { entered = e.target.matches('.ui-input') && document.activeElement !== e.target ? e.target : null; });
+  let last = null; body.addEventListener('focusin', (e) => { if (e.target.matches('.ui-input')) { last = e.target; last.closest('tr').scrollIntoView({ block: 'nearest' }); } });
   body.addEventListener('click', (e) => {
+    if (entered && e.target === entered) { entered.select(); entered = null; return; }
+    if (!e.target.closest('.ui-input') && e.target.closest('.ui-control')) { const i = $('.ui-input', e.target.closest('.ui-control')); i.focus(); i.select(); return; } // the $ is part of the field
     const same = e.target.closest('[data-same]'), sure = e.target.closest('[data-sure]');
     if (same) { const r = byId(same.dataset.same), i = input(r); take(r, '='); go(i, 1); }
     if (sure) { const r = byId(sure.dataset.sure), i = input(r); take(r, E().get(r.id).text, true); i.focus(); }
@@ -158,14 +181,15 @@
     if (!input(hit)) { view = 'all'; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.value === 'all')); draw(); }
     e.target.value = ''; input(hit).focus(); input(hit).select();
   });
+  $('#tocheck').onclick = () => { view = 'check'; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.value === 'check')); draw(); scrollTo(0, 0); $('.ui-input', body)?.focus(); };
   $('#show').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
   $('#what').addEventListener('ui:change', (e) => { k = e.detail.value; heads(); draw(); });
   function heads() { const s = k === 'stock'; $('#h').textContent = s ? 'Update stock' : 'Update prices'; $('#h-was').textContent = s ? 'In stock' : 'Price now'; $('#h-new').textContent = s ? 'Counted' : 'New price'; $('#h-dif').textContent = s ? 'Difference' : 'Change'; }
 
-  const seed = (id, text) => { take(byId(id), String(text)); const e = E().get(id); if (e) e.busy = false; };
+  const seed = (id, text) => { take(byId(id), String(text)); past.length = 0; const e = E().get(id); if (e) e.busy = false; };
   if (ui.state === 'prices') { k = 'price'; $$('#what button').forEach((b) => b.setAttribute('aria-pressed', b.value === 'price')); heads(); }
   draw();
-  if (ui.state === 'default') [[1, 44], [2, 31], [3, 8], [4, 27]].forEach((x) => seed(...x));
+  if (['default', 'entering'].includes(ui.state)) [[1, 44], [2, 31], [3, 8], [4, 27]].forEach((x) => seed(...x));
   if (ui.state === 'to-check') { [[1, 44], [2, 310], [3, 8], [4, '2x']].forEach((x) => seed(...x)); }
   if (ui.state === 'prices') [[1, '19.50'], [2, '+1.50'], [3, '19.50'], [4, '=']].forEach((x) => seed(...x));
   if (ui.state === 'all-in') rows.forEach((r, i) => seed(r.id, i % 3 ? '=' : r.stock + (i % 2 ? -2 : 3)));

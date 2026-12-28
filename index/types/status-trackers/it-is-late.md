@@ -15,7 +15,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Tinted panel at the top. First line: a warning icon and "Delayed by 1 day"
+1. Tinted panel at the top. First line: a warning icon and "Delayed by 1 day", and at the right when the page was last updated
 2. Largest text on the page: "Now arriving Thursday 31 December"
 3. Time window, and the old date crossed out
 4. Two or three sentences: what happened, whether the goods are fine, what happens next, sorry
@@ -30,7 +30,7 @@ Rebuild it with the product's own components.
 3. Choose another day: five free days with time windows open under it, the first one chosen
 4. The button follows the choice: Keep Thursday, Deliver on Mon 4 January, Collect it from tomorrow, Cancel and refund $7,164.00
 5. Press it: the panel turns neutral and says what was chosen and what happens next. The question goes away
-6. Change my answer brings the question back with the last choice selected, and says that your last answer stays if you do nothing
+6. Change my answer brings the question back with the last choice selected, says that your last answer stays if you do nothing, and offers Keep my answer to go back
 
 ## Behaviour
 

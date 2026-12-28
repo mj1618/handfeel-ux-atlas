@@ -3,7 +3,7 @@
 
 Find out whether the problem is on their side or mine, and when it will work again.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: system status, status page, uptime page, incident page, service health, outage page, health dashboard, is it down, maintenance page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -11,58 +11,59 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If you need one public status page and have fewer than about 15 services: **Overall status with component list** (`overall-status-with-component-list`). The first line answers most visits, and the list shows whether the part they use is hit.
 - If something is broken now and people keep asking for news: **Incident timeline page** (`incident-timeline-page`). It says what still works, what to do and when the next news comes. Link to it from the overall page and every message.
-- If customers sign in and use only some services or places: **Personal service status** (`personal-service-status`). It says "you are affected" with their own numbers. Keep a public page as well, because signing in can fail.
+- If customers sign in and use only some services or places: **Personal service status** (`personal-service-status`). It says "you are affected" with their own numbers and knows whom to tell. Keep a public page as well, because signing in can fail.
 - If the same services run in several regions that fail separately: **Service status by region** (`service-by-region-grid`). One look shows whether it is one service everywhere or everything in one place.
-- If buyers and auditors ask how reliable you are: **Uptime history page** (`uptime-history-page`). Ninety days for each service answer that. Keep it one link away from the current status.
-- If many "it is broken" messages turn out to be the customer’s own network: **Status page with connection check** (`status-page-with-connection-check`). It tests their side too and gives them something to send on.
+- If buyers and auditors ask how reliable you are: **Uptime history page** (`uptime-history-page`). Ninety days for each service answer that: the day this last broke, and why, is one press away. Keep it one link from the current status.
+- If many "it is broken" messages turn out to be the customer’s own network: **Status page with connection check** (`status-page-with-connection-check`). It is the only one that tests their side too, and it gives them something to send on.
+- If work is planned most months and customers must plan around it: **Planned maintenance calendar** (`planned-maintenance-calendar`). What stops and what to do before is open on arrival, and goes into their own calendar. Keep it beside a status page.
 
 ## Compare
 
 | Option | "Is it down?" answered by | Says what to do meanwhile | Shows past reliability | With 5 regions | Needs | Effort during an incident |
 |---|---|---|---|---|---|---|
-| Overall status with component list | The first line | A little | Last problems only | In words, per service | Nothing | Set states, write updates |
-| Incident timeline page | The title, for one problem | Yes, beside the updates | No | In words | A person writing | Highest: news every 30 minutes |
+| Overall status with component list | The first line | A little | List of last problems | In words, per service | Nothing | Set states, write updates |
+| Incident timeline page | The title, for one problem | Yes, beside the updates | One line, opens to five | In words | A person writing | Highest: news every 30 minutes |
 | Uptime history page | One line on top | No | Best: every day | One line for all | Daily measurements | None, fills itself |
+| Status page with connection check | "It is us" or "your network" | Yes, for either side | One line, opens to five | In words, per service | Tests in the browser | Set states, write updates |
 | Personal service status | "You are affected", or not | Yes, with your own orders | Only what touched you | Only yours | Sign-in and usage data | States linked to customers |
-| Service status by region | The first line, then cells | A little | Last problems only | Best: a column each | States for each region | Set a state per region |
-| Status page with connection check | "It is us" or "your network" | Yes, for either side | Last problem only | In words, per service | Tests in the browser | Set states, write updates |
-| Planned maintenance calendar | One line on top | For planned work | Finished work only | Filter by service | Dates known early | None |
+| Service status by region | The first line, then cells | A little, inside a cell | List of last problems | Best: a column each | States for each region | Set a state per region |
+| Planned maintenance calendar | One line on top | For planned work | One line, opens to five | Filter by service | Dates known early | None |
 
 ## Options
 
 ### 1. Overall status with component list (`overall-status-with-component-list`)
 
-One sentence says how things are; below it, a line for each service with its state. Best for: Nearly every service: the public page that the footer, the help menu and every message link to. Avoid when: You have only one service, or the same services differ from region to region most of the time.
+One sentence says how things are; below it, a line for each service with its state. Best for: Nearly every service: the public page that the footer, the help menu and every message link to. Avoid when: You have only one service, or the same services differ from region to region most of the time. In the test: Read one box and you are done. The rest of the page waits in one long, calm list.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/overall-status-with-component-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/overall-status-with-component-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/overall-status-with-component-list.html)
 
 ### 2. Incident timeline page (`incident-timeline-page`)
 
-One problem fills the page: the latest news, what still works, and every update by time. Best for: The hours in which something is broken, and the link in every email, banner and support answer about it. Avoid when: Nothing is wrong, or nobody can write an update at least every half hour.
+One problem fills the page: the latest news, what still works, and every update by time. Best for: The hours in which something is broken, and the link in every email, banner and support answer about it. Avoid when: Nothing is wrong, or nobody can write an update at least every half hour. In the test: Answers the next three questions before you ask them. Best page to have open while it lasts.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/incident-timeline-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/incident-timeline-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/incident-timeline-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/incident-timeline-page.html)
 
 ### 3. Uptime history page (`uptime-history-page`)
 
-Each service has a row of 90 daily bars; press a day to read what went wrong. Best for: Buyers, auditors and customers with a contract who want to know how reliable you are. Avoid when: It is the first page people reach during a problem, or you have measured for less than about a month.
+Each service has a row of 90 daily bars; press a day to read what went wrong. Best for: Buyers, auditors and customers with a contract who want to know how reliable you are. Avoid when: It is the first page people reach during a problem, or you have measured for less than about a month. In the test: You see the October day at once and one press explains it. For today it is only a red box above a chart.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/uptime-history-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/uptime-history-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/uptime-history-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/uptime-history-page.html)
 
-### 4. Personal service status (`personal-service-status`)
+### 4. Status page with connection check (`status-page-with-connection-check`)
 
-Signed in, it says whether you are affected, and shows only the services you use. Best for: Business customers of a large service who use some of its parts in some places, and lose money while it is broken. Avoid when: Visitors have no account, or you cannot tell which customers a problem touches.
+Tests your connection and puts it beside the service status: is it you or them?. Best for: Products used behind office firewalls, VPNs or weak networks, where many reports turn out to be local. Avoid when: Nearly all trouble is on your own side, or you cannot say what to do when a check fails. In the test: The only page that really answers the question people come with, in its first four words.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/status-page-with-connection-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/status-page-with-connection-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/status-page-with-connection-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/status-page-with-connection-check.html)
+
+### 5. Personal service status (`personal-service-status`)
+
+Signed in, it says whether you are affected, and shows only the services you use. Best for: Business customers of a large service who use some of its parts in some places, and lose money while it is broken. Avoid when: Visitors have no account, or you cannot tell which customers a problem touches. In the test: Talks about your shop, not about a service. The unpaid orders make it a place to act.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/personal-service-status.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/personal-service-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/personal-service-status-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/personal-service-status.html)
 
-### 5. Service status by region (`service-by-region-grid`)
+### 6. Service status by region (`service-by-region-grid`)
 
-A table with services down and regions across; only cells with trouble have colour. Best for: Services that run separately in 3 to 10 regions, sites or data centres. Avoid when: Problems nearly always hit every region at once, or most visitors come on a phone.
+A table with services down and regions across; only cells with trouble have colour. Best for: Services that run separately in 3 to 10 regions, sites or data centres. Avoid when: Problems nearly always hit every region at once, or most visitors come on a phone. In the test: Two coloured cells in a field of ticks: where it is broken needs no reading at all.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/service-by-region-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/service-by-region-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/service-by-region-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/service-by-region-grid.html)
-
-### 6. Status page with connection check (`status-page-with-connection-check`)
-
-Tests your connection and puts it beside the service status: is it you or them?. Best for: Products used behind office firewalls, VPNs or weak networks, where many reports turn out to be local. Avoid when: Nearly all trouble is on your own side, or you cannot say what to do when a check fails.
-[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/status-page-with-connection-check.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/status-page-with-connection-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/status-page-with-connection-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/status-page-with-connection-check.html)
 
 ### 7. Planned maintenance calendar (`planned-maintenance-calendar`)
 
-Coming work in a month calendar, with what stops, how long, and Add to calendar. Best for: Customers who plan around it: shops with sales, banks, clinics, teams in several time zones. Avoid when: You have planned work less than about once a month, or can do it without stopping anything.
+Coming work in a month calendar, with what stops, how long, and Add to calendar. Best for: Customers who plan around it: shops with sales, banks, clinics, teams in several time zones. Avoid when: You have planned work less than about once a month, or can do it without stopping anything. In the test: Clear and complete about what is coming, but the wrong page to land on when something is broken.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/planned-maintenance-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/planned-maintenance-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/planned-maintenance-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/planned-maintenance-calendar.html)
 
 ## Pitfalls
@@ -77,6 +78,36 @@ Coming work in a month calendar, with what stops, how long, and Add to calendar.
 - Percentages that hide trouble: 100% uptime next to a day with five problems. Say how you count, and show slow hours next to the figure.
 - Times without a time zone, or only in the company’s own.
 - Counting on people to visit. Planned work and long problems must also reach them by email and inside the product.
+- A "Follow this problem" button that signs people up for everything. Offer only this problem, until it is solved, and choose it for them.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One public status page for a normal product: **Overall status with component list**. No goal rated below 5 out of 7 at either width, and every answer at most one press away except following a problem (three).
+- Best for The hours in which something is broken: **Incident timeline page**. Ready words for customers in one press and following in two, both 7 out of 7 at 1280 px, the best for those goals together.
+- Best for People who do not know whether it is their own network: **Status page with connection check**. The only 7 out of 7 for "my side or theirs" at both widths, and what to tell customers needed no press.
+- Best for Looking up how often and how long it broke before: **Uptime history page**. On a computer the October day was visible before any press and explained after one (7). On a phone it took two presses (4), so keep the list of days below the bars.
+- Best for Business customers who lose orders while it is broken: **Personal service status**. Their own figures in the first sentence, the unpaid orders ready to act on, and no address to type.
+- Best for Services that fail region by region, watched on a computer: **Service status by region**. Two coloured cells showed where the trouble was. Words for customers took two presses, the most of all.
+- Best for Customers who plan around your work: **Planned maintenance calendar**. What stops was open on arrival (7), but it was the weakest for trouble right now (4).
+
+Goals:
+1. People say they cannot buy from me. My fault or theirs?
+2. How long until this is over, and what do I say to callers until then?
+3. I cannot sit and watch. Ping me once it is over.
+4. Will anything be switched off on me in the coming weeks, and what would I lose?
+5. Hard: this broke a couple of months ago too. How long was it out then, and what was the reason?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Overall status with component list | 5/5 | 1.2 | 5/5 | 5.6 | 5/5 | 1.2 | 5/5 | 5.2 | 0 |
+| Incident timeline page | 5/5 | 1 | 5/5 | 6 | 5/5 | 1 | 5/5 | 5.6 | 0 |
+| Uptime history page | 5/5 | 1 | 5/5 | 5.4 | 5/5 | 1.2 | 5/5 | 4.6 | 0 |
+| Status page with connection check | 5/5 | 0.8 | 5/5 | 6 | 5/5 | 0.8 | 5/5 | 5.8 | 0 |
+| Personal service status | 5/5 | 1.2 | 5/5 | 5.8 | 5/5 | 1.2 | 5/5 | 5.2 | 0 |
+| Service status by region | 5/5 | 1.4 | 5/5 | 5.6 | 5/5 | 1.4 | 5/5 | 5.2 | 0 |
+| Planned maintenance calendar | 5/5 | 1 | 5/5 | 5.2 | 5/5 | 1 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

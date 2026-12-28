@@ -9,10 +9,10 @@
 <body>
 <!-- handfeel:component:start -->
 <style>
-  .fok { position: relative; height: 100%; min-height: 1000px; padding: 48px 44px 40px; display: flex; flex-direction: column; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  .fok { position: relative; height: 100%; min-height: 1070px; padding: 48px 44px 40px; display: flex; flex-direction: column; background: var(--bg); color: var(--text); overflow: hidden; user-select: none; -webkit-user-select: none; }
   .fok h1 { margin: 0; font-size: 56px; line-height: 62px; letter-spacing: -.03em; font-weight: 750; } .fok-sub { margin: 8px 0 28px; font-size: 24px; line-height: 32px; }
   .fok-list { display: grid; gap: 14px; }
-  .fok-card { display: grid; grid-template-columns: 1fr 226px; align-items: center; min-height: 148px; padding: 12px 26px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: 0 0 0 2px var(--border); text-align: left; cursor: pointer; touch-action: manipulation; transition: transform var(--dur-1); } .fok-card:active { transform: scale(.985); }
+  .fok-card { display: grid; grid-template-columns: 1fr 226px; align-items: center; min-height: 134px; padding: 12px 26px; border: 0; border-radius: 26px; background: var(--surface); box-shadow: 0 0 0 2px var(--border); text-align: left; cursor: pointer; touch-action: manipulation; transition: transform var(--dur-1); } .fok-card:active { transform: scale(.985); }
   .fok-n { display: block; margin: 0 0 8px; font-weight: 700; font-size: 32px; line-height: 38px; } .fok-p { display: block; font-size: 24px; line-height: 32px; font-weight: 650; } .fok-p.plain { font-weight: 500; }
   .fok-card strong { justify-self: end; font-size: 88px; line-height: 80px; letter-spacing: -.05em; font-weight: 750; font-variant-numeric: tabular-nums; text-align: right; } .fok-card strong small { display: block; font-size: 24px; line-height: 28px; letter-spacing: 0; font-weight: 600; } .fok-card strong.words { font-size: 30px; line-height: 38px; letter-spacing: -.01em; }
   .fok-card[aria-disabled=true] { background: transparent; cursor: default; } .fok-card[aria-disabled=true]:active { transform: none; } .fok-card.told { background: var(--surface); box-shadow: 0 0 0 5px var(--text); } .fok-card.told .fok-p { font-weight: 750; }
@@ -28,13 +28,18 @@
   .fok-ticket { margin: auto 0 0; text-align: center; font-size: 30px; line-height: 42px; } .fok-ticket b { display: block; font-size: 190px; line-height: 210px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   /* Not where "Take a number" was: the second press of a double press would send the number away. */
   .fok-ticket + .fok-main { margin: 48px 0 auto; }
+  .fok-ticket p { margin: 22px auto 0; max-width: 540px; font-size: 26px; line-height: 36px; font-weight: 650; } .fok-ticket + .fok-main:not(:last-child) { margin-bottom: 0; }
+  .fok-second { min-height: 80px; margin: 18px 0 auto; border: 0; border-radius: 26px; background: var(--surface-2); color: var(--text); font-size: 28px; font-weight: 650; cursor: pointer; }
+  .fok-last { display: flex; align-items: center; gap: 12px; margin-top: 16px; min-height: 72px; font-size: 22px; line-height: 28px; } .fok-last[hidden] { display: none; } .fok-last span { flex: 1; } .fok-last button { min-width: 104px; min-height: 72px; padding: 0 14px; border: 0; border-radius: 20px; background: var(--text); color: var(--bg); font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .fok-warn { position: absolute; z-index: 2; top: 32px; right: 44px; width: 316px; padding: 12px 18px; border-radius: 20px; background: var(--text); color: var(--bg); font-size: 22px; line-height: 30px; font-weight: 650; pointer-events: none; } .fok-warn[hidden] { display: none; }
   @media (prefers-reduced-motion: reduce) { .fok * { transition: none !important; } }
 </style>
 
 <main class="fok" id="fok">
-  <div id="fok-home"><h1>How long is the wait?</h1><p class="fok-sub">Touch what you came for.</p><div class="fok-list" id="fok-list"></div></div>
+  <div id="fok-home"><h1>How long is the wait?</h1><p class="fok-sub">Touch what you came for.</p><div class="fok-list" id="fok-list"></div><div class="fok-last" id="fok-last" hidden></div></div>
   <p class="fok-foot" id="fok-foot"></p>
   <section class="fok-page shut" id="fok-page" inert></section>
+  <div class="fok-warn" id="fok-warn" hidden></div>
 </main>
 
 <script>
@@ -50,18 +55,35 @@
   ];
   const HOURS = ['Now', '3 pm', '4 pm', '5 pm', '6 pm'], people = (n) => n === 0 ? 'Nobody waiting' : `${n} ${n === 1 ? 'person' : 'people'} waiting`;
   const word = (s) => s.wait === null ? ['', s.note] : s.wait < s.usual * .8 ? ['good', 'Shorter than usual'] : s.wait > s.usual * 1.2 ? ['bad', 'Longer than usual'] : ['', 'About as usual'];
-  let cur = 0, back, left = -1000, told;
+  /* Everybody who takes a number makes the wait longer for the next one, by what one person takes now. */
+  S.forEach((s) => { if (s.wait) { s.exact = s.wait; s.each = s.wait / s.line; } });
+  const queue = (s, d) => { s.line += d; if (s.each) { s.exact += d * s.each; s.wait = s.later[0] = Math.round(s.exact); } };
+  const began = performance.now(), clock = () => { const m = 160 + Math.floor((performance.now() - began) / 60000); return `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} pm`; };
+  const KEEP = 600000, HOLD = 600;
+  let cur = 0, back, tick, left = -1000, told, changed = -HOLD, now = null, taken = [];
   function draw() {
     $('list').innerHTML = S.map((s, i) => { const [t, w] = s.closed ? ['', s.closed] : word(s); return `<button type="button" class="fok-card" data-i="${i}" ${s.closed ? 'aria-disabled="true"' : ''}><span><span class="fok-n">${s.name}</span><span class="fok-p ${t || 'plain'}">${w}</span>${s.closed ? '' : `<span class="fok-p plain">${people(s.line)}</span>`}</span>${s.closed ? '<strong class="words">Closed</strong>' : s.wait === null ? '<strong class="words">Not known</strong>' : `<strong>${s.wait}<small>minutes</small></strong>`}</button>`; }).join('');
   }
-  $('foot').textContent = 'Worked out from the last hour. Counted at 2:40 pm.';
-  function page(on) {
-    $('page').classList.toggle('shut', !on); $('page').inert = !on; $('home').inert = on; clearTimeout(back);
-    if (!on) { left = performance.now(); $('list').children[cur].focus({ preventScroll: true }); return; }
-    alone();
+  const foot = () => { $('foot').textContent = `Worked out from the last hour. Counted at ${clock()}.`; }; foot();
+  /* A number must not live on one screen only: the last three can be opened again, each for ten minutes. */
+  function strip() {
+    const had = $('last').contains(document.activeElement); $('last').hidden = !taken.length;
+    $('last').innerHTML = taken.length ? `<span>Took a number? Touch it to see it again.</span>${taken.slice(0, 3).map((t) => `<button type="button" data-no="${t.no}" aria-label="${t.no}, ${S[t.i].name}. Show it again">${t.no}</button>`).join('')}` : '';
+    if (had) $('list').children[cur].focus({ preventScroll: true });
   }
-  /* Strangers walk away. A screen left alone goes back to the start. */
-  function alone() { clearTimeout(back); if (!hf.preview && !$('page').inert) back = setTimeout(() => page(false), 45000); }
+  function page(on) {
+    $('page').classList.toggle('shut', !on); $('page').inert = !on; $('home').inert = on; alone();
+    if (!on) { left = performance.now(); foot(); $('list').children[cur].focus({ preventScroll: true }); }
+  }
+  /* Strangers walk away. A screen left alone goes back to the start, but says so for 15 seconds first. */
+  function alone() {
+    clearTimeout(back); clearInterval(tick); $('warn').hidden = true; if (hf.preview || $('page').inert) return;
+    back = setTimeout(() => {
+      let n = 15; const say = () => { $('warn').textContent = `This page closes in ${n} ${n === 1 ? 'second' : 'seconds'}. Touch it to keep it open.`; };
+      say(); $('warn').hidden = false; hf.announce('This page closes in 15 seconds. Press any key to keep it open.');
+      tick = setInterval(() => { if (--n) say(); else page(false); }, 1000);
+    }, 30000);
+  }
   addEventListener('pointerdown', alone); addEventListener('keydown', alone);
   const BACK = '<button type="button" class="fok-back" data-do="back"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M17 6 9 14l8 8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>All waiting times</button>';
   function open(i, quiet) {
@@ -69,15 +91,30 @@
     $('page').innerHTML = `${BACK}<h1 tabindex="-1">${s.name}</h1>${s.wait === null ? `<div class="fok-now">Waiting time not known</div>` : `<div class="fok-now"><b>${s.wait}</b>minutes</div>`}<div class="fok-word ${t}">${w}<span>${s.usual ? `. Usually ${s.usual} at this time.` : '.'} <span class="q">${people(s.line)}.</span></span></div>
       ${s.later ? `<h2 class="fok-h">If you come back later today</h2><div class="fok-hours" role="img" aria-label="${s.later.map((n, j) => `${HOURS[j]}: about ${n} minutes`).join(', ')}">${s.later.map((n, j) => `<div class="${j ? '' : 'now'} ${j === k ? 'low' : ''}">${n} min<i style="height:${n / top * 190}px"></i>${HOURS[j]}</div>`).join('')}</div><p class="fok-tip">${k === 0 ? 'Now is the best time today.' : `Shortest at ${HOURS[k]}, about ${low} minutes.`}</p>` : ''}
       <button type="button" class="fok-main" data-do="take">${s.wait === null ? 'Take a number' : 'Take a number now'}</button>`;
-    page(true); if (!quiet) $('page').querySelector('h1').focus({ preventScroll: true });
+    changed = performance.now(); page(true); if (!quiet) $('page').querySelector('h1').focus({ preventScroll: true });
   }
+  /* What opens under the finger or key does not listen for HOLD ms, so a double press cannot send the number away. */
+  function put(html, say) { $('page').innerHTML = html; changed = performance.now(); draw(); strip(); if ($('page').inert) page(true); else alone(); $('page').querySelector('button').focus({ preventScroll: true }); hf.announce(say); }
   function take() {
-    const s = S[cur], no = s.code + String(s.next++).padStart(2, '0'); s.line++;
-    $('page').innerHTML = `<div class="fok-ticket" role="status">Your number is <b>${no}</b> ${s.name}.<br> ${s.wait === null ? 'We will call your number.' : `About ${s.wait} minutes. We will call your number.`}</div><button type="button" class="fok-main" data-do="back">Done</button>`;
-    draw(); $('page').querySelector('button').focus({ preventScroll: true }); alone();
+    const s = S[cur]; now = { i: cur, no: s.code + String(s.next++).padStart(2, '0'), wait: s.wait, ahead: s.line, at: clock() }; join(now);
+  }
+  function join(t) {
+    queue(S[t.i], 1); taken.unshift(t); clearTimeout(t.end); t.end = setTimeout(() => { taken = taken.filter((x) => x !== t); strip(); }, KEEP); ticket(t, true);
+  }
+  function ticket(t, mine) {
+    const s = S[t.i], ahead = t.ahead === 0 ? 'Nobody is before you.' : `${t.ahead} ${t.ahead === 1 ? 'person is' : 'people are'} before you.`; cur = t.i;
+    const how = mine ? `${ahead} ${t.wait === null ? '' : `About ${t.wait} minutes.`}` : `Taken at ${t.at}. ${t.wait === null ? '' : `About ${t.wait} minutes from then.`}`;
+    put(`<div class="fok-ticket">${mine ? 'Your number is' : 'Number'} <b>${t.no}</b> ${s.name}. We will call this number.<br>${how}<p>Remember it or take a photo. For a few minutes you can also open it again on the first screen.</p></div><button type="button" class="fok-main" data-do="back">Done</button>${mine ? `<button type="button" class="fok-second" data-do="drop">I do not need ${t.no}</button>` : ''}`,
+      `${mine ? 'Your number is' : 'Number'} ${t.no}, ${s.name}. ${how} For a few minutes you can open it again on the first screen.`);
+  }
+  function drop() {
+    const t = now, s = S[t.i]; queue(s, -1); clearTimeout(t.end); taken = taken.filter((x) => x !== t);
+    put(`<div class="fok-ticket">Given back: <b>${t.no}</b> You are not waiting for ${s.name} any more.</div><button type="button" class="fok-main" data-do="back">Done</button><button type="button" class="fok-second" data-do="again">Undo, I want ${t.no}</button>`, `${t.no} is given back. You are not waiting for ${s.name} any more.`);
   }
   $('list').addEventListener('click', (e) => { const c = e.target.closest('[data-i]'); if (!c || performance.now() - left < 800) return; if (c.getAttribute('aria-disabled')) { c.classList.add('told'); clearTimeout(told); told = setTimeout(() => c.classList.remove('told'), 1800); hf.announce(`${S[c.dataset.i].name} is closed. ${S[c.dataset.i].closed}`); return; } open(+c.dataset.i); });
-  $('page').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'back') page(false); else if (d === 'take') take(); });
+  $('last').addEventListener('click', (e) => { const t = taken.find((x) => x.no === e.target.dataset.no); if (t && performance.now() - left >= 800) ticket(t); });
+  $('page').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d || performance.now() - changed < HOLD) return; if (d === 'back') page(false); else if (d === 'take') take(); else if (d === 'drop') drop(); else if (d === 'again') join(now); });
+  addEventListener('keydown', (e) => { if (e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault(); }, true);   // a key held down is one press
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('page').inert) page(false); });
   draw();
   if (hf.preview && !hf.reducedMotion) { let i = 0, t; const run = () => { t = setInterval(() => { S[1].wait = [24, 23, 25][i % 3]; S[0].wait = [5, 4, 4][i++ % 3]; draw(); }, 2600); }; hf.on('pause', () => clearInterval(t)); hf.on('resume', run); if (!hf.paused) run(); }

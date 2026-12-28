@@ -12,7 +12,7 @@
   .dtc { height: 100%; min-height: 540px; padding: 24px 28px 28px; display: grid; grid-template-rows: auto 1fr; gap: 20px; background: var(--bg); color: var(--text); font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; }
   .dtc header { display: flex; align-items: center; gap: 20px; min-height: 84px; }
   .dtc h1 { margin: 0; font-size: 32px; line-height: 38px; letter-spacing: -.01em; }
-  .dtc header p { margin: 0; font-size: 24px; color: var(--text-muted); }
+  .dtc header p { margin: 0; font-size: 24px; line-height: 32px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dtc header div { flex: 1; min-width: 0; }
   .dtc button { border: 0; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); cursor: pointer; touch-action: manipulation; text-align: left; }
   .dtc button.is-on, .dtc button:focus-visible { outline: 6px solid var(--accent); outline-offset: 0; }
@@ -62,80 +62,123 @@
     if (timed && min < 1440) return 'in ' + span(min);
     return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n <= 20 ? 'in ' + n + ' days' : n <= 60 ? 'in about ' + Math.round(n / 7) + ' weeks' : 'in about ' + Math.round(n / 30.4) + ' months';
   };
-  /* Dates and times in words. Returns { date, timed, loose, choices, error, left }.
-     loose: an hour without am or pm. choices: more than one day fits. left: words that were not used. */
-  const NUMBER = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50 };
+  /* Spoken days and times. parse() returns what was said and nothing it had to guess:
+     { day, choices, h, min, ap, part, at, bare, error, left }. at: a moment ("in an hour"). bare: a number and nothing else.
+     left: words that were not used. While there are any, the phrase was not understood and nothing may be set from it. */
+  const NUMBER = new Map('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ').map((w, i) => [w, i + 1]).concat([['thirty', 30], ['forty', 40], ['fifty', 50]]));
+  const ORDINAL = new Map('first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth'.split(' ').map((w, i) => [w, i + 1]).concat([['thirtieth', 30]]));
   // Whole names or the usual short forms only: "money" is not Monday, "market" is not March
-  const DAY = '(sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?)';
+  const DAY = '(sun(?:day)?|mon(?:day)?|tue(?:s(?:day)?)?|wed(?:nesday)?|thu(?:r(?:s(?:day)?)?)?|fri(?:day)?|sat(?:urday)?)', dayOf = (w) => WD.findIndex((x) => x.toLowerCase().startsWith(w));
   const MON = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)', monthOf = (w) => MO.findIndex((m) => m.toLowerCase().startsWith(w.slice(0, 3)));
-  function understand(raw) {
-    let s = ' ' + raw.toLowerCase().replace(/[,!?]|\.(?=\s|$)|o'?clock/g, ' ').replace(/(\d)(st|nd|rd|th)\b/g, '$1').replace(/\b[a-z]+\b/g, (w) => NUMBER[w] || w).replace(/\b([2-5]0) ([1-9])\b/g, (_, a, b) => +a + +b) + ' ';
-    const take = (re) => { const m = re.exec(s); if (m) s = s.replace(m[0], ' '); return m; };
-    const today = midnight(NOW), many = (w) => /^an?$/.test(w) ? 1 : +w;
-    let day = null, mins = null, loose = false, half = '', choices = null, m;
-    const fail = (error) => ({ error });
-    if (take(/\bin half an hour\b/)) return { date: new Date(+NOW + 18e5), timed: true, left: '' };
-    if ((m = take(/\bin (an?|\d+)( and an? half)? ?(?:hours?|hr|h)(?: and (?:(an? half)|(\d+)(?: ?(?:minutes?|mins?|m))?))?\b/))) return { date: new Date(+NOW + many(m[1]) * 36e5 + (m[2] || m[3] ? 18e5 : 0) + (+m[4] || 0) * 6e4), timed: true, left: '' };
-    if ((m = take(/\bin (an?|\d+) ?(hours?|hr|h|minutes?|mins?|m)\b/))) return { date: new Date(+NOW + many(m[1]) * (m[2][0] === 'h' ? 36e5 : 6e4)), timed: true, left: '' };
-    if (take(/\btonight\b|\bthis evening\b/)) { day = today; half = 'pm'; }
-    if (take(/\bthis afternoon\b/)) { day = today; half = 'pm'; }
-    if (take(/\b(in the |tomorrow )?(evening|afternoon|night)\b/)) { half = 'pm'; if (/tomorrow/.test(raw.toLowerCase())) day = addDays(today, 1); }
-    if (take(/\b(in the |tomorrow )?morning\b/)) { half = 'am'; if (/tomorrow/.test(raw.toLowerCase())) day = addDays(today, 1); }
-    if (take(/\bday after tomorrow\b/)) day = addDays(today, 2);
-    else if (take(/\btomorrow\b|\btom\b/)) day = addDays(today, 1);
-    else if (take(/\btoday\b/)) day = today;
-    else if (take(/\bend of( the)? month\b|\beom\b/)) day = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 0);
-    else if ((m = take(/(?:\bin |\+)(an?|\d+) ?(days?|d|weeks?|w|months?)?(?=\s)/))) {
-      const n = many(m[1]), u = (m[2] || 'd')[0];
-      day = u === 'm' ? new Date(today.getFullYear(), today.getMonth() + n, today.getDate()) : addDays(today, n * (u === 'w' ? 7 : 1));
-    } else if ((m = take(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/))) { day = make(+m[3], m[2] - 1, +m[1]); if (day.error) return day; }
-    else if ((m = take(new RegExp('\\b(\\d{1,2}) (?:of )?' + MON + '(?: (\\d{4}))?(?=\\s)')))) { day = make(+m[1], monthOf(m[2]), m[3] && +m[3]); if (day.error) return day; }
-    else if ((m = take(new RegExp('\\b' + MON + ' (\\d{1,2})(?=\\s)')))) { day = make(+m[2], monthOf(m[1])); if (day.error) return day; }
-    else if ((m = take(/\b(\d{1,2})\.(\d{1,2})\.(\d{4}|\d\d)(?=\s)/))) { day = make(+m[1], m[2] - 1, fullYear(m[3])); if (day.error) return day; }
-    else if ((m = take(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d\d))?(?=\s)/))) {
-      const y = m[3] && fullYear(m[3]), a = make(+m[1], m[2] - 1, y), b = make(+m[2], m[1] - 1, y);
-      if (a.error && b.error) return a;
-      if (!a.error && !b.error && +a !== +b) choices = [a, b].sort((x, y) => x - y);
-      day = a.error ? b : a;
-    } else if ((m = take(new RegExp('\\b(next )?' + DAY + '\\b')))) {
-      const w = WD.findIndex((x) => x.toLowerCase().startsWith(m[2]));
-      day = addDays(today, (w - today.getDay() + 7) % 7 || 7);
-      if (m[1]) choices = [day, addDays(day, 7)];
+  const TASK = 'Call Anna Keller', FILLER = new RegExp('\\b(on|the|at|of|for|by|to|me|remind|wake|set|an?|reminder|please|make|change|move|it|then|um|uh|er|maybe|about|around|how|can|could|you|' + TASK.toLowerCase().replace(/ /g, '|') + ')\\b', 'g');
+  const PART = { morning: 9, afternoon: 15, evening: 18, night: 18 }; // the hour that is meant when none is said, as on the tiles
+
+  // "the twenty eighth at four" becomes " the 28# at 4 ": # marks a day of the month
+  const plain = (raw) => ' ' + raw.toLowerCase().replace(/’/g, "'").replace(/\b([ap])\. ?m\b\.?/g, '$1m').replace(/[,!?;]|\.(?=\s|$)|\bo'? ?clock\b/g, ' ').replace(/([a-z])-(?=[a-z])/g, '$1 ').replace(/(\d)(st|nd|rd|th)\b/g, '$1#')
+    .replace(/\ba couple of\b/g, '2').replace(/\b[a-z]+\b/g, (w) => NUMBER.get(w) || (ORDINAL.has(w) ? ORDINAL.get(w) + '#' : w))
+    .replace(/\s+/g, ' ').replace(/\b([2-5]0) ([1-9])(?=[\s#]|$)/g, (_, a, b) => +a + +b).replace(/ oh ([1-9])(?=\s|$)/g, ' 0$1').trim() + ' ';
+
+  function parse(raw) {
+    let s = plain(raw).replace(/^(?: (?:no|nope|yes|yeah|ok|okay|actually|sorry|wait|but|i said|i meant)(?= ))+/, ''), m;
+    const p = { day: null, choices: null, h: null, min: 0, ap: '', part: '' }, today = midnight(NOW);
+    const take = (re) => { const x = (typeof re === 'string' ? new RegExp(re) : re).exec(s); if (x) s = s.replace(x[0], ' | '); return x; }; // the bar keeps the words on both sides apart
+    const many = (w) => /^an?$/.test(w) ? 1 : +w, rest = () => s.replace(FILLER, ' ').replace(/[|\s]+/g, ' ').trim();
+    const dated = (d) => { if (d.error) p.error = d.error; else p.day = d; };
+
+    // half past four, ten to five
+    if ((m = take(/\b(?:(half) past|(?:(?:an? )?(quarter)|(5|10|15|20|25)|(\d{1,2}) minutes?)(?: minutes?)? (past|after|to|before)) (\d{1,2})(?= )(?: (am|pm)\b)?/))) {
+      const min = m[1] ? 30 : m[2] ? 15 : +(m[3] || m[4]), before = /to|before/.test(m[5] || '');
+      Object.assign(p, { h: +m[6], min: before ? 60 - min : min, ap: m[7] || '' });
+      if (p.h < 1 || p.h > 23 || min > 59 || !min) p.error = 'That is not a time';
+      else if (before) { if (p.h === 12 && p.ap) p.ap = p.ap === 'am' ? 'pm' : 'am'; p.h = p.h === 1 ? 12 : p.h - 1; }
     }
-    if (day && !choices && (m = take(new RegExp('\\b' + DAY + '\\b'))) && !WD[day.getDay()].toLowerCase().startsWith(m[1])) return fail(day.getDate() + ' ' + MO[day.getMonth()] + ' is a ' + WD[day.getDay()] + '.');
-    if (take(/\bnoon\b|\bmidday\b/)) mins = 720;
-    else if (take(/\bmidnight\b/)) mins = 0;
-    else {
-      const about = /\b(half past|quarter past|quarter to) (\d{1,2})\b(?: ?(am|pm))?/.exec(s);
-      m = about || /\b(?:at )?(\d{1,2})(?:[:.](\d\d))? ?(am|pm)\b/.exec(s) || /\b(\d{1,2}):(\d\d)\b/.exec(s) || /\bat (\d{1,2})(?: (\d\d))?\b/.exec(s) || (day || half ? /\b(\d{1,2})\b/.exec(s) : null);
-      if (m) {
-        s = s.replace(m[0], ' ');
-        let h = +(about ? m[2] : m[1]), min = about ? ({ h: 30, p: 15, t: 45 })[m[1][0] === 'h' ? 'h' : m[1][8]] : +(m[2] || 0);
-        const ap = m[3] || half;
-        if (h > 23 || min > 59) return fail('That is not a time.');
-        if (h > 12 && ap === 'am') return fail('That is not a time.');
-        if (ap === 'pm' && h < 12) h += 12; else if (ap === 'am' && h === 12) h = 0;
-        loose = !ap && h > 0 && h < 13;
-        if (about && min === 45) h = (h + 23) % 24;
-        mins = h * 60 + min;
-      }
+    // in half an hour, in two and a half hours, in an hour and ten minutes
+    else if ((m = take(/\b(?:in )?(?:(half an hour)|((?:an? )?quarter of an hour)|(3 quarters of an hour)|(an?|\d+)( and an? half)? (hours?|hrs?|h|minutes?|mins?)(?:(?: and)? (?:(an? half)|(an? quarter)|(\d+) (?:minutes?|mins?)|(\d+)(?= $)))?)(?: from now)?(?= )/))) {
+      const unit = m[6]?.[0] === 'h' ? 60 : 1;
+      const min = m[1] ? 30 : m[2] ? 15 : m[3] ? 45 : (many(m[4]) + (m[5] ? .5 : 0)) * unit + (m[7] ? unit / 2 : m[8] ? unit / 4 : +(m[9] || m[10] || 0));
+      p.at = new Date(+NOW + min * 6e4); p.left = rest(); return p;
     }
-    const left = s.replace(/\b(on|the|at|of|for|by|to|me|remind|wake|up|set|an?|alarm|reminder|please|make|it|then|in)\b/g, ' ').trim().replace(/\s+/g, ' ');
-    if (day === null && mins === null) return { left, error: 'That does not read as a date.' };
-    const on = (d, min) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, min || 0);
-    let date = on(day || today, mins);
-    if (day === null && loose && date <= NOW && mins < 720) date = on(today, mins + 720); // "at five", said after lunch, is this afternoon
-    if (day === null && date <= NOW) date = on(addDays(today, 1), mins);
-    return { date, timed: mins !== null, loose, dayGiven: day !== null, choices: choices && choices.map((d) => on(d, mins)), left };
+
+    if (take(/\btonight\b/)) { p.day = today; p.part = 'night'; }
+    else if ((m = take(/\bthis (morning|afternoon|evening)\b/))) { p.day = today; p.part = m[1]; }
+    else if ((m = take(/\b(?:in the |at )?(morning|afternoon|evening|night)\b/))) p.part = m[1];
+
+    if (p.day) { /* said already */ }
+    else if (take(/\bday after tomorrow\b/)) p.day = addDays(today, 2);
+    else if ((m = take(`\\b(an?|\\d+) weeks? (?:from|on|after) (?:(today|now)|(tomorrow)|${DAY})\\b`))) p.day = addDays(today, many(m[1]) * 7 + (m[2] ? 0 : m[3] ? 1 : (dayOf(m[4]) - today.getDay() + 7) % 7 || 7));
+    else if ((m = take(/\bin (an?|\d+) (day|week|month)s?\b/) || take(/\b(an?|\d+) (day|week|month)s? from now\b/))) { const n = many(m[1]); dated(m[2] === 'month' ? make(today.getDate(), (today.getMonth() + n) % 12, today.getFullYear() + Math.floor((today.getMonth() + n) / 12)) : addDays(today, n * (m[2] === 'week' ? 7 : 1))); }
+    else if (take(/\btomorrow\b/)) p.day = addDays(today, 1);
+    else if (take(/\btoday\b/)) p.day = today;
+    else if (take(/\byesterday\b/)) p.day = addDays(today, -1);
+    else if (take(/\bend of (the |this )?month\b/)) p.day = new Date(NOW.getFullYear(), NOW.getMonth() + 1, 0);
+    else if ((m = take(`\\b${MON} (?:the )?(\\d{1,2})#(?: (\\d{4}))?(?= )`))) dated(make(+m[2], monthOf(m[1]), +m[3]));
+    else if ((m = take(`\\b(\\d{1,2})#? (?:of )?${MON}(?: (\\d{4}))?(?= )`))) dated(make(+m[1], monthOf(m[2]), +m[3]));
+    else if ((m = take(`\\b${MON} (?:the )?(\\d{1,2})(?: (\\d{4}))?(?= )(?! (?:am|pm)\\b)`))) dated(make(+m[2], monthOf(m[1]), +m[3]));
+    else if ((m = take(/\b(\d{1,2})# of (this|next) month\b/))) { const x = new Date(today.getFullYear(), today.getMonth() + (m[2] === 'next' ? 1 : 0), 1); dated(make(+m[1], x.getMonth(), x.getFullYear())); }
+    else if ((m = take(`\\b(\\d{1,2})#(?: of the month\\b)?(?= )(?! ${DAY}\\b)`) || take(/\bthe (\d{1,2})(?= )(?! (?:am|pm|minutes?|hours?|days?|weeks?|months?)\b)/))) dated(monthDay(+m[1]));
+
+    if (p.day) { if ((m = take(`\\b${DAY}\\b`)) && dayOf(m[1]) !== p.day.getDay()) p.error = `${dayGap(p.day) ? p.day.getDate() + ' ' + MO[p.day.getMonth()] : 'Today'} is a ${WD[p.day.getDay()]}`; }
+    else if (!p.error) {
+      const next = (w) => addDays(today, (dayOf(w) - today.getDay() + 7) % 7 || 7);
+      if ((m = take(`\\bnext week (?:on )?${DAY}\\b`) || take(`\\b${DAY} (?:of )?next week\\b`))) p.day = addDays(today, 7 - (today.getDay() + 6) % 7 + (dayOf(m[1]) + 6) % 7);
+      else if ((m = take(`\\b${DAY} week\\b`))) p.day = addDays(next(m[1]), 7);
+      else if ((m = take(`\\bnext ${DAY}\\b`))) p.choices = [next(m[1]), addDays(next(m[1]), 7)];
+      else if ((m = take(`\\bthis (?:coming )?${DAY}\\b`))) p.day = dayOf(m[1]) === today.getDay() ? today : next(m[1]);
+      else if ((m = take(`\\b${DAY}\\b`))) { if (dayOf(m[1]) === today.getDay()) p.choices = [today, next(m[1])]; else p.day = next(m[1]); }
+    }
+
+    if (p.h === null) {
+      if (take(/\b(?:at )?(?:12 )?(?:noon|midday)\b/)) Object.assign(p, { h: 12, ap: 'pm' });
+      else if (take(/\b(?:at )?(?:12 )?midnight\b/)) Object.assign(p, { h: 12, ap: '', midnight: true });
+      else if ((m = take(/\b(?:at )?(\d{1,2})(?:[:. ](\d\d))? ?(am|pm)\b/) || take(/\b(?:at )?(\d{1,2})[:.](\d\d)(?= )/) || take(/\bat (\d{1,2})(?: (\d\d))?(?= )/))) Object.assign(p, { h: +m[1], min: +(m[2] || 0), ap: m[3] || '' });
+      else if ((m = take(/\b(\d{1,2})(?: (\d\d))?(?= )/))) Object.assign(p, { h: +m[1], min: +(m[2] || 0), bare: !p.day && !p.choices && !p.part });
+      if (p.h > 23 || p.min > 59 || (p.h > 12 || p.h === 0) && (p.ap === 'am' || p.part === 'morning' && p.h > 12)) p.error = 'That is not a time';
+    }
+    if (p.ap && p.part && (p.ap === 'am') !== (p.part === 'morning') && !(p.ap === 'am' && p.part === 'night')) p.error = 'That is not a time';
+    p.left = rest();
+    return p;
   }
-  const fullYear = (y) => +y < 100 ? 2000 + +y : +y;
+  const empty = (p) => !p.day && !p.choices && !p.at && !p.part && p.h === null;
+
   function make(d, mo, y) {
-    if (mo < 0 || mo > 11) return { error: 'There is no month ' + (mo + 1) + '.' };
     const last = new Date(y || 2028, mo + 1, 0).getDate(); // 2028 is a leap year
-    if (d < 1 || d > last) return { error: MO[mo] + ' has ' + last + ' days.' };
+    if (d < 1 || d > last) return { error: MO[mo] + ' has ' + last + ' days' };
     if (y) return new Date(y, mo, d);
     for (let yy = NOW.getFullYear(); ; yy++) { const at = new Date(yy, mo, d); if (at.getMonth() === mo && at >= midnight(NOW)) return at; } // the next one; 29 February can be years away
   }
+  function monthDay(n) { // "the third": the next 3rd there is
+    if (n < 1 || n > 31) return { error: 'No month has ' + n + ' days' };
+    for (let k = 0; ; k++) { const at = new Date(NOW.getFullYear(), NOW.getMonth() + k, n); if (at.getDate() === n && at >= midnight(NOW)) return at; }
+  }
+
+  /* One moment, or what is still open: { date }, { am, pm }, { choices }, { need: 'time' }, { error } */
+  function resolve(p) {
+    if (p.at) return { date: p.at };
+    const today = midnight(NOW);
+    const on = (day) => {
+      let { h, min, ap, part } = p, d = day || today, late = false;
+      if (h === null) { h = part ? PART[part] : 9; min = 0; }
+      else if (p.midnight) { h = 0; late = !day || +d === +today || part === 'night' || part === 'evening'; }
+      else if (!ap && (part === 'night' && h < 5 || part === 'evening' && h === 12 || part === 'night' && h === 12)) { h %= 12; late = true; } // tonight at one is after midnight
+      else if (ap || part) { const am = ap ? ap === 'am' : part === 'morning'; if (h <= 12) h = h % 12 + (am ? 0 : 12); }
+      else if (h > 0 && h < 13 && !p.sure) { // no am or pm
+        const [am, pm] = [h % 12, h % 12 + 12].map((x) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), x, min));
+        if (!day) { const next = [am, pm].find((x) => x > NOW); if (next) return { date: next }; d = addDays(today, 1); return h === 12 || h < 7 ? { date: addDays(pm, 1) } : { am: addDays(am, 1), pm: addDays(pm, 1) }; }
+        if (h === 12 || h < 7) return { date: pm }; // 1 to 6 means the afternoon; the next screen says so
+        return am > NOW ? { am, pm } : { date: pm };
+      }
+      let date = new Date(d.getFullYear(), d.getMonth(), d.getDate() + (late ? 1 : 0), h, min);
+      if (!day && date <= NOW) date = addDays(date, 1);
+      return { date };
+    };
+    if (p.choices) {
+      const open = p.choices.filter((d) => { const r = on(d); return (r.date || r.pm) > NOW; });
+      return open.length > 1 ? { choices: open } : on(open[0]);
+    }
+    if (p.day && +p.day === +today && p.h === null && !p.part) return { need: 'time' };
+    return on(p.day);
+  }
+
   /* Crown, knob or mouse wheel: one step per 40 px, one per click of a mouse wheel. Up is positive. */
   function onTurn(fn) {
     let sum = 0, at = 0;
@@ -150,97 +193,139 @@
       if (n) { sum -= n; fn(n); }
     }, { passive: false });
   }
-  const $ = (id) => document.getElementById('dtc-' + id), TASK = 'Call Anna Keller';
-  const say = (d) => (nearDay(d) || longDay(d)) + ', ' + clock(d);
+  const $ = (id) => document.getElementById('dtc-' + id);
+  const say = (d) => (nearDay(d) || longDay(d)) + ', ' + clock(d), dayName = (d) => nearDay(d) || longDay(d);
   /* Four answers and no more. The words are what a driver would say, the clock time stands under them. */
   const QUICK = [['In 30 minutes', new Date(+NOW + 18e5)], ['This evening', new Date(2027, 4, 11, 18)], ['Tomorrow morning', new Date(2027, 4, 12, 9)], ['Friday morning', new Date(2027, 4, 14, 9)]];
-  let on = 0, acts = [], timer, example = 0, state = '', since = -1e4, question = '';
+  let on = 0, acts = [], timer, example = 0, state = '', since = -1e4;
+  let quiz = null;   // the open question: { kind, known, ask, show(note) }. It stays open while the microphone listens
+  const times = [];  // the reminder's times, the one that counts last. Undo goes back one
+  const now = () => times[times.length - 1];
 
   function screen(name, head, sub, tiles, main) {
+    const held = document.activeElement !== document.body; // before the focused tile is taken away
     clearTimeout(timer); state = name; since = performance.now();
     $('h').textContent = head; $('p').textContent = sub; $('mic').hidden = name === 'listen' || name === 'set';
     $('body').className = 'dtc-tiles' + (main ? ' is-main' : '');
     $('body').innerHTML = tiles.map(([b, s]) => `<button type="button"><b>${b}</b>${s ? `<span>${s}</span>` : ''}</button>`).join('');
     $('body').style.gridTemplateRows = tiles.length > 2 ? '1fr 1fr' : tiles.length > 1 ? '1fr' : '150px';
     acts = tiles.map((t) => t[2]);
-    const held = document.activeElement !== document.body;
     mark(0, held);
   }
   const buttons = () => [...$('body').querySelectorAll('button'), $('mic')].filter((b) => !b.hidden);
   function mark(i, focus) { const all = buttons(); on = Math.min(all.length - 1, Math.max(0, i)); all.forEach((b, k) => b.classList.toggle('is-on', k === on)); if (focus && !hf.preview) all[on].focus(); }
 
-  function ask(note, at) { screen('ask', 'Remind you when?', note || TASK, QUICK.map(([name, d]) => [name, dayGap(d) > 1 ? shortDay(d) + ', ' + clock(d) : clock(d), () => set(d)])); if (at > 0) mark(at, document.activeElement !== document.body); }
-  function set(d) {
-    const at = QUICK.findIndex((q) => q[1] === d);
-    screen('set', say(d), 'Reminder set: ' + TASK, [['Undo', '', () => { ask('Reminder removed', at); hf.announce('Reminder removed'); }]]);
-    hf.announce(`I will remind you ${say(d).replace(/^To/, 'to')}.`);
+  const home = () => now() ? done() : ask();
+  function ask(note, at) {
+    quiz = null;
+    screen('ask', 'Remind you when?', note || (now() ? 'Now: ' + say(now()) : TASK), QUICK.map(([name, d]) => [name, dayGap(d) > 1 ? shortDay(d) + ', ' + clock(d) : clock(d), () => set(d)]));
+    if (at > 0) mark(at, document.activeElement !== document.body);
   }
-  function check(d) {
-    screen('check', say(d) + '?', TASK, [['Yes', 'Set the reminder', () => set(d)], ['No', 'Choose again', () => ask()]], true);
-    hf.announce(question = `${longDay(d)}, ${clock(d)}. Is that right?`);
+  function set(d) { times.push(d); done(); hf.announce(`I will remind you ${say(d).replace(/^To/, 'to')}.`); }
+  function done(note) { quiz = null; screen('set', say(now()), (note || 'Reminder set') + ': ' + TASK, [['Undo', times.length > 1 ? 'Back to ' + say(times[times.length - 2]) : 'Remove this reminder', undo]]); }
+  function undo() {
+    const d = times.pop();
+    if (now()) { done('Back to this time'); return hf.announce(`Back to ${say(now())}.`); }
+    ask('Reminder removed: ' + TASK, QUICK.findIndex((q) => q[1] === d)); hf.announce('Reminder removed');
   }
+
+  /* A question. known: the parts that are clear already, so that "at four" or "saturday" can correct one of them. */
+  function pose(kind, known, line, head, sub, tiles, main) {
+    quiz = { kind, known, line, head, show: (note) => screen(kind, head, note || sub, tiles, main) };
+    quiz.show(); hf.announce(line);
+  }
+  const whole = (d) => ({ day: midnight(d), choices: null, h: d.getHours(), min: d.getMinutes(), ap: '', part: '', sure: true });
+  const heardSo = (text) => text ? 'I heard: ' + text : TASK;
+  function check(d, text) {
+    if (d <= NOW) return miss('That time has passed', say(d));
+    pose('check', whole(d), `${longDay(d)}, ${clock(d)}. Is that right?`, say(d) + '?', heardSo(text),
+      [['Yes', now() ? 'Change the reminder' : 'Set the reminder', () => set(d)], ['No', now() ? 'Keep ' + say(now()) : 'Choose again', home]], true);
+  }
+  function go(p, text) {
+    const r = resolve(p);
+    if (r.choices) {
+      const name = WD[r.choices[0].getDay()], days = r.choices.map((d) => d.getDate() + ' ' + MO[d.getMonth()]);
+      return pose('which', { ...p, choices: r.choices }, `Which ${name}? ${days.join(' or ')}.`, `Which ${name}?`, heardSo(text), r.choices.map((d, i) => [days[i], away(d), () => go({ ...p, day: d, choices: null })]));
+    }
+    if (r.need) return pose('when', p, 'What time today?', 'What time today?', heardSo(text), [['Afternoon', 15], ['Evening', 18]].map(([n, h]) => [n, new Date(2027, 4, 11, h)]).filter((x) => x[1] > NOW).map(([n, d]) => [clock(d), n, () => set(d)]));
+    if (r.am) return pose('half', { ...p, day: midnight(r.am), choices: null }, 'Morning or evening?', 'Morning or evening?', dayName(r.am) + (text ? '. I heard: ' + text : ''), [[clock(r.am), 'Morning', () => set(r.am)], [clock(r.pm), 'Evening', () => set(r.pm)]]);
+    check(r.date, text);
+  }
+  function whichDay(p, text) { // the time is clear, the day is not: ask for the day, never take today instead
+    const r = resolve({ ...p, day: addDays(midnight(NOW), 1) }), t = r.date ? clock(r.date) : `${p.h}:${two(p.min)}`;
+    const days = [0, 1].map((n) => addDays(midnight(NOW), n)).filter((d) => { const x = resolve({ ...p, day: d }); return (x.date || x.pm) > NOW; });
+    pose('day', p, 'Which day?', `Which day, at ${t}?`, heardSo(text), days.map((d) => [nearDay(d), shortDay(d), () => go({ ...p, day: d })]));
+  }
+  function miss(head, sub) { quiz = null; screen('miss', head, sub, [['Say it again', '', listen], ['Choose one', '', () => ask()]]); hf.announce(head + '.'); }
+
   function listen() {
-    clearTimeout(timer); state = 'listen';
-    $('h').textContent = 'Say a day and a time'; $('p').textContent = TASK; $('mic').hidden = true;
+    const held = document.activeElement !== document.body;
+    clearTimeout(timer); state = 'listen'; since = performance.now();
+    $('h').textContent = quiz ? quiz.head : 'Say a day and a time'; $('p').textContent = TASK; $('mic').hidden = true;
     $('body').className = 'dtc-hear'; $('body').style.gridTemplateRows = '';
-    $('body').innerHTML = '<div class="dtc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>For example: Friday at three</p><button type="button">Stop</button>';
-    acts = [() => ask()]; mark(0, document.activeElement !== document.body); hf.announce('Listening');
-    // The demo has no microphone: after a moment it "hears" the next of these.
-    timer = setTimeout(() => heard(['Friday at three in the afternoon', 'tomorrow at seven', 'the usual', 'next Friday at ten in the morning'][example++ % 4]), 2200);
+    $('body').innerHTML = `<div class="dtc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>For example: ${quiz ? { check: 'yes, or no, at four', which: 'the first one', half: 'evening', day: 'Friday', when: 'at five' }[quiz.kind] : 'Friday at three, or the 28th at four'}</p><button type="button">Stop</button>`;
+    acts = [() => quiz ? quiz.show() : home()]; mark(0, held); hf.announce('Listening');
+    // The demo has no microphone: after a moment it "hears" the next of these, or an answer to the open question.
+    timer = setTimeout(() => hear(quiz ? { check: 'yes', which: 'the first one', half: 'evening', day: 'Friday', when: 'at five' }[quiz.kind] : ['Friday at three in the afternoon', 'the twenty eighth at four', 'the usual', 'next Friday at ten in the morning'][example++ % 4]), 2200);
   }
-  function heard(text) {
-    const r = understand(text);
-    if (r.error || !r.date) { screen('miss', 'I did not get a time', 'I heard: ' + text, [['Say it again', '', listen], ['Choose one', '', () => ask()]]); return hf.announce('I did not get a time.'); }
-    if (r.choices) { screen('which', 'Which ' + WD[r.date.getDay()] + '?', 'I heard: ' + text, r.choices.map((d) => [d.getDate() + ' ' + MO[d.getMonth()], away(d), () => time(d, r)])); return hf.announce(question = `Which ${WD[r.date.getDay()]}? ${r.choices.map((d) => d.getDate() + ' ' + MO[d.getMonth()]).join(' or ')}.`); }
-    time(r.date, r, text);
+
+  /* An answer or a command counts only when it is the whole phrase: "undo the last song" is not for us. */
+  const YES = /^(yes|yeah|yep|ok|okay|correct|right|that's right|sure)( please| thanks| thank you)?$/, NO = /^(no|nope|wrong|that's wrong)( thanks| thank you)?$/;
+  const CANCEL = /^(cancel|stop|never ?mind|go back)( that| it)?( please)?$/, UNDO = /^(please )?((undo|cancel|remove|delete)( it| that| this| (the|this|that|my) reminder)?|take (it|that) back)( please)?$/;
+  const FIRST = /^(the )?(first|1st)( one)?$|^this one$/, SECOND = /^(the )?(second|2nd|last|next)( one)?$|^the other one$/;
+  function hear(text) {
+    const w = text.trim().toLowerCase().replace(/[.,!?]/g, '').replace(/’/g, "'").replace(/\s+/g, ' '), kind = quiz?.kind;
+    if (state === 'set' && UNDO.test(w)) return undo();
+    if (state !== 'set' && CANCEL.test(w)) return home();
+    if (kind === 'check' && YES.test(w)) return set(resolve(quiz.known).date);
+    if (kind === 'check' && NO.test(w)) return home();
+    if (UNDO.test(w) && (quiz || now())) return quiz ? home() : undo();
+    if (UNDO.test(w) && state === 'ask') { $('p').textContent = 'There is nothing to undo'; return hf.announce('There is nothing to undo.'); }
+    const p = parse(text), known = quiz ? quiz.known : state === 'set' ? whole(now()) : null;
+    if (kind === 'which') { // "21", "the twenty first", "the first one"
+      const n = /^ (?:on )?(?:the )?(\d{1,2})#? $/.exec(plain(text)), day = known.choices.find((d) => d.getDate() === +n?.[1]) || (FIRST.test(w) ? known.choices[0] : SECOND.test(w) ? known.choices[1] : null);
+      if (day) return go({ ...known, day, choices: null }, text);
+    }
+    if (kind === 'half' && (FIRST.test(w) || SECOND.test(w))) { const r = resolve(known); return set(FIRST.test(w) ? r.am : r.pm); }
+
+    const lost = p.error || p.left || empty(p);
+    if (state === 'set' && (lost || p.bare)) return hf.announce('The reminder is set. Say undo to remove it.');
+    if (quiz && lost) { // talk, or half an answer: neither may throw the question away
+      const note = (p.error && !p.left ? p.error + '. ' : '') + 'I heard: ' + text;
+      state === 'listen' ? quiz.show(note) : $('p').textContent = note;
+      return hf.announce((p.error && !p.left ? p.error + '. ' : '') + quiz.line);
+    }
+    if (p.left || empty(p)) {
+      const dayish = new RegExp(`#|\\d|\\b(last|next|every|christmas|easter)\\b|(day|week|weekend|month|year)s?\\b|\\b${MON}\\b`).test(p.left);
+      if (!p.error && dayish && !p.day && !p.choices && !p.at) return p.h !== null && !p.bare ? whichDay(p, text) : miss(p.bare ? 'I did not get all of that' : 'I did not get the day', 'I heard: ' + text);
+      return miss(empty(p) ? 'I did not get a time' : 'I did not get all of that', 'I heard: ' + text);
+    }
+    if (p.error) return miss(p.error, 'I heard: ' + text);
+    if (known && !p.at) { // only a day or only a time was said: the other part stays as it was
+      const sameDay = !p.day && !p.choices;
+      if (sameDay) { p.day = known.day; p.choices = known.choices; }
+      if (p.h === null && known.h !== null && !(p.part && (!sameDay || !quiz))) Object.assign(p, p.part ? known.h % 12 === 0 ? {} : { h: known.h > 12 ? known.h - 12 : known.h || 12, min: known.min } : { h: known.h, min: known.min, ap: known.ap, part: known.part, sure: known.sure, midnight: known.midnight });
+    }
+    if (kind === 'day' && !p.day && !p.choices && !p.at) return whichDay(p, text);
+    if (kind === 'half') { const was = resolve(known), r = resolve(p); if (r.date && [+was.am, +was.pm].includes(+r.date)) return set(r.date); }
+    go(p, text);
   }
-  function time(d, r, text) {
-    if (!r.timed) d.setHours(9);
-    if (!r.loose) return d <= NOW ? miss(d) : check(d);
-    const am = new Date(d), pm = new Date(d); am.setHours(d.getHours() % 12); pm.setHours(d.getHours() % 12 + 12);
-    if (pm.getHours() === 12 || (pm.getHours() < 19 && am.getHours())) return pm <= NOW ? miss(pm) : check(pm); // 1 to 6 means the afternoon; the next screen says so
-    const ok = [am, pm].filter((x) => x > NOW);
-    if (ok.length === 1) return check(ok[0]);
-    screen('half', 'Morning or evening?', (nearDay(d) || longDay(d)) + (text ? '. I heard: ' + text : ''), [[clock(am), 'Morning', () => set(am)], [clock(pm), 'Evening', () => set(pm)]]);
-    hf.announce(question = 'Morning or evening?');
-  }
-  function miss(d) { screen('miss', 'That time has passed', say(d), [['Say it again', '', listen], ['Choose one', '', () => ask()]]); hf.announce('That time has passed.'); }
 
   // A second tap within half a second was meant for the tile that has just gone, not for what took its place
-  $('body').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && performance.now() - since > 500) acts[[...$('body').querySelectorAll('button')].indexOf(b)](); });
-  $('mic').onclick = listen;
-  const ORDINALS = 'first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth'.split(' ');
-  const ordinal = (n) => n <= 20 ? ORDINALS[n - 1] : n === 30 ? 'thirtieth' : (n < 30 ? 'twenty ' : 'thirty ') + ORDINALS[n % 10 - 1];
-  hf.on('voice', (text) => {
-    const w = text.trim().toLowerCase().replace(/[.!?]/g, '');
-    if (state === 'check' && /^(yes|yeah|ok|okay|correct|right)$/.test(w)) return acts[0]();
-    if (state === 'check' && /^(no|nope|wrong)$/.test(w)) return acts[1]();
-    if (state === 'set' && /undo|cancel/.test(w)) return acts[0]();
-    if (state !== 'set' && /^(cancel|stop|never ?mind)$/.test(w)) return ask();
-    const r = understand(text);
-    if (state === 'half' && !r.dayGiven && /morning|\bam\b/.test(w)) return acts[0]();
-    if (state === 'half' && !r.dayGiven && /evening|\bpm\b/.test(w)) return acts[1]();
-    if (!r.date || r.error) { // an answer to the question on the screen, or noise: neither may throw the question or the reminder away
-      if (state === 'which') {
-        const said = [...$('body').querySelectorAll('b')].findIndex((b) => { const n = parseInt(b.textContent); return parseInt(w.replace(/\D+/g, ' ').trim()) === n || w.includes(ordinal(n)); });
-        const i = said >= 0 ? said : /twent|thirt/.test(w) ? -1 : /\b(first|this)\b/.test(w) ? 0 : /\b(second|next|last)\b/.test(w) ? 1 : -1;
-        if (i >= 0) return acts[i]();
-      }
-      if (state === 'set') return hf.announce('The reminder is set. Say undo to remove it.');
-      if (/^(check|half|which)$/.test(state)) { $('p').textContent = 'I heard: ' + text; return hf.announce(question); }
-    }
-    heard(text);
-  });
+  const settled = () => performance.now() - since > 500;
+  $('body').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && settled()) acts[[...$('body').querySelectorAll('button')].indexOf(b)](); });
+  $('mic').onclick = () => { if (settled()) listen(); };
+  hf.on('voice', hear);
   onTurn((n) => mark(on - n, true));
   document.addEventListener('focusin', (e) => { const i = buttons().indexOf(e.target); if (i >= 0) mark(i); });
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const cols = $('body').querySelectorAll('button').length > 1 ? 2 : 1, n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key];
     if (n) { e.preventDefault(); mark(on + n, true); }
-    else if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); buttons()[on].click(); }
-    else if (e.key === 'Escape' && state !== 'ask') { e.preventDefault(); state === 'set' ? acts[0]() : ask(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) buttons()[on].click(); }
+    else if (e.key === 'Escape' && (state !== 'ask' || now())) { e.preventDefault(); if (e.repeat || !settled()) return; state === 'set' ? undo() : state === 'listen' ? acts[0]() : home(); }
   });
-  hf.on('pause', () => { if (state === 'listen') ask(); });
+  hf.on('pause', () => { if (state === 'listen') acts[0](); });
   ask();
 })();
 </script>

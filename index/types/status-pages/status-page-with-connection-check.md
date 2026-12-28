@@ -4,12 +4,12 @@
 Tests your connection and puts it beside the service status: is it you or them?.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products used behind office firewalls, VPNs or weak networks, where many reports turn out to be local.
 - Avoid when: Nearly all trouble is on your own side, or you cannot say what to do when a check fails.
 - Gains: Answers "Is it me?", which no plain status page does; Gives the person at the network something exact to work with; Support gets the results with the report; Useful when everything looks fine and still does not work
-- Costs: Takes about 5 seconds; A check that passes does not prove that all is well; Tests must be kept up when the product changes; Can look like blaming the customer
+- Costs: A check takes a few seconds; A check that passes does not prove that all is well; Tests must be kept up when the product changes; Can look like blaming the customer
 - Seen in: Microsoft 365 network connectivity test, Slack connection test
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/status-page-with-connection-check.html (add `?state=your-side`, `?state=both-fine`, `?state=checking`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/status-page-with-connection-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/status-page-with-connection-check-phone.jpg)
@@ -19,8 +19,8 @@ Rebuild it with the product's own components. Not tested yet.
 1. The verdict as title: "It is us, not you", "It looks like your network", or "We find no problem on either side"; one sentence below, Check again at the right
 2. Two boxes side by side. Left "Your side": five checks with their result
 3. Right "Harrow": the eight services with their state, trouble first
-4. What to do next, which depends on the verdict
-5. Next planned work and last solved problem
+4. What to do next, which depends on the verdict. If it is us: what to tell customers, "Tell me when it is solved" and "Read all 3 updates"
+5. Two lines that open in place: the next planned work, and the last problem before today
 
 ## Flow
 
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The results carry a code and the time. Copying gives plain text
 - Nothing is stored unless somebody sends it to support
 - Nothing is changed on the device, and the page says so while it checks
+- Get updates: email, then what to hear about. Opened from a problem it offers "Only this problem, until it is solved" and has chosen it; opened from the header, "Every service" is chosen. Third choice: only the services you pick, at least one
 
 ## States
 
@@ -83,3 +84,11 @@ One column. The box with trouble comes first, then the other. Buttons take the f
 - [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
 - [500 page with retry and saved work](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/broken-try-again.md) in Error and no-access pages: Shows your unsaved work, keeps it, and tries again by itself.
 - [Contact pages](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages.md): Reach the right person and know when they will answer.
+
+## Tested by agents, not by people
+
+- Feel: The only page that really answers the question people come with, in its first four words.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 5.9 of 7
+- Easy: "It is us, not you" is said first and shown below; What to tell customers stands there without a press; If it is your network, there are three steps and results to send on
+- Hard: Plans and the past are one folded line each; Checking again takes about 4 seconds in the demo
+- Verdict: ship

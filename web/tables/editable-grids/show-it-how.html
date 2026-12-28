@@ -55,7 +55,7 @@
 <body>
 <main class="ui-page ui-page--wide">
   <div class="ui-stack">
-    <div class="top"><h1 class="ui-title">Products</h1><span class="ui-small ui-muted" id="saved" role="status"></span></div>
+    <div class="top"><h1 class="ui-title">Products</h1><span class="ui-small ui-muted" id="saved" role="status"></span><button class="ui-btn ui-btn--sm" id="undo" disabled><i data-ui-icon="undo sm"></i>Undo</button></div>
     <p class="hint ui-small ui-muted" id="hint">Type the online title for two products the way you want it. The rest is worked out from them.</p>
     <div class="ui-tablewrap">
       <table class="ui-table cells" id="t" role="grid" aria-label="Products, online titles filled in from your examples">
@@ -87,7 +87,7 @@
   const rows = RAW.map((r, i) => ({ id: i + 1, name: r[0], opt: r[1], sku: r[2], supplier: r[3], cost: r[4], price: r[5], stock: r[6], low: r[7], status: i === 10 ? 'Draft' : 'Active', online: i !== 10 }));
   const byId = (id) => rows.find((r) => r.id === +id), full = (r) => (r.opt ? `${r.name}, ${r.opt}` : r.name);
   const money = (n) => ui.money(n), cents = (n) => Math.round(n * 100) / 100, esc = ui.escape;
-  const margin = (price, cost) => `${Math.round((1 - cost / price) * 100)}%`.replace('-', '−');
+  const margin = (price, cost) => (price < cost ? 'Loss' : `${Math.round((1 - cost / price) * 100)}%`);
   const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   /* What was typed, as a value or as a reason. "19.50" and "$19.50" set; "+5%", "+1.50" and "-2" count from the value there now. */
   const readPrice = (text, now) => {
@@ -95,6 +95,7 @@
     if (!t) return { why: 'A price is needed. Type one, or press Esc to put it back.' };
     if (!m || (m[3] && !m[1])) return { why: `“${text.trim()}” is not a price. Type it like 19.50.` };
     const n = +m[2], v = cents(!m[1] ? n : now + (m[1] === '-' ? -1 : 1) * (m[3] ? now * n / 100 : n));
+    if (v > 99999) return { why: 'That is more than $99,999. Check the number.' };
     return v > 0 ? { value: v } : { why: 'A price has to be more than zero.' };
   };
   const readCount = (text, now) => {
@@ -103,6 +104,7 @@
     if (/^\d+\.\d+$/.test(t)) return { why: `Whole items only. Type ${Math.floor(+t)} or ${Math.ceil(+t)}.` };
     if (!m) return { why: `“${text.trim()}” is not a number.` };
     const v = !m[1] ? +m[2] : now + (m[1] === '-' ? -1 : 1) * +m[2];
+    if (v > 99999) return { why: 'That is more than 99,999. Check the number.' };
     return v >= 0 ? { value: v } : { why: `There are only ${now}, so ${m[2]} cannot come off.` };
   };
   /* ---- moving between cells and opening one: one cell has the focus, at most one is open ---- */
@@ -170,10 +172,10 @@
   const hush = () => ui.hide(note);
   note.addEventListener('pointerdown', (e) => e.preventDefault()); // the cell keeps the focus, and the phone its keyboard
   /* ---- working out the pattern: a title is pieces of the other columns with fixed text between them ---- */
-  const low = (s) => s.toLowerCase(), cap = (s) => s.charAt(0).toUpperCase() + s.slice(1), head = (r) => r.name.split(', ')[0], tail = (r) => r.name.split(', ')[1] ?? '';
+  const low = (s) => s.toLowerCase(), cap = (s) => s.charAt(0).toUpperCase() + s.slice(1), head = (r) => r.name.split(', ')[0], tail = (r) => r.name.split(', ')[1] ?? '', last = (r) => (head(r).includes(' ') ? head(r).split(' ').at(-1) : '');
   const BITS = [
     ['name', (r) => r.name, 'the product'], ['name-low', (r) => low(r.name), 'the product in small letters'], ['head', head, 'the product up to the comma'], ['head-low', (r) => low(head(r)), 'the product up to the comma, in small letters'], ['head-up', (r) => head(r).toUpperCase(), 'the product in capitals'],
-    ['tail', tail, 'what comes after the comma'], ['opt', (r) => r.opt, 'the colour or size'], ['opt-low', (r) => low(r.opt), 'the colour or size in small letters'], ['opt-up', (r) => r.opt.toUpperCase(), 'the colour or size in capitals'], ['sku', (r) => r.sku, 'the SKU'], ['price', (r) => money(r.price), 'the price'], ['sup', (r) => r.supplier, 'the supplier']].map(([id, get, say]) => ({ id, get, say }));
+    ['last', (r) => cap(last(r)), 'the last word of the product'], ['last-low', (r) => low(last(r)), 'the last word of the product in small letters'], ['tail', tail, 'what comes after the comma'], ['opt', (r) => r.opt, 'the colour or size'], ['opt-low', (r) => low(r.opt), 'the colour or size in small letters'], ['opt-up', (r) => r.opt.toUpperCase(), 'the colour or size in capitals'], ['sku', (r) => r.sku, 'the SKU'], ['price', (r) => money(r.price), 'the price'], ['sup', (r) => r.supplier, 'the supplier']].map(([id, get, say]) => ({ id, get, say }));
   /* every way to build `text` from row r, pieces as long as possible, at most a few dozen */
   function ways(r, text) {
     const found = [], walk = (at, plan, fixed) => {
@@ -188,48 +190,65 @@
     const fit = [...seen.values()].filter((w) => ex.every((e) => build(w.plan, e.r) === e.text)).sort((a, b) => a.fixed - b.fixed || a.plan.length - b.plan.length);
     return fit.length && fit[0].fixed <= Math.max(6, ex[0].text.length * .5) ? fit : null;
   }
+  /* When the examples do not agree, the pattern most of them share stays (the newest wins a tie). The odd one is left as typed. */
+  function learnMost(ex) {
+    const whole = learn(ex); if (whole || ex.length < 3) return whole && { fit: whole, odd: 0 };
+    let best = null;
+    [...ex].reverse().forEach((a, i, l) => l.slice(i + 1).forEach((b) => { const f = learn([a, b]); if (!f) return; const n = ex.filter((e) => build(f[0].plan, e.r) === e.text).length; if (!best || n > best.n) best = { fit: f, n, odd: ex.length - n }; }));
+    return best;
+  }
   const inWords = (plan) => cap(plan.map((p) => (typeof p === 'string' ? (p.trim() ? `“${p.trim()}”` : '') : p.say)).filter(Boolean).join(', then '));
 
-  const list = rows, val = new Map(), mine = new Set(); let fit = null, note2 = '', quiet = false;
+  const list = rows, val = new Map(), mine = new Set(); let fit = null, odd = 0, note2 = '', quiet = false; const past = [];
   const cellOf = (r) => $(`#body tr[data-id="${r.id}"] .to`), rowOf = (td) => byId(td.closest('tr').dataset.id);
   const guess = (r) => {
     if (!fit || val.has(r.id) || quiet) return null; const plan = fit[0].plan, gone = plan.filter((p) => typeof p !== 'string' && !p.get(r));
     let text = build(plan, r).replace(/\s+/g, ' ').trim(); if (gone.length) text = cap(text.replace(/^[,\s-]+|[,\s-]+$/g, ''));
     const other = [...new Set(fit.slice(1, 12).filter((w) => w.fixed === fit[0].fixed).map((w) => build(w.plan, r)))].find((t) => t !== text);
-    return { text, other, why: gone.length ? 'No colour or size' : other ? 'or' : text.length > 48 ? 'Long title' : '' };
+    const own = plan.filter((p) => typeof p === 'string').flatMap((p) => p.toLowerCase().match(/[a-z]{3,}/g) ?? []).find((w) => [...mine].every((i) => low(full(byId(i))).includes(w)) && !low(full(r)).includes(w)); // a fixed word that came from the examples' own product
+    return { text, other, why: own ? `No “${own}” in this product` : gone.length ? 'No colour or size' : other ? 'or' : text.length > 48 ? 'Long title' : '' };
   };
   function paint(td) {
     if (!td || td.classList.contains('is-open')) return; const r = rowOf(td), k = td.dataset.k;
     if (k !== 'title') { td.innerHTML = `<div class="v"><span title="${esc(k === 'name' ? r.name : '')}">${esc(r[k])}</span></div>`; return; }
     const g = guess(r); td.className = `can to${g ? ' guess' : ''}${g?.why ? ' doubt' : ''}${mine.has(r.id) && fit ? ' mine' : ''}`;
     if (val.has(r.id) || g) td.removeAttribute('aria-label'); else td.setAttribute('aria-label', `Online title, ${full(r)}, empty`);
-    td.innerHTML = `<div class="v"><span title="${esc(val.get(r.id) ?? g?.text ?? '')}">${esc(val.get(r.id) ?? g?.text ?? '')}</span>${g?.why ? `<span class="pick"><small>${ui.icon('alert', 'sm')}${g.other ? '' : g.why}</small><button class="ui-btn ui-btn--sm" tabindex="-1" data-ok aria-label="Keep ${esc(g.text)}">Keep</button>${g.other ? `<button class="ui-btn ui-btn--sm" tabindex="-1" data-alt="${esc(g.other)}">Use “${esc(g.other)}”</button>` : ''}</span>` : ''}</div>`;
+    td.innerHTML = `<div class="v"><span title="${esc(val.get(r.id) ?? g?.text ?? '')}">${esc(val.get(r.id) ?? g?.text ?? '')}</span>${g?.why ? `<span class="pick"><small>${ui.icon('alert', 'sm')}${g.other && g.why === 'or' ? '' : g.why}</small><button class="ui-btn ui-btn--sm" tabindex="-1" data-ok aria-label="Keep ${esc(g.text)}">Keep</button>${g.other ? `<button class="ui-btn ui-btn--sm" tabindex="-1" data-alt="${esc(g.other)}">Use “${esc(g.other)}”</button>` : ''}</span>` : ''}</div>`;
   }
   $('#body').innerHTML = list.map((r) => `<tr role="row" data-id="${r.id}">${['name', 'opt', 'sku', 'title'].map((k) => `<td role="gridcell" tabindex="-1" data-k="${k}" class="${k === 'title' ? 'can to' : k === 'name' ? '' : 'lock'}"${k === 'title' ? '' : ' aria-readonly="true"'}></td>`).join('')}</tr>`).join('');
   function all() {
     $$('#body td').forEach(paint);
-    const gs = list.map((r) => ({ r, g: guess(r) })).filter((x) => x.g), odd = gs.filter((x) => x.g.why).length, sure = gs.length - odd, o = $('#offer');
+    const gs = list.map((r) => ({ r, g: guess(r) })).filter((x) => x.g), doubt = gs.filter((x) => x.g.why).length, sure = gs.length - doubt, o = $('#offer');
     o.hidden = !gs.length && !note2;
-    if (gs.length) o.innerHTML = `<p><b>${sure ? `${plural(sure, 'title')} filled in from your ${mine.size} examples` : `${plural(odd, 'title')} left to check`}</b><small>${esc(inWords(fit[0].plan))}${odd && sure ? `. ${odd} to check yourself` : ''}</small></p><button class="ui-btn" id="no">Not now</button>${sure ? `<button class="ui-btn ui-btn--primary" id="yes">Keep ${sure}</button>` : ''}`;
+    if (gs.length) o.innerHTML = `<p><b>${sure ? `${plural(sure, 'title')} filled in from your ${mine.size - odd} examples` : `${plural(doubt, 'title')} left to check`}</b><small>${esc(inWords(fit[0].plan))}${doubt && sure ? `. ${doubt} to check yourself` : ''}${odd ? `. ${odd} typed another way, left as ${odd === 1 ? 'it is' : 'they are'}` : ''}</small></p><button class="ui-btn" id="no">Not now</button>${sure ? `<button class="ui-btn ui-btn--primary" id="yes">Keep ${sure}</button>` : ''}`;
     else if (note2) o.innerHTML = `<p><b>No pattern found yet</b><small>${note2}</small></p><button class="ui-btn" id="no">Close</button>`;
-    $('#hint').textContent = fit && gs.length ? 'Grey titles are suggestions. Correct one and the rest follow. Nothing is saved until you keep them.' : val.size === list.length ? 'Every product has an online title.' : 'Type the online title for two products the way you want it. The rest is worked out from them.';
-    $('#saved').textContent = val.size ? `${val.size} of ${list.length} saved` : '';
+    $('#hint').textContent = fit && gs.length ? 'Grey titles are suggestions. Correct one and others like it follow. Nothing is saved until you keep them.' : val.size === list.length ? 'Every product has an online title.' : 'Type the online title for two products the way you want it. The rest is worked out from them.';
+    $('#undo').disabled = !past.length; $('#saved').textContent = val.size ? `${val.size} of ${list.length} saved` : '';
   }
-  function relearn() { const ex = [...mine].map((id) => ({ r: byId(id), text: val.get(id) })); quiet = false; note2 = ''; fit = ex.length >= 2 ? learn(ex) : null; if (ex.length >= 2 && !fit) note2 = 'Your examples are built in different ways. Type them alike, or fill in the rest by hand.'; all(); if (fit) ui.say($('#offer b')?.textContent ?? ''); else if (note2) ui.say('No pattern found yet'); }
+  function relearn() { const ex = [...mine].map((id) => ({ r: byId(id), text: val.get(id) })); quiet = false; note2 = ''; const got = ex.length >= 2 ? learnMost(ex) : null; fit = got?.fit ?? null; odd = got?.odd ?? 0; if (ex.length >= 2 && !fit) note2 = 'Your examples are built in different ways. Type them alike, or fill in the rest by hand.'; all(); if (fit) ui.say($('#offer b')?.textContent ?? ''); else if (note2) ui.say('No pattern found yet'); }
+  const mark = () => past.push({ val: new Map(val), mine: new Set(mine) });
+  function goBack() {
+    const u = past.pop(); if (!u) return; const now = new Map(val); val.clear(); u.val.forEach((v, i) => val.set(i, v)); mine.clear(); u.mine.forEach((i) => mine.add(i)); ui.toast.clear(); relearn();
+    const hit = list.find((r) => now.get(r.id) !== val.get(r.id)); if (hit) cellOf(hit).focus(); ui.say('Put back');
+  }
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.matches('.cellin')) { e.preventDefault(); goBack(); } });
   function keep(l) {
+    mark(); const step = past.at(-1);
     l.forEach((r) => val.set(r.id, guess(r)?.text ?? val.get(r.id))); all();
-    ui.toast(l.length === 1 ? 'Title kept' : `${l.length} titles saved`, { action: 'Undo', onAction: () => { l.forEach((r) => val.delete(r.id)); quiet = false; all(); } });
+    ui.toast(l.length === 1 ? 'Title kept' : `${l.length} titles saved`, { action: 'Undo', onAction: () => { if (past.at(-1) === step) goBack(); } });
   }
+  $('#undo').onclick = goBack;
   const grid = cellGrid($('#t'), {
     kind: (td) => (td.classList.contains('can') ? 'text' : 'lock'), label: (td) => `Online title, ${full(rowOf(td))}`,
     start: (td) => { const r = rowOf(td); return val.get(r.id) ?? guess(r)?.text ?? ''; }, paint, press: () => {},
     commit: (td, text, how, same) => {
       const r = rowOf(td), t = text.trim(); if (same && how === 'away') return true;
-      if (!t) { val.delete(r.id); mine.delete(r.id); td.classList.remove('is-open'); setTimeout(relearn); return true; }
+      if (!t) { mark(); val.delete(r.id); mine.delete(r.id); td.classList.remove('is-open'); setTimeout(relearn); return true; }
       if (same && !guess(r)) return true;
+      mark();
       const taught = !same || !fit; val.set(r.id, t); if (taught) mine.add(r.id); td.classList.remove('is-open'); setTimeout(taught && (mine.size < 6 || !fit) ? relearn : all); return true;
     } });
-  $('#body').addEventListener('click', (e) => { const b = e.target.closest('[data-ok]'); if (b) { const r = rowOf(b); keep([r]); cellOf(r).focus(); } const a = e.target.closest('[data-alt]'); if (a) { const r = rowOf(a); val.set(r.id, a.dataset.alt); mine.add(r.id); relearn(); cellOf(r).focus(); } });
+  $('#body').addEventListener('click', (e) => { const b = e.target.closest('[data-ok]'); if (b) { const r = rowOf(b); keep([r]); cellOf(r).focus(); } const a = e.target.closest('[data-alt]'); if (a) { const r = rowOf(a); mark(); val.set(r.id, a.dataset.alt); mine.add(r.id); relearn(); cellOf(r).focus(); } });
   $('#offer').addEventListener('click', (e) => { if (e.target.closest('#yes')) { keep(list.filter((r) => { const g = guess(r); return g && !g.why; })); const d = $('#body .doubt') ?? $('#body .to'); d.focus(); } else if (e.target.closest('#no')) { quiet = true; note2 = ''; all(); $('#body .to').focus(); } });
   document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter') && $('#yes')) { e.preventDefault(); $('#yes').click(); } });
 

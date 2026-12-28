@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Any account with customer, money or private data, and people who also use shared computers.
 - Avoid when: People have no accounts, or a session ends when the browser closes.
 - Gains: A lost phone or a forgotten shop computer is one press; A stranger is noticed, and what to do comes at once; Safe to use: the worst mistake is signing in again
-- Costs: Places from an internet address are rough and can frighten people; Needs sessions that can really be ended on the server; Two sessions on one device look like two devices
+- Costs: Signing out alone does not keep out somebody who has the password; Places from an internet address are rough and can frighten people; Needs sessions that can really be ended on the server; Two sessions on one device look like two devices
 - Seen in: GitHub (sessions), Google Account (your devices), HubSpot (session management)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/where-you-are-signed-in.html (add `?state=unknown`, `?state=not-me`, `?state=signed-out`, `?state=details`, `?state=offline`, `?state=only-this-one`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/where-you-are-signed-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/profile-security/previews/where-you-are-signed-in-phone.jpg)
@@ -22,6 +22,7 @@ Rebuild it with the product's own components.
 4. Rows of at least 72 px: picture of the kind of device, name (device and app or browser), a “This device” or “New” label, place and last use on the second line, “Sign out”, an arrow for details
 5. Details: signed in since, signed in with, internet address
 6. Last line: places are worked out from the internet address and can be a town or two off
+7. Below the list, when no question is open: “Is somebody else using your account?”, “Signing them out is not enough if they know your password.” and “Change password”
 
 ## Flow
 
@@ -30,6 +31,7 @@ Rebuild it with the product's own components.
 3. Press the arrow: the details open under the row, one row at a time
 4. New sign-in: “Was this you?” names the device, the place and the time. “Yes, it was me” closes it and removes the label
 5. “No, secure my account” signs that device out at once and opens three steps in the same place: signed out (done), choose a new password (asks for the present one too, and signs out all other devices), check what they did, with the actions and times and a button to tell a store owner
+6. “Change password” under the list opens the form in place: present password, new password, Save, Cancel. Save signs out every other device, and the row says “Changed just now”
 
 ## Behaviour
 
@@ -37,6 +39,7 @@ Rebuild it with the product's own components.
 - Signing out takes effect at the next request of that device, within seconds, also for open pages
 - Signed-out rows stay until the page is loaded again, so nothing jumps
 - No undo and no question: signing in again is the way back
+- Signing out does not stop somebody who knows the password, so the way to a new one is always on this page
 - “New” means a device and a region not seen in the last 90 days. The same message goes out by email, with a link to this page
 - The question stays until it is answered, on every visit
 - The present password is asked before a new one is set, or a stranger at an open computer could take the account. “Forgot your password?” is beside it
@@ -58,6 +61,7 @@ Rebuild it with the product's own components.
 
 - Tab: the question first, then sign out all, then each row
 - Enter or Space on the arrow: open and close the details
+- Escape: close the password form under the list
 
 ## On a phone
 
@@ -70,6 +74,7 @@ Name, place and time over two or three lines, Sign out and the arrow at the righ
 - After signing out, the focus goes to the heading with the new number, and the result is announced
 - After “No, secure my account” the focus goes to the first password field
 - “Signed out” and “New” are words, not only colours
+- After a password change under the list, the focus goes to its heading and the result is announced. Escape or Cancel closes the form and gives the focus back to the button
 
 ## Wording
 
@@ -92,8 +97,8 @@ Name, place and time over two or three lines, Sign out and the arrow at the righ
 
 ## Tested by agents, not by people
 
-- Feel: One press and it is done. The three steps after a stranger feel calm and in order.
-- Reached 7 of 9 goals, 1.6 presses on average, ease 6.1 of 7
-- Easy: One press signs out a device, without a question; A stranger is signed out before anything else is asked
-- Hard: Nothing brings a session back but signing in there; Enter in the first password field already points out that the second is empty
+- Feel: Calm. You see who is in, and the page tells you that throwing them out is only half of it.
+- Reached 2 of 10 goals, 0.6 presses on average, ease 2 of 7
+- Easy: One press signs every other device out, without a question; The new password is on the same page, and it signs the others out too
+- Hard: The big button is the first thing you press, and alone it does not keep the stranger out; Nothing says who a device belongs to: you judge by place and time
 - Verdict: ship

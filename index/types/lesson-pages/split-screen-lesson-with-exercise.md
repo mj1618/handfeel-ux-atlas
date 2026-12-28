@@ -19,8 +19,8 @@ Rebuild it with the product's own components. Not tested yet.
 1. Same bar, with "Notes and questions" and "Contents" as drawers
 2. Left, 42% wide, own scroll: title, what you can do afterwards, three steps as short bars with names, the explanation for this step, then a box "Your task"
 3. Line between the halves that can be dragged
-4. Right, own scroll: name of the sheet, formula box, "Copy down to C6", the sheet, the answer, hints
-5. Foot on the right that stays: where you are, and one button. "Skip this step" while it is open, "Go on" when it is solved, "Next lesson" after the last
+4. Right, own scroll: name of the sheet, formula box, "Copy down to C6", the sheet, the answer, then "Give me a hint", "Start again" and "Ask the teacher"
+5. Foot on the right that stays: where you are, and one button. "Skip this step" while it is open, "Continue" when it is solved, "Next lesson" after the last
 
 ## Flow
 
@@ -38,11 +38,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Rows that are wrong are tinted red, right ones green when all are right. The cells a formula uses have the same two colours as its parts
 - Pressing any cell shows its formula, only to read. Only C2 can be changed
 - Hints stay beside the last answer. They do not lower a score
-- Showing the answer puts it in the formula box. You still copy it down yourself
-- What you typed is kept for each step, also when you go back
-- Steps can be opened in any order. Skipped ones are not marked as done
+- "Start again" brings back the formula the step began with. Showing the answer puts it in the formula box. You still copy it down yourself
+- What you typed is kept for each step, also when you go back, leave or reload
+- Steps can be opened in any order. Skipped ones are not marked as done, and the last foot names them. A double press on Continue opens one step, not two
 - The line between the halves moves from 30 to 60%. A double press puts it back
 - The practice knows the usual mistakes and names each one: no equals sign, no dollar signs, only the column fixed, the wrong cell fixed, the rate typed as a number. E$2 is accepted as well, with a sentence on why it is enough
+- After a try on a small screen the answer scrolls into view, so it is never hidden below the sheet
 
 ## States
 
@@ -60,6 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Tab: box, copy button, sheet, hints, foot
 - Arrow keys in the sheet: move from cell to cell, and the box shows what is in it
 - Left and right arrow on the line between the halves: 2% each
+- F4 with the cursor on a cell of the formula: goes round $E$2, E$2, $E2, E2, as in a spreadsheet
 
 ## On a phone
 
@@ -71,7 +73,7 @@ A switch under the bar, "Read" and "Work", shows one side at a time. Each step o
 - The answer is a live region and does not take the focus
 - The sheet is a grid with one stop for Tab. Each cell says its address and its value
 - The line between the halves is a separator with a value
-- Go on moves the focus to the heading of the new step
+- Continue moves the focus to the heading of the new step
 
 ## Wording
 
@@ -90,4 +92,4 @@ A switch under the bar, "Read" and "Work", shows one side at a time. Each step o
 ## Also consider
 
 - [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The film on top, its transcript, practice and notes in tabs, all lessons beside it.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio player with transcript</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } html { scroll-padding-top: 260px; }
+  main { max-width: 1120px; margin: 0 auto; padding: 24px 32px 80px; }
+  .top { display: flex; align-items: flex-start; gap: 8px 24px; margin-bottom: 8px; } .top > div { flex: 1; min-width: 0; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.01em; } .top p { margin: 2px 0 0; color: var(--text-muted); }
+  .deck { position: sticky; top: 0; z-index: 5; margin: 0 -8px; padding: 8px 8px 0; background: var(--surface); }
+  .pl { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 14px 20px 10px; background: var(--surface); }
+  .lanes { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); row-gap: 6px; align-items: center; } .lanes b { font-weight: 500; font-size: var(--fs-13); } .lane { position: relative; height: 22px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .lane i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: color-mix(in oklab, var(--_c) 44%, var(--surface)); } .lane i.is-past { background: var(--_c); } .lane i.is-off { background: var(--line); }
+  .lane--me { --_c: var(--c1); } .lane--they { --_c: var(--c2); }
+  .over { position: absolute; left: 76px; right: 0; top: 0; bottom: 0; } .over input { position: absolute; inset: -4px 0; width: 100%; height: calc(100% + 8px); margin: 0; opacity: 0; cursor: pointer; } .over:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; } .over u { position: absolute; top: -5px; bottom: -5px; left: calc(var(--at) * 100%); width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; } .over u::before { content: ""; position: absolute; left: -4px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--text); }
+  .marks { grid-column: 2; position: relative; height: 12px; } .marks span { position: absolute; top: 2px; width: 3px; height: 9px; margin-left: -1px; border-radius: 1px; background: var(--text); }
+  .ctl { display: flex; align-items: center; gap: 4px; margin-top: 2px; } .ctl .play { width: 44px; height: 44px; border-radius: 50%; } .play svg { fill: currentColor; } .ctl .t { margin: 0 12px 0 8px; font-variant-numeric: tabular-nums; white-space: nowrap; } .ctl .t span { color: var(--text-muted); } .ctl .part { flex: 1; min-width: 0; color: var(--text-muted); } .ctl svg text { font: 700 7px var(--font-ui); fill: currentColor; stroke: none; } .rate { min-width: 56px; font-variant-numeric: tabular-nums; }
+  .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 14px 0 12px; border-bottom: 1px solid var(--line); } .find { display: flex; align-items: center; gap: 2px; flex: 1 1 280px; max-width: 420px; } .find .ui-control { flex: 1; min-width: 0; } .find output { padding: 0 6px; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; } .words { padding-top: 16px; } .from { margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .turn { display: grid; grid-template-columns: 52px minmax(0, 1fr); margin: 0 0 14px; scroll-margin: 280px 0 120px; } .turn b { display: block; font-weight: 600; font-size: var(--fs-13); line-height: 20px; } .turn p { margin: 0; font-size: 16px; line-height: 27px; } .turn--me b { color: color-mix(in oklab, var(--c1) 70%, var(--text)); } .turn--they b { color: color-mix(in oklab, var(--c2) 70%, var(--text)); }
+  .at { justify-self: start; align-self: start; margin: -2px 0 0 -6px; padding: 2px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; cursor: pointer; } .at:hover { background: var(--wash-2); color: var(--text); }
+  .w { border-radius: 3px; cursor: pointer; } .w:hover { background: var(--wash-2); } .w.is-now { background: var(--text); color: var(--surface); box-shadow: 0 0 0 2px var(--text); } .turn > div { padding: 4px 8px; margin: -4px -8px; border-radius: var(--r-md); } .turn.is-now > div { background: var(--wash-accent); }
+  .w.is-hit { background: color-mix(in oklab, var(--c4) 34%, var(--surface)); } .w.is-hit.is-at { background: var(--strong); color: var(--on-strong); }
+  .fix { padding: 0; border: 0; border-radius: 2px; background: none; color: inherit; font: inherit; text-decoration: underline dotted 2px; text-decoration-color: var(--warn); text-underline-offset: 5px; cursor: pointer; } .fix:hover { background: var(--wash-2); }
+  .gap { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; color: var(--text-muted); font-size: var(--fs-13); } .gap::before, .gap::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .aside { position: sticky; top: 270px; padding-top: 20px; } .aside h2 { margin: 0 0 6px; font-size: var(--fs-14); font-weight: 600; } .aside ul { list-style: none; margin: 0 -8px 24px; padding: 0; } .aside li button { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 4px; width: 100%; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .aside li button:hover { background: var(--wash-1); } .aside li [aria-current] { background: var(--wash-accent); } .aside li span:first-child { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .aside > summary { display: none; }
+  .back { position: fixed; left: 50%; bottom: 24px; z-index: 6; translate: -50% 0; box-shadow: var(--shadow); } .none { padding: 40px 0; max-width: 52ch; } .none h2 { margin: 0 0 4px; font-size: var(--fs-16); } .none p { margin: 0 0 14px; color: var(--text-muted); }
+  #m-fix { width: min(320px, calc(100vw - 24px)); }
+  [hidden] { display: none !important; }
+  @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); gap: 0; } .aside { position: static; order: -1; padding: 0; border-bottom: 1px solid var(--line); } .aside > summary { display: flex; align-items: center; min-height: 48px; font-weight: 600; cursor: pointer; list-style: none; } .aside > summary::-webkit-details-marker { display: none; } .aside > summary svg { margin-left: auto; } .aside[open] > summary svg { rotate: 180deg; } }
+  @media (max-width: 700px) {
+    html { scroll-padding-top: 140px; } main { padding: 14px 16px 220px; } .top { flex-wrap: wrap; } .top h1 { font-size: 20px; line-height: 26px; } .top__do { display: none; }
+    .deck { display: contents; } .pl { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 14px 16px max(8px, env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; } .lanes { grid-template-columns: 58px minmax(0, 1fr); row-gap: 4px; } .over { left: 58px; } .lane { height: 16px; } .ctl { justify-content: center; } .ctl .part { display: none; } .ctl .t { margin-right: auto; }
+    .tools { position: sticky; top: 0; z-index: 4; margin: 0 -16px; padding: 8px 16px; background: var(--surface); } .find { max-width: none; flex-basis: 100%; } .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; min-height: 44px; padding-inline: 4px; }
+    .turn { scroll-margin: 160px 0 240px; grid-template-columns: 46px minmax(0, 1fr); } .turn p { font-size: 17px; line-height: 29px; } .at { min-height: 44px; margin-top: -12px; } .aside li button { min-height: 44px; align-items: center; } .back { bottom: 176px; }
+  }
+  @media (max-width: 700px) { :root { --toast-bottom: 176px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div><h1>Call with Daniel Okoro</h1><p>Monday 14 December 2026, 9:12 am. Imogen Hale called back about the hot water.</p></div><div class="ui-row top__do" style="flex:none"><button class="ui-btn" id="b-link"><i data-ui-icon="link"></i>Copy link at <span class="ui-num" id="link-t"></span></button><button class="ui-btn" id="b-get"><i data-ui-icon="download"></i>Download</button></div></header>
+  <div class="deck">
+    <section class="pl" id="pl" aria-label="Player">
+      <div class="lanes"><b>Imogen</b><div class="lane lane--me" id="l0"></div><b>Daniel</b><div class="lane lane--they" id="l1"></div><div class="over" id="over"><u></u><input type="range" id="pos" min="0" step="1" aria-label="Position in the call"></div><div class="marks" id="marks" aria-hidden="true"></div></div>
+      <div class="ctl"><button class="ui-btn ui-btn--primary ui-btn--icon play" id="b-play" aria-label="Play"></button>
+        <button class="ui-btn ui-btn--ghost ui-btn--icon" data-skip="-10" aria-label="Back 10 seconds"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 6.2A7 7 0 1 1 3 10.5M4.5 2.8v3.6h3.6"/><text x="10" y="13" text-anchor="middle">10</text></svg></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-skip="10" aria-label="Forward 10 seconds"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 6.2A7 7 0 1 0 17 10.5M15.5 2.8v3.6h-3.6"/><text x="10" y="13" text-anchor="middle">10</text></svg></button>
+        <span class="t"><span class="ui-sr">Time </span><b id="now" style="font-weight:600"></b> <span id="len"></span></span><span class="part ui-truncate" id="part"></span>
+        <button class="ui-btn ui-btn--ghost rate" data-ui-menu="m-rate" data-ui-align="end" aria-label="Speed"><span data-ui-label>1x</span></button></div>
+    </section>
+    <div class="tools" id="tools"><div class="find" role="search"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find in what was said" placeholder="Find in what was said" autocomplete="off" data-ui-key="/"><output id="hits" for="q"></output></div><button class="ui-btn ui-btn--ghost ui-btn--icon" data-hit="-1" aria-label="Previous place" hidden><i data-ui-icon="chevron-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-hit="1" aria-label="Next place" hidden><i data-ui-icon="chevron-down"></i></button></div>
+      <span class="ui-segment" role="group" aria-label="Show" id="who"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="me">Imogen</button><button aria-pressed="false" data-value="they">Daniel</button><button aria-pressed="false" data-value="ask">Questions</button></span></div>
+  </div>
+  <div class="two" id="two"><section class="words" id="words" aria-label="Transcript"></section>
+    <details class="aside" id="aside" open><summary>In this call<i data-ui-icon="chevron-down sm"></i></summary><h2>Parts</h2><ul id="parts"></ul><h2>Promised in this call</h2><ul id="todo"></ul></details></div>
+  <section class="none" id="none" hidden><h2>The words are still being written</h2><p>That takes about two minutes for a call of this length. You can listen already, and we will show the words here when they are ready.</p><button class="ui-btn" id="b-ready">Tell me when they are ready</button></section>
+</main>
+<button class="ui-btn ui-btn--primary back" id="back" hidden></button>
+<div class="ui-menu" id="m-rate" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>0.75x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>1x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>1.25x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>1.5x</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>2x</span></button></div>
+<div class="ui-popover" id="m-fix" popover="manual"><form class="ui-stack" id="fix-f"><div class="ui-field"><label class="ui-label" for="fix-i">What was really said?</label><input class="ui-input" id="fix-i" autocomplete="off"><p class="ui-help" id="fix-h"></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--sm">Save</button><button class="ui-btn ui-btn--sm" type="button" id="fix-ok">It is right</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="fix-play"><i data-ui-icon="play"></i>Hear it</button></div></form></div>
+
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape, LEN = 206, still = matchMedia('(prefers-reduced-motion: reduce)');
+  /* me = Imogen, they = Daniel. {word} is one the software was not sure of. A * in front: a question to Imogen */
+  const TALK = [
+    ['me', 'Hello Daniel, it is Imogen from Wattle Street Rentals. You left a message about the hot water.', 'What happened'],
+    ['they', 'Yes, thanks for calling back. It stopped on Sunday night. The water was warm at first and then it went cold, and it has been cold since.'],
+    ['me', 'I am sorry, that is no fun in the middle of a week. Is there any water on the floor around the unit?'],
+    ['they', 'A little. There is a puddle about the size of a plate, and a drip from the bottom. I put a bowl under it.'],
+    ['me', 'Good. Please turn the switch for the unit off in the meter box, and leave the bowl where it is. Can you read me the label on the front?'],
+    ['they', 'Hang on. It says Harland, model H G two fifty E. Serial two zero one nine, then zero four four one seven eight two.', 'The unit'],
+    ['me', 'So it is from 2019. That is seven years, which is about when the {a node} wears out and the tank starts to leak. I think it needs a new unit, not a repair.'],
+    ['they', '*Do I have to pay for that?', 'Who pays, and the rent'],
+    ['me', 'No. It belongs to the home, so Priya pays for it. No hot water counts as an urgent repair, so we do not have to wait for anything.'],
+    ['they', '*And what about the rent for the days without hot water?'],
+    ['me', 'You can ask for the rent to be lowered for those days. Send me one line by email and I will put it to Priya today.'],
+    ['they', 'All right, I will do that at lunch.'],
+    ['me', 'I will ask {North field} Plumbing for a quote this morning. They usually answer within a day, and they can often come the same week.', 'What happens next'],
+    ['they', '*Could they come in the afternoon? I work until two on most days.'],
+    ['me', 'I will ask for that. If they only have mornings, I can let them in myself, as long as you say yes to it in writing.'],
+    ['they', 'That is fine with me. The cat should stay in the bedroom though, he runs out as soon as the door opens.'],
+    ['me', 'I will tell them about {Biscuits}. Until it is fixed, you can use the shower in the {gem} room on the ground floor. The code is on the door of the laundry.'],
+    ['they', 'Oh, I did not know that. That helps a lot. *When will I hear from you?'],
+    ['me', 'By five today, with the day and the time. And if the drip gets worse before that, ring the urgent number, not this one.'],
+    ['they', 'Will do. Thank you, Imogen.'],
+    ['me', 'Thank you, Daniel. Talk to you later today.'],
+  ];
+  const TODO = [[10, 'Imogen puts the lower rent to Priya'], [12, 'Imogen asks for a quote'], [18, 'Imogen calls with day and time by five']];
+  const mm = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  /* every word gets its own time */
+  let W = [], T = [], clock = 0;
+  TALK.forEach(([who, text, part], i) => {
+    clock += i ? 1.1 : .6; const turn = { who, i, part, from: clock, ask: text.includes('*'), words: [] };
+    for (const raw of text.replaceAll('*', '').match(/\{[^}]+\}\S*|\S+/g)) { const unsure = raw[0] === '{', say = raw.replace(/[{}]/g, ''), w = { say, unsure, turn, n: W.length, from: clock }; clock += .14 + say.length * .052 + (/[.?,]$/.test(say) ? .3 : 0); w.to = clock; W.push(w); turn.words.push(w); }
+    turn.to = clock; T.push(turn);
+  });
+  const k = (LEN - 1.2) / clock; [...W, ...T].forEach((x) => { x.from *= k; x.to *= k; });
+  const parts = T.filter((t) => t.part), NAME = { me: 'Imogen', they: 'Daniel' };
+  let at = 0, on = null, rate = 1, view = 'all', follow = true, hits = [], hi = 0, cur = -1;
+
+  const wordHtml = (w) => w.unsure ? `<button class="w fix" data-w="${w.n}" aria-label="${esc(w.say.replace(/[.,?]$/, ''))}, not sure. Check this word">${esc(w.say)}</button>` : `<span class="w" data-w="${w.n}">${esc(w.say)}</span>`;
+  const inView = (t) => view === 'all' || (view === 'ask' ? t.ask || T[t.i - 1]?.ask : t.who === view);
+  function draw() {
+    let last = -1, h = `<p class="from">Written by software. ${W.some((w) => w.unsure) ? `<span style="text-decoration:underline dotted 2px;text-decoration-color:var(--warn);text-underline-offset:5px">Dotted words</span> are ones it was not sure of: press one to check it.` : 'All doubtful words are checked.'}</p>`;
+    T.forEach((t) => { if (!inView(t)) return; if (t.i - last > 1) h += `<div class="gap">${t.i - last - 1 === 1 ? '1 answer' : `${t.i - last - 1} parts`} left out</div>`.replace('1 answer', view === 'ask' ? '1 part' : `1 part by ${NAME[t.who === 'me' ? 'they' : 'me']}`); last = t.i; h += `<div class="turn turn--${t.who}" data-t="${t.i}"><button class="at" data-go="${t.from}" aria-label="Play from ${mm(t.from)}">${mm(t.from)}</button><div><b>${NAME[t.who]}${t.ask && view === 'ask' ? ' asks' : ''}</b><p>${t.words.map(wordHtml).join(' ')}</p></div></div>`; });
+    $('words').innerHTML = h; cur = -1; mark(); paint();
+  }
+  function lanes() {
+    [['l0', 'me'], ['l1', 'they']].forEach(([id, who]) => { $(id).innerHTML = T.filter((t) => t.who === who).map((t) => { const past = Math.max(0, Math.min(1, (at - t.from) / (t.to - t.from))), off = !inView(t); const x = t.from / LEN * 100, w = (t.to - t.from) / LEN * 100; return `<i class="${off ? 'is-off' : ''}" style="left:${x}%;width:${w}%"></i>${past && !off ? `<i class="is-past" style="left:${x}%;width:${w * past}%"></i>` : ''}`; }).join(''); });
+  }
+  $('parts').innerHTML = parts.map((t) => `<li><button data-go="${t.from}" data-part="${t.i}"><span>${mm(t.from)}</span><span>${esc(t.part)}</span></button></li>`).join('');
+  $('todo').innerHTML = TODO.map(([i, s]) => `<li><button data-go="${T[i].from}"><span>${mm(T[i].from)}</span><span>${esc(s)}</span></button></li>`).join('');
+
+  function paint() {
+    lanes(); $('over').style.setProperty('--at', at / LEN); const p = $('pos'); p.max = LEN; p.value = at; const t = T.findLast((x) => x.from <= at) || T[0], part = parts.findLast((x) => x.from <= at) || parts[0];
+    p.setAttribute('aria-valuetext', `${mm(at)} of ${mm(LEN)}, ${NAME[t.who]} speaks`); $('now').textContent = mm(at); $('len').textContent = `/ ${mm(LEN)}`; $('link-t').textContent = mm(at); $('part').textContent = $('two').hidden ? '' : part.part;
+    document.querySelectorAll('[data-part]').forEach((b) => { if (+b.dataset.part === part.i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    const n = at > 0 ? W.findLastIndex((w) => w.from <= at) : -1;
+    if (n !== cur) { cur = n; const ws = $('words'); ws.querySelector('.w.is-now')?.classList.remove('is-now'); ws.querySelector('.turn.is-now')?.classList.remove('is-now'); const el = ws.querySelector(`[data-w="${n}"]`); if (el) { el.classList.add('is-now'); el.closest('.turn').classList.add('is-now'); if (follow) keep(el); } }
+    if (!$('back').hidden) $('back').textContent = `Back to ${mm(at)}`;
+  }
+  /* ---- the text follows the voice until somebody scrolls ---- */
+  let own = 0; const box = () => { const d = innerWidth <= 700 ? [$('tools').getBoundingClientRect().bottom, $('pl').getBoundingClientRect().top] : [document.querySelector('.deck').getBoundingClientRect().bottom, innerHeight]; return d; };
+  function keep(el, force) { const r = el.getBoundingClientRect(), [a, b] = box(); if (!force && r.top > a + 6 && r.bottom < a + (b - a) * .72) return; own = Date.now(); scrollTo({ top: scrollY + r.top - a - (b - a) * .28, behavior: still.matches || force ? 'instant' : 'smooth' }); }
+  const free = () => { if (!on || !follow) return; follow = false; $('back').hidden = false; $('back').textContent = `Back to ${mm(at)}`; };
+  addEventListener('wheel', free, { passive: true }); addEventListener('touchmove', (e) => { if (!e.target.closest?.('.pl')) free(); }, { passive: true });
+  /* The scroll bar and the keys count as well. What the page scrolls itself is over within 0.8 seconds */
+  addEventListener('scroll', () => { if (Date.now() - own > 800) free(); }, { passive: true });
+  function hold() { follow = true; $('back').hidden = true; } $('back').onclick = () => { hold(); const el = $('words').querySelector('.w.is-now'); if (el) keep(el, true); $('b-play').focus({ preventScroll: true }); };
+
+  /* ---- playing: a clock stands in for the sound ---- */
+  function play(yes = !on) { clearInterval(on); on = null; if (yes) { if (at >= LEN) at = 0; let t0 = performance.now(); on = setInterval(() => { const t = performance.now(); at += (t - t0) / 1000 * rate; t0 = t; if (view !== 'all') { const now = T.findLast((x) => x.from <= at); if ((!now || !inView(now)) || at > now.to + .6) { const next = T.find((x) => x.from > at && inView(x)); if (next && next.from - at > 1.2) at = next.from; else if (!next && now && !inView(now)) return play(false); } } if (at >= LEN) { at = LEN; play(false); } paint(); }, 80); } $('b-play').innerHTML = on ? '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10" stroke-width="3"/></svg>' : String(ui.icon('play')); $('b-play').setAttribute('aria-label', on ? 'Pause' : 'Play'); if (!on) { $('back').hidden = true; follow = true; } }
+  function go(t, start) { at = Math.max(0, Math.min(LEN, t)); hold(); cur = -2; paint(); const el = $('words').querySelector('.w.is-now'); if (el) keep(el); if (start) play(true); }
+  $('b-play').onclick = () => play(); $('pos').addEventListener('input', (e) => { at = +e.target.value; follow = true; cur = -2; paint(); });
+  $('m-rate').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { rate = parseFloat(b.textContent); ui.say(`Speed ${rate}`); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-go], [data-skip], [data-hit]');
+    if (b?.dataset.go) { if (b.closest('.aside') && innerWidth <= 960) $('aside').open = false; const t = T.find((x) => Math.abs(x.from - b.dataset.go) < .01); if (t && !inView(t)) setView('all'); go(+b.dataset.go + .01, true); }
+    if (b?.dataset.skip) go(at + +b.dataset.skip, !!on); if (b?.dataset.hit) step(+b.dataset.hit);
+  });
+  $('words').addEventListener('click', (e) => { const el = e.target.closest('[data-w]'); if (!el || getSelection().toString()) return; const w = W[+el.dataset.w]; if (w.unsure) return check(w, el); go(w.from + .01, true); });
+
+  /* ---- find ---- */
+  const bare = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  function search() { const q = $('q').value.trim().toLowerCase().split(/\s+/).map(bare).filter(Boolean); hits = []; if (q.join('').length > 1) W.forEach((w, i) => { if (inView(w.turn) && q.every((x, j) => W[i + j] && W[i + j].turn === w.turn && (j < q.length - 1 ? bare(W[i + j].say) === x : bare(W[i + j].say).startsWith(x)))) hits.push([i, q.length]); }); hi = Math.max(0, hits.findIndex(([i]) => W[i].from >= at)); mark(true); if (q.length) ui.say(hits.length ? `${hits.length} places` : 'Not said'); }
+  function mark(move) {
+    $('words').querySelectorAll('.is-hit').forEach((x) => x.classList.remove('is-hit', 'is-at')); const typed = bare($('q').value).length > 1;
+    hits.forEach(([i, n], h) => { for (let j = 0; j < n; j++) { const el = $('words').querySelector(`[data-w="${i + j}"]`); if (!el) continue; el.classList.add('is-hit'); if (h === hi) { el.classList.add('is-at'); if (move && !j) { if (on) free(); keep(el, true); } } } });
+    $('hits').textContent = !typed ? '' : hits.length ? `${hi + 1} of ${hits.length}` : 'Not said'; document.querySelectorAll('[data-hit]').forEach((b) => { b.hidden = !hits.length; }); $('marks').innerHTML = hits.map(([i]) => `<span style="left:${W[i].from / LEN * 100}%"></span>`).join('');
+  }
+  const step = (d) => { if (!hits.length) return; hi = (hi + d + hits.length) % hits.length; mark(true); ui.say(`${hi + 1} of ${hits.length}, ${mm(W[hits[hi][0]].from)}`); };
+  $('q').addEventListener('input', search); $('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (e.metaKey || e.ctrlKey) { if (hits.length) go(W[hits[hi][0]].from + .01, true); } else step(e.shiftKey ? -1 : 1); } if (e.key === 'Escape' && $('q').value) { e.preventDefault(); $('q').value = ''; search(); } });
+
+  function setView(v) { view = v; $('who').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); draw(); if (hits.length || $('q').value) search(); }
+  $('who').addEventListener('ui:change', (e) => { setView(e.detail.value); if (view !== 'all') { const now = T.findLast((x) => x.from <= at); if (!now || !inView(now)) { const n = T.find(inView); if (!on && n) { at = n.from + .01; follow = false; paint(); follow = true; } } } scrollTo({ top: Math.min(scrollY, $('two').offsetTop - 200), behavior: 'instant' }); });
+
+  /* ---- a word the software was not sure of ---- */
+  let fixing; const menu = $('m-fix');
+  function check(w, el) { play(false); fixing = w; const s = W.filter((x) => x.unsure && bare(x.say) === bare(w.say)).length; $('fix-i').value = w.say.replace(/[.,?]$/, ''); $('fix-h').textContent = `The software heard “${w.say.replace(/[.,?]$/, '')}” at ${mm(w.from)}.`; ui.show(menu, el, { manual: true }); $('fix-i').focus(); $('fix-i').select(); }
+  function done(text) { const w = fixing, old = w.say, end = old.match(/[.,?]$/)?.[0] || ''; if (menu.matches(':popover-open')) ui.hide(menu); if (text !== undefined) { w.say = text + end; w.unsure = false; draw(); ui.toast(text + end === old ? 'Marked as right' : `Changed to “${text}”`, { action: 'Undo', onAction() { w.say = old; w.unsure = true; draw(); } }); } ($('words').querySelector('.fix') || $('q')).focus({ preventScroll: true }); }
+  $('fix-f').onsubmit = (e) => { e.preventDefault(); const v = $('fix-i').value.trim(); if (v) done(v); }; $('fix-ok').onclick = () => done(fixing.say.replace(/[.,?]$/, '')); $('fix-play').onclick = () => { const w = fixing; at = Math.max(0, w.from - 1.5); follow = false; play(true); clearTimeout(menu._t); menu._t = setTimeout(() => play(false), 3200); };
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); ui.hide(menu); $('words').querySelector(`[data-w="${fixing.n}"]`)?.focus(); } }); document.addEventListener('pointerdown', (e) => { if (menu.matches(':popover-open') && !menu.contains(e.target)) ui.hide(menu); });
+
+  $('b-link').onclick = () => { navigator.clipboard?.writeText(`https://wattlestreet.example/calls/311?t=${Math.floor(at)}`).catch(() => {}); ui.toast(`Link copied. It starts at ${mm(at)}`); }; $('b-get').onclick = () => ui.toast('Call with Daniel, 14 December.mp3 downloaded', { kind: 'good' }); $('b-ready').onclick = (e) => { e.currentTarget.setAttribute('aria-disabled', 'true'); e.currentTarget.textContent = 'We will tell you'; };
+  document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input:not([type="range"]), textarea, .ui-menu, .ui-popover')) return; if ((e.key === ' ' && !e.target.closest('button, summary')) || e.key === 'k') { e.preventDefault(); play(); } else if (e.key === 'j') go(at - 10, !!on); else if (e.key === 'l') go(at + 10, !!on); });
+  if (innerWidth <= 960) $('aside').open = false;
+  document.addEventListener('ui:state', () => queueMicrotask(() => {
+    const s = ui.state, no = s === 'no-transcript'; play(false); $('q').value = ''; hits = []; $('two').hidden = $('tools').hidden = no; $('none').hidden = !no; W.forEach((w) => { w.unsure ||= ['a node', 'North field', 'Biscuits.', 'gem'].includes(w.say); });
+    at = no ? 0 : s === 'questions' ? T[7].from + .01 : s === 'playing' ? T[6].from + 3 : T[2].from + 2.2; setView(s === 'questions' ? 'ask' : 'all'); scrollTo(0, 0);
+    if (s === 'playing') { play(true); } if (s === 'search') { $('q').value = 'rent'; search(); }
+    if (s === 'correcting') { const el = $('words').querySelector('.fix'); keep(el, true); setTimeout(() => check(W[+el.dataset.w], el), 50); }
+  }));
+</script>
+</body>
+</html>

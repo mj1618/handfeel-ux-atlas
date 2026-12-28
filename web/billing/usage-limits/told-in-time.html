@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload with a storage warning</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .ui-page { max-width: 944px; margin-inline: auto; width: 100%; }
+  .ui-pagehead > .ui-pagehead__title { flex: 1 1 260px; }
+  .ui-pagehead__lead { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+  .bar { position: relative; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+  .bar > i { display: block; height: 100%; min-width: 0; transition: width var(--dur-3) var(--ease-out); }
+  .bar .is-used { background: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+  .bar .is-warn { background: var(--warn); } .bar .is-bad { background: var(--bad); } .bar .is-new { background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+  @media (forced-colors: active) { .bar { border: 1px solid; } .bar > i { background: Highlight; } }
+  .ui-page { max-width: 760px; }
+  .up { border-color: var(--line-press); }
+  .up .ui-card__title { font-size: var(--fs-16); line-height: 24px; }
+  .room { display: grid; gap: var(--sp-2); padding: var(--sp-5) var(--sp-4) var(--sp-4); }
+  .room .verdict { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: pretty; } .room .verdict .ui-icon { display: inline-block; vertical-align: -4px; margin-right: 6px; color: var(--_v, var(--text-muted)); }
+  .room.is-over { --_v: var(--bad); } .room.is-close { --_v: var(--warn); }
+  .room .bar { height: 12px; border-radius: 6px; margin-top: var(--sp-2); gap: 2px; background: none; } .room .bar > .is-free { background: var(--surface-2); flex: 1; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .key li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; background: var(--_k); } .key b { color: var(--text); font-weight: var(--fw-medium); }
+  .files { padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .files .ui-choice { align-items: center; min-height: 48px; padding: 8px var(--sp-4); border-bottom: 1px solid var(--line); } .files .ui-choice > .ui-check { margin: 0; }
+  .files .ui-choice > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; } .files .ui-num { color: var(--text-muted); }
+  .files .is-out > span:nth-child(2) { color: var(--text-muted); text-decoration: line-through; } .files small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .files .ui-progress { margin-top: 6px; }
+  .files li:last-child .ui-choice { border-bottom: 0; }
+  .ways { border-top: 1px solid var(--line); } .way { display: flex; align-items: center; gap: var(--sp-3) var(--sp-5); padding: var(--sp-4); } .way + .way { border-top: 1px solid var(--line); }
+  .way > div { flex: 1; min-width: 0; text-wrap: pretty; } .way b { font-weight: var(--fw-strong); } .way p { color: var(--text-muted); } .way .ui-btn { min-width: 184px; }
+  .up .ui-card__foot { justify-content: flex-end; flex-wrap: wrap; } .up .ui-card__foot p { flex: 1 1 200px; color: var(--text-muted); }
+  @media (max-width: 640px) { .way { flex-wrap: wrap; } .way > div { flex-basis: 100%; } .way .ui-btn { width: 100%; } .up .ui-card__foot .ui-btn { flex: 1; } .up .ui-card__foot p:empty { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" id="me" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#project">Office move</a></li><li aria-current="page">Files</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Files</h1></div>
+    <div class="ui-pagehead__actions" id="again" hidden><button class="ui-btn" id="reopen"><i data-ui-icon="upload"></i>Upload files</button></div>
+  </header>
+  <section class="ui-card up" id="up" aria-labelledby="up-t">
+    <div class="ui-card__head"><h2 class="ui-card__title" id="up-t" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close without uploading"><i data-ui-icon="x"></i></button></div>
+    <div class="room" id="room" hidden><p class="verdict" id="verdict" role="status"></p><div class="bar" id="bar" role="img"></div><ul class="key" id="key"></ul></div>
+    <ul class="files" id="files"></ul>
+    <div class="ways" id="ways" hidden></div>
+    <div class="ui-card__foot" id="foot"><p id="foot-p"></p><button class="ui-btn" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+  </section>
+  <section aria-labelledby="in-t"><div class="ui-heading"><h2 id="in-t">In this project</h2></div><ul class="ui-list ui-list--flush" id="have"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="buy" aria-labelledby="buy-t">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="buy-t">Add 10 GB of storage?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><dl class="ui-dl"><dt>Every month, until you remove it</dt><dd class="ui-num">$5.00</dd><dt>Today, for 28 December to 8 January</dt><dd class="ui-num">$1.94</dd><dt>Paid with</dt><dd>Visa ending 4471</dd></dl><p class="ui-small ui-muted" id="buy-p"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pay">Pay $1.94 and upload</button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, MONTHS } = ui.date, day = (n) => { const d = addDays(today(), n); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const num = (n) => Math.round(n).toLocaleString('en-AU'), money = (n) => ui.money(n), some = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
+const RESET = 12; // 9 January, counted from today, 28 December
+const FILES = [['Office walkthrough.mp4', 1.4], ['Site photos December.zip', .72], ['Floor plans, all levels.pdf', .38], ['Removalist briefing recording.m4a', .36], ['Supplier quotes and signed contracts from all four bidders.zip', .24]];
+const HAVE = [['Moving day checklist.docx', '12 KB', '21 December'], ['Lease agreement signed.pdf', '4 MB', '18 December'], ['Furniture inventory.xlsx', '86 KB', '14 December']];
+const gb = (n) => n < .995 && n > 0 ? `${Math.round(n * 100) * 10} MB` : `${(Math.round(n * 10) / 10).toLocaleString('en-AU')} GB`, r2 = (n) => Math.round(n * 100) / 100;
+let S, cap, used, old, F, have, busy, asked, timer;
+const member = () => S === 'member', sum = (l) => r2(l.reduce((n, f) => n + f.size, 0)), chosen = () => F.filter((f) => f.on);
+
+function start(s) {
+  S = s; clearInterval(timer); busy = asked = false; cap = 20; used = { plenty: 6.1, full: 20 }[s] ?? 17.4; old = s === 'plenty' ? 0 : 1.5; have = HAVE.slice();
+  F = FILES.map(([name, size]) => ({ name, size, on: true, at: 0 })); if (s === 'just-fits') F = F.filter((f) => f.size !== .72); if (s === 'full') F = F.filter((f) => f.size < .5);
+  $('#up').hidden = false; $('#again').hidden = true; files(); draw();
+  const me = $('#me'); me.textContent = member() ? 'PR' : 'IK'; me.className = `ui-avatar ui-avatar--${member() ? 5 : 3}`; me.setAttribute('aria-label', `Signed in as ${member() ? 'Priya Raghunathan' : 'Imogen Kaur'}`);
+}
+// The fewest files to leave out: the smallest one that is enough, else the largest until it fits
+function leaveOut() { const over = r2(sum(chosen()) - (cap - used)), one = chosen().filter((f) => f.size >= over - 1e-9).sort((a, b) => a.size - b.size)[0]; if (one) return [one]; const out = []; for (const f of chosen().sort((a, b) => b.size - a.size)) { if (sum(out) >= over) break; out.push(f); } return out; }
+function files() {
+  $('#files').innerHTML = F.map((f, i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-f="${i}"${f.on ? ' checked' : ''}><span>${ui.escape(f.name)}<small hidden></small><progress class="ui-progress" max="1" value="0" hidden aria-label="Uploading ${ui.escape(f.name)}"></progress></span><span class="ui-num">${gb(f.size)}</span></label></li>`).join('');
+  $('#have').innerHTML = have.map(([n, s, d]) => `<li><a class="ui-list__row" href="#file"><i data-ui-icon="file"></i><span class="ui-two"><span>${ui.escape(n)}</span><small>${d}</small></span><span class="ui-list__end ui-num ui-muted">${s}</span></a></li>`).join('');
+}
+function draw() {
+  const on = chosen(), n = on.length, size = sum(on), left = r2(cap - used), over = r2(size - left), tooBig = over > 0.004, after = r2(left - size), close = !tooBig && after / cap < .1 && n > 0;
+  $('#up-t').textContent = busy ? `Uploading ${some(n, 'file', 'files')}` : `Upload ${some(F.length, 'file', 'files')}`;
+  $$('#files li').forEach((li, i) => { li.firstChild.classList.toggle('is-out', !F[i].on); $('.ui-check', li).checked = F[i].on; $('.ui-check', li).disabled = busy; });
+  const room = $('#room'); room.hidden = !tooBig && !close || busy; room.className = `room ${tooBig ? 'is-over' : 'is-close'}`;
+  const text = left <= 0 ? 'Storage is full, so nothing fits' : tooBig ? `${n === 1 ? 'This file is' : `These ${n} files are`} ${gb(over)} too big` : after <= 0 ? 'Fits exactly. Then storage is full' : `Fits. ${gb(after)} is left after this`;
+  if ($('#verdict').textContent !== text) $('#verdict').innerHTML = `${ui.icon(tooBig ? 'x-circle' : 'info')}${text}`;
+  const all = Math.max(cap, used + size), w = (v) => `width:${v / all * 100}%`;
+  $('#bar').innerHTML = `<i class="is-used" style="${w(used)}"></i><i class="is-new" style="${w(Math.min(size, Math.max(0, left)))}"></i>${tooBig ? `<i class="is-bad" style="${w(over)}"></i>` : '<i class="is-free"></i>'}`;
+  $('#bar').setAttribute('aria-label', `${gb(used)} of ${cap} GB used. You chose ${gb(size)}.`);
+  $('#key').innerHTML = [['color-mix(in oklab, var(--text) 62%, var(--surface))', `<b>${gb(used)}</b> used of ${cap} GB`], ...(left > 0 ? [['var(--accent)', `<b>${gb(Math.min(size, left))}</b> ${tooBig ? 'fits' : 'from this upload'}`]] : []), ...(tooBig ? [['var(--bad)', `<b>${gb(over)}</b> does not fit`]] : [])].map(([c, t]) => `<li style="--_k:${c}">${t}</li>`).join('');
+  const ways = $('#ways'); ways.hidden = !tooBig || busy; $('#foot').hidden = tooBig && !busy || busy;
+  if (tooBig && !busy) {
+    const out = leaveOut(), rest = n - out.length, list = [];
+    const names = out.length === 1 ? ui.escape(out[0].name) : `the ${out.length} largest files`;
+    if (rest > 0) list.push(['Leave something out', `Without ${names} the ${rest === 1 ? 'other one fits' : `other ${rest} fit`}.`, `<button class="ui-btn ui-btn--primary" id="less">Upload ${rest === 1 ? 'the other file' : `the other ${rest}`}</button>`]);
+    if (old && size <= left + old && !member()) list.push(['Make room', 'Versions of files that were replaced more than 90 days ago take up 1.5 GB.', '<button class="ui-btn" id="clean">Delete them and upload</button>']);
+    list.push(member() ? ['Ask for more storage', asked ? 'Imogen was asked just now. The upload waits here, so you can close this page.' : 'Imogen Kaur looks after the plan. She gets a message with the size you need.', asked ? '<button class="ui-btn ui-btn--done" aria-disabled="true"><i data-ui-icon="check"></i>Imogen was asked</button>' : '<button class="ui-btn" id="ask">Ask Imogen for 10 GB</button>'] : ['Add storage', '10 GB more for $5.00 a month.', `<button class="ui-btn${rest > 0 ? '' : ' ui-btn--primary'}" data-ui-dialog="buy">Add 10 GB</button>`]);
+    ways.innerHTML = list.map(([t, p, b]) => `<div class="way"><div><b>${t}</b><p>${p}</p></div>${b}</div>`).join('') + (left <= 0 ? '<div class="way"><p class="ui-small">Nothing was uploaded. Everything already in Worklist opens and downloads as before.</p></div>' : '');
+  }
+  $('#go').textContent = n ? `Upload ${some(n, 'file', 'files')}` : 'Upload'; $('#go').disabled = !n; $('#foot-p').textContent = n ? '' : 'Choose at least one file.';
+}
+function upload() {
+  if (busy) return; busy = true; draw(); const on = chosen(); let i = 0; $('#up-t').focus({ preventScroll: true });
+  on.forEach((f) => { $$('#files .ui-progress')[F.indexOf(f)].hidden = false; });
+  timer = setInterval(() => {
+    const f = on[i], bar = $$('#files .ui-progress')[F.indexOf(f)]; f.at = Math.min(1, f.at + .12 / Math.max(.3, f.size)); bar.value = f.at; if (f.at < 1) return;
+    bar.hidden = true; const s = $$('#files small')[F.indexOf(f)]; s.hidden = false; s.textContent = 'Uploaded'; if (++i < on.length) return;
+    clearInterval(timer); used = r2(used + sum(on)); have = [...on.map((x) => [x.name, gb(x.size), 'Just now']), ...have]; const out = F.filter((x) => !x.on); F = out.length ? out.map((x) => ({ ...x, on: true, at: 0 })) : []; busy = false; files();
+    $('#up').hidden = true; $('#again').hidden = false; $('#reopen').innerHTML = `${ui.icon('upload')}${out.length ? `Upload the ${out.length === 1 ? 'one' : out.length} left out` : 'Upload files'}`; $('#reopen').focus();
+    ui.toast(`${some(on.length, 'file', 'files')} uploaded.${out.length ? ` ${out.length === 1 ? out[0].name : `${out.length} files`} was left out.`.replace('files was', 'files were') : ''}`, { kind: 'good' });
+  }, 60);
+}
+document.addEventListener('ui:state', () => start(ui.state));
+$('#buy').addEventListener('ui:open', () => { $('#buy-p').textContent = `The upload of ${some(chosen().length, 'file', 'files')} starts straight after.`; });
+$('#files').addEventListener('change', (e) => { F[e.target.dataset.f].on = e.target.checked; draw(); });
+document.addEventListener('click', (e) => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'less') { leaveOut().forEach((f) => { f.on = false; }); draw(); upload(); }
+  if (id === 'clean') { used = r2(used - old); old = 0; ui.toast('Old versions deleted. 1.5 GB is free again', { kind: 'good' }); upload(); }
+  if (id === 'ask') { asked = true; draw(); $('#less')?.focus(); ui.say('Imogen was asked for 10 GB'); }
+  if (id === 'go') upload();
+  if (id === 'pay') { const b = $('#pay'); if (b.hasAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); cap += 10; ui.close('buy'); upload(); }, 700); }
+  if (id === 'shut' || id === 'cancel') { if (busy) { clearInterval(timer); busy = false; F.forEach((f) => { f.at = 0; }); files(); draw(); ui.toast('Upload stopped. Nothing was added'); return; } $('#up').hidden = true; $('#again').hidden = false; $('#reopen').innerHTML = `${ui.icon('upload')}Upload files`; $('#reopen').focus(); }
+  if (id === 'reopen') { if (!F.length) F = FILES.map(([name, size]) => ({ name, size, on: true, at: 0 })); $('#up').hidden = false; $('#again').hidden = true; files(); draw(); $('#up-t').focus(); }
+});
+</script>
+</body>
+</html>

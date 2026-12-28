@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend chart on a watch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  .tcw { position: fixed; inset: 0; display: flex; flex-direction: column; padding: 11px 0 9px; font: 14px/18px var(--font-ui); user-select: none; -webkit-user-select: none; }
+  .tcw button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .tcw :focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .tcw-top { display: flex; justify-content: space-between; padding: 0 20px 0 18px; font-weight: 650; }
+  .tcw-top time { font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tcw-big { padding: 0 16px; font-size: 34px; line-height: 38px; font-weight: 720; letter-spacing: -.035em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tcw-sub { padding: 0 17px; min-height: 18px; color: var(--text-muted); white-space: nowrap; font-size: 13.5px; }
+  .tcw-plot { position: relative; flex: 1; min-height: 0; margin: 4px 0 6px; touch-action: none; cursor: ew-resize; border-radius: 10px; }
+  .tcw-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .tcw-was { fill: none; stroke: var(--text-muted); stroke-width: 2; opacity: .6; }
+  .tcw-now { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+  .tcw-open { fill: var(--bg); stroke: var(--accent); stroke-width: 3; }
+  .tcw-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2.5; }
+  .tcw-key { fill: var(--text-muted); font-size: 13px; font-weight: 600; }
+  .tcw-rule { stroke: var(--text); stroke-width: 1.5; }
+  .tcw-msg { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 16px; text-align: center; background: var(--bg); }
+  .tcw-msg[hidden] { display: none; }
+  .tcw .tcw-msg button { min-height: 40px; padding: 0 20px; border-radius: 20px; background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  .tcw-msg i { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--border); border-top-color: var(--accent); animation: tcw-spin 900ms linear infinite; }
+  @keyframes tcw-spin { to { transform: rotate(1turn); } }
+  .tcw-tabs { display: grid; grid-template-columns: 1fr 1.25fr .9fr; gap: 4px; padding: 0 12px; }
+  .tcw .tcw-tabs button { height: 40px; border-radius: 20px; background: var(--surface-2); font-weight: 600; font-size: 14px; }
+  .tcw .tcw-tabs [aria-checked=true] { background: var(--text); color: var(--bg); }
+  .tcw .tcw-tabs button:focus-visible { outline-offset: 1px; }
+  @media (prefers-reduced-motion: reduce) { .tcw-msg i { animation: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="tcw">
+  <div class="tcw-top"><span id="tcw-when"></span><time>10:09</time></div>
+  <div class="tcw-big" id="tcw-big"></div>
+  <div class="tcw-sub" id="tcw-sub"></div>
+  <div class="tcw-plot" id="tcw-plot" role="slider" tabindex="0" aria-label="Sales over time"><svg id="tcw-svg" aria-hidden="true"></svg><div class="tcw-msg" id="tcw-msg" hidden></div></div>
+  <div class="tcw-tabs" id="tcw-tabs" role="radiogroup" aria-label="Period"><button type="button" role="radio">Today</button><button type="button" role="radio">30 days</button><button type="button" role="radio">Year</button></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tcw-' + id);
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  const DAY = [6420, 5180, 7240, 7682, 8040, 8900, 9370, 8680, 6170, 7540, 7410, 8180, 8850, 9700, 9080, 6540, 7660, 7470, 8290, 8620, 9540, 8270, 6650, 7180, 6960, 8490, 5260, null, 3180, 4860];
+  const dayName = (i) => { const d = new Date(Date.UTC(2026, 10, 28 + i)); return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()]} ${d.getUTCDate()} ${MON[d.getUTCMonth()].slice(0, 3)}`; };
+  const AVG = DAY.reduce((a, b) => a + (b || 0), 0) / DAY.filter((v) => v !== null).length;
+  const than = (d, w, tail) => { const p = Math.round(Math.abs(d / w - 1) * 100); return p ? `${p}% ${d > w ? 'more' : 'less'} than ${tail}` : `About the same as ${tail}`; };
+  const V = [
+    { now: [62, 148], was: [48, 97, 130, 152, 210, 188, 164, 171, 140, 122], grey: 'Last Monday', when: 'Today', big: '$241', sub: '$78 more than last Monday',
+      name: (i) => `${i + 8} to ${i + 9} am`, note: (i) => `Last Monday ${usd(V[0].was[i])}` },
+    { now: DAY, when: '30 days', big: '4% behind', sub: 'the 30 days before', name: dayName, note: (i) => DAY[i] === null ? 'No sales that day' : than(DAY[i], AVG, 'average') },
+    { now: [104220, 92480, 112350, 114870, 128940, 110560, 113240, 123317, 125160, 138430, 212301, 198813], was: [88110, 81200, 97450, 99820, 104310, 97980, 99140, 106279, 104870, 114600, 171240, 171472], open: 11, grey: '2025',
+      when: 'This year', big: '18% ahead', sub: 'of the same days in 2025', name: (i) => i === 11 ? 'December so far' : MON[i], note: (i) => than(V[2].now[i], V[2].was[i], '2025') }
+  ];
+  /* One line of positions: every point in turn, and after the last one the answer for the whole period. */
+  let view = 2, at = 12, ready = false, tries = 0, wait, W = 208, H = 90;
+  const v = () => V[view], end = () => v().now.length, blocked = () => view === 0 && !ready;
+  const X = (i) => { const n = (v().was || v().now).length; return 14 + i / (n - 1) * (W - 28); };
+  const Y = (y) => H - 8 - y / Math.max(...v().now, ...(v().was || [])) * (H - 18);
+  function path(a, from, to) { let d = '', up = true; for (let i = from; i <= to; i++) { if (a[i] === null) { up = true; continue; } d += `${up ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(a[i]).toFixed(1)}`; up = false; } return d; }
+  function draw() {
+    const s = v(), n = end(), whole = at >= n, o = s.open;
+    [...$('tabs').children].forEach((b, i) => { b.setAttribute('aria-checked', i === view); b.tabIndex = i === view ? 0 : -1; });
+    $('msg').hidden = !blocked();
+    if (blocked()) { $('when').textContent = 'Today'; $('big').textContent = '–'; $('sub').textContent = ''; return; }
+    const shut = !whole && s.now[at] === null;
+    $('when').textContent = whole ? 'Sales, ' + s.when.toLowerCase() : s.name(at);
+    $('big').textContent = whole ? s.big : shut ? 'Closed' : usd(s.now[at]);
+    $('sub').textContent = whole ? s.sub : s.note(at);
+    W = $('plot').clientWidth; H = $('plot').clientHeight;
+    $('svg').innerHTML = (s.was ? `<path class="tcw-was" d="${path(s.was, 0, s.was.length - 1)}"/><text class="tcw-key" x="${view ? 14 : W - 14}" y="${view ? Y(s.was[0]) + 19 : H - 6}" text-anchor="${view ? 'start' : 'end'}">${s.grey}</text>` : '')
+      + `<path class="tcw-now" d="${path(s.now, 0, o === undefined ? n - 1 : o - 1)}"/>`
+      + (o === undefined ? '' : `<path class="tcw-now" stroke-dasharray="1 7" d="${path(s.now, o - 1, o)}"/><circle class="tcw-open" cx="${X(o)}" cy="${Y(s.now[o])}" r="4.5"/>`)
+      + (whole ? '' : `<line class="tcw-rule" x1="${X(at)}" x2="${X(at)}" y1="0" y2="${H}"/>${shut ? '' : `<circle class="tcw-dot" cx="${X(at)}" cy="${Y(s.now[at])}" r="7"/>`}`);
+    const p = $('plot'); p.setAttribute('aria-valuemin', 0); p.setAttribute('aria-valuemax', n); p.setAttribute('aria-valuenow', at); p.setAttribute('aria-valuetext', told());
+  }
+  const told = () => `${$('when').textContent}: ${$('big').textContent}. ${$('sub').textContent}`;
+  function to(i) {
+    if (blocked()) return;
+    const next = Math.max(0, Math.min(end(), i)); if (next === at) return;
+    at = next; draw();
+    if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(6);
+    if (document.activeElement !== $('plot')) hf.announce(told());
+  }
+  function load() {
+    $('msg').innerHTML = '<i></i><span>Getting today</span>'; draw(); clearTimeout(wait);
+    wait = setTimeout(() => {
+      if (tries++) { const had = $('msg').contains(document.activeElement); ready = true; at = end(); draw(); hf.announce(view === 0 ? told() : 'Today has arrived'); if (had && view === 0) $('plot').focus(); }
+      else { $('msg').innerHTML = '<span>Your phone is out of reach</span><button type="button">Try again</button>'; if (view === 0) hf.announce('Your phone is out of reach'); }
+    }, 900);
+  }
+  function show(i) { view = i; at = V[i].now.length; if (blocked()) load(); else { draw(); hf.announce(told()); } }
+  $('msg').addEventListener('click', (e) => { if (e.target.closest('button')) { $('plot').focus(); load(); } });
+  $('tabs').addEventListener('click', (e) => { const i = [...$('tabs').children].indexOf(e.target); if (i >= 0) show(i); });
+  let sum = 0;
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); sum += e.deltaY; while (Math.abs(sum) >= 40) { const d = Math.sign(sum); sum -= d * 40; to(at - d); } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return to(end());
+    const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (!d) return;
+    e.preventDefault();
+    if ($('tabs').contains(document.activeElement) && /Left|Right/.test(e.key)) { const i = Math.max(0, Math.min(2, view + d)); if (i !== view) show(i); $('tabs').children[i].focus(); return; }
+    to(at + d);
+  });
+  /* A finger on the chart reads the nearest point, and the reading stays when it lifts. */
+  let held = null;
+  const pick = (e) => { const x = e.clientX - $('plot').getBoundingClientRect().left; let best = 0; for (let i = 0; i < end(); i++) if (Math.abs(X(i) - x) < Math.abs(X(best) - x)) best = i; to(best); };
+  $('plot').addEventListener('pointerdown', (e) => { if (blocked() || e.button) return; held = at; $('plot').setPointerCapture(e.pointerId); pick(e); });
+  $('plot').addEventListener('pointermove', (e) => { if (held !== null) pick(e); });
+  $('plot').addEventListener('pointerup', () => { held = null; });
+  $('plot').addEventListener('pointercancel', () => { if (held !== null) to(held); held = null; });
+  addEventListener('resize', draw);
+  draw();
+  if (hf.preview) { at = 10; draw(); let k = 0; const seq = [9, 8, 7, 8, 9, 10, 11, 12, 11, 10]; setInterval(() => { if (!hf.paused && !hf.reducedMotion) { at = seq[k++ % seq.length]; draw(); } }, 1100); }
+})();
+</script>
+</body>
+</html>

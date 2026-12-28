@@ -36,8 +36,8 @@ Rebuild it with the product's own components.
 - Save is stopped by one thing only: no customer, because nobody could find the draft again.
 - The tag is there only while the field is open. A look down the labels finds the gaps. Emptying a field brings it back.
 - A gap is never an error before Send is pressed. After that each message goes with the first valid value.
-- A value that cannot be right, such as an email without @, is pointed out in red on leaving the field and on Save. It is saved all the same and only stops Send.
-- Count it apart: 1 missing, 1 to fix.
+- A value that cannot be right, such as an email without @, is pointed out in red on leaving the field and on Save. It is saved all the same, marked again when the draft is opened, and only stops Send.
+- Count it apart: 1 missing, 1 to fix. A value that is still being typed counts as missing, not as wrong.
 - The filled button is the one that will go through: Save draft while something is missing, Send invoice when nothing is. They never swap places or turn grey.
 - Opening another draft or a new one saves this one first. If it has no customer it cannot be saved, so a small dialog offers Add the customer or Discard it.
 - Up to three things are named in the line, more are counted: you still need 5 things.
@@ -98,7 +98,7 @@ One column. Save draft and Send invoice share a row, the line stands under them.
 ## Tested by agents, not by people
 
 - Feel: Nothing tells you off for not knowing yet, and one line always says what is left.
-- Reached 10 of 10 goals, 2.6 presses on average, ease 6.9 of 7
+- Reached 10 of 10 goals, 2.4 presses on average, ease 7 of 7
 - Easy: The tags alone show the gaps in one look down the labels; Pressing a draft in the list put the cursor in its first gap; Going to another draft saved this one by itself
-- Hard: Two buttons that both look like finishing. The filled one changes when the last gap is closed; The list still shows the old count until the draft is saved
+- Hard: Two buttons that both look like finishing. The filled one changes when the last gap is closed; On a phone the list of drafts is below the form, so what is unfinished is not seen first
 - Verdict: ship

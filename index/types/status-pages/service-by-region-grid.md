@@ -4,7 +4,7 @@
 A table with services down and regions across; only cells with trouble have colour.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Services that run separately in 3 to 10 regions, sites or data centres.
 - Avoid when: Problems nearly always hit every region at once, or most visitors come on a phone.
@@ -21,13 +21,13 @@ Rebuild it with the product's own components. Not tested yet.
 3. Table: services as rows (44 px), regions as columns of the same width, your region on a light background with "Your region" above its name
 4. A cell that works: a grey tick. A cell with trouble: a coloured button with mark and word. Not offered: a dash
 5. Key below the table
-6. Planned work and past problems side by side
+6. Planned work (four) and past problems (five) side by side, each line opens to the details
 
 ## Flow
 
 1. Read the sentence
 2. Go down your column. A coloured cell is trouble
-3. Press the cell: a panel opens under that row with what is wrong, what is being done and when the next update comes
+3. Press the cell: a panel opens under that row with what is wrong, what is being done, when the next update comes, and "Read all 3 updates"
 4. Press it again, the cross or Escape to close
 
 ## Behaviour
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A whole column in trouble turns the sentence into one about the region, and the panel says what people there can do
 - More than 10 regions: tabs for parts of the world, with a mark on tabs that hold trouble
 - Not offered is a state of its own and never looks like a problem
+- Get updates: email, then what to hear about. Opened from a problem it offers "Only this problem, until it is solved" and has chosen it; opened from the header, "Every service" is chosen. Third choice: only the services you pick, at least one
 
 ## States
 
@@ -81,3 +82,11 @@ No table. The region select stays on top, below it the eight services of that re
 - [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
 - [Personal service status](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/personal-service-status.md): Signed in, it says whether you are affected, and shows only the services you use.
 - [Table of all locations](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
+
+## Tested by agents, not by people
+
+- Feel: Two coloured cells in a field of ticks: where it is broken needs no reading at all.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.4 of 7
+- Easy: Whether it is one region or all is clear at one look; The panel opens under its own row, and Escape goes back to the cell
+- Hard: Words for customers are two presses deep; On a phone the table is gone: one region at a time, so the main strength is lost
+- Verdict: ship

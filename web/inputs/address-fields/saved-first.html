@@ -11,7 +11,7 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  main { max-width: 600px; margin-inline: auto; padding: 36px 20px 48px; display: grid; gap: 20px; }
+  main { max-width: 600px; margin-inline: auto; padding: 36px 20px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .book { min-width: 0; margin: 0; padding: 0; border: 0; } .book > legend { padding: 0; margin-bottom: 10px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
   .find { margin-bottom: 10px; }
   .places { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
@@ -20,14 +20,15 @@
   .place > label { flex: 1; min-width: 0; padding: 13px 0 13px 14px; } .place > .ui-btn { margin: 8px 8px 0 0; }
   .place:has(.ui-radio:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; } .place .ui-radio:focus-visible { outline: 0; }
   .place__name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: var(--fw-strong); }
-  .place p { margin: 0; overflow-wrap: anywhere; } .why { color: var(--text); font-size: var(--fs-13); line-height: 18px; }
+  .place .ui-choice__text { min-width: 0; overflow-wrap: anywhere; } .place > .ui-btn { flex: none; } .why { color: var(--text); font-size: var(--fs-13); line-height: 18px; }
   .edit { padding: 16px; } .edit h3 { margin: 0 0 14px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .edit .ui-fields { gap: 14px 12px; } .edit .ticks { display: grid; gap: 8px; margin-top: 16px; } .edit .ui-row { margin-top: 16px; } .edit .del { margin-left: auto; }
   .add { width: 100%; justify-content: flex-start; gap: 8px; min-height: 48px; padding-inline: 14px; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
   .places > .add:first-child { border-top: 0; }
   .add:focus-visible { outline-offset: -2px; }
+  .go { max-width: 100%; height: auto; min-height: var(--h-md); padding-block: 5px; white-space: normal; overflow-wrap: anywhere; }
   .none { margin: 0; padding: 16px 14px; color: var(--text-muted); }
   .bill { display: grid; gap: 10px; } .bill .ui-field { padding-left: 26px; }
-  .done { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-block: 16px; border-block: 1px solid var(--line); } .done h2 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .done p { margin: 0; }
+  .done { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-block: 16px; border-block: 1px solid var(--line); } .done h2 { margin: 0 0 4px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .done p { margin: 0; overflow-wrap: anywhere; } .done > .ui-btn { flex: none; }
   @media (max-width: 640px) { main { padding: 20px 16px 40px; } .go { width: 100%; } .place > .ui-btn { margin: 6px 6px 0 0; } .edit .ui-row { flex-wrap: wrap; } }
 </style>
 </head>
@@ -56,7 +57,7 @@
     const f = (k, label, auto, half, hint = '') => `<div class="ui-field ${half ? 'is-half is-keep' : ''}"><label class="ui-label" for="f-${k}">${label}${hint && ` <span class="ui-label__hint">${hint}</span>`}</label><input class="ui-input" id="f-${k}" value="${esc(a[k] ?? '')}" autocomplete="${auto}" aria-describedby="f-${k}-e"><p class="ui-error" id="f-${k}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>`;
     return `<form class="edit" novalidate aria-labelledby="f-h"><h3 id="f-h">${a.id ? `Edit ${esc(a.name)}` : book.length ? 'New address' : 'Where should we deliver?'}</h3><div class="ui-fields">${f('who', 'Full name', 'shipping name')}${f('line1', 'Address', 'shipping address-line1')}${f('line2', 'Flat, company or floor', 'shipping address-line2', false, 'Optional')}${f('town', 'Town or city', 'shipping address-level2', true)}${f('code', 'Postcode', 'shipping postal-code', true)}${f('name', 'Name, such as Home or Work', 'off', false, 'Optional')}</div>
       <div class="ticks">${a.id ? '' : `<label class="ui-choice"><input class="ui-check" type="checkbox" id="f-keep" checked><span>Save for next time</span></label>`}${a.def ? '' : `<label class="ui-choice"><input class="ui-check" type="checkbox" id="f-def"><span>Make this my default address</span></label>`}</div>
-      <div class="ui-row"><button class="ui-btn">${a.id ? 'Save changes' : 'Use this address'}</button>${book.length ? '<button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button>' : ''}${a.id ? '<button class="ui-btn ui-btn--danger-quiet del" type="button" data-del>Delete</button>' : ''}</div></form>`;
+      <div class="ui-row"><button class="ui-btn ui-btn--primary">${a.id ? 'Save changes' : 'Use this address'}</button>${book.length ? '<button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button>' : ''}${a.id ? '<button class="ui-btn ui-btn--danger-quiet del" type="button" data-del>Delete</button>' : ''}</div></form>`;
   }
   function draw(focus) {
     if (done) {

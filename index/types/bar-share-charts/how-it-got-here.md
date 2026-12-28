@@ -4,12 +4,12 @@
 Steps up and down lead from the old total to the new one.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Explaining why a total changed: profit, sales, cash, headcount, a price.
 - Avoid when: There are more than about ten causes, or the causes do not add up to the change.
 - Gains: Answers why, not only how much; The steps add up, so nothing is left out; Each step opens to the products behind it
-- Costs: Floating bars need a moment the first time; Steps are small next to the totals, so the scale has to be cut; The order of the steps can suggest a sequence in time
+- Costs: Floating bars need a moment the first time; Steps are small next to the totals, so the scale has to be cut; The order of the steps can suggest a sequence in time; A small fall can hide inside the smaller changes; Shows changes only, never how large each thing is
 - Seen in: Power BI (waterfall chart with a limit on breakdowns), ThoughtSpot (waterfall)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/how-it-got-here.html (add `?state=step-open`, `?state=from-zero`, `?state=smaller-changes`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/how-it-got-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/how-it-got-here-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The steps always add up to the difference. If a part cannot be explained, it is a step of its own: Not explained
 - Blue and orange for more and less. Red and green would say good and bad, which only the reader knows
 - One step is open at a time
+- Opening a step brings its products into view when they are below the edge of the screen
 
 ## States
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The picture turns: one row per step with name and amount on top and the floating bar below, so it is read downwards. The products open below the chart.
+The picture turns: one row per step with name and amount on top and the floating bar below, so it is read downwards. The products open below the chart, and the page scrolls just far enough to show them.
 
 ## Accessibility
 
@@ -89,3 +90,11 @@ The picture turns: one row per step with name and amount on top and the floating
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Financial reports and ledgers](https://mj1618.github.io/handfeel-ui-library/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
+
+## Tested by agents, not by people
+
+- Feel: Takes a second look the first time, then tells the whole story from left to right.
+- Reached 4 of 12 goals, 0.7 presses on average, ease 3.2 of 7
+- Easy: One press from a fall to the item behind it; Amounts in dollars on every step
+- Hard: Says nothing about size; A small fall is hidden in a step that goes up
+- Verdict: ship

@@ -4,25 +4,25 @@
 One problem fills the page: the latest news, what still works, and every update by time.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The hours in which something is broken, and the link in every email, banner and support answer about it.
 - Avoid when: Nothing is wrong, or nobody can write an update at least every half hour.
 - Gains: Says what works and what to do, which saves the most calls; The time of the next update stops people from reloading and asking; One address to send to everybody, still right after the end; Five steps show how far the repair is
-- Costs: Somebody must write, also at night; A missed update is plain to see; Covers one problem only; other services are one line; Useless on quiet days
+- Costs: Somebody must write, also at night; A missed update is plain to see; Covers one problem only; services, plans and the past are one folded line each; Useless on quiet days
 - Seen in: GitHub Status, Statuspage
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/incident-timeline-page.html (add `?state=looking`, `?state=update-late`, `?state=solved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/incident-timeline-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/incident-timeline-page-phone.jpg)
 
 ## Anatomy
 
-1. "All services" with an arrow back
+1. If there is an overall page: a quiet link back to it above the title
 2. Title: the problem as customers see it. Below: where, since when, and for how long
 3. Five steps in a row: Looking into it, Cause found, Fix under way, Watching, Solved
 4. Left, two thirds: the latest update in a grey panel with the stage as title, time and age, text of 16 px, and "Next update by 3:00 pm, even if nothing has changed"
 5. Below it: earlier updates, newest first, time at the left, stage and text at the right
 6. Right, 320 px: Affected, Still works, What you can do, then Follow this problem and Copy a note for your customers
-7. At the end, one line each: the other services, the next planned work, the last solved problem
+7. At the end three lines that open in place: the other services with their states, the next planned work with everything planned, the last problem with the four before it
 
 ## Flow
 
@@ -41,7 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Steps only go forward. If a fix fails, a new update says so and the step returns to Fix under way
 - Watching lasts at least 30 minutes before Solved
 - When it is solved, the title begins with "Solved:", the length is final, "Still works" goes away and "What to do now" takes its place
-- The note for customers is ready text without names of systems, and changes when the problem is solved
+- The note for customers is ready text without names of systems. It names an expected time only while there is one that still holds, and changes when the problem is solved
+- Get updates: email, then what to hear about. Opened from a problem it offers "Only this problem, until it is solved" and has chosen it; opened from the header, "Every service" is chosen. Third choice: only the services you pick, at least one
 
 ## States
 
@@ -53,7 +54,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Tab: back link, Follow, Copy a note, links at the end
+- Tab: Get updates, Follow, Copy a note, the three lines at the end
 - Enter on Copy a note: copies, the button says "Copied" for a moment
 
 ## On a phone
@@ -90,3 +91,11 @@ One column in this order: title, steps (only the current one keeps its words), l
 - [Activity timeline with notes](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/newest-first-with-notes.md) in Activity and timelines: A box on top adds your note or call to the same line as the system events.
 - [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md) in Banners and site-wide notices: Cannot be closed: names the deadline and stays on every page until it is solved.
 - [Maintenance page with return time](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages/down-for-work.md) in Error and no-access pages: Says until when, what still works, and opens by itself when it is over.
+
+## Tested by agents, not by people
+
+- Feel: Answers the next three questions before you ask them. Best page to have open while it lasts.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.8 of 7
+- Easy: Text for customers is copied with one press, and it names no time when none is known; Follow this problem means exactly this one, until it is solved; What still works stands beside what does not
+- Hard: Everything outside this problem is folded into three lines at the end; On a phone the buttons come after a screen of text
+- Verdict: ship

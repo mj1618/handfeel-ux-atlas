@@ -3,7 +3,7 @@
 
 A coloured band and edge say you are in test mode or viewing as a customer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Test data, viewing as a customer, an old version: places where pressing means something else than usual.
@@ -88,9 +88,9 @@ The band is 64 px, in two lines, stays on top while scrolling, and Leave is 44 p
 
 ## Tested by agents, not by people
 
-- Feel: Impossible to miss. Band, edge and words say it is not the real thing, and Leave is always there.
-- Reached 6 of 10 goals, 1.1 presses on average, ease 4.1 of 7
-- Easy: One press to get out, always in the same place; Buttons say it too: Send a test invoice; Pay, pressed in the customer's view, does nothing and says why
-- Hard: It is not a way to change company. It needs a dropdown beside it; On a phone the way into test mode is hidden in the menu
-- Still open: The end of a visit after 30 minutes was read in the code, not waited for
+- Feel: Impossible to miss: band, edge and words. Leave is always in the same place.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.6 of 7
+- Easy: One press to get out, back to the same record; Pay, pressed in the customer's view, says that nothing happened and why; Real data and samples never mix
+- Hard: It does not change company, so it needs a dropdown beside it; On a phone the way into test mode is inside the menu
+- Still open: The end of a visit after 30 minutes was not waited for
 - Verdict: ship

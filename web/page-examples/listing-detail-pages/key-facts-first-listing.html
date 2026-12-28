@@ -76,7 +76,7 @@ body { background: var(--surface); }
 .price { white-space: nowrap; font-size: var(--fs-14); color: var(--text-muted); }
 .price b { font-size: var(--fs-20); line-height: 28px; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -.012em; }
 .dates { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
-.dates .ui-input { min-width: 0; }
+.dates .ui-input { min-width: 0; } @media (max-width: 380px) { main .box { padding-inline: 12px; } .dates { gap: 0 8px; } .dates .ui-input { padding-inline: 8px 34px; letter-spacing: -.035em; } }
 .dmsg:empty, [data-r]:empty { display: none; }
 .dmsg { display: grid; gap: 8px; }
 .dmsg .ui-error { margin: 10px 0 0; }
@@ -150,7 +150,7 @@ body { background: var(--surface); }
   .fg { columns: 1; } .fg > div:last-child { padding-bottom: 0; } .sec { padding: var(--sp-6) 0; }
   .abar { position: fixed; z-index: 8; inset: auto 0 0 0; display: block; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
   .abar__in { display: grid; gap: 8px; } .abar__in > p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; line-height: 20px; margin: 0; } .abar__in b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .abar__in small { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .abar__b { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
-  html:has(dialog[open]) { overflow: hidden; } .only-phone { display: grid; margin-top: var(--sp-6); }
+  html { scroll-padding-bottom: 116px; } html:has(dialog[open]) { overflow: hidden; } .only-phone { display: grid; margin-top: var(--sp-6); }
 }
 @media (max-width: 640px) {
   .keys { grid-template-columns: 1fr 1fr; } .near { grid-template-columns: 1fr; } .near button { min-height: 44px; } .sims { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding-inline: 16px; scroll-padding: 16px; } .sims li { flex: 0 0 240px; scroll-snap-align: start; }
@@ -168,7 +168,7 @@ body { background: var(--surface); }
 .sum { display: grid; gap: 2px; } .sum .ask { justify-self: start; font-size: var(--fs-13); } .sum b { font-size: var(--fs-16); }
 .photos { display: grid; gap: 8px; } .photos .ph:first-child { aspect-ratio: 4 / 3; } .photos__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .photos__row .ph { aspect-ratio: 4 / 3; border-radius: var(--r-sm); } .ph__more { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in oklab, var(--strong) 78%, transparent); color: var(--on-strong); font-weight: var(--fw-strong); }
 
-.mapbox { scroll-margin-top: 76px; } .done, .tick { scroll-margin: 84px 0 130px; }
+.mapbox { scroll-margin-top: 76px; } .done, .tick { scroll-margin: 84px 0 16px; }
 @media (max-width: 640px) { .view.ui-dialog { width: 100vw; max-width: none; } }
 @media (max-width: 480px) { #see .ui-dialog__foot { flex-wrap: wrap; } #see .ui-dialog__foot .ui-btn { flex: 1 1 100%; } }
 @media (max-width: 640px) { .notice { flex-wrap: wrap; } .notice .ui-alert__body { flex: 1 1 220px; } .notice .ui-btn { margin-left: 28px; } }
@@ -327,7 +327,7 @@ const BLOCKED = TAKEN.map(([a, b]) => { const l = []; for (let d = fromIso(a); i
 const dateFields = (p) => `<div class="dates">${[['in', 'Move in', 'from', 'left'], ['out', 'Move out', 'to', 'right']].map(([k, l, key]) => `<div class="ui-field"><label class="ui-label" for="${p}-${k}">${l}</label><div class="ui-control" data-ui-date data-trip="${key}"><input class="ui-input" id="${p}-${k}" data-value="${S[key]}" data-min="${S.isLet ? '2027-09-01' : HOME.free}" data-disabled="${BLOCKED}" placeholder="Add a date" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar: ${l.toLowerCase()}">${ic('calendar')}</button></div></div>`).join('')}</div><div class="dmsg" data-r="dates"></div>`;
 const section = (id, title, body, extra = '') => `<section class="sec" id="${id}" aria-labelledby="${id}-h"><div class="sec__h"><h2 id="${id}-h">${title}</h2>${extra}</div>${body}</section>`;
 const nearList = (list = PLACES) => `<ul class="near">${list.map((p) => `<li><button type="button" data-place="${PLACES.indexOf(p)}" aria-pressed="false">${my(p[1], '')}<span>${p[0]}</span><span class="ui-num">${p[3]} min</span></button></li>`).join('')}</ul>`;
-const placeShort = () => `<div class="mapbox" data-map></div><p class="ui-muted">27 Rowan Street, Elmfield. ${GOALS.city[1].transit[0]} minutes to the city centre by tram, ${GOALS.uni[1].transit[0]} to the university. Minutes below are on foot.</p>${nearList(PLACES.slice(0, 8))}`;
+const placeShort = () => `<div class="mapbox" data-map></div><p class="ui-muted">27 Rowan Street, Elmfield. By tram it is ${GOALS.city[1].transit[0]} minutes to the city centre and ${GOALS.uni[1].transit[0]} to the university, by bike ${GOALS.city[1].bike[0]} and ${GOALS.uni[1].bike[0]}. Minutes below are on foot.</p>${nearList(PLACES.slice(0, 8))}`;
 
 /* ---------- The floor plan: 60 units are one metre ---------- */
 const plan = (press) => { const rm = (id, x, y, w, h, tx, ty, cls = 'rm') => `<g data-room="${id}"${press ? ` role="button" tabindex="0" aria-label="${ROOMS[id][0]}, ${ROOMS[id][1]}: go to the picture"` : ''}><rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}"/><text x="${tx}" y="${ty}">${ROOMS[id][0]}</text><text class="m2" x="${tx}" y="${ty + 22}">${ROOMS[id][1]}</text></g>`;
@@ -401,7 +401,7 @@ document.body.insertAdjacentHTML('beforeend', [
 
 let shown = 0; const PIX = () => [...PHOTOS, ...(PHOTOS.length > 1 ? [['plan', 'plan', 'Floor plan', '70 m², measured in November 2026.']] : [])];
 function showPhoto(i) { const all = PIX(); shown = (i + all.length) % all.length; const p = all[shown], d = document.getElementById('view'); $('[data-big]', d).innerHTML = p[0] === 'plan' ? plan() : pic(p[0], `${p[2]}. ${p[3]}`); $('[data-cap]', d).innerHTML = `<b>${p[2]}</b>${['desk', 'plan'].includes(p[0]) || p[1] === 'outside' ? '' : ` <span class="ui-muted">${ROOMS[p[1]][1]}</span>`}<br><span class="ui-muted">${p[3]}</span>`; $('[data-n]', d).textContent = `${shown + 1} of ${all.length}`; $('.thumbs', d).innerHTML = all.length > 1 ? all.map((q, k) => `<button type="button" data-thumb="${k}" aria-label="${esc(q[2])}" ${k === shown ? 'aria-current="true"' : ''}>${q[0] === 'plan' ? plan().replace('class="plan"', 'class="plan" style="padding:4px;background:var(--surface)"') : pic(q[0])}</button>`).join('') : ''; $$('.pv, .nx', d).forEach((b) => { b.hidden = all.length < 2; }); if (d.open) { $(`[data-thumb="${shown}"]`, d)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); ui.say(`${p[2]}, ${shown + 1} of ${all.length}`); } }
-const openPhoto = (i, by) => { showPhoto(i); ui.open('view', by); };
+const openPhoto = (i, by) => { showPhoto(i); ui.open('view', by); $(`[data-thumb="${shown}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' }); };
 { const v = $('.view__pic'); let at = null; v.addEventListener('touchstart', (e) => { at = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true }); v.addEventListener('touchend', (e) => { if (!at) return; const dx = e.changedTouches[0].clientX - at[0], dy = e.changedTouches[0].clientY - at[1]; at = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5 && PIX().length > 1) showPhoto(shown + (dx < 0 ? 1 : -1)); }); }
 $('#view .pv').onclick = () => showPhoto(shown - 1); $('#view .nx').onclick = () => showPhoto(shown + 1);
 document.getElementById('view').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { showPhoto(shown + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { showPhoto(shown - 1); e.preventDefault(); } });

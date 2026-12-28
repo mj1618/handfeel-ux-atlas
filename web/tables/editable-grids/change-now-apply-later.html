@@ -95,7 +95,7 @@
   const rows = RAW.map((r, i) => ({ id: i + 1, name: r[0], opt: r[1], sku: r[2], supplier: r[3], cost: r[4], price: r[5], stock: r[6], low: r[7], status: i === 10 ? 'Draft' : 'Active', online: i !== 10 }));
   const byId = (id) => rows.find((r) => r.id === +id), full = (r) => (r.opt ? `${r.name}, ${r.opt}` : r.name);
   const money = (n) => ui.money(n), cents = (n) => Math.round(n * 100) / 100, esc = ui.escape;
-  const margin = (price, cost) => `${Math.round((1 - cost / price) * 100)}%`.replace('-', '−');
+  const margin = (price, cost) => (price < cost ? 'Loss' : `${Math.round((1 - cost / price) * 100)}%`);
   const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   /* What was typed, as a value or as a reason. "19.50" and "$19.50" set; "+5%", "+1.50" and "-2" count from the value there now. */
   const readPrice = (text, now) => {
@@ -103,6 +103,7 @@
     if (!t) return { why: 'A price is needed. Type one, or press Esc to put it back.' };
     if (!m || (m[3] && !m[1])) return { why: `“${text.trim()}” is not a price. Type it like 19.50.` };
     const n = +m[2], v = cents(!m[1] ? n : now + (m[1] === '-' ? -1 : 1) * (m[3] ? now * n / 100 : n));
+    if (v > 99999) return { why: 'That is more than $99,999. Check the number.' };
     return v > 0 ? { value: v } : { why: 'A price has to be more than zero.' };
   };
   const readCount = (text, now) => {
@@ -111,6 +112,7 @@
     if (/^\d+\.\d+$/.test(t)) return { why: `Whole items only. Type ${Math.floor(+t)} or ${Math.ceil(+t)}.` };
     if (!m) return { why: `“${text.trim()}” is not a number.` };
     const v = !m[1] ? +m[2] : now + (m[1] === '-' ? -1 : 1) * +m[2];
+    if (v > 99999) return { why: 'That is more than 99,999. Check the number.' };
     return v >= 0 ? { value: v } : { why: `There are only ${now}, so ${m[2]} cannot come off.` };
   };
   /* ---- moving between cells and opening one: one cell has the focus, at most one is open ---- */
@@ -174,7 +176,7 @@
   }
   /* The small message under a cell: a reason, a lock, somebody else's change. One at a time. */
   const note = $('#note');
-  const tell = (td, html, bad) => { ui.hide(note); note.className = `note${bad ? ' is-bad' : ''}`; note.innerHTML = html; ui.show(note, td, { manual: true, align: td.classList.contains('is-num') ? 'end' : 'start' }); };
+  const tell = (td, html, bad) => { ui.hide(note); note.className = `note${bad ? ' is-bad' : ''}`; note.innerHTML = html; ui.show(note, td, innerWidth > 860 ? { manual: true, side: true } : { manual: true, align: td.classList.contains('is-num') ? 'end' : 'start' }); }; // beside the cell, so the cell below stays free
   const hush = () => ui.hide(note);
   note.addEventListener('pointerdown', (e) => e.preventDefault()); // the cell keeps the focus, and the phone its keyboard
   const list = rows.slice(0, 18), pend = new Map(), key = (r, k) => `${r.id}.${k}`, NAMES = { price: 'Price', low: 'Reorder at' }, KS = ['name', 'sku', 'cost', 'price', 'margin', 'low'];
@@ -207,7 +209,9 @@
     $('#sum').innerHTML = `<b>${plural(n, 'change')}</b> in ${plural(goods, 'product')}, not live yet<small>${pr.length ? `Prices ${avg >= 0 ? 'up' : 'down'} ${Math.abs(avg).toFixed(1)}% on average` : 'No price changes'}${bad.size ? `. ${bad.size} not accepted` : ''}</small>`;
     $('#look').textContent = `Review ${plural(n, 'change')}`; $('#look').disabled = !n;
   }
-  function set(r, k, v) { const id = key(r, k); out.delete(id); if (v == null || v === r[k]) pend.delete(id); else pend.set(id, v); if (done) { done = null; $('#after').hidden = true; } paint(cellOf(r, k)); paint(cellOf(r, 'margin')); bar(); }
+  const past = []; // one step per value, until the set is applied or discarded
+  function goBack() { const u = past.pop(); if (!u) return; set(u.r, u.k, u.v, true); hush(); cellOf(u.r, u.k).focus(); ui.say(`${NAMES[u.k]} put back`); }
+  function set(r, k, v, back) { const id = key(r, k); if (!back) past.push({ r, k, v: pend.get(id) ?? null }); out.delete(id); if (v == null || v === r[k]) pend.delete(id); else pend.set(id, v); if (done) { done = null; $('#after').hidden = true; } paint(cellOf(r, k)); paint(cellOf(r, 'margin')); bar(); }
   const was = (td) => { const r = rowOf(td), k = td.dataset.k, id = key(r, k); return bad.get(id) ? `<p>${esc(bad.get(id).why)}</p><div class="ui-row"><button class="ui-btn ui-btn--sm" data-back>Put ${say(k, now(r, k))} back</button></div>` : pend.has(id) ? `<p>${esc(flag(r, k)) || `Live now: ${say(k, r[k])}`}</p><div class="ui-row"><button class="ui-btn ui-btn--sm" data-back>Put ${say(k, r[k])} back</button></div>` : ''; };
   const peek = (td) => { const h = was(td); if (h) tell(td, h, bad.has(key(rowOf(td), td.dataset.k))); else hush(); };
 
@@ -225,7 +229,8 @@
   document.addEventListener('focusin', (e) => { if (!e.target.closest('#t, #note')) hush(); });
   note.addEventListener('click', (e) => { if (!e.target.closest('[data-back]')) return; const td = grid.editor?.td ?? grid.current, r = rowOf(td), k = td.dataset.k, id = key(r, k), wasBad = bad.has(id); if (grid.editor) grid.cancel(); if (wasBad) { bad.delete(id); paint(td); bar(); } else set(r, k, null); hush(); td.focus(); });
 
-  $('#drop').onclick = () => { const keep = new Map(pend); pend.clear(); bad.clear(); all(); bar(); hush(); $('#t td.can').focus(); ui.toast(`${plural(keep.size, 'change')} discarded`, { action: 'Bring back', onAction: () => { keep.forEach((v, id) => pend.set(id, v)); all(); bar(); } }); };
+  document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && !e.target.matches('input') && !$('#rev').open) { e.preventDefault(); goBack(); } });
+  $('#drop').onclick = () => { past.length = 0; const keep = new Map(pend); pend.clear(); bad.clear(); all(); bar(); hush(); $('#t td.can').focus(); ui.toast(`${plural(keep.size, 'change')} discarded`, { action: 'Bring back', onAction: () => { keep.forEach((v, id) => pend.set(id, v)); all(); bar(); } }); };
   const line = (x) => { const p = Math.round((x.to / x.from - 1) * 100), off = out.has(x.id); return `<li><label class="ch${off ? ' is-off' : ''}"><input class="ui-check" type="checkbox" data-id="${x.id}"${off ? '' : ' checked'}><span class="nm">${esc(full(x.r))}${x.why ? `<span class="why">${esc(x.why)}</span>` : ''}</span><span class="to"><span class="ui-sr">from </span><s>${say(x.k, x.from)}</s><span class="ui-sr"> to </span><b>${say(x.k, x.to)}</b></span><span class="pc">${x.k === 'price' ? `${p < 0 ? '−' : '+'}${Math.abs(p)}%` : `${x.to < x.from ? '−' : '+'}${Math.abs(x.to - x.from)}`}</span></label></li>`; };
   const D = (iso) => ui.date.text(ui.date.fromIso(iso));
   function review() {
@@ -241,7 +246,7 @@
   $('#revb').addEventListener('change', (e) => { if (e.target.dataset.id) { if (e.target.checked) out.delete(e.target.dataset.id); else out.add(e.target.dataset.id); e.target.closest('.ch').classList.toggle('is-off', !e.target.checked); foot(); } if (e.target.name === 'w') { when = e.target.value; $('#dy').hidden = when !== 'day'; foot(); } });
   $('#revb').addEventListener('ui:change', (e) => { if (e.detail.value) day = e.detail.value; });
   function apply() {
-    const take = items().filter((x) => !out.has(x.id)), left = pend.size - take.length; done = { take, when };
+    const take = items().filter((x) => !out.has(x.id)), left = pend.size - take.length; done = { take, when }; past.length = 0;
     take.forEach((x) => { pend.delete(x.id); if (when === 'now') x.r[x.k] = x.to; }); out.clear(); all(); bar();
     $('#aft').textContent = when === 'now' ? `${plural(take.length, 'change')} applied at 2:41 pm` : `${plural(take.length, 'change')} go live on ${D(day)}`;
     $('#aft2').textContent = `${when === 'now' ? 'The shop shows the new values.' : 'Until then the shop keeps the old values.'}${left ? ` ${plural(left, 'change')} left out, still waiting in the list.` : ''}`;

@@ -43,7 +43,8 @@ Rebuild it with the product's own components. Not tested yet.
 - One job in many towns is one entry: "11 towns", or two names with "or". With a town chosen it shows that town. The town is picked again in the application form, already set to the right one
 - Pay is shown in the unit it is paid in, as a range, plus "About $600 a week before tax, at the lower end" on the job. For comparing, a year is divided by 52 weeks of 38 hours
 - Applied jobs show "Applied 14 Dec" and saved ones "Saved" in the list. "My jobs" at the top right lists both, with the date an answer is due
-- Apply opens one short form: town if there are several, name, email, phone, the CV from last time or none, and an optional reason of 400 characters. After sending, the button becomes "Applied today" and a message offers "Take it back" for six seconds
+- The alert opens a small form that says what it is for, with a team, an email address and Mondays or the same day. While it is on, the button says so with a tick, and opens the same form with "Turn off". It sits under the last team, and the team opened last is already chosen
+- Apply opens one short form: town if there are several, name, email, phone, the CV from last time, another file or none, and an optional reason of 400 characters. A reason that was typed is still there after closing the form. After sending, the button becomes "Applied today" and a message offers "Take it back"; pressing "Applied today" offers it again
 - Back returns to the same place in the list, with the focus on the job that was open. Every job has its own address
 
 ## States

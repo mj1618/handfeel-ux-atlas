@@ -29,7 +29,7 @@ Rebuild it with the product's own components.
 1. Drag a card to another column. A space opens where it will land
 2. Let go. It settles, both counts change, and a note says "Moved to In review" with Undo
 3. Or press the three dots and choose the column
-4. Press a card to open it at the right: status, person, due date, priority, steps and notes. Every change saves at once and the board behind follows
+4. Press a card anywhere, on the title, the facts or the face, to open it at the right: status, person, due date, priority, steps and notes. Every change saves at once and the board behind follows
 5. Press Add task at the foot, type, press Enter. The field stays open for the next one
 6. Paste several lines and the button says "Add 4 tasks": one card per line
 
@@ -45,6 +45,7 @@ Rebuild it with the product's own components.
 - Add task puts new cards at the bottom of the column. The field takes any length, and nothing typed is cut off
 - The order inside a column is by hand and shared by everybody. Sort by due date reorders once, with Undo, and is not kept on
 - With a filter on, counts read "2 of 5". A dropped card lands next to the visible card above it
+- A task added while the board is filtered by a person goes to that person, so it shows. If a search still hides it, a note says "Added to To do, but your search hides it" with Show all
 - The first 50 cards of a column are shown, then a button: "Show 50 more of 214". The count is always the full number
 - A folded column is a 44 px strip with its name and count. Cards can still be dropped on it, and land at the top
 - A card that enters Done shows the day it was finished instead of its due date
@@ -81,6 +82,7 @@ Columns are 84% of the width and snap, so the edge of the next one shows. A swip
 - Every move also works from the menu and from Status in the open task, so nobody has to drag
 - Focus stays on the card after a move, and returns to it after closing
 - Late and High are words as well as colour or icon
+- After a pause in typing, the number found is announced: "Showing 2 of 21 tasks". Show all puts focus back in the search field
 
 ## Wording
 

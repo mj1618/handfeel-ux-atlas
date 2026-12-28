@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Up to about ten picks that people can name from memory
 - Avoid when: Dozens of picks, long names, or options people have to browse to discover
-- Gains: Fastest for people who know the names; All choices readable without opening anything; Removing one takes one press
+- Gains: Fastest for people who know the names; All choices readable without opening anything; Removing one takes one press; Exact names can be pasted as a list
 - Costs: The field grows and pushes the form down, and it is weak for browsing; A whole team is slow: the text empties after each pick, so it is typed again for every person; Chip keys (Backspace, arrows) have to be learned
 - Seen in: Material UI autocomplete
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html (add `?state=typing`, `?state=already-added`)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components.
 - Limit: "Up to 12 people" from the start, "2 more can be added" from ten, "That is all 12. Remove one to add another." at twelve; the list then shows only that
 - Pasting text with commas, semicolons, tabs or line ends adds every exact name; what is unknown stays in the box and is named in an error. What does not fit under the limit is counted
 - Text left behind on leaving is kept, with the error "Nobody is called “emm”. Pick a name from the list."
+- Typed text that does not fit beside the last chip takes a row of its own, so it can always be read
 
 ## States
 
@@ -93,9 +94,9 @@ Same field with taller chips and rows of 48 px. The list opens directly under it
 
 ## Tested by agents, not by people
 
-- Feel: The quickest for a few names you know, and nothing is hidden. For a whole team it turns into work.
-- Reached 10 of 10 goals, 2.5 presses on average, ease 5.9 of 7
-- Easy: Every pick is on show and one press from gone; Undo appears where you are looking; Backspace marks a chip before it removes it
-- Hard: Seven people meant typing the same three letters six times; The field had grown to six rows on the phone with eleven people
+- Feel: The quickest for names you know, typed or pasted, and nothing is hidden. For a whole team it turns into work.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6 of 7
+- Easy: Every pick is on show and one press from gone; A pasted line adds the exact names and keeps the one it did not find; Backspace marks a chip before it removes it
+- Hard: Six people from one department meant typing the department six times; On the phone twelve people filled six rows of the form
 - Still open: No way to add a whole team at once
 - Verdict: ship

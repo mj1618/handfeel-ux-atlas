@@ -4,12 +4,12 @@
 Asks whether the page helped, offers the next page, then a person to ask.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/footers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Help articles, documentation, guides and public information.
 - Avoid when: Home pages, product pages, or a team where nobody will read the answers.
 - Gains: The reader always has a next step; Shows which pages do not work, and why; Contact is offered when it is needed, with the waiting time
-- Costs: Few people answer, and mostly the unhappy ones; Next steps need choosing for every page; Somebody must read and act every week
+- Costs: Few people answer, and mostly the unhappy ones; Next steps need choosing for every page, and any other question takes a detour; Somebody must read and act every week
 - Seen in: GitHub Docs, Stripe Docs, GOV.UK, Docusaurus
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/end-that-helps.html (add `?state=answered-yes`, `?state=answered-no`, `?state=not-sent`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/end-that-helps.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/footers/previews/end-that-helps-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Block 1: Did this answer your question? with Yes and No as equal buttons
 2. Block 2: Most people go here next, with two links, each with one line on what it is or takes
-3. Block 3: Ask a person, with number, hours and waiting time, and Send a message with the time of the answer
+3. Block 3: Ask a person, with two links in the same form: call, with hours and waiting time, and send a message, with the time of the answer
 4. Last line: legal links
 5. Above the footer, in the page: the date the text was last checked
 
@@ -43,7 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Not answered: two buttons
 - No: reasons and text
-- Nothing chosen: Choose a reason, or write a few words
+- Nothing chosen: Choose a reason, or write a few words. It goes away at the first choice or letter
 - Sending: button busy, a second press does nothing
 - Not sent: says why, keeps everything, Send again
 - Sent: thanks and Change my answer
@@ -84,3 +84,12 @@ One column in the same order. Yes and No share the width, 48 px high, next steps
 - [Contact by topic](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/contact-by-topic.md) in Contact pages: Pick what it is about first, then get the right team, a quick answer and a form.
 - [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
 - [Footer with quick answers](https://mj1618.github.io/handfeel-ui-library/index/types/footers/quick-answers.md): Shows delivery cost, return time and phone as answers. Press one for the details.
+
+## Tested by agents, not by people
+
+- Feel: Good when the next step is the one you want, a detour when it is not. A person is always near.
+- Reached 10 of 10 goals, 1.8 presses on average, ease 4.6 of 7
+- Easy: Number, hours and waiting time stand together; No opens the reasons in place, and the answer can be changed
+- Hard: Questions the two next steps do not cover took a wrong turn first; Nothing on it says where to find the shop or the return period
+- Still open: Use it with a menu or search in reach: two next steps do not replace links
+- Verdict: ship-with-caveats

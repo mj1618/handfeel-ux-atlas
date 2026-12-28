@@ -36,9 +36,11 @@ Rebuild it with the product's own components.
 - Remove keeps its place at the top right of each block, and the page does not jump.
 - A block is checked when the person leaves it, and again on saving. Empty blocks are ignored.
 - No order to change: where order matters, use rows.
-- One press on a number box selects what is in it, so typing replaces the old number.
+- One press on a number box selects what is in it, so typing replaces the old number. A box that got the focus by itself stays selected on the first press too; the next press places the cursor.
 - One item at a time: a pasted list is not split into blocks.
-- A name that looks like a code but matches nothing gets its own message: “Nothing has the code MN-24X. Pick the item, or add a price.”
+- A name that looks like a code but matches nothing gets its own message on the Item box: “Nothing has the code MN-24X. Pick the item, or add a price.”
+- Tab takes the marked product, as Enter does. A one-off name is kept as it was typed.
+- A double press on Add or Remove counts once.
 
 ## States
 
@@ -86,9 +88,9 @@ One column. Quantity and Price stay side by side. The add button runs over the f
 
 ## Tested by agents, not by people
 
-- Feel: Needs no explaining, but with four items the page is already several screens long.
-- Reached 6 of 10 goals, 4.2 presses on average, ease 4.1 of 7
-- Easy: Every field has its label in view; Remove and Undo stand in the same place, 2 presses together, and Undo does not run out; A price was corrected with 2 presses
-- Hard: Finding an earlier item means scrolling; No pasting: forty rows became one name
+- Feel: Needs no explaining. With six items the page is several screens long and the total is only in the bar.
+- Reached 10 of 10 goals, 7 presses on average, ease 5.6 of 7
+- Easy: A number is changed in 1 press, because every box is in view; Undo stands where the item was and stays until the next change
+- Hard: Looking for one item among sixteen means a long scroll
 - Still open: A pasted list becomes one long item name.; The demo starts with 3 items and the others with 7, so totals differ between options.
 - Verdict: ship

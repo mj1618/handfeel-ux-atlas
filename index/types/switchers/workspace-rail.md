@@ -3,13 +3,13 @@
 
 All your companies stay in a strip at the left, with a count of what is new in each.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Three to about ten workspaces that are all live at the same time, such as chat, support and inboxes.
 - Avoid when: People stay in one workspace for hours, or have more than ten. The strip costs width and shows only initials.
 - Gains: One press, always in the same place; You see where something new came in; Each one keeps the page you were on
-- Costs: 72 px of width on every page; Two letters are hard to tell apart until you hover or know them; On a phone it is a drawer, and the one press becomes two
+- Costs: 72 px of width on every page; Two letters are hard to tell apart until you hover or know them; On a phone it is a drawer, and the one press becomes two; You may land on another page than the one you came from
 - Seen in: Slack, with the workspace switcher in the sidebar
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/workspace-rail.html (add `?state=switched`, `?state=nothing-new`, `?state=in-the-drawer`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/workspace-rail.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/switchers/previews/workspace-rail-phone.jpg)
@@ -80,9 +80,9 @@ No strip on the page. The top bar shows the picture, name and town of the curren
 
 ## Tested by agents, not by people
 
-- Feel: Fastest for going back and forth: one press, and each company is as you left it. The letters need learning.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6.2 of 7
-- Easy: One press on a wide screen; Counts show where something is new; Each company keeps its page and its draft
-- Hard: Two letters say little until you hover or know them; On a phone it is a drawer, no quicker than the dropdown
+- Feel: Fastest for going back and forth on a wide screen. The letters need learning.
+- Reached 8 of 10 goals, 1.3 presses on average, ease 5.3 of 7
+- Easy: One press there and one back; Counts show where something is new; Each company keeps its page and its draft
+- Hard: Two letters say little until you hover or know them; The other company opens on its own last page, not on the one you came from; On a phone it is a drawer, no quicker than the dropdown
 - Still open: Real products should offer pictures: two letters stay weak even when they differ; The order cannot be changed on a phone
 - Verdict: ship-with-caveats

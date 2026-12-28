@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timer with idle correction</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .warn { color: var(--warn); } .bad { color: var(--bad); }
+  #page { max-width: 864px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+  .bar { border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .bar form { display: flex; align-items: center; gap: var(--sp-3); padding: 12px; }
+  .bar form .ui-input { flex: 1; } .bar .pick { flex: none; max-width: 240px; } .pick > span { overflow: hidden; text-overflow: ellipsis; }
+  .bar output { min-width: 92px; text-align: right; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .bar output.is-off { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .bar .go { min-width: 84px; }
+  .fix { padding: 16px; border-top: 1px solid var(--line); display: grid; gap: var(--sp-4); }
+  .fix h2 { font-size: var(--fs-16); line-height: 24px; } .fix p { color: var(--text-muted); }
+  .span { display: grid; gap: 6px; } .span__track { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .span__on { background: var(--accent); min-width: 2px; } .span__off { background: repeating-linear-gradient(135deg, var(--line-press) 0 2px, transparent 2px 7px); }
+  .span__off, .span__on { flex-basis: 0; } 
+  .span__t { position: relative; height: 18px; font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; } .span__t span { position: absolute; white-space: nowrap; }
+  .span__t .mid { translate: -50%; font-weight: var(--fw-strong); }
+  .fix__do { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; } .fix__do .ui-input { width: 120px; }
+  .fix__do label { font-weight: var(--fw-medium); }
+  .group { display: flex; justify-content: space-between; align-items: baseline; padding: 0 0 8px; border-bottom: 1px solid var(--line-press); } .group h2 { font-size: var(--fs-14); line-height: 20px; } .group b { font-variant-numeric: tabular-nums; }
+  .groups { display: grid; gap: var(--sp-8); }
+  .e { display: grid; grid-template-columns: minmax(0, 1fr) auto 172px 56px 72px; align-items: center; gap: var(--sp-3); min-height: 60px; border-bottom: 1px solid var(--line); }
+  .e .times { justify-self: end; border: 0; background: none; padding: 4px 0; color: var(--text-muted); cursor: pointer; font-variant-numeric: tabular-nums; border-radius: 3px; min-height: 28px; white-space: nowrap; } .e .times:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .e .n { text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .e .acts { display: flex; justify-content: flex-end; }
+  .e.is-new { animation: fresh 1.8s ease-out; } @keyframes fresh { 0%, 40% { background: var(--wash-accent); } }
+  @media (min-width: 641px) { #edit { width: 340px; } } #edit form { display: grid; gap: var(--sp-4); } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .foot { display: flex; align-items: center; gap: var(--sp-2); } .foot output { flex: 1; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .trace { max-width: 300px; } .trace dl { margin: 8px 0 0; }
+  @media (max-width: 640px) {
+    .bar form { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .bar form .ui-input, .bar .pick { grid-column: 1 / -1; max-width: none; } .pick { justify-content: space-between; } .bar output { text-align: left; font-size: var(--fs-24); line-height: 32px; } .bar .go { min-width: 120px; }
+    .fix__do > .ui-btn { flex: 1 1 100%; } .fix__do .ui-input { flex: 1; }
+    .e { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 var(--sp-3); padding: 8px 0; } .e > .ui-two { grid-area: 1 / 1; } .e .n { grid-area: 1 / 2; } .e .acts { grid-area: 1 / 3 / span 2; } .e .times { grid-area: 2 / 1; justify-self: start; min-height: 44px; margin-block: -8px; } .e .tag { grid-area: 2 / 1; justify-self: end; }
+    .e .acts .ui-btn:last-child { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Time</h1><span class="ui-muted ui-num" id="today"></span></div><div class="ui-pagehead__actions"><button class="ui-btn" id="hand"><i data-ui-icon="plus"></i>Add time by hand</button></div></header>
+  <section class="bar" aria-label="Timer">
+    <form id="timer" autocomplete="off"><input class="ui-input ui-input--xl" id="what" aria-label="What are you working on?" placeholder="What are you working on?">
+      <button class="ui-btn ui-btn--lg pick" type="button" id="job" data-ui-menu="jobs"><span id="job-n">Choose a job</span><i data-ui-icon="chevron-down sm"></i></button>
+      <output id="clock" role="timer" aria-label="Running time">0:00:00</output><button class="ui-btn ui-btn--lg ui-btn--primary go" id="go">Start</button></form>
+    <div id="fix" hidden></div>
+  </section>
+  <div class="groups" id="groups"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="jobs" popover aria-label="Job"></div>
+<div class="ui-popover ui-popover--sheet" id="edit" popover aria-label="Entry"></div>
+<div class="ui-popover trace" id="trace" popover aria-label="What was corrected"></div>
+<script>
+{
+  /* ---- the same company, jobs and week in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const JOBS = {
+    library: ['Library refit', 'Bellbird Primary School'], dental: ['Dental surgery fit-out', 'Okafor Dental'],
+    office: ['Level 3 office and meeting rooms', 'Pell and Rowe Accountants'], counter: ['Shop counter repair', 'Corner Street Bakery'], admin: ['Meetings and admin', 'Not billable']
+  };
+  const jobLine = (k) => `${JOBS[k][0]}, ${k === 'admin' ? 'not billable' : JOBS[k][1]}`;
+  const two = (n) => String(n).padStart(2, '0'), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  /* 450 is 7:30 */
+  const len = (m) => `${m < 0 ? '−' : ''}${Math.floor(Math.abs(m) / 60)}:${two(Math.round(Math.abs(m)) % 60)}`;
+  /* 7.5, 7,5, 7:30, 730, 7h 30m, 90m: minutes. Nothing: 0. Not understood: NaN */
+  const readLen = (text) => {
+    const t = text.trim().toLowerCase().replace(',', '.'); let m;
+    if (!t) return 0;
+    if ((m = t.match(/^(\d{1,2}):([0-5]?\d)$/)) || (m = t.match(/^(\d{1,2})([0-5]\d)$/))) return +m[1] * 60 + +m[2];
+    if ((m = t.match(/^(\d{0,2}(?:\.\d+)?)$/))) return Math.round(+m[1] * 60);
+    if ((m = t.match(/^(?:(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?)?\s*(?:(\d+)\s*(?:m|min|mins|minutes)?)?$/)) && (m[1] || m[2])) return Math.round(+(m[1] ?? 0) * 60 + +(m[2] ?? 0));
+    return NaN;
+  };
+  /* 545 is 9:05 am */
+  const clock = (m) => { const d = ((Math.round(m) % 1440) + 1440) % 1440, c = Math.floor(d / 60); return `${c % 12 || 12}:${two(d % 60)} ${c < 12 ? 'am' : 'pm'}`; };
+  /* 9, 430p, 16:30, 4.30 pm: minutes after midnight. Without am or pm: the one nearer to `near` */
+  const readClock = (text, near = 720) => {
+    const m = text.trim().toLowerCase().match(/^(\d{1,2})(?:[:.]?([0-5]\d))?\s*(a|p)?\.?m?\.?$/); if (!m || +m[1] > 23) return NaN;
+    let v = +m[1] * 60 + +(m[2] ?? 0); if (m[3]) return +m[1] > 12 || !+m[1] ? NaN : (+m[1] % 12) * 60 + +(m[2] ?? 0) + (m[3] === 'p' ? 720 : 0);
+    return +m[1] < 13 && +m[1] > 0 && Math.abs((v + 720) % 1440 - near) < Math.abs(v % 1440 - near) ? (v + 720) % 1440 : v;
+  };
+
+  const S = ui.state, t0 = performance.now(), START = { away: 788, forgotten: 1212, corrected: 1212 }[S] ?? 880;
+  const now = () => START + (performance.now() - t0) / 60000;
+  let id = 0, menuFor = 'timer', fresh = 0;
+  const E = (what, job, from, to, day = 0, o = {}) => ({ id: ++id, what, job, from, to, day, ...o });
+  let list = [E('Quote for the reception desk', 'dental', 545, 640), E('Monday meeting', 'admin', 510, 540),
+    E('Order the shelving', 'library', 600, 690, 1), E('Call with the plumber', 'dental', 510, 600, 1)];
+  const DAY = ['Today', 'Thursday 24 December'];
+  let run = { what: 'Shelving drawings for the reading corner', job: 'library', from: 833 };
+  if (S === 'away') run.from = 670; else if (S !== 'forgotten' && S !== 'corrected') list.unshift(E('Shelving drawings for the reading corner', 'library', 650, 750));
+  if (S === 'forgotten' || S === 'corrected') { list = list.filter((e) => e.day); run.from = 545; }
+  if (S === 'corrected') { list.unshift(E(run.what, run.job, 545, 992, 0, { was: [545, 1212] })); run = null; }
+  if (S === 'stopped') run = null;
+  /* what the computer noticed: nothing typed or clicked in this span */
+  let quiet = S === 'away' ? { from: 740, to: 788 } : S === 'forgotten' ? { from: 992 } : null, other = false;
+
+  const total = (d) => list.filter((e) => e.day === d).reduce((n, e) => n + e.to - e.from, 0);
+  const span = (a, b) => { const x = clock(a), y = clock(b); return `${x.slice(-2) === y.slice(-2) ? x.slice(0, -3) : x} – ${y}${b >= 1440 ? ' next day' : ''}`; };
+  function tick() {
+    const secs = run ? Math.floor((now() - run.from) * 60) : 0;
+    $('#clock').textContent = `${Math.floor(secs / 3600)}:${two(Math.floor(secs / 60) % 60)}:${two(secs % 60)}`;
+    $('#today').textContent = `${len(Math.floor(total(0) + (run ? now() - run.from : 0)))} today`;
+    document.title = run ? `${len(Math.floor(secs / 60))} ${run.what || 'Timer'}` : 'Timer with idle correction';
+  }
+  function bar() {
+    $('#go').textContent = run ? 'Stop' : 'Start'; $('#go').classList.toggle('ui-btn--primary', !quiet); $('#clock').classList.toggle('is-off', !run);
+    const j = run ? run.job : pick; $('#job-n').textContent = j ? JOBS[j][0] : 'Choose a job'; tick();
+  }
+  let pick = null;
+  function draw() {
+    $('#groups').innerHTML = DAY.map((name, d) => { const es = list.filter((e) => e.day === d).sort((a, b) => b.from - a.from); return !es.length ? '' : `<section><div class="group"><h2>${name}</h2><b>${len(total(d))}</b></div><ul>${es.map((e) => `<li class="e${e.id === fresh ? ' is-new' : ''}">
+      <span class="ui-two"><span>${h(e.what || 'No description')}</span>${e.job ? `<small>${h(jobLine(e.job))}</small>` : `<small class="warn">No job yet</small>`}</span>
+      <span class="tag">${e.was ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-trace="${e.id}">Corrected</button>` : ''}</span>
+      <button class="times" data-edit="${e.id}" aria-label="Change ${span(e.from, e.to)}, ${h(e.what)}">${span(e.from, e.to)}</button><span class="n">${len(e.to - e.from)}</span>
+      <span class="acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-again="${e.id}" data-ui-tip="Continue" aria-label="Continue ${h(e.what)}">${icon('play')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-edit="${e.id}" data-ui-tip="Edit" aria-label="Edit ${h(e.what)}">${icon('edit')}</button></span></li>`).join('')}</ul></section>`; }).join('')
+      || `<div class="ui-empty">${ui.art('calendar')}<h3>No time today</h3><p>Write what you are doing and press Start.</p></div>`;
+    fresh = 0; bar();
+  }
+  function fix() {
+    bar();
+    const f = $('#fix'); f.hidden = !quiet; if (!quiet) { f.innerHTML = ''; return; }
+    const end = quiet.to ?? now(), n = end - run.from, pos = ((quiet.from - run.from) / n) * 100;
+    f.innerHTML = `<div class="fix" role="group" aria-labelledby="fix-h"><div><h2 id="fix-h">${quiet.to ? `Were you working from ${clock(quiet.from)} to ${clock(quiet.to)}?` : `Did you stop at ${clock(quiet.from)}?`}</h2><p>${quiet.to ? `Nothing was typed or clicked on this computer for ${len(quiet.to - quiet.from)}.` : `The timer has run for ${len(Math.floor(n))}. Nothing was typed or clicked on this computer after ${clock(quiet.from)}.`}</p></div>
+      <div class="span" aria-hidden="true"><div class="span__track"><div class="span__on" style="flex-grow:${quiet.from - run.from}"></div><div class="span__off" style="flex-grow:${end - quiet.from}"></div></div><div class="span__t"><span style="left:0">${clock(run.from)}</span><span class="mid" style="left:${pos}%">${clock(quiet.from)}</span><span style="right:0">${quiet.to && pos > 40 ? 'now' : clock(end)}</span></div></div>
+      <div class="fix__do" id="do"></div></div>`;
+    ways();
+  }
+  function ways() {
+    const all = len(Math.floor(now() - run.from));
+    $('#do').innerHTML = other ? `<label for="end">I stopped at</label><input class="ui-input" id="end" value="${clock(quiet.from)}" autocomplete="off" aria-describedby="end-n"><button class="ui-btn ui-btn--primary ui-btn--lg" id="end-ok">Save <span id="end-n">${len(quiet.from - run.from)}</span></button><button class="ui-btn ui-btn--lg" data-fix="back">Cancel</button>`
+      : quiet.to ? `<button class="ui-btn ui-btn--primary" data-fix="out">No, take out ${len(quiet.to - quiet.from)}</button><button class="ui-btn" data-fix="keep">Yes, keep it</button><button class="ui-btn" data-ui-menu="jobs" data-for="away">It was something else${icon('chevron-down', 'sm')}</button>`
+      : `<button class="ui-btn ui-btn--primary" data-fix="stop">Yes, ${len(quiet.from - run.from)}</button><button class="ui-btn" data-fix="other">Another time</button><button class="ui-btn" data-fix="keep">Still working, keep ${all}</button>`;
+    if (other) { const i = $('#end'); i.focus(); i.select(); i.oninput = () => { const v = readEnd(); $('#end-n').textContent = Number.isNaN(v) ? '' : len(v - run.from); i.removeAttribute('aria-invalid'); }; i.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#end-ok').click(); } if (e.key === 'Escape') $('[data-fix="back"]').click(); }; }
+  }
+  const readEnd = () => { const v = readClock($('#end').value, quiet.from); return v > run.from && v <= now() ? v : NaN; };
+  /* every correction can be undone as a whole */
+  const snap = () => { const a = list.map((e) => ({ ...e })), b = run && { ...run }, c = quiet; return () => { list = a; run = b; quiet = c; other = false; $('#what').value = run?.what ?? ''; draw(); fix(); }; };
+  function save(to, was) { const e = E(run.what, run.job, run.from, Math.round(to), 0, was ? { was } : {}); list.push(e); fresh = e.id; run = null; pick = null; $('#what').value = ''; return e; }
+  function start(what, job, from = now()) { run = { what, job, from }; $('#what').value = what; }
+  function stopAt(to) { const back = snap(), e = save(to, [run.from, Math.floor(now())]); quiet = null; other = false; draw(); fix(); $('#what').focus(); toast(`Saved ${len(e.to - e.from)}, ended ${clock(e.to)}`, { action: 'Undo', onAction: back }); }
+  function away(job) {
+    const back = snap(), q = quiet, r = { ...run }; save(q.from); if (job) list.push(E('', job, q.from, q.to)); quiet = null; start(r.what, r.job, q.to); draw(); fix(); $('#go').focus();
+    toast(job ? `${len(q.to - q.from)} put on ${JOBS[job][0]}` : `${len(q.to - q.from)} taken out. The timer goes on from ${clock(q.to)}`, { action: 'Undo', onAction: back });
+  }
+
+  $('#timer').addEventListener('submit', (e) => { e.preventDefault();
+    if (run) { const back = snap(), x = save(now()); if (x.to - x.from < 1) { list = list.filter((l) => l !== x); toast('Under a minute, not saved'); } else toast(`Saved ${len(x.to - x.from)}${x.job ? '' : '. Choose a job when you can'}`, { action: 'Undo', onAction: back }); quiet = null; draw(); fix(); }
+    else { start($('#what').value.trim(), pick); draw(); ui.say('Timer started'); } });
+  $('#what').addEventListener('input', () => { if (run) run.what = $('#what').value.trim(); });
+  $('#jobs').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') $('#jobs').innerHTML = Object.entries(JOBS).map(([k, [a, b]]) => `<button class="ui-menu__item" data-job="${k}"><span class="ui-two"><span>${h(a)}</span><small>${h(b)}</small></span></button>`).join(''); });
+  addEventListener('click', (e) => { const b = e.target.closest?.('[data-ui-menu="jobs"]'); if (b) menuFor = b.dataset.for ?? 'timer'; }, true);
+  $('#jobs').addEventListener('click', (e) => { const b = e.target.closest('[data-job]'); if (!b) return; if (menuFor === 'away') { away(b.dataset.job); return; } if (run) run.job = b.dataset.job; else pick = b.dataset.job; bar(); });
+
+  function edit(e, by) {
+    const p = $('#edit'), one = e ?? { what: '', job: 'library', from: 780, to: 840, day: 0 };
+    p.innerHTML = `<form><div class="ui-field"><label class="ui-label" for="e-w">What</label><input class="ui-input" id="e-w" value="${h(one.what)}"></div>
+      <div class="ui-field"><label class="ui-label" for="e-j">Job</label><span class="ui-select"><select id="e-j">${one.job ? '' : '<option value="">Choose a job</option>'}${Object.entries(JOBS).map(([k, [a]]) => `<option value="${k}"${k === one.job ? ' selected' : ''}>${h(a)}</option>`).join('')}</select></span></div>
+      <div><div class="pair"><div class="ui-field"><label class="ui-label" for="e-a">From</label><input class="ui-input" id="e-a" value="${clock(one.from)}"></div><div class="ui-field"><label class="ui-label" for="e-b">To</label><input class="ui-input" id="e-b" value="${clock(one.to)}"></div></div><p class="ui-help" id="e-h" role="status" style="margin-top:8px"></p></div>
+      <div class="foot"><output id="e-n"></output>${e ? '<button class="ui-btn ui-btn--danger-quiet" type="button" id="e-del">Delete</button>' : ''}<button class="ui-btn ui-btn--primary">Save</button></div></form>`;
+    const read = () => { const a = readClock($('#e-a').value, one.from); let b = readClock($('#e-b').value, one.to); if (b <= a) b += 1440; return [a, b]; };
+    const show = () => { const [a, b] = read(), ok = b > a; $('#e-n').textContent = ok ? len(b - a) : ''; const o = ok && list.find((x) => x !== e && x.day === one.day && x.from < b && x.to > a);
+      $('#e-h').className = ok ? (o || b - a > 720 ? 'ui-help warn' : 'ui-help') : 'ui-error'; $('#e-h').textContent = !ok ? 'Write a time such as 9, 4:30 pm or 16:30' : b > 1440 ? `Ends the next day at ${clock(b)}` : o ? `Overlaps ${o.what || 'another entry'} by ${len(Math.min(b, o.to) - Math.max(a, o.from))}` : ''; return ok; };
+    $('form', p).oninput = show; show();
+    $('form', p).onsubmit = (x) => { x.preventDefault(); if (!show()) { $('#e-b').focus(); return; } const back = snap(), [a, b] = read(), to = { what: $('#e-w').value.trim(), job: $('#e-j').value || null, from: a, to: b };
+      if (e) { if (a !== e.from || b !== e.to) e.was ??= [e.from, e.to]; Object.assign(e, to); fresh = e.id; } else { const n = E(to.what, to.job, a, b); list.push(n); fresh = n.id; } ui.hide(p); draw(); toast('Saved', { action: 'Undo', onAction: back }); };
+    const del = $('#e-del'); if (del) del.onclick = () => { const back = snap(); list = list.filter((x) => x !== e); ui.hide(p); draw(); toast(`${e.what || 'Entry'} deleted`, { action: 'Undo', onAction: back }); };
+    ui.show(p, by, { align: 'end' }); const f = $(by.classList.contains('times') ? '#e-b' : '#e-w'); f.focus(); f.select();
+  }
+  addEventListener('click', (e) => {
+    const b = e.target.closest?.('button'); if (!b) return; const by = (k) => list.find((x) => x.id === +b.dataset[k]);
+    if (b.id === 'hand') edit(null, b);
+    else if (b.dataset.edit) edit(by('edit'), b);
+    else if (b.dataset.again) { const x = by('again'), old = run?.what; const back = snap(); if (run) { const s = save(now()); if (s.to - s.from < 1) list = list.filter((l) => l !== s); quiet = null; fix(); } start(x.what, x.job); draw(); $('#go').focus(); toast(old !== undefined ? `${old || 'The other timer'} was stopped and saved` : `Started ${x.what}`, { action: 'Undo', onAction: back }); }
+    else if (b.dataset.trace) { const x = by('trace'), p = $('#trace'); p.innerHTML = `<b>Corrected by you, today</b><dl class="ui-dl"><dt>Before</dt><dd class="ui-num">${span(...x.was)}, ${len(x.was[1] - x.was[0])}</dd><dt>Now</dt><dd class="ui-num">${span(x.from, x.to)}, ${len(x.to - x.from)}</dd></dl><p class="ui-small ui-muted" style="margin-top:8px">Imogen sees this line when she approves the week.</p>`; ui.show(p, b); }
+    else if (b.id === 'end-ok') { const v = readEnd(); if (Number.isNaN(v)) { $('#end').setAttribute('aria-invalid', 'true'); toast(`Write a time between ${clock(run.from)} and ${clock(now())}`, { kind: 'bad' }); $('#end').focus(); return; } stopAt(v); }
+    else if (b.dataset.fix) { const k = b.dataset.fix;
+      if (k === 'stop') stopAt(quiet.from); else if (k === 'out') away(null);
+      else if (k === 'keep') { const back = snap(); quiet = null; fix(); $('#go').focus(); toast(`Kept. The timer goes on`, { action: 'Undo', onAction: back }); }
+      else { other = k === 'other'; ways(); if (!other) $('[data-fix="other"]').focus(); } }
+  });
+  if (run) $('#what').value = run.what;
+  draw(); fix(); setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>

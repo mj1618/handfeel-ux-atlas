@@ -62,7 +62,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Columns are 84% wide and snap, one per swipe. It opens on the first column that is over its limit. The number, bars and advice stay at the top of the column while its cards scroll. The limit opens as a small panel under the number.
+Columns are 84% wide and snap, one per swipe. It opens on the first column that is over its limit, or else the first one that has a limit. The number, bars and advice stay at the top of the column while its cards scroll. The limit opens as a small panel under the number.
 
 ## Accessibility
 

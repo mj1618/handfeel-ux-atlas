@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List and detail on a game console</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  .lg { position: relative; width: 100%; height: 100%; min-height: 600px; overflow: hidden; background: var(--bg); color: var(--text); display: grid; grid-template-columns: 372px 1fr; grid-template-rows: 78px 1fr 60px; user-select: none; -webkit-user-select: none; }
+  .lg button { border: 0; margin: 0; padding: 0; background: none; color: inherit; text-align: left; cursor: pointer; } .lg button:focus, .lg button:focus-visible { outline: 0; }
+  .lg-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; padding: 0 28px; } .lg-top h1 { margin: 0 auto 0 0; font-size: 28px; font-weight: 750; letter-spacing: -.01em; }
+  .lg-top button { height: 44px; padding: 0 16px; border-radius: 22px; font-size: 18px; font-weight: 550; color: var(--text-muted); } .lg-top button span { margin-left: 7px; font-variant-numeric: tabular-nums; } .lg-top .is-chosen { background: var(--text); color: var(--bg); font-weight: 650; }
+  .lg kbd { font: 700 15px/1 var(--font-ui); min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px; display: inline-grid; place-items: center; background: var(--text); color: var(--bg); } .lg kbd.sh { border-radius: 8px 8px 4px 4px; } .lg-stick { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--text); display: grid; place-items: center; } .lg-stick::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--text); }
+  .lg-list { position: relative; overflow: hidden; margin-left: 16px; } .lg-in { padding: 0 4px; transition: transform var(--dur-1) var(--ease-out); }
+  .lg-row { position: relative; display: block; width: 100%; height: 66px; padding: 9px 16px 0 40px !important; border-radius: 12px; } .lg-row b { display: block; font-size: 18px; line-height: 25px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .lg-row small { display: block; font-size: 15px; line-height: 21px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lg-row i { position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; display: grid; place-items: center; } .lg-row i svg { width: 18px; height: 18px; } .lg-row .new { left: 17px; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .lg-row.is-at { background: var(--surface); box-shadow: inset 0 0 0 4px var(--accent); } .in-text .lg-row.is-at { background: var(--surface-2); box-shadow: none; } .lg-row.is-off b { color: var(--text-muted); }
+  .lg-item { position: relative; margin: 0 28px 0 16px; border-radius: 16px; background: var(--surface); overflow: hidden; } .in-text .lg-item { box-shadow: inset 0 0 0 4px var(--accent); }
+  .lg-text { position: absolute; inset: 4px; overflow: hidden; padding: 22px 34px 40px 26px; }
+  .lg-text h2 { margin: 0; font-size: 28px; line-height: 35px; font-weight: 750; letter-spacing: -.01em; overflow-wrap: anywhere; } .lg-text .where { margin: 3px 0 16px; font-size: 17px; color: var(--text-muted); } .lg-text p { margin: 0 0 13px; font-size: 18px; line-height: 27px; }
+  .lg-text ol { list-style: none; margin: 0 0 18px; padding: 0; } .lg-text li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 5px 0; font-size: 18px; line-height: 26px; font-weight: 600; } .lg-text li svg { width: 26px; height: 26px; } .lg-text li.done { color: var(--text-muted); font-weight: 450; }
+  .lg-get { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; background: var(--bg); font-size: 18px; line-height: 24px; font-weight: 600; } .lg-note { padding: 12px 16px; border-radius: 12px; background: color-mix(in oklab, var(--warn) 14%, var(--surface)); }
+  .lg-thumb { position: absolute; right: 10px; top: 16px; bottom: 16px; width: 6px; border-radius: 3px; background: var(--surface-2); } .lg-thumb i { position: absolute; left: 0; right: 0; border-radius: 3px; background: var(--text-muted); } .lg-thumb[hidden], .lg-more[hidden] { display: none; }
+  .lg-more { position: absolute; left: 4px; right: 24px; bottom: 4px; height: 56px; background: linear-gradient(transparent, var(--surface)); pointer-events: none; }
+  .lg-none { grid-column: 1 / -1; grid-row: 2; padding: 90px 44px; font-size: 19px; line-height: 28px; color: var(--text-muted); } .lg-none b { display: block; font-size: 28px; line-height: 38px; color: var(--text); }
+  .lg-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; padding: 0 20px; } .lg-foot button { display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 10px !important; border-radius: 10px; font-size: 17px; font-weight: 550; } .lg-foot .say { margin-left: auto; padding-right: 10px; font-size: 17px; font-weight: 600; color: var(--good); }
+  .lg-map { position: absolute; z-index: 4; inset: 0 0 60px; background: color-mix(in oklab, var(--c1) 22%, var(--bg)); } .lg-map[hidden] { display: none; } .lg-map svg { width: 100%; height: 100%; display: block; } .lg-map h2 { position: absolute; left: 28px; top: 20px; margin: 0; padding: 10px 18px; border-radius: 12px; background: var(--surface); font-size: 22px; line-height: 28px; max-width: 700px; } .lg-map text { font: 600 17px var(--font-ui); fill: var(--text); }
+  @media (prefers-reduced-motion: reduce) { .lg * { transition: none !important; } }
+</style>
+<main class="lg" id="lg">
+  <header class="lg-top"><h1>Quests</h1><kbd class="sh" aria-hidden="true">L</kbd><div id="tabs" role="group" aria-label="Kind of quest" style="display:flex;gap:4px"></div><kbd class="sh" aria-hidden="true">R</kbd></header>
+  <section class="lg-list" id="view" aria-label="Quests"><div class="lg-in" id="rows"></div></section>
+  <section class="lg-item" id="item" aria-label="About this quest"><div class="lg-text" id="text"></div><div class="lg-more" id="more"></div><div class="lg-thumb" id="thumb"><i></i></div></section>
+  <section class="lg-map" id="map" role="dialog" aria-modal="true" aria-label="Map" hidden></section>
+  <footer class="lg-foot" id="foot"></footer>
+</main>
+<script>
+/* tab | name | place | who asked | steps, done ones start with + | reward | text | map x,y | n = new, x = cannot be finished */
+const Q = `0|The broken bridge|Millford|Mayor Ada|+Talk to the builder;Bring 12 planks;Repair the bridge|300 coins and a hammer|The bridge at Millford fell in the last storm, and carts now take the long way round through the marsh.~The builder can start as soon as he has wood. There are planks behind the sawmill, and the owner sells more if you run short.~Work goes faster by day. At night the river is high, and nobody can stand on the lower beams.~Once the bridge is open the shop in Millford has more to sell, and the ferry goes back to its old times.|430,300|
+0|Find the lighthouse key|North Shore|Keeper Olaf|Look in the boathouse;Ask the fishers;Open the lighthouse|A lantern|Olaf dropped the key somewhere between the boathouse and the pier.~The lamp has been dark for three nights, and two boats already turned back. He would look himself, but his knee is bad.|700,130|n
+1|Bread for the harbour|Old Harbour|Baker Lena|+Fetch the basket;Deliver 6 loaves|80 coins|Lena's cart has a broken wheel. Six people at the harbour are waiting for bread.~It is best warm, so do not stop on the way.|220,410|n
+1|The missing goats|High Meadow|Farmer Ivo|+Find the first goat;+Find the second goat;Find the third goat;Bring them home|A warm coat|Three goats got out through a hole in the fence.~They like the sweet grass by the stream, but the third one always goes its own way. Ivo last heard its bell up near the old tower.~Goats follow anybody who carries apples.~When all of them are back, close the gate behind you. Ivo will ask.|580,220|
+1|Letters for everyone in Millford and all of the farms along the river road|Millford|Postmaster Finn|Collect the letters;Deliver 9 letters|150 coins|Finn is ill, and the letters are piling up.~Start with the farms, they are furthest away.|400,330|
+1|Summer fair prize|Old Harbour|Mayor Ada|Win a race at the fair|A blue ribbon|The fair ended on the last day of summer. It comes back next year.|260,380|x`.split('\n').map((l) => l.split('|'));
+const MORE = 'A leaking roof,Repair the well,Candles for the chapel,Seven red apples,The noisy cellar,Paint the ferry,A walk with Grandfather Per,Catch a silver trout,The lost ring,Firewood before winter,Honey from the hill,The locked chest,A gift for Mira,Clear the mountain path,Help at the mill,Lanterns on the pier,The old clock,Feed the hens'.split(','), DONE = 'Welcome to Millford,Your first fishing rod,The wolf in the wood,A bed for the night,Three wild herbs,The ferry ticket,Plant the garden,Meet the mayor,Sweep the market,A letter from home,The empty barrel,Find the boathouse'.split(','), PLACES = [['Millford', 'Mayor Ada', '430,300'], ['Old Harbour', 'Baker Lena', '240,400'], ['High Meadow', 'Farmer Ivo', '570,230'], ['North Shore', 'Keeper Olaf', '690,140']];
+MORE.forEach((n, i) => { const [p, w, m] = PLACES[i % 4]; Q.push(['1', n, p, w, 'Talk to ' + w.split(' ')[1] + ';Finish the job', `${60 + i * 10} coins`, `${w} needs a hand and will explain the rest when you arrive.~It should not take long.`, m, '']); });
+DONE.forEach((n, i) => { const [p, w, m] = PLACES[(i + 1) % 4]; Q.push(['3', n, p, w, '+Finished', `${40 + i * 10} coins, received`, `You finished this for ${w}.`, m, '']); });
+const ALL = Q.map(([tab, name, place, who, steps, get, text, xy, flag], id) => ({ id, tab: +tab, name, place, who, steps: steps.split(';').map((s) => ({ done: s[0] === '+', t: s.replace('+', '') })), get, text: text.split('~'), xy: xy.split(',').map(Number), isNew: flag === 'n', over: flag === 'x' }));
+const TABS = ['Main', 'Side', 'Daily', 'Done'], $ = (id) => document.getElementById(id), of = (t) => ALL.filter((q) => q.tab === t);
+/* The list and the text move on their own: left thumb for the one, right thumb for the other. zone is only used by people who have no right stick. */
+let tab = 0, places = [0, 0, 0, 0], zone = 'list', tracked = 0, mapOn = false, readT = 0, sayT = 0, aim = 0, raf = 0; const scrolled = {};
+const cur = () => of(tab)[places[tab]];
+const BOX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/>', PIN = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h13l-3 4.500 3 4.500H7.500V21H5z"/></svg>';
+const sub = (q) => q.over ? 'The fair is over' : q.id === tracked ? `${q.place}, tracked` : q.place;
+
+function paint() {
+  $('tabs').innerHTML = TABS.map((t, i) => `<button tabindex="-1" data-t="${i}" aria-pressed="${i === tab}" class="${i === tab ? 'is-chosen' : ''}">${t}<span>${of(i).length}</span></button>`).join('');
+  $('rows').innerHTML = of(tab).map((q, i) => `<button tabindex="-1" class="lg-row${q.over ? ' is-off' : ''}" data-i="${i}">${q.id === tracked ? `<i style="color:var(--accent)">${PIN}</i>` : q.isNew ? '<i class="new"></i>' : ''}<b>${q.name}</b><small>${sub(q)}${q.isNew ? '. New' : ''}</small></button>`).join('');
+  $('none')?.remove(); const none = !of(tab).length; $('item').style.visibility = none ? 'hidden' : ''; if (none) $('lg').insertAdjacentHTML('beforeend', '<div class="lg-none" id="none"><b>All daily quests are done</b>Three new ones arrive at 6 in the morning.</div>');
+  item();
+}
+function item() {
+  const q = cur(); clearTimeout(readT); if (q) {
+    $('text').innerHTML = `<h2>${q.name}</h2><p class="where">${q.place}, for ${q.who}</p>${q.over ? '<p class="lg-note">You can no longer finish this one.</p>' : ''}<ol aria-label="Steps">${q.steps.map((s) => `<li class="${s.done ? 'done' : ''}">${BOX}${s.done ? '<path d="m8 12 3 3 5-6"/>' : ''}</svg><span>${s.t}${s.done && q.tab < 3 ? ', done' : ''}</span></li>`).join('')}</ol>${q.text.map((p) => `<p>${p}</p>`).join('')}<div class="lg-get">${q.tab === 3 ? 'You got' : 'You get'}: ${q.get}</div>`;
+    aim = scrolled[q.id] || 0; $('text').scrollTop = aim; if (q.isNew && !hf.preview) readT = setTimeout(() => { q.isNew = false; const r = $('rows').children[places[tab]]; r?.querySelector('.new')?.remove(); if (r) r.querySelector('small').textContent = sub(q); }, 900);
+  }
+  focus();
+}
+function focus() {
+  $('lg').classList.toggle('in-text', zone === 'text'); [...$('rows').children].forEach((r, i) => r.classList.toggle('is-at', i === places[tab])); const r = $('rows').children[places[tab]];
+  if (r) { const h = $('view').clientHeight, most = Math.max(0, $('rows').scrollHeight - h + 8), y = Math.min(most, Math.max(0, r.offsetTop - h / 2 + 33)); $('rows').style.transform = `translateY(${-y}px)`; if (!hf.preview && !mapOn) r.focus({ preventScroll: true }); }
+  bar(); foot();
+}
+function bar() { const t = $('text'), all = t.scrollHeight, h = t.clientHeight, over = all > h + 2; $('thumb').hidden = !over; $('more').hidden = !over || t.scrollTop + h > all - 6; const i = $('thumb').firstChild, H = $('item').clientHeight - 32; i.style.height = `${h / all * H}px`; i.style.top = `${t.scrollTop / all * H}px`; }
+function foot() {
+  const q = cur(), long = q && !$('thumb').hidden;
+  const a = mapOn ? [['b', 'B', 'Close the map']] : !q ? [['b', 'B', 'Back to the game']] : zone === 'text' ? [['s', '', 'Up and down: read on'], ['b', 'B', 'Back to the list']] : [q.tab < 3 && !q.over && ['a', 'A', q.id === tracked ? 'Stop tracking' : 'Track'], ['x', 'X', 'Show on map'], long && ['s', '', 'Right stick: read on'], ['b', 'B', 'Back to the game']].filter(Boolean);
+  const said = $('foot').querySelector('.say')?.textContent || ''; $('foot').innerHTML = a.map(([k, l, t]) => `<button tabindex="-1" data-k="${k}">${l ? `<kbd>${l}</kbd>` : '<span class="lg-stick" aria-hidden="true"></span>'}${t}</button>`).join('') + `<span class="say">${said}</span>`;
+}
+function say(t) { clearTimeout(sayT); $('foot').querySelector('.say').textContent = t; hf.announce(t); sayT = setTimeout(() => { $('foot').querySelector('.say').textContent = ''; }, 3500); }
+function scroll(dy) { const t = $('text'), q = cur(); if (!q || mapOn) return; aim = Math.max(0, Math.min(t.scrollHeight - t.clientHeight, aim + dy)); scrolled[q.id] = aim; const go = () => { const d = aim - t.scrollTop; t.scrollTop += Math.abs(d) < 2 || hf.reducedMotion ? d : Math.sign(d) * Math.max(1, Math.abs(d) * .3); bar(); raf = Math.abs(aim - t.scrollTop) > 1 && !hf.reducedMotion ? requestAnimationFrame(go) : 0; }; if (!raf) go(); }
+function move(d) { const n = of(tab).length, to = places[tab] + d; if (!n || to < 0 || to >= n) return; places[tab] = to; item(); hf.announce(`${cur().name}, ${sub(cur())}`); }
+function turn(d) { tab = (tab + d + 4) % 4; zone = 'list'; paint(); hf.announce(`${TABS[tab]}, ${of(tab).length}`); }
+function track() { const q = cur(); if (!q || q.tab === 3 || q.over) return; tracked = q.id === tracked ? -1 : q.id; paint(); say(tracked < 0 ? 'Not tracked any more' : 'Tracked on your map'); }
+function map(on) {
+  mapOn = on; $('map').hidden = !on; const q = cur();
+  if (on) $('map').innerHTML = `<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M90 420c-20-110 90-140 150-200s110-150 260-150 250 10 300 80 60 180-30 260-190 70-310 90-350 40-370-80z" fill="color-mix(in oklab, var(--c6) 30%, var(--bg))"/><path d="M560 70c-40 90 10 130-60 190s-120 40-160 210" fill="none" stroke="color-mix(in oklab, var(--c1) 45%, var(--bg))" stroke-width="16"/><path d="M240 400c90-10 120-80 190-100s80-60 140-70 90-60 120-90" fill="none" stroke="var(--text-muted)" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/>${PLACES.map(([p, , m]) => { const [x, y] = m.split(',').map(Number); return `<circle cx="${x}" cy="${y}" r="7" fill="var(--text)"/><text x="${x + 14}" y="${y + 26}">${p}</text>`; }).join('')}<g transform="translate(${q.xy[0]} ${q.xy[1]})"><path d="M0 0c-26-32-30-44-30-56a30 30 0 0 1 60 0c0 12-4 24-30 56z" fill="var(--accent)" stroke="var(--bg)" stroke-width="3"/><circle cy="-56" r="11" fill="var(--on-accent)"/></g></svg><h2>${q.name}, ${q.place}</h2>`;
+  focus(); if (on) hf.announce(`${q.name} is at ${q.place}`);
+}
+function key(k) {
+  if (mapOn) { if (['Escape', 'Enter', 'x'].includes(k)) map(false); return; }
+  if (k === 'q') return turn(-1); if (k === 'e') return turn(1); if (k === 'PageDown') return scroll(150); if (k === 'PageUp') return scroll(-150); if (!cur()) { if (k === 'Escape') say('This closes the menu'); return; }
+  if (zone === 'text') { if (k === 'ArrowDown') scroll(80); else if (k === 'ArrowUp') scroll(-80); else if (k === 'ArrowLeft' || k === 'Escape') { zone = 'list'; focus(); } else if (k === 'Enter') track(); else if (k === 'x') map(true); return; }
+  if (k === 'ArrowDown') move(1); else if (k === 'ArrowUp') move(-1); else if (k === 'ArrowRight') { if (!$('thumb').hidden) { zone = 'text'; focus(); } } else if (k === 'Enter') track(); else if (k === 'x') map(true); else if (k === 'Escape') say('This closes the menu');
+}
+addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (k === 'Tab') { e.preventDefault(); return turn(e.shiftKey ? -1 : 1); } if (/^(Arrow|Page|Enter|Escape|x$|q$|e$)/.test(k)) { e.preventDefault(); if (!e.repeat || /^(Arrow|Page)/.test(k)) key(k); } });
+addEventListener('wheel', (e) => { e.preventDefault(); if (e.target.closest?.('#view')) { if (Date.now() - (scroll.t || 0) > 70) { scroll.t = Date.now(); move(Math.sign(e.deltaY)); } } else scroll(e.deltaY); }, { passive: false });
+$('lg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) { tab = +b.dataset.t; zone = 'list'; return paint(); } if (b.dataset.i) { zone = 'list'; places[tab] = +b.dataset.i; return item(); } key({ a: 'Enter', b: 'Escape', x: 'x', s: 'PageDown' }[b.dataset.k]); });
+/* A finger drags the text like any other text. */
+let f = null; $('item').addEventListener('pointerdown', (e) => { f = e.clientY; $('item').setPointerCapture(e.pointerId); }); $('item').addEventListener('pointermove', (e) => { if (f === null) return; scroll((f - e.clientY)); f = e.clientY; }); ['pointerup', 'pointercancel'].forEach((t) => $('item').addEventListener(t, () => { f = null; })); $('item').style.touchAction = 'none';
+/* A real controller: both sticks at the same time. */
+const was = {}; let stickT = 0; function pad(t) { const p = navigator.getGamepads?.().find(Boolean); if (p) { const press = (n, on, k) => { if (on && !was[n]) key(k); was[n] = on; }; [[0, 'Enter'], [1, 'Escape'], [2, 'x'], [4, 'q'], [5, 'e'], [15, 'ArrowRight'], [14, 'ArrowLeft']].forEach(([n, k]) => press(n, p.buttons[n]?.pressed, k)); const y = p.buttons[13]?.pressed ? 1 : p.buttons[12]?.pressed ? -1 : Math.abs(p.axes[1]) > .5 ? Math.sign(p.axes[1]) : 0; if (y && t > stickT) { key(y > 0 ? 'ArrowDown' : 'ArrowUp'); stickT = t + (was.y ? 110 : 380); } if (!y) stickT = 0; was.y = !!y; if (Math.abs(p.axes[3]) > .2) scroll(p.axes[3] * 14); requestAnimationFrame(pad); } else was.on = false; }
+if (!hf.preview) addEventListener('gamepadconnected', () => { if (!was.on) { was.on = true; requestAnimationFrame(pad); } });
+if (hf.preview) { tab = 1; places[1] = 1; } paint();
+if (hf.preview) { const run = [() => scroll(130), () => scroll(130), () => key('Enter'), () => move(1), () => move(1), () => move(-1), () => move(-1), () => scroll(-260), () => key('Enter')]; let k = 0; setInterval(() => { if (!hf.paused && !document.hidden) run[k++ % run.length](); }, 1500); }
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

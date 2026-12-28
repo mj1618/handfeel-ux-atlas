@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Groups with a fixed date, hard subjects that raise questions, and the first run of a new course
 - Avoid when: Learners live in distant time zones, or the same talk is held every week
 - Gains: Real answers to real questions; A date makes people come and finish; One address before, during and after the class; Needs almost no preparation of the page
-- Costs: One time for all. Whoever cannot come gets the recording only; Depends on the connection and on the teacher; Questions pull the eyes away from the screen; Practice has to fit between two parts of the talk
+- Costs: One time for all, and it cannot be wound back while it runs. Whoever missed the start waits for the recording; Depends on the connection and on the teacher; Questions pull the eyes away from the screen; Practice has to fit between two parts of the talk
 - Seen in: BigBlueButton, Livestorm
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/live-class-page.html (add `?state=before`, `?state=poll`, `?state=connection-lost`, `?state=recording`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/live-class-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/live-class-page-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Under it: Raise hand, Mute, CC, and Leave class at the far right
 5. Title, what you can do afterwards, and the plan of the class with "Now" at the current part
 6. Right column, 360 px: tabs Questions, People, Files and notes. A field "Ask Jana a question" stays at its foot
-7. Question from the teacher: a framed box on top of the questions with three answers and "11 of 18 answered"
+7. Question from the teacher: a framed box under the tabs, whichever tab is open, with three answers and "11 of 18 answered"
 
 ## Flow
 
@@ -38,13 +38,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Order of questions: the one being answered, then open ones by votes, then answered ones with the answer written out
 - One vote each, taken back with a second press. You cannot vote for your own
 - Counting down in minutes, in the last minute in seconds. Time is shown as your time, with the date
-- A question from the teacher never covers the stage and never takes the focus
+- A question from the teacher never covers the stage, never takes the focus and never changes the tab, so a half-written note stays
 - Votes on the answers are shown only after you have answered
 - Raise hand says where you are in line, and becomes Lower hand
 - If the connection drops, the page tries again by itself, keeps your place and says how much you missed
 - The recording is there one hour after the class. Pauses are cut, and an email brings the link
 - Notes keep the time of the class, and lead there once the recording is up
 - After the class the lesson works like the video lesson, and counts as done when the practice is right
+- After a try on a small screen the answer scrolls into view, so it is never hidden below the sheet
 
 ## States
 
@@ -65,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The stage runs edge to edge with the captions below it. The four controls fit in one row. A question from the teacher comes directly under the stage, so nobody has to look for it. Title, plan and tabs follow. The field to ask stays at the bottom. Turned sideways, only the stage and captions are left.
+The stage runs edge to edge with the captions below it. The four controls fit in one row. A question from the teacher comes under the stage and its controls, so nobody has to look for it and no button moves under the thumb. Title, plan and tabs follow. The field to ask stays at the bottom.
 
 ## Accessibility
 
@@ -93,6 +94,6 @@ The stage runs edge to edge with the captions below it. The four controls fit in
 ## Also consider
 
 - [Webinar registration page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The film on top, its transcript, practice and notes in tabs, all lessons beside it.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 - [Recording split into chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.

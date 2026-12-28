@@ -31,7 +31,7 @@
   .hold { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   .you { display: grid; gap: 20px; align-content: start; padding: 24px; max-width: 480px; } .you .ui-btn--primary { justify-self: start; } .you .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-top: -8px; }
   .done { display: grid; gap: 20px; justify-items: start; padding: 32px 24px; } .done__t { display: flex; gap: 12px; align-items: flex-start; } .done__t > .ui-icon { flex: none; width: 28px; height: 28px; color: var(--good); } .done__t.is-off > .ui-icon { color: var(--text-muted); }
-  .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(440px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(440px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; } #forBox { margin-top: 8px; }
   @media (max-width: 760px) {
     .details { grid-template-columns: minmax(0, 1fr); } .held { border-right: 0; border-bottom: 1px solid var(--line); gap: 12px; }
   }
@@ -55,7 +55,7 @@
   .side { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 24px; border-left: 1px solid var(--line); } .side h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .many { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .many label { font-weight: var(--fw-medium); }
   .mine { display: grid; padding: 0; list-style: none; border-block: 1px solid var(--line); } .mine li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; } .mine li + li { border-top: 1px solid var(--line); } .mine small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .mine b { font-weight: var(--fw-strong); } .total { display: flex; justify-content: space-between; font-weight: var(--fw-strong); }
   .byrow { display: grid; gap: 20px; } .byrow h3 { margin-bottom: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-medium); } .byrow .ui-choice { padding: 10px 0; border-bottom: 1px solid var(--line); }
-  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line-press); position: sticky; bottom: 0; z-index: 2; background: var(--surface); gap: 10px; padding: 12px 16px; } .many { order: -1; } .side h2 { display: none; } }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line-press); position: sticky; bottom: 0; z-index: 2; background: var(--surface); gap: 10px; padding: 12px 16px; } .many { order: -1; } .side h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
   @media (max-width: 640px) { .left { padding: 12px 16px 16px; } .room { padding: 0 20px 14px; gap: 10px; } .line { gap: 8px; grid-template-columns: 1fr 1fr 16px 1fr 1fr; } .place { height: 64px; } .side1 { left: 1px; } .place.is-wide { height: 52px; } .mine li { min-height: 44px; } }
 </style>
 </head>
@@ -109,16 +109,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const field = (id, label, extra, err) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(you[id])}" ${extra}><p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span>${err}</span></p></div>`;
     const good = { name: () => you.name.trim().length > 1, mobile: () => you.mobile.replace(/\D/g, '').length >= 8, other: () => !you.forOther || you.other.trim().length > 1 };
     const check = (id) => { const i = document.getElementById(id), e = document.getElementById(`${id}-e`); if (!i) return true; const ok = good[id](); e.hidden = ok; ok ? i.removeAttribute('aria-invalid') : i.setAttribute('aria-invalid', true); i.toggleAttribute('aria-describedby', false); if (!ok) i.setAttribute('aria-describedby', `${id}-e`); return ok; };
-    function draw(ended) {
+    function draw() {
       const s = held, w = what(s);
-      box.innerHTML = `<div class="held"><div><h2 tabindex="-1">${text(s)}</h2><p class="hold" role="status">${ended ? 'We held it for 10 minutes. It is still free.' : `Held for you until ${nowText(10)}`}</p></div>
+      box.innerHTML = `<div class="held"><div><h2 tabindex="-1">${text(s)}</h2><p class="hold" role="status">Held for you until ${nowText(10)}</p></div>
         <ul class="facts">${facts(s).map(([i, , v]) => `<li>${icon(i)}<span>${esc(v)}</span></li>`).join('')}</ul><button class="ui-btn" type="button" id="change">${change}</button></div>
         <form class="you" novalidate>${moving ? `<p>You have <b>${low(text(booked))}</b>. It stays yours until you press the button below.</p>` : `${field('name', 'Name', 'autocomplete="name"', 'Enter your name')}${field('mobile', 'Mobile', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="0491 570 156"', 'Enter a mobile number, such as 0491 570 156')}
         <div class="ui-stack ui-stack--sm"><label class="ui-choice"><input class="ui-check" type="checkbox" id="forOther"${you.forOther ? ' checked' : ''}><span>This is for someone else</span></label><div id="forBox"${you.forOther ? '' : ' hidden'}>${field('other', 'Their name', '', 'Enter their name')}</div>
         ${earlier ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="early"${you.early ? ' checked' : ''}><span class="ui-choice__text"><span>Text me if something earlier comes free</span><span class="ui-small ui-muted">You keep this time until you accept another.</span></span></label>` : ''}</div>
         <div class="ui-field"><label class="ui-label" for="note">What is it about? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2">${esc(you.note)}</textarea></div>`}
         <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span>${moving ? 'Move to' : 'Book'} ${verb(s)}</span></button><p class="fine">${w.pay ?? `Pay ${w.price} on the day.`} Move or cancel for free until the day before.</p></form>`;
-      clearTimeout(timer); if (!ended) timer = setTimeout(() => { if (!box.hidden) { draw(true); say('We held this time for 10 minutes. It is still free.'); } }, 6e5);
+      /* only this line changes when the ten minutes are over: redrawing the form would take the cursor away */
+      clearTimeout(timer); timer = setTimeout(() => { if (!box.hidden) $('.hold', box).textContent = 'We held it for 10 minutes. It is still free.'; }, 6e5);
       $('#change').onclick = () => { held = null; back?.(s); show(pick, true); };
       const f = $('form', box);
       f.oninput = (e) => { const id = e.target.id; you[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (id === 'forOther') { $('#forBox').hidden = !you.forOther; if (you.forOther) $('#other').focus(); } if (e.target.getAttribute('aria-invalid')) check(id); };
@@ -155,13 +156,15 @@ document.addEventListener('DOMContentLoaded', () => {
   let taken = [], mine = [], people = 1, as = 'map', at = 1, lost = null, full = false, date = D.fromIso('2027-01-07');
   const slot = () => ({ d: date, m: 1080, who: 'hana', places: [...mine] });
   const isFree = (id) => !taken.includes(id), names = (l) => (l.length === 1 ? `Place ${l[0]}` : `Places ${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
-  const B = booking({ what: (s) => ({ title: 'Reformer Pilates class', len: '50 minutes', price: `$${32 * s.places.length}` }), change: 'Change places', back: (s) => { mine = [...s.places]; draw(); },
+  const B = booking({ what: (s) => ({ title: 'Reformer Pilates class', len: '50 minutes', price: `$${32 * s.places.length}` }), change: 'Change places', back: (s) => { mine = [...s.places]; people = mine.length; $('#n').value = people; draw(); },
     text: (s) => `${short(s.d)}, ${clock(s.m)}`, verb: (s) => names(s.places).toLowerCase(), facts: ({ places: l }) => [['grid', 'Place', l.length === 1 ? `${l[0]}, ${by(l[0]).where.toLowerCase()}` : names(l)], ['user', 'With', 'Hana Sato'], ['map-pin', 'Address', '14 Elm Street, Fitzroy']] });
   /* Side by side first, never across the aisle, front before back; then the same row; then whatever is free */
   function best(n) {
     const f = P.filter((p) => isFree(p.id) && p.id !== 13); for (let r = 0; r < 3; r++) for (const side of [[0, 1], [2, 3]]) { const l = f.filter((p) => p.row === r && side.includes(p.col)); if (n <= 2 && l.length >= n) return l.slice(0, n).map((p) => p.id); }
     for (let r = 0; r < 3; r++) { const l = f.filter((p) => p.row === r); if (l.length >= n) return l.slice(0, n).map((p) => p.id); } return f.slice(0, n).map((p) => p.id);
   }
+  /* two in one half of a row are side by side; three or four can only be near each other */
+  const pair = (l) => l.length === 2 && l[1] === l[0] + 1 && l[0] % 2 === 1 && l[1] < 13;
   function toggle(id) { if (!isFree(id)) { say(`Place ${id} is taken`); return; } lost = null; if (mine.includes(id)) mine = mine.filter((x) => x !== id); else { mine.push(id); if (mine.length > people) mine.shift(); } mine.sort((a, b) => a - b); at = id; draw(); say(mine.length ? `${names(mine)} chosen` : 'No place chosen'); }
   function draw() {
     const held = document.activeElement?.closest?.('#room') ? document.activeElement.dataset.p : null, left = P.filter((p) => isFree(p.id)).length;
@@ -172,8 +175,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (held) $(`#room [data-p="${held}"]`)?.focus();
     const need = people - mine.length, el = $('#mine');
     if (full) { el.innerHTML = `<div><p><b>This class is full.</b></p><p class="ui-muted">The next ones with ${one(people, 'place')}:</p></div><button type="button" class="ui-btn ui-btn--block" data-next="14">Thu 14 Jan, 6:00 pm</button><button type="button" class="ui-btn ui-btn--block" data-next="21">Thu 21 Jan, 6:00 pm</button><button type="button" class="ui-btn ui-btn--ghost" id="tell">${icon('bell')}Tell me if a place comes free</button>`; $('#tell').onclick = () => waitlist('in this class'); return; }
-    el.innerHTML = `${lost ? `<div class="ui-alert ui-alert--warn" role="alert">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Place ${lost} was just taken</p><p>${names(best(people))} ${people === 1 ? 'is' : 'are'} still free${people === 2 ? ', side by side' : ''}.</p></div></div>` : ''}${mine.length ? `<ul class="mine">${mine.map((id) => `<li><span><b>Place ${id}</b><small>${by(id).where}</small></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${id}" aria-label="Give up place ${id}">${icon('x', 'sm')}</button></li>`).join('')}</ul>` : ''}
-      ${need > 0 ? `<p class="ui-muted">${mine.length ? `Choose ${need} more` : `Choose ${one(people, 'place')} on the ${as}`}, or let us pick.</p><button type="button" class="ui-btn ui-btn--block" id="best">${people === 1 ? 'Pick the best free place' : `Find ${people} together`}</button>` : `<p class="total"><span>Total</span><span>$${32 * mine.length}</span></p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="onward">Continue with ${names(mine).toLowerCase()}</button>`}`;
+    el.innerHTML = `${lost ? `<div class="ui-alert ui-alert--warn" role="alert">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Place ${lost} was just taken</p><p>${names(best(people))} ${people === 1 ? 'is' : 'are'} still free${pair(best(people)) ? ', side by side' : ''}.</p></div></div>` : ''}${mine.length ? `<ul class="mine">${mine.map((id) => `<li><span><b>Place ${id}</b><small>${by(id).where}</small></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${id}" aria-label="Give up place ${id}">${icon('x', 'sm')}</button></li>`).join('')}</ul>` : ''}
+      ${need > 0 ? `<p class="ui-muted">${mine.length ? `Choose ${need} more` : `Choose ${one(people, 'place')} on the ${as}`}, or let us pick.</p><button type="button" class="ui-btn ui-btn--block" id="best">${people === 1 ? 'Pick the best free place' : pair(best(people)) ? 'Find 2 together' : `Pick ${people} close by`}</button>` : `<p class="total"><span>Total</span><span>$${32 * mine.length}</span></p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="onward">Continue with ${names(mine).toLowerCase()}</button>`}`;
     const b = $('#best'), g = $('#onward'); if (b) b.onclick = () => { mine = best(people); at = mine[0]; lost = null; draw(); $('#onward')?.focus(); say(`${names(mine)} chosen`); }; if (g) g.onclick = () => B.hold(slot());
   }
   $('#room').onclick = (e) => { const b = e.target.closest('button[data-p]'); if (b) toggle(+b.dataset.p); }; $('#room').onchange = (e) => { if (e.target.dataset.p) toggle(+e.target.dataset.p); };

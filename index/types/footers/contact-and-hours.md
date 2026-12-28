@@ -4,7 +4,7 @@
 Open now or closed, a number to call, this week's hours and a map on every page.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/footers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, practices, restaurants, workshops and offices that people call or visit.
 - Avoid when: There is no place to visit and nobody answers the phone.
@@ -20,13 +20,13 @@ Rebuild it with the product's own components. Not tested yet.
 2. Second: hours of this week, one row a day, today first and bold, exceptions with their reason below
 3. Third: a small map with a pin, address, one line on how to recognise the place, Directions, Copy address
 4. With several places: a row of names above everything
-5. Last line: Delivery, Returns, About us, then the legal links
+5. Last line: Delivery, Returns, Track an order, About us, then the legal links
 
 ## Flow
 
 1. Read whether it is open. Press the number: a phone calls, a computer hands it to the calling app
-2. Directions opens the map app on a phone, and a page with train, bus and parking on a computer
-3. Choose another place: number, hours, map and address change together
+2. Directions opens the map app on a phone, and a page with train, bus and parking to the chosen place on a computer. The demo shows that page on both
+3. Choose another place: number, map, address and directions change together, and hours where they differ
 
 ## Behaviour
 
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The table starts today and runs seven days. Days with other hours show their date and the reason
 - In the last hour it says Closes at 4 pm, in 40 minutes
 - When closed the main button changes to Write to us, with the time of the answer. The number stays as a plain button
-- The place somebody chose is remembered. The first time it is the nearest, if known, else the main one
+- The place somebody chose is remembered for the visit. The first time it is the nearest, if known, else the main one
 - The map is a picture that costs nothing to load. It never catches the scroll
 
 ## States
@@ -82,3 +82,12 @@ Open state first, then Call and Directions side by side, 48 px high, then Write 
 - [Multi-column footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/named-columns.md): Contact details first, then three to five groups of links under plain headings.
 - [Opening hours and address first](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/visit-information-first.md) in Small business website pages: The headline says open or closed. Address, directions and phone are right under it.
 - [Office locations page](https://mj1618.github.io/handfeel-ui-library/index/types/contact-pages/office-locations-page.md) in Contact pages: A list of branches with hours, phone and distance, next to a map.
+
+## Tested by agents, not by people
+
+- Feel: Reads like the sign on the door: open or not, call, how to get there. The rest is small print.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 6.4 of 7
+- Easy: Weekend and holiday hours are read without a press; Call and Directions are large and side by side on a phone
+- Hard: Return terms and order tracking are small links in the last line; On a phone it is taller than the screen when the hours are open
+- Still open: The map is a drawing. A real one needs its own keyboard and loading rules
+- Verdict: ship

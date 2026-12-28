@@ -4,7 +4,7 @@
 Three to five projects told in full on the page, each beside a large picture.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Agencies, consultants, product designers and architects, where one client is worth weeks of writing.
 - Avoid when: You have many small works, or cannot say what changed for the client.
@@ -28,10 +28,10 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read the large figure and the three headings; that is enough for most people.
 2. Scroll to the next case.
-3. Press the picture or the button: the project page opens with the cost, the plan and more pictures.
-4. “All four stories” leads back to the same case.
+3. Press the picture, the name or the button: the project page opens with the cost, the plan and more pictures.
+4. “All work” leads back to the same case.
 5. Somebody who wants range goes on to More projects.
-6. “Ask about your project” opens a small window: name, email, an optional text, and the projects already opened, as tokens that can be taken off.
+6. “Ask about your project” opens a small window: name, email, an optional text, and the last five projects you opened, as tokens that can be taken off. What you typed is still there if you close it and come back.
 
 ## Behaviour
 
@@ -87,3 +87,12 @@ The picture runs from edge to edge, then name, figure, the three texts and the b
 - [Before and after gallery](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/before-and-after-gallery.md): Each project is one picture with a handle; drag it to see the old state.
 - [Problem, solution, result case study](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/problem-solution-result-story.md) in Case study and customer story pages: Tells one customer’s story in three parts, with a box of facts at the side.
 - [Customer story index with filters](https://mj1618.github.io/handfeel-ui-library/index/types/case-study-pages/story-index-with-filters.md) in Case study and customer story pages: Lists all stories as cards; filter by trade, size and use to find one like you.
+
+## Tested by agents, not by people
+
+- Feel: The most convincing: a figure and three short texts beside the picture, nothing to open.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 4.6 of 7
+- Easy: 340 books a week, 90 before: the proof was on the first screen, with no press; The three headings are the same in every case, so the texts can be skimmed
+- Hard: The bakery is not among the four; it was almost four screens down in More projects; Only four large pictures, so taste is judged from less; Cost is one press further
+- Still open: With four cases, somebody with another kind of job has to scroll past all of them
+- Verdict: ship

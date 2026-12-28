@@ -46,6 +46,7 @@ Rebuild it with the product's own components.
 - The window keeps its height when the line in its head comes or goes, so a second press on Create never lands beside the button
 - A press on the button counts even when leaving the last field adds or removes a message above it. The field is left only after the press
 - Words in the price, such as "about 5k", stay as they were typed and get "Use numbers only". Only a number is rewritten as 4,850.00
+- On the full page every wrong answer is marked at the first press, and the cursor goes to the first
 
 ## States
 
@@ -93,8 +94,8 @@ The window is a sheet at the bottom, above the keyboard, with a handle to pull i
 
 ## Tested by agents, not by people
 
-- Feel: The fastest start: name, customer, Enter, and you are back at the list.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 6.8 of 7
-- Easy: Four presses for a saved project, and the next one keeps the customer; Closing by accident loses nothing and says so; The full form opens with what was typed
-- Hard: Leaves projects without a date or price, which somebody has to finish; Two places to type the same thing
+- Feel: Name, customer, done. An interruption costs nothing.
+- Reached 10 of 10 goals, 4.2 presses on average, ease 6.4 of 7
+- Easy: Escape keeps what was typed, and says so; A missing date is a link in the list that opens the right field; The full page opens with the two answers already in it
+- Hard: Date and price are behind a second press, so many records will start without them; Two forms ask for the same name and customer
 - Verdict: ship

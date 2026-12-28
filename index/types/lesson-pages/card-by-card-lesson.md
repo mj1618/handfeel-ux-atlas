@@ -9,18 +9,18 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Short staff training and daily practice, mostly on phones, in five free minutes
 - Avoid when: The subject needs long arguments, comparisons across several steps, or looking up later
 - Gains: No question about what to do next; Feels short, so people start it and finish it; Can be left at any card without losing anything; What you missed comes back before the end
-- Costs: Thoughts are cut into pieces, and the whole is hard to see; Many presses for people who read fast; Finding a point again means turning cards; Tempts writers to say too little
+- Costs: Thoughts are cut into pieces, and the whole is hard to see; Many presses for people who read fast; To look something up you open the contents first and land on one card out of its context; Tempts writers to say too little
 - Seen in: Duolingo, SafetyCulture Training
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/card-by-card-lesson.html (add `?state=question`, `?state=resumed`, `?state=practice`, `?state=finished`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/card-by-card-lesson.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/page-examples/lesson-pages/previews/card-by-card-lesson-phone.jpg)
 
 ## Anatomy
 
-1. No course bar. On top: "Save and leave", one short bar for each card with "4 of 13", Notes, Contents
+1. No course bar. On top: "Save and leave", one short bar for each card with "4 of 13", "Notes and questions", "Contents", which starts with the parts of this lesson and their card
 2. The card, 600 px wide and at least 540 high: a picture or one large formula, a heading of a few words, one or two sentences
 3. Two buttons at the bottom of the card: Back, and a wide Continue
 4. Question card: "Question 1 of 2", the question, three answers with A, B and C, the explanation under them
-5. Practice card: formula box, button and sheet
+5. Practice card: formula box, button, sheet, hint and "Ask the teacher"
 6. Last card: three things to remember, how the questions went, "Next lesson"
 7. Below the card, on a computer only: which keys work
 
@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. After every three or four cards comes a question. Press an answer and it is judged at once
 3. Missed at the first try: a card is added at the end with the same question, "Once more, because you missed it"
 4. Solve the practice, or skip it
-5. The last card sums up, marks the lesson as done and names the next one
+5. The last card sums up, says what was missed or skipped, marks the lesson as done and names the next one
 6. Leave whenever you like. Next time you are on the same card
 
 ## Behaviour
@@ -39,12 +39,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Cards never turn by themselves
 - A question and the practice say Skip until they are answered, then Continue, now filled
 - The second wrong answer shows the right one. Nobody gets stuck
-- The number of cards grows by one when a question comes back, and the count shows it
-- Back always works, and answers given can be changed
-- A new card slides in by 32 px in 180 ms. With reduced motion it just appears
+- A double press turns one card, not two. The number of cards grows by one when a question comes back, and the count shows it
+- Back always works. A question you have answered still shows your answer and why, and a skipped one is open
+- "Contents" jumps to the first card of any part. A new card slides in by 32 px in 180 ms. With reduced motion it just appears
 - A swipe turns the card, but not over an open question and not inside the sheet
 - Coming back on another day: a line says "You stopped here yesterday", with Start over
 - The practice knows the usual mistakes and names each one: no equals sign, no dollar signs, only the column fixed, the wrong cell fixed, the rate typed as a number. E$2 is accepted as well, with a sentence on why it is enough
+- After a try on a small screen the answer scrolls into view, so it is never hidden below the sheet
 
 ## States
 
@@ -62,6 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 - 1, 2, 3: choose an answer
 - Enter: presses the button in focus
 - After each turn the focus is on the card, so Tab starts at its content
+- F4 with the cursor on a cell of the formula: goes round $E$2, E$2, $E2, E2, as in a spreadsheet
 
 ## On a phone
 

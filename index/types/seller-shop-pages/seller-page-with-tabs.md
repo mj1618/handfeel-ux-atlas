@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Back to the product people came from, by name
 2. Cover across the full width, 200 px high
 3. Logo of 96 px that overlaps the cover, name, one line, Ask a question, Follow, More
-4. Facts in one line, the rating as a link
+4. Facts in one line, with the rating and "30 days to return" as links
 5. Tabs: Shop 48, Services 3, Reviews 312, About, Delivery and returns
 6. Shop: kinds as pills, search, order, grid with four in a row
 7. Services: rows with price, time and Ask. Reviews: score, star bars, order, list. About: picture, story, people. Delivery and returns: a table that ends with the legal name
@@ -46,10 +46,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Follow works at once and turns into a plain "Following" with a tick. Pressing again stops it. More holds Copy link, Delivery and business details, and Report
 - "Lowest first" sorts by stars, then newest. Pressing a star bar shows only those reviews, and pressing it again shows all. The line beside it says how many have words, because many ratings have none
 - The answer of the shop stands directly under the review it belongs to
+- When the list of reviews starts low on the screen or below it, pressing a star bar or "Lowest first" brings it up, so the effect is seen
+- The basket opens at the side with the items, delivery, total, the dates it leaves and arrives, and Go to checkout
 
 ## States
 
-- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January." The same date appears at every product, and the question window says when answers start again
+- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again
 - Sold out: a strip gives the date of the next batch. What can still be bought moves to the front, the rest keeps its price with "Sold out" on the picture, and Add becomes "Tell me"
 - New shop: no cover and no Services or Reviews tab. The facts say "No reviews yet", and a block says when it opened and that the identity was checked
 - Closed: the date, "Nothing is for sale any more", and until when orders are covered. "Get help with an order" is the only filled button. Goods, services, Follow and Ask are gone, the reviews stay, and three similar shops are offered. Reviews is then the first tab

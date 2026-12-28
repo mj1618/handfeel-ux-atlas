@@ -7,7 +7,7 @@ One of 7 options. How to choose, the others and what usually goes wrong: https:/
 Rebuild it with the product's own components. 
 
 - Best for: Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner
-- Avoid when: Fewer than about eight lines, or items without codes
+- Avoid when: Fewer than about eight lines, or items known only by loose names
 - Gains: Forty lines in seconds; Nothing is lost: every unreadable row is shown with its row number; A scanner needs no mouse and no screen touch
 - Costs: Useless without codes people have at hand; A price column in the list is not used; prices are edited line by line; Guessing codes needs care: never apply a guess unasked
 - Seen in: AovUp Quick Order Form for WooCommerce
@@ -19,7 +19,7 @@ Rebuild it with the product's own components.
 1. A panel “Add many at once” with two ways: Paste a list, Scan codes.
 2. Paste, left: a tall text box in a fixed-width face, one item on each row.
 3. Paste, right: how many rows are ready and how many need the person; the rows to fix; “Add 37 rows”; Clear the list; a fold with the rows that are ready.
-4. A row to fix: its number, the text as it was pasted, what is wrong in red, and the ways out: the likely item, a search box, or Leave out.
+4. A row to fix: its number, the text as it was pasted, what is wrong in red, and the ways out: the likely item as a button, “Use MN-24, Monitor, 24 inch”, a search box, or Leave out.
 5. Scan, left: one box. Right: the last item in large letters, how many are on the quote now, One fewer, One more.
 6. Below: the lines on the quote, marked “new” or “was 12”, Add one line for a single item, the totals and the save bar.
 
@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 
 - Reads tab, semicolon, comma or spaces between cells, in either order, “12 x” or “x12”, codes in any case, and exact item names.
 - A first row such as “Code, Qty” is skipped, and so are empty rows. A row without a number counts as 1.
-- A code within two letters of a real one is offered as the likely item. It is never used without a press.
+- A code within two letters of a real one is offered as the likely item, and so is a product that has all the words that were typed: “24 inch monitor 2”. It is never used without a press.
 - The same code twice in the list is added together. A code that is on the quote raises that line and keeps its price and discount. The panel says how often both happen: “30 rows repeat a code and are added together”.
 - Prices come from the product list. When rows hold a second number, such as a price, it is not used, and the panel says so before anything is added.
 - Adding does not wait for the last doubtful row.
@@ -42,8 +42,9 @@ Rebuild it with the product's own components.
 - Scanning the same code again adds one more. “12*CH-BLK” adds twelve.
 - An unknown code while scanning adds nothing, says so in large letters, and leaves the box ready. A number typed before it (12*) is kept. With a real scanner add a short low sound.
 - “new” and “was 12” stay until the next change to that line.
-- One press on a number box selects what is in it, so typing replaces the old number.
+- One press on a number box selects what is in it, so typing replaces the old number. A box that got the focus by itself stays selected on the first press too; the next press places the cursor.
 - In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.
+- A number that belongs to a product name is not taken for the quantity: “24 inch monitor” is one monitor.
 
 ## States
 
@@ -77,6 +78,7 @@ The box is short and the result stands under it. In a real product put scanning 
 - “37 of 40 rows are ready, 3 need fixing”, not “3 errors”.
 - Repeat what was typed: “How many is “a few”?”
 - The button says the number: “Add 37 rows”.
+- “Nothing has the code DK-14O” for a code, “Nothing is called “keyboard”” for words.
 
 ## The same job elsewhere
 
@@ -94,9 +96,9 @@ The box is short and the result stands under it. In a real product put scanning 
 
 ## Tested by agents, not by people
 
-- Feel: Impressive for a list with codes or exact names, and slightly in the way for a single line.
-- Reached 8 of 10 goals, 5.2 presses on average, ease 4.8 of 7
-- Easy: Forty rows took 3 presses at both widths; It says how many rows raise a line that is there already, before anything is added; Changed lines carry “was 12” or “new”
-- Hard: Prices in the list are not used; Rows with spaces between name, quantity and price are misread and come back one by one; Adding a single line needs a scroll past the panel
-- Still open: Scanning was tested by typing codes, not with a scanner or a camera.; After the dialog is closed on a long quote, the focus can stand behind the bottom bar.
+- Feel: A list from an email is on the quote in seconds, and the one bad row is held up with the likely fix. In the way for a single line.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 6 of 7
+- Easy: Ten codes with a mistake in 4 presses; Says before adding what is new, what goes up and what is wrong; Undo takes the whole list back
+- Hard: Loose names work only when the words are in the product name, and each needs a press
+- Still open: Scanning was tested by typing codes, not with a scanner or a camera.; After the list is added on a phone the focus is on the heading above the lines, and the total is only in the bar.
 - Verdict: ship

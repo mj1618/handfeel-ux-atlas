@@ -3,7 +3,7 @@
 
 Planned events stand above a Now line and move below it when done.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Records with calls, visits, deliveries and due dates: sales, care, bookings, projects.
@@ -25,11 +25,11 @@ Rebuild it with the product's own components.
 
 ## Flow
 
-1. Press "Mark done": the event moves under the Now line with the time of now and "Planned for today, 3:00 pm". A field asks "What came out of it?" and may stay empty. The message has Undo
+1. Press "Mark done": the event moves under the Now line with the time of now and "Planned for today, 3:00 pm". A field asks "What came out of it?" and may stay empty. A recorded payment has no such field. The message has Undo
 2. Open the menu to move it: Later today, Tomorrow, Next Monday, each with its time, or pick a day and time
 3. A moved event goes to its new place, is tinted, and says "Moved from today, 3:00 pm"
 4. Cancel it: it goes, with Undo. The message says what was not done: "Nina has not been told"
-5. "Plan something" asks what, day and time, and puts it in its place in the line
+5. "Plan something" asks what (up to 120 characters), day and time, and puts it in its place in the line
 
 ## Behaviour
 
@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - A missed event never slides into the past by itself. It stays just above the line, in red, with "4 days late", until somebody finishes, moves or cancels it.
 - Undo puts everything back as it was, including the old time.
 - A double press finishes one event only. The next one moves up under the pointer, so the second press must not count.
+- Nothing can be planned or moved into the past: "That time has passed. Pick a later one". Each error goes away as soon as its field is changed.
 
 ## States
 
@@ -91,8 +92,8 @@ The finish button goes under the text, the menu stays at the top right of each e
 
 ## Tested by agents, not by people
 
-- Feel: The Now line makes sense at once. It is the only list that gives a clear answer about what is still to come.
-- Reached 8 of 8 goals, 0.3 presses on average, ease 5.9 of 7
-- Easy: The next delivery with day, hour and days to go, without a press; Finishing a call writes it into the past, with Undo; All of it worked with the keyboard alone
-- Hard: On a phone the past starts in the lower half of the screen; The nearest event is at the bottom of the upper list, which needs a moment
+- Feel: The Now line makes sense at once. The nearest task stands right above it, with a button to finish it.
+- Reached 10 of 14 goals, 0.4 presses on average, ease 4.7 of 7
+- Easy: The next call, with its hour and "in 8 minutes", is found without a press at both widths; Finishing, moving and cancelling each have Undo
+- Hard: On a phone the delivery is below the first screen, because the plans come first; No place for a plain remark: only the outcome of something finished
 - Verdict: ship

@@ -4,12 +4,12 @@
 Choose the service, then the person, then a time that fits both.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Businesses with several services and staff: salons, clinics, garages, tutors.
 - Avoid when: There is one service or one person: then a step has only one answer.
 - Gains: Every time shown fits the length and the person; Shows how soon each person is free before one is chosen; Each answer can be changed without starting again
-- Costs: Three presses before the first time is seen; People must know which service they need; Needs length, price and staff kept up to date for each service
+- Costs: Two presses before the first time is seen, three to hold one; People must know which service they need; Needs length, price and staff kept up to date for each service
 - Seen in: Fresha
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/what-who-when.html (add `?state=person`, `?state=time`, `?state=details`, `?state=booked`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/what-who-when.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/what-who-when-phone.jpg)
@@ -40,6 +40,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If the chosen person is free later than a colleague, the time step says so: "Marcus Webb is free sooner: tomorrow, 8:30 am" with a button to see everyone’s times.
 - Going back keeps later answers that still fit. A new service drops a person who does not offer it, and the time.
 - Days when the person does not work say "Not in". Days when all is taken say "Full". Holidays say "Closed".
+- The week arrows choose the first free day of the new week, so the times below always belong to a day in view.
 - A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.
 - Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again.
 - Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.
@@ -90,3 +91,12 @@ One question per screen. "Your visit" becomes a strip on top with the answers so
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
 - [Service and price list page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/service-and-price-list-page.md) in Small business website pages: Every service with its time and price. Add one or more, see the total, then pick a time.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a short conversation. Never confusing, always the longest way to a time.
+- Reached 10 of 12 goals, 4.3 presses on average, ease 3.8 of 7
+- Easy: One plain question at a time, best on a phone; Staff rows already show how soon each person is free; The answers so far stay visible and can be changed one by one
+- Hard: Two presses before any time can be seen; A certain hour means opening day after day, one week at a time
+- Still open: The time step has no filter for mornings or evenings
+- Verdict: ship

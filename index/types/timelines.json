@@ -3,7 +3,7 @@
  "name": "Activity and timelines",
  "section": "data-display",
  "job": "Show what has happened to something, and what comes next.",
- "summary": "Basic line of events, notes in the line, upcoming on top, collapsed repeats, type tabs, shared events, horizontal.",
+ "summary": "Basic line of events, notes, upcoming on top, collapsed repeats, type tabs, shared events, horizontal, waiting times.",
  "usefulness": 76,
  "aka": [
   "activity feed",
@@ -17,7 +17,10 @@
   "customer timeline",
   "order timeline",
   "milestones",
-  "chronology"
+  "chronology",
+  "waiting time",
+  "time in status",
+  "elapsed time between events"
  ],
  "tags": [
   "events",
@@ -58,6 +61,16 @@
    "if": "There are few events and the gaps between the dates matter",
    "use": "horizontal-timeline",
    "because": "Distance shows time. A vertical list gives a day and a year the same space."
+  },
+  {
+   "if": "A complaint, claim or job is late and somebody asks why",
+   "use": "waiting-times",
+   "because": "It says how long each wait was, who it was waiting for, and whose turn it is now."
+  },
+  {
+   "if": "One email or call belongs to a customer, an order and an invoice at once",
+   "use": "one-thing-many-histories",
+   "because": "It is one event with links, so nobody files copies, and one press opens the order it is about."
   }
  ],
  "compare": {
@@ -125,6 +138,14 @@
     "Follow links, refile",
     "Works, fewer events per screen",
     "Large: links between records"
+   ],
+   "waiting-times": [
+    "Shows why it took so long",
+    "One case, 5 to 30 events",
+    "Newest first",
+    "See whose days, correct a wait",
+    "Good, bands wrap to two lines",
+    "Medium: needs true statuses"
    ]
   }
  },
@@ -148,7 +169,8 @@
   "It is not said who can see a note, and an internal remark is written to the customer.",
   "A correction overwrites the past. Mark it as edited and keep the old text.",
   "The timeline is the only place that says what must be done today.",
-  "Saying \"No activity\" when loading has failed."
+  "Saying \"No activity\" when loading has failed.",
+  "Days are counted for a turn that nobody recorded. Say \"not known\" instead of guessing whose fault a wait was."
  ],
  "usedIn": [
   "record-pages",
@@ -259,6 +281,46 @@
    "howUsed": "A run of small changes by one person hides the important ones; proposes one entry for all of them made in a short time.",
    "accessed": "2026-12-28",
    "verified": true
+  },
+  {
+   "title": "Case timeline",
+   "url": "https://www.servicenow.com/docs/r/xanadu/customer-service-management/r_CustomerServiceCaseTimeline.html",
+   "publisher": "ServiceNow",
+   "howUsed": "Agent activity above the line, customer activity below it, and open time split between agent and customer by the state of the case. The page mentions no words in the gaps. The closest to the waiting times option.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "FAQs: Lifecycle Report",
+   "url": "https://help.zoho.com/portal/en/kb/desk/faqs/dashboards/articles/faqs-lifecycle-report",
+   "publisher": "Zoho Desk",
+   "howUsed": "Each status change of a ticket with its times, how long the status lasted, and the agent or team, counted around the clock or in business hours. A report, not the timeline.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Time And History: Time in Status & Issue History for Jira",
+   "url": "https://marketplace.atlassian.com/apps/1223358/time-and-history-time-in-status-issue-history-for-jira?tab=overview",
+   "publisher": "Atlassian Marketplace",
+   "howUsed": "A panel on each ticket with the time per status and per person, and how long each change lasted. Figures stand apart from the events.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "Duration Display Pattern",
+   "url": "https://docs.appian.com/suite/help/25.2/duration-display-pattern.html",
+   "publisher": "Appian",
+   "howUsed": "The number of days on the line between two dates, opened and closed, without a reason.",
+   "accessed": "2026-12-28",
+   "verified": true
+  },
+  {
+   "title": "How is the timeframe between touchpoints calculated?",
+   "url": "https://knowledge.tracify.ai/en/articles/89027-how-is-the-timeframe-between-touchpoints-calculated",
+   "publisher": "Tracify",
+   "howUsed": "A label with the average time between two steps of a customer path, in days and hours, and only days from 8 days on.",
+   "accessed": "2026-12-28",
+   "verified": true
   }
  ],
  "variants": [
@@ -320,7 +382,8 @@
     ],
     "keyboard": [
      "Tab: order, links and buttons inside events, then the button for more",
-     "Enter on the button for more: loads and moves to the first new event"
+     "Enter on the button for more: loads and moves to the first new event",
+     "Enter on Try again: the focus goes to the title while the history loads"
     ],
     "phone": "The same, from edge to edge with 16 px padding. A left time column of 64 px still fits. Buttons get 44 px targets.",
     "a11y": [
@@ -361,7 +424,8 @@
     "timelines/newest-first-with-notes",
     "timelines/horizontal-timeline",
     "status-trackers/stages-with-dates",
-    "stacked-lists/under-headings"
+    "stacked-lists/under-headings",
+    "timelines/waiting-times"
    ],
    "states": [
     "default",
@@ -381,7 +445,7 @@
    "preview": "web/data-display/timelines/previews/vertical-timeline.jpg",
    "previewSize": [
     972,
-    627
+    631
    ],
    "previewPhone": "web/data-display/timelines/previews/vertical-timeline-phone.jpg"
   },
@@ -418,13 +482,13 @@
      "System line: icon, bold sentence, quiet detail, time. No box",
      "Team note or call: avatar and a grey card with name, \"Team note\", time and text",
      "Message from the customer: avatar and a white card with an outline",
-     "On your own notes a menu with Edit note and Delete note",
+     "On your own notes and calls a menu with Edit and Delete. The words name the thing: \"Edit note\", \"Edit call\"",
      "At the bottom \"Show 20 earlier\" and \"11 of 45\""
     ],
     "flow": [
      "Press the box: it grows to three lines and shows its foot",
      "Type and press \"Add note\": the box empties and closes, the note appears under Today with a tint that fades in 1.8 seconds",
-     "Choose Call: the button says \"Log call\" and a list asks when: Just now, 1 hour ago, Yesterday. The call goes to that time in the line, not to the top",
+     "Choose Call: the button says \"Log call\", the cursor goes back into the box, and a list asks when: Just now, 1 hour ago, Yesterday. The call goes to that time in the line, not to the top",
      "Press a time: the full date, the time zone, how long ago and who or what added it",
      "Edit your note in its card. It then says \"Edited\"; press that to read what it said before",
      "Delete a note: it goes at once, and a message offers Undo"
@@ -437,7 +501,8 @@
      "If saving fails the note stays where it is, with \"Not saved. Only you can see this.\" and Try again.",
      "If you write while the filter hides notes, the filter goes back to All activity so you see your note.",
      "Notes over 320 characters show 4 lines and \"Show more\".",
-     "11 events at first, 20 more per press."
+     "11 events at first, 20 more per press.",
+     "Text you are editing in a card is kept when the list is drawn again, for example after changing the filter. The menu of that card is away until you save or cancel."
     ],
     "states": [
      "Default: notes, messages and system lines mixed",
@@ -449,7 +514,7 @@
     ],
     "keyboard": [
      "Tab: filter, box, then the events",
-     "Ctrl or Cmd+Enter in the box: adds the note",
+     "Ctrl or Cmd+Enter: adds the note, or saves the one being edited",
      "Escape in the box: leaves it. An empty box folds up, a box with text stays open",
      "Escape while editing: cancels",
      "After adding, the focus is on the new note"
@@ -557,11 +622,11 @@
      "The past below: solid line, plain rows under day headings, no buttons. At the end \"Show 20 earlier\" and \"11 of 45\""
     ],
     "flow": [
-     "Press \"Mark done\": the event moves under the Now line with the time of now and \"Planned for today, 3:00 pm\". A field asks \"What came out of it?\" and may stay empty. The message has Undo",
+     "Press \"Mark done\": the event moves under the Now line with the time of now and \"Planned for today, 3:00 pm\". A field asks \"What came out of it?\" and may stay empty. A recorded payment has no such field. The message has Undo",
      "Open the menu to move it: Later today, Tomorrow, Next Monday, each with its time, or pick a day and time",
      "A moved event goes to its new place, is tinted, and says \"Moved from today, 3:00 pm\"",
      "Cancel it: it goes, with Undo. The message says what was not done: \"Nina has not been told\"",
-     "\"Plan something\" asks what, day and time, and puts it in its place in the line"
+     "\"Plan something\" asks what (up to 120 characters), day and time, and puts it in its place in the line"
     ],
     "behaviour": [
      "Only the nearest 3 are shown. The rest is one press away.",
@@ -570,7 +635,8 @@
      "5 minutes before the time the mark is filled.",
      "A missed event never slides into the past by itself. It stays just above the line, in red, with \"4 days late\", until somebody finishes, moves or cancels it.",
      "Undo puts everything back as it was, including the old time.",
-     "A double press finishes one event only. The next one moves up under the pointer, so the second press must not count."
+     "A double press finishes one event only. The next one moves up under the pointer, so the second press must not count.",
+     "Nothing can be planned or moved into the past: \"That time has passed. Pick a later one\". Each error goes away as soon as its field is changed."
     ],
     "states": [
      "Default: five planned, three shown",
@@ -915,7 +981,8 @@
      "Milestones only: the very latest small event is not on it",
      "Room for a few words per event",
      "Weak on a phone",
-     "Labels collide, so crowded events become numbers"
+     "Labels collide, so crowded events become numbers",
+     "Gaps are seen, but not why they are there or who was waited for"
     ]
    },
    "seenIn": [
@@ -974,7 +1041,7 @@
    "equivalents": [
     {
      "formFactor": "phone",
-     "ref": "timelines/vertical-timeline",
+     "ref": "timelines/waiting-times",
      "how": "Usually better turned upright, with the waiting time written between events: \"12 days later\""
     },
     {
@@ -998,7 +1065,8 @@
     "timelines/next-above-past",
     "gantt",
     "status-trackers",
-    "about-pages/company-history-timeline"
+    "about-pages/company-history-timeline",
+    "timelines/waiting-times"
    ],
    "states": [
     "default",
@@ -1023,6 +1091,147 @@
     622
    ],
    "previewPhone": "web/data-display/timelines/previews/horizontal-timeline-phone.jpg"
+  },
+  {
+   "id": "waiting-times",
+   "name": "Timeline with waiting times",
+   "usefulness": 45,
+   "idea": "Between events it says how long nothing happened, and who it was waiting for.",
+   "bestFor": "Complaints, claims, repairs, building jobs and late orders, where the question is why it took so long.",
+   "avoidWhen": "Statuses are not kept up to date, or nobody waits for anybody: then a plain vertical timeline is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to work out days from dates",
+     "Whose turn it is stands on top, with the next action",
+     "A fair sum for both sides: the days add up to the total"
+    ],
+    "costs": [
+     "Only as true as the statuses",
+     "Can read as blame, so customers need neutral words",
+     "Works for one case at a time, not for a whole customer",
+     "A longer list than events alone",
+     "Says since when somebody waits, not by when it must be done"
+    ]
+   },
+   "seenIn": [],
+   "origin": "original",
+   "newIdea": "Histories list what happened, so people work out the waits from the dates and guess the reason. Here each wait stands in the gap: how long, for whom, for what. Closest: the case timeline in ServiceNow splits the total between agent and customer, and time-in-status reports list the hours per status. In the pages we opened, neither puts the reason between the events. It could fail if statuses are not kept, because the sums then mislead, or if it is used to blame people.",
+   "spec": {
+    "anatomy": [
+     "Title of the one case, order or job, with a choice of the others of this customer and a switch \"Our view\" and \"Nina's view\"",
+     "The sum in one strip: \"24 days so far\", then a part for each side with its days, largest first: \"12 days with us\", \"10 days with Nina\", \"2 days with the courier\"",
+     "One quiet line under it: from when it is counted, or what is marked",
+     "The open wait on top of the list, in an outlined box: \"Waiting for us since Wednesday\", \"5 days so far, to send the 4 missing screws\", and one button for the next action",
+     "Events down a line: icon, what happened, a quiet detail, date and time at the right",
+     "Between two events a grey band with the line dotted beside it: \"6 days, waiting for Nina to send the photos\"",
+     "Inside a band, small: what happened without ending the wait (\"8 Dec: Reminder emailed\")",
+     "At the end of a closed band a pencil button to correct who it was waiting for"
+    ],
+    "flow": [
+     "Open the case: the strip gives the split, the box says whose turn it is",
+     "Read down: each band explains the gap between two events",
+     "Press \"10 days with Nina\": her waits are marked and the line says \"10 days with Nina: 2 waits, marked below\". If none is in view, the page scrolls to the first. Press again: marks off",
+     "Press Screws sent: the event is added at the top, the 5 days become a closed band, and the box says \"Waiting for the courier since today\". Undo is offered",
+     "Press the pencil on a band and choose somebody else: the band and the sum change, and the band keeps \"Set by you. The status said us.\"",
+     "Switch to Nina's view to see what the customer gets"
+    ],
+    "behaviour": [
+     "The status says who has the turn. A wait starts when the turn passes to somebody and ends when it passes on.",
+     "An event that does not pass on the turn, such as a reminder, does not end the wait. It stands inside the band.",
+     "A band appears when a wait is longer than a set time: here from 2 days. Use one working day for support, a week for a building job.",
+     "Shorter waits have no band but count in the sum. When a part is marked, the line says so: \"3 days with Nina: 1 wait, marked below, and 1 day in shorter waits.\"",
+     "Whole calendar days, weekends included, because the customer waits on Sundays too. A day belongs to whoever had the turn at midnight, so the parts always add up to the total. If you count working days, write \"working days\".",
+     "All closed bands have the same height, whatever the length. The words carry the length. Only an extra line inside makes one higher.",
+     "No colour for long waits or for a side. The accent only marks the part that was pressed.",
+     "The open wait always has a box, even on the first day: \"Less than a day so far\".",
+     "Days when nobody could work are their own part: \"4 days while we were closed\".",
+     "No status for a wait: the band says \"7 days, without news\", its button asks \"Who was it waiting for?\", and the sum has \"7 days not known\", always last. Never guess. The customer sees only \"7 days\".",
+     "If two things are awaited at once, the days go to the one that is due now. The other gets a line in the box: \"Not due yet: Nina pays $1,980.00 by 11 January.\"",
+     "Parts with 0 days are left out. The clock stops when the case is closed."
+    ],
+    "states": [
+     "Default: an open case that waits for us",
+     "Marked: the waits of one side are marked",
+     "Not known: one wait has no status, with a button to say who it was",
+     "Customer view: neutral words, no split, no internal notes, no corrections",
+     "Short waits: an order that moved fast, with one day in shorter waits, a closed period, and a plan in the box",
+     "Finished: \"16 days in all\", no open box"
+    ],
+    "keyboard": [
+     "Tab: case, view, the parts of the sum, the action in the box, then the pencil of each band",
+     "Enter or Space on a part: marks its waits, again takes the marks off",
+     "Enter on the pencil: opens the menu. Arrows move, Enter chooses, Escape closes, and the focus goes back to the pencil",
+     "After an action the focus goes to the new open wait"
+    ],
+    "phone": "The total stands on its own line with the parts in columns under it, four parts two by two. Dates move under the event. Bands wrap to two lines. The button in the box takes the full width.",
+    "a11y": [
+     "One ordered list with events and waits in it, so waits are read in their place",
+     "The parts are buttons with a pressed state, in a group named \"Whose days they were\"",
+     "The line under the sum is a live region and says what is marked",
+     "The pencil is named after its band: \"Change who it was waiting for: 6 days, waiting for Nina to send the photos\"",
+     "The dotted line and the marks are decoration: the words say it all"
+    ],
+    "copy": [
+     "Length first, then who, then for what: \"6 days, waiting for Nina to send the photos\"",
+     "Name the thing awaited, never a status: not \"Pending customer\"",
+     "To customers say what the time was for, not whose it was: \"7 days to get the new top ready\", \"5 days to send the 4 missing screws\"",
+     "No verdicts: never \"delay\", \"late\" or \"only\"",
+     "Open waits say since when: \"Waiting for us since Wednesday\". From a week on, the date"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list. The box with the open wait comes first, its button at full width"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "To the customer: what happened, the neutral reason for the longest wait, and what comes next with a date"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "For a complaint file: oldest first, with the sum on top and every wait written out"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "\"It has taken 24 days, 12 of them with us. It is waiting for us to send the screws.\""
+    }
+   ],
+   "alternatives": [
+    "timelines/vertical-timeline",
+    "timelines/horizontal-timeline",
+    "timelines/next-above-past",
+    "status-trackers/who-has-it-now",
+    "status-trackers/it-is-late"
+   ],
+   "states": [
+    "default",
+    "marked",
+    "not-known",
+    "customer-view",
+    "short-waits",
+    "finished"
+   ],
+   "height": 900,
+   "width": "container",
+   "apps": [
+    "support",
+    "commerce",
+    "projects",
+    "property",
+    "crm"
+   ],
+   "path": "web/data-display/timelines/waiting-times.html",
+   "preview": "web/data-display/timelines/previews/waiting-times.jpg",
+   "previewSize": [
+    744,
+    922
+   ],
+   "previewPhone": "web/data-display/timelines/previews/waiting-times-phone.jpg"
   },
   {
    "id": "one-thing-many-histories",
@@ -1068,7 +1277,8 @@
      "At least one record must stay ticked.",
      "The record you are on is not in the \"Also on\" row.",
      "Nothing changes until Save.",
-     "People who may not open a record see its link as plain text."
+     "People who may not open a record see its link as plain text.",
+     "Each timeline has its own address, so the browser's Back works like the back link. The demo has only the link."
     ],
     "states": [
      "Default: customer timeline, events on one to four records",
@@ -1147,51 +1357,54 @@
  "doc": "index/types/timelines.md",
  "devices": [],
  "review": {
-  "method": "agent-driven browser session, same goals on every option; scrolling is not counted as a press",
+  "method": "agent-driven browser session, same goals on every option; scrolling is not counted as a press; the basic timeline was used in its page form",
   "date": "2026-12-28",
-  "tester": "fresh agent, not the builder",
+  "tester": "second fresh agent, not the builder",
   "goals": [
-   "What was the very last thing that took place with these people?",
-   "Did the furniture get there, and did anything hold it up?",
-   "What do we still have to bring them, and on which day?",
-   "Hard: some weeks ago they bought something else. What was it, and have they settled the bill?"
+   "When did the goods reach the buyer, and who took them?",
+   "What is the next thing we have to do for them, and when?",
+   "What sum have they put down so far, and on which day?",
+   "Did something go wrong on the trip, and how much time was lost?",
+   "Hard: which pause between two steps was the longest, and who was everybody held up by?",
+   "Go back to the middle of the year: did they settle that bill in time?",
+   "Leave word for a colleague about what the buyer just told you."
   ],
   "options": {
    "vertical-timeline": {
-    "feel": "Plain and quick to read. It answers \"what happened?\" and has nothing to say about what comes next.",
+    "feel": "Plain and quick. It says what happened and nothing about what comes next.",
     "easy": [
-     "The newest event and the one problem are seen without a press",
+     "Delivery, deposit and the delay are all on the first screen at both widths",
      "Looks and works the same at 390 px"
     ],
     "hard": [
-     "A replacement that is still to come cannot be found here",
-     "Older events need the button again and again: 31 events took 3 presses"
+     "The next step cannot be found: only a due date in the text of an invoice",
+     "A bill from July takes two presses on \"Show 8 earlier\" and more than two screens of scrolling"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 8,
-     "reached": 6,
+     "goals": 14,
+     "reached": 8,
      "presses": 0.3,
      "wrongTurns": 0,
-     "firstPressRight": 6,
-     "ease": 5.5,
+     "firstPressRight": 8,
+     "ease": 4.6,
      "byWidth": {
       "390": {
-       "goals": 4,
-       "reached": 3,
+       "goals": 7,
+       "reached": 4,
        "presses": 0.3,
        "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 5.5
+       "firstPressRight": 4,
+       "ease": 4.6
       },
       "1280": {
-       "goals": 4,
-       "reached": 3,
+       "goals": 7,
+       "reached": 4,
        "presses": 0.3,
        "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 5.5
+       "firstPressRight": 4,
+       "ease": 4.6
       }
      }
     }
@@ -1199,160 +1412,158 @@
    "newest-first-with-notes": {
     "feel": "Reads like a shared notebook. What people wrote stands out from what the system wrote.",
     "easy": [
-     "Adding a note takes one press, typing and one press, also with the keyboard alone",
+     "A note takes one press, typing and one press",
      "A double press on Add note adds one note",
-     "\"Edited\" shows the earlier words"
+     "A logged call goes to the time it took place, and an edited note shows its earlier words"
     ],
     "hard": [
-     "A plan is only known if somebody wrote it down, and then without a date",
-     "Every time is a stop for the Tab key: 17 stops before the button for more"
+     "What comes next is only known because a colleague wrote it down",
+     "A bill from July is almost four screens down"
     ],
     "verdict": "ship",
     "openIssues": [
      "Many Tab stops, because each time is a button with the exact date"
     ],
     "tested": {
-     "goals": 8,
-     "reached": 8,
-     "presses": 0.3,
+     "goals": 14,
+     "reached": 12,
+     "presses": 0.6,
      "wrongTurns": 0,
-     "firstPressRight": 8,
-     "ease": 5.8,
+     "firstPressRight": 12,
+     "ease": 5.6,
      "byWidth": {
       "390": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 0.3,
+       "goals": 7,
+       "reached": 6,
+       "presses": 0.6,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5.5
+       "firstPressRight": 6,
+       "ease": 5.4
       },
       "1280": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 0.3,
+       "goals": 7,
+       "reached": 6,
+       "presses": 0.6,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 6
+       "firstPressRight": 6,
+       "ease": 5.7
       }
      }
     }
    },
    "next-above-past": {
-    "feel": "The Now line makes sense at once. It is the only list that gives a clear answer about what is still to come.",
+    "feel": "The Now line makes sense at once. The nearest task stands right above it, with a button to finish it.",
     "easy": [
-     "The next delivery with day, hour and days to go, without a press",
-     "Finishing a call writes it into the past, with Undo",
-     "All of it worked with the keyboard alone"
+     "The next call, with its hour and \"in 8 minutes\", is found without a press at both widths",
+     "Finishing, moving and cancelling each have Undo"
     ],
     "hard": [
-     "On a phone the past starts in the lower half of the screen",
-     "The nearest event is at the bottom of the upper list, which needs a moment"
+     "On a phone the delivery is below the first screen, because the plans come first",
+     "No place for a plain remark: only the outcome of something finished"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 8,
-     "reached": 8,
-     "presses": 0.3,
-     "wrongTurns": 0,
-     "firstPressRight": 8,
-     "ease": 5.9,
+     "goals": 14,
+     "reached": 10,
+     "presses": 0.4,
+     "wrongTurns": 2,
+     "firstPressRight": 10,
+     "ease": 4.7,
      "byWidth": {
       "390": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 0.3,
-       "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5.5
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.4,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 4.3
       },
       "1280": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 0.3,
-       "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 6.3
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.4,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 5.1
       }
      }
     }
    },
    "repeats-folded": {
-    "feel": "Calm. 64 events read like 17, and the stop between 35 location updates is still the first thing seen.",
+    "feel": "Calm. 64 events read like 17, and the one delay stands out between the location updates.",
     "easy": [
-     "The delay stands alone between two groups of location updates",
-     "A group opens in place and closes with the same press",
-     "An open group stays open while new events arrive"
+     "The delay is on the first screen at both widths",
+     "A group opens in place, and the focus goes on to the entries that were added"
     ],
     "hard": [
      "With the switch off, the delay is pushed far below the first screen",
-     "What is still to come is only in a note"
+     "What comes next is only in a note"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 8,
-     "reached": 8,
-     "presses": 0.3,
+     "goals": 14,
+     "reached": 10,
+     "presses": 0.1,
      "wrongTurns": 0,
-     "firstPressRight": 8,
-     "ease": 6,
+     "firstPressRight": 10,
+     "ease": 4.5,
      "byWidth": {
       "390": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 0.3,
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.1,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 6
+       "firstPressRight": 5,
+       "ease": 4.3
       },
       "1280": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 0.3,
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.1,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 6
+       "firstPressRight": 5,
+       "ease": 4.7
       }
      }
     }
    },
    "several-kinds-in-tabs": {
-    "feel": "Quick for one kind of thing. You land at the same date after changing the tab, and a thin line says so.",
+    "feel": "The quickest way into the past: one press, and the right kind of event from March to December is on one or two screens.",
     "easy": [
-     "One press on Money brings payments from November to July onto one screen",
-     "The month list shows how many events each month has"
+     "The bill from July and \"5 days late\" took one press on Money, without scrolling",
+     "After a change of tab a thin line says where you were"
     ],
     "hard": [
-     "One question that touches two kinds needs two tabs",
+     "What comes next is only in a note",
      "At 390 px the Files tab is half cut off and its count is hidden"
     ],
     "verdict": "ship",
     "openIssues": [],
     "tested": {
-     "goals": 8,
-     "reached": 8,
-     "presses": 0.5,
+     "goals": 14,
+     "reached": 10,
+     "presses": 0.1,
      "wrongTurns": 0,
-     "firstPressRight": 8,
-     "ease": 5.9,
+     "firstPressRight": 10,
+     "ease": 5.1,
      "byWidth": {
       "390": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 0.5,
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.1,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5.8
+       "firstPressRight": 5,
+       "ease": 5
       },
       "1280": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 0.5,
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.1,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 6
+       "firstPressRight": 5,
+       "ease": 5.1
       }
      }
     }
@@ -1360,12 +1571,12 @@
    "horizontal-timeline": {
     "feel": "Shows the rhythm of a customer in one picture. Good for dates and gaps, poor for detail.",
     "easy": [
-     "Past, today and planned are told apart at once",
-     "The year view shows the quiet months without reading"
+     "The next delivery and its date are seen at once at 1280 px",
+     "The July payment took two presses: Year, then its label"
     ],
     "hard": [
-     "Small events are left out, so it cannot say what happened last",
-     "On a phone it is a row of dots, read one card at a time"
+     "The gap over Christmas can be seen, but not why it is there",
+     "At 390 px the July payment took 7 presses, through joined dots"
     ],
     "verdict": "ship-with-caveats",
     "openIssues": [
@@ -1373,41 +1584,84 @@
      "Labels near Today cover parts of the Today line in the quarter view"
     ],
     "tested": {
-     "goals": 8,
-     "reached": 6,
-     "presses": 0.8,
-     "wrongTurns": 0,
-     "firstPressRight": 6,
-     "ease": 5,
+     "goals": 14,
+     "reached": 10,
+     "presses": 0.9,
+     "wrongTurns": 1,
+     "firstPressRight": 10,
+     "ease": 4.8,
      "byWidth": {
       "390": {
-       "goals": 4,
-       "reached": 3,
-       "presses": 1,
-       "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 4.5
+       "goals": 7,
+       "reached": 5,
+       "presses": 1.3,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 4.3
       },
       "1280": {
-       "goals": 4,
-       "reached": 3,
-       "presses": 0.5,
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.4,
        "wrongTurns": 0,
-       "firstPressRight": 3,
-       "ease": 5.5
+       "firstPressRight": 5,
+       "ease": 5.3
+      }
+     }
+    }
+   },
+   "waiting-times": {
+    "feel": "Answers \"why did it take so long?\" straight away. The idea held up: no other option could name the longest wait and who it was for.",
+    "easy": [
+     "7 days, waiting for us: read without a press at both widths",
+     "Whose turn it is stands on top with the button for it",
+     "A wrong wait is corrected in two presses, and the sum follows"
+    ],
+    "hard": [
+     "One case at a time: the deposit and the trip needed the list of cases first, and an older order is not in it",
+     "It says since when we are awaited, not by when it must be done"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "It is only as true as the statuses behind it",
+     "The demo opens on a complaint. The order the other options show is in the list of cases"
+    ],
+    "tested": {
+     "goals": 14,
+     "reached": 10,
+     "presses": 0.7,
+     "wrongTurns": 2,
+     "firstPressRight": 10,
+     "ease": 4.6,
+     "byWidth": {
+      "390": {
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.7,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 4.4
+      },
+      "1280": {
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.7,
+       "wrongTurns": 1,
+       "firstPressRight": 5,
+       "ease": 4.7
       }
      }
     }
    },
    "one-thing-many-histories": {
-    "feel": "Links do real work: one press from an event to the full story of its order, and one press back to the same place.",
+    "feel": "The links do real work: one press from an event to the full story of its order, and one press back to the same place.",
     "easy": [
      "Putting a wrongly filed email right: search, tick, untick, save, and Undo stays in the line",
      "After a jump the event is tinted and in view"
     ],
     "hard": [
-     "The delay is missing on the customer's timeline until you follow the link",
-     "At 390 px the first screen holds 5 events; the plain list holds 8"
+     "The delay is not on the customer's timeline until you follow the link to the order",
+     "At 390 px Change often drops to a line of its own, so few events fit on a screen"
     ],
     "verdict": "ship-with-caveats",
     "openIssues": [
@@ -1415,28 +1669,28 @@
      "The row of links stands under every event, also under those with one owner"
     ],
     "tested": {
-     "goals": 8,
-     "reached": 8,
-     "presses": 0.5,
+     "goals": 14,
+     "reached": 10,
+     "presses": 0.3,
      "wrongTurns": 0,
-     "firstPressRight": 8,
-     "ease": 5.3,
+     "firstPressRight": 10,
+     "ease": 4.4,
      "byWidth": {
       "390": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 0.5,
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.3,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5
+       "firstPressRight": 5,
+       "ease": 4.1
       },
       "1280": {
-       "goals": 4,
-       "reached": 4,
-       "presses": 0.5,
+       "goals": 7,
+       "reached": 5,
+       "presses": 0.3,
        "wrongTurns": 0,
-       "firstPressRight": 4,
-       "ease": 5.5
+       "firstPressRight": 5,
+       "ease": 4.6
       }
      }
     }
@@ -1444,39 +1698,44 @@
   },
   "best": [
    {
-    "for": "People ask what is still to come",
+    "for": "People ask what to do next",
     "option": "next-above-past",
-    "why": "The only option that gave day, hour and days to go without a press at both widths. The plain vertical timeline did not answer it, and four others had it only in a note."
+    "why": "The only one that gave the next task with its hour and a button to finish it, without a press at 1280 and 390 px. In four others it was only in a note, in the plain timeline not at all."
    },
    {
     "for": "Reading what happened, on any screen",
     "option": "vertical-timeline",
-    "why": "Last event and delay found with 0 presses at 1280 and 390 px, with the least to build."
+    "why": "Delivery, deposit and delay were found with 0 presses at both widths, all on the first screen, with the least to build."
    },
    {
     "for": "A team that leaves remarks on a record",
     "option": "newest-first-with-notes",
-    "why": "Notes and emails stand out as cards, and a note was added with the keyboard alone."
+    "why": "The only one where word could be left for a colleague: 2 presses and the typing, at both widths."
+   },
+   {
+    "for": "Finding one kind of thing in a long history",
+    "option": "several-kinds-in-tabs",
+    "why": "The bill from July took 1 press and no scrolling. The lists needed 1 or 2 presses and 2 to 5 screens of scrolling."
    },
    {
     "for": "Histories full of automatic updates",
     "option": "repeats-folded",
-    "why": "64 events took 17 lines, and the one delay stayed visible on the first screen."
+    "why": "64 events took 17 lines, and the one delay stayed on the first screen at both widths."
    },
    {
-    "for": "Looking up one kind of thing in a long history",
-    "option": "several-kinds-in-tabs",
-    "why": "One press on Money put the payments from November to July on one screen. A question about two kinds took two presses."
+    "for": "Explaining why something took so long",
+    "option": "waiting-times",
+    "why": "The only one that answered the hard goal: 7 days, waiting for us, without a press. In all others the dates had to be compared, and nobody was named."
    },
    {
-    "for": "Seeing gaps, dates and plans on a wide screen",
+    "for": "Seeing dates, gaps and plans on a wide screen",
     "option": "horizontal-timeline",
-    "why": "The next delivery and its date were seen without a press at 1280 px. At 390 px the hard goal took 3 presses, the most of all."
+    "why": "At 1280 px the next delivery took 0 presses and the July payment 2. At 390 px the same payment took 7."
    },
    {
     "for": "One event that belongs to several records",
     "option": "one-thing-many-histories",
-    "why": "One press went from an event to the order it belongs to, and Back returned to the same event."
+    "why": "One press went from the delivery to its order, where the delay was, and one press back to the same event."
    }
   ],
   "fixed": [
@@ -1563,6 +1822,72 @@
     "severity": "minor",
     "what": "The last press offered 8 earlier events when 7 were left",
     "fix": "The button gives the real number"
+   },
+   {
+    "option": "newest-first-with-notes",
+    "severity": "major",
+    "what": "Text typed while editing a note was lost when the list was drawn again, for example after changing the filter",
+    "fix": "The text is kept until Save or Cancel"
+   },
+   {
+    "option": "newest-first-with-notes",
+    "severity": "minor",
+    "what": "Ctrl or Cmd+Enter did nothing while editing, the menu stayed on a card being edited, and it said \"Edit note\" for a call",
+    "fix": "The keys save, the menu is away while editing, and it names what it edits"
+   },
+   {
+    "option": "newest-first-with-notes",
+    "severity": "minor",
+    "what": "After pressing Call, typing went nowhere; and the exact time opened away from its button when the empty box folded up",
+    "fix": "The cursor goes back into the box, and the box folds before anything opens"
+   },
+   {
+    "option": "next-above-past",
+    "severity": "major",
+    "what": "Something could be planned for an hour that had passed, and was late at once",
+    "fix": "\"That time has passed. Pick a later one\""
+   },
+   {
+    "option": "next-above-past",
+    "severity": "minor",
+    "what": "The error stayed while the missing text was typed, a very long text filled a phone screen, \"in 1 hours\", and a payment asked what came out of it",
+    "fix": "The error goes on typing, 120 characters at most, right plural, no question after a payment"
+   },
+   {
+    "option": "several-kinds-in-tabs",
+    "severity": "minor",
+    "what": "Choosing the last month in Files left half an event above its heading, and \"You were at\" had a cut-off line over it",
+    "fix": "Enough room under the list, and the line stands right under the bar"
+   },
+   {
+    "option": "waiting-times",
+    "severity": "minor",
+    "what": "In the customer view a finished wait read \"5 days We send the 4 missing screws\"",
+    "fix": "\"5 days to send the 4 missing screws\""
+   },
+   {
+    "option": "waiting-times",
+    "severity": "minor",
+    "what": "At 390 px four parts of the sum were too narrow and \"10 days\" broke in two",
+    "fix": "Four parts stand two by two"
+   },
+   {
+    "option": "one-thing-many-histories",
+    "severity": "minor",
+    "what": "At 390 px Change stood a little to the right of the text when it had a line of its own",
+    "fix": "It lines up with the text"
+   },
+   {
+    "option": "horizontal-timeline",
+    "severity": "minor",
+    "what": "At 390 px the buttons were lower than the choice of scale beside them",
+    "fix": "Both have the same height"
+   },
+   {
+    "option": "vertical-timeline",
+    "severity": "minor",
+    "what": "After Try again the keyboard focus was lost, and the focus ring of Show less lay over the time",
+    "fix": "The focus goes to the title, and there is room for the ring"
    }
   ]
  }

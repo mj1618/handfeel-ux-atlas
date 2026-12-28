@@ -8,8 +8,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Marketplaces where people choose a product first and only want to check who sells it.
 - Avoid when: People come to a shop on purpose, follow makers, or arrive from a link to the shop.
-- Gains: The product and its buy button stay on the screen; Shows the reviews of this very thing first; Says what else fits in the same parcel, and what that adds to delivery; Needs no work from the seller
-- Costs: Room for a few things only: a full shop page is still needed; No address of its own that a seller can share; On a phone it covers the product
+- Gains: The product and its buy button stay on the screen; Shows the reviews of this very thing first; Says what else fits in the same parcel, and what that adds to delivery; Needs no work from the seller; Everything for sale opens in the same panel, two in a row
+- Costs: Only the newest and the lowest review, never all of them, so a full page is still needed; No address of its own that a seller can share; On a phone it covers the product
 - Seen in: eBay: score and number of ratings of the seller stand on the product page
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/seller-panel-on-product-page.html (add `?state=away`, `?state=sold-out`, `?state=new`, `?state=closed`, `?state=renamed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/storefront/seller-shop-pages/previews/seller-panel-on-product-page-phone.jpg)
@@ -21,9 +21,9 @@ Rebuild it with the product's own components. Not tested yet.
 3. Panel at the right, 440 px, full height. Head: logo, name, one line, Close
 4. Three figures: rating, share sent on time, years
 5. Newest and lowest review, with a switch This lamp or Whole shop
-6. "Fits in the same parcel, +$4 delivery each": four small things with Add, and a line with the number of things, delivery and total
+6. "Fits in the same parcel, +$4 delivery each": four small things with Add, and a line with the number of items, delivery and total
 7. Closed parts: Delivery and returns, Repairs and made to order, Who makes them
-8. Foot that stays: Ask a question, Open the whole shop
+8. Foot that stays: Ask a question, See all 48 items
 
 ## Flow
 
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. The product moves to the left and stays usable. The panel opens beside it.
 3. Read the three figures and the lowest review.
 4. Add the lamp, or a small thing for the same parcel. The line below shows the new delivery cost.
-5. Close, or open the whole shop.
+5. Close, or press "See all 48 items": the list opens in the same panel, with kinds, search and order.
 
 ## Behaviour
 
@@ -39,11 +39,14 @@ Rebuild it with the product's own components. Not tested yet.
 - It does not darken or block the page. The row keeps a coloured outline while its panel is open
 - This lamp is chosen when the product has reviews with words, otherwise the whole shop is shown
 - The small things are parts and shades in stock first, then best sellers. Never the product itself
-- The first thing costs $12 to send, each further one $4, and from $250 delivery is free. The line changes with each Add
+- The first item costs $12 to send, each further one $4, and from $250 delivery is free. The line changes with each Add
 - Pressing the name of a small thing changes the product at the left, and the panel stays
 - Under 1000 px the panel lies over the product as a window, and on a phone as a sheet from below
 - Ask a question opens a window with a subject (the shop, a service or one product) and one text box, and says how fast the shop usually answers. Pressed at a product or service, the subject is already filled in. Sending empty shows "Write your question first" and keeps the window open
 - The answer of the shop stands directly under the review it belongs to
+- The basket opens at the side with the items, delivery, total, the dates it leaves and arrives, and Go to checkout
+- "See all 48 items" swaps the content of the panel for a list in two columns, with "Back to the seller" on top. Pressing a name changes the product at the left, and the list keeps its kind and its place
+- Ask a question has the product at the left already chosen as its subject
 
 ## States
 
@@ -62,7 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-A sheet that comes up from below over the product. It is pulled down or closed with the cross. Price and Add to basket stay in a bar at the bottom of the product page.
+A sheet that comes up from below over the product, with its name and cross always on top. It is pulled down or closed with the cross. Pressing a product in the list closes the sheet and shows that product. Price and Add to basket stay in a bar at the bottom of the product page.
 
 ## Accessibility
 

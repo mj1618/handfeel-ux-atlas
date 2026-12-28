@@ -4,12 +4,12 @@
 Each service has a row of 90 daily bars; press a day to read what went wrong.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Buyers, auditors and customers with a contract who want to know how reliable you are.
 - Avoid when: It is the first page people reach during a problem, or you have measured for less than about a month.
 - Gains: Shows the whole record at one look, which is easier to trust than a claim; Repeated trouble with one service stands out; Fills itself from monitoring; Every bad day explains itself
-- Costs: A problem of 24 minutes looks like a lost day; A percentage needs the rule behind it; Bars are too thin for a finger on a phone; Little help to somebody who has trouble now
+- Costs: A problem of 24 minutes looks like a lost day; A percentage needs the rule behind it; On a phone only 30 days fit: anything older needs a second press; Little help to somebody who has trouble now
 - Seen in: GitHub Status, Statuspage, Slack Status (as month calendars)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/uptime-history-page.html (add `?state=day-open`, `?state=thirty-days`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/uptime-history-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/status-pages/previews/uptime-history-page-phone.jpg)
@@ -17,13 +17,13 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title and the period; 30 or 90 days and CSV at the right
-2. If something is wrong now: one red line with a link
+2. If something is wrong now: one red box with the expected end, "Read all 3 updates" and "Follow this problem"
 3. One row for each service: name (210 px), a strip of bars, the percentage with the lost time below it
 4. Under the strips: first day, "Press a day to see what happened", Today
 5. Key: No problems, Slow, Partly down, Down, Planned work, Not measured yet
 6. How we count, in two sentences
 7. "Days with problems": every bad day as a line with date, title, service and length
-8. Next planned work
+8. One line for the next planned work, which opens to everything planned
 
 ## Flow
 
@@ -42,9 +42,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Lost uptime is every minute in which the service was down or partly down in any region. Slow minutes and planned work do not count, but are shown. The percentage has two decimals and is rounded down, never up
 - Under the percentage: minutes down, otherwise minutes slow, otherwise "No problems"
 - A press within 3 px of a problem day takes that day (16 px with a finger)
-- Pressing the same day again closes it. One day is open at a time
+- Pressing the same day again closes it and keeps the focus on the strip. One day is open at a time
 - Changing the period keeps the open day if it is still in view
 - The current problem counts up to this minute and is listed as "so far"
+- Get updates: email, then what to hear about. Opened from a problem it offers "Only this problem, until it is solved" and has chosen it; opened from the header, "Every service" is chosen. Third choice: only the services you pick, at least one
 
 ## States
 
@@ -92,3 +93,11 @@ Starts with 30 days. Name and percentage stand above a strip of 44 px. A finger 
 - [Overall status with component list](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/overall-status-with-component-list.md): One sentence says how things are; below it, a line for each service with its state.
 - [Year planner](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+
+## Tested by agents, not by people
+
+- Feel: You see the October day at once and one press explains it. For today it is only a red box above a chart.
+- Reached 10 of 10 goals, 1.1 presses on average, ease 5 of 7
+- Easy: The bad day of this service is visible before any press; Arrows in the panel, or Page Up and Page Down, jump from problem to problem; The keyboard reaches every day
+- Hard: On a phone it opens with 30 days, so a problem from October is not there until 90 days is pressed; What to tell customers is only in the updates; Planned work is one line at the very end
+- Verdict: ship

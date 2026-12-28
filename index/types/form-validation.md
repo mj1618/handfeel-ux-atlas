@@ -98,10 +98,10 @@ agent-driven browser session, same goals on every option, 2026-12-28. Tests were
 - Best for A long form, or one with parts that fold: **Error summary with links**. Three faults, one in a closed part, were cleared and saved in five presses at both widths, and none was missed. The list and Next one do the searching that inline messages leave to you.
 - Best for A new password, or one value with several rules: **Requirements checklist**. Every goal was reached with at most two presses and an ease of 7. Two missed rules were solved with one new value, because each said what was missing.
 - Best for An amount, date or quantity that is odd but possible: **Non-blocking warning**. One press to change it or to keep it, and letters or a value over the limit had no way past.
-- Best for Two answers that must agree, such as start and end date: **Cross-field validation**. Swapping the dates took one press and could be undone. Three clashes took four presses at both widths, Create included.
+- Best for Two answers that must agree, such as start and end date: **Cross-field validation**. Swapping the dates took one press. Three clashes took four presses at both widths, Create included.
 - Best for Sending many invoices or payments at once: **Partial submit with held rows**. One press sent all but the odd ones. The three odd ones needed four more presses and stopped nobody else.
-- Best for Staff adding customers, contacts or tickets that may exist already: **Duplicate check while creating**. Two presses ended with one record instead of two. No other option here notices that a well-formed entry is already on file.
-- Best for Invoices, orders or cases started before every answer is known: **Save as draft, required to send**. The draft was saved with two gaps and a wrong email. The inline form refused to save until every field was right.
+- Best for Staff adding customers, contacts or tickets that may exist already: **Duplicate check while creating**. Two presses ended with one record instead of two, and a match that came too late was named after saving. No other option here notices that a well-formed entry is already on file.
+- Best for Invoices, orders or cases started before every answer is known: **Save as draft, required to send**. The draft was saved with two gaps, and with a wrong email, in one press. The inline form refused to save until every field was right.
 
 Goals:
 1. Something about what I put in is off. What is it, and what am I meant to do?
@@ -112,13 +112,13 @@ Goals:
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Inline validation on blur | 5/5 | 2.4 | 4/5 | 6.4 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
-| Error summary with links | 5/5 | 2.2 | 5/5 | 6.6 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
-| Duplicate check while creating | 5/5 | 2.2 | 5/5 | 6.4 | 5/5 | 2.2 | 5/5 | 6.4 | 0 |
+| Inline validation on blur | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6.4 | 0 |
+| Error summary with links | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6.6 | 0 |
+| Duplicate check while creating | 5/5 | 2 | 5/5 | 6.6 | 5/5 | 2 | 5/5 | 6.6 | 0 |
 | Requirements checklist | 5/5 | 1.2 | 5/5 | 7 | 5/5 | 1.2 | 5/5 | 7 | 0 |
-| Non-blocking warning | 5/5 | 1.6 | 5/5 | 6.8 | 5/5 | 1.8 | 5/5 | 6.8 | 0 |
-| Save as draft, required to send | 5/5 | 2.6 | 5/5 | 7 | 5/5 | 2.6 | 5/5 | 6.8 | 0 |
-| Cross-field validation | 5/5 | 1.8 | 5/5 | 6.8 | 5/5 | 2.2 | 5/5 | 6.6 | 0 |
+| Non-blocking warning | 5/5 | 1.6 | 5/5 | 6.8 | 5/5 | 1.6 | 5/5 | 6.8 | 0 |
+| Save as draft, required to send | 5/5 | 2.4 | 5/5 | 7 | 5/5 | 2.4 | 5/5 | 7 | 0 |
+| Cross-field validation | 5/5 | 2 | 5/5 | 6.8 | 5/5 | 2 | 5/5 | 6.8 | 0 |
 | Partial submit with held rows | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6.4 | 0 |
 
 ## Often used with it

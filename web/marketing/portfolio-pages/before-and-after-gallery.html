@@ -362,8 +362,10 @@
   app.addEventListener('keydown', (e) => { const f = e.target.closest('[data-ba]'); if (!f || !/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return; e.preventDefault(); f.value = +f.value + (/Right|Up/.test(e.key) ? 10 : -10); f.dispatchEvent(new Event('input', { bubbles: true })); });
   app.addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (!b || b.dataset.way === way) return; way = b.dataset.way; draw(); $(`[data-way="${way}"]`).focus({ preventScroll: true }); });
   const set = (s) => { way = s === 'side-by-side' ? 'both' : 'slide'; show(s === 'project-open' ? 'garden' : null, { push: false, focus: false }); };
-  document.addEventListener('ui:state', () => set(ui.state));
-  set(ui.state); /* the address of a project opens that project */ if ((ui.state === 'default' || !ui.state) && SHOWN.some((p) => '#' + p.id === location.hash)) show(location.hash.slice(1), { push: false, focus: false });
+  /* the address of a project opens that project */
+  const came = location.hash, arrive = () => { set(ui.state); if (ui.state !== 'default' || location.hash !== came) return; if (SHOWN.some((p) => '#' + p.id === came)) show(came.slice(1), { push: false, focus: false }); };
+  document.addEventListener('ui:state', arrive);
+  arrive();
 }
 </script>
 </body>

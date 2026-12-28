@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - Theme and text size are kept per device, language and formats per account
 - Apply the theme before the first paint, or a white page flashes in the dark
 - If saving fails the look stays for now, and the top says “Not saved on your account” with Try again
+- The three menus stand beside each other only while the chosen text size leaves room for the whole format. Otherwise they wrap
 
 ## States
 
@@ -90,9 +91,9 @@ Themes stand in rows, picture left and name right. Text sizes and row heights ar
 
 ## Tested by agents, not by people
 
-- Feel: You look, press, and the page is already like that. Undo is always in sight.
-- Reached 9 of 9 goals, 1 presses on average, ease 6.8 of 7
-- Easy: No names to understand, only pictures to compare; A wrong language is one press away from being right again
-- Hard: On a phone it takes long scrolling to reach the language
+- Feel: One press and the page is dark. Nothing to read, nothing to save.
+- Reached 2 of 10 goals, 0.2 presses on average, ease 2.2 of 7
+- Easy: The pictures show what you get before you press; Undo stays in sight, also after a change of language
+- Hard: Nothing goes dark by the clock: System follows the device, and only that; On a phone the Saved chip stays over the page while you scroll
 - Still open: The message for a failed save is described in the text, and the demo does not show it
 - Verdict: ship

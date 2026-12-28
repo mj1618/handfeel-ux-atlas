@@ -22,7 +22,7 @@
   .back { margin: -8px 0 8px -12px; }
   .part { margin-top: 28px; } .part > h2 + * { margin-top: 10px; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; } .pair h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .pair ul { margin: 0; padding: 0; list-style: none; } .pair li { padding: 10px 0; border-bottom: 1px solid var(--line); text-wrap: pretty; } .pair li small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; margin-top: 1px; }
-  .rows { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line-press); } .rows > li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 14px; align-items: center; padding: 14px 0; min-height: 68px; } .rows > li + li { border-top: 1px solid var(--line); } .rows > li > .ui-icon { color: var(--text-muted); align-self: start; margin-top: 2px; } .rows > li > .ui-icon.is-good { color: var(--good); } .rows b { font-weight: var(--fw-medium); } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .rows progress { margin-top: 8px; max-width: 280px; }
+  .rows { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line-press); } .rows > li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 14px; align-items: center; padding: 14px 0; min-height: 68px; } .rows > li + li { border-top: 1px solid var(--line); } .rows > li > .ui-icon { color: var(--text-muted); align-self: start; margin-top: 2px; } .rows > li > .ui-icon.is-good { color: var(--good); } .rows b { font-weight: var(--fw-medium); } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; } .rows progress { width: 120px; }
   .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: 28px; }
   .ask { display: grid; gap: var(--sp-5); max-width: 400px; margin-top: 24px; }
   .linkish { justify-self: start; padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-13); line-height: 20px; cursor: pointer; }
@@ -30,7 +30,7 @@
   .days { margin: 24px 0 0; } .days b { font-weight: var(--fw-medium); }
   .owner { margin-top: 24px; } .owner .ui-field { margin-top: 12px; max-width: 320px; } .owner .acts { margin-top: 12px; }
   .big { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface-2); margin-bottom: 14px; } .big.is-good { color: var(--good); }
-  @media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 24px; } .rows > li { grid-template-columns: 20px minmax(0, 1fr); } .rows > li > .ui-btn { grid-column: 2; justify-self: start; margin-top: 10px; } .acts > .ui-btn { flex: 1 1 100%; } .ask { max-width: none; } }
+  @media (max-width: 640px) { .pair { grid-template-columns: minmax(0, 1fr); gap: 24px; } .rows > li { grid-template-columns: 20px minmax(0, 1fr); align-content: start; } .rows > li > .ui-btn { grid-column: 2; justify-self: start; margin-top: 10px; } .rows progress { grid-column: 2; width: 100%; max-width: 280px; margin-top: 10px; } .acts > .ui-btn { flex: 1 1 100%; } .ask { max-width: none; } }
 </style>
 </head>
 <body>
@@ -47,7 +47,7 @@
   let at = 'options', data = 'no', done = 0, quiet = false, owner = ui.state === 'only-owner', timer = 0;
   const show = (html, focus = true) => { id('page').innerHTML = html; scrollTo(0, 0); if (focus) $('h1').focus({ preventScroll: true }); };
   const file = () => data === 'no' ? `<li>${I('download')}<div><b>Take a copy of your data</b><small>Your profile, notes and messages in one ZIP file. Takes about a minute.</small></div><button class="ui-btn" type="button" id="get">Prepare copy</button></li>`
-    : data === 'making' ? `<li>${I('download')}<div><b>Preparing your copy</b><small id="far">You can carry on. We also email it to you.</small><progress class="ui-progress" max="100" value="${done}" aria-label="Preparing your copy" id="prog" tabindex="-1" style="outline:0"></progress></div><span></span></li>`
+    : data === 'making' ? `<li>${I('download')}<div><b>Preparing your copy</b><small id="far">You can carry on. We also email it to you.</small></div><progress class="ui-progress" max="100" value="${done}" aria-label="Preparing your copy" id="prog" tabindex="-1" style="outline:0"></progress></li>`
     : `<li>${I('check-circle').replace('class="ui-icon', 'class="is-good ui-icon')}<div><b>Your copy is ready</b><small>olivia-bennett.zip, 24 MB. Also sent to ${MAIL}.</small></div><button class="ui-btn" type="button" id="load">Download</button></li>`;
   function options(focus) {
     at = 'options';
@@ -66,7 +66,7 @@
     id('rows').innerHTML = file() + `<li>${I(quiet ? 'check-circle' : 'bell').replace('class="ui-icon', quiet ? 'class="is-good ui-icon' : 'class="ui-icon')}<div><b>${quiet ? 'All emails are off' : 'Too many emails?'}</b><small>${quiet ? 'You keep your account and hear from us only about sign-in.' : 'Turn them all off and keep your account.'}</small></div><button class="ui-btn" type="button" id="mute">${quiet ? 'Turn back on' : 'Turn off emails'}</button></li>`;
     if (tall && data !== 'no') $('#rows > li').style.minHeight = tall + 'px';
     if (id('get')) id('get').onclick = () => { data = 'making'; done = 0; rows(); id('prog').focus(); ui.say('Preparing your copy'); go(); };
-    if (id('load')) id('load').onclick = () => ui.toast('olivia-bennett.zip is downloading');
+    if (id('load')) id('load').onclick = () => ui.toast('olivia-bennett.zip is downloading', { at: 'top' });
     id('mute').onclick = () => { quiet = !quiet; rows(); id('mute').focus(); ui.say(quiet ? 'All emails are off' : 'Emails are back on'); };
   }
   function go() { clearInterval(timer); timer = setInterval(() => { done += 4; if (id('prog')) id('prog').value = done; if (done >= 100) { clearInterval(timer); data = 'ready'; if (at === 'options') { const had = document.activeElement?.id; rows(); if (had) id(had === 'prog' ? 'load' : had)?.focus(); } ui.say('Your copy is ready to download'); } }, 160); }

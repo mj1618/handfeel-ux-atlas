@@ -3,7 +3,7 @@
 
 Type two letters to find one of many companies, or pick a starred or recent one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Accountants, agencies, support teams and groups with more than about ten workspaces.
@@ -33,7 +33,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Searches name and town. Every word typed must be in there somewhere, with the hits in bold.
-- Order of results: name starts with it, a word in the name starts with it, the town starts with it, then the rest.
+- Order of results: name starts with it, a word in the name starts with it, the town starts with it, then the rest. Among equals: starred and recent first, the one you are in last.
 - Equal names stand together, and the second line tells them apart.
 - Companies you may not open are found too, with Ask for access. Enter sends the request and the row says so.
 - Changing puts the company you left on top of Last opened, unless it is starred, so going back is two presses.
@@ -86,11 +86,12 @@ The panel is a sheet over most of the screen, with the field on top and rows of 
 - [Workspace picker page](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/picker-page.md): After sign-in, a full page asks which company to open.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- [Switcher with All workspaces](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
 
 ## Tested by agents, not by people
 
-- Feel: As quick with 64 as with four. Starred and recent ones cover most moves, letters do the rest.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 6.4 of 7
-- Easy: Letters of the name and the town together find one of two twins; What waits in each company is shown beside it; A company without access is found and can be asked for
-- Hard: More to read than a short list when there are only a few; Going back is not the first row when something is starred
+- Feel: As quick with 64 as with four. Recent and starred ones cover most moves, letters do the rest.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.6 of 7
+- Easy: Part of the name is enough, and the one you are in comes last; What waits in each company stands beside it; A company without access is found and can be asked for
+- Hard: More to read than a short list when there are only a few; Enter without typing opens the first starred one, not the last one
 - Verdict: ship

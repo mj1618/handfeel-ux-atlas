@@ -36,7 +36,7 @@
     .side { display: none; } .body { overflow: visible; }
     .bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
     .pg { padding: 20px 16px 40px; }
-    .pg .ui-table--reflow tbody tr { padding-inline: 0; }
+    .pg .ui-table--reflow tbody tr { padding-inline: 0; column-gap: 0; } .pg .ui-table--reflow :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; }
     .draft { flex-wrap: wrap; } .draft .ui-field { flex: 1 0 100% !important; }
   }
   /* ---- this option ---- */
@@ -53,7 +53,7 @@
   .rail li.is-held { z-index: 2; } .rail li.is-held .rail__go { box-shadow: var(--shadow); background: var(--surface); cursor: grabbing; }
   .side .co { display: grid; padding: 4px 8px 0; } .side .co small { color: var(--text-muted); font-size: var(--fs-13); }
   .bar__go { flex: 1; display: flex; align-items: center; gap: 16px; min-width: 0; min-height: 48px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; text-align: left; cursor: pointer; }
-  .bar__go .ui-two { flex: 1; } .bar__go .ui-two > :first-child { font-weight: var(--fw-strong); } .bar__go > .ui-icon { flex: none; } .bar__pic { position: relative; flex: none; display: grid; } .bar .rail__n { top: -8px; right: -14px; box-shadow: 0 0 0 2px var(--surface); }
+  .bar__go .ui-two { flex: 1; } .bar__go .ui-two > :first-child { font-weight: var(--fw-strong); } .bar__go > .ui-icon { flex: none; } .bar__pic { position: relative; flex: none; display: grid; } .bar__pic:has(.rail__n) { margin-right: 10px; } .bar .rail__n { top: -8px; right: -14px; box-shadow: 0 0 0 2px var(--surface); }
   /* In the drawer nothing can be hovered, so every company is a row with its name */
   .drawer > .in { display: grid; align-content: start; height: 100%; overflow-y: auto; } .drawer .side { display: flex; border: 0; border-top: 1px solid var(--line); background: none; }
   .drawer .rail { display: grid; align-items: stretch; padding: 12px; border: 0; background: none; overflow: visible; } .drawer .rail li { display: block; width: auto; height: 52px; }
@@ -139,7 +139,7 @@ document.addEventListener('click', (e) => {
   if ('drop' in t.dataset) { delete drafts[app.co]; go(app.co); }
   if (t.dataset.say) ui.toast(t.dataset.say);
 });
-document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) drafts[app.co][e.target.name] = e.target.value; });
+document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) { drafts[app.co][e.target.name] = e.target.value; e.target.removeAttribute('aria-invalid'); } });
 document.addEventListener('submit', (e) => {
   if (!e.target.closest('[data-draft]')) return; e.preventDefault(); const d = drafts[app.co], sum = parseFloat(d.sum.replace(/[,$]/g, ''));
   const bad = !d.who.trim() ? 'who' : !(sum > 0) ? 'sum' : ''; if (bad) { const f = $(`#d-${bad}`); f.setAttribute('aria-invalid', true); f.focus(); return ui.toast(bad === 'who' ? 'Add the customer' : 'Add an amount above zero', { kind: 'bad' }); }

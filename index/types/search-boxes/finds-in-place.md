@@ -83,6 +83,7 @@ A magnifier in the header opens a bar over it: field, count, two arrows and a cr
 ## Also consider
 
 - [Live list filter](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/narrows-the-list.md): The list below gets shorter with every letter you type.
+- [File viewers, galleries and players](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers.md): Let someone look closely at a picture, document or recording without downloading it.
 
 ## Tested by agents, not by people
 

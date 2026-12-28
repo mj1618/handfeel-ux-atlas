@@ -31,7 +31,7 @@
   .hold { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   .you { display: grid; gap: 20px; align-content: start; padding: 24px; max-width: 480px; } .you .ui-btn--primary { justify-self: start; } .you .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-top: -8px; }
   .done { display: grid; gap: 20px; justify-items: start; padding: 32px 24px; } .done__t { display: flex; gap: 12px; align-items: flex-start; } .done__t > .ui-icon { flex: none; width: 28px; height: 28px; color: var(--good); } .done__t.is-off > .ui-icon { color: var(--text-muted); }
-  .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(440px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(440px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; } #forBox { margin-top: 8px; }
   @media (max-width: 760px) {
     .details { grid-template-columns: minmax(0, 1fr); } .held { border-right: 0; border-bottom: 1px solid var(--line); gap: 12px; }
   }
@@ -104,16 +104,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const field = (id, label, extra, err) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(you[id])}" ${extra}><p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span>${err}</span></p></div>`;
     const good = { name: () => you.name.trim().length > 1, mobile: () => you.mobile.replace(/\D/g, '').length >= 8, other: () => !you.forOther || you.other.trim().length > 1 };
     const check = (id) => { const i = document.getElementById(id), e = document.getElementById(`${id}-e`); if (!i) return true; const ok = good[id](); e.hidden = ok; ok ? i.removeAttribute('aria-invalid') : i.setAttribute('aria-invalid', true); i.toggleAttribute('aria-describedby', false); if (!ok) i.setAttribute('aria-describedby', `${id}-e`); return ok; };
-    function draw(ended) {
+    function draw() {
       const s = held, w = what(s);
-      box.innerHTML = `<div class="held"><div><h2 tabindex="-1">${text(s)}</h2><p class="hold" role="status">${ended ? 'We held it for 10 minutes. It is still free.' : `Held for you until ${nowText(10)}`}</p></div>
+      box.innerHTML = `<div class="held"><div><h2 tabindex="-1">${text(s)}</h2><p class="hold" role="status">Held for you until ${nowText(10)}</p></div>
         <ul class="facts">${facts(s).map(([i, , v]) => `<li>${icon(i)}<span>${esc(v)}</span></li>`).join('')}</ul><button class="ui-btn" type="button" id="change">${change}</button></div>
         <form class="you" novalidate>${moving ? `<p>You have <b>${low(text(booked))}</b>. It stays yours until you press the button below.</p>` : `${field('name', 'Name', 'autocomplete="name"', 'Enter your name')}${field('mobile', 'Mobile', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="0491 570 156"', 'Enter a mobile number, such as 0491 570 156')}
         <div class="ui-stack ui-stack--sm"><label class="ui-choice"><input class="ui-check" type="checkbox" id="forOther"${you.forOther ? ' checked' : ''}><span>This is for someone else</span></label><div id="forBox"${you.forOther ? '' : ' hidden'}>${field('other', 'Their name', '', 'Enter their name')}</div>
         ${earlier ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="early"${you.early ? ' checked' : ''}><span class="ui-choice__text"><span>Text me if something earlier comes free</span><span class="ui-small ui-muted">You keep this time until you accept another.</span></span></label>` : ''}</div>
         <div class="ui-field"><label class="ui-label" for="note">What is it about? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2">${esc(you.note)}</textarea></div>`}
         <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span>${moving ? 'Move to' : 'Book'} ${verb(s)}</span></button><p class="fine">${w.pay ?? `Pay ${w.price} on the day.`} Move or cancel for free until the day before.</p></form>`;
-      clearTimeout(timer); if (!ended) timer = setTimeout(() => { if (!box.hidden) { draw(true); say('We held this time for 10 minutes. It is still free.'); } }, 6e5);
+      /* only this line changes when the ten minutes are over: redrawing the form would take the cursor away */
+      clearTimeout(timer); timer = setTimeout(() => { if (!box.hidden) $('.hold', box).textContent = 'We held it for 10 minutes. It is still free.'; }, 6e5);
       $('#change').onclick = () => { held = null; back?.(s); show(pick, true); };
       const f = $('form', box);
       f.oninput = (e) => { const id = e.target.id; you[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (id === 'forOther') { $('#forBox').hidden = !you.forOther; if (you.forOther) $('#other').focus(); } if (e.target.getAttribute('aria-invalid')) check(id); };

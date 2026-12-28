@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline with waiting times</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .wrap p { margin: 0; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-4); }
+  .top > div:first-child { min-width: 0; }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  .tools { display: flex; flex-wrap: wrap; gap: var(--sp-2); min-width: 0; }
+  /* the sum: the total, then whose days they were */
+  .sum { display: flex; flex-wrap: wrap; border-block: 1px solid var(--line); }
+  .sum > * { flex: 1 1 0; min-width: 0; padding: var(--sp-3) var(--sp-4); font: inherit; text-align: left; color: inherit; background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; }
+  .sum > :first-child { flex-grow: 1.2; padding-left: 0; border-left: 0; }
+  .sum b { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .sum span { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .sum button { cursor: pointer; } .sum button:hover { background: var(--wash-1); }
+  .sum button[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 -2px 0 var(--accent); }
+  .sum button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .hint { margin-top: calc(var(--sp-2) * -1) !important; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  /* the line: a mark, what happened, and the time */
+  .tl { margin: 0; padding: 0; list-style: none; }
+  .tl > li { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; column-gap: var(--sp-3); padding-bottom: var(--sp-4); outline: 0; }
+  .tl > li::before { content: ""; position: absolute; left: 13px; top: 14px; bottom: -14px; width: 2px; background: var(--line); }
+  .tl > li:last-child::before { display: none; }
+  .tl > li:last-child { padding-bottom: 0; }
+  .mark { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 1px var(--line) inset, 0 0 0 3px var(--surface); color: var(--text-muted); }
+  .mark .ui-icon { width: 16px; height: 16px; }
+  .mark--warn { color: var(--warn); box-shadow: 0 0 0 1.5px var(--warn) inset, 0 0 0 3px var(--surface); }
+  .what { min-width: 0; padding-top: 4px; line-height: 20px; overflow-wrap: anywhere; }
+  .what small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .at { padding-top: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* a wait: a quiet band between two events. The line is dotted, because nothing happened */
+  .tl > .wait::before { width: 0; background: none; border-left: 2px dotted var(--line-field); top: -10px; bottom: 6px; }
+  .tl > .wait:first-child::before { top: 6px; }
+  .band { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); min-width: 0; min-height: 44px; padding: 6px 6px 6px var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); line-height: 20px; }
+  .band > div { flex: 1 1 200px; min-width: 0; padding: 6px 0; overflow-wrap: anywhere; }
+  .band b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .band small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .is-open .band { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-press); padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4); }
+  .is-marked .band { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .tl > li:not(.wait):focus-visible .what { box-shadow: 0 0 0 2px var(--accent); border-radius: var(--r-sm); }
+  .wait:focus-visible .band { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .do { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  @media (max-width: 640px) {
+    .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); }
+    .tools, .tools .ui-select { width: 100%; } .tools .ui-segment { flex: 1; } .tools .ui-segment > button { flex: 1; }
+    .sum > :first-child { flex: 1 0 100%; display: flex; align-items: baseline; gap: 6px; padding: var(--sp-3) 0; }
+    .sum button { padding: var(--sp-2) var(--sp-3); border-top: 1px solid var(--line); } .sum button:nth-child(2) { border-left: 0; }
+    .sum:has(> :nth-child(5)) button { flex-basis: 50%; } .sum:has(> :nth-child(5)) button:nth-child(4) { border-left: 0; } /* four parts stand two by two */
+    .tl > li:not(.wait) { grid-template-columns: 28px minmax(0, 1fr); } .tl > li:not(.wait) .at { grid-column: 2; padding-top: 0; } .tl > li:not(.wait) .mark { grid-row: 1 / 3; }
+    .is-open .do { width: 100%; } .is-open .do .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <div class="top">
+    <div><p class="ui-small ui-muted">Harbour Bakery</p><h1 id="h"></h1></div>
+    <div class="tools">
+      <span class="ui-select ui-select--sm"><select id="case" aria-label="Case or order"><option value="top">Loose table top</option><option value="o1048">Order #1048</option><option value="o1031">Order #1031</option></select></span>
+      <span class="ui-segment" role="group" aria-label="Who reads it" id="view"><button aria-pressed="true" data-value="us">Our view</button><button aria-pressed="false" data-value="them">Nina's view</button></span>
+    </div>
+  </div>
+  <div class="sum" id="sum" role="group" aria-label="Whose days they were"></div>
+  <p class="hint" id="hint" role="status"></p>
+  <ol class="tl" id="list" aria-label="What happened, newest first"></ol>
+</main>
+<div class="ui-menu ui-menu--sheet" id="whom" popover aria-label="Who was it waiting for?">
+  <div class="ui-menu__label">Who was it waiting for?</div>
+  <button class="ui-menu__item" role="menuitemradio" data-who="nina"><i data-ui-icon="check"></i><span>Nina</span></button>
+  <button class="ui-menu__item" role="menuitemradio" data-who="us"><i data-ui-icon="check"></i><span>Us</span></button>
+  <button class="ui-menu__item" role="menuitemradio" data-who="courier"><i data-ui-icon="check"></i><span>The courier</span></button>
+  <button class="ui-menu__item" role="menuitemradio" data-who="closed"><i data-ui-icon="check"></i><span>Nobody, we were closed</span></button>
+  <button class="ui-menu__item" role="menuitemradio" data-who="none"><i data-ui-icon="check"></i><span>Not known</span></button>
+</div>
+<!-- handfeel:component:end -->
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const NOW = '2026-12-28T14:52', BAND = 2; /* a wait gets a band from this many days on */
+  const WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const dOf = (at) => ui.date.fromIso(at.slice(0, 10));
+  const between = (a, b) => Math.round((dOf(b) - dOf(a)) / 864e5); /* a day belongs to whoever had it at midnight, so the parts always add up */
+  const clock = (at) => { const H = +at.slice(11, 13); return `${H % 12 || 12}:${at.slice(14, 16)} ${H < 12 ? 'am' : 'pm'}`; };
+  const day = (at, short) => { const d = dOf(at), m = ui.date.MONTHS[d.getMonth()]; return `${d.getDate()} ${short ? m.slice(0, 3) : m}`; };
+  const since = (at) => { const n = between(at, NOW); return n === 0 ? 'today' : n === 1 ? 'yesterday' : n < 7 ? WEEK[dOf(at).getDay()] : day(at); };
+  const days = (n) => `${n} ${n === 1 ? 'day' : 'days'}`;
+  const WITH = { us: 'with us', nina: 'with Nina', courier: 'with the courier', closed: 'while we were closed', none: 'not known' };
+  const NAME = { us: 'us', nina: 'Nina', courier: 'the courier', closed: 'nobody, we were closed', none: 'not known' };
+  /* Each event may hand the turn to somebody: wait = [who, "to do what", the neutral words for the customer]. An event without wait changes nothing about whose turn it is. */
+  const fixed = { title: 'Nina says the table is steady', yours: 'You told us the table is steady', ic: 'check', end: true };
+  const arrived = { title: 'Screws delivered', yours: 'Screws delivered', ic: 'box', wait: ['nina', 'say if the table is steady', 'Tell us if the table is steady', 'until you told us'], act: 'Fixed, close the case', then: fixed, remind: true };
+  const sent = { title: '4 screws sent to Nina Castellano', yours: '4 screws sent to you', ic: 'truck', wait: ['courier', 'deliver the screws', 'The screws are on their way', 'on their way'], act: 'Mark as delivered', then: arrived };
+  const CASES = {
+    top: { name: 'Loose table top', from: 'the first email', events: [
+      { at: '2026-12-04T09:20', ic: 'mail', title: 'Email from Nina Castellano', text: 'One of the round tables from order #1031 has a loose top.', yours: 'You wrote to us', wait: ['us', 'answer', ''] },
+      { at: '2026-12-04T15:05', ic: 'send', title: 'Priya asked for photos', text: 'Of the top and of the plate under it', yours: 'We asked for photos', wait: ['nina', 'send the photos', 'until the photos arrived'] },
+      { at: '2026-12-08T09:00', ic: 'bell', title: 'Reminder emailed', yours: 'We sent a reminder' },
+      { at: '2026-12-10T10:40', ic: 'image', title: 'Nina sent 3 photos', text: 'The plate under the top is cracked', yours: 'You sent 3 photos', wait: ['us', 'look at the photos', ''] },
+      { at: '2026-12-10T16:30', ic: 'send', title: 'Priya offered a new top or $390.00 back', text: '', yours: 'We offered a new top or $390.00 back', wait: ['nina', 'choose', 'until you chose'] },
+      { at: '2026-12-14T13:10', ic: 'mail', title: 'Nina chose a new top', text: '', yours: 'You chose a new top', wait: ['us', 'send the new top', 'to get the new top ready'] },
+      { at: '2026-12-21T11:00', ic: 'truck', title: 'New top left the warehouse', text: '', yours: 'New top left the warehouse', wait: ['courier', 'deliver the new top', 'on its way'] },
+      { at: '2026-12-23T10:15', ic: 'box', title: 'New top delivered', text: 'Signed for by Theo Marsh', yours: 'New top delivered', wait: ['us', '', ''] },
+      { at: '2026-12-23T12:05', ic: 'mail', title: 'Email from Nina Castellano', text: 'The top is here, but the 4 screws are not in the box.', yours: 'You wrote that 4 screws were missing', wait: ['us', 'send the 4 missing screws', 'We send the 4 missing screws', 'to send the 4 missing screws'], act: 'Screws sent', then: sent },
+      { at: '2026-12-24T09:40', ic: 'edit', title: 'Malik found the screws in stock', inside: true },
+    ] },
+    o1048: { name: 'Order #1048, 24 café chairs', from: 'the first question', events: [
+      { at: '2026-12-21T10:18', ic: 'mail', title: 'Nina asked for a price', text: '24 oak café chairs, delivered', yours: 'You asked for a price', wait: ['us', 'send a quote', ''] },
+      { at: '2026-12-21T13:40', ic: 'file', title: 'Quote Q-318 sent', text: '$3,960.00', yours: 'Quote Q-318 sent', wait: ['nina', 'accept the quote', 'until you ordered'] },
+      { at: '2026-12-23T16:05', ic: 'cart', title: 'Order #1048 placed', text: '24 café chairs, $3,960.00', yours: 'Order #1048 placed', wait: ['nina', 'pay the deposit', ''] },
+      { at: '2026-12-24T11:30', ic: 'bank', title: 'Deposit of $1,980.00 received', text: '', yours: 'Deposit of $1,980.00 received', wait: ['us', 'pack the order', ''] },
+      { at: '2026-12-24T14:20', ic: 'box', title: 'Order #1048 packed', text: '4 boxes, by Malik Osei', yours: 'Order #1048 packed', wait: ['closed', '', 'closed for Christmas'] },
+      { at: '2026-12-28T06:10', ic: 'truck', title: 'Order #1048 left the warehouse', text: '', yours: 'Order #1048 left the warehouse', wait: ['courier', '', ''] },
+      { at: '2026-12-28T08:05', ic: 'alert', warn: true, title: 'Delivery stopped for 40 minutes', text: 'Harbour Road was closed', yours: 'Delivery stopped for 40 minutes' },
+      { at: '2026-12-28T09:50', ic: 'check', title: 'Order #1048 delivered', text: 'Signed for by Nina Castellano', yours: 'Order #1048 delivered', wait: ['us', '', ''] },
+      { at: '2026-12-28T10:15', ic: 'edit', title: 'Malik noted a scratched backrest on one chair', text: '', yours: 'One chair has a scratched backrest', wait: ['us', 'bring a replacement chair', 'We bring a replacement chair'], plan: 'Planned for Wednesday 30 December, 7:00 to 8:00 am. The courier is booked.', also: 'Not due yet: Nina pays $1,980.00 by 11 January.' },
+      { at: '2026-12-28T11:05', ic: 'receipt', title: 'Invoice INV-2046 sent to Nina Castellano', text: '$1,980.00, due Monday 11 January', yours: 'Invoice INV-2046 sent' },
+    ] },
+    o1031: { name: 'Order #1031, 6 round tables', from: 'the order', events: [
+      { at: '2026-11-10T11:02', ic: 'cart', title: 'Order #1031 placed', text: '6 round tables, $2,340.00', yours: 'Order #1031 placed', wait: ['us', 'deliver the tables', 'to get the tables ready'] },
+      { at: '2026-11-12T16:20', ic: 'receipt', title: 'Invoice INV-1987 sent', yours: 'Invoice INV-1987 sent' },
+      { at: '2026-11-13T08:40', ic: 'check', title: 'Order #1031 delivered', text: 'Signed for by Theo Marsh', yours: 'Order #1031 delivered', wait: ['nina', 'pay the invoice, due 26 November', 'until your payment'] },
+      { at: '2026-11-19T09:00', ic: 'bell', title: 'Payment reminder emailed', yours: 'We sent a reminder' },
+      { at: '2026-11-26T15:10', ic: 'bank', title: 'Payment of $2,340.00 received', text: 'INV-1987, paid in full', yours: 'Payment of $2,340.00 received', end: true },
+    ] },
+  };
+  for (const [k, c] of Object.entries(CASES)) c.events.forEach((e, i) => { e.id = `${k}-${i}`; });
+  let key = 'top', view = 'us', marked = null, fixing = null, n = 0;
+  const said = {}; /* waits whose holder was put right by hand: id -> who */
+
+  /* cut the list of events into waits: each starts where the turn changes and lasts to the next change */
+  const cut = () => { const ev = CASES[key].events, out = [];
+    ev.forEach((e) => { if (e.wait || e.end) { const last = out.at(-1); if (last) last.to = e.at; out.push({ id: e.id, e, from: e.at, inner: [], end: !!e.end }); } else out.at(-1).inner.push(e); });
+    out.forEach((w) => { w.open = !w.to && !w.end; w.n = w.end ? 0 : between(w.from, w.to || NOW); w.was = w.end ? null : w.e.gap ? 'none' : w.e.wait[0]; w.who = said[w.id] || w.was; w.band = w.open || w.n >= BAND; });
+    return out; };
+  const words = (w) => w.who !== w.was ? (w.who === 'none' ? 'without news' : w.who === 'closed' ? 'closed' : `waiting for ${NAME[w.who]}`)
+    : w.who === 'none' ? 'without news' : w.who === 'closed' ? 'closed for Christmas' : `waiting for ${NAME[w.who]}${w.e.wait[1] ? ` to ${w.e.wait[1]}` : ''}`;
+  const small = (t) => t ? `<small>${h(t)}</small>` : '';
+  const row = (e) => { const mine = view === 'us'; if (!mine && e.inside) return '';
+    return `<li data-id="${e.id}" tabindex="-1"><span class="mark${e.warn ? ' mark--warn' : ''}">${icon(e.ic)}</span><div class="what">${h(mine ? e.title : e.yours)}${mine ? small(e.text) : ''}</div><time class="at" datetime="${e.at}">${between(e.at, NOW) ? day(e.at, true) : 'Today'}, ${clock(e.at)}</time></li>`; };
+  const inner = (w) => w.inner.filter((e) => view === 'us' || !e.inside).map((e) => small(`${day(e.at, true)}: ${view === 'us' ? e.title : e.yours}`)).join('');
+  const band = (w) => { const mine = view === 'us', on = mine && marked === w.who, e = w.e; let text, act = '';
+    if (w.open && mine) { const lead = w.who === 'none' ? `Without news since ${since(w.from)}` : w.who === 'closed' ? `Closed since ${since(w.from)}` : `Waiting for ${NAME[w.who]} since ${since(w.from)}`;
+      text = `<b>${lead}</b>${small(`${w.n ? `${days(w.n)} so far` : 'Less than a day so far'}${w.who === w.was && w.who !== 'none' && e.wait[1] ? `, to ${e.wait[1]}` : ''}`)}${small(e.plan)}${small(e.also)}${w.n >= BAND ? inner(w) : ''}`;
+      const reminded = w.inner.some((x) => x.reminder);
+      if (e.act) act = `${e.remind ? `<button class="ui-btn" data-remind ${reminded ? 'aria-disabled="true"' : ''}>${reminded ? 'Reminded today' : 'Remind Nina'}</button>` : ''}<button class="ui-btn ui-btn--primary" data-next>${h(e.act)}</button>`; }
+    else if (w.open) text = `<b>Next: ${h(e.wait[2][0].toLowerCase() + e.wait[2].slice(1))}</b>${small(e.plan)}${w.n >= BAND ? inner(w) : ''}`;
+    else text = `<b>${days(w.n)}</b>${mine ? `, ${h(words(w))}` : w.who === w.was && w.who !== 'none' ? ` ${h(e.wait[3] || e.wait[2])}` : ''}${inner(w)}`; /* a customer reads only the length when nobody knows the reason */
+    if (mine && w.who !== w.was) text += small(`Set by you. The status said ${NAME[w.was]}.`);
+    if (mine && !w.open) act = w.who === 'none' ? `<button class="ui-btn ui-btn--sm" data-fix="${w.id}" data-ui-menu="whom" data-ui-align="end">Who was it waiting for?</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-fix="${w.id}" data-ui-menu="whom" data-ui-align="end" aria-label="Change who it was waiting for: ${days(w.n)}, ${h(words(w))}">${icon('edit', 'sm')}</button>`;
+    return `<li class="wait${w.open ? ' is-open' : ''}${on ? ' is-marked' : ''}" data-wait="${w.id}" tabindex="-1"><div class="band"><div>${text}</div>${act ? `<span class="do">${act}</span>` : ''}</div></li>`; };
+
+  const draw = () => {
+    const c = CASES[key], waits = cut(), total = between(c.events[0].at, waits.at(-1).end ? waits.at(-1).from : NOW), closed = waits.at(-1).end, mine = view === 'us';
+    const parts = Object.keys(WITH).map((who) => [who, waits.filter((w) => w.who === who).reduce((s, w) => s + w.n, 0)]).filter(([, d]) => d).sort((a, b) => (a[0] === 'none') - (b[0] === 'none') || b[1] - a[1]);
+    if (!parts.some(([w]) => w === marked)) marked = null;
+    $('#h').textContent = c.name; $('#case').value = key; $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view));
+    $('#sum').innerHTML = `<div><b>${days(total)}</b><span>${closed ? 'in all' : 'so far'}</span></div>${mine ? parts.map(([who, d]) => `<button type="button" data-part="${who}" aria-pressed="${marked === who}"><b>${days(d)}</b><span>${WITH[who]}</span></button>`).join('') : ''}`;
+    const of = waits.filter((w) => w.who === marked && w.n), long = of.filter((w) => w.band), rest = of.filter((w) => !w.band).reduce((s, w) => s + w.n, 0);
+    $('#hint').textContent = !mine ? 'Nina sees neutral words, without the split and without your notes.'
+      : marked ? `${days(of.reduce((s, w) => s + w.n, 0))} ${WITH[marked]}: ${long.length === 1 ? '1 wait' : `${long.length} waits`}, marked below${rest ? `, and ${days(rest)} in shorter waits` : ''}.`
+      : `Counted from ${c.from} on ${day(c.events[0].at)}${closed ? ` to ${day(waits.at(-1).from)}` : ''}. Press a part to mark its waits.`;
+    $('#list').innerHTML = [...waits].reverse().map((w) => `${w.end ? '' : w.band ? band(w) : ''}${w.band && w.n >= BAND ? '' : [...w.inner].reverse().map(row).join('')}${row(w.e)}`).join('');
+  };
+  const seen = (el) => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; };
+  const step = (e, say) => { const ev = CASES[key].events, mine = key, x = { ...e, id: `${key}-new${++n}`, at: NOW, text: '' }; ev.push(x); draw(); ($(".is-open") || $("#list li")).focus(); 
+    toast(say, { action: 'Undo', onAction() { ev.splice(ev.indexOf(x), 1); if (key === mine) { draw(); $('.is-open')?.focus(); } } }); };
+
+  document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const d = b.dataset;
+    if (d.part) { marked = marked === d.part ? null : d.part; draw(); $(`[data-part="${d.part}"]`).focus({ preventScroll: true });
+      const hits = $$('.is-marked'); if (hits.length && !hits.some(seen)) hits[0].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    if ('next' in d && ev.detail < 2) { const e = cut().at(-1).e; step(e.then, e.then.end ? 'Case closed' : `${e.then.title}`); }
+    if ('remind' in d) step({ title: 'Reminder emailed to Nina', yours: 'We sent a reminder', ic: 'bell', reminder: true }, 'Reminder sent to Nina');
+    if (d.fix) { fixing = d.fix; const w = cut().find((x) => x.id === fixing); $$('#whom [data-who]').forEach((i) => i.setAttribute('aria-checked', i.dataset.who === w.who)); }
+    if (d.who) { const id = fixing, old = said[id]; if (cut().find((x) => x.id === id).who === d.who) return; said[id] = d.who; draw();
+      const back = () => $(`[data-fix="${id}"]`)?.focus(); requestAnimationFrame(back);
+      toast('The days are counted again', { action: 'Undo', onAction() { if (old) said[id] = old; else delete said[id]; draw(); back(); } }); }
+  });
+  $('#case').onchange = (e) => { key = e.target.value; marked = null; draw(); };
+  $('#view').addEventListener('ui:change', (e) => { view = e.detail.value; marked = null; draw(); });
+
+  const start = () => { if (start.for === ui.state) return; start.for = ui.state; const s = ui.state;
+    key = s === 'short-waits' ? 'o1048' : s === 'finished' ? 'o1031' : 'top'; view = s === 'customer-view' ? 'them' : 'us'; marked = s === 'marked' ? 'nina' : null;
+    CASES.top.events[5].gap = s === 'not-known'; draw(); };
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

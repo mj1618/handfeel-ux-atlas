@@ -19,7 +19,7 @@
   .version { display: flex; flex-direction: column; gap: 12px; padding: 16px 18px 18px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
   .version h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
   .version address { flex: 1; font-style: normal; font-size: var(--fs-16); line-height: 28px; margin-bottom: 6px; }
-  .version address span { display: block; }
+  .version { min-width: 0; } address { overflow-wrap: anywhere; } .version address span { display: block; }
   /* The mark is a tint and a line, so it does not depend on colour */
   ins { padding: 1px 2px; margin-inline: -2px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--text); font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
   del { padding: 1px 2px; margin-inline: -2px; border-radius: var(--r-sm); background: var(--wash-2); color: var(--text); text-decoration: underline wavy; text-decoration-color: var(--text-muted); text-underline-offset: 4px; text-decoration-thickness: 1px; }
@@ -27,7 +27,7 @@
   .one { max-width: 440px; margin-inline: auto; } .one .ui-fields { gap: 16px 12px; margin-top: 20px; } .is-code .ui-input { max-width: 180px; }
   .one .ui-row { margin-top: 20px; }
   .plain span { display: block; } .plain { font-style: normal; line-height: 24px; margin: 16px 0; }
-  .done { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); margin-top: 16px; } .done address { font-style: normal; line-height: 22px; }
+  .done { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); margin-top: 16px; } .done address { font-style: normal; line-height: 22px; } .done > div { min-width: 0; } .done > .ui-btn { flex: none; }
   .flat .ui-input { width: 120px; }
   @media (max-width: 640px) { main { padding: 24px 16px 40px; } .two { grid-template-columns: minmax(0, 1fr); gap: 12px; } .version { padding: 14px 16px 16px; } .version address { line-height: 26px; } .one .ui-row { display: grid; grid-template-columns: minmax(0, 1fr); } .back { min-height: 44px; } }
 </style>
@@ -84,7 +84,7 @@
   async function submit() {
     for (const k of ['line1', 'line2', 'town', 'code']) v[k] = document.getElementById(k).value.trim(); v.code = tidy(v.code);
     /* A flat typed in front of the street goes to its own field */
-    const m = /^((?:flat|unit|apartment|apt)\.?\s*\w+)\s*[, ]\s*(\S.*)$/i.exec(v.line1); if (m && !v.line2) { v.line2 = m[1]; v.line1 = m[2]; }
+    const m = /^((?:flat|unit|apartment|apt)\.?\s*\w+)\s*[, ]\s*(\S.*)$/i.exec(v.line1); if (m && (!v.line2 || flatten(v.line2) === flatten(m[1]))) { v.line2 = m[1]; v.line1 = m[2]; }
     const e = {}; if (!v.line1) e.line1 = 'Enter the street and number'; if (!v.town) e.town = 'Enter the town or city'; if (!v.code) e.code = 'Enter the postcode';
     if (Object.keys(e).length) { form(e); return; }
     const b = $('#next'); if (b.getAttribute('aria-busy') === 'true') return; b.setAttribute('aria-busy', true); await new Promise((r) => setTimeout(r, 500)); if (!b.isConnected) return;
@@ -101,7 +101,8 @@
     if (u === 'noflat') { if ($('#g').dataset.off) compare(); else { done({ ...best, line2: '' }, 'No flat number'); kept = same(v); } }
     if (e.target.closest('[data-edit]')) form();
   });
-  if (s === 'form' || down) form();
+  if (s === 'form') form();
+  else if (down) done(v, 'We could not check this address right now. Please read it once more.');
   else if (s === 'missing-flat') { v = { line1: '14 Mill Lane', line2: '', town: 'Ashbridge', code: 'AX4 2LN' }; askFlat(check()); }
   else if (s === 'not-found') { v = { line1: '6 Orchard Rise', line2: 'Plot 6', town: 'Ashbridge', code: 'AX4 7QZ' }; unknown(); }
   else { best = check().fixed; if (s === 'corrected') done(best, 'Changed to the suggested address'); else if (s === 'kept') done(v, 'Kept as you entered it'); else compare(); }

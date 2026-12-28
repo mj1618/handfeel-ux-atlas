@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend chart on a home display</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  .tch { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--bg); font-size: 20px; line-height: 26px; user-select: none; -webkit-user-select: none; }
+  .tch button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+  .tch :focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
+  .tch-top { display: flex; align-items: center; gap: 16px; height: 112px; padding: 14px 24px 0 28px; }
+  .tch-num { font-size: 88px; line-height: 88px; font-weight: 700; letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap; } .tch-num small { font-size: 34px; letter-spacing: 0; font-weight: 600; margin-left: 5px; }
+  .tch-say { flex: 1; min-width: 0; } .tch-say b { display: block; font-size: 32px; line-height: 38px; font-weight: 750; white-space: nowrap; } .tch-say span { white-space: nowrap; }
+  .tch-low { color: var(--info); } .tch-high { color: var(--warn); }
+  .tch .tch-back { height: 56px; padding: 0 18px; border-radius: 28px; background: var(--text); color: var(--bg); font-weight: 650; white-space: nowrap; } .tch-back[hidden] { display: none; }
+  .tch .tch-mic { width: 56px; height: 56px; border-radius: 28px; background: var(--surface-2); display: grid; place-items: center; }
+  .tch-plot { position: relative; flex: 1; min-height: 0; margin-top: 8px; touch-action: none; cursor: ew-resize; }
+  .tch-plot:focus-visible { outline-offset: -4px; }
+  .tch-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tch-plot text { font-size: 18px; fill: var(--text-muted); } .tch-plot .tch-bt { fill: var(--text); font-weight: 600; }
+  .tch-band { fill: color-mix(in srgb, var(--good) 17%, var(--bg)); }
+  .tch-line { fill: none; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+  .tch-on { fill: var(--text-muted); } .tch-none { fill: var(--surface-2); }
+  .tch-rule { stroke: var(--text); stroke-width: 3; } .tch-dot { stroke: var(--bg); stroke-width: 5; }
+  .tch-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 8px 20px 18px; }
+  .tch .tch-tabs button { height: 68px; padding: 0 18px; border-radius: 18px; background: var(--surface); display: flex; align-items: center; justify-content: space-between; font-weight: 600; box-shadow: inset 0 0 0 1px var(--border); }
+  .tch-tabs b { font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; } .tch .tch-tabs [aria-checked=true] { background: var(--text); color: var(--bg); }
+  .tch-answer { position: absolute; left: 0; right: 0; bottom: 0; min-height: 94px; padding: 14px 28px; background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); } .tch-answer.off { transform: translateY(102%); visibility: hidden; }
+  .tch-answer b { font-size: 26px; line-height: 32px; }
+  @media (prefers-reduced-motion: reduce) { .tch * { transition: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="tch">
+  <div class="tch-top"><div class="tch-num" id="tch-num"></div><div class="tch-say"><b id="tch-word"></b><span id="tch-when"></span></div><button type="button" class="tch-back" id="tch-back" hidden>Back to now</button><button type="button" class="tch-mic" id="tch-mic" aria-label="Ask about the last 24 hours"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div>
+  <div class="tch-plot" id="tch-plot" role="slider" tabindex="0"><svg id="tch-svg" aria-hidden="true"></svg></div>
+  <div class="tch-tabs" id="tch-tabs" role="radiogroup" aria-label="What to show"></div>
+  <div class="tch-answer off" id="tch-answer" role="status"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tch-' + id);
+  /* 24 hours up to 2:40 pm, a reading every ten minutes: 145 of them. Minutes count from yesterday 2:40 pm. */
+  const N = 145, T0 = 14 * 60 + 40, wob = (i, s) => Math.sin(i * .9 + s) * .5 + Math.sin(i * 2.3 + s * 2) * .35;
+  const mix = (keys, i) => { const h = i / 6; let k = 0; while (k < keys.length - 2 && keys[k + 1][0] < h) k++; const [a, b] = [keys[k], keys[k + 1]], r = Math.max(0, Math.min(1, (h - a[0]) / (b[0] - a[0]))), e = r * r * (3 - 2 * r); return a[1] + (b[1] - a[1]) * e; };
+  const make = (keys, w, s, gap) => [...Array(N)].map((_, i) => gap && i >= gap[0] && i <= gap[1] ? null : mix(keys, i) + wob(i, s) * w);
+  const V = [
+    { name: 'Temperature', unit: '°', dec: 1, lo: 19, hi: 22, min: 15, max: 23.8, low: 'Too cold', high: 'Too warm', act: 'Heating', on: [[9, 45], [92, 120]], band: 'Comfortable, 19 to 22°', peak: ['coldest', 'warmest'],
+      d: make([[0, 20.6], [2, 20.2], [5, 21.4], [7.5, 21.1], [11, 18.7], [15.2, 16.4], [18, 19.8], [20, 21.2], [22.5, 21], [24, 20.4]], .12, 1) },
+    { name: 'Humidity', unit: '%', dec: 0, lo: 40, hi: 60, min: 22, max: 84, low: 'Too dry', high: 'Too damp', act: 'Fan', on: [[27, 36], [101, 110]], band: 'Healthy, 40 to 60%', peak: ['driest', 'dampest'],
+      d: make([[0, 47], [3.8, 50], [4.8, 71], [6.2, 56], [10, 54], [15.5, 57], [16.8, 74], [18.4, 58], [21, 49], [24, 48]], 1, 2) },
+    { name: 'Air', unit: ' ppm', dec: 0, lo: 400, hi: 1000, min: 200, max: 1750, low: 'Fresh', high: 'Open a window', past: 'Too stale', act: 'Window open', on: [[97, 103]], band: 'Fresh, below 1000 ppm', peak: ['freshest', 'most stale'],
+      d: make([[0, 620], [4, 880], [6, 1240], [8, 1060], [11, 1290], [15.8, 1510], [17.2, 560], [20, 700], [24, 790]], 18, 3, [70, 82]) }
+  ];
+  let v = 0, at = N - 1, W = 800, H = 200, timer, idle;
+  const s = () => V[v], X = (i) => 28 + i / (N - 1) * (W - 56), Y = (y) => 6 + (s().max - y) / (s().max - s().min) * (H - 62);
+  const clock = (i) => { const m = (T0 + i * 10) % 1440; return `${Math.floor((m + 660) / 60) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+  const when = (i) => { const m = (T0 + i * 10) % 1440, y = T0 + i * 10 < 1440; return i === N - 1 ? 'Living room, now' : `${y ? 'Yesterday' : m < 360 ? 'Last night' : 'Today'}, ${clock(i)}`; };
+  const val = (x, y) => y === null ? '–' : x.dec ? y.toFixed(1) : String(x.unit === ' ppm' ? Math.round(y / 10) * 10 : Math.round(y));
+  const round = (x, y) => y === null ? null : +val(x, y);
+  const judge = (x, y, past) => y === null ? ['', 'No reading'] : round(x, y) < x.lo ? ['tch-low', x.low] : round(x, y) > x.hi ? ['tch-high', past && x.past || x.high] : ['', v === 2 && x === V[2] ? 'Fresh' : x === V[1] ? 'Healthy' : 'Comfortable'];
+  const isOn = (i) => s().on.some(([a, b]) => i >= a && i <= b);
+  const cause = () => at === N - 1 ? '' : v === 2 ? (isOn(at) ? '. Window open' : '') : `. ${s().act} ${isOn(at) ? 'on' : 'off'}`;
+  const told = () => `${when(at)}: ${s().d[at] === null ? '' : `${val(s(), s().d[at])}${s().unit}. `}${judge(s(), s().d[at], at < N - 1)[1]}${cause()}`;
+  function draw() {
+    const x = s(), y = x.d[at], [c, w] = judge(x, y, at < N - 1); W = $('plot').clientWidth; H = $('plot').clientHeight;
+    $('num').innerHTML = val(x, y) + (y === null ? '' : x.unit === '°' ? '°' : `<small>${x.unit.trim()}</small>`);
+    $('word').textContent = w; $('word').className = c; $('when').textContent = when(at) + cause(); $('back').hidden = at === N - 1;
+    let d = '', up = true; x.d.forEach((q, i) => { if (q === null) { up = true; return; } d += `${up ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(q).toFixed(1)}`; up = false; });
+    const a = Y(x.hi), b = v === 2 ? H - 56 : Y(x.lo), foot = H - 40, gap = x.d.map((q, i) => q === null ? i : -1).filter((i) => i >= 0);
+    let t = ''; for (let i = 0; i < N; i++) { const m = (T0 + i * 10) % 1440; if (m % 240 === 0) t += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${m === 0 ? 'midnight' : m === 720 ? 'noon' : `${Math.floor((m + 660) / 60) % 12 + 1} ${m < 720 ? 'am' : 'pm'}`}</text>`; }
+    $('svg').innerHTML = `<defs><clipPath id="tch-c1"><rect width="${W}" height="${a}"/></clipPath><clipPath id="tch-c2"><rect y="${a}" width="${W}" height="${b - a}"/></clipPath><clipPath id="tch-c3"><rect y="${b}" width="${W}" height="${H}"/></clipPath></defs>
+      <rect class="tch-band" width="${W}" y="${a}" height="${b - a}"/>${gap.length ? `<rect class="tch-none" x="${X(gap[0])}" width="${X(gap[gap.length - 1]) - X(gap[0])}" y="0" height="${H - 56}"/>${y === null ? '' : `<text x="${(X(gap[0]) + X(gap[gap.length - 1])) / 2}" y="22" text-anchor="middle">No reading</text>`}` : ''}
+      <text class="tch-bt" x="${W - 28}" y="${a - 9}" text-anchor="end">${x.band}</text>
+      ${x.on.map(([p, q], k) => `<rect class="tch-on" x="${X(p)}" width="${X(q) - X(p)}" y="${foot - 12}" height="12" rx="6"/>${k ? '' : `<text x="${X(q) + 10}" y="${foot}">${x.act}${v === 2 ? '' : ' on'}</text>`}`).join('')}
+      <path class="tch-line" clip-path="url(#tch-c1)" stroke="var(--warn)" d="${d}"/><path class="tch-line" clip-path="url(#tch-c2)" stroke="var(--good)" d="${d}"/><path class="tch-line" clip-path="url(#tch-c3)" stroke="var(--info)" d="${d}"/>${t}
+      ${at === N - 1 ? '' : `<line class="tch-rule" x1="${X(at)}" x2="${X(at)}" y1="0" y2="${H - 28}"/>`}${y === null ? '' : `<circle class="tch-dot" cx="${X(at)}" cy="${Y(y)}" r="13" fill="var(${c === 'tch-low' ? '--info' : c ? '--warn' : '--good'})"/>`}`;
+    const p = $('plot'); p.setAttribute('aria-label', `${x.name}, last 24 hours`); p.setAttribute('aria-valuemin', 0); p.setAttribute('aria-valuemax', N - 1); p.setAttribute('aria-valuenow', at); p.setAttribute('aria-valuetext', told());
+    const last = (q) => `${val(q, q.d[N - 1])}${q.unit}`;
+    [...$('tabs').children].forEach((e, i) => { e.setAttribute('aria-checked', i === v); e.tabIndex = i === v ? 0 : -1; e.setAttribute('aria-label', `${V[i].name}, now ${last(V[i])}`); });
+    clearTimeout(idle); if (at !== N - 1 && !hf.preview) idle = setTimeout(() => { hush(); to(N - 1); }, 60000);
+  }
+  $('tabs').innerHTML = V.map((x) => `<button type="button" role="radio">${x.name}<b>${val(x, x.d[N - 1])}${x.unit}</b></button>`).join('');
+  function to(i, say) { i = Math.max(0, Math.min(N - 1, i)); if (i === at) return; at = i; draw(); if (say) hf.announce(told()); }
+  /* The dial moves half an hour per click and stops on full and half hours. */
+  const half = (d) => { const snap = (i) => (i * 10 + T0) % 30 === 0; let i = at + d; while (i > 0 && i < N - 1 && !snap(i)) i += d; return i; };
+  const hush = () => { clearTimeout(timer); const on = !$('answer').classList.contains('off'); $('answer').classList.add('off'); return on; };
+  function answer(q, a) { clearTimeout(timer); $('answer').innerHTML = '<span></span><b></b>'; $('answer').firstChild.textContent = q; $('answer').lastChild.textContent = a; $('answer').classList.remove('off'); timer = setTimeout(hush, 8000); }
+  const setView = (i) => { v = i; draw(); };
+  const home = () => { const had = document.activeElement === $('back'); to(N - 1, true); if (had) $('plot').focus({ preventScroll: true }); };
+  $('back').onclick = () => { hush(); home(); };
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { setView([...$('tabs').children].indexOf(b)); hf.announce(`${s().name}. ${told()}`); } });
+  $('mic').onclick = () => { if (!hush()) answer('Listening', 'Ask how cold it got last night, or when the heating was on.'); };
+  $('answer').onclick = hush;
+  hf.on('voice', (raw) => {
+    const w = raw.toLowerCase(), q = `“${raw}”`;
+    const nv = /humid|damp|dry|fan/.test(w) ? 1 : /\bair\b|stale|window|fresh|ppm|co2/.test(w) ? 2 : /temp|cold|warm|hot|heating|degree/.test(w) ? 0 : v; v = nv; const x = s();
+    const night = /night/.test(w), pool = x.d.map((y, i) => [y, i]).filter(([y, i]) => y !== null && (!night || i >= 44 && i <= 98)), time = w.match(/\b(\d{1,2})(?::(\d\d))?\s*(am|pm|o.clock)?\b/), low = /cold|lowest|driest|fresh/.test(w), high = /warm|hot|highest|damp|stale/.test(w);
+    if (/last week|last month|year|\bweek\b/.test(w)) { draw(); return answer(q, 'I only keep the last 24 hours here. Your phone has the rest.'); }
+    if (/when|long/.test(w) && /heating|fan|window/.test(w)) { const [a, b] = x.on[x.on.length - 1]; at = a; draw(); return answer(q, `${x.act.replace(' open', '')} ${v === 2 ? 'was open' : 'was on'} from ${clock(a)} to ${clock(b)}${x.on.length > 1 ? `, and yesterday from ${clock(x.on[0][0])} to ${clock(x.on[0][1])}` : ''}.`); }
+    if (time && !/24/.test(time[1]) && +time[1] <= 12) { const h = +time[1] % 12, mm = +(time[2] || 0), pm = time[3] === 'pm' || !/am/.test(time[3] || '') && !night && h < 6 && !/morning/.test(w) ? 720 : 0; at = Math.round((((h * 60 + mm + pm - T0) % 1440) + 1440) % 1440 / 10); draw(); return answer(q, `${told()}.`); }
+    if (low || high) { const [y, i] = pool.reduce((a, b) => (low ? b[0] < a[0] : b[0] > a[0]) ? b : a); at = i; draw(); return answer(q, `${when(i)} was the ${x.peak[low ? 0 : 1]}: ${val(x, y)}${x.unit}.`); }
+    if (/now|okay|\bok\b|temp|humid|\bair\b/.test(w)) { at = N - 1; draw(); return answer(q, `${told()}.`); }
+    draw(); answer(q, 'I can tell you about the last 24 hours: the coldest, the warmest, or a time.');
+  });
+  let sum = 0, rest;
+  addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); clearTimeout(rest); rest = setTimeout(() => { sum = 0; }, 400); sum += e.deltaY; while (Math.abs(sum) >= 40) { const d = Math.sign(sum); sum -= d * 40; hush(); to(half(-d), true); } }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (!hush()) home(); return; }
+    const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+    if ($('tabs').contains(document.activeElement) && d) { e.preventDefault(); const i = Math.max(0, Math.min(2, v + d)); setView(i); $('tabs').children[i].focus(); return; }
+    const i = d ? half(d) : e.key === 'Home' ? 0 : e.key === 'End' ? N - 1 : null; if (i === null) return;
+    e.preventDefault(); hush(); to(i, document.activeElement !== $('plot'));
+  });
+  let held = null; const pick = (e) => to(Math.round((e.clientX - $('plot').getBoundingClientRect().left - 28) / (W - 56) * (N - 1)));
+  $('plot').addEventListener('pointerdown', (e) => { if (e.button) return; hush(); held = at; $('plot').setPointerCapture(e.pointerId); pick(e); });
+  $('plot').addEventListener('pointermove', (e) => { if (held !== null) pick(e); });
+  $('plot').addEventListener('pointerup', () => { if (held !== null) hf.announce(told()); held = null; });
+  $('plot').addEventListener('pointercancel', () => { if (held !== null) to(held); held = null; });
+  addEventListener('resize', draw);
+  if (hf.preview) at = 92;
+  draw();
+  if (hf.preview) { let k = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; k = (k + 1) % 34; at = k < 26 ? 92 - Math.round(38 * Math.sin(k / 26 * Math.PI)) : 92; draw(); }, 260); }
+})();
+</script>
+</body>
+</html>

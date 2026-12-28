@@ -31,7 +31,7 @@
   .hold { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   .you { display: grid; gap: 20px; align-content: start; padding: 24px; max-width: 480px; } .you .ui-btn--primary { justify-self: start; } .you .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-top: -8px; }
   .done { display: grid; gap: 20px; justify-items: start; padding: 32px 24px; } .done__t { display: flex; gap: 12px; align-items: flex-start; } .done__t > .ui-icon { flex: none; width: 28px; height: 28px; color: var(--good); } .done__t.is-off > .ui-icon { color: var(--text-muted); }
-  .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(440px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(440px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; } #forBox { margin-top: 8px; }
   @media (max-width: 760px) {
     .details { grid-template-columns: minmax(0, 1fr); } .held { border-right: 0; border-bottom: 1px solid var(--line); gap: 12px; }
   }
@@ -46,7 +46,7 @@
   .soon { display: grid; gap: 8px; padding: 0; list-style: none; }
   .soon button { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; align-items: center; gap: 0 16px; width: 100%; min-height: 64px; padding: 10px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .soon button:hover { border-color: var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
   .soon b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .soon small { grid-column: 1; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .soon .when { grid-row: 1 / 3; grid-column: 2; font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .soon .ui-icon { grid-row: 1 / 3; grid-column: 3; color: var(--text-muted); }
-  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .under[hidden] { display: none; } .from { flex: 1 1 200px; display: flex; align-items: center; gap: 8px; max-width: 232px; } .from label { color: var(--text-muted); white-space: nowrap; } .from .ui-control { flex: 1; min-width: 0; }
   .none { display: grid; gap: 12px; justify-items: start; padding: 20px 0 4px; } .none h3 { font-size: var(--fs-16); line-height: 24px; } .none p { color: var(--text-muted); margin-top: -8px; }
   @media (max-width: 640px) { .pickbox { padding: 16px; } .ask .ui-segment { width: 100%; } .ask .ui-segment button { flex: 1; } }
 </style>
@@ -57,7 +57,8 @@
   <div class="moving" id="moving" hidden></div>
   <section id="pick" aria-label="Choose a time" tabindex="-1">
     <div class="pickbox"><div class="ask"><h2 tabindex="-1">Next free times</h2><span class="ui-segment" role="group" aria-label="Time of day" id="part"><button data-value="any" aria-pressed="true">Any time</button><button data-value="am" aria-pressed="false">Morning</button><button data-value="pm" aria-pressed="false">Afternoon</button><button data-value="eve" aria-pressed="false">After 5</button></span></div>
-      <div id="list"></div></div>
+      <div id="list"></div>
+      <div class="under" id="under"><button type="button" class="ui-btn ui-btn--lg" id="more">Show later times</button><div class="from"><label for="from">or from</label><div class="ui-control" data-ui-date id="fromBox"><input class="ui-input" id="from" placeholder="Any day" data-min="2026-12-28" data-max="2027-02-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div></div>
   </section>
   <section class="details" id="details" aria-label="Your details" hidden></section>
   <section class="done" id="done" aria-label="Your booking" hidden></section>
@@ -101,16 +102,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const field = (id, label, extra, err) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(you[id])}" ${extra}><p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span>${err}</span></p></div>`;
     const good = { name: () => you.name.trim().length > 1, mobile: () => you.mobile.replace(/\D/g, '').length >= 8, other: () => !you.forOther || you.other.trim().length > 1 };
     const check = (id) => { const i = document.getElementById(id), e = document.getElementById(`${id}-e`); if (!i) return true; const ok = good[id](); e.hidden = ok; ok ? i.removeAttribute('aria-invalid') : i.setAttribute('aria-invalid', true); i.toggleAttribute('aria-describedby', false); if (!ok) i.setAttribute('aria-describedby', `${id}-e`); return ok; };
-    function draw(ended) {
+    function draw() {
       const s = held, w = what(s);
-      box.innerHTML = `<div class="held"><div><h2 tabindex="-1">${text(s)}</h2><p class="hold" role="status">${ended ? 'We held it for 10 minutes. It is still free.' : `Held for you until ${nowText(10)}`}</p></div>
+      box.innerHTML = `<div class="held"><div><h2 tabindex="-1">${text(s)}</h2><p class="hold" role="status">Held for you until ${nowText(10)}</p></div>
         <ul class="facts">${facts(s).map(([i, , v]) => `<li>${icon(i)}<span>${esc(v)}</span></li>`).join('')}</ul><button class="ui-btn" type="button" id="change">${change}</button></div>
         <form class="you" novalidate>${moving ? `<p>You have <b>${low(text(booked))}</b>. It stays yours until you press the button below.</p>` : `${field('name', 'Name', 'autocomplete="name"', 'Enter your name')}${field('mobile', 'Mobile', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="0491 570 156"', 'Enter a mobile number, such as 0491 570 156')}
         <div class="ui-stack ui-stack--sm"><label class="ui-choice"><input class="ui-check" type="checkbox" id="forOther"${you.forOther ? ' checked' : ''}><span>This is for someone else</span></label><div id="forBox"${you.forOther ? '' : ' hidden'}>${field('other', 'Their name', '', 'Enter their name')}</div>
         ${earlier ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="early"${you.early ? ' checked' : ''}><span class="ui-choice__text"><span>Text me if something earlier comes free</span><span class="ui-small ui-muted">You keep this time until you accept another.</span></span></label>` : ''}</div>
         <div class="ui-field"><label class="ui-label" for="note">What is it about? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2">${esc(you.note)}</textarea></div>`}
         <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span>${moving ? 'Move to' : 'Book'} ${verb(s)}</span></button><p class="fine">${w.pay ?? `Pay ${w.price} on the day.`} Move or cancel for free until the day before.</p></form>`;
-      clearTimeout(timer); if (!ended) timer = setTimeout(() => { if (!box.hidden) { draw(true); say('We held this time for 10 minutes. It is still free.'); } }, 6e5);
+      /* only this line changes when the ten minutes are over: redrawing the form would take the cursor away */
+      clearTimeout(timer); timer = setTimeout(() => { if (!box.hidden) $('.hold', box).textContent = 'We held it for 10 minutes. It is still free.'; }, 6e5);
       $('#change').onclick = () => { held = null; back?.(s); show(pick, true); };
       const f = $('form', box);
       f.oninput = (e) => { const id = e.target.id; you[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (id === 'forOther') { $('#forBox').hidden = !you.forOther; if (you.forOther) $('#other').focus(); } if (e.target.getAttribute('aria-invalid')) check(id); };
@@ -142,26 +144,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---- This option ---- */
   const B = booking({ what: () => ({ title: 'First physio visit', len: '45 minutes', price: '$120' }), earlier: true });
-  let part = 'any', shown = 4, empty = false;
+  let part = 'any', shown = 4, empty = false, since = null;
   const FIT = { any: () => true, am: (m) => m < 720, pm: (m) => m >= 720 && m < 1020, eve: (m) => m >= 1020 }, WORD = { any: '', am: 'morning ', pm: 'afternoon ', eve: 'evening ' };
   /* The soonest first, and no more than two of one day, half a day apart if possible: four times in one morning are one choice, not four */
   function all() {
     if (empty) return []; const out = [];
-    for (const d of days(today, 62)) { const l = free(d).filter((s) => FIT[part](s.m)); if (!l.length) continue; out.push(l[0]); const far = l.find((s) => s.m >= 720 && l[0].m < 720) ?? l.find((s) => s.m - l[0].m >= 120); if (far) out.push(far); }
+    for (const d of days(since ?? today, 62)) { const l = free(d).filter((s) => FIT[part](s.m)); if (!l.length) continue; out.push(l[0]); const far = l.find((s) => s.m >= 720 && l[0].m < 720) ?? l.find((s) => s.m - l[0].m >= 120); if (far) out.push(far); }
     return out;
   }
   const away = (d) => { const n = gap(today, d); return n < 2 ? '' : `in ${n} days`; };
   function draw(from) {
-    const l = all(), el = $('#list');
+    const l = all(), el = $('#list'); $('#under').hidden = empty; $('#more').hidden = shown >= l.length || shown >= 16; $('.ask h2').textContent = since ? `Free from ${short(since)}` : 'Next free times';
     if (!l.length) { el.innerHTML = `<div class="none"><h3>No ${WORD[part]}times until ${long(LAST)}</h3><p>Somebody cancels most weeks. We can text you when that happens, or you can call us.</p><div class="acts"><button class="ui-btn ui-btn--primary" id="tell">${icon('bell')}Tell me if a time comes free</button><a class="ui-btn" href="tel:+61355501824">${icon('phone')}Call (03) 5550 1824</a></div></div>`; $('#tell').onclick = () => waitlist('in the next two months'); return; }
-    el.innerHTML = `<ul class="soon">${l.slice(0, shown).map((s, i) => `<li><button type="button" data-i="${i}"><b>${near(s.d)}, ${clock(s.m)}</b><small>with ${STAFF[s.who].name}</small><span class="when">${away(s.d)}</span>${icon('chevron-right')}</button></li>`).join('')}</ul><div class="under" style="margin-top:16px">${shown < l.length && shown < 16 ? `<button type="button" class="ui-btn" id="more">Show later times</button>` : `<p class="ui-small ui-muted">For a day further away, call (03) 5550 1824.</p>`}</div>`;
-    const m = $('#more'); if (m) m.onclick = () => { const n = shown; shown += 4; draw(n); };
+    el.innerHTML = `<ul class="soon">${l.slice(0, shown).map((s, i) => `<li><button type="button" data-i="${i}"><b>${near(s.d)}, ${clock(s.m)}</b><small>with ${STAFF[s.who].name}</small><span class="when">${away(s.d)}</span>${icon('chevron-right')}</button></li>`).join('')}</ul>`;
     if (from) { $(`[data-i="${from}"]`).focus(); say(`${Math.min(shown, l.length) - from} more times`); }
   }
   $('#list').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) B.hold(all()[b.dataset.i]); };
+  $('#more').onclick = () => { const n = shown; shown += 4; draw(n); };
+  $('#fromBox').addEventListener('ui:change', (e) => { const v = e.detail.value, d = v ? D.fromIso(v) : null; since = d && d > today ? d : null; shown = 4; draw(); const l = all(); say(l[0] ? `First: ${near(l[0].d)}, ${clock(l[0].m)}` : 'Nothing free'); });
   $('#part').addEventListener('ui:change', (e) => { part = $('[aria-pressed="true"]', e.currentTarget).dataset.value; shown = 4; draw(); const l = all(); say(l[0] ? `First: ${near(l[0].d)}, ${clock(l[0].m)}` : 'Nothing free'); });
   start((state) => {
-    part = 'any'; shown = 4; empty = state === 'none'; B.reset(); if (state === 'later') shown = 8; if (state === 'evenings') part = 'eve';
+    part = 'any'; shown = 4; empty = state === 'none'; since = null; $('#fromBox').uiSet?.(''); B.reset(); if (state === 'later') shown = 8; if (state === 'evenings') part = 'eve';
     $$('#part button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === part)); draw();
     if (state === 'details') B.details(all()[0]); if (state === 'booked') B.booked(all()[0]);
   });

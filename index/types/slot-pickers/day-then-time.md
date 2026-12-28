@@ -4,12 +4,12 @@
 Pick a day in a calendar; that day’s free times appear beside it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Most booking pages: one service, and people who have a day in mind.
 - Avoid when: People want the soonest time, or need a certain hour: they would open day after day.
 - Gains: Everybody has used one before; Days without a time are visible before pressing; Holds two months of times in a small space
-- Costs: Shows the times of one day only; Finding an evening time means opening many days; Two choices where the next free time needs one
+- Costs: Shows the times of one day only; Finding an evening or a lunch time means opening day after day; Two choices where the next free time needs one
 - Seen in: Calendly, Cal.com, Jobber
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/day-then-time.html (add `?state=none-that-day`, `?state=taken-meanwhile`, `?state=details`, `?state=booked`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/day-then-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/day-then-time-phone.jpg)
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Five weeks from this week, not a calendar month: on the 28th a month would be an almost empty page. The arrows move five weeks.
+- Five weeks from this week, not a calendar month: on the 28th a month would be an almost empty page. The arrows move five weeks and choose the first free day there, so the times always belong to a day in view.
 - Only times that can be booked are shown. Taken times are left out, not greyed.
 - A day without a time can still be pressed. It says why and offers the closest day with a free time before and after it, with the number of times.
 - Reasons: every time is taken, closed on Sundays, the name of the holiday, not open for booking yet, day is over.
@@ -84,6 +84,18 @@ Calendar on top with 48 px days, times below in three columns. After a press on 
 
 ## Also consider
 
-- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md): No calendar: the next few free times as large buttons, and more on request.
+- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
 - [Preferred time calendar](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
+- [Service, staff, then time](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/what-who-when.md): Choose the service, then the person, then a time that fits both.
+- [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
+- [Arrival window picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/arrival-windows.md): Pick a two-hour window for a visit or delivery, with the price of each one.
 - [Inline calendar with availability](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields/days-explained.md) in Date and time fields: An always open month where each day shows seats left, Full or Closed.
+
+## Tested by agents, not by people
+
+- Feel: Calm and familiar. Superb when you know the day, tedious when you only know the hour.
+- Reached 10 of 12 goals, 2.7 presses on average, ease 4.5 of 7
+- Easy: A day three weeks away is two presses; Full and closed days are visible before a press, and say why when pressed; On a phone the times scroll into view after a press on a day
+- Hard: Nothing in the calendar hints at which days have evenings: four or five days had to be opened
+- Still open: While moving a booking, its present time is still offered as if it were a new one. The same in every option.; "Just taken" can only be seen through its state. The demo never takes a time away during normal use.
+- Verdict: ship

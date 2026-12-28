@@ -9,11 +9,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If the same people enter lines every day at a desk: **Line item grid** (`keyboard-grid`). An item is a few letters, Enter, a number, Enter, and pasted rows become lines with their own prices. For a list of codes at your prices, or a scanner, take bulk add.
-- If people enter two to five things, and each one has several fields to fill: **Repeating field group** (`add-another-block`). It is an ordinary form repeated, with every label in view. Changing or removing an item took 2 presses.
-- If lines carry optional details such as a note, a supplier or a delivery place, or the work is done on a phone: **Expandable line items** (`line-opens-in-full`). The list stays short enough to read, and rare fields appear only on the line that needs them. Not for speed: ten codes took 24 presses.
+- If the same people enter lines every day at a desk: **Line item grid** (`keyboard-grid`). An item is a few letters, Tab or Enter, a number, Enter: three lines took 6 presses. Pasted rows become lines with their own prices.
+- If people enter two to five things, and each one has several fields to fill: **Repeating field group** (`add-another-block`). It is an ordinary form repeated, with every label in view. Changing a number took 1 press, removing and undoing 2.
+- If lines carry optional details such as a note, a supplier or a delivery place, or the work is done on a phone: **Expandable line items** (`line-opens-in-full`). The list stays short enough to read, and rare fields appear only on the line that needs them. Not for speed: ten codes took 23 presses.
 - If people do not know codes or exact names, and choose most lines from your own catalogue: **Product picker** (`pick-from-price-list`). They recognise the item instead of recalling it. “3 whiteboard” and Enter adds three, and repeats are added together.
-- If the total is known first and has to be shared out: a supplier’s bill, a card payment, a shared cost: **Split a total with amount remaining** (`split-a-total`). It always says what is left, so nobody needs a calculator: four lines took 9 presses, 13 in the grid. It was the only one that refused a sum 14.00 too high.
+- If the items are already in a list, an email or a spreadsheet with your codes, or somebody scans them: **Bulk add line items** (`paste-or-scan-many`). Ten codes with one mistake took 4 presses, against 5 in the grid and 23 in the forms. Every row it cannot match is shown before anything is added.
+- If the total is known first and has to be shared out: a supplier’s bill, a card payment, a shared cost: **Split a total with amount remaining** (`split-a-total`). It always says what is left, so nobody needs a calculator, and it does not post a bill whose lines disagree with the total.
 - If the document has more than about 12 lines and somebody else has to understand it: **Line items with sections and subtotals** (`sections-and-extras`). Named sections with subtotals explain a large sum, and extras can be offered without adding to it.
 
 ## Compare
@@ -25,29 +26,29 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Repeating field group | Slow, and much scrolling | Best, a plain form | 4 to 8, all visible | 5 items | Same layout, long page |
 | Product picker | Good, about one press each | Very good, press Add | Quantity, rest in a dialog | 60 lines | Picker on its own screen |
 | Split a total with amount remaining | Good, and rows can be pasted | Good, the remainder leads | Purpose, and amount or share | About 25 lines | Same layout, remainder stays visible |
-| Line items with sections and subtotals | Slow, no pasting | Fair, more to read | 4, in sections | 200 lines, folded | Needs a different layout |
+| Line items with sections and subtotals | Fair, rows can be pasted | Fair, more to read | 4, in sections | 200 lines, folded | Needs a different layout |
 | Bulk add line items | Fastest, at list prices | Fair, needs codes | Item and quantity | 200 rows at once | Scan instead of paste |
 
 ## Options
 
 ### 1. Line item grid (`keyboard-grid`)
 
-A table you type straight into; Enter starts the next line. Best for: Invoices, orders, bills and journals entered daily at a desk, with 3 to 200 lines. Avoid when: People come once a month, work on a phone, or need more than about six fields for each line. In the test: Quick and calm once the hands are on the keys; on a phone it becomes a list with a sheet and still takes a pasted table.
+A table you type straight into; Enter starts the next line. Best for: Invoices, orders, bills and journals entered daily at a desk, with 3 to 200 lines. Avoid when: People come once a month, work on a phone, or need more than about six fields for each line. In the test: Quick and calm once the hands are on the keys. On a phone it is a readable list with one line in a sheet, and that works as well.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/keyboard-grid.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/keyboard-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/keyboard-grid.html)
 
 ### 2. Expandable line items (`line-opens-in-full`)
 
-Each line is one short row; press it to open all its fields. Best for: Lines with many optional details, and products used on a phone as much as at a desk. Avoid when: Every line needs most of its fields, or people enter twenty lines in a row. In the test: Reads like the finished document, and changing one line is easy; a long list goes in one form at a time.
+Each line is one short row; press it to open all its fields. Best for: Lines with many optional details, and products used on a phone as much as at a desk. Avoid when: Every line needs most of its fields, or people enter twenty lines in a row. In the test: Reads like the finished document. One line at a time is easy; ten in a row is a chore.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/line-opens-in-full.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/line-opens-in-full-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/line-opens-in-full.html)
 
 ### 3. Repeating field group (`add-another-block`)
 
-The same small form repeats for each item; “Add another” adds the next. Best for: Two to five things with several fields each: people, addresses, vehicles, special items. Forms people fill in once. Avoid when: More than about six things, or lines with only a name and a number. In the test: Needs no explaining, but with four items the page is already several screens long.
+The same small form repeats for each item; “Add another” adds the next. Best for: Two to five things with several fields each: people, addresses, vehicles, special items. Forms people fill in once. Avoid when: More than about six things, or lines with only a name and a number. In the test: Needs no explaining. With six items the page is several screens long and the total is only in the bar.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/add-another-block.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/add-another-block.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/add-another-block-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/add-another-block.html)
 
 ### 4. Product picker (`pick-from-price-list`)
 
-Products on the left, the quote on the right; press Add to put one on it. Best for: Orders and quotes made mostly from your own products, by people who do not know the codes. Counters and tablets. Avoid when: Most lines are free text, or every price is negotiated line by line. In the test: The most forgiving way to add things you sell; clumsy when the prices come from somebody else’s paper.
+Products on the left, the quote on the right; press Add to put one on it. Best for: Orders and quotes made mostly from your own products, by people who do not know the codes. Counters and tablets. Avoid when: Most lines are free text, or every price is negotiated line by line. In the test: The most forgiving way to add things you sell: the price is in view, and Add 12 says what will happen.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/pick-from-price-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/pick-from-price-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/pick-from-price-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/pick-from-price-list.html)
 
 ### 5. Split a total with amount remaining (`split-a-total`)
@@ -57,12 +58,12 @@ Type the total first, then share it over lines until “Left to place” is $0.0
 
 ### 6. Line items with sections and subtotals (`sections-and-extras`)
 
-Lines are grouped under headings with subtotals; some can be optional extras. Best for: Quotes and estimates with more than a dozen lines, staged work, and offers with extras. Avoid when: Short invoices, and documents where every line must be paid. In the test: Clear to read as a proposal; entering lines is an ordinary grid with more to look at.
+Lines are grouped under headings with subtotals; some can be optional extras. Best for: Quotes and estimates with more than a dozen lines, staged work, and offers with extras. Avoid when: Short invoices, and documents where every line must be paid. In the test: Reads as a proposal: headings explain the sum and extras stay outside it. Filling it in is an ordinary grid with more to look at.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/sections-and-extras.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/sections-and-extras-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/sections-and-extras.html)
 
 ### 7. Bulk add line items (`paste-or-scan-many`)
 
-Paste or scan many codes at once, then fix only the rows it could not match. Best for: Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner. Avoid when: Fewer than about eight lines, or items without codes. In the test: Impressive for a list with codes or exact names, and slightly in the way for a single line.
+Paste or scan many codes at once, then fix only the rows it could not match. Best for: Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner. Avoid when: Fewer than about eight lines, or items known only by loose names. In the test: A list from an email is on the quote in seconds, and the one bad row is held up with the likely fix. In the way for a single line.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html)
 
 ## Pitfalls
@@ -79,35 +80,37 @@ Paste or scan many codes at once, then fix only the rows it could not match. Bes
 - Changing a line when the price list changes later. A line keeps the price it was added with.
 - A total that is known, but never asked for. When the lines come from a bill, ask for its total first and show what is left.
 - A pasted list that loses something without a word: a price column that is ignored, or forty rows in one name box. Say what was not used, and turn rows into lines.
+- A box that is selected by the program and loses that on the next click: 15 typed over 12 becomes 1512. Keep it selected on the first press.
+- Reading every leading number as a quantity. “24 inch” is a monitor, not 24 of something: look for the whole phrase first, and show the number on the button.
 
 ## Test results
 
-agent-driven browser session, same goals on every option. Second round by a fresh agent, all seven options at 1280 and 390 px. A press is a click, a tap, Tab, Enter or a paste; typing a value is not counted. The four things were 684, 358, 112 and 86, and in the quote options they went in at a quantity of 1 with tax on top, so 1,240 is their subtotal. Goal 3 was done on the ready example of each quote option, which has no known total to compare with. From the first round, on other goals: ten codes with one mistake took 4 presses in paste-or-scan-many at both widths, 4 and 6 in keyboard-grid, 11 and 12 in pick-from-price-list, 21 in sections-and-extras, 22 to 24 in add-another-block and 24 in line-opens-in-full; a new quantity and discount took 2 presses in line-opens-in-full and add-another-block and 3 in the other quote options; split-a-total could not do either, 2026-12-28. Tests were done by agents, not by people.
+Agent-driven browser session, the same goals on every option at 1280 and 390 px, each option first used without its code or spec. The numbers are from runs on the final version, after the fixes, by the same agent, who knew the way by then. A press is a click, a tap, Tab, Enter or a paste; typing is not counted. Quote options start with a ready quote. Ten codes: one was mistyped with a letter O and had to be put right. split-a-total has another job, so its amounts were invented to fit a bill. An earlier round used a bill of 1,240.00 with four things on it: split-a-total took 9 presses, the other six 13 to 16, and only split-a-total refused a sum that was 14.00 too high., 2026-12-28. Tests were done by agents, not by people.
 
-- Best for A supplier’s bill, a card payment or a shared cost, where the total is known first: **Split a total with amount remaining**. Four lines took 9 presses against 13 to 16 in the other six, and it was the only one that refused a sum 14.00 too high.
-- Best for People who enter invoices all day at a desk: **Line item grid**. Four lines without leaving the keys, a price changed in 2 presses, and forty rows with their own prices pasted in 2.
-- Best for A list with codes that already exists in an email or a spreadsheet: **Bulk add line items**. Forty rows took 3 presses at both widths and repeats were added together. It uses your list prices: if the rows bring their own, take the grid.
-- Best for Staff who do not know the codes: **Product picker**. A word and Enter added each item, with its price in view. Weak when prices differ from the list: 14 presses, 16 on a phone.
-- Best for Lines with notes and other details, on a desk and a phone alike: **Expandable line items**. The same 13 and 3 presses at both widths, and four finished lines still fit on one phone screen.
-- Best for A form that asks for two to five things: **Repeating field group**. Changing and removing took 2 presses each with every label in view, the fewest of all. Four items already filled several screens.
-- Best for A long quote that a customer has to understand: **Line items with sections and subtotals**. The only one with subtotals and extras that are not counted. It is no faster to fill in: 14 presses for four lines, and no pasting.
+- Best for People who enter invoices, orders or bills all day at a desk: **Line item grid**. Three lines in 6 presses without leaving the keys, and ten pasted codes with one mistake in 5. All lines and sums compare at a glance.
+- Best for Staff who do not know the codes: **Product picker**. Half a word and Enter added each item with its price in view, and the button says how many: “Add 12”. Weak when prices differ from the list.
+- Best for A list with codes that already exists in an email or a spreadsheet, or a scanner: **Bulk add line items**. Ten codes took 4 presses at both widths and the mistyped one came with its likely fix. It uses your list prices: if the rows bring their own, take the grid.
+- Best for A supplier’s bill, a card payment or a shared cost, where the total is known first: **Split a total with amount remaining**. Every change said what was left or too much, and the bill did not post until it was $0.00. The other six cannot compare with a total on paper.
+- Best for Lines with notes and other details, on a desk and a phone alike: **Expandable line items**. The same steps at both widths, and rare fields stay hidden until a line is opened. Ten codes took 23 presses, so not for long lists.
+- Best for A form that asks for two to five things: **Repeating field group**. A number changed in 1 press and a removed item came back in 2, the fewest of all, with every label in view.
+- Best for A long quote that a customer has to understand: **Line items with sections and subtotals**. The only one with subtotals and extras that are not counted. Pasted rows go into the section you are in. On a phone adding is slower: 9 presses for three lines.
 
 Goals:
-1. This bit of paper from the supplier has four things on it and comes to 1,240 all up. Key it in.
-2. The chairs were 694, not 684. Put that right, and tell me what it does to the rest.
-3. Take the arms off. No, wait, get them back.
-4. Hard: I keyed one of them 14 too high. Stop me before it goes out.
-5. Hard: there are forty of these in my spreadsheet. Get them all in.
+1. Put three more things on it, two of the smaller screens, twelve keyboards and getting it all brought over, and tell me what it comes to.
+2. They want fifteen of the seats now, not twelve. What does it come to?
+3. You got rid of the wrong one. Get it back exactly as it was.
+4. Hard: an email gives ten product numbers and how many of each, and one is mistyped. Get them all on.
+5. Somebody typed letters where a figure goes. Find it, put it right and finish off.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Line item grid | 4/5 | 4.4 | 5/5 | 5.2 | 4/5 | 5 | 5/5 | 4.8 | 0 |
-| Expandable line items | 3/5 | 4.8 | 5/5 | 4 | 3/5 | 4.8 | 5/5 | 4 | 0 |
-| Repeating field group | 3/5 | 4.2 | 5/5 | 4.2 | 3/5 | 4.2 | 5/5 | 4 | 0 |
-| Product picker | 3/5 | 5.4 | 5/5 | 3.8 | 3/5 | 5.8 | 5/5 | 3.8 | 0 |
-| Split a total with amount remaining | 5/5 | 3.6 | 5/5 | 6.6 | 5/5 | 3.6 | 5/5 | 6.4 | 0 |
-| Line items with sections and subtotals | 3/5 | 4.6 | 5/5 | 3.6 | 3/5 | 5.2 | 5/5 | 3.8 | 0 |
-| Bulk add line items | 4/5 | 5.2 | 4/5 | 4.8 | 4/5 | 5.2 | 5/5 | 4.8 | 1 |
+| Line item grid | 5/5 | 3.8 | 5/5 | 6.6 | 5/5 | 4.6 | 5/5 | 6 | 0 |
+| Expandable line items | 5/5 | 8.2 | 5/5 | 5.4 | 5/5 | 8.2 | 5/5 | 5.4 | 0 |
+| Repeating field group | 5/5 | 7 | 5/5 | 5.8 | 5/5 | 7 | 5/5 | 5.4 | 0 |
+| Product picker | 5/5 | 6.2 | 5/5 | 6 | 5/5 | 6.6 | 5/5 | 5.8 | 0 |
+| Split a total with amount remaining | 4/5 | 3.2 | 4/5 | 5.2 | 4/5 | 3.2 | 4/5 | 5.2 | 0 |
+| Line items with sections and subtotals | 5/5 | 3.8 | 5/5 | 5.8 | 5/5 | 5 | 5/5 | 5.6 | 0 |
+| Bulk add line items | 5/5 | 3.6 | 5/5 | 6 | 5/5 | 3.6 | 5/5 | 6 | 0 |
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 One email or call shows on several records, with links to each of them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Mail and calls that concern a customer, a person, an order and an invoice at once.
@@ -39,6 +39,7 @@ Rebuild it with the product's own components.
 - The record you are on is not in the "Also on" row.
 - Nothing changes until Save.
 - People who may not open a record see its link as plain text.
+- Each timeline has its own address, so the browser's Back works like the back link. The demo has only the link.
 
 ## States
 
@@ -86,9 +87,9 @@ The row of links uses the full width beside the marks and wraps, with Change at 
 
 ## Tested by agents, not by people
 
-- Feel: Links do real work: one press from an event to the full story of its order, and one press back to the same place.
-- Reached 8 of 8 goals, 0.5 presses on average, ease 5.3 of 7
+- Feel: The links do real work: one press from an event to the full story of its order, and one press back to the same place.
+- Reached 10 of 14 goals, 0.3 presses on average, ease 4.4 of 7
 - Easy: Putting a wrongly filed email right: search, tick, untick, save, and Undo stays in the line; After a jump the event is tinted and in view
-- Hard: The delay is missing on the customer's timeline until you follow the link; At 390 px the first screen holds 5 events; the plain list holds 8
+- Hard: The delay is not on the customer's timeline until you follow the link to the order; At 390 px Change often drops to a line of its own, so few events fit on a screen
 - Still open: The browser's Back button does nothing in the demo. In a product each timeline needs its own address; The row of links stands under every event, also under those with one owner
 - Verdict: ship-with-caveats

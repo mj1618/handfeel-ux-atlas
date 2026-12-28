@@ -11,6 +11,8 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   /* ---- Shared by every option of this type: the end of a page of the shop, and the small print ---- */
+  /* a note stands above the last line, never on the link that was just pressed */
+  :root { --toast-bottom: 72px; } @media (max-width: 640px) { :root { --toast-bottom: 84px; } }
   body { background: var(--surface); }
   .site { display: flex; flex-direction: column; min-height: 100dvh; } .site > :is(main, .main) { flex: 1 0 auto; }
   .wrap { width: 100%; max-width: 1168px; margin-inline: auto; padding-inline: 24px; }
@@ -31,7 +33,7 @@
   .cookie { display: grid; gap: 4px; padding-block: 12px; border-top: 1px solid var(--line); } .cookie:first-child { border-top: 0; padding-top: 0; } .cookie .ui-choice { font-weight: var(--fw-medium); } .cookie p { margin: 0; }
   @container (max-width: 640px) {
     .wrap { padding-inline: 16px; }
-    .legal { gap: 0 20px; padding-block: 8px 16px; } .legal ul { width: 100%; } .legal :is(a, .linkish) { min-height: 44px; } .legal .last { margin-left: 0; width: 100%; }
+    .legal { gap: 0 20px; padding-block: 8px 16px; } .legal ul { width: 100%; } .legal :is(a, .linkish) { min-height: 44px; } .legal .last { margin-left: 0; }
   }
   @media (max-width: 640px) { .wrap { padding-inline: 16px; } .end { padding-block: 20px 28px; } .goods { grid-template-columns: minmax(0, 1fr); } .goods li:nth-child(n + 3) { display: none; } .end .back { min-height: 44px; } }
   /* ---- This option: call, visit and hours are the footer itself ---- */
@@ -45,7 +47,7 @@
   .map { display: block; width: 100%; height: 132px; margin-top: 8px; border: 1px solid var(--line); border-radius: var(--r-lg); } .place { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-top: 12px; } .place .ui-btn { flex: none; }
   .pick { margin-bottom: 4px; } .pick .ui-segment { flex-wrap: wrap; } .foot > .top { padding-top: 24px; } .foot > .top + .open { padding-top: 20px; }
   .rule { border-top: 1px solid var(--line); }
-  .week > summary { display: none; }
+  .foot .copy { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   @container (max-width: 900px) { .open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .visit { grid-column: 1 / -1; } .map, .place { max-width: 480px; } }
   @container (max-width: 640px) {
     .pick .ui-segment button { min-height: 44px; } .visit .linkish { min-height: 44px !important; }
@@ -95,8 +97,8 @@
     returns: () => ['Returns and refunds', 'Send anything back within 30 days, also when it has been put together.', rows([['Parcels', 'Free label by email'], ['Furniture', 'We pick it up for free'], ['Your money', 'Back within 5 working days']])],
     track: () => ['Track an order', 'Two orders are on their way.', rows([['Order 4182, standing desk', 'Arrives Wed 30 Dec'], ['Order 4190, copy paper', 'Arrives Mon 4 Jan']])],
     invoice: () => ['Pay by invoice', 'Companies can pay within 30 days. Ask once and it applies to every order.', rows([['Limit to start with', price(2000)], ['Decision', 'Within one working day']])],
-    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '5550 0142'], ['Email', 'help@northline.example'], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm']])],
-    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', '14 Mill Lane, Westbridge'], ['Today, public holiday', '9 am to 4 pm']])],
+    contact: () => ['Contact us', 'Call for anything urgent. We answer messages within one working day.', rows([['Phone', '<a class="ui-link" href="tel:55500142">5550 0142</a>'], ['Email', '<a class="ui-link" href="mailto:help@northline.example">help@northline.example</a>'], ['Showroom', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm']])],
+    showroom: () => ['Showroom', 'Try every chair and desk before you buy. Coffee is free, and so is parking.', rows([['Address', link('directions', '14 Mill Lane, Westbridge').replace('<a', '<a class="ui-link"')], ['Today, public holiday', '9 am to 4 pm'], ['Working days', '8 am to 6 pm'], ['Saturday', '9 am to 1 pm']])],
     directions: () => ['Directions to the showroom', '14 Mill Lane, Westbridge. The entrance is on the canal side.', rows([['Train', 'Westbridge station, 6 minutes on foot'], ['Bus', '12 and 40 to Canal Street'], ['Car', 'Free parking behind the building']])],
     about: () => ['About Northline', 'We have supplied offices in Westbridge since 1998. Today 84 people work here.', ''],
     business: () => ['Business accounts', 'One account for the whole team, with spending limits and one invoice a month.', rows([['Costs', 'Nothing'], ['For', 'Companies with 2 or more people']])],
@@ -105,7 +107,7 @@
     privacy: () => ['Privacy', 'What we store about you, why, and for how long. Last changed on 1 October 2026.', ''],
     accessibility: () => ['Accessibility', 'What works with a keyboard and a screen reader, what does not yet, and how to tell us.', ''],
     shortcuts: () => ['Keyboard shortcuts', 'They work on every page while you are not typing.', rows([['New order', 'N'], ['Search', '/'], ['Orders', 'G, then O']])],
-    help: () => ['Help', 'Search the help pages, or call 5550 0142.', rows([['Asked most', 'Where is my order?'], ['Then', 'How do I send something back?']])],
+    help: () => ['Help', 'What people ask most. For anything else, call or write.', rows([['Where is my order?', link('track', 'Track an order')], ['How do I send something back?', link('returns', 'Returns and refunds')], ['Can I talk to somebody?', link('contact', 'Contact us')]].map(([q, a]) => [q, a.replace('<a', '<a class="ui-link"')]))],
   };
   const RANGE = { chairs: 'Office chairs', desks: 'Desks and tables', storage: 'Storage', lamps: 'Lamps', monitors: 'Monitors', keyboards: 'Keyboards and mice', headsets: 'Headsets', printers: 'Printers', paper: 'Copy paper', ink: 'Ink and toner', pens: 'Pens and markers', notebooks: 'Notebooks', coffee: 'Coffee and mugs', cleaning: 'Cleaning', products: 'All products' };
   const page = (id) => (PAGES[id] ? PAGES[id]() : RANGE[id] ? [RANGE[id], 'Delivered in two days.', goods()] : null);
@@ -122,7 +124,7 @@
       const p = page(id); here = p ? id : '';
       main.innerHTML = `<div class="wrap end">${p ? `<a class="back" href="#home"><i data-ui-icon="chevron-left sm"></i>Back to ${name}</a><h1 tabindex="-1">${p[0]}</h1><p class="lead">${p[1]}</p>${p[2]}` : home()}</div>`;
       $$('.foot a[href^="#"]', root).forEach((a) => { if (p && a.hash === `#${id}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-      after(here); if (focus) { if (routed) scrollTo(0, 0); $('h1, h2', main)?.focus({ preventScroll: true, focusVisible: false }); }
+      after(here); if (focus) { if (routed) scrollTo(0, 0); else if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' }); $('h1, h2', main)?.focus({ preventScroll: true, focusVisible: false }); }
     };
     if (routed) addEventListener('hashchange', () => draw(location.hash.slice(1), true));
     root.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || routed) return; e.preventDefault(); draw(a.hash.slice(1), true); });
@@ -146,7 +148,10 @@
     ['Northgate', 'Unit 6, 81 Station Parade', '5550 0190', 'Showroom, two minutes from the station', [276, 92]],
   ];
   const WEEK = [['Today', '9 am to 4 pm', 'Public holiday'], ['Tuesday', '8 am to 6 pm'], ['Wednesday', '8 am to 6 pm'], ['Thursday 31 Dec', '8 am to 3 pm', 'New Year’s Eve'], ['Friday 1 Jan', 'Closed', 'New Year’s Day'], ['Saturday', '9 am to 1 pm'], ['Sunday', 'Closed']];
-  const closed = ui.state === 'closed', several = ui.state === 'several-places'; let at = 0, unfolded = false;
+  const closed = ui.state === 'closed', several = ui.state === 'several-places'; let unfolded = false;
+  const KEY = 'footer-place'; let at = 0; if (several) try { at = Number(sessionStorage.getItem(KEY)) || 0; } catch {}
+  const WAYS = [['Westbridge station, 6 minutes on foot', '12 and 40 to Canal Street', 'Free parking behind the building'], ['Harbour station, 15 minutes on foot', '7 to Harbour Road', 'Five short-stay places at the door'], ['Northgate station, 2 minutes on foot', '3 and 12 to Station Parade', 'Station car park, first hour free']];
+  PAGES.directions = () => { const [name, street, , where] = PLACES[at]; return [`Directions to ${name}`, `${street}, Westbridge. ${where}.`, rows(['Train', 'Bus', 'Car'].map((k, i) => [k, WAYS[at][i]]))]; };
   const map = ([x, y], name) => `<svg class="map" viewBox="0 0 360 132" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map: ${name}"><rect width="360" height="132" fill="var(--surface-2)"/><g fill="none" stroke="var(--surface)" stroke-width="9"><path d="M-10 40H370M-10 96 370 88M60-10V142M160-10l-14 152M250-10l12 152M320-10v152"/><path stroke-width="5" d="M-10 68H150M105-10V60M205 40l4 60M258 64H370"/></g><path d="M-10 124c70-14 120 6 190-6s120-10 200 4" fill="none" stroke="color-mix(in oklab, var(--c1) 34%, var(--surface))" stroke-width="13"/><rect x="172" y="50" width="26" height="34" rx="3" fill="color-mix(in oklab, var(--c6) 30%, var(--surface))"/><path d="M${x} ${y}c-9-11-13-16-13-23a13 13 0 0 1 26 0c0 7-4 12-13 23z" fill="var(--text)"/><circle cx="${x}" cy="${y - 23}" r="4.500" fill="var(--surface)"/></svg>`;
   function draw() {
     const [name, street, phone, where, pin] = PLACES[at], tel = phone.replace(/ /g, '');
@@ -160,13 +165,13 @@
         <table class="hours${unfolded ? '' : ' is-folded'}" id="hours"><caption class="ui-sr">Opening hours, 28 December to 3 January</caption><tbody>${WEEK.map(([d, h, why], i) => `<tr${i ? '' : ' class="is-today"'}><th scope="row">${d}</th><td>${h}${why ? `<small>${why}</small>` : ''}</td></tr>`).join('')}</tbody></table></div>
       <div class="visit"><h3>Visit ${name}</h3>${map(pin, `${street}, ${name}`)}
         <div class="place"><div><p><span id="addr">${street}, ${name === 'Westbridge' ? name : 'Westbridge'}</span></p><p class="ui-small ui-muted">${where}</p></div><a class="ui-btn" href="#directions">Directions</a></div>
-        <p style="margin-top:4px"><button type="button" class="linkish ui-small ui-muted" data-ui-copy="#addr" style="min-height:32px">Copy address</button></p></div>
+        <p style="margin-top:4px"><button type="button" class="linkish ui-small ui-muted copy" data-ui-copy="#addr">Copy address</button></p></div>
     </div>
-    <div class="rule"><div class="wrap">${legal({ list: [['delivery', 'Delivery'], ['returns', 'Returns'], ['about', 'About us'], ...LEGAL] })}</div></div>`;
+    <div class="rule"><div class="wrap">${legal({ list: [['delivery', 'Delivery'], ['returns', 'Returns'], ['track', 'Track an order'], ['about', 'About us'], ...LEGAL] })}</div></div>`;
   }
   $('.foot').addEventListener('click', (e) => {
     const p = e.target.closest('[data-at]'), f = e.target.closest('.fold');
-    if (p) { at = Number(p.dataset.at); draw(); $(`[data-at="${at}"]`).focus({ focusVisible: false }); ui.say(`${PLACES[at][0]}, ${PLACES[at][1]}, ${PLACES[at][2]}`); }
+    if (p) { at = Number(p.dataset.at); try { sessionStorage.setItem(KEY, at); } catch {} draw(); if (location.hash === '#directions') sites[0].redraw(); $(`[data-at="${at}"]`).focus({ focusVisible: false }); ui.say(`${PLACES[at][0]}, ${PLACES[at][1]}, ${PLACES[at][2]}`); }
     if (f) { unfolded = !unfolded; f.setAttribute('aria-expanded', unfolded); $('#hours').classList.toggle('is-folded', !unfolded); }
   });
   draw();

@@ -3,7 +3,7 @@
 
 Events run down a line, each with what happened and when.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Order history, delivery history, account history: anything that is only read.
@@ -53,6 +53,7 @@ Rebuild it with the product's own components.
 
 - Tab: order, links and buttons inside events, then the button for more
 - Enter on the button for more: loads and moves to the first new event
+- Enter on Try again: the focus goes to the title while the history loads
 
 ## On a phone
 
@@ -84,11 +85,12 @@ The same, from edge to edge with 16 px padding. A left time column of 64 px stil
 - [Horizontal timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/horizontal-timeline.md): Events sit left to right on a date scale, so gaps between them are visible.
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Timeline with waiting times](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/waiting-times.md): Between events it says how long nothing happened, and who it was waiting for.
 
 ## Tested by agents, not by people
 
-- Feel: Plain and quick to read. It answers "what happened?" and has nothing to say about what comes next.
-- Reached 6 of 8 goals, 0.3 presses on average, ease 5.5 of 7
-- Easy: The newest event and the one problem are seen without a press; Looks and works the same at 390 px
-- Hard: A replacement that is still to come cannot be found here; Older events need the button again and again: 31 events took 3 presses
+- Feel: Plain and quick. It says what happened and nothing about what comes next.
+- Reached 8 of 14 goals, 0.3 presses on average, ease 4.6 of 7
+- Easy: Delivery, deposit and the delay are all on the first screen at both widths; Looks and works the same at 390 px
+- Hard: The next step cannot be found: only a due date in the text of an invoice; A bill from July takes two presses on "Show 8 earlier" and more than two screens of scrolling
 - Verdict: ship

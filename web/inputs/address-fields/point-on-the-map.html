@@ -94,7 +94,7 @@
     $('link').setAttribute('x1', h.door[0]); $('link').setAttribute('y1', h.door[1]); $('link').style.display = $('door').style.display = at ? 'none' : ''; $('door').setAttribute('cx', h.door[0]); $('door').setAttribute('cy', h.door[1]);
     const back = away && !saved ? `<button class="ui-btn ui-btn--link" type="button" data-home>Back to ${esc(home.n)}</button>` : '';
     $('spot').innerHTML = `<p class="ui-small ui-muted">${saved ? 'Deliver here' : 'The pin is'}</p><h2>${at ? 'At' : 'Near'} ${h.no} ${h.street}</h2><p class="ui-muted">${T} ${h.code}</p><p class="far">${at ? 'At the front door' : `${metres(d)} m from the front door`}</p>${back}`;
-    $('act').innerHTML = saved ? `${$('note').value.trim() ? `<p style="margin:0 0 16px">${esc($('note').value.trim())}</p>` : ''}<button class="ui-btn" type="button" data-change>Change</button>`
+    $('act').innerHTML = saved ? `${$('note').value.trim() ? `<p style="margin:0 0 16px;overflow-wrap:anywhere">${esc($('note').value.trim())}</p>` : ''}<button class="ui-btn" type="button" data-change>Change</button>`
       : ok ? '<button class="ui-btn ui-btn--primary go">Use this spot</button>'
       : `<div class="ui-stack"><div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">We do not deliver here</p><p>The pin is ${metres(off)} m outside our delivery area.</p></div></div><button class="ui-btn ui-btn--primary go" type="button" data-edge>Move to the nearest spot we reach</button></div>`;
     $('noteField').hidden = saved; $('map').classList.toggle('is-fixed', saved); view.tabIndex = saved ? -1 : 0; document.querySelector('.find').hidden = saved;
@@ -134,7 +134,7 @@
 
   const q = $('q'), list = $('list'), hits = $('hits'); let found = [];
   const shut = () => { list.hidden = true; q.setAttribute('aria-expanded', false); nav.set(null); };
-  const nav = ui.listbox(q, hits, { pick(o) { const p = found[+o.dataset.i]; home = p; q.value = p.n; shut(); alertBox(''); go(p.at); } });
+  const nav = ui.listbox(q, hits, { pick(o) { const p = found[+o.dataset.i], n = $('note'), was = n.value; /* a note such as Flat 5 belongs to the place it was written for */ if (was.trim() && p.n !== home.n) { n.value = ''; ui.toast(`Note for ${home.n} removed`, { action: 'Undo', onAction() { n.value = was; } }); } home = p; q.value = p.n; shut(); alertBox(''); go(p.at); } });
   q.addEventListener('focus', () => q.select());
   q.addEventListener('input', () => { found = q.value.trim().length < 2 ? [] : PLACES.filter((p) => ui.matches(`${p.n} ${p.d}`, q.value)).slice(0, 5); list.hidden = q.value.trim().length < 2; q.setAttribute('aria-expanded', !list.hidden); $('none').hidden = !!found.length; $('none').textContent = 'Nothing found. Try the street, or drag the map.'; hits.innerHTML = found.map((p, i) => `<div class="ui-option" role="option" data-i="${i}"><span class="ui-two"><span>${ui.mark(p.n, q.value)}</span><small>${esc(p.d)}</small></span></div>`).join(''); nav.refresh(); });
   q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); shut(); } }); q.addEventListener('blur', shut);

@@ -4,7 +4,7 @@
 Striped parts are single large orders. Switch them off and the ranking changes.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. A ranking hides that one order can carry a row: bed linen seems to grow 28%, but without one hotel order it fell by 2%. The closest thing is a setting in experiment reports that replaces extreme orders with an average, out of sight. Here the order is drawn in its bar, named below, and can be left out. It could fail if people leave out what they dislike, or quote the reduced figure as the real one, so everything counts at the start, outlines stay, and the title says what is missing.
 
@@ -21,7 +21,7 @@ A new idea of this library, not seen in a product yet. A ranking hides that one 
 2. Switch at the right: Leave out one-off orders
 3. Key: Many orders, One order over $15,000, and when some are off, Left out with their sum
 4. One row per thing: place, name, bar, figure at its tip, change on last year. The end of the bar that comes from single large orders is striped
-5. Last row: total and its change
+5. Then 2 smaller categories in one row without a place, and a last row with the total and its change
 6. Below: 4 one-off orders, $123,100, with a select for the limit
 7. One line per order: tick box, customer, order number and date, how much of its category it is, amount
 
@@ -41,8 +41,9 @@ A new idea of this library, not seen in a product yet. A ranking hides that one 
 - What is left out keeps its place as a dashed outline, so the full figure is never lost
 - Places, figures, changes, the total and the title all follow at once; the rows move in 0.3 seconds
 - Last year is treated by the same rule. In the demo it had no order of that size
-- A new limit marks the orders again and follows the switch
+- A new limit marks the orders again. What was left out stays out if it is still over the limit; with the switch on, newly marked orders are left out too
 - The choice belongs to this view. It never changes the orders or other reports
+- The rows are not buttons: the orders behind the stripes are always listed below
 
 ## States
 
@@ -87,3 +88,12 @@ Name, figure and change on one line, the bar below. Moved rows have their place 
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
+
+## Tested by agents, not by people
+
+- Feel: A ranked chart that admits what it rests on. The rows changing places makes the point at once.
+- Reached 4 of 12 goals, 0.5 presses on average, ease 3.5 of 7
+- Easy: The title already names the suspicious order; Outlines keep the full figure in sight
+- Hard: Two sets of figures: easy to quote the wrong one; Pressing a striped bar does nothing; the orders are below
+- Still open: The change compares sales without the large orders with all of 2025, which is only fair because 2025 had none; the page does not say so
+- Verdict: ship

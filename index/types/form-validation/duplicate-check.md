@@ -48,9 +48,10 @@ Rebuild it with the product's own components.
 - That message comes while somebody types, so its line is kept free by the help line under the email. The fields below do not move.
 - A malformed email or a term over 90 days is pointed out on leaving the field, as in any form.
 - Not the same keeps the height of the match, so the next one does not slide under the pointer.
-- Use this one offers email, phone, postcode and terms. The name is not offered, and neither is a value nobody changed from its default.
+- Use this one offers email, phone, postcode and terms. The name is not offered, and neither is a value nobody changed from its default. A value that cannot be right is named as left out, with the reason.
 - Back to the form brings back everything typed. After a save it is Keep both, and going on removes the new record.
-- The reminder after saving is for strong matches only, such as the same phone, or the same name plus one more fact, and never for one marked Not the same.
+- After saving, name a match that was ignored once more when it is strong, such as the same phone, or the same name plus one more fact. Never one marked Not the same.
+- A match that came up with the press on Save, or less than a second before, has not been read. Name it after saving too, however weak.
 - A record the person may not see: say that another team may have this customer and who to ask. No name, no reason, no buttons.
 - If the search is slow or fails, say nothing. The unique field is checked once more by the server on Save.
 
@@ -61,7 +62,7 @@ Rebuild it with the product's own components.
 - Same email: Already a customer, message under the field, Save stops
 - Not the same: one line with Undo
 - No access: Another team may already have this customer. Ask Priya Patel before you add it
-- Use this one: the list of new facts, or Everything you typed is already on file
+- Use this one: the list of new facts, what is left out because it is wrong, or Everything you typed is already on file
 - Added: what was added, Undo
 - Saved as a new customer, with or without the reminder that a strong match was ignored
 
@@ -106,8 +107,8 @@ The box stands under the field that brought the match and stays there as long as
 ## Tested by agents, not by people
 
 - Feel: The answer stands beside you before you have finished asking, and says why it thinks so.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 6.4 of 7
-- Easy: The reason, such as Same phone, settled it without opening the record; Only what is new is offered to the old record, and a value it would replace is not ticked; Not the same folded the match away, and Save then went through with no more questions
-- Hard: Save goes through while a strong match is open, so it relies on people reading; On a phone the first match pushes the fields under it down; Using the old record drops a wrong value without saying so
+- Reached 10 of 10 goals, 2 presses on average, ease 6.6 of 7
+- Easy: The reason, such as Same phone, settled it without opening the record; Only what is new is offered to the old record, and a value it would replace is not ticked; All of it worked with the keyboard, and closing the opened record led back to its button
+- Hard: Save goes through while a match is open, so it relies on people reading the box or the page after it; On a phone the first match pushes the fields under it down; One word that two customers share, such as Harbour, shows nothing yet
 - Still open: On a phone the first match moves the next fields down by the height of the box.
 - Verdict: ship

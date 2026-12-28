@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business owner dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ui-navbar { padding-inline: var(--sp-8); } .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1264px; width: 100%; margin-inline: auto; } .page > * { min-width: 0; }
+  .sum { font-variant-numeric: tabular-nums; white-space: nowrap; } .code { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--text-muted); overflow-wrap: anywhere; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+  .linkish { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; border-radius: 4px; } .linkish:hover { text-decoration-color: currentColor; }
+  h1:focus, h2:focus, h3:focus { outline: 0; }
+  @media (max-width: 640px) { .linkish { min-height: 44px; } }
+  /* ---- this option ---- */
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+  .trio button { display: grid; align-content: start; gap: 2px; min-width: 0; padding: 14px 20px 14px; border: 0; border-left: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .trio button:first-child { border-left: 0; padding-left: 0; } .trio button:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--line-field); } .trio button:focus-visible { outline-offset: -2px; }
+  .trio span { font-size: var(--fs-13); color: var(--text-muted); } .trio b { font-size: 26px; line-height: 34px; font-weight: var(--fw-strong); letter-spacing: -.018em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .trio .bad { color: var(--bad); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; } .two > * { min-width: 0; display: grid; gap: 32px; }
+  .lead { display: grid; gap: 2px; margin-bottom: 12px; } .lead h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; } .lead p { margin: 0; color: var(--text-muted); }
+  .week { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .week th { height: 32px; padding: 0 0 0 16px; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); text-align: right; border-bottom: 1px solid var(--line-press); } .week th:nth-child(-n+2), .week td:nth-child(-n+2) { text-align: left; padding-left: 0; }
+  .week td { height: 44px; padding: 6px 0 6px 16px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); } .week td:first-child { width: 92px; color: var(--text-muted); } .week td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; } .week td small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .week td:last-child { color: var(--text-muted); } .week td.under { color: var(--bad); }
+  .week tfoot td { height: 48px; border-top: 1px solid var(--text); border-bottom: 3px double var(--text); font-weight: var(--fw-strong); } .narrow { display: none; } .week tfoot td:first-child { color: var(--text); } .week tfoot td:last-child { color: var(--text); font-size: var(--fs-16); } .week tfoot td.under { color: var(--bad); }
+  .acts { list-style: none; margin: 0; padding: 0; } .acts > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; } .acts > li:last-child { border-bottom: 1px solid var(--line); } .acts p { margin: 0; overflow-wrap: anywhere; } .acts .n { font-weight: var(--fw-medium); } .acts small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .acts small.bad { color: var(--bad); }
+  .acts .do { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; } .acts .ok { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); min-height: 28px; } .acts .ok .ui-icon { color: var(--good); }
+  .sect > .ui-heading { margin-bottom: 8px; } .sect .ui-heading .sum { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .prof { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .prof td, .prof th { height: 40px; padding: 4px 0 4px 12px; text-align: right; border-bottom: 1px solid var(--line); font-weight: var(--fw-regular); white-space: nowrap; } .prof th { height: 28px; font-size: var(--fs-13); color: var(--text-muted); } .prof :is(td, th):first-child { padding-left: 0; text-align: left; white-space: normal; } .prof td:last-child { color: var(--text-muted); } .prof tr:last-child td { font-weight: var(--fw-strong); border-bottom: 0; }
+  .outs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .drill { list-style: none; margin: 0; padding: 0; } .drill li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .drill small { display: block; font-size: var(--fs-13); color: var(--text-muted); overflow-wrap: anywhere; } .drill small.bad { color: var(--bad); } .drill h3 { margin: 16px 0 0; font-size: var(--fs-13); font-weight: var(--fw-strong); display: flex; justify-content: space-between; } .drill li:has(h3) { display: block; padding-top: 0; }
+  .drillsum { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0 9px; border-bottom: 3px double var(--text); font-weight: var(--fw-strong); }
+  .bill { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; } .bill small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .start { max-width: 640px; } .steps { list-style: none; margin: 0; padding: 0; } .steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); } .steps li:last-child { border-bottom: 1px solid var(--line); } .steps p { margin: 0; } .steps small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .steps .no { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line-field); border-radius: 50%; font-size: var(--fs-12); } .steps .is-done .no { border-color: transparent; color: var(--good); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .two > div { display: contents; } .two .o1 { order: 1; } .two .o2 { order: 2; } .page { padding-bottom: 88px; } .payb { position: fixed; inset: auto 0 0; z-index: 4; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--line); } .payb .ui-btn--primary { flex: 1; } .payb .ui-btn { min-height: 44px; } }
+  @media (max-width: 640px) { .trio { grid-template-columns: minmax(0, 1fr); } .trio button { border: 0; border-top: 1px solid var(--line); padding: 10px 0; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; } .trio button:first-child { border-top: 0; } .trio b { font-size: var(--fs-20); line-height: 28px; grid-column: 2; grid-row: 1; } .trio .sub { grid-column: 1 / -1; }
+    .week th:nth-child(3), .week td:nth-child(3) { padding-left: 8px; } .week td:first-child { width: 58px; font-size: var(--fs-13); padding-right: 8px; } .week .left { display: none; } .narrow { display: inline; } .week tfoot td { font-size: var(--fs-16); } .prof td:last-child, .prof th:last-child { display: none; } .steps li { grid-template-columns: 28px minmax(0, 1fr); } .steps li .ui-btn { grid-column: 2; justify-self: start; } .acts .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">H</span>Hollowell Cabinets</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#top" aria-current="page">Home</a><a class="ui-tab" href="#x" data-away>Invoices</a><a class="ui-tab" href="#x" data-away>Bills</a><a class="ui-tab" href="#x" data-away>Bank</a><a class="ui-tab" href="#x" data-away>Reports</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">RH</span><span>Ruth</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Hollowell Cabinets</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav"><li><a class="ui-nav__item" href="#top" aria-current="page" data-ui-close><i data-ui-icon="home"></i><span>Home</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Invoices</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="file"></i><span>Bills</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="bank"></i><span>Bank</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="pie"></i><span>Reports</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="top">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Overview</h1></div>
+    <div class="ui-pagehead__actions payb" id="headacts"><button class="ui-btn" id="newinv">New invoice</button><button class="ui-btn ui-btn--primary" id="approve" data-ui-dialog="pay">Approve 4 bills</button></div>
+    <p class="ui-pagehead__lead" id="asof">Monday 28 December 2026</p></header>
+  <div id="alert" hidden></div>
+  <div id="full">
+    <div class="trio" id="trio" role="group" aria-label="Money now"></div>
+    <div class="two" style="margin-top:28px">
+      <div>
+        <section aria-labelledby="wkT"><div class="lead"><h2 id="wkT"></h2><p id="wkP"></p></div><div id="outs"></div>
+          <table class="week"><thead><tr><th scope="col">Leaves on</th><th scope="col">To</th><th scope="col">Amount</th><th scope="col" class="left">Left after</th></tr></thead><tbody id="wk"></tbody><tfoot id="wkF"></tfoot></table></section>
+        <section class="sect o2"><div class="ui-heading"><h2>In and out of the bank</h2><span class="ui-select ui-select--sm"><select id="span" aria-label="Period"><option value="6">Last 6 months</option><option value="12">Last 12 months</option></select></span></div><figure class="ui-chart" id="chart"></figure></section>
+      </div>
+      <div>
+        <section class="sect" aria-labelledby="lateT"><div class="ui-heading"><h2 id="lateT">Late customers</h2><span class="sum" id="lateS"></span></div><ul class="acts" id="late"></ul></section>
+        <section class="sect" aria-labelledby="askT"><div class="ui-heading"><h2 id="askT">Noor asks</h2></div><ul class="acts" id="asks"></ul></section>
+        <section class="sect o1"><div class="ui-heading"><h2>Profit in December</h2></div><table class="prof" id="prof"></table></section>
+      </div>
+    </div>
+  </div>
+  <div id="fresh" hidden><section class="start ui-stack ui-stack--lg"><div class="lead"><h2>Three steps and this page fills itself</h2><p>You will see what is in the bank, who owes you and what is left after this week's bills.</p></div><ol class="steps" id="steps"></ol></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="drill" aria-labelledby="drT"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="drT"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="drB"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="pay" aria-labelledby="payT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="payT">Approve this week's bills</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p style="margin-top:0" class="ui-muted">Noor checked them against the orders. Each one leaves the bank on its due date.</p><div id="payL"></div><dl class="ui-dl" style="margin-top:16px"><dt>Left on Friday, after pay</dt><dd class="sum" id="payLeft"></dd></dl></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="payGo"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="remind" aria-labelledby="reT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="reT"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="ui-muted" style="margin:0" id="reW"></p><div class="ui-field"><label class="ui-label" for="reM">Message</label><textarea class="ui-textarea" id="reM" rows="8"></textarea><p class="ui-help">The invoice and a way to pay are added under it.</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="reGo">Send reminder</button></div></dialog>
+<script>
+// Hollowell Cabinets makes kitchens, five people. Ruth owns it, Noor keeps the books on Mondays. Today is Monday 28 December 2026.
+// All options show the same bank balance, invoices and bills.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = ui.escape, money = ui.money, D = ui.date, sumOf = (a, f = (x) => x) => Math.round(a.reduce((t, x) => t + f(x), 0) * 100) / 100;
+const dm = (iso) => D.text(D.fromIso(iso), false), dow = (iso) => D.DAYS[D.fromIso(iso).getDay()], wdm = (iso) => `${dow(iso).slice(0, 3)} ${dm(iso)}`, plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const TODAY = D.iso(D.today()), daysTo = (iso) => Math.round((D.fromIso(iso) - D.fromIso(TODAY)) / 864e5);
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); if (a.dataset.away !== undefined) ui.toast(`${a.textContent.trim()} is not part of this example`, { kind: 'info', replace: 'away' }); });
+
+const state = ui.state, tight = state === 'money-tight', stopped = state === 'bank-stopped';
+let bank = tight ? 20360.35 : 24860.35;
+const OWED = [
+  { no: 'INV-187', who: 'Marchbanks Catering', left: 2400, due: '2026-04-30', first: 'Joel', note: 'Paid $5,300.00 of $7,700.00 in April. Last reminder 2 November' },
+  { no: 'INV-204', who: 'Tern Travel', left: 1848, due: '2026-12-14', first: 'Amira', note: 'No reminder sent yet' },
+  { no: 'INV-206', who: 'Petrel Insurance', left: 4620, due: '2026-12-21', first: 'Colin', maybe: true },
+  { no: 'INV-207', who: 'Ashgrove Dental', left: 6930, due: '2026-12-30' }, { no: 'INV-208', who: 'Regional Institute for Adult Education and Training', left: 12100, due: '2027-01-08' },
+  { no: 'INV-210', who: 'Priya and Tom Lockyer', left: 3960, due: '2027-01-11' }, { no: 'INV-211', who: 'Bellbird Primary School', left: 5280, due: '2027-01-22' }];
+const BILLS = [
+  { no: 'CF-882', who: 'Coatwell Finishing', what: 'Spraying, two kitchens', sum: 825.75, due: '2026-12-29' }, { no: 'NT-5521', who: 'Northside Timber', what: 'Oak and birch ply', sum: 6480, due: '2026-12-30' },
+  { no: '1190', who: 'Brimbank Hardware', what: 'Hinges and drawer runners', sum: 1284.6, due: '2026-12-31' }, { no: 'JAN', who: 'Linden Street Property', what: 'Workshop rent, January', sum: 3300, due: '2027-01-01' },
+  { no: 'NT-5540', who: 'Northside Timber', what: 'Walnut veneer', sum: 4215, due: '2027-01-13' }, { no: 'K-2207', who: 'Kestrel Insurance', what: 'Van and tools', sum: 1960, due: '2027-01-15' },
+  { no: 'D-0141', who: 'Deskline Phone and Internet', what: 'January', sum: 129, due: '2027-01-15' }, { no: 'SB-310', who: 'Stoneline Benchtops', what: 'Ashgrove Dental reception', sum: 7920, due: '2027-01-25' }];
+const PAYDAY = { who: 'Pay', what: 'Five people, two weeks', sum: 9850, due: '2026-12-31', pay: true };
+let approved = new Set(), moved = null, savings = 0, asked = { a: null, b: null };
+const thisWeek = () => [...BILLS.filter((b) => b.due <= '2027-01-01' && b !== moved), PAYDAY].sort((a, b) => a.due.localeCompare(b.due) || (a.pay ? -1 : 1));
+const left = (skip = []) => sumOf([bank + savings, ...thisWeek().filter((b) => !skip.includes(b.no)).map((b) => -b.sum)]);
+const lateOnes = () => OWED.filter((o) => o.due < TODAY && !o.paid), open = () => OWED.filter((o) => !o.paid), soon = () => BILLS.filter((b) => b.due <= '2027-01-01');
+
+function drawTrio() {
+  const l = lateOnes();
+  $('#trio').innerHTML = `<button type="button" data-drill="bank"><span>In the bank</span><b>${money(bank + savings)}</b><span class="sub ${stopped ? 'bad' : ''}">${stopped ? 'As of Thursday 24 December' : 'Everyday account, 9:02 am today'}</span></button>
+    <button type="button" data-drill="owed"><span>Customers owe you</span><b>${money(sumOf(open(), (o) => o.left))}</b><span class="sub"><span class="bad">${money(sumOf(l, (o) => o.left))} late</span>, ${plural(open().length, 'invoice')}</span></button>
+    <button type="button" data-drill="owe"><span>You owe</span><b>${money(sumOf(BILLS, (b) => b.sum))}</b><span class="sub">${money(sumOf(soon(), (b) => b.sum))} due by Friday, ${plural(BILLS.length, 'bill')}</span></button>`;
+}
+function drawWeek() {
+  let run = bank + savings; const w = thisWeek(), end = left(), out = sumOf(w, (b) => b.sum);
+  $('#wkT').innerHTML = end < 0 ? `<span class="bad">Short by <span class="sum">${money(-end)}</span> on Friday</span>` : `<span class="sum">${money(end)}</span> left on Friday`;
+  $('#wkP').textContent = `After ${money(out)} of bills and pay. Money customers still owe is not counted.`;
+  $('#wk').innerHTML = `<tr><td>Now</td><td>In the bank</td><td><span class="narrow">${money(bank + savings, '')}</span></td><td class="left">${money(bank + savings, '')}</td></tr>` + w.map((b) => { run = sumOf([run, -b.sum]); return `<tr><td>${wdm(b.due)}</td><td>${esc(b.who)}<small>${esc(b.what)}${approved.has(b.no) ? '. Approved' : ''}</small></td><td>${money(-b.sum, '')}</td><td class="left ${run < 0 ? 'under' : ''}">${money(run, '')}</td></tr>`; }).join('');
+  $('#wkF').innerHTML = `<tr><td colspan="2">Left on Friday 1 January</td><td class="left"></td><td class="${end < 0 ? 'under' : ''}">${money(end)}</td></tr>`;
+  const todo = soon().filter((b) => !approved.has(b.no) && b !== moved), b = $('#approve'); b.hidden = !todo.length; b.textContent = `Approve ${plural(todo.length, 'bill')}`;
+  $('#outs').innerHTML = !tight || (end >= 0 && !moved && !savings) ? '' : `<div class="ui-alert ${end < 0 ? 'ui-alert--bad' : 'ui-alert--good'}" style="margin-bottom:12px"><i data-ui-icon="${end < 0 ? 'alert' : 'check-circle'}"></i><div class="ui-alert__body"><p class="ui-alert__title">${end < 0 ? 'Ways to cover it' : 'Covered'}</p><p>${end < 0 ? 'The van repair on 22 December took $4,500.00. Northside Timber lets you pay a week late.' : 'Friday works now.'}</p><div class="outs">
+    ${moved ? '<button class="ui-btn ui-btn--sm" data-out="unmove">Undo: timber on Tuesday 5 January</button>' : '<button class="ui-btn ui-btn--sm" data-out="move">Pay Northside Timber on 5 January</button>'}${savings ? '<button class="ui-btn ui-btn--sm" data-out="unsave">Undo: $2,000 from tax savings</button>' : '<button class="ui-btn ui-btn--sm" data-out="save">Move $2,000 from tax savings</button>'}</div></div></div>`;
+}
+function drawLate() {
+  const l = lateOnes(); $('#lateS').textContent = l.length ? money(sumOf(l, (o) => o.left)) : 'Nobody is late';
+  $('#late').innerHTML = OWED.filter((o) => o.due < TODAY).map((o) => o.paid ? `<li><p class="n">${esc(o.who)}</p><span class="sum">${money(o.left)}</span><p class="ok" style="grid-column:1/-1">${ui.icon('check', 'sm')}Paid Thu 24 Dec</p></li>` : `<li><p><span class="n">${esc(o.who)}</span><small class="bad">${plural(-daysTo(o.due), 'day')} late</small></p><span class="sum">${money(o.left)}</span>
+    ${o.maybe ? `<small style="grid-column:1/-1">${money(4620)} came in on Thu 24 Dec from PETREL INS. Is that this invoice?</small><div class="do"><button class="ui-btn ui-btn--sm" data-paid="${o.no}">Yes, it is paid</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-notit="${o.no}">No</button></div>`
+    : o.sent ? `<p class="ok" style="grid-column:1/-1">${ui.icon('check', 'sm')}Reminder sent today</p>` : `<small style="grid-column:1/-1">${esc(o.note)}</small><div class="do"><button class="ui-btn ui-btn--sm" data-remind="${o.no}">Remind ${esc(o.first)}</button></div>`}</li>`).join('');
+}
+const ASK = { a: { q: 'What was $240.00 at Harbour Marine on 12 December?', opts: ['For the business', 'Private', 'Not sure'] }, b: { q: 'Have you got the receipt for $186.40 at Orchard Fuel, 9 December?', opts: ['Add a photo', 'It is lost'] } };
+function drawAsks() {
+  $('#asks').innerHTML = Object.entries(ASK).map(([k, a]) => `<li><p style="grid-column:1/-1">${a.q}</p>${asked[k] ? `<p class="ok" style="grid-column:1/-1">${ui.icon('check', 'sm')}You said: ${asked[k]}. <button class="linkish" data-again="${k}">Change</button></p>` : `<div class="do">${a.opts.map((o) => `<button class="ui-btn ui-btn--sm" data-ans="${k}" data-v="${o}">${o}</button>`).join('')}</div>`}</li>`).join('');
+}
+const PROF = [['Sales', 46180, 41250], ['Materials', -13905.6, -13480], ['Wages', -19700, -18200], ['Rent, insurance, phone', -5389, -5110], ['Everything else', -1264.9, -1390]];
+$('#prof').innerHTML = `<tr><th scope="col">So far</th><th scope="col">This year</th><th scope="col">Dec 2025</th></tr>` + PROF.map(([n, a, b], i) => `<tr><td><button class="linkish" data-prof="${i}">${n}</button></td><td>${money(a, '')}</td><td>${money(b, '')}</td></tr>`).join('') + `<tr><td>Profit before tax</td><td>${money(sumOf(PROF, (p) => p[1]))}</td><td>${money(sumOf(PROF, (p) => p[2]))}</td></tr>`;
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], IN = [28400, 35600, 39900, 42300, 37800, 44600, 41200, 38900, 47600, 44100, 52300, 43380], OUT = [33100, 34200, 36700, 38100, 39400, 41000, 39800, 40700, 42900, 45600, 44800, 40960];
+const drawChart = (n) => ui.chart($('#chart'), { type: 'bar', format: 'money', height: 200, labels: MON.slice(-n), series: [{ name: 'In', values: IN.slice(-n) }, { name: 'Out', values: OUT.slice(-n) }] });
+$('#span').addEventListener('change', (e) => drawChart(+e.target.value));
+
+const DRILL = {
+  bank: () => ['In the bank', [['Everyday account 4471', stopped ? 'Read Thu 24 Dec' : 'Read today, 9:02 am', bank + savings]], `Not counted here: tax savings ${money(18400 - savings)}, and ${money(1312.8)} on the business card, taken on 5 January.`],
+  owed: () => ['Customers owe you', open().map((o) => [o.who, `${o.no}, ${o.due < TODAY ? `<span class="bad">${plural(-daysTo(o.due), 'day')} late</span>` : `due ${wdm(o.due)}`}`, o.left]), 'Two drafts are not counted, because nobody has been asked to pay them.'],
+  owe: () => ['You owe', BILLS.map((b) => [b.who, `${b.no}, ${b === moved ? 'moved to Tue 5 Jan' : `due ${wdm(b.due)}`}`, b.sum]), 'Pay and tax are not bills, so they are not in this list.'] };
+const PARTS = [[['Kitchens', 33400], ['Built-in wardrobes', 9180], ['Repairs', 3600]], [['Timber and board', 9870], ['Hardware', 2410.6], ['Spraying', 1625]], [['Pay on 3 December', 9850], ['Pay on 17 December', 9850]], [['Workshop rent', 3300], ['Insurance', 1960], ['Phone and internet', 129]], [['Fuel', 612.4], ['Van', 380], ['Software and bank fees', 272.5]]];
+function openDrill([t, rows, foot], by) { $('#drT').textContent = t; $('#drB').innerHTML = `<ul class="drill">${rows.map(([a, b, n]) => `<li><span>${esc(a)}<small>${b || ''}</small></span><span class="sum">${money(n)}</span></li>`).join('')}</ul><div class="drillsum"><span>Together</span><span class="sum">${money(sumOf(rows, (r) => r[2]))}</span></div>${foot ? `<p class="ui-small ui-muted">${foot}</p>` : ''}`; ui.open('drill', by); }
+
+let who; const redraw = () => { drawTrio(); drawWeek(); drawLate(); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.drill) openDrill(DRILL[d.drill](), b);
+  else if (d.prof) openDrill([`${PROF[d.prof][0]} in December`, PARTS[d.prof].map(([a, n]) => [a, '', n]), ''], b);
+  else if (d.paid) { const o = OWED.find((x) => x.no === d.paid); o.paid = true; redraw(); $('#lateT').tabIndex = -1; $('#lateT').focus(); ui.toast(`${o.no} is paid. Noor will see it too`, { action: 'Undo', onAction() { o.paid = false; redraw(); } }); }
+  else if (d.notit) { const o = OWED.find((x) => x.no === d.notit); o.maybe = false; o.note = 'Noor will look at the $4,620.00 from 24 December'; drawLate(); $(`[data-remind="${o.no}"]`)?.focus(); }
+  else if (d.remind) { who = OWED.find((x) => x.no === d.remind); $('#reT').textContent = `Remind ${who.who}`; $('#reW').textContent = `${who.no}, ${money(who.left)}, was due ${wdm(who.due)}.`;
+    $('#reM').value = `Hello ${who.first},\n\n${who.no} for ${money(who.left)} was due on ${dm(who.due)}. ${who.no === 'INV-187' ? 'Thank you for the first $5,300.00. Could you pay the rest this week, or tell me a date that works?' : 'Could you pay it this week?'} If it is already on its way, please ignore this.\n\nThank you,\nRuth Hollowell`; ui.open('remind', b); }
+  else if (d.ans) { asked[d.ans] = d.v; drawAsks(); $(`[data-again="${d.ans}"]`).focus(); ui.say('Answer sent to Noor'); }
+  else if (d.again) { const k = d.again; asked[k] = null; drawAsks(); $(`[data-ans="${k}"]`).focus(); }
+  else if (d.out) { if (d.out === 'move') moved = BILLS[1]; if (d.out === 'unmove') moved = null; if (d.out === 'save') savings = 2000; if (d.out === 'unsave') savings = 0; const k = d.out.replace('un', ''); redraw(); ($(`[data-out="un${k}"]`) || $(`[data-out="${k}"]`))?.focus(); ui.say($('#wkT').textContent); }
+  else if (d.step) { b.closest('li').classList.add('is-done'); const li = b.closest('li'); $('.no', li).innerHTML = ui.icon('check', 'sm'); b.remove(); const n = $('#steps .ui-btn'); if (n) { n.classList.add('ui-btn--primary'); n.focus(); } else ui.toast('Everything is set. Figures arrive within an hour'); }
+  else if (b.id === 'newinv') ui.toast('Invoices is not part of this example', { kind: 'info', replace: 'away' });
+  else if (b.id === 'recon') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { $('#alert').hidden = true; $('#asof').textContent = 'Monday 28 December 2026'; $$('#trio .sub')[0].className = 'sub'; $$('#trio .sub')[0].textContent = 'Everyday account, read just now'; ui.toast('The bank is connected again. Nothing was missed'); $('h1').focus(); }, 900); }
+  else if (b.id === 'reGo') { who.sent = true; ui.close('remind'); const o = who; drawLate(); $('#lateT').tabIndex = -1; $('#lateT').focus(); ui.toast(`Reminder to ${o.who} goes out in 10 seconds`, { ms: 10000, action: 'Undo', onAction() { o.sent = false; drawLate(); } }); }
+  else if (b.id === 'payGo') { const add = $$('#payL input:checked').map((i) => i.value); add.forEach((n) => approved.add(n)); ui.close('pay'); drawWeek(); $('h1').focus(); ui.toast(`${plural(add.length, 'bill')} approved. ${add.length === 1 ? 'It leaves' : 'They leave'} on the due date`, { ms: 10000, action: 'Undo', onAction() { add.forEach((n) => approved.delete(n)); drawWeek(); } }); }
+});
+const payCalc = () => { const on = $$('#payL input:checked').map((i) => i.value), off = $$('#payL input:not(:checked)').map((i) => i.value), s = sumOf(BILLS.filter((b) => on.includes(b.no)), (b) => b.sum), l = left(off); $('#payGo').textContent = on.length ? `Approve ${money(s)}` : 'Choose a bill'; $('#payGo').disabled = !on.length; $('#payLeft').innerHTML = `<b class="${l < 0 ? 'bad' : ''}">${money(l)}</b>`; };
+$('#pay').addEventListener('ui:open', () => { $('#payL').innerHTML = soon().filter((b) => !approved.has(b.no) && b !== moved).map((b) => `<label class="bill"><input class="ui-check" type="checkbox" value="${b.no}" checked><span>${esc(b.who)}<small>${esc(b.what)}, leaves ${wdm(b.due)}</small></span><span class="sum">${money(b.sum)}</span></label>`).join(''); payCalc(); });
+$('#payL').addEventListener('change', payCalc);
+
+if (state === 'new-account') { $('#full').hidden = true; $('#fresh').hidden = false; $('#headacts').hidden = true;
+  $('#steps').innerHTML = [['Connect your bank', 'Takes about 3 minutes. We can read it, never move money.', 'Connect'], ['Add what customers owe you', 'Write an invoice, or bring in a list from your old program.', 'Add invoices'], ['Invite your bookkeeper', 'They see the same figures and can ask you about payments.', 'Invite']].map(([a, b, c], i) => `<li><span class="no">${i + 1}</span><p>${a}<small>${b}</small></p><button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-step>${c}</button></li>`).join('').replaceAll('data-step', 'data-step="1"');
+} else { redraw(); drawAsks(); drawChart(6); }
+if (stopped) { $('#alert').hidden = false; $('#alert').innerHTML = `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The bank has sent nothing since Thursday 24 December</p><p>Everything below uses the balance from that day. Sign in at the bank once more to go on.</p></div><button class="ui-btn ui-btn--sm" id="recon">Reconnect</button></div>`; $('#asof').textContent = 'Figures from Thursday 24 December 2026'; }
+</script>
+</body>
+</html>

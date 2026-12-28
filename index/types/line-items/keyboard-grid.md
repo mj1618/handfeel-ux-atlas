@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Type the first letters of an item or its code. A list opens under the cell with name, code, unit and price, and the best match is marked.
-2. Enter takes the match, fills price, tax and a quantity of 1, and moves to Quantity with the 1 selected.
+2. Enter or Tab takes the match, fills price, tax and a quantity of 1, and moves to Quantity with the 1 selected.
 3. Type the number and press Enter. The line is done, a new empty line is there, and the cursor stands in its Item cell.
 4. If nothing matches, the last choice is “Use “reception counter””, a one-off item with its own price. Enter in Quantity then goes to Price, because it is still empty.
 5. On the empty last line Enter goes to Save.
@@ -44,10 +44,11 @@ Rebuild it with the product's own components.
 - The row menu holds: add a line above, duplicate, move up, move down, remove. Removing happens at once, with Undo for 6 seconds, back in the old place.
 - Dragging the number moves the line; a line in the accent colour shows where it will land, and the page scrolls near its edges.
 - Several rows pasted into an Item cell, or into Item in the phone sheet, become lines: item, quantity, price, discount, with Undo. A heading row such as “Code, Qty” is left out.
-- A pasted code that matches nothing still becomes a line, marked “Nothing has the code MN-24X. Pick the item, or add a price.”
+- A pasted code that matches nothing still becomes a line, marked in its Item cell: “Nothing has the code MN-24X. Pick the item, or add a price.”
 - An item that is on the list already becomes a second line. Quantities are not added together.
 - Empty lines are ignored by the count, the check and the save.
 - In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.
+- A name longer than its cell ends in “…” and never runs over the figures beside it. The whole name shows while the cell is edited.
 
 ## States
 
@@ -60,7 +61,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Tab, Shift+Tab: next and previous cell, over the line ends
+- Tab, Shift+Tab: next and previous cell, over the line ends. With a product marked in the open list, Tab takes it first
 - Enter: take the match; end the line; on a line without a price, go to the price
 - Shift+Enter: line above
 - Up, Down: same column in the next line (in GST they change the choice)
@@ -102,9 +103,9 @@ Under 800 px the grid is replaced by a list: name, “12 × 285.00, 10% off”, 
 
 ## Tested by agents, not by people
 
-- Feel: Quick and calm once the hands are on the keys; on a phone it becomes a list with a sheet and still takes a pasted table.
-- Reached 8 of 10 goals, 4.7 presses on average, ease 5 of 7
-- Easy: Item, Enter, number, Enter, and the next line is ready; Forty rows with name, quantity and price became forty lines in 2 presses; Change a price in 2 presses, with the sum answering at once
-- Hard: On a phone nothing says that rows can be pasted; An item pasted twice stays as two lines; A sum 14 too high was saved without a word
-- Still open: A price as wide as 999,999,999.00 is cut off in its cell.; The phone form does not announce pasting.; The message with Undo covers the total for a few seconds after a long paste.
+- Feel: Quick and calm once the hands are on the keys. On a phone it is a readable list with one line in a sheet, and that works as well.
+- Reached 10 of 10 goals, 4.2 presses on average, ease 6.3 of 7
+- Easy: A few letters, Tab, a number, Enter: the next line is ready; Pasted rows with codes become finished lines, and the wrong one is marked in red; Save goes to the cell that needs fixing with its text selected
+- Hard: The keys are listed below the grid, but still have to be learned; On a phone nothing says that rows can be pasted
+- Still open: A price as wide as 999,999,999.00 is cut off in its cell.; The phone form does not announce pasting.
 - Verdict: ship

@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: One company with 5 to 100 open jobs, whose visitors know roughly what they do.
 - Avoid when: There are hundreds of jobs or many employers, or most jobs sit in one department.
 - Gains: Complete in one look: no search, no page two; Pay, hours and closing date line up, so rows compare; Works with 5 jobs as well as with 80; Next to no upkeep: a job needs a team and four facts
-- Costs: Reading ten jobs means ten times open and back; People must guess the team: is a photographer in Marketing or Design?; Says nothing about what it is like to work there; Nothing brings a visitor back except an email alert
+- Costs: Reading ten jobs means ten times open and back; People must know the team: a designer sits under Technology here, not under Design; Says nothing about what it is like to work there; Nothing brings a visitor back except an email alert
 - Seen in: Linear, Figma, GitLab
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/open-roles-by-department.html (add `?state=place-chosen`, `?state=none-open`, `?state=job-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/open-roles-by-department.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/people-hr/job-board-pages/previews/open-roles-by-department-phone.jpg)
@@ -34,14 +34,15 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - Teams in the order of how many people work there, not A to Z. Inside a team, A to Z
-- The index marks the team under the top edge while scrolling. After a press it keeps the pressed one until the next scroll by hand
+- The index marks the team under the top edge while scrolling. After a press it keeps the pressed one for as long as that section is on the screen
 - A chosen town also keeps the jobs done from home, and the title says so: "11 open jobs, Fairlea or from home"
 - Teams without a job in that town leave the page and are named in one line at the end, with how many jobs there are elsewhere and "Show all 39"
 - "Closes tomorrow" and "Closes today" are the only coloured words. No date means "Open until filled"
 - One job in many towns is one entry: "11 towns", or two names with "or". With a town chosen it shows that town. The town is picked again in the application form, already set to the right one
 - Pay is shown in the unit it is paid in, as a range, plus "About $600 a week before tax, at the lower end" on the job. For comparing, a year is divided by 52 weeks of 38 hours
 - Applied jobs show "Applied 14 Dec" and saved ones "Saved" in the list. "My jobs" at the top right lists both, with the date an answer is due
-- Apply opens one short form: town if there are several, name, email, phone, the CV from last time or none, and an optional reason of 400 characters. After sending, the button becomes "Applied today" and a message offers "Take it back" for six seconds
+- The alert opens a small form that says what it is for, with a team, an email address and Mondays or the same day. While it is on, the button says so with a tick, and opens the same form with "Turn off". The team pressed last in the index is already chosen
+- Apply opens one short form: town if there are several, name, email, phone, the CV from last time, another file or none, and an optional reason of 400 characters. A reason that was typed is still there after closing the form. After sending, the button becomes "Applied today" and a message offers "Take it back"; pressing "Applied today" offers it again
 - Back returns to the same place in the list, with the focus on the job that was open. Every job has its own address
 
 ## States
@@ -62,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The index becomes a strip of team names that scrolls sideways and stays under the header. A row becomes three lines: title, place and hours, pay and closing date. The job is a page of its own with a bar at the bottom: Apply, wide, and the bookmark.
+The index becomes a strip of team names that scrolls sideways and stays under the header. "Email me new jobs" takes a line of its own under the two choices. A row becomes three lines: title, place and hours, pay and closing date. The job is a page of its own with a bar at the bottom: Apply, wide, and the bookmark.
 
 ## Accessibility
 

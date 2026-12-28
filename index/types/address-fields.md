@@ -9,24 +9,25 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Choose
 
-- If you need an address and have no address service: **Address form** (`address-form`). It works for every address in every country. The other options fall back to it.
-- If new customers enter an address, and speed matters: **Address autocomplete** (`search-then-check`). A few letters fill in all the fields, and everything stays editable.
-- If people sign in and order again: **Saved address picker** (`saved-first`). The usual address is already selected. Open the form only for a new one.
+- If you need an address and have no address service: **Address form** (`address-form`). It took every address we tried, also a brand-new house. The other options fall back to it.
+- If new customers enter an address, and speed matters: **Address autocomplete** (`search-then-check`). About eight letters fill in all the fields, spelled right, and everything stays editable.
+- If people sign in and order again: **Saved address picker** (`saved-first`). One press for the usual address, three to switch to another one.
 - If your customers are in the United Kingdom or the Netherlands: **Postcode lookup** (`postcode-lookup`). The postcode leads to a few houses, and people there know the steps.
-- If a wrong address costs you a parcel: **Address verification** (`suggested-correction`). It checks what was entered in any way, and asks only when something differs.
-- If staff copy addresses, or the place has no address: **Paste an address** (`paste-and-split`). Pasting saves staff the typing. For a gate, a field or a site use the map pin picker.
+- If a wrong address costs you a parcel: **Address verification** (`suggested-correction`). The only one that catches slips in a fully typed address. Put it after any other option.
+- If staff copy addresses from emails and chats: **Paste an address** (`paste-and-split`). One paste fills the fields, and lines that fit nowhere are kept for the delivery note.
+- If the exact gate or door matters, or there is no address: **Map pin picker** (`point-on-the-map`). The only one that saves a point as well as an address.
 
 ## Compare
 
 | Option | What you do | Typing | Finds wrong addresses | New or odd places | On a phone | What it needs |
 |---|---|---|---|---|---|---|
 | Address form | Fill in each field | 4 to 6 fields | Only missing or malformed parts | Always works | One column, browser autofill | Rules for each country |
-| Address autocomplete | Type a little, pick | About 7 characters | Yes, by picking a real one | Manual entry | List hangs under the field | Paid address service |
+| Address autocomplete | Type a little, pick | About 8 characters | Yes, by picking a real one | Manual entry | List hangs under the field | Paid address service |
 | Saved address picker | Pick a saved one | None | No | New address form | Best: one press | Accounts |
 | Postcode lookup | Postcode, then pick your house | About 7 characters | Yes, by picking a real one | Manual entry | Good: short typing, scrolling list | Postcode service, small postcodes |
 | Address verification | Compare two versions | None extra | Yes, that is its job | Keep your own version | Two stacked cards | Checking service |
-| Paste an address | Paste, then check the fields | None, if complete | No, only missing parts | Works for any text | Clumsy: long page | Rules to read text |
-| Map pin picker | Drag a map under a pin | None | Shows the nearest address | Best | Works, map takes half | Map service |
+| Paste an address | Paste, then check the fields | None, if complete | No, only missing parts | Works for any text | Long page, button far down | Rules to read text |
+| Map pin picker | Drag a map under a pin | A few letters, or none | Shows the nearest address | Best | Works, map takes half | Map service |
 
 ## Options
 
@@ -81,6 +82,6 @@ Drag the map under a pin to show the exact gate or door. Best for: Building site
 
 ## Often used with it
 
-[Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md)
+[Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ui-library/index/types/customer-profiles.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ui-library/index/types/order-handling.md), [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [Search and pick fields](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [Selects](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md), [Validation and errors](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md), [Shipping zones and tax rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=address-fields. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/address-fields.json

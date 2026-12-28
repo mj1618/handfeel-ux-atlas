@@ -91,8 +91,8 @@ Label above the value, Edit at the right with a 44 px target. An open row takes 
 
 ## Tested by agents, not by people
 
-- Feel: Quiet to read. An email change is slower than a name, and says why at each step.
-- Reached 9 of 9 goals, 2.1 presses on average, ease 6.2 of 7
-- Easy: Every value can be read without a press; The old email works until the new one is confirmed
-- Hard: Several changes mean opening and saving several rows
+- Feel: Press Edit, type, Enter, and a tick says it counted. Nothing else on the page moves or asks.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 2.2 of 7
+- Easy: The first press was obvious, and the focus came back to the same row; Another row waits until the open one is saved or cancelled, so no text was lost
+- Hard: Every other goal needs another page: this one holds contact details only
 - Verdict: ship

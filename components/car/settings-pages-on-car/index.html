@@ -24,7 +24,7 @@
   .spc :focus { outline: none; } .spc .is-cur:focus { outline: 5px solid var(--accent-2); }
   /* On top, over the title: a message never covers a setting. */
   .spc-say { position: absolute; left: 24px; right: 264px; top: 18px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 2px 0 24px; border-radius: 32px; background: var(--text); color: var(--bg); font-size: 21px; line-height: 1.15; font-weight: 600; }
-  .spc:has(.spc-say:not([hidden])) .spc-top { opacity: 0; }
+  .spc:has(.spc-say:not([hidden])) .spc-top { visibility: hidden; }
   .spc-say[hidden] { display: none; } .spc-say button { flex: none; height: 60px; padding: 0 28px; border-radius: 30px; background: var(--bg); color: var(--text); font-weight: 700; }
   .spc-say button[hidden] { display: none; }
   .spc-gear { position: fixed; right: 24px; top: 18px; display: flex; height: 64px; border-radius: 32px; background: var(--surface-2); font-size: 20px; z-index: 2; }
@@ -52,9 +52,12 @@
     { id: 'home', name: 'Where you start from', go: 'Home', parked: true },
   ];
   const LOCKED = 'You can change this when you park';
-  let gear = 'P', cur = 1, undo = null, timer, acc = 0;
-  const nav = () => [!$('say').hidden && undo ? $('undo') : $('mic'), ...$('rows').children];
-  const locked = (s) => gear === 'D' && s.parked;
+  let gear = 'P', cur = 1, act = null, timer, acc = 0, calm = 0;
+  const past = []; // every change, so that “undo” by voice works after the message has gone too
+  const nav = () => [!$('say').hidden && act ? $('undo') : $('mic'), ...$('rows').children];
+  const locked = (s) => gear === 'D' && s.parked, get = (id) => S.find((s) => s.id === id);
+  // What appears or moves by itself ignores presses for half a second: they were meant for what was there before.
+  const hush = () => { calm = performance.now() + 500; }, early = () => performance.now() < calm;
   function draw(focus) {
     $('rows').innerHTML = S.map((s) => {
       const val = locked(s) ? 'When you park' : s.go ? s.go : s.opts[s.v];
@@ -62,41 +65,75 @@
     }).join('');
     mark(focus);
   }
-  function mark(focus) { $('mic').classList.remove('is-cur'); $('undo').classList.remove('is-cur'); nav().forEach((n, i) => n.classList.toggle('is-cur', i === cur)); if (focus && !hf.preview) nav()[cur].focus({ preventScroll: true }); }
-  function tell(text, back, ms = 5000) { undo = back || null; $('said').textContent = text; $('undo').hidden = !back; $('say').hidden = false; hf.announce(text); clearTimeout(timer); timer = setTimeout(() => { $('say').hidden = true; undo = null; mark(cur === 0); }, ms); }
-  function change(s, i) { if (locked(s)) return tell(LOCKED); const old = s.v; s.v = i; cur = S.indexOf(s) + 1; draw(true); const text = s.say(s.opts[i]); tell(text, () => { s.v = old; }, 6000); }
+  function mark(focus) { for (const n of document.querySelectorAll('.is-cur')) n.classList.remove('is-cur'); const n = nav()[cur]; n.classList.add('is-cur'); if (focus && !hf.preview) n.focus({ preventScroll: true }); }
+  const to = (s) => { cur = S.indexOf(s) + 1; mark(true); };
+  // The button in the message is Undo, or the microphone again after a phrase that was not understood.
+  function tell(text, button, ms = 5000) {
+    if (button && ($('say').hidden || act !== button)) $('undo').dataset.from = performance.now() + 500;
+    act = button || null; $('said').textContent = text; $('undo').textContent = button === 'again' ? 'Say it again' : 'Undo'; $('undo').hidden = !button; $('say').hidden = false; mark(cur === 0); hf.announce(text); later(ms);
+  }
+  function later(ms) { clearTimeout(timer); timer = setTimeout(() => { if (cur === 0 && act === 'undo') return later(1000); /* not while the outline is on Undo */ shut(); }, ms); }
+  function shut() { clearTimeout(timer); $('say').hidden = true; act = null; if (!document.activeElement || document.activeElement === document.body || cur === 0) mark(cur === 0); }
+  function change(s, i) {
+    to(s); if (locked(s)) return tell(LOCKED);
+    if (s.v === i) return tell(`${s.name}: already ${s.opts[i]}`);
+    past.push([s, s.v]); s.v = i; draw(true); tell(s.say(s.opts[i]), 'undo', 6000);
+  }
   function press(s) {
-    if (locked(s)) return tell(LOCKED);
+    to(s); if (locked(s)) return tell(LOCKED);
     if (s.go) return tell('Sent to your phone. Type the address there.');
     change(s, (s.v + 1) % s.opts.length);
   }
-  $('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; cur = nav().indexOf(b); press(S.find((s) => s.id === b.dataset.id)); });
-  $('undo').onclick = () => { undo?.(); undo = null; $('say').hidden = true; draw(true); hf.announce('Changed back'); };
-  function heard(t) {
-    const w = t.toLowerCase(), n = w.match(/\b(\d+|five|ten|fifteen|twenty)\b/)?.[1], num = { five: 5, ten: 10, fifteen: 15, twenty: 20 }[n] || +n;
-    const off = /\b(off|stop|don.t|do not|never)\b/.test(w), g = (id) => S.find((s) => s.id === id);
-    $('micT').textContent = 'Say a change';
-    if (/undo|back/.test(w) && undo) return $('undo').click();
-    if (n) return [5, 10, 15, 20].includes(num) ? change(g('lead'), [5, 10, 15, 20].indexOf(num)) : tell('Choose 5, 10, 15 or 20 minutes early');
-    if (/address|start from|home/.test(w)) return press(g('home'));
-    if (/late/.test(w)) return change(g('late'), /ask/.test(w) ? 0 : 1);
-    if (/name/.test(w)) return change(g('names'), off ? 1 : 0);
-    if (/read|lesson/.test(w)) return change(g('read'), off ? 1 : 0);
-    tell('Try “leave 15 minutes early” or “stop reading lessons”');
+  function undo() {
+    if (!past.length) return ask('Nothing to undo');
+    const [s, old] = past[past.length - 1]; hush(); if (locked(s)) { to(s); return tell(LOCKED); }
+    past.pop(); s.v = old; cur = S.indexOf(s) + 1; draw(true); tell(`Changed back. ${s.name}: ${s.opts[old]}`);
   }
+  $('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b || early()) return; press(get(b.dataset.id)); });
+  $('undo').onclick = () => { if (performance.now() < +$('undo').dataset.from) return; if (act === 'again') listen(); else undo(); };
+  // A command is a whole phrase. Anything that only sounds like one gets a question back and changes nothing.
+  const N = { five: 5, ten: 10, fifteen: 15, twenty: 20 }, WHEN = '(?: (?:when|if|that) (?:i am|i\'m|i run|i\'m running|i am running) late)', FAM = '(?:tell|text|let) (?:the |my )?famil(?:y|ies)(?: know)?';
+  const NAMES = '(?:the |my )?(?:pupils? |pupils\' |pupil\'s |students? )?names?(?: aloud| out loud| out)?', LESSON = '(?:the )?(?:next )?lessons?(?: out| aloud| out loud)?';
+  const is = (w, x) => new RegExp(`^(?:${x})$`).test(w);
+  function heard(t) {
+    if (hf.preview) return;
+    const w = t.toLowerCase().replace(/[’‘]/g, '\'').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:please|hey car|ok car) /, '').replace(/ please$/, '');
+    $('micT').textContent = 'Say a change'; hush();
+    if (is(w, '(?:undo|take back|change back)(?: that| it| the last change)?|(?:take|change|put) (?:that|it) back|go back')) return undo();
+    const m = w.match(/^(?:(?:tell|remind|warn) me (?:to leave )?|leave )?([a-z0-9]+(?: [a-z]+)?)(?: min| mins| minutes?) (?:early|earlier|before)$/);
+    if (m) { const n = N[m[1]] || +m[1]; return [5, 10, 15, 20].includes(n) ? change(get('lead'), [5, 10, 15, 20].indexOf(n)) : ask('How early? Say “leave 5, 10, 15 or 20 minutes early”'); }
+    if (is(w, '(?:change|set|enter) (?:the |my )?(?:start |home )?address|change where (?:i|you) start(?: from)?')) return press(get('home'));
+    if (is(w, `${FAM}${WHEN}`)) return change(get('late'), 1);
+    if (is(w, `ask me(?: first)?${WHEN}?|(?:don't|do not|never|stop) (?:${FAM}|telling (?:the )?famil(?:y|ies))${WHEN}|ask me (?:first|before) (?:you tell|telling) (?:the )?famil(?:y|ies)`)) return change(get('late'), 0);
+    if (is(w, `(?:don't|do not|never|stop) (?:say|saying|read|reading)(?: out)? ${NAMES}|turn off ${NAMES}|(?:turn )?${NAMES} off`)) return change(get('names'), 1);
+    if (is(w, `(?:say|read)(?: out)? ${NAMES}|turn on ${NAMES}|(?:turn )?${NAMES} on`)) return change(get('names'), 0);
+    if (is(w, `(?:don't|do not|never|stop) (?:read|reading)(?: out)? ${LESSON}|turn off ${LESSON}|(?:turn )?${LESSON} off`)) return change(get('read'), 1);
+    if (is(w, `read(?: out)? ${LESSON}|turn on ${LESSON}|(?:turn )?${LESSON} on`)) return change(get('read'), 0);
+    if (/\blate\b|famil/.test(w)) return ask('Say “tell families when I am late” or “ask me first”');
+    if (/\bnames?\b/.test(w)) return ask('Say “say names aloud” or “stop saying names”');
+    if (/\blessons?\b|\bread/.test(w)) return ask('Say “read out lessons” or “stop reading out lessons”');
+    if (/\bleave\b|\bminutes?\b|\bearly\b/.test(w)) return ask('How early? Say “leave 5, 10, 15 or 20 minutes early”');
+    if (/\baddress\b|\bstart from\b/.test(w)) return ask('Say “change my address”');
+    ask('Nothing changed. Try “leave 15 minutes early”');
+  }
+  const ask = (text) => tell(text, 'again', 7000);
   hf.on('voice', heard);
   let turn = 0;
-  $('mic').onclick = () => { cur = 0; mark(true); if ($('micT').textContent === 'Listening') return; $('micT').textContent = 'Listening'; setTimeout(() => { if ($('micT').textContent === 'Listening') heard(['Leave 15 minutes early', 'Stop reading out lessons', 'Tell families when I am late'][turn++ % 3]); }, 1400); };
-  function move(d) { if (!undo) $('say').hidden = true; /* a plain message must not cover the outline */ cur = Math.max(0, Math.min(nav().length - 1, cur + d)); mark(true); }
+  function listen() { if (!$('say').hidden) shut(); cur = 0; mark(true); if ($('micT').textContent === 'Listening') return; $('micT').textContent = 'Listening'; hf.announce('Listening'); setTimeout(() => { if ($('micT').textContent === 'Listening') heard(['Leave 15 minutes early', 'Stop reading out lessons', 'Tell families when I am late'][turn++ % 3]); }, 1400); }
+  $('mic').onclick = () => { if (!early()) listen(); };
+  function move(d) { if (!act && !$('say').hidden) shut(); /* a plain message must not cover the outline */ cur = Math.max(0, Math.min(nav().length - 1, cur + d)); mark(true); }
+  // Tab moves the outline as well: focus, outline and Enter are always one thing. On the car switch there is no outline here.
+  addEventListener('focusin', (e) => { const i = nav().indexOf(e.target); if (i >= 0) { cur = i; mark(); } else for (const n of document.querySelectorAll('.is-cur')) n.classList.remove('is-cur'); });
   addEventListener('wheel', (e) => { e.preventDefault(); acc += e.deltaY; while (Math.abs(acc) >= 40) { const d = Math.sign(acc); acc -= d * 40; move(d); } }, { passive: false });
   addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); return move(e.key === 'ArrowDown' ? 1 : -1); }
-    if (e.key === 'Escape') { if (!$('say').hidden && undo) $('undo').click(); else $('say').hidden = true; }
+    if (e.key === 'Escape' && !e.repeat && !$('say').hidden) { if (act === 'undo') undo(); else shut(); }
+    if (e.key === 'Enter' && e.repeat) return e.preventDefault(); // holding the knob is one press
     if (e.key === 'Enter' && document.activeElement === document.body) { e.preventDefault(); nav()[cur].click(); }
   });
-  $('gear').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; gear = b.dataset.g; for (const x of $('gear').children) x.setAttribute('aria-pressed', x === b); $('say').hidden = true; draw(); hf.announce(gear === 'D' ? 'Driving. Two settings are locked' : 'Parked. All settings are open'); };
+  $('gear').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; gear = b.dataset.g; for (const x of $('gear').children) x.setAttribute('aria-pressed', x === b); shut(); draw(true); hf.announce(gear === 'D' ? 'Driving. Two settings are locked' : 'Parked. All settings are open'); };
   draw();
-  if (hf.preview) { $('gear').children[1].click(); cur = 2; draw(); setInterval(() => { if (hf.paused) return; const s = S[1]; s.v = (s.v + 1) % 4; draw(); }, 2200); }
+  if (hf.preview) { gear = 'D'; $('gear').children[0].setAttribute('aria-pressed', false); $('gear').children[1].setAttribute('aria-pressed', true); cur = 2; draw(); setInterval(() => { if (hf.paused) return; const s = S[1]; s.v = (s.v + 1) % 4; draw(); }, 2200); }
 })();
 </script>
 </body>

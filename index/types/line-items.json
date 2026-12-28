@@ -46,17 +46,17 @@
   {
    "if": "The same people enter lines every day at a desk",
    "use": "keyboard-grid",
-   "because": "An item is a few letters, Enter, a number, Enter, and pasted rows become lines with their own prices. For a list of codes at your prices, or a scanner, take bulk add."
+   "because": "An item is a few letters, Tab or Enter, a number, Enter: three lines took 6 presses. Pasted rows become lines with their own prices."
   },
   {
    "if": "People enter two to five things, and each one has several fields to fill",
    "use": "add-another-block",
-   "because": "It is an ordinary form repeated, with every label in view. Changing or removing an item took 2 presses."
+   "because": "It is an ordinary form repeated, with every label in view. Changing a number took 1 press, removing and undoing 2."
   },
   {
    "if": "Lines carry optional details such as a note, a supplier or a delivery place, or the work is done on a phone",
    "use": "line-opens-in-full",
-   "because": "The list stays short enough to read, and rare fields appear only on the line that needs them. Not for speed: ten codes took 24 presses."
+   "because": "The list stays short enough to read, and rare fields appear only on the line that needs them. Not for speed: ten codes took 23 presses."
   },
   {
    "if": "People do not know codes or exact names, and choose most lines from your own catalogue",
@@ -64,9 +64,14 @@
    "because": "They recognise the item instead of recalling it. “3 whiteboard” and Enter adds three, and repeats are added together."
   },
   {
+   "if": "The items are already in a list, an email or a spreadsheet with your codes, or somebody scans them",
+   "use": "paste-or-scan-many",
+   "because": "Ten codes with one mistake took 4 presses, against 5 in the grid and 23 in the forms. Every row it cannot match is shown before anything is added."
+  },
+  {
    "if": "The total is known first and has to be shared out: a supplier’s bill, a card payment, a shared cost",
    "use": "split-a-total",
-   "because": "It always says what is left, so nobody needs a calculator: four lines took 9 presses, 13 in the grid. It was the only one that refused a sum 14.00 too high."
+   "because": "It always says what is left, so nobody needs a calculator, and it does not post a bill whose lines disagree with the total."
   },
   {
    "if": "The document has more than about 12 lines and somebody else has to understand it",
@@ -119,7 +124,7 @@
     "Same layout, remainder stays visible"
    ],
    "sections-and-extras": [
-    "Slow, no pasting",
+    "Fair, rows can be pasted",
     "Fair, more to read",
     "4, in sections",
     "200 lines, folded",
@@ -158,7 +163,9 @@
   "Squeezing six columns onto a phone. Show a readable list and edit one line at a time.",
   "Changing a line when the price list changes later. A line keeps the price it was added with.",
   "A total that is known, but never asked for. When the lines come from a bill, ask for its total first and show what is left.",
-  "A pasted list that loses something without a word: a price column that is ignored, or forty rows in one name box. Say what was not used, and turn rows into lines."
+  "A pasted list that loses something without a word: a price column that is ignored, or forty rows in one name box. Say what was not used, and turn rows into lines.",
+  "A box that is selected by the program and loses that on the next click: 15 typed over 12 becomes 1512. Keep it selected on the first press.",
+  "Reading every leading number as a quantity. “24 inch” is a monitor, not 24 of something: look for the whole phrase first, and show the number on the button."
  ],
  "usedIn": [
   "invoice-editors",
@@ -318,7 +325,7 @@
     ],
     "flow": [
      "Type the first letters of an item or its code. A list opens under the cell with name, code, unit and price, and the best match is marked.",
-     "Enter takes the match, fills price, tax and a quantity of 1, and moves to Quantity with the 1 selected.",
+     "Enter or Tab takes the match, fills price, tax and a quantity of 1, and moves to Quantity with the 1 selected.",
      "Type the number and press Enter. The line is done, a new empty line is there, and the cursor stands in its Item cell.",
      "If nothing matches, the last choice is “Use “reception counter””, a one-off item with its own price. Enter in Quantity then goes to Price, because it is still empty.",
      "On the empty last line Enter goes to Save."
@@ -334,10 +341,11 @@
      "The row menu holds: add a line above, duplicate, move up, move down, remove. Removing happens at once, with Undo for 6 seconds, back in the old place.",
      "Dragging the number moves the line; a line in the accent colour shows where it will land, and the page scrolls near its edges.",
      "Several rows pasted into an Item cell, or into Item in the phone sheet, become lines: item, quantity, price, discount, with Undo. A heading row such as “Code, Qty” is left out.",
-     "A pasted code that matches nothing still becomes a line, marked “Nothing has the code MN-24X. Pick the item, or add a price.”",
+     "A pasted code that matches nothing still becomes a line, marked in its Item cell: “Nothing has the code MN-24X. Pick the item, or add a price.”",
      "An item that is on the list already becomes a second line. Quantities are not added together.",
      "Empty lines are ignored by the count, the check and the save.",
-     "In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price."
+     "In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.",
+     "A name longer than its cell ends in “…” and never runs over the figures beside it. The whole name shows while the cell is edited."
     ],
     "states": [
      "Empty: head row and one empty line, totals at 0.00.",
@@ -348,7 +356,7 @@
      "Saved: “Saved with 7 lines”."
     ],
     "keyboard": [
-     "Tab, Shift+Tab: next and previous cell, over the line ends",
+     "Tab, Shift+Tab: next and previous cell, over the line ends. With a product marked in the open list, Tab takes it first",
      "Enter: take the match; end the line; on a line without a price, go to the price",
      "Shift+Enter: line above",
      "Up, Down: same column in the next line (in GST they change the choice)",
@@ -463,9 +471,11 @@
      "A closed row only mentions what is out of the ordinary: a discount, no tax, a place, a note.",
      "A new line left empty disappears when it closes.",
      "Remove happens at once, with Undo that brings the line back in its place and open if it was open.",
-     "One press on a number box selects what is in it, so typing replaces the old number.",
+     "One press on a number box selects what is in it, so typing replaces the old number. A box that got the focus by itself stays selected on the first press too; the next press places the cursor.",
      "One line at a time: a pasted list is not split into lines.",
-     "A name that looks like a code but matches nothing gets its own message: “Nothing has the code MN-24X. Pick the item, or add a price.”"
+     "A name that looks like a code but matches nothing gets its own message on the Item box: “Nothing has the code MN-24X. Pick the item, or add a price.”",
+     "Tab takes the marked product, as Enter does. A one-off name is kept as it was typed.",
+     "A double press on Add or Remove counts once."
     ],
     "states": [
      "Closed: every row in short.",
@@ -581,9 +591,11 @@
      "Remove keeps its place at the top right of each block, and the page does not jump.",
      "A block is checked when the person leaves it, and again on saving. Empty blocks are ignored.",
      "No order to change: where order matters, use rows.",
-     "One press on a number box selects what is in it, so typing replaces the old number.",
+     "One press on a number box selects what is in it, so typing replaces the old number. A box that got the focus by itself stays selected on the first press too; the next press places the cursor.",
      "One item at a time: a pasted list is not split into blocks.",
-     "A name that looks like a code but matches nothing gets its own message: “Nothing has the code MN-24X. Pick the item, or add a price.”"
+     "A name that looks like a code but matches nothing gets its own message on the Item box: “Nothing has the code MN-24X. Pick the item, or add a price.”",
+     "Tab takes the marked product, as Enter does. A one-off name is kept as it was typed.",
+     "A double press on Add or Remove counts once."
     ],
     "states": [
      "One: a single empty block without Remove.",
@@ -688,20 +700,21 @@
     ],
     "flow": [
      "Press / or the search box and type part of a name, a code, or “12 chair”.",
-     "The best match is marked. Enter adds it, 12 of it here. The text stays selected, so the next search replaces it.",
+     "The best match is marked. Enter adds it, 12 of it here. The text is selected again, also when the box is pressed later, so the next search replaces it.",
      "Or browse a group and press Add. The button turns into a stepper in the same place.",
      "The new line appears at the right, lit for a moment.",
      "Press a line at the right to change price, discount or tax, or to remove it.",
      "Nothing found: the last row offers the text as a one-off item and opens it at the price."
     ],
     "behaviour": [
+     "A number typed before the name is how many, and every Add button says so: “Add 12”. A number that belongs to a product name does not count: “24 inch” finds the 24 inch monitor and adds one.",
      "Adding an item that is on the list raises its quantity. There is never a second line for the same item.",
      "Minus at 1 takes the line off, with Undo.",
      "A quantity can be typed in the stepper. Enter there goes back to the search.",
      "Choosing a group keeps the search text if that group has matches, otherwise it clears it.",
      "The list is grouped when nothing is searched, and flat with the number of matches when something is.",
      "The line at the right keeps the order in which items were added and scrolls to the one that changed.",
-     "One press on a number box selects what is in it, so typing replaces the old number.",
+     "One press on a number box selects what is in it, so typing replaces the old number. A box that got the focus by itself stays selected on the first press too; the next press places the cursor.",
      "A code that is not in the product list says so before anything is added.",
      "In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price."
     ],
@@ -720,9 +733,9 @@
      "Escape: clear the search",
      "Tab: from the search into the steppers"
     ],
-    "phone": "Two screens. The quote comes first with its lines, totals and “Add from the product list”. That opens the product list on the whole screen, groups as a strip that scrolls sideways, and a bar at the bottom with “9 lines, $18,204.50” and Back to the quote. “12 chair” works there too, but no hint says so.",
+    "phone": "Two screens. The quote comes first: “Add from the product list” at the top, then its lines and totals. The button opens the product list on the whole screen, groups as a strip that scrolls sideways, and a bar at the bottom with “9 lines, $18,204.50” and Back to the quote. “12 chair” works there too: no hint says so, but the buttons change to “Add 12”.",
     "a11y": [
-     "Each button names its item: “Add Office chair, black”, “One more, Office chair, black”.",
+     "Each button names its item: “Add Office chair, black”, “Add 12 Office chair, black”, “One more, Office chair, black”.",
      "After Add the focus stays on the plus in the same place.",
      "“Office chair, black, 13 on the quote” is read out after each change.",
      "Moving through matches reads name and price."
@@ -829,7 +842,7 @@
     "behaviour": [
      "Count in whole cents, never in fractions.",
      "What was typed stays, the other side follows. If the total changes, a typed amount stays and its share is worked out again; a typed share stays and its amount is worked out again.",
-     "The remainder follows every key. An empty line is added only after the box is left, and never when nothing is left.",
+     "The remainder follows every key. An empty line is added only after the box is left, and never when nothing is left. Enter always goes down: a line left open further up stays there until Post bill asks for it.",
      "The grey figure stands in one line only: the empty one with the cursor, otherwise the first empty one. Tab takes it only if the line says what it is for, so tabbing past an empty line never fills it.",
      "“Put the rest here” adds the remainder to what the line holds. It can be undone for 6 seconds, and Undo takes back only this: what was typed since then stays. All these buttons go away at $0.00 without moving anything.",
      "Over the total the same place says “Take it off here”, only on lines that hold at least that much.",
@@ -855,7 +868,7 @@
      "Posted: boxes can only be read, the request to check a line goes away, and Back to draft replaces the two buttons."
     ],
     "keyboard": [
-     "Enter: from the total to the first line, from purpose to amount, from amount or share to the next line, at $0.00 to Post bill",
+     "Enter: from the total to the first line, from purpose to amount, from amount or share to the next open line below, or to a new line at the end, at $0.00 to Post bill",
      "Tab or Enter in an empty Amount with a purpose: take the grey remainder",
      "Up, Down: same column in the next line",
      "Escape: put back what the box held",
@@ -958,7 +971,7 @@
      "Its lines: handle, Item with unit, “no GST” and the Optional badge at its right, Quantity, Price, Discount, Amount, menu.",
      "“Add line to Supplies” as the last row of each section.",
      "Under the table: Add section, Fold all.",
-     "Totals: the usual rows and, below the double rule, “With all 2 optional lines 19,656.74”."
+     "Totals: the usual rows and, below the double rule, “With the 2 optional lines 19,656.74”."
     ],
     "flow": [
      "Add section puts an empty one at the end with the cursor in its name. Enter goes on to its first line.",
@@ -976,10 +989,12 @@
      "Removing a section takes its lines with it, says how many, and offers Undo for all of them.",
      "A section menu holds: make every line optional, move up, move down, remove.",
      "A line left empty disappears. An empty section stays and says “Nothing here yet”.",
-     "One press on a number box selects what is in it, so typing replaces the old number.",
+     "One press on a number box selects what is in it, so typing replaces the old number. A box that got the focus by itself stays selected on the first press too; the next press places the cursor.",
      "Tax is changed in the row menu: “Take GST off”. On a phone it is a field in the sheet.",
-     "A name that looks like a code but matches nothing gets its own message: “Nothing has the code MN-24X. Pick the item, or add a price.”",
-     "In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price."
+     "A name that looks like a code but matches nothing gets its own message on the Item box: “Nothing has the code MN-24X. Pick the item, or add a price.”",
+     "In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.",
+     "Tab takes the marked product, as Enter does. A one-off name is kept as it was typed.",
+     "Several rows pasted into an Item cell, or into Item in the phone sheet, become lines of that section: item, quantity, price, discount, with Undo. The cursor goes to the first one that needs fixing. No text on the page says so."
     ],
     "states": [
      "Grouped: all sections open.",
@@ -1004,7 +1019,7 @@
     ],
     "copy": [
      "“Optional” and “not counted”, never only grey.",
-     "“With all 2 optional lines” under the total, so nobody takes it for the price.",
+     "“With the 2 optional lines” under the total, so nobody takes it for the price.",
      "Name sections in the customer’s words: Workstations, Supplies, Installation."
     ]
    },
@@ -1060,7 +1075,7 @@
    "usefulness": 50,
    "idea": "Paste or scan many codes at once, then fix only the rows it could not match.",
    "bestFor": "Reorders, stock deliveries, parts lists from a spreadsheet, and work with a barcode scanner",
-   "avoidWhen": "Fewer than about eight lines, or items without codes",
+   "avoidWhen": "Fewer than about eight lines, or items known only by loose names",
    "tradeoffs": {
     "gains": [
      "Forty lines in seconds",
@@ -1081,7 +1096,7 @@
      "A panel “Add many at once” with two ways: Paste a list, Scan codes.",
      "Paste, left: a tall text box in a fixed-width face, one item on each row.",
      "Paste, right: how many rows are ready and how many need the person; the rows to fix; “Add 37 rows”; Clear the list; a fold with the rows that are ready.",
-     "A row to fix: its number, the text as it was pasted, what is wrong in red, and the ways out: the likely item, a search box, or Leave out.",
+     "A row to fix: its number, the text as it was pasted, what is wrong in red, and the ways out: the likely item as a button, “Use MN-24, Monitor, 24 inch”, a search box, or Leave out.",
      "Scan, left: one box. Right: the last item in large letters, how many are on the quote now, One fewer, One more.",
      "Below: the lines on the quote, marked “new” or “was 12”, Add one line for a single item, the totals and the save bar."
     ],
@@ -1094,7 +1109,7 @@
     "behaviour": [
      "Reads tab, semicolon, comma or spaces between cells, in either order, “12 x” or “x12”, codes in any case, and exact item names.",
      "A first row such as “Code, Qty” is skipped, and so are empty rows. A row without a number counts as 1.",
-     "A code within two letters of a real one is offered as the likely item. It is never used without a press.",
+     "A code within two letters of a real one is offered as the likely item, and so is a product that has all the words that were typed: “24 inch monitor 2”. It is never used without a press.",
      "The same code twice in the list is added together. A code that is on the quote raises that line and keeps its price and discount. The panel says how often both happen: “30 rows repeat a code and are added together”.",
      "Prices come from the product list. When rows hold a second number, such as a price, it is not used, and the panel says so before anything is added.",
      "Adding does not wait for the last doubtful row.",
@@ -1102,8 +1117,9 @@
      "Scanning the same code again adds one more. “12*CH-BLK” adds twelve.",
      "An unknown code while scanning adds nothing, says so in large letters, and leaves the box ready. A number typed before it (12*) is kept. With a real scanner add a short low sound.",
      "“new” and “was 12” stay until the next change to that line.",
-     "One press on a number box selects what is in it, so typing replaces the old number.",
-     "In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price."
+     "One press on a number box selects what is in it, so typing replaces the old number. A box that got the focus by itself stays selected on the first press too; the next press places the cursor.",
+     "In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.",
+     "A number that belongs to a product name is not taken for the quantity: “24 inch monitor” is one monitor."
     ],
     "states": [
      "Start: an empty box, what will happen, and “Try a sample list”, which fills in 40 rows.",
@@ -1129,7 +1145,8 @@
     "copy": [
      "“37 of 40 rows are ready, 3 need fixing”, not “3 errors”.",
      "Repeat what was typed: “How many is “a few”?”",
-     "The button says the number: “Add 37 rows”."
+     "The button says the number: “Add 37 rows”.",
+     "“Nothing has the code DK-14O” for a code, “Nothing is called “keyboard”” for words."
     ]
    },
    "equivalents": [
@@ -1189,114 +1206,111 @@
  "doc": "index/types/line-items.md",
  "devices": [],
  "review": {
-  "method": "agent-driven browser session, same goals on every option. Second round by a fresh agent, all seven options at 1280 and 390 px. A press is a click, a tap, Tab, Enter or a paste; typing a value is not counted. The four things were 684, 358, 112 and 86, and in the quote options they went in at a quantity of 1 with tax on top, so 1,240 is their subtotal. Goal 3 was done on the ready example of each quote option, which has no known total to compare with. From the first round, on other goals: ten codes with one mistake took 4 presses in paste-or-scan-many at both widths, 4 and 6 in keyboard-grid, 11 and 12 in pick-from-price-list, 21 in sections-and-extras, 22 to 24 in add-another-block and 24 in line-opens-in-full; a new quantity and discount took 2 presses in line-opens-in-full and add-another-block and 3 in the other quote options; split-a-total could not do either",
+  "method": "Agent-driven browser session, the same goals on every option at 1280 and 390 px, each option first used without its code or spec. The numbers are from runs on the final version, after the fixes, by the same agent, who knew the way by then. A press is a click, a tap, Tab, Enter or a paste; typing is not counted. Quote options start with a ready quote. Ten codes: one was mistyped with a letter O and had to be put right. split-a-total has another job, so its amounts were invented to fit a bill. An earlier round used a bill of 1,240.00 with four things on it: split-a-total took 9 presses, the other six 13 to 16, and only split-a-total refused a sum that was 14.00 too high.",
   "date": "2026-12-28",
-  "tester": "Claude, second web test agent (not the builder, not the first tester)",
+  "tester": "Claude, web test agent (not the builder)",
   "goals": [
-   "This bit of paper from the supplier has four things on it and comes to 1,240 all up. Key it in.",
-   "The chairs were 694, not 684. Put that right, and tell me what it does to the rest.",
-   "Take the arms off. No, wait, get them back.",
-   "Hard: I keyed one of them 14 too high. Stop me before it goes out.",
-   "Hard: there are forty of these in my spreadsheet. Get them all in."
+   "Put three more things on it, two of the smaller screens, twelve keyboards and getting it all brought over, and tell me what it comes to.",
+   "They want fifteen of the seats now, not twelve. What does it come to?",
+   "You got rid of the wrong one. Get it back exactly as it was.",
+   "Hard: an email gives ten product numbers and how many of each, and one is mistyped. Get them all on.",
+   "Somebody typed letters where a figure goes. Find it, put it right and finish off."
   ],
   "options": {
    "keyboard-grid": {
-    "feel": "Quick and calm once the hands are on the keys; on a phone it becomes a list with a sheet and still takes a pasted table.",
+    "feel": "Quick and calm once the hands are on the keys. On a phone it is a readable list with one line in a sheet, and that works as well.",
     "easy": [
-     "Item, Enter, number, Enter, and the next line is ready",
-     "Forty rows with name, quantity and price became forty lines in 2 presses",
-     "Change a price in 2 presses, with the sum answering at once"
+     "A few letters, Tab, a number, Enter: the next line is ready",
+     "Pasted rows with codes become finished lines, and the wrong one is marked in red",
+     "Save goes to the cell that needs fixing with its text selected"
     ],
     "hard": [
-     "On a phone nothing says that rows can be pasted",
-     "An item pasted twice stays as two lines",
-     "A sum 14 too high was saved without a word"
+     "The keys are listed below the grid, but still have to be learned",
+     "On a phone nothing says that rows can be pasted"
     ],
     "verdict": "ship",
     "openIssues": [
      "A price as wide as 999,999,999.00 is cut off in its cell.",
-     "The phone form does not announce pasting.",
-     "The message with Undo covers the total for a few seconds after a long paste."
+     "The phone form does not announce pasting."
     ],
     "tested": {
      "goals": 10,
-     "reached": 8,
-     "presses": 4.7,
+     "reached": 10,
+     "presses": 4.2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 5,
+     "ease": 6.3,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 4,
-       "presses": 5,
+       "reached": 5,
+       "presses": 4.6,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 4.8
+       "ease": 6
       },
       "1280": {
        "goals": 5,
-       "reached": 4,
-       "presses": 4.4,
+       "reached": 5,
+       "presses": 3.8,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 5.2
+       "ease": 6.6
       }
      }
     }
    },
    "line-opens-in-full": {
-    "feel": "Reads like the finished document, and changing one line is easy; a long list goes in one form at a time.",
+    "feel": "Reads like the finished document. One line at a time is easy; ten in a row is a chore.",
     "easy": [
-     "Finished lines fold into one short row, so four lines still fit on a phone",
-     "“Done, add another” closes a line and opens the next in one press",
-     "The same form at 1280 and 390 px"
+     "A pressed row opens in place with the number selected",
+     "Rare fields stay out of the way until a line is opened",
+     "The same on a desk and a phone"
     ],
     "hard": [
-     "Every change needs the line opened first",
-     "No pasting: forty rows became one name"
+     "Ten codes meant opening and closing ten forms",
+     "The page moves with every line"
     ],
     "verdict": "ship",
     "openIssues": [
-     "A pasted list becomes one long item name."
+     "A pasted list becomes one long item name.",
+     "On a phone the message with Undo covers part of the sums for a few seconds; the total stays in the bar."
     ],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 4.8,
+     "reached": 10,
+     "presses": 8.2,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 4,
+     "ease": 5.4,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 4.8,
+       "reached": 5,
+       "presses": 8.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 4
+       "ease": 5.4
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 4.8,
+       "reached": 5,
+       "presses": 8.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 4
+       "ease": 5.4
       }
      }
     }
    },
    "add-another-block": {
-    "feel": "Needs no explaining, but with four items the page is already several screens long.",
+    "feel": "Needs no explaining. With six items the page is several screens long and the total is only in the bar.",
     "easy": [
-     "Every field has its label in view",
-     "Remove and Undo stand in the same place, 2 presses together, and Undo does not run out",
-     "A price was corrected with 2 presses"
+     "A number is changed in 1 press, because every box is in view",
+     "Undo stands where the item was and stays until the next change"
     ],
     "hard": [
-     "Finding an earlier item means scrolling",
-     "No pasting: forty rows became one name"
+     "Looking for one item among sixteen means a long scroll"
     ],
     "verdict": "ship",
     "openIssues": [
@@ -1305,156 +1319,155 @@
     ],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 4.2,
+     "reached": 10,
+     "presses": 7,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 4.1,
+     "ease": 5.6,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 4.2,
+       "reached": 5,
+       "presses": 7,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 4
+       "ease": 5.4
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 4.2,
+       "reached": 5,
+       "presses": 7,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 4.2
+       "ease": 5.8
       }
      }
     }
    },
    "pick-from-price-list": {
-    "feel": "The most forgiving way to add things you sell; clumsy when the prices come from somebody else’s paper.",
+    "feel": "The most forgiving way to add things you sell: the price is in view, and Add 12 says what will happen.",
     "easy": [
-     "A word and Enter adds an item, and the box is ready for the next word",
-     "The screen always shows what is on the quote already",
-     "“Next line” in the dialog goes through the prices in a row"
+     "Half a word and Enter adds the item",
+     "The total stands beside the list the whole time on a desk",
+     "A code and a number in one go: “14 KB-WL”"
     ],
     "hard": [
-     "Four prices that differ from the list took 14 presses, 16 on a phone",
-     "On a phone the picker is a second screen"
+     "A mistyped code opens a one-off item instead of offering the near one",
+     "Price and discount are a dialog away"
     ],
     "verdict": "ship",
     "openIssues": [
-     "No way to paste a list."
+     "No way to paste a list.",
+     "A mistyped code gets no suggestion, unlike in bulk add."
     ],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 5.6,
+     "reached": 10,
+     "presses": 6.4,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 3.8,
+     "ease": 5.9,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 5.8,
+       "reached": 5,
+       "presses": 6.6,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 3.8
+       "ease": 5.8
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 5.4,
+       "reached": 5,
+       "presses": 6.2,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 3.8
+       "ease": 6
       }
      }
     }
    },
    "sections-and-extras": {
-    "feel": "Clear to read as a proposal; entering lines is an ordinary grid with more to look at.",
+    "feel": "Reads as a proposal: headings explain the sum and extras stay outside it. Filling it in is an ordinary grid with more to look at.",
     "easy": [
-     "Name a section, Enter, and the first line is ready",
-     "The subtotal of the section answers a question the grand total cannot",
-     "“Not counted” keeps extras out of the total without doubt"
+     "Each section has its own Add line, so a new line lands in the right place",
+     "Folded, a long quote is four rows",
+     "Pasted rows land in the section that was open"
     ],
     "hard": [
-     "The menu of a line is long, and Remove stands last in it",
-     "No pasting, although it looks like a grid"
+     "Removing sits in a menu, and tax too",
+     "Two totals need a second look"
     ],
     "verdict": "ship",
     "openIssues": [
-     "A pasted list is not split into lines.",
+     "Nothing on the page says that rows can be pasted.",
      "No tax column at 1280; only “no GST” beside the item."
     ],
     "tested": {
      "goals": 10,
-     "reached": 6,
-     "presses": 4.9,
+     "reached": 10,
+     "presses": 4.4,
      "wrongTurns": 0,
      "firstPressRight": 10,
-     "ease": 3.7,
+     "ease": 5.7,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 3,
-       "presses": 5.2,
+       "reached": 5,
+       "presses": 5,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 3.8
+       "ease": 5.6
       },
       "1280": {
        "goals": 5,
-       "reached": 3,
-       "presses": 4.6,
+       "reached": 5,
+       "presses": 3.8,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 3.6
+       "ease": 5.8
       }
      }
     }
    },
    "paste-or-scan-many": {
-    "feel": "Impressive for a list with codes or exact names, and slightly in the way for a single line.",
+    "feel": "A list from an email is on the quote in seconds, and the one bad row is held up with the likely fix. In the way for a single line.",
     "easy": [
-     "Forty rows took 3 presses at both widths",
-     "It says how many rows raise a line that is there already, before anything is added",
-     "Changed lines carry “was 12” or “new”"
+     "Ten codes with a mistake in 4 presses",
+     "Says before adding what is new, what goes up and what is wrong",
+     "Undo takes the whole list back"
     ],
     "hard": [
-     "Prices in the list are not used",
-     "Rows with spaces between name, quantity and price are misread and come back one by one",
-     "Adding a single line needs a scroll past the panel"
+     "Loose names work only when the words are in the product name, and each needs a press"
     ],
     "verdict": "ship",
     "openIssues": [
      "Scanning was tested by typing codes, not with a scanner or a camera.",
-     "After the dialog is closed on a long quote, the focus can stand behind the bottom bar."
+     "After the list is added on a phone the focus is on the heading above the lines, and the total is only in the bar."
     ],
     "tested": {
      "goals": 10,
-     "reached": 8,
-     "presses": 5.2,
-     "wrongTurns": 1,
-     "firstPressRight": 9,
-     "ease": 4.8,
+     "reached": 10,
+     "presses": 3.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 4,
-       "presses": 5.2,
+       "reached": 5,
+       "presses": 3.6,
        "wrongTurns": 0,
        "firstPressRight": 5,
-       "ease": 4.8
+       "ease": 6
       },
       "1280": {
        "goals": 5,
-       "reached": 4,
-       "presses": 5.2,
-       "wrongTurns": 1,
-       "firstPressRight": 4,
-       "ease": 4.8
+       "reached": 5,
+       "presses": 3.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
       }
      }
     }
@@ -1462,14 +1475,11 @@
    "split-a-total": {
     "feel": "Calm and exact when the total is on paper: one big figure says what is still to do. No use for building up a quote.",
     "easy": [
-     "Four lines of a 1,240.00 bill took 9 presses and no sums; the last amount was offered in grey and Enter took it",
-     "A figure 14.00 too high turned the remainder red at once, and posting was refused",
-     "Forty pasted rows were checked against the total in the same moment"
+     "Every change says at once what is left or too much",
+     "Enter on the last line takes the rest"
     ],
     "hard": [
-     "No quantity, unit price or tax per line",
-     "It says how much is wrong, but not on which line",
-     "After a correction the worked-out line stays as it was, so it takes one more press to settle"
+     "Nothing for quantities, codes or prices, so product numbers cannot be entered"
     ],
     "verdict": "ship",
     "openIssues": [
@@ -1479,27 +1489,27 @@
     ],
     "tested": {
      "goals": 10,
-     "reached": 10,
-     "presses": 3.6,
+     "reached": 8,
+     "presses": 3.2,
      "wrongTurns": 0,
-     "firstPressRight": 10,
-     "ease": 6.5,
+     "firstPressRight": 8,
+     "ease": 5.2,
      "byWidth": {
       "390": {
        "goals": 5,
-       "reached": 5,
-       "presses": 3.6,
+       "reached": 4,
+       "presses": 3.2,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.4
+       "firstPressRight": 4,
+       "ease": 5.2
       },
       "1280": {
        "goals": 5,
-       "reached": 5,
-       "presses": 3.6,
+       "reached": 4,
+       "presses": 3.2,
        "wrongTurns": 0,
-       "firstPressRight": 5,
-       "ease": 6.6
+       "firstPressRight": 4,
+       "ease": 5.2
       }
      }
     }
@@ -1507,39 +1517,39 @@
   },
   "best": [
    {
-    "for": "A supplier’s bill, a card payment or a shared cost, where the total is known first",
-    "option": "split-a-total",
-    "why": "Four lines took 9 presses against 13 to 16 in the other six, and it was the only one that refused a sum 14.00 too high."
-   },
-   {
-    "for": "People who enter invoices all day at a desk",
+    "for": "People who enter invoices, orders or bills all day at a desk",
     "option": "keyboard-grid",
-    "why": "Four lines without leaving the keys, a price changed in 2 presses, and forty rows with their own prices pasted in 2."
-   },
-   {
-    "for": "A list with codes that already exists in an email or a spreadsheet",
-    "option": "paste-or-scan-many",
-    "why": "Forty rows took 3 presses at both widths and repeats were added together. It uses your list prices: if the rows bring their own, take the grid."
+    "why": "Three lines in 6 presses without leaving the keys, and ten pasted codes with one mistake in 5. All lines and sums compare at a glance."
    },
    {
     "for": "Staff who do not know the codes",
     "option": "pick-from-price-list",
-    "why": "A word and Enter added each item, with its price in view. Weak when prices differ from the list: 14 presses, 16 on a phone."
+    "why": "Half a word and Enter added each item with its price in view, and the button says how many: “Add 12”. Weak when prices differ from the list."
+   },
+   {
+    "for": "A list with codes that already exists in an email or a spreadsheet, or a scanner",
+    "option": "paste-or-scan-many",
+    "why": "Ten codes took 4 presses at both widths and the mistyped one came with its likely fix. It uses your list prices: if the rows bring their own, take the grid."
+   },
+   {
+    "for": "A supplier’s bill, a card payment or a shared cost, where the total is known first",
+    "option": "split-a-total",
+    "why": "Every change said what was left or too much, and the bill did not post until it was $0.00. The other six cannot compare with a total on paper."
    },
    {
     "for": "Lines with notes and other details, on a desk and a phone alike",
     "option": "line-opens-in-full",
-    "why": "The same 13 and 3 presses at both widths, and four finished lines still fit on one phone screen."
+    "why": "The same steps at both widths, and rare fields stay hidden until a line is opened. Ten codes took 23 presses, so not for long lists."
    },
    {
     "for": "A form that asks for two to five things",
     "option": "add-another-block",
-    "why": "Changing and removing took 2 presses each with every label in view, the fewest of all. Four items already filled several screens."
+    "why": "A number changed in 1 press and a removed item came back in 2, the fewest of all, with every label in view."
    },
    {
     "for": "A long quote that a customer has to understand",
     "option": "sections-and-extras",
-    "why": "The only one with subtotals and extras that are not counted. It is no faster to fill in: 14 presses for four lines, and no pasting."
+    "why": "The only one with subtotals and extras that are not counted. Pasted rows go into the section you are in. On a phone adding is slower: 9 presses for three lines."
    }
   ],
   "fixed": [
@@ -1896,6 +1906,168 @@
     "severity": "minor",
     "what": "In the dialog at 1280 the title sat right on the first label.",
     "fix": "More room under the title."
+   },
+   {
+    "option": "pick-from-price-list",
+    "severity": "blocker",
+    "what": "Searching “24 inch” and pressing Enter put 24 laptops on the quote, for 40,560.00, because the first number was always read as how many.",
+    "fix": "A number that belongs to a product name stays part of the search, and each button says what it adds: “Add 12”."
+   },
+   {
+    "option": "pick-from-price-list",
+    "severity": "major",
+    "what": "After an add by press, going back to the search box and typing added to the old text, so nothing was found.",
+    "fix": "The old text is selected whenever the box gets the focus."
+   },
+   {
+    "option": "pick-from-price-list",
+    "severity": "minor",
+    "what": "On a phone “Add from the product list” went below the fold after the eighth line.",
+    "fix": "It stands above the lines."
+   },
+   {
+    "option": "keyboard-grid",
+    "severity": "major",
+    "what": "A long item name ran over the quantity, the price and the GST beside it.",
+    "fix": "The name stays in its cell and ends in “…”."
+   },
+   {
+    "option": "keyboard-grid",
+    "severity": "major",
+    "what": "Tab on a marked product threw it away and left the few typed letters as a one-off item without a price.",
+    "fix": "Tab takes the marked product, as Enter does."
+   },
+   {
+    "option": "line-opens-in-full",
+    "severity": "major",
+    "what": "Tab on a marked product threw it away and left the few typed letters as a one-off item without a price.",
+    "fix": "Tab takes the marked product, as Enter does."
+   },
+   {
+    "option": "add-another-block",
+    "severity": "major",
+    "what": "Tab on a marked product threw it away and left the few typed letters as a one-off item without a price.",
+    "fix": "Tab takes the marked product, as Enter does."
+   },
+   {
+    "option": "sections-and-extras",
+    "severity": "major",
+    "what": "Tab on a marked product threw it away and left the few typed letters as a one-off item without a price.",
+    "fix": "Tab takes the marked product, as Enter does."
+   },
+   {
+    "option": "line-opens-in-full",
+    "severity": "major",
+    "what": "A press on the quantity that was selected already took the selection away: 15 typed over 12 gave 1512 and a total of 440,829.14.",
+    "fix": "The first press after an automatic focus leaves the box selected; the next one places the cursor."
+   },
+   {
+    "option": "keyboard-grid",
+    "severity": "major",
+    "what": "In the line sheet or dialog, a press on the quantity that was selected already took the selection away, so typing added to the old number.",
+    "fix": "The first press after an automatic focus leaves the box selected."
+   },
+   {
+    "option": "pick-from-price-list",
+    "severity": "major",
+    "what": "In the line sheet or dialog, a press on the quantity that was selected already took the selection away, so typing added to the old number.",
+    "fix": "The first press after an automatic focus leaves the box selected."
+   },
+   {
+    "option": "sections-and-extras",
+    "severity": "major",
+    "what": "In the line sheet or dialog, a press on the quantity that was selected already took the selection away, so typing added to the old number.",
+    "fix": "The first press after an automatic focus leaves the box selected."
+   },
+   {
+    "option": "paste-or-scan-many",
+    "severity": "major",
+    "what": "In the line sheet or dialog, a press on the quantity that was selected already took the selection away, so typing added to the old number.",
+    "fix": "The first press after an automatic focus leaves the box selected."
+   },
+   {
+    "option": "line-opens-in-full",
+    "severity": "minor",
+    "what": "For an unknown code the message said to pick the item, but the red mark and the cursor were on Price.",
+    "fix": "The Item box is marked and gets the cursor, with the wrong code selected."
+   },
+   {
+    "option": "add-another-block",
+    "severity": "minor",
+    "what": "For an unknown code the message said to pick the item, but the red mark and the cursor were on Price.",
+    "fix": "The Item box is marked and gets the cursor, with the wrong code selected."
+   },
+   {
+    "option": "keyboard-grid",
+    "severity": "minor",
+    "what": "For an unknown code the message said to pick the item, but the red mark and the cursor were on Price.",
+    "fix": "The Item cell is marked and gets the cursor, with the wrong code selected."
+   },
+   {
+    "option": "sections-and-extras",
+    "severity": "minor",
+    "what": "For an unknown code the message said to pick the item, but the red mark and the cursor were on Price.",
+    "fix": "The Item cell is marked and gets the cursor, with the wrong code selected."
+   },
+   {
+    "option": "add-another-block",
+    "severity": "minor",
+    "what": "A double press on Remove hit Undo as well, so nothing was removed. A double press on Add left no field with the focus.",
+    "fix": "The second press of a double press does nothing."
+   },
+   {
+    "option": "line-opens-in-full",
+    "severity": "minor",
+    "what": "A double press on Add line opened a new line and closed it again.",
+    "fix": "The second press of a double press does nothing."
+   },
+   {
+    "option": "sections-and-extras",
+    "severity": "major",
+    "what": "Rows pasted from a spreadsheet became one long item name, although it looks like the grid that takes them.",
+    "fix": "Rows become lines of that section, with Undo, and the cursor goes to the first one to fix."
+   },
+   {
+    "option": "sections-and-extras",
+    "severity": "minor",
+    "what": "“With all 2 optional lines” read wrongly.",
+    "fix": "“With the 2 optional lines”."
+   },
+   {
+    "option": "split-a-total",
+    "severity": "major",
+    "what": "Enter on the last amount jumped back up to a line that had been left open, so the next words went into the wrong place.",
+    "fix": "Enter always goes down, to an open line below or a new one."
+   },
+   {
+    "option": "paste-or-scan-many",
+    "severity": "major",
+    "what": "“24 inch monitor 2” got no suggestion, although all its words are in a product name.",
+    "fix": "The likely item is found by its words in any order, and the 24 is not taken for a quantity."
+   },
+   {
+    "option": "paste-or-scan-many",
+    "severity": "minor",
+    "what": "The suggested item had a check mark and looked chosen while the text said that it needs fixing.",
+    "fix": "It is a button that says what it does: “Use DK-140, Standing desk, 140 cm”."
+   },
+   {
+    "option": "paste-or-scan-many",
+    "severity": "minor",
+    "what": "“Nothing has the code keyboard” was said about an ordinary word.",
+    "fix": "For words it says “Nothing is called “keyboard””."
+   },
+   {
+    "option": "keyboard-grid",
+    "severity": "minor",
+    "what": "At 1280 the message with Undo covered the total right after the change.",
+    "fix": "The message stands at the left, away from the sums."
+   },
+   {
+    "option": "paste-or-scan-many",
+    "severity": "minor",
+    "what": "At 1280 the message with Undo covered the total right after the change.",
+    "fix": "The message stands at the left, away from the sums."
    }
   ]
  }

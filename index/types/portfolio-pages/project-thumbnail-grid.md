@@ -4,12 +4,12 @@
 All projects as pictures of one size, each opening its own page.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Studios, builders, designers and makers whose work can be judged by sight.
 - Avoid when: The work is writing, code or advice, or most projects have no good picture.
 - Gains: Range and quality in one look; Everybody knows how it works; Copes with 6 or 30 projects; A filter helps those who look for one kind
-- Costs: Says nothing about how you work until a project is opened; One weak picture lowers all of them; Cropping to one shape cuts tall and wide pictures; Looks like many other sites
+- Costs: Says nothing about cost or how you work until a project is opened; One weak picture lowers all of them; Cropping to one shape cuts tall and wide pictures; Looks like many other sites
 - Seen in: Pentagram (cards with name, one sentence and sector), Snøhetta (grid as one of three views)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/project-thumbnail-grid.html (add `?state=filtered`, `?state=project-open`, `?state=loading`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/project-thumbnail-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/previews/project-thumbnail-grid-phone.jpg)
@@ -30,7 +30,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press a kind to see only that. The page does not jump, and the button stays pressed.
 3. Press a tile: the project page opens at the top, with its own address.
 4. Read on with Next, or press “All work”: you are back at the same place, on the tile you opened.
-5. “Ask about your project” opens a small window: name, email, an optional text, and the projects already opened, as tokens that can be taken off.
+5. “Ask about your project” opens a small window: name, email, an optional text, and the last five projects you opened, as tokens that can be taken off. What you typed is still there if you close it and come back.
 
 ## Behaviour
 
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The first tile across the full width, the others in two columns. The filters are one strip that scrolls sideways. The header keeps only the name and a short “Ask us” button.
+The first tile across the full width, the others in two columns. The filters are one strip that scrolls sideways. The header keeps only the name and a short “Ask us” button. The pressed filter stays in view when the strip has been moved.
 
 ## Accessibility
 
@@ -86,6 +86,15 @@ The first tile across the full width, the others in two columns. The filters are
 
 - [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md): Three to five projects told in full on the page, each beside a large picture.
 - [Text list with image preview](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/text-list-with-image-preview.md): A sortable list of project names; the picture beside it follows the row you are on.
-- [Projects like yours](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/projects-like-yours.md): Say what you plan and the budget; the closest projects come first, with the reason.
+- [Project matcher](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/projects-like-yours.md): Say what you plan and the budget; the closest projects come first, with the reason.
 - [Portfolio grid profile](https://mj1618.github.io/handfeel-ui-library/index/types/public-profile-pages/portfolio-grid-profile.md) in Public profile pages: A page full of work pictures, with the person in one slim line on top.
 - [Masonry grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/masonry-columns.md) in Card grids: Uncropped pictures of any height fill columns without gaps.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn: twelve jobs seen in two or three screens, and every tile did what I expected.
+- Reached 10 of 10 goals, 1 presses on average, ease 5.5 of 7
+- Easy: Six jobs on the first screen of a computer, twelve after a scroll; The bakery was found by eye, and one press gave the cost; Going back led to the same tile
+- Hard: No tile shows a cost, so finding a cheap job meant guessing that the small kitchen was one; On a computer the facts are below the large picture, so each project needs a scroll
+- Still open: Costs show only on the project page, so jobs cannot be compared by price
+- Verdict: ship

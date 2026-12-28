@@ -28,7 +28,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Fill in the form and press Continue. The check takes under a second
 2. Right already: the address is accepted and nothing is asked
 3. Close match: the two cards. One press on either finishes it
-4. A block of flats without a flat number: one question, Which flat?, with There is no flat number as the way out
+4. A block of flats without a flat number: one question, Which flat?, with There is no flat number as the way out. If something else was wrong too, the two cards follow
 5. No match: We cannot find this address, with Edit the address and It is correct, use it
 6. Edit goes back to the form with everything still in it
 
@@ -39,14 +39,15 @@ Rebuild it with the product's own components. Not tested yet.
 - Never change the house number or the flat in a suggestion. If these differ, treat it as no match
 - Never drop the flat number because the service does not know it
 - Keeping your own version always works. Flag the order for the team, not for the customer
-- Ask once. The same address is not questioned a second time in this order
+- Ask once. An address that was kept is not questioned again when the form is sent unchanged
 - If the service does not answer in 3 seconds, let the address through and check it later
 - Both versions are stored, with who decided
+- Flat 5, 14 Mill Lane typed into the address field is split into flat and address before the check
 
 ## States
 
 - Suggestion: two cards
-- Missing flat: one field and a way out
+- Missing flat: one field, a way out, and Edit the address
 - Not found: the address as typed and two buttons
 - Changed: the address with Changed to the suggested address
 - Kept: the address with Kept as you entered it

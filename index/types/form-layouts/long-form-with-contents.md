@@ -90,9 +90,9 @@ The contents become one line that stays at the top: "4 of 8, Content, 2 to fix".
 
 ## Tested by agents, not by people
 
-- Feel: Long, but never lost: the section menu says where you are, what is done and what is wrong.
-- Reached 8 of 10 goals, 3.5 presses on average, ease 4.9 of 7
-- Easy: Pressing a section with something to fix puts the cursor in the wrong field; Nothing has to be saved. The draft keeps up while typing; On a phone the menu is one line at the top
-- Hard: Send stops at each gap in turn: three presses for four missing answers; Opens as forty-three fields, a lot at first sight; No next step after sending
-- Still open: No way to start another from the sent form
+- Feel: Too much for one small job, right for a long one. You can stop anywhere and nothing is lost.
+- Reached 10 of 10 goals, 5.2 presses on average, ease 5.2 of 7
+- Easy: Leaving needs no thought: the draft had saved itself; The menu says which section has something to fix and goes to that field; Jumping to a section is one press at 1280
+- Hard: 26 answers are needed before it can be sent; Send stops at one gap after another: four gaps took four more presses; On a phone every jump goes through a sheet
+- Still open: No way to start another one from the sent form
 - Verdict: ship-with-caveats

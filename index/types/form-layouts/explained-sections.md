@@ -94,8 +94,8 @@ Each text moves above its fields, under the heading. Pairs become single fields.
 
 ## Tested by agents, not by people
 
-- Feel: Calm and sure. The text answers what will happen before you ask, and Create stays in view.
-- Reached 10 of 10 goals, 4.2 presses on average, ease 6 of 7
-- Easy: Choosing the customer fills in email and phone; The bar keeps the count and the button in view all the way down; See the first email shows what the customer will get
-- Hard: The text pushes the fields down on a phone, the first field starts at 230 px; The same eight presses as one column, with more to scroll
+- Feel: Slow to read and hard to get wrong. It says who gets an email before you press.
+- Reached 10 of 10 goals, 5 presses on average, ease 5.7 of 7
+- Easy: Choosing the customer fills in email and phone; The count of things to fix and the button stay in view; The first email can be read before anything is sent
+- Hard: The text pushes the fields apart, most of all on a phone; No faster on the tenth record than on the first
 - Verdict: ship

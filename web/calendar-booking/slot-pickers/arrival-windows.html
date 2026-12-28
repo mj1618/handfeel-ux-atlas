@@ -31,7 +31,7 @@
   .hold { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   .you { display: grid; gap: 20px; align-content: start; padding: 24px; max-width: 480px; } .you .ui-btn--primary { justify-self: start; } .you .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-top: -8px; }
   .done { display: grid; gap: 20px; justify-items: start; padding: 32px 24px; } .done__t { display: flex; gap: 12px; align-items: flex-start; } .done__t > .ui-icon { flex: none; width: 28px; height: 28px; color: var(--good); } .done__t.is-off > .ui-icon { color: var(--text-muted); }
-  .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(440px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .done__t p { margin-top: 4px; color: var(--text-muted); } .done .ui-dl { width: min(440px, 100%); } .acts { display: flex; flex-wrap: wrap; gap: 8px; } #forBox { margin-top: 8px; }
   @media (max-width: 760px) {
     .details { grid-template-columns: minmax(0, 1fr); } .held { border-right: 0; border-bottom: 1px solid var(--line); gap: 12px; }
   }
@@ -50,13 +50,14 @@
   @media (max-width: 640px) { .strip__days { gap: 4px; } }
 
   /* ---- This option ---- */
+  .sday i { font-style: normal; } .sday { align-content: start; } .sooner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; font-size: var(--fs-13); color: var(--text-muted); } .sooner[hidden] { display: none; }
   .pickbox { padding: 20px 24px 24px; } .wins { margin-top: 24px; } .wins h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: 12px; }
   .rows { display: grid; gap: 8px; padding: 0; list-style: none; } .win { display: grid; grid-template-columns: 168px minmax(0, 1fr) auto; align-items: center; gap: 0 16px; width: 100%; min-height: 52px; padding: 8px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: left; font-variant-numeric: tabular-nums; cursor: pointer; } .win:hover { border-color: var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); }
   .win b { font-weight: var(--fw-strong); white-space: nowrap; } .win small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .win .price { font-weight: var(--fw-strong); text-align: right; } .win .price s { margin-right: 6px; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
   .win[aria-disabled] { border-color: transparent; background: var(--surface-2); color: var(--text-muted); cursor: default; } .win[aria-disabled] b { font-weight: var(--fw-regular); }
   .flex { margin-top: 20px; } .flex h3 { margin-bottom: 8px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .wins > p { color: var(--text-muted); } .note { margin-top: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   .done .ui-timeline { width: min(440px, 100%); }
-  @media (max-width: 640px) { .pickbox { padding: 16px; } .win { grid-template-columns: minmax(0, 1fr) auto; min-height: 60px; } .win small { grid-column: 1; grid-row: 2; } .win .price { grid-row: 1 / 3; grid-column: 2; } .win small:empty { display: none; } .win:has(small:empty) b { grid-row: 1 / 3; } }
+  @media (max-width: 640px) { .sday i { display: block; text-align: center; } .pickbox { padding: 16px; } .win { grid-template-columns: minmax(0, 1fr) auto; min-height: 60px; } .win small { grid-column: 1; grid-row: 2; } .win .price { grid-row: 1 / 3; grid-column: 2; } .win small:empty { display: none; } .win:has(small:empty) b { grid-row: 1 / 3; } }
 </style>
 </head>
 <body>
@@ -64,7 +65,7 @@
   <header class="book__head"><div><h1 class="ui-title">Physio home visit</h1><p>About 1 hour, at 18 Hodgson Street, Fitzroy</p></div><p class="zone"><i data-ui-icon="clock sm"></i>Melbourne time</p></header>
   <div class="moving" id="moving" hidden></div>
   <section id="pick" aria-label="Choose a time" tabindex="-1">
-    <div class="pickbox"><div id="strip"></div><div class="wins" id="wins"></div></div>
+    <div class="pickbox"><div id="strip"></div><div class="sooner" id="sooner"></div><div class="wins" id="wins"></div></div>
   </section>
   <section class="details" id="details" aria-label="Your details" hidden></section>
   <section class="done" id="done" aria-label="Your booking" hidden></section>
@@ -108,16 +109,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const field = (id, label, extra, err) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${esc(you[id])}" ${extra}><p class="ui-error" id="${id}-e" hidden>${icon('alert', 'sm')}<span>${err}</span></p></div>`;
     const good = { name: () => you.name.trim().length > 1, mobile: () => you.mobile.replace(/\D/g, '').length >= 8, other: () => !you.forOther || you.other.trim().length > 1 };
     const check = (id) => { const i = document.getElementById(id), e = document.getElementById(`${id}-e`); if (!i) return true; const ok = good[id](); e.hidden = ok; ok ? i.removeAttribute('aria-invalid') : i.setAttribute('aria-invalid', true); i.toggleAttribute('aria-describedby', false); if (!ok) i.setAttribute('aria-describedby', `${id}-e`); return ok; };
-    function draw(ended) {
+    function draw() {
       const s = held, w = what(s);
-      box.innerHTML = `<div class="held"><div><h2 tabindex="-1">${text(s)}</h2><p class="hold" role="status">${ended ? 'We held it for 10 minutes. It is still free.' : `Held for you until ${nowText(10)}`}</p></div>
+      box.innerHTML = `<div class="held"><div><h2 tabindex="-1">${text(s)}</h2><p class="hold" role="status">Held for you until ${nowText(10)}</p></div>
         <ul class="facts">${facts(s).map(([i, , v]) => `<li>${icon(i)}<span>${esc(v)}</span></li>`).join('')}</ul><button class="ui-btn" type="button" id="change">${change}</button></div>
         <form class="you" novalidate>${moving ? `<p>You have <b>${low(text(booked))}</b>. It stays yours until you press the button below.</p>` : `${field('name', 'Name', 'autocomplete="name"', 'Enter your name')}${field('mobile', 'Mobile', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="0491 570 156"', 'Enter a mobile number, such as 0491 570 156')}
         <div class="ui-stack ui-stack--sm"><label class="ui-choice"><input class="ui-check" type="checkbox" id="forOther"${you.forOther ? ' checked' : ''}><span>This is for someone else</span></label><div id="forBox"${you.forOther ? '' : ' hidden'}>${field('other', 'Their name', '', 'Enter their name')}</div>
         ${earlier ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="early"${you.early ? ' checked' : ''}><span class="ui-choice__text"><span>Text me if something earlier comes free</span><span class="ui-small ui-muted">You keep this time until you accept another.</span></span></label>` : ''}</div>
         <div class="ui-field"><label class="ui-label" for="note">What is it about? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2">${esc(you.note)}</textarea></div>`}
         <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"><span>${moving ? 'Move to' : 'Book'} ${verb(s)}</span></button><p class="fine">${w.pay ?? `Pay ${w.price} on the day.`} Move or cancel for free until the day before.</p></form>`;
-      clearTimeout(timer); if (!ended) timer = setTimeout(() => { if (!box.hidden) { draw(true); say('We held this time for 10 minutes. It is still free.'); } }, 6e5);
+      /* only this line changes when the ten minutes are over: redrawing the form would take the cursor away */
+      clearTimeout(timer); timer = setTimeout(() => { if (!box.hidden) $('.hold', box).textContent = 'We held it for 10 minutes. It is still free.'; }, 6e5);
       $('#change').onclick = () => { held = null; back?.(s); show(pick, true); };
       const f = $('form', box);
       f.oninput = (e) => { const id = e.target.id; you[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (id === 'forOther') { $('#forBox').hidden = !you.forOther; if (you.forOther) $('#other').focus(); } if (e.target.getAttribute('aria-invalid')) check(id); };
@@ -147,17 +149,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const start = (fn) => { fn(ui.state ?? 'default'); document.addEventListener('ui:state', () => fn(ui.state)); };
 
-  /* Seven days in a row; the arrows go a week on */
+  /* Seven days in a row. The arrows go a week on and choose its first free day: the times below must never belong to a day that is out of sight */
   function strip(el, { value, note, off, onPick }) {
     let from = D.addDays(today, Math.floor(gap(today, value) / 7) * 7);
     function draw(focus) {
       const list = days(from, 7), held = el.contains(document.activeElement) && document.activeElement.dataset.go;
       const go = (n, label, i, no) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-go="${n}" aria-label="${label}"${no ? ' aria-disabled="true"' : ''}>${icon(i)}</button>`;
       el.innerHTML = `<div class="strip__head"><b aria-live="polite">${list[0].getDate()} ${mon(list[0])} to ${list[6].getDate()} ${mon(list[6])}</b>${go(-1, 'Week before', 'chevron-left', gap(today, from) <= 0)}${go(1, 'Next week', 'chevron-right', gap(from, LAST) < 7)}</div><div class="strip__days" role="group" aria-label="Day">${list.map((d) => `<button type="button" class="sday${off(d) ? ' is-off' : ''}" data-day="${iso(d)}" aria-pressed="${iso(d) === iso(value)}" aria-label="${long(d)}, ${note(d)}"><span>${wd(d)}</span><b>${d.getDate()}</b><small>${note(d, true)}</small></button>`).join('')}</div>`;
-      if (focus) $('[aria-pressed="true"]', el)?.focus(); else if (held) $(`[data-go="${held}"]`, el).focus();
+      if (focus) $('[aria-pressed="true"]', el)?.focus(); else if (held) { const g = $(`[data-go="${held}"]`, el); (g.ariaDisabled ? $(`[data-go="${-held}"]`, el) : g).focus(); }
     }
     const set = (d, focus) => { value = d; if (gap(from, d) < 0 || gap(from, d) > 6) from = D.addDays(today, Math.floor(gap(today, d) / 7) * 7); draw(focus); };
-    el.onclick = (e) => { const g = e.target.closest('[data-go]'), b = e.target.closest('[data-day]'); if (g && !g.ariaDisabled) { from = D.addDays(from, 7 * g.dataset.go); draw(); } else if (b) { set(D.fromIso(b.dataset.day), true); onPick(value); } };
+    el.onclick = (e) => { const g = e.target.closest('[data-go]'), b = e.target.closest('[data-day]'); if (g && !g.ariaDisabled) { from = D.addDays(from, 7 * g.dataset.go); const l = days(from, 7); value = l.find((d) => !off(d)) ?? l.find((d) => !shut(d)) ?? l[0]; draw(); onPick(value); } else if (b) { set(D.fromIso(b.dataset.day), true); onPick(value); } };
     draw(); return { set };
   }
 
@@ -174,17 +176,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const cheap = (d) => { const l = windows(d).filter((w) => !w.gone); return l.length ? (l.length > 2 ? 140 : Math.min(...l.map((w) => w.price))) : 0; };
   function draw() {
-    const l = windows(day), open = l.filter((w) => !w.gone), el = $('#wins');
-    if (!open.length) { const nx = days(D.addDays(day, 1), 60).find((d) => cheap(d)); el.innerHTML = `<h2 tabindex="-1">${long(day)}</h2><p>${shut(day) || (gap(today, day) ? 'Every window is taken' : 'Too late for a visit today')}.</p><div class="acts" style="margin-top:12px">${nx ? `<button type="button" class="ui-btn" data-to="${iso(nx)}">Go to ${low(near(nx))}, from $${cheap(nx)}</button>` : ''}<button type="button" class="ui-btn ui-btn--ghost" id="tell">${icon('bell')}Tell me if a window comes free</button></div>`; $('#tell').onclick = () => waitlist(nx ? `on ${long(day)}` : 'in the next two months'); return; }
+    const l = windows(day), open = l.filter((w) => !w.gone), el = $('#wins'), first = days(today, 60).find((d) => cheap(d)), sooner = first && first < day && windows(first).find((w) => !w.gone);
+    $('#sooner').hidden = !sooner; $('#sooner').innerHTML = sooner ? `<span>Sooner: ${low(near(first))}, ${span(sooner)}</span><button type="button" class="ui-btn ui-btn--sm" data-to="${iso(first)}">Show that day</button>` : '';
+    if (!open.length) { const nx = days(D.addDays(day, 1), 60).find((d) => cheap(d)); el.innerHTML = `<h2 tabindex="-1">${long(day)}</h2><p>${shut(day) || (gap(today, day) ? 'Every window is taken' : 'Too late for a visit today')}.</p><div class="acts" style="margin-top:12px">${nx ? `<button type="button" class="ui-btn" data-to="${iso(nx)}">Go to ${low(near(nx))}, from $${cheap(nx)}</button>` : ''}<button type="button" class="ui-btn" id="tell">${icon('bell')}Tell me if a window comes free</button></div>`; $('#tell').onclick = () => waitlist(nx ? `on ${long(day)}` : 'in the next two months'); return; }
     el.innerHTML = `<h2 tabindex="-1">When should we arrive on ${long(day)}?</h2><ul class="rows">${l.map((w) => `<li><button type="button" class="win" data-m="${w.m}"${w.gone ? ' aria-disabled="true"' : ''}><b>${span(w)}</b><small>${w.gone ? '' : w.near ? 'We are close by then' : ''}</small><span class="price">${w.gone ? 'Taken' : `${w.near ? '<s aria-label="instead of $165">$165</s>' : ''}$${w.price}`}</span></button></li>`).join('')}</ul>
       ${open.length > 2 ? `<div class="flex"><h3>At home all day?</h3><button type="button" class="win" data-m="all"><b>Any time, ${span({ m: 480, end: l.at(-1).end })}</b><small>We text you the hour the evening before</small><span class="price"><s aria-label="instead of $165">$165</s>$140</span></button></div>` : ''}<p class="note">The window is when we arrive. The visit itself takes about an hour.</p>`;
   }
-  $('#wins').onclick = (e) => { const t = e.target.closest('[data-to]'), b = e.target.closest('[data-m]'); if (t) { day = D.fromIso(t.dataset.to); days7.set(day, true); draw(); } else if (b && !b.ariaDisabled) take(b.dataset.m); };
+  $('#wins').onclick = $('#sooner').onclick = (e) => { const t = e.target.closest('[data-to]'), b = e.target.closest('[data-m]'); if (t) { day = D.fromIso(t.dataset.to); days7.set(day, true); draw(); } else if (b && !b.ariaDisabled) take(b.dataset.m); };
   const get = (m) => { const l = windows(day); return m === 'all' ? { d: day, m: 480, end: l.at(-1).end, who: l[0].who, price: 140 } : l.find((w) => w.m === +m); };
   const take = (m) => B.hold(get(m));
   start((state) => {
     full = state === 'none'; B.reset(); day = full ? D.addDays(today, 1) : days(today, 60).find((d) => windows(d).filter((w) => !w.gone).length > 2);
-    days7 = strip($('#strip'), { value: day, off: (d) => !cheap(d), note: (d, brief) => { const c = cheap(d); return c ? (brief ? `$${c}` : `from $${c}`) : shut(d) ? (brief ? 'Closed' : shut(d)) : gap(today, d) ? (brief ? 'Full' : 'every window is taken') : brief ? 'Too late' : 'too late today'; }, onPick: (d) => { day = d; draw(); } }); draw();
+    days7 = strip($('#strip'), { value: day, off: (d) => !cheap(d), note: (d, brief) => { const c = cheap(d); return c ? (brief ? `<i>from </i>$${c}` : `from $${c}`) : shut(d) ? (brief ? 'Closed' : shut(d)) : gap(today, d) ? (brief ? 'Full' : 'every window is taken') : brief ? 'Too late' : 'too late today'; }, onPick: (d) => { day = d; draw(); } }); draw();
     const s = () => windows(day).find((w) => !w.gone); if (state === 'details') B.details(s()); if (state === 'booked') B.booked(s());
   });
 });

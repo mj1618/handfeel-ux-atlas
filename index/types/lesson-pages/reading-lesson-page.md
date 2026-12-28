@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Text column, 660 px at most, 17 px letters. Five parts, each with a heading, two or three short paragraphs and one picture
 5. Checks after the second and the third part, between two thin lines: "Check 1 of 2", the question, three answers
 6. Right margin, 240 px: your notes at the height of their part, and "Add a note"
-7. Practice: a formula box named C2, the button "Copy down to C6", the sheet, then the answer in a box, then "Give me a hint" and "Start again", and the sheet as a file
+7. Practice: a formula box named C2, the button "Copy down to C6", the sheet, then the answer in a box, then "Give me a hint", "Start again" and "Ask the teacher", and the sheet as a file
 8. At the end: next lesson with its minutes, "Mark as done", "Next lesson". Below it the lesson before
 
 ## Flow
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press an answer in a check. It is judged at once and explained under the answers
 3. A wrong answer stays marked and you may choose again. After the second wrong one the right answer is shown
 4. Press "Add a note" beside a part, write, save
-5. Do the practice. When it is right the lesson is marked as done
+5. Do the practice. When it is right the lesson is marked as done, and "Next lesson" becomes the filled button
 6. Press "Next lesson" at the end
 
 ## Behaviour
@@ -39,11 +39,12 @@ Rebuild it with the product's own components. Not tested yet.
 - Checks do not lock what follows
 - The part whose heading has passed the upper third is the current one. After a press in the list, the pressed part is marked
 - A part counts as read when its end has been in the upper three quarters of the window. That gives a tick, not "done"
-- The place, the answers and the notes are kept. On return the page opens there and offers "Go to the start"
+- The place, the answers, the formula and the notes are kept. On return the page opens there and offers "Go to the start"
 - At most one check for every two minutes of reading, and only on what was just read
 - If the lesson was changed after you finished it, a line on top says what is new and leads there. It stays done
 - Print leaves out bars, lists, buttons and the formula box, and keeps text, pictures, checks and notes
 - The practice knows the usual mistakes and names each one: no equals sign, no dollar signs, only the column fixed, the wrong cell fixed, the rate typed as a number. E$2 is accepted as well, with a sentence on why it is enough
+- After a try on a small screen the answer scrolls into view, so it is never hidden below the sheet
 
 ## States
 
@@ -60,10 +61,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Enter on a part: goes there, and the focus moves to it
 - Enter or Space: chooses an answer
 - The search of the browser finds everything, because nothing is hidden
+- F4 with the cursor on a cell of the formula: goes round $E$2, E$2, $E2, E2, as in a spreadsheet
 
 ## On a phone
 
-One column of 17 px letters. The list of parts goes, and a thin line under the bar shows how far you are. Notes stand under their part. Notes and contents open as full drawers from two buttons in the bar. The practice button is full width under the formula box.
+One column of 17 px letters. The list of parts moves to the top of the "Contents" drawer, and a thin line under the bar shows how far you are. Notes stand under their part. Notes and contents open as full drawers from two buttons in the bar. The practice button is full width under the formula box.
 
 ## Accessibility
 
@@ -90,6 +92,6 @@ One column of 17 px letters. The list of parts goes, and a thin line under the b
 ## Also consider
 
 - [Card-by-card lesson](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/card-by-card-lesson.md): One small step fills the screen; press Continue, and answer a question now and then.
-- [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The film on top, its transcript, practice and notes in tabs, all lessons beside it.
+- [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 - [Article with sticky table of contents](https://mj1618.github.io/handfeel-ui-library/index/types/article-pages/article-with-sticky-contents.md) in Article and blog post pages: A list of the headings stays beside the text and marks the part you are reading.
 - [Step-by-step tutorial with code pane](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/step-by-step-tutorial-with-code-pane.md) in Documentation pages: Steps on the left, the whole file on the right with the new lines marked.

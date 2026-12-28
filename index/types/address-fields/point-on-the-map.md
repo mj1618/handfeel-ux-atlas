@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Building sites, farms, events, campuses and back entrances
 - Avoid when: The postal address is enough for the person who has to find it
 - Gains: Works where no address exists; Shows the driver the right door, not the middle of the plot; You can check your delivery area on the spot
-- Costs: Slower than typing, and hard on a small screen; People misjudge where they are on a map; Needs a map service, and a typed way for people who cannot use the map
+- Costs: Slower than typing, and hard on a small screen; People misjudge where they are on a map; Needs a map service, and a typed way for people who cannot use the map; A flat number has no field of its own, only the note
 - Seen in: Curri
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/point-on-the-map.html (add `?state=moved`, `?state=outside-area`, `?state=location-off`, `?state=saved`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/point-on-the-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/point-on-the-map-phone.jpg)
@@ -44,6 +44,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Use my location is only asked for on that press. It shows how exact it is and leaves the pin movable
 - The page scrolls with the wheel. Zoom needs Ctrl or Cmd with the wheel, two fingers, or the buttons
 - The note holds 140 characters
+- A note belongs to its place. Choosing another place in the search removes it, with Undo
+- The search matches the start of each word. A misspelled street finds nothing
 
 ## States
 
@@ -90,3 +92,4 @@ Search on top, then the map at 340 px so there is page left to scroll with, then
 
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
 - [Zones with rates](https://mj1618.github.io/handfeel-ui-library/index/types/rates-zones/places-with-rates.md) in Shipping zones and tax rates: Countries are grouped into zones, each with its prices; places in no zone are listed last.
+- [Split map and list](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages/split-map-and-list.md) in Map and list search pages: List on the left, map on the right. Point at a home and its pin lights up.

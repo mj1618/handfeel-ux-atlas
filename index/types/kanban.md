@@ -10,20 +10,20 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 ## Choose
 
 - If tasks pass through three to six clear steps: **Kanban board** (`columns-and-cards`). Everybody knows it, and moving a card is the update.
-- If people use it on a phone: **Mobile board, one column at a time** (`one-column-at-a-time`). Finishing a task took 2 presses, against 3 to 5.
+- If people use it on a phone: **Mobile board, one column at a time** (`one-column-at-a-time`). Sending a task on took 1 press, against 2 to 4.
 - If there are many more ideas than the team can start: **Board with backlog panel** (`backlog-beside-board`). The list holds the ideas, so To do stays short.
 - If the question is who does what: **Swimlane board** (`rows-by-person`). Load and gaps show by row, and handing over is a drag.
 - If too much is started and too little finished: **Board with WIP limits** (`with-a-limit`). Only this one shows how long a task has sat still.
 
 ## Compare
 
-| Option | Answers best | Finish a task on a phone | Hand over someone's two tasks | Tasks in view at 1280 px | Work to build |
+| Option | Answers best | Send a task on, on a phone | Give a task to somebody else | Tasks in view at 1280 px | Work to build |
 |---|---|---|---|---|---|
-| Kanban board | What is in each step? | 4 presses, by menu | 8 presses, with the person filter | About 20 | Medium: dragging, order, live changes |
-| Mobile board, one column at a time | What do I do next? | 2 presses | 8 presses, tab by tab | 4 to 5 | Low to medium |
-| Board with backlog panel | What do we start next? | 5 presses, two views | 6 presses, no person filter | About 27, 8 of them rows | High: a list and a board |
-| Swimlane board | Who has how much? | 3 presses, inside a person | 2 drags | 10 to 12 | High: a grid that folds |
-| Board with WIP limits | What is stuck, and where? | 3 presses, by menu | 6 presses, no person filter | About 19 | Medium: rules and settings |
+| Kanban board | What is in each step? | 3 presses, by menu | 4 presses, in the open task | About 20 | Medium: dragging, order, live changes |
+| Mobile board, one column at a time | What do I do next? | 1 press | 4 presses, in the open task | 4 to 5 | Low to medium |
+| Board with backlog panel | What do we start next? | 4 presses, two views | 4 presses, in the open task | About 27, 8 of them rows | High: a list and a board |
+| Swimlane board | Who has how much? | 3 presses, inside a person | 1 drag; 4 presses on phone | 10 to 12 | High: a grid that folds |
+| Board with WIP limits | What is stuck, and where? | 2 presses, by menu | 4 presses, in the open task | About 19 | Medium: rules and settings |
 
 ## Options
 
@@ -57,6 +57,8 @@ Each column shows its limit, turns red when over it, and says what to finish fir
 - Dragging as the only way. Every move needs a menu and keys too: many people cannot drag, and nobody likes it on a phone.
 - Dragging that starts at a touch, so people move cards when they meant to scroll.
 - Cards crammed with badges, labels and icons. The title and one line are enough to recognise a task.
+- A card that opens only from its title. People press the face, the date or the empty part just as often: the whole card must answer.
+- A new task that the current search or filter hides at once: it looks as if it was never saved. Show it, or say so.
 - No Undo after a drop in the wrong column, or an Undo that also throws away what was added since.
 - A button that sends a card on, with the next card sliding under the pointer: a double-click then sends two.
 - Cards that jump because somebody else moved one while you are aiming or holding a card.

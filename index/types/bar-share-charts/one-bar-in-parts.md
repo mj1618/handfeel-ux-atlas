@@ -4,12 +4,12 @@
 One long bar is the whole; its coloured parts show the shares, listed below.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to five parts of one total: channels, payment methods, plans, kinds of ticket, where the money went.
 - Avoid when: You compare several totals, or parts can be negative.
 - Gains: The whole and its parts at one glance; Needs little height, so it fits in a card or a table row; The list gives exact shares and amounts without hover
-- Costs: Parts of similar size are hard to rank by eye; More than five parts turn into confetti; A tiny part is only a sliver
+- Costs: Parts of similar size are hard to rank by eye; More than five parts turn into confetti; A tiny part is only a sliver; On a phone the change on last year needs a touch per part
 - Seen in: PostHog (proportion bar, donut), Pipedrive (pie chart)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/one-bar-in-parts.html (add `?state=one-part-pressed`, `?state=everything-else-open`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/one-bar-in-parts.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/one-bar-in-parts-phone.jpg)
@@ -27,9 +27,9 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Read the total, then the first part
-2. Point at a part or its row: the others go pale, and the large figure shows that part and its share of the total
+2. Point at a part or its row: the others go pale, and the large figure shows that part, its share of the total and its change on last year
 3. Press it to keep it so. Press again, or Escape, to let go
-4. Choose Category: the four largest and Everything else. Press Everything else and its eight categories open in the list
+4. Choose Category: the four largest and Everything else. Press Everything else, in the bar or in the list, and its eight categories open in the list
 
 ## Behaviour
 
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The bar stays across the full width at 36 px. Rows are 48 px high and drop the change. A touch on a row or a part does what pointing does on a desktop.
+The bar stays across the full width at 36 px. Rows are 48 px high and drop the change column: touch a part or its row, and the line under the large figure gives its share and change. That line has its own row, so the bar does not jump. Parts inside Everything else show no change on a phone.
 
 ## Accessibility
 
@@ -68,7 +68,7 @@ The bar stays across the full width at 36 px. Rows are 48 px high and drop the c
 ## Wording
 
 - Everything else, 8 categories: say how many
-- $304,254, Fitzroy shop, 19% of the total
+- $304,254, Fitzroy shop, 19% of the total, −2% on 2025
 - Shares are rounded so that they add up to 100%
 
 ## The same job elsewhere
@@ -85,3 +85,12 @@ The bar stays across the full width at 36 px. Rows are 48 px high and drop the c
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
 - [Treemap with drill-down](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/blocks-you-enter.md): Larger share, larger block. Press a block to see what is inside it.
 - [Stat with breakdown](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/opens-into-its-parts.md) in Figures and stat tiles: Press a number to see the sum behind it, down to single orders.
+
+## Tested by agents, not by people
+
+- Feel: The quickest picture of a split. One look at the bar, then the list for the figure.
+- Reached 5 of 10 goals, 1.7 presses on average, ease 3.5 of 7
+- Easy: Half and a fifth are seen, not read; Pressing the grey part opens what is in it
+- Hard: Lighting is 13% here and 14% elsewhere, because shares are made to add up to 100; The phone has no room for the change
+- Still open: On a phone the categories inside Everything else show no change
+- Verdict: ship

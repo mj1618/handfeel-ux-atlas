@@ -4,7 +4,7 @@
 Contact details first, then three to five groups of links under plain headings.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/footers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Public websites and shops with 10 to 40 pages worth linking from everywhere.
 - Avoid when: People are signed in and have a sidebar, or are in the middle of a checkout.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Block of its own background, one line above it, same content width as the page
-2. First column, a little wider: logo and name (link to the home page), phone number in 16 px bold, today's hours, email, address
+2. First column, a little wider: logo and name (link to the home page), phone number in 16 px bold, today's hours, email, and the address as a link to the showroom page with its hours
 3. Three to five groups: a plain heading and 4 to 6 links each
 4. When a group has more pages than fit, its last link is All furniture, in the text colour
 5. Line across, then: © and company name, Terms, Privacy, Accessibility, Cookie settings, and region with currency at the far end
@@ -38,6 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - With 40 links: up to seven groups in two rows, contact stays alone in the first column
 - At most two levels: heading and link
 - Saving cookie choices closes the dialog and says so. Closing it another way changes nothing
+- Notes about a saved choice or a new currency stand above the last line and never cover it
 
 ## States
 
@@ -55,7 +56,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Under 640 px of its own width: one column. Contact comes first and is always open, phone and email are 44 px high. Each group becomes a 52 px row with a chevron. Several can be open together, and opening one never closes another. Legal links and region stay visible.
+Under 640 px of its own width: one column. Contact comes first and is always open, phone, email and address are 44 px high. Each group becomes a 52 px row with a chevron. Several can be open together, and opening one never closes another. Legal links and region stay visible.
 
 ## Accessibility
 
@@ -85,3 +86,11 @@ Under 640 px of its own width: one column. Contact comes first and is always ope
 - [Footer with quick answers](https://mj1618.github.io/handfeel-ui-library/index/types/footers/quick-answers.md): Shows delivery cost, return time and phone as answers. Press one for the details.
 - [Slim footer](https://mj1618.github.io/handfeel-ui-library/index/types/footers/slim-line.md): One quiet line with five or six small links, and whether everything is working.
 - [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. The eye goes to the right heading and every goal was one press away, two on a phone.
+- Reached 10 of 10 goals, 1.6 presses on average, ease 6.4 of 7
+- Easy: The number is the first thing in it, on a phone too; Headings such as Orders say which group to open
+- Hard: On a phone the return terms sit behind a closed heading; With 40 links it fills more than half a screen
+- Verdict: ship

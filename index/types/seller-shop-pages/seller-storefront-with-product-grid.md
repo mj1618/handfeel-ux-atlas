@@ -18,9 +18,9 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Back to the product people came from, by name
 2. Header in two rows: logo of 64 px, name, one line on what they sell and where. At the right Ask a question, Follow, More
-3. Facts in one line: "4.8 from 312 ratings" as a link, sales, since when, how fast they send
+3. Facts in one line: "4.8 from 312 ratings" as a link, sales, since when, how fast they send, and "30 days to return" as a link to the terms
 4. Left column of 200 px that stays: kinds with counts, then links to Reviews, Repairs, Who makes them, Delivery and returns
-5. Search in this shop, number of things, order
+5. Search in this shop, number of items, order
 6. Grid, three in a row. Card: square picture, name, rating with its number, price, Add
 7. Below the goods: reviews (3), repairs and made to order, the people, delivery and returns with the legal name
 
@@ -45,10 +45,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Ask a question opens a window with a subject (the shop, a service or one product) and one text box, and says how fast the shop usually answers. Pressed at a product or service, the subject is already filled in. Sending empty shows "Write your question first" and keeps the window open
 - Follow works at once and turns into a plain "Following" with a tick. Pressing again stops it. More holds Copy link, Delivery and business details, and Report
 - "Lowest first" sorts by stars, then newest. Pressing a star bar shows only those reviews, and pressing it again shows all. The line beside it says how many have words, because many ratings have none
+- Choosing a kind from far down moves the page up to the first result
+- When the list of reviews starts low on the screen or below it, pressing a star bar or "Lowest first" brings it up, so the effect is seen
+- The basket opens at the side with the items, delivery, total, the dates it leaves and arrives, and Go to checkout
 
 ## States
 
-- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January." The same date appears at every product, and the question window says when answers start again
+- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again
 - Sold out: a strip gives the date of the next batch. What can still be bought moves to the front, the rest keeps its price with "Sold out" on the picture, and Add becomes "Tell me"
 - New shop: "No reviews yet", never 0.0 or empty stars. A block says when it opened, how many sales, and that the owner's identity was checked. The promise that the marketplace holds the money stands beside the goods
 - Closed: the date, "Nothing is for sale any more", and until when orders are covered. "Get help with an order" is the only filled button. Goods, services, Follow and Ask are gone, the reviews stay, and three similar shops are offered
@@ -63,7 +66,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One column. Kinds become a row that scrolls sideways, and the links to repairs, about and delivery are one line under the facts. Goods stand two by two with a full-width Add under each.
+One column. Kinds become a row that scrolls sideways, and the links to repairs and about are one line under the facts. Goods stand two by two with a full-width Add under each.
 
 ## Accessibility
 

@@ -90,8 +90,8 @@ One column: details, price, status, dates, organise. The saved status stays at t
 
 ## Tested by agents, not by people
 
-- Feel: The quickest page for changing one thing: status, dates and owner are in sight, and Save appears when needed.
-- Reached 10 of 10 goals, 3.2 presses on average, ease 6.3 of 7
-- Easy: A new due date is saved in three presses without scrolling at 1280; The bar with Save appears where the eye is and nothing on the page moves; Only name and customer are needed for a new one
-- Hard: On a phone the dates are more than a screen down; A new record shows ten fields although two are enough
+- Feel: The shortest way to change one thing in a record: click it, type, Save.
+- Reached 10 of 10 goals, 4.2 presses on average, ease 5.7 of 7
+- Easy: A later due date took two presses, with the field in sight at 1280; The bar with Save comes and goes without moving the page; A new record needs only a name and a customer
+- Hard: Going back with changes is stopped until you press Save or Discard; On a phone the dates come after four other groups
 - Verdict: ship

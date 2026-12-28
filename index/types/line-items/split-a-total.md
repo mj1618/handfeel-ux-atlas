@@ -36,7 +36,7 @@ Rebuild it with the product's own components.
 
 - Count in whole cents, never in fractions.
 - What was typed stays, the other side follows. If the total changes, a typed amount stays and its share is worked out again; a typed share stays and its amount is worked out again.
-- The remainder follows every key. An empty line is added only after the box is left, and never when nothing is left.
+- The remainder follows every key. An empty line is added only after the box is left, and never when nothing is left. Enter always goes down: a line left open further up stays there until Post bill asks for it.
 - The grey figure stands in one line only: the empty one with the cursor, otherwise the first empty one. Tab takes it only if the line says what it is for, so tabbing past an empty line never fills it.
 - “Put the rest here” adds the remainder to what the line holds. It can be undone for 6 seconds, and Undo takes back only this: what was typed since then stays. All these buttons go away at $0.00 without moving anything.
 - Over the total the same place says “Take it off here”, only on lines that hold at least that much.
@@ -64,7 +64,7 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Enter: from the total to the first line, from purpose to amount, from amount or share to the next line, at $0.00 to Post bill
+- Enter: from the total to the first line, from purpose to amount, from amount or share to the next open line below, or to a new line at the end, at $0.00 to Post bill
 - Tab or Enter in an empty Amount with a purpose: take the grey remainder
 - Up, Down: same column in the next line
 - Escape: put back what the box held
@@ -106,8 +106,8 @@ Each line takes two rows: purpose and Remove, then amount, share and “Put the 
 ## Tested by agents, not by people
 
 - Feel: Calm and exact when the total is on paper: one big figure says what is still to do. No use for building up a quote.
-- Reached 10 of 10 goals, 3.6 presses on average, ease 6.5 of 7
-- Easy: Four lines of a 1,240.00 bill took 9 presses and no sums; the last amount was offered in grey and Enter took it; A figure 14.00 too high turned the remainder red at once, and posting was refused; Forty pasted rows were checked against the total in the same moment
-- Hard: No quantity, unit price or tax per line; It says how much is wrong, but not on which line; After a correction the worked-out line stays as it was, so it takes one more press to settle
+- Reached 8 of 10 goals, 3.2 presses on average, ease 5.2 of 7
+- Easy: Every change says at once what is left or too much; Enter on the last line takes the rest
+- Hard: Nothing for quantities, codes or prices, so product numbers cannot be entered
 - Still open: The figure that rides on top of the phone keyboard was not seen, because the test browser shows no keyboard.; An amount as wide as 999,999,999.00 is cut off in its box.; Two slow presses of Enter on the last amount post the bill; only a quick double press is held back. Back to draft undoes it.
 - Verdict: ship

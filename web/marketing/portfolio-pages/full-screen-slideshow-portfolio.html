@@ -378,8 +378,10 @@
   const lift = (e) => { if (from?.id !== e.pointerId) return; const dx = e.clientX - from.x, box = from.el; from = null; if (e.type === 'pointerup' && Math.abs(dx) > 60 && (dx < 0 || at > 0)) go(at + (dx < 0 ? 1 : -1)); else { box.style.transition = 'transform var(--dur-2) var(--ease-out)'; box.style.transform = ''; } };
   app.addEventListener('pointerup', lift); app.addEventListener('pointercancel', lift); addEventListener('resize', fit); app.addEventListener('film:end', fit, true);
   const set = (s) => { all = s === 'all-projects'; info = s === 'info-open'; extra = 'main'; whole = false; at = s === 'tall-picture' ? SHOWN.indexOf(byId('stair')) : s === 'the-end' ? N : s === 'info-open' ? 2 : 1 - 1; draw(); };
-  document.addEventListener('ui:state', () => set(ui.state));
-  set(ui.state); /* the address of a slide opens that slide */ if (ui.state === 'default' || !ui.state) { const i = SHOWN.findIndex((p) => '#' + p.id === location.hash); if (i > 0) { at = i; draw(); } }
+  /* the address of a project opens that project */
+  const came = location.hash, arrive = () => { set(ui.state); if (ui.state !== 'default' || location.hash !== came) return; const i = SHOWN.findIndex((p) => '#' + p.id === came); if (i > 0) { at = i; draw(); } };
+  document.addEventListener('ui:state', arrive);
+  arrive();
 }
 </script>
 </body>

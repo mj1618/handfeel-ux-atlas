@@ -34,7 +34,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - The button always names the next column. The last step before the end says "Done" with a tick. Cards in Done have no button
-- After a press on the button, the next one is ignored for half a second: the next card has moved under the pointer, and a double-click would send it on too
+- After a press on the button, mouse and touch are ignored on the cards for half a second: the next card has moved under the pointer, and a double-click would send it on or open it
 - A sent card lands at the top of the next column
 - A swipe moves exactly one column, however fast
 - Hold a card for 0.3 seconds to reorder it, drop it on a tab, or hold it at the side of the screen: after a third of a second the next column comes in, and then another every 0.9 seconds

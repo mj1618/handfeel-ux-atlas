@@ -28,6 +28,8 @@ Rebuild it with the product's own components.
 3. Remove: a dialog names what is left (“After this you sign in with your password or your Postbox Mail account”) and asks for the password
 4. Remove the only one: no dialog. A warning opens under the row: “This is your only way to sign in”, with buttons to set a password or add a passkey
 5. New backup codes: password first, then ten codes, Copy, and “I have saved them”. Only that press stops the old ones. Close or Escape keeps them
+6. Change number: new number and password, then “Type the code we sent to 0491 570 157”. Codes keep going to the old number until the new one has answered. “Use another number” goes back a step
+7. Replace the authenticator app: a QR code to scan with its key and Copy beside it, then the 6 digits the app shows
 
 ## Behaviour
 
@@ -61,7 +63,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The same rows with names over two lines and buttons with a 44 px target. The Add menu and the dialogs come up from the bottom. Add offers a passkey on this device first.
+The same rows with names over two lines and buttons with a 44 px target. The Add menu and the dialogs come up from the bottom. Add offers a passkey on this device first. The QR code is left out, because a phone cannot scan its own screen: there it is only the key with Copy.
 
 ## Accessibility
 
@@ -69,6 +71,7 @@ The same rows with names over two lines and buttons with a 44 px target. The Add
 - The warning about the only way is an alert, and the focus goes to its first button
 - After removing, the focus goes to the heading of the list
 - Password fields have the right autocomplete values and a show button
+- The QR code has a name, and the key beside it is text
 
 ## Wording
 
@@ -93,9 +96,9 @@ The same rows with names over two lines and buttons with a 44 px target. The Add
 
 ## Tested by agents, not by people
 
-- Feel: Many small steps, but the page always says what is left and never shuts you out.
-- Reached 9 of 9 goals, 2.8 presses on average, ease 5.7 of 7
-- Easy: The last way in cannot be removed, and the reason comes with a way on; New backup codes replace the old ones only after I have saved them
-- Hard: A removed way comes back only by adding it again; Backup codes, authenticator app and passkey are three ideas to learn on one page
-- Still open: Phone: when a dialog opens as a sheet without a field, the focus starts on its Close grip. That comes from the kit
+- Feel: It asks for proof often and always says why. I never feared shutting myself out.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 3 of 7
+- Easy: A new password throws out everybody else in the same step; The old backup codes work until the new ones are said to be saved
+- Hard: You cannot see who is in: that is on the list of devices; Three kinds of second step are a lot to read when you only fear for your phone
+- Still open: On a phone, a dialog without a field opens with the focus on its grip. That comes from the kit
 - Verdict: ship

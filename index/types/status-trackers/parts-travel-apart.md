@@ -16,7 +16,7 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Heading with the count: "1 of 3 parcels has arrived". Under it what comes next and when
+1. Heading with the count: "1 of 3 parcels has arrived". Under it what comes next and when, and at the right when the page was last updated
 2. One card for each parcel: its date as the title, "Parcel 2 of 3", contents with quantities, five segments, one line on where it is, Show steps
 3. Open card: the full milestone tracker, tracking number with Copy, Contact us while it is still coming, and Something missing? once it is delivered
 4. At the right: everything in the order by item, with how many are here and when the rest comes
@@ -28,7 +28,7 @@ Rebuild it with the product's own components.
 3. Press Show steps to open the tracker and the tracking number of that parcel
 4. Looking for one item: find it at the right, read its day
 5. After a delivery press Something missing?, set how many of each are missing, and send. The card then says what was reported and when you answer
-6. A parcel is late or its day does not suit: press Contact us in its open card. The parcel number is filled in
+6. A parcel is late or its day does not suit: press Contact us in its open card. The dialog is already about that parcel, takes a message and shows a phone number. The card then says that you wrote
 
 ## Behaviour
 
@@ -66,7 +66,7 @@ Cards take the full width and the tracker in an open card runs down. The item li
 - Each date is a heading, so people can jump from parcel to parcel
 - Show steps has aria-expanded and says which parcel it belongs to
 - The segments are read as "Step 3 of 5"
-- After a report, the focus goes back to the card
+- After a report or a message, the focus goes back to the card
 
 ## Wording
 

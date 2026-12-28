@@ -86,6 +86,7 @@ From the kit:
 | `--h-sm md lg xl` | control heights 28, 32, 36, 44; with a finger 36, 40, 44, 48 |
 | `--r-sm`, `--r-md`, `--r-lg` | corners: badge, control, card |
 | `--shadow`, `--scrim` | what floats; the shade over the page behind a dialog |
+| `--bar-bottom` | set it on `html` to the height of your own bar at the bottom: focused fields scroll clear of it and toasts stand above it |
 | `--toast-bottom`, `--toast-width` | where toasts stand (24px) and how wide they are (360px), see [Messages](#messages) |
 | `--dur-1 2 3`, `--ease-out`, `--ease-spring` | 100, 180, 320 ms. Reduced motion is handled |
 | `--font-ui`, `--font-mono`, `--font-display` | |
@@ -556,7 +557,7 @@ input.oninput = () => { list.innerHTML = rows(input.value); nav.refresh(); };
 - `data-ui-dismiss` closes the alert, banner, toast, chip or token it is in.
 - A toast stays 6 seconds, waits while the pointer or the focus is on it, and is read out. Never the only place for an error that needs work. Kinds `good`, `bad`, `warn`, `info`; `ms: 10000` for an Undo that matters; `ms: 0` keeps it until it is closed.
 - **Only the newest Undo stays.** A toast with an `action` takes away the earlier ones with an action, because they would bring back a state that is gone. `replace: false` keeps them side by side (each undoes its own thing), `replace: true` clears all earlier toasts, `replace: 'saved'` only the earlier one with that name. `ui.toast.clear()` clears all.
-- **Toasts keep off what stands at the bottom**: `ui-savebar`, `ui-tabbar`, the foot of a sheet or drawer, anything fixed or sticky there, a reply box in a page that does not scroll. Your own bar in the flow: give it `data-ui-foot`. They can still cover the last rows of a list: leave room under it.
+- **Toasts keep off what stands at the bottom**: `ui-savebar`, `ui-tabbar`, the foot of a sheet or drawer, anything fixed or sticky there, a reply box in a page that does not scroll. Your own bar in the flow: give it `data-ui-foot`, or set `--bar-bottom` to its height. They can still cover the last rows of a list: leave room under it.
 - Elsewhere: `at: 'top'`, `'left'`, `'center'` or two of them (`'top center'`) for one toast, `<html data-ui-toasts="left">` for all, `--toast-bottom: 84px` for the distance, `width: 280` or `--toast-width` for the width.
 - Where toasts live is itself an open popover. To ask "is something open?" test `.ui-menu:popover-open, .ui-popover:popover-open`, not every `:popover-open`.
 
@@ -635,7 +636,7 @@ The same file has to be right at 360 to 1600px. With a finger or under 640px the
 - Under 860px: no sidebar, one column. Under 640px: tables turn into cards, menus and dialogs into sheets, if you asked for it.
 - Own small buttons: `min-height: 44px` under 640px.
 - Nothing may need hover. Nothing may scroll sideways except a strip that shows it does (tabs, a pinned table).
-- The main action near the thumb: a sticky bar at the bottom, or a sheet foot. With `ui-savebar` a focused field scrolls clear of it; for your own bar set `scroll-padding-bottom` on `html`.
+- The main action near the thumb: a sticky bar at the bottom, or a sheet foot. With `ui-savebar` a focused field scrolls clear of it; for your own bar, or a higher one, set `--bar-bottom: 96px` on `html`. Your own `scroll-padding` on `html` wins over the kit's.
 
 ## Before you finish
 

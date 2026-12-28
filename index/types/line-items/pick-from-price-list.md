@@ -25,7 +25,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Press / or the search box and type part of a name, a code, or “12 chair”.
-2. The best match is marked. Enter adds it, 12 of it here. The text stays selected, so the next search replaces it.
+2. The best match is marked. Enter adds it, 12 of it here. The text is selected again, also when the box is pressed later, so the next search replaces it.
 3. Or browse a group and press Add. The button turns into a stepper in the same place.
 4. The new line appears at the right, lit for a moment.
 5. Press a line at the right to change price, discount or tax, or to remove it.
@@ -33,13 +33,14 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
+- A number typed before the name is how many, and every Add button says so: “Add 12”. A number that belongs to a product name does not count: “24 inch” finds the 24 inch monitor and adds one.
 - Adding an item that is on the list raises its quantity. There is never a second line for the same item.
 - Minus at 1 takes the line off, with Undo.
 - A quantity can be typed in the stepper. Enter there goes back to the search.
 - Choosing a group keeps the search text if that group has matches, otherwise it clears it.
 - The list is grouped when nothing is searched, and flat with the number of matches when something is.
 - The line at the right keeps the order in which items were added and scrolls to the one that changed.
-- One press on a number box selects what is in it, so typing replaces the old number.
+- One press on a number box selects what is in it, so typing replaces the old number. A box that got the focus by itself stays selected on the first press too; the next press places the cursor.
 - A code that is not in the product list says so before anything is added.
 - In the sheet a typed name or code is looked up when the box is left, not on each key, because “MN-24X” passes through “MN-24” and must not take its price.
 
@@ -62,11 +63,11 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Two screens. The quote comes first with its lines, totals and “Add from the product list”. That opens the product list on the whole screen, groups as a strip that scrolls sideways, and a bar at the bottom with “9 lines, $18,204.50” and Back to the quote. “12 chair” works there too, but no hint says so.
+Two screens. The quote comes first: “Add from the product list” at the top, then its lines and totals. The button opens the product list on the whole screen, groups as a strip that scrolls sideways, and a bar at the bottom with “9 lines, $18,204.50” and Back to the quote. “12 chair” works there too: no hint says so, but the buttons change to “Add 12”.
 
 ## Accessibility
 
-- Each button names its item: “Add Office chair, black”, “One more, Office chair, black”.
+- Each button names its item: “Add Office chair, black”, “Add 12 Office chair, black”, “One more, Office chair, black”.
 - After Add the focus stays on the plus in the same place.
 - “Office chair, black, 13 on the quote” is read out after each change.
 - Moving through matches reads name and price.
@@ -91,9 +92,9 @@ Two screens. The quote comes first with its lines, totals and “Add from the pr
 
 ## Tested by agents, not by people
 
-- Feel: The most forgiving way to add things you sell; clumsy when the prices come from somebody else’s paper.
-- Reached 6 of 10 goals, 5.6 presses on average, ease 3.8 of 7
-- Easy: A word and Enter adds an item, and the box is ready for the next word; The screen always shows what is on the quote already; “Next line” in the dialog goes through the prices in a row
-- Hard: Four prices that differ from the list took 14 presses, 16 on a phone; On a phone the picker is a second screen
-- Still open: No way to paste a list.
+- Feel: The most forgiving way to add things you sell: the price is in view, and Add 12 says what will happen.
+- Reached 10 of 10 goals, 6.4 presses on average, ease 5.9 of 7
+- Easy: Half a word and Enter adds the item; The total stands beside the list the whole time on a desk; A code and a number in one go: “14 KB-WL”
+- Hard: A mistyped code opens a one-off item instead of offering the near one; Price and discount are a dialog away
+- Still open: No way to paste a list.; A mistyped code gets no suggestion, unlike in bulk add.
 - Verdict: ship

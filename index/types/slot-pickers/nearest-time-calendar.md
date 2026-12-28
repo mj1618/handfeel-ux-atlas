@@ -4,7 +4,7 @@
 Set the time that suits you; every day shows its free time closest to it.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. Other calendars mark days that have any free time, so people who need 5:30 open day after day. Filters for morning or evening come closest, but still list times day by day. Here the hour comes first and each day answers with one time. It fails if people miss the slider, or if days are so full that every answer is far off.
 
@@ -18,7 +18,7 @@ A new idea of this library, not seen in a product yet. Other calendars mark days
 ## Anatomy
 
 1. Bar: Around, Not before or Done by; a slider from 8 am to 8 pm; the time in large figures
-2. One sentence with the result: "12 days have a time within half an hour of 5:30 pm. The first is Tue 5 Jan, 5:00 pm."
+2. One sentence with the result: "In the next two months, 12 days have a time within half an hour of 5:30 pm. The first is Tue 5 Jan, 5:00 pm."
 3. Five weeks from this week. Each day: the date small, and under it the one free time closest to the wish
 4. Days within half an hour of the wish are tinted with an accent line and bold time. More than two hours away is grey text. Days without a time have only their number
 5. Beside it: the chosen day, "Take 5:00 pm", and other free times that day
@@ -38,8 +38,9 @@ A new idea of this library, not seen in a product yet. Other calendars mark days
 - Not before: the first free time from that hour on. Done by: the last time that ends by then, with the length of the visit counted.
 - A day where nothing fits shows no time. Pressed, it says "Nothing that ends by 9:30 am" and still lists what is free.
 - The slider moves in half hours.
-- The first close day is chosen again after each change of the wish, never while only looking at days.
+- The first close day is chosen again after each change of the wish, and after the arrows move the calendar five weeks. Never while only looking at days.
 - Looking at a day holds nothing.
+- The side shows the eight other times closest to the wish, four on a phone. If there are more, a button says how many: "Show 3 more".
 - A time is held for 10 minutes from the press. The page gives the end as a clock time and shows no countdown. If the 10 minutes run out while the form is open, what was typed stays, and the line says whether the time is still free.
 - Move opens the picker again with a grey bar: "Moving Thu 7 Jan, 3:00 pm. You keep it until you confirm another." Name and mobile are not asked again.
 - Cancel works at once and offers Undo in the same place. The time is kept for 5 minutes for that.
@@ -62,7 +63,7 @@ A new idea of this library, not seen in a product yet. Other calendars mark days
 
 ## On a phone
 
-Days are 52 px high and show "5:30" without pm. The chosen day sticks to the bottom with its button and four other times.
+Days are 52 px high and show "5:30" without pm. The chosen day sticks to the bottom with its button, four other times and "Show 7 more".
 
 ## Accessibility
 
@@ -90,4 +91,13 @@ Days are 52 px high and show "5:30" without pm. The chosen day sticks to the bot
 
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
-- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md): No calendar: the next few free times as large buttons, and more on request.
+- [Next available slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/first-free.md): The next few free times as large buttons, with no calendar to search.
+
+## Tested by agents, not by people
+
+- Feel: A look of puzzlement, then the calendar answers for five weeks at once.
+- Reached 10 of 12 goals, 1.6 presses on average, ease 5.1 of 7
+- Easy: Any hour is checked against 35 days with one press; The days that suit stand out by tint, border and bold time; The sentence under the slider names the first day that fits
+- Hard: Times inside the days need a moment to understand; The soonest time of all is not the one that is offered
+- Still open: The first hour on opening is a guess. A product should remember the last one, or ask; On a phone the times in the days have no am or pm
+- Verdict: ship-with-caveats

@@ -21,7 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Main answer | Best time to look | Person can do | Needs from your data | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Milestone tracker with dates | How far, and when done | Days or weeks ahead | Read, check, write to us | A date for each stage | Good, runs down the page | Low |
-| Order list with progress bars | Which ones need attention | Every morning, by staff | Filter, open, chase | Expected date per item | Good, last update one press away | Medium |
+| Order list with progress bars | Which ones need attention | Every morning, by staff | Filter, open, chase | Expected date per item | Good, on-time rows hide last update | Medium |
 | Delay notice with choices | New date, and why | As soon as it slips | Wait, move, collect, cancel | Reason, new date, allowed choices | Very good, one question | Medium: choices must really work |
 | Approval chain tracker | Whose turn, and likely finish | While waiting for a yes | Remind, or ask somebody else | Approvers, stand-ins, limits | Good, people down the page | Medium |
 | Live delivery map | Minutes until it arrives | The last hour | Change where to leave it | Live position and stop order | Very good, made for it | High: position, map, privacy |
@@ -71,6 +71,7 @@ One order in several parcels: each has its own date, progress and contents. Best
 - Tracker, email and support staff that say different things.
 - Colour as the only sign of late or done. Always write the word as well.
 - An approval chain without a finish date. Add up the usual times, or people do the sum themselves.
+- A tracker without a time of its own. "Updated 2:46 pm" tells people whether to believe it.
 
 ## Test results
 

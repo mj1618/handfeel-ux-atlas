@@ -4,12 +4,12 @@
 Every bar has a mark for its own plan; what is missing or over is written out.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Budgets, sales goals, quotas and hours, where each row has its own target.
 - Avoid when: There is no plan, or one target for all rows: draw a single line across a plain bar chart.
 - Gains: Shows at once where to look; Works for more is better and for less is better; A percent view makes small and large rows equal
-- Costs: Somebody has to keep the plans up to date; The mark needs a key the first time; A good row can hide a plan that was too low
+- Costs: Somebody has to keep the plans up to date; The mark needs a key the first time; A good row can hide a plan that was too low; Sorted by the gap, so the largest thing is not on top
 - Seen in: Sisense (bullet chart add-on), Atlassian Analytics (target line or column)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/against-the-plan.html (add `?state=spending`, `?state=no-plan`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/against-the-plan.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/bar-share-charts/previews/against-the-plan-phone.jpg)
@@ -40,8 +40,10 @@ Rebuild it with the product's own components. Not tested yet.
 - The plan covers the same days as the figures, never the whole year against a part of it
 - In % of plan every bar is measured against its own plan, and the scale goes to at least 125%
 - A row without a plan keeps its bar in dollars, and has none in percent. It is not in the sum
-- An amount of zero or nothing is refused in the field, which is marked
+- An amount of zero, nothing, or ten million and more is refused: the field is marked and says Enter an amount from $1 to $9,999,999
 - Nobody needs to build a plan first: Use 2025 as the plan fills in every row at once
+- What cannot be drawn is named under the chart: Discontinued lines (−$3,180) is not shown
+- In dollars, a small overrun next to a very large row hides behind the mark. The words still say it, and % of plan shows it
 
 ## States
 
@@ -64,7 +66,7 @@ Three lines per row: name with the difference at the right, the bar with its mar
 - A real table: amount, plan and difference are text
 - Behind and over are words and have a warning sign; red only adds to them
 - The field is labelled Plan for Rugs, and gets the focus with its text selected
-- The message with Undo is read out
+- The message with Undo is read out, and Undo puts the focus back on Set a plan
 
 ## Wording
 
@@ -86,3 +88,12 @@ Three lines per row: name with the difference at the right, the bar with its mar
 
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/ranked-bars.md): One bar per thing, longest first, with its name and figure on the same row.
+
+## Tested by agents, not by people
+
+- Feel: Goes straight to what is wrong. The words behind and ahead leave nothing to work out.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 2.9 of 7
+- Easy: The worst is on top; % of plan makes small rows as visible as large ones; A missing plan is set in the row, with Undo
+- Hard: The largest thing is hard to find, because the order is by gap; In dollars, small overruns vanish behind the mark
+- Still open: In dollars, software is over its budget without any visible red in the bar; only the words say so
+- Verdict: ship

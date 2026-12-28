@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet exceptions review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .warn { color: var(--warn); } .bad { color: var(--bad); }
+  #page { max-width: 1040px; margin-inline: auto; width: 100%; gap: var(--sp-6); }
+  .fit { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-6); align-items: center; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .fit h2, .sec h2 { font-size: var(--fs-16); line-height: 24px; } .fit .acts { display: flex; gap: var(--sp-2); }
+  .fit__all { grid-column: 1 / -1; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 0 var(--sp-8); }
+  .fit__all li { display: flex; align-items: center; gap: 10px; min-height: 40px; min-width: 0; } .fit__all li > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fit__all .ui-num { font-size: var(--fs-13); color: var(--text-muted); } .fit__all .ui-num b { color: var(--text); font-weight: var(--fw-medium); }
+  .sec > h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line-press); }
+  .odd > li { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  .case { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 420px); gap: 0 var(--sp-3); align-items: start; }
+  .case h3 { font-size: var(--fs-16); line-height: 24px; } .case__who { color: var(--text-muted); } .case__said { margin-top: 6px; }
+  .case .do { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: 16px; }
+  .cmp { display: grid; grid-template-columns: 72px minmax(0, 1fr) 52px; gap: 6px 12px; align-items: center; font-size: var(--fs-13); } .cmp > span { grid-column: 1; color: var(--text-muted); } .cmp > b { text-align: right; font-variant-numeric: tabular-nums; } .cmp .plain { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .track { position: relative; height: 22px; background: var(--surface-2); border-radius: 3px; overflow: hidden; } .track i { position: absolute; inset-block: 0; background: color-mix(in oklab, var(--text) 24%, var(--surface)); } .track.is-real i { background: var(--accent); } .track i.gap, .track.is-real i.gap { background: var(--surface-2); } .track i.over { background: var(--warn) !important; }
+  .track i.lost { background: repeating-linear-gradient(135deg, var(--warn) 0 2px, transparent 2px 7px) !important; }
+  .cmp .t { grid-column: 2; display: flex; justify-content: space-between; color: var(--text-muted); font-variant-numeric: tabular-nums; margin-top: -3px; }
+  .ok { display: flex; align-items: center; gap: 10px; min-height: 28px; } .ok .ui-icon { color: var(--good); flex: none; } .ok > span { flex: 1; min-width: 0; }
+  .form { grid-column: 2 / -1; margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .form .ui-field { width: 116px; } .form .wide { width: 100%; max-width: 520px; } .form output { min-width: 52px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (min-width: 641px) { .rules { width: 340px; } } .rules:popover-open { display: grid; gap: var(--sp-4); } .rules ul { display: grid; gap: 6px; } .rules li { display: flex; gap: 8px; }
+  @media (max-width: 760px) { .case { grid-template-columns: 40px minmax(0, 1fr); } .cmp { grid-column: 1 / -1; margin-top: 14px; } .case .do, .form { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .fit { grid-template-columns: minmax(0, 1fr); padding: 16px; } .fit .acts { margin-top: 12px; flex-direction: row-reverse; } .fit .acts .ui-btn { flex: 1; } .do .ui-btn { flex: 1 1 100%; } .form .ui-field { flex: 1 1 90px; width: auto; } .form .ui-btn { flex: 1; } .form .wide { flex-basis: 100%; } .ok { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Timesheets</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-ui-popover="rules">What has to be checked</button></div><p class="ui-pagehead__lead">21 to 27 December, 22 people. Payroll closes today at 5 pm.</p></header>
+  <section class="fit" id="fit" aria-labelledby="fit-h"></section>
+  <section class="sec" id="odd" aria-labelledby="odd-h"></section>
+  <section class="sec" id="wait" aria-labelledby="wait-h" hidden></section>
+</main>
+<div class="ui-popover ui-popover--sheet rules" id="rules" popover aria-label="What has to be checked">
+  <div><b>A week matches the plan when</b><ul style="margin-top:8px"><li><i data-ui-icon="check sm"></i><span>every start and finish is close to the plan</span></li><li><i data-ui-icon="check sm"></i><span>a break was recorded on days over 5 hours</span></li><li><i data-ui-icon="check sm"></i><span>no clock-out is missing, and no shift is unplanned</span></li></ul></div>
+  <div class="ui-field"><label class="ui-label" for="tol">Close to the plan means within</label><span class="ui-select"><select id="tol"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option></select></span><p class="ui-help" id="tol-h" role="status"></p></div>
+</div>
+<script>
+{
+  /* ---- the same company, jobs and week in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date;
+  const JOBS = {
+    library: ['Library refit', 'Bellbird Primary School'], dental: ['Dental surgery fit-out', 'Okafor Dental'],
+    office: ['Level 3 office and meeting rooms', 'Pell and Rowe Accountants'], counter: ['Shop counter repair', 'Corner Street Bakery'], admin: ['Meetings and admin', 'Not billable']
+  };
+  const jobLine = (k) => `${JOBS[k][0]}, ${k === 'admin' ? 'not billable' : JOBS[k][1]}`;
+  const two = (n) => String(n).padStart(2, '0'), many = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
+  /* 450 is 7:30 */
+  const len = (m) => `${m < 0 ? '−' : ''}${Math.floor(Math.abs(m) / 60)}:${two(Math.round(Math.abs(m)) % 60)}`;
+  /* 7.5, 7,5, 7:30, 730, 7h 30m, 90m: minutes. Nothing: 0. Not understood: NaN */
+  const readLen = (text) => {
+    const t = text.trim().toLowerCase().replace(',', '.'); let m;
+    if (!t) return 0;
+    if ((m = t.match(/^(\d{1,2}):([0-5]?\d)$/)) || (m = t.match(/^(\d{1,2})([0-5]\d)$/))) return +m[1] * 60 + +m[2];
+    if ((m = t.match(/^(\d{0,2}(?:\.\d+)?)$/))) return Math.round(+m[1] * 60);
+    if ((m = t.match(/^(?:(\d+(?:\.\d+)?)\s*h(?:ours?|rs?)?)?\s*(?:(\d+)\s*(?:m|min|mins|minutes)?)?$/)) && (m[1] || m[2])) return Math.round(+(m[1] ?? 0) * 60 + +(m[2] ?? 0));
+    return NaN;
+  };
+  /* 545 is 9:05 am */
+  const clock = (m) => { const d = ((Math.round(m) % 1440) + 1440) % 1440, c = Math.floor(d / 60); return `${c % 12 || 12}:${two(d % 60)} ${c < 12 ? 'am' : 'pm'}`; };
+  /* 9, 430p, 16:30, 4.30 pm: minutes after midnight. Without am or pm: the one nearer to `near` */
+  const readClock = (text, near = 720) => {
+    const m = text.trim().toLowerCase().match(/^(\d{1,2})(?:[:.]?([0-5]\d))?\s*(a|p)?\.?m?\.?$/); if (!m || +m[1] > 23) return NaN;
+    let v = +m[1] * 60 + +(m[2] ?? 0); if (m[3]) return +m[1] > 12 || !+m[1] ? NaN : (+m[1] % 12) * 60 + +(m[2] ?? 0) + (m[3] === 'p' ? 720 : 0);
+    return +m[1] < 13 && +m[1] > 0 && Math.abs((v + 720) % 1440 - near) < Math.abs(v % 1440 - near) ? (v + 720) % 1440 : v;
+  };
+  const PEOPLE = ['Aisha Rahman', 'Alexander Papadopoulos-Winter', 'Ansel Moreau', 'Ben Carter', 'Daniel Okoro', 'Edda Lindqvist', 'Grace Lin', 'Hana Suzuki', 'Jack Turner', 'Leon Fischer', 'Lucia Fernandez',
+    'Malik Osei', 'Marcus Bell', 'Maya Cohen', 'Noor Haidari', 'Oliver Grant', 'Peter Kowalski', 'Priya Raghunathan', 'Ruby Nguyen', 'Sam Whitlock', 'Sofia Marino', 'Tom Becker'];
+  const face = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${1 + (PEOPLE.indexOf(n) % 6)}" aria-hidden="true">${n.split(' ').map((w) => w[0]).join('')}</span>`;
+  const firstName = (n) => n.split(' ')[0];
+
+  const S = ui.state, NOW = '4:41 pm'; let tol = 10, open = false, fitDone = false, form = null;
+  const week = Object.fromEntries(PEOPLE.map((n, i) => [n, { total: 2400 + ((i * 7) % 17) - 8, off: (i * 5) % 5 }]));
+  week['Maya Cohen'].leave = true; week['Maya Cohen'].total = 2400;
+  const C = (n, o) => ({ name: n, plan: [420, 930, 30], status: 'open', ...o });
+  const cases = [
+    C('Tom Becker', { day: 'Wednesday', title: 'No clock-out on Wednesday', real: [415, null, 30], fix: { to: [415, 930, 30], text: 'Set 3:30 pm', did: 'finish set to 3:30 pm, his usual time' }, why: 'Tom finishes at 3:30 pm on most days.', ask: 'Hi Tom, there is no clock-out on Wednesday. When did you finish?' }),
+    C('Edda Lindqvist', { day: 'Tuesday', title: 'No break on Tuesday', real: [418, 931, 0], fix: { to: [418, 931, 30], text: 'Add a break of 0:30', did: 'break of 0:30 added' }, ask: 'Hi Edda, Tuesday has no break. Did you take one?' }),
+    C('Ansel Moreau', { day: 'Thursday', title: '1:40 longer than planned on Thursday', real: [420, 1030, 30], said: 'Waited for the late delivery at Okafor Dental.', ask: 'Hi Ansel, can you tell me more about the late finish on Thursday?' }),
+    C('Ruby Nguyen', { day: 'Monday', title: '8 minutes late on Monday', real: [428, 930, 30], within: 8, ask: 'Hi Ruby, you started a little late on Monday. Is the time right?' }),
+    C('Leon Fischer', { day: 'Tuesday', title: 'Finished 6 minutes early on Tuesday', real: [420, 924, 30], within: 6, ask: 'Hi Leon, you finished a little early on Tuesday. Is the time right?' })];
+  if (S === 'nothing-odd') cases.length = 0;
+  if (S === 'waiting-for-answer') Object.assign(cases[1], { status: 'wait', asked: cases[1].ask, at: '4:12 pm' });
+  if (S === 'all-approved') { fitDone = true; Object.assign(cases[0], { status: 'done', to: cases[0].fix.to, did: cases[0].fix.did }); Object.assign(cases[1], { status: 'done', to: cases[1].fix.to, did: cases[1].fix.did }); Object.assign(cases[2], { status: 'done', to: cases[2].real, did: 'as recorded' }); }
+  if (S === 'correcting') form = { name: 'Ansel Moreau', kind: 'hours' };
+  const hrs = ([a, b, p]) => (b == null ? null : b - a - p), shown = () => cases.filter((c) => !c.within || c.within > tol || c.status !== 'open'), fits = () => PEOPLE.filter((n) => !shown().some((c) => c.name === n));
+
+  const at = (m) => `${((m - 360) / 720) * 100}%`, w = (a, b) => `left:${at(a)};width:${((b - a) / 720) * 100}%`;
+  const track = (c, [a, b, p], real) => { const end = b ?? c.plan[1]; return `<div class="track${real ? ' is-real' : ''}" aria-hidden="true">${b == null ? `<i style="${w(a, 720)}"></i><i class="lost" style="${w(750, end)}"></i>` : `<i style="${w(a, end)}"></i>`}${real && b > c.plan[1] + tol ? `<i class="over" style="${w(c.plan[1], b)}"></i>` : ''}${p ? `<i class="gap" style="${w(720, 720 + p)}"></i>` : ''}</div>`; };
+  const says = ([a, b, p]) => `<span>${clock(a)} to ${b == null ? '<b class="warn">?</b>' : clock(b)}</span><span${p ? '' : ' class="warn"'}>${p ? `break ${len(p)}` : 'no break'}</span>`;
+  const compare = (c) => `<div class="cmp"><span>Planned</span>${track(c, c.plan)}<b class="plain">${len(hrs(c.plan))}</b><div class="t">${says(c.plan)}</div><span>Recorded</span>${track(c, c.real, true)}<b>${hrs(c.real) == null ? '?' : len(hrs(c.real))}</b><div class="t">${says(c.real)}</div></div>`;
+
+  function drawFit() {
+    const f = fits(), sum = f.reduce((n, p) => n + week[p].total, 0), left = shown().filter((c) => c.status !== 'done').length;
+    $('#fit').innerHTML = fitDone && !left ? `<div><h2 id="fit-h">All 22 timesheets are approved</h2><p class="ui-muted">${len(PEOPLE.reduce((n, p) => n + week[p].total, 0))} hours go to payroll today at 5 pm. Until then you can still change something.</p></div><div class="acts"><button class="ui-btn" data-do="unfit">Open again</button></div>`
+      : `<div><h2 id="fit-h">${fitDone ? `${f.length} approved` : `${f.length} match the plan`}</h2><p class="ui-muted">${fitDone ? `Today at ${NOW}, ${len(sum)} hours` : `Within ${tol} minutes every day, breaks recorded. ${len(sum)} hours`}</p></div><div class="acts">${fitDone ? '<button class="ui-btn" data-do="unfit">Undo</button>' : `<button class="ui-btn" data-do="list" aria-expanded="${open}">${open ? 'Hide' : 'Show'} them</button><button class="ui-btn ui-btn--primary" data-do="fit">Approve ${f.length}</button>`}</div>`
+      + (open && !fitDone ? `<ul class="fit__all">${f.map((n) => `<li>${face(n, 'xs')}<span>${h(n)}</span><span class="ui-num">${week[n].leave ? 'on leave' : ''} <b>${len(week[n].total)}</b></span></li>`).join('')}</ul>` : '');
+  }
+  function one(c) {
+    if (c.status === 'done') return `<li><div class="ok" tabindex="-1" data-row="${h(c.name)}">${icon('check-circle')}<span><b>${h(c.name)}</b> approved, ${c.day} ${len(hrs(c.to))}, ${h(c.did)}</span><button class="ui-btn ui-btn--sm" data-undo="${h(c.name)}">Undo</button></div></li>`;
+    const f = form?.name === c.name ? form.kind : null, n = h(c.name), who = h(firstName(c.name));
+    return `<li><div class="case">${face(c.name, 'lg')}<div><h3>${h(c.title)}</h3><p class="case__who">${n}</p>${c.said ? `<p class="case__said">“${h(c.said)}”</p>` : c.why ? `<p class="case__said">${h(c.why)}</p>` : ''}</div>${compare(c)}
+      ${f === 'hours' ? `<form class="form" data-form="hours"><div class="ui-field"><label class="ui-label" for="f-a">Start</label><input class="ui-input" id="f-a" value="${clock(c.real[0])}"></div><div class="ui-field"><label class="ui-label" for="f-b">Finish</label><input class="ui-input" id="f-b" value="${c.real[1] == null ? '' : clock(c.real[1])}"></div><div class="ui-field"><label class="ui-label" for="f-p">Break</label><input class="ui-input" id="f-p" value="${len(c.real[2])}"></div><output id="f-n"></output><button class="ui-btn ui-btn--lg" id="f-ok">Save and approve</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" data-form="close">Cancel</button></form>`
+      : f === 'ask' ? `<form class="form" data-form="ask"><div class="ui-field wide"><label class="ui-label" for="f-q">Question for ${who}</label><textarea class="ui-textarea" id="f-q" rows="2">${h(c.ask)}</textarea></div><button class="ui-btn">Send question</button><button class="ui-btn ui-btn--ghost" type="button" data-form="close">Cancel</button></form>`
+      : `<div class="do">${c.fix ? `<button class="ui-btn" data-fix="${n}">${h(c.fix.text)}, approve ${len(hrs(c.fix.to))}</button>` : ''}${c.real[1] == null ? '' : `<button class="ui-btn" data-as="${n}">Approve ${len(hrs(c.real))}${c.fix ? ' as it is' : ''}</button>`}<button class="ui-btn" data-hours="${n}">Change the hours</button><button class="ui-btn" data-ask="${n}">Ask ${who}</button></div>`}</div></li>`;
+  }
+  function drawOdd() {
+    const list = shown().filter((c) => c.status !== 'wait'), left = list.filter((c) => c.status === 'open').length, wait = shown().filter((c) => c.status === 'wait');
+    $('#odd').innerHTML = !shown().length ? `<h2 id="odd-h">Nothing to check</h2><p class="ui-muted" style="padding-top:12px">All 22 weeks match the plan.</p>` : !list.length ? '' : `<h2 id="odd-h">${left ? `${left} to check` : 'Checked'}</h2><ul class="odd">${list.map(one).join('')}</ul>`;
+    $('#wait').hidden = !wait.length;
+    $('#wait').innerHTML = wait.length ? `<h2 id="wait-h">Waiting for an answer</h2><ul class="odd">${wait.map((c) => `<li><div class="case">${face(c.name, 'lg')}<div><h3>${h(c.title)}</h3><p class="case__who">${h(c.name)}, asked today at ${c.at}</p><p class="case__said">“${h(c.asked)}”</p></div>${compare(c)}<div class="do"><button class="ui-btn" data-back="${h(c.name)}">Decide without an answer</button></div></div></li>`).join('')}</ul>` : '';
+    if (form?.kind === 'hours') hours();
+  }
+  function hours() {
+    const c = cases.find((x) => x.name === form.name), read = () => [readClock($('#f-a').value, 420), $('#f-b').value.trim() ? readClock($('#f-b').value, 930) : NaN, readLen($('#f-p').value)];
+    const show = () => { const n = hrs(read()); $('#f-n').textContent = n > 0 ? len(n) : ''; return n > 0; };
+    $('[data-form="hours"]').oninput = show; show();
+    $('[data-form="hours"]').onsubmit = (e) => { e.preventDefault(); if (!show()) { $('#f-b').setAttribute('aria-invalid', 'true'); toast('Write a finish after the start, such as 3:30 pm', { kind: 'bad' }); $('#f-b').focus(); return; } const to = read(); form = null; settle(c, to, `hours changed by you, were ${c.real[1] == null ? 'without a finish' : len(hrs(c.real))}`); };
+  }
+  function settle(c, to, did) { Object.assign(c, { status: 'done', to, did }); draw(); $(`[data-row="${CSS.escape(c.name)}"]`)?.focus({ preventScroll: true }); ui.say(`${c.name} approved. ${shown().filter((x) => x.status === 'open').length} left`); }
+  const draw = () => { drawFit(); drawOdd(); };
+  const by = (n) => cases.find((c) => c.name === n);
+  $('#page').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.do === 'fit') { fitDone = true; const n = fits().length; draw(); $('[data-do="unfit"]').focus(); ui.say(`${n} approved`); }
+    else if (d.do === 'unfit') { fitDone = false; draw(); $('[data-do="fit"]').focus(); }
+    else if (d.do === 'list') { open = !open; drawFit(); $('[data-do="list"]').focus(); }
+    else if (d.fix) { const c = by(d.fix); settle(c, c.fix.to, c.fix.did); }
+    else if (d.as) { const c = by(d.as); settle(c, c.real, 'as recorded'); }
+    else if (d.hours) { form = { name: d.hours, kind: 'hours' }; drawOdd(); $('#f-b').focus(); $('#f-b').select(); }
+    else if (d.ask) { form = { name: d.ask, kind: 'ask' }; drawOdd(); $('#f-q').focus(); }
+    else if (d.form === 'close') { const { name, kind } = form; form = null; drawOdd(); $(`[data-${kind}="${CSS.escape(name)}"]`)?.focus(); }
+    else if (d.undo) { by(d.undo).status = 'open'; draw(); $(`[data-ask="${CSS.escape(d.undo)}"]`)?.focus({ preventScroll: true }); }
+    else if (d.back) { by(d.back).status = 'open'; draw(); $(`[data-ask="${CSS.escape(d.back)}"]`)?.focus(); }
+  });
+  $('#page').addEventListener('submit', (e) => { if (e.target.dataset.form !== 'ask') return; e.preventDefault(); const c = by(form.name); Object.assign(c, { status: 'wait', asked: $('#f-q').value.trim() || c.ask, at: NOW }); form = null; draw(); toast(`Question sent to ${firstName(c.name)}`, { action: 'Undo', onAction() { c.status = 'open'; draw(); } }); });
+  const said = () => { const n = cases.filter((c) => !c.within || c.within > tol).length; $('#tol-h').textContent = `${n} of 22 have to be checked`; };
+  $('#tol').addEventListener('change', (e) => { tol = +e.target.value; draw(); said(); });
+  draw(); said();
+}
+</script>
+</body>
+</html>

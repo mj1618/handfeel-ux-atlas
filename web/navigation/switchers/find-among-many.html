@@ -36,7 +36,7 @@
     .side { display: none; } .body { overflow: visible; }
     .bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
     .pg { padding: 20px 16px 40px; }
-    .pg .ui-table--reflow tbody tr { padding-inline: 0; }
+    .pg .ui-table--reflow tbody tr { padding-inline: 0; column-gap: 0; } .pg .ui-table--reflow :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; }
     .draft { flex-wrap: wrap; } .draft .ui-field { flex: 1 0 100% !important; }
   }
   /* ---- this option ---- */
@@ -59,7 +59,7 @@
   @media (max-width: 767px) {
     .find[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; height: 88dvh; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
     .find[popover]:popover-open { display: flex; flex-direction: column; } .find[popover]::backdrop { background: color-mix(in srgb, var(--strong) 44%, transparent); }
-    .find .ui-listbox { flex: 1; min-height: 0; max-height: none; } .find .ui-option { min-height: 52px; } .find__head { height: 56px; flex: none; } .find__head input { font-size: 16px; }
+    .find .ui-listbox { flex: 1; min-height: 0; max-height: none; } .find .ui-option { min-height: 52px; } .find__none { flex: 1; } .find__head { height: 56px; flex: none; } .find__head input { font-size: 16px; }
     .find__foot { flex: none; padding: 8px; } .find__foot .ui-btn { min-height: 44px; }
     .all .is-star { display: none; } .all .ui-toolbar .ui-control { flex: 1 0 100%; max-width: none; } .all .co { min-height: 44px; } .all .ui-table td[data-m="meta"] { text-align: left; padding-left: 34px; }
   }
@@ -144,7 +144,7 @@ document.addEventListener('click', (e) => {
   if ('drop' in t.dataset) { delete drafts[app.co]; go(app.co); }
   if (t.dataset.say) ui.toast(t.dataset.say);
 });
-document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) drafts[app.co][e.target.name] = e.target.value; });
+document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) { drafts[app.co][e.target.name] = e.target.value; e.target.removeAttribute('aria-invalid'); } });
 document.addEventListener('submit', (e) => {
   if (!e.target.closest('[data-draft]')) return; e.preventDefault(); const d = drafts[app.co], sum = parseFloat(d.sum.replace(/[,$]/g, ''));
   const bad = !d.who.trim() ? 'who' : !(sum > 0) ? 'sum' : ''; if (bad) { const f = $(`#d-${bad}`); f.setAttribute('aria-invalid', true); f.focus(); return ui.toast(bad === 'who' ? 'Add the customer' : 'Add an amount above zero', { kind: 'bad' }); }
@@ -175,10 +175,12 @@ const row = (id, words = '') => {
   return `<div class="ui-option" role="option" id="o-${id}" data-co="${id}" aria-selected="${now}">${face(id)}<span class="ui-two"><span>${ui.mark(co.name, words)}</span><small>${ui.mark(co.at, words)}</small></span><span class="ui-option__end">${co.shut ? (asked[id] ? 'Access asked for' : `${ui.icon('lock', 'sm')}Ask for access`) : now ? '<span class="now">Open now</span>' : n ? `${n} to do` : ''}</span></div>`;
 };
 const rank = (id, w) => { const n = CO[id].name.toLowerCase(); return n.startsWith(w) ? 0 : n.split(' ').some((x) => x.startsWith(w)) ? 1 : CO[id].at.toLowerCase().startsWith(w) ? 2 : n.includes(w) ? 3 : 4; };
+/* Among equally good matches: the open one last (nobody looks for where they are), then those with a star or opened lately first. */
+const known = (id) => (id === app.co ? 2 : stars.includes(id) || recent.includes(id) ? 0 : 1);
 function draw() {
   const w = input.value.trim().toLowerCase(); let hits = [];
   if (!w) list.innerHTML = `<div class="ui-listbox__label" role="presentation">Starred</div>${stars.map((id) => row(id)).join('')}<div class="ui-listbox__label" role="presentation">Last opened</div>${[...new Set([app.co, ...recent])].filter((id) => !stars.includes(id)).slice(0, 5).map((id) => row(id)).join('')}`;
-  else { hits = ALL.filter((id) => ui.matches(`${CO[id].name} ${CO[id].at}`, w)).sort((a, b) => rank(a, w) - rank(b, w) || !!CO[a].shut - !!CO[b].shut || ALL.indexOf(a) - ALL.indexOf(b)); list.innerHTML = hits.map((id) => row(id, w)).join(''); }
+  else { hits = ALL.filter((id) => ui.matches(`${CO[id].name} ${CO[id].at}`, w)).sort((a, b) => rank(a, w) - rank(b, w) || !!CO[a].shut - !!CO[b].shut || known(a) - known(b) || ALL.indexOf(a) - ALL.indexOf(b)); list.innerHTML = hits.map((id) => row(id, w)).join(''); }
   const none = !!w && !hits.length; list.hidden = none; $('#none').hidden = !none; list.scrollTop = 0;
   if (none) $('#none').innerHTML = `<b>No company matches “${esc(input.value.trim())}”</b>Check the spelling, or look through all 64.`;
   starText(); nav.refresh();

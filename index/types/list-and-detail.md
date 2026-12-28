@@ -95,6 +95,10 @@ Goals:
 | Resizable split panes | 5/5 | 3 | 5/5 | 6.2 | 5/5 | 3.4 | 5/5 | 6 | 0 |
 | Docked windows | 5/5 | 4 | 5/5 | 5.2 | 5/5 | 4.2 | 5/5 | 5 | 0 |
 
+## On other devices
+
+[TV](https://mj1618.github.io/handfeel-ui-library/components/tv/list-and-detail-on-tv/component.json), [Console](https://mj1618.github.io/handfeel-ui-library/components/console/list-and-detail-on-console/component.json)
+
 ## Often used with it
 
 [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md), [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Search and results](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [App shells](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md)

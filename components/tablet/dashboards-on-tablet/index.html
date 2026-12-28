@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard on a tablet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<style>
+  body { overflow: hidden; }
+  .dta { --side: 326px; position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) 0 0; background: var(--bg); color: var(--text); font: 16px/1.35 var(--font-ui); container-type: inline-size; }
+  .dta.open { grid-template-columns: calc(var(--side) + 4px) 20px minmax(0, 1fr); }
+  .dta button { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .dta :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .dta-main { min-width: 0; height: 100vh; overflow-y: auto; padding: 24px 24px 24px; scrollbar-width: none; display: flex; flex-direction: column; } .open .dta-main { padding: 24px 4px 24px 20px; }
+  .dta-main > header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .dta h1 { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -.02em; }
+  .dta .dta-fresh { min-height: 44px; font-size: 15px; color: var(--text-muted); white-space: nowrap; } .dta-fresh b { color: var(--accent); font-weight: 600; } .open .dta-fresh span { display: none; }
+  .dta-grid { flex: 1; min-height: 0; display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(236px, 1.15fr) minmax(130px, .6fr) minmax(200px, 1fr); grid-template-areas: "todo book book" "todo miss cash" "day day place"; }
+  .open .dta-grid { flex: none; display: flex; flex-direction: column; gap: 10px; }
+  .dta .dta-card { position: relative; min-width: 0; padding: 16px 18px; border-radius: 18px; background: var(--surface); display: flex; flex-direction: column; overflow: hidden; }
+  .open .dta-card { min-height: 98px; padding: 12px 16px; }
+  .dta-card.on { box-shadow: 0 0 0 3px var(--accent); }
+  .dta-card > span:first-child { font-weight: 600; } .dta-card > span:first-child small { font-weight: 400; color: var(--text-muted); font-size: 15px; } .open .dta-card > span:first-child small { display: none; }
+  .dta-card strong { font-size: 40px; line-height: 46px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .open .dta-card strong { font-size: 30px; line-height: 36px; }
+  .dta .word { font-size: 15px; color: var(--text-muted); } .dta .good { color: var(--good); font-weight: 650; } .dta .bad { color: var(--bad); font-weight: 650; }
+  .dta-card.need { box-shadow: inset 0 0 0 2px var(--text); } .dta-card.need.on { box-shadow: 0 0 0 3px var(--accent); }
+  .dta-mini { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; margin-top: 6px; } .open .dta-mini { display: none; }
+  .dta-mini > span { display: block; padding: 7px 0; border-top: 1px solid var(--border); font-size: 15px; line-height: 20px; } .dta-mini b { display: block; font-weight: 600; font-size: 16px; } .dta-mini small { font-size: 15px; color: var(--text-muted); }
+  .dta-rows > span { display: grid; grid-template-columns: 78px minmax(0, 1fr) 110px 76px; gap: 12px; padding: 6px 0; align-items: center; } .dta-rows > span > :last-child { text-align: right; }
+  .dta-three > span { display: grid; grid-template-columns: 1fr auto; }
+  .dta-first { display: none; font-size: 15px; line-height: 20px; margin-top: 4px; } .open .dta-first { display: block; }
+  .dta-bars { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 18px; } .open .dta-card .dta-bars { display: none; }
+  .dta-bars > span { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-height: 0; font-size: 14px; line-height: 20px; color: var(--text-muted); border-radius: 12px; font-variant-numeric: tabular-nums; } .dta-bars i { position: relative; flex: 1; width: 56%; max-width: 46px; } .dta-bars u, .dta-bars s { position: absolute; bottom: 0; } .dta-bars u { left: 0; right: 0; border-radius: 6px 6px 0 0; background: var(--c1); min-height: 2px; } .dta-bars s { left: -5px; right: -5px; height: 3px; border-radius: 2px; background: var(--text); }
+  .dta-bars > .on { background: var(--surface-2); color: var(--text); font-weight: 700; }
+  .dta-key { display: inline-block; width: 18px; height: 3px; border-radius: 2px; background: var(--text); vertical-align: 5px; }
+  .dta-fail { color: var(--warn); font-weight: 600; font-size: 15px; }
+  .dta.load .dta-card > :not(:first-child) { opacity: .18; }
+  .dta-edge { display: none; align-items: center; justify-content: center; cursor: col-resize; touch-action: none; } .open .dta-edge { display: flex; } .dta-edge::before { content: ''; width: 6px; height: 56px; border-radius: 3px; background: var(--text-muted); } .dta-edge:active::before { background: var(--accent); }
+  .dta-side { min-width: 0; height: 100vh; overflow-y: auto; background: var(--surface); border-radius: 24px 0 0 24px; padding: 20px 26px 26px; display: none; scrollbar-width: none; outline: none; } .open .dta-side { display: block; }
+  .dta-side > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .dta-side h2 { margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -.015em; }
+  .dta .dta-shut { min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--surface-2); font-weight: 600; }
+  .dta-big { margin: 2px 0 12px; font-size: 16px; } .dta-big strong { margin-right: 10px; font-size: 52px; line-height: 58px; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+  .dta-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; } .dta-pick button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--surface-2); font-weight: 550; } .dta-pick [aria-pressed=true] { background: var(--text); color: var(--bg); }
+  .dta-side .dta-bars { height: 216px; cursor: pointer; touch-action: pan-y; border-radius: 12px; }
+  .dta-side p { margin: 10px 0 14px; } .dta-side p.word { min-height: 22px; }
+  .dta table { width: 100%; border-collapse: collapse; font-size: 16px; } .dta th { padding: 6px 0; text-align: left; font-size: 14px; font-weight: 600; color: var(--text-muted); } .dta td { padding: 10px 8px 10px 0; border-top: 1px solid var(--border); } .dta td:not(:first-child), .dta th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; padding-left: 10px; } .dta td small { display: block; color: var(--text-muted); font-size: 14px; }
+  .dta-task { padding: 16px 0 18px; border-top: 1px solid var(--border); } .dta-task b { font-size: 18px; } .dta-task p { margin: 3px 0 12px; color: var(--text-muted); } .dta-task > div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dta .go { min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--accent); color: var(--on-accent); font-weight: 650; } .dta .alt { min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--surface-2); font-weight: 600; }
+  .dta-full { display: block; height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; } .dta-full i { display: block; height: 100%; background: var(--c1); border-radius: 5px; }
+  .dta-in { animation: dta-in var(--dur-2) var(--ease-out); } @keyframes dta-in { from { opacity: 0; transform: translateX(24px); } }
+  /* held upright or in a split: the detail covers the page and Close leads back */
+  @media (max-width: 860px) { .dta:not(.open) .dta-grid { flex: none; } .dta-mini { flex: none; } .dta, .dta.open { grid-template-columns: minmax(0, 1fr); } .open .dta-main, .open .dta-edge { display: none; } .dta-side { border-radius: 0; } .dta-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: auto; grid-template-areas: "todo todo" "book book" "miss cash" "day day" "place place"; } .dta-grid .dta-bars { flex: none; height: 190px; } }
+  @media (prefers-reduced-motion: reduce) { .dta * { transition: none !important; animation: none !important; } }
+</style>
+
+<main class="dta" id="dta">
+  <section class="dta-main" id="dta-main" aria-label="Overview"><header><h1>Overview</h1><button type="button" class="dta-fresh" id="dta-fresh"></button></header><div class="dta-grid" id="dta-grid"></div></section>
+  <div class="dta-edge" id="dta-edge" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the overview" aria-valuemin="260" aria-valuemax="520"></div>
+  <section class="dta-side" id="dta-side" tabindex="-1"></section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById('dta-' + id), root = document.getElementById('dta');
+  const DAYS = ['Tue 9', 'Wed 10', 'Thu 11', 'Fri 12', 'Sat 13', 'Sun 14', 'Mon 15'], PLACES = ['Hillside', 'Wharf Street', 'Old Bakery'];
+  /* per studio and day: bookings, income, no-shows. This week, then the week before */
+  const NOW = [[[38, 776, 1], [29, 580, 1], [33, 674, 3], [24, 480, 1], [18, 360, 0], [30, 624, 1], [43, 886, 1]], [[37, 688, 2], [36, 698, 5], [19, 364, 1], [14, 252, 0], [15, 300, 0], [0, 0, 0], [37, 690, 5]], [[17, 299, 1], [16, 279, 0], [15, 255, 2], [9, 162, 1], [19, 341, 2], [0, 0, 0], [20, 330, 1]]];
+  const WAS = [[[44, 898, 0], [30, 600, 1], [40, 820, 4], [23, 460, 0], [18, 360, 0], [27, 566, 2], [43, 882, 3]], [[39, 726, 2], [38, 734, 2], [23, 440, 1], [12, 216, 0], [14, 280, 0], [0, 0, 0], [41, 764, 2]], [[21, 367, 1], [18, 313, 0], [17, 287, 0], [8, 144, 0], [22, 396, 0], [0, 0, 0], [18, 296, 0]]];
+  const BY = [['Vinyasa', 0, [85, 1700, 3], [97, 1940, 3]], ['Evening vinyasa', 0, [61, 1220, 1], [63, 1260, 5]], ['Yin yoga', 0, [40, 880, 3], [43, 946, 0]], ['Friday stretch', 0, [11, 220, 1], [8, 160, 0]], ['Sunday yoga', 0, [18, 360, 0], [14, 280, 2]], ['Morning yoga', 1, [48, 960, 10], [48, 960, 3]], ['Lunchtime yoga', 1, [54, 972, 2], [58, 1044, 3]], ['Evening stretch', 1, [30, 540, 1], [32, 576, 1]], ['Power yoga', 1, [26, 520, 0], [29, 580, 0]], ['Gentle yoga', 2, [26, 468, 2], [25, 450, 0]], ['Beginners', 2, [36, 612, 2], [41, 697, 1]], ['Chair yoga for stiff backs and sore knees', 2, [20, 320, 0], [22, 352, 0]], ['Yoga for pregnancy', 2, [5, 95, 2], [5, 95, 0]], ['Parents and babies', 2, [9, 171, 1], [11, 209, 0]]];
+  const M = { book: ['Bookings', 0, 1, 'fewer'], cash: ['Income', 1, 1, 'less'], miss: ['No-shows', 2, -1, 'fewer'] };
+  const T = [
+    { t: 'Find a teacher for Evening vinyasa', when: 'Tonight 5:45 pm', why: 'Hillside. 16 people are booked, and Ines called in ill at 7:48 am. Rosamund is free tonight and has taught this class 6 times.', go: 'Ask Rosamund', alt: 'Ask Ngaire', done: (n) => `Asked ${n} at ${time()}. No answer yet.` },
+    { t: 'Find a teacher for Beginners', when: 'Tonight 7:15 pm', why: 'Old Bakery. 10 people are booked, and Callum hurt his knee. Dimity is free tonight and taught weeks 1 and 2.', go: 'Ask Dimity', alt: 'Ask Ngaire', done: (n) => `Asked ${n} at ${time()}. No answer yet.` },
+    { t: 'Get paid for 4 memberships', when: 'By Friday', why: '$316 in total. Their cards have run out, and from Friday they cannot book.', go: 'Send 4 payment links', sent: true, done: () => 'Sent 4 payment links. Nobody has paid yet.' },
+    { t: 'Answer Theo’s leave request', when: 'By Monday', why: 'Off from 29 March to 4 April. 8 classes need a teacher, and somebody is free for 6 of them.', go: 'Approve leave', done: () => 'Approved. 2 classes still need a teacher.' },
+  ];
+  const DAY = [['6:15 am', 'Morning yoga', 1, 14, 16, 'Theo Marchetti'], ['7:00 am', 'Vinyasa', 0, 18, 18, 'Saskia Lindqvist'], ['9:30 am', 'Gentle yoga', 2, 9, 12, 'Dimity Falk'], ['12:15 pm', 'Lunchtime yoga', 1, 11, 16, 'Ngaire Pohatu'], ['5:45 pm', 'Evening vinyasa', 0, 16, 18, 0], ['6:00 pm', 'Evening stretch', 1, 16, 16, 'Wilhelmina Oyelaran-Castellanos'], ['7:15 pm', 'Beginners', 2, 10, 12, 1], ['7:30 pm', 'Yin yoga', 0, 12, 18, 'Theo Marchetti']];
+  let open = null, place = -1, day = -1, mins = 550, checks = 0, fail = false, busy = false, side = 326, stamp = 0;
+  const time = () => `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')} am`, n0 = (n) => n.toLocaleString('en-AU'), show = (m, n) => (m === 'cash' ? '$' : '') + n0(n);
+  const cell = (X, m, d, p = place) => X.reduce((t, s, i) => t + (p < 0 || p === i ? s[d][M[m][1]] : 0), 0);
+  const week = (X, m, p) => DAYS.reduce((t, _, d) => t + cell(X, m, d, p), 0);
+  function word(m, a, b, tail = '') { const d = a - b; if (!d) return '<span class="word">The same</span>'; const say = `${show(m, Math.abs(d))} ${d < 0 ? M[m][3] : 'more'}${tail}`, big = Math.abs(d) >= 2 && Math.abs(d) / Math.max(1, b) >= .07, ok = d * M[m][2] > 0; return `<span class="word">${big ? `<span class="${ok ? 'good' : 'bad'}">${ok ? 'Better:' : 'Worse:'}</span> ` : ''}${say}</span>`; }
+  const bars = (m, p, on = -1) => { const v = DAYS.map((_, d) => [cell(NOW, m, d, p), cell(WAS, m, d, p)]), top = Math.max(1, ...v.flat()); return v.map(([a, b], d) => `<span class="${d === on ? 'on' : ''}"><i><u style="height:${a / top * 100}%"></u><s style="bottom:calc(${b / top * 100}% - 1px)"></s></i>${DAYS[d]}</span>`).join(''); };
+  const teacher = (c) => typeof c[5] === 'string' ? c[5] : T[c[5]].said ? `Asked ${T[c[5]].who}, no answer yet` : 'No teacher yet';
+
+  function grid() {
+    const left = T.filter((t) => !t.said), C = {
+      todo: ['To do', `<strong>${left.length}</strong><span class="dta-first">${left[0] ? `${left[0].t}, ${left[0].when.toLowerCase()}` : 'Nothing left to do'}</span><span class="dta-mini">${T.map((t) => t.said ? `<span><b style="font-weight:400">${t.said}</b></span>` : `<span><b>${t.t}</b><small>${t.when}</small></span>`).join('')}</span>`],
+      ...Object.fromEntries(['book', 'miss', 'cash'].map((m) => [m, [M[m][0] + ' <small>last 7 days</small>', `<strong>${show(m, week(NOW, m, -1))}</strong>${m === 'cash' && fail ? '<span class="dta-fail">From 6:00 am. Touch to try again</span>' : word(m, week(NOW, m, -1), week(WAS, m, -1), m === 'book' ? ' than the week before' : '')}${m === 'book' ? `<span class="dta-bars" aria-hidden="true">${bars(m, -1)}</span>` : ''}`]])),
+      day: ['Today <small>8 classes, 2 finished</small>', `<span class="dta-first">Next: Gentle yoga, 9:30 am. ${T[0].said && T[1].said ? 'All have been asked' : `<span class="bad">${[0, 1].filter((i) => !T[i].said).length} without a teacher</span>`}</span><span class="dta-mini dta-rows">${DAY.slice(2, 6).map((c) => `<span><span>${c[0]}</span><span>${c[1]}${teacher(c) === 'No teacher yet' ? ' <span class="bad">No teacher yet</span>' : ''}</span><span class="dta-full"><i style="width:${c[3] / c[4] * 100}%"></i></span><span>${c[3] === c[4] ? 'Full' : `${c[3]} of ${c[4]}`}</span></span>`).join('')}</span>`],
+      place: ['Studios <small>no-shows</small>', `<span class="dta-first">Most no-shows: Wharf Street, 13</span><span class="dta-mini dta-three">${PLACES.map((p, i) => `<span><b>${p}</b><b>${week(NOW, 'miss', i)}</b>${word('miss', week(NOW, 'miss', i), week(WAS, 'miss', i))}</span>`).join('')}</span>`],
+    };
+    root.classList.toggle('open', !!open); root.classList.toggle('load', busy);
+    $('grid').innerHTML = Object.entries(C).map(([k, [name, html]]) => `<button type="button" class="dta-card ${k === 'todo' && left.length ? 'need' : ''} ${open === k ? 'on' : ''}" style="grid-area:${k}" data-card="${k}" aria-expanded="${open === k}"><span>${name}</span>${html}</button>`).join('');
+    $('fresh').innerHTML = busy ? 'Checking' : `<span>Tuesday 16 March, </span>${time()} &nbsp;<b>Check again</b>`;
+  }
+  const head = (t) => `<header><h2>${t}</h2><button type="button" class="dta-shut" data-shut>Close</button></header>`;
+  function pane() {
+    if (M[open]) {
+      const m = open, a = day < 0 ? week(NOW, m, place) : cell(NOW, m, day), b = day < 0 ? week(WAS, m, place) : cell(WAS, m, day);
+      const rows = BY.filter((r) => place < 0 || r[1] === place).map((r) => [r[0], PLACES[r[1]], r[2][M[m][1]], r[3][M[m][1]]]).filter((r) => r[2] || r[3]).sort((x, y) => (x[2] - x[3] - y[2] + y[3]) * M[m][2]);
+      return `${head(M[m][0])}<div class="dta-big"><strong>${show(m, a)}</strong>${word(m, a, b, day < 0 ? ' than the week before' : ` than the ${DAYS[day].slice(0, 3)} before`)}</div>${m === 'cash' && fail ? '<p class="dta-fail">Not checked since 6:00 am. This figure may be too low.</p>' : ''}
+        <div class="dta-pick" role="group" aria-label="Studio">${['All studios', ...PLACES].map((p, i) => `<button type="button" data-place="${i - 1}" aria-pressed="${place === i - 1}">${p}</button>`).join('')}</div>
+        <div class="dta-bars" id="dta-bars" role="slider" tabindex="0" aria-label="Day" aria-valuemin="0" aria-valuemax="7" aria-valuenow="${day + 1}" aria-valuetext="${day < 0 ? 'All 7 days' : `${DAYS[day]} March, ${show(m, a)}`}">${bars(m, place, day)}</div>
+        <p class="word">${day < 0 ? '<span class="dta-key"></span> is the week before. Touch a day to see it alone.' : `${DAYS[day]} March. <button type="button" data-week style="color:var(--accent);font-weight:600;min-height:44px;margin:-12px 0;padding:0 8px">Show all 7 days</button>`}</p>
+        <table><thead><tr><th>Class, last 7 days</th><th>This week</th><th>Week before</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r[0]}${place < 0 ? `<small>${r[1]}</small>` : ''}</td><td><b>${show(m, r[2])}</b></td><td>${show(m, r[3])}</td></tr>`).join('')}</tbody></table>`;
+    }
+    if (open === 'todo') return head('To do') + T.map((t, i) => `<div class="dta-task"><b>${t.t}</b>${t.said ? `<p tabindex="-1" data-said="${i}">${t.said}</p>${t.sent ? '' : `<div style="justify-content:flex-end"><button type="button" class="alt" data-undo="${i}">Undo</button></div>`}` : `<p><span style="color:var(--text);font-weight:600">${t.when}.</span> ${t.why}</p><div><button type="button" class="go" data-go="${i}">${t.go}</button>${t.alt ? `<button type="button" class="alt" data-alt="${i}">${t.alt}</button>` : ''}</div>`}</div>`).join('');
+    if (open === 'day') return head('Today’s classes') + `<table style="margin-top:12px"><thead><tr><th>Class and teacher</th><th style="width:120px"></th><th>Booked</th></tr></thead><tbody>${DAY.map((c, i) => `<tr><td><b>${c[0]}</b> &nbsp;${c[1]}<small class="${teacher(c) === 'No teacher yet' ? 'bad' : ''}">${teacher(c)}, ${PLACES[c[2]]}${i < 2 ? ', finished' : ''}</small></td><td><span class="dta-full"><i style="width:${c[3] / c[4] * 100}%"></i></span></td><td>${c[3] === c[4] ? 'Full' : `${c[3]} of ${c[4]}`}</td></tr>`).join('')}</tbody></table>`;
+    return head('Studios') + `<p class="word">Last 7 days, with the week before below</p><table><thead><tr><th></th>${PLACES.map((p) => `<th>${p}</th>`).join('')}</tr></thead><tbody>${['book', 'cash', 'miss'].map((m) => `<tr><td>${M[m][0]}</td>${PLACES.map((_, i) => `<td><b style="font-size:22px">${show(m, week(NOW, m, i))}</b><small>${show(m, week(WAS, m, i))}</small></td>`).join('')}</tr>`).join('')}<tr><td>Places filled</td>${[215 / 288, 158 / 208, 96 / 132].map((v, i) => `<td><b style="font-size:22px">${Math.round(v * 100)}%</b><small>${Math.round([225 / 288, 167 / 208, 104 / 132][i] * 100)}%</small></td>`).join('')}</tr></tbody></table>`;
+  }
+  function draw(fresh) {
+    grid(); $('side').setAttribute('aria-label', open ? $('grid').querySelector(`[data-card=${open}] > span`).textContent : 'Detail'); $('side').innerHTML = open ? pane() : '';
+    root.style.setProperty('--side', side + 'px'); $('edge').setAttribute('aria-valuenow', side);
+    if (fresh && open) { $('side').scrollTop = 0; $('side').classList.remove('dta-in'); void $('side').offsetWidth; $('side').classList.add('dta-in'); }
+  }
+  const at = (sel) => { if (!hf.preview) root.querySelector(sel)?.focus({ preventScroll: true }); };
+  function show2(k) { if (k === open) return; const was = open; open = k; place = day = -1; draw(true); if (k) { if (was) at(`[data-card=${k}]`); else at('#dta-side'); $('grid').querySelector(`[data-card=${k}]`).scrollIntoView({ block: 'nearest' }); hf.announce(`${$('side').getAttribute('aria-label')} opened beside the overview`); } else at(`[data-card=${was}]`); }
+  function check() { if (busy) return; busy = true; checks++; draw(); setTimeout(() => { busy = false; mins += 2; fail = checks % 2 === 0; draw(); hf.announce(fail ? 'Income could not be checked. The figure is from 6:00 am.' : `Up to date, ${time()}`); }, 900); }
+  function settle(i, who) { T[i].who = who; T[i].said = T[i].done(who); stamp = performance.now(); draw(); hf.announce(T[i].said); at(`[data-undo="${i}"]`); if (T[i].sent) at(`[data-said="${i}"]`); }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (b.id === 'dta-fresh') { check(); return at('#dta-fresh'); }
+    if (d.card) { if (d.card === 'cash' && fail) return check(); return show2(d.card); }
+    if ('shut' in d) return show2(null); if ('week' in d) { day = -1; draw(); return at('#dta-bars'); }
+    if (d.place) { place = +d.place; draw(); return at(`[data-place="${place}"]`); }
+    if (d.go) return settle(+d.go, T[d.go].go.split(' ')[1]); if (d.alt) return settle(+d.alt, T[d.alt].alt.split(' ')[1]);
+    if (d.undo && performance.now() - stamp > 450) { T[d.undo].said = ''; draw(); hf.announce('Undone'); at(`[data-go="${d.undo}"]`); }
+  });
+  /* the divider: drag for more of one side, or to the right edge to close what is open */
+  let drag = null; const wide = (x) => { side = Math.max(260, Math.min(520, x)); root.style.setProperty('--side', side + 'px'); $('edge').setAttribute('aria-valuenow', side); };
+  $('edge').addEventListener('pointerdown', (e) => { drag = { x: e.clientX, s: side }; $('edge').setPointerCapture(e.pointerId); });
+  $('edge').addEventListener('pointermove', (e) => { if (drag) { wide(drag.s + e.clientX - drag.x); $('side').style.opacity = e.clientX > innerWidth * .72 ? .35 : ''; } });
+  const drop = (e) => { if (!drag) return; const s = drag.s; drag = null; $('side').style.opacity = ''; if (e.type !== 'pointerup') return wide(s); if (e.clientX > innerWidth * .72) { side = s; show2(null); } };
+  $('edge').addEventListener('pointerup', drop); $('edge').addEventListener('pointercancel', drop);
+  /* a finger along the bars reads one day after the other */
+  let run = false; const pick = (e) => { const r = $('bars').getBoundingClientRect(), d = Math.max(0, Math.min(6, Math.floor((e.clientX - r.left) / r.width * 7))); if (d !== day) { day = d; const top = $('side').scrollTop; draw(); $('side').scrollTop = top; } };
+  $('side').addEventListener('pointerdown', (e) => { if (e.target.closest('#dta-bars')) { run = true; $('side').setPointerCapture(e.pointerId); pick(e); } });
+  $('side').addEventListener('pointermove', (e) => { if (run) pick(e); });
+  for (const t of ['pointerup', 'pointercancel']) $('side').addEventListener(t, () => { if (run) { run = false; at('#dta-bars'); } });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && open) return show2(null);
+    const s = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!s) return;
+    if (e.target === $('edge')) { e.preventDefault(); wide(side + s * 40); }
+    if (e.target.id === 'dta-bars') { e.preventDefault(); day = Math.max(-1, Math.min(6, day + s)); draw(); at('#dta-bars'); }
+  });
+  draw();
+  if (hf.preview) { show2('miss'); let k = 0; setInterval(() => { if (!hf.paused && !hf.reducedMotion) show2(['book', 'todo', 'day', 'miss'][k++ % 4]); }, 3000); }
+})();
+</script>
+<!-- handfeel:component:end -->
+</body>
+</html>

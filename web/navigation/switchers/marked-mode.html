@@ -36,7 +36,7 @@
     .side { display: none; } .body { overflow: visible; }
     .bar { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 0 8px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
     .pg { padding: 20px 16px 40px; }
-    .pg .ui-table--reflow tbody tr { padding-inline: 0; }
+    .pg .ui-table--reflow tbody tr { padding-inline: 0; column-gap: 0; } .pg .ui-table--reflow :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; }
     .draft { flex-wrap: wrap; } .draft .ui-field { flex: 1 0 100% !important; }
   }
   /* ---- this option ---- */
@@ -52,6 +52,7 @@
   .side__end .ui-choice { padding: 8px; }
   .site { max-width: 760px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 24px; }
   .site__head { display: flex; align-items: center; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .site h1:focus { outline: 0; }
   .blocked { margin: 4px 0 0; font-size: var(--fs-13); color: var(--text-muted); }
   .site .ui-list__row { align-items: center; }
   .rec { display: grid; gap: 20px; }
@@ -140,7 +141,7 @@ document.addEventListener('click', (e) => {
   if ('drop' in t.dataset) { delete drafts[app.co]; go(app.co); }
   if (t.dataset.say) ui.toast(t.dataset.say);
 });
-document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) drafts[app.co][e.target.name] = e.target.value; });
+document.addEventListener('input', (e) => { if (e.target.closest('[data-draft]')) { drafts[app.co][e.target.name] = e.target.value; e.target.removeAttribute('aria-invalid'); } });
 document.addEventListener('submit', (e) => {
   if (!e.target.closest('[data-draft]')) return; e.preventDefault(); const d = drafts[app.co], sum = parseFloat(d.sum.replace(/[,$]/g, ''));
   const bad = !d.who.trim() ? 'who' : !(sum > 0) ? 'sum' : ''; if (bad) { const f = $(`#d-${bad}`); f.setAttribute('aria-invalid', true); f.focus(); return ui.toast(bad === 'who' ? 'Add the customer' : 'Add an amount above zero', { kind: 'bad' }); }

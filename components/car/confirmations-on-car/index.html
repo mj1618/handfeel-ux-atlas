@@ -55,6 +55,11 @@
   let visits = [{ t: '1:00', name: 'Harbour Bakery', first: 'Harbour Bakery', far: '4 km' }, { t: '2:30', name: 'Priya Shah', first: 'Priya', far: '12 km' }, { t: '4:15', name: 'Lindqvist and Daughters Joinery', first: 'Lindqvist', far: '21 km' }].map((v) => ({ ...v, s: 'on' }));
   let now = null, paused = hf.paused, t0, left, raf, knob = false; // knob: the last act came from the knob or keys, so the ring must show
   hf.on('pause', () => { paused = true; }); hf.on('resume', () => { paused = false; });
+  /* What opens under a finger or a knob that is still pressing twice must not be pressed. The start of a press counts, not its end. */
+  const WAIT = 700; let changed = -1e9, pressed = 0; const turn = () => { changed = performance.now(); };
+  addEventListener('pointerdown', () => { pressed = performance.now(); }, true);
+  addEventListener('keydown', (e) => { if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) pressed = performance.now(); }, true);
+  addEventListener('click', (e) => { const from = pressed > changed ? pressed : performance.now(); pressed = 0; if (from - changed < WAIT) { e.preventDefault(); e.stopPropagation(); } }, true);
   const focus = (el, ring) => { if (el && !hf.preview) el.focus({ preventScroll: true, focusVisible: ring ?? knob }); };
   function toast(text, ms = 4000) { heard.textContent = text; heard.hidden = false; hf.announce(text); clearTimeout(toast.t); toast.t = setTimeout(() => { heard.hidden = true; }, ms); }
 
@@ -68,7 +73,7 @@
       if (v.s !== 'sent') {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'coc-x' + (v.s === 'held' ? ' is-undo' : '');
         b.textContent = v.s === 'on' ? 'Cancel visit' : 'Undo'; b.setAttribute('aria-label', (v.s === 'on' ? 'Cancel visit, ' : 'Undo, keep ') + v.t + ' ' + v.name);
-        b.onclick = () => { if (v.s === 'on') question(v); else if (performance.now() - v.at > 400) undo(v); }; li.append(b); v.b = b;
+        b.onclick = () => v.s === 'on' ? question(v) : undo([v]); li.append(b); v.b = b;
         if (v.s === 'held') { b.insertAdjacentHTML('beforeend', '<i class="coc-left"></i>'); b.lastChild.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: HOLD, fill: 'forwards' }).currentTime = performance.now() - v.at; }
       }
       list.append(li);
@@ -80,7 +85,7 @@
     const two = ask.querySelector('.coc-two'); two.classList.toggle('is-one', buttons.length === 1);
     buttons.forEach(([label, fn, bad]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (bad) b.className = 'is-bad'; else b.insertAdjacentHTML('beforeend', '<i class="coc-left"></i>'); b.onclick = fn; two.append(b); });
     if (say) ask.querySelector('.coc-say').innerHTML = `${MIC}<span>${say}</span><i class="coc-dot"></i>`;
-    ask.hidden = false; $('main').inert = true; heard.hidden = true;
+    ask.hidden = false; $('main').inert = true; heard.hidden = true; turn();
     focus(two.firstChild);
     left = ANSWER; t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
@@ -95,44 +100,93 @@
     now = v;
     screen(`Cancel ${v.t} with ${v.name}?`, `${v.first} gets a text.`, [['Keep visit', close], ['Cancel visit', () => cancel(v), true]], 'Say “keep” or “cancel it”');
   }
-  function close() { const v = now; now = null; ask.hidden = true; $('main').inert = false; focus(v?.b ?? $('mic')); }
+  function close() { const v = now; now = null; ask.hidden = true; $('main').inert = false; turn(); focus(v?.b ?? $('mic')); }
   function cancel(v) {
     v.s = 'held'; v.at = performance.now(); close(); draw(); focus(v.b); hf.announce(`${v.t} cancelled. Say undo to keep it.`);
     v.timer = setTimeout(() => { const on = visits.find((x) => x.b === document.activeElement), ring = !!on && on.b.matches(':focus-visible'); v.s = 'sent'; draw(); if (on) focus(on === v ? $('mic') : on.b, ring); hf.announce(`Text sent to ${v.first}.`); }, HOLD);
   }
-  function undo(v) { clearTimeout(v.timer); v.s = 'on'; draw(); focus(v.b); toast(`${v.t} with ${v.name} is back. No text was sent`); }
+  function undo(vs) {
+    vs.forEach((v) => { clearTimeout(v.timer); v.s = 'on'; }); draw(); turn(); focus(vs[0].b);
+    toast(vs.length === 1 ? `${vs[0].t} with ${vs[0].name} is back. No text was sent` : `${vs.map((v) => v.t).join(' and ')} are back. No texts were sent`);
+  }
 
-  /* A visit is named by its time or by any longer word of its name. */
-  const ALL = /\ball\b|every/, TIMES = { '1:00': /\bone o|\bat one\b|\b1\b(?!:)/, '2:30': /two.?thirty|half past two|\b230\b/, '4:15': /four.?fifteen|quarter past four|\b415\b/ };
-  const named = (v, w) => w.includes(v.t) || TIMES[v.t].test(w) || v.name.toLowerCase().split(' ').some((p) => p.length > 3 && w.includes(p));
+  /* ---- Voice. Only a whole sentence is a command. One word that is not understood, and nothing happens but a question back. ---- */
+  const HOURS = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'], MINUTES = { fifteen: 15, twenty: 20, thirty: 30, forty: 40, 'forty five': 45 };
+  const H = `(${HOURS.join('|')}|\\d{1,2})`, hour = (h) => HOURS.includes(h) ? HOURS.indexOf(h) || 12 : +h;
+  function clean(t) {
+    return t.toLowerCase().replace(/’/g, "'").replace(/(\d)\.(\d\d)\b/g, '$1:$2').replace(/p\.m\.?/g, 'pm').replace(/,/g, ' ').replace(/[.!?;]+/g, ' ')
+      .replace(/\bharbor\b/g, 'harbour').replace(/\blindquist\b/g, 'lindqvist').replace(/lindqvist (and|&) daughters/g, 'lindqvist daughters')
+      .replace(new RegExp(`\\bhalf past ${H}\\b`, 'g'), (_, h) => hour(h) + ':30').replace(new RegExp(`\\bquarter past ${H}\\b`, 'g'), (_, h) => hour(h) + ':15')
+      .replace(new RegExp(`\\b${H} (forty five|fifteen|twenty|thirty|forty|\\d\\d)\\b`, 'g'), (_, h, m) => `${hour(h)}:${MINUTES[m] ?? m}`).replace(new RegExp(`\\b${H} o'?clock\\b`, 'g'), (_, h) => hour(h) + ':00')
+      .replace(/\b(\d{1,2})(\d\d)\b/g, '$1:$2').replace(/(\d) ?pm\b/g, '$1').replace(/\bthe one\b/g, 'the').replace(/\s+/g, ' ').trim()
+      .replace(/^(?:(?:hey|ok|okay|please|can you|could you|would you|i want to|i need to|i have to) )+/, '').replace(/(?: (?:please|thanks|thank you|now|for me))+$/, '');
+  }
+  const FILL = /^(the|my|our|visits?|appointments?|meetings?|job|with|at|to|for|today|today's|cancellation)$/;
+  /* The visits a phrase names: { hit } or { no: "3:00" }. Null when a word is left over. A time and a name together must be the same visit. */
+  function pick(t) {
+    const hit = []; let no = '';
+    for (const part of t.split(/ and /)) {
+      const words = part.split(' ').filter((x) => x && !FILL.test(x)); if (!words.length) continue;
+      let left = visits;
+      for (const x of words) {
+        const m = x.match(/^(\d{1,2})(?::(\d\d))?$/) ?? (HOURS.includes(x) ? [x, hour(x)] : null), name = x.replace(/'s$/, '');
+        if (m) left = left.filter((v) => { const [h, min] = v.t.split(':'); return h % 12 === m[1] % 12 && +min === +(m[2] ?? 0); });
+        else if (visits.some((v) => v.name.toLowerCase().split(' ').includes(name))) left = left.filter((v) => v.name.toLowerCase().split(' ').includes(name));
+        else return null;
+      }
+      if (!left.length) no ||= words.join(' '); else if (!hit.includes(left[0])) hit.push(left[0]);
+    }
+    return { hit, no };
+  }
+  const ALL = /\b(all|every|everything|everyone|both|rest)\b/, NO = /\b(no|nope|not|don'?t|never|keep|leave|stop|wait)\b/;
+  const YES = /^(?:(?:yes|yeah|yep)(?: do it)?|do it|(?:(?:yes|yeah|yep) )?cancel(?: (?:it|this|that|this one|that one|visit|the visit|this visit))?)$/;
+  const LAST = /^(?:undo(?: (?:it|that|this|the last one))?|(?:bring|put) (?:it|that) back)$/;
+  const held = () => visits.filter((x) => x.s === 'held').sort((a, b) => b.at - a.at);
+  const hint = () => { const v = visits.find((x) => x.s === 'on'); return v ? `Try “cancel my ${v.t}”` : 'No visits left'; };
   const ask1 = (v) => v.s === 'on' ? question(v) : toast(`${v.t} is already cancelled`);
   const park = () => { now = null; screen('Do that when you park', 'Cancelling all visits needs a proper look.', [['OK', close]]); };
+  const again = (text = 'Say “keep” or “cancel it”') => { left = ANSWER; toast(text); };
 
+  function takeBack(w) {
+    const h = held(); if (LAST.test(w)) return h.length ? undo([h[0]]) : toast('Nothing to undo');
+    const what = (w.match(/^(?:undo|bring back|put back|restore) (.+)$/) ?? w.match(/^(?:bring|put) (.+) back$/))?.[1] ?? '';
+    if (/^(all|both|everything|them|them all|all of them|all (?:my |the )?visits)$/.test(what)) return h.length ? undo(h) : toast('Nothing to undo');
+    const p = pick(what), late = p?.hit.find((v) => v.s !== 'held');
+    if (!p || p.no || !p.hit.length) return toast(h.length ? `Which one? Say “undo ${h[0].t}”` : 'Nothing to undo');
+    if (late) return toast(late.s === 'on' ? `${late.t} is not cancelled` : `Too late for ${late.t}. The text was sent`);
+    undo(p.hit);
+  }
   hf.on('voice', (said) => {
-    knob = false; const w = said.toLowerCase();
+    knob = true; // the next act may be a press of the knob, so it must show where it is
+    const w = clean(said), back = /^(undo|restore|(bring|put) (.+ )?back)\b/.test(w), order = /^(?:(?:yes|yeah|yep) )?(?:cancel|call off)\b/, wants = order.test(w), what = w.replace(order, '').trim();
     if (now) {
-      const other = visits.filter((v) => v !== now && named(v, w));
-      if (/\b(keep|no|don.?t|leave|stop|never ?mind|wait)\b/.test(w)) { const v = now; close(); toast(`Kept. ${v.t} with ${v.name}`); }
-      else if (/cancel/.test(w) && ALL.test(w)) park();
-      else if (other.length && !named(now, w)) ask1(other[0]); // another visit was named: that is a new request, never a yes to this one
-      else if (/\b(cancel|yes|do it)\b/.test(w)) cancel(now);
-      else { left = ANSWER; toast('Say “keep” or “cancel it”'); }
+      const v = now, p = pick(what), one = p?.hit.length === 1 && !p.no ? p.hit[0] : null;
+      if (back && !LAST.test(w)) { left = ANSWER; return takeBack(w); } // names another visit: this question waits
+      if (NO.test(w) || back) { close(); toast(`Kept. ${v.t} with ${v.name}`); }
+      else if (wants && ALL.test(w)) park();
+      else if (YES.test(w) || (wants && one === v)) cancel(v);
+      else if (one && one !== v) ask1(one); // another visit was named: that is a new request, never a yes to this one
+      else if (p?.no) again(`There is no ${p.no} visit. This is about ${v.t}`);
+      else if (p?.hit.length > 1) again(`One at a time. First ${v.t}: “keep” or “cancel it”`);
+      else again();
       return;
     }
-    if (!ask.hidden) return close();
-    if (/undo|bring back/.test(w)) {
-      const held = visits.filter((x) => x.s === 'held').sort((a, b) => b.at - a.at), v = held.find((x) => named(x, w)) ?? held[0];
-      return v ? undo(v) : toast('Nothing to undo');
+    if (!ask.hidden) { // parked for later: OK closes it, a new command goes on, other talk leaves it
+      if (/^(ok|okay|yes|no|close|fine|got it|keep.*)$/.test(w)) return close();
+      if (!back && !wants) return; close();
     }
-    if (/cancel/.test(w) && ALL.test(w)) return park();
-    if (/cancel/.test(w)) {
-      const open = visits.filter((v) => v.s === 'on');
-      const v = open.find((x) => named(x, w)) ?? visits.find((x) => named(x, w));
-      return v ? ask1(v) : toast(open.length ? 'Which visit? Say the time or the name' : 'No visits left');
-    }
-    toast('Try “cancel my 2:30”');
+    if (NO.test(w)) return toast(held().length ? `Say “undo” to keep ${held()[0].t}` : /cancel|undo|^\w+$/.test(w) ? 'OK. Nothing was changed' : hint());
+    if (back) return takeBack(w);
+    if (!wants) return toast(hint());
+    if (ALL.test(w)) return park();
+    const p = pick(what), on = visits.some((v) => v.s === 'on');
+    if (!on) return toast('No visits left');
+    if (!p) return toast(`I did not get all of that. ${hint()}`);
+    if (p.no) return toast(`There is no ${p.no} visit. Say the time or the name`);
+    if (p.hit.length > 1) return toast(`One visit at a time. Try “cancel my ${p.hit[0].t}”`);
+    p.hit.length ? ask1(p.hit[0]) : toast('Which visit? Say the time or the name');
   });
-  $('mic').onclick = () => toast('Listening. Try “cancel my 2:30”');
+  $('mic').onclick = () => toast(`Listening. ${hint()}`);
 
   const stops = () => [...(ask.hidden ? $('main') : ask).querySelectorAll('button')];
   function move(d) { const all = stops(), i = all.indexOf(document.activeElement); focus(all[Math.max(0, Math.min(all.length - 1, i < 0 ? 0 : i + d))], true); left = ANSWER; }

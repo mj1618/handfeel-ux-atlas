@@ -25,7 +25,7 @@ body { margin: 0; background: var(--surface); }
 .col__n { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .col__head > .ui-btn { margin-left: auto; }
 .list { list-style: none; margin: 0; padding: 4px 8px; display: flex; flex-direction: column; gap: 8px; }
-.col > .list { flex: 1; min-height: 56px; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
+.col > .list { flex: 1; min-height: 56px; overflow-y: auto; scroll-padding: 8px; overscroll-behavior-y: contain; scrollbar-width: thin; }
 .col__foot { padding: 4px 8px 8px; }
 .add.ui-btn { width: 100%; justify-content: flex-start; color: var(--text-muted); }
 .add.ui-btn:hover { color: var(--text); }
@@ -40,7 +40,7 @@ body { margin: 0; background: var(--surface); }
 .card__open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
 .card__more.ui-btn { position: absolute; top: 5px; right: 5px; z-index: 1; opacity: 0; color: var(--text-muted); }
 .card:hover .card__more, .card:focus-within .card__more, .card__more[aria-expanded="true"] { opacity: 1; }
-.card__facts { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; height: 24px; margin-top: 6px; padding-right: 32px; overflow: hidden; /* what does not fit on the line is left out, the area first */ font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.card__facts { position: relative; pointer-events: none; /* a press goes through to the card */ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; height: 24px; margin-top: 6px; padding-right: 32px; overflow: hidden; /* what does not fit on the line is left out, the area first */ font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .card__facts > span { display: inline-flex; align-items: center; gap: 4px; height: 24px; white-space: nowrap; }
 .card__facts .ui-icon { width: 14px; height: 14px; }
 .card__facts > .ui-avatar, .card__facts > .nobody { position: absolute; top: 0; right: 0; }
@@ -75,6 +75,7 @@ body { margin: 0; background: var(--surface); }
   .col { flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always; }
   .card { padding: 12px; }
   .ui-toasts { bottom: 76px; } /* clear of the buttons at the bottom */
+  body:has(.compose) .ui-toasts { bottom: 140px; } /* and of the field for a new task */
 }
 @media (max-width: 640px), (pointer: coarse) {
   .card__more.ui-btn { opacity: 1; top: 2px; right: 2px; }
@@ -87,6 +88,7 @@ body { margin: 0; background: var(--surface); }
 .stages { display: flex; padding: 0 16px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line-press); }
 .stage { position: relative; flex: 1 0 auto; min-height: 48px; padding: 0 8px; border: 0; border-radius: var(--r-md) var(--r-md) 0 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-14); font-weight: var(--fw-medium); white-space: nowrap; cursor: pointer; }
 .stage:hover { color: var(--text); }
+.stage:focus-visible { outline-offset: -3px; } /* the row scrolls sideways, so it would cut an outer ring off */
 .stage[aria-selected="true"] { color: var(--text); }
 .stage[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 8px -1px; height: 2px; background: var(--accent); }
 .stage.is-over { background: color-mix(in oklab, var(--accent) 12%, var(--surface)); color: var(--text); }
@@ -101,10 +103,10 @@ body { margin: 0; background: var(--surface); }
 .track .card__open { font-size: var(--fs-16); line-height: 22px; padding-right: 36px; }
 .track .card__more.ui-btn { opacity: 1; top: 6px; right: 6px; }
 .track .card__facts { font-size: var(--fs-13); padding-right: 0; margin-top: 8px; } .track .card__facts:empty { display: none; }
-.act { position: relative; display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.act { position: relative; pointer-events: none; display: flex; align-items: center; gap: 8px; margin-top: 12px; }
 .act .ui-avatar, .act .nobody { flex: none; }
 .act > span.ui-truncate { flex: 1; font-size: var(--fs-13); color: var(--text-muted); }
-.act .ui-btn { z-index: 1; }
+.act .ui-btn { z-index: 1; pointer-events: auto; }
 .is-dragging .track { scroll-snap-type: none; }
 @media (max-width: 640px) { .top { padding-bottom: 6px; } .stage { padding: 0 6px; } .stages { padding: 0 10px; } }
 </style>
@@ -505,6 +507,7 @@ let since = 0; // held at the side of the screen: one column further, then anoth
 app.turn = (side) => { const now = performance.now(); if (!side) { since = 0; return false; } if (!since) since = now + 350; if (now > since && step(at, side)) { since = now + 900; go(step(at, side)); } return true; };
 app.dragging = (to, d) => { if (d) COLS.forEach((c) => { panel(c.id).inert = false; }); if (to) { over = d.zone.matches('.col') ? to.col : null; return; } if (!d) { const c = over ?? at; over = null; requestAnimationFrame(() => go(c)); } };
 $('#stages').addEventListener('ui:change', (e) => go(e.target.dataset.col));
+document.addEventListener('click', (e) => { if (e.detail && performance.now() < calm && e.target.closest?.('#track [data-card]')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); // nor open it
 document.addEventListener('click', (e) => {
   const b = e.target.closest?.('[data-next]'); if (!b || performance.now() < calm) return;
   calm = performance.now() + 500; // the next card slides under the pointer: the second press of a double-click must not send that one too

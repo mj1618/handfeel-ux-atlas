@@ -48,14 +48,20 @@
   const HOLD = 1500, TAP = 280;
   const NOW = { place: 'Frozen Pass', ch: 'Chapter 5', time: '14:05', when: 'Now', art: land('#7fb0cc', '#e8f1f5', '#a9c8d6') };
   let slots = [{ place: 'Old Harbour', ch: 'Chapter 4', time: '12:40', when: 'Yesterday, 21:10', art: land('#d98b5f', '#7a4b52', '#3b3146') }, { place: 'Quiet Forest', ch: 'Chapter 2', time: '5:12', when: '14 December', art: land('#9cc4a0', '#3e6e55', '#24443a') }, { place: 'The Long Bridge over the Marsh', ch: 'Chapter 7', time: '31:55', when: '2 November', art: land('#5c5f92', '#30325c', '#1e2040') }, null];
-  let at = 1, lost = [], acts = [], choice = 0, hold = null, spent = false, mute = 0; // lost: every deleted save, the last one at the end
+  let at = 1, lost = [], acts = [], choice = 0, hold = null, spent = false; // lost: every save that was deleted or replaced, the last one at the end
+  /* What opens under a finger, or under a button that is still pressing twice, must not be pressed. The start of a press counts, not its end. */
+  const WAIT = 600; let changed = -1e9, pressed = 0; const turn = () => { changed = performance.now(); }, early = () => (pressed > changed ? pressed : performance.now()) - changed < WAIT;
+  addEventListener('pointerdown', () => { pressed = performance.now(); }, true);
+  addEventListener('keydown', (e) => { if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) pressed = performance.now(); }, true);
+  addEventListener('mousedown', (e) => { if (early()) e.preventDefault(); }, true); // and it does not move the focus either
+  addEventListener('click', (e) => { const no = early(); pressed = 0; if (no) { e.preventDefault(); e.stopPropagation(); } }, true);
   function say(t) { const s = $('said'); s.textContent = t; s.hidden = false; hf.announce(t); clearTimeout(say.t); say.t = setTimeout(() => { s.hidden = true; }, 2600); }
 
   function draw() {
     box.innerHTML = '';
     slots.forEach((s, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'cog-slot' + (s ? '' : ' is-empty');
-      const back = lost.some((l) => l.i === i);
+      const back = !s && lost.some((l) => l.i === i);
       b.innerHTML = s ? `${s.art}<span style="min-width:0"><b></b><small></small></span><em>${s.time}<small>played</small></em>` : `<span><b>${back ? 'Slot ' + (i + 1) + ' deleted' : 'Empty slot'}</b><small>${back ? 'You can bring it back until you leave this screen' : 'Nothing saved here'}</small></span>`;
       if (s) { b.querySelector('b').textContent = s.place; b.querySelector('small').textContent = `${s.ch}, ${s.when}`; }
       b.onclick = () => { at = i; paint(); save(); }; b.onfocus = () => { if (at !== i) { at = i; paint(); } };
@@ -71,8 +77,8 @@
   function keys() {
     const k = $('keys'), list = [['A', 'Save here', save]];
     if (slots[at]) list.push(['X', 'Hold to delete', null]);
-    if (lost.length) list.push(['Y', 'Bring back slot ' + (due().i + 1), back]);
-    list.push(['B', !lost.length ? 'Back to game' : lost.length === 1 ? `Leave, slot ${lost[0].i + 1} stays deleted` : `Leave, ${lost.length} slots stay deleted`, leave]);
+    if (lost.length) list.push(['Y', `Bring back ${slots[due().i] ? 'old ' : ''}slot ${due().i + 1}`, back]);
+    list.push(['B', !lost.length ? 'Back to game' : lost.length === 1 ? `Leave, slot ${lost[0].i + 1} stays ${slots[lost[0].i] ? 'replaced' : 'deleted'}` : `Leave, ${lost.length} saves stay gone`, leave]);
     k.innerHTML = '';
     list.forEach(([c, t, fn]) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'cog-key'; b.tabIndex = -1; b.innerHTML = `<i>${c}</i>${t}`;
@@ -84,7 +90,7 @@
   /* ---- hold X: the save goes only if you mean it for a second and a half. A tap asks instead. ---- */
   const COVER = '<span class="cog-hold" aria-hidden="true">Keep holding to delete</span>', POUR = '<span class="cog-pour" aria-hidden="true">Keep holding to delete</span>';
   function press(finger) {
-    if (hold || !slots[at] || !ask.hidden) return;
+    if (hold || !slots[at] || !ask.hidden || (finger && early())) return;
     const el = box.children[at], h = { t: performance.now(), i: at, finger };
     el.insertAdjacentHTML('beforeend', POUR); h.pour = el.lastChild; // the colour starts at once, the words only when it is no longer a tap
     h.raf = requestAnimationFrame(function run(t) {
@@ -95,16 +101,15 @@
       if (p >= 1) { hold = null; spent = !!h.finger; remove(h.i); return; }
       h.raf = requestAnimationFrame(run);
     });
-    hold = h;
+    hold = h; $('said').hidden = true; // an old message must not contradict what happens now
   }
   function stop() { const h = hold; hold = null; box.querySelectorAll('.cog-hold, .cog-pour').forEach((n) => n.remove()); return h; }
   function release() { const h = stop(); if (!h) return; if (performance.now() - h.t <= TAP) question(h.i); else say('Not deleted'); }
   /* The button under the finger changes when the slot goes. The click that follows lifting the finger is still part of the hold. */
-  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { if (spent) { spent = false; mute = performance.now() + 350; } }, true);
-  addEventListener('click', (e) => { if (e.detail && performance.now() < mute) { e.stopPropagation(); e.preventDefault(); } }, true);
-  function remove(i) { lost = lost.filter((l) => l.i !== i); lost.push({ i, s: slots[i] }); slots[i] = null; at = i; close(); hf.announce(`Slot ${i + 1} deleted. Press Y to bring it back.`); }
-  const due = () => lost.find((l) => l.i === at) ?? lost.at(-1); // the slot you are on, otherwise the last one deleted
-  function back() { const l = due(); if (!l) return; lost = lost.filter((x) => x !== l); slots[l.i] = l.s; at = l.i; draw(); say(`Slot ${l.i + 1} is back`); }
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { if (spent) { spent = false; turn(); } }, true);
+  function remove(i) { lost.push({ i, s: slots[i] }); slots[i] = null; at = i; $('said').hidden = true; close(); hf.announce(`Slot ${i + 1} deleted. Press Y to bring it back.`); }
+  const due = () => lost.findLast((l) => l.i === at) ?? lost.at(-1); // the slot you are on, otherwise the last one that went
+  function back() { const l = due(); if (!l) return; lost = lost.filter((x) => x !== l); slots[l.i] = l.s; at = l.i; turn(); draw(); say(`${l.s.place} is back in slot ${l.i + 1}`); }
 
   function save() {
     if (!ask.hidden || hold) return;
@@ -114,27 +119,30 @@
       `<div class="cog-vs"><div class="is-lost"><small>You lose</small><b>${s.time}</b><span></span></div><div class="is-new"><small>You save</small><b>${NOW.time}</b><span>${NOW.place}, ${NOW.ch}</span></div></div>`);
     ask.querySelector('.is-lost span').textContent = `${s.place}, ${s.ch}`;
   }
-  function write() { const over = lost.some((l) => l.i === at); lost = lost.filter((l) => l.i !== at); slots[at] = { ...NOW }; close(); say(`Saved in slot ${at + 1}` + (over ? '. The deleted save is gone' : '')); }
+  function write() { const old = slots[at]; if (old) lost.push({ i: at, s: old }); slots[at] = { ...NOW }; close(); say(`Saved in slot ${at + 1}` + (lost.some((l) => l.i === at) ? '. Y brings the old save back' : '')); }
   function question(i) { const s = slots[i]; screen(`Delete slot ${i + 1}?`, `${s.place}, ${s.ch}. ${s.time} played.`, [['Keep it', close], ['Delete', () => remove(i), true]]); }
   function screen(title, text, list, mid = '') {
     acts = list; choice = 0;
     ask.innerHTML = `<div class="cog-box"><h2 id="cog-h"></h2><p id="cog-p"></p>${mid}<div class="cog-acts"></div></div>`;
     $('h').textContent = title; $('p').textContent = text; if (!text) { $('p').remove(); ask.querySelector('.cog-vs').id = 'cog-p'; }
-    list.forEach(([t, fn, bad], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cog-act' + (bad ? ' is-bad' : ''); b.textContent = t; b.onclick = fn; b.onpointerenter = b.onfocus = () => { if (choice !== i) { choice = i; mark(); } }; ask.querySelector('.cog-acts').append(b); });
-    ask.hidden = false; page.inert = true; mark();
+    list.forEach(([t, fn, bad], i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cog-act' + (bad ? ' is-bad' : ''); b.textContent = t; b.onclick = fn;
+      /* A pointer that only happens to be there chooses nothing. */
+      b.onfocus = () => { if (choice !== i) { choice = i; mark(); } }; b.onpointermove = (e) => { if ((e.movementX || e.movementY) && !early()) b.onfocus(); }; ask.querySelector('.cog-acts').append(b); });
+    ask.hidden = false; page.inert = true; turn(); mark();
   }
   function mark() { [...ask.querySelectorAll('.cog-act')].forEach((b, i) => { b.classList.toggle('is-on', i === choice); if (i === choice && !hf.preview) b.focus({ preventScroll: true }); }); }
-  function close() { ask.hidden = true; page.inert = false; draw(); }
-  function leave() { lost = []; draw(); say('Back to the game'); }
+  function close() { ask.hidden = true; page.inert = false; turn(); draw(); }
+  function leave() { if (lost.length && performance.now() - changed < WAIT) return; lost = []; turn(); draw(); say('Back to the game'); }
 
   addEventListener('keydown', (e) => {
-    const k = e.key.toLowerCase(), d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    const k = e.key.toLowerCase(), d = { ArrowDown: 1, ArrowUp: -1, ...(ask.hidden ? {} : { ArrowRight: 1, ArrowLeft: -1 }) }[e.key];
     if (k === 'enter' && e.repeat) return e.preventDefault(); // holding A is one press
     if (d) { e.preventDefault(); if (hold) return; if (ask.hidden) { at = Math.max(0, Math.min(slots.length - 1, at + d)); paint(); } else { choice = Math.max(0, Math.min(acts.length - 1, choice + d)); mark(); } }
     else if (k === 'x' && !e.repeat) press();
-    else if (k === 'y' && ask.hidden) back();
-    else if (k === 'escape') { if (hold) stop(); else if (!ask.hidden) close(); else leave(); }
-    else if (k === 'enter' && document.activeElement === document.body && !hf.preview) { e.preventDefault(); ask.hidden ? save() : acts[choice][1](); }
+    else if (k === 'y' && !e.repeat && ask.hidden) back();
+    else if (k === 'escape') { if (e.repeat) return; // B pressed twice or held closes the question. It must not also leave and give up a save
+       if (hold) stop(); else if (!ask.hidden) close(); else leave(); }
+    else if (k === 'enter' && document.activeElement === document.body && !hf.preview) { e.preventDefault(); const no = early(); pressed = 0; if (no) return; ask.hidden ? save() : acts[choice][1](); }
   });
   addEventListener('keyup', (e) => { if (e.key.toLowerCase() === 'x') release(); });
   $('keys').addEventListener('mousedown', (e) => e.preventDefault()); // the focus stays on the slot

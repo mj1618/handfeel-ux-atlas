@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Type the postcode, press Enter or Find address
 2. The list opens under it. The cursor is in the number field on a computer
-3. Type 14 to narrow the list, press the address
+3. Type 5 to narrow the list to Flat 5, press it or Enter
 4. The list and the search are replaced by the address
 5. Change goes back to the list. Edit opens the address as fields
 
@@ -61,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Field and button on one line. The list is 300 px high with rows of 48 px and scrolls inside. The keyboard does not open by itself after the search, so the list can be seen.
+Field and button on one line. The list is 300 px high with rows of 48 px and scrolls inside. The keyboard does not open by itself after the search, so the list can be seen. Narrowing it takes one more tap.
 
 ## Accessibility
 

@@ -25,7 +25,7 @@ body { margin: 0; background: var(--surface); }
 .col__n { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .col__head > .ui-btn { margin-left: auto; }
 .list { list-style: none; margin: 0; padding: 4px 8px; display: flex; flex-direction: column; gap: 8px; }
-.col > .list { flex: 1; min-height: 56px; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
+.col > .list { flex: 1; min-height: 56px; overflow-y: auto; scroll-padding: 8px; overscroll-behavior-y: contain; scrollbar-width: thin; }
 .col__foot { padding: 4px 8px 8px; }
 .add.ui-btn { width: 100%; justify-content: flex-start; color: var(--text-muted); }
 .add.ui-btn:hover { color: var(--text); }
@@ -40,7 +40,7 @@ body { margin: 0; background: var(--surface); }
 .card__open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 1px; }
 .card__more.ui-btn { position: absolute; top: 5px; right: 5px; z-index: 1; opacity: 0; color: var(--text-muted); }
 .card:hover .card__more, .card:focus-within .card__more, .card__more[aria-expanded="true"] { opacity: 1; }
-.card__facts { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; height: 24px; margin-top: 6px; padding-right: 32px; overflow: hidden; /* what does not fit on the line is left out, the area first */ font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.card__facts { position: relative; pointer-events: none; /* a press goes through to the card */ display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; height: 24px; margin-top: 6px; padding-right: 32px; overflow: hidden; /* what does not fit on the line is left out, the area first */ font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .card__facts > span { display: inline-flex; align-items: center; gap: 4px; height: 24px; white-space: nowrap; }
 .card__facts .ui-icon { width: 14px; height: 14px; }
 .card__facts > .ui-avatar, .card__facts > .nobody { position: absolute; top: 0; right: 0; }
@@ -75,6 +75,7 @@ body { margin: 0; background: var(--surface); }
   .col { flex: 0 0 84%; scroll-snap-align: start; scroll-snap-stop: always; }
   .card { padding: 12px; }
   .ui-toasts { bottom: 76px; } /* clear of the buttons at the bottom */
+  body:has(.compose) .ui-toasts { bottom: 140px; } /* and of the field for a new task */
 }
 @media (max-width: 640px), (pointer: coarse) {
   .card__more.ui-btn { opacity: 1; top: 2px; right: 2px; }
@@ -468,6 +469,7 @@ function openAdd(foot, to) {
     box.value = ''; box.oninput(); redraw(); box.focus();
     const list = listAt(to.col, to.lane); if (list) list.scrollTop = list.scrollHeight;
     ui.say(names.length > 1 ? `${names.length} tasks added to ${colName(to.col)}` : `Added to ${colName(to.col)}`);
+    app.added?.(tasks.slice(-names.length), to);
   };
   box.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } if (e.key === 'Escape') { e.preventDefault(); shut(); $('[data-add]', foot)?.focus(); } };
   $('[type=button]', form).onclick = () => { shut(); $('[data-add]', foot)?.focus(); };
@@ -488,18 +490,26 @@ function frame() {
     : `<section class="col" data-zone data-col="${c.id}" aria-labelledby="h-${c.id}"><header class="col__head"><h2 id="h-${c.id}">${c.name}</h2><span class="col__n" data-n></span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-menu="colmenu" data-ui-align="end" aria-label="More for ${c.name}">${ui.icon('more', 'sm')}</button></header><ul class="list" data-list aria-labelledby="h-${c.id}"></ul><div class="col__foot" data-foot>${app.readonly ? '' : addButton}</div></section>`).join('');
   app.draw(); rove();
 }
-app.draw = () => COLS.forEach((c) => {
+app.draw = () => { if ($('#shown')) $('#shown').textContent = shown(); COLS.forEach(drawCol); };
+const drawCol = (c) => {
   const col = $(`.col[data-col="${c.id}"]`), all = tasks.filter((t) => t.col === c.id), list = $('[data-list]', col), seen = inCell(c.id);
   $('[data-n]', col).textContent = filtering() ? `${seen.length} of ${all.length}` : all.length;
   if (!list) return;
   const max = shows[c.id] ?? PAGE, part = seen.slice(0, max);
   list.innerHTML = part.map(app.html).join('') + (seen.length > max ? `<li class="more"><button class="ui-btn ui-btn--block" data-show="${c.id}">Show ${Math.min(PAGE, seen.length - max)} more of ${seen.length}</button></li>` : '')
     + (seen.length ? '' : `<li class="none">${filtering() && all.length ? `${all.length === 1 ? 'The task here does' : `The ${all.length} tasks here do`} not match` : app.readonly || (!tasks.length && c.id !== 'todo') ? 'No tasks' : !tasks.length ? 'Write down the first task below. Press Enter after each one.' : 'No tasks. Drag one here, or add one below.'}</li>`);
-});
+};
+// A new task belongs to the person you are looking at. If the search still hides it, say so: it must not seem lost
+app.fresh = (t) => { if (who) t.who = who; };
+app.added = (list, to) => { if (list.some(app.hides)) tell(`Added to ${colName(to.col)}, but your search hides it`, { action: 'Show all', onAction: showAll }); };
+const shown = () => `Showing ${tasks.filter((t) => !app.hides(t)).length} of ${tasks.length} tasks`;
+const showAll = () => { $('#find').value = query = ''; setWho(''); ui.toast.clear(); };
+let saying;
 function filterChanged() {
-  redraw(); const n = tasks.filter((t) => !app.hides(t)).length, bar = $('#notice');
+  redraw(); const bar = $('#notice');
+  clearTimeout(saying); if (filtering()) saying = setTimeout(() => ui.say(shown()), 500);
   bar.hidden = !filtering() && !app.readonly;
-  if (filtering()) bar.innerHTML = `Showing ${n} of ${tasks.length} tasks <button class="ui-btn ui-btn--link" id="clear">Show all</button>`;
+  if (filtering()) bar.innerHTML = `<span id="shown">${shown()}</span> <button class="ui-btn ui-btn--link" id="clear">Show all</button>`;
   else if (app.readonly) bar.innerHTML = `${ui.icon('eye', 'sm')} You can look at this board but not change it. Priya Raghunathan can give you access.`;
 }
 $('#people').innerHTML = [['', 'Everyone'], ...PEOPLE.map((p) => [p.id, p.name])].map(([id, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${!id}" data-filter="${id}">${ui.icon('check')}<span>${n}</span></button>`).join('');
@@ -508,7 +518,7 @@ $('#find').oninput = (e) => { query = e.target.value.trim(); filterChanged(); };
 document.addEventListener('click', (e) => {
   const hit = (s) => e.target.closest?.(s); let b;
   if ((b = hit('[data-filter]'))) setWho(b.dataset.filter);
-  else if (hit('#clear')) { $('#find').value = query = ''; setWho(''); }
+  else if (hit('#clear')) { showAll(); $('#find').focus(); }
   else if ((b = hit('[data-show]'))) { const c = b.dataset.show, at = shows[c] ?? PAGE; shows[c] = at + PAGE; redraw(); goTo(inCell(c)[at]); }
   else if ((b = hit('[data-ui-menu="colmenu"]'))) colFor = b.closest('.col').dataset.col;
   else if ((b = hit('[data-unfold]'))) { folded.delete(b.dataset.unfold); frame(); $(`[data-col="${b.dataset.unfold}"] .col__head .ui-btn`).focus(); }
@@ -538,6 +548,8 @@ const setUp = {
 let fails = false; // the server says no: the card goes back, and the message says so
 app.after = (ids, old, was) => { if (!fails) return; setTimeout(() => { const went = snapshot(), title = get(ids[0]).title; tasks = was; redraw(); tell(`“${title}” could not be moved. It is back in ${colName(old)}.`, { kind: 'bad', ms: 0, action: 'Try again', onAction() { fails = false; tasks = went; redraw({ focus: ids[0] }); tell(`Moved to ${colName(get(ids[0]).col)}`, { action: 'Undo', onAction() { tasks = was; redraw({ focus: ids[0] }); } }); } }); }, 700); };
 frame(); setUp[ui.state]?.(); redraw();
+const shownIn = { 'empty-column': 'review', 'moved-by-someone': 'review', 'move-failed': 'doing' }[ui.state]; // a phone shows one column: open these states on the column they are about
+if (shownIn && matchMedia('(max-width: 640px)').matches) $('#board').scrollLeft = $(`.col[data-col="${shownIn}"]`).offsetLeft - 16;
 </script>
 </body>
 </html>

@@ -27,7 +27,7 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Press the field
-2. The panel opens with the tags these records have on top, then the most used. It moves down when the field grows, so the new tags are never covered
+2. The panel opens with the tags these records have on top, then the most used. When the field grows it moves down after a pick from the keyboard; after a press on the list it stays, so the next row does not slip away from under the pointer
 3. Press a tag: it is added at once, the panel stays open, and the field behind changes
 4. Type to find. If nothing fits exactly, near matches come first under "Did you mean", then the row that makes a new tag
 5. Done, Escape or a press outside closes
@@ -43,6 +43,7 @@ Rebuild it with the product's own components.
 - After a press on a found tag the typed text is selected, so the next word replaces it
 - Undo takes back the last press for every record; for a new tag it also deletes the tag
 - The order does not change while the panel is open
+- Pasting several names, split at commas, semicolons, tabs or line ends, adds every tag on the list at once: "3 tags added, 2 not on the list." The unknown ones then come into the box one at a time, each with its near matches; Escape skips one. A pasted list never becomes one long new tag
 
 ## States
 
@@ -59,11 +60,11 @@ Rebuild it with the product's own components.
 - Up and Down: move, the cursor stays in the box
 - Enter: tick, untick or make the tag
 - Ctrl or Cmd Z in the empty box: undo
-- Escape: empty the box, then close and return to the field
+- Escape: empty the box (during a paste, skip to the next unknown name), then close and return to the field
 
 ## On a phone
 
-The panel is a sheet from the bottom, 84% high, with rows of 52 px; the cursor does not go into the box by itself.
+The panel is a sheet from the bottom, 84% high, with rows of 52 px, and it does not move while tags are ticked. The cursor does not go into the box by itself.
 
 ## Accessibility
 
@@ -92,7 +93,7 @@ The panel is a sheet from the bottom, 84% high, with rows of 52 px; the cursor d
 ## Tested by agents, not by people
 
 - Feel: Quick, and careful about duplicates. A word it does not know is one Enter away from being a tag for everyone.
-- Reached 10 of 10 goals, 2.2 presses on average, ease 5.9 of 7
-- Easy: The typed word stays selected, so the next one replaces it; Did you mean comes before the new tag; A half tick goes to all, none and back to exactly who had it
-- Hard: An unknown word has no "not found", only an offer to make it
+- Reached 10 of 10 goals, 2.7 presses on average, ease 6.3 of 7
+- Easy: "Frist aid" led to First aid before a new tag was offered; The typed word stays selected, so the next one replaces it; A half tick goes to all, none and back to exactly who had it
+- Hard: An unknown word has no "not found", only an offer to make it; With the mouse, the open panel can cover the last row of tags until it closes
 - Verdict: ship

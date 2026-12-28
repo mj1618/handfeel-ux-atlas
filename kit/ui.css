@@ -414,8 +414,8 @@ input.ui-input { padding-bottom: 1px; }
 .ui-tooltip { display: inline-flex; align-items: center; gap: 8px; max-width: 260px; padding: 5px 8px; border: 0; margin: 0; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; }
 .ui-tooltip[popover] { position: fixed; inset: auto; } .ui-tooltip[popover]:not(:popover-open) { display: none; }
 .ui-tooltip kbd { font: inherit; opacity: .7; }
-/* --toast-bottom and --toast-width move and size them. --toast-lift is set by ui.js when a bar stands at the bottom. */
-.ui-toasts { position: fixed; z-index: 50; inset: auto var(--sp-6) calc(var(--toast-bottom, var(--sp-6)) + var(--toast-lift, 0px)) auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
+/* --toast-bottom and --toast-width move and size them, --bar-bottom puts them above a bar. --toast-lift is set by ui.js when a bar stands at the bottom. */
+.ui-toasts { position: fixed; z-index: 50; transition: none; inset: auto var(--sp-6) calc(var(--toast-bottom, calc(var(--bar-bottom, 0px) + var(--sp-6))) + var(--toast-lift, 0px)) auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
 .ui-toasts:popover-open, .ui-toasts:not([popover]) { display: grid; gap: var(--sp-2); justify-items: end; }
 .ui-toasts[data-ui-at~="left"] { right: auto; left: var(--sp-6); justify-items: start; }
 .ui-toasts[data-ui-at~="center"] { right: auto; left: 50%; translate: -50% 0; justify-items: center; }
@@ -774,5 +774,6 @@ mark { background: none; color: inherit; font-weight: var(--fw-strong); text-dec
   .ui-alert:has(> .ui-btn--icon) > .ui-btn:not(.ui-btn--icon) { order: 1; } .ui-alert:has(> .ui-btn--icon) > .ui-alert__body + .ui-btn:not(.ui-btn--icon) { margin-left: 30px; } }
 [hidden]:not([hidden="until-found"]) { display: none !important; }
 /* What gets the focus must not end up under the bar at the bottom */
-html:has(.ui-savebar:not([hidden])), .ui-main:has(.ui-savebar:not([hidden])), .ui-dialog:has(> .ui-dialog__foot, > form > .ui-dialog__foot) { scroll-padding-bottom: 72px; }
+/* --bar-bottom: how much of the window a bar at the bottom covers. A page's own scroll-padding always wins. */
+:where(html) { scroll-padding-bottom: var(--bar-bottom, auto); } :where(html:has(.ui-savebar:not([hidden])), .ui-main:has(.ui-savebar:not([hidden]))) { scroll-padding-bottom: var(--bar-bottom, 72px); } :where(.ui-dialog:has(> .ui-dialog__foot, > form > .ui-dialog__foot)) { scroll-padding-bottom: 72px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .ui-btn[aria-busy="true"]::after, .ui-spinner { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; } }

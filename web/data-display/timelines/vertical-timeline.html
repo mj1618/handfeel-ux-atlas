@@ -49,7 +49,7 @@
   .warn b { color: var(--warn); }
   .clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
   .more { margin: var(--sp-3) 0 0 40px; }
-  .what .ui-btn { margin: 4px 0 0 -10px; }
+  .what .ui-btn { margin: 4px 0 4px -10px; }
   .skel { display: grid; gap: 8px; padding-top: 6px; }
   @media (max-width: 960px) { .forms { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .forms { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) var(--sp-4); gap: var(--sp-8); } }
@@ -68,7 +68,7 @@
     <figure><figcaption>With a problem and long text</figcaption><ol class="tl" data-form="long"></ol></figure>
   </div>
   <div class="wrap" data-ui-when="in-a-page loading empty error one" hidden>
-    <div class="top"><h2 class="ui-title" id="t">History</h2><span class="ui-select ui-select--sm" data-ui-when="in-a-page" hidden><select id="order" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option></select></span></div>
+    <div class="top"><h2 class="ui-title" id="t" tabindex="-1" style="outline:0">History</h2><span class="ui-select ui-select--sm" data-ui-when="in-a-page" hidden><select id="order" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option></select></span></div>
     <div data-ui-when="in-a-page one" hidden><div id="page"></div></div>
     <div data-ui-when="loading" hidden role="status" aria-label="Loading the history" id="skel"></div>
     <div data-ui-when="empty" hidden><p class="ui-muted">Nothing has happened yet. Orders, payments and messages will show up here.</p></div>
@@ -170,7 +170,7 @@
   };
   document.addEventListener('click', (e) => { if (e.target.closest('#load')) { const n = shown; shown += 8; draw(n); } });
   $('#order').onchange = (e) => { dir = e.target.value; shown = 8; draw(); ui.say(dir === 'new' ? 'Newest first' : 'Oldest first'); };
-  $('#again').onclick = () => { ui.setState('loading'); setTimeout(() => ui.setState('in-a-page'), 900); };
+  $('#again').onclick = () => { ui.setState("loading"); $("#t").focus(); setTimeout(() => ui.setState('in-a-page'), 900); };
   $('#skel').innerHTML = `<ol class="tl" aria-hidden="true">${[62, 48, 70, 40, 56].map((w) => `<li><span class="mark"><span class="ui-skel ui-skel--circle" style="width:28px;height:28px"></span></span><div class="skel"><span class="ui-skel" style="width:${w}%"></span><span class="ui-skel" style="width:${w / 2}%"></span></div></li>`).join('')}</ol>`;
   document.addEventListener('ui:state', () => draw()); draw();
 }

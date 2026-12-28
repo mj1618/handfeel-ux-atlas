@@ -17,10 +17,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Back to the product people came from, by name
-2. Name with logo of 48 px, one line, sales and since when. Ask a question, Follow, More
+2. Name with logo of 48 px, one line, sales and since when, sending time and "30 days to return" as a link. Ask a question, Follow, More
 3. Score across the full width: average in 56 px with stars and number, five star bars, and marks for As described, Packing, Answers, Delivery time, and "Sent on time, last 90 days 97%"
 4. Reviews at the left: kinds as pills, Newest or Lowest first, search, the list
-5. At the right, 320 px, it stays: four things bought most often with Add, "See all 48 things", and who holds the money
+5. At the right, 320 px, it stays: the four best sellers with Add, "See all 48 items", and who holds the money
 6. Below: everything for sale, repairs, the people, delivery and returns
 
 ## Flow
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Press "1 star" or "Lowest first".
 3. Read what went wrong and what the shop answered.
 4. Narrow to the kind you want to buy, or search for a worry: "broken", "late".
-5. Add one of the four at the right, or go on to all things.
+5. Add one of the four at the right, or go on to all items.
 
 ## Behaviour
 
@@ -42,11 +42,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Add puts one in the basket without leaving the page. The message names it and its price and offers Undo. Adding more than there are says how many are in stock
 - A product opens over the page with its price, size, delivery dates and the newest and the lowest review of it. Closing returns to the same spot
 - Ask a question opens a window with a subject (the shop, a service or one product) and one text box, and says how fast the shop usually answers. Pressed at a product or service, the subject is already filled in. Sending empty shows "Write your question first" and keeps the window open
+- When the list of reviews starts low on the screen or below it, pressing a star bar or "Lowest first" brings it up, so the effect is seen
+- The basket opens at the side with the items, delivery, total, the dates it leaves and arrives, and Go to checkout
 
 ## States
 
 - Fresh one-star review: it stands on top like any other, with the answer below. The marks for answers and delivery and the share sent on time go down with it
-- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January." The same date appears at every product, and the question window says when answers start again
+- Away: a strip under the header, "Away until Monday 11 January. You can order now. It leaves by Wednesday 13 January and arrives 15 to 19 January." The same date appears at every product, and the question window says when answers start again
 - New shop: "No reviews yet" replaces the score, and three facts take its place: your money is held, identity checked and when, 30 days to return. The products follow directly
 - Closed: the date, "Nothing is for sale any more", and until when orders are covered. "Get help with an order" is the only filled button. Goods, services, Follow and Ask are gone, the reviews stay, and three similar shops are offered
 - Name changed: a strip gives the old name and the date, and says that old sales and reviews are counted. Reviews from before carry "when the shop was called ..."
@@ -60,7 +62,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Average and stars side by side, then the five bars with 40 px each, then the marks in two columns. Reviews come next, and "Bought most often" follows after the first five.
+Average and stars side by side, then the five bars with 40 px each, then the marks in two columns. Reviews come next, and "Best sellers" follows after the first five.
 
 ## Accessibility
 

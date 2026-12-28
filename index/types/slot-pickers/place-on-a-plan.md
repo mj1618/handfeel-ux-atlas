@@ -4,7 +4,7 @@
 Pick a numbered seat, table or desk on a plan of the room, or from a list.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Places that differ: classes, theatres, restaurants, desks, trains.
 - Avoid when: All places are alike: ask only for the number of people.
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Pressing a place takes it, pressing it again gives it up. Nothing is held until Continue.
 - One place more than the number of people releases the place chosen first. No error is shown.
-- Best places: side by side in one half of a row, never across the aisle, front rows first. Then the same row, then any. The wheelchair space is never suggested by itself.
+- Best places: side by side in one half of a row, never across the aisle, front rows first. Then the same row, then any. The button says "Find 2 together" only when a pair is free, otherwise "Pick 3 close by". The wheelchair space is never suggested by itself.
 - Fewer people keeps the first places and releases the rest.
 - Map and List share the choice. The list is grouped by row, shows free places only and counts the taken ones.
 - If a place is taken by somebody else before Continue, a message names it and names the nearest free ones. The page never swaps places by itself.
@@ -89,3 +89,12 @@ The plan fills the width, with places at least 60 px. The number of people, the 
 
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
 - [Map and list search pages](https://mj1618.github.io/handfeel-ui-library/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
+
+## Tested by agents, not by people
+
+- Feel: You see the room and point at your spot. It answers where, never when.
+- Reached 4 of 12 goals, 1 presses on average, ease 2.8 of 7
+- Easy: Two people side by side: one press finds them; Window, aisle and door are on the plan, and in words beside each chosen place; The list does the same job as the map
+- Hard: Cannot choose a time at all: it needs one of the other options before it; A pair is only looked for inside one half of a row
+- Still open: Asks "What is it about?" in the details, which suits a treatment better than a class
+- Verdict: ship

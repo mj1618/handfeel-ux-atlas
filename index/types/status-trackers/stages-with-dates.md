@@ -31,7 +31,7 @@ Rebuild it with the product's own components.
 3. Look at the tracker to see where it is now and what comes next
 4. Press Show all 5 updates to open the full list under the tracker. Press again to hide it
 5. Press Check for updates: the button shows a spinner, then either a new line on top of the updates or a message that there is nothing new
-6. Something is wrong with the plan: press Contact us. The message starts with the order number filled in
+6. Something is wrong with the plan: press Contact us. A small dialog, already about this order, takes a message and shows a phone number. After sending, a line on the page says that you wrote and when the answer comes
 
 ## Behaviour
 
@@ -72,7 +72,7 @@ The stages run down the page, name above date, with the line at the left. This h
 - Each stage starts with a hidden word: Done, Now, Not yet, Late, Not needed
 - The current stage has aria-current="step"
 - Marks and lines are hidden from screen readers
-- A new update is announced politely. The toggle has aria-expanded
+- A new update and a sent message are announced politely. The toggle has aria-expanded
 
 ## Wording
 

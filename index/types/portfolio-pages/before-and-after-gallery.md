@@ -4,11 +4,11 @@
 Each project is one picture with a handle; drag it to see the old state.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Builders, landscapers, restorers, cleaners, dentists and anyone else who changes what is there.
 - Avoid when: You make new things, or have no picture from the same spot.
-- Gains: The proof is seen in a second, without reading; Shows ordinary starting points, so visitors recognise their own; Dragging keeps people looking
+- Gains: The proof is seen in a second, without reading; Shows ordinary starting points, so visitors recognise their own; Dragging keeps people looking; Cost, time and changes stand under each pair, so little has to be opened
 - Costs: Needs a picture before work starts, from a marked spot; New buildings and products have no “before”; Tempts people to make the old picture look worse than it was; Hides everything that is not visible, such as heating or a kept budget
 - Seen in: Block Renovation (before, work done, after, cost, time), CRD Design Build (labelled pairs)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/portfolio-pages/before-and-after-gallery.html (add `?state=side-by-side`, `?state=project-open`)
@@ -31,8 +31,8 @@ Rebuild it with the product's own components. Not tested yet.
 2. Drag anywhere on the picture, or press a spot: the edge goes there.
 3. Let go: it stays there.
 4. Press “Side by side” to see both whole pictures at once, for all projects.
-5. Press “More” for the project page.
-6. “Ask about your project” opens a small window: name, email, an optional text, and the projects already opened, as tokens that can be taken off.
+5. Press the name or “More” for the project page.
+6. “Ask about your project” opens a small window: name, email, an optional text, and the last five projects you opened, as tokens that can be taken off. What you typed is still there if you close it and come back.
 
 ## Behaviour
 
@@ -87,3 +87,11 @@ Pictures are square, from edge to edge, and one below the other. Side by side be
 - [Selected case studies](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/selected-case-studies.md): Three to five projects told in full on the page, each beside a large picture.
 - [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md): All projects as pictures of one size, each opening its own page.
 - [Request a quote page](https://mj1618.github.io/handfeel-ui-library/index/types/local-business-pages/request-a-quote-page.md) in Small business website pages: Two questions and a photo. It says the usual cost and by when you get a price.
+
+## Tested by agents, not by people
+
+- Feel: The change is seen at once, and cost and time stand right under it.
+- Reached 10 of 10 goals, 0.4 presses on average, ease 6 of 7
+- Easy: Three goals needed only scrolling, no press; Drag anywhere on the picture works; an up and down swipe still scrolls; The ticks say the change in words: 12 seats became 48
+- Hard: Half of each picture is the old state until you drag, so taste is harder to judge; The small kitchen was more than four screens down on a phone, and there is no filter
+- Verdict: ship

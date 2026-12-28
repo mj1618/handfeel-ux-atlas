@@ -64,7 +64,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-The blocks stand one below the other and the fields grow to finger size. The foot stays at the bottom, the list of keys goes. The table becomes a two-line list. It works for one correction. For daily use on a phone choose one column.
+The blocks stand one below the other and the fields grow to finger size. The foot stays at the bottom, the list of keys goes. The table becomes a two-line list. It works for one correction. For daily use on a phone choose one column. Going back says that what was typed is kept.
 
 ## Accessibility
 
@@ -93,9 +93,9 @@ The blocks stand one below the other and the fields grow to finger size. The foo
 
 ## Tested by agents, not by people
 
-- Feel: Very fast once known: codes and Enter, never the mouse. Without that knowledge it is a wall of boxes.
-- Reached 10 of 10 goals, 4.4 presses on average, ease 5.3 of 7
-- Easy: A whole record with the keyboard only, and the next one is ready by itself; Correcting an earlier project sets the half-typed one aside and brings it back; The count of fields to fix goes down while typing
-- Hard: Sixteen presses for a whole record, more than any other, though nearly all are Enter; On a phone it is a long column of small labels without the keys that make it fast; Nothing explains the codes until you try
-- Still open: Not for a phone, except for one correction
+- Feel: A wall of boxes at first. After one record the hands stay on the keys.
+- Reached 10 of 10 goals, 4.6 presses on average, ease 4.5 of 7
+- Easy: Two letters and Enter pick the customer and the type; Saving opens the next record with the cursor in place; Correcting an old one brings the half-typed one back
+- Hard: Nothing on the page shows how to leave; On a phone it is one long column without the keys that make it fast
+- Still open: Not for daily use on a phone
 - Verdict: ship-with-caveats

@@ -91,7 +91,7 @@ The two fields stay side by side, so the bracket still joins them. The box is un
 ## Tested by agents, not by people
 
 - Feel: The bracket shows at once which two answers belong together, and one press usually settles it.
-- Reached 10 of 10 goals, 2 presses on average, ease 6.7 of 7
+- Reached 10 of 10 goals, 2 presses on average, ease 6.8 of 7
 - Easy: Repairs show the value they put in, and can be undone; The quiet line under a good pair confirms the result: $3,600 is left to pay
 - Hard: When neither value can be worked out, you still pick or type one yourself; Uses a line of space under every pair, also when all is well
 - Verdict: ship

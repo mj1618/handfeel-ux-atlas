@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked feature with upgrade</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .ui-page { max-width: 944px; margin-inline: auto; width: 100%; }
+  .ui-pagehead > .ui-pagehead__title { flex: 1 1 260px; }
+  .ui-pagehead__lead { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+  .bar { position: relative; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+  .bar > i { display: block; height: 100%; min-width: 0; transition: width var(--dur-3) var(--ease-out); }
+  .bar .is-used { background: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+  .bar .is-warn { background: var(--warn); } .bar .is-bad { background: var(--bad); } .bar .is-new { background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+  @media (forced-colors: active) { .bar { border: 1px solid; } .bar > i { background: Highlight; } }
+  .ui-page { max-width: 1104px; }
+  .ui-tab .ui-icon { color: var(--text-muted); }
+  .offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-8); align-items: center; padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .offer h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; text-wrap: balance; } .offer p { margin-top: 4px; max-width: 62ch; text-wrap: pretty; } .offer .plan { color: var(--text-muted); }
+  .offer .go { display: grid; gap: var(--sp-2); justify-items: stretch; text-align: center; } .offer .go .ui-small { color: var(--text-muted); max-width: 26ch; }
+  .load { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  .load th { padding: 8px; text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); border-bottom: 1px solid var(--line-press); } .load thead th:not(:first-child) { text-align: center; }
+  .load tbody th { padding: 8px 8px 8px 0; border-color: var(--line); font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text); } .load thead th:first-child { padding-left: 0; width: 232px; }
+  .load td { height: 56px; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .cell { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 40px; padding: 0 4px; border: 0; border-radius: var(--r-md); background: linear-gradient(to top, var(--wash-3) var(--f), var(--wash-1) var(--f)); color: var(--text); font: inherit; cursor: pointer; } .cell:hover { box-shadow: inset 0 0 0 1px var(--line-press); }
+  .cell.is-over { background: color-mix(in oklab, var(--bad) 14%, var(--surface)); color: var(--bad); font-weight: var(--fw-strong); }
+  .cell--none { cursor: default; background: none; color: var(--text-muted); } .cell--none:hover { box-shadow: none; }
+  .blank .ui-skel { animation: none; background: var(--surface-2); } .blank td .ui-skel { height: 40px; border-radius: var(--r-md); background: none; border: 1px dashed var(--line-press); } .blank th .ui-skel { width: 120px; }
+  .more { padding-top: var(--sp-4); color: var(--text-muted); text-align: center; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-4); color: var(--text-muted); } .foot button { color: var(--text-muted); }
+  .tasks { padding: 0; list-style: none; } .tasks li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 6px 0; }
+  #t-load { display: grid; gap: var(--sp-6); }
+  .short { display: none; }
+  @media (max-width: 860px) { .offer { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4); } .offer .go .ui-small { max-width: none; } }
+  @media (max-width: 640px) {
+    .load thead th { padding-inline: 0; font-size: var(--fs-12); }     .load thead th:first-child { width: 34%; } .load .ui-avatar { display: none; } .load tbody th { overflow-wrap: anywhere; } .load td { padding: 4px 2px; height: 56px; } .cell { height: 44px; padding: 0; gap: 0; } .cell .ui-icon { display: none; } .load .is-far { display: none; } .full { display: none; } .short { display: inline; } .load .ui-two small { white-space: normal; } .load .ui-two > span { white-space: normal; } .blank th .ui-skel { width: 80%; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" id="me" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Office move</h1></div></header>
+  <div class="ui-tabs" role="tablist" aria-label="Office move" id="tabs">
+    <button class="ui-tab" role="tab" aria-controls="t-tasks" id="tab-tasks">Tasks</button>
+    <button class="ui-tab" role="tab" aria-controls="t-files">Files</button>
+    <button class="ui-tab" role="tab" aria-controls="t-load" id="tab-load" aria-selected="true">Workload<span id="mark"></span></button>
+  </div>
+  <div id="t-tasks" hidden><ul class="ui-list ui-list--flush" id="tasks"></ul></div>
+  <div id="t-files" hidden><ul class="ui-list ui-list--flush" id="docs"></ul></div>
+  <div id="t-load">
+    <section class="offer" id="offer" aria-labelledby="offer-t"></section>
+    <div><table class="load" id="load"></table><p class="more" id="more"></p></div>
+    <div class="foot" id="foot"><p class="ui-small">Hours come from the estimates on your tasks. A full week is 38 hours.</p><button class="ui-btn ui-btn--link ui-btn--sm" id="hide">Hide this tab</button></div>
+  </div>
+</main>
+<div class="ui-popover" id="cell" popover role="dialog" aria-labelledby="cell-t"><p class="ui-strong" id="cell-t"></p><ul class="tasks" id="cell-l"></ul></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t">Ask Imogen for Workload</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="4" autofocus></textarea></div><p class="ui-small ui-muted">Imogen also gets the price and a button that starts the free trial.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send to Imogen</button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, MONTHS } = ui.date, day = (n) => { const d = addDays(today(), n); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const num = (n) => Math.round(n).toLocaleString('en-AU'), money = (n) => ui.money(n), some = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
+const RESET = 12; // 9 January, counted from today, 28 December
+const WEEKS = ['28 Dec', '4 Jan', '11 Jan', '18 Jan', '25 Jan'];
+const TEAM = [['Priya Raghunathan', 'Designer', [30, 52, 44, 28, 20]], ['Malik Osei', 'Project manager', [24, 36, 38, 34, 30]], ['Imogen Kaur', 'Operations', [16, 22, 30, 41, 26]], ['Bartholomew Achterberg-Nakamura', 'Office and facilities', [32, 34, 50, 38, 12]], ['Ailsa McKinnon', 'Finance', [0, 18, 20, 24, 24]], ['Rosa Delacroix', 'Customer support', [38, 30, 32, 30, 32]], ['Tom Whitlock', 'Developer', [0, 38, 36, 40, 38]], ['Mei Tanaka', 'Developer', [20, 35, 38, 36, 30]], ['Joseph Adeyemi', 'Sales', [12, 26, 24, 28, 22]], ['Hannah Vogel', 'Marketing', [0, 0, 34, 36, 32]], ['Sam Petrakis', 'Customer support', [38, 32, 30, 28, 30]], ['Leila Haddad', 'Content', [8, 24, 28, 30, 26]]];
+const TASKS = [['Approve the final floor plan', 'Priya Raghunathan', '6 January'], ['Book the removalists', 'Malik Osei', '8 January'], ['Order desks and chairs', 'Bartholomew Achterberg-Nakamura', '12 January'], ['Tell customers the new address', 'Hannah Vogel', '15 January'], ['Move the internet connection', 'Tom Whitlock', '18 January']];
+const PARTS = [['Approve the final floor plan', .3], ['Signs for the new entrance', .25], ['Website relaunch, home page', .25], ['Client onboarding, templates', .2]];
+let S;
+const member = () => ['member', 'asked', 'declined'].includes(S), who = (n) => n.split(' ').map((x) => x[0]).slice(0, 2).join('');
+const cell = (p, i) => { const h = p[2][i], over = h > 38; return h ? `<button class="cell${over ? ' is-over' : ''}" style="--f:${Math.min(100, h / 38 * 100)}%" data-p="${TEAM.indexOf(p)}" data-w="${i}" aria-label="${p[0]}, week of ${WEEKS[i]}: ${h} hours${over ? `, ${h - 38} too many` : ''}">${h}<span class="full"> h</span>${over ? ui.icon('alert', 'sm') : ''}</button>` : '<span class="cell cell--none">Away</span>'; };
+function draw() {
+  const on = S === 'trial', list = on ? TEAM : TEAM.slice(0, 3), far = (i) => i === 4 ? ' class="is-far"' : '';
+  $('#mark').innerHTML = on ? '' : ` <span class="ui-badge ui-badge--outline">Business</span>`;
+  $('#load').innerHTML = `<caption class="ui-sr">Hours planned for each person, by week</caption><thead><tr><th scope="col">Person</th>${WEEKS.map((w, i) => `<th scope="col"${far(i)}>${w}</th>`).join('')}</tr></thead><tbody>${list.map((p) => `<tr><th scope="row"><span class="ui-person"><span class="ui-avatar ui-avatar--${TEAM.indexOf(p) % 6 + 1}" aria-hidden="true">${who(p[0])}</span><span class="ui-two"><span>${p[0]}</span><small class="full">${p[1]}</small></span></span></th>${WEEKS.map((w, i) => `<td${far(i)}>${cell(p, i)}</td>`).join('')}</tr>`).join('')}</tbody>${on ? '' : `<tbody class="blank" aria-hidden="true">${'<tr><th><span class="ui-skel"></span></th>' .concat(WEEKS.map((w, i) => `<td${far(i)}><span class="ui-skel"></span></td>`).join(''), '</tr>').repeat(2)}</tbody>`}`;
+  $('#more').textContent = on ? '' : 'You see 3 of your 12 people. Business shows all of them.'; $('#more').hidden = on; $('#hide').hidden = on;
+  const text = '<h2 id="offer-t" tabindex="-1">Priya has 52 hours planned next week</h2><p>Workload shows who has too much to do, week by week, while there is still time to move something.</p>';
+  $('#offer').innerHTML = on ? '<div><h2 id="offer-t" tabindex="-1">Workload is on until 11 January</h2><p>14 days left in your free trial of Business. After that you are back on Pro, and nothing you planned is lost.</p></div><div class="go"><button class="ui-btn ui-btn--primary" id="keep">Keep Business for $78.00 a month</button></div>'
+    : S === 'asked' ? `<div>${text}<p class="plan">Part of the Business plan. Imogen Kaur decides about the plan.</p></div><div class="go"><button class="ui-btn ui-btn--done" aria-disabled="true"><i data-ui-icon="check"></i>Imogen was asked today</button><button class="ui-btn ui-btn--link ui-btn--sm" id="back">Take it back</button></div>`
+    : S === 'declined' ? `<div>${text}<p class="plan">Imogen said not now on 14 December: “Let us look at it again after the move.”</p></div><div class="go"><button class="ui-btn" disabled>Ask Imogen</button><p class="ui-small">You can ask again from 14 January</p></div>`
+    : member() ? `<div>${text}<p class="plan">Part of the Business plan. Imogen Kaur decides about the plan.</p></div><div class="go"><button class="ui-btn ui-btn--primary" data-ui-dialog="ask">Ask Imogen to turn it on</button></div>`
+    : `<div>${text}<p class="plan">Part of Business, $78.00 a month. You pay $48.00 for Pro now. <a class="ui-link" href="#plans">Compare plans</a></p></div><div class="go"><button class="ui-btn ui-btn--primary" id="try">Try it free for 14 days</button><p class="ui-small">No card needed. It ends by itself on 11 January.</p></div>`;
+  const me = $('#me'); me.textContent = member() ? 'MO' : 'IK'; me.className = `ui-avatar ui-avatar--${member() ? 2 : 3}`; me.setAttribute('aria-label', `Signed in as ${member() ? 'Malik Osei' : 'Imogen Kaur'}`);
+}
+$('#tasks').innerHTML = TASKS.map(([t, p, d]) => `<li><a class="ui-list__row" href="#task"><span class="ui-two"><span>${t}</span><small>${p}</small></span><span class="ui-list__end ui-small ui-muted">${d}</span></a></li>`).join('');
+$('#docs').innerHTML = [['Moving day checklist.docx', '12 KB'], ['Lease agreement signed.pdf', '4 MB'], ['Furniture inventory.xlsx', '86 KB']].map(([t, z]) => `<li><a class="ui-list__row" href="#file"><i data-ui-icon="file"></i><span class="ui-two"><span>${t}</span></span><span class="ui-list__end ui-small ui-muted">${z}</span></a></li>`).join('');
+document.addEventListener('ui:state', () => { S = ui.state; draw(); });
+$('#ask').addEventListener('ui:open', () => { $('#msg').value = 'Priya has 52 hours planned next week and I only saw it by chance. Could we try Workload? The trial is free for 14 days.'; });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.p) {
+    const p = TEAM[b.dataset.p], h = p[2][b.dataset.w], over = h - 38; let rest = h; const parts = PARTS.map(([t, s], i) => { const n = i === 3 ? rest : Math.round(h * s); rest -= n; return [t, n]; });
+    $('#cell-t').textContent = `${p[0]}, week of ${WEEKS[b.dataset.w]}`; $('#cell-l').innerHTML = parts.map(([t, n]) => `<li><span>${t}</span><span class="ui-num">${n} h</span></li>`).join('') + `<li class="ui-strong"><span>${over > 0 ? `${over} hours too many` : `${-over} hours free`}</span><span class="ui-num">${h} h</span></li>`; ui.show($('#cell'), b);
+  }
+  if (b.id === 'try' && !b.hasAttribute('aria-busy')) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { S = 'trial'; draw(); $('#offer-t').focus(); ui.toast('Workload is on for everybody in Harrow and Finch', { kind: 'good' }); }, 600); }
+  if (b.id === 'send') { S = 'asked'; ui.close('ask'); draw(); $('#offer-t').focus(); ui.toast('Sent to Imogen. You hear from us when she answers', { kind: 'good' }); }
+  if (b.id === 'back') { S = 'member'; draw(); $('#offer [data-ui-dialog]').focus(); ui.say('Your request was taken back'); }
+  if (b.id === 'keep') { b.outerHTML = `<button class="ui-btn ui-btn--done" aria-disabled="true">${ui.icon('check')}Business stays on</button>`; $('#offer p').textContent = 'The first $78.00 is charged on 11 January, when the trial ends. Until then you can change your mind.'; $('#offer-t').textContent = 'Workload is yours to keep'; $('#offer-t').focus(); }
+  if (b.id === 'hide') { $('#tab-tasks').click(); $('#tab-load').hidden = true; $('#tab-tasks').focus(); ui.toast('Workload is hidden for you. It is under Settings, Tabs', { action: 'Undo', ms: 10000, onAction() { $('#tab-load').hidden = false; $('#tab-load').click(); } }); }
+});
+</script>
+</body>
+</html>

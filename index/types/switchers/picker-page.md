@@ -3,7 +3,7 @@
 
 After sign-in, a full page asks which company to open.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: The first page after sign-in for people with several workspaces, and for links that do not say which one.
@@ -88,9 +88,9 @@ The same page at full width with the whole list, no scrolling box. In the app a 
 
 ## Tested by agents, not by people
 
-- Feel: A clear start: large rows, nothing else to do. Later it is a detour, because every change ends on Home.
-- Reached 10 of 10 goals, 1.4 presses on average, ease 6 of 7
-- Easy: Nobody starts in the wrong company without having pressed it; An invitation and the login are on the same page
-- Hard: Changing in the middle of work loses the page you were on
-- Still open: Open the last company straight away next time cannot be tried in the demo: there is no next sign-in
+- Feel: A clear start: large rows and nothing else to do. Later it is a detour, because every change ends on Home.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 5.8 of 7
+- Easy: One press at sign-in, with town and last visit in view; Search, arrows and Enter work without the mouse
+- Hard: Changing in the middle of work loses the page you were on; Join enters at once, without saying what you will be able to do there
+- Still open: Open the last company straight away next time has no effect in the demo: there is no next sign-in
 - Verdict: ship

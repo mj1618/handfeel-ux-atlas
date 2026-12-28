@@ -3,7 +3,7 @@
 
 Press the company name, pick another, and stay on the same page.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to about ten workspaces that people change a few times a day or less.
@@ -86,6 +86,7 @@ The name sits in the top bar with its arrow. The list comes up as a sheet from t
 ## Also consider
 
 - [Searchable workspace switcher](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/find-among-many.md): Type two letters to find one of many companies, or pick a starred or recent one.
+- [Switcher with All workspaces](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
 - [Workspace rail](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/workspace-rail.md): All your companies stay in a strip at the left, with a count of what is new in each.
 - [Workspace picker page](https://mj1618.github.io/handfeel-ui-library/index/types/switchers/picker-page.md): After sign-in, a full page asks which company to open.
 - [Breadcrumbs with dropdowns](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding/breadcrumb-dropdowns.md) in Breadcrumbs and page contents: Each level has a menu, so you can switch customer and stay on the same page.
@@ -93,7 +94,7 @@ The name sits in the top bar with its arrow. The list comes up as a sheet from t
 ## Tested by agents, not by people
 
 - Feel: The least surprising of all. The name says where you are, and the same page opens in the other company.
-- Reached 10 of 10 goals, 1.8 presses on average, ease 6.6 of 7
-- Easy: The name is always there, and it is the thing to press; Same page after the change; A draft stays behind and one press leads back to it
-- Hard: Nothing shows that another company has news; In the sidebar a long name is cut off. The line above the page title has it in full
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.8 of 7
+- Easy: The company name is always there, and it is the thing to press; You stay on the same page; A draft stays behind, and one press leads back to it
+- Hard: Nothing shows that another company has news; A very long name is cut off on the button. The line above the title has it in full
 - Verdict: ship

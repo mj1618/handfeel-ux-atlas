@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - What the law asks you to keep is named with its time: “Invoices, kept for 7 years by law”
 - Paid plan: stop it first, in the same place, and say what is paid back
 - The copy link works for 7 days and asks for sign-in or the email address
+- The copy row keeps its height while the copy is made, so the buttons below do not move under the finger
 
 ## States
 
@@ -90,8 +91,8 @@ The two lists stand one below the other, deleted first. Buttons are full width, 
 
 ## Tested by agents, not by people
 
-- Feel: Honest and unhurried. The date is always named, and going back is one press.
-- Reached 9 of 9 goals, 2.1 presses on average, ease 6.2 of 7
-- Easy: What stays with the store is said before the password; A copy can still be made on the last screen
-- Hard: The way out is three screens, also for somebody who is quite sure
+- Feel: Straight about what goes, what stays and until when. Nothing begs you to remain.
+- Reached 2 of 10 goals, 0.8 presses on average, ease 2 of 7
+- Easy: The copy is offered before the button to delete; The last screen gives the date, and one button to keep the account
+- Hard: You wait for the copy, or trust that it comes by email
 - Verdict: ship

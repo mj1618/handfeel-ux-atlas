@@ -17,11 +17,11 @@
   .lc-new { height: 44px; padding: 0 16px !important; border-radius: 22px; background: var(--surface-2) !important; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
   .lc-new[hidden], .lc-said[hidden] { display: none; }
   .lc-said { margin: 0; max-width: 560px; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--good); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .lc-list { position: relative; overflow: hidden; margin: 0 28px; }
-  .lc-in { position: relative; transition: transform var(--dur-2) var(--ease-out); padding-top: 2px; }
+  .lc-list { position: relative; overflow: hidden; margin: 0 28px; scroll-padding: 44px 0 4px; overflow-anchor: none; }
+  .lc-in { position: relative; padding-top: 2px; }
   .lc-group { display: flex; align-items: baseline; gap: 10px; height: 40px; padding: 9px 14px 0; font-size: 17px; font-weight: 650; }
   .lc-group span { color: var(--text-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
-  .lc-pin { position: absolute; z-index: 2; left: 0; right: 0; top: 0; background: var(--bg); }
+  .lc-pin { position: sticky; z-index: 2; top: 0; margin-bottom: -40px; background: var(--bg); } .lc-pin[hidden] { display: flex; visibility: hidden; }
   .lc-row { width: 100%; height: 68px; padding: 0 16px 0 14px !important; display: grid; grid-template-columns: 46px 1fr auto; gap: 14px; align-items: center; border-radius: 12px; }
   .lc-row b { display: block; font-size: 19px; line-height: 24px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lc-row small { display: block; font-size: 16px; line-height: 21px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -39,12 +39,12 @@
   .lc kbd.sh { border-radius: 8px 8px 4px 4px; }
   .lc-skel { height: 48px; margin: 10px 14px; border-radius: 12px; background: var(--surface-2); }
   .lc-dim { position: absolute; z-index: 5; inset: 0 0 60px; background: color-mix(in oklab, var(--bg) 65%, transparent); display: grid; place-items: center end; } .lc-dim[hidden] { display: none; }
-  .lc-menu { width: 400px; height: 100%; background: var(--surface); box-shadow: var(--shadow); padding: 34px 24px; animation: lc-in var(--dur-2) var(--ease-out); overflow: hidden; }
+  .lc-menu { width: 400px; height: 100%; background: var(--surface); box-shadow: var(--shadow); padding: 24px; animation: lc-in var(--dur-2) var(--ease-out); overflow: hidden; }
   @keyframes lc-in { from { transform: translateX(60px); opacity: 0; } }
   .lc-menu h2 { margin: 14px 14px 4px; font-size: 26px; line-height: 32px; overflow-wrap: anywhere; } .lc-menu p { margin: 0 14px 20px; font-size: 17px; line-height: 24px; color: var(--text-muted); }
   .lc-menu .lc-face { width: 72px; height: 72px; font-size: 30px; margin-left: 14px; }
   .lc-menu button { width: 100%; height: 56px; padding: 0 14px; border-radius: 12px; font-size: 19px; font-weight: 550; }
-  @media (prefers-reduced-motion: reduce) { .lc-in { transition: none; } .lc-menu, .lc-row.is-bump { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .lc-menu, .lc-row.is-bump { animation: none; } }
 </style>
 <main class="lc" id="lc">
   <header class="lc-top"><h1>Friends</h1><p class="lc-said" id="said" aria-hidden="true" hidden></p><button class="lc-new" id="new" tabindex="-1" hidden></button></header>
@@ -83,14 +83,14 @@ Leo Rivera|3|Online last month|
 Mina Tran|3|Online last month|
 Noah Bennett|3|Online last month|
 Ruth Farrow|3|Online 3 months ago|
-Sam Archer|3|Online 5 months ago|`.split('\n').map((l, i) => { const [name, g, doing, join] = l.split('|'); return { id: i, name, g: +g, doing, join: !!join, sent: '' }; });
+Sam Archer|3|Online 5 months ago|`.split('\n').map((l, i) => { const [name, g, doing, join] = l.split('|'); return { id: i, name, g: +g, doing, join: !!join, sent: '', asked: false, fresh: false }; });
 const G = ['Friend requests', 'Playing now', 'Online', 'Offline', 'Players you met'];
 const $ = (id) => document.getElementById(id);
 let cur = 1, menu = -1, recent = '', y = 0, waiting = false, opened = null, k0 = 0, changed = 0, saidT = 0;
 const face = (f) => `<span class="lc-face" style="background:var(--c${f.id % 6 + 1})" aria-hidden="true">${f.name[0]}</span>`;
 /* Rows are friends plus, in the last group, one row that says how loading went. */
 const rows = () => { const r = [...F].sort((a, b) => a.g - b.g || a.id - b.id); r.push({ id: 99, g: 4, note: recent || 'load' }); return r; };
-const main = (f) => f.note ? (f.note === 'error' ? 'Try again' : '') : f.sent ? 'Take back' : f.g === 0 ? 'Accept' : f.join ? 'Join' : f.g < 3 ? 'Invite' : '';
+const main = (f) => f.note ? (f.note === 'error' ? 'Try again' : '') : f.sent || f.fresh ? 'Take back' : f.g === 0 ? 'Accept' : f.join ? 'Join' : f.g < 3 ? 'Invite' : '';
 const end = (f) => f.sent || (f.join ? 'Can be joined' : '');
 /* What just happened, in words, where the eye already goes for news. */
 function tell(t) { clearTimeout(saidT); $('said').textContent = t; $('said').hidden = false; hf.announce(t); saidT = setTimeout(() => { $('said').hidden = true; }, 5000); }
@@ -105,21 +105,50 @@ function paint() {
       ? `<button class="lc-row lc-off" tabindex="-1" data-r="${r.indexOf(f)}"><span class="lc-face" aria-hidden="true">${f.note === 'none' ? '0' : '!'}</span><span><b>${f.note === 'none' ? 'Nobody new this week' : f.note === 'error' ? 'This part did not load' : ''}</b><small>${f.note === 'none' ? 'People from online games show up here for 7 days' : 'No answer from the server. Your friends are not affected'}</small></span><em></em></button>`
       : `<button class="lc-row${f.g === 3 ? ' lc-off' : ''}" tabindex="-1" data-r="${r.indexOf(f)}">${face(f)}<span><b>${f.name}</b><small>${f.doing}</small></span><em class="${f.sent || f.join ? 'good' : ''}">${end(f)}</em></button>`).join('');
   });
-  $('in').innerHTML = html; focus();
+  $('in').innerHTML = html;
+  /* A little room at the end, so that the last page also starts with a whole row. */
+  $('in').style.paddingBottom = ''; const last = [...$('in').querySelectorAll('.lc-row')].map((e) => e.offsetTop - 44).find((t) => t >= reach()); $('in').style.paddingBottom = `${Math.max(0, (last ?? 0) - reach())}px`;
+  focus();
 }
+/* Our own short glide: the browser's smooth scrolling falls far behind when the stick is held. `mine` is the last position we set. */
+let mine = 0, frame = 0;
+const foreign = () => Math.abs($('view').scrollTop - mine) > 2;
+function put(top) { $('view').scrollTop = top; mine = $('view').scrollTop; }
+function glide(to, now) {
+  cancelAnimationFrame(frame); const from = $('view').scrollTop, t0 = performance.now(); mine = from;
+  if (now || hf.reducedMotion || Math.abs(to - from) < 1) return put(to);
+  const next = (t) => { if (foreign()) return; const p = Math.min(1, Math.max(0, t - t0) / 200); put(from + (to - from) * (1 - (1 - p) ** 3)); if (p < 1) frame = requestAnimationFrame(next); };
+  frame = requestAnimationFrame(next);
+}
+const reach = () => $('view').scrollHeight - $('view').clientHeight;
 function focus(real = true) {
   document.querySelectorAll('.is-focus').forEach((e) => e.classList.remove('is-focus'));
   if (menu >= 0) { const b = $('dim').querySelectorAll('button')[menu]; b.classList.add('is-focus'); if (!hf.preview) b.focus({ preventScroll: true }); return legend(); }
-  const all = $('in').querySelectorAll('.lc-row'); cur = Math.max(0, Math.min(cur, all.length - 1));
-  const b = all[cur], h = $('view').clientHeight, inner = $('in').scrollHeight;
+  const all = [...$('in').querySelectorAll('.lc-row')]; cur = Math.max(0, Math.min(cur, all.length - 1));
+  const b = all[cur], h = $('view').clientHeight;
+  F.forEach((f) => { if (f !== rows()[cur]) f.fresh = false; });
   b.classList.add('is-focus'); if (real && !hf.preview) b.focus({ preventScroll: true });
-  /* Keep two rows of what comes next in sight, and leave room for the pinned heading. */
-  y = Math.max(0, Math.min(inner - h, Math.min(Math.max(y, b.offsetTop + 68 + 80 - h), b.offsetTop - 44 - (cur && rows()[cur - 1].g === rows()[cur].g ? 40 : 0))));
-  if (cur === 0) y = 0;
-  $('in').style.transform = `translateY(${-y}px)`;
-  let head = null; $('in').querySelectorAll('.lc-group').forEach((g) => { if (g.offsetTop <= y + 6) head = g; }); $('pin').innerHTML = head ? head.innerHTML : ''; $('pin').hidden = !head;
+  /* Keep a row of what comes next in sight, and stop where a whole row stands under the heading, never half of one. */
+  const stops = all.map((e) => Math.max(0, e.offsetTop - 44)), low = b.offsetTop + 68 + 80 - h, high = cur ? stops[cur - 1] : 0;
+  y = Math.min(Math.max(y, low), high); y = stops.find((t) => t >= y) ?? high;
+  y = Math.max(0, Math.min(y, reach()));
+  glide(y);
+  pin(y);
   if (rows()[cur].g === 4 || cur > all.length - 4) meet();
   legend();
+}
+function pin(top) { let head = null; $('in').querySelectorAll('.lc-group').forEach((g) => { if (g.offsetTop <= top + 6) head = g; }); $('pin').innerHTML = head ? head.innerHTML : ''; $('pin').hidden = !head; }
+/* The list has one position, the browser's own. When something else scrolls it (find in page, a screen reader), the selection
+   goes along to the row in the middle, so it is never off the screen and the next press starts from what is in sight. */
+function settle() {
+  if (menu >= 0 || !foreign()) return; const v = $('view'), all = [...$('in').querySelectorAll('.lc-row')], seen = (e) => e.offsetTop >= v.scrollTop + 38 && e.offsetTop + 68 <= v.scrollTop + v.clientHeight + 2;
+  if (!all[cur] || seen(all[cur])) return;
+  mine = v.scrollTop; const mid = v.scrollTop + 20 + v.clientHeight / 2, off = (e) => Math.abs(e.offsetTop + 34 - mid); y = v.scrollTop;
+  cur = all.reduce((best, e, i) => (off(e) < off(all[best]) ? i : best), 0);
+  document.querySelectorAll('.is-focus').forEach((e) => e.classList.remove('is-focus')); all[cur].classList.add('is-focus');
+  F.forEach((f) => { f.fresh = false; });
+  if (!hf.preview && $('lc').contains(document.activeElement)) all[cur].focus({ preventScroll: true });
+  pin(y); legend();
 }
 function legend() {
   const f = rows()[cur], a = menu >= 0 ? [['a', 'A', 'Choose'], ['b', 'B', 'Back']] : [['a', 'A', f.note ? main(f) : 'Open'], ['x', 'X', f.note ? '' : main(f)], ['lr', 'L', cur ? 'Previous group' : ''], ['rr', 'R', f.g < 4 ? 'Next group' : '']];
@@ -134,20 +163,24 @@ function doMain() {
   const f = rows()[cur], what = main(f); if (!what) return;
   $('said').hidden = true;
   if (f.note) return meet(true);
-  if (what === 'Accept') { f.g = 2; f.doing = 'On the home screen'; cur = rows().indexOf(f); f.sent = ''; changed = Date.now(); tell(`${f.name} is now your friend`); paint(); return; }
+  if (what === 'Accept') { f.g = 2; f.doing = 'On the home screen'; f.asked = f.fresh = true; cur = rows().indexOf(f); changed = Date.now(); tell(`${f.name} is now your friend`); paint(); return; }
+  if (f.fresh) return refuse(f);
   f.sent = f.sent ? '' : f.join ? 'Asked to join' : 'Invited';
   hf.announce(f.sent ? `${f.sent}: ${f.name}` : `Taken back: ${f.name}`); paint();
 }
+/* Taking back an accepted request. On X until you leave the row, after that in the panel. */
+function refuse(f) { f.g = 0; f.doing = 'Wants to be your friend'; f.sent = ''; f.asked = f.fresh = false; cur = rows().indexOf(f); changed = Date.now(); tell(`${f.name} is a request again`); paint(); }
+const BACK = 'Back to requests';
 function openMenu() {
-  const f = rows()[cur]; if (f.note) return doMain(); opened = f; menu = 0; changed = Date.now();
-  $('dim').hidden = false;
-  $('dim').innerHTML = `<section class="lc-menu" role="dialog" aria-modal="true" aria-label="${f.name}">${face(f)}<h2>${f.name}</h2><p>${f.doing}</p>${[main(f), 'Send a message', 'See profile', 'Close'].filter(Boolean).map((t) => `<button tabindex="-1">${t}</button>`).join('')}</section>`;
+  const f = rows()[cur]; if (f.note) return doMain(); f.fresh = false; opened = f; menu = 0; changed = Date.now();
+  $('dim').hidden = false; $('view').inert = document.querySelector('.lc-top').inert = true;
+  $('dim').innerHTML = `<section class="lc-menu" role="dialog" aria-modal="true" aria-label="${f.name}">${face(f)}<h2>${f.name}</h2><p>${f.doing}</p>${[main(f), f.asked ? BACK : '', 'Send a message', 'See profile', 'Close'].filter(Boolean).map((t) => `<button tabindex="-1">${t}</button>`).join('')}</section>`;
   focus();
 }
-function closeMenu() { menu = -1; $('dim').hidden = true; focus(); }
+function closeMenu() { menu = -1; changed = Date.now(); $('dim').hidden = true; $('view').inert = document.querySelector('.lc-top').inert = false; focus(); }
 function choose() {
   const t = $('dim').querySelectorAll('button')[menu].textContent; const has = main(opened); 
-  closeMenu(); if (t === has) doMain(); else if (t !== 'Close') tell(t === 'See profile' ? `Opening the profile of ${opened.name}` : `Opening the chat with ${opened.name}`);
+  closeMenu(); if (t === BACK) refuse(opened); else if (t === has) doMain(); else if (t !== 'Close') tell(t === 'See profile' ? `Opening the profile of ${opened.name}` : `Opening the chat with ${opened.name}`);
 }
 function jump(d) {
   const r = rows(), g = r[cur].g; let i;
@@ -156,21 +189,35 @@ function jump(d) {
   if (i >= 0) { cur = i; y = 1e6; focus(); hf.announce(G[r[i].g]); }
 }
 function arrive() { if (waiting || F[13].g !== 3) return; waiting = true; $('new').hidden = false; $('new').innerHTML = '<kbd>Y</kbd>1 more friend is online'; hf.announce('1 more friend is online'); }
-function update() { if (!waiting) return; waiting = false; $('new').hidden = true; const keep = rows()[cur]; F[13].g = 2; F[13].doing = 'On the home screen'; paint(); cur = Math.max(0, rows().findIndex((f) => f.id === keep.id)); focus(); tell(`${F[13].name} is online`); }
+function update() {
+  if (!waiting) return; waiting = false; $('new').hidden = true; const keep = rows()[cur], row = () => $('in').querySelectorAll('.lc-row')[cur], from = row().offsetTop - y;
+  F[13].g = 2; F[13].doing = 'On the home screen'; cur = Math.max(0, rows().findIndex((f) => f.id === keep.id)); paint();
+  /* The row keeps its height on the screen as well as the selection. */
+  if (keep.id !== 13) { y = Math.max(0, Math.min(row().offsetTop - from, reach())); glide(y, true); pin(y); }
+  tell(`${F[13].name} is online`);
+}
 function press(k) {
   if (menu >= 0) { const n = $('dim').querySelectorAll('button').length; if (k === 'ArrowDown') menu = Math.min(n - 1, menu + 1); else if (k === 'ArrowUp') menu = Math.max(0, menu - 1); else if (k === 'Enter') return tooSoon() ? undefined : choose(); else if (k === 'Escape') return closeMenu(); return focus(); }
   if (k === 'ArrowDown' || k === 'ArrowUp') { const to = cur + (k === 'ArrowDown' ? 1 : -1); if (to < 0 || to >= rows().length) { const b = document.querySelector('.is-focus'); b.classList.remove('is-bump'); void b.offsetWidth; b.classList.add('is-bump'); return; } cur = to; focus(); }
   else if (k === 'e' || k === 'PageDown') jump(1); else if (k === 'q' || k === 'PageUp') jump(-1);
-  else if (k === 'x') { if (!tooSoon()) doMain(); } else if (k === 'y') update(); else if (k === 'Enter') openMenu();
+  else if (k === 'x') { if (!tooSoon()) doMain(); } else if (k === 'y') update(); else if (k === 'Enter') { if (!tooSoon()) openMenu(); }
 }
 addEventListener('keydown', (e) => { if (/^(Arrow|Page|Enter|Escape|[qexy]$|Tab)/.test(e.key) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); if (e.repeat && !e.key.startsWith('Arrow')) return; press(e.key === 'Tab' ? (e.shiftKey ? 'ArrowUp' : 'ArrowDown') : e.key); } });
 $('lc').addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) { if (e.target === $('dim')) closeMenu(); return; }
+  const b = e.target.closest('button'); if (!b) { if (e.target === $('dim')) { if (!tooSoon()) closeMenu(); } else focus(); return; }
   if (b.id === 'new') return update();
-  if (b.dataset.k) return press({ a: 'Enter', b: 'Escape', x: 'x', lr: 'q', rr: 'e' }[b.dataset.k]);
+  if (b.dataset.k) { if (!tooSoon()) press({ a: 'Enter', b: 'Escape', x: 'x', lr: 'q', rr: 'e' }[b.dataset.k]); return focus(); }
   if (menu >= 0) { menu = [...$('dim').querySelectorAll('button')].indexOf(b); return tooSoon() ? undefined : choose(); }
+  if (tooSoon()) return focus();
   cur = +b.dataset.r; focus(); openMenu();
 });
+/* A screen reader can put the focus on any row or choice. The frame and A go with it. */
+$('lc').addEventListener('focusin', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (menu >= 0) { const i = [...$('dim').querySelectorAll('button')].indexOf(b); if (i >= 0 && i !== menu) { menu = i; focus(); } }
+  else if (b.dataset.r && +b.dataset.r !== cur) { cur = +b.dataset.r; focus(); }
+});
+let still = 0; $('view').addEventListener('scroll', () => { if (!foreign()) return; cancelAnimationFrame(frame); clearTimeout(still); still = setTimeout(settle, 120); });
 /* Wheel and finger move the list by whole rows. */
 let turn = 0, drag = null;
 $('view').addEventListener('wheel', (e) => { e.preventDefault(); turn += e.deltaY; while (Math.abs(turn) >= 60) { press(turn > 0 ? 'ArrowDown' : 'ArrowUp'); turn -= Math.sign(turn) * 60; } }, { passive: false });

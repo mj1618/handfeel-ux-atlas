@@ -35,10 +35,10 @@ Rebuild it with the product's own components.
 
 - Everything in the board works as in the Kanban board: drag, keys, menu, Undo
 - Rows sent with the button go to the end of To do, in backlog order. Dragged rows land where they are dropped
-- After a press on the arrow, the next one is ignored for half a second, so a double-click does not send the next row too
+- After a press on the arrow, mouse and touch are ignored on the rows for half a second, so a double-click neither sends nor opens the next one
 - Dragging several shows their number on the card you hold
 - Shift and a tick select everything in between
-- Search only filters the backlog. The board does not change
+- Search only filters the backlog. The board does not change. Adding a task that the search would hide clears the search, so what you wrote is seen
 - Ticks are cleared once the rows have moved
 - A card dragged from the board onto the panel goes back to the backlog, at the place it is dropped
 

@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Checkouts, sign-ups and bookings in countries with good address data
 - Avoid when: Most of your addresses are new, rural or have no street, or you cannot pay per search
 - Gains: Three or four presses instead of four typed fields; Spelling, town and postcode come out right; People still see and can correct every field
-- Costs: Needs a paid address service, with a price per search; Flat numbers are often missing from the data; A wrong pick fills four fields at once
+- Costs: Needs a paid address service, with a price per search; A new building is not in the data, and then it is a form again; A wrong pick fills four fields at once
 - Seen in: Shopify checkout, Stripe Address Element, ServiceM8
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/search-then-check.html (add `?state=empty`, `?state=flats`, `?state=filled`, `?state=not-found`, `?state=unavailable`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/search-then-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/search-then-check-phone.jpg)
@@ -27,8 +27,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Type 14 mill in the address field: the list opens
 2. Pick a house: address, town and postcode fill in and the list closes
-3. Pick a building with flats: the same list now shows the flats, with a back row on top. Pick Flat 5: everything fills in, the flat too
-4. My flat is not listed: the rest fills in and the cursor goes to the flat field
+3. Pick a building with flats: the field now says 14 Mill Lane, and the same list shows its flats, with a back row on top. Type 5 or press Flat 5: everything fills in, the flat too
+4. A flat that is not listed: type its number and take Use “Flat 12”, it is not listed. Or press My flat is not listed, and the cursor goes to the flat field
 5. Enter the address manually: the list closes, the typed text stays, the cursor goes to the next empty field
 6. Undo puts back what was in the fields before
 
@@ -38,8 +38,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Only addresses of the chosen country
 - Order: best match first, and among equals the nearest to the person or the shop. Never alphabetical
 - Every typed word has to start a word of the address. If nothing fits, one wrong letter per word is allowed: 14 mlil finds Mill Lane
-- A flat typed first, Flat 5, 14 mill lane, is taken off for the search and put into the flat field. It is never lost
-- A pick never empties a flat field that was filled by hand
+- A flat typed first, flat 5 14 mill lane, is taken off for the search. The row then reads Flat 5, 14 Mill Lane, and one press fills in everything
+- Inside a building, typing searches only its flats. Taking away the comma after the street goes back to the streets
+- A pick never empties a flat field that was filled by hand. It does clear the flat that an earlier pick put there, so Flat 5 does not travel to the next address
 - Choosing manual entry after an earlier pick clears what that pick filled in, unless somebody changed it
 - No row is chosen at first, so Enter does not take an address nobody looked at
 - The list stays closed after a pick until somebody types again
@@ -50,7 +51,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Empty: a plain address form with a search icon in the first field
 - Results: up to five rows plus Enter the address manually
-- Flats: a back row with the building, then its flats, then My flat is not listed
+- Flats: a back row with the building, then its flats, then My flat is not listed. Nothing fits: Use “Flat 12”, it is not listed
 - Filled in: four fields and the line with Undo
 - No match: No match. New buildings can take a few months to show up here. And the manual row
 - Service down: Suggestions are not available right now. Your typing is kept. And the manual row
@@ -59,13 +60,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Down, Up: move through the rows, round at the ends
 - Enter: take the row, or open its flats
-- Left or Escape inside the flats: back to the buildings
+- Escape inside the flats, or Left before anything is typed: back to the buildings, with the first text
 - Escape in the list: close it, keep the text
 - Tab: leave the field and close the list
 
 ## On a phone
 
-The same list under the field, rows 56 px high. Scroll the field to the top of the screen when it gets focus, so three rows show above the keyboard. The list may cover the fields below, never the field itself.
+The same list under the field, rows 56 px high. The list may cover the fields below, never the field itself. In your product also scroll the field to the top of the screen on focus, so three rows show above the keyboard. The demo does not do that.
 
 ## Accessibility
 

@@ -98,13 +98,14 @@
     <header class="head"><h1>Shipping prices that don’t lose you money</h1><p class="facts"><span>Shop Sessions, no. 21</span><span>With Malik Osei</span><span>26 November 2026</span><span id="sum"></span></p></header>
     <div class="ui-alert ui-alert--info note" id="shared" hidden><i data-ui-icon="link"></i><div class="ui-alert__body"><p class="ui-alert__title">Hannah Cole sent you this part</p><p id="shared-p"></p></div></div>
     <ol class="parts" id="parts"></ol>
+    <div class="ui-empty" id="whole" hidden><h3>This session has no parts</h3><p>Nobody has split it up. It plays from start to end.</p></div>
     <button class="ui-btn rest" type="button" id="rest">Show all 8 parts</button>
   </div>
   <aside class="side" aria-label="Player and details"><div class="stick">
     <div id="player"></div>
-    <div class="foot"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="one"><span>Stop after each part</span></label><button class="ui-btn ui-btn--sm" type="button" data-save aria-pressed="false"><i data-ui-icon="bookmark"></i><span>Save</span></button></div>
+    <div class="foot"><label class="ui-choice" id="one-l"><input class="ui-switch" type="checkbox" role="switch" id="one"><span>Stop after each part</span></label><button class="ui-btn ui-btn--sm" type="button" data-save aria-pressed="false"><i data-ui-icon="bookmark"></i><span>Save</span></button></div>
     <p id="about"></p>
-    <div class="up"><small>Next session</small><a class="ui-link" href="#x" data-away id="after"></a></div>
+    <div class="up" id="up"><small>Next session</small><a class="ui-link" href="#x" id="after"></a></div>
   </div></aside>
 </main>
 <script>
@@ -182,7 +183,7 @@ P: Let us finish with three things you can do this week. Malik?
 M: One. Take ten parcels and write down the four costs. Postage, box, time and mistakes. It takes about an hour.
 M: Two. Take your average order, add a quarter, and make that your amount for free shipping. Then check that you still earn something.
 M: Three. Put the line on your product page. Price, and free over how much.
-P: The sheet Malik uses is under this recording. Copy it and put in your own numbers.
+P: The sheet Malik uses is with our templates. Copy it and put in your own numbers.
 P: Next time we talk about photos you can take with your phone. Malik, thank you.
 M: Thank you. Go and weigh something.
 `;
@@ -271,7 +272,7 @@ const SLIDES = {
   todo: (b) => T(70, 128, 46, 'This week', 'b') + [['Weigh ten parcels', 'Postage, box, time, mistakes', .13], ['Set your amount', 'Average order plus a quarter', .31], ['Add the line', 'Price, and free over how much', .51]].map((r, i) => on(b, r[2], `<circle class="f1" cx="98" cy="${222 + i * 128}" r="28"/><path class="tick" d="M85 ${222 + i * 128}l9 9 17-19"/>` + T(150, 220 + i * 128, 40, r[0], 'b') + T(150, 260 + i * 128, 27, r[1], 'm'))).join('')
 };
 const partAt = (t) => PARTS[Math.max(0, PARTS.findLastIndex((p) => t >= p.at))];
-const cueAt = (t) => CUES[Math.max(0, CUES.findLastIndex((c) => t >= c.at - .05))];
+const cueAt = (t) => { const c = CUES[Math.max(0, CUES.findLastIndex((x) => t >= x.at - .05))], p = partAt(t).i; return c.part < p ? CUES.find((x) => x.part === p) : c; }; /* the first second of a part belongs to it already */
 const slide = (t) => { const p = partAt(t); return SLIDES[p.slide]((t - p.at) / (p.end - p.at)); };
 const speaker = (who, mouth, shut) => `<rect class="room" x="820" width="460" height="720"/><path class="wall" d="M820 470H1280V720H820Z"/><path class="shelf" d="M862 168H1238v10H862zM884 96h22v72h-22zM910 108h18v60h-18zM932 90h24v78h-24zM1160 118h52v50h-52z"/><g transform="translate(850 196) scale(1)">${person(WHO[who].look, mouth, shut)}</g><rect class="tag" x="844" y="24" width="${WHO[who].name.length * 12.6 + 36}" height="46" rx="8"/><text x="861" y="55" font-size="26" class="tagt">${WHO[who].name}</text>`;
 /* A still from our recording, or the title picture of another session. */
@@ -348,7 +349,7 @@ function Player(root, o = {}) {
     segs.innerHTML = ps.map((p) => `<i style="flex:${p.end - p.at}" data-a="${p.at}" data-b="${p.end}"></i>`).join(''); $('.pl-time span', root).textContent = ` / ${fmt(P.sec)}`; paint();
   }
   const actions = { play: P.toggle, back: () => P.seek(P.t - 10), fwd: () => P.seek(P.t + 10), mute: P.mute, cc: () => P.setCaptions(!P.captions), full: P.full };
-  root.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b && actions[b.dataset.p]) actions[b.dataset.p](); if (e.target.closest('.pl-hit')) P.toggle(); });
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b && actions[b.dataset.p]) actions[b.dataset.p](); if (e.target.closest('.pl-hit') && e.detail < 2) P.toggle(); }); /* a double press is one press */
   range.addEventListener('input', () => P.seek(+range.value));
   range.addEventListener('keydown', (e) => { const by = { ArrowLeft: -5, ArrowRight: 5, PageDown: -30, PageUp: 30 }[e.key]; if (by && !e.altKey) { e.preventDefault(); P.seek(P.t + by); } if (e.key === ' ') { e.preventDefault(); P.toggle(); } });
   const line = $('.pl-line', root);
@@ -370,7 +371,7 @@ function Player(root, o = {}) {
   $('#speeds').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) P.setRate(+b.dataset.r); });
   P.step = (d) => { const ps = parts(); if (!ps.length) return; const i = partAt(P.t).i; P.seek(d < 0 && P.t - ps[i].at > 3 ? ps[i].at : (ps[i + d] ?? ps[i]).at); };
   document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=range]), textarea, select, dialog, [popover], [role=tablist]')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input:not([type=range], [type=checkbox]), textarea, select, dialog, [popover], [role=tablist]')) return;
     const press = e.target.closest('button, a, summary, input'), k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     const act = { k: P.toggle, j: actions.back, l: actions.fwd, n: () => P.step(1), p: () => P.step(-1), c: () => !B('cc').disabled && actions.cc(), m: P.mute, f: P.full, '?': () => ui.open('keys'), '<': () => P.setRate(SPEEDS[Math.max(0, SPEEDS.indexOf(P.rate) - 1)]), '>': () => P.setRate(SPEEDS[Math.min(5, SPEEDS.indexOf(P.rate) + 1)]), ...(press ? {} : { ' ': P.toggle, ArrowLeft: () => P.seek(P.t - 5), ArrowRight: () => P.seek(P.t + 5) }) }[k];
     if (act) { e.preventDefault(); act(); }
@@ -388,34 +389,50 @@ function wireWords(el, P, jumped) {
   P.on((type) => { if (/cue|seek|play|load|end/.test(type)) mark(); }); mark();
 }
 const shareUrl = (t, n = NOW) => `learn.harrow.example/s/${n}${t ? `?t=${Math.floor(t)}` : ''}`;
-function wireShare(P) { /* the link starts at the moment you are looking at, unless you say otherwise */
+function wireShare(P, of = () => P) { /* the link starts at the moment you are looking at, unless you say otherwise */
   const box = $('#share'); if (!box) return; const at = $('#share-at'), url = $('#share-url');
-  const fill = () => { $('#share-t').textContent = fmt(P.t); url.value = shareUrl(at.checked ? P.t : 0, P.n); };
-  document.addEventListener('ui:open', fill); box.addEventListener('toggle', () => { at.checked = P.t > 1; at.disabled = P.t <= 1; fill(); }); at.addEventListener('change', fill);
+  const fill = () => { const { n, t } = of(); $('#share-t').textContent = fmt(t); url.value = shareUrl(at.checked ? t : 0, n); };
+  document.addEventListener('ui:open', fill); box.addEventListener('toggle', () => { const { t } = of(); at.checked = t > 1; at.disabled = t <= 1; fill(); }); at.addEventListener('change', fill);
+}
+/* The next session opens in the same page, at its own address, so the Back button returns to the one before */
+const nextOf = (n) => SESSIONS.filter((s) => s.n > n).sort((a, b) => a.n - b.n); /* the series goes on in its own order */
+const factsOf = (n) => `<span>Shop Sessions, no. ${n}</span><span>With ${session(n).guest}</span><span>${session(n).date}</span>`;
+function wireNext(P, shown) {
+  let now = NOW;
+  const go = (n, play, back) => {
+    const s = session(n); if (P.t > 5) session(now).seen = P.ended ? 1 : P.t / P.sec; now = n; if (!back) history.pushState(null, '', `#${n}`);
+    P.load(n, s.seen < 1 ? s.seen * s.sec : 0); $('h1').textContent = document.title = s.title; $('.facts').innerHTML = factsOf(n); $('#about').textContent = n === NOW ? ABOUT : s.line; shown(n, n === NOW); scrollTo({ top: 0 }); if (play) P.play();
+  };
+  addEventListener('popstate', () => { const n = +location.hash.slice(1) || NOW; if (n !== now && session(n)) go(n, false, true); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-next], [data-replay]'); if (!b) return; e.preventDefault(); 'replay' in b.dataset ? P.seek(0, true) : go(+b.dataset.next, true); });
+  P.on((type) => { if (type !== 'end') return; const s = nextOf(now)[0]; P.cover(`${s ? `<p class="q">Next in Shop Sessions</p><h2>${ui.escape(s.title)}</h2><p class="q">With ${s.guest}, ${mins(s.sec)}</p>` : '<h2>That was the newest session</h2>'}<div class="ui-row" style="flex-wrap:wrap;justify-content:center">${s ? `<button class="ui-btn ui-btn--primary" type="button" data-next="${s.n}">Play next</button>` : ''}<button class="ui-btn" type="button" data-replay>Watch again</button></div>`); });
 }
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-away]'); if (a) { e.preventDefault(); ui.toast('That page is not part of this demo'); } });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-save]'); if (!b) return; const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); $('span', b).textContent = v ? 'Saved' : 'Save'; ui.say(v ? 'Saved to your list' : 'Taken off your list'); });
 
 /* ---- This layout ---- */
 const player = Player($('#player')); const done = new Set(), HIDDEN = 6; let shared = null, watched = 0, secret = ui.state === 'hidden-part';
-$('#about').textContent = ABOUT; $('#after').textContent = `${session(22).title}, ${mins(session(22).sec)}`;
+$('#about').textContent = ABOUT;
+const upNext = (n) => { const s = nextOf(n)[0]; $('#up').hidden = !s; if (s) { $('#after').dataset.next = s.n; $('#after').textContent = `${s.title}, ${mins(s.sec)}`; } }; upNext(NOW);
+wireNext(player, (n, ours) => { openAll(); upNext(n); $('#parts').hidden = $('#one-l').hidden = !ours; $('#whole').hidden = ours; $('.facts').insertAdjacentHTML('beforeend', '<span id="sum"></span>'); $('#sum').textContent = mins(player.sec); paint(); });
 const long = (p) => { const s = p.end - p.at; return s < 60 ? `${s} seconds` : `${Math.floor(s / 60)} min ${s % 60 ? `${s % 60} s` : ''}`.trim(); };
 $('#parts').innerHTML = PARTS.map((p) => { const no = secret && p.i === HIDDEN; return `<li class="part" data-i="${p.i}"><button class="go" type="button" data-play="${p.i}" ${no ? 'disabled' : ''}><span class="pic">${no ? `<span class="veil">${ui.icon('lock')}</span>` : slideOnly(p)}</span><span class="tx"><span class="tt"><span class="t"><span>${fmt(p.at)}</span><span>${long(p)}</span><span class="state"></span></span><b>${ui.escape(p.name)}</b></span><span class="s">${no ? 'Only for people who were in the session. Viewers talk about their own shops here.' : ui.escape(p.sum)}</span></span></button>${no ? '' : `<span class="tools"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-read="${p.i}" aria-expanded="false" aria-label="Read: ${ui.escape(p.name)}"><i data-ui-icon="list"></i><span>Read</span></button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-link="${p.i}" aria-label="Copy link: ${ui.escape(p.name)}"><i data-ui-icon="link"></i><span>Copy link</span></button></span>`}<div class="said" id="said${p.i}" hidden></div><span class="bar"><i></i></span></li>`; }).join('');
 const li = (i) => $(`.part[data-i="${i}"]`);
 function paint() {
+  if (player.n !== NOW) return;
   const now = player.t > 0 || player.playing ? partAt(player.t) : null; $('#sum').textContent = done.size ? `${done.size} of 8 parts seen` : `${mins(LENGTH)} in 8 parts`;
   PARTS.forEach((p) => { const el = li(p.i), on = now === p, s = $('.state', el); el.classList.toggle('is-now', on); on ? $('.go', el).setAttribute('aria-current', 'true') : $('.go', el).removeAttribute('aria-current'); $('.bar i', el).style.width = on ? `${(player.t - p.at) / (p.end - p.at) * 100}%` : '0'; const text = on ? (player.playing ? 'Playing' : 'Paused') : done.has(p.i) ? 'Seen' : ''; if (s.dataset.v !== text) { s.dataset.v = text; s.innerHTML = text === 'Seen' ? ui.icon('check', 'sm') + text : text; } });
 }
 /* A part starts at its beginning. Pressing it again pauses. It counts as seen after nine tenths of it. */
 function playPart(i) { if (player.playing && partAt(player.t).i === i) return player.pause(); if (!player.playing && player.t > 0 && partAt(player.t).i === i && !player.ended) return player.play(); player.stopAt = null; player.seek(PARTS[i].at, true); limit(); }
-const limit = () => { player.stopFrom = PARTS[partAt(player.t).i].at; player.stopAt = $('#one').checked || shared === partAt(player.t).i ? partAt(player.t).end : null; };
+const limit = () => { if (player.n !== NOW) return; player.stopFrom = PARTS[partAt(player.t).i].at; player.stopAt = $('#one').checked || shared === partAt(player.t).i ? partAt(player.t).end : null; };
 $('#one').onchange = limit;
 player.on((type) => {
+  if (player.n !== NOW) return;
   if (type === 'time') { watched += .1 * player.rate; const p = partAt(player.t); if (player.t > p.at + (p.end - p.at) * .9 && watched > (p.end - p.at) * .5 && !done.has(p.i)) { done.add(p.i); watched = 0; } }
   if (type === 'part') { watched = 0; const p = partAt(player.t); if (secret && p.i === HIDDEN) { player.seek(p.end); ui.toast('Skipped a part that is only for people who were there'); return; } if (player.playing) limit(); }
   if (type === 'play' && player.stopAt === null) limit();
   if (type === 'stop') { const p = partAt(player.t), next = PARTS[p.i + 1]; player.cover(`<h2>${shared === p.i ? 'That was the part Hannah sent' : `End of part ${p.i + 1}`}</h2><div class="ui-row" style="flex-wrap:wrap;justify-content:center">${shared === p.i ? '<button class="ui-btn ui-btn--sm ui-btn--primary" type="button" data-all>Watch from the start</button>' : next ? '<button class="ui-btn ui-btn--sm ui-btn--primary" type="button" data-on>Next part</button>' : ''}<button class="ui-btn ui-btn--sm" type="button" data-again="${p.i}">Again</button></div>`); }
-  if (type === 'end') { player.cover('<h2>You are at the end</h2><button class="ui-btn ui-btn--sm" type="button" data-again="0">Watch from the start</button>'); }
   paint();
 });
 function openAll() { shared = null; $('#page').classList.remove('is-shared'); $('#shared').hidden = true; }
@@ -429,7 +446,7 @@ document.addEventListener('click', (e) => {
   if ('all' in d) { openAll(); player.seek(0, true); limit(); }
 });
 $('#rest').onclick = () => { openAll(); limit(); $('.go').focus({ preventScroll: true }); scrollTo({ top: 0 }); };
-if (secret) $('#parts').dataset.secret = '';
+if (secret) addEventListener('load', () => li(HIDDEN).scrollIntoView({ block: 'center' }));
 if (ui.state === 'part-playing') { [0, 1].forEach((i) => done.add(i)); player.seek(PARTS[3].at + 41); player.play(); }
 if (ui.state === 'shared-part') { shared = 3; const p = PARTS[3]; $('#page').classList.add('is-shared'); li(3).classList.add('is-the'); $('#shared').hidden = false; $('#shared-p').textContent = `${fmt(p.at)} to ${fmt(p.end)} of a session that is ${mins(LENGTH)} long. It stops when the part is over.`; player.seek(p.at); limit(); }
 paint();

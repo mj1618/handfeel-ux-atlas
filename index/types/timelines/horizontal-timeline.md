@@ -3,13 +3,13 @@
 
 Events sit left to right on a date scale, so gaps between them are visible.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Milestones of an order, contract or project, and a year at a glance.
 - Avoid when: Events have long texts, or there are dozens a day: use a vertical one.
 - Gains: Long waits and busy weeks are seen at once; Past, today and planned on one line; A whole year fits on one screen
-- Costs: Milestones only: the very latest small event is not on it; Room for a few words per event; Weak on a phone; Labels collide, so crowded events become numbers
+- Costs: Milestones only: the very latest small event is not on it; Room for a few words per event; Weak on a phone; Labels collide, so crowded events become numbers; Gaps are seen, but not why they are there or who was waited for
 - Seen in: SAP UI5 Web Components, horizontal layout, vis.js Timeline
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/horizontal-timeline.html (add `?state=quarter`, `?state=year`, `?state=few`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/horizontal-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/data-display/timelines/previews/horizontal-timeline-phone.jpg)
@@ -73,7 +73,7 @@ Labels go away: a scale with dots of 44 px, and the card with Previous and Next 
 
 ## The same job elsewhere
 
-- phone: Usually better turned upright, with the waiting time written between events: "12 days later". See [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md): Events run down a line, each with what happened and when.
+- phone: Usually better turned upright, with the waiting time written between events: "12 days later". See [Timeline with waiting times](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/waiting-times.md): Between events it says how long nothing happened, and who it was waiting for.
 - tablet: The same, moved with a finger and zoomed with two.
 - tv: Left and right on the remote go from event to event, the chosen one large.
 - watch: One event at a time, turned through with the crown. See [Past and Future Button Timeline](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/component.json): Press up to walk back through your day or down to walk ahead, from a watch face that means now. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/past-future-button-timeline/)
@@ -84,12 +84,13 @@ Labels go away: a scale with dots of 44 px, and the card with Previous and Next 
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md): Planned events stand above a Now line and move below it when done.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Company history timeline](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/company-history-timeline.md) in About pages: The years run down the page, each with a title, a short text and often a picture.
+- [Timeline with waiting times](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/waiting-times.md): Between events it says how long nothing happened, and who it was waiting for.
 
 ## Tested by agents, not by people
 
 - Feel: Shows the rhythm of a customer in one picture. Good for dates and gaps, poor for detail.
-- Reached 6 of 8 goals, 0.8 presses on average, ease 5 of 7
-- Easy: Past, today and planned are told apart at once; The year view shows the quiet months without reading
-- Hard: Small events are left out, so it cannot say what happened last; On a phone it is a row of dots, read one card at a time
+- Reached 10 of 14 goals, 0.9 presses on average, ease 4.8 of 7
+- Easy: The next delivery and its date are seen at once at 1280 px; The July payment took two presses: Year, then its label
+- Hard: The gap over Christmas can be seen, but not why it is there; At 390 px the July payment took 7 presses, through joined dots
 - Still open: At 390 px the vertical timeline is the better choice; Labels near Today cover parts of the Today line in the quarter view
 - Verdict: ship-with-caveats

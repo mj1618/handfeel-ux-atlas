@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Signed-in customers who come back, and business buyers with several sites
 - Avoid when: First-time or guest visitors, who have nothing saved
 - Gains: One press for a known address, none for the default; The person sees who gets it and where before paying; New and edited addresses stay in the same place
-- Costs: Needs an account and a place to keep the addresses; Old addresses pile up and get picked by mistake; A long list pushes the button down the page
+- Costs: Needs an account and a place to keep the addresses; Old addresses pile up and get picked by mistake; A long list pushes the button down the page; A typing error in a saved address comes back with every order
 - Seen in: Shop Pay, Stripe Address Element with contacts
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/saved-first.html (add `?state=one`, `?state=none`, `?state=many`, `?state=new`, `?state=edit`, `?state=cannot-deliver`, `?state=chosen`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/saved-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/inputs/address-fields/previews/saved-first-phone.jpg)
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. The default address is selected. Press Deliver to Home and it is done
 2. Pick another row: the button changes to Deliver to Work
-3. Add a new address: the row opens into a form. Use this address adds it and selects it
+3. Add a new address: the row opens into a form. Use this address adds it and selects it. Press the main button to send it there
 4. Edit: the row itself turns into the form, with Save changes, Cancel and Delete
 5. After the main button the list folds into one block: Deliver to, the address, Change
 
@@ -41,8 +41,10 @@ Rebuild it with the product's own components. Not tested yet.
 - Delete works at once and offers Undo for 6 seconds. If the default is deleted, the first address that works takes over
 - A place without a name is called by its street
 - While a form is open the main button is hidden, so half an address is never left behind
+- Changing the billing tick or searching never touches an open form or the search text
 - Editing an address changes future orders only. Orders already placed keep their copy
 - The search looks at name, person, street and postcode
+- The postcode is written properly, and half a postcode gets an error
 
 ## States
 
@@ -89,3 +91,4 @@ The same list at full width. Rows have at least 64 px and the whole row selects.
 
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
+- [Returning customer checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/returning-customer-checkout.md) in Checkouts: Address, delivery and card are filled in from last time. Check three lines and pay.

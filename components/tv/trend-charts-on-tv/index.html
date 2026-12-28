@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend chart on a TV</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  .tct { position: fixed; inset: 0; padding: 34px 56px 30px; display: flex; flex-direction: column; font-size: 26px; line-height: 34px; outline: none; }
+  .tct-top { display: flex; align-items: flex-start; gap: 36px; flex: none; height: 52px; }
+  .tct-tabs { display: flex; gap: 34px; flex: 1; }
+  .tct-tabs span { position: relative; padding-bottom: 10px; color: var(--text-muted); font-weight: 550; white-space: nowrap; }
+  .tct-tabs .is-on { color: var(--text); font-weight: 750; }
+  .tct-tabs .is-on::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; border-radius: 3px; background: var(--border); }
+  .tct-tabs i { position: absolute; left: 0; bottom: 0; height: 6px; border-radius: 3px; background: var(--accent); width: 100%; transform-origin: left; }
+  .tct-clock { font-variant-numeric: tabular-nums; }
+  .tct h1 { margin: 20px 0 0; font-size: 66px; line-height: 74px; font-weight: 760; letter-spacing: -.035em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tct-sub { margin: 2px 0 0; font-size: 31px; line-height: 40px; white-space: nowrap; }
+  .tct-plot { flex: 1; min-height: 0; margin-top: 12px; position: relative; }
+  .tct-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tct-plot text { font-size: 25px; fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .tct-plot .tct-y26 { font-size: 33px; font-weight: 750; fill: var(--accent); } .tct-plot .tct-y25 { font-size: 33px; font-weight: 650; }
+  .tct-base { stroke: var(--text-muted); stroke-width: 2; } .tct-tick { stroke: var(--border); stroke-width: 2; }
+  .tct-gap { fill: var(--accent); opacity: .16; }
+  .tct-was { fill: none; stroke: var(--text-muted); stroke-width: 5; stroke-linejoin: round; } .tct-rest { stroke-dasharray: 3 11; stroke-linecap: round; }
+  .tct-now { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+  .tct-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 5; }
+  .tct-rule { stroke: var(--text); stroke-width: 4; } .tct-plot .tct-at { fill: var(--text); font-weight: 750; }
+  .tct-foot { flex: none; height: 48px; display: flex; align-items: center; gap: 34px; white-space: nowrap; }
+  .tct-foot span { display: flex; align-items: center; gap: 12px; } .tct-foot kbd { font: inherit; font-weight: 700; min-width: 48px; padding: 2px 12px; border: 3px solid var(--text); border-radius: 12px; text-align: center; line-height: 34px; }
+  .tct-old { padding: 6px 18px; border-radius: 10px; background: var(--warn); color: var(--bg); font-weight: 700; } .tct-foot .tct-hot { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .tct.is-new .tct-plot, .tct.is-new h1, .tct.is-new .tct-sub { animation: tct-in 400ms var(--ease-out); } @keyframes tct-in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .tct * { animation: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="tct" id="tct" tabindex="-1">
+  <div class="tct-top"><div class="tct-tabs" id="tct-tabs" role="list"></div><time class="tct-clock" id="tct-clock"></time></div>
+  <h1 id="tct-h"></h1><p class="tct-sub" id="tct-sub"></p>
+  <div class="tct-plot"><svg id="tct-svg" role="img"></svg></div>
+  <div class="tct-foot" id="tct-foot"></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tct-' + id), root = document.getElementById('tct');
+  const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], LEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], TODAY = 361;
+  const N = (n) => Math.round(n).toLocaleString('en-US');
+  const C = [
+    { name: 'Sales', money: 1, top: 1600000, tick: 500000, a: [104220, 92480, 112350, 114870, 128940, 110560, 113240, 123317, 125160, 138430, 212301, 198813], b: [88110, 81200, 97450, 99820, 104310, 97980, 99140, 106279, 104870, 114600, 171240, 186900], add: 64 },
+    { name: 'Orders', one: 'order', top: 24000, tick: 8000, a: [1390, 1254, 1488, 1502, 1688, 1496, 1512, 1604, 1633, 1790, 2640, 2486], b: [1262, 1187, 1405, 1448, 1512, 1433, 1449, 1530, 1518, 1642, 2391, 2610], add: 1 },
+    { name: 'New customers', one: 'customer', top: 6000, tick: 2000, a: [402, 366, 418, 391, 430, 344, 327, 352, 368, 401, 612, 548], b: [381, 352, 397, 405, 441, 398, 402, 410, 396, 432, 640, 668], add: 0, old: true }
+  ];
+  /* Running total by day: 365 numbers, each month spread over its days with a small weekly wave. */
+  const run = (m, days) => { const out = [0]; let s = 0; m.forEach((v, i) => { const n = days[i], w = [...Array(n)].map((_, d) => 1 + .25 * Math.sin((d + i * 3) * .9)), t = w.reduce((a, b) => a + b); w.forEach((x) => out.push(s += v * x / t)); }); return out; };
+  C.forEach((c) => { c.A = run(c.a, [...LEN.slice(0, 11), 28]); const f = run(c.b, LEN); c.B = f; });
+  const val = (c, n) => c.money ? '$' + N(n) : N(n), brief = (c, n) => c.money ? `$${(n / 1e6).toFixed(2)}m` : N(n);
+  let i = 0, m = null, stay = false, t = 0, hints = 0, idle = 0, clock = 14 * 60 + 40, busy = false, heard = '', base = 320;
+  const X0 = 92, X1 = 918, X = (d) => X0 + d / 365 * (X1 - X0), Y = (c, v) => base - v / c.top * (base - 16);
+  const endOf = (k) => k === 11 ? TODAY : LEN.slice(0, k + 1).reduce((a, b) => a + b, 0);
+  const line = (c, a, from, to) => { let d = ''; for (let k = from; k <= to; k += k + 3 > to && k < to ? to - k : 3) d += `${d ? 'L' : 'M'}${X(k).toFixed(1)} ${Y(c, a[k]).toFixed(1)}`; return d; };
+  function draw() {
+    const c = C[i], D = m === null ? TODAY : endOf(m), a = c.A[D], b = c.B[D], d = Math.round(a - b), diff = val(c, Math.abs(d)), side = d >= 0 ? 'ahead' : 'behind', p = Math.round(Math.abs(d) / b * 100);
+    const when = m === null || m === 11 ? '28 December' : `${LEN[m]} ${MON[m]}`;
+    $('tabs').innerHTML = C.map((x, k) => `<span role="listitem" class="${k === i ? 'is-on' : ''}"${k === i ? ' aria-current="true"' : ''}>${x.name}${k === i ? '<i id="tct-bar"></i>' : ''}</span>`).join('');
+    $('clock').textContent = `${Math.floor((clock + 660) / 60) % 12 + 1}:${String(clock % 60).padStart(2, '0')} pm`;
+    $('h').textContent = m === null ? `${c.name} are ${diff} ${side}` : `${val(c, a)}${c.money ? '' : ' ' + c.name.toLowerCase()} by ${when}`;
+    $('sub').textContent = m === null ? `${p}% ${d >= 0 ? 'more' : c.money ? 'less' : 'fewer'} than at this point last year` : `${diff} ${d >= 0 ? 'more' : c.money ? 'less' : 'fewer'} than by the same day last year`;
+    foot(); base = $('svg').clientHeight - 48;
+    let ya = Y(c, c.A[TODAY]), yb = Y(c, c.B[TODAY]); const mid = (ya + yb) / 2; if (Math.abs(ya - yb) < 44) { const s = Math.sign(yb - ya) || 1; ya = mid - 22 * s; yb = mid + 22 * s; }
+    let g = ''; for (let v = c.tick; v <= c.top; v += c.tick) g += `<line class="tct-tick" x1="${X0}" x2="${X1}" y1="${Y(c, v)}" y2="${Y(c, v)}"/><text x="${X0 - 12}" y="${Y(c, v) + 9}" text-anchor="end">${c.money ? `$${v / 1e6}m` : `${v / 1000}k`}</text>`;
+    const back = line(c, c.B, 0, TODAY).slice(1).split('L').reverse().join('L');
+    $('svg').innerHTML = g + `<line class="tct-base" x1="${X0}" x2="${X1}" y1="${base}" y2="${base}"/>`
+      + MON.map((x, k) => `<text class="${k === m ? 'tct-at' : ''}" x="${(X(k ? endOf(k - 1) : 0) + X(k === 11 ? 365 : endOf(k))) / 2}" y="${base + 36}" text-anchor="middle">${x.slice(0, 3)}</text>`).join('')
+      + `<path class="tct-gap" d="${line(c, c.A, 0, TODAY)}L${back}Z"/><path class="tct-was" d="${line(c, c.B, 0, TODAY)}"/><path class="tct-was tct-rest" d="${line(c, c.B, TODAY, 365)}"/><path class="tct-now" d="${line(c, c.A, 0, TODAY)}"/>`
+      + (m === null ? '' : `<line class="tct-rule" x1="${X(D)}" x2="${X(D)}" y1="${Y(c, a)}" y2="${base}"/>`) + `<circle class="tct-dot" cx="${X(D)}" cy="${Y(c, a)}" r="13"/>`
+      + `<text class="tct-y26" x="${X1 + 24}" y="${ya + 11}">2026 ${brief(c, c.A[TODAY])}</text><text class="tct-y25" x="${X1 + 24}" y="${yb + 11}">2025 ${brief(c, c.B[TODAY])}</text>`;
+    $('svg').setAttribute('aria-label', `${c.name}, running total. ${$('h').textContent}. ${$('sub').textContent}`);
+    bar();
+  }
+  function foot() {
+    const c = C[i];
+    $('foot').innerHTML = heard ? `<span>${heard}</span>` : (c.old ? `<span class="tct-old">${busy ? 'Trying again' : 'No connection. Figures from 9:10 am'}</span>` + (busy ? '' : '<span><kbd class="tct-hot">OK</kbd>Try again</span>') : '')
+      + (hints > 0 ? (c.old && !busy ? '' : `<span><kbd aria-label="Left and right">◀ ▶</kbd>Month by month</span>`) + (c.old ? '' : `<span><kbd>OK</kbd>${stay ? 'Take turns again' : `Stay on ${c.name}`}</span>`) + (m !== null ? '<span><kbd>Back</kbd>Whole year</span>' : `<span><kbd aria-label="Up and down">▲ ▼</kbd>Next chart</span>`) : '') || (stay ? `<span>Staying on ${c.name}</span>` : '');
+  }
+  const bar = () => { const e = $('bar'); if (e) e.style.transform = `scaleX(${stay || m !== null ? 1 : Math.min(1, t / 20)})`; };
+  const said = () => hf.announce(`${$('h').textContent}. ${$('sub').textContent}`);
+  function chart(k) { i = (k + 3) % 3; t = 0; draw(); root.classList.remove('is-new'); void root.offsetWidth; root.classList.add('is-new'); }
+  function press(key) {
+    hints = 10; idle = 0; heard = ''; const c = C[i];
+    if (key === 'ArrowLeft') m = Math.max(0, m === null ? 11 : m - 1); else if (key === 'ArrowRight') { if (m === null || m === 11) m = null; else m++; }
+    else if (key === 'ArrowUp' || key === 'ArrowDown') { chart(i + (key === 'ArrowDown' ? 1 : -1)); return said(); }
+    else if (key === 'Escape') { if (m !== null) m = null; else if (stay) { stay = false; t = 0; } else hints = 0; }
+    else if (key === 'Enter') {
+      if (c.old) { if (!busy) { busy = true; hf.announce('Trying again'); setTimeout(() => { busy = false; c.old = false; draw(); hf.announce('Connected. New customers are up to date'); }, 1400); } }
+      else { stay = !stay; t = 0; hf.announce(stay ? `Staying on ${c.name}` : 'The charts take turns'); }
+      return draw();
+    }
+    draw(); said();
+  }
+  addEventListener('keydown', (e) => { if (/^Arrow|^Enter$|^Escape$/.test(e.key)) { e.preventDefault(); if (e.repeat && e.key === 'Enter') return; press(e.key); } });
+  /* A mouse or a finger, on a screen that has them */
+  $('tabs').addEventListener('click', (e) => { const k = [...$('tabs').children].indexOf(e.target.closest('span')); if (k >= 0) { hints = 10; idle = 0; m = null; chart(k); said(); } });
+  $('svg').addEventListener('click', (e) => { const x = e.clientX - $('svg').getBoundingClientRect().left, d = (x - X0) / (X1 - X0) * 365; if (d < 0 || d > 365) return; const k = MON.findIndex((_, j) => d <= (j === 11 ? 366 : endOf(j))); m = m === k ? null : k; hints = 10; idle = 0; draw(); said(); });
+  $('foot').addEventListener('click', (e) => { const s = e.target.closest('span')?.textContent || ''; if (/^OK/.test(s)) press('Enter'); else if (/^Back/.test(s)) press('Escape'); });
+  hf.on('voice', (q) => { const w = q.toLowerCase(), k = MON.findIndex((x) => w.includes(x.toLowerCase())), c = /order/.test(w) ? 1 : /customer/.test(w) ? 2 : /sale|sold/.test(w) ? 0 : -1; idle = 0; hints = 0; if (c >= 0 && c !== i) { m = null; chart(c); } if (k >= 0) m = k; else if (c >= 0) m = null; heard = c < 0 && k < 0 ? 'Say Sales, Orders, New customers or the name of a month' : ''; draw(); if (heard) { hf.announce(heard); setTimeout(() => { heard = ''; foot(); }, 7000); } else said(); });
+  addEventListener('resize', draw);
+  setInterval(() => {
+    if (hf.paused) return; t++; idle++; if (hints > 0 && --hints === 0) foot();
+    if (idle % 4 === 3) { const c = C[i]; if (!c.old && c.add) { C[0].A[TODAY] += 64; C[1].A[TODAY] += 1; if (m === null || m === 11) draw(); } }
+    if (idle % 60 === 59) { clock++; if (m !== null) { m = null; } t = 0; draw(); }
+    if (!stay && m === null && t >= 20) chart(i + 1);
+    bar();
+  }, 1000);
+  draw();
+  if (hf.preview) { let k = 0; const seq = [null, null, 10, 9, 8, 7, null]; setInterval(() => { if (!hf.paused && !hf.reducedMotion) { m = seq[k++ % seq.length]; idle = 0; t = 0; draw(); } }, 1500); }
+  else root.focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

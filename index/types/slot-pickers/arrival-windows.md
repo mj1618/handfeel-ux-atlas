@@ -4,7 +4,7 @@
 Pick a two-hour window for a visit or delivery, with the price of each one.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Anything that comes to the customer: repairs, home visits, deliveries, collections.
 - Avoid when: The customer comes to you: they need a start time, not a window.
@@ -17,10 +17,11 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Head: what is booked, how long the visit takes, and the address
-2. Seven days in a row, with the lowest price of each day below the number
-3. The question with the date in it: "When should we arrive on Monday 4 January?"
-4. One row per window: the hours, a short reason if it costs less, the price at the right. Taken windows stay in place, greyed
-5. Set apart below: "At home all day?" with one long window at the lowest price
+2. Seven days in a row, with the lowest price of each day below the number: "from $140"
+3. If something is free before the chosen day, a line under the days: "Sooner: tomorrow, 12 to 2 pm" and "Show that day"
+4. The question with the date in it: "When should we arrive on Monday 4 January?"
+5. One row per window: the hours, a short reason if it costs less, the price at the right. Taken windows stay in place, greyed
+6. Set apart below: "At home all day?" with one long window at the lowest price
 
 ## Flow
 
@@ -36,6 +37,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Windows are two hours long and do not overlap: 8 to 10, 10 to 12 and so on.
 - The price is on every row, also when it is the normal one. A lower price shows the normal one struck through, and the reason: "We are close by then".
 - Taken windows are shown, so that the day keeps its shape and people do not look for them.
+- The week arrows choose the first free day of the new week, so the windows below always belong to a day in view.
 - The whole-day window is offered only while three or more windows are free. The exact hour is texted the evening before.
 - The page says that the window is about arriving, and how long the visit takes.
 - Day before: a text with a narrower one-hour window. On the day: a text when the person is on the way.
@@ -59,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Seven narrow days with price, then the windows as rows with the reason on a second line.
+Seven narrow days with "from" and the price on two lines, then the windows as rows with the reason on a second line.
 
 ## Accessibility
 
@@ -85,5 +87,15 @@ Seven narrow days with price, then the windows as rows with the reason on a seco
 ## Also consider
 
 - [Delivery and pickup options](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/delivery-and-pickup-options.md) in Checkouts: One list of all ways to get it, each with its day and price, collecting included.
+- [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md): Seven days side by side with all free times, so the whole week is seen at once.
 - [Live delivery map](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
+
+## Tested by agents, not by people
+
+- Feel: Clear and honest: few choices, a price on each, and a promise that sounds possible to keep.
+- Reached 10 of 12 goals, 1.7 presses on average, ease 5.3 of 7
+- Easy: Five or six rows are read in one look; The question repeats the date, so a wrong day is noticed; Lower prices come with a reason
+- Hard: Which days have an evening window is only seen after opening them; The lowest price of a day is often the whole-day window, which not everybody can use
+- Still open: Taken windows fill half of the list on busy days
+- Verdict: ship

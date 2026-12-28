@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trend chart on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css"><link rel="stylesheet" href="../../../kit/themes.css"><script src="../../../kit/demo.js"></script>
+<style>
+  body { overflow: hidden; }
+  .tcp { position: fixed; inset: 0; overflow: hidden; display: flex; flex-direction: column; font-size: 16px; line-height: 22px; background: var(--bg); -webkit-user-select: none; user-select: none; }
+  .tcp button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  .tcp :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .tcp h1 { margin: 0; padding: 56px 20px 10px; font-size: 32px; line-height: 38px; letter-spacing: -.02em; }
+  .tcp-spans { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 20px; padding: 3px; border-radius: 13px; background: var(--surface-2); }
+  .tcp .tcp-spans button { height: 44px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+  .tcp .tcp-spans [aria-checked=true] { background: var(--surface); box-shadow: 0 1px 4px rgb(0 0 0 / .16); }
+  .tcp-head { padding: 18px 20px 0; height: 116px; }
+  .tcp-head span { display: block; font-weight: 600; color: var(--text-muted); font-size: 15px; }
+  .tcp-head strong { display: block; font-size: 38px; line-height: 44px; font-weight: 720; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .tcp-head em { display: block; font-style: normal; }
+  .tcp-chart { position: relative; height: 326px; margin-top: 8px; touch-action: pan-y; cursor: grab; overflow: hidden; }
+  .tcp-chart:focus-visible { outline-offset: -3px; border-radius: 12px; }
+  .tcp-chart.is-reading { cursor: ew-resize; }
+  .tcp-grid, .tcp-strip svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .tcp-grid line { stroke: var(--border); } .tcp-grid line:last-of-type { stroke: var(--text-muted); }
+  .tcp-grid text { fill: var(--text-muted); font-size: 13px; }
+  .tcp-strip { position: absolute; left: 20px; right: 58px; top: 0; bottom: 0; will-change: transform; }
+  .tcp-view { position: absolute; inset: 0 56px 0 10px; overflow: hidden; } .tcp-view .tcp-strip { left: 10px; right: 10px; }
+  .tcp-strip svg { overflow: visible; }
+  .tcp-strip text { fill: var(--text-muted); font-size: 13px; text-anchor: middle; }
+  .tcp-strip:not(.is-moving) svg:not(.is-here) text { opacity: 0; }
+  .tcp-now { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .tcp-was { fill: none; stroke: var(--text-muted); stroke-width: 2; opacity: .55; stroke-linejoin: round; }
+  .tcp-pt { fill: var(--accent); } .tcp-open { fill: var(--bg); stroke: var(--accent); stroke-width: 2.5; }
+  .tcp-gap { fill: var(--surface-2); }
+  .tcp-rule { stroke: var(--text); stroke-width: 1.5; } .tcp-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 3; }
+  .tcp-msg { position: absolute; inset: 0 48px 30px 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 0 24px; background: var(--bg); }
+  .tcp-msg[hidden] { display: none; }
+  .tcp .tcp-msg button { height: 44px; padding: 0 20px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-weight: 650; }
+  .tcp-msg i { display: block; width: 260px; height: 90px; border-radius: 12px; background: var(--surface-2); animation: tcp-wait 1.2s ease-in-out infinite alternate; } @keyframes tcp-wait { to { opacity: .45; } }
+  .tcp-turn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 20px 0; }
+  .tcp .tcp-turn button { height: 44px; white-space: nowrap; display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); }
+  .tcp-turn button:last-child { justify-content: flex-end; } .tcp .tcp-turn button[aria-disabled=true] { color: var(--text-muted); cursor: default; font-weight: 500; }
+  .tcp-rows { margin: 8px 20px 0; border-radius: 14px; background: var(--surface); overflow: hidden; }
+  .tcp .tcp-rows > * { display: flex; align-items: center; width: 100%; min-height: 50px; padding: 0 14px; gap: 10px; text-align: left; } .tcp-rows > * + * { box-shadow: inset 0 1px var(--border); }
+  .tcp-rows span:first-child { flex: 1; } .tcp-rows b { font-weight: 650; font-variant-numeric: tabular-nums; } .tcp-rows small { font-size: 14px; color: var(--text-muted); } .tcp-rows > button:focus-visible { outline-offset: -3px; }
+  .tcp-sw { flex: none; width: 50px; height: 30px; border-radius: 15px; background: var(--text-muted); position: relative; transition: background var(--dur-1); } .tcp-sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 12px; background: var(--surface); transition: transform var(--dur-1); }
+  [aria-checked=true] > .tcp-sw { background: var(--accent); } [aria-checked=true] > .tcp-sw::after { transform: translateX(20px); }
+  .tcp-shade { position: absolute; inset: 0; background: rgb(0 0 0 / .4); transition: opacity var(--dur-2), visibility var(--dur-2); } .tcp-shade.off { opacity: 0; visibility: hidden; }
+  .tcp-sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 74%; display: flex; flex-direction: column; border-radius: 20px 20px 0 0; background: var(--surface); transition: transform var(--dur-3) var(--ease-out), visibility var(--dur-3); outline: none; } .tcp-sheet.off { transform: translateY(101%); visibility: hidden; }
+  .tcp-sheet header { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px 8px; touch-action: none; cursor: grab; position: relative; } .tcp-sheet header::before { content: ""; position: absolute; left: 50%; top: 6px; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: var(--text-muted); opacity: .5; }
+  .tcp-sheet h2 { margin: 0; font-size: 20px; } .tcp .tcp-sheet header button { height: 44px; padding: 0 4px; color: var(--accent); font-weight: 650; }
+  .tcp-scroll { flex: 1; overflow-y: auto; padding: 0 20px 24px; } .tcp-scroll:focus-visible { outline-offset: -3px; }
+  .tcp table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .tcp th { text-align: left; font-weight: 500; } .tcp td, .tcp thead th + th { text-align: right; } .tcp thead th { position: sticky; top: 0; background: var(--surface); font-size: 14px; color: var(--text-muted); } .tcp tr > * { height: 44px; border-bottom: 1px solid var(--border); padding: 0; }
+  .tcp tbody td:nth-child(2) { font-weight: 650; } .tcp tbody td:nth-child(3) { color: var(--text-muted); }
+  @media (max-height: 800px) { .tcp h1 { padding-top: 18px; } .tcp-chart { height: 200px; } }
+  @media (prefers-reduced-motion: reduce) { .tcp * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="tcp">
+  <h1>Sales</h1>
+  <div class="tcp-spans" id="tcp-spans" role="radiogroup" aria-label="Period"><button type="button" role="radio">Week</button><button type="button" role="radio">Month</button><button type="button" role="radio">Year</button></div>
+  <div class="tcp-head"><span id="tcp-when"></span><strong id="tcp-big"></strong><em id="tcp-sub"></em></div>
+  <div class="tcp-chart" id="tcp-chart" role="slider" tabindex="0" aria-label="Sales chart"><svg class="tcp-grid" id="tcp-grid" aria-hidden="true"></svg><div class="tcp-view" aria-hidden="true"><div class="tcp-strip" id="tcp-strip"></div></div></div><div style="position:relative"><div class="tcp-msg" id="tcp-msg" hidden></div></div>
+  <div class="tcp-turn"><button type="button" id="tcp-prev"></button><button type="button" id="tcp-next"></button></div>
+  <div class="tcp-rows"><button type="button" role="switch" id="tcp-cmp"><span id="tcp-cmpt"></span><i class="tcp-sw"></i></button><button type="button" id="tcp-best"></button><button type="button" id="tcp-all"><span>All numbers</span><svg width="9" height="16" viewBox="0 0 9 16" aria-hidden="true"><path d="m1.5 2 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="tcp-shade off" id="tcp-shade"></div>
+  <section class="tcp-sheet off" id="tcp-sheet" role="dialog" aria-modal="true" aria-labelledby="tcp-h2" tabindex="-1"><header><h2 id="tcp-h2"></h2><button type="button" id="tcp-done">Done</button></header><div class="tcp-scroll" id="tcp-table" tabindex="0" role="region" aria-label="All numbers"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+(() => {
+  const $ = (id) => document.getElementById('tcp-' + id), root = document.querySelector('.tcp');
+  const DAY = 864e5, MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const t = (y, m, d) => Date.UTC(y, m, d) / DAY, D = (n) => new Date(n * DAY), OPEN = t(2024, 2, 4), TODAY = t(2026, 11, 28);
+  /* Invented sales per day. A null is a day without a number: the till was offline. */
+  const SEASON = [.88, .83, .92, .95, 1.03, .93, .92, 1, 1.05, 1.12, 1.76, 1.8], WEEK = [.74, .94, .92, .99, 1.02, 1.17, 1.22];
+  const noise = (n) => { const x = Math.sin(n * 91.7) * 43758.5; return x - Math.floor(x); };
+  const day = (n) => { if (n < OPEN || n > TODAY) return undefined; const d = D(n), m = d.getUTCMonth(), y = d.getUTCFullYear(); if (n >= t(2026, 7, 12) && n <= t(2026, 7, 14)) return null; if (m === 11 && d.getUTCDate() === 25) return 0; const v = 2772 * 1.17 ** (y - 2024 + m / 24) * SEASON[m] * WEEK[d.getUTCDay()] * (.86 + noise(n) * .3); return Math.round(n === TODAY ? v * .55 : v); };
+  const usd = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  const S = (a, b) => { let s = 0; for (let n = a; n <= b; n++) s += day(n) || 0; return s; };
+  const short = (n) => `${D(n).getUTCDate()} ${MON[D(n).getUTCMonth()]}`;
+  /* A page is one calendar week, month or year; k counts back from the current one (0, -1, -2...). */
+  const SPAN = [
+    { one: 'week', top: 12000, step: 4000, page: (k) => { const a = TODAY + k * 7; const p = []; for (let n = a; n < a + 7; n++) p.push({ a: n, b: n }); return p; }, name: (k, p) => !k ? 'This week so far' : k === -1 ? 'Last week' : `${short(p[0].a)} to ${short(p[6].b)}`, turn: (k, p) => k === 0 ? 'This week' : k === -1 ? 'Last week' : `${short(p[0].a)}`, tick: (x) => WD[D(x.a).getUTCDay()].slice(0, 3), back: 364 },
+    { one: 'month', top: 12000, step: 4000, page: (k) => { const a = t(2026, 11 + k, 1), b = t(2026, 12 + k, 1), p = []; for (let n = a; n < b; n++) p.push({ a: n, b: n }); return p; }, name: (k, p) => `${MON[D(p[0].a).getUTCMonth()]} ${k ? D(p[0].a).getUTCFullYear() : 'so far'}`, turn: (k, p) => MON[D(p[0].a).getUTCMonth()], tick: (x, i) => i % 7 === 0 ? i + 1 : '' , back: 365 },
+    { one: 'year', top: 250000, step: 50000, page: (k) => MON.map((_, m) => ({ a: t(2026 + k, m, 1), b: t(2026 + k, m + 1, 1) - 1, m })), name: (k) => k ? String(2026 + k) : '2026 so far', turn: (k) => String(2026 + k), tick: (x) => MON[x.m][0], back: 365 }
+  ];
+  let sp = 1, k = 0, at = null, off = 0, compare = false, loaded = -4, failing = false, loading = false, everFailed = false, raf = 0;
+  const s = () => SPAN[sp], cache = {};
+  const pts = (q) => cache[sp + ':' + q] ||= s().page(q).map((p) => {
+    const end = Math.min(p.b, TODAY); let v;
+    if (p.a > TODAY || p.b < OPEN) v = undefined; else v = p.a === p.b ? day(p.a) : S(Math.max(p.a, OPEN), end);
+    const wa = s().back === 364 ? p.a - 364 : t(D(p.a).getUTCFullYear() - 1, D(p.a).getUTCMonth(), D(p.a).getUTCDate()), wb = p.a === p.b ? wa : t(D(p.a).getUTCFullYear() - 1, D(p.a).getUTCMonth(), D(end).getUTCDate());
+    const w = wa < OPEN ? undefined : p.a === p.b ? day(wa) : S(wa, wb);
+    return { ...p, v, w, open: p.b >= TODAY && p.a <= TODAY };
+  });
+  const first = () => { let q = 0; while (pts(q - 1).some((p) => p.v !== undefined)) q--; return q; };
+  const far = () => sp < 2 && k * (sp ? 1 : .23) < loaded;   // days older than four months come from the server
+  const label = (p) => p.a === p.b ? `${WD[D(p.a).getUTCDay()]} ${short(p.a)}` : `${MON[p.m]} ${D(p.a).getUTCFullYear()}${p.open ? ' so far' : ''}`;
+  const pct = (a, b, what) => { const r = Math.round(Math.abs(a / b - 1) * 100); return r ? `${r}% ${a > b ? 'more' : 'less'} than ${what}` : `About the same as ${what}`; };
+  const yb = (p) => p.a === p.b ? `${short(p.a - (s().back === 364 ? 364 : 365))} ${D(p.a - 364).getUTCFullYear()}` : `${D(p.a).getUTCFullYear() - 1}`;
+  const H = () => $('chart').clientHeight, W = () => $('strip').clientWidth, bot = () => H() - 30, X = (i, n) => (i + .5) / n * W(), Y = (v) => bot() - v / s().top * (bot() - 14);
+
+  function line(q, key) {
+    const p = pts(q), n = p.length, a = pts(q - 1), b = pts(q + 1), l = [{ x: -.5 / a.length * W(), v: a[a.length - 1][key] }, ...p.map((o, i) => ({ x: X(i, n), v: key === 'w' && o.v === undefined && q === 0 && sp !== 2 ? undefined : o[key], open: key === 'v' && o.open })), { x: W() + .5 / b.length * W(), v: b[0][key], open: key === 'v' && b[0].open }];
+    let d = '', dash = '', prev = null;
+    for (const o of l) { if (o.v === null || o.v === undefined) { prev = null; continue; } const c = `${o.x.toFixed(1)} ${Y(o.v).toFixed(1)}`; if (o.open && prev) dash = `M${prev}L${c}`; else d += (prev ? 'L' : 'M') + c; prev = c; }
+    return [d, dash];
+  }
+  function sheetPage(q) {
+    const p = pts(q), n = p.length, [d, dash] = line(q, 'v'), i = q === k ? at : null;
+    let g = '', h = '';
+    p.forEach((o, j) => { if (o.v === null) g += `<rect class="tcp-gap" x="${X(j, n) - W() / n / 2}" y="14" width="${W() / n + .5}" height="${bot() - 14}"/>`; });
+    p.forEach((o, j) => { h += `<text x="${X(j, n)}" y="${H() - 9}">${s().tick(o, j)}</text>`; if (n < 13 && o.v !== undefined && o.v !== null && !o.open) h += `<circle class="tcp-pt" cx="${X(j, n)}" cy="${Y(o.v)}" r="4"/>`; if (o.open && o.v !== undefined) h += `<circle class="tcp-open" cx="${X(j, n)}" cy="${Y(o.v)}" r="5"/>`; });
+    if (i !== null && p[i].v !== undefined) h += `<line class="tcp-rule" x1="${X(i, n)}" x2="${X(i, n)}" y1="8" y2="${bot()}"/>` + (p[i].v === null ? '' : `<circle class="tcp-dot" cx="${X(i, n)}" cy="${Y(p[i].v)}" r="8"/>`);
+    return `<svg class="${q === k ? 'is-here' : ''}" style="left:${(q - k) * W()}px">${g}${compare ? `<path class="tcp-was" d="${line(q, 'w')[0]}"/>` : ''}<path class="tcp-now" d="${d}"/>${dash ? `<path class="tcp-now" stroke-dasharray="1 7" d="${dash}"/>` : ''}${h}</svg>`;
+  }
+  const whole = (q) => { const p = pts(q).filter((o) => o.v !== undefined), sum = p.reduce((a, o) => a + (o.v || 0), 0), can = p.length && p.every((o) => o.w !== undefined); return { p, sum, was: can ? p.reduce((a, o) => a + (o.w || 0), 0) : null }; };
+  function words() {
+    if (at !== null) { const o = pts(k)[at]; return [label(o), o.v === null ? 'No number' : usd(o.v), o.v === null ? 'The till was offline' : o.open && o.a === o.b ? 'So far today' : o.v === 0 ? 'Closed' : o.w ? pct(o.v, o.w, yb(o)) : 'No year before to compare with']; }
+    const w = whole(k); return [s().name(k, pts(k)), usd(w.sum), w.was ? pct(w.sum, w.was, k ? `the same ${s().one} a year before` : 'the same days in 2025') : 'No year before to compare with'];
+  }
+  function draw() {
+    const p = pts(k), low = first(), wait = far();
+    [...$('spans').children].forEach((b, i) => { b.setAttribute('aria-checked', i === sp); b.tabIndex = i === sp ? 0 : -1; });
+    const w = wait ? [s().name(k, p), '–', ''] : words();
+    $('when').textContent = w[0]; $('big').textContent = w[1]; $('sub').textContent = w[2];
+    let g = ''; for (let v = s().top; v >= 0; v -= s().step) g += `<line x1="20" x2="${$('chart').clientWidth - 58}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${$('chart').clientWidth - 48}" y="${Y(v) + 4}">${v ? `$${v / 1000}k` : '$0'}</text>`;
+    $('grid').innerHTML = g;
+    $('strip').innerHTML = wait ? '' : [k - 1, k, k + 1].map((q) => q < low - 1 || q > 0 ? '' : sheetPage(q)).join('');
+    slide();
+    $('msg').hidden = !wait; $('msg').parentElement.style.cssText = `position:absolute;left:0;right:0;top:${$('chart').offsetTop}px;height:${wait ? H() : 0}px`;
+    const arrow = (d) => `<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    $('prev').innerHTML = k > low ? arrow('M8 2 2 8l6 6') + s().turn(k - 1, pts(k - 1)) : `Opened 4 March 2024`; $('prev').setAttribute('aria-disabled', k <= low);
+    $('next').innerHTML = k < 0 ? s().turn(k + 1, pts(k + 1)) + arrow('m2 2 6 6-6 6') : ''; $('next').setAttribute('aria-disabled', k >= 0); $('next').style.visibility = k < 0 ? '' : 'hidden';
+    $('cmp').setAttribute('aria-checked', compare); $('cmpt').textContent = 'Show the year before in grey';
+    const ok = wait ? [] : p.filter((o) => o.v && !(o.open && sp === 2)), top = ok.reduce((a, o) => !a || o.v > a.v ? o : a, null);
+    $('best').innerHTML = `<span>${sp === 2 ? 'Best month' : 'Best day'}</span>` + (top ? `<small>${sp === 2 ? MON[top.m] : `${WD[D(top.a).getUTCDay()].slice(0, 3)} ${short(top.a).replace(/ (\w{3})\w*/, ' $1')}`}</small> <b>${usd(top.v)}</b>` : '<small>–</small>'); $('best').dataset.i = p.indexOf(top);
+    const c = $('chart'); c.setAttribute('aria-valuemin', 0); c.setAttribute('aria-valuemax', p.length); c.setAttribute('aria-valuenow', at === null ? p.length : at); c.setAttribute('aria-valuetext', wait ? 'Not loaded' : words().join('. ')); c.classList.toggle('is-reading', at !== null);
+    if (wait && !loading && !failing) load();
+  }
+  const slide = () => { $('strip').classList.toggle('is-moving', Math.abs(off) > 1); $('strip').style.transform = `translateX(${off}px)`; };
+  function load() {
+    loading = true; failing = false; $('msg').innerHTML = '<i></i><span>Getting older days</span>';
+    setTimeout(() => {
+      loading = false;
+      if (!everFailed) { everFailed = failing = true; $('msg').innerHTML = `<span>Older days could not be loaded</span><button type="button">Try again</button>`; hf.announce('Older days could not be loaded'); return; }
+      const had = $('msg').contains(document.activeElement); loaded = -99; draw(); hf.announce(words().join('. ')); if (had) $('chart').focus({ preventScroll: true });
+    }, 900);
+  }
+  /* Turn a page: the strip moves on from where the finger left it. */
+  function go(d) {
+    const nk = Math.max(first(), Math.min(0, k + d)), moved = nk - k;
+    if (moved) { at = null; k = nk; off += moved * W(); draw(); hf.announce(words().join('. ')); }
+    cancelAnimationFrame(raf); if (hf.reducedMotion) { off = 0; return slide(); }
+    const from = off, t0 = performance.now(), step = (n) => { const r = Math.min(1, (n - t0) / 280); off = from * (1 - r) ** 3; slide(); if (r < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step);
+  }
+  const last = () => { const p = pts(k); let i = p.length - 1; while (i > 0 && p[i].v === undefined) i--; return i; }, start = () => pts(k).findIndex((o) => o.v !== undefined);
+  function read(i, say) { if (far()) return; i = i === null ? null : Math.max(start(), Math.min(last(), i)); if (i === at) return; at = i; draw(); if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(4); if (say) hf.announce(words().join('. ')); }
+
+  /* One finger, two meanings: moving straight away turns the page; resting for a moment first reads a day. */
+  let g = null;
+  const under = (e) => { const r = $('strip').getBoundingClientRect(), n = pts(k).length; return Math.floor((e.clientX - r.left - off) / r.width * n); };
+  const c = $('chart');
+  c.addEventListener('pointerdown', (e) => { if (g || e.button) return; cancelAnimationFrame(raf); g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, off, was: at, mode: '' }; g.timer = setTimeout(() => { if (g && !g.mode) { g.mode = 'read'; try { c.setPointerCapture(e.pointerId); } catch {} read(under(e)); } }, 220); });
+  c.addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x;
+    if (!g.mode && Math.abs(dx) > 8) { clearTimeout(g.timer); g.mode = 'turn'; c.setPointerCapture(e.pointerId); }
+    if (g.mode === 'read') read(under(e));
+    if (g.mode === 'turn') { const edge = dx > 0 && k <= first() || dx < 0 && k >= 0; off = g.off + (edge ? dx * .3 : dx); slide(); }
+  });
+  c.addEventListener('pointerup', (e) => {
+    if (!g || e.pointerId !== g.id) return; clearTimeout(g.timer); const o = g; g = null;
+    if (o.mode === 'turn') { const dx = e.clientX - o.x, fast = Math.abs(dx) / Math.max(1, e.timeStamp - o.t) > .35; return go(Math.abs(dx) > W() * .3 || fast && Math.abs(dx) > 24 ? -Math.sign(dx) : 0); }
+    if (!o.mode) { const i = under(e); if (i === o.was) read(null); else read(i); }
+    if (at !== null) hf.announce(words().join('. '));
+  });
+  c.addEventListener('pointercancel', () => { if (!g) return; clearTimeout(g.timer); const o = g; g = null; if (o.mode === 'read') read(o.was); go(0); });
+  c.addEventListener('contextmenu', (e) => e.preventDefault());
+  c.addEventListener('keydown', (e) => {
+    const m = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+    if (e.key === 'PageUp') go(1); else if (e.key === 'PageDown') go(-1); else if (e.key === 'Home') read(0); else if (e.key === 'End') read(99);
+    else if (e.key === 'Escape') read(null); else if (m) { if (at === null) read(last()); else if (m < 0 && at <= start() && k > first()) { go(-1); read(99); } else if (m > 0 && at >= last() && k < 0) { go(1); read(0); } else read(at + m); } else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  let acc = 0, still; c.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); clearTimeout(still); still = setTimeout(() => { acc = 0; }, 160); if (acc === null) return; acc += e.deltaX; if (Math.abs(acc) > 60) { go(Math.sign(acc)); acc = null; } }, { passive: false });
+  const setSpan = (i) => { const mid = pts(k)[at ?? last()]; const n = Math.min(mid.a, TODAY); sp = i; at = null; off = 0; cancelAnimationFrame(raf); k = 0; while (pts(k)[0].a > n && k > first()) k--; draw(); };
+  $('spans').addEventListener('click', (e) => { const i = [...$('spans').children].indexOf(e.target); if (i >= 0 && i !== sp) { setSpan(i); hf.announce(words().join('. ')); } });
+  $('spans').addEventListener('keydown', (e) => { const m = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!m) return; e.preventDefault(); const i = Math.max(0, Math.min(2, sp + m)); if (i !== sp) setSpan(i); $('spans').children[i].focus(); });
+  $('prev').onclick = () => go(-1); $('next').onclick = () => { go(1); if (k === 0) $('chart').focus({ preventScroll: true }); };
+  $('cmp').onclick = () => { compare = !compare; draw(); };
+  $('best').onclick = () => { if (!far() && +$('best').dataset.i >= 0) read(+$('best').dataset.i, true); };
+  $('msg').addEventListener('click', (e) => { if (e.target.closest('button')) { $('chart').focus({ preventScroll: true }); load(); } });
+  /* All numbers, newest first, for what the chart shows now */
+  const others = () => [...root.children].filter((x) => x !== $('sheet') && x !== $('shade'));
+  $('all').onclick = () => {
+    if (far()) return; const p = pts(k).filter((o) => o.v !== undefined).reverse();
+    $('h2').textContent = s().name(k, pts(k));
+    $('table').innerHTML = `<table><thead><tr><th scope="col">${sp === 2 ? 'Month' : 'Day'}</th><th scope="col">Sales</th><th scope="col">Year before</th></tr></thead><tbody>${p.map((o) => `<tr><th scope="row">${sp === 2 ? MON[o.m] : `${WD[D(o.a).getUTCDay()].slice(0, 3)} ${D(o.a).getUTCDate()} ${MON[D(o.a).getUTCMonth()].slice(0, 3)}`}${o.open ? ' so far' : ''}</th><td>${o.v === null ? 'No number' : usd(o.v)}</td><td>${o.w === undefined || o.w === null ? '–' : usd(o.w)}</td></tr>`).join('')}</tbody></table>`;
+    $('table').scrollTop = 0; $('sheet').style.transition = ''; $('sheet').style.visibility = 'visible'; $('sheet').classList.remove('off'); $('shade').classList.remove('off'); others().forEach((x) => { x.inert = true; }); $('sheet').focus({ preventScroll: true }); opened = performance.now();
+  };
+  let opened = 0;
+  const shut = () => { if ($('sheet').classList.contains('off') || performance.now() - opened < 350) return; $('sheet').style.cssText = ''; $('sheet').classList.add('off'); $('shade').classList.add('off'); others().forEach((x) => { x.inert = false; }); $('all').focus({ preventScroll: true }); };
+  $('done').onclick = shut; $('shade').onclick = shut; addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+  let sy = null; const hd = $('sheet').firstElementChild;
+  hd.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; sy = e.clientY; hd.setPointerCapture(e.pointerId); $('sheet').style.transition = 'none'; });
+  hd.addEventListener('pointermove', (e) => { if (sy !== null) $('sheet').style.transform = `translateY(${Math.max(0, e.clientY - sy)}px)`; });
+  const drop = (e) => { if (sy === null) return; const d = e.clientY - sy; sy = null; $('sheet').style.transition = ''; $('sheet').style.transform = ''; if (e.type === 'pointerup' && d > 90) shut(); };
+  hd.addEventListener('pointerup', drop); hd.addEventListener('pointercancel', drop);
+  addEventListener('resize', draw);
+  draw();
+  if (hf.preview) { compare = true; at = 11; draw(); let n = 0; setInterval(() => { if (hf.paused || hf.reducedMotion) return; const q = n++ % 8; if (q === 3) go(-1); else if (q === 7) { go(1); at = 11; draw(); } else if (q > 3) read(q * 4); else read(12 + q * 3); }, 1300); }
+})();
+</script>
+</body>
+</html>

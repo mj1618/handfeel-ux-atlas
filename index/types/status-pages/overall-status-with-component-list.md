@@ -4,7 +4,7 @@
 One sentence says how things are; below it, a line for each service with its state.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/status-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Nearly every service: the public page that the footer, the help menu and every message link to.
 - Avoid when: You have only one service, or the same services differ from region to region most of the time.
@@ -20,8 +20,8 @@ Rebuild it with the product's own components. Not tested yet.
 2. Overall box, the width of the page (760 px): a mark, a sentence of 24 px, one line with where and since when, one line with the expected end and the next update, "Read all 3 updates"
 3. "Services" with "Checked 2:46 pm" at the right
 4. One line of 52 px for each service: name, a short note if something is wrong, mark and word for the state, chevron
-5. "Planned work": the next two, with date, time and what is affected
-6. "Past problems": first a line for the quiet time ("No problems from 12 December until this morning"), then one line for each problem with date, title, region and length
+5. "Planned work": the coming four, with date, time and what is affected; a line opens to what stops, what keeps working and what to do before
+6. "Past problems": first a line for the quiet time ("No problems from 12 December until today"), then one line for each problem with date, title, region and length; it opens to the cause and what was changed
 7. Footer: that the page has servers of its own, the time zone, Contact support
 
 ## Flow
@@ -29,7 +29,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Read the sentence. Most visits end here
 2. Look for your service in the list; press it for what it covers, the state in each region and its last problem
 3. Press "Read all 3 updates" to unfold the updates in the box, newest first
-4. Press Get updates, type an email address, choose every service or some, press Send me updates
+4. Press Get updates, type an email address, choose only this problem, every service or some, press Send me updates
 
 ## Behaviour
 
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - If it cannot refresh, the box says so, gives the time of the last check, and offers Check again
 - Problems stay under Past problems for 90 days
 - Any number of lines can be open
+- Get updates: email, then what to hear about. Opened from a problem it offers "Only this problem, until it is solved" and has chosen it; opened from the header, "Every service" is chosen. Third choice: only the services you pick, at least one
 
 ## States
 
@@ -91,3 +92,11 @@ The same column with 16 px at the edges. Notes wrap under the name, the state st
 - [Service status by region](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/service-by-region-grid.md): A table with services down and regions across; only cells with trouble have colour.
 - [Personal service status](https://mj1618.github.io/handfeel-ui-library/index/types/status-pages/personal-service-status.md): Signed in, it says whether you are affected, and shows only the services you use.
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md) in Banners and site-wide notices: One line across the top of every page, with a colour, a message and at most one button.
+
+## Tested by agents, not by people
+
+- Feel: Read one box and you are done. The rest of the page waits in one long, calm list.
+- Reached 10 of 10 goals, 1.2 presses on average, ease 5.4 of 7
+- Easy: The first box holds what, where, since when and until when, with no press; The part with trouble stands out by colour and a note, in its usual place; Plans and past problems are plain lines that open where they are
+- Hard: What to tell customers is only in the oldest update, behind a press; No button for following just this problem in the box: it is a choice inside Get updates
+- Verdict: ship

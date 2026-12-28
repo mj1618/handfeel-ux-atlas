@@ -76,9 +76,10 @@
   <button class="ui-sheet__grip" type="button" aria-label="Close"></button>
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="plan-t">Plan something</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body"><div class="ui-fields">
-    <div class="ui-field" id="what-f"><label class="ui-label" for="pw">What</label><input class="ui-input" id="pw" placeholder="Call about the spring order" autofocus><p class="ui-error" id="pw-e" hidden><i data-ui-icon="alert sm"></i><span>Say what is planned, such as a call or a visit</span></p></div>
+    <div class="ui-field" id="what-f"><label class="ui-label" for="pw">What</label><input class="ui-input" id="pw" placeholder="Call about the spring order" maxlength="120" aria-describedby="pw-e" autofocus><p class="ui-error" id="pw-e" hidden><i data-ui-icon="alert sm"></i><span>Say what is planned, such as a call or a visit</span></p></div>
     <div class="ui-field is-half is-keep"><label class="ui-label" for="pd">Day</label><div class="ui-control" data-ui-date id="pdc"><input class="ui-input" id="pd" data-value="2026-12-29" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
-    <div class="ui-field is-half is-keep"><label class="ui-label" for="pt">Time</label><span class="ui-select"><select id="pt"></select></span></div></div></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="pt">Time</label><span class="ui-select"><select id="pt" aria-describedby="pt-e"></select></span></div>
+    <p class="ui-error" id="pt-e" hidden><i data-ui-icon="alert sm"></i><span>That time has passed. Pick a later one</span></p></div></div>
   <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="plan-go">Add to timeline</button></div></form></dialog>
 <!-- handfeel:component:end -->
 <script>
@@ -153,7 +154,7 @@
     { id: 'p3', at: '2027-01-11T17:00', day: true, ic: 'cash', title: 'INV-2046 due, $1,980.00', done: 'Payment of $1,980.00 recorded', act: 'Record payment', by: '' },
     { id: 'p4', at: '2027-01-15T10:00', ic: 'map-pin', title: 'Visit the second room', done: 'Visited the second room', by: 'malik' },
     { id: 'p5', at: '2027-02-01T09:00', day: true, ic: 'file', title: 'Trade agreement ends 7 April, start the renewal', done: 'Trade agreement renewal started', by: 'priya' }];
-  const LIMIT = 3, span = (m) => m < 60 ? `${m} minutes` : m < 1440 ? `${Math.round(m / 60)} hours` : '';
+  const LIMIT = 3, count = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, span = (m) => m < 60 ? count(m, 'minute') : m < 1440 ? count(Math.round(m / 60), 'hour') : '';
   const state = (p) => { const m = minsTo(p.at); return p.auto ? '' : m < -5 && !p.day ? 'late' : m <= 5 && !p.day ? 'due' : ''; };
   const whenOf = (p) => { const m = minsTo(p.at), d = daysTo(p.at), s = state(p), base = `${dayName(p.at)}${p.day ? '' : `, ${clock(p.at)}${p.to ? ` to ${p.to}` : ''}`}`;
     const rel = s === 'late' ? `<span class="late">${d < -1 ? `${-d} days late` : d === -1 ? '1 day late' : `${span(-m)} late`}</span>` : d === 0 ? (s === 'due' ? `in ${span(m)}` : `in ${span(m)}`) : d > 1 ? `in ${d} days` : ''; return base + (rel ? `, ${rel}` : ''); };
@@ -169,12 +170,13 @@
   };
   const focusOn = (id) => $(`[data-id="${id}"]`)?.focus(), get = (id) => plan.find((p) => p.id === id);
   const say = (p) => `${dayName(p.at).replace(/^To/, 'to')}${p.day ? '' : `, ${clock(p.at)}`}`;
-  const done = (id) => { const p = get(id), keep = plan; plan = plan.filter((x) => x !== p); past = [{ id: 'd' + id, at: NOW, ic: 'check', title: p.done || p.title, plan: say(p) }, ...past]; noting = 'd' + id; fresh = 'd' + id; draw(); focusOn('d' + id);
+  const done = (id) => { const p = get(id), keep = plan; plan = plan.filter((x) => x !== p); past = [{ id: 'd' + id, at: NOW, ic: 'check', title: p.done || p.title, plan: say(p) }, ...past]; noting = p.act ? null : 'd' + id; fresh = 'd' + id; draw(); focusOn('d' + id);
     toast(p.act ? 'Payment recorded' : 'Marked as done', { action: 'Undo', onAction() { plan = keep; past = past.filter((x) => x.id !== 'd' + id); noting = null; fresh = id; draw(); focusOn(id); } }); };
   const move = (id, at) => { const p = get(id), old = { ...p }; p.moved = say(p); p.at = at; p.day = false; delete p.to; if (daysTo(at) > 3 && plan.filter((x) => x.at < at).length >= LIMIT) all = true; fresh = id; draw(); focusOn(id);
     toast(`Moved to ${say(p)}`, { action: 'Undo', onAction() { Object.assign(p, old); if (!old.moved) delete p.moved; fresh = id; draw(); focusOn(id); } }); };
   $('#pt').innerHTML = Array.from({ length: 21 }, (_, i) => { const H = 7 + Math.floor(i / 2), v = `${String(H).padStart(2, '0')}:${i % 2 ? '30' : '00'}`; return `<option value="${v}"${v === '09:00' ? ' selected' : ''}>${clock('2026-01-01T' + v)}</option>`; }).join('');
-  const dialog = (id) => { target = id; $('#what-f').hidden = !!id; $('#plan-t').textContent = id ? 'Move to another time' : 'Plan something'; $('#plan-go').textContent = id ? 'Move' : 'Add to timeline'; };
+  const wrong = (id, bad) => { $(`#${id}-e`).hidden = !bad; $(`#${id}`).setAttribute('aria-invalid', bad); };
+  const dialog = (id) => { target = id; wrong('pw', false); wrong('pt', false); $('#what-f').hidden = !!id; $('#plan-t').textContent = id ? 'Move to another time' : 'Plan something'; $('#plan-go').textContent = id ? 'Move' : 'Add to timeline'; };
   $('.top .ui-btn').addEventListener('click', () => dialog(null), true);
   document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.done && ev.detail < 2) done(d.done); /* the second half of a double press would finish the next event, which has moved under the pointer */
@@ -185,9 +187,10 @@
     if (b.id === 'drop') { const p = get(target), keep = plan; plan = plan.filter((x) => x !== p); draw(); ($('.tl--next li:last-child') || $('.top .ui-btn')).focus(); toast('Cancelled. Nina has not been told.', { action: 'Undo', onAction() { plan = keep; fresh = p.id; draw(); focusOn(p.id); } }); }
     if (b.id === 'later') { all = !all; draw(); $('#later').focus(); }
   });
+  $('#pw').addEventListener('input', () => wrong('pw', false)); $('#pt').addEventListener('change', () => wrong('pt', false)); $('#pdc').addEventListener('ui:change', () => wrong('pt', false));
   $('#planf').onsubmit = (ev) => { ev.preventDefault(); const at = `${$('#pdc').uiValue || '2026-12-29'}T${$('#pt').value}`;
+    const text = $('#pw').value.trim(), bare = !target && !text, gone = at <= NOW; wrong('pw', bare); wrong('pt', gone); if (bare || gone) { $(bare ? '#pw' : '#pt').focus(); return; }
     if (target) { const id = target; ui.close('plan'); move(id, at); return; }
-    const text = $('#pw').value.trim(); $('#pw-e').hidden = !!text; $('#pw').setAttribute('aria-invalid', !text); if (!text) { $('#pw').focus(); return; }
     const p = { id: 'n' + (++n), at, ic: /call|ring|phone/i.test(text) ? 'phone' : 'calendar', title: text, by: 'priya' }; plan.push(p); all = all || plan.filter((x) => x.at < at).length >= LIMIT; $('#pw').value = ''; ui.close('plan'); fresh = p.id; draw(); focusOn(p.id); };
   document.addEventListener('submit', (ev) => { const id = ev.target.dataset.note; if (!id) return; ev.preventDefault(); const e = past.find((x) => x.id === id), t = $('input', ev.target).value.trim(); if (t) e.text = t; noting = null; draw(); focusOn(id); });
   const start = () => { if (start.for === ui.state) return; start.for = ui.state; const s = ui.state;

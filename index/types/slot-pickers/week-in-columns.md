@@ -4,12 +4,12 @@
 Seven days side by side with all free times, so the whole week is seen at once.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Flexible people, and meetings that must fit around an own calendar.
 - Avoid when: Few times are free: then it is a large, nearly empty grid.
 - Gains: Days are compared without pressing anything; Patterns show, such as free evenings on Tuesday and Thursday; The own calendar can be laid over it
-- Costs: Needs a wide screen: a phone shows three days; Up to fifty buttons at once; Empty hours take most of the space
+- Costs: Needs a wide screen: a phone shows three days, and a date three weeks away took five presses; About sixty buttons at once in a week with many free times; Empty hours take most of the space
 - Seen in: SavvyCal, Cal.com
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/week-in-columns.html (add `?state=my-calendar`, `?state=full-days`, `?state=details`, `?state=booked`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/week-in-columns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/slot-pickers/previews/week-in-columns-phone.jpg)
@@ -89,4 +89,14 @@ Three days at a time with the same rows, 44 px buttons and arrows. Hour labels s
 
 - [Calendar then time slots](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/day-then-time.md): Pick a day in a calendar; that day’s free times appear beside it.
 - [Preferred time calendar](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/nearest-time-calendar.md): Set the time that suits you; every day shows its free time closest to it.
+- [Arrival window picker](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/arrival-windows.md): Pick a two-hour window for a visit or delivery, with the price of each one.
 - [Week time grid](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/week-with-hours.md) in Calendars: Days side by side, hours down the side; draw a box to add an event.
+
+## Tested by agents, not by people
+
+- Feel: Everything is in view and nothing needs opening. Dense, but the rows make it easy to scan.
+- Reached 10 of 12 goals, 1.8 presses on average, ease 5.2 of 7
+- Easy: One look along a row answers any question about an hour; Own events in the grid explain at once why a time does not suit; Arrow keys jump from one free time to the next
+- Hard: On a phone only three days fit, and a date three weeks away takes four presses to reach; In a busy week about sixty buttons compete
+- Still open: With the own calendar switched on, the foot no longer mentions a sooner time
+- Verdict: ship

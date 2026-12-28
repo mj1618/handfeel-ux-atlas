@@ -27,7 +27,7 @@
   .pb__send.is-stop { width: auto; padding-inline: 12px; }
   .pb__note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 20px; margin: 8px 0 0; padding-inline: 4px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .pb__note:empty { display: none; } .pb__note .ui-icon { flex: none; } .pb__note.is-bad { color: var(--bad); } .pb__note.is-warn .ui-icon { color: var(--warn); }
   .pb__note span { min-width: 0; } .pb__note > .ui-icon + span { max-width: calc(100% - 28px); }
-  .words { border: 0; padding: 2px 0; background: none; font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words:hover { text-decoration-color: currentColor; }
+  .words { border: 0; padding: 2px 0; background: none; font: inherit; color: var(--text); text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; min-height: 24px; text-align: left; } .words + .words { margin-left: 10px; } .words:hover { text-decoration-color: currentColor; }
   .tray { display: flex; flex-wrap: wrap; gap: 6px; } .tray[hidden] { display: none; }
   .tray .ui-token { height: 30px; max-width: 100%; gap: 6px; font-weight: var(--fw-regular); } .tray .ui-token > .ui-icon { width: 16px; height: 16px; flex: none; color: var(--text-muted); } .tray .ui-token > button { height: 30px; } .tray .ui-token > span { overflow: hidden; text-overflow: ellipsis; } .tray .ui-token small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .tray .ui-token--bad :is(small, .ui-icon) { color: var(--bad); }
   /* ---- questions and answers ---- */
@@ -96,7 +96,7 @@ function answer(q) {
 const strong = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const block = (b) => typeof b === 'string' ? `<p>${strong(b)}</p>` : b.quote ? `<blockquote>${esc(b.quote)}</blockquote>` : b.from ? `<p class="from">${esc(b.from)}</p>` : `<ul class="ui-list ui-list--flush">${b.rows.map(([n, d, a]) => `<li class="ui-list__row"><span class="ui-two"><span>${esc(n)}</span><small>${esc(d)}</small></span><span class="ui-list__end ui-num">${esc(a)}</span></li>`).join('')}</ul>`;
 /* The question, then the answer, piece by piece. stop() keeps what is there; carryOn() writes the rest. */
-function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through your invoices', done, now } = {}) {
+function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through your invoices', done, now, edit = (text) => box.set(text) } = {}) {
   if (!now) $$('[data-more]', talk).forEach((p) => { p.textContent = 'You stopped it here.'; }); // one answer at a time
   if (q) talk.insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${esc(q)}${about ? `<small>${esc(about)}</small>` : ''}</div>`);
   const el = document.createElement('div'); el.className = 'reply'; talk.append(el);
@@ -108,7 +108,7 @@ function ask(talk, q, { about = '', blocks = answer(q), doing = 'Looking through
     if (at < blocks.length) { el.insertAdjacentHTML('beforeend', block(blocks[at++])); show(); timer = setTimeout(step, 700); } else { ui.say('The answer is ready.'); done?.(true); }
   };
   timer = setTimeout(step, 1400); show();
-  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from" data-more>You stopped it here. <button class="words" type="button">Carry on</button></p>`); const more = el.lastElementChild; $('button', more).onclick = () => { more.remove(); done?.(false); step(); }; ui.say('Stopped. What was written is kept.'); done?.(true); } };
+  return { el, stop() { clearTimeout(timer); $('.doing', el)?.remove(); el.insertAdjacentHTML('beforeend', `<p class="from" data-more>You stopped it here. <button class="words" type="button">Carry on</button>${q ? ' <button class="words" type="button">Change the question</button>' : ''}</p>`); const more = el.lastElementChild, [on, change] = $$('button', more); on.onclick = () => { more.remove(); done?.(false); step(); }; if (change) change.onclick = () => edit(q); ui.say('Stopped. What was written is kept.'); done?.(true); } };
 }
 
 /* The box. Grows with the text, sends with Enter, and its Send button becomes Stop while an answer is on its way. */
@@ -130,7 +130,7 @@ function promptBox(host, o) {
     },
     work(on) { box.busy = on; since = Date.now(); send.classList.toggle('is-stop', on); send.classList.toggle('ui-btn--primary', !on); send.classList.toggle('ui-btn--icon', !on); send.innerHTML = on ? `${icon('stop')}<span>Stop</span>` : icon('arrow-up'); send.setAttribute('aria-label', on ? 'Stop' : 'Send'); box.draw(); },
     submit() { if (box.busy) return o.whileBusy?.(box); if (!input.value.trim() && !box.canSendEmpty) return input.focus(); if (box.over || box.blocked) return o.refused?.(box); o.send?.(input.value.trim(), box); },
-    stop() { if (Date.now() - since > 600) o.stop?.(box); }, // a double press on Send must not land on Stop
+    stop() { if (Date.now() - since > 600) { o.stop?.(box); if (!touch.matches) input.focus({ preventScroll: true }); } }, // a double press on Send must not land on Stop
   };
   form.onsubmit = (e) => { e.preventDefault(); if (box.busy) box.stop(); else box.submit(); };
   input.addEventListener('keydown', (e) => {

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priority order at the limit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .ui-page { max-width: 944px; margin-inline: auto; width: 100%; }
+  .ui-pagehead > .ui-pagehead__title { flex: 1 1 260px; }
+  .ui-pagehead__lead { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } }
+  @media (max-width: 480px) { .top__who { display: none; } }
+  .bar { position: relative; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); }
+  .bar > i { display: block; height: 100%; min-width: 0; transition: width var(--dur-3) var(--ease-out); }
+  .bar .is-used { background: color-mix(in oklab, var(--text) 62%, var(--surface)); }
+  .bar .is-warn { background: var(--warn); } .bar .is-bad { background: var(--bad); } .bar .is-new { background: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+  @media (forced-colors: active) { .bar { border: 1px solid; } .bar > i { background: Highlight; } }
+  .list { padding: 0; list-style: none; position: relative; border-top: 1px solid var(--line-press); }
+  .it { display: grid; grid-template-columns: 32px 24px minmax(0, 1fr) minmax(0, 232px) auto; align-items: center; gap: 4px var(--sp-3); min-height: 72px; padding: 10px 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .it.is-held { position: relative; z-index: 2; box-shadow: var(--shadow), 0 0 0 1px var(--line-press); border-radius: var(--r-md); cursor: grabbing; }
+  .it .n { font-variant-numeric: tabular-nums; color: var(--text-muted); text-align: right; } .it .nm b { font-weight: var(--fw-medium); } .it .nm small, .it .out small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .it .nm { min-width: 0; overflow-wrap: anywhere; }
+  .it .out { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 8px; align-items: start; } .it .out > .ui-icon { margin-top: 2px; color: var(--text-muted); } .it .out.is-warn > .ui-icon, .it .out.is-warn b { color: var(--warn); } .it .out b { font-weight: var(--fw-medium); }
+  .it .out .ui-select { grid-column: 2; margin-top: 4px; justify-self: start; } .it .mv { display: flex; }
+  .grip { cursor: grab; touch-action: none; color: var(--text-muted); }
+  .cut { display: flex; align-items: center; gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); font-size: var(--fs-13); line-height: 18px; } .cut::before, .cut::after { content: ""; flex: 1 1 24px; height: 2px; background: var(--text); } .cut span { flex: 0 1 auto; text-align: center; }
+  .ro .it { grid-template-columns: 24px minmax(0, 1fr) minmax(0, 260px); } .ro :is(.grip, .mv, .ui-select) { display: none; }
+  .way { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .way > div { flex: 1 1 280px; } .way p { color: var(--text-muted); }
+  @media (max-width: 640px) { .it, .ro .it { grid-template-columns: 20px minmax(0, 1fr) auto; align-items: start; padding: 12px 0; } .grip { display: none; } .it .out { grid-column: 2 / -1; } .it .mv { grid-column: 3; grid-row: 1; margin: -6px -8px 0 0; } .it .out { grid-row: 2; } .way .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="22" height="22" rx="5"/><path d="M8.5 10.5l2 2 3.5-4M17 10.5h3M8.5 18.5l2 2 3.5-4M17 18.5h3" stroke-linecap="round" stroke-linejoin="round"/></svg>Worklist</span>
+  <span class="ui-row"><span class="top__who ui-small ui-muted ui-truncate">Harrow and Finch</span><span class="ui-avatar ui-avatar--3" id="me" role="img" aria-label="Signed in as Imogen Kaur">IK</span></span>
+</header>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#settings">Settings</a></li><li><a href="#usage">Usage</a></li><li aria-current="page">Priority</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="head"></h1></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <ol class="list" id="list" aria-label="Automations, most important first"></ol>
+  <section class="way" id="way"><div><h2>Or let nothing wait</h2><p id="way-p"></p></div><button class="ui-btn" id="add"></button></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, MONTHS } = ui.date, day = (n) => { const d = addDays(today(), n); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+const num = (n) => Math.round(n).toLocaleString('en-AU'), money = (n) => ui.money(n), some = (n, one, many) => `${num(n)} ${n === 1 ? one : many}`;
+const RESET = 12; // 9 January, counted from today, 28 December
+const AUTO = { bill: ['Remind customers about unpaid invoices', 24], late: ['Tell the owner when a task is late', 18], form: ['New form entry becomes a task', 21], copy: ['Copy finished tasks to the archive', 47], sync: ['Sync tasks with team calendars', 110] };
+let S, order, left, wait, added, nodes, cut, held;
+const need = (k) => AUTO[k][1] * RESET, all = Object.keys(AUTO).reduce((n, k) => n + need(k), 0), member = () => S === 'member';
+function start(s) {
+  S = s; left = { enough: 3400, 'none-left': 0 }[s] ?? 820; added = 0; order = s === 'first-too-big' ? ['sync', 'bill', 'late', 'form', 'copy'] : ['bill', 'late', 'form', 'copy', 'sync']; wait = { bill: 'keep', late: 'skip', form: 'keep', copy: 'keep', sync: 'skip' };
+  nodes = {}; cut = document.createElement('li'); cut.className = 'cut';
+  for (const k of order) { const li = document.createElement('li'), t = AUTO[k][0]; li.className = 'it'; li.dataset.k = k;
+    li.innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--icon grip" aria-label="Move ${t}. Arrow keys up and down"><i data-ui-icon="grip"></i></button><span class="n"></span><span class="nm"><b>${t}</b><small>About ${AUTO[k][1]} runs a day</small></span><div class="out"></div><span class="mv"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="-1" aria-label="Move up: ${t}"><i data-ui-icon="arrow-up"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="1" aria-label="Move down: ${t}"><i data-ui-icon="arrow-down"></i></button></span>`; nodes[k] = li; }
+  $('#list').className = `list${member() ? ' ro' : ''}`; $('#list').replaceChildren(...order.map((k) => nodes[k])); draw();
+  const me = $('#me'); me.textContent = member() ? 'PR' : 'IK'; me.className = `ui-avatar ui-avatar--${member() ? 5 : 3}`; me.setAttribute('aria-label', `Signed in as ${member() ? 'Priya Raghunathan' : 'Imogen Kaur'}`);
+}
+// From the top down, each one gets what it needs until 9 January. What is left goes to the next.
+function plan() { let rest = left + added; return order.map((k) => { const n = need(k), got = Math.min(rest, n), days = Math.floor(got / AUTO[k][1]); if (got === n) { rest -= n; return RESET; } rest -= days * AUTO[k][1]; return days; }); }
+function draw() {
+  const p = plan(), fit = p.filter((d) => d === RESET).length, ok = fit === order.length, none = left + added === 0; let last = -1; while (p[last + 1] === RESET) last++;
+  order.forEach((k, i) => {
+    const li = nodes[k], out = $('.out', li), d = p[i]; $('.n', li).textContent = i + 1; $('[data-by="-1"]', li).disabled = i === 0; $('[data-by="1"]', li).disabled = i === order.length - 1;
+    const text = d === RESET ? 'Runs until 9 January' : d ? `Runs until about ${day(d)}` : 'Waits from today', key = `${text}${wait[k]}${member()}`; if (out.dataset.key === key) return; out.dataset.key = key; out.className = `out${d === RESET ? '' : ' is-warn'}`;
+    out.innerHTML = `${ui.icon(d === RESET ? 'check' : 'pause', 'sm')}<span><b>${text}</b>${d === RESET ? `<small>${num(need(k))} runs kept for it</small>` : member() ? `<small>${wait[k] === 'keep' ? 'Then catches up on 9 January' : 'What it misses is skipped'}</small>` : ''}</span>${d === RESET ? '' : `<span class="ui-select ui-select--sm"><select aria-label="What happens to runs that wait: ${AUTO[k][0]}"><option value="keep"${wait[k] === 'keep' ? ' selected' : ''}>Catch up on 9 January</option><option value="skip"${wait[k] === 'skip' ? ' selected' : ''}>Skip what it misses</option></select></span>`}`;
+  });
+  if (ok || none) cut.remove(); else { cut.innerHTML = `<span>${last < 0 ? 'What is left is not enough for the first one' : `${num(left + added)} runs are enough down to here`}</span>`; const at = last < 0 ? $('#list').firstChild : nodes[order[last]].nextSibling; if (at !== cut) $('#list').insertBefore(cut, at); }
+  $('#head').textContent = ok ? 'All your automations can run' : none ? 'No runs left until 9 January' : 'Which automations run first?';
+  $('#lead').textContent = ok ? `${num(left + added)} runs are left until 9 January and about ${num(all)} are needed. The order counts only when runs get short.` : none ? 'Everything waits. The order decides what catches up first on 9 January, or as soon as you add runs.' : `${num(left + added)} runs are left until 9 January and about ${num(all)} are needed. ${member() ? 'Imogen Kaur sets the order.' : 'Put the important ones on top. They keep their runs, the ones at the bottom wait.'}`;
+  const packs = Math.ceil((all - left - added) / 1000) * 1000; $('#way').hidden = ok || member(); $('#way-p').textContent = `${num(packs)} more runs are enough for all five until 9 January. Charged once, to Visa ending 4471.`; $('#add').textContent = `Add ${num(packs)} runs for ${money(packs / 100)}`;
+  return p;
+}
+function place() { order.forEach((k) => { if (nodes[k] !== held?.li) $('#list').append(nodes[k]); }); if (held) { const next = order[order.indexOf(held.k) + 1]; $('#list').insertBefore(nodes[held.k], next ? nodes[next] : null); } return draw(); }
+function tell(k, p) { const d = p[order.indexOf(k)]; ui.say(`${AUTO[k][0]}, place ${order.indexOf(k) + 1} of ${order.length}. ${d === RESET ? 'Runs until 9 January' : d ? `Runs until about ${day(d)}` : 'Waits from today'}`); }
+function undo(was) { ui.toast('Order saved', { kind: 'good', replace: true, at: innerWidth < 640 ? 'top' : undefined, // on a phone the last button is at the bottom
+    action: 'Undo', onAction() { order = was; place(); } }); }
+function move(k, by, focus) { const was = [...order], i = order.indexOf(k), j = i + by; if (j < 0 || j >= order.length) return; order.splice(i, 1); order.splice(j, 0, k); tell(k, place()); (focus.disabled ? $(`[data-by="${-by}"]`, nodes[k]) : focus).focus(); undo(was); }
+
+document.addEventListener('ui:state', () => start(ui.state));
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-by]'); if (b) move(b.closest('li').dataset.k, +b.dataset.by, b); });
+$('#list').addEventListener('keydown', (e) => { const g = e.target.closest('.grip'); if (!g || held) return; const by = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (by) { e.preventDefault(); move(g.closest('li').dataset.k, by, g); } });
+$('#list').addEventListener('change', (e) => { const k = e.target.closest('li')?.dataset.k; if (k) wait[k] = e.target.value; });
+$('#list').addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'); if (!g || e.button) return; const li = g.closest('li'); held = { li, k: li.dataset.k, by: e.clientY - li.getBoundingClientRect().top, was: [...order] }; li.classList.add('is-held'); g.focus(); e.preventDefault(); });
+const drop = (ok) => { if (!held) return; const { li, k, was } = held; li.classList.remove('is-held'); li.style.translate = ''; held = null; if (!ok) { order = was; place(); $('.grip', li).focus(); return; } $('.grip', li).focus(); if (String(was) !== String(order)) { tell(k, draw()); undo(was); } };
+addEventListener('pointermove', (e) => {
+  if (!held) return; const { li, k, by } = held, i = order.indexOf(k), mid = (x) => { const r = nodes[x].getBoundingClientRect(); return r.top + r.height / 2; };
+  const up = order[i - 1], down = order[i + 1], top = e.clientY - by, h = li.offsetHeight;
+  if (up && top < mid(up)) { order.splice(i, 1); order.splice(i - 1, 0, k); place(); } else if (down && top + h > mid(down)) { order.splice(i, 1); order.splice(i + 1, 0, k); place(); }
+  li.style.translate = ''; li.style.translate = `0 ${top - li.getBoundingClientRect().top}px`;
+});
+addEventListener('pointerup', () => drop(true)); addEventListener('pointercancel', () => drop(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && held) drop(false); });
+$('#add').addEventListener('click', () => { const b = $('#add'); if (b.hasAttribute('aria-busy')) return; const n = Math.ceil((all - left - added) / 1000) * 1000; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); added += n; draw(); $('#head').tabIndex = -1; $('#head').focus(); ui.toast(`${num(n)} runs added for ${money(n / 100)}`, { kind: 'good', replace: true }); }, 700); });
+</script>
+</body>
+</html>
