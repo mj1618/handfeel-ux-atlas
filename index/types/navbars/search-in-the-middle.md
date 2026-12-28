@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Large catalogues, records and help centres, where people know roughly what they want.
 - Avoid when: People browse without knowing the words, or there are fewer than about fifty items.
 - Gains: One way to find products, orders and help, however many there are; The words stay in the bar, so changing them is quick; Links can stay few
-- Costs: Useless until people know what to type; Only as good as the search behind it: without the synonyms "file" and "bill" found nothing useful; Costs a second row on a phone
+- Costs: Useless until people know what to type; Only as good as the search behind it: "file", "bill" and "refund" found nothing until synonyms were added; Costs a second row on a phone
 - Seen in: Decathlon, Wikipedia
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/search-in-the-middle.html (add `?state=searching`, `?state=results`, `?state=nothing-found`, `?state=phone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle-phone.jpg)
@@ -32,7 +32,7 @@ Rebuild it with the product's own components.
 
 ## Behaviour
 
-- Every word has to match somewhere: name, line or synonym. "Screen" finds monitors, "file storage" finds the filing cabinet and "bill" finds the page Invoices
+- Every word has to match somewhere: name, line, answer or synonym. "Seat" finds chairs, "screen" finds monitors, "refund" finds the help on sending something back, and "bill" finds the page Invoices
 - Matches in the name come before matches in the line or the synonyms
 - Nothing is chosen until you use the arrows, so Enter always means the words you typed
 - Keeps the last three searches, newest first, without repeats
@@ -62,7 +62,7 @@ Rebuild it with the product's own components.
 
 ## On a phone
 
-Two rows: logo and Menu above, the field on the full width below, always visible and 44 px high. Tapping it gives it the whole screen: the first row goes, a Cancel button appears beside the field, and the list fills the rest with rows of 52 px. Cancel puts everything back, words included.
+Two rows: logo and Menu above, the field on the full width below, always visible and 44 px high. Tapping it gives it the whole screen: the first row goes, a Cancel button appears beside the field, the hint becomes shorter so it fits, and the list fills the rest with rows of 52 px. Cancel puts everything back, words included.
 
 ## Accessibility
 
@@ -95,9 +95,9 @@ Two rows: logo and Menu above, the field on the full width below, always visible
 
 ## Tested by agents, not by people
 
-- Feel: Say it and it is there, with picture and price, at any size. Browsing is left to the page.
-- Reached 10 of 10 goals, 1.5 presses on average, ease 6.2 of 7
-- Easy: The same one press on a phone as on a wide screen; The / key works from anywhere; An empty result offers searches that work
-- Hard: It depends on synonyms: "file" and "bill" found nothing useful until they were added; A whole sentence still finds nothing; No sign of where you are on the product pages
+- Feel: Type what you mean and the prices are already in the list. The same on a phone.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 6.3 of 7
+- Easy: "Seat" found four chairs, though no name has that word; The / key works from the page; Nothing found offers four searches that work
+- Hard: It depends on synonyms: "refund" found nothing until this round; The bar does not say where you are on product pages
 - Still open: A long sentence finds nothing, because every word has to match
 - Verdict: ship

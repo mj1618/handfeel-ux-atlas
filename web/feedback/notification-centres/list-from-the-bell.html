@@ -19,7 +19,7 @@
   .rec h1, .rec h2, .rec h3 { margin: 0; } .rec h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
   .rec__top { display: grid; gap: var(--sp-2); justify-items: start; }
   .rec__kind { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; color: var(--text-muted); font-size: var(--fs-13); }
-  .rec p { margin: 0; max-width: 64ch; text-wrap: pretty; }
+  .rec p { margin: 0; max-width: 64ch; overflow-wrap: anywhere; text-wrap: pretty; }
   .rec h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); }
   .talk { display: grid; gap: var(--sp-5); } .talk:empty { display: none; }
   .reply { display: grid; gap: var(--sp-2); } .reply textarea { min-height: 72px; } .reply__go { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
@@ -233,7 +233,7 @@
     if (t.closest('[data-all]')) { const inPanel = panel.contains(t); markAll(); if (inPanel) $('#panelTitle').focus(); return; }
     if (t.closest('[data-undo]')) { undoAll(); $('#panelTitle').focus(); return; }
     if (t.closest('#late')) { EV.unshift(waiting); waiting = null; drawPanel(); $('.n__go', panel).focus(); return; }
-    if (t.closest('#again')) { failed = false; loading = true; drawPanel(); setTimeout(() => { loading = false; load('new'); drawPanel(); }, 900); return; }
+    if (t.closest('#again')) { failed = false; loading = true; drawPanel(); setTimeout(() => { loading = false; load('new'); drawPanel(); if (panel.matches(':popover-open')) $('#panelTitle').focus(); }, 900); return; }
     if (t.closest('#older')) { const n = pageMax; pageMax += 50; show(); $$('.page .n__go')[n]?.focus(); return; }
     if (t.closest('[data-unmute]')) { muted.delete(t.closest('[data-unmute]').dataset.unmute); draw(); ($('[data-unmute]') ?? $('#view h1')).focus(); ui.say('Unmuted'); }
   });

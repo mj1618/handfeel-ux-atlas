@@ -16,12 +16,12 @@
   .page { max-width: 960px; margin-inline: auto; padding: 32px 32px 80px; }
   .find { position: sticky; top: 0; z-index: 6; margin: 0 -32px; padding: 8px 32px 12px; background: var(--surface); }
   .find h1 { margin: 0 0 var(--sp-3); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
-  .find .ui-control { --h-xl: 48px; }
+  .find .ui-control { --h-xl: 48px; max-width: 720px; }
   .map { columns: 3; column-gap: var(--sp-10); margin-top: var(--sp-5); }
   .map section { break-inside: avoid; padding-bottom: var(--sp-6); }
   .map h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .map h2 a { display: flex; align-items: center; gap: 8px; min-height: 32px; color: inherit; text-decoration: none; } .map h2 .ui-icon { color: var(--text-muted); } .map h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .map ul { margin: 0; padding: 0 0 0 28px; list-style: none; } .map li a { display: block; padding: 3px 0; color: var(--text-muted); text-decoration: none; } .map li a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-  .found { margin-top: 4px; } .found .ui-listbox { padding: 0; overflow: visible; } .found .ui-option { min-height: 56px; padding: 8px 12px; margin: 0 -12px; border-radius: var(--r-md); }
+  .found { max-width: 720px; margin-top: 4px; } .found .ui-listbox { padding: 0; overflow: visible; } .found .ui-option { min-height: 56px; padding: 8px 12px; margin: 0 -12px; border-radius: var(--r-md); }
   .found .ui-listbox__label { position: static; padding: 0 0 8px; font-size: var(--fs-13); font-weight: 400; } .found .ui-listbox__label + .ui-option { margin-top: 0; } .found .ui-option ~ .ui-listbox__label { padding-top: var(--sp-5); }
   .found .ui-option__end { color: var(--text); font-size: var(--fs-14); max-width: 46%; } .found .ui-option__end > span { overflow: hidden; text-overflow: ellipsis; } .found .ui-option__end > .ui-icon { color: var(--text-muted); flex: none; }
   .found .ui-two > :first-child { font-weight: var(--fw-medium); line-height: 20px; }
@@ -230,7 +230,7 @@ const split = (t) => String(t ?? '').toLowerCase().split(/[^a-z0-9%$:]+/).filter
 const bag = (s) => [[12, split(s.name)], [7, split(s.words)], [5, split(T(s.topic).name)], [4, split(s.group)], [4, s.kind === 'act' ? [] : split(say(s, now[s.id]))], [2, split(s.help)], [2, (s.options ?? []).flatMap((o) => split(o.at(-1)))]];
 function score(bags, words, loose) {
   let sum = 0;
-  for (const w of words) { let best = 0; for (const [n, list] of bags) list.forEach((x, i) => { const hit = x === w ? n + 2 : x.startsWith(w) && (w.length > 1 || n > 7) ? n : loose && (near(w, x) || near(w, x.slice(0, w.length))) ? n / 3 : 0; best = Math.max(best, hit && n === 12 && !i ? hit + 3 : hit); }); if (!best) return 0; sum += best; }
+  for (const w of words) { let best = 0; for (const [n, list] of bags) list.forEach((x, i) => { const hit = x === w ? n + 2 : x.startsWith(w) && (w.length > 1 || n > 7) ? n : loose && ((x.length > 3 && near(w, x)) || (w.length > 4 && near(w, x.slice(0, w.length)))) ? n / 3 : 0; best = Math.max(best, hit && n === 12 && !i ? hit + 3 : hit); }); if (!best) return 0; sum += best; }
   return sum;
 }
 function search(text) {
@@ -238,7 +238,7 @@ function search(text) {
   let loose = false; const rank = (list, bags) => list.map((s, i) => ({ s, i, n: score(bags(s), words, loose) })).filter((x) => x.n).sort((a, b) => b.n - a.n || a.i - b.i).map((x) => x.s);
   const look = () => ({ words, list: rank(SETTINGS, bag), other: rank(ELSEWHERE, (e) => [[12, split(e.name)], [7, split(e.words)]]) });
   const exact = look(); if (exact.list.length || exact.other.length) return exact;
-  loose = true; const typo = look(); if (typo.list.length || typo.other.length || words.length < 2) return typo; // nothing fits as written: allow one typo
+  loose = true; const typo = look(); if (typo.list.length || typo.other.length || words.length < 2) return { ...typo, close: true }; // nothing fits as written: allow one typo
   const hits = SETTINGS.map((x, i) => ({ s: x, i, n: words.filter((w) => score(bag(x), [w], false)).length })).filter((x) => x.n >= words.length / 2).sort((a, b) => b.n - a.n || a.i - b.i); // several words that never occur together: half of them are enough
   return { words, close: true, list: hits.filter((x) => x.n === hits[0].n).map((x) => x.s), other: [] };
 }
@@ -246,8 +246,8 @@ const mark = (text, words) => { const r = new RegExp(`(?<![a-z0-9])(${words.map(
 let all = false;
 function results() {
   const { words, list, other, close } = search(q.value), show = all ? list : list.slice(0, 8), n = list.length, out = [];
-  if (n) out.push(`<div class="ui-listbox__label">${close ? 'No exact match. Closest settings' : n === 1 ? '1 setting' : `${n} settings`}</div>`, ...show.map((s) => `<div class="ui-option" role="option" id="o-${s.id}" data-go="${s.topic}/${s.id}"><span class="ui-two"><span>${mark(s.name, words)}</span><small>${mark(T(s.topic).name, words)}, ${mark(lower(s.group), words)}</small></span><span class="ui-option__end"><span>${s.kind === 'act' ? '' : mark(say(s, now[s.id]), words)}</span>${s.lock ? `${ui.icon('lock', 'sm')}<span class="ui-sr">, locked</span>` : ''}</span></div>`));
-  if (n > show.length) out.push(`<div class="ui-option" role="option" id="o-more" data-more><span class="ui-option__text ui-muted">Show ${n - show.length} more</span></div>`);
+  if (n) out.push(`<div class="ui-listbox__label">${close ? 'No exact match. Closest settings' : n === 1 ? '1 setting' : `${n} settings`}</div>`, ...show.map((s) => `<div class="ui-option" role="option" id="o-${s.id}" data-go="${s.topic}/${s.id}"><span class="ui-two"><span>${mark(s.name, words)}</span><small>${mark(T(s.topic).name, words)}<span aria-hidden="true"> › </span><span class="ui-sr">, </span>${mark(s.group, words)}</small></span><span class="ui-option__end"><span>${s.kind === 'act' ? '' : mark(say(s, now[s.id]), words)}</span>${s.lock ? `${ui.icon('lock', 'sm')}<span class="ui-sr">, locked</span>` : ''}</span></div>`));
+  if (n > show.length) out.push(`<div class="ui-option" role="option" id="o-more" data-more><span class="ui-option__text" style="color:var(--accent)">Show ${n - show.length} more</span></div>`);
   if (other.length) out.push('<div class="ui-listbox__label">Not in settings</div>', ...other.map((e, i) => `<div class="ui-option" role="option" id="o-x${i}" data-else="${e.go}"><span class="ui-two"><span>${mark(e.name, words)}</span><small>${e.where}</small></span><span class="ui-option__end go">${ui.icon('arrow-right', 'sm')}</span></div>`));
   $('#list').innerHTML = out.join(''); $('#list').hidden = !out.length; $('#none').hidden = !!out.length;
   if (!out.length) $('#none').innerHTML = `<h2>No settings match “${esc(q.value.trim())}”</h2><p>Try another word, or open a topic.</p><div class="ui-row ui-row--wrap">${TOPICS.map((t) => `<a class="ui-btn ui-btn--sm" href="#${t.id}">${t.name}</a>`).join('')}</div>`;
@@ -256,6 +256,7 @@ function results() {
 const nav = ui.listbox(q, $('#list'), { pick: (o) => { if ('more' in o.dataset) { all = true; const n = $$('[data-go]').length; results(); nav.set(nav.all()[n]); } else if (o.dataset.else) ui.toast(`${o.dataset.else} would open here.`, { kind: 'info', ms: 3000 }); else location.hash = o.dataset.go; } });
 q.addEventListener('input', () => { all = false; const to = q.value.trim() ? `#find/${encodeURIComponent(q.value.trim())}` : '#settings'; if (here === 'topic') history.pushState(null, '', to); else history.replaceState(null, '', to); view(q.value.trim() ? 'found' : 'map'); });
 q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { e.preventDefault(); reset(); } else if (e.key === 'ArrowDown' && here === 'topic' && q.value.trim()) { e.preventDefault(); location.hash = `find/${encodeURIComponent(q.value.trim())}`; } });
+q.addEventListener('click', () => { if (here === 'topic' && q.selectionStart === q.selectionEnd) q.select(); }); // the next search replaces the last one
 $('#clear').onclick = () => reset();
 function reset() { q.value = ''; if (location.hash.slice(1)) history.pushState(null, '', '#settings'); view('map'); q.focus(); }
 
@@ -293,14 +294,15 @@ document.addEventListener('click', (e) => { const a = e.target.closest('a[href^=
 function tell(id, html) { const el = $(`[data-saved="${id}"]`); if (el) el.innerHTML = html; }
 function save(s, v, undo) {
   const el = $(`#s-${s.id}`), row = el.closest('.line'), why = s.kind !== 'switch' && wrong(s, v); $('.ui-error', row)?.remove(); el.removeAttribute('aria-invalid');
-  if (why) { el.setAttribute('aria-invalid', true); row.insertAdjacentHTML('beforeend', `<p class="ui-error" id="why-${s.id}">${ui.icon('alert', 'sm')}<span>${why} Still set to ${esc(lower(say(s, now[s.id])))}.</span></p>`); el.setAttribute('aria-describedby', `why-${s.id}`); ui.say(why); return; }
+  if (why) { el.setAttribute('aria-invalid', true); row.insertAdjacentHTML('beforeend', `<p class="ui-error" id="why-${s.id}">${ui.icon('alert', 'sm')}<span>${why} Still set to ${esc(lower(say(s, now[s.id])))}.</span></p>`); el.setAttribute('aria-describedby', `why-${s.id}`); tell(s.id, ''); ui.say(`Not saved. ${why}`); return; }
   if (v === now[s.id]) return;
-  if (failNext) { failNext = false; const back = now[s.id]; if (s.kind === 'switch') el.checked = back; else if (s.kind !== 'range') el.value = back; row.insertAdjacentHTML('beforeend', `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Not saved: no connection. Still set to ${esc(lower(say(s, back)))}.</span></p>`); ui.say('Not saved: no connection.'); return; }
+  if (failNext) { failNext = false; const back = now[s.id]; if (s.kind === 'switch') el.checked = back; else if (s.kind !== 'range') el.value = back; row.insertAdjacentHTML('beforeend', `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Not saved: no connection. Still set to ${esc(lower(say(s, back)))}.</span></p>`); tell(s.id, ''); ui.say('Not saved: no connection.'); return; }
   $$('[data-saved]').forEach((x) => { x.innerHTML = ''; }); was = { id: s.id, v: now[s.id] }; now[s.id] = v;
   tell(s.id, undo ? 'Undone' : `${ui.icon('check', 'sm')}Saved<button class="ui-btn ui-btn--link" type="button" data-undo aria-label="Undo: ${esc(s.name)}" style="margin-left:4px">Undo</button>`); ui.say(`${undo ? 'Undone' : 'Saved'}. ${s.name}: ${say(s, v)}`);
   SETTINGS.filter((x) => x.needs === s.id).forEach((x) => { const r = $(`[data-line="${x.id}"]`); if (r) r.hidden = !v; });
 }
 $('#topic').addEventListener('change', (e) => e.target.dataset.set && !e.target.closest('[data-range]') && save(byKey[e.target.dataset.set], read(e.target)));
+$('#topic').addEventListener('input', (e) => { const k = e.target.dataset.set; if (k && byKey[k].kind !== 'switch' && byKey[k].kind !== 'pick') tell(k, ''); }); // “Saved” is no longer true once you type again
 $('#topic').addEventListener('ui:change', (e) => e.target.dataset.range && e.detail.value && save(byKey[e.target.dataset.range], e.detail.value));
 $('#topic').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.ui-input') && !e.target.closest('[data-range]')) save(byKey[e.target.dataset.set], read(e.target)); });
 $('#topic').addEventListener('click', (e) => {

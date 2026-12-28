@@ -11,18 +11,18 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 - If people get a few notifications a day: **Notification bell dropdown** (`list-from-the-bell`). One press from any page, and everybody knows the bell. Start here.
 - If people get dozens a day and must deal with each one: **Notification inbox page** (`inbox-to-work-through`). Done and Later empty the list, and the next one opens by itself.
-- If A few busy tasks or threads make most of the noise: **Grouped notifications** (`grouped-by-thing`). Each one takes one row, and can be muted alone. It also works inside a dropdown or an inbox.
+- If A few busy tasks or threads make most of the noise: **Grouped notifications** (`grouped-by-thing`). Each one takes one row, and can be muted alone: 312 updates fit in 9 rows.
 - If many notifications ask for a yes or no: **Actionable notifications** (`answer-on-the-spot`). People approve or decline in the row, without opening anything.
-- If people come back after days or weeks: **While you were away summary** (`since-you-were-here`). A few sentences replace a long list. Keep the bell for single events.
+- If people come back after days or weeks: **While you were away summary** (`since-you-were-here`). What needs them is on top without a press. It cannot mute anything, so keep the bell.
 
 ## Compare
 
 | Option | Good up to | Can be emptied | Presses per notification | What comes first | Work to build |
 |---|---|---|---|---|---|
 | Notification bell dropdown | About 20 a day | No, only marked as read | 2, then open it again | The newest | Small |
-| Notification inbox page | Hundreds | Yes, with Done or Later | 1, the next one opens | The newest, or “Needs me” | Large |
+| Notification inbox page | Hundreds | Yes, with Done or Later | 1, and the next one opens | The newest, or “Needs me” | Large |
 | Grouped notifications | Hundreds, about 20 topics | No, but noise is muted | 1 to unfold, 2 to open | The topic with the latest update | Medium |
-| Actionable notifications | About 10 questions | Yes, by answering | 1 for yes, 2 for no | Questions, then news | Medium |
+| Actionable notifications | About 10 questions | Questions yes, news marked read | 1 for yes, 2 for no | Questions, then news | Medium |
 | While you were away summary | Any number, in 5 sentences | Yes, in one press | 0 to know, 1 to act | What needs you | Large |
 
 ## Options
@@ -55,6 +55,8 @@ After days away, a few sentences say what changed and what needs you. Best for: 
 ## Pitfalls
 
 - The bell counts something else than the list shows. Decide what the number means, and give the group “New” exactly that many rows
+- “Needs your answer” disappears because the row was opened or marked as read. It goes only when the answer is given
+- The notification says “asks for leave”, and the page it opens has no Approve button
 - Opening the panel marks everything as read, so an unread item is lost by looking. Seen and read are two states
 - “Mark all as read” without Undo
 - New rows push the list down while somebody reads or aims. Let them wait behind a button

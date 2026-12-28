@@ -4,22 +4,22 @@
 Edits go into a draft. The live page changes only when you press Publish.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Whatever the public or customers see: web pages, shop products, price lists, help articles, booking rules, automations.
 - Avoid when: Only the team sees it and nobody would mind a half-finished state for a minute.
 - Gains: Half-finished work can wait for days; A last look at every difference before anybody else sees it; Can go live at a set time; Writing and publishing can be two different rights
 - Costs: Two versions to keep apart in the head; People forget to publish, so the waiting changes must be in view; Everything has to be stored and shown twice
 - Seen in: Sanity: one draft beside the published document, WordPress: publishing as its own step, with a date
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/draft-and-publish.html (add `?state=review`, `?state=scheduled`, `?state=published`, `?state=first-draft`, `?state=something-missing`, `?state=no-permission`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/draft-and-publish.html (add `?state=review`, `?state=scheduled`, `?state=published`, `?state=first-draft`, `?state=something-missing`, `?state=no-permission`, `?state=offline`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/draft-and-publish.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/draft-and-publish-phone.jpg)
 
 ## Anatomy
 
-1. Head: title, and one line with three facts: Live since Monday 21 December, 4 changes not live yet, Draft saved 10:38 am. At the right, Publish
+1. Head: title, and one line with three facts: Live since Monday 21 December, 4 changes not live yet, Draft saved 10:38 am. The number is a link that opens the list of changes. At the right, Publish
 2. Left: the form. Each changed field shows the live value on its label line: Live: $18.00
 3. Right: the page as visitors see it, with a switch between Draft and Live now. Differences are marked in both
-4. The publish window: every change with old, new and Undo; who is affected; when, now or later; at the left Throw the draft away, at the right Publish now
+4. The publish window: every change with old, new and Undo; who is affected; when, now or later; at the left Discard draft, at the right Publish now
 5. When a time is set, a strip under the head: 4 changes go live Friday 1 January, 9:00 am, with Change the time and Do not publish
 
 ## Flow
@@ -27,9 +27,9 @@ Rebuild it with the product's own components. Not tested yet.
 1. Change a field. It is saved into the draft by itself. The preview changes and marks the place. The live page does not change.
 2. Press a marked place in the preview to get to its field.
 3. Switch to Live now to see what people see today, with the same places marked.
-4. Press Publish. The window lists the changes. Undo takes one out of the draft.
+4. Press Publish, or the number of changes. The window lists the changes. Undo takes one out of the draft.
 5. Choose Now, or Later with a day and a time. The button says what will happen: Publish Friday 1 January, 9:00 am.
-6. After publishing: Live since today, 10:42 am, Nothing waiting, and the Publish button is gone. A message offers Undo.
+6. After publishing: Live since today, 10:42 am, No changes waiting, and the Publish button is gone. A message offers Undo.
 
 ## Behaviour
 
@@ -41,18 +41,20 @@ Rebuild it with the product's own components. Not tested yet.
 - Later: the draft goes live as it is at that time, so what is changed before then goes with it, and the strip says so. Do not publish keeps the draft.
 - Say what publishing does not do: orders already placed keep the old price.
 - Undo after publishing puts the earlier version live again and keeps the changes in the draft.
-- Throw the draft away goes back to the live version, with Undo.
-- Without the right to publish the button is Ask to publish. After a press it says Asked 10:42 am, and who can do it.
+- Discard draft goes back to the live version, with Undo.
+- Without the right to publish the button is Ask to publish, and the list of changes opens without the publish part. After a press it says Asked 10:42 am, and who can do it.
+- Without a connection the head says Draft kept on this device: no connection. If publishing gets no answer the window stays open: Not published: no answer from the server. The live page is as it was. The button becomes Try again.
 
 ## States
 
 - Changes waiting: number, marks, Publish
-- Published: Nothing waiting, no button
+- Published: No changes waiting, no button
 - Never published: Only the team can see it, and Live now is empty with the future address
 - Set for later: strip with day and time
 - Something missing: named in the window, with a link
 - No right to publish: Ask to publish
 - Publishing: spinner in the button
+- No answer: the reason on top of the window, Try again
 
 ## Keyboard
 
@@ -63,20 +65,20 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-One view at a time with a switch at the top: Edit, Draft, Live now. A bar at the bottom says how many changes wait and holds Publish. The publish window is a sheet from the bottom.
+One view at a time with a switch at the top: Edit, Draft, Live now. A bar at the bottom says how many changes wait, which opens the list, and holds Publish. The publish window is a sheet from the bottom.
 
 ## Accessibility
 
 - Marked places are links or buttons named Price, changed. Go to the field
 - The switch is a group of pressed buttons
 - Old and new are spoken as was and now, not only struck through
-- The result of publishing is read out
+- The result of publishing is read out, and the focus goes to the title because the Publish button is gone
 
 ## Wording
 
 - Live since, not live yet, Draft saved. Use the same three phrases everywhere
 - Live now for what people see today. Not Published, which people read as done
-- Put 4 changes live, then Publish now
+- Publish 4 changes as the title, Publish now on the button
 - Do not publish, not Cancel schedule
 
 ## The same job elsewhere
@@ -90,3 +92,11 @@ One view at a time with a switch at the top: Edit, Draft, Live now. A bar at the
 
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md): No Save button. A line beside the title says Saving, Saved or Not saved.
+
+## Tested by agents, not by people
+
+- Feel: You can try anything, because nobody sees it. The last look before publishing gives confidence.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6.3 of 7
+- Easy: Leave work half done; See what visitors see now and what they will see
+- Hard: One step more for a small correction; Two versions to keep apart
+- Verdict: ship

@@ -4,7 +4,7 @@
 Notes, customer and history beside the page, in a panel you open and close.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records people discuss or look things up for: orders, tickets, deals, drafts with comments or an assistant
 - Avoid when: The page is a wide table, or the side content is needed to finish the page. Then it belongs in the page.
@@ -41,7 +41,8 @@ Rebuild it with the product's own components. Not tested yet.
 - It is not a dialog: the page stays usable, a press on the page does not close it
 - Nothing may exist only in the panel that is needed to finish the page. A hold or a warning is on the page itself
 - The panel scrolls by itself and does not pass its scrolling on to the page
-- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page
+- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page. To have this on the very first page too, add an entry to the history when the thing opens
+- On a phone, Back closes the open panel first and leaves the order on screen
 
 ## States
 
@@ -92,3 +93,12 @@ The button Notes sits in the top bar with its number. The panel is a sheet over 
 - [Docked windows](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/docked-side-work.md) in List with detail and split views: Small windows at the bottom edge stay open while you go from page to page.
 - [Push side panel](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/beside-the-page.md) in Drawers and sheets: Pushes the page aside. The list stays usable and the panel follows your clicks.
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
+
+## Tested by agents, not by people
+
+- Feel: The order and what people said about it stay together. You can write, leave and come back without a thought.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.4 of 7
+- Easy: Go through orders with J and K while the same tab of the panel stays open; A note leads to the line it is about, and back; One press gives 340 px back
+- Hard: At 1024 px the open panel lies over the price and amount columns; On a phone the sheet covers the lower half of the order
+- Still open: Minor: at 1024 px the panel covers two columns of the table until it is closed.
+- Verdict: ship

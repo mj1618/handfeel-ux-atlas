@@ -182,7 +182,7 @@
   });
   const mark = () => {
     $$('[data-place]').forEach((a) => (a.dataset.place === at.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-    $$('[data-count="orders"]').forEach((n) => { const open = ORDERS.filter(isOpenOrder).length; n.textContent = open; n.hidden = !open; });
+    $$('[data-count="orders"]').forEach((n) => { const open = ORDERS.filter(isOpenOrder).length; n.innerHTML = `${open}<span class="ui-sr"> open</span>`; n.hidden = !open; });
     nameBar();
   };
   /* On a phone the bar carries the name of the page only when the title itself has scrolled away */
@@ -222,7 +222,7 @@
   const areaId = (p) => Object.keys(AREAS).find((a) => AREAS[a][1].includes(p)), last = Object.fromEntries(Object.entries(AREAS).map(([k, a]) => [k, a[1][0]]));
   known = (p) => !!areaId(p) || p === 'settings'; areaOf = (p) => AREAS[areaId(p)]?.[0] ?? '';
   crumb = () => `<nav aria-label="Breadcrumb" style="flex-basis:100%"><ol class="ui-crumbs"><li><a href="#orders">Selling</a></li><li><a href="#orders" data-back>Orders</a></li><li aria-current="page">${at.id}</li></ol></nav>`;
-  $('#areas').innerHTML = Object.entries(AREAS).map(([k, a]) => `<a class="ui-tab" data-area="${k}">${a[0]}${k === 'selling' ? '<span class="ui-count" data-count="orders" title="To pack"></span>' : ''}</a>`).join('');
+  $('#areas').innerHTML = Object.entries(AREAS).map(([k, a]) => `<a class="ui-tab" data-area="${k}">${a[0]}${k === 'selling' ? '<span class="ui-count" data-count="orders" title="Open orders"></span>' : ''}</a>`).join('');
   $('#menu-areas').innerHTML = Object.entries(AREAS).map(([k, a]) => `<button type="button" value="${k}" aria-pressed="false">${a[0]}</button>`).join('');
   $('#menu-end').innerHTML = link('settings');
   const pages = (a) => `<ul class="ui-nav">${AREAS[a][1].map((p) => link(p)).join('')}</ul>`;

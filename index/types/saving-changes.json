@@ -117,7 +117,7 @@
     "On Save, after choosing",
     "1, plus 1 per clash",
     "Says what came from whom",
-    "Back to editing, nothing lost",
+    "Stops: settle or discard first",
     "Undo brings both back",
     "Medium"
    ]
@@ -146,7 +146,9 @@
   "Saving the whole record when one field changed. It overwrites what a colleague did elsewhere. Send only the changed fields and the version you started from.",
   "Checking for a clash only once. Somebody may save again while a person is choosing, so check on every save.",
   "A bar over the last field. Keep free room as high as the bar at the end of the page.",
-  "Saving each step of a price or a date by itself. A half-typed price is a real price for a second."
+  "Saving each step of a price or a date by itself. A half-typed price is a real price for a second.",
+  "Clearing or refilling the form when the save comes back. What somebody typed in that second is gone.",
+  "Autosave without a version from before the visit. The mistake is saved, and on a phone there is no Ctrl+Z."
  ],
  "usedIn": [
   "settings-pages",
@@ -293,7 +295,7 @@
    "spec": {
     "anatomy": [
      "Title of the form",
-     "The fields. A changed field shows its old value on the label line: Was $18.00",
+     "The fields. A changed field shows its old value on the label line: Was $18.00. A text field, such as the name, only says Changed",
      "Under the last field, at the left: Save as the filled button, then Cancel",
      "Right after the buttons: one line for the result. In a narrow place it goes under them"
     ],
@@ -304,11 +306,12 @@
      "Cancel puts the saved values back and says 1 change dropped, with Undo. In a dialog or on a page of its own it also closes the form."
     ],
     "behaviour": [
-     "Save is never grey. With nothing changed it answers Nothing has changed and sends nothing.",
+     "Save is never grey. With nothing changed it answers Nothing has changed since 10:42 am and sends nothing.",
      "Checks run on Save. Each wrong field gets its message, the first one gets the cursor, and the line says Not saved. 1 answer to fix.",
      "A problem only the server knows, such as an SKU that is already used, shows at its field in the same way.",
      "If the server does not answer: Not saved: no answer from the server. Try again. Everything typed stays.",
      "A second press while it saves does nothing.",
+     "The fields stay open while it saves. What is typed in that time stays, and the line says Saved 10:42 am, 1 new change since.",
      "The line goes with the next change, so Saved is never shown over unsaved values.",
      "The browser dialog for closing the tab is on only while something is unsaved."
     ],
@@ -469,7 +472,7 @@
     "a11y": [
      "The bar is a region named Unsaved changes",
      "Results are read out politely: 3 changes saved, 10:42 am. The count is not read out on every key",
-     "The old value is linked to the field as its description",
+     "After Save the focus goes to the title, because the button it stood on is gone. After Discard it goes to Undo. The old value is linked to the field as its description",
      "Undo buttons are named after their field: Undo Price",
      "The dialog starts on Save and leave, the answer that loses nothing"
     ],
@@ -548,7 +551,8 @@
     "costs": [
      "Mistakes are saved as well, so versions are a must",
      "Needs a copy on the device, retries and a rule for clashes",
-     "People who are used to Save look for it at first"
+     "People who are used to Save look for it at first",
+     "Does not show what you changed since you came in"
     ]
    },
    "seenIn": [
@@ -557,7 +561,7 @@
    ],
    "spec": {
     "anatomy": [
-     "A bar at the top: back arrow, name of the document, and right after it the status line, which is a button",
+     "A bar at the top: back arrow, name of the document, and right after it the status line, which is a button with a small arrow, so people see that it opens",
      "The sheet with title and text. No Save button anywhere",
      "Behind the status line: versions, newest first, grouped by day. Each has time, name, and what changed in a few words",
      "A message bar at the bottom, only when a person can do something or needs to know: reason, then one or two buttons"
@@ -567,7 +571,7 @@
      "Stop. A second later the text is sent, and when the server has answered the line says Saved with the new time.",
      "Lose the connection: Not saved yet: no connection. The bar says that everything is kept on this device. Type on.",
      "When the connection is back it saves by itself, and the bar goes.",
-     "Press the status line and choose an earlier version. It opens in place, for reading, with the words marked that are not in the text now.",
+     "Press the status line and choose an earlier version. It opens in place, for reading, with the words marked that are not in the text now. What was added since then is not shown, and the message says so.",
      "Bring this one back puts it in. The text from before is kept as a version, and a message offers Undo.",
      "Leave whenever you like. The list outside shows the same status for each document."
     ],
@@ -579,9 +583,10 @@
      "If the server refuses or is silent: Not saved since 10:38 am. Tries again after 20 seconds and counts down. Try now and Copy the text are offered.",
      "Signed out: the text stays, a small sign-in window opens over it, and saving goes on after it.",
      "If the device has newer words than the server on opening, say when they were typed and how many, and offer Put them in or Leave them out. Never choose silently.",
-     "A new version is kept after a pause of 10 minutes, on a change of author, and before an older one is brought back.",
+     "A version is kept of the text from before the first change of a visit, named Before the changes you just made. Without it a mistake that saved itself cannot be taken back on a phone, where there is no Ctrl+Z.",
      "The status line and the bar never push the text: the line has a fixed height, the bar lies over free room at the end.",
-     "If the text is back to what was saved before anything was sent, the status goes back to Saved."
+     "If the text is back to what was saved before anything was sent, the status goes back to Saved.",
+     "More versions are kept after a pause of 10 minutes, on a change of author, and before an older one is brought back. Bringing one back brings its title as well."
     ],
     "states": [
      "Saved: tick and time, quiet grey",
@@ -712,6 +717,7 @@
      "Only the fields of that section are sent and checked. A problem elsewhere on the page never stops it.",
      "Checks run on Save. The first wrong field gets the cursor and the section stays open.",
      "If the server does not answer, the section stays open with everything typed, and the reason stands beside the buttons.",
+     "What is typed while it saves is not lost: the section then stays open and says Saved 10:42 am. What you typed since then is not saved yet.",
      "Values used elsewhere on the page, such as the title or the stock under it, change with the save.",
      "Undo beside the heading stays until the section is opened again.",
      "While a colleague has a section open it shows her name instead of Edit. When she saves, the new values arrive in place, coloured for two seconds, with her name and the time. The other sections stay free.",
@@ -829,19 +835,19 @@
    ],
    "spec": {
     "anatomy": [
-     "Head: title, and one line with three facts: Live since Monday 21 December, 4 changes not live yet, Draft saved 10:38 am. At the right, Publish",
+     "Head: title, and one line with three facts: Live since Monday 21 December, 4 changes not live yet, Draft saved 10:38 am. The number is a link that opens the list of changes. At the right, Publish",
      "Left: the form. Each changed field shows the live value on its label line: Live: $18.00",
      "Right: the page as visitors see it, with a switch between Draft and Live now. Differences are marked in both",
-     "The publish window: every change with old, new and Undo; who is affected; when, now or later; at the left Throw the draft away, at the right Publish now",
+     "The publish window: every change with old, new and Undo; who is affected; when, now or later; at the left Discard draft, at the right Publish now",
      "When a time is set, a strip under the head: 4 changes go live Friday 1 January, 9:00 am, with Change the time and Do not publish"
     ],
     "flow": [
      "Change a field. It is saved into the draft by itself. The preview changes and marks the place. The live page does not change.",
      "Press a marked place in the preview to get to its field.",
      "Switch to Live now to see what people see today, with the same places marked.",
-     "Press Publish. The window lists the changes. Undo takes one out of the draft.",
+     "Press Publish, or the number of changes. The window lists the changes. Undo takes one out of the draft.",
      "Choose Now, or Later with a day and a time. The button says what will happen: Publish Friday 1 January, 9:00 am.",
-     "After publishing: Live since today, 10:42 am, Nothing waiting, and the Publish button is gone. A message offers Undo."
+     "After publishing: Live since today, 10:42 am, No changes waiting, and the Publish button is gone. A message offers Undo."
     ],
     "behaviour": [
      "The draft saves by itself about a second after a change and never asks on leaving.",
@@ -852,17 +858,19 @@
      "Later: the draft goes live as it is at that time, so what is changed before then goes with it, and the strip says so. Do not publish keeps the draft.",
      "Say what publishing does not do: orders already placed keep the old price.",
      "Undo after publishing puts the earlier version live again and keeps the changes in the draft.",
-     "Throw the draft away goes back to the live version, with Undo.",
-     "Without the right to publish the button is Ask to publish. After a press it says Asked 10:42 am, and who can do it."
+     "Discard draft goes back to the live version, with Undo.",
+     "Without the right to publish the button is Ask to publish, and the list of changes opens without the publish part. After a press it says Asked 10:42 am, and who can do it.",
+     "Without a connection the head says Draft kept on this device: no connection. If publishing gets no answer the window stays open: Not published: no answer from the server. The live page is as it was. The button becomes Try again."
     ],
     "states": [
      "Changes waiting: number, marks, Publish",
-     "Published: Nothing waiting, no button",
+     "Published: No changes waiting, no button",
      "Never published: Only the team can see it, and Live now is empty with the future address",
      "Set for later: strip with day and time",
      "Something missing: named in the window, with a link",
      "No right to publish: Ask to publish",
-     "Publishing: spinner in the button"
+     "Publishing: spinner in the button",
+     "No answer: the reason on top of the window, Try again"
     ],
     "keyboard": [
      "Tab: through the form, then to the marked places in the preview",
@@ -870,17 +878,17 @@
      "Escape: closes the publish window, nothing happens",
      "The window starts on its title, not on Publish, so a second Enter publishes nothing"
     ],
-    "phone": "One view at a time with a switch at the top: Edit, Draft, Live now. A bar at the bottom says how many changes wait and holds Publish. The publish window is a sheet from the bottom.",
+    "phone": "One view at a time with a switch at the top: Edit, Draft, Live now. A bar at the bottom says how many changes wait, which opens the list, and holds Publish. The publish window is a sheet from the bottom.",
     "a11y": [
      "Marked places are links or buttons named Price, changed. Go to the field",
      "The switch is a group of pressed buttons",
      "Old and new are spoken as was and now, not only struck through",
-     "The result of publishing is read out"
+     "The result of publishing is read out, and the focus goes to the title because the Publish button is gone"
     ],
     "copy": [
      "Live since, not live yet, Draft saved. Use the same three phrases everywhere",
      "Live now for what people see today. Not Published, which people read as done",
-     "Put 4 changes live, then Publish now",
+     "Publish 4 changes as the title, Publish now on the button",
      "Do not publish, not Cancel schedule"
     ]
    },
@@ -919,7 +927,8 @@
     "published",
     "first-draft",
     "something-missing",
-    "no-permission"
+    "no-permission",
+    "offline"
    ],
    "height": 780,
    "width": "full",
@@ -955,7 +964,8 @@
     "costs": [
      "Needs the version the person started from",
      "An extra screen in the middle of the work",
-     "Long texts are hard to join by choosing"
+     "Long texts are hard to join by choosing",
+     "Nobody can leave half way: settle or discard first"
     ]
    },
    "seenIn": [
@@ -990,7 +1000,9 @@
      "The same check runs with every Save, also after settling.",
      "Undo after saving puts her version back as the saved one and your changes back into the form.",
      "Discard shows what she saved, not what you opened.",
-     "If the record was deleted, the form stays with your values, and offers Copy my changes and Save as a new product."
+     "If the record was deleted, the form stays with your values, and offers Copy my changes and Save as a new product.",
+     "If the server does not answer, the bar says Not saved: no answer from the server. Try again. The choices and the form stay as they were.",
+     "A link away from the page does not leave: a message says how many changes would be lost. On a phone the back arrow goes from the compare page to the form first."
     ],
     "states": [
      "Notice: known before saving",
@@ -999,7 +1011,8 @@
      "Not all chosen: open rows marked",
      "No clash: saved and joined, says what came from whom",
      "Saved after choosing: the result by person, Undo",
-     "Deleted by the other person: copy or make it again"
+     "Deleted by the other person: copy or make it again",
+     "No answer from the server: reason in the bar, choices stay"
     ],
     "keyboard": [
      "Arrow keys: switch between the two versions in a row",
@@ -1057,7 +1070,8 @@
     "not-all-chosen",
     "saved",
     "no-clash",
-    "deleted"
+    "deleted",
+    "failed"
    ],
    "height": 800,
    "width": "full",
@@ -1081,5 +1095,362 @@
  "path": "web/forms/saving-changes",
  "doc": "index/types/saving-changes.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session (Chromium), same goals on every option",
+  "date": "2026-12-28",
+  "tester": "Claude agent (web test pass, did not build the demos)",
+  "goals": [
+   "Correct one thing about this product and be sure it went through.",
+   "That was a mistake. Get back what stood there before.",
+   "Hard: the line goes dead just as you finish. Lose nothing and get it through.",
+   "You were called away. What did you alter, and is any of it still at risk?",
+   "You have to go now, half way through. Go without losing anything."
+  ],
+  "options": {
+   "save-button": {
+    "feel": "Nothing to learn. The answer is where the hand already is.",
+    "easy": [
+     "Save and the result beside each other",
+     "Cancel offers an Undo"
+    ],
+    "hard": [
+     "No list of what changed",
+     "After a save there is no way back, only before it"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "bar-when-changed": {
+    "feel": "The clearest about what is waiting. The bar is always in the same place and always says how things stand.",
+    "easy": [
+     "See and undo each change before it is saved",
+     "Undo after saving"
+    ],
+    "hard": [
+     "One more question when leaving",
+     "The bar covers a strip on a phone"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.4,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.8
+      }
+     }
+    }
+   },
+   "saves-itself": {
+    "feel": "Calm. You forget about saving, until you want something back.",
+    "easy": [
+     "Leaving without a question",
+     "A lost connection does not stop the writing"
+    ],
+    "hard": [
+     "Taking back a mistake is three presses",
+     "Cannot say what you changed in this visit"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "No view of what changed since you came in. If that matters, link to a change history."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      }
+     }
+    }
+   },
+   "section-by-section": {
+    "feel": "Reads like a page and edits like a small form. Safe, a little slower.",
+    "easy": [
+     "Easy to read",
+     "Undo stays beside the heading after saving"
+    ],
+    "hard": [
+     "Many changes in several sections take many presses",
+     "Leaving takes a second try"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.4,
+     "wrongTurns": 2,
+     "firstPressRight": 8,
+     "ease": 6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.4,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.4,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 6
+      }
+     }
+    }
+   },
+   "draft-and-publish": {
+    "feel": "You can try anything, because nobody sees it. The last look before publishing gives confidence.",
+    "easy": [
+     "Leave work half done",
+     "See what visitors see now and what they will see"
+    ],
+    "hard": [
+     "One step more for a small correction",
+     "Two versions to keep apart"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 1.5,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 6.3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.4,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 6.4
+      }
+     }
+    }
+   },
+   "someone-else-changed-it": {
+    "feel": "An interruption, but a short one: small questions, and it is clear whose version is whose.",
+    "easy": [
+     "Seeing whose is whose",
+     "What fits together is not asked"
+    ],
+    "hard": [
+     "Nobody can go away half way",
+     "Joining two long texts still means writing"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Half-made choices are not kept for later. If people are often called away, keep the choices with the record."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 10,
+     "presses": 2,
+     "wrongTurns": 3,
+     "firstPressRight": 8,
+     "ease": 5.5,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 2.2,
+       "wrongTurns": 2,
+       "firstPressRight": 4,
+       "ease": 5.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 5,
+       "presses": 1.8,
+       "wrongTurns": 1,
+       "firstPressRight": 4,
+       "ease": 5.6
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "A short form or a dialog",
+    "option": "save-button",
+    "why": "2 presses to correct one thing, 1 to take it back, and nothing to learn."
+   },
+   {
+    "for": "A settings page or a record with many fields",
+    "option": "bar-when-changed",
+    "why": "The only form that listed every change with its old value in 1 press, and it can undo a save as well."
+   },
+   {
+    "for": "Long writing, or a bad connection",
+    "option": "saves-itself",
+    "why": "Nothing to press for saving, and leaving took 1 press without a question. It could not show what had been changed."
+   },
+   {
+    "for": "A record that is mostly read",
+    "option": "section-by-section",
+    "why": "Plain text until you press Edit, and a mistake is gone with 1 press. Leaving with an open section took 3."
+   },
+   {
+    "for": "A page that customers see",
+    "option": "draft-and-publish",
+    "why": "Leaving half way took 1 press and changed nothing for visitors. A small correction takes 3 presses, the most of all."
+   },
+   {
+    "for": "Two people in the same record",
+    "option": "someone-else-changed-it",
+    "why": "Showed whose value is whose without a press, and 2 presses settled three clashes. It is an addition to the others, not a replacement."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "save-button",
+    "severity": "blocker",
+    "what": "What was typed in a field while the form was saving was overwritten when the save came back, and the line said Saved.",
+    "fix": "Newer words stay in the field and count as the next change. The line says Saved 10:42 am, 1 new change since."
+   },
+   {
+    "option": "section-by-section",
+    "severity": "blocker",
+    "what": "What was typed while a section was saving was dropped without a word when the section closed.",
+    "fix": "The section stays open and says that the newer words are not saved yet."
+   },
+   {
+    "option": "saves-itself",
+    "severity": "major",
+    "what": "A mistake that had saved itself could not be taken back on a phone: the text from before the visit was not among the versions.",
+    "fix": "It is now kept as a version, Before the changes you just made. Bringing one back brings its title too."
+   },
+   {
+    "option": "saves-itself",
+    "severity": "major",
+    "what": "Nothing showed that the status line opens the earlier versions.",
+    "fix": "A small arrow after the words."
+   },
+   {
+    "option": "draft-and-publish",
+    "severity": "major",
+    "what": "The only way to drop the draft was behind the Publish button, under the name Throw the draft away.",
+    "fix": "The number of changes opens the same list, at the top and in the phone bar. The button is called Discard draft."
+   },
+   {
+    "option": "draft-and-publish",
+    "severity": "major",
+    "what": "There was no answer for a lost connection or a failed publish.",
+    "fix": "The head says the draft is kept on this device. The publish window stays open with the reason and Try again. New state: offline."
+   },
+   {
+    "option": "someone-else-changed-it",
+    "severity": "major",
+    "what": "There was no answer for a save that fails.",
+    "fix": "The bar says Not saved and why, and all choices stay. New state: failed."
+   },
+   {
+    "option": "someone-else-changed-it",
+    "severity": "minor",
+    "what": "A link in the head closed the comparison and went back to the form without saying why.",
+    "fix": "The comparison stays, and a message says how many changes would be lost."
+   },
+   {
+    "option": "bar-when-changed",
+    "severity": "minor",
+    "what": "After Save the keyboard focus was lost, because its button had gone. The same after publishing and after settling a conflict.",
+    "fix": "The focus goes to the title of the page in all three."
+   },
+   {
+    "option": "save-button",
+    "severity": "minor",
+    "what": "A changed name or SKU was not marked, only numbers and lists were.",
+    "fix": "It says Changed on the label line."
+   },
+   {
+    "option": "saves-itself",
+    "severity": "minor",
+    "what": "An earlier version said that words were marked when none were.",
+    "fix": "It says that what was added since then is not shown."
+   },
+   {
+    "option": "bar-when-changed",
+    "severity": "minor",
+    "what": "At 360 px a long hint pushed the second column a few pixels over the edge.",
+    "fix": "Fields may shrink, and the hint is cut."
+   }
+  ]
+ }
 }

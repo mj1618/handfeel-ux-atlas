@@ -245,16 +245,17 @@
   id('send').onclick = () => { sent = now(); drawHave(); id('send').hidden = true; $('[data-way=text]').hidden = false; say('text'); focusOn('text'); ui.say('Text sent to your mobile ending 41'); };
   document.querySelectorAll('form[data-way]').forEach((f) => { const w = f.dataset.way; f.onsubmit = (e) => { e.preventDefault(); check(w, fields[w] ? fields[w].text : id('c-printed').value); }; });
 
+  let job = 0; const halt = () => { clearTimeout(job); busy = false; document.querySelectorAll('form[data-way] [aria-busy]').forEach((b) => b.removeAttribute('aria-busy')); }; /* a check that was left does not count */
   function check(way, code) {
     if (busy || !left) return; const f = $(`[data-way=${way}]`), go = $('.ui-btn--primary', f), six = fields[way];
     const no = (text) => { six?.tone('bad'); say(way, text, true); focusOn(way); };
     if (six ? !six.full() : bare(code).length !== 8) return no(six ? (code ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits.') : bare(code) ? 'A printed code has 8 letters and digits. Compare it with your page.' : 'Enter a code from your page.');
     busy = true; go.setAttribute('aria-busy', 'true'); say(way);
-    setTimeout(() => {
+    job = setTimeout(() => {
       busy = false; go.removeAttribute('aria-busy'); const hit = CODES.find((c) => bare(c) === bare(code));
       if (way === 'printed' && USED[hit]) return no(`That code was used on ${USED[hit]}. Each works once, so take the next one.`);
       if (way === 'app' ? code === APP : way === 'text' ? code === TEXT : hit) return enter(way);
-      if (!--left) { six?.tone('bad'); say(way, `5 wrong codes. Codes work again at ${clock(now() + 5)}. A branch can still help you today.`, true); document.querySelectorAll('form[data-way] input, form[data-way] button').forEach((b) => { b.disabled = true; }); return; }
+      if (!--left) { six?.tone('bad'); say(way, `5 wrong codes. Codes work again at ${clock(now() + 5)}. A branch can still help you today.`, true); document.querySelectorAll('form[data-way] input, form[data-way] button').forEach((b) => { b.disabled = true; }); row('branch').focus(); return; }
       const tries = `${left} ${left === 1 ? 'try' : 'tries'} left.`;
       no(way === 'printed' ? `We do not know that code. Check it letter by letter. ${tries}` : way === 'app' ? `That is not the code your app shows now. ${tries}` : `That is not the code we sent. ${tries}`);
     }, 600);
@@ -266,6 +267,7 @@
     id('connect')?.addEventListener('click', () => ui.toast('This is where setting up another phone starts')); id('home-t').focus();
   }
   function show(v, quiet) {
+    halt();
     for (const s of document.querySelectorAll('.view')) s.hidden = s.id !== 'v-' + v; if (!quiet) $('h1', id('v-' + v)).focus(); scrollTo(0, 0);
     document.querySelectorAll('[data-link], [data-asked]').forEach((t) => { t.textContent = clock(asked || now()); });
   }

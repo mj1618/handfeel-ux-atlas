@@ -181,7 +181,7 @@
   });
   const mark = () => {
     $$('[data-place]').forEach((a) => (a.dataset.place === at.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
-    $$('[data-count="orders"]').forEach((n) => { const open = ORDERS.filter(isOpenOrder).length; n.textContent = open; n.hidden = !open; });
+    $$('[data-count="orders"]').forEach((n) => { const open = ORDERS.filter(isOpenOrder).length; n.innerHTML = `${open}<span class="ui-sr"> open</span>`; n.hidden = !open; });
     nameBar();
   };
   /* On a phone the bar carries the name of the page only when the title itself has scrolled away */
@@ -219,7 +219,7 @@
   /* ---- this frame: five links on top. A lesser place is reached from the page it belongs to. ---- */
   const TOP = ['orders', 'items', 'customers', 'buying', 'reports'], INSIDE = { quotes: 'orders', stocktakes: 'items', prices: 'customers', suppliers: 'buying' };
   PAGES.buying.name = 'Buying';
-  $('#nav').innerHTML = TOP.map((id) => `<a class="ui-tab" href="#${id}" data-top="${id}"><span>${PAGES[id].name}</span>${id === 'orders' ? '<span class="ui-count" data-count="orders" title="To pack"></span>' : ''}</a>`).join('');
+  $('#nav').innerHTML = TOP.map((id) => `<a class="ui-tab" href="#${id}" data-top="${id}"><span>${PAGES[id].name}</span>${id === 'orders' ? '<span class="ui-count" data-count="orders" title="Open orders"></span>' : ''}</a>`).join('');
   $('#down').innerHTML = `<ul class="ui-nav">${TOP.map((id) => link(id)).join('')}</ul><hr class="ui-divider"><ul class="ui-nav">${link('settings')}</ul>`;
   known = (p) => TOP.includes(p) || p in INSIDE || p === 'settings'; areaOf = (p) => (INSIDE[p] ? `In ${PAGES[INSIDE[p]].name}` : '');
   onPlace = () => {

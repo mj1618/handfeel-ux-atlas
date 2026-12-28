@@ -74,7 +74,7 @@ The same list. The number and weekday stand above each other at the left, and th
 - Title: Upcoming
 - Gap: “Nothing new for 7 days”
 - End: “Nothing is planned after Thursday 28 January 2027.”
-- Not found: No event with “Harbour”
+- Not found: No event with “Lighthouse”
 
 ## The same job elsewhere
 

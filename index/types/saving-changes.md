@@ -3,7 +3,7 @@
 
 Save what someone changed, and show that it is saved.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 85 of 100, which is how likely a normal product needs this. Also called: save button, save and cancel, autosave, auto save, unsaved changes bar, contextual save bar, save bar, sticky save footer, dirty state, draft and publish, scheduled publishing, inline section edit, edit conflict, merge conflict, optimistic locking, leave without saving warning, saved indicator.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
@@ -25,38 +25,38 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Autosave with a status line | A second after typing | 0 | Status line, always there | Never asks | Earlier versions | High |
 | Edit one section at a time | On Save, one section | 2, Edit and Save | Time beside the heading | Stops at the open section | Undo beside the heading | Low |
 | Draft and publish | When you publish | 2 to go live | Draft saved and Live since | Never asks | Undo one, all, or publishing | High |
-| Edit conflict: compare and choose | On Save, after choosing | 1, plus 1 per clash | Says what came from whom | Back to editing, nothing lost | Undo brings both back | Medium |
+| Edit conflict: compare and choose | On Save, after choosing | 1, plus 1 per clash | Says what came from whom | Stops: settle or discard first | Undo brings both back | Medium |
 
 ## Options
 
 ### 1. Save and Cancel buttons (`save-button`)
 
-Save and Cancel stand under the form. The result appears right beside them. Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it. Avoid when: The form is so long that Save is off the screen, or people write in it for hours.
+Save and Cancel stand under the form. The result appears right beside them. Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it. Avoid when: The form is so long that Save is off the screen, or people write in it for hours. In the test: Nothing to learn. The answer is where the hand already is.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/save-button.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/save-button.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/save-button-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/save-button.html)
 
 ### 2. Unsaved changes bar (`bar-when-changed`)
 
-A bar comes up with the first change: 3 unsaved changes, Discard, Save. Best for: Settings pages and records with 5 to 50 fields that belong together: products, customers, shipping rules, company details. Avoid when: People write long texts (use autosave), or each control stands alone and can save by itself.
+A bar comes up with the first change: 3 unsaved changes, Discard, Save. Best for: Settings pages and records with 5 to 50 fields that belong together: products, customers, shipping rules, company details. Avoid when: People write long texts (use autosave), or each control stands alone and can save by itself. In the test: The clearest about what is waiting. The bar is always in the same place and always says how things stand.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/bar-when-changed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/bar-when-changed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/bar-when-changed.html)
 
 ### 3. Autosave with a status line (`saves-itself`)
 
-No Save button. A line beside the title says Saving, Saved or Not saved. Best for: Writing and long editing: notes, documents, descriptions, lesson plans, long forms that nobody finishes in one go. Avoid when: A change takes effect for other people at once, such as prices, access rights or anything public. Then use a bar or a draft.
+No Save button. A line beside the title says Saving, Saved or Not saved. Best for: Writing and long editing: notes, documents, descriptions, lesson plans, long forms that nobody finishes in one go. Avoid when: A change takes effect for other people at once, such as prices, access rights or anything public. Then use a bar or a draft. In the test: Calm. You forget about saving, until you want something back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/saves-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/saves-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/saves-itself.html)
 
 ### 4. Edit one section at a time (`section-by-section`)
 
-The page shows plain text. Edit opens one section as a form, with its own Save. Best for: Records that are read often and changed rarely: customers, staff, suppliers, account pages, a check before sending. Avoid when: People change most of the page in one go, or two sections must change together to make sense.
+The page shows plain text. Edit opens one section as a form, with its own Save. Best for: Records that are read often and changed rarely: customers, staff, suppliers, account pages, a check before sending. Avoid when: People change most of the page in one go, or two sections must change together to make sense. In the test: Reads like a page and edits like a small form. Safe, a little slower.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/section-by-section.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/section-by-section-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/section-by-section.html)
 
 ### 5. Draft and publish (`draft-and-publish`)
 
-Edits go into a draft. The live page changes only when you press Publish. Best for: Whatever the public or customers see: web pages, shop products, price lists, help articles, booking rules, automations. Avoid when: Only the team sees it and nobody would mind a half-finished state for a minute.
+Edits go into a draft. The live page changes only when you press Publish. Best for: Whatever the public or customers see: web pages, shop products, price lists, help articles, booking rules, automations. Avoid when: Only the team sees it and nobody would mind a half-finished state for a minute. In the test: You can try anything, because nobody sees it. The last look before publishing gives confidence.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/draft-and-publish.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/draft-and-publish-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/draft-and-publish.html)
 
 ### 6. Edit conflict: compare and choose (`someone-else-changed-it`)
 
-A colleague saved first: see both versions side by side and choose which to keep. Best for: Any shared record without live editing together: products, customers, bookings, settings, articles. Avoid when: Everybody edits live in the same document, or only one person ever changes it.
+A colleague saved first: see both versions side by side and choose which to keep. Best for: Any shared record without live editing together: products, customers, bookings, settings, articles. Avoid when: Everybody edits live in the same document, or only one person ever changes it. In the test: An interruption, but a short one: small questions, and it is clear whose version is whose.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/someone-else-changed-it.html)
 
 ## Pitfalls
@@ -73,6 +73,35 @@ A colleague saved first: see both versions side by side and choose which to keep
 - Checking for a clash only once. Somebody may save again while a person is choosing, so check on every save.
 - A bar over the last field. Keep free room as high as the bar at the end of the page.
 - Saving each step of a price or a date by itself. A half-typed price is a real price for a second.
+- Clearing or refilling the form when the save comes back. What somebody typed in that second is gone.
+- Autosave without a version from before the visit. The mistake is saved, and on a phone there is no Ctrl+Z.
+
+## Test results
+
+agent-driven browser session (Chromium), same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A short form or a dialog: **Save and Cancel buttons**. 2 presses to correct one thing, 1 to take it back, and nothing to learn.
+- Best for A settings page or a record with many fields: **Unsaved changes bar**. The only form that listed every change with its old value in 1 press, and it can undo a save as well.
+- Best for Long writing, or a bad connection: **Autosave with a status line**. Nothing to press for saving, and leaving took 1 press without a question. It could not show what had been changed.
+- Best for A record that is mostly read: **Edit one section at a time**. Plain text until you press Edit, and a mistake is gone with 1 press. Leaving with an open section took 3.
+- Best for A page that customers see: **Draft and publish**. Leaving half way took 1 press and changed nothing for visitors. A small correction takes 3 presses, the most of all.
+- Best for Two people in the same record: **Edit conflict: compare and choose**. Showed whose value is whose without a press, and 2 presses settled three clashes. It is an addition to the others, not a replacement.
+
+Goals:
+1. Correct one thing about this product and be sure it went through.
+2. That was a mistake. Get back what stood there before.
+3. Hard: the line goes dead just as you finish. Lose nothing and get it through.
+4. You were called away. What did you alter, and is any of it still at risk?
+5. You have to go now, half way through. Go without losing anything.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Save and Cancel buttons | 5/5 | 1 | 5/5 | 6 | 5/5 | 1 | 5/5 | 6 | 0 |
+| Unsaved changes bar | 5/5 | 1.4 | 5/5 | 6.8 | 5/5 | 1.4 | 5/5 | 6.8 | 0 |
+| Autosave with a status line | 4/5 | 1.6 | 5/5 | 5.8 | 4/5 | 1.6 | 5/5 | 5.8 | 0 |
+| Edit one section at a time | 5/5 | 1.4 | 4/5 | 6 | 5/5 | 1.4 | 4/5 | 6 | 2 |
+| Draft and publish | 5/5 | 1.4 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
+| Edit conflict: compare and choose | 5/5 | 1.8 | 4/5 | 5.6 | 5/5 | 2.2 | 4/5 | 5.4 | 3 |
 
 ## Often used with it
 

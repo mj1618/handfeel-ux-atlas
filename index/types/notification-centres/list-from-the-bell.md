@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Most products: a few notifications a day, and work that happens on other pages
 - Avoid when: Handling notifications is the work itself, or people get more than about 20 a day
 - Gains: One press from every page, and everybody knows the bell; Never in the way of people who do not care; Small to build, and grouping or answers in place can be added later
-- Costs: The panel closes after every press: ten items are ten round trips; Nothing can be put off or finished, only marked as read; A question sits among news, in order of time
+- Costs: The panel closes after every press: ten items are ten round trips; Nothing can be put off or finished, only marked as read; A question sits among news: with hundreds waiting it took three presses to see what needs you
 - Seen in: Jira and Confluence (drawer from the bell), SuperOffice (panel from the bell)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/list-from-the-bell.html (add `?state=many`, `?state=all-read`, `?state=empty`, `?state=loading`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/list-from-the-bell-phone.jpg)
@@ -22,19 +22,19 @@ Rebuild it with the product's own components. Not tested yet.
 4. Group “New”: everything that arrived since the panel was last open. Group “Earlier”: the rest, until 12 rows are filled
 5. Row: unread dot at the far left, avatar of who did it, one sentence, a second line with the time and the first words of the comment, and a “more” button
 6. Foot, fixed: “See all” with the total when there are more than 12, and “Settings”
-7. The page behind “See all”: All or Unread, a filter by kind (mentions, tasks, meetings, documents), the same rows under day headings, 50 at a time
+7. The page behind “See all”: All or Unread, a filter by kind (needs me, mentions, tasks, meetings, documents), the same rows under day headings, 50 at a time
 
 ## Flow
 
 1. Press the bell: the panel opens, with the new ones on top
 2. Press a row: its page opens, the panel closes, and that row is read
-3. Or press “Mark all as read”: every dot goes, and a bar above the foot says “4 marked as read” with Undo
+3. Or press “Mark all as read”: every dot and the number on the bell go, and a bar above the foot says “4 marked as read” with Undo
 4. Close the panel: the number on the bell goes, even if some rows are still unread
 5. Next time, those rows are under “Earlier” and still have their dot
 
 ## Behaviour
 
-- Two separate facts per row. New: it arrived since the panel was last open. Read: the person opened it or marked it. The bell counts new, the dot shows unread
+- Two separate facts per row. New: it arrived since the panel was last open. Read: the person opened it or marked it. The bell counts what is new and still unread; the dot shows unread
 - Closing the panel clears new. Only a press on the row, “Mark as read” or “Mark all” clears unread
 - Newest first, always. Unread rows do not jump to the top
 - The same person doing the same thing to the same item within an hour is one row: “added 10 files to Product photos”
@@ -65,7 +65,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The panel fills the screen, with a cross at the top right. The rows are the same, the “more” button is always visible and at least 44 px. The bell stays in the top bar.
+The panel fills the screen, with a cross at the top right. The rows are the same, but the quoted words may take two lines, so the end is not cut off, the “more” button is always visible and at least 44 px. The bell stays in the top bar.
 
 ## Accessibility
 

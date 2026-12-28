@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 - Passing over it never opens it: the pointer has to rest for 500 ms
 - Opened by hovering: closes 500 ms after the pointer has left both the button and the panel, so cutting a corner is safe
 - Opened by a click: stays until a click outside, a choice, Escape, or another click on the button
-- A click within 600 ms after hovering opened it keeps it open instead of closing it
+- If hovering opened it, the first click on the button keeps it open, however late it comes. Only the next click closes it
 - Headings are not links
 - No scrolling inside at normal sizes. If the window is too low the panel scrolls and the bar stays
 - Only one panel is ever open. It appears in 100 ms and does not move the page
@@ -90,8 +90,8 @@ Menu opens a panel under the bar that shows one level at a time. First: Products
 
 ## Tested by agents, not by people
 
-- Feel: The quickest way to a kind of product when you do not know its name. Calm to open and close.
-- Reached 10 of 10 goals, 1.9 presses on average, ease 6.1 of 7
-- Easy: Reading the five headings and picking Storage at once; Opening it again shows the group you are in; Arrow keys move inside a column and across
-- Hard: Four taps to the same group on a phone; The first screen of the page is covered while it is open
+- Feel: You read a few headings and are there. The panel waits until it is wanted.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 6.3 of 7
+- Easy: Two clicks to the four chairs; Crossing it with the pointer does nothing; Arrow keys move down and across the columns
+- Hard: Four taps to the same group on a phone; The open panel covers the top of the page
 - Verdict: ship

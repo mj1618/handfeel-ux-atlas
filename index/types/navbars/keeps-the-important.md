@@ -83,8 +83,8 @@ The same bar: logo, two or three links, More and the account. The list under Mor
 
 ## Tested by agents, not by people
 
-- Feel: A simple navbar that copes with any width. The page you are on is always in the bar.
-- Reached 10 of 10 goals, 1.5 presses on average, ease 6 of 7
-- Easy: The current page is marked on a phone as well; Links leave and return in order while the window is dragged: 16 frames showed none cut off or wrapped; No separate phone menu to learn
-- Hard: On a phone Products goes under More as soon as another page is open; Seven links under More have no order that helps on a phone
+- Feel: A simple navbar that copes with any width. The current page is always there.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.5 of 7
+- Easy: Dragged from 1200 to 340 px, links left one by one and none was cut off; The current page is marked on a phone too; The account is one tap away at every width
+- Hard: On a phone Products moves under More when another page is open; Seven links wait under More on a phone
 - Verdict: ship

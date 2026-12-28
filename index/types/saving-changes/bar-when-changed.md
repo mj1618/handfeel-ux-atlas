@@ -4,7 +4,7 @@
 A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Settings pages and records with 5 to 50 fields that belong together: products, customers, shipping rules, company details.
 - Avoid when: People write long texts (use autosave), or each control stands alone and can save by itself.
@@ -76,7 +76,7 @@ The same bar at the bottom, 64 px high, above the keyboard when it is open. It s
 
 - The bar is a region named Unsaved changes
 - Results are read out politely: 3 changes saved, 10:42 am. The count is not read out on every key
-- The old value is linked to the field as its description
+- After Save the focus goes to the title, because the button it stood on is gone. After Discard it goes to Undo. The old value is linked to the field as its description
 - Undo buttons are named after their field: Undo Price
 - The dialog starts on Save and leave, the answer that loses nothing
 
@@ -100,3 +100,11 @@ The same bar at the bottom, 64 px high, above the keyboard when it is open. It s
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md): No Save button. A line beside the title says Saving, Saved or Not saved.
 - [Toggle switch](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches/switch-saves-itself.md) in Checkboxes and switches: Slide it on or off; it saves by itself, so there is no Save button.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+
+## Tested by agents, not by people
+
+- Feel: The clearest about what is waiting. The bar is always in the same place and always says how things stand.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.8 of 7
+- Easy: See and undo each change before it is saved; Undo after saving
+- Hard: One more question when leaving; The bar covers a strip on a phone
+- Verdict: ship

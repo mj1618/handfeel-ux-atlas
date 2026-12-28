@@ -25,38 +25,38 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Search-centred navbar | Any number, by typing | Search and 2 or 3 links | 1, after typing | 64 px, 112 on a phone | Search field on its own row | In the menu only |
 | Two-row navbar | 6 areas, 7 pages each | All areas, pages of this one | 1, or 2 across areas | 96 px, 48 after scrolling | Area menu and scrolling tabs | Always |
 | Priority-plus navbar | 5 to 12 | As many as fit | 1, or 2 under More | 56 px | 2 or 3 links and More | Always |
-| Shrinking sticky navbar | 3 to 6 | All, except while scrolling down | 2 | 72 px, 44 while reading | Menu, then title and button | Yes, as a title while scrolling |
+| Shrinking sticky navbar | 3 to 6 | All, except while scrolling down | 2 | 72 px, 44 while reading | Title, button and menu while reading | Yes, as a title while scrolling |
 
 ## Options
 
 ### 1. Simple navbar (`links-and-account`)
 
-Logo, a few links with the current one marked, and your account on the right. Best for: Small and medium products and sites whose main pages fit in one line. Avoid when: You have more than six or seven main pages, or each has many subpages. In the test: Nothing to work out. Every page was one press away, also from far down a long page.
+Logo, a few links with the current one marked, and your account on the right. Best for: Small and medium products and sites whose main pages fit in one line. Avoid when: You have more than six or seven main pages, or each has many subpages. In the test: Nothing to work out. Every page is one press away, and the bar never leaves.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/links-and-account.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/links-and-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/links-and-account.html)
 
 ### 2. Mega menu (`wide-panel`)
 
-Click Products and a wide panel shows every product group in columns. Best for: Shops and large sites with ten to sixty groups that people browse. Avoid when: There are fewer than ten destinations, or people know the exact name of what they want. In the test: The quickest way to a kind of product when you do not know its name. Calm to open and close.
+Click Products and a wide panel shows every product group in columns. Best for: Shops and large sites with ten to sixty groups that people browse. Avoid when: There are fewer than ten destinations, or people know the exact name of what they want. In the test: You read a few headings and are there. The panel waits until it is wanted.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/wide-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/wide-panel.html)
 
 ### 3. Search-centred navbar (`search-in-the-middle`)
 
-A wide search field fills the middle, with only a few links beside it. Best for: Large catalogues, records and help centres, where people know roughly what they want. Avoid when: People browse without knowing the words, or there are fewer than about fifty items. In the test: Say it and it is there, with picture and price, at any size. Browsing is left to the page.
+A wide search field fills the middle, with only a few links beside it. Best for: Large catalogues, records and help centres, where people know roughly what they want. Avoid when: People browse without knowing the words, or there are fewer than about fifty items. In the test: Type what you mean and the prices are already in the list. The same on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/search-in-the-middle.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/search-in-the-middle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/search-in-the-middle.html)
 
 ### 4. Two-row navbar (`two-rows`)
 
-Areas of the product in the top row, pages of the chosen area below it. Best for: Work tools with three to six areas that each have pages of their own. Avoid when: One level is enough, or an area has more than seven pages. Then put the pages in a sidebar. In the test: Always clear which area and which page. The pages stay at the top edge while a long table scrolls.
+Areas of the product in the top row, pages of the chosen area below it. Best for: Work tools with three to six areas that each have pages of their own. Avoid when: One level is enough, or an area has more than seven pages. Then put the pages in a sidebar. In the test: Two levels, never confused. Tables get the full width and the pages stay on top.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/two-rows.html)
 
 ### 5. Priority-plus navbar (`keeps-the-important`)
 
-Links that do not fit move into a More menu, least used first. Best for: Five to twelve links on widths you cannot predict: side-by-side windows, zoom, long translations. Avoid when: There are fewer than five links, or nearly everybody is on a phone. In the test: A simple navbar that copes with any width. The page you are on is always in the bar.
+Links that do not fit move into a More menu, least used first. Best for: Five to twelve links on widths you cannot predict: side-by-side windows, zoom, long translations. Avoid when: There are fewer than five links, or nearly everybody is on a phone. In the test: A simple navbar that copes with any width. The current page is always there.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/keeps-the-important.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/keeps-the-important-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/keeps-the-important.html)
 
 ### 6. Shrinking sticky navbar (`slims-down`)
 
-Shrinks to a slim title bar as you scroll down, and returns when you scroll up. Best for: Long articles, guides and product pages, above all on phones. Avoid when: Pages are short, or people jump between pages all the time, as in a work tool. In the test: Pleasant for a long read: the title stays and the links step aside. In the way when you want to leave.
+Shrinks to a slim title bar as you scroll down, and returns when you scroll up. Best for: Long articles, guides and product pages, above all on phones. Avoid when: Pages are short, or people jump between pages all the time, as in a work tool. In the test: Calm for a long read. The title stays, and the menu button brings the links back.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/slims-down.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/slims-down.html)
 
 ## Pitfalls
@@ -64,7 +64,7 @@ Shrinks to a slim title bar as you scroll down, and returns when you scroll up. 
 - Hiding the main links behind a menu button on a wide screen. In a published study people found about a fifth less, and tasks took longer.
 - Marking the current page with colour only, or not marking it on a subpage.
 - Opening a mega menu the moment the pointer crosses it, or closing it while the pointer is on its way to a link.
-- A click that closes what hovering opened a moment before. Treat a click just after a hover as open.
+- A click that closes what hovering opened a moment before. The first click after a hover should keep the menu open.
 - Letting links wrap to a second line. Decide what leaves first, before somebody zooms to 200 percent.
 - Making the current link bolder without reserving the width, so all the others jump on every page.
 - Giving site links the menu role. They are a list of links, and Tab should walk through them.
@@ -73,30 +73,30 @@ Shrinks to a slim title bar as you scroll down, and returns when you scroll up. 
 
 ## Test results
 
-agent-driven browser session, same goals on every option. First by looking at pictures and pressing places on the screen, then all five goals again on the final version at 1280 and 390 px, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option. Second, fresh round: pictures first, then presses on places, then all five goals again on the final version at 1280 and 390 px, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for Three to six main pages, any product: **Simple navbar**. Every page took one press at 1280 px, also from far down a long page, and on a phone the most used page took one tap.
-- Best for Browsing many groups on a wide screen without knowing the word: **Mega menu**. Storage took two clicks and no scrolling. The bars with plain links needed a scroll through 32 products. On a phone it took four taps.
-- Best for Finding one thing in a large range, above all on a phone: **Search-centred navbar**. One press and two words at both widths, the fewest of all options on a phone. It needed synonyms first.
-- Best for Work tools with several areas and long tables: **Two-row navbar**. Area and page were readable at both widths, and from far down a table the next page was one press away.
-- Best for Seven to twelve links, or widths you cannot predict: **Priority-plus navbar**. From 340 to 1200 px the current page never left the bar, and Orders stayed one tap away at 390 px.
-- Best for Long guides and articles: **Shrinking sticky navbar**. It keeps the title and one button while reading. It was the slowest way to another page from far down: scroll up first, and on a phone then open Menu.
+- Best for Three to six main pages, any product: **Simple navbar**. Every page took one press at 1280 px and two on a phone. Nothing to open or learn.
+- Best for Browsing many groups on a wide screen: **Mega menu**. Two clicks showed only the four chairs. Bars with plain links showed all 32 products. On a phone it took four taps.
+- Best for Finding one thing in a large range, above all on a phone: **Search-centred navbar**. One press and the word "seat" at both widths, against two to four taps for the others on a phone. It needs synonyms.
+- Best for Work tools with several areas and long tables: **Two-row navbar**. Area and page were marked at both widths, and unpaid invoices took one tap on a phone, the fewest of all.
+- Best for Seven to twelve links, or widths you cannot predict: **Priority-plus navbar**. Nine links at 1200 px and two at 390 px with no separate menu, and the current page never left the bar.
+- Best for Long guides and articles: **Shrinking sticky navbar**. Title and one button stay while reading. Logging off from far down took three presses at 1280 px instead of two.
 
 Goals:
-1. You have moved to another part of the site: say which part you are in now.
-2. Check whether something that was bought is on its way.
-3. Find something that keeps paper files, without knowing what the site calls it.
-4. You are leaving a shared computer: make sure the next person cannot use your account.
-5. You are far down a long page and need to see what was charged.
+1. Say which part of the site is open right now.
+2. Check what still has to be paid.
+3. Find something to sit on at work and see what it costs.
+4. Look up the phone number they have on file for you.
+5. You are far down a long page and somebody else needs this computer: log off.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Simple navbar | 5/5 | 1.2 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 5.6 | 0 |
-| Mega menu | 5/5 | 1.4 | 5/5 | 6.8 | 5/5 | 2.4 | 5/5 | 5.4 | 0 |
-| Search-centred navbar | 5/5 | 1.2 | 5/5 | 6.6 | 5/5 | 1.8 | 5/5 | 5.8 | 0 |
-| Two-row navbar | 5/5 | 1.2 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 5.8 | 0 |
-| Priority-plus navbar | 5/5 | 1.2 | 5/5 | 6.2 | 5/5 | 1.8 | 5/5 | 5.8 | 0 |
-| Shrinking sticky navbar | 5/5 | 1.2 | 5/5 | 5.8 | 5/5 | 2 | 5/5 | 4.8 | 0 |
+| Simple navbar | 5/5 | 1.2 | 5/5 | 6.8 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
+| Mega menu | 5/5 | 1.4 | 5/5 | 7 | 5/5 | 2 | 5/5 | 5.6 | 0 |
+| Search-centred navbar | 5/5 | 1.2 | 5/5 | 6.6 | 5/5 | 1.4 | 5/5 | 6 | 0 |
+| Two-row navbar | 5/5 | 1.2 | 5/5 | 6.8 | 5/5 | 1.4 | 5/5 | 6.4 | 0 |
+| Priority-plus navbar | 5/5 | 1.2 | 5/5 | 6.8 | 5/5 | 1.6 | 5/5 | 6.2 | 0 |
+| Shrinking sticky navbar | 5/5 | 1.4 | 5/5 | 6.4 | 5/5 | 1.6 | 5/5 | 5.8 | 0 |
 
 ## Often used with it
 

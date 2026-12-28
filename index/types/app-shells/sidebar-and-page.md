@@ -4,7 +4,7 @@
 All places in a list at the left, the page at the right.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Back offices and business tools with 6 to 20 places that people move between all day
 - Avoid when: There are five places or fewer, or the page is mostly reading. An empty sidebar only takes width.
@@ -41,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The table gives up width first (long names end in dots, the full name is in a tooltip). The sidebar never shrinks by degrees
 - When the data fails, only the page shows it, with Try again. The frame keeps working
 - Printing leaves out sidebar, bar and notices
-- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page
+- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page. To have this on the very first page too, add an entry to the history when the thing opens
 - Pressing a place in the sidebar always opens it at its top. Only going back returns to the row and scroll position you left
 
 ## States
@@ -92,3 +92,12 @@ A 56 px bar with Menu, the company name and search. The bar shows the page title
 - [Top navigation layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/top-bar-only.md): Up to five links on top, the page in a centred column below.
 - [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/tabs-below-on-phone.md): A sidebar on a computer, a bar with four places at the bottom of a phone.
 - [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md): The top bar picks an area, the sidebar shows the pages of that area.
+
+## Tested by agents, not by people
+
+- Feel: Ordinary in the best sense. Every place is in view and one press away, and Back puts you on the row you left.
+- Reached 10 of 10 goals, 1.9 presses on average, ease 6.1 of 7
+- Easy: Reports in one press from the very end of a long list; Counts and groups are read without opening anything; Folding gives 168 px back to the page
+- Hard: On a phone every place costs an extra press on Menu; The fold button is not under the pointer any more after a press
+- Still open: Minor: the fold button moves 168 px to the left when the sidebar folds. Do not press twice in the same spot.; Minor: a New order dialog that is closed before it is started keeps the chosen customer only.
+- Verdict: ship

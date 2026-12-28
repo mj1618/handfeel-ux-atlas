@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Long customer, product or property pages with three to seven parts and one main action.
 - Avoid when: There are more than seven parts, long names or subheadings: use a contents list. If people need only one part at a time, use tabs.
 - Gains: Shows what the page has, without taking a column; The main button is always in reach; Nothing is hidden: people who only scroll miss nothing
-- Costs: Room for about seven short words, no second level; 52 px less height, all the time; Looks like tabs, so some expect the content to swap
+- Costs: Room for about seven short words, no second level; 52 px less height, all the time; Looks like tabs, so some expect the content to swap; No way up or out: add breadcrumbs or a back link in the head
 - Seen in: Preline
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/sticky-section-navigation.html (add `?state=scrolled`, `?state=last`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-section-navigation.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/sticky-section-navigation-phone.jpg)
@@ -19,12 +19,12 @@ Rebuild it with the product's own components. Not tested yet.
 1. Head of the page: name, one line, main button
 2. The bar, 52 px, full width, with one word for each section in page order
 3. A 2 px line under the current section
-4. At the right end of the bar the main button, only while the one in the head is out of view
+4. At the right end of the bar the name of the record and the main button, only while the button in the head is out of view
 5. Sections, each with its heading on the left, content on the right and a thin line between
 
 ## Flow
 
-1. Scroll past the head: the bar stops at the top edge and New invoice appears at its right end
+1. Scroll past the head: the bar stops at the top edge, and the customer's name and New invoice appear at its right end
 2. Press Invoices: the page glides until that section starts right under the bar
 3. Scroll on: the line moves to Projects, then to Notes
 4. Press New invoice in the bar: a dialog asks for the amount, the invoice is added, and a message offers Show it
@@ -34,14 +34,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Section in view: the last one whose heading is above a line a third down the window. Before that, the first is marked. At the end of the page the last is marked
 - After a press the pressed part stays marked until the person scrolls, so the line does not run through the parts between
 - The button in the bar shows only when the button in the head has left the window: never two at once. It takes no room from the words, so nothing shifts
-- The address follows without adding to the history; a press adds one entry
+- The address follows without adding to the history; a press adds one entry and stores the scroll place, so the browser's Back returns to the exact place
 - One word for each section, the same word as its heading. The order is always the same
 - A part with nothing in it is left out of both the bar and the page
 
 ## States
 
 - Head in view: bar under the head, no button in it
-- Scrolled: bar at the top edge, with the button
+- Scrolled: bar at the top edge, with the name and the button
 - Last section, even a short one: marked at the end of the page
 - Fewer than three sections: no bar
 
@@ -53,7 +53,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same bar at the top edge. It scrolls sideways, its edges fade to show there is more, and the current word stays in the middle. The main button moves to a bar at the bottom edge and is always there.
+The same bar at the top edge. It scrolls sideways, its edges fade to show there is more, and the current word stays in the middle. The main button moves to a bar at the bottom edge, beside the name of the record, and both are always there.
 
 ## Accessibility
 

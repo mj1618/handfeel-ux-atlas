@@ -8,8 +8,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Guides, courses and manuals read in order, or where search brings people straight to one part.
 - Avoid when: People skim across parts or search inside the text: one page with a contents list is better.
-- Gains: Short pages, little scrolling; Each part has its own address, for search and sharing; The next part is named where you finish reading; Works without script
-- Costs: The browser's search misses the other parts; Two presses and a page load to a part further away; Hard to skim or compare parts
+- Gains: Short pages, little scrolling; Each part has its own address, for search and sharing; The next part is named where you finish reading; Works without script; On a wide screen any part is one press away
+- Costs: The browser's search misses the other parts; A page load for every part, and two presses on a phone unless it is the next one; Hard to skim or compare parts
 - Seen in: GOV.UK
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/guide-in-pages.html (add `?state=first`, `?state=last`, `?state=one-page`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/guide-in-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/guide-in-pages-phone.jpg)
@@ -17,46 +17,46 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title of the guide, the same on every part
-2. A line "Part 4 of 14, All parts" with a chevron. It opens the list of parts in place, numbered, in two columns
+2. A line "Part 4 of 14, All parts" with a chevron, and under it the numbered list of parts in two columns. Pressing the line folds the list
 3. Heading and text of this part, at most 66 characters a line
 4. Two large links: previous on the left, next on the right, each with the name of the part
 5. "Show all 14 parts on one page, to print or search"
 
 ## Flow
 
-1. Start at part 1: the list is open, so the whole guide can be looked over
-2. Press Working from home: that part opens, with the list folded to "Part 4 of 14"
-3. Read it and press Next, Pay
-4. Open All parts to go somewhere else
+1. Open the guide: the list of 14 parts stands on top with part 4 in bold, and the text of part 4 below it
+2. Press Reviews and raises: that part opens and the list marks it
+3. Read it and press Next, Leaving
+4. Press the line "Part 14 of 14" to fold the list if it is in the way
 5. Press Show all 14 parts on one page to search or print
 
 ## Behaviour
 
-- Open list on the first part, folded on all others, whatever was done on the page before. That way the text starts high on the page
+- On a wide screen the list is open. If the reader folds it, it stays folded on the parts that follow. On a phone it is folded on every part but the first, so the text starts high on the page
 - The current part is in the list as text and not as a link
 - Part 1 has only Next, on the right where it always is. The last part has only Previous
 - Every part is a page: own address, own title in the browser tab ("Pay (5 of 14), Employee handbook"), own entry in the history
-- Opening a part starts at the top, with the guide's title, the folded line and the part's heading all in view
-- The one-page view has every part in order and a link back to parts. Its address can be shared
+- Opening a part starts at the top, with the guide's title, the list and the part's heading all in view
+- The one-page view has every part in order and a link back to parts. Its address can be shared. There the list goes down the page instead of opening a part
 - A part longer than about five screens should be split, or get its own contents list
 
 ## States
 
-- First part: list open, no Previous
-- Middle part: list folded, both links
+- First part: list open on every screen, no Previous
+- Middle part: current part in bold and not a link, both Previous and Next
 - Last part: no Next
-- List opened by hand: current part in bold, not a link
+- List folded: one line with the number of the part
 - All on one page: headings of all parts, no Previous or Next
 
 ## Keyboard
 
-- Tab: list of parts, links in the text, previous, next
+- Tab: the line, the list of parts, links in the text, previous, next
 - Enter or Space on the line: opens and folds the list
 - No arrow keys for turning pages: they belong to scrolling
 
 ## On a phone
 
-Same order. The list is one column with 44 px a row. Previous and Next stack at full width, Next first, because that is what most people want at the end.
+Same order, but the list is folded to its line and opens in place, one column with 44 px a row. Previous and Next stack at full width, Next first, because that is what most people want at the end.
 
 ## Accessibility
 

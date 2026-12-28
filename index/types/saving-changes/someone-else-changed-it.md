@@ -4,14 +4,14 @@
 A colleague saved first: see both versions side by side and choose which to keep.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any shared record without live editing together: products, customers, bookings, settings, articles.
 - Avoid when: Everybody edits live in the same document, or only one person ever changes it.
 - Gains: Nobody is overwritten without knowing; Most clashes solve themselves; Each question is small: this or that; Works on top of any other way of saving
-- Costs: Needs the version the person started from; An extra screen in the middle of the work; Long texts are hard to join by choosing
+- Costs: Needs the version the person started from; An extra screen in the middle of the work; Long texts are hard to join by choosing; Nobody can leave half way: settle or discard first
 - Seen in: MediaWiki: differing paragraphs in pairs with a choice for each, Business software that refuses the second save and shows the values from the database
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/someone-else-changed-it.html (add `?state=notice`, `?state=found-on-save`, `?state=not-all-chosen`, `?state=saved`, `?state=no-clash`, `?state=deleted`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/someone-else-changed-it.html (add `?state=notice`, `?state=found-on-save`, `?state=not-all-chosen`, `?state=saved`, `?state=no-clash`, `?state=deleted`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/someone-else-changed-it-phone.jpg)
 
 ## Anatomy
@@ -45,6 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 - Undo after saving puts her version back as the saved one and your changes back into the form.
 - Discard shows what she saved, not what you opened.
 - If the record was deleted, the form stays with your values, and offers Copy my changes and Save as a new product.
+- If the server does not answer, the bar says Not saved: no answer from the server. Try again. The choices and the form stay as they were.
+- A link away from the page does not leave: a message says how many changes would be lost. On a phone the back arrow goes from the compare page to the form first.
 
 ## States
 
@@ -55,6 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 - No clash: saved and joined, says what came from whom
 - Saved after choosing: the result by person, Undo
 - Deleted by the other person: copy or make it again
+- No answer from the server: reason in the bar, choices stay
 
 ## Keyboard
 
@@ -92,3 +95,12 @@ One difference under the other: name and old value, then the two versions as car
 ## Also consider
 
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
+
+## Tested by agents, not by people
+
+- Feel: An interruption, but a short one: small questions, and it is clear whose version is whose.
+- Reached 10 of 10 goals, 2 presses on average, ease 5.5 of 7
+- Easy: Seeing whose is whose; What fits together is not asked
+- Hard: Nobody can go away half way; Joining two long texts still means writing
+- Still open: Half-made choices are not kept for later. If people are often called away, keep the choices with the record.
+- Verdict: ship

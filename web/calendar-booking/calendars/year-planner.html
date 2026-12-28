@@ -248,12 +248,13 @@ function draftOf() {
   return { id: editing?.id, title: $('#f-title').value.trim(), cal: $('#f-cal').value, from, to: all ? $('#f-to-d').uiValue || from : from, start: all ? null : read($('#f-a').value), end: all ? null : read($('#f-b').value), where: $('#f-where').value.trim(), who: editing?.who ?? '', repeat: editing?.repeat ?? '' };
 }
 function shape() {
-  const all = $('#f-all').checked; $('#f-when-e').hidden = true; $$('[data-allday]', $('#ed')).forEach((n) => { n.hidden = !all; }); $$('[data-timed]', $('#ed')).forEach((n) => { n.hidden = all; });
+  const all = $('#f-all').checked; $$('[data-allday]', $('#ed')).forEach((n) => { n.hidden = !all; }); $$('[data-timed]', $('#ed')).forEach((n) => { n.hidden = all; });
   $('#f-from-l').textContent = all ? 'First day' : 'Date'; const d = draftOf(), t = !all && d.start !== null && d.end > d.start ? over(d) : ''; $('#f-clash').textContent = t && `${t}.`; $('#f-clash').hidden = !t;
 }
 let lastA = null;
 $('#ed').addEventListener('focusin', (x) => { if (x.target.id === 'f-a') lastA = read(x.target.value); });
 for (const t of ['change', 'ui:change', 'focusout']) $('#ed').addEventListener(t, (x) => {
+  if (t !== 'focusout') $('#f-when-e').hidden = true;
   if (x.target.closest?.('#f-a-c')) { const a = read($('#f-a').value), b = read($('#f-b').value); if (a !== null && lastA !== null && a !== lastA && b !== null) { $('#f-b').value = clock(Math.min(1320, b + a - lastA)); lastA = a; } } // the length stays
   shape();
 });

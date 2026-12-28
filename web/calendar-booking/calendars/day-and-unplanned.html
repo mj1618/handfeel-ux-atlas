@@ -56,7 +56,7 @@
   .ln { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--line); } .ln span { position: absolute; left: 0; width: 54px; translate: 0 -8px; padding-right: 8px; background: var(--surface); color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; text-align: right; font-variant-numeric: tabular-nums; }
   .past { position: absolute; left: 62px; right: 0; top: 0; background: var(--bg); }
   .b { position: absolute; left: 66px; right: 10px; display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding: 7px 10px; border: 0; border-radius: 6px; background: color-mix(in oklab, var(--k) 18%, var(--surface)); text-align: left; line-height: 18px; overflow: hidden; }
-  .b b { font-weight: var(--fw-medium); } .b > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .b time { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; } .b.is-low { align-items: center; padding-block: 0; } .b.is-low > span:first-child { white-space: nowrap; }
+  .b b { font-weight: var(--fw-medium); } .b > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .b time { color: var(--text); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; } .b.is-low { align-items: center; padding-block: 0; } .b.is-low > span:first-child { white-space: nowrap; }
   .b.is-task { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--accent); cursor: grab; touch-action: pan-y; } .b.is-task .ui-btn { flex: none; margin: -4px -4px -4px 0; } .b.is-low .ui-btn { margin-block: 0; } .b.is-ghost { z-index: 6; background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent), var(--shadow); pointer-events: none; } .b.is-bad { box-shadow: inset 0 0 0 2px var(--warn), var(--shadow); background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .b.is-lifted { opacity: .35; }
   .free { position: absolute; left: 66px; right: 10px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; pointer-events: none; }
   button.free { pointer-events: auto; z-index: 2; border: 1.5px dashed var(--accent); background: var(--wash-accent); color: var(--text); font-weight: var(--fw-medium); cursor: pointer; } button.free:hover { border-style: solid; } button.free span { display: inline-flex; align-items: center; gap: 6px; }
@@ -250,12 +250,13 @@ function draftOf() {
   return { id: editing?.id, title: $('#f-title').value.trim(), cal: $('#f-cal').value, from, to: all ? $('#f-to-d').uiValue || from : from, start: all ? null : read($('#f-a').value), end: all ? null : read($('#f-b').value), where: $('#f-where').value.trim(), who: editing?.who ?? '', repeat: editing?.repeat ?? '' };
 }
 function shape() {
-  const all = $('#f-all').checked; $('#f-when-e').hidden = true; $$('[data-allday]', $('#ed')).forEach((n) => { n.hidden = !all; }); $$('[data-timed]', $('#ed')).forEach((n) => { n.hidden = all; });
+  const all = $('#f-all').checked; $$('[data-allday]', $('#ed')).forEach((n) => { n.hidden = !all; }); $$('[data-timed]', $('#ed')).forEach((n) => { n.hidden = all; });
   $('#f-from-l').textContent = all ? 'First day' : 'Date'; const d = draftOf(), t = !all && d.start !== null && d.end > d.start ? over(d) : ''; $('#f-clash').textContent = t && `${t}.`; $('#f-clash').hidden = !t;
 }
 let lastA = null;
 $('#ed').addEventListener('focusin', (x) => { if (x.target.id === 'f-a') lastA = read(x.target.value); });
 for (const t of ['change', 'ui:change', 'focusout']) $('#ed').addEventListener(t, (x) => {
+  if (t !== 'focusout') $('#f-when-e').hidden = true;
   if (x.target.closest?.('#f-a-c')) { const a = read($('#f-a').value), b = read($('#f-b').value); if (a !== null && lastA !== null && a !== lastA && b !== null) { $('#f-b').value = clock(Math.min(1320, b + a - lastA)); lastA = a; } } // the length stays
   shape();
 });
@@ -314,7 +315,7 @@ function render() {
   let group = [], until = -1; const flush = () => { const lanes = []; for (const e of group) { let c = lanes.findIndex((l) => l <= e.start); if (c < 0) c = lanes.length; lanes[c] = foot(e); cols.set(e, c); } for (const e of group) cols.set(e, [cols.get(e), lanes.length]); group = []; };
   for (const e of all) { if (group.length && e.start >= until) { flush(); until = -1; } group.push(e); until = Math.max(until, foot(e)); } flush();
   for (const e of all) { // what overlaps stands side by side
-    const [i, n] = cols.get(e), low = e.end - e.start < 40 ? ' is-low' : '', at2 = `${blk(e.start, e.end)}${n > 1 ? `;left:calc(66px + (100% - 76px) * ${i / n});right:calc(10px + (100% - 76px) * ${(n - 1 - i) / n} + ${i < n - 1 ? 4 : 0}px)` : ''}`, time = `<time>${n > 2 || (n > 1 && phone) ? hm(e.start) : span(e.start, e.end)}</time>`;
+    const [i, n] = cols.get(e), low = e.end - e.start < 40 ? ' is-low' : '', at2 = `${blk(e.start, e.end)}${n > 1 ? `;left:calc(66px + (100% - 76px) * ${i / n});right:calc(10px + (100% - 76px) * ${(n - 1 - i) / n} + ${i < n - 1 ? 4 : 0}px)` : ''}`, time = n > 1 && phone && low ? "" : `<time>${n > 2 || (n > 1 && phone) ? hm(e.start) : span(e.start, e.end)}</time>`;
     html += e.task ? `<div class="b is-task${low}" data-placed="${e.id}" tabindex="0" role="group" aria-label="${esc(e.title)}, ${span(e.start, e.end)}. Arrow keys move it, Delete puts it back in the list." style="${at2}"><span><b>${esc(e.title)}</b></span>${time}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-back="${e.id}" aria-label="Put ${esc(e.title)} back in the list">${ui.icon('x', 'sm')}</button></div>`
       : `<div class="b is-${e.cal}${low}" style="${at2}"><span><b>${esc(e.title)}</b></span>${time}</div>`;
   }

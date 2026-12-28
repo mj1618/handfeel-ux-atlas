@@ -146,6 +146,9 @@
   const wrap = byId('wrap');
   // put the focus back on the same thing after a part of the page was drawn again
   function keep(fn) { const k = document.activeElement?.dataset?.k; fn(); if (k && !document.activeElement?.dataset?.k) $$(`[data-k="${CSS.escape(k)}"]`).find((x) => x.offsetParent)?.focus({ preventScroll: true }); }
+  // one menu serves many buttons: a press on another button closes it there and opens it here
+  let wasOff; document.addEventListener('pointerdown', (e) => { const b = e.target.closest?.('[data-ui-menu]:not(.ui-menu__item)'); wasOff = b?.getAttribute('aria-expanded') !== 'true' && b; }, true);
+  document.addEventListener('click', (e) => { const b = wasOff; wasOff = null; if (e.detail && b && b.contains(e.target)) setTimeout(() => { if (b.isConnected && !byId(b.dataset.uiMenu).matches(':popover-open')) b.click(); }); });
   // what had the focus may be gone after an action: go to its new copy, or to the list. Never lose the place
   let last; document.addEventListener('focusin', (e) => { last = e.target; });
   for (const t of ['click', 'submit', 'close']) document.addEventListener(t, () => setTimeout(() => { if (document.activeElement && document.activeElement !== document.body) return; if (last && !(last.isConnected && last.offsetParent)) (last.dataset.k && $$(`[data-k="${CSS.escape(last.dataset.k)}"]`).find((x) => x.offsetParent) || wrap).focus({ focusVisible: false, preventScroll: true }); }, 30), true);

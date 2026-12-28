@@ -22,6 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Right: a bar with Done (filled), Later, mark as unread, mute, and the position “2 of 7”
 5. Under the bar: one line saying what happened and why you get it (“You see this because you approve leave for your team”)
 6. Then the thing itself: status, title, text, facts, the thread with the new comment marked “New”, and a reply box with “Send reply” and “Send and mark done”
+7. A request also has its own answers under the facts: Approve and Decline. Answering does not move the item; Done does
 
 ## Flow
 
@@ -41,8 +42,8 @@ Rebuild it with the product's own components. Not tested yet.
 - New activity on something that is Done or Later brings it back to Inbox, unless it is muted
 - Muting: you only hear if somebody mentions you
 - Undo puts it back in its old place in the list, opens it again and restores unread
-- “Needs me” shows only questions, mentions and things assigned to you
-- Clear several at once: what you have read, or what is older than a week. Both show the number first, touch only what the filter shows, and can be undone
+- “Needs me” shows only questions, mentions, reviews and things assigned to you
+- Clear several at once: what you have read, what is older than a week, or everything. Each shows the number first, touch only what the filter shows, and can be undone
 - Newest first. 50 rows at a time, with “50 of 312”
 - Done is kept for 90 days and can be moved back
 
@@ -66,7 +67,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The list is one screen, the item the next, with a back arrow and “2 of 7” on top. Later and Done are two wide buttons fixed at the bottom. Done opens the next item right away, without going back to the list.
+The list is one screen, with the line under each title on two lines, the item the next, with a back arrow and “2 of 7” on top. Later and Done are two wide buttons fixed at the bottom. Done opens the next item right away, without going back to the list.
 
 ## Accessibility
 

@@ -25,7 +25,7 @@
   .tog { padding: 2px 0; } .tog .ui-choice__text > :first-child { font-weight: var(--fw-medium); } .tog .ui-label__hint { margin-left: 6px; }
   .tog .ui-switch { margin-top: 1px; }
   .fixed { display: grid; gap: 4px; } .fixed > p { margin: 0; }
-  .fixed .ui-btn--link { height: 20px; font-size: var(--fs-13); margin-left: 4px; }
+  .fixed .ui-btn--link { height: 20px; font-size: var(--fs-13); margin: 0 -2px; }
   .fixed .ui-btn--link::before { inset: -4px -8px; }
   .nudge { grid-column: span 6; }
   .bar { position: sticky; bottom: 0; z-index: 4; margin-top: auto; border-top: 1px solid var(--line-press); background: var(--surface); }
@@ -229,7 +229,7 @@ $('#menu').innerHTML = parts.map((p) => `<p class="ui-nav__label" id="p-${p.repl
 /* ---- one topic ---- */
 function field(s) {
   const v = draft[s.id], off = s.needs && !draft[s.needs], name = esc(s.name);
-  if (s.lock) return `<div class="fixed"><p class="ui-strong" style="font-weight:500">${name}</p>${s.kind === 'act' ? '' : `<p>${esc(say(s, v))}</p>`}<p class="lockline">${ui.icon('lock', 'sm')}<span>${LOCKS[s.lock]}${s.lock === 'owner' ? `<button class="ui-btn ui-btn--link" type="button" data-ask="${s.id}">Ask David</button>` : s.lock === 'plan' ? '<a class="ui-link" href="#plans" data-out style="margin-left:6px">See plans</a>' : ''}</span></p></div>`;
+  if (s.lock) return `<div class="fixed"><p class="ui-strong" style="font-weight:500">${name}</p>${s.kind === 'act' ? '' : `<p>${esc(say(s, v))}</p>`}<p class="lockline">${ui.icon('lock', 'sm')}<span>${LOCKS[s.lock]}${s.lock === 'owner' ? ` <button class="ui-btn ui-btn--link" type="button" data-ask="${s.id}">Ask David</button>` : s.lock === 'plan' ? ' <a class="ui-link" href="#plans" data-out>See plans</a>' : ''}</span></p></div>`;
   if (s.kind === 'act') return `<div class="fixed"><p class="ui-strong" style="font-weight:500">${name}</p><p class="ui-help">${esc(s.help)}</p><p style="margin-top:4px"><button class="ui-btn" type="button" data-act="${s.id}">${ui.icon('download')}${s.label}</button></p></div>`;
   const was = `<span class="ui-label__hint" data-was="${s.id}"></span>`;
   if (s.kind === 'switch') return `<label class="ui-choice tog">${control(s, v, { by: s.help ? `h-${s.id}` : '' })}<span class="ui-choice__text"><span>${name} ${was}</span>${s.help ? `<span class="ui-small ui-muted" id="h-${s.id}">${esc(s.help)}</span>` : ''}</span></label>`;
@@ -273,7 +273,7 @@ function complain(s, why) {
 async function save({ quick } = {}) {
   const list = changes(); if (!list.length || $('#save').getAttribute('aria-busy')) return false;
   const bad = list.filter((s) => !(s.needs && !draft[s.needs]) && wrong(s, draft[s.id])); list.forEach((s) => s.kind !== 'switch' && complain(s, bad.includes(s) && wrong(s, draft[s.id])));
-  if (bad.length) { $(`#s-${bad[0].id}`).focus(); bar(`<span class="is-bad long">${ui.icon('alert')}</span><span><span class="long">Not saved. </span>${bad.length === 1 ? `Check ${esc(bad[0].name)}.` : `Check ${bad.length} fields.`}</span>`, true); ui.say(`Not saved. ${wrong(bad[0], draft[bad[0].id])}`); return false; }
+  if (bad.length) { $(`#s-${bad[0].id}`).focus(); bar(`<span class="is-bad long">${ui.icon('alert')}</span><span>Not saved. ${bad.length === 1 ? `Check “${esc(bad[0].name)}”.` : `Check ${bad.length} fields.`}</span>`, true); ui.say(`Not saved. ${wrong(bad[0], draft[bad[0].id])}`); return false; }
   $('#save').setAttribute('aria-busy', true); $$('#page input, #page select, #page button').forEach((x) => { x.dataset.free = !x.disabled; });
   await new Promise((r) => setTimeout(r, quick ? 0 : 600)); $('#save').removeAttribute('aria-busy');
   if (failNext) { failNext = false; bar(`<span class="is-bad">${ui.icon('x-circle')}</span><span>Not saved: no connection.<span class="long"> Your changes are still here.</span></span>`, true); $('#save').textContent = 'Try again'; ui.say('Not saved: no connection. Your changes are still here.'); return false; }
@@ -309,7 +309,10 @@ document.addEventListener('click', (e) => {
 });
 addEventListener('hashchange', () => { const to = location.hash.slice(1); if (to !== topic && changes().length) { history.replaceState(null, '', `#${topic}`); leave(to || 'settings'); } else go(to); });
 $('#drop').onclick = () => { draft = { ...saved }; ui.close('leave'); reach(going); };
-$('#keep').onclick = async () => { ui.close('leave'); if (await save({ quick: true })) { const name = T(topic).name; reach(going); setTimeout(() => ui.toast(`${name} saved`, { ms: 4000 }), 60); } };
+$('#keep').onclick = async () => { // the save bar stays behind with the page, so the note that follows carries its Undo
+  const name = T(topic).name, old = changes().map((s) => [s.id, saved[s.id]]); ui.close('leave'); if (!(await save({ quick: true }))) return;
+  reach(going); setTimeout(() => ui.toast(`${name} saved`, { ms: 8000, action: 'Undo', onAction: () => { for (const [k, v] of old) saved[k] = draft[k] = v; draw(); (topic === 'settings' || !$('#page h1')?.offsetParent ? $('[aria-current=page], .ui-nav__item[href="#returns"], .ui-nav__item') : $('#page h1')).focus({ preventScroll: true, focusVisible: false }); ui.toast(`${name}: the old values are back`, { kind: 'info', ms: 4000 }); } }), 60);
+};
 
 /* ---- the rest ---- */
 document.addEventListener('click', (e) => {

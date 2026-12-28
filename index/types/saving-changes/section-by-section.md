@@ -4,7 +4,7 @@
 The page shows plain text. Edit opens one section as a form, with its own Save.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Records that are read often and changed rarely: customers, staff, suppliers, account pages, a check before sending.
 - Avoid when: People change most of the page in one go, or two sections must change together to make sense.
@@ -36,6 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Only the fields of that section are sent and checked. A problem elsewhere on the page never stops it.
 - Checks run on Save. The first wrong field gets the cursor and the section stays open.
 - If the server does not answer, the section stays open with everything typed, and the reason stands beside the buttons.
+- What is typed while it saves is not lost: the section then stays open and says Saved 10:42 am. What you typed since then is not saved yet.
 - Values used elsewhere on the page, such as the title or the stock under it, change with the save.
 - Undo beside the heading stays until the section is opened again.
 - While a colleague has a section open it shows her name instead of Edit. When she saves, the new values arrive in place, coloured for two seconds, with her name and the time. The other sections stay free.
@@ -92,3 +93,11 @@ Labels stand above their values. The open section runs from edge to edge with a 
 - [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a page and edits like a small form. Safe, a little slower.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6 of 7
+- Easy: Easy to read; Undo stays beside the heading after saving
+- Hard: Many changes in several sections take many presses; Leaving takes a second try
+- Verdict: ship

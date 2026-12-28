@@ -110,13 +110,15 @@ function jump(id, moved, instant) {
 }
 ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, () => { held = false; }, { passive: true }));
 let queued; addEventListener('scroll', () => { queued ||= requestAnimationFrame(() => { queued = 0; follow(); }); }, { passive: true }); addEventListener('resize', follow);
-document.addEventListener('click', (e) => { const a = e.target.closest('.bar .ui-tab'); if (!a) return; e.preventDefault(); if (a.hash !== location.hash) history.pushState(null, '', a.hash); setTimeout(() => jump(here(), true)); });
-addEventListener('popstate', () => jump(here(), true));
+document.addEventListener('click', (e) => { const a = e.target.closest('.bar .ui-tab'); if (!a) return; e.preventDefault(); if (a.hash !== location.hash) leave(a.hash); setTimeout(() => jump(here(), true)); });
+/* The browser's Back returns to the exact scroll place before the press, not only to the heading above it. */
+const leave = (hash) => { history.replaceState({ y: scrollY }, '', location.hash || '#'); history.pushState(null, '', hash || '#'); };
+addEventListener('popstate', (e) => { const y = e.state?.y; jump(here(), true, y != null); if (y != null) { held = false; scrollTo({ top: y, behavior: 'instant' }); } });
 
 $('#new form').addEventListener('submit', (e) => {
   e.preventDefault(); const n = parseFloat($('#amount').value.replace(/[^\d.]/g, '')), bad = !(n > 0); $('#amount-e').hidden = !bad; $('#amount').toggleAttribute('aria-invalid', bad); if (bad) return $('#amount').focus();
   const x = { c: C, sent: TODAY, due: addDays(TODAY, 14), amount: n, state: 'due', name: `INV-${2200 + mine.length - 4}` }; mine.unshift(x); $('[data-body="invoices"]').innerHTML = PARTS[2][2]();
-  ui.close('new'); ui.toast(`${x.name} created`, { kind: 'good', action: 'Show it', onAction() { history.pushState(null, '', '#invoices'); jump('invoices', true); } });
+  ui.close('new'); ui.toast(`${x.name} created`, { kind: 'good', action: 'Show it', onAction() { leave('#invoices'); jump('invoices', true); } });
 });
 drawPage(); const first = here() || { scrolled: 'invoices', last: 'activity' }[ui.state]; if (first) jump(first, false, true); follow();
 </script>

@@ -29,7 +29,7 @@
   .near a > span { flex: 1; min-width: 0; } .near small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .near b { display: block; font-weight: var(--fw-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .near a[rel="next"] { grid-column: 2; text-align: right; } .near p { grid-column: 2; margin: 0; align-self: center; text-align: right; color: var(--text-muted); }
   .gone { padding: var(--sp-4) 0; } .gone p { margin: 4px 0 0; color: var(--text-muted); }
-  #rows .is-back { background: var(--wash-accent); } #rows .ui-list__row { padding-inline: 10px; } #rows .ui-badge { margin-right: var(--sp-2); }
+  #rows .is-back { background: var(--wash-accent); } #rows .ui-list__row { padding-inline: 10px; } #rows .ui-list__end .ui-num { min-width: 72px; }
   @media (max-width: 640px) {
     #one { padding-bottom: 96px; } .step { padding-bottom: var(--sp-2); margin-bottom: var(--sp-4); }
     /* Both buttons at the bottom, under the thumb, always in the same place */
@@ -116,9 +116,10 @@
   /* A step replaces the address, so the browser's Back leaves for the list and not through every order you saw */
   function step(by, top) {
     const i = index() + by; if (!at.from || !found[i]) return false;
-    here = found[i]; address.replace({ order: here.no }); drawOrder();
+    const inside = $('#one-body').contains(document.activeElement);
+    here = found[i]; address.replace({ order: here.no }); drawOrder(); if (inside) $('#one-body h2').focus({ preventScroll: true });
     if (top) { scrollTo(0, 0); $('#one-body h2').focus({ preventScroll: true }); }
-    ui.say(`Order ${here.no}, ${here.who}, ${i + 1} of ${found.length}`); return true;
+    ui.say(`Order ${here.no}, ${here.who}, ${num(i + 1)} of ${num(found.length)}`); return true;
   }
   $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
   $('#near').onclick = (e) => { const a = e.target.closest('a'); if (!a || !plainClick(e)) return; e.preventDefault(); step(a.dataset.step === 'next' ? 1 : -1, true); };
@@ -130,14 +131,15 @@
 
   const row = (o) => `<li><a class="ui-list__row" href="${link(o)}" data-order="${o.no}"><span class="ui-two"><span>${ui.escape(o.who)}</span><small>#${o.no}, ${stamp(o.at)}</small></span><span class="ui-list__end">${status(o)}<span class="ui-num">${ui.money(o.total)}</span><i data-ui-icon="chevron-right sm"></i></span></a></li>`;
   function drawList(no) {
+    const many = Math.max(MANY, found.findIndex((o) => o.no === no) + 11); /* you may have stepped past the first hundred */
     $('#list').hidden = false; $('#one').hidden = true; document.title = listName(); $('#pay').value = at.pay;
-    $('#total').textContent = found.length > MANY ? `Newest ${MANY} of ${num(found.length)} orders` : `${num(found.length)} ${at.pay ? `${at.pay.toLowerCase()} ` : ''}orders`;
-    $('#rows').innerHTML = found.slice(0, MANY).map(row).join(''); scrollTo(0, 0);
+    $('#total').textContent = found.length > many ? `Newest ${num(many)} of ${num(found.length)} orders` : `${num(found.length)} ${at.pay ? `${at.pay.toLowerCase()} ` : ''}orders`;
+    $('#rows').innerHTML = found.slice(0, many).map(row).join(''); scrollTo(0, 0);
     /* The list marks the order you ended on, which need not be the one you opened */
     const a = no && document.querySelector(`a[data-order="${no}"]`); if (a) { a.classList.add('is-back'); a.scrollIntoView({ block: 'center' }); a.focus({ preventScroll: true }); }
   }
   $('#pay').innerHTML = PAYS;
-  $('#pay').onchange = (e) => { at.pay = e.target.value; address.replace({ pay: at.pay || 'all' }); found = live(at.pay); drawList(); ui.say(`${found.length} orders`); };
+  $('#pay').onchange = (e) => { at.pay = e.target.value; address.replace({ pay: at.pay || 'all' }); found = live(at.pay); drawList(); ui.say(`${num(found.length)} orders`); };
   $('#rows').onclick = (e) => { const a = e.target.closest('a'); if (!a || !plainClick(e)) return; e.preventDefault(); here = byNo(a.dataset.order); at.from = true; address.push({ order: here.no }); drawOrder(); scrollTo(0, 0); $('#one-body h2').focus({ preventScroll: true }); };
   const back = () => { leaving = here.no; if (history.state?.inside) history.back(); else { address.replace({ order: null, linked: null, pay: at.from ? address.get('pay') : 'all' }); fromAddress(); } };
   $('#back').onclick = back;

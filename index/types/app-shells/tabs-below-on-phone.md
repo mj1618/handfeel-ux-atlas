@@ -4,7 +4,7 @@
 A sidebar on a computer, a bar with four places at the bottom of a phone.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Tools used at a desk and while moving: warehouses, field work, shops, care
 - Avoid when: The product is only used at a desk, or no four places clearly lead on the phone
@@ -86,3 +86,11 @@ This option is the phone form: five entries, each at least 64 by 56 px, names al
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
 - [Hamburger menu](https://mj1618.github.io/handfeel-ui-library/index/types/phone-navigation/menu-drawer.md) in Phone navigation: A Menu button opens a panel from the side with every place in it.
+
+## Tested by agents, not by people
+
+- Feel: The best phone of the set. Places are under the thumb, and each one waits as you left it.
+- Reached 8 of 10 goals, 1.5 presses on average, ease 6 of 7
+- Easy: Look something up and return in two presses on a phone; A filter you typed is still there when you come back
+- Hard: Everything that is not one of the four is behind More; The bar cannot be put away for a long page
+- Verdict: ship

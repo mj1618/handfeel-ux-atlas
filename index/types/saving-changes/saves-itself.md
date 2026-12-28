@@ -4,19 +4,19 @@
 No Save button. A line beside the title says Saving, Saved or Not saved.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Writing and long editing: notes, documents, descriptions, lesson plans, long forms that nobody finishes in one go.
 - Avoid when: A change takes effect for other people at once, such as prices, access rights or anything public. Then use a bar or a draft.
 - Gains: Nothing to remember and nothing to lose; Leaving never asks; Works through a lost connection; Earlier versions replace the fear of changing things
-- Costs: Mistakes are saved as well, so versions are a must; Needs a copy on the device, retries and a rule for clashes; People who are used to Save look for it at first
+- Costs: Mistakes are saved as well, so versions are a must; Needs a copy on the device, retries and a rule for clashes; People who are used to Save look for it at first; Does not show what you changed since you came in
 - Seen in: Google Docs: document status beside the title, WordPress editor: autosave, local copy, revisions
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/saves-itself.html (add `?state=versions`, `?state=saving`, `?state=offline`, `?state=failing`, `?state=signed-out`, `?state=recovered`, `?state=earlier-version`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/saves-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/forms/saving-changes/previews/saves-itself-phone.jpg)
 
 ## Anatomy
 
-1. A bar at the top: back arrow, name of the document, and right after it the status line, which is a button
+1. A bar at the top: back arrow, name of the document, and right after it the status line, which is a button with a small arrow, so people see that it opens
 2. The sheet with title and text. No Save button anywhere
 3. Behind the status line: versions, newest first, grouped by day. Each has time, name, and what changed in a few words
 4. A message bar at the bottom, only when a person can do something or needs to know: reason, then one or two buttons
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Stop. A second later the text is sent, and when the server has answered the line says Saved with the new time.
 3. Lose the connection: Not saved yet: no connection. The bar says that everything is kept on this device. Type on.
 4. When the connection is back it saves by itself, and the bar goes.
-5. Press the status line and choose an earlier version. It opens in place, for reading, with the words marked that are not in the text now.
+5. Press the status line and choose an earlier version. It opens in place, for reading, with the words marked that are not in the text now. What was added since then is not shown, and the message says so.
 6. Bring this one back puts it in. The text from before is kept as a version, and a message offers Undo.
 7. Leave whenever you like. The list outside shows the same status for each document.
 
@@ -40,9 +40,10 @@ Rebuild it with the product's own components. Not tested yet.
 - If the server refuses or is silent: Not saved since 10:38 am. Tries again after 20 seconds and counts down. Try now and Copy the text are offered.
 - Signed out: the text stays, a small sign-in window opens over it, and saving goes on after it.
 - If the device has newer words than the server on opening, say when they were typed and how many, and offer Put them in or Leave them out. Never choose silently.
-- A new version is kept after a pause of 10 minutes, on a change of author, and before an older one is brought back.
+- A version is kept of the text from before the first change of a visit, named Before the changes you just made. Without it a mistake that saved itself cannot be taken back on a phone, where there is no Ctrl+Z.
 - The status line and the bar never push the text: the line has a fixed height, the bar lies over free room at the end.
 - If the text is back to what was saved before anything was sent, the status goes back to Saved.
+- More versions are kept after a pause of 10 minutes, on a change of author, and before an older one is brought back. Bringing one back brings its title as well.
 
 ## States
 
@@ -93,3 +94,12 @@ The sheet fills the screen. The top bar has only the arrow and the status line. 
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md): Edits go into a draft. The live page changes only when you press Publish.
 - [Unsaved changes bar](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/bar-when-changed.md): A bar comes up with the first change: 3 unsaved changes, Discard, Save.
 - [Inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields/edits-in-place.md) in Text fields: Looks like text. Click it and it becomes a box, with Save and Cancel beside it.
+
+## Tested by agents, not by people
+
+- Feel: Calm. You forget about saving, until you want something back.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.8 of 7
+- Easy: Leaving without a question; A lost connection does not stop the writing
+- Hard: Taking back a mistake is three presses; Cannot say what you changed in this visit
+- Still open: No view of what changed since you came in. If that matters, link to a change history.
+- Verdict: ship

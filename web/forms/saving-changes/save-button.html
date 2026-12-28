@@ -88,7 +88,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   const EDIT = FIELDS.filter((f) => by(f.id)), tell = (el, kind, html) => { el.className = 'after' + (kind ? ' is-' + kind : ''); el.innerHTML = html; };
   let saved = Object.fromEntries(EDIT.map((f) => [f.id, PRODUCT[f.id]])), busy = false, last = '', down = ui.state === 'failed', back = null, held = ui.state === 'saving';
   const put = (v) => { for (const f of EDIT) fill(f, v[f.id]); }, diff = () => { const now = readAll(); return EDIT.filter((f) => now[f.id] !== saved[f.id]); };
-  const hints = () => { const list = diff(); for (const f of EDIT) by(f.id + '-was').textContent = list.includes(f) && f.kind !== 'line' ? `Was ${show(f, saved[f.id])}` : ''; };
+  const hints = () => { const list = diff(); for (const f of EDIT) by(f.id + '-was').textContent = list.includes(f) ? (f.kind === 'line' ? 'Changed' : `Was ${show(f, saved[f.id])}`) : ''; };
   const refuse = (e) => { for (const f of EDIT) fault(f.id, e[f.id]); const ids = Object.keys(e); tell(by('after'), 'bad', `Not saved. ${n(ids.length, 'answer')} to fix`); by(ids[0]).focus(); };
   async function save() {
     if (busy) return; const v = readAll(), list = diff(); for (const f of EDIT) fault(f.id);

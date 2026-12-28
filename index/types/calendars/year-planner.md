@@ -73,7 +73,7 @@ One strip per month with marks at 1, 8, 15, 22 and 29, and bars without words. T
 
 ## Wording
 
-- Free time: “8 stretches in 2027. The longest is 22 Nov – 17 Dec 2027.”
+- Free time: “9 stretches in 2027. The longest is 22 Nov – 17 Dec 2027.”
 - After the first press: “From Monday 21 June 2027. Now press the last day.”
 - Nothing else on: “Nothing else is planned then”
 

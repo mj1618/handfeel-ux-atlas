@@ -50,7 +50,7 @@
   @media (max-width: 640px) {
     .row .act .ui-btn, .row .ui-btn.act, .row label.act { min-height: 44px; }
     .top { padding: 0 var(--sp-4); } .ui-page { padding-top: var(--sp-5); }
-    .row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); } .row .val { grid-column: 1; grid-row: 2; text-align: left; } .row .act { grid-column: 2; grid-row: 1 / span 2; } .row form { grid-row: 3; } .row form .ui-field { flex-basis: 100%; }
+    .row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); } .row .val { grid-column: 1; grid-row: 2; text-align: left; } .row .act { grid-column: 2; grid-row: 1 / span 2; } .row label.act { grid-row: 1; } .row form { grid-row: 3; } .row form .ui-field { flex-basis: 100%; }
     .since { flex-wrap: wrap; } .since p { flex: 1 1 200px; }
   }
 
@@ -201,31 +201,33 @@
     ways(); ui.open('check', next.by);
   }
   function ways() {
+    halt();
     id('ways').hidden = false; id('f').hidden = true; id('sms').hidePopover(); id('use-code').hidden = !!off; id('after').textContent = off ? 'No passkey? A branch can do this with photo ID.' : act.always ? 'We ask for this one every time.' : 'After this we do not ask again for 10 minutes.';
     if (off) fail(`5 wrong codes. Codes work again at ${clock(off)}. Your passkey still works.`);
   }
   const fail = (text) => { const p = id('fail'); p.hidden = !text; p.innerHTML = text ? ui.icon('alert', 'sm') + `<span>${text}</span>` : ''; if (text) ui.say(text); };
   function passed() { const did = act; act = null; left = 5; if (!did.always) confirmed = now(); ui.close('check'); drawSince(); did.run(); }
   id('use').onclick = () => { fail(''); id('system').classList.remove('is-reading'); ui.open('system', id('use')); };
-  id('touch').onclick = () => { if (busy) return; busy = true; id('system').classList.add('is-reading'); setTimeout(() => { busy = false; ui.close('system', 'ok'); }, 700); };
-  id('system').addEventListener('close', () => { if (id('system').returnValue === 'ok') passed(); else fail('Your passkey was not used. Nothing has changed.'); id('system').returnValue = ''; });
-  id('check').addEventListener('close', () => { id('sms').hidePopover(); if (act) { ui.toast('Nothing has changed'); act = null; } });
+  id('touch').onclick = () => { if (busy) return; busy = true; id('system').classList.add('is-reading'); job = setTimeout(() => { busy = false; ui.close('system', 'ok'); }, 700); };
+  id('system').addEventListener('close', () => { halt(); if (id('system').returnValue === 'ok') passed(); else fail('Your passkey was not used. Nothing has changed.'); id('system').returnValue = ''; });
+  id('check').addEventListener('close', () => { halt(); id('sms').hidePopover(); if (act) { ui.toast('Nothing has changed'); act = null; } });
 
   const field = codeField(id('slots'), { done: check, edit: () => say() });
+  let job = 0; const halt = () => { clearTimeout(job); busy = false; id('go').removeAttribute('aria-busy'); }; /* a check that was left does not count */
   const calm = () => (busy ? 'Checking the code.' : field.full() ? 'Press Confirm when all six are right.' : 'The text says what it is for. Check that it matches.');
   function say(text = calm(), bad) { const p = id('say'); p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = bad ? ui.icon('alert', 'sm') + `<span>${text}</span>` : text; bad ? field.input.setAttribute('aria-invalid', 'true') : field.input.removeAttribute('aria-invalid'); if (bad) ui.say(text); }
   id('use-code').onclick = () => {
     fail(''); id('ways').hidden = true; id('f').hidden = false; field.set(''); say(); field.input.focus(); id('after').textContent = 'No passkey and no phone? A branch can do this with photo ID.'; text();
   };
   id('use-key').onclick = () => { ways(); id('use').click(); };
-  id('resend').onclick = () => { id('sms').hidePopover(); field.set(''); say(`Sent again at ${clock(now())}. It can take a minute.`); ui.say(id('say').textContent); field.input.focus(); text(); };
+  id('resend').onclick = () => { halt(); id('sms').hidePopover(); field.set(''); say(`Sent again at ${clock(now())}. It can take a minute.`); ui.say(id('say').textContent); field.input.focus(); text(); };
   function text() {
     setTimeout(() => { if (!act || id('f').hidden) return; id('sms').innerHTML = `<div class="note"><span class="note__top">${ui.icon('chat', 'sm')}<span>Text from Pebblecroft</span><span>now</span></span><span><b>480\u00a0216</b> is your code to ${act.sms}. Not you? Call 1800 555 014.</span></div>`; id('sms').showPopover(); }, 700);
   }
   function check(code) {
     if (busy) return; if (!field.full()) { say(code ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits.', true); field.tone('bad'); field.input.focus(); return; }
     busy = true; id('go').setAttribute('aria-busy', 'true'); say();
-    setTimeout(() => { busy = false; id('go').removeAttribute('aria-busy'); if (code === CODE) return passed(); left--; if (!left) { off = now() + 5; ways(); id('use').focus(); return; } field.tone('bad'); say(`That is not the code we sent. Press a digit to fix it, or type it again. ${left} ${left === 1 ? 'try' : 'tries'} left.`, true); field.again(); }, 500);
+    job = setTimeout(() => { busy = false; id('go').removeAttribute('aria-busy'); if (code === CODE) return passed(); left--; if (!left) { off = now() + 5; ways(); id('use').focus(); return; } field.tone('bad'); say(`That is not the code we sent. Press a digit to fix it, or type it again. ${left} ${left === 1 ? 'try' : 'tries'} left.`, true); field.again(); }, 500);
   }
   id('f').onsubmit = (e) => { e.preventDefault(); check(field.text); };
 
@@ -239,7 +241,7 @@
   const wrong = (n, text) => { const p = id('e-' + n); p.hidden = false; p.innerHTML = ui.icon('alert', 'sm') + `<span>${text}</span>`; id('in-' + n).setAttribute('aria-invalid', 'true'); id('in-' + n).focus(); };
   function changed(n, text, did) { id('v-' + n).textContent = text; const r = id('v-' + n).closest('.row'); r.classList.add('is-new'); setTimeout(() => r.classList.remove('is-new'), 4000);
     $('.did', r)?.remove(); if (did) { $('span', r).insertAdjacentHTML('beforeend', `<small class="did">${did}</small>`); ui.say(did); } }
-  form('name').onsubmit = (e) => { e.preventDefault(); const was = id('v-name').textContent, next = id('in-name').value.trim() || was; changed('name', next); edit('name', false); if (next !== was) ui.toast(`Renamed to ${next}`, { action: 'Undo', onAction: () => changed('name', was) }); };
+  form('name').onsubmit = (e) => { e.preventDefault(); const was = id('v-name').textContent, next = id('in-name').value.trim() || was; changed('name', next); edit('name', false); if (next !== was) ui.toast('Renamed', { action: 'Undo', onAction: () => changed('name', was) }); };
   id('mails').onchange = () => ui.toast(id('mails').checked ? 'Statements come by email' : 'Statements no longer come by email');
   function saveLimit(why) {
     const n = Number(id('in-limit').value.replace(/[$,\s]/g, '')), was = limit;

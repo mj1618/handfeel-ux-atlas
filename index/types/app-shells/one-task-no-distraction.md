@@ -4,7 +4,7 @@
 The menu disappears until one task is finished or left.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Checkouts, applications, set-ups, counts and other tasks with a clear end
 - Avoid when: People need other pages to answer, or the task is a single short form
@@ -41,7 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Changing something from the check page uses the same step page
 - Offline: a notice, the numbers are kept on the device, and the text beside help says so
 - Once finished, the task cannot be reopened by Back. Its address shows the finished page
-- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page
+- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page. To have this on the very first page too, add an entry to the history when the thing opens
 
 ## States
 
@@ -91,3 +91,11 @@ Save and leave, the time of saving and help stay in the top bar. The name of the
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Full-screen editor layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/full-screen-tool.md): The document fills the screen, with tools around it that you can hide.
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
+
+## Tested by agents, not by people
+
+- Feel: Quiet and safe. One column, one button, and leaving never costs a number.
+- Reached 10 of 10 goals, 2.5 presses on average, ease 5.5 of 7
+- Easy: Enter moves from field to field, then to the button; Leaving and carrying on in two presses; Works the same on a phone
+- Hard: Looking up one fact takes four presses, six on a phone; Search is out of reach until you leave
+- Verdict: ship

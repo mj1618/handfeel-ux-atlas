@@ -11,7 +11,7 @@ Rebuild it with the product's own components.
 - Gains: You keep your place on the page; The effect is visible while you choose; Makes clear that this is only about you
 - Costs: Little room: about four topics with six settings each; The dialog hides the middle of the page it changes; On a phone it covers everything, so the effect is seen only after closing
 - Seen in: SAP user settings dialog
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/in-a-window.html (add `?state=changed`, `?state=key-taken`, `?state=closed`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/in-a-window.html (add `?state=changed`, `?state=key-taken`, `?state=closed`, `?state=save-failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window-phone.jpg)
 
 ## Anatomy

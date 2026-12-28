@@ -4,7 +4,7 @@
 The document fills the screen, with tools around it that you can hide.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Editors, page and form builders, planners, maps: long sessions on one document
 - Avoid when: People stay less than a few minutes, or fill in a form that needs no picture of the result
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Zoom starts at the width that fits and follows the window until the person chooses a value
 - Offline: changes are kept on the device, the bar says so, and Publish is off with the reason
 - From 861 to 1080 px the panels are 184 and 264 px, and the zoom buttons are gone
+- On a phone, the browser's Back closes an open Sections or Settings panel first
 
 ## States
 
@@ -91,3 +92,12 @@ The page fits the width. Below it two buttons, Sections and Settings, each open 
 
 - [Focus mode layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/one-task-no-distraction.md): The menu disappears until one task is finished or left.
 - [Layout with right side panel](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/with-a-side-helper.md): Notes, customer and history beside the page, in a panel you open and close.
+
+## Tested by agents, not by people
+
+- Feel: A proper workbench on a computer: the result is big and changes as you type. On a phone it is for small corrections.
+- Reached 10 of 10 goals, 2.7 presses on average, ease 5.1 of 7
+- Easy: One press hides all tools, one brings them back; Every change shows at once in the page; Undo and saving need no thought
+- Hard: Everything else in the product is two to six presses away; On a phone the panel covers the lower half and the page text is tiny
+- Still open: Minor: on a phone the whole page is shown at reading width, so its text is very small, and there are no zoom buttons.
+- Verdict: ship-with-caveats

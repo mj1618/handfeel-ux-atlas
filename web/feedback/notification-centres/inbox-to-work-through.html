@@ -19,7 +19,7 @@
   .rec h1, .rec h2, .rec h3 { margin: 0; } .rec h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
   .rec__top { display: grid; gap: var(--sp-2); justify-items: start; }
   .rec__kind { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); flex-wrap: wrap; color: var(--text-muted); font-size: var(--fs-13); }
-  .rec p { margin: 0; max-width: 64ch; text-wrap: pretty; }
+  .rec p { margin: 0; max-width: 64ch; overflow-wrap: anywhere; text-wrap: pretty; }
   .rec h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); }
   .talk { display: grid; gap: var(--sp-5); } .talk:empty { display: none; }
   .reply { display: grid; gap: var(--sp-2); } .reply textarea { min-height: 72px; } .reply__go { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
@@ -28,6 +28,7 @@
   .inbox { --list: 400px; }
   .inbox > * { overflow: hidden; }
   .side, .item { display: flex; flex-direction: column; min-height: 0; }
+  @media (min-width: 641px) { #later { width: 272px; } } #later span { white-space: nowrap; }
   .side__head { display: grid; gap: var(--sp-3); padding: var(--sp-4); border-bottom: 1px solid var(--line); }
   .side__title { display: flex; align-items: center; gap: var(--sp-2); } .side__title h1 { flex: 1; margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
   .side__which { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); }
@@ -216,7 +217,7 @@
   function away(e, place, words, back) {
     const list = shown(), i = list.indexOf(e), next = list[i + 1] ?? list[i - 1], inList = $('#list').contains(document.activeElement), from = { place: e.place, back: e.back, unread: e.unread };
     Object.assign(e, { place, back, unread: false });
-    undo = () => { Object.assign(e, from); where = from.place; choose(e.id, { focusList: wide.matches, focusItem: !wide.matches }); undo = null; ui.say('Back where it was'); };
+    undo = () => { Object.assign(e, from); where = from.place; choose(e.id, { focusList: wide.matches, focusItem: !wide.matches }); undo = null; $$('.ui-toast [data-ui-dismiss]').forEach((x) => x.click()); ui.say('Back where it was'); };
     choose(next?.id ?? null, { focusList: inList && !!next, focusItem: !inList && !!next }); if (!next) $('#h').focus();
     const my = undo; $$('.ui-toast [data-ui-dismiss]').forEach((x) => x.click()); ui.toast(`${THINGS[e.thing].title.length > 40 ? `${THINGS[e.thing].title.slice(0, 36)}...` : THINGS[e.thing].title}: ${words}`, { action: 'Undo', onAction: () => my() });
   }

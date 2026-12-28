@@ -205,6 +205,7 @@
 
   /* ---- the page ---- */
   const field = codeField(id('slots'), { done: check, edit: () => say() });
+  let job = 0; const halt = () => { clearTimeout(job); busy = false; id('go').removeAttribute('aria-busy'); }; /* a check that was left does not count */
   const calm = () => (way === 'printed' ? 'Capitals, spaces and the dash do not matter.' : busy ? 'Checking the code.' : field.full() ? 'Press Sign in when all six are right.' : 'You are signed in as soon as all six are there.');
   function say(text, bad) {
     text ||= calm();
@@ -213,7 +214,7 @@
     if (bad) ui.say(p.textContent);
   }
   function show(next) {
-    way = next; part('ask'); field.set(''); say(); id('printed').value = '';
+    halt(); way = next; part('ask'); field.set(''); say(); id('printed').value = '';
     id('six').hidden = way === 'printed'; id('long').hidden = way !== 'printed';
     id('t').textContent = { text: 'Enter the code we sent you', app: 'Enter the code from your app', printed: 'Enter one of your printed codes' }[way];
     id('lead').innerHTML = { text: 'We sent a text to your mobile <span class="nb">ending 41.</span>', app: 'Open your authenticator app and find Pebblecroft. It works without signal.', printed: 'From the page of ten you saved in March. Each one works once.' }[way];
@@ -221,9 +222,9 @@
     drawPhone(); resend();
   }
   function part(name, move) { for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== name; if (move) document.querySelector('#' + name + ' h1').focus(); }
-  id('none').onclick = () => { clearInterval(timer); busy = false; id('go').removeAttribute('aria-busy'); id('banner').innerHTML = ''; setTimeout(() => part('stuck', true), 30); };
+  id('none').onclick = () => { clearInterval(timer); halt(); id('banner').innerHTML = ''; setTimeout(() => part('stuck', true), 30); };
   id('unstick').onclick = () => { part('ask'); drawPhone(); resend(); input().focus(); };
-  id('leave').onclick = () => { clearInterval(timer); busy = false; id('banner').innerHTML = ''; part('gone', true); };
+  id('leave').onclick = () => { clearInterval(timer); halt(); id('banner').innerHTML = ''; part('gone', true); };
   document.querySelector('[data-restart]').onclick = () => start();
   const input = () => (way === 'printed' ? id('printed') : field.input);
   function resend(quiet) {
@@ -241,11 +242,11 @@
     if (busy || left < 1 || id('ask').hidden) return;
     if (way !== 'printed' && !field.full()) { say(code ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits.', true); field.tone('bad'); field.input.focus(); return; }
     busy = true; id('go').setAttribute('aria-busy', 'true'); say();
-    setTimeout(() => {
-      if (id('ask').hidden) return; busy = false; id('go').removeAttribute('aria-busy');
+    job = setTimeout(() => {
+      busy = false; id('go').removeAttribute('aria-busy');
       const text = way === 'text' && texts.find((t) => t.code === code);
       const ok = way === 'text' ? text && now() < text.at + LIVE : way === 'app' ? code === APP : code === PRINTED;
-      if (ok) { field.tone('good'); id('banner').innerHTML = ''; ui.say('Signed in'); setTimeout(enter, 450); return; }
+      if (ok) { field.tone('good'); id('banner').innerHTML = ''; ui.say('Signed in'); job = setTimeout(enter, 450); return; }
       if (text) { const was = clock(text.at + LIVE); send(NEXT[0]); say(`That code ran out at ${was}. We have just sent you a new one.`, true); field.tone('bad'); field.again(); return; }
       left--; field.tone('bad');
       if (!left) return lock();
@@ -259,7 +260,7 @@
   function lock() {
     left = 0; const at = clock(now() + 5); clearInterval(timer); id('wait').hidden = id('resend').hidden = true; id('go').disabled = field.input.disabled = id('printed').disabled = true; id('banner').innerHTML = '';
     say(`5 wrong codes. You can try again at ${at}. Your money and your payments are not affected.`, true); id('other').hidden = true;
-    const w = id('wait'); w.hidden = false; w.innerHTML = 'Was it not you? Call us on <span class="nb">1800 555 014,</span> day and night.'; id('t').tabIndex = -1; id('t').textContent = 'Wait 5 minutes'; id('lead').textContent = 'This stops anybody who is guessing.'; id('t').focus();
+    const w = id('wait'); w.hidden = false; w.innerHTML = '<span>Was it not you? Call us on <span class="nb">1800 555 014,</span> day and night.</span>'; id('t').tabIndex = -1; id('t').textContent = 'Wait 5 minutes'; id('lead').textContent = 'This stops anybody who is guessing.'; id('t').focus();
   }
   id('f').onsubmit = (e) => { e.preventDefault(); check(way === 'printed' ? id('printed').value.toUpperCase().replace(/[^A-Z0-9]/g, '') : field.text); };
   id('ways').addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (b) { show(b.dataset.way); setTimeout(() => input().focus(), 30); } });

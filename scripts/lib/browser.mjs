@@ -25,8 +25,8 @@ async function launch(type) {
 
 /** Starts a private server and browser, runs fn, always cleans up. */
 export async function withBrowser(fn, { engine = 'chromium' } = {}) {
+  const give = await takeTurn(); // before loading anything, so that waiting costs little memory
   const type = await loadEngine(engine);
-  const give = await takeTurn();
   const server = await startServer();
   let browser;
   try {
@@ -111,8 +111,8 @@ const PAGES_PER_BROWSER = 6, MAX_BROWSERS = 4;
  */
 export async function runJobs(items, worker, { jobs = jobCount(), timeout = 45_000, onDone = () => {} } = {}) {
   if (!items.length) return [];
-  const type = await loadEngine('chromium');
   const give = await takeTurn();
+  const type = await loadEngine('chromium');
   const server = await startServer();
   const slots = Array.from({ length: Math.min(MAX_BROWSERS, Math.ceil(Math.min(jobs, items.length) / PAGES_PER_BROWSER)) }, () => ({ busy: 0, browser: null }));
   const launched = [];

@@ -17,6 +17,7 @@
   .is-back { background: var(--wash-accent) !important; }
   .ui-table [data-order] { padding-block: 6px; }
   [data-order] { color: var(--text); text-decoration: none; } tr:hover [data-order] { text-decoration: underline; }
+  #rows tr:has([data-order]) { cursor: pointer; } /* the whole row opens the order */
   /* One order */
   .order h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; } .order h2:focus { outline: none; }
   .order__head { display: flex; align-items: center; gap: var(--sp-3); } .order__when { margin: 2px 0 var(--sp-5); color: var(--text-muted); }
@@ -87,7 +88,7 @@
   /* Opening an order and coming back to the same place */
   function showOrder(o) { $('#list').hidden = true; $('#one').hidden = false; $('#one-body').innerHTML = orderHtml(o); document.title = `Order #${o.no}`; scrollTo(0, 0); $('#one-body h2').focus({ preventScroll: true }); }
   $('#back').onclick = () => { if (history.state?.inside) history.back(); else { address.replace({ order: null }); fromAddress(); } };
-  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-order]'); if (!a || !plainClick(e)) return; e.preventDefault(); const o = byNo(a.dataset.order); address.push({ order: o.no }, { y: scrollY, row: o.no }); showOrder(o); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-order]') || (String(getSelection()) ? null : e.target.closest('#rows tr')?.querySelector('a[data-order]')); if (!a || !plainClick(e)) return; e.preventDefault(); const o = byNo(a.dataset.order); address.push({ order: o.no }, { y: scrollY, row: o.no }); showOrder(o); });
   /* The order you opened has the focus and a tint, and the page is where it was */
   function comeBack(state) {
     const link = state?.row && document.querySelector(`a[data-order="${state.row}"]`); scrollTo(0, state?.y || 0); if (!link) return;
@@ -123,12 +124,12 @@
       $('#rows').insertAdjacentHTML('beforeend', found.slice(from, shown()).map(row).join('')); [...$('#rows').children].slice(from).forEach((r) => r.classList.add('is-new')); drawMore();
       /* The focus moves to the first new order. The page does not: the new rows start where the button was */
       $('#rows').children[from].querySelector('a').focus({ preventScroll: true, focusVisible: byKey });
-      ui.say(`${shown() - from} more orders. ${shown()} of ${found.length} shown`);
+      ui.say(`${shown() - from} more orders. ${num(shown())} of ${num(found.length)} shown`);
     }, wait);
   }
   $('#pay').innerHTML = PAYS;
   /* A new filter starts again with the first six */
-  $('#pay').onchange = (e) => { Object.assign(at, { pay: e.target.value, shown: STEP }); address.push({ pay: at.pay || 'all', shown: null }, { y: scrollY }); draw(); ui.say(`${found.length} orders`); };
+  $('#pay').onchange = (e) => { Object.assign(at, { pay: e.target.value, shown: STEP }); address.push({ pay: at.pay || 'all', shown: null }, { y: scrollY }); draw(); ui.say(`${num(found.length)} orders`); };
 
   function fromAddress(state) {
     const o = byNo(address.get('order')); if (o) return showOrder(o);

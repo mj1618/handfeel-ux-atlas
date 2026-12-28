@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Mute offers the natural end first (until reviews close, until the task is done), then a day, then for good. Muting stops counting and lifting; updates are still kept
 - A mention comes through a mute: it appears as its own line and says “Muted, shown because it mentions you”
 - “Mark as unread” makes the latest update new again
+- “Needs your answer” stays on the row after it was read, until the answer is given. “Mentions you” goes when the row is read
 
 ## States
 
@@ -60,7 +61,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same list without the icon for the kind. The important update is cut to one line. Details unfold under the row, and the mute menu comes up from the bottom.
+The same list without the icon for the kind. The important update gets two lines. Details unfold under the row, and the mute menu comes up from the bottom.
 
 ## Accessibility
 
@@ -73,7 +74,7 @@ The same list without the icon for the kind. The important update is cut to one 
 
 - “47 updates about 7 things”: both numbers, so the folding is obvious
 - Name the end of a mute with a day and time, not “temporarily”
-- “Needs your answer” and “Mentions you” are the only extra words on a row
+- “Needs your answer”, “Needs your review” and “Mentions you” are the only extra words on a row
 
 ## The same job elsewhere
 

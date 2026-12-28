@@ -91,4 +91,5 @@ The years become a strip that stays under the site header and scrolls sideways t
 
 - [Resource library with filters](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/library-with-filters.md): Search and tick boxes at the side narrow a long list of posts.
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
+- [Dated changelog stream](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
 - [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md): One large post at the top, then all others as cards with pictures.

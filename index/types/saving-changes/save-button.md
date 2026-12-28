@@ -4,7 +4,7 @@
 Save and Cancel stand under the form. The result appears right beside them.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Short forms, dialogs, side panels and every form where the buttons are in sight. The default when nothing speaks against it.
 - Avoid when: The form is so long that Save is off the screen, or people write in it for hours.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title of the form
-2. The fields. A changed field shows its old value on the label line: Was $18.00
+2. The fields. A changed field shows its old value on the label line: Was $18.00. A text field, such as the name, only says Changed
 3. Under the last field, at the left: Save as the filled button, then Cancel
 4. Right after the buttons: one line for the result. In a narrow place it goes under them
 
@@ -30,11 +30,12 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Save is never grey. With nothing changed it answers Nothing has changed and sends nothing.
+- Save is never grey. With nothing changed it answers Nothing has changed since 10:42 am and sends nothing.
 - Checks run on Save. Each wrong field gets its message, the first one gets the cursor, and the line says Not saved. 1 answer to fix.
 - A problem only the server knows, such as an SKU that is already used, shows at its field in the same way.
 - If the server does not answer: Not saved: no answer from the server. Try again. Everything typed stays.
 - A second press while it saves does nothing.
+- The fields stay open while it saves. What is typed in that time stays, and the line says Saved 10:42 am, 1 new change since.
 - The line goes with the next change, so Saved is never shown over unsaved values.
 - The browser dialog for closing the tab is on only while something is unsaved.
 
@@ -86,3 +87,11 @@ Both buttons share the full width, Save at the left, 40 px high or more. The res
 - [Edit one section at a time](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/section-by-section.md): The page shows plain text. Edit opens one section as a form, with its own Save.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
+
+## Tested by agents, not by people
+
+- Feel: Nothing to learn. The answer is where the hand already is.
+- Reached 10 of 10 goals, 1 presses on average, ease 6 of 7
+- Easy: Save and the result beside each other; Cancel offers an Undo
+- Hard: No list of what changed; After a save there is no way back, only before it
+- Verdict: ship

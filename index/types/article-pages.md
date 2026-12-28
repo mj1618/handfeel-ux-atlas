@@ -74,6 +74,6 @@ Footnotes stand in the margin, next to the line they belong to. Best for: Essays
 
 ## Often used with it
 
-[Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md)
+[Blog and news front pages](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md), [Navbars](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md), [Documentation pages](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages.md), [Sharing and access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=article-pages. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/article-pages.json

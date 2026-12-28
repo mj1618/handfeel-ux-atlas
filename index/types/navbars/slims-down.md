@@ -8,15 +8,15 @@ Rebuild it with the product's own components.
 
 - Best for: Long articles, guides and product pages, above all on phones.
 - Avoid when: Pages are short, or people jump between pages all the time, as in a work tool.
-- Gains: Gives 28 px back to the page while reading; The title and the main button stay in reach; The links are one short scroll up away
-- Costs: The links and the account are out of sight for most of the visit; Movement at the top of the page can distract; Hard to get right: jumps, bouncing, keyboard
+- Gains: Gives 28 px back to the page while reading; The title and the main button stay in reach; A menu button or a short scroll up brings the links back
+- Costs: The links and the account take one more press while you are reading; Movement at the top of the page can distract; Hard to get right: jumps, bouncing, keyboard
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/slims-down.html (add `?state=top`, `?state=scrolled`, `?state=back-up`, `?state=phone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/slims-down-phone.jpg)
 
 ## Anatomy
 
 1. Full bar, 72 px: large logo and name, links (Products, Orders, Invoices, Guides, Help), one main button (Shop home office), account picture or Sign in
-2. Slim bar, 44 px: small logo and the title of the page on the left, the same button on the right, at the same right edge
+2. Slim bar, 44 px: small logo and the title of the page on the left, the same button on the right, and a menu button at the end, where the account picture was
 3. Both are solid with a hairline below
 4. The page keeps room for the full bar at the top, whichever one shows
 5. Account menu as in the simple navbar
@@ -26,7 +26,7 @@ Rebuild it with the product's own components.
 1. At the top: full bar
 2. Scroll down past 160 px: the full bar slides up and the slim one takes its place
 3. Read on: nothing moves
-4. Scroll up by 12 px: the full bar slides back in, with all links
+4. Scroll up by 12 px, or click the menu button: the full bar slides back in, with all links
 5. Click the title in the slim bar: back to the top
 6. Click Shop home office: go there, from either bar
 
@@ -41,6 +41,7 @@ Rebuild it with the product's own components.
 - With reduced motion both bars swap at once, without sliding
 - A new page starts at the top with the full bar
 - Below 1000 px the full bar uses the short name, so five links, the button and the account still fit
+- After the menu button the full bar stays until you scroll down again. The page does not move
 
 ## States
 
@@ -56,10 +57,11 @@ Rebuild it with the product's own components.
 - Tab reaches only the bar that is showing
 - Up arrow, Page up or Shift and Space scroll up and bring the full bar back
 - Enter on the title: to the top, focus on the name in the full bar
+- Enter on the menu button: full bar, focus on its first link
 
 ## On a phone
 
-Full bar, 60 px: logo, short name and Menu, which opens the links and the account as a panel under the bar. Slim bar, 48 px: title and button. It pays off most here, because 60 px of a phone is a lot. Menu is only in the full bar, a short scroll up away.
+Full bar, 60 px: logo, short name and Menu, which opens the links and the account as a panel under the bar. Slim bar, 48 px: title, button and a menu button. The logo goes, so more of the title fits. One tap on the menu button opens the same panel from anywhere in the page.
 
 ## Accessibility
 
@@ -68,6 +70,7 @@ Full bar, 60 px: logo, short name and Menu, which opens the links and the accoun
 - Jumping to a section moves the focus to its heading
 - Respects reduced motion
 - Nothing is announced when the bars change: it is the same bar
+- The menu button in the slim bar is named "Show the menu"
 
 ## Wording
 
@@ -88,9 +91,8 @@ Full bar, 60 px: logo, short name and Menu, which opens the links and the accoun
 
 ## Tested by agents, not by people
 
-- Feel: Pleasant for a long read: the title stays and the links step aside. In the way when you want to leave.
-- Reached 10 of 10 goals, 1.6 presses on average, ease 5.3 of 7
-- Easy: The page title stays in view while reading; A short scroll up brings all links back; The main button is always there
-- Hard: From far down, the links and the account are gone until you scroll up; Nothing in the slim bar says that scrolling up helps
-- Still open: The slim bar gives no hint that the links come back on scrolling up
-- Verdict: ship-with-caveats
+- Feel: Calm for a long read. The title stays, and the menu button brings the links back.
+- Reached 10 of 10 goals, 1.5 presses on average, ease 6.1 of 7
+- Easy: The title and the main button stay in view; The new menu button works without knowing the scroll trick; The page does not move when the bar changes
+- Hard: Leaving from far down takes one more press than with a bar that stays; A long title is cut off on a phone
+- Verdict: ship

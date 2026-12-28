@@ -13,11 +13,11 @@
   body { background: var(--surface); }
   .head { display: flex; align-items: center; gap: var(--sp-3) var(--sp-6); padding: var(--sp-5) var(--sp-6); border-bottom: 1px solid var(--line); }
   .head__t { flex: 1; min-width: 0; } .head h1 { margin: 0 0 2px; font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; }
-  .facts { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .facts b { color: var(--text); font-weight: var(--fw-medium); } .facts .ui-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; } .facts b.slim { display: none; } .is-late { color: var(--warn); font-weight: var(--fw-medium); }
+  .facts { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .facts b { color: var(--text); font-weight: var(--fw-medium); } .facts .ui-link { padding: 3px 0; margin-block: -3px; border: 0; background: none; font: inherit; cursor: pointer; } .facts b.slim { display: none; } .is-late { color: var(--warn); font-weight: var(--fw-medium); }
   .due .ui-alert__body { flex: 1 1 260px; } .due { border-inline: 0; border-top: 0; border-radius: 0; padding: 10px var(--sp-6); align-items: center; }
   .work { display: grid; grid-template-columns: 420px minmax(0, 1fr); align-items: start; }
   .edit { padding: var(--sp-6); display: grid; gap: var(--sp-6); min-height: 640px; } .edit h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-16); line-height: 24px; letter-spacing: -.006em; }
-  .ui-label > span:first-child { white-space: nowrap; } .ui-label__hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ui-fields > .ui-field { min-width: 0; } .ui-label > span:first-child { white-space: nowrap; } .ui-label__hint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .look { border-left: 1px solid var(--line); position: sticky; top: 0; padding: var(--sp-5) var(--sp-6) var(--sp-8); background: var(--bg); min-height: calc(100dvh - 52px); }
   .look__bar { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); min-height: 32px; } .look__bar p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); text-wrap: pretty; }
   .page { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-8); max-width: 760px; margin-inline: auto; padding: var(--sp-8); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
@@ -175,6 +175,8 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-see]'); if (b) open(b, !!due); });
   addEventListener('offline', () => { net = false; }); addEventListener('online', () => { net = true; if (saved === 'late') { saved = clock(); paint(); } });
   by('due-change').onclick = (e) => open(e.target, true); by('due-stop').onclick = () => { const was = due; due = null; paint(); $('[data-pub]:not([hidden])')?.focus(); toast('It stays a draft', { action: 'Undo', onAction() { due = was; paint(); } }); };
+  /* The button that opened the window can be gone afterwards: then the focus goes to the title. */
+  by('pub').addEventListener('close', () => setTimeout(() => { if (document.activeElement === document.body) by('h1').focus({ focusVisible: false, preventScroll: true }); }, 60));
   by('pub').addEventListener('change', sheet); by('when').addEventListener('ui:change', () => setTimeout(sheet));
   by('pub').addEventListener('click', (e) => {
     const one = e.target.closest('[data-one]')?.dataset.one, fix = e.target.closest('[data-fix]')?.dataset.fix;
@@ -187,7 +189,7 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
     b.innerHTML = `<span>${b.textContent}</span>`; b.setAttribute('aria-busy', 'true'); await wait(800); b.removeAttribute('aria-busy');
     if (!net) { net = navigator.onLine; lost = true; sheet(); by('pub').querySelector('.ui-dialog__body').scrollTop = 0; return; }
     lost = false; if (saved === 'late') saved = clock();
-    const old = live, was = since, k = diff().length, hadDue = due; live = readAll(); since = `today, ${clock()}`; due = null; asked = ''; ui.close('pub'); paint(); requestAnimationFrame(() => { if (document.activeElement === document.body) by('h1').focus({ focusVisible: false, preventScroll: true }); });
+    const old = live, was = since, k = diff().length, hadDue = due; live = readAll(); since = `today, ${clock()}`; due = null; asked = ''; ui.close('pub'); paint();
     toast(old ? `${n(k, 'change')} ${k === 1 ? 'is' : 'are'} live` : 'The page is live', { action: 'Undo', onAction() { live = old; since = was; due = hadDue; paint(); ui.say(old ? 'The page from before is live again. Your changes are in the draft' : 'The page is hidden again'); } });
   };
   by('drop').onclick = () => { const kept = readAll(), k = diff().length, hadDue = due; ui.close('pub'); put(live); due = null; errors = {}; touched(); toast(`${n(k, 'change')} discarded`, { kind: 'info', action: 'Undo', onAction() { put(kept); due = hadDue; touched(); } }); };

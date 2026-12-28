@@ -9,16 +9,16 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Invitations, bookings, access requests, leave, and other questions with a short answer
 - Avoid when: The answer needs proof or costs a lot: then lead to the page where the figures are
 - Gains: Several people stop waiting within a minute; What needs you is apart from what is only news; Each row says what you answered, so nobody wonders
-- Costs: Quick answers without reading: the row has to hold the fact that decides it; Every kind of question needs its own words and rules; Somebody else may have answered first, and the row has to deal with it
+- Costs: Quick answers without reading: the row has to hold the fact that decides it; Every kind of question needs its own words and rules; Somebody else may have answered first, and the row has to deal with it; News comes last: on a phone it starts below more than a screen of questions
 - Seen in: SuperOffice (Accept or Decline an invitation in the panel)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/answer-on-the-spot.html (add `?state=saying-no`, `?state=answered`, `?state=too-late`, `?state=not-sent`, `?state=nobody-asks`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/answer-on-the-spot.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/answer-on-the-spot-phone.jpg)
 
 ## Anatomy
 
-1. Two sections: “5 waiting for your answer”, then “News” as plain rows without buttons
+1. Two sections: “5 waiting for your answer”, then “News” as plain rows with an unread dot, “Mark all as read”, and a menu to mark one or mute its task
 2. Request row: avatar; the whole question in bold; the time; one line with the fact that decides it (“Nobody else in the team is away”) and a link to the details; then the answers
-3. Answers: yes, no, “Ask something”. For a choice, the choices themselves are the buttons, then “Neither”
+3. Answers: yes, no, “Ask something”. For a choice, the choices themselves are the buttons (“$4,800”, “$8,400”), then “Neither”
 4. A request above a limit has one button only: “View expense”. Approve and Decline are on that page, under the figures
 5. After the answer, in the same place: “You approved it” and Undo
 
@@ -33,7 +33,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Requests are never mixed with news. Newest first; one with a deadline within two days goes first
+- Requests are never mixed with news, and “Mark all as read” never touches them. Newest first
 - The bell counts only requests that wait for you. News does not count
 - An answer is held for 8 seconds, so Undo is a real undo. Change after that sends a second message
 - Yes takes one press and no confirmation, because of Undo. No takes two, because a reason helps the other person
@@ -43,12 +43,14 @@ Rebuild it with the product's own components. Not tested yet.
 - Too late: the row says when it closed and what was decided
 - After “Ask something” the request no longer counts as waiting for you. It comes back as new when the other person replies
 - Not sent: the buttons come back with “Not sent, there is no connection. Press it again”. Never show an answer as given before it is
+- The page behind “Details” has the same answers under the facts, so nobody has to go back to answer
+- Words typed into the reason or question box are still there after Cancel or Escape
 
 ## States
 
 - Asked: five requests, five kinds of answer
 - Saying no: the reason box is open in the row
-- Answered: approved, a chosen time, a question sent
+- Answered: approved, a chosen price, a question sent
 - Too late: answered by somebody else, or closed
 - Not sent: the error is above the buttons of that row
 - Nobody asks: one sentence, and the news below
@@ -61,7 +63,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The answers are under the question, wide and 44 px high: yes and no side by side, choices one per line. The time goes under the question. No swipe to answer: a yes must not happen by accident.
+The answers are under the question, wide and 44 px high: yes and no side by side, choices one per line. The time goes under the question, and in News under the text. No swipe to answer: a yes must not happen by accident.
 
 ## Accessibility
 

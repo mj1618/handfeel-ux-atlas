@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: People who come back after days or weeks: managers, clients, part-time staff, people back from holiday
 - Avoid when: People have the product open all day, or need every single event for the record
 - Gains: Known in 20 seconds, without a list to work through; Shows outcomes: something that broke and was fixed is one sentence; Closed in one press, with nothing left unread
-- Costs: Somebody or something has to write the sentences, and they must be right; Leaves things out by design, so the way to the sources has to be short; Of no use to daily users. It does not replace the bell
+- Costs: Somebody or something has to write the sentences, and they must be right; Leaves things out by design, so the way to the sources has to be short; Of no use to daily users. It does not replace the bell; No way to mute one noisy task from here
 - Seen in: Slack (Recap)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/since-you-were-here.html (add `?state=a-day`, `?state=a-month`, `?state=sources-open`, `?state=caught-up`, `?state=nothing`, `?state=loading`, `?state=failed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/since-you-were-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/feedback/notification-centres/previews/since-you-were-here-phone.jpg)
@@ -17,10 +17,10 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. On top of the home page, above the usual content
-2. Title “While you were away”, and under it “17 updates since Tuesday”, which is also the menu for another period
+2. Title “While you were away”, and under it “19 updates since Tuesday”, which is also the menu for another period
 3. “Needs you”: one row per task, with the reason and one button. The first button is the filled one
 4. “What changed”: one to five sentences in larger type, each followed by “3 updates”
-5. “11 smaller things”, folded
+5. “10 smaller things”, folded
 6. “I am caught up”, and the exact period it covers
 
 ## Flow
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Order: what needs you by deadline, then what changed by how many people it touches, then the rest folded
 - Tell the outcome, not the steps: “Two tasks are finished”. Something that broke and was mended while you were away is one sentence
 - At most five sentences, however long the absence. Related items share a sentence; the rest goes to the smaller things
-- Every number is counted from the events under it: sentences and smaller things together give the total
+- Every number is counted from the events under it: sentences, smaller things and the requests under “Needs you” together give the total
 - Every sentence opens its sources. Without a source, no sentence. If a language model writes them, this rule matters more
 - The text stands still while it is read. If something happens meanwhile, “1 more since. Add it” appears next to the period
 - “Caught up” sets the point from which the next summary counts. Tasks that are not done still show in the closed line: “2 things still need you”
@@ -45,8 +45,8 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## States
 
-- A week: two tasks, three sentences, 11 smaller things
-- A day: one task, one sentence
+- A week: four tasks, three sentences, 10 smaller things
+- A day: two tasks, one sentence
 - A month: five sentences, more folded
 - Sources open: the events under a sentence
 - Caught up: one line
@@ -80,7 +80,7 @@ One column in the same order: tasks with their button at the right, sentences, t
 ## The same job elsewhere
 
 - phone: The same summary as the first card of the app, and one notification in the morning that carries the first task.
-- voice: “What did I miss?” Tasks first, then at most three sentences, then “and 11 smaller things”.
+- voice: “What did I miss?” Tasks first, then at most three sentences, then “and 10 smaller things”.
 - car: Read aloud on request: only what needs you today.
 - email: The same text as a weekly mail for people who rarely sign in.
 

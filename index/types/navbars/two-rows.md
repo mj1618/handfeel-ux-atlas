@@ -8,8 +8,8 @@ Rebuild it with the product's own components.
 
 - Best for: Work tools with three to six areas that each have pages of their own.
 - Avoid when: One level is enough, or an area has more than seven pages. Then put the pages in a sidebar.
-- Gains: Both levels are visible, and any page of the area is one click away; Each area opens where you left it; Leaves the full width of the page for tables
-- Costs: 96 px of height before the page begins; You cannot see the pages of another area without going there; Two rows of links are hard to tell apart unless they look different; After scrolling the account is out of sight until you go back to the top
+- Gains: Both levels are visible, and any page of the area is one click away; Each area opens where you left it; Leaves the full width of the page for tables; Areas, pages and account all stay in reach after scrolling, in one 48 px row
+- Costs: 96 px of height before the page begins; You cannot see the pages of another area without going there; Two rows of links are hard to tell apart unless they look different
 - Seen in: GitHub (product above, repository below), BBC
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/two-rows.html (add `?state=products`, `?state=scrolled`, `?state=phone`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/navbars/previews/two-rows-phone.jpg)
@@ -27,25 +27,26 @@ Rebuild it with the product's own components.
 
 1. Click an area: the second row changes to its pages, and you land on the page you last used there. The first time it is the first page
 2. Click a page: only the mark in the second row moves
-3. Scroll down: the first row leaves with the page, the second stops at the top edge
+3. Scroll down: the first row leaves with the page, the second stops at the top edge, and the account picture appears at its right end
 4. Now the name of the area shows a small arrow. Click it: a menu with all areas opens. Choose one and go there
 5. Scroll to the top: the first row is back
 
 ## Behaviour
 
 - The first row scrolls away at the speed of the page. Nothing slides in or out by itself
-- The arrow beside the area name fades in once the first row has gone. Its space is always reserved, so the pages never move sideways
+- The arrow beside the area name and the account picture at the right fade in once the first row has gone. On a wide screen their space is always reserved, so the pages never move sideways
 - Changing page after scrolling starts at the top of the new page, with the second row still at the edge of the window
 - The last page of each area is remembered while you work
 - The two rows must look different: a pill on grey above, an underline on white below
 - An area with a single page still has its second row, so the page never jumps up
 - At most six areas and seven pages. With more pages use a sidebar
 - The red dot is only for problems in other areas, never for news
+- Your profile belongs to no area: both rows stay, and nothing in them is marked
 
 ## States
 
 - At the top: two rows
-- Scrolled: one row, area name as a menu
+- Scrolled: one row, area name as a menu, account at the right end
 - Problem in another area: dot in the first row, and in words in the area menu: "3 out of stock"
 - No permission for an area: leave it out
 - A page with nothing waiting: no count
@@ -53,20 +54,20 @@ Rebuild it with the product's own components.
 
 ## Keyboard
 
-- Tab: logo, areas, account, pages of the area, then the page
+- Tab: logo, areas, account, pages of the area, then the page. After scrolling: area name, pages, account, then the page
 - Enter on an area: go there, focus stays on the area
 - Enter or Down on the area name (after scrolling): open the menu. Arrows move, Escape closes
 
 ## On a phone
 
-First row: logo, name and account. Second row: the area as a menu button on the left, fixed, then the pages, which scroll sideways with a soft fade while there are more to the right. The current page is scrolled into view when the page opens. Scrolling down hides the first row in the same way. The area menu lists all areas with their problems in words.
+First row: logo, name and account. Second row: the area as a menu button on the left, fixed, then the pages, which scroll sideways with a soft fade while there are more to the right. The current page is scrolled into view when the page opens. Scrolling down hides the first row in the same way, and the account moves to the right end of the second row. The area menu lists all areas with their problems in words.
 
 ## Accessibility
 
 - Two nav landmarks: Areas, and one with the name of the area
 - aria-current="true" on the area, aria-current="page" on the page
 - The dot has hidden words: "Products, 3 out of stock"
-- While the first row is out of view Tab skips it, and the area menu does its job
+- While the first row is out of view Tab skips it. The area menu and the second account button do its job, and only one account button can be reached at a time
 - After a change of area the new area and page are announced
 
 ## Wording
@@ -90,9 +91,8 @@ First row: logo, name and account. Second row: the area as a menu button on the 
 
 ## Tested by agents, not by people
 
-- Feel: Always clear which area and which page. The pages stay at the top edge while a long table scrolls.
-- Reached 10 of 10 goals, 1.5 presses on average, ease 6 of 7
-- Easy: Both levels stay readable, on a phone too; From far down a table any page of the area is one press away; An area opens on the page you left
-- Hard: After scrolling the account is only at the top of the page; On a phone the last page is cut off until you drag the row sideways
-- Still open: After scrolling, the account needs a scroll back to the top
+- Feel: Two levels, never confused. Tables get the full width and the pages stay on top.
+- Reached 10 of 10 goals, 1.3 presses on average, ease 6.6 of 7
+- Easy: Area and page are readable at both widths; After scrolling, the areas, the pages and the account are all in one row; An area opens on the page you left
+- Hard: On a phone the last page is half cut off at the edge; You cannot see the pages of another area before going there
 - Verdict: ship

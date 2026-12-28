@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Many records with the same pages: customers, projects, companies, shops, sites.
 - Avoid when: Levels have few items, or the pages under each record differ.
 - Gains: Two presses to the same page of another record; Shows what else exists at each level; Search keeps hundreds of records quick; Can replace a separate customer or project switcher
-- Costs: Two small targets for each level, side by side; Many people will only ever press the names; Every level needs its list loaded
+- Costs: Two small targets for each level, side by side; Many people will only ever press the names; Every level needs its list loaded; On a phone it takes three presses, not two
 - Seen in: Ant Design
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/breadcrumb-dropdowns.html (add `?state=four-levels`, `?state=missing-page`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/navigation/wayfinding/previews/breadcrumb-dropdowns-phone.jpg)
@@ -35,7 +35,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The name goes up to that level. The arrow opens the menu. Hovering opens nothing
 - Changing a level keeps the page below it. If that page does not exist there, open the nearest level that does and say so in one line
 - Items are in the same order as on the parent page. The ticked one is scrolled into view
-- While typing, names that start with the letters come first, and the first match is tinted. Enter takes it
+- While typing, names that start with the letters come first, and the first match is tinted. Enter takes it. The menu keeps its width while the list shrinks
 - A level with one item has no arrow
 - Changing a level is a normal page visit: the browser's Back undoes it
 
@@ -57,7 +57,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Above the title stands one button, 44 px high: "Customers / Bellbird Foods" and a chevron. It opens a bottom sheet with every level. The name goes there. "Change" beside it lists that level in the same sheet, with search from nine items on and a way back.
+Above the title stands one button, 44 px high: "Customers / Bellbird Foods" and a chevron. It opens a bottom sheet with every level. The names above the page are underlined links and go there. "Change" beside a level lists its siblings in the same sheet, with search from nine items on and a way back. The search sheet keeps its full height while the list shrinks, so nothing moves under the thumb.
 
 ## Accessibility
 

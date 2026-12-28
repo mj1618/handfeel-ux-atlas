@@ -240,28 +240,36 @@ function draw() {
   reach();
 }
 const focusRow = (k) => ($(`[data-r="${k}"] [data-open]`) ?? $(`#n-${k}`))?.focus({ preventScroll: true });
-$('#tabs').addEventListener('ui:change', (e) => { at = e.detail.value; open = said = before = null; draw(); history.replaceState(null, '', `#${at}`); });
-function put(change, id, text) { before = { ...keep(), id }; change(); said = { id, text }; open = null; quietUntil = performance.now() + 400; draw(); focusRow(id); ui.say(`${byKey[id].name}: ${$(`[data-r="${id}"] .r__v`)?.textContent}. ${text}`); }
+/* Something typed and not saved keeps its row open: say so instead of throwing it away. */
+function hold() {
+  if (!open || !dirty()) return false;
+  if (!$('.e [role=alert]')) $('.e .foot').insertAdjacentHTML('beforeend', '<p class="ui-error" role="alert" style="flex-basis:100%">Save or cancel this change first.</p>');
+  $('.e [type=submit]').focus(); return true;
+}
+$('#tabs').addEventListener('ui:change', (e) => {
+  if (e.detail.value === at) return; if (hold()) { $$('#tabs [role=tab]').forEach((t) => { const is = t.dataset.value === at; t.setAttribute('aria-selected', is); t.tabIndex = is ? 0 : -1; }); return; }
+  at = e.detail.value; open = said = before = null; draw(); history.replaceState(null, '', `#${at}`); });
+function put(change, id, text) { const top = () => $(`[data-r="${id}"]`).getBoundingClientRect().top, y = top(); before = { ...keep(), id }; change(); said = { id, text }; open = null; quietUntil = performance.now() + 400; draw(); scrollBy(0, top() - y); focusRow(id); ui.say(`${byKey[id].name}: ${$(`[data-r="${id}"] .r__v`)?.textContent}. ${text}`); }
 
 $('#panel').addEventListener('click', (e) => {
   const on = (q) => e.target.closest(q), k = on('[data-r]')?.dataset.r, s = byKey[k];
-  if (on('[data-open]')) { if (performance.now() < quietUntil) return; if (open && dirty()) { $('.e .foot').insertAdjacentHTML('beforeend', $('.e [role=alert]') ? '' : '<p class="ui-error" role="alert" style="flex-basis:100%">Save or cancel this change first.</p>'); $('.e [type=submit]').focus(); return; } open = k; said = before = null; draw(); $(`#s-${k}`).focus({ preventScroll: true }); if ($(`#s-${k}`).matches('input.ui-input')) $(`#s-${k}`).select(); $(`[data-r="${k}"]`).scrollIntoView({ block: 'nearest' }); }
+  if (on('[data-open]')) { if (performance.now() < quietUntil) return; if (hold()) return; open = k; said = before = null; draw(); $(`#s-${k}`).focus({ preventScroll: true }); if ($(`#s-${k}`).matches('input.ui-input')) $(`#s-${k}`).select(); $(`[data-r="${k}"]`).scrollIntoView({ block: 'nearest' }); }
   if (on('[data-cancel]')) cancel();
   if (on('[data-back]')) put(() => { delete own[at][k]; }, k, 'Reset. Same as all stores.');
   if (on('[data-undo]')) { const b = before; ({ school, own, same } = b); before = null; said = { id: b.id, text: 'Undone.' }; draw(); focusRow(b.id); ui.say('Undone.'); }
 });
 function cancel() { const k = open; open = null; quietUntil = performance.now() + 400; draw(); focusRow(k); }
 const dirty = () => { const s = byKey[open], el = $(`#s-${open}`); return read(el) !== value(open, room()) || (!room() && $('[data-same]').checked !== same.has(open)); };
-$('#panel').addEventListener('change', (e) => { if (e.target.id === 'only') { only = e.target.checked; said = null; draw(); $('#only')?.focus(); } else if (e.target.matches('[data-same]')) reach(); });
+$('#panel').addEventListener('change', (e) => { if (e.target.id === 'only') { if (hold()) { e.target.checked = only; return; } only = e.target.checked; said = null; draw(); $('#only')?.focus(); } else if (e.target.matches('[data-same]')) reach(); });
 $('#panel').addEventListener('input', (e) => { const o = $('[data-onoff]'); if (o && e.target.dataset.set) o.textContent = e.target.checked ? 'On' : 'Off'; $('.e .ui-error')?.remove(); e.target.removeAttribute('aria-invalid'); });
 $('#panel').addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { e.preventDefault(); cancel(); } });
 $('#panel').addEventListener('submit', (e) => {
   e.preventDefault(); const s = byKey[open], k = s.id, el = $(`#s-${k}`), v = read(el), r = room(), why = s.kind !== 'switch' && s.kind !== 'pick' && wrong(s, v);
-  if (why) { el.setAttribute('aria-invalid', true); $('.ctl').insertAdjacentHTML('beforeend', `<p class="ui-error" id="why" style="margin-top:6px">${ui.icon('alert', 'sm')}<span>${why}</span></p>`); el.setAttribute('aria-describedby', 'why'); el.focus(); return; }
+  if (why) { el.setAttribute('aria-invalid', true); $('.ctl').insertAdjacentHTML('beforeend', `<p class="ui-error" id="why" style="margin-top:6px">${ui.icon('alert', 'sm')}<span>${why}</span></p>`); el.setAttribute('aria-describedby', 'why'); el.focus(); ui.say(`Not saved. ${why}`); return; }
   if (r) { if (v === value(k, r)) return cancel(); if (!mineOf(r, k) || v !== own[at][k]) return v === school[k] ? put(() => { delete own[at][k]; }, k, 'Reset. Same as all stores.') : put(() => { own[at][k] = v; }, k, `Saved for ${r.name}.`); }
   const lock = $('[data-same]').checked, lose = lock ? ROOMS.filter((x) => mineOf(x, k)) : [], stay = ROOMS.filter((x) => mineOf(x, k));
   if (v === school[k] && lock === same.has(k)) return cancel();
-  const go = () => put(() => { school[k] = v; if (lock) { same.add(k); lose.forEach((x) => delete own[x.id][k]); } else same.delete(k); }, k, lock ? 'Saved and locked for all stores.' : stay.length ? `Saved. ${list(stay.map((x) => x.name))} ${stay.length > 1 ? 'keep their own values' : 'keeps its own value'}.` : 'Saved for all stores.');
+  const go = () => put(() => { school[k] = v; if (lock) { same.add(k); lose.forEach((x) => delete own[x.id][k]); } else same.delete(k); }, k, lock ? 'Saved and locked for all stores.' : stay.length ? `Saved. ${stay.length > 1 ? `${stay.length} stores keep their own` : `${stay[0].name} keeps ${low(say(s, own[stay[0].id][k]))}`}.` : 'Saved for all stores.');
   if (!lose.length) return go();
   $('#sure-title').textContent = `Use ${low(say(s, v))} in all stores?`; $('#sure-why').textContent = `${s.name}: ${list(lose.map((x) => x.name))} will lose ${lose.length === 1 ? 'its own value' : 'their own values'}.`;
   $('#sure-list').innerHTML = lose.map((x) => `<li>${x.name}<span><s>${esc(say(s, own[x.id][k]))}</s><b>${esc(say(s, v))}</b></span></li>`).join(''); $('#sure-go').textContent = 'Use in all stores'; $('#sure-go').onclick = () => { ui.close('sure'); go(); }; ui.open('sure', $('.e [type=submit]'));

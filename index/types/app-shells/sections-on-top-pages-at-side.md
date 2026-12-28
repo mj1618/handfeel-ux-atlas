@@ -4,7 +4,7 @@
 The top bar picks an area, the sidebar shows the pages of that area.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Large suites whose areas are used by different people: selling, stock, money
 - Avoid when: There are fewer than about twelve pages, or people cross between areas for every task
@@ -38,7 +38,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Search results name the area at the right of each place
 - The bar and the sidebar stand still. The page scrolls with the window
 - Remember the last page per person for the length of the visit, not for ever
-- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page
+- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page. To have this on the very first page too, add an entry to the history when the thing opens
 - The sidebar cannot be folded in this form. Add that only if tables need the 216 px
 
 ## States
@@ -82,3 +82,11 @@ The bar has Menu, the area name and search. Once the title has scrolled away the
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
 - [Icon rail with second panel](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/rail-and-panel.md) in Sidebars: A narrow strip picks the area, and a second column lists its pages.
 - [Two-row navbar](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/two-rows.md) in Navbars: Areas of the product in the top row, pages of the chosen area below it.
+
+## Tested by agents, not by people
+
+- Feel: Tidy once you know the areas. Each short list is quick, but you first have to know where a page lives.
+- Reached 9 of 10 goals, 2.1 presses on average, ease 5.4 of 7
+- Easy: An area opens on the page you left in it, also a half-made order; Never more than a handful of pages to read
+- Hard: One press more than a plain sidebar for a page in another area, on both widths; A page in another area is out of sight until you open that area
+- Verdict: ship

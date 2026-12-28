@@ -94,8 +94,8 @@ Bar with the logo and short name, the most used link (Orders) with its count, an
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to work out. Every page was one press away, also from far down a long page.
-- Reached 10 of 10 goals, 1.5 presses on average, ease 5.9 of 7
-- Easy: Reading the current page from the bar; Going from the end of a long page to another one: the bar is always there; On a phone Orders stays outside the menu and takes one tap
-- Hard: Finding one kind of product means scrolling through all 32; On a phone the bar shows no current page unless it is Orders
+- Feel: Nothing to work out. Every page is one press away, and the bar never leaves.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6.3 of 7
+- Easy: Reading the current page from the bar; Leaving from far down a page: account, Sign out; Back returns to the page before
+- Hard: One kind of product among many means scrolling; On a phone only Orders can be marked in the bar. For other pages you read the title
 - Verdict: ship

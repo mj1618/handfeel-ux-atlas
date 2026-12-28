@@ -17,6 +17,7 @@
   .is-back { background: var(--wash-accent) !important; }
   .ui-table [data-order] { padding-block: 6px; }
   [data-order] { color: var(--text); text-decoration: none; } tr:hover [data-order] { text-decoration: underline; }
+  #rows tr:has([data-order]) { cursor: pointer; } /* the whole row opens the order */
   /* One order */
   .order h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; } .order h2:focus { outline: none; }
   .order__head { display: flex; align-items: center; gap: var(--sp-3); } .order__when { margin: 2px 0 var(--sp-5); color: var(--text-muted); }
@@ -36,6 +37,7 @@
   /* The usual forms, side by side */
   .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(456px, 100%), 1fr)); gap: var(--sp-6) var(--sp-8); margin: var(--sp-8) 0 0; padding-top: var(--sp-6); border-top: 1px solid var(--line); }
   .forms dt { margin-bottom: 6px; font-size: var(--fs-13); color: var(--text-muted); } .forms dd { margin: 0 0 0 -10px; } .forms dd.is-flush { margin-left: 0; min-height: var(--h-md); display: flex; align-items: center; gap: var(--sp-3); font-variant-numeric: tabular-nums; }
+  .bar__no { display: inline-flex; align-items: center; gap: 4px; }
   .jump { display: flex; align-items: flex-end; gap: var(--sp-2); } .jump .ui-input { width: 120px; }
   .jump__size { display: none; }
   @media (max-width: 760px) {
@@ -123,7 +125,7 @@
   /* Opening an order and coming back to the same place */
   function showOrder(o) { $('#list').hidden = true; $('#one').hidden = false; $('#one-body').innerHTML = orderHtml(o); document.title = `Order #${o.no}`; scrollTo(0, 0); $('#one-body h2').focus({ preventScroll: true }); }
   $('#back').onclick = () => { if (history.state?.inside) history.back(); else { address.replace({ order: null }); fromAddress(); } };
-  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-order]'); if (!a || !plainClick(e)) return; e.preventDefault(); const o = byNo(a.dataset.order); address.push({ order: o.no }, { y: scrollY, row: o.no }); showOrder(o); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-order]') || (String(getSelection()) ? null : e.target.closest('#rows tr')?.querySelector('a[data-order]')); if (!a || !plainClick(e)) return; e.preventDefault(); const o = byNo(a.dataset.order); address.push({ order: o.no }, { y: scrollY, row: o.no }); showOrder(o); });
   /* The order you opened has the focus and a tint, and the page is where it was */
   function comeBack(state) {
     const link = state?.row && document.querySelector(`a[data-order="${state.row}"]`); scrollTo(0, state?.y || 0); if (!link) return;
@@ -157,7 +159,7 @@
     list.innerHTML = places(page, pages).map((n, i) => `<li${extra(n, i, page, pages) ? ' class="is-extra"' : ''}>${n ? `<a class="ui-btn ui-btn--ghost" href="${link(n)}" data-page="${n}" aria-label="Page ${num(n)}"${n === page ? ' aria-current="page"' : ''}>${num(n)}</a>` : '<button class="ui-btn ui-btn--ghost" type="button" data-ui-popover="jump" aria-label="Go to a page">…</button>'}</li>`).join('');
     if (inside) list.querySelector('[aria-current]')?.focus({ preventScroll: true });
     prev.setAttribute('aria-disabled', page === 1); next.setAttribute('aria-disabled', page === pages);
-    middle.innerHTML = `<span>Page ${num(page)} of ${num(pages)}${here ? `<small>${here}</small>` : ''}</span>`;
+    middle.innerHTML = `<span><span class="bar__no">Page ${num(page)} of ${num(pages)}${ui.icon('chevron-down', 'sm')}</span>${here ? `<small>${here}</small>` : ''}</span>`;
     if (nav.dataset.form === 'compact') { list.hidden = true; list.style.display = 'none'; middle.style.display = 'inline-flex'; middle.firstChild.style.display = 'inline'; [prev, next].forEach((b) => { b.querySelector('span')?.remove(); b.classList.add('ui-btn--icon'); }); }
   }
   /* The small ones work too */
@@ -179,12 +181,12 @@
     const show = () => {
       if (mine !== ticket) return; clearTimeout(slow); $('#rows').removeAttribute('aria-busy');
       if (broken === at.page) {
-        broken = 0; $('#wrap').hidden = true;
+        broken = 0; $('#trouble').style.minHeight = `${$('#wrap').offsetHeight}px`; $('#wrap').hidden = true; /* the pager stays where it was */
         $('#trouble').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Page ${num(at.page)} did not load</p><p>Try again, or go to another page.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`;
         $('#again').onclick = () => { draw(); $('#main [data-go="next"]').focus({ preventScroll: true, focusVisible: false }); }; return;
       }
-      seen.add(key); $('#wrap').hidden = false; $('#rows').innerHTML = rows.map(row).join('');
-      if (!quiet) ui.say(pages > 1 ? `Page ${at.page} of ${pages}, orders ${rangeText()}` : `${found.length} orders`);
+      seen.add(key); $('#trouble').style.minHeight = ''; $('#wrap').hidden = false; $('#rows').innerHTML = rows.map(row).join('');
+      if (!quiet) ui.say(pages > 1 ? `Page ${num(at.page)} of ${num(pages)}, orders ${rangeText()}` : `${num(found.length)} orders`);
       done?.();
     };
     /* Under a second the old rows stay. After that, grey rows in the same number, so the pager does not jump */

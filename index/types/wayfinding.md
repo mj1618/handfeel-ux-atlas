@@ -25,7 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Back link | Which list you came from | 1 press to that list | One short line | Any filtered list | The same link |
 | Sticky section navigation | Which part you are in | 1 press to any part | A bar of 52 px | 3 to 7 parts | Row scrolls sideways |
 | Breadcrumbs with dropdowns | What else is at each level | 2 presses to a sibling | One line | Records with the same pages | One line opens a sheet |
-| Guide split into pages | Which part, and what is next | 1 press next, 2 elsewhere | One line and two links | 4 to 20 parts | The same, Next first |
+| Guide split into pages | Which part, and what is next | 1 press to any part | List on top, two links | 4 to 20 parts | List folds, Next comes first |
 
 ## Options
 

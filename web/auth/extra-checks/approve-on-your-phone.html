@@ -221,14 +221,14 @@
       yes: () => end('check', 'Approved', '$420.00 to Fennel Garage. You can go back to the other screen.'),
       wrong: () => end('x', 'The numbers did not match', 'Nothing was paid. If you are not paying anybody now, press the button below.', '<div class="app__end"><button class="ui-btn ui-btn--danger-quiet ui-btn--xl" data-ph="notme">This was not me</button></div>'),
       out: () => end('clock', 'This request ran out', 'Nothing was paid. Nothing to do here.'),
-      notme: () => end('lock', 'Payments are locked', 'The payment was stopped and the screen that asked is signed out. Nobody can pay online until you unlock it here.', '<div class="app__end"><button class="ui-btn ui-btn--xl" data-ph="unlock">It was me. Unlock payments</button></div>')
+      notme: () => end('lock', 'Payments are locked', 'The payment was stopped and the screen that asked is signed out. Nobody can pay online until you unlock it here.', '<div class="app__end"><button class="ui-btn ui-btn--xl" data-ph="unlock">It was me, unlock</button></div>')
     })[phone]();
     id('desk').className = 'screen' + (phone === 'lock' ? ' screen--lock' : ''); id('desk').innerHTML = screens(false); id('hand').innerHTML = phone === 'lock' ? '' : screens(true);
   }
 
   /* ---- the page ---- */
   function show(next, ph, quiet) {
-    view = next; if (ph) phone = ph; id('who').textContent = next === 'refused' ? 'Signed out' : 'Odile Fairweather'; if (next === 'approved') id('how').textContent = ph === 'lock' ? 'You confirmed it with a code' : 'You approved it on your phone'; for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + next;
+    halt(); view = next; if (ph) phone = ph; id('who').textContent = next === 'refused' ? 'Signed out' : 'Odile Fairweather'; if (next === 'approved') id('how').textContent = ph === 'lock' ? 'You confirmed it with a code' : 'You approved it on your phone'; for (const v of document.querySelectorAll('.view')) v.hidden = v.id !== 'v-' + next;
     document.querySelectorAll('[data-at]').forEach((t) => { t.textContent = clock(now()); }); drawPhone();
     if (id('pocket').open && !['ask', 'code', 'notme'].includes(phone)) setTimeout(() => ui.close('pocket'), 900);
     if (!quiet) { const h = [...document.querySelectorAll('#v-' + next + ' h1')].find((x) => x.offsetParent); if (id('pocket').open) ui.say(h?.textContent || ''); else { h?.focus(); } }
@@ -243,6 +243,7 @@
   }
   setInterval(tick, 500);
   const field = codeField(id('slots'), { done: check, edit: () => say() });
+  let job = 0; const halt = () => { clearTimeout(job); busy = false; id('go').removeAttribute('aria-busy'); }; /* a check that was left does not count */
   const calm = () => (busy ? 'Checking the code.' : field.full() ? 'Press Pay when all six are right.' : 'The code is only good for this payment.');
   function say(text = calm(), bad) { const p = id('say'); p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = bad ? ui.icon('alert', 'sm') + `<span>${text}</span>` : text; bad ? field.input.setAttribute('aria-invalid', 'true') : field.input.removeAttribute('aria-invalid'); if (bad) ui.say(text); }
   function stopped(cause = 'Somebody pressed “This was not me” on your phone') { id('cause').textContent = cause; show('refused', 'notme'); }
@@ -250,7 +251,7 @@
   function check(c) {
     if (busy) return; if (!field.full()) { say(c ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits from the app.', true); field.tone('bad'); field.input.focus(); return; }
     busy = true; id('go').setAttribute('aria-busy', 'true'); say();
-    setTimeout(() => { busy = false; id('go').removeAttribute('aria-busy'); if (c === CODE) { show('approved', 'lock'); return; } tries--; if (!tries) { tries = 5; stopped('5 wrong codes were typed here'); return; } field.tone('bad'); say(`That is not the code in your app. Press a digit to fix it, or type it again. ${tries} ${tries === 1 ? 'try' : 'tries'} left.`, true); field.again(); }, 600);
+    job = setTimeout(() => { busy = false; id('go').removeAttribute('aria-busy'); if (c === CODE) { show('approved', 'lock'); return; } tries--; if (!tries) { tries = 5; stopped('5 wrong codes were typed here'); return; } field.tone('bad'); say(`That is not the code in your app. Press a digit to fix it, or type it again. ${tries} ${tries === 1 ? 'try' : 'tries'} left.`, true); field.again(); }, 600);
   }
   id('f').onsubmit = (e) => { e.preventDefault(); check(field.text); };
   id('pay').onclick = () => { sent = 0; send(); };

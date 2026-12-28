@@ -4,7 +4,7 @@
 Up to five links on top, the page in a centred column below.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/app-shells.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Small products, customer portals and personal tools with three to five places
 - Avoid when: There are more than about six places, long place names, or wide tables that need the whole screen
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - One link may carry a count, as plain grey figures
 - Tables use the same column as text. Below 640 px of width they turn into two-line rows
 - Below 861 px the links go behind Menu all together, never one by one
-- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page
+- The browser's Back closes an open menu, search or dialog first and leaves the page where it is. Only the next Back changes the page. To have this on the very first page too, add an entry to the history when the thing opens
 - There is nothing to fold away: the bar takes 52 px at every moment, and pages keep the same width
 
 ## States
@@ -83,3 +83,12 @@ A 56 px bar with Menu, name and search. Menu lets a panel down from the bar, as 
 - [Sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sidebar-and-page.md): All places in a list at the left, the page at the right.
 - [Header and sidebar layout](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/sections-on-top-pages-at-side.md): The top bar picks an area, the sidebar shows the pages of that area.
 - [Responsive sidebar and bottom bar](https://mj1618.github.io/handfeel-ui-library/index/types/app-shells/tabs-below-on-phone.md): A sidebar on a computer, a bar with four places at the bottom of a phone.
+
+## Tested by agents, not by people
+
+- Feel: Calm and quick with five places. The page comes first, and there is nothing to fold or manage.
+- Reached 10 of 10 goals, 1.7 presses on average, ease 5.9 of 7
+- Easy: Reports in one press; The phone menu is short enough to see at once
+- Hard: Settings sits behind the initials, with nothing that says so; No way to give a wide table more than the centred column
+- Still open: Minor: Settings can only be reached through the account button on a computer.
+- Verdict: ship

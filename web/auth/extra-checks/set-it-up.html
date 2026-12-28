@@ -76,7 +76,7 @@
   .codes { display: grid; grid: repeat(5, auto) / auto-flow max-content; gap: 6px 48px; width: 100%; margin: 0; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); list-style: none; counter-reset: n; font: 500 15px/24px var(--font-mono); }
   .codes li { display: flex; gap: var(--sp-3); counter-increment: n; } .codes li::before { content: counter(n); width: 20px; text-align: right; color: var(--text-muted); font: 400 13px/24px var(--font-ui); font-variant-numeric: tabular-nums; }
   .said { min-height: 40px; } .said p { margin: 0; }
-  .saved { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .saved .ui-icon { color: var(--good); }
+  .saved { display: flex; align-items: flex-start; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .saved .ui-icon { flex: none; margin-top: 2px; color: var(--good); }
 
   .done { display: grid; gap: var(--sp-6); }
   .done .ui-dl--rows > div { align-items: center; min-height: 52px; } .hand-back { align-self: flex-start; margin: -28px 0 12px -10px !important; }
@@ -248,9 +248,11 @@
 
   /* ---- the steps ---- */
   const field = codeField(id('slots'), { done: check, edit: () => say() });
+  let job = 0; const halt = () => { clearTimeout(job); busy = false; id('go').removeAttribute('aria-busy'); }; /* a check that was left does not count */
   const calm = () => (busy ? 'Checking the code.' : field.full() ? 'Press Check the code when all six are right.' : 'We check it as soon as all six are there.');
   function say(text = calm(), bad) { const p = id('say'); p.className = bad ? 'ui-error' : 'ui-help'; p.innerHTML = bad ? ui.icon('alert', 'sm') + `<span>${text}</span>` : text; bad ? field.input.setAttribute('aria-invalid', 'true') : field.input.removeAttribute('aria-invalid'); if (bad) ui.say(text); }
   function go(n, quiet) {
+    halt();
     step = n;
     for (const i of [1, 2, 3]) {
       const li = id('s' + i), t = $('h2 span', li); li.classList.toggle('is-now', i === n); li.classList.toggle('is-done', i < n); id('b' + i).hidden = i !== n;
@@ -266,14 +268,15 @@
   id('copykey').onclick = () => { navigator.clipboard?.writeText('K7QMXR2VHB4TN6WD').catch(() => {}); id('copykey').textContent = 'Copied'; setTimeout(() => { id('copykey').textContent = 'Copy key'; }, 1600); };
   id('deep').onclick = () => { inApp = true; drawApp.last = ''; drawApp(); ui.open('pocket', id('deep')); go(2, true); };
   id('see').onclick = () => { if (!inApp) { inApp = true; drawApp.last = ''; drawApp(); } ui.open('pocket', id('see')); };
-  id('other-device').onclick = () => { id('b1').classList.add('show-qr'); id('other-device').hidden = true; };
+  id('other-device').onclick = () => { id('b1').classList.add('show-qr'); id('other-device').hidden = true; id('nokey').focus(); };
+  id('pocket').addEventListener('close', () => { if (step === 2) field.input.focus(); });
 
   function check(code) {
     if (busy) return; if (!field.full()) { say(code ? 'The code has 6 digits. Fill in the rest.' : 'Enter the 6 digits your app shows.', true); field.tone('bad'); field.input.focus(); return; }
     busy = true; id('go').setAttribute('aria-busy', 'true'); say();
-    setTimeout(() => {
+    job = setTimeout(() => {
       busy = false; id('go').removeAttribute('aria-busy');
-      if ([0, -1].some((d) => code === codeAt(slice() + d))) { wrong = 0; field.tone('good'); ui.say('The code is right'); setTimeout(() => go(3), 450); return; }
+      if ([0, -1].some((d) => code === codeAt(slice() + d))) { wrong = 0; field.tone('good'); ui.say('The code is right'); job = setTimeout(() => go(3), 450); return; }
       wrong++; field.tone('bad'); say(wrong > 1 ? 'Still not right. Check that the clock on your phone is set by itself: the codes depend on it. Or go back and add Pebblecroft again.' : 'That is not the code your app shows now. It changes every 30 seconds, so type the newest one.', true); field.again();
     }, 600);
   }
