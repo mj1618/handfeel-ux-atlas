@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continue on your phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.ui-link { min-height: 24px; padding-block: 2px; }
+.flow { max-width: 560px; margin: 0 auto; padding: 32px 24px 40px; display: grid; gap: 20px; } .flow > section { display: grid; gap: 20px; } [hidden] { display: none !important; }
+.lead { line-height: 22px; text-wrap: pretty; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .safe { display: grid; gap: 8px; } .safe li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .safe .ui-icon { color: var(--text-muted); }
+.idcard, .face { display: block; width: 100%; height: auto; } .idcard { border-radius: 4.5% / 7%; }
+@media (max-width: 640px) { .flow { padding: 20px 16px 24px; } .flow .acts .ui-btn { flex: 1 1 100%; } }
+/* ---- this option ---- */
+main { max-width: 1040px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 56px; align-items: start; }
+.desk { display: grid; gap: 20px; } .scan { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 24px; align-items: center; } .qr { width: 184px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: oklch(1 0 0); } .qr svg { display: block; width: 100%; } .qr.is-old { position: relative; } .qr.is-old svg { filter: blur(4px); }
+.how { display: grid; gap: 10px; counter-reset: n; } .how li { counter-increment: n; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; line-height: 20px; } .how li::before { content: counter(n) "."; color: var(--text-muted); }
+.live { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; display: grid; gap: 12px; } .live p { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-medium); } .live ul { display: grid; gap: 8px; } .live li { display: flex; align-items: center; gap: 10px; line-height: 20px; color: var(--text-muted); } .live li.is-done { color: var(--text); } .live li .ui-icon { color: var(--good); } .live li i { width: 12px; height: 12px; margin: 4px; border: 1.5px solid var(--line-field); border-radius: 50%; }
+.send { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .send .ui-field { flex: 1 1 200px; }
+.side { display: grid; gap: 10px; } .phone { border: 9px solid oklch(.27 .01 250); border-radius: 36px; overflow: hidden; background: var(--surface); height: 500px; } .phone__in { height: 100%; padding: 22px 16px 16px; display: grid; align-content: start; gap: 14px; overflow-y: auto; } .phone h2 { font-size: var(--fs-20); line-height: 26px; } .phone .ui-btn { min-height: 44px; } .view { padding: 28px 14px; border-radius: var(--r-md); background: oklch(.36 .025 60); } .phone .spot { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in oklab, var(--good) 14%, var(--surface)); color: var(--good); }
+.small { display: none; } .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 12px; }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 0; } .desk, .side > .fine { display: none; } .phone { border: 0; border-radius: 0; height: auto; min-height: 100dvh; } .phone__in { padding: 20px 16px; gap: 20px; } .view { padding: 48px 20px; border-radius: var(--r-lg); } .phone h2 { font-size: 22px; line-height: 28px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="desk" id="desk"></section>
+  <section class="side" aria-label="The phone"><p class="fine">Your phone in this demo. Press it as if you had scanned the code.</p><div class="phone"><div class="phone__in" id="phone"></div></div></section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/* Drawn stand-ins for photos: an invented licence and an invented face. turn: -1 to 1 turns the head. */
+const LOOKS = [['.76 .07 58', '.68 .07 55', '.27 .03 50', 1], ['.85 .04 60', '.77 .05 55', '.6 .08 75', 0], ['.5 .06 50', '.43 .06 48', '.2 .01 50', 1], ['.81 .06 72', '.73 .06 68', '.2 .02 280', 0]];
+const face = (turn = 0, look = 0) => { const x = turn * 9, [skin, neck, hair, long] = LOOKS[look]; return `<path d="M8 130c2-26 20-34 42-34s40 8 42 34z" fill="oklch(.5 .07 250)"/><path d="M41 84h18v16c0 6-18 6-18 0z" fill="oklch(${neck})"/><path d="${long ? 'M22 60c-6-38 12-50 29-50s34 12 28 50c-1 14-4 24-8 30H29c-4-6-6-16-7-30z' : 'M27 56c-6-34 8-42 24-42s29 8 23 42z'}" fill="oklch(${hair})"/><ellipse cx="${50 + x * .2}" cy="58" rx="22" ry="29" fill="oklch(${skin})"/><path d="M${27 + x * .3} 50c4-18 12-23 24-23s20 6 22 23c-6-8-14-12-22-13-8 1-18 5-24 13z" fill="oklch(${hair})"/><g transform="translate(${x} 0)"><path d="M37 51q5-3 9 0M54 51q5-3 9 0" fill="none" stroke="oklch(.3 .03 50)" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="58" r="2.4" fill="oklch(.25 .02 50)"/><circle cx="58" cy="58" r="2.4" fill="oklch(.25 .02 50)"/><path d="M50 59l-2 9h4" fill="none" stroke="oklch(.58 .07 50)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 75q7 5 14 0" fill="none" stroke="oklch(.5 .11 25)" stroke-width="2.4" stroke-linecap="round"/></g>`; };
+const idCard = (o = {}) => { const d = { name: 'Priya Raman', birth: '14 May 1991', exp: '22 Aug 2029', num: '048 217 663', addr: ['8 Linden Street', 'Carlton VIC 3053'], ...o }, t = (x, y, s, v, w = 400, c = '.25 .03 250') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="oklch(${c})">${esc(v)}</text>`, l = '.48 .03 250';
+  return `<svg class="idcard" viewBox="0 0 320 202" role="img" aria-label="${o.back ? 'Back of a driver licence' : `Driver licence of ${esc(d.name)}`}" font-family="var(--font-ui)"><rect width="320" height="202" rx="14" fill="oklch(.93 .035 190)"/><path d="M0 150c60-40 110 20 170-10s90-50 150-30v78a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" fill="oklch(.89 .05 190)"/>${o.back ? `<rect y="22" width="320" height="34" fill="oklch(.3 .02 250)"/>${t(20, 84, 9, 'Card number', 400, l)}${t(20, 100, 14, 'P 6620 4418', 600)}${t(20, 126, 9, 'May drive', 400, l)}${t(20, 142, 14, 'Cars up to 4.5 tonnes', 600)}<g fill="oklch(.25 .02 250)">${[0, 5, 8, 14, 17, 24, 28, 31, 38, 43, 46, 52, 57, 60, 67, 71, 78, 82].map((x, i) => `<rect x="${200 + x}" y="92" width="${i % 3 ? 2 : 4}" height="56"/>`).join('')}</g>` : `<rect width="320" height="34" rx="14" fill="oklch(.42 .08 210)"/><rect y="18" width="320" height="16" fill="oklch(.42 .08 210)"/>${t(16, 23, 13, 'DRIVER LICENCE', 700, '.98 0 0')}${t(252, 23, 11, 'Victoria', 400, '.98 0 0')}<svg x="16" y="48" width="86" height="112" viewBox="0 0 100 130"><rect width="100" height="130" fill="oklch(.86 .02 230)"/>${face(0, d.look)}</svg>${t(118, 58, 9, 'Name', 400, l)}${t(118, 74, d.name.length > 20 ? 11.5 : 15, d.name, 700)}${t(118, 94, 9, 'Date of birth', 400, l)}${t(118, 109, 13, d.birth, 600)}${t(218, 94, 9, 'Expires', 400, l)}${t(218, 109, 13, d.exp, 600)}${t(118, 128, 9, 'Address', 400, l)}${t(118, 143, 12, d.addr[0], 500)}${t(118, 158, 12, d.addr[1], 500)}${t(16, 184, 9, 'Licence number', 400, l)}${t(90, 184, 12, d.num, 600)}`}</svg>`; };
+/* ---- this option ---- */
+/* One session, two screens. step: 0 waiting, 1 linked, 2 front taken, 3 back taken and sent. */
+let step = 0, old = false, sms = '', from = 'phone'; const narrow = () => matchMedia('(max-width: 760px)').matches;
+const qr = () => { let s = 7, r = ''; const N = 25, eye = (x, y) => [[0, 0], [N - 7, 0], [0, N - 7]].find(([a, b]) => x >= a - 1 && x < a + 8 && y >= b - 1 && y < b + 8); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { s = (s * 1103 + 377) % 7919; const e = eye(x, y); let on = s % 2; if (e) { const a = x - e[0], b = y - e[1], m = Math.max(Math.abs(a - 3), Math.abs(b - 3)); on = m === 3 || m < 2; } if (on) r += `M${x} ${y}h1v1h-1z`; } return `<svg viewBox="0 0 25 25" role="img" aria-label="Code to scan with your phone camera"><path d="${r}" fill="oklch(.2 0 0)"/></svg>`; };
+const list = () => ['Phone connected', 'Front of your licence', 'Back of your licence'].map((t, i) => `<li class="${step > i ? 'is-done' : ''}">${step > i ? icon('check') : '<i></i>'}${t}</li>`).join('');
+const drawDesk = () => { const d = $('#desk');
+  if (step === 3) { d.innerHTML = `<div><h1 tabindex="-1">Your photos are here</h1><p class="lead ui-muted">You can put the phone away and go on here.</p></div><div class="pair">${idCard()}${idCard({ back: true })}</div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-on>Go on to payout details</button><button class="ui-btn ui-btn--lg" data-redo>Take new photos</button></div>`; return; }
+  if (step > 0) { d.innerHTML = `<div><h1 tabindex="-1">Go on with your phone</h1><p class="lead ui-muted">Keep this page open. It moves on by itself when both photos are here.</p></div><div class="live" role="status"><ul>${list()}</ul></div><div class="acts"><button class="ui-btn" data-redo>Use another phone</button><button class="ui-btn ui-btn--ghost" data-here>Upload from this computer</button></div>`; return; }
+  d.innerHTML = `<div><h1 tabindex="-1">Take the photos with your phone</h1><p class="lead ui-muted">Its camera is better, and only this step moves there. What you typed stays here.</p></div>
+  <div class="scan"><div class="qr${old ? ' is-old' : ''}">${qr()}</div>${old ? '<div class="ui-stack"><p><b>This code has run out</b></p><p class="fine">A code works for 10 minutes, so nobody else can use it later.</p><div><button class="ui-btn ui-btn--primary" data-new>Show a new code</button></div></div>' : '<ol class="how"><li>Open the camera on your phone.</li><li>Point it at the code and press the link.</li><li>Take a photo of the front and the back.</li></ol>'}</div>
+  ${old ? '' : `<div class="live" role="status"><p><span class="ui-spinner" role="img" aria-label="Waiting"></span>Waiting for your phone</p></div>`}
+  ${sms ? `<p class="lead">We sent the link to ${esc(sms)}. It can take a minute. <button class="ui-link" data-nosms>Use another number</button></p>` : `<form class="send" id="sms" novalidate><div class="ui-field"><label class="ui-label" for="num">Or get the link by text message</label><input class="ui-input" id="num" type="tel" autocomplete="tel" placeholder="0400 000 000"><p class="ui-error" id="num-e" hidden>${icon('alert', 'sm')}<span>Write a mobile number, such as 0400 000 000</span></p></div><button class="ui-btn ui-btn--lg">Send link</button></form>`}
+  <p class="fine">No phone with a camera? <button class="ui-link" data-here>Upload from this computer</button></p>`; };
+const drawPhone = () => { const p = $('#phone'), n = narrow(); p.innerHTML = old && step === 0 && !n ? '<h2>This link has run out</h2><p class="lead">Go back to your computer and show a new code.</p>' : [
+  n ? `<h2>Take photos of your licence</h2><p class="lead ui-muted">You are on a phone already, so you can do it here. No code needed.</p><div class="view">${idCard()}</div><button class="ui-btn ui-btn--primary ui-btn--block" data-link>Start</button>` : `<h2>Brightwell Market</h2><p class="lead">Take photos of your ID for the page that is open on your computer?</p><p class="fine">Computer: a laptop near Melbourne. If that is not you, close this page.</p><button class="ui-btn ui-btn--primary ui-btn--block" data-link>Yes, that is me</button>`,
+  `<h2>Front of your licence</h2><div class="view">${idCard()}</div><button class="ui-btn ui-btn--primary ui-btn--block" data-shot>Take photo 1 of 2</button>`,
+  `<h2>Now the back</h2><div class="view">${idCard({ back: true })}</div><button class="ui-btn ui-btn--primary ui-btn--block" data-shot>Take photo 2 of 2</button>`,
+  n ? `<span class="spot">${icon('check')}</span><h2>Your photos are sent</h2><p class="lead">That was the ID. Next: where we send your payouts.</p><button class="ui-btn ui-btn--primary ui-btn--block" data-on>Go on to payout details</button>` : `<span class="spot">${icon('check')}</span><h2>Done</h2><p class="lead">Go on at your computer. You can close this page.</p>`][step]; };
+const draw = () => { drawDesk(); drawPhone(); };
+document.addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('link' in d) { step = 1; draw(); ui.settle($('#phone')); $('#phone button').focus(); } if ('shot' in d) { b.setAttribute('aria-busy', 'true'); await wait(900); if (!step || step > 2) return; step++; draw(); ui.settle($('#phone')); if (step === 3 && !narrow()) $('#desk h1').focus(); else $('#phone button').focus(); }
+  if ('redo' in d) { step = 0; old = false; sms = ''; draw(); $('#desk h1').focus(); } if ('new' in d) { old = false; draw(); $('#desk h1').focus(); } if ('nosms' in d) { sms = ''; drawDesk(); $('#num').focus(); } if ('here' in d) $('#pick').click(); if ('on' in d) ui.toast('Next step: your bank account'); });
+document.addEventListener('submit', (e) => { e.preventDefault(); const v = $('#num').value.replace(/\s/g, ''); if (!/^(04\d{8}|\+\d{9,14})$/.test(v)) { $('#num-e').hidden = false; $('#num').setAttribute('aria-invalid', 'true'); return $('#num').focus(); } sms = $('#num').value.trim(); drawDesk(); ui.say(`Link sent to ${sms}`); $('[data-nosms]').focus(); });
+document.body.insertAdjacentHTML('beforeend', '<input type="file" id="pick" accept="image/*,.pdf" multiple hidden aria-label="Photos of your ID">'); $('#pick').addEventListener('change', (e) => { if (!e.target.files.length) return; e.target.value = ''; step = 3; draw(); $('#desk h1').focus(); });
+matchMedia('(max-width: 760px)').addEventListener('change', drawPhone);
+const s = ui.state; if (s === 'phone-connected') step = 1; if (s === 'one-photo') step = 2; if (s === 'done') step = 3; if (s === 'code-expired') old = true; if (s === 'link-sent') sms = '0400 555 014'; draw();
+</script>
+</body>
+</html>

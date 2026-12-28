@@ -98,7 +98,7 @@ The same list, edge to edge with 16 px at the sides. Buttons are 44 px high. Thr
 - [Chronological thread](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages/chronological-thread.md) in Discussion and question pages: All replies in the order they came, with a bar at the side that jumps in time.
 - [Thread side panel](https://mj1618.github.io/handfeel-ui-library/index/types/message-threads/thread-side-panel.md) in Conversations and threads: Replies to one message open beside the channel, not in it.
 - Alternative to [Task detail page](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/a-page-for-a-task.md) in Task lists and task pages: One page for one task: description, subtasks, files, comments and history.
-- Alternative to [Reactions and quick poll](https://mj1618.github.io/handfeel-ui-library/index/types/comments/quick-voices.md): One press answers: a thumb under a comment, or a vote in a small poll.
+- Alternative to [Report dialog](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/report-dialog.md) in Reporting and moderating content: Report in the post’s menu: choose a reason, send, and hide or block at once.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ottoline Farr, film colourist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A visual direction of its own (webkit-spec 4.2): colours and type are set here, not by the kit's themes. */
+  :root {
+    --black: #050505; --screen: #ece9e2; --dim: #a5a29b; --line: #3a3937; --sub: #ffe75a; --wrong: #ff9b85;
+    --show: Futura, "Futura PT", "Century Gothic", "URW Gothic", Jost, "Avenir Next", "Segoe UI", sans-serif;
+    --read: "Avenir Next", Avenir, "Segoe UI", "Nunito Sans", "Noto Sans", sans-serif;
+    --bill: "Avenir Next Condensed", "Helvetica Neue Condensed", "Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", sans-serif;
+    --edge: clamp(20px, 3.4vw, 60px);
+  }
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body { margin: 0; background: var(--black); color: var(--screen); font: 400 18px/1.55 var(--read); overflow-x: clip; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  h2, h3 { font-family: var(--show); font-weight: 500; text-wrap: balance; } p { text-wrap: pretty; }
+  h2 { font-size: clamp(34px, 4.7vw, 72px); line-height: 1.05; letter-spacing: -.025em; }
+  a { color: inherit; text-underline-offset: 6px; text-decoration-thickness: 1px; } a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--sub); outline-offset: 4px; border-radius: 1px; }
+  [id] { scroll-margin-top: 24px; } [tabindex="-1"]:focus { outline: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: absolute; left: 16px; top: -90px; z-index: 20; padding: 12px 18px; background: var(--screen); color: var(--black); } .skip:focus { top: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 10px 28px; border: 0; border-radius: 0; background: var(--screen); color: var(--black); font: 600 17px/1.25 var(--read); text-decoration: none; cursor: pointer; }
+  .btn:hover { background: var(--sub); } .btn:active { background: #e0c93c; }
+
+  .top { display: flex; align-items: center; gap: 4px clamp(18px, 3vw, 44px); min-height: 66px; padding: 0 var(--edge); }
+  .top b { margin-right: auto; font: 500 21px/1.2 var(--show); letter-spacing: -.01em; } .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; } .top a:hover { text-decoration: underline; } .top .go { padding: 0 18px; background: var(--screen); color: var(--black); font-weight: 600; font-size: 16px; } .top .go:hover { background: var(--sub); text-decoration: none; }
+
+  /* A frame. Its shape is the film's own ratio; --at is the part a narrow screen keeps; --cut is where the wipe stands. */
+  .frame { position: relative; overflow: hidden; container-type: inline-size; background: #000; --cut: 50%; }
+  .scope { aspect-ratio: 2.39; } .flat { aspect-ratio: 1.85; } .academy { aspect-ratio: 4 / 3; }
+  .shot { position: absolute; inset: 0; } .shot svg { position: absolute; top: 0; left: 0; height: 100%; width: 100%; display: block; }
+  .log { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+  .log--film { -webkit-backdrop-filter: saturate(.2) contrast(.42) brightness(1.5); backdrop-filter: saturate(.2) contrast(.42) brightness(1.5); background: rgba(150, 156, 146, .2); }
+  .wipe { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; appearance: none; -webkit-appearance: none; background: none; touch-action: pan-y; z-index: 3; }
+  .wipe::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 400px; } .wipe::-moz-range-thumb { width: 1px; height: 400px; border: 0; }
+  .bar { position: absolute; z-index: 2; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+  .bar::after { content: ""; position: absolute; left: 50%; bottom: 22px; width: 52px; height: 52px; transform: translateX(-50%); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M20 17l-9 9 9 9M32 17l9 9-9 9' fill='none' stroke='%23050505' stroke-width='3'/%3E%3C/svg%3E"); }
+  .wipe:focus-visible + .bar { box-shadow: 0 0 0 3px var(--sub); } .wipe:focus-visible + .bar::after { box-shadow: 0 0 0 4px #000, 0 0 0 8px var(--sub); }
+  .grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .16; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .sides { display: flex; justify-content: space-between; gap: 16px; padding: 10px var(--edge) 0; color: var(--dim); font-size: 15px; line-height: 22px; }
+
+  .say { position: absolute; top: 6.2cqw; font: 500 5.9cqw/1 var(--show); letter-spacing: -.035em; white-space: nowrap; transform: translateY(-50%); } .say br { display: none; } .say--day { left: var(--edge); color: #22282a; } .say--night { left: calc(50% + 3cqw); color: #f2fff7; }
+
+  .hello { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(32px, 7vw, 130px); padding: 24px var(--edge) clamp(76px, 9vw, 150px); align-items: start; }
+  .hello .big { font: 400 clamp(24px, 2.4vw, 40px)/1.26 var(--show); letter-spacing: -.02em; } .hello .btn { margin-top: 28px; }
+  .note { color: var(--dim); font-size: 17px; } .note strong { color: var(--screen); font-weight: 600; } .note p + p { margin-top: 10px; }
+
+  /* The strip: one stripe for each minute of film. */
+  .strip { padding: 0 0 clamp(80px, 10vw, 150px); } .strip h2 { padding: 0 var(--edge); max-width: 14em; } .strip > p { margin: 18px 0 34px; padding: 0 var(--edge); max-width: 38em; color: var(--dim); }
+  .strip ol { display: flex; } .strip li { min-width: 0; flex: var(--m) 1 0; } .strip a { display: block; text-decoration: none; }
+  .strip svg { display: block; width: 100%; height: clamp(150px, 17vw, 270px); transition: transform .35s cubic-bezier(.2, .7, .2, 1); transform-origin: bottom; } .strip a:hover svg, .strip a:focus-visible svg { transform: scaleY(1.1); }
+  .strip span { display: block; padding: 14px 12px 0 var(--edge); line-height: 1.35; } .strip li + li span { padding-left: 2px; } .strip b { display: block; font: 500 20px/1.2 var(--show); } .strip small { font-size: 15px; color: var(--dim); } .strip a:hover b { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+  /* Films. Each stands on the black of its own print. */
+  .film { padding-bottom: clamp(64px, 8vw, 120px); background: var(--own); } .film h3 { font-size: clamp(28px, 3vw, 46px); line-height: 1.08; letter-spacing: -.02em; } .film .facts { margin-top: 10px; color: var(--dim); font-size: 16px; line-height: 1.5; }
+  .film .txt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(32px, 7vw, 130px); padding: 34px var(--edge) 0; } .film .why { max-width: 35em; } .film .why p + p { margin-top: 14px; } .film .ask { color: var(--dim); }
+  .film--side { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; padding-top: clamp(64px, 8vw, 120px); } .film--side .txt { grid-template-columns: minmax(0, 1fr); padding: 0 var(--edge) 32px clamp(32px, 5vw, 90px); }
+  .film--thaw { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } .film--thaw .pic { order: 2; } .film--thaw .txt { padding: 0 clamp(32px, 4vw, 70px) 32px var(--edge); }
+  .word { position: absolute; z-index: 1; pointer-events: none; white-space: nowrap; line-height: 1; }
+  .word--dry { left: 3.4cqw; top: 6cqw; color: #4a0f14; font: 400 7.9cqw/1 Impact, Haettenschweiler, "Anton", "League Gothic", "Arial Narrow Bold", sans-serif; letter-spacing: .015em; }
+  .word--nine { right: 5cqw; bottom: 6cqw; text-align: right; color: #fff1d6; font: italic 400 15cqw/.86 "Bodoni 72", Didot, "Bodoni MT", "Playfair Display", "Libre Bodoni", Georgia, serif; letter-spacing: -.03em; }
+  .word--thaw { left: 33cqw; bottom: 8cqw; color: #0e2036; font: 400 5cqw/1 "American Typewriter", "Courier Prime", Courier, "Courier New", monospace; letter-spacing: .5em; }
+  .word--hours { left: 66cqw; top: 17cqw; color: #fff; font: 400 4.3cqw/1.12 var(--show); letter-spacing: .16em; }
+
+  .room svg { display: block; width: 100%; height: clamp(300px, 43vw, 720px); } .quote { padding: 34px var(--edge) clamp(64px, 8vw, 120px); text-align: center; }
+  .quote blockquote { max-width: 25em; margin: 0 auto; color: var(--sub); font: 400 clamp(23px, 2.5vw, 38px)/1.32 var(--show); letter-spacing: -.01em; } .quote p { margin-top: 16px; color: var(--dim); font-size: 16px; }
+
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(32px, 7vw, 130px); padding: clamp(64px, 8vw, 120px) var(--edge); } .two > div > p { margin-top: 20px; max-width: 30em; color: var(--dim); }
+  .two + .two:not(.book) { padding-top: 0; }
+  .days li { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 4px 20px; padding: 20px 0; border-top: 1px solid var(--line); } .days b { font: 500 24px/1.25 var(--show); } .days li:last-child { border-bottom: 1px solid var(--line); }
+  .rates { width: 100%; border-collapse: collapse; } .rates th, .rates td { padding: 16px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: baseline; font-weight: 400; } .rates tr:last-child > * { border-bottom: 1px solid var(--line); } .rates td { padding-left: 16px; text-align: right; font: 500 24px/1.2 var(--show); white-space: nowrap; } .rates small { display: block; color: var(--dim); font-size: 16px; }
+  .weeks { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; margin-top: 44px; } .weeks i { height: 54px; background: linear-gradient(#f7e6bd, #d9a45b); } .weeks i.is-taken { background: #1e1d1c; box-shadow: inset 0 0 0 1px #4a4846; } .weeks span { grid-column: span 4; color: var(--dim); font-size: 15px; } .weeks + p { margin-top: 12px; font-size: 17px; }
+
+  .book { background: #0d0c0b; } .book form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 28px; } .wide { grid-column: 1 / -1; }
+  .f label { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; } .f input, .f select { display: block; width: 100%; min-width: 0; min-height: 58px; padding: 8px 14px; border: 1px solid #8c8982; border-radius: 0; background-color: #050505; color: var(--screen); font: 400 19px/1.3 var(--read); }
+  .f select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23ece9e2' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 14px; text-overflow: ellipsis; }
+  .f input:hover, .f select:hover { border-color: #fff; } .f [aria-invalid="true"] { border: 2px solid var(--wrong); } .err { margin-top: 8px; color: var(--wrong); font-size: 16px; line-height: 1.4; } .err:empty { display: none; } .err button { display: inline; min-height: 32px; padding: 0; border: 0; background: none; color: var(--screen); font: 600 16px/1.4 var(--read); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .sum { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; padding-top: 24px; border-top: 1px solid var(--line); } .sum p { flex: 1 1 16em; } .sum b { display: block; font: 500 28px/1.2 var(--show); } .sum span { color: var(--dim); font-size: 16px; }
+  .held b { display: block; margin: 6px 0 20px; font: 500 clamp(34px, 4.6vw, 68px)/1.04 var(--show); letter-spacing: -.025em; overflow-wrap: anywhere; } .held dl { border-bottom: 1px solid var(--line); } .held dl div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); } .held dt { color: var(--dim); } .held dd { overflow-wrap: anywhere; } .held .after { margin: 22px 0; } .held button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 600 17px/1.3 var(--read); text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+
+  .end { padding: clamp(90px, 13vw, 200px) var(--edge) 48px; text-align: center; } .end p { max-width: 50em; margin: 0 auto; font: 400 clamp(23px, 2.5vw, 36px)/1.18 var(--bill); text-transform: uppercase; letter-spacing: .035em; color: #cfccc4; } .end i { font-style: normal; font-size: .6em; letter-spacing: .02em; color: var(--dim); text-transform: lowercase; } .end .last { margin-top: 48px; font: 400 16px/1.7 var(--read); text-transform: none; letter-spacing: 0; color: var(--dim); } .end .last a { display: inline-block; padding: 9px 6px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; } .top { flex-wrap: wrap; gap: 0 20px; padding-block: 10px 4px; } .top b { width: 100%; } .top .go { margin-left: auto; }
+    .scope { aspect-ratio: 4 / 5; } .flat { aspect-ratio: 1; }
+    .shot svg { width: auto; aspect-ratio: var(--of); left: 50%; transform: translateX(calc(var(--at) * -1)); }
+    .say { top: 24px; transform: none; font-size: clamp(27px, 8.6cqw, 52px); } .say br { display: inline; } .say--night { left: calc(50% + 18px); }
+    .hello, .two, .film .txt, .film--side { grid-template-columns: minmax(0, 1fr); } .hello { padding-top: 22px; } .hello .btn { width: 100%; }
+    .strip ol { display: block; } .strip svg { height: 62px; } .strip span { padding: 8px var(--edge) 20px !important; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; align-items: baseline; }
+    .film .txt, .film--side .txt { padding: 24px var(--edge) 0; } .film--side { padding-top: 0; } .film--thaw .pic { order: 0; }
+    .word--dry { font-size: 13.4cqw; top: 7cqw; left: 5cqw; } .word--hours { left: 30cqw; font-size: 9cqw; top: 6cqw; } .word--thaw { left: 37cqw; font-size: 7cqw; letter-spacing: .3em; } .word--nine { font-size: 18cqw; }
+    .days li, .held dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .book form { grid-template-columns: minmax(0, 1fr); } .sum .btn { width: 100%; } .weeks i { height: 40px; } .end p { text-align: left; } .bar::after { bottom: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .strip svg { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#films">Skip to the films</a>
+<header class="top"><b>Ottoline Farr</b><a href="#films">Films</a><a href="#rates">Rates</a><a class="go" href="#book">Book the room</a></header>
+<main>
+  <h1 class="sr">Ottoline Farr, film colourist. Shot at 2 pm. Set at 2 am.</h1>
+  <section class="hero" aria-label="Last Fuel, before and after">
+    <div class="frame scope" data-frame style="--at: 52%; --of: 2.39">
+      <div class="shot" data-scene="night"></div><p class="say say--night" aria-hidden="true">Set at <br>2 am.</p>
+      <div class="log" data-day><div class="shot" data-scene="day"></div><p class="say say--day" aria-hidden="true">Shot at <br>2 pm.</p></div>
+      <div class="grain"></div>
+      <input class="wipe" type="range" min="0" max="100" value="50" aria-label="Last Fuel: how much of the picture is shown as it was shot"><span class="bar"></span>
+    </div>
+    <div class="sides"><span>From the camera</span><span>After the grade</span></div>
+    <div class="hello">
+      <div><p class="big">I’m a film colourist. The camera brings home the facts, and I put back the hour, the heat and the reason you’re watching.</p><a class="btn" href="#book">Book the room</a></div>
+      <div class="note" id="last-fuel" tabindex="-1"><p><strong>Last Fuel</strong>, directed by Hanne Brisco. 104 minutes, 2026.</p><p>The production had no lamp big enough for a car park, so they filmed after lunch, two stops under. I made the night. The tubes under the canopy were switched off on the day.</p></div>
+    </div>
+  </section>
+
+  <section class="strip" id="films">
+    <h2>One stripe for every minute</h2>
+    <p>The last five films through the room, end to end. Each stripe is the average colour of one minute, so you can see where the story turns. Press a film to look closer.</p>
+    <ol></ol>
+  </section>
+
+  <section class="film" id="dry-season" tabindex="-1" style="--own: #120608">
+    <div class="frame scope" data-frame style="--at: 48%; --of: 2.39; --cut: 24%"><div class="shot" data-scene="dune"></div><div class="log log--film"></div><p class="word word--dry" aria-hidden="true">A DRY SEASON</p><div class="grain"></div><input class="wipe" type="range" min="0" max="100" value="24" aria-label="A Dry Season: how much of the picture is shown as it was shot"><span class="bar"></span></div>
+    <div class="sides"><span>From the camera</span><span>After the grade</span></div>
+    <div class="txt"><div><h3>A Dry Season</h3><p class="facts">Directed by Piet Amankwah<br>88 minutes, 2026, on 35 mm</p></div><div class="why"><p class="ask">“I want to be thirsty by the second scene.”</p><p>Every blue left the sky and went green, the colour of a bottle with nothing in it. The sand gets three per cent redder each time they lose somebody. Nobody has noticed yet, and I would like to keep it that way until they have seen it.</p></div></div>
+  </section>
+
+  <section class="film film--side" id="room-nine" tabindex="-1" style="--own: #0e0204">
+    <div class="pic"><div class="frame academy" data-frame style="--at: 50%; --of: 1.333; --cut: 22%"><div class="shot" data-scene="corridor"></div><div class="log log--film"></div><p class="word word--nine" aria-hidden="true">Room<br>Nine</p><div class="grain"></div><input class="wipe" type="range" min="0" max="100" value="22" aria-label="Room Nine: how much of the picture is shown as it was shot"><span class="bar"></span></div><div class="sides"><span>From the camera</span><span>After the grade</span></div></div>
+    <div class="txt"><div><h3>Room Nine</h3><p class="facts">Directed by Lucía Vantongeren<br>96 minutes, 2025, in the old square frame</p></div><div class="why"><p class="ask">“The hotel should feel like the inside of a mouth.”</p><p>The corridor was beige. We kept one door out of the red, and it stays that blue-green for the whole film. By the last reel you are watching the door and nothing else.</p></div></div>
+  </section>
+
+  <section class="film film--side film--thaw" id="thaw" tabindex="-1" style="--own: #050a11">
+    <div class="pic"><div class="frame flat" data-frame style="--at: 57%; --of: 1.85; --cut: 26%"><div class="shot" data-scene="birch"></div><div class="log log--film"></div><p class="word word--thaw" aria-hidden="true">thaw</p><div class="grain"></div><input class="wipe" type="range" min="0" max="100" value="26" aria-label="Thaw: how much of the picture is shown as it was shot"><span class="bar"></span></div><div class="sides"><span>From the camera</span><span>After the grade</span></div></div>
+    <div class="txt"><div><h3>Thaw</h3><p class="facts">Directed by Sunniva Oake<br>52 minutes, 2025, for television</p></div><div class="why"><p class="ask">“Cold, but a child has to want to go out in it.”</p><p>Snow turns grey the moment you stop looking after it. I held the whites just under paper and gave all the red in the film to one coat.</p></div></div>
+  </section>
+
+  <section class="film" id="small-hours" tabindex="-1" style="--own: #07040f">
+    <div class="frame scope" data-frame style="--at: 50%; --of: 2.39; --cut: 24%"><div class="shot" data-scene="tram"></div><div class="log log--film"></div><p class="word word--hours" aria-hidden="true">SMALL<br>HOURS</p><div class="grain"></div><input class="wipe" type="range" min="0" max="100" value="24" aria-label="Small Hours: how much of the picture is shown as it was shot"><span class="bar"></span></div>
+    <div class="sides"><span>From the camera</span><span>After the grade</span></div>
+    <div class="txt"><div><h3>Small Hours</h3><p class="facts">Directed by Ibrahim Castellane<br>71 minutes, 2024</p></div><div class="why"><p class="ask">“She’s going home. Let the city be sorry for her.”</p><p>One tram, one night, forty real street lamps in nine different colours. Instead of matching them I sorted them: pink on the way out of town, green once she decides to stay.</p></div></div>
+  </section>
+
+  <section class="room" aria-label="What directors say">
+    <div data-scene="suite"></div>
+    <figure class="quote"><blockquote>“She turned the sound off, looked at my film for an hour, and told me what it was about.”</blockquote><figcaption><p>Piet Amankwah, director of A Dry Season, from the second chair</p></figcaption></figure>
+  </section>
+
+  <section class="two" aria-labelledby="how"><div><h2 id="how">What happens in the dark</h2><p>A ninety-minute film takes ten days. You are welcome on all of them and needed on two.</p></div>
+    <ol class="days"><li><b>Before</b><p>Send the locked cut. I watch it once with the sound on, once without, and write you a page.</p></li><li><b>Day 1</b><p>We find the look on six shots, together. You bring the pictures you have been carrying in your phone.</p></li><li><b>Days 2 to 9</b><p>I grade ten minutes a day. Each evening you get the day’s reel to watch at home.</p></li><li><b>Day 10</b><p>We watch it all in the dark with one person who has never seen it. Then I make the cinema, television and phone versions.</p></li></ol>
+  </section>
+
+  <section class="two" id="rates" aria-labelledby="rh"><div><h2 id="rh">The room by the day</h2><p>One price for everybody, me and the projector included. Prices are in Australian dollars, with GST.</p></div>
+    <div><table class="rates"><tr><th scope="row">A day in the room<small>Ten finished minutes, about</small></th><td>$1,400</td></tr><tr><th scope="row">A ninety-minute film<small>Ten days, every version included</small></th><td>$14,000</td></tr><tr><th scope="row">A music video or an ad<small>One day</small></th><td>$1,400</td></tr><tr><th scope="row">Your first feature<small>Two places a year, both open for 2027</small></th><td>Half</td></tr></table>
+      <div class="weeks" aria-hidden="true"></div><p>Free from 11 January. Taken from 15 February to 5 March.</p></div>
+  </section>
+
+  <section class="two book" id="book" tabindex="-1" aria-labelledby="bh"><div><h2 id="bh">Tell me how long it is and I’ll keep the room</h2><p>I hold the days for a week while you talk to your producer. Nothing to pay until the first morning.</p></div>
+    <div id="slot"><form novalidate>
+      <div class="f wide"><label for="film">What is it called?</label><input id="film" autocomplete="off" aria-describedby="e-film"><p class="err" id="e-film"></p></div>
+      <div class="f"><label for="kind">What is it?</label><select id="kind"><option value="film">A film or an episode</option><option value="short">A music video or an ad</option></select></div>
+      <div class="f"><label for="mins">Length in minutes</label><input id="mins" inputmode="numeric" value="90" aria-describedby="e-mins"><p class="err" id="e-mins"></p></div>
+      <div class="f"><label for="start">First day</label><select id="start" aria-describedby="e-start"></select><p class="err" id="e-start"></p></div>
+      <div class="f"><label for="mail">Your email</label><input id="mail" type="email" autocomplete="email" aria-describedby="e-mail"><p class="err" id="e-mail"></p></div>
+      <div class="sum wide"><p aria-live="polite" id="sum"></p><button class="btn">Hold these days</button></div>
+    </form></div>
+  </section>
+</main>
+<footer class="end">
+  <p>Ottoline Farr <i>presents</i> a room without windows <i>with</i> one projector <i>and</i> two chairs <i>the second chair</i> Yours <i>projection</i> Tobiah Wenlock <i>bookings</i> Greta Sandoval-Hume <i>biscuits</i> Greta Sandoval-Hume <i>filmed on location at</i> 3 Tannery Lane, Brunswick <i>after</i> 9 am <i>in the</i> dark</p>
+  <p class="last"><a href="mailto:room@ottolinefarr.example">room@ottolinefarr.example</a> <a href="tel:+61355501162">(03) 5550 1162</a> <a href="#films">Back to the films</a><br>Stills belong to their productions. Wear a jumper, the projector likes it cold.</p>
+</footer>
+<script>
+// The stills. Each is drawn here, in SVG, from its own palette.
+const rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const stops = (l) => l.map(([o, c, a = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('');
+const lin = (id, l, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x2="${x2}" y2="${y2}">${stops(l)}</linearGradient>`;
+const rad = (id, l) => `<radialGradient id="${id}">${stops(l)}</radialGradient>`;
+const blur = (id, x, y = x) => `<filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${x} ${y}"/></filter>`;
+const wrap = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${inner}</svg>`;
+
+/* Last Fuel: the same forecourt twice, as it was shot (day) and as it was finished (night). */
+function fuel(n) {
+  const k = n ? 'fn' : 'fd', r = rnd(77);
+  const c = n
+    ? { roof: '#0b1a20', edge: '#173038', post: '#6f9a92', pump: '#0f2a30', pump2: '#d8482f', shop: '#081418', roofShop: '#050d10', hill: '#071a22', hill2: '#0b2830', car: '#13343a', carDark: '#071519', glass: '#04090c', person: '#04090b', pole: '#02070a', tyre: '#020506' }
+    : { roof: '#e8e6de', edge: '#c9c8c0', post: '#c2c3bd', pump: '#d9d6cc', pump2: '#c79a8c', shop: '#d3cfc4', roofShop: '#b9b6ac', hill: '#b7bdb9', hill2: '#c4c8c2', car: '#a9b5ad', carDark: '#87928c', glass: '#7d8a8a', person: '#75756f', pole: '#8d908c', tyre: '#5f6360' };
+  const pump = (x) => `<g transform="translate(${x} 556)"><rect x="-8" y="126" width="86" height="14" fill="${c.edge}"/><rect width="70" height="128" rx="5" fill="${c.pump}"/><rect y="0" width="70" height="26" rx="5" fill="${c.pump2}"/><rect x="10" y="38" width="50" height="26" fill="${n ? '#d9ffe6' : '#eceae2'}"/><path d="M16 46h26M16 55h36" stroke="${n ? '#12454a' : '#a8a8a0'}" stroke-width="4"/><path d="M70 50c26 4 22 60 8 66" fill="none" stroke="${c.pole}" stroke-width="5"/><rect x="10" y="76" width="50" height="4" fill="${c.edge}"/></g>`;
+  const set = `
+    <g fill="${c.shop}"><rect x="1560" y="486" width="560" height="208"/><rect x="1540" y="462" width="600" height="30" fill="${c.roofShop}"/></g>
+    <g fill="${n ? `url(#${k}w)` : '#aeb4af'}"><rect x="1590" y="524" width="196" height="120"/><rect x="1800" y="524" width="150" height="120"/><rect x="1974" y="524" width="70" height="170"/></g>
+    <g fill="${n ? '#3b2413' : '#9aa09a'}" opacity=".85">${many(9, (i) => `<rect x="${1600 + i * 20}" y="${600 - r() * 16}" width="13" height="46"/>`)}${many(6, (i) => `<rect x="${1812 + i * 22}" y="${584 - r() * 22}" width="15" height="62"/>`)}<rect x="1590" y="572" width="196" height="4"/><rect x="1690" y="524" width="5" height="120"/><rect x="1872" y="524" width="5" height="120"/></g>
+    <g fill="none" stroke="${n ? '#ff5a3c' : '#b7a49c'}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1606 536)"><rect x="0" y="0" width="22" height="26" rx="10"/><path d="M36 26V0h12c12 0 12 14 0 14H36M84 0H68v26h16M68 13h12M98 26V0l18 26V0"/></g>
+    <rect x="1010" y="372" width="18" height="320" fill="${c.post}"/><rect x="1470" y="372" width="18" height="320" fill="${c.post}"/>
+    ${pump(950)}${pump(1396)}
+    <path d="M770 318h900l-26 56H800z" fill="${c.roof}"/><path d="M800 374h844v10H800z" fill="${n ? '#effff2' : '#a9aaa3'}"/><path d="M770 318h900l-5 12H776z" fill="${n ? '#d8482f' : '#cf9f90'}"/>
+    <g transform="translate(850 340)" fill="${n ? '#f4fff6' : '#8f918b'}"><path d="M0 0h26v5H7v6h16v5H7v8H0zM38 0h7v14c0 6 12 6 12 0V0h7v15c0 13-26 13-26 0zM78 0h25v5H85v5h16v4H85v5h18v5H78zM116 0h7v19h17v5h-24z"/></g>
+    <g transform="translate(1040 558) scale(1.12)"><path d="M8 92C6 74 14 64 34 60l54-6c16-24 34-40 62-42h64c24 2 42 20 54 42l38 6c20 4 26 16 24 34l-4 8H8z" fill="${c.car}"/><path d="M104 54c12-20 26-32 48-33h20v33zM182 21h30c18 2 32 17 40 33h-70z" fill="${c.glass}"/><path d="M34 60l272 0" stroke="${n ? '#3f7f7c' : '#c4ccc6'}" stroke-width="3"/><path d="M8 84h322v10H8z" fill="${c.carDark}"/><path d="M178 58v38M100 60v34" stroke="${c.carDark}" stroke-width="3"/><g fill="${c.tyre}"><circle cx="74" cy="100" r="27"/><circle cx="262" cy="100" r="27"/></g><g fill="${c.post}"><circle cx="74" cy="100" r="12"/><circle cx="262" cy="100" r="12"/></g><rect x="318" y="66" width="12" height="16" rx="3" fill="${n ? '#ff3b22' : '#b98a7e'}"/><rect x="8" y="68" width="10" height="13" rx="3" fill="${n ? '#fff3c4' : '#d9dbd2'}"/></g>
+    <g transform="translate(1516 548)" fill="${c.person}"><circle cx="20" cy="12" r="12"/><path d="M4 30c8-8 26-8 32 0l6 58-8 2-2 54h-12l-2-46-6 46H0l2-56-6-2z"/></g>
+    <g transform="translate(640 250)"><rect x="26" y="34" width="16" height="412" fill="${c.pole}"/><rect x="60" y="120" width="10" height="326" fill="${c.pole}"/><path d="M-20 40h150v96H-20z" fill="${c.roof}"/><path d="M55 48l10 24 26 2-20 17 6 25-22-14-22 14 6-25-20-17 26-2z" fill="${n ? '#ff5a3c' : '#c79a8c'}"/></g>`;
+  const wires = many(6, (i) => { const x = 80 + i * 96, y = 380 + i * 44, h = 690 - y; return `<path d="M${x} ${y}v${h}M${x - 34 + i * 5} ${y + 22}h${68 - i * 10}" stroke="${c.pole}" stroke-width="${8 - i}"/>`; }) + `<path d="M-20 392Q30 420 80 400Q130 446 176 444Q226 486 272 488Q322 528 368 532Q420 570 464 576Q520 612 560 620" fill="none" stroke="${c.pole}" stroke-width="2.4"/>`;
+  return wrap(2390, 1000, `<defs>
+    ${lin(k + 's', n ? [[0, '#03080f'], [.45, '#062029'], [.8, '#0e3f45'], [1, '#2b6a62']] : [[0, '#ccd3d3'], [.6, '#dedfd9'], [1, '#e9e6dc']])}
+    ${lin(k + 'g', n ? [[0, '#12343a'], [.35, '#0a1d23'], [1, '#03090c']] : [[0, '#cfccc1'], [1, '#bab7ac']])}
+    ${lin(k + 'w', [[0, '#ffe3a1'], [1, '#f0a552']])}${lin(k + 'c', [[0, '#d9ffe6', .5], [1, '#8fe6cf', .05]])}
+    ${rad(k + 'p', [[0, '#c9ffe4', .85], [.45, '#64c9b4', .3], [1, '#64c9b4', 0]])}${rad(k + 'o', [[0, '#ffb35e', .75], [1, '#ff8a3a', 0]])}${rad(k + 'r', [[0, '#ff4a2c', .8], [1, '#ff4a2c', 0]])}
+    ${blur(k + 'b', 5, 16)}${lin(k + 'm', [[0, '#fff', .95], [1, '#fff', 0]])}<mask id="${k}k"><rect y="694" width="2390" height="306" fill="url(#${k}m)"/></mask>
+    <pattern id="${k}t" width="330" height="54" patternUnits="userSpaceOnUse"><path d="M10 14h70M130 30h120M40 44h40M270 10h44M290 40h30" stroke="${n ? '#7fd6c4' : '#fff'}" stroke-width="2" opacity="${n ? .22 : .3}"/></pattern></defs>
+    <rect width="2390" height="700" fill="url(#${k}s)"/>
+    ${n ? many(70, () => `<circle cx="${r() * 2390 | 0}" cy="${r() * 330 | 0}" r="${(.8 + r() * 1.5).toFixed(1)}" fill="#cfe9e4" opacity="${(.25 + r() * .6).toFixed(2)}"/>`) : ''}
+    <path d="M0 660L180 610L420 640L700 566L980 628L1300 590L1640 640L1900 560L2180 612L2390 580V700H0z" fill="${c.hill2}"/><path d="M0 676L340 650L760 672L1240 654L1800 668L2140 636L2390 660V700H0z" fill="${c.hill}"/>
+    ${wires}<rect y="690" width="2390" height="310" fill="url(#${k}g)"/>
+    ${n ? `<path d="M800 384h844l190 330H600z" fill="url(#${k}c)"/><ellipse cx="1222" cy="720" rx="820" ry="120" fill="url(#${k}p)"/><ellipse cx="1810" cy="600" rx="420" ry="190" fill="url(#${k}o)" opacity=".5"/><ellipse cx="695" cy="338" rx="210" ry="170" fill="url(#${k}r)" opacity=".6"/>` : `<path d="M700 694h900l120 40H620z" fill="#9f9d94" opacity=".7"/>`}
+    <g>${set}</g>
+    ${n ? `<ellipse cx="1420" cy="642" rx="90" ry="44" fill="url(#${k}r)"/><g mask="url(#${k}k)"><g transform="matrix(1 0 0 -1 0 1390)" filter="url(#${k}b)" opacity=".85">${set}</g></g><rect y="694" width="2390" height="306" fill="url(#${k}t)"/><path d="M1240 1000Q1500 800 2390 742V1000z" fill="#02070a" opacity=".55"/>` : `<rect y="694" width="2390" height="306" fill="url(#${k}t)"/><path d="M1240 1000Q1500 800 2390 742V1000z" fill="#a9a79c" opacity=".6"/>`}`);
+}
+
+/* A Dry Season */
+function dune() {
+  const r = rnd(9);
+  const walker = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M2 98L-196 168L-182 173L20 100z" fill="#4a0f14" opacity=".55"/><g fill="#2a070d"><circle cx="12" cy="10" r="9"/><path d="M2 24q10-8 20 0l6 46h-6l-2 32h-7l-2-28-3 28H1l1-32h-5z"/></g></g>`;
+  return wrap(2390, 1000, `<defs>${lin('ds', [[0, '#7fb0a2'], [.5, '#cfcf9a'], [1, '#f6d58a']])}${lin('dl', [[0, '#ffb347'], [.5, '#ee7a2b'], [1, '#c94a1f']])}${lin('dk', [[0, '#7a1d22'], [.6, '#4e1019'], [1, '#2e0912']], .4)}${lin('df', [[0, '#e2612a'], [1, '#8f2618']])}${lin('dn', [[0, '#5a141b'], [1, '#23070f']])}${rad('dh', [[0, '#fffbe0', 1], [.28, '#fff2b8', .75], [1, '#ffe39a', 0]])}${blur('db', 14)}<clipPath id="dc"><path d="M0 720C300 640 620 560 900 410C1080 314 1240 236 1400 214C1330 330 1370 420 1290 520C1210 620 1010 700 940 1000H0z"/></clipPath></defs>
+    <rect width="2390" height="1000" fill="url(#ds)"/><circle cx="1880" cy="250" r="330" fill="url(#dh)"/><circle cx="1880" cy="250" r="62" fill="#fffdf0"/>
+    <path d="M0 640C260 590 420 610 700 640S1200 560 1600 590S2100 540 2390 570V1000H0z" fill="#d98a4c" opacity=".75"/>
+    <path d="M1400 214C1640 250 1900 470 2390 560V1000H900C1010 700 1210 620 1290 520C1370 420 1330 330 1400 214z" fill="url(#dk)"/>
+    <path d="M0 720C300 640 620 560 900 410C1080 314 1240 236 1400 214C1330 330 1370 420 1290 520C1210 620 1010 700 940 1000H0z" fill="url(#dl)"/>
+    <g clip-path="url(#dc)" fill="none" stroke="#a8351a" stroke-width="3" opacity=".42">${many(38, (i) => { const y = 470 + i * 19 + i * i * .16; return `<path d="M-20 ${y + 230}Q${260 + r() * 60} ${y + 170 + r() * 14} ${560 + r() * 40} ${y + 90}T${1330} ${y - 190}"/>`; })}</g>
+    <path d="M1400 214C1240 236 1080 314 900 410" fill="none" stroke="#ffe3a0" stroke-width="5"/><path d="M1400 212C1470 180 1560 190 1660 170C1580 210 1500 224 1420 224z" fill="#ffdf9b" opacity=".55" filter="url(#db)"/>
+    <path d="M0 900C420 800 900 900 1300 862S2050 720 2390 760V1000H0z" fill="url(#df)"/><path d="M1300 862C1700 822 2050 720 2390 760V1000H1120z" fill="url(#dn)"/>
+    <g fill="none" stroke="#7a2015" stroke-width="3" opacity=".5">${many(9, (i) => `<path d="M-10 ${912 + i * 15}Q500 ${846 + i * 17} 1250 ${884 + i * 16}"/>`)}</g>
+    ${walker(400, 716, .82)}${walker(470, 696, .78)}${walker(596, 664, .7)}`);
+}
+
+/* Room Nine: one-point perspective, worked out from depth. */
+function corridor() {
+  const cx = 600, cy = 430, q = (x, y, z) => [(cx + x / z).toFixed(1), (cy + y / z).toFixed(1)].join(' ');
+  const W = 620, T = -470, B = 520, far = 6.2; // half width, ceiling, floor at depth 1
+  const quad = (...p) => `M${p.join('L')}z`;
+  const doors = [1.12, 1.62, 2.4, 3.55].map((z, i) => { const z2 = z * 1.24; return [-1, 1].map((s) => `<path d="${quad(q(s * W, -230, z), q(s * W, -230, z2), q(s * W, B, z2), q(s * W, B, z))}" fill="#22040a"/><path d="${quad(q(s * W, -206, z * 1.03), q(s * W, -206, z2 * .97), q(s * W, B, z2 * .97), q(s * W, B, z * 1.03))}" fill="${i === 1 && s > 0 ? 'url(#cc)' : '#5d0d17'}"/>`).join(''); }).join('');
+  const lamps = [1.0, 1.45, 2.05, 2.95, 4.3].map((z) => `<path d="${quad(q(-120, T, z), q(120, T, z), q(120, T, z * 1.14), q(-120, T, z * 1.14))}" fill="#ffd9c2"/>`).join('');
+  const rug = many(15, (i) => { const z = 1 * 1.13 ** i, z2 = z * 1.065; return z2 < far ? `<path d="${quad(q(-330, B, z), q(0, B, z2), q(330, B, z), q(330, B, z2), q(0, B, z2 * 1.06), q(-330, B, z2))}" fill="#e0402f" opacity=".75"/>` : ''; });
+  return wrap(1200, 900, `<defs>${lin('cw', [[0, '#3d0710'], [.5, '#a81621'], [1, '#e8382a']], 1, 0)}${lin('cv', [[0, '#e8382a'], [.5, '#a81621'], [1, '#3d0710']], 1, 0)}${lin('cf', [[0, '#7a101b'], [1, '#2a050c']])}${lin('cc', [[0, '#b9fff2'], [1, '#2aa7a4']])}${rad('cg', [[0, '#fff2d0', 1], [.35, '#ff8a5a', .55], [1, '#ff4a30', 0]])}${blur('cb', 16)}${lin('cs', [[0, '#120206', .95], [1, '#120206', .1]])}</defs>
+    <rect width="1200" height="900" fill="#1a0307"/>
+    <path d="${quad(q(-W, T, .5), q(-W, T, far), q(-W, B, far), q(-W, B, .5))}" fill="url(#cw)"/><path d="${quad(q(W, T, .5), q(W, T, far), q(W, B, far), q(W, B, .5))}" fill="url(#cv)"/>
+    <path d="${quad(q(-W, T, .5), q(W, T, .5), q(W, T, far), q(-W, T, far))}" fill="#4d0911"/><path d="${quad(q(-W, B, .5), q(W, B, .5), q(W, B, far), q(-W, B, far))}" fill="url(#cf)"/>
+    <path d="${quad(q(-330, B, .5), q(330, B, .5), q(330, B, far), q(-330, B, far))}" fill="#6b0c17"/>${rug}
+    ${[-1, 1].map((s) => `<path d="${quad(q(s * W, 210, .5), q(s * W, 210, far), q(s * W, 226, far), q(s * W, 226, .5))}" fill="#ff7a5a" opacity=".5"/>`).join('')}
+    ${doors}<g filter="url(#cb)" opacity=".7">${lamps}</g>${lamps}
+    <path d="${quad(q(W, B, 1.67), q(W, B, 1.95), q(-60, B, 2.05), q(-240, B, 1.5))}" fill="#5fe0d2" opacity=".28"/>
+    <path d="${quad(q(-W, T, far), q(W, T, far), q(W, B, far), q(-W, B, far))}" fill="#fff0cc"/><circle cx="600" cy="440" r="250" fill="url(#cg)"/>
+    <path d="M588 512h24l110 388H478z" fill="url(#cs)"/>
+    <g transform="translate(578 392)" fill="#140207"><circle cx="22" cy="12" r="11"/><path d="M6 28q16-9 32 0l5 46-7 1-2 49H24l-2-40-2 40H10L8 75l-7-1z"/></g>`);
+}
+
+/* Thaw */
+function birch() {
+  const r = rnd(41);
+  const trunk = (x, w, dark, lean = 0) => { let m = ''; const n = w > 40 ? 26 : 12; for (let i = 0; i < n; i++) { const y = r() * 1000, l = w * (.2 + r() * .55), s = r() > .5; const x0 = x + (s ? w - l : 0) + lean * (y / 1000); m += `<path d="M${x0.toFixed(0)} ${y.toFixed(0)}q${(l / 2).toFixed(0)} ${(4 + r() * 10).toFixed(0)} ${l.toFixed(0)} ${(r() * 6 - 3).toFixed(0)}l0 ${(3 + r() * w * .12).toFixed(0)}q${(-l / 2).toFixed(0)} 4 ${(-l).toFixed(0)} 0z"/>`; }
+    return `<path d="M${x} -10h${w}L${x + w + lean + w * .14} 1010H${x + lean - w * .14}z" fill="url(#${dark ? 'bd' : 'bl'})"/><g fill="${dark ? '#13253a' : '#1a2b3f'}">${m}</g>`; };
+  return wrap(1850, 1000, `<defs>${lin('bs', [[0, '#5f8fb4'], [.6, '#a9cadb'], [1, '#dcebee']])}${lin('bg', [[0, '#e4f0f2'], [.4, '#b4d0de'], [1, '#6f9dbd']])}${lin('bl', [[0, '#7fa0b6'], [.22, '#f3f8f7'], [.6, '#d3e2e7'], [1, '#6787a1']], 1, 0)}${lin('bd', [[0, '#4d7391'], [.3, '#a5c1cf'], [1, '#4a6d8b']], 1, 0)}${blur('bb', 5)}</defs>
+    <rect width="1850" height="1000" fill="url(#bs)"/>
+    <g fill="#86abc3" opacity=".7">${many(60, () => { const x = r() * 1850, w = 5 + r() * 12; return `<rect x="${x.toFixed(0)}" y="0" width="${w.toFixed(0)}" height="${(600 + r() * 40).toFixed(0)}"/>`; })}</g>
+    <path d="M0 620Q500 580 940 616T1850 590V1000H0z" fill="url(#bg)"/>
+    <g opacity=".85">${many(13, (i) => trunk(40 + i * 146 + r() * 60, 20 + r() * 12, true, r() * 16 - 8))}</g>
+    <path d="M0 760Q420 660 900 736T1850 700V1000H0z" fill="url(#bg)"/>
+    <g fill="#5e8fb2" opacity=".75">${many(17, (i) => `<ellipse cx="${1098 + i * 13 + (i % 2) * 16}" cy="${760 + i * i * .82}" rx="${6 + i * .7}" ry="${2.5 + i * .42}"/>`)}</g>
+    <g transform="translate(1052 612)"><path d="M24 140L-150 190L-130 196L52 146z" fill="#4f83aa" opacity=".6"/><path d="M14 104h13v44H14zM36 104h13v44H36z" fill="#1c2434"/><path d="M8 52q24-16 47 0l9 62H-1z" fill="#d6202a"/><path d="M8 52q-14 22-12 44l9 2 8-30z" fill="#a9121f"/><circle cx="32" cy="28" r="21" fill="#d6202a"/><circle cx="26" cy="31" r="12" fill="#f0c9ae"/></g>
+    <g transform="translate(930 712)" fill="#1c2434"><path d="M0 14q8-10 34-6l26-2 10-14 6 10 12 4-3 7-14 3-8 14-2 24h-6l-2-20-28 2-6 20h-6l1-24-8-8q-10-8-12-20z"/></g>
+    ${trunk(120, 96, false, -20)}${trunk(396, 62, false, 14)}${trunk(1380, 74, false, -10)}<g filter="url(#bb)">${trunk(1610, 168, false, 26)}</g>
+    <g fill="#fff">${many(110, () => `<circle cx="${(r() * 1850).toFixed(0)}" cy="${(r() * 1000).toFixed(0)}" r="${(1.5 + r() * 5).toFixed(1)}" opacity="${(.35 + r() * .6).toFixed(2)}"/>`)}</g>`);
+}
+
+/* Small Hours: a face at a tram window. */
+function tram() {
+  const r = rnd(23), hue = ['#ff3d8b', '#ff8a3d', '#7d5bff', '#2fd6c3', '#ffd166', '#ff3d8b'];
+  const face = 'M1180 1010C1190 900 1168 860 1090 852C1030 846 984 852 966 826C954 808 964 790 958 774C954 764 940 760 942 748C944 738 952 734 950 726C946 718 934 714 936 702C938 690 952 682 950 670C946 654 906 648 902 630C900 614 936 574 950 536C958 512 950 494 954 470C960 420 978 372 1016 330C1080 262 1180 232 1290 246C1420 262 1510 350 1520 470C1528 570 1480 640 1450 700C1430 744 1436 800 1480 840C1560 890 1700 900 1790 1010z';
+  return wrap(2390, 1000, `<defs>${lin('ts', [[0, '#0a0620'], [.5, '#2a0d47'], [1, '#0c0a2a']])}${lin('tf', [[0, '#3a0f3f'], [.3, '#14071f'], [1, '#07040f']], 1, 0)}${blur('tb', 7)}${blur('tc', 80)}${blur('td', 3)}<clipPath id="tk"><path d="${face}"/></clipPath>${lin('tw', [[0, '#1a1030'], [1, '#05030c']])}</defs>
+    <rect width="2390" height="1000" fill="url(#ts)"/>
+    <g filter="url(#tc)"><ellipse cx="560" cy="620" rx="420" ry="190" fill="#c21e6b"/><ellipse cx="1840" cy="430" rx="330" ry="200" fill="#1a7f8a"/><ellipse cx="250" cy="300" rx="260" ry="130" fill="#4a2bb0"/></g>
+    <g filter="url(#td)">${many(46, (i) => { const x = r() * 2390, y = 180 + r() * 640, z = 18 + r() * 62; return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${z.toFixed(0)}" fill="${hue[i % 6]}" opacity="${(.16 + r() * .46).toFixed(2)}"/>`; })}</g>
+    <path d="M0 0h2390v96H0z" fill="url(#tw)"/><path d="M0 900h2390v100H0z" fill="#07040f"/><path d="M0 898h2390" stroke="#ff5d9e" stroke-width="3" opacity=".5"/><path d="M2060 0h86v1000h-86z" fill="#07040f"/><path d="M2060 96v804" stroke="#36d6c6" stroke-width="4" opacity=".7"/>
+    <path d="${face}" fill="url(#tf)"/>
+    <g clip-path="url(#tk)"><path d="${face}" fill="none" stroke="#ff3d8b" stroke-width="58" opacity=".5" filter="url(#tb)"/><path d="${face}" fill="none" stroke="#ffb07a" stroke-width="13" filter="url(#td)"/><path d="M1290 246C1420 262 1510 350 1520 470C1528 570 1480 640 1450 700C1430 744 1436 800 1480 840C1560 890 1700 900 1790 1010" fill="none" stroke="#2fe0cf" stroke-width="22" filter="url(#td)"/>
+      <path d="M1000 494q36-26 84-4" fill="none" stroke="#ff7aa8" stroke-width="7" stroke-linecap="round" opacity=".75"/><path d="M992 562q34 22 78-2M996 566l-14 12M1010 572l-10 15M1026 575l-6 15" fill="none" stroke="#ff9ab4" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="M1020 338C1120 420 1230 460 1262 560C1290 660 1250 760 1300 850C1420 830 1520 720 1530 480C1520 330 1400 220 1240 240z" fill="#040209" opacity=".9"/></g>
+    <g fill="none" stroke="#3a1a4a" stroke-width="4" opacity=".8" clip-path="url(#tk)">${many(9, (i) => `<path d="M${1060 + i * 34} ${330 - i * 8}C${1200 + i * 30} ${400 - i * 6} ${1300 + i * 22} ${500 - i * 4} ${1310 + i * 20} ${720 - i * 20}"/>`)}</g>
+    <g>${many(120, () => { const x = r() * 2050, y = 100 + r() * 780, z = 1.6 + r() * 6; return `<g opacity="${(.4 + r() * .5).toFixed(2)}"><ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${z.toFixed(1)}" ry="${(z * 1.25).toFixed(1)}" fill="#ffd9ec" opacity=".35"/><circle cx="${(x - z * .3).toFixed(1)}" cy="${(y + z * .4).toFixed(1)}" r="${(z * .35).toFixed(1)}" fill="#fff"/></g>`; })}</g>
+    <g stroke="#ffd9ec" stroke-width="3" opacity=".28" stroke-linecap="round">${many(16, () => { const x = r() * 2040, y = 110 + r() * 480; return `<path d="M${x.toFixed(0)} ${y.toFixed(0)}l${(r() * 10 - 5).toFixed(0)} ${(60 + r() * 200).toFixed(0)}"/>`; })}</g>`);
+}
+
+/* The grading room, seen from the back row. */
+function suite() {
+  const seat = (x) => `<g transform="translate(${x} 470)"><path d="M0 330V120Q0 60 60 56h90q60 4 60 64v210z" fill="#0b0c0f"/><path d="M14 330V126Q14 74 62 70h86q48 4 48 56" fill="none" stroke="#2c313b" stroke-width="3"/></g>`;
+  const head = (x, y, w = 1) => `<g transform="translate(${x} ${y}) scale(${w} 1)" fill="#050608"><path d="M-46 0c0-60 92-60 92 0c2 42-16 66-20 76h-52c-4-10-22-34-20-76z"/><path d="M-110 190c0-80 40-108 84-114h52c44 6 84 34 84 114z"/></g>`;
+  return wrap(1900, 800, `<defs>${rad('sg', [[0, '#e0752f', .5], [1, '#e0752f', 0]])}${lin('sd', [[0, '#1b1d22'], [1, '#08090b']])}</defs><rect width="1900" height="800" fill="#08090b"/>
+    <path d="M0 0L330 90V560L0 760zM1900 0L1570 90V560L1900 760z" fill="#0e0f13"/>${many(5, (i) => `<path d="M${60 + i * 58} ${20 + i * 16}V${724 - i * 36}M${1840 - i * 58} ${20 + i * 16}V${724 - i * 36}" stroke="#1d2027" stroke-width="3"/>`)}
+    <ellipse cx="950" cy="330" rx="900" ry="430" fill="url(#sg)"/><svg x="400" y="100" width="1100" height="460" viewBox="0 0 2390 1000">${dune().replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/(id="|url\(#)d/g, '$1sd')}</svg>
+    <path d="M330 640h1240l130 160H200z" fill="url(#sd)"/><path d="M330 640h1240" stroke="#c96a30" stroke-width="3" opacity=".7"/>
+    ${[690, 1210].map((x, i) => `<g transform="translate(${x} 590)"><rect x="-120" y="-90" width="240" height="140" rx="4" fill="#050608" stroke="#2c313b" stroke-width="3"/>${i ? `<path d="M-104-10${many(24, (j) => `L${-104 + j * 9} ${(-10 - 46 * Math.exp(-((j - 9) ** 2) / 24) - 26 * Math.exp(-((j - 18) ** 2) / 10)).toFixed(0)}`)}L104 34H-104z" fill="#d9703a" opacity=".8"/>` : `<circle cx="0" cy="-20" r="54" fill="none" stroke="#3a4250" stroke-width="2"/><path d="M0-20L-6-56Q26-66 34-40Q20-22 0-20zM0-20l-30 14l10 12z" fill="#ffb066"/><path d="M-54-20H54M0-74V34" stroke="#3a4250"/>`}</g>`).join('')}
+    ${[830, 950, 1070].map((x, i) => `<g><ellipse cx="${x}" cy="694" rx="52" ry="24" fill="#111318" stroke="#3a4048" stroke-width="3"/><circle cx="${x}" cy="684" r="26" fill="${['#3a1520', '#143230', '#33260f'][i]}"/><path d="M${x - 16} ${674}q14-14 28-6" stroke="#ffd6a8" stroke-width="3" fill="none"/></g>`).join('')}
+    ${head(950, 600)}${head(395, 440, .92)}${seat(290)}${seat(1400)}`);
+}
+
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const scenes = { night: () => fuel(1), day: () => fuel(0), dune, corridor, birch, tram, suite };
+$$('[data-scene]').forEach((el) => { el.innerHTML = scenes[el.dataset.scene](); });
+
+/* The wipe: left of the bar is what the camera saw. */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cut = (f, v) => { f.style.setProperty('--cut', v + '%'); const i = $('.wipe', f); i.value = v; i.setAttribute('aria-valuetext', v <= 0 ? 'all graded' : v >= 100 ? 'all as shot' : `${Math.round(v)} per cent as shot`); };
+$$('[data-frame]').forEach((f) => { const i = $('.wipe', f); cut(f, +i.getAttribute('value')); i.addEventListener('input', () => { f.touched = true; cut(f, +i.value); }); });
+const hero = $('.hero [data-frame]');
+if (!still && ui.state === 'default' && !new URLSearchParams(location.search).has('preview')) { let t0; const run = (t) => { t0 ??= t; const k = Math.min(1, Math.max(0, (t - t0 - 500) / 1500)); if (hero.touched) return; cut(hero, 100 - 50 * (1 - (1 - k) ** 4)); if (k < 1) requestAnimationFrame(run); }; cut(hero, 100); requestAnimationFrame(run); }
+
+/* The strip. Acts are [share of the film, from, to]. */
+const films = [
+  ['last-fuel', 'Last Fuel', 104, [[.12, '#c78f4e', '#7a5a3e'], [.33, '#0d2a30', '#1f5a58'], [.1, '#d8482f', '#7d1f18'], [.25, '#0a1d23', '#17474a'], [.12, '#0e3f45', '#79b8a6'], [.08, '#e6c890', '#f3e3bd']]],
+  ['dry-season', 'A Dry Season', 88, [[.2, '#cfcf9a', '#e9b45f'], [.3, '#ee8a35', '#d4581f'], [.15, '#5a141b', '#2e0912'], [.25, '#c94a1f', '#8f2618'], [.1, '#7fb0a2', '#d6dcb0']]],
+  ['room-nine', 'Room Nine', 96, [[.1, '#b39a7c', '#8d6a55'], [.35, '#a81621', '#e8382a'], [.05, '#7ff0e0', '#2aa7a4'], [.3, '#5d0d17', '#c22a24'], [.08, '#2aa7a4', '#b9fff2'], [.12, '#22040a', '#0c0204']]],
+  ['thaw', 'Thaw', 52, [[.4, '#a9cadb', '#dcebee'], [.08, '#d6202a', '#a9121f'], [.32, '#5f8fb4', '#2e5475'], [.2, '#e4f0f2', '#f4e9cf']]],
+  ['small-hours', 'Small Hours', 71, [[.15, '#1a1030', '#3a1a5c'], [.35, '#c21e6b', '#ff5d8f'], [.2, '#4a2bb0', '#20104a'], [.22, '#1a7f8a', '#2fd6c3'], [.08, '#ffb07a', '#ffe0b0']]]];
+const mix = (a, b, t, j) => '#' + [1, 3, 5].map((i) => { const x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16); return Math.max(0, Math.min(255, Math.round((x + (y - x) * t) * j))).toString(16).padStart(2, '0'); }).join('');
+const wave = rnd(5);
+$('.strip ol').innerHTML = films.map(([id, name, m, acts]) => { let s = '', n = 0; acts.forEach(([p, a, b], k) => { const len = k === acts.length - 1 ? m - n : Math.round(p * m); for (let i = 0; i < len; i++, n++) { const stray = wave() < .1 ? acts[Math.floor(wave() * acts.length)] : null; s += `<path d="M${n} 0h1.06v10h-1.06z" fill="${stray ? stray[1] : mix(a, b, i / len, .72 + wave() * .5)}"/>`; } }); return `<li style="--m:${m}"><a href="#${id}"><svg viewBox="0 0 ${m} 10" preserveAspectRatio="none" aria-hidden="true">${s}</svg><span><b>${name}</b><small>${m} min</small></span></a></li>`; }).join('');
+
+/* Booking. A look day, then ten finished minutes a day, Monday to Friday. */
+const DAY = 864e5, day0 = Date.UTC(2027, 0, 11), from = Date.UTC(2027, 1, 15), to = Date.UTC(2027, 2, 5);
+const fmt = (d, o) => new Intl.DateTimeFormat('en-AU', { timeZone: 'UTC', day: 'numeric', month: 'long', ...o }).format(d);
+const mondays = Array.from({ length: 16 }, (_, i) => day0 + i * 7 * DAY);
+$('.weeks').innerHTML = mondays.map((d) => `<i class="${d >= from && d <= to ? 'is-taken' : ''}"></i>`).join('') + ['January', 'February', 'March', 'April'].map((m) => `<span>${m}</span>`).join('');
+const form = $('form'), film = $('#film'), kind = $('#kind'), mins = $('#mins'), start = $('#start'), mail = $('#mail');
+start.innerHTML = mondays.map((d) => `<option value="${d}">${fmt(d, { weekday: 'long' })}</option>`).join('');
+const money = (n) => '$' + n.toLocaleString('en-AU');
+const plan = () => { const m = +mins.value, ok = Number.isInteger(m) && m >= 1 && m <= 400; const days = kind.value === 'short' ? 1 : ok ? Math.ceil(m / 10) + 1 : 0; const s = +start.value, end = days ? s + (days - 1 + Math.floor((days - 1) / 5) * 2) * DAY : s; return { m, ok, days, s, end, clash: days > 0 && s <= to && end >= from }; };
+const next = (p) => mondays.find((d) => { const e = d + (p.end - p.s); return d > p.s && !(d <= to && e >= from); }) ?? mondays.find((d) => d > to);
+const err = (el, html) => { el.toggleAttribute('aria-invalid', !!html); if (html) el.setAttribute('aria-invalid', 'true'); $('#e-' + el.id).innerHTML = html || ''; };
+let tried = false;
+const check = () => { const p = plan();
+  err(film, film.value.trim() ? '' : 'Give it a name. A working title will do.');
+  err(mins, p.ok || kind.value === 'short' && p.ok ? '' : 'Write the length in whole minutes, from 1 to 400.');
+  err(mail, /^\S+@\S+\.\S+$/.test(mail.value.trim()) ? '' : 'I need an email to send the dates to, like name@studio.com.');
+  clash(p); };
+const clash = (p = plan()) => { const n = next(p); err(start, p.clash ? `The room is taken from 15 February to 5 March and you need until ${fmt(p.end)}. <button type="button" data-next="${n}">Start on ${fmt(n, { weekday: 'long' })}</button>` : ''); };
+const draw = () => { const p = plan(); $('#sum').innerHTML = p.days ? `<b>${p.days === 1 ? 'One day' : p.days + ' days'}, ${money(p.days * 1400)}</b><span>${p.days === 1 ? fmt(p.s, { weekday: 'long' }) : `${fmt(p.s)} to ${fmt(p.end)}, weekends off`}</span>` : '<b>How long is it?</b><span>The days and the price show here.</span>'; tried ? check() : clash(p); };
+form.addEventListener('input', draw);
+form.addEventListener('click', (e) => { const b = e.target.closest('[data-next]'); if (b) { start.value = b.dataset.next; draw(); start.focus(); } });
+const slot = $('#slot');
+const hold = () => { const p = plan(), esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`); form.hidden = true; const d = document.createElement('div'); d.className = 'held';
+  d.innerHTML = `<p>The room is dark and yours for</p><b tabindex="-1">${esc(film.value.trim())}</b><dl><div><dt>Days</dt><dd>${p.days === 1 ? fmt(p.s, { weekday: 'long' }) : `${fmt(p.s, { weekday: 'long' })} to ${fmt(p.end, { weekday: 'long' })}`}</dd></div><div><dt>Price</dt><dd>${money(p.days * 1400)}, with GST</dd></div><div><dt>Held until</dt><dd>Monday 4 January, 6 pm</dd></div><div><dt>Reference</dt><dd>FARR 0127</dd></div></dl><p class="after">Greta will write to ${esc(mail.value.trim())} with the address for the locked cut.</p><button type="button">Change something</button>`;
+  slot.append(d); $('b', d).focus({ preventScroll: true }); $('button', d).onclick = () => { d.remove(); form.hidden = false; film.focus(); }; };
+form.addEventListener('submit', (e) => { e.preventDefault(); tried = true; draw(); const bad = $('[aria-invalid="true"]', form); if (bad) bad.focus(); else hold(); });
+
+if (ui.state === 'graded') $$('[data-frame]').forEach((f) => cut(f, 0));
+if (ui.state === 'taken') { film.value = 'The Long Paddock'; mail.value = 'post@longpaddock.example'; mins.value = 98; start.value = Date.UTC(2027, 1, 8); }
+if (ui.state === 'held') { film.value = 'The Long Paddock'; mail.value = 'post@longpaddock.example'; }
+draw(); if (ui.state === 'held') hold();
+if (['taken', 'held'].includes(ui.state)) requestAnimationFrame(() => $('#book').scrollIntoView({ behavior: 'instant' }));
+</script>
+</body>
+</html>

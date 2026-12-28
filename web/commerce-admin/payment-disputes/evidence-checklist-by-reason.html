@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence checklist by dispute reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.item { border-top: 1px solid var(--line); padding: var(--sp-4) 0; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-3); }
+.item:last-child { border-bottom: 1px solid var(--line); }
+.mk { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-field); display: grid; place-items: center; margin-top: 1px; }
+.item.ok .mk { background: var(--good); border-color: var(--good); color: var(--surface); }
+.item.no .mk { border-style: dashed; }
+.mk svg { width: 14px; height: 14px; }
+.item .c { display: grid; gap: var(--sp-3); }
+.item .tt { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.item .tt b { font-weight: var(--fw-strong); }
+.has { background: var(--surface-2); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); display: flex; gap: var(--sp-3); align-items: center; justify-content: space-between; }
+.has > span { min-width: 0; overflow-wrap: anywhere; }
+.side { position: sticky; top: var(--sp-6); }
+.barm { display: none; }
+.rev dt { font-weight: var(--fw-strong); margin-top: var(--sp-4); } .rev dt:first-child { margin-top: 0; } .rev dd { margin: var(--sp-1) 0 0; overflow-wrap: anywhere; } .rev { margin: 0; }
+@media (max-width: 860px) { .side { display: none; } .barm { display: flex; gap: var(--sp-3); align-items: center; justify-content: space-between; position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-3) 0; } .barm p { min-width: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1040px;margin-inline:auto"><div id="page" class="ui-stack ui-stack--lg"></div></main>
+<dialog class="ui-dialog ui-dialog--lg" id="rv" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">Check before you send</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="rb"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Go back</button><button class="ui-btn ui-btn--primary" id="send" disabled>Send to the bank</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), m = ui.money, S = ui.state, page = $('page');
+const text = (id, t, imp, why, v, ph) => ({ id, t, imp, why, kind: 'text', v: v || '', ph });
+const file = (id, t, imp, why, f, from) => ({ id, t, imp, why, kind: 'file', f: f || null, from });
+const R = {
+  'did-not-arrive': { n: 'Did not arrive', head: 'Daniela Moreau, order 6187', amt: 318.4, by: 'Thursday 31 December, 5 pm', say: 'I ordered two lamps on 9 December and nothing has arrived.', aim: 'Show that the parcel reached her address',
+    items: [file('track', 'Tracking that ends at her address', 3, '', { n: 'Tracking 3054 7718 2290, delivered Tue 15 Dec, 1:12 pm, Fitzroy 3065', s: .1 }, 'From the order'), file('sign', 'Signature or photo from the courier', 3, 'The courier has it. Ask for “proof of delivery” with the tracking number.', null), text('addr', 'Address she gave you', 2, '', '14 Rose Street, Fitzroy 3065. Same as the card address.'), file('talk', 'Messages after delivery', 2, 'A message in which she uses or talks about the item says a lot.', null), text('tell', 'What happened, in your words', 1, 'Two or three sentences. Dates and facts, no anger.', '', 'We sent two lamps on 10 December. The courier delivered them on 15 December.')] },
+  'did-not-pay': { n: 'Did not make this payment', head: 'Tobias Lindqvist, order 6241', amt: 64.9, by: 'Tuesday 29 December, 5 pm', say: 'I do not recognise this shop and did not buy this.', aim: 'Show that he was the one who paid',
+    items: [text('check', 'Card check at payment', 3, '', 'Security number matched. Bank code check: not asked for.'), file('before', 'Earlier orders with the same card or address', 3, 'Two older orders that nobody disputed are the best proof there is.', null), text('ip', 'Where the order was placed', 2, '', 'Geelong, Victoria. Phone, Friday 4 December, 7:48 pm.'), file('use', 'Proof that he has the item', 2, 'A photo, a review, a message about it.', null), text('tell', 'What happened, in your words', 1, 'Two or three sentences.', '', 'The order was placed from the address on the card.')] },
+  'not-as-described': { n: 'Not as described', head: 'Okafor and Daughters, order 6203', amt: 1245, by: 'Wednesday 6 January, 5 pm', say: 'The tables are pine. The page says oak.', aim: 'Show that they got what the page promised',
+    items: [file('page', 'The product page as it was on the day', 3, '', { n: 'Side table “Marlow”, page saved on 18 Dec 2026.pdf', s: .6 }, 'From the order'), file('photo', 'Photos of the item before packing', 3, 'Show the material and the label.', null), text('policy', 'Your return rules, and where they saw them', 2, '', 'Return within 30 days. Link beside the Pay button, ticked at 4:02 pm.'), file('talk', 'Messages about the problem', 2, 'Also what you offered to put it right.', { n: 'Emails 21 to 23 December.pdf', s: .3 }, 'From your inbox'), text('tell', 'What happened, in your words', 1, 'Two or three sentences.', '', 'The page says oak veneer on pine.')] }
+};
+let key = R[S] ? S : 'did-not-arrive', c = R[key];
+const MAX = 4.5, big = x => x.f && x.f.s > MAX;
+const okay = i => i.kind === 'file' ? !!i.f && !big(i) : !!i.v.trim();
+const size = () => c.items.reduce((s, i) => s + (i.f ? i.f.s : 0), 0);
+const IMP = { 3: 'Counts most', 2: '', 1: '' };
+function item(i) {
+  const st = okay(i) ? 'ok' : i.none ? 'no' : '';
+  return `<li class="item ${st}" id="it-${i.id}"><span class="mk">${st === 'ok' ? ui.icon('check', 'sm') : st === 'no' ? ui.icon('minus', 'sm') : ''}</span><div class="c"><div><div class="tt">${i.kind === 'text' ? `<label for="t-${i.id}"><b>${i.t}</b></label>` : `<b>${i.t}</b>`}${IMP[i.imp] ? `<span class="ui-badge ui-badge--accent">${IMP[i.imp]}</span>` : ''}${st === 'no' ? '<span class="ui-small ui-muted">You do not have this</span>' : ''}</div>${i.why && !i.f && !i.none ? `<p class="ui-small ui-muted">${i.why}</p>` : ''}</div>
+  ${i.kind === 'text' ? `<textarea class="ui-textarea" id="t-${i.id}" rows="2" placeholder="${i.ph ? 'Such as: ' + i.ph : ''}">${ui.escape(i.v)}</textarea>` : i.f ? `<div class="has"><span>${ui.escape(i.f.n)}<br><small class="ui-small ui-muted">${i.from && i.f.s <= .6 ? i.from : i.f.s.toFixed(1) + ' MB'}</small></span><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-rm="${i.id}">Remove</button></div>${big(i) ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Too big. All files together may be ${MAX} MB. Save it as a smaller PDF, or add only the page that matters.</span></p>` : ''}` : i.none ? `<div><button class="ui-btn ui-btn--sm" type="button" data-un="${i.id}">I found it</button></div>` : `<div class="ui-row ui-row--wrap"><label class="ui-btn ui-btn--sm" style="position:relative">${ui.icon('upload', 'sm')}Add file<input type="file" class="ui-sr" data-file="${i.id}" accept=".pdf,.png,.jpg" aria-label="Add file: ${i.t}"></label><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-none="${i.id}">I do not have this</button></div>`}</div></li>`;
+}
+function redo(id, sel) { const i = c.items.find(x => x.id === id), t = document.createElement('template'); t.innerHTML = item(i); $("it-" + id).replaceWith(t.content); prog(); const f = $("it-" + id).querySelector(sel || 'button, input'); if (f) f.focus(); }
+function prog() {
+  const n = c.items.filter(okay).length, top = c.items.filter(i => i.imp === 3), tn = top.filter(okay).length, stop = c.items.some(big) || size() > MAX;
+  const word = tn === top.length ? 'You have both proofs that count most.' : tn ? 'One of the two proofs that count most is missing.' : 'Both proofs that count most are missing.';
+  page.querySelectorAll('[data-n]').forEach(e => e.textContent = `${n} of ${c.items.length} ready`);
+  page.querySelectorAll('[data-w]').forEach(e => e.textContent = word);
+  page.querySelectorAll('progress').forEach(e => e.value = n);
+  page.querySelectorAll('[data-go]').forEach(b => { b.toggleAttribute('disabled', !n || stop); });
+}
+function form() {
+  page.innerHTML = `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Disputes</a></li><li aria-current="page">${c.head}</li></ol></nav><div class="ui-pagehead__title"><h1>${c.aim}</h1></div><p class="ui-pagehead__lead">${c.head}, ${m(c.amt)}. The bank gave the reason “${c.n.toLowerCase()}”.</p></header>
+  <div class="ui-with-aside"><section aria-label="Proof"><ol style="list-style:none;margin:0;padding:0">${c.items.map(item).join('')}</ol>
+    <div class="barm"><p class="ui-small"><b data-n></b><br><span class="ui-muted">Due ${c.by.split(',')[0].replace(/^(...)\w*/, '$1').replace('December', 'Dec').replace('January', 'Jan')}</span></p><button class="ui-btn ui-btn--primary" data-go>Check and send</button></div></section>
+  <aside class="ui-aside"><div class="side ui-stack"><div><p class="ui-small ui-muted">Send by</p><p><b>${c.by}</b></p></div><div><p class="ui-small ui-muted">The customer wrote</p><p>${c.say}</p></div><div class="ui-stack ui-stack--sm"><p><b data-n></b></p><progress class="ui-progress" max="${c.items.length}" value="0" aria-label="Proof ready"></progress><p class="ui-small ui-muted" data-w aria-live="polite"></p></div><button class="ui-btn ui-btn--primary ui-btn--block" data-go>Check and send</button><p class="ui-small ui-muted">Saved as you go. You can send once.</p></div></aside></div>`;
+  prog();
+}
+page.addEventListener('click', e => {
+  const b = e.target.closest('button, a'); if (!b) return; const d = b.dataset, g = id => c.items.find(i => i.id === id);
+  if (d.rm) { const i = g(d.rm), f = i.f; i.f = null; redo(i.id); ui.toast('File removed', { action: 'Undo', onAction() { i.f = f; redo(i.id); } }); }
+  if (d.none) { g(d.none).none = true; redo(d.none); }
+  if (d.un) { g(d.un).none = false; redo(d.un, 'input'); }
+  if ('go' in d) review(b);
+  if (b.hash === '#x') { e.preventDefault(); ui.toast('This goes back to all disputes. Your draft is kept.'); }
+});
+page.addEventListener('input', e => { if (!e.target.matches('textarea')) return; const id = e.target.id.slice(2), i = c.items.find(x => x.id === id), was = okay(i); i.v = e.target.value; if (okay(i) !== was) { const li = $("it-" + id); li.classList.toggle('ok', okay(i)); li.querySelector('.mk').innerHTML = okay(i) ? ui.icon('check', 'sm') : ''; prog(); } });
+page.addEventListener('change', e => { const id = e.target.dataset.file, f = e.target.files && e.target.files[0]; if (!id || !f) return; c.items.find(i => i.id === id).f = { n: f.name, s: Math.max(.1, f.size / 1048576) }; redo(id); });
+function review(by) {
+  const miss = c.items.filter(i => i.imp === 3 && !okay(i));
+  $('rb').innerHTML = `${miss.length ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Missing: ${miss.map(i => i.t.toLowerCase()).join(', ')}</p><p>Without it the bank often decides for the customer. You have until ${c.by}.</p></div></div>` : ''}<dl class="rev">${c.items.filter(okay).map(i => `<dt>${i.t}</dt><dd>${ui.escape(i.kind === 'file' ? i.f.n : i.v)}</dd>`).join('')}</dl><label class="ui-choice"><input class="ui-check" type="checkbox" id="sure"><span>I have checked this. I know it can be sent only once.</span></label>`;
+  $('send').disabled = true; $('sure').onchange = e => $('send').disabled = !e.target.checked; ui.open('rv', by);
+}
+$('send').onclick = () => { const b = $('send'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.close('rv'); sent(); }, 700); };
+function sent() { const n = c.items.filter(okay).length; page.innerHTML = `<header class="ui-stack ui-stack--sm"><p class="ui-muted">${c.head}</p><h1 class="ui-title" id="h" tabindex="-1" style="outline:none">Sent to the bank with ${n} proofs</h1><p>The bank decides by about the end of March 2027. We email you the result. If you win, ${m(c.amt + 25)} comes back, with the fee.</p></header><ol class="ui-timeline"><li class="is-done"><span>Answer sent</span><time>Today, 9:41 am</time></li><li class="is-now"><b>With the customer's bank</b><time>Up to 3 months</time></li><li class="is-next"><span>Decision</span></li></ol><div><button class="ui-btn" id="dl">${ui.icon('download')}Keep a copy</button></div>`; setTimeout(() => $('h').focus()); $('dl').onclick = () => ui.toast('PDF of your answer is ready', { kind: 'good' }); }
+if (S === 'file-too-big') c.items[1].f = { n: 'Courier proof scan, 14 pages.pdf', s: 11.2 };
+if (S === 'ready' || S === 'check' || S === 'sent') { c.items[1].f = { n: 'Proof of delivery, signed D Moreau.pdf', s: .4 }; c.items[3].f = { n: 'Email 16 December, which bulb fits.pdf', s: .2 }; c.items[4].v = 'We sent two lamps on 10 December. The courier delivered them on 15 December and she signed. On 16 December she asked which bulb fits.'; }
+S === 'sent' ? sent() : form();
+if (S === 'check') addEventListener('load', () => review(page.querySelector('[data-go]')));
+</script>
+</body>
+</html>

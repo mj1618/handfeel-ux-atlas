@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settle a dispute by message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; }
+.talk { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); }
+.msg { max-width: 82%; display: grid; gap: var(--sp-1); justify-self: start; }
+.msg .b { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-3) var(--sp-4); }
+.msg.me { justify-self: end; } .msg.me .b { background: var(--wash-accent); }
+.msg small { font-size: var(--fs-13); color: var(--text-muted); } .msg.me small { text-align: right; }
+.sys { justify-self: center; text-align: center; font-size: var(--fs-13); color: var(--text-muted); }
+.offer { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-3) var(--sp-4); background: var(--surface); }
+.reply { display: grid; gap: var(--sp-3); border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+.side { position: sticky; top: var(--sp-6); }
+.do { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); counter-reset: s; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; gap: var(--sp-5); } .side { position: static; order: -1; } .msg { max-width: 92%; } .steps { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1000px;margin-inline:auto"><div id="page" class="ui-stack ui-stack--lg"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="of"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Make an offer</h2></div><div class="ui-dialog__body ui-stack">
+  <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Offer"><label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="new" checked><span class="ui-choice__text"><span>Send the lamps again</span><span class="ui-small ui-muted">Free, 2 in stock, there by Tuesday 5 January</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="part"><span class="ui-choice__text"><span>Give part of the money back</span><span class="ui-small ui-muted">Paid when the dispute is closed</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="o" value="credit"><span class="ui-choice__text"><span>Store credit for $318.40</span><span class="ui-small ui-muted">Works when the dispute is closed</span></span></label></div>
+  <div class="ui-field" id="pf" hidden><label class="ui-label" for="pa">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pa" inputmode="decimal" value="80.00"></div><p class="ui-error" id="pe" hidden><i data-ui-icon="alert sm"></i><span>From $1.00 to $318.39</span></p></div>
+  <div class="ui-alert ui-alert--info"><i data-ui-icon="info"></i><div class="ui-alert__body"><p>We hold the offer until the bank closes the dispute. Paying now could cost you the money twice.</p></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="os">Send offer</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, m = ui.money, page = $('page');
+const T = [{ sys: 'Dispute opened by her bank on Tuesday 22 December: did not arrive' }, { me: 1, t: 'Hello Daniela, your bank tells us that the two lamps did not arrive. The courier says they were signed for on 15 December. On 16 December you asked us which bulb fits. Could this be a mix-up?', d: 'Wed 23 Dec, 10:12 am' }];
+const her = { t: 'Oh no, I am so sorry. I did not know the name on my card statement and mixed it up with another shop. The lamps are here. What do I do now?', d: 'Today, 8:52 am' };
+let stage = { 'no-answer': 'wait', withdrawn: 'said', 'letter-added': 'letter', sent: 'sent' }[S] || 'talk';
+if (stage !== 'wait') T.push(her);
+const ASK = 'No problem at all. Please call your bank, say that the lamps have arrived, and ask them to withdraw the dispute. Then send us their letter that says so. A photo of it is fine.';
+if (['said', 'letter', 'sent'].includes(stage)) T.push({ me: 1, t: ASK, d: 'Today, 9:05 am' }, { t: 'Done. The bank says they have closed it and will send me a letter.', d: 'Today, 9:38 am' });
+if (['letter', 'sent'].includes(stage)) T.push({ t: 'Here is the letter.', f: 'Withdrawal letter, dispute 6187.jpg', d: 'Today, 11:20 am' });
+const line = x => x.sys ? `<li class="sys">${x.sys}</li>` : `<li class="msg${x.me ? ' me' : ''}"><div class="${x.o ? 'offer' : 'b'}">${x.o ? `<b>Offer</b><br>` : ''}${ui.escape(x.t)}${x.f ? `<p style="margin-top:var(--sp-2)" class="ui-row">${ui.icon('image')}<span>${x.f}</span></p>` : ''}</div><small>${x.me ? 'You' : 'Daniela'}, ${x.d}</small></li>`;
+const NOW = { talk: ['Ask her to withdraw it at her bank', 'Only the person who opened a dispute can withdraw it.'], wait: ['Wait for her until Wednesday', 'She has not answered for 5 days. Keep the proof ready: talking does not move the date.'], said: ['Wait for the letter of the bank', 'Her word is not enough. Without the letter the bank can still decide against you.'], letter: ['Send the letter to the bank', 'It is the strongest proof there is. The money comes back in 30 to 90 days.'] };
+function draw(focus) {
+  const n = NOW[stage];
+  page.innerHTML = stage === 'sent' ? `<header class="ui-stack ui-stack--sm"><p class="ui-muted">Dispute on order 6187</p><h1 class="ui-title" id="h" tabindex="-1" style="outline:none">Withdrawal letter sent to the bank</h1><p>The bank confirms it in 30 to 90 days. Then ${m(318.4)} comes back to you. The ${m(25)} fee comes back too if the bank counts it as won.</p></header><p class="ui-small ui-muted">Do not refund Daniela for this order. She has her lamps, and you would lose the money twice.</p><div><button class="ui-btn" id="conv">Back to the messages</button></div>`
+  : `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Disputes</a></li><li aria-current="page">Order 6187</li></ol></nav><div class="ui-pagehead__title"><h1>Settle with Daniela Moreau</h1></div><p class="ui-pagehead__lead">${m(318.4)}, 2 table lamps. She told her bank that they did not arrive.</p></header>
+  <div class="wrap"><section aria-label="Messages" class="ui-stack ui-stack--lg"><ul class="talk" id="talk">${T.map(line).join('')}</ul>
+   <form class="reply" id="rf"><div class="ui-field"><label class="ui-label" for="tx">Message to Daniela</label><textarea class="ui-textarea" id="tx" rows="3" placeholder="She gets it by email and can answer there"></textarea></div><div class="ui-spread"><div class="ui-row ui-row--wrap">${stage === 'talk' ? '<button class="ui-btn ui-btn--sm" type="button" id="how">Write how to withdraw</button>' : ''}<button class="ui-btn ui-btn--sm" type="button" id="offer">Make an offer</button></div><button class="ui-btn${stage === 'letter' ? '' : ' ui-btn--primary'}">Send message</button></div></form></section>
+  <aside class="side ui-stack ui-stack--lg"><div class="ui-alert ${stage === 'letter' ? '' : 'ui-alert--warn'}">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Thursday 31 December, 5 pm</p><p>The bank wants your answer by then, also if you two agree.</p></div></div>
+   <div class="ui-stack ui-stack--sm"><p class="ui-small ui-muted">Next</p><p><b>${n[0]}</b></p><p class="ui-small ui-muted">${n[1]}</p></div>
+   ${stage === 'letter' ? '<button class="ui-btn ui-btn--primary ui-btn--block" id="send">Send the letter to the bank</button>' : `<div class="ui-stack ui-stack--sm"><label class="ui-btn ui-btn--block">${ui.icon('upload')}Add the withdrawal letter<input type="file" class="ui-sr" id="lf" accept=".pdf,.png,.jpg" aria-label="Add the withdrawal letter"></label><button class="ui-btn ui-btn--ghost ui-btn--block" id="fight">Send proof instead</button></div>`}
+   <ol class="ui-timeline steps"><li class="is-done"><span>Write to the customer</span></li><li class="${stage === 'talk' || stage === 'wait' ? 'is-now' : 'is-done'}"><span>She asks her bank to withdraw</span></li><li class="${stage === 'said' ? 'is-now' : stage === 'letter' ? 'is-done' : 'is-next'}"><span>Letter from her bank</span></li><li class="${stage === 'letter' ? 'is-now' : 'is-next'}"><span>You send the letter</span></li></ol></aside></div>`;
+  if (stage === 'sent') { if (focus) $('h').focus(); $('conv').onclick = () => { stage = 'letter'; draw(); $('send').replaceWith(Object.assign(document.createElement('p'), { className: 'ui-small', textContent: 'Letter sent today, 11:24 am.' })); }; return; }
+  const add = x => { T.push({ me: 1, d: 'Just now', ...x }); $('talk').insertAdjacentHTML('beforeend', line(T.at(-1))); $('talk').lastChild.scrollIntoView({ block: 'nearest' }); ui.say('Message sent'); };
+  $('rf').onsubmit = e => { e.preventDefault(); const t = $('tx').value.trim(); if (!t) { $('tx').focus(); return; } add({ t }); ui.write($('tx'), ''); $('tx').focus(); };
+  if ($('how')) $('how').onclick = () => { ui.write($('tx'), ASK); $('tx').focus(); };
+  $('offer').onclick = e => ui.open('of', e.currentTarget);
+  $('os').onclick = () => { const o = document.querySelector('[name=o]:checked').value, v = +$('pa').value.replace(/[$,\s]/g, ''); if (o === 'part' && !(v >= 1 && v < 318.4)) { $('pe').hidden = false; $('pa').setAttribute('aria-invalid', 'true'); $('pa').focus(); return; } ui.close('of'); add({ o: 1, t: { new: 'We send the two lamps again, free. You withdraw the dispute.', part: `We give you ${m(v)} back. You keep the lamps and withdraw the dispute.`, credit: `Store credit for ${m(318.4)}. You withdraw the dispute.` }[o] }); ui.toast('Offer sent. Nothing is paid until the dispute is closed', { ms: 8000 }); };
+  if ($('lf')) $('lf').onchange = e => { const f = e.target.files[0]; if (!f) return; T.push({ sys: 'You added ' + ui.escape(f.name) }); stage = 'letter'; draw(); $('send').focus(); };
+  if ($('send')) $('send').onclick = e => { const b = e.currentTarget; if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { stage = 'sent'; draw(true); ui.settle(page); }, 700); };
+  if ($('fight')) $('fight').onclick = () => ui.toast('This opens the proof list. The messages are added to it.');
+}
+document.querySelectorAll('[name=o]').forEach(r => r.onchange = () => $('pf').hidden = document.querySelector('[name=o]:checked').value !== 'part');
+$('pa').addEventListener('input', () => { $('pe').hidden = true; $('pa').removeAttribute('aria-invalid'); });
+page.addEventListener('click', e => { if (e.target.closest('.ui-crumbs a')) { e.preventDefault(); ui.toast('This goes back to all disputes'); } });
+draw();
+</script>
+</body>
+</html>

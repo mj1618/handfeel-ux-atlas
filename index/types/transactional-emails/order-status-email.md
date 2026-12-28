@@ -87,6 +87,7 @@ Same order. The stages stay a table with three columns: Done or Now, the stage, 
 - watch: The hours left and the stage, at a glance. See [Order tracking on a watch](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/component.json): One order fills the screen: minutes left in a ring of steps. Turn the crown for the next, answer a delay with a tap. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/status-trackers-on-watch/)
 - home: The arrival time on a screen in the hall. See [What is coming, on a smart display](https://mj1618.github.io/handfeel-ui-library/components/home/status-trackers-on-home/component.json): Everything the house waits for on one line of time. Read the next from across the room, or ask about any. [Demo](https://mj1618.github.io/handfeel-ui-library/components/home/status-trackers-on-home/)
 - web page: The page behind the button, always up to date. See [Milestone tracker with dates](https://mj1618.github.io/handfeel-ui-library/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
+- Equivalent to [Status-first order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/status-first-order.md) in Order detail pages: The arrival day is the page title, with the steps under it. Items and sums come below.
 
 ## Also consider
 

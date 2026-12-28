@@ -84,6 +84,7 @@ The same. The filters take the full width and the line of text has room for two 
 - [New version available prompt](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/newer-version-waiting.md) in Offline, sync and live presence: A small card says a new version is ready; you reload when it suits you.
 - [Optimistic update](https://mj1618.github.io/handfeel-ui-library/index/types/loading/optimistic-update.md): Your change shows at once, with a small mark if saving takes a while.
 - Alternative to [Progressive loading](https://mj1618.github.io/handfeel-ui-library/index/types/loading/piece-by-piece.md): Each part of the page appears as soon as it is ready, without waiting for the rest.
+- Alternative to [Updated 4 minutes ago, with refresh](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/updated-ago-with-refresh.md) in Last updated and content freshness: The age of the figures counts up beside a Refresh button.
 - Alternative to [Show new updates button](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/show-new-updates.md) in Offline, sync and live presence: The list stays still. “Show 7 updates” brings in what others changed, and marks it.
 
 ## Tested by agents, not by people

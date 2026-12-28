@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotate: arrows, boxes, text and cover-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); } .defs { position: absolute; }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) 304px; grid-template-areas: "top top" "stage side" "foot foot"; }
+  .ed__top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); } .ed__top > div { flex: 1; min-width: 0; } .ed__top h1 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; } .ed__top p { margin: 0; overflow-wrap: anywhere; }
+  .stage { grid-area: stage; min-width: 0; background: var(--surface-2); padding: 24px; display: grid; place-items: center; align-content: center; min-height: 500px; }
+  .side { grid-area: side; min-width: 0; border-left: 1px solid var(--line); padding: 20px; display: grid; gap: 24px; align-content: start; } .side h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin: 0 0 8px; }
+  .ed__foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); } .ed__foot p { flex: 1 1 200px; margin: 0; min-width: 0; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 859px) { body { padding: 0; } .ed { border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage" "side" "foot"; } .stage { min-height: 0; padding: 16px; } .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px; } .ed__foot { position: sticky; bottom: 0; z-index: 5; border-radius: 0; } .ed__foot p { flex-basis: 100%; } .ed__foot .ui-btn { flex: 1; } }
+  .tools { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding: 6px; margin-bottom: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .tools .ui-btn[aria-pressed="true"] { background: var(--wash-accent); color: var(--accent); }
+  .board { position: relative; width: min(100%, 608px); aspect-ratio: 4 / 3; touch-action: none; } .board[data-tool]:not([data-tool="select"]) { cursor: crosshair; } .board > .pic { border-radius: 4px; } .board:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .mark { cursor: move; } .board:not([data-tool="select"]) .mark { cursor: crosshair; } .mark .hit { fill: none; stroke: transparent; stroke-width: 60; pointer-events: stroke; } .mark .area { fill: transparent; } .sel { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 12 8; }
+  .grip { position: absolute; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; background: none; touch-action: none; cursor: grab; display: grid; place-items: center; } .grip::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--on-primary); border: 2px solid var(--primary); }
+  .words { position: absolute; min-width: 180px; max-width: 70%; z-index: 3; }
+  .colours { display: flex; gap: 8px; } .colours label { position: relative; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; } .colours input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .colours i { width: 28px; height: 28px; border-radius: 50%; background: var(--c); border: 1px solid var(--line-field); display: grid; place-items: center; } .colours input:checked + i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .colours input:focus-visible + i { outline: 3px solid var(--accent); outline-offset: 5px; }
+  .marks { list-style: none; margin: 0 -8px; padding: 0; } .marks li { display: flex; align-items: center; gap: 4px; } .marks .go { flex: 1; min-width: 0; justify-content: start; font-weight: var(--fw-regular); text-align: start; } .marks .go[aria-pressed="true"] { background: var(--wash-accent); } .marks .go span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .share { display: grid; gap: 12px; justify-items: center; width: 100%; } .share .pic { width: min(100%, 608px); aspect-ratio: 4 / 3; }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><div><h1>Mark the photo</h1><p class="ui-small ui-muted">table-lamp.jpg, 4,000 × 3,000 pixels</p></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button></header>
+  <section class="stage" aria-label="Photo">
+    <div class="tools" id="tools" role="group" aria-label="Tools"></div>
+    <div class="board" id="board" tabindex="0" role="application"></div>
+    <div class="share" id="share" hidden></div>
+  </section>
+  <section class="side" aria-label="Marks">
+    <fieldset class="ui-choices" style="display:block"><legend style="margin-bottom:8px">Colour</legend><div class="colours" id="colours"></div></fieldset>
+    <div><h2>On this photo</h2><ul class="marks" id="marks"></ul><p class="ui-small ui-muted" id="none" style="margin:0">Nothing yet. Choose a tool, then drag on the photo.</p></div>
+  </section>
+  <footer class="ed__foot"><p class="ui-small ui-muted" id="note"></p><button class="ui-btn" id="reset" type="button">Remove all marks</button><button class="ui-btn ui-btn--primary" id="save" type="button">Save a copy</button></footer>
+</main>
+<script>
+/* The drawn sample photo, 1200 by 900 units for 4000 by 3000 pixels. A photo keeps its colours in every theme, so they do not come from the theme. */
+const C = { wall: [222, 214, 200], wall2: [190, 180, 164], sun: [255, 246, 224], table: [186, 138, 92], table2: [150, 104, 64], grain: [132, 88, 52], lamp: [38, 92, 104], stem: [178, 140, 74], stem2: [120, 90, 42], card: [202, 162, 114], card2: [170, 128, 82], card3: [220, 184, 138], tape: [228, 212, 180], paper: [250, 249, 246], ink: [40, 38, 36], shade: [60, 40, 24], glow: [255, 226, 160] };
+const tone = (v) => `rgb(${v})`, of = (k) => tone(C[k]);
+document.body.insertAdjacentHTML('afterbegin', `<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+<linearGradient id="g-wall" x1="0" x2="1" y2=".6"><stop offset="0" stop-color="${of('sun')}" stop-opacity=".55"/><stop offset="1" stop-color="${of('wall2')}" stop-opacity=".55"/></linearGradient>
+<linearGradient id="g-table" x2="0" y2="1"><stop offset="0" stop-color="${of('table')}"/><stop offset="1" stop-color="${of('table2')}"/></linearGradient>
+<linearGradient id="g-round" x2="1"><stop offset="0" stop-color="${of('paper')}" stop-opacity=".28"/><stop offset=".35" stop-color="${of('paper')}" stop-opacity=".06"/><stop offset="1" stop-color="${of('ink')}" stop-opacity=".42"/></linearGradient>
+<linearGradient id="g-stem" x2="1"><stop offset="0" stop-color="${of('stem')}"/><stop offset=".3" stop-color="${of('glow')}"/><stop offset="1" stop-color="${of('stem2')}"/></linearGradient>
+<g id="ph-bg"><path d="M-80-80h1360v730H-80z" style="fill:var(--ph-wall, ${of('wall')})"/><path d="M-80-80h1360v730H-80z" fill="url(#g-wall)"/><path d="M620-80h190L560 650H370zM860-80h150L760 650H610z" fill="${of('sun')}" opacity=".42"/><path d="M-80 645h1360v340H-80z" fill="url(#g-table)"/><path d="M-80 645h1360v7H-80z" fill="${of('sun')}" opacity=".35"/><path d="M-80 700q500 14 1360-4M-80 772q640-16 1360 10M-80 850q420 16 1360-6" fill="none" stroke="${of('grain')}" stroke-width="3" opacity=".35"/></g>
+<g id="ph-box"><ellipse cx="970" cy="772" rx="205" ry="20" fill="${of('shade')}" opacity=".38"/><path d="M790 500h340v270H790z" fill="${of('card')}"/><path d="M790 500l44-46h252l44 46z" fill="${of('card3')}"/><path d="M930 454h60l6 46v270h-72V500z" fill="${of('tape')}" opacity=".75"/><path d="M1092 500h38v270h-38z" fill="${of('card2')}" opacity=".55"/><path d="M818 560h196v132H818z" fill="${of('paper')}"/><g fill="${of('ink')}" font-family="Arial, sans-serif" font-size="19"><text x="830" y="586" font-weight="700">Imogen Hart</text><text x="830" y="610">14 Station Street</text><text x="830" y="633">Tel. 555 0148</text><path d="M830 648h5v32h-5zM839 648h2v32h-2zM846 648h7v32h-7zM858 648h3v32h-3zM866 648h8v32h-8zM879 648h2v32h-2zM886 648h5v32h-5zM896 648h8v32h-8zM910 648h3v32h-3zM918 648h6v32h-6zM930 648h2v32h-2zM937 648h7v32h-7z"/></g></g>
+<g id="ph-lamp-shadow"><ellipse cx="452" cy="756" rx="150" ry="17" fill="${of('shade')}" opacity=".45"/></g>
+<g id="ph-lamp"><path d="M424 420h14v310h-14z" fill="url(#g-stem)"/><circle cx="431" cy="560" r="17" fill="url(#g-stem)"/><path d="M330 742q0-34 101-36 101 2 101 36v10q-101 16-202 0z" style="fill:var(--ph-lamp, ${of('lamp')})"/><path d="M330 742q0-34 101-36 101 2 101 36v10q-101 16-202 0z" fill="url(#g-round)"/><path d="M352 196h158l66 228q-145 22-290 0z" style="fill:var(--ph-lamp, ${of('lamp')})"/><path d="M352 196h158l66 228q-145 22-290 0z" fill="url(#g-round)"/><path d="M286 424q145 22 290 0l-3-12q-142 20-284 0z" fill="${of('glow')}" opacity=".9"/><path d="M352 196h158l2 9H350z" fill="${of('glow')}" opacity=".6"/><path d="M478 716l22 12-12 5 20 9" fill="none" stroke="${of('paper')}" stroke-width="4"/></g>
+</defs></svg>`);
+/** The whole photo. The camera was held a little crooked: tilt puts that in. */
+const scene = ({ box = true, tilt = -2.4, style = '' } = {}) => `<g style="${style}" transform="rotate(${tilt} 600 450) scale(1.05) translate(-28 -22)"><use href="#ph-bg"/>${box ? '<use href="#ph-box"/>' : ''}<use href="#ph-lamp-shadow"/><use href="#ph-lamp"/></g>`;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n)), fmt = (n) => Math.round(n).toLocaleString('en');
+/** Undo and redo for the whole edit. `get` returns the state, `set` puts one back and draws it. */
+const steps = { past: [], next: [], get: null, set: null, start: '',
+  begin(get, set) { this.get = () => JSON.stringify(get()); this.set = (s) => { set(JSON.parse(s)); this.show(); }; this.last = this.start = this.get(); this.show(); },
+  mark() { const now = this.get(); if (now === this.last) return; this.past.push(this.last); this.next = []; this.last = now; this.show(); },
+  go(from, to, word) { if (!from.length) return; to.push(this.last); this.last = from.pop(); this.set(this.last); ui.say(word); },
+  undo() { this.go(this.past, this.next, 'Undone'); }, redo() { this.go(this.next, this.past, 'Done again'); },
+  reset() { if (this.last === this.start) return; this.past.push(this.last); this.next = []; this.last = this.start; this.set(this.last); },
+  show() { for (const [id, off] of [['undo', !this.past.length], ['redo', !this.next.length], ['reset', this.last === this.start]]) { const b = document.getElementById(id); if (b) { const had = document.activeElement === b; b.disabled = off; if (off && had) $('.stage [tabindex="0"], .stage button')?.focus(); } } } };
+$('#undo')?.addEventListener('click', () => steps.undo()); $('#redo')?.addEventListener('click', () => steps.redo()); $('#reset')?.addEventListener('click', () => { steps.reset(); ui.toast('Back to the original', { action: 'Undo', onAction: () => steps.undo() }); });
+addEventListener('keydown', (e) => { if (e.target.matches('textarea, input:not([type=range]):not([type=radio]):not([type=checkbox])')) return; if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); steps.redo(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); steps.undo(); } });
+/** Drag with mouse, pen or finger. `move` gets the way from the start, in pixels of the screen. */
+function dragging(el, start, move, end) { el.addEventListener('pointerdown', (e) => { if (e.button) return; const go = start(e); if (go === false) return; e.preventDefault(); el.setPointerCapture(e.pointerId); const x = e.clientX, y = e.clientY;
+  const m = (ev) => move(ev.clientX - x, ev.clientY - y, ev), u = (ev) => { el.removeEventListener('pointermove', m); el.removeEventListener('pointerup', u); el.removeEventListener('pointercancel', u); end?.(ev); };
+  el.addEventListener('pointermove', m); el.addEventListener('pointerup', u); el.addEventListener('pointercancel', u); }); }
+const svgi = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">${d}</svg>`;
+const TOOLS = [['select', 'Move', 'v', svgi('<path d="M5 3.5l10.5 6.25-4.75 1.25L8.25 15.5z" fill="none"/>')], ['arrow', 'Arrow', 'a', svgi('<path d="M4.5 15.5 15 5M8.5 5H15v6.5" fill="none"/>')], ['box', 'Box', 'r', svgi('<rect x="3.5" y="5" width="13" height="10" rx="1" fill="none"/>')], ['pen', 'Pen', 'p', ui.icon('edit')], ['text', 'Text', 't', svgi('<path d="M4.5 6V4h11v2M10 4v12M7.75 16h4.5" fill="none"/>')], ['cover', 'Cover up', 'c', svgi('<rect x="3" y="6" width="14" height="8" rx="1" fill="currentColor"/>')]];
+const COLOURS = [['red', 'Red', [214, 34, 46], 1], ['sun', 'Yellow', [255, 206, 46], 0], ['sea', 'Blue', [24, 96, 214], 1], ['pale', 'White', [255, 255, 255], 0]]; const paint = (k) => `rgb(${COLOURS.find((c) => c[0] === k)[2]})`;
+const NAME = { arrow: 'Arrow', box: 'Box', pen: 'Line', text: 'Text', cover: 'Covered part' };
+let s = { marks: [] }, tool = 'select', colour = 'red', sel = null, n = 1, saved = false;
+$('#tools').innerHTML = TOOLS.map(([id, name, key, icon]) => `<button class="ui-btn ui-btn--ghost" type="button" data-tool="${id}" data-ui-key="${key}" data-ui-tip-key="${key}" aria-pressed="false">${icon}${name}</button>`).join('');
+$('#colours').innerHTML = COLOURS.map(([id, name, v]) => `<label data-ui-tip="${name}"><input type="radio" name="colour" value="${id}" aria-label="${name}"><i style="--c:${tone(v)}"></i></label>`).join('');
+function shape(m) { const c = paint(m.c), edge = tone(C.ink); const w = 10;
+  if (m.t === 'arrow') { const a = Math.atan2(m.y2 - m.y, m.x2 - m.x), p = (d) => `${(m.x2 - 44 * Math.cos(a + d)).toFixed(1)} ${(m.y2 - 44 * Math.sin(a + d)).toFixed(1)}`, d = `M${m.x} ${m.y}L${m.x2} ${m.y2}M${p(0.5)}L${m.x2} ${m.y2}L${p(-0.5)}`; return `<path class="hit" d="${d}"/><path d="${d}" fill="none" stroke="${edge}" stroke-opacity=".35" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`; }
+  if (m.t === 'pen') { const d = `M${m.pts.map((p) => `${m.x + p[0]} ${m.y + p[1]}`).join('L')}`; return `<path class="hit" d="${d}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`; }
+  const b = bounds(m), r = `x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"`;
+  if (m.t === 'box') return `<rect class="hit" ${r}/><rect ${r} rx="6" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  if (m.t === 'cover') return `<rect ${r} fill="${edge}"/>`;
+  return `<rect ${r} rx="8" fill="${c}"/><text x="${b.x + 18}" y="${b.y + 43}" font-size="34" font-weight="600" font-family="Arial, sans-serif" fill="${COLOURS.find((k) => k[0] === m.c)[3] ? tone(C.paper) : edge}">${ui.escape(m.text)}</text>`; }
+const ctx = document.createElement('canvas').getContext('2d'); ctx.font = '600 34px Arial, sans-serif';
+function bounds(m) { if (m.t === 'text') return { x: m.x, y: m.y, w: Math.ceil(ctx.measureText(m.text).width) + 36, h: 60 }; if (m.t === 'pen') { const X = m.pts.map((p) => p[0]), Y = m.pts.map((p) => p[1]); return { x: m.x + Math.min(...X), y: m.y + Math.min(...Y), w: Math.max(...X) - Math.min(...X), h: Math.max(...Y) - Math.min(...Y) }; } return { x: Math.min(m.x, m.x2), y: Math.min(m.y, m.y2), w: Math.abs(m.x2 - m.x), h: Math.abs(m.y2 - m.y) }; }
+$('#board').innerHTML = `<svg class="pic" viewBox="0 0 1200 900" role="img" aria-label="Photo of a table lamp, and a parcel with an address label">${scene({ tilt: 0 })}<g id="layer"></g></svg><div id="grips"></div><input class="ui-input words" id="words" maxlength="40" aria-label="Text on the photo" placeholder="Write, then Enter" hidden>`;
+const one = () => s.marks.find((m) => m.id === sel);
+function draw() { const m = one(); if (!m) sel = null; $('#board').dataset.tool = tool; $('#board').setAttribute('aria-label', `Photo with ${s.marks.length} marks. ${tool === 'select' ? 'Arrow keys move the chosen mark' : `Drag, or press Enter, to add: ${TOOLS.find((t) => t[0] === tool)[1]}`}`);
+  $$('#tools [data-tool]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === tool)); $(`#colours input[value="${m && m.t !== 'cover' ? m.c : colour}"]`).checked = true;
+  const b = m && bounds(m); $('#layer').innerHTML = s.marks.map((k) => `<g class="mark" data-m="${k.id}">${shape(k)}</g>`).join('') + (m ? `<rect class="sel" x="${b.x - 14}" y="${b.y - 14}" width="${b.w + 28}" height="${b.h + 28}" rx="6" pointer-events="none"/>` : '');
+  const g = m && m.x2 !== undefined ? [['a', m.x, m.y], ['b', m.x2, m.y2]] : []; if ($$('#grips .grip').length !== g.length) $('#grips').innerHTML = g.map(([id]) => `<div class="grip" data-g="${id}"></div>`).join(''); g.forEach(([id, x, y]) => { const e = $(`#grips [data-g="${id}"]`); e.style.left = `${x / 12}%`; e.style.top = `${y / 9}%`; });
+  list(); }
+let drawn = ''; function list() { const key = JSON.stringify([s.marks.map((m) => [m.id, m.text, m.c]), sel]); if (key === drawn) return; drawn = key; const had = document.activeElement?.closest?.('#marks')?.contains(document.activeElement) && document.activeElement.dataset;
+  $('#marks').innerHTML = s.marks.map((m) => { const what = m.t === 'text' ? `“${ui.escape(m.text)}”` : m.t === 'cover' ? NAME.cover : `${COLOURS.find((c) => c[0] === m.c)[1]} ${NAME[m.t].toLowerCase()}`; return `<li><button class="ui-btn ui-btn--ghost go" type="button" data-pick="${m.id}" aria-pressed="${m.id === sel}">${TOOLS.find((t) => t[0] === m.t)[3]}<span>${what}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-drop="${m.id}" aria-label="Delete ${what}"><i data-ui-icon="trash sm"></i></button></li>`; }).join('');
+  if (had) ($(`#marks [data-pick="${had.pick ?? ''}"]`) ?? $('#marks .go') ?? $('#board')).focus(); $('#none').hidden = !!s.marks.length; const c = s.marks.filter((m) => m.t === 'cover').length; $('#note').textContent = c ? 'Covered parts are gone for good in the copy. Your original keeps them.' : 'You get a copy. The original stays as it is.'; }
+const add = (m) => { m = { id: `m${n++}`, c: colour, ...m }; s.marks.push(m); return m; };
+const done = () => { steps.mark(); };
+function pick(t) { tool = t; if (t !== 'select') sel = null; draw(); }
+$('#tools').onclick = (e) => { const b = e.target.closest('[data-tool]'); if (b) pick(b.dataset.tool); };
+$('#colours').onchange = (e) => { colour = e.target.value; const m = one(); if (m && m.t !== 'cover') { m.c = colour; done(); } draw(); };
+const drop = (id) => { s.marks = s.marks.filter((m) => m.id !== id); sel = null; draw(); done(); ui.toast('Mark deleted', { action: 'Undo', onAction: () => steps.undo() }); };
+$('#marks').onclick = (e) => { const p = e.target.closest('[data-pick]'), d = e.target.closest('[data-drop]'); if (p) { tool = 'select'; sel = p.dataset.pick; draw(); } if (d) drop(d.dataset.drop); };
+/* text is written on the spot */
+let where; function write(x, y, m) { const w = $('#words'); where = m ?? { x, y }; w.hidden = false; w.value = m?.text ?? ''; w.style.left = `${clamp(where.x / 12, 0, 60)}%`; w.style.top = `${clamp(where.y / 9, 0, 88)}%`; w.focus(); }
+function written(keep) { const w = $('#words'); if (w.hidden) return; w.hidden = true; const t = w.value.trim(); if (keep && t) { const m = where.id ? where : add({ t: 'text', x: Math.round(where.x), y: Math.round(where.y), text: t }); m.text = t; sel = m.id; tool = 'select'; done(); } draw(); }
+$('#words').onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); written(true); $('#board').focus(); } if (e.key === 'Escape') { written(false); $('#board').focus(); } }; $('#words').onblur = () => written(true); $('#words').onpointerdown = (e) => e.stopPropagation();
+let act; dragging($('#board'), (e) => { if (e.target.closest('#words')) return false; if (!$('#words').hidden) { written(true); return false; } const b = $('#board').getBoundingClientRect(), k = 1200 / b.width, x = Math.round((e.clientX - b.left) * k), y = Math.round((e.clientY - b.top) * k), g = e.target.closest('.grip'), id = e.target.closest('[data-m]')?.dataset.m; $('#board').focus({ focusVisible: false });
+  if (g) act = { how: 'grip', k, end: g.dataset.g, m: one(), from: { ...one() } };
+  else if (tool === 'select') { sel = id ?? null; draw(); const m = one(); act = m ? { how: 'move', k, m, from: { ...m } } : null; }
+  else if (tool === 'text') act = { how: 'text', x, y };
+  else { const m = add(tool === 'pen' ? { t: 'pen', x, y, pts: [[0, 0]] } : { t: tool, x, y, x2: x, y2: y }); act = { how: tool === 'pen' ? 'pen' : 'grip', k, end: 'b', m, from: { ...m }, fresh: true }; } },
+(dx, dy) => { if (!act?.m) return; const { m, from, k } = act; dx = Math.round(dx * k); dy = Math.round(dy * k); act.moved = Math.hypot(dx, dy) > 14 || act.moved; if (act.how === 'pen') m.pts.push([dx, dy]); else if (act.how === 'move') { m.x = from.x + dx; m.y = from.y + dy; if (m.x2 !== undefined) { m.x2 = from.x2 + dx; m.y2 = from.y2 + dy; } } else if (act.end === 'a') { m.x = clamp(from.x + dx, 0, 1200); m.y = clamp(from.y + dy, 0, 900); } else { m.x2 = clamp(from.x2 + dx, 0, 1200); m.y2 = clamp(from.y2 + dy, 0, 900); } draw(); },
+() => { if (!act) return; if (act.how === 'text') write(act.x, act.y); else { if (act.fresh) { if (!act.moved) { s.marks = s.marks.filter((m) => m !== act.m); draw(); ui.say('Drag to draw'); return; } sel = act.m.id; if (tool !== 'pen') tool = 'select'; draw(); } done(); } act = null; });
+$('#board').addEventListener('dblclick', () => { const m = one(); if (m?.t === 'text') write(0, 0, m); });
+$('#board').addEventListener('keydown', (e) => { if (e.target !== $('#board')) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], m = one();
+  if (d && m) { e.preventDefault(); const k = 12; if (e.shiftKey && m.x2 !== undefined) { m.x2 += d[0] * k; m.y2 += d[1] * k; } else { m.x += d[0] * k; m.y += d[1] * k; if (m.x2 !== undefined) { m.x2 += d[0] * k; m.y2 += d[1] * k; } } draw(); }
+  else if (['Delete', 'Backspace'].includes(e.key) && m) { e.preventDefault(); drop(m.id); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (tool === 'select') { if (m?.t === 'text') write(0, 0, m); } else if (tool === 'text') write(480, 420); else { const k = add(tool === 'pen' ? { t: 'pen', x: 500, y: 450, pts: [[0, 0], [60, -40], [120, 0], [180, -40]] } : { t: tool, x: 480, y: 380, x2: 720, y2: 520 }); sel = k.id; tool = 'select'; draw(); done(); ui.say(`${NAME[k.t]} added in the middle. Arrow keys move it, Shift and arrows change its size.`); } }
+  else if (e.key === 'Escape') { sel = null; tool = 'select'; draw(); } });
+$('#board').addEventListener('keyup', (e) => { if (e.key.startsWith('Arrow')) done(); });
+function copy(on) { saved = on; for (const id of ['tools', 'board']) { $(`#${id}`).hidden = on; $(`#${id}`).style.display = on ? 'none' : ''; } $('.side').inert = on; $('#share').hidden = !on; $('#reset').hidden = on; $('#share').innerHTML = on ? `<svg class="pic" viewBox="0 0 1200 900" role="img" aria-label="The copy with its marks">${scene({ tilt: 0 })}${s.marks.map(shape).join('')}</svg>` : ''; $('#save').textContent = on ? 'Back to the marks' : 'Save a copy'; $('#save').classList.toggle('ui-btn--primary', !on); if (on) { $('#undo').disabled = $('#redo').disabled = true; $('#note').textContent = 'Saved as table-lamp-marked.jpg. The original has not changed.'; } else { drawn = ''; draw(); steps.show(); } }
+$('#save').onclick = () => { copy(!saved); ui.settle($('#save')); };
+steps.begin(() => s, (x) => { s = x; draw(); });
+document.addEventListener('ui:state', () => { if (ui.state !== 'empty') { add({ t: 'arrow', x: 700, y: 560, x2: 530, y2: 706, c: 'red' }); add({ t: 'text', x: 640, y: 492, text: 'Scratch here', c: 'red' }); add({ t: 'cover', x: 808, y: 560, x2: 998, y2: 642 }); sel = 'm2'; } draw(); steps.mark(); if (ui.state === 'saved') copy(true); });
+draw();
+</script>
+</body>
+</html>

@@ -82,8 +82,8 @@ Two columns, 12 px apart, with square pictures. The stock goes under the price. 
 - tv: One row of cards at a time; the card in focus fills the screen with its details. See [Immersive Focus Rail](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/component.json): Move along a row of cards and the whole screen becomes the title you are on, with details unfolding as you rest. [Demo](https://mj1618.github.io/handfeel-ui-library/components/tv/immersive-focus-rail/)
 - watch: One item per screen or a plain list; no grid. See [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - car: A short list with large rows, because a grid takes too long to look over. See [Driving-State List](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/component.json): Browse a list that reshapes as you park, idle or drive: shorter text, fewer rows, locked typing, no lost place. [Demo](https://mj1618.github.io/handfeel-ui-library/components/car/driving-state-list/)
+- Equivalent to [Clickable card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
 - Equivalent to [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
-- Equivalent to [Project thumbnail grid](https://mj1618.github.io/handfeel-ui-library/index/types/portfolio-pages/project-thumbnail-grid.md) in Portfolio pages: All projects as pictures of one size, each opening its own page.
 
 ## Also consider
 
@@ -92,7 +92,7 @@ Two columns, 12 px apart, with square pictures. The stock goes under the price. 
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
 - [Product grid with filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
-- Alternative to [Feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-grid.md) in Feature sections: Three to six short features in equal columns: an icon, a title and one line.
+- Alternative to [Card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card.md) in Cards and containers: A box with a border and padding around a few facts that belong together.
 
 ## Tested by agents, not by people
 

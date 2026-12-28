@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relative time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > * { min-width: 0; }
+  .forms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0; }
+  .forms > div { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); }
+  .forms > div:nth-child(-n+2) { border-top: 0; }
+  .forms > div:nth-child(even):not(.wide) { border-left: 1px solid var(--line); }
+  .forms dt { margin-bottom: var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .forms dd { margin: 0; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; }
+  .forms .wide { grid-column: 1 / -1; }
+  .clock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .clock > span { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .when { min-width: 24px; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline dotted var(--text-muted) 1px; text-underline-offset: 4px; }
+  .when:hover { text-decoration-style: solid; }
+  .exact { display: grid; gap: var(--sp-1); }
+  .exact .ui-btn { margin-top: var(--sp-2); justify-self: start; }
+  .log { margin: 0; padding: 0; list-style: none; }
+  .log li { display: flex; gap: var(--sp-4); justify-content: space-between; padding: var(--sp-2) 0; border-top: 1px solid var(--line); font-size: var(--fs-14); line-height: 20px; }
+  .log li:first-child { border-top: 0; }
+  .log .when { flex: none; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .forms { grid-template-columns: minmax(0, 1fr); }
+    .forms > div { padding: var(--sp-3) var(--sp-4); border-left: 0 !important; }
+    .forms > div:nth-child(2) { border-top: 1px solid var(--line); }
+    .clock > span { width: 100%; }
+    .when { min-height: 44px; margin: -10px 0; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Relative time</h1>
+  <dl class="ui-card forms">
+    <div><dt>Under a minute</dt><dd><button type="button" class="when" data-t="-20s"></button></dd></div>
+    <div><dt>Under an hour</dt><dd><button type="button" class="when" data-t="-3m"></button></dd></div>
+    <div><dt>Under a day</dt><dd><button type="button" class="when" data-t="-2h"></button></dd></div>
+    <div><dt>The day before</dt><dd><button type="button" class="when" data-t="-25h"></button></dd></div>
+    <div><dt>Days, weeks, months</dt><dd><button type="button" class="when" data-t="-5d"></button>, <button type="button" class="when" data-t="-22d"></button>, <button type="button" class="when" data-t="-70d"></button></dd></div>
+    <div><dt>Still to come</dt><dd><button type="button" class="when" data-t="20m"></button>, <button type="button" class="when" data-t="3d"></button></dd></div>
+    <div class="wide"><dt>In a list, updated by itself. Point at a time or press it for the exact one</dt><dd><ul class="log" id="log"></ul></dd></div>
+    <div class="wide"><dt>Short form, where there is no room</dt><dd><button type="button" class="when" data-short data-t="-3m"></button> &nbsp; <button type="button" class="when" data-short data-t="-2h"></button> &nbsp; <button type="button" class="when" data-short data-t="-5d"></button> &nbsp; <button type="button" class="when" data-short data-t="-22d"></button></dd></div>
+  </dl>
+  <div class="ui-popover" id="exact" popover aria-label="Exact time"><div class="exact"><b id="exDay"></b><span id="exTime" class="ui-num"></span><button type="button" class="ui-btn ui-btn--sm" id="copy"><i data-ui-icon="copy"></i>Copy</button></div></div>
+  <div class="clock"><span id="clock"></span><button type="button" class="ui-btn ui-btn--sm" data-go="60000">1 minute later</button><button type="button" class="ui-btn ui-btn--sm" data-go="3600000">1 hour later</button><button type="button" class="ui-btn ui-btn--sm" data-go="86400000">1 day later</button></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; }; // touch the page only when the words change
+
+  // The demo's clock starts at 2:40 pm on the demo's day and runs on. The buttons under the demo move it ahead.
+  let ahead = 0;
+  const START = ui.date.today().setHours(14, 40, 0, 0), born = performance.now();
+  const now = () => START + ahead + performance.now() - born;
+
+  const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  const DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+  const two = (n) => String(n).padStart(2, '0');
+  const time = (t) => { const d = new Date(t); return `${d.getHours() % 12 || 12}:${two(d.getMinutes())}\u00a0${d.getHours() < 12 ? 'am' : 'pm'}`; };
+  const longDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const shortDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const year = (t) => new Date(t).getFullYear();
+  const midnight = (t) => new Date(t).setHours(0, 0, 0, 0);
+  const daysTo = (t) => Math.round((midnight(t) - midnight(now())) / DAY); // calendar days, not 24-hour blocks
+  const s = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  function relative(t) {
+    const gone = now() - t, a = Math.abs(gone), days = Math.abs(daysTo(t)), past = gone >= 0;
+    const say = (n, word) => past ? `${s(n, word)} ago` : `in ${s(n, word)}`;
+    if (a < MIN) return past ? 'just now' : 'in a moment';
+    if (a < HOUR) return say(Math.floor(a / MIN), 'minute');
+    if (a < DAY) return say(Math.floor(a / HOUR), 'hour');
+    if (days < 2) return past ? 'yesterday' : 'tomorrow';
+    if (days < 14) return say(days, 'day');
+    if (days < 60) return say(Math.floor(days / 7), 'week');
+    if (days < 365) return say(Math.floor(days / 30.4), 'month');
+    return say(Math.floor(days / 365), 'year');
+  }
+  function short(t) {
+    const a = Math.abs(now() - t), days = Math.floor(a / DAY);
+    return a < MIN ? 'now' : a < HOUR ? `${Math.floor(a / MIN)}m` : a < DAY ? `${Math.floor(a / HOUR)}h` : days < 14 ? `${days}d` : days < 365 ? `${Math.floor(days / 7)}w` : `${Math.floor(days / 365)}y`;
+  }
+  const exact = (t) => `${longDay(t)} ${year(t)}, ${time(t)}`;
+
+  $('log').innerHTML = [['Maya Okafor sent invoice INV-2046', '-4m'], ['Harbour Bakery paid $420.00', '-52m'], ['Tomasz Wieczorek changed the delivery address of order 1047', '-5h'], ['Order 1044 was shipped', '-26h']]
+    .map(([what, t]) => `<li><span>${what}</span><button type="button" class="when" data-t="${t}"></button></li>`).join('');
+
+  const UNIT = { s: 1000, m: MIN, h: HOUR, d: DAY };
+  const all = [...document.querySelectorAll('.when')];
+  all.forEach((b) => { b.t = START + parseFloat(b.dataset.t) * UNIT[b.dataset.t.slice(-1)] + (b.dataset.t[0] === '-' ? 0 : 30e3); b.setAttribute('data-ui-popover', 'exact'); });
+
+  function draw() {
+    all.forEach((b) => {
+      const text = 'short' in b.dataset ? short(b.t) : relative(b.t);
+      if (b.textContent === text) return;
+      b.textContent = text; b.setAttribute('data-ui-tip', exact(b.t));
+      b.setAttribute('aria-label', `${relative(b.t)}, ${exact(b.t)}`);
+    });
+    put($('clock'), `Demo clock: ${shortDay(now())}, ${time(now())}`);
+  }
+  let open; // the time whose exact form is showing
+  function fill(b) { open = b; $('exDay').textContent = `${longDay(b.t)} ${year(b.t)}`; $('exTime').textContent = `${time(b.t)}, Sydney time`; }
+  document.addEventListener('click', (e) => { const b = e.target.closest('.when'); if (b) fill(b); }, true);
+  $('copy').onclick = () => { navigator.clipboard?.writeText(exact(open.t)).catch(() => {}); ui.hide($('exact')); ui.toast(`Copied ${exact(open.t)}`); };
+  document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { ahead += +b.dataset.go; draw(); }; });
+  setInterval(draw, 1000);
+  document.addEventListener('ui:state', () => {
+    ahead = ui.state === 'a-day-later' ? DAY : 0; draw();
+    if (ui.state === 'exact-shown') requestAnimationFrame(() => all[1].click());
+  });
+</script>
+</body>
+</html>

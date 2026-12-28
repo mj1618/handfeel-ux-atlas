@@ -85,6 +85,7 @@ No Tab key there, so Take it and One word are buttons under the text, and a swip
 - [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [Slash menu](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/slash-menu.md) in Launchers and command menus: Type / while writing to insert a heading, a fact or saved text.
 - [Write with AI button](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/write-with-ai-button.md): Press a button in an empty field, give a few words, and get a draft to use or discard.
+- Alternative to [Your notes, completed by AI](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/your-notes-completed-by-ai.md) in Meeting notes and action items: You type key words. Afterwards each is filled in from the transcript, in a lighter colour.
 
 ## Tested by agents, not by people
 

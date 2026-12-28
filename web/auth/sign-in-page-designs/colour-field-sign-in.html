@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Overcoat Trade</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Two colours from edge to edge: the new coat and the one under it. The form is written straight on the paint. */
+  :root { color-scheme: dark; --coat: #00603c; --under: #e8d3ff; --deep: #00301e; --w: max(38vw, 62.3vh);
+    --big: "Verdana Pro Black", Verdana, "DejaVu Sans", "Bitstream Vera Sans", Geneva, sans-serif; --copy: Verdana, "DejaVu Sans", "Bitstream Vera Sans", Geneva, sans-serif; }
+  html { background: var(--coat); }
+  body { position: relative; margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--coat); color: var(--under); font: 400 16px/25px var(--copy); letter-spacing: -.012em; overflow-wrap: break-word; }
+  h1, p { margin: 0; } h1 { font: 700 clamp(76px, 12.4vw, 196px)/.84 var(--big); letter-spacing: -.085em; margin-left: -.05em; } h1.mid { font-size: clamp(48px, 7vw, 108px); line-height: .92; } h1:focus { outline: 0; }
+  button { font: inherit; color: inherit; letter-spacing: inherit; } [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 4px; } ::selection { background: var(--under); color: var(--deep); }
+  header, main, footer { position: relative; z-index: 1; box-sizing: border-box; width: calc(100% - .6 * var(--w)); padding-inline: clamp(20px, 3.4vw, 60px) 0; }
+  header { padding-top: 28px; } .brand { font: 700 24px/32px var(--big); letter-spacing: -.06em; color: inherit; text-decoration: none; }
+  main { flex: 1; display: grid; align-content: center; padding-block: 28px; }
+  #form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; } #form > :not(.field) { grid-column: 1 / -1; } #ask, main section { max-width: 700px; }
+  .lead { margin: 38px 0 34px; max-width: 34em; font-size: 19px; line-height: 29px; text-wrap: pretty; }
+  .field label { display: block; font-weight: 700; }
+  .field input { box-sizing: border-box; width: 100%; height: 58px; padding: 0; border: 0; border-bottom: 4px solid var(--under); border-radius: 0; background: none; color: #fff; caret-color: #fff; font: 400 23px/32px var(--copy); letter-spacing: -.03em; }
+  .field input:focus { outline: 0; border-bottom-color: #fff; box-shadow: 0 5px 0 #fff; } .field input:disabled { border-bottom-style: dotted; }
+  .field input:-webkit-autofill { -webkit-text-fill-color: #fff; box-shadow: 0 0 0 60px var(--coat) inset; }
+  .with { position: relative; } .with input { padding-right: 76px; } #show { position: absolute; right: 0; top: 8px; height: 42px; padding: 0 0 0 14px; border: 0; background: none; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+  .msg { min-height: 30px; margin: 10px 0 8px; font-size: 15px; line-height: 21px; } .msg.bad { justify-self: start; width: fit-content; box-sizing: border-box; padding: 5px 12px 6px; background: var(--under); color: var(--deep); font-weight: 700; } .msg.bad::before { content: "! " / ""; }
+  .row { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-bottom: 28px; }
+  .keep { display: inline-flex; align-items: center; gap: 12px; min-height: 32px; cursor: pointer; } .keep input { appearance: none; box-sizing: border-box; width: 22px; height: 22px; margin: 0; border: 3px solid var(--under); background: none; } .keep input:checked { background: linear-gradient(var(--under) 0 0) center / 10px 10px no-repeat; }
+  @media (forced-colors: active) { .keep input { appearance: auto; } }
+  .txt, .act2 { padding: 4px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; cursor: pointer; } .txt:hover, .act2:hover, footer a:hover, #show:hover { color: #fff; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+  .act { min-height: 72px; padding: 10px 44px 13px; border: 0; background: var(--under); color: var(--deep); font: 700 26px/34px var(--big); letter-spacing: -.055em; cursor: pointer; } .act:hover { background: #fff; } .act:active { background: #cdb2ec; } .act:disabled { background: #0b4a32; color: var(--under); cursor: default; }
+  .act2 { min-height: 44px; } .new { margin-top: 24px; }
+  footer { display: flex; flex-wrap: wrap; gap: 4px 30px; padding-bottom: 24px; font-size: 15px; } footer a { padding: 4px 0; color: inherit; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .pop { max-width: min(420px, calc(100vw - 40px)); box-sizing: border-box; margin: auto auto 78px clamp(20px, 3.4vw, 60px); padding: 20px 24px; border: 0; background: var(--under); color: var(--deep); font: 400 15px/24px var(--copy); }
+  .job { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 28px; margin: 0 0 30px; } .job dt { font-weight: 700; } .job dd { margin: 0; } .job dt, .job dd { padding: 9px 0; }
+  [data-step="done"] #demo { display: none; }
+
+  .wall { position: absolute; inset: 0 0 0 auto; width: var(--w); overflow: hidden; background: linear-gradient(90deg, var(--coat) 20%, var(--under) 0); } .wall svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* The roller comes down once and waits in the middle of the last stroke. Signing in finishes the wall. */
+  @keyframes roll { from { transform: translateY(-460px); } }
+  .sweep, .roller { transition: transform 1.500s cubic-bezier(.5, .05, .3, 1); animation: roll 1.700s cubic-bezier(.3, .1, .2, 1) .15s both; }
+  [data-step="done"] .sweep, [data-step="done"] .roller { transform: translateY(700px); animation: none; } .done-coat { position: absolute; inset: 0; display: grid; place-items: end; padding: 0 9% 2%; overflow: hidden; background: repeating-linear-gradient(90deg, #00553400 0 26.4%, #004a2d 26.4% 26.9%, #1d7a55 26.9% 27.100%), var(--coat); color: #2b8f68; font: 700 min(27vw, 46vh)/.9 var(--big); letter-spacing: -.09em; transform: translateY(-101%); transition: transform 1.500s cubic-bezier(.5, .05, .3, 1) .12s; } [data-step="done"] .done-coat { transform: none; }
+  @media (max-width: 859px), (max-aspect-ratio: 5/4) {
+    header, main, footer { width: 100%; padding-inline: 20px; } main { flex: none; padding-block: 26px 10px; } h1 { font-size: clamp(76px, 23vw, 150px); } h1.mid { font-size: clamp(44px, 13vw, 90px); }
+    #form { grid-template-columns: minmax(0, 1fr); } .lead { margin: max(20px, 5.6vw) 0 22px; font-size: 17px; line-height: 26px; } .field input { height: 48px; } .msg { min-height: 21px; margin: 7px 0 6px; } .row { justify-content: space-between; gap: 4px 16px; margin-bottom: 18px; } .act { width: 100%; min-height: 64px; } .new { margin-top: 12px; } footer { padding-bottom: 12px; }
+    .wall { position: relative; width: 100%; height: 84vw; min-height: 300px; margin-top: 8px; flex: 1 0 auto; background: linear-gradient(90deg, var(--coat) 20%, var(--under) 0); } .wall svg { inset: auto 0 auto auto; top: -46vw; height: 161vw; min-height: 100%; }
+  }
+  @media (min-width: 860px) and (max-height: 760px) { h1 { font-size: clamp(76px, 10vw, 130px); } .lead { margin: 30px 0 18px; } .row { margin-bottom: 16px; } .act { min-height: 60px; } .new { margin-top: 12px; } main { padding-block: 14px; } header { padding-top: 18px; } footer { padding-bottom: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .sweep, .roller, .done-coat { animation: none; transition: none; } }
+</style>
+</head>
+<body data-step="signin">
+<header><a class="brand" href="?">Overcoat</a></header>
+<main>
+      <form id="form" data-in="signin" novalidate>
+        <h1>Sign in</h1>
+        <p class="lead">Your colours, your trade price, and what is mixed and waiting at the depot.</p>
+        <div class="field f-email"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" aria-describedby="email-msg"><p class="msg" id="email-msg" aria-live="polite"></p></div>
+        <div class="field f-pass"><label for="password">Password</label><div class="with"><input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-msg"><button type="button" id="show" aria-label="Show password" aria-pressed="false">Show</button></div><p class="msg" id="password-msg" aria-live="polite"></p></div>
+        <div class="row"><label class="keep"><input type="checkbox" name="keep" checked><span>Keep me signed in</span></label><button type="button" class="txt" id="forgot">Forgot password?</button></div>
+        <div class="acts"><button class="act" id="go">Sign in</button><button type="button" class="act2" id="link">Email me a link instead</button></div>
+        <p class="new">Paint for a living? <button type="button" class="txt" id="create">Create an account</button></p>
+      </form>
+      <form id="ask" data-in="ask" novalidate hidden>
+        <h1 id="ask-title" class="mid">New password</h1>
+        <p class="lead" id="ask-text"></p>
+        <div class="field"><label for="mail">Email</label><input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="mail-msg"><p class="msg" id="mail-msg" aria-live="polite"></p></div>
+        <div class="acts"><button class="act" id="ask-go">Send the link</button><button type="button" class="act2" data-back>Back to sign in</button></div>
+      </form>
+      <section data-in="sent" hidden>
+        <h1 id="sent-title" class="mid" tabindex="-1">Check your mail</h1>
+        <p class="lead" id="sent-text"></p>
+        <div class="acts"><button type="button" class="act2" data-back>Back to sign in</button></div>
+      </section>
+      <section data-in="done" hidden>
+        <h1 class="mid" id="done-title" tabindex="-1">All covered, Marek.</h1>
+        <p class="lead">Your order is mixed. Bring the ute round the back.</p>
+        <dl class="job"><dt>Bottle 27</dt><dd>40 litres, low sheen</dd><dt>Ready at</dt><dd>Wharf Road, bay 3</dd><dt>Open until</dt><dd>4:30 pm today</dd></dl>
+        <p>Signed in as <span id="done-as"></span>. <button type="button" class="txt" id="out">Sign out</button></p>
+      </section>
+</main>
+<footer><a href="tel:+61355500127">Depot (03) 5550 0127</a><button type="button" class="txt" popovertarget="priv">Privacy</button><button type="button" class="txt" id="demo">Fill in the demo account</button></footer>
+<div class="wall" role="img" aria-label="A wall half painted bottle green, the roller resting in the last stroke over the old lilac coat."><svg viewBox="0 0 560 900" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><defs>
+ <linearGradient id="tail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".6" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient><filter id="dry1" x="-.04" y="0" width="1.08" height="1.02" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".16 .021" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 .376  0 0 0 0 .235  1.5 0 0 0 -.02" result="a"/><feComposite in="SourceAlpha" in2="a" operator="arithmetic" k1="0" k2="1" k3="1" k4="-.62" result="m"/><feComponentTransfer in="m" result="mm"><feFuncA type="linear" slope="9" intercept="-1.500"/></feComponentTransfer><feFlood flood-color="#00603c"/><feComposite in2="mm" operator="in"/></filter><filter id="dry2" x="-.04" y="0" width="1.08" height="1.02" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".16 .021" numOctaves="3" seed="14" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 .376  0 0 0 0 .235  1.5 0 0 0 -.02" result="a"/><feComposite in="SourceAlpha" in2="a" operator="arithmetic" k1="0" k2="1" k3="1" k4="-.62" result="m"/><feComponentTransfer in="m" result="mm"><feFuncA type="linear" slope="9" intercept="-1.500"/></feComponentTransfer><feFlood flood-color="#00603c"/><feComposite in2="mm" operator="in"/></filter><filter id="dry3" x="-.04" y="0" width="1.08" height="1.02" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".16 .021" numOctaves="3" seed="21" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 .376  0 0 0 0 .235  1.5 0 0 0 -.02" result="a"/><feComposite in="SourceAlpha" in2="a" operator="arithmetic" k1="0" k2="1" k3="1" k4="-.62" result="m"/><feComponentTransfer in="m" result="mm"><feFuncA type="linear" slope="9" intercept="-1.500"/></feComponentTransfer><feFlood flood-color="#00603c"/><feComposite in2="mm" operator="in"/></filter>
+ <filter id="nap" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".5 .3" numOctaves="2" seed="5"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .85  0 0 0 0 .68  2.600 0 0 0 -1.300"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <filter id="skin" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".09 .06" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .1  0 0 0 0 .62  0 0 0 0 .4  1.900 0 0 0 -.95"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <filter id="blur" x="-.4" y="-.4" width="1.8" height="1.8"><feGaussianBlur stdDeviation="9"/></filter>
+ <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b7a50"/><stop offset=".3" stop-color="#25966a"/><stop offset=".55" stop-color="#006a43"/><stop offset="1" stop-color="#003320"/></linearGradient>
+ <linearGradient id="grip" x1="0" x2="1"><stop offset="0" stop-color="#003a24"/><stop offset=".35" stop-color="#0f7d53"/><stop offset="1" stop-color="#00301e"/></linearGradient></defs>
+ <g class="strokes">
+  <g class=""><g filter="url(#dry1)"><rect x="-20" y="-10" width="150" height="970" fill="url(#tail)"/></g><path d="M-18 -10V688.4" stroke="#004a2d" stroke-width="3" opacity=".55"/><path d="M-14.5 -10V630.2" stroke="#2c8a63" stroke-width="2" opacity=".4"/></g><g class=""><g filter="url(#dry2)"><rect x="124" y="-10" width="150" height="790" fill="url(#tail)"/></g><path d="M126 -10V558.8" stroke="#004a2d" stroke-width="3" opacity=".55"/><path d="M129.5 -10V511.4" stroke="#2c8a63" stroke-width="2" opacity=".4"/></g>
+  <g class="last"><g class="sweep"><g class=""><g filter="url(#dry3)"><rect x="268" y="-700" width="152" height="1130" fill="url(#tail)"/></g><path d="M270 -700V113.60000000000002" stroke="#004a2d" stroke-width="3" opacity=".55"/><path d="M273.5 -700V45.80000000000007" stroke="#2c8a63" stroke-width="2" opacity=".4"/></g>
+  </g></g>
+  <g class="roller"><g fill="#4b2a72" opacity=".28" filter="url(#blur)"><rect x="262" y="418" width="170" height="62" rx="12"/><path d="M446 448v78l-92 26v220" fill="none" stroke="#4b2a72" stroke-width="22"/></g>
+   <path d="M420 424h26q10 0 10 10v66q0 14-14 18l-74 21q-14 4-14 18v30" fill="none" stroke="#5a4a78" stroke-width="11" stroke-linejoin="round"/><path d="M420 421h26q13 0 13 13v66q0 14-14 18l-74 21q-14 4-14 18v30" fill="none" stroke="#d9cdf0" stroke-width="3" opacity=".8"/>
+   <path d="M334 584h40l5 26-6 148q-1 26-19 26t-19-26l-6-148z" fill="url(#grip)"/><path d="M338 584h32v16h-32z" fill="#f3e8ff"/><circle cx="354" cy="762" r="6" fill="#e8d3ff"/>
+   <rect x="262" y="388" width="164" height="68" rx="13" fill="url(#tube)"/><rect x="262" y="388" width="164" height="68" rx="13" fill="#fff" filter="url(#nap)" opacity=".5"/><path d="M426 396q8 26 0 52" stroke="#f3e8ff" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M174 742c0 24-3 52-3 78 0 9 9 9 9 0 0-26-2-52-1-78z" fill="#00603c"/><path d="M175 792v26" stroke="#5fbf96" stroke-width="2" stroke-linecap="round"/>
+ </g></svg><div class="done-coat" aria-hidden="true">27</div></div>
+<div class="pop" id="priv" popover>We keep your account, your orders and the colours you mixed, so you can match a wall years later. Nobody else gets the list.</div>
+<p class="ui-sr" id="live" role="status"></p>
+<script>
+  // The only account of this demo. Nothing is sent anywhere.
+  const DOOR = {
+    "email": "marek@overcoat.example",
+    "password": "twocoats",
+    "forgot": [
+      "New password",
+      "We send a link to choose a new one.",
+      "Send the link"
+    ],
+    "create": [
+      "Trade account",
+      "Start with your email. We ask for your ABN after that.",
+      "Send my link"
+    ]
+  };
+
+  // ---- the form: the same in every design of this type ----
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const email = $('#email'), pass = $('#password'), go = $('#go'), form = $('#form'), framed = window.parent !== window;
+  const wrong = {}, pausedTo = {}; let busy = false, ticking = 0, kind = 'forgot';
+  const say = (t) => { const l = $('#live'); l.textContent = ''; setTimeout(() => { l.textContent = t; }, 40); };
+  const address = (f) => f.value.trim().toLowerCase(), valid = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  function tell(field, text) {
+    const line = $('#' + field.id + '-msg'); line.textContent = text; line.classList.toggle('bad', !!text);
+    if (text) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+  }
+  function show(step, focus) {
+    document.body.dataset.step = step;
+    $$('[data-in]').forEach((el) => { el.hidden = el.dataset.in !== step; });
+    if (focus && !framed) $(focus)?.focus();
+  }
+  function checkMail(field) {
+    const v = address(field);
+    if (valid(v)) return v;
+    tell(field, v ? 'That address is not complete. It needs an @ and an ending like .com.' : 'Type your email first.');
+    field.focus(); return '';
+  }
+  function pause() {
+    clearInterval(ticking);
+    const draw = () => {
+      const left = Math.ceil(((pausedTo[address(email)] || 0) - Date.now()) / 1000);
+      pass.disabled = left > 0; go.disabled = left > 0;
+      if (left > 0) { go.textContent = 'Try again in 0:' + String(Math.min(59, left)).padStart(2, '0'); return; }
+      clearInterval(ticking); go.textContent = 'Sign in';
+      if (pausedTo[address(email)]) { delete pausedTo[address(email)]; wrong[address(email)] = 0; tell(pass, ''); say('You can try again.'); }
+    };
+    draw(); ticking = setInterval(draw, 500);
+  }
+  function refuse(who) {
+    const n = wrong[who] = (wrong[who] || 0) + 1, left = 5 - n;
+    pass.value = '';
+    if (left <= 0) {
+      pausedTo[who] = Date.now() + 60000; tell(pass, 'Five tries used. This address rests for a minute. The email link still works.');
+      pause(); $('#link').focus(); return;
+    }
+    tell(pass, 'That email and password do not match.' + (n > 1 ? ' ' + left + (left === 1 ? ' try left, then a short pause.' : ' tries left.') : ''));
+    pass.focus();
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); if (busy) return;
+    const who = checkMail(email); if (!who) return;
+    if (!pass.value) { tell(pass, 'Type your password.'); pass.focus(); return; }
+    busy = true; form.setAttribute('aria-busy', 'true'); go.textContent = 'Signing in';
+    setTimeout(() => {
+      busy = false; form.removeAttribute('aria-busy'); go.textContent = 'Sign in';
+      if (who === DOOR.email && pass.value === DOOR.password) { wrong[who] = 0; arrive(true); } else refuse(who);
+    }, 650);
+  });
+  function arrive(moved) {
+    pass.value = ''; tell(pass, ''); $('#done-as').textContent = DOOR.email; show('done', moved && '#done-title'); if (moved) say('Signed in.');
+  }
+  email.addEventListener('input', () => { tell(email, ''); tell(pass, ''); pause(); });
+  pass.addEventListener('input', () => tell(pass, ''));
+  const caps = (e) => { if (!pass.hasAttribute('aria-invalid') && e.getModifierState) $('#password-msg').textContent = e.getModifierState('CapsLock') ? 'Caps Lock is on.' : ''; };
+  pass.addEventListener('keydown', caps); pass.addEventListener('keyup', caps);
+  $('#show').addEventListener('click', () => {
+    const on = pass.type === 'password'; pass.type = on ? 'text' : 'password';
+    $('#show').setAttribute('aria-pressed', on); $('#show').textContent = on ? 'Hide' : 'Show';
+  });
+  $('#demo').addEventListener('click', () => { email.value = DOOR.email; pass.value = DOOR.password; tell(email, ''); tell(pass, ''); pause(); (go.disabled ? $('#link') : go).focus(); });
+
+  // One step for all that goes by mail: a new password, a sign-in link, a new account.
+  const mail = $('#mail');
+  function ask(k, moved) {
+    kind = k; const t = DOOR[k]; $('#ask-title').textContent = t[0]; $('#ask-text').textContent = t[1]; $('#ask-go').textContent = t[2];
+    mail.value = k === 'create' ? '' : email.value; tell(mail, ''); show('ask', moved && '#mail');
+    if (moved) history.pushState({ step: 'ask' }, '');
+  }
+  function sent(to, moved) {
+    $('#sent-text').textContent = kind === 'create' ? 'We sent a link to ' + to + '. Open it to choose a password and finish.' : 'If ' + to + ' has an account, a link is on its way. It works once, for 20 minutes.';
+    show('sent', moved && '#sent-title'); if (moved) history.pushState({ step: 'sent' }, '');
+  }
+  $('#forgot').addEventListener('click', () => ask('forgot', true));
+  $('#create').addEventListener('click', () => ask('create', true));
+  $('#link').addEventListener('click', () => { kind = 'link'; const who = checkMail(email); if (who) sent(who, true); });
+  $('#ask').addEventListener('submit', (e) => { e.preventDefault(); const who = checkMail(mail); if (who) sent(who, true); });
+  mail.addEventListener('input', () => tell(mail, ''));
+  $$('[data-back]').forEach((b) => b.addEventListener('click', () => { if (history.state?.step) history.go(history.state.step === 'sent' && kind !== 'link' ? -2 : -1); else show('signin', '#email'); }));
+  addEventListener('popstate', (e) => { const s = e.state?.step || 'signin'; show(s, { signin: '#email', ask: '#mail', sent: '#sent-title' }[s]); });
+  $('#out').addEventListener('click', () => { email.value = DOOR.email; show('signin', '#password'); say('Signed out.'); });
+
+  document.addEventListener('ui:state', () => {
+    const s = ui.state;
+    if (s === 'wrong') { show('signin'); email.value = DOOR.email; wrong[DOOR.email] = 1; tell(pass, 'That email and password do not match.'); }
+    else if (s === 'forgot') { email.value = DOOR.email; ask('forgot'); }
+    else if (s === 'signed-in') arrive();
+    else show('signin', '#email');
+  });
+</script>
+</body>
+</html>

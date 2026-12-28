@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Density switch on the table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .wrap { max-width: 1040px; margin-inline: auto; padding: 32px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 12px; }
+  .bar h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-right: auto; }
+  .bar h1 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .box { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg); max-height: 468px; container-type: inline-size; }
+  .box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .inv { table-layout: fixed; } .inv thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px var(--line); height: 36px; padding-block: 0; }
+  .inv td { height: var(--row); padding-block: 0; } .inv td > a { display: block; line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .inv a { color: inherit; font-weight: var(--fw-medium); } .c-id, .c-owner { color: var(--text-muted); }
+  .c-id { width: 100px; } .c-due { width: 90px; } .c-status { width: 118px; } .c-owner { width: 140px; } .c-amount { width: 128px; }
+  .inv[data-density="compact"] { --row: 32px; font-size: var(--fs-13); } .inv[data-density="standard"] { --row: 44px; } .inv[data-density="comfortable"] { --row: 60px; }
+  /* Under 640px a row is one, two or two airy lines: density decides how much of it is shown */
+  @container (max-width: 639px) {
+    .inv, .inv tbody { display: block; } .inv thead { display: none; }
+    .inv tr:not(.ui-table__group) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; min-height: 44px; padding: var(--pad) 14px; border-bottom: 1px solid var(--line); }
+    .inv tr:not(.ui-table__group):last-child { border-bottom: 0; }
+    .inv tr:not(.ui-table__group) td { height: auto; width: auto; padding: 0; border: 0; } .inv td.c-owner { display: none; }
+    .c-name { grid-area: 1 / 1 / 2 / 3; } .c-amount { grid-area: 1 / 3; } .c-id { grid-area: 2 / 1; font-size: var(--fs-13); } .c-due { display: none; } .c-status { grid-area: 2 / 2 / 3 / 4; justify-self: end; }
+    .inv a { min-height: 24px; line-height: 24px; }
+    .inv[data-density="compact"] { --pad: 4px; } .inv[data-density="standard"] { --pad: 9px; } .inv[data-density="comfortable"] { --pad: 17px; }
+    .inv[data-density="compact"] .c-id, .inv[data-density="compact"] tr:not(.late) .c-status { display: none; }
+    .inv[data-density="compact"] .c-name { grid-area: 1 / 1; } .inv[data-density="compact"] .c-status { grid-area: 1 / 2; }
+  }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; } .box { max-height: 440px; } }
+  .seg button { padding-inline: 14px; }
+  .forms { display: flex; flex-wrap: wrap; gap: 20px 48px; margin-top: 28px; } .forms > div { display: grid; gap: 8px; align-content: start; justify-items: start; } .forms p { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .bar .seg { width: 100%; } .bar .seg button { flex: 1; padding-inline: 6px; } .forms { gap: 20px 32px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar"><h1>Invoices <span>18</span></h1>
+    <span class="ui-segment seg" role="group" aria-label="Row density">
+      <button data-d="compact" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.0h13"/><path d="M3.5 7.0h13"/><path d="M3.5 10.0h13"/><path d="M3.5 13.0h13"/><path d="M3.5 16.0h13"/></svg>Compact</button><button data-d="standard" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.0h13"/><path d="M3.5 8.0h13"/><path d="M3.5 12.0h13"/><path d="M3.5 16.0h13"/></svg>Standard</button><button data-d="comfortable" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.0h13"/><path d="M3.5 10.0h13"/><path d="M3.5 16.0h13"/></svg>Comfortable</button></span></div>
+  <div class="box" id="box" tabindex="0" role="region" aria-label="Invoices"><table class="ui-table inv" id="inv" data-density="standard"><thead><tr><th class="c-name">Customer</th><th class="c-id">Invoice</th><th class="c-due">Due</th><th class="c-status">Status</th><th class="c-owner">Owner</th><th class="c-amount is-num">Amount</th></tr></thead><tbody></tbody></table></div>
+  <section class="forms" aria-label="Other forms of the switch">
+    <div><p>Icons only</p><span class="ui-segment" role="group" aria-label="Row density, icons"><button data-d="compact" aria-pressed="false" aria-label="Compact" data-ui-tip="Compact"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.0h13"/><path d="M3.5 7.0h13"/><path d="M3.5 10.0h13"/><path d="M3.5 13.0h13"/><path d="M3.5 16.0h13"/></svg></button><button data-d="standard" aria-pressed="true" aria-label="Standard" data-ui-tip="Standard"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.0h13"/><path d="M3.5 8.0h13"/><path d="M3.5 12.0h13"/><path d="M3.5 16.0h13"/></svg></button><button data-d="comfortable" aria-pressed="false" aria-label="Comfortable" data-ui-tip="Comfortable"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.0h13"/><path d="M3.5 10.0h13"/><path d="M3.5 16.0h13"/></svg></button></span></div>
+    <div><p>Button with a menu</p><button class="ui-btn" data-ui-menu="dm"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.0h13"/><path d="M3.5 8.0h13"/><path d="M3.5 12.0h13"/><path d="M3.5 16.0h13"/></svg><span>Density: <span id="now">Standard</span></span><i data-ui-icon="chevron-down sm"></i></button>
+      <div class="ui-menu" id="dm" popover><button class="ui-menu__item" role="menuitemradio" data-d="compact" aria-checked="false"><i data-ui-icon="check"></i><span>Compact</span></button><button class="ui-menu__item" role="menuitemradio" data-d="standard" aria-checked="true"><i data-ui-icon="check"></i><span>Standard</span></button><button class="ui-menu__item" role="menuitemradio" data-d="comfortable" aria-checked="false"><i data-ui-icon="check"></i><span>Comfortable</span></button></div></div>
+    <div><p>On or off</p><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on"><span>Compact rows</span></label></div>
+  </section>
+</main>
+<script>
+// The same invoices in every option of this type
+const ROWS = [
+  ['INV-2061', 'Harbour Bakery', '2026-12-14', 'Overdue', 'Priya Raman', 420], ['INV-2060', 'Northside Dental Group', '2027-01-04', 'Sent', 'Tom Becker', 3180],
+  ['INV-2059', 'Lindqvist and Daughters Commercial Refrigeration', '2027-01-06', 'Sent', 'Priya Raman', 12940.5], ['INV-2058', 'Mercer Street Books', '2027-01-08', 'Draft', 'Ana Duarte', 265],
+  ['INV-2057', 'Westgate Physiotherapy', '2026-12-21', 'Overdue', 'Tom Becker', 890], ['INV-2056', 'Copperfield Joinery', '2027-01-11', 'Sent', 'Ana Duarte', 4412.75],
+  ['INV-2055', 'Oakhill Primary School', '2027-01-12', 'Sent', 'Priya Raman', 1960], ['INV-2054', 'Bluegum Property Services', '2026-12-18', 'Paid', 'Tom Becker', 7325],
+  ['INV-2053', 'Station Road Vets', '2026-12-17', 'Paid', 'Ana Duarte', 640], ['INV-2052', 'Kestrel Logistics', '2026-12-16', 'Paid', 'Priya Raman', 15870],
+  ['INV-2051', 'Fern and Finch Interiors', '2026-12-15', 'Paid', 'Tom Becker', 2208.4], ['INV-2050', 'Riverside Swim Club', '2026-12-11', 'Paid', 'Ana Duarte', 375],
+  ['INV-2049', 'Paddock Lane Cafe', '2026-12-10', 'Paid', 'Priya Raman', 518.9], ['INV-2048', 'Tallis Accounting', '2026-12-09', 'Paid', 'Tom Becker', 1450],
+  ['INV-2047', 'Greenline Couriers', '2026-12-08', 'Paid', 'Ana Duarte', 3904], ['INV-2046', 'Sutton Print Works', '2026-12-07', 'Paid', 'Priya Raman', 1122.35],
+  ['INV-2045', 'Marlow Street Pharmacy', '2026-12-04', 'Paid', 'Tom Becker', 806], ['INV-2044', 'Eastern Beach Apartments', '2026-12-03', 'Paid', 'Ana Duarte', 9650]
+].map(([id, name, due, status, owner, amount]) => ({ id, name, due, status, owner, amount }));
+const day = (iso) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); };
+const mark = (s) => s === 'Overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : s === 'Sent' ? '<span class="ui-status ui-status--part">Sent</span>' : s === 'Draft' ? '<span class="ui-status">Draft</span>' : '<span class="ui-status ui-status--done">Paid</span>';
+const row = (r) => `<tr${r.status === 'Overdue' ? ' class="late"' : ''}><td class="c-name"><a class="ui-link--quiet" href="#x">${ui.escape(r.name)}</a></td><td class="c-id ui-num">${r.id}</td><td class="c-due ui-num">${day(r.due)}</td><td class="c-status">${mark(r.status)}</td><td class="c-owner">${r.owner}</td><td class="c-amount is-num">${ui.money(r.amount)}</td></tr>`;
+// The row at the top of the view stays at the top when the heights change
+function keepPlace(box, change) {
+  const rows = () => [...box.querySelectorAll('tbody tr')], top = box.scrollTop < 4;
+  const at = rows().findIndex((r) => r.offsetTop + r.offsetHeight > box.scrollTop + 40);
+  change();
+  const r = rows()[at]; if (!top && r) box.scrollTop = Math.max(0, r.offsetTop - 36);
+}
+const inv = document.getElementById('inv'), box = document.getElementById('box'), KEY = 'density-switch', NAMES = { compact: 'Compact', standard: 'Standard', comfortable: 'Comfortable' };
+inv.tBodies[0].innerHTML = ROWS.map(row).join('');
+function set(d, told) {
+  keepPlace(box, () => { inv.dataset.density = d; });
+  document.querySelectorAll('[data-d]').forEach((b) => b.setAttribute(b.role === 'menuitemradio' ? 'aria-checked' : 'aria-pressed', b.dataset.d === d));
+  document.getElementById('now').textContent = NAMES[d]; document.getElementById('on').checked = d === 'compact';
+  if (told) { try { localStorage.setItem(KEY, d); } catch {} ui.say(NAMES[d] + ' rows'); }
+}
+// One table, so every form of the switch shows the same choice
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) set(b.dataset.d, true); });
+document.getElementById('on').addEventListener('change', (e) => set(e.target.checked ? 'compact' : 'standard', true));
+let start = NAMES[ui.state] ? ui.state : 'standard';
+if (ui.state === 'default' && !hf.preview) try { start = NAMES[localStorage.getItem(KEY)] ? localStorage.getItem(KEY) : start; } catch {}
+set(start);
+</script>
+</body>
+</html>

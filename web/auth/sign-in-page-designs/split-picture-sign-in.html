@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Lane Four</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The seam between form and picture is the edge of the pool. One coral: lane 4, the button, what is yours. */
+  :root { color-scheme: light; --deck: #e7e5e1; --ink: #0c2b40; --soft: #3f5563; --coral: #ff6a4a; --rust: #a8240c; --white: #fdfdfb;
+    --futura: Futura, "Futura PT", Jost, "Century Gothic", "URW Gothic", "Questrial", "Avenir Next", "Trebuchet MS", sans-serif; }
+  html { background: var(--deck); }
+  body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: minmax(440px, 41%) minmax(0, 1fr); background: var(--deck); color: var(--ink); font: 500 17px/25px var(--futura); overflow-wrap: break-word; }
+  h1, p { margin: 0; } h1 { font: 500 clamp(64px, 6.6vw, 104px)/.94 var(--futura); letter-spacing: -.035em; } h1.mid { font-size: clamp(44px, 4.4vw, 68px); } h1:focus { outline: 0; }
+  button { font: inherit; color: inherit; } [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  .deck { display: flex; flex-direction: column; gap: 32px; padding: 32px clamp(20px, 3.6vw, 72px) 28px; min-width: 0; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 21px; color: inherit; text-decoration: none; align-self: flex-start; }
+  .brand b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 5px; background: var(--coral); font-weight: 500; font-size: 23px; line-height: 1; }
+  main { flex: 1; display: grid; align-content: center; max-width: 440px; width: 100%; }
+  .lead { margin: 16px 0 28px; font-size: 20px; line-height: 28px; text-wrap: pretty; }
+  .field label { display: block; margin-bottom: 6px; }
+  .field input { box-sizing: border-box; width: 100%; height: 54px; padding: 0 16px; border: 2px solid #5b7281; border-radius: 6px; background: var(--white); color: var(--ink); font: 500 19px/24px var(--futura); }
+  .field input:focus { outline: 3px solid var(--coral); outline-offset: 0; border-color: var(--ink); } .field input[aria-invalid] { border-color: var(--rust); } .field input:disabled { background: #d8d8d4; }
+  .with { position: relative; } .with input { padding-right: 84px; } #show { position: absolute; right: 6px; top: 6px; height: 42px; padding: 0 14px; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .msg { min-height: 24px; padding: 3px 0 5px; font-size: 16px; line-height: 21px; color: var(--soft); } .msg.bad { color: var(--rust); }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-bottom: 20px; }
+  .keep { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; } .keep input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+  .txt { padding: 4px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: pointer; } .txt:hover, .act2:hover, #show:hover { text-decoration-thickness: 3px; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .act { min-height: 60px; padding: 8px 34px; border: 0; border-radius: 7px; background: linear-gradient(90deg, var(--coral) calc(100% - 15px), #d94423 0); padding-right: 49px; font-size: 21px; cursor: pointer; box-shadow: -4px 5px 0 #b9bab7; transition: translate .12s, box-shadow .12s; }
+  .act:hover { translate: -2px 2px; box-shadow: -2px 3px 0 #b9bab7; } .act:active { translate: -4px 5px; box-shadow: none; } .act:disabled { background: #cfd0cc; box-shadow: none; cursor: default; translate: none; }
+  .act2 { min-height: 44px; padding: 4px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: pointer; }
+  .new { margin-top: 26px; color: var(--soft); } .new .txt { color: var(--ink); }
+  footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; font-size: 16px; color: var(--soft); } footer a, footer button { color: var(--ink); } footer a { padding: 4px 0; text-underline-offset: 4px; }
+  .pop { max-width: min(340px, calc(100vw - 72px)); margin: auto auto 84px 32px; padding: 18px 20px; border: 2px solid var(--ink); border-radius: 7px; background: var(--white); color: var(--ink); font: 500 16px/23px var(--futura); }
+  .slip { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 20px; align-items: center; margin-bottom: 26px; }
+  .slip b { grid-row: span 2; display: grid; place-items: center; width: 112px; height: 112px; border-radius: 9px; background: var(--coral); font: 500 84px/1 var(--futura); box-shadow: -5px 6px 0 #b9bab7; } .slip strong { font-weight: 500; font-size: 27px; line-height: 32px; align-self: end; } .slip span { align-self: start; margin-top: 4px; }
+
+  .pool { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
+  .turn { position: absolute; inset: 0; } .pool svg { position: absolute; inset: 0; width: 100%; height: 100%; } .num { font: 500 50px var(--futura); fill: var(--ink); } .l { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  /* Everybody glides into place once. Lane 4 stays free until you have signed in. */
+  @keyframes glide { from { transform: translateX(-150px); } } @keyframes dive { from { transform: translateX(-420px); opacity: 0; } 12% { opacity: 1; } } @keyframes turn { from { transform: rotate(-24deg); } }
+  .go { animation: glide 4.6s cubic-bezier(.16, .6, .3, 1) both; } .bob { animation: turn 4.8s cubic-bezier(.2, .5, .3, 1) both; transform-box: fill-box; transform-origin: 40% 55%; }
+  [data-step="done"] #demo { display: none; } #mine { display: none; } [data-step="done"] #mine { display: inline; } .long { animation: dive 3.4s cubic-bezier(.12, .7, .25, 1) both; }
+  @media (max-width: 859px) {
+    body { grid-template-columns: minmax(0, 1fr); } .deck { display: contents; }
+    .brand { position: absolute; z-index: 1; left: 20px; top: 16px; padding: 6px 14px 6px 6px; border-radius: 8px; background: var(--deck); }
+    /* The same pool, turned: the wall lies at the bottom of the picture and the lanes run up. */
+    .pool { order: -1; position: relative; height: max(270px, 58vw); min-height: 0; } .turn { position: absolute; inset: auto; left: 0; top: max(270px, 58vw); width: 100vw; height: 100vw; transform: rotate(-90deg); transform-origin: 0 0; } .num { transform: rotate(90deg); transform-box: fill-box; transform-origin: center; }
+    .near { transform: translate(20px, 150px); } .float { transform: translate(-110px, 0); } #mine { translate: -170px 0; }
+    main { max-width: 520px; margin-inline: auto; box-sizing: border-box; padding: 20px 20px 12px; } footer { max-width: 520px; width: 100%; box-sizing: border-box; margin-inline: auto; padding: 12px 20px 28px; }
+    h1 { font-size: 60px; } .lead { margin: 10px 0 20px; font-size: 19px; line-height: 26px; } .act { flex: 1 1 100%; } .field input { height: 52px; }
+  }
+  @media (min-width: 860px) and (max-height: 760px) { .deck { gap: 18px; padding-block: 22px 18px; } h1 { font-size: 64px; } .lead { margin: 10px 0 18px; } .new { margin-top: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .go, .bob, .long, .act { animation: none; transition: none; } }
+</style>
+</head>
+<body data-step="signin">
+<div class="deck">
+  <a class="brand" href="?"><b aria-hidden="true">4</b>Lane Four</a>
+  <main>
+      <form id="form" data-in="signin" novalidate>
+        <h1>Sign in</h1>
+        <p class="lead">See your lane for tomorrow morning, swap it, or book the next one.</p>
+        <div class="field f-email"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" aria-describedby="email-msg"><p class="msg" id="email-msg" aria-live="polite"></p></div>
+        <div class="field f-pass"><label for="password">Password</label><div class="with"><input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-msg"><button type="button" id="show" aria-label="Show password" aria-pressed="false">Show</button></div><p class="msg" id="password-msg" aria-live="polite"></p></div>
+        <div class="row"><label class="keep"><input type="checkbox" name="keep" checked><span>Keep me signed in</span></label><button type="button" class="txt" id="forgot">Forgot password?</button></div>
+        <div class="acts"><button class="act" id="go">Sign in</button><button type="button" class="act2" id="link">Email me a link instead</button></div>
+        <p class="new">New to the pool? <button type="button" class="txt" id="create">Create an account</button></p>
+      </form>
+      <form id="ask" data-in="ask" novalidate hidden>
+        <h1 id="ask-title" class="mid">New password</h1>
+        <p class="lead" id="ask-text"></p>
+        <div class="field"><label for="mail">Email</label><input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="mail-msg"><p class="msg" id="mail-msg" aria-live="polite"></p></div>
+        <div class="acts"><button class="act" id="ask-go">Send the link</button><button type="button" class="act2" data-back>Back to sign in</button></div>
+      </form>
+      <section data-in="sent" hidden>
+        <h1 id="sent-title" class="mid" tabindex="-1">Check your mail</h1>
+        <p class="lead" id="sent-text"></p>
+        <div class="acts"><button type="button" class="act2" data-back>Back to sign in</button></div>
+      </section>
+      <section data-in="done" hidden>
+        <h1 class="mid" id="done-title" tabindex="-1">Morning, Priya.</h1>
+        <p class="lead">Tomorrow is booked. The water is 27 degrees.</p>
+        <div class="slip"><b aria-hidden="true">4</b><strong>Lane 4, 6:15 am</strong><span>Tuesday 29 December, 45 minutes, medium pace</span></div>
+        <p>Signed in as <span id="done-as"></span>. <button type="button" class="txt" id="out">Sign out</button></p>
+      </section>
+  </main>
+  <footer><a href="tel:+61355500164">Front desk (03) 5550 0164</a><button type="button" class="txt" popovertarget="priv">Privacy</button><button type="button" class="txt" id="demo">Fill in the demo account</button></footer>
+  <div class="pop" id="priv" popover>We keep your name, email and bookings, and nothing about how you swim. Ask the front desk and we delete it the same day.</div>
+</div>
+<div class="pool" role="img" aria-label="A swimming pool from above: six lanes with starting blocks. Lane 4 is free."><div class="turn">
+<svg viewBox="0 0 1500 900" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><defs>
+ <linearGradient id="water" x1="0" x2="1"><stop offset="0" stop-color="#3cc3cd"/><stop offset=".35" stop-color="#22adc0"/><stop offset="1" stop-color="#128fae"/></linearGradient>
+ <linearGradient id="lip" x1="0" x2="1"><stop offset="0" stop-color="#075266" stop-opacity=".62"/><stop offset="1" stop-color="#075266" stop-opacity="0"/></linearGradient>
+ <filter id="bend" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".008 .02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="net" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency=".0105 .0085" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 .95  -6.5 0 0 0 1.02"/><feGaussianBlur stdDeviation="1.3"/></filter>
+ <filter id="net2" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency=".02 .026" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 .85  0 0 0 0 1  0 0 0 0 1  -7 0 0 0 .7"/><feGaussianBlur stdDeviation="2"/></filter>
+ <pattern id="mosaic" width="15" height="15" patternUnits="userSpaceOnUse"><rect width="15" height="15" fill="#0f6f9c"/><rect x="1" y="1" width="13" height="13" fill="#2a8fb8"/></pattern>
+ <pattern id="slab" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M0 0H150M0 0V150" stroke="#cfcdc8" stroke-width="2"/></pattern>
+</defs>
+ <rect width="1500" height="900" fill="#e7e5e1"/><rect width="150" height="900" fill="url(#slab)"/>
+ <g><rect x="166" width="1500" height="900" fill="url(#water)"/><g filter="url(#bend)"><path d="M330 75H1500M330 41v68" stroke="#0b3f5e" stroke-width="25"/><path d="M330 225H1500M330 191v68" stroke="#0b3f5e" stroke-width="25"/><path d="M330 375H1500M330 341v68" stroke="#0b3f5e" stroke-width="25"/><path d="M330 525H1500M330 491v68" stroke="#0b3f5e" stroke-width="25"/><path d="M330 675H1500M330 641v68" stroke="#0b3f5e" stroke-width="25"/><path d="M330 825H1500M330 791v68" stroke="#0b3f5e" stroke-width="25"/></g>
+ <rect x="166" width="1500" height="900" filter="url(#net)" opacity=".62"/><rect x="166" width="1500" height="900" filter="url(#net2)" opacity=".28"/>
+ <rect x="166" width="90" height="900" fill="url(#lip)"/></g>
+ <rect x="142" width="26" height="900" fill="url(#mosaic)"/><path d="M168 0V900" stroke="#fff" stroke-opacity=".75" stroke-width="3"/><path d="M142 0V900" stroke="#fbfaf7" stroke-width="5"/>
+ <g><path d="M176 165H1500" stroke="#07586b" stroke-opacity=".28" stroke-width="9"/><path d="M176 150H1500" stroke="#f6f4ef" stroke-width="10" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M176 150H420" stroke="#e9472c" stroke-width="10" stroke-dasharray="7 4"/><path d="M464 150H1500" stroke="#e9472c" stroke-width="10" stroke-dasharray="40 48 "/><path d="M176 147.5H1500" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></g><g><path d="M176 315H1500" stroke="#07586b" stroke-opacity=".28" stroke-width="9"/><path d="M176 300H1500" stroke="#f6f4ef" stroke-width="10" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M176 300H420" stroke="#e9472c" stroke-width="10" stroke-dasharray="7 4"/><path d="M464 300H1500" stroke="#e9472c" stroke-width="10" stroke-dasharray="40 48 "/><path d="M176 297.5H1500" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></g><g><path d="M176 465H1500" stroke="#07586b" stroke-opacity=".28" stroke-width="9"/><path d="M176 450H1500" stroke="#f6f4ef" stroke-width="10" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M176 450H420" stroke="#e9472c" stroke-width="10" stroke-dasharray="7 4"/><path d="M464 450H1500" stroke="#e9472c" stroke-width="10" stroke-dasharray="40 48 "/><path d="M176 447.5H1500" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></g><g><path d="M176 615H1500" stroke="#07586b" stroke-opacity=".28" stroke-width="9"/><path d="M176 600H1500" stroke="#f6f4ef" stroke-width="10" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M176 600H420" stroke="#e9472c" stroke-width="10" stroke-dasharray="7 4"/><path d="M464 600H1500" stroke="#e9472c" stroke-width="10" stroke-dasharray="40 48 "/><path d="M176 597.5H1500" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></g><g><path d="M176 765H1500" stroke="#07586b" stroke-opacity=".28" stroke-width="9"/><path d="M176 750H1500" stroke="#f6f4ef" stroke-width="10" stroke-linecap="round" stroke-dasharray="7 4"/><path d="M176 750H420" stroke="#e9472c" stroke-width="10" stroke-dasharray="7 4"/><path d="M464 750H1500" stroke="#e9472c" stroke-width="10" stroke-dasharray="40 48 "/><path d="M176 747.5H1500" stroke="#fff" stroke-opacity=".45" stroke-width="2"/></g>
+ <g transform="translate(34 75)"><rect x="-6" y="-37" width="92" height="88" rx="9" fill="#58646b" opacity=".28"/><rect y="-43" width="92" height="86" rx="8" fill="#fbfaf7"/><rect x="70" y="-43" width="22" height="86" rx="6" fill="#d9dbd8"/><path d="M76-34v68M82-34v68M88-34v68" stroke="#aab1b1" stroke-width="1.6"/><text class="num" x="35" y="17" text-anchor="middle">1</text></g><g transform="translate(34 225)"><rect x="-6" y="-37" width="92" height="88" rx="9" fill="#58646b" opacity=".28"/><rect y="-43" width="92" height="86" rx="8" fill="#fbfaf7"/><rect x="70" y="-43" width="22" height="86" rx="6" fill="#d9dbd8"/><path d="M76-34v68M82-34v68M88-34v68" stroke="#aab1b1" stroke-width="1.6"/><text class="num" x="35" y="17" text-anchor="middle">2</text></g><g transform="translate(34 375)"><rect x="-6" y="-37" width="92" height="88" rx="9" fill="#58646b" opacity=".28"/><rect y="-43" width="92" height="86" rx="8" fill="#fbfaf7"/><rect x="70" y="-43" width="22" height="86" rx="6" fill="#d9dbd8"/><path d="M76-34v68M82-34v68M88-34v68" stroke="#aab1b1" stroke-width="1.6"/><text class="num" x="35" y="17" text-anchor="middle">3</text></g><g transform="translate(34 525)"><rect x="-6" y="-37" width="92" height="88" rx="9" fill="#58646b" opacity=".28"/><rect y="-43" width="92" height="86" rx="8" fill="#ff6a4a"/><rect x="70" y="-43" width="22" height="86" rx="6" fill="#d94423"/><path d="M76-34v68M82-34v68M88-34v68" stroke="#a92f14" stroke-width="1.6"/><text class="num" x="35" y="17" text-anchor="middle">4</text></g><g transform="translate(34 675)"><rect x="-6" y="-37" width="92" height="88" rx="9" fill="#58646b" opacity=".28"/><rect y="-43" width="92" height="86" rx="8" fill="#fbfaf7"/><rect x="70" y="-43" width="22" height="86" rx="6" fill="#d9dbd8"/><path d="M76-34v68M82-34v68M88-34v68" stroke="#aab1b1" stroke-width="1.6"/><text class="num" x="35" y="17" text-anchor="middle">5</text></g><g transform="translate(34 825)"><rect x="-6" y="-37" width="92" height="88" rx="9" fill="#58646b" opacity=".28"/><rect y="-43" width="92" height="86" rx="8" fill="#fbfaf7"/><rect x="70" y="-43" width="22" height="86" rx="6" fill="#d9dbd8"/><path d="M76-34v68M82-34v68M88-34v68" stroke="#aab1b1" stroke-width="1.6"/><text class="num" x="35" y="17" text-anchor="middle">6</text></g>
+</svg>
+<svg viewBox="0 0 1500 900" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><defs><filter id="soft" x="-.3" y="-.6" width="1.6" height="2.2"><feGaussianBlur stdDeviation="7"/></filter><filter id="spray" x="-.2" y="-.6" width="1.4" height="2.2"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="15" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+ <g transform="translate(760 78)" ><g class="go">
+ <path d="M58-6C-20-44-130-50-300-58M58 8C-20 46-130 52-300 60" fill="none" stroke="#e9fbfb" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M30-22C-30-40-110-40-190-42M30 24C-30 42-110 42-190 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+ <g transform="translate(-16 40)" fill="#07485c" opacity=".34" filter="url(#soft)"><ellipse cx="-48" rx="80" ry="17"/><circle r="14"/><path d="M0-14h58" stroke="#07485c" stroke-width="10"/></g>
+ <g fill="#fff" transform="translate(0 0)"><g filter="url(#spray)"><ellipse cx="-138" cy="-9" rx="17" ry="9" opacity=".95"/><ellipse cx="-141" cy="9" rx="13" ry="8" opacity=".85"/><ellipse cx="-164" cy="0" rx="20" ry="8" opacity=".7"/><ellipse cx="-196" cy="-3" rx="16" ry="5" opacity=".45"/></g><circle cx="-131" cy="-24" r="2.6"/><circle cx="-150" cy="21" r="2.2"/><circle cx="-178" cy="-15" r="2"/><circle cx="-121" cy="21" r="1.8"/></g><g fill="#fff" filter="url(#spray)"><ellipse cx="60" cy="-14" rx="9" ry="6" opacity=".8"/><ellipse cx="-58" cy="30" rx="13" ry="5" opacity=".7"/></g><path d="M-64-6C-84-10-104-9-124-12M-64 6C-84 6-104 11-122 8" class="l" stroke="#a9b3a0" stroke-width="11"/><path d="M-124-12l-13-2M-122 8l-13 3" class="l" stroke="#a9b3a0" stroke-width="7"/><path d="M-8-21C-26-20-46-15-68-13-73-6-73 6-68 13-46 15-26 20-8 21-1 12-1-12-8-21z" fill="#e8b48c"/><path d="M-22-19C-36-16-52-14-68-13-73-6-73 6-68 13-52 14-36 16-22 19-28 9-28-9-22-19z" fill="#17324a"/>
+ <path d="M-16-17C2-27 26-24 50-15" class="l" stroke="#e8b48c" stroke-width="10"/><path d="M50-15l13 3" class="l" stroke="#e8b48c" stroke-width="8"/><path d="M-18 17C-36 32-52 32-64 25" class="l" stroke="#e8b48c" stroke-width="10"/><circle r="13.5" fill="#ffc93c"/><path d="M-9-7C-3-12 5-11 9-6" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8-10c3 6 3 14 0 20" stroke="#14303f" stroke-width="2.5" fill="none"/></g></g>
+ <g class="near"><g transform="translate(380 222) scale(-1 1)" ><g class="go">
+ <path d="M58-6C-20-44-130-50-300-58M58 8C-20 46-130 52-300 60" fill="none" stroke="#e9fbfb" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M30-22C-30-40-110-40-190-42M30 24C-30 42-110 42-190 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+ <g transform="translate(-16 40)" fill="#07485c" opacity=".34" filter="url(#soft)"><ellipse cx="-48" rx="80" ry="17"/><circle r="14"/><path d="M0-14h58" stroke="#07485c" stroke-width="10"/></g>
+ <g fill="#fff" transform="translate(26 0)"><g filter="url(#spray)"><ellipse cx="-138" cy="-9" rx="17" ry="9" opacity=".95"/><ellipse cx="-141" cy="9" rx="13" ry="8" opacity=".85"/><ellipse cx="-164" cy="0" rx="20" ry="8" opacity=".7"/><ellipse cx="-196" cy="-3" rx="16" ry="5" opacity=".45"/></g><circle cx="-131" cy="-24" r="2.6"/><circle cx="-150" cy="21" r="2.2"/><circle cx="-178" cy="-15" r="2"/><circle cx="-121" cy="21" r="1.8"/></g><path d="M-66-6C-84-26-92-28-104-14M-66 6C-84 26-92 28-104 14" class="l" stroke="#7a5a44" stroke-width="11"/><path d="M-8-21C-26-20-46-15-68-13-73-6-73 6-68 13-46 15-26 20-8 21-1 12-1-12-8-21z" fill="#9c6240"/><path d="M-22-19C-36-16-52-14-68-13-73-6-73 6-68 13-52 14-36 16-22 19-28 9-28-9-22-19z" fill="#c93a22"/><path d="M-26-10C-18-15-14-17-10-20M-26 10C-18 15-14 17-10 20" stroke="#c93a22" stroke-width="5" fill="none"/>
+ <path d="M-16-17C-4-40 14-50 34-40M-16 17C-4 40 14 50 34 40" class="l" stroke="#9c6240" stroke-width="10"/><circle r="13.5" fill="#fbfaf7"/><path d="M-9-7C-3-12 5-11 9-6" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8-10c3 6 3 14 0 20" stroke="#14303f" stroke-width="2.5" fill="none"/></g></g></g>
+ <g transform="translate(905 372)" ><g class="go">
+ <path d="M58-6C-20-44-130-50-300-58M58 8C-20 46-130 52-300 60" fill="none" stroke="#e9fbfb" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M30-22C-30-40-110-40-190-42M30 24C-30 42-110 42-190 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+ <g transform="translate(-16 40)" fill="#07485c" opacity=".34" filter="url(#soft)"><ellipse cx="-48" rx="80" ry="17"/><circle r="14"/><path d="M0-14h58" stroke="#07485c" stroke-width="10"/></g>
+ <g fill="#fff" transform="translate(0 0)"><g filter="url(#spray)"><ellipse cx="-138" cy="-9" rx="17" ry="9" opacity=".95"/><ellipse cx="-141" cy="9" rx="13" ry="8" opacity=".85"/><ellipse cx="-164" cy="0" rx="20" ry="8" opacity=".7"/><ellipse cx="-196" cy="-3" rx="16" ry="5" opacity=".45"/></g><circle cx="-131" cy="-24" r="2.6"/><circle cx="-150" cy="21" r="2.2"/><circle cx="-178" cy="-15" r="2"/><circle cx="-121" cy="21" r="1.8"/></g><g fill="#fff" filter="url(#spray)"><ellipse cx="60" cy="-14" rx="9" ry="6" opacity=".8"/><ellipse cx="-58" cy="30" rx="13" ry="5" opacity=".7"/></g><path d="M-64-6C-84-10-104-9-124-12M-64 6C-84 6-104 11-122 8" class="l" stroke="#a3b9aa" stroke-width="11"/><path d="M-124-12l-13-2M-122 8l-13 3" class="l" stroke="#a3b9aa" stroke-width="7"/><path d="M-8-21C-26-20-46-15-68-13-73-6-73 6-68 13-46 15-26 20-8 21-1 12-1-12-8-21z" fill="#f0c4a0"/><path d="M-22-19C-36-16-52-14-68-13-73-6-73 6-68 13-52 14-36 16-22 19-28 9-28-9-22-19z" fill="#5a2d6b"/><path d="M-26-10C-18-15-14-17-10-20M-26 10C-18 15-14 17-10 20" stroke="#5a2d6b" stroke-width="5" fill="none"/>
+ <path d="M-16-17C2-27 26-24 50-15" class="l" stroke="#f0c4a0" stroke-width="10"/><path d="M50-15l13 3" class="l" stroke="#f0c4a0" stroke-width="8"/><path d="M-18 17C-36 32-52 32-64 25" class="l" stroke="#f0c4a0" stroke-width="10"/><circle r="13.5" fill="#17324a"/><path d="M-9-7C-3-12 5-11 9-6" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8-10c3 6 3 14 0 20" stroke="#14303f" stroke-width="2.5" fill="none"/></g></g>
+ <g transform="translate(640 523)" id="mine"><g class="long">
+ <path d="M58-6C-20-44-130-50-300-58M58 8C-20 46-130 52-300 60" fill="none" stroke="#e9fbfb" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M30-22C-30-40-110-40-190-42M30 24C-30 42-110 42-190 44" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+ <g transform="translate(-16 40)" fill="#07485c" opacity=".34" filter="url(#soft)"><ellipse cx="-48" rx="80" ry="17"/><circle r="14"/><path d="M0-14h58" stroke="#07485c" stroke-width="10"/></g>
+ <path d="M-64-6C-84-10-104-9-124-12M-64 6C-84 6-104 11-122 8" class="l" stroke="#6f9088" stroke-width="11"/><path d="M-124-12l-13-2M-122 8l-13 3" class="l" stroke="#6f9088" stroke-width="7"/><path d="M-8-21C-26-20-46-15-68-13-73-6-73 6-68 13-46 15-26 20-8 21-1 12-1-12-8-21z" fill="#b87a52"/><path d="M-22-19C-36-16-52-14-68-13-73-6-73 6-68 13-52 14-36 16-22 19-28 9-28-9-22-19z" fill="#17324a"/>
+ <path d="M-15-17C6-22 28-13 56-4M-15 17C6 22 28 13 56 4" class="l" stroke="#b87a52" stroke-width="10"/><path d="M54-4l14 2M54 4l14-2" class="l" stroke="#b87a52" stroke-width="7"/><circle r="13.5" fill="#ff6a4a"/><path d="M-9-7C-3-12 5-11 9-6" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8-10c3 6 3 14 0 20" stroke="#14303f" stroke-width="2.5" fill="none"/></g></g>
+ <g class="float"><g transform="translate(560 822)"><g class="bob"><ellipse cx="-16" cy="26" rx="60" ry="54" fill="#07485c" opacity=".3" filter="url(#soft)"/><g transform="rotate(-24)">
+ <path d="M20-14C44-18 62-16 82-20M20 14C44 18 60 20 80 14" class="l" stroke="#8d5636" stroke-width="12"/>
+ <circle r="41" fill="none" stroke="#fffdf8" stroke-width="29"/><circle r="41" fill="none" stroke="#ff6a4a" stroke-width="29" stroke-dasharray="32.2 32.2"/><circle r="50" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><circle r="28" fill="none" stroke="#8a2712" stroke-opacity=".3" stroke-width="3"/>
+ <path d="M-34-17C-14-22 10-20 26-15 31-6 31 6 26 15 10 20-14 22-34 17z" fill="#8d5636"/><path d="M-2-20C10-20 20-17 26-15 31-6 31 6 26 15 20 17 10 20-2 20 4 8 4-8-2-20z" fill="#ffc93c"/>
+ <path d="M-30-17C-26-42-6-52 14-44M-30 17C-40 38-60 40-66 22" class="l" stroke="#8d5636" stroke-width="10"/><circle cx="-50" r="15" fill="#2b1a16"/><circle cx="-46" r="12" fill="#8d5636"/><path d="M-44-9v18" stroke="#111d26" stroke-width="7" stroke-linecap="round"/></g></g></g></g>
+</svg>
+</div></div>
+<p class="ui-sr" id="live" role="status"></p>
+<script>
+  // The only account of this demo. Nothing is sent anywhere.
+  const DOOR = {
+    "email": "priya@lanefour.example",
+    "password": "tumbleturn",
+    "forgot": [
+      "New password",
+      "Tell us your email and we send a link to choose a new one.",
+      "Send the link"
+    ],
+    "create": [
+      "Join the pool",
+      "Start with your email. We send a link to choose a password.",
+      "Send my link"
+    ]
+  };
+
+  // ---- the form: the same in every design of this type ----
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const email = $('#email'), pass = $('#password'), go = $('#go'), form = $('#form'), framed = window.parent !== window;
+  const wrong = {}, pausedTo = {}; let busy = false, ticking = 0, kind = 'forgot';
+  const say = (t) => { const l = $('#live'); l.textContent = ''; setTimeout(() => { l.textContent = t; }, 40); };
+  const address = (f) => f.value.trim().toLowerCase(), valid = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  function tell(field, text) {
+    const line = $('#' + field.id + '-msg'); line.textContent = text; line.classList.toggle('bad', !!text);
+    if (text) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+  }
+  function show(step, focus) {
+    document.body.dataset.step = step;
+    $$('[data-in]').forEach((el) => { el.hidden = el.dataset.in !== step; });
+    if (focus && !framed) $(focus)?.focus();
+  }
+  function checkMail(field) {
+    const v = address(field);
+    if (valid(v)) return v;
+    tell(field, v ? 'That address is not complete. It needs an @ and an ending like .com.' : 'Type your email first.');
+    field.focus(); return '';
+  }
+  function pause() {
+    clearInterval(ticking);
+    const draw = () => {
+      const left = Math.ceil(((pausedTo[address(email)] || 0) - Date.now()) / 1000);
+      pass.disabled = left > 0; go.disabled = left > 0;
+      if (left > 0) { go.textContent = 'Try again in 0:' + String(Math.min(59, left)).padStart(2, '0'); return; }
+      clearInterval(ticking); go.textContent = 'Sign in';
+      if (pausedTo[address(email)]) { delete pausedTo[address(email)]; wrong[address(email)] = 0; tell(pass, ''); say('You can try again.'); }
+    };
+    draw(); ticking = setInterval(draw, 500);
+  }
+  function refuse(who) {
+    const n = wrong[who] = (wrong[who] || 0) + 1, left = 5 - n;
+    pass.value = '';
+    if (left <= 0) {
+      pausedTo[who] = Date.now() + 60000; tell(pass, 'Five tries used. This address rests for a minute. The email link still works.');
+      pause(); $('#link').focus(); return;
+    }
+    tell(pass, 'That email and password do not match.' + (n > 1 ? ' ' + left + (left === 1 ? ' try left, then a short pause.' : ' tries left.') : ''));
+    pass.focus();
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); if (busy) return;
+    const who = checkMail(email); if (!who) return;
+    if (!pass.value) { tell(pass, 'Type your password.'); pass.focus(); return; }
+    busy = true; form.setAttribute('aria-busy', 'true'); go.textContent = 'Signing in';
+    setTimeout(() => {
+      busy = false; form.removeAttribute('aria-busy'); go.textContent = 'Sign in';
+      if (who === DOOR.email && pass.value === DOOR.password) { wrong[who] = 0; arrive(true); } else refuse(who);
+    }, 650);
+  });
+  function arrive(moved) {
+    pass.value = ''; tell(pass, ''); $('#done-as').textContent = DOOR.email; show('done', moved && '#done-title'); if (moved) say('Signed in.');
+  }
+  email.addEventListener('input', () => { tell(email, ''); tell(pass, ''); pause(); });
+  pass.addEventListener('input', () => tell(pass, ''));
+  const caps = (e) => { if (!pass.hasAttribute('aria-invalid') && e.getModifierState) $('#password-msg').textContent = e.getModifierState('CapsLock') ? 'Caps Lock is on.' : ''; };
+  pass.addEventListener('keydown', caps); pass.addEventListener('keyup', caps);
+  $('#show').addEventListener('click', () => {
+    const on = pass.type === 'password'; pass.type = on ? 'text' : 'password';
+    $('#show').setAttribute('aria-pressed', on); $('#show').textContent = on ? 'Hide' : 'Show';
+  });
+  $('#demo').addEventListener('click', () => { email.value = DOOR.email; pass.value = DOOR.password; tell(email, ''); tell(pass, ''); pause(); (go.disabled ? $('#link') : go).focus(); });
+
+  // One step for all that goes by mail: a new password, a sign-in link, a new account.
+  const mail = $('#mail');
+  function ask(k, moved) {
+    kind = k; const t = DOOR[k]; $('#ask-title').textContent = t[0]; $('#ask-text').textContent = t[1]; $('#ask-go').textContent = t[2];
+    mail.value = k === 'create' ? '' : email.value; tell(mail, ''); show('ask', moved && '#mail');
+    if (moved) history.pushState({ step: 'ask' }, '');
+  }
+  function sent(to, moved) {
+    $('#sent-text').textContent = kind === 'create' ? 'We sent a link to ' + to + '. Open it to choose a password and finish.' : 'If ' + to + ' has an account, a link is on its way. It works once, for 20 minutes.';
+    show('sent', moved && '#sent-title'); if (moved) history.pushState({ step: 'sent' }, '');
+  }
+  $('#forgot').addEventListener('click', () => ask('forgot', true));
+  $('#create').addEventListener('click', () => ask('create', true));
+  $('#link').addEventListener('click', () => { kind = 'link'; const who = checkMail(email); if (who) sent(who, true); });
+  $('#ask').addEventListener('submit', (e) => { e.preventDefault(); const who = checkMail(mail); if (who) sent(who, true); });
+  mail.addEventListener('input', () => tell(mail, ''));
+  $$('[data-back]').forEach((b) => b.addEventListener('click', () => { if (history.state?.step) history.go(history.state.step === 'sent' && kind !== 'link' ? -2 : -1); else show('signin', '#email'); }));
+  addEventListener('popstate', (e) => { const s = e.state?.step || 'signin'; show(s, { signin: '#email', ask: '#mail', sent: '#sent-title' }[s]); });
+  $('#out').addEventListener('click', () => { email.value = DOOR.email; show('signin', '#password'); say('Signed out.'); });
+
+  document.addEventListener('ui:state', () => {
+    const s = ui.state;
+    if (s === 'wrong') { show('signin'); email.value = DOOR.email; wrong[DOOR.email] = 1; tell(pass, 'That email and password do not match.'); }
+    else if (s === 'forgot') { email.value = DOOR.email; ask('forgot'); }
+    else if (s === 'signed-in') arrive();
+    else show('signin', '#email');
+  });
+</script>
+</body>
+</html>

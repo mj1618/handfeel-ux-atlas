@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background remover</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); } .defs { position: absolute; }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) 304px; grid-template-areas: "top top" "stage side" "foot foot"; }
+  .ed__top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); } .ed__top > div { flex: 1; min-width: 0; } .ed__top h1 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; } .ed__top p { margin: 0; overflow-wrap: anywhere; }
+  .stage { grid-area: stage; min-width: 0; background: var(--surface-2); padding: 24px; display: grid; place-items: center; align-content: center; min-height: 500px; }
+  .side { grid-area: side; min-width: 0; border-left: 1px solid var(--line); padding: 20px; display: grid; gap: 24px; align-content: start; } .side h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin: 0 0 8px; }
+  .ed__foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); } .ed__foot p { flex: 1 1 200px; margin: 0; min-width: 0; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 859px) { body { padding: 0; } .ed { border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage" "side" "foot"; } .stage { min-height: 0; padding: 16px; } .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px; } .ed__foot { position: sticky; bottom: 0; z-index: 5; border-radius: 0; } .ed__foot p { flex-basis: 100%; } .ed__foot .ui-btn { flex: 1; } }
+  .board { position: relative; width: min(100%, 608px); aspect-ratio: 4 / 3; touch-action: none; border-radius: 4px; overflow: hidden; } .board:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .board.is-brush { cursor: none; }
+  .checks { background: conic-gradient(var(--surface-2) 25%, var(--surface) 0 50%, var(--surface-2) 0 75%, var(--surface) 0) 0 0 / 24px 24px; } .stage .checks { border: 1px solid var(--line); }
+  .tip { position: absolute; border: 2px solid var(--on-primary); box-shadow: 0 0 0 2px var(--primary), inset 0 0 0 1px var(--primary); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .wait { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 12px; background: var(--scrim); color: var(--on-primary); }
+  .under { width: min(100%, 608px); margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; min-height: var(--h-md); } .under p { margin: 0; }
+  .grounds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; } .grounds label { position: relative; display: grid; gap: 4px; font-size: var(--fs-12); line-height: var(--lh-12); text-align: center; cursor: pointer; } .grounds input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; z-index: 1; } .grounds span:first-of-type { aspect-ratio: 1; border-radius: var(--r-md); border: 1px solid var(--line-press); overflow: hidden; } .grounds label:has(:checked) span:first-of-type { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .grounds label:has(:checked) { font-weight: var(--fw-strong); } .grounds label:has(:focus-visible) span:first-of-type { outline: 3px solid var(--accent); outline-offset: 5px; }
+  .fix { display: grid; gap: 14px; } .fix .ui-btn-group { display: flex; } .fix .ui-btn-group .ui-btn { flex: 1; } .side[inert] { opacity: 1; } .big { width: 100%; }
+  @media (max-width: 859px) { .stage { position: sticky; top: 0; z-index: 4; padding-block: 12px 8px; } .board { width: min(100%, 40vh); } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><div><h1>Remove background</h1><p class="ui-small ui-muted">table-lamp.jpg, 4,000 × 3,000 pixels</p></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button></header>
+  <section class="stage" aria-label="Photo"><div class="board checks" id="board" tabindex="0" role="application"></div><div class="under"><p class="ui-small ui-muted" id="say"></p><button class="ui-btn" id="peek" type="button">Hold to see the original</button></div></section>
+  <section class="side" aria-label="Tools">
+    <div data-ready hidden><fieldset class="ui-choices" style="display:block"><legend style="margin-bottom:8px">Background</legend><div class="grounds" id="grounds"></div></fieldset></div>
+    <label class="ui-choice" data-ready hidden><input class="ui-switch" type="checkbox" role="switch" id="shadow"><span>Shadow under the product</span></label>
+    <div class="fix" data-ready hidden><h2 style="margin:0">Fix the edges</h2><span class="ui-btn-group" role="group" aria-label="Brush"><button class="ui-btn ui-btn--toggle" type="button" data-brush="erase" aria-pressed="false"><i data-ui-icon="minus"></i>Erase</button><button class="ui-btn ui-btn--toggle" type="button" data-brush="keep" aria-pressed="false"><i data-ui-icon="plus"></i>Bring back</button></span>
+      <div class="ui-field"><label class="ui-label" for="size">Brush size</label><input class="ui-range" type="range" id="size" min="24" max="160" value="80"></div></div>
+    <div id="first"><p style="margin:0 0 16px">The product stays, everything around it goes. You can fix the edges afterwards.</p><button class="ui-btn ui-btn--primary ui-btn--lg big" id="cut" type="button">Remove background</button></div>
+  </section>
+  <footer class="ed__foot"><p class="ui-small ui-muted" id="note">The original stays, so you can come back and change this.</p><button class="ui-btn" id="reset" type="button">Back to original</button><button class="ui-btn" id="save" type="button">Save photo</button></footer>
+</main>
+<script>
+/* The drawn sample photo, 1200 by 900 units for 4000 by 3000 pixels. A photo keeps its colours in every theme, so they do not come from the theme. */
+const C = { wall: [222, 214, 200], wall2: [190, 180, 164], sun: [255, 246, 224], table: [186, 138, 92], table2: [150, 104, 64], grain: [132, 88, 52], lamp: [38, 92, 104], stem: [178, 140, 74], stem2: [120, 90, 42], card: [202, 162, 114], card2: [170, 128, 82], card3: [220, 184, 138], tape: [228, 212, 180], paper: [250, 249, 246], ink: [40, 38, 36], shade: [60, 40, 24], glow: [255, 226, 160] };
+const tone = (v) => `rgb(${v})`, of = (k) => tone(C[k]);
+document.body.insertAdjacentHTML('afterbegin', `<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+<linearGradient id="g-wall" x1="0" x2="1" y2=".6"><stop offset="0" stop-color="${of('sun')}" stop-opacity=".55"/><stop offset="1" stop-color="${of('wall2')}" stop-opacity=".55"/></linearGradient>
+<linearGradient id="g-table" x2="0" y2="1"><stop offset="0" stop-color="${of('table')}"/><stop offset="1" stop-color="${of('table2')}"/></linearGradient>
+<linearGradient id="g-round" x2="1"><stop offset="0" stop-color="${of('paper')}" stop-opacity=".28"/><stop offset=".35" stop-color="${of('paper')}" stop-opacity=".06"/><stop offset="1" stop-color="${of('ink')}" stop-opacity=".42"/></linearGradient>
+<linearGradient id="g-stem" x2="1"><stop offset="0" stop-color="${of('stem')}"/><stop offset=".3" stop-color="${of('glow')}"/><stop offset="1" stop-color="${of('stem2')}"/></linearGradient>
+<g id="ph-bg"><path d="M-80-80h1360v730H-80z" style="fill:var(--ph-wall, ${of('wall')})"/><path d="M-80-80h1360v730H-80z" fill="url(#g-wall)"/><path d="M620-80h190L560 650H370zM860-80h150L760 650H610z" fill="${of('sun')}" opacity=".42"/><path d="M-80 645h1360v340H-80z" fill="url(#g-table)"/><path d="M-80 645h1360v7H-80z" fill="${of('sun')}" opacity=".35"/><path d="M-80 700q500 14 1360-4M-80 772q640-16 1360 10M-80 850q420 16 1360-6" fill="none" stroke="${of('grain')}" stroke-width="3" opacity=".35"/></g>
+<g id="ph-box"><ellipse cx="970" cy="772" rx="205" ry="20" fill="${of('shade')}" opacity=".38"/><path d="M790 500h340v270H790z" fill="${of('card')}"/><path d="M790 500l44-46h252l44 46z" fill="${of('card3')}"/><path d="M930 454h60l6 46v270h-72V500z" fill="${of('tape')}" opacity=".75"/><path d="M1092 500h38v270h-38z" fill="${of('card2')}" opacity=".55"/><path d="M818 560h196v132H818z" fill="${of('paper')}"/><g fill="${of('ink')}" font-family="Arial, sans-serif" font-size="19"><text x="830" y="586" font-weight="700">Imogen Hart</text><text x="830" y="610">14 Station Street</text><text x="830" y="633">Tel. 555 0148</text><path d="M830 648h5v32h-5zM839 648h2v32h-2zM846 648h7v32h-7zM858 648h3v32h-3zM866 648h8v32h-8zM879 648h2v32h-2zM886 648h5v32h-5zM896 648h8v32h-8zM910 648h3v32h-3zM918 648h6v32h-6zM930 648h2v32h-2zM937 648h7v32h-7z"/></g></g>
+<g id="ph-lamp-shadow"><ellipse cx="452" cy="756" rx="150" ry="17" fill="${of('shade')}" opacity=".45"/></g>
+<g id="ph-lamp"><path d="M424 420h14v310h-14z" fill="url(#g-stem)"/><circle cx="431" cy="560" r="17" fill="url(#g-stem)"/><path d="M330 742q0-34 101-36 101 2 101 36v10q-101 16-202 0z" style="fill:var(--ph-lamp, ${of('lamp')})"/><path d="M330 742q0-34 101-36 101 2 101 36v10q-101 16-202 0z" fill="url(#g-round)"/><path d="M352 196h158l66 228q-145 22-290 0z" style="fill:var(--ph-lamp, ${of('lamp')})"/><path d="M352 196h158l66 228q-145 22-290 0z" fill="url(#g-round)"/><path d="M286 424q145 22 290 0l-3-12q-142 20-284 0z" fill="${of('glow')}" opacity=".9"/><path d="M352 196h158l2 9H350z" fill="${of('glow')}" opacity=".6"/><path d="M478 716l22 12-12 5 20 9" fill="none" stroke="${of('paper')}" stroke-width="4"/></g>
+</defs></svg>`);
+/** The whole photo. The camera was held a little crooked: tilt puts that in. */
+const scene = ({ box = true, tilt = -2.4, style = '' } = {}) => `<g style="${style}" transform="rotate(${tilt} 600 450) scale(1.05) translate(-28 -22)"><use href="#ph-bg"/>${box ? '<use href="#ph-box"/>' : ''}<use href="#ph-lamp-shadow"/><use href="#ph-lamp"/></g>`;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n)), fmt = (n) => Math.round(n).toLocaleString('en');
+/** Undo and redo for the whole edit. `get` returns the state, `set` puts one back and draws it. */
+const steps = { past: [], next: [], get: null, set: null, start: '',
+  begin(get, set) { this.get = () => JSON.stringify(get()); this.set = (s) => { set(JSON.parse(s)); this.show(); }; this.last = this.start = this.get(); this.show(); },
+  mark() { const now = this.get(); if (now === this.last) return; this.past.push(this.last); this.next = []; this.last = now; this.show(); },
+  go(from, to, word) { if (!from.length) return; to.push(this.last); this.last = from.pop(); this.set(this.last); ui.say(word); },
+  undo() { this.go(this.past, this.next, 'Undone'); }, redo() { this.go(this.next, this.past, 'Done again'); },
+  reset() { if (this.last === this.start) return; this.past.push(this.last); this.next = []; this.last = this.start; this.set(this.last); },
+  show() { for (const [id, off] of [['undo', !this.past.length], ['redo', !this.next.length], ['reset', this.last === this.start]]) { const b = document.getElementById(id); if (b) { const had = document.activeElement === b; b.disabled = off; if (off && had) $('.stage [tabindex="0"], .stage button')?.focus(); } } } };
+$('#undo')?.addEventListener('click', () => steps.undo()); $('#redo')?.addEventListener('click', () => steps.redo()); $('#reset')?.addEventListener('click', () => { steps.reset(); ui.toast('Back to the original', { action: 'Undo', onAction: () => steps.undo() }); });
+addEventListener('keydown', (e) => { if (e.target.matches('textarea, input:not([type=range]):not([type=radio]):not([type=checkbox])')) return; if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); steps.redo(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); steps.undo(); } });
+/** Drag with mouse, pen or finger. `move` gets the way from the start, in pixels of the screen. */
+function dragging(el, start, move, end) { el.addEventListener('pointerdown', (e) => { if (e.button) return; const go = start(e); if (go === false) return; e.preventDefault(); el.setPointerCapture(e.pointerId); const x = e.clientX, y = e.clientY;
+  const m = (ev) => move(ev.clientX - x, ev.clientY - y, ev), u = (ev) => { el.removeEventListener('pointermove', m); el.removeEventListener('pointerup', u); el.removeEventListener('pointercancel', u); end?.(ev); };
+  el.addEventListener('pointermove', m); el.addEventListener('pointerup', u); el.addEventListener('pointercancel', u); }); }
+const GROUNDS = [['none', 'None', ''], ['paper', 'White', [255, 255, 255]], ['mist', 'Light grey', [236, 238, 240]], ['sand', 'Sand', [236, 224, 204]], ['leaf', 'Sage', [200, 212, 194]], ['dusk', 'Dusk', [58, 66, 84]], ['room', 'Living room', 'room'], ['shelf', 'Studio', 'studio']];
+let s = { cut: false, ground: 'none', shadow: true, strokes: [] }, brush = '', busy = false, pos = [600, 450], peek = false, saved = false;
+const room = `<path d="M0 0h1200v690H0z" fill="${tone([214, 219, 212])}"/><path d="M0 672h1200v18H0z" fill="${tone([240, 241, 236])}"/><path d="M700 90h320v400H700z" fill="${tone([246, 246, 242])}"/><path d="M722 112h276v356H722z" fill="${tone([168, 200, 214])}"/><path d="M722 360q90-70 150-20t126-30v158H722z" fill="${tone([132, 164, 128])}"/><path d="M0 690h1200v210H0z" fill="${tone([122, 86, 60])}"/><path d="M1040 700c-60-90-50-220 10-300 10 90 20 110 30 130 10-90 40-130 90-150 20 130-20 240-70 320z" fill="${tone([92, 128, 92])}"/><path d="M1010 690h130l-20 120h-90z" fill="${tone([232, 226, 214])}"/>`;
+const studio = `<path d="M0 0h1200v900H0z" fill="url(#g-st)"/>`;
+const studioFill = `<defs><radialGradient id="g-st" cx=".42" cy=".4" r=".8"><stop offset="0" stop-color="${tone([250, 238, 222])}"/><stop offset="1" stop-color="${tone([214, 178, 150])}"/></radialGradient></defs>`;
+const ground = (g) => { const v = GROUNDS.find((x) => x[0] === g)[2]; return !v ? '' : v === 'room' ? room : v === 'studio' ? studio : `<path d="M0 0h1200v900H0z" fill="${tone(v)}"/>`; };
+$('#board').innerHTML = `<svg class="pic" viewBox="0 0 1200 900" role="img" aria-label="Table lamp">${studioFill}<defs><filter id="f-w" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/></filter><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="900"><g transform="rotate(0 600 450) scale(1.05) translate(-28 -22)"><use href="#ph-lamp" filter="url(#f-w)"/><path id="slip" d="M790 512l44-46h96v80q-60 30-140 20z" style="fill:var(--ph-on)"/></g><g id="strokes"></g></mask></defs><g id="ground"></g><g id="under"><g transform="scale(1.05) translate(-28 -22)"><use href="#ph-lamp-shadow"/></g></g><g id="ghost" opacity=".28">${scene({ tilt: 0 })}</g><g mask="url(#m)">${scene({ tilt: 0 })}</g><g id="whole">${scene({ tilt: 0 })}</g></svg><div class="tip" id="tip" hidden></div><div class="wait" id="wait" hidden><span class="ui-spinner"></span><span>Finding the product</span></div>`;
+document.documentElement.style.setProperty('--ph-on', tone([255, 255, 255])); document.documentElement.style.setProperty('--ph-off', tone([0, 0, 0]));
+$('#grounds').innerHTML = GROUNDS.map(([id, n, v]) => `<label><input type="radio" name="g" value="${id}"><span ${v ? '' : 'class="checks"'}>${v === 'studio' ? `<svg class="pic" viewBox="300 0 600 600" aria-hidden="true"><path d="M0 0h1200v900H0z" fill="url(#g-st)"/></svg>` : v ? `<svg class="pic" viewBox="560 120 600 600" aria-hidden="true">${ground(id)}</svg>` : ''}</span><span>${n}</span></label>`).join('');
+function draw() { const on = s.cut; $$('[data-ready]').forEach((e) => { e.hidden = !on; e.style.display = on ? '' : 'none'; }); $('#first').hidden = on; $('#peek').hidden = !on; const whole = !on || peek; $('#whole').style.display = whole ? '' : 'none'; $('#ghost').style.display = brush === 'keep' && !whole ? '' : 'none'; $('#ground').innerHTML = whole ? '' : ground(s.ground); $('#under').style.display = s.shadow && s.ground !== 'none' && !whole ? '' : 'none';
+  $('#strokes').innerHTML = s.strokes.map((k) => `<path d="M${k.p.map((p) => p.join(' ')).join('L')}l.1 0" fill="none" stroke-width="${k.w}" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--ph-${k.on ? 'on' : 'off'})"/>`).join('');
+  $(`#grounds input[value="${s.ground}"]`).checked = true; $('#shadow').checked = s.shadow && s.ground !== 'none'; $('#shadow').disabled = s.ground === 'none'; $$('[data-brush]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.brush === brush)); $('#board').classList.toggle('is-brush', !!brush);
+  $('#say').textContent = busy ? '' : !on ? 'Works best with one product and a clear edge.' : brush === 'erase' ? 'Paint over what should go.' : brush === 'keep' ? 'Paint over what should come back. You see it faintly.' : s.strokes.length ? 'Edges fixed by hand.' : 'Background removed. Check the edges.'; $('#board').setAttribute('aria-label', brush ? 'Photo. Arrow keys move the brush, Space paints' : 'Photo');
+  $('#save').disabled = !on; $('#save').classList.toggle('ui-btn--primary', on && !saved); tip(); note(); }
+function note() { $('#note').textContent = saved ? `Saved as ${s.ground === 'none' ? 'table-lamp.png, with a see-through background' : 'table-lamp.jpg'}. The original is kept.` : !s.cut ? 'The original stays, so you can come back and change this.' : s.ground === 'none' ? 'Will be saved as PNG, so the background stays see-through.' : 'Will be saved as JPG with this background.'; $('#save').textContent = saved ? 'Saved' : 'Save photo'; }
+function tip() { const t = $('#tip'); t.hidden = !brush; const w = +$('#size').value; t.style.cssText = `left:${pos[0] / 12}%;top:${pos[1] / 9}%;width:${w / 12}%;aspect-ratio:1`; }
+const change = () => { saved = false; draw(); steps.mark(); };
+$('#cut').onclick = () => { busy = true; $('#wait').hidden = false; $('#cut').setAttribute('aria-busy', 'true'); setTimeout(() => { busy = false; $('#wait').hidden = true; $('#cut').removeAttribute('aria-busy'); s.cut = true; change(); $('#grounds input:checked').focus({ focusVisible: false }); ui.say('Background removed'); }, 1300); };
+$('#grounds').onchange = (e) => { s.ground = e.target.value; change(); }; $('#shadow').onchange = (e) => { s.shadow = e.target.checked; change(); };
+$$('[data-brush]').forEach((b) => { b.onclick = () => { brush = brush === b.dataset.brush ? '' : b.dataset.brush; draw(); if (brush) $('#board').focus({ focusVisible: false }); }; }); $('#size').oninput = tip;
+const spot = (e) => { const b = $('#board').getBoundingClientRect(); return [Math.round(((e.clientX - b.left) / b.width) * 1200), Math.round(((e.clientY - b.top) / b.height) * 900)]; };
+$('#board').addEventListener('pointermove', (e) => { if (brush) { pos = spot(e); tip(); } });
+let k; dragging($('#board'), (e) => { if (!brush || !s.cut) return false; pos = spot(e); k = { on: brush === 'keep', w: +$('#size').value, p: [pos] }; s.strokes.push(k); draw(); $('#board').focus({ focusVisible: false }); }, (x, y, e) => { pos = spot(e); k.p.push(pos); draw(); }, change);
+$('#board').addEventListener('keydown', (e) => { if (e.key === 'Escape' && brush) { brush = ''; draw(); return; } if (!brush) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const n = e.shiftKey ? 90 : 24; pos = [clamp(pos[0] + d[0] * n, 0, 1200), clamp(pos[1] + d[1] * n, 0, 900)]; tip(); } if (e.key === ' ') { e.preventDefault(); s.strokes.push({ on: brush === 'keep', w: +$('#size').value, p: [pos] }); change(); } });
+const look = (on) => { peek = on; draw(); }; $('#peek').onpointerdown = () => look(true); for (const t of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) $('#peek').addEventListener(t, () => peek && look(false)); $('#peek').onkeydown = (e) => { if ([' ', 'Enter'].includes(e.key)) { e.preventDefault(); if (!peek) look(true); } }; $('#peek').onkeyup = () => look(false);
+$('#save').onclick = () => { if (saved) return; saved = true; draw(); ui.say('Saved'); };
+steps.begin(() => s, (x) => { s = x; saved = false; if (!s.cut) brush = ''; draw(); });
+document.addEventListener('ui:state', () => { if (ui.state !== 'original') s.cut = true; if (ui.state === 'default') brush = 'erase', pos = [870, 505]; if (['room', 'saved'].includes(ui.state)) { s.strokes.push({ on: false, w: 160, p: [[830, 510], [960, 500]] }); s.ground = ui.state === 'room' ? 'room' : 'paper'; } draw(); steps.mark(); if (ui.state === 'saved') { saved = true; draw(); } });
+draw();
+</script>
+</body>
+</html>

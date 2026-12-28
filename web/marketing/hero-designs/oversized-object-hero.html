@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostrand cymbals: hit it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  :root { --room: #d5dbd9; --ink: #16130e; --soft: #45463f; --bronze: #7a4a0c; --wrong: #9c1a08;
+    --R: min(49vw, 800px); --cx: 78vw; --cy: calc(92px + var(--R)); --edge-x: 40px;
+    --face: Futura, "Futura PT", "Century Gothic", "URW Gothic", "Avant Garde", "Avenir Next", Montserrat, sans-serif; }
+  html { background: var(--room); }
+  body { overflow-x: clip; background: var(--room); color: var(--ink); font: 500 17px/24px var(--face); -webkit-font-smoothing: antialiased; }
+  h1, h2, p, dl, dd, ol, li, fieldset, legend { margin: 0; padding: 0; border: 0; } ol { list-style: none; }
+  a { color: inherit; } [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .skip { position: absolute; left: 40px; top: -80px; z-index: 9; background: var(--ink); color: var(--room); padding: 12px 16px; } .skip:focus { top: 8px; }
+
+  .stage { position: relative; min-height: calc(var(--cy) + var(--R) + 72px); }
+  .top { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px 36px; min-height: 76px; padding: 0 var(--edge-x); }
+  .top a, .top button { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; } .top a:hover, .top button:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  .top .mark { margin-right: auto; font-size: 26px; font-weight: 700; letter-spacing: -.03em; } .top button { min-width: 88px; }
+
+  h1 { position: relative; z-index: 2; pointer-events: none; padding-left: var(--edge-x); font-weight: 700; font-size: clamp(170px, min(21vw, 28.5svh), 340px); line-height: .85; letter-spacing: -.055em; margin: 14px 0 0 -.05em; width: max-content; } h1 span { display: block; }
+
+  /* The object. One disc, wider than anything else, running out of the frame and into the next section. */
+  .disc { position: absolute; left: calc(var(--cx) - var(--R)); top: calc(var(--cy) - var(--R)); width: calc(var(--R) * 2); height: calc(var(--R) * 2); perspective: 2400px; scale: var(--s, .92); transition: scale .5s cubic-bezier(.3, 1.4, .5, 1); z-index: 1; }
+  .clip { position: absolute; inset: 0; overflow: clip; pointer-events: none; } .clip > * { pointer-events: auto; }
+  .shade { position: absolute; inset: 0; border-radius: 50%; background: rgb(38 44 42 / .5); filter: blur(46px); translate: 5% 8%; pointer-events: none; }
+  .metal { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 50%; background: conic-gradient(from 200deg, #6b430f, #d9a441, #fbe6ad, #b87e25, #6b430f, #b87e25, #f2cf83, #8e5a17, #6b430f); cursor: pointer; transform: rotate3d(var(--ax, 1), var(--ay, 0), 0, var(--tilt, 0deg)); touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .metal:focus-visible { outline: 5px solid var(--ink); outline-offset: 6px; }
+  .metal canvas, .metal svg, .metal i { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; pointer-events: none; } .metal svg { overflow: hidden; }
+  .metal i { background: conic-gradient(from 288deg, transparent, rgb(255 240 200 / .75) 7%, transparent 14%, transparent 50%, rgb(255 240 200 / .5) 57%, transparent 64%); mix-blend-mode: soft-light; opacity: var(--glare, 0); rotate: calc(var(--tilt, 0deg) * 4); }
+  .stamp { font: 700 92px var(--face); letter-spacing: .02em; fill: #1f1506; } .stamp.s { font-size: 33px; font-weight: 500; letter-spacing: .03em; }
+  .ring { fill: none; stroke: #fff6da; stroke-width: 5; opacity: 0; } .ring.go { animation: ring 1.1s cubic-bezier(.1, .6, .4, 1) both; } .ring.go:nth-of-type(2) { animation-delay: .1s; } .ring.go:nth-of-type(3) { animation-delay: .22s; }
+  @keyframes ring { from { r: 10px; opacity: .95; } to { r: 1500px; opacity: 0; } }
+  .around { position: absolute; inset: -8%; width: 116%; height: 116%; pointer-events: none; overflow: visible; font: 500 34px var(--face); fill: var(--ink); }
+
+  .buy { position: relative; z-index: 2; width: min(326px, 27vw); margin: 26px 0 0 var(--edge-x); min-height: 262px; }
+  .lead { font-size: 18px; line-height: 25px; text-wrap: pretty; }
+  .sizes { display: flex; gap: 22px; align-items: baseline; margin-top: 12px; } .sizes label { position: relative; min-height: 52px; font-size: 34px; line-height: 52px; font-weight: 700; letter-spacing: -.04em; color: var(--soft); cursor: pointer; } .sizes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .sizes label:hover { color: var(--ink); } .sizes label:has(:checked) { color: var(--ink); box-shadow: inset 0 -5px 0 var(--ink); } .sizes label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; } .sizes p { margin-left: auto; font-size: 17px; text-align: right; line-height: 21px; }
+  .mail { display: block; width: 100%; box-sizing: border-box; height: 52px; margin-top: 12px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 26px; background: #eef1ef; color: var(--ink); font: inherit; font-size: 18px; } .mail::placeholder { color: #585a52; opacity: 1; } .mail[aria-invalid] { border-color: var(--wrong); }
+  .err { color: var(--wrong); padding: 6px 16px 0; line-height: 21px; }
+  .go { display: block; width: 100%; min-height: 56px; margin-top: 10px; padding: 8px 18px; border: 0; border-radius: 28px; background: var(--ink); color: #f6e3b4; font: 700 18px/22px var(--face); cursor: pointer; } .go:hover { background: #3a2a0c; }
+  .done h2 { font-size: 34px; line-height: 38px; letter-spacing: -.03em; font-weight: 700; outline: 0; text-wrap: balance; } .done p { margin-top: 12px; } .done button { font: inherit; color: inherit; background: none; border: 0; padding: 10px 0; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+
+  .made { position: relative; z-index: 2; padding: 64px 0 0 var(--edge-x); pointer-events: none; }
+  .made h2 { width: min(320px, 25vw); font-size: 38px; line-height: 40px; font-weight: 700; letter-spacing: -.035em; } .made ol { margin-top: 20px; }
+  .made li { padding-top: 14px; width: 300px; } .made li:nth-child(2) { width: 330px; } .made li:nth-child(3) { width: 390px; } .made li b { font-weight: 700; }
+
+  .tap { display: none; }
+  @media (max-width: 999px) {
+    .tap { display: block; margin: 12px var(--edge-x) 0; font-weight: 700; } .around { display: none; }
+    :root { --edge-x: 20px; --R: min(78vw, 560px); --cx: 84vw; --cy: calc(var(--R) + 35vw); }
+    .top { min-height: 60px; gap: 20px; } .top a:not(.mark) { display: none; }
+    .stage { min-height: 0; padding-bottom: 48px; }
+    h1 { font-size: min(39vw, 300px); margin-top: 4px; } .clip { bottom: auto; height: min(124vw, 1000px); max-height: 600px; } .disc { overflow: visible; }
+    h1 { height: calc(min(124vw, 600px) - 64px); }
+    .buy { width: auto; margin: 22px var(--edge-x) 0; max-width: 480px; min-height: 0; }
+    .made { padding-right: var(--edge-x); } .made h2, .made li, .made li:nth-child(n) { width: auto; max-width: 480px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .disc { transition: none; } .ring.go { animation: none; opacity: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#buy">Borrow a cymbal</a>
+<main class="stage">
+  <header class="top"><a class="mark" href="#top">Ostrand</a><a href="#made">How they are made</a><a href="tel:+61355500139">(03) 5550 0139</a><button type="button" id="mute" aria-pressed="true">Sound on</button></header>
+  <h1><span>Hit </span><span>it.</span></h1>
+  <div class="clip"><div class="disc" id="disc">
+    <div class="shade"></div>
+    <svg class="around" viewBox="-1160 -1160 2320 2320" aria-hidden="true"><path id="rim" d="M-1034 0 A1034 1034 0 0 1 1034 0" fill="none"/><text><textPath href="#rim" startOffset="25%" text-anchor="middle" id="hint">Go on, press the metal. The rim roars, the bell rings.</textPath></text></svg>
+    <button class="metal" type="button" id="metal" aria-label="Play the cymbal"><canvas id="c" width="1240" height="1240"></canvas>
+      <svg viewBox="-1000 -1000 2000 2000" aria-hidden="true"><defs>
+        <radialGradient id="felt"><stop offset=".3" stop-color="#4a4541"/><stop offset=".85" stop-color="#2a2623"/><stop offset="1" stop-color="#171412"/></radialGradient>
+        <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#aeb4b4"/><stop offset=".55" stop-color="#4f5656"/><stop offset=".75" stop-color="#d7dcdb"/><stop offset="1" stop-color="#6c7372"/></linearGradient>
+        <path id="s1" d="M-600 0 A600 600 0 0 1 600 0"/><path id="s2" d="M-540 0 A540 540 0 0 1 540 0"/></defs>
+        <text class="stamp"><textPath href="#s1" startOffset="26%" text-anchor="middle">Ostrand</textPath></text><text class="stamp s"><textPath href="#s2" startOffset="26%" text-anchor="middle" id="spec">22 inch ride, 2,410 grams</textPath></text>
+        <ellipse cx="14" cy="20" rx="78" ry="78" fill="#241502" opacity=".55"/><circle r="68" fill="url(#felt)"/><circle r="66" fill="none" stroke="#6b645e" stroke-width="2" stroke-dasharray="3 5" opacity=".7"/>
+        <g transform="rotate(-32)"><path d="M-20 -15 C-50 -30 -92 -42 -100 -18 C-106 8 -78 26 -20 15 Z M20 -15 C50 -30 92 -42 100 -18 C106 8 78 26 20 15 Z" fill="#1c1003" opacity=".45" transform="translate(4 14)"/><path d="M-20 -15 C-50 -30 -92 -42 -100 -18 C-106 8 -78 26 -20 15 Z M20 -15 C50 -30 92 -42 100 -18 C106 8 78 26 20 15 Z" fill="url(#steel)" stroke="#303534" stroke-width="2"/><circle r="27" fill="url(#steel)" stroke="#303534" stroke-width="2"/><circle r="13" fill="#3a3f3f"/><circle r="9" fill="#9aa1a0"/></g>
+        <circle class="ring"/><circle class="ring"/><circle class="ring"/>
+      </svg><i></i></button>
+  </div></div>
+  <p class="tap" id="tap" aria-hidden="true">Go on, press the metal.<br>The rim roars, the bell rings.</p>
+  <section class="buy" id="buy" aria-label="Borrow a cymbal">
+    <form id="form" novalidate>
+      <p class="lead">Hand-hammered ride cymbals. Play one in your own room for 14 days, then keep it or post it back.</p>
+      <fieldset class="sizes"><legend class="sr">Size in inches</legend>
+        <label><input type="radio" name="size" value="20" aria-label="20 inch">20</label><label><input type="radio" name="size" value="22" checked aria-label="22 inch">22</label><label><input type="radio" name="size" value="24" aria-label="24 inch">24</label><p aria-live="polite"><span id="price"></span><br>if you keep it</p></fieldset>
+      <label class="sr" for="mail">Email</label><input class="mail" id="mail" type="email" autocomplete="email" placeholder="Your email" aria-describedby="err">
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="go" id="go"></button>
+    </form>
+    <div class="done" id="done" hidden><h2 tabindex="-1" id="dh"></h2><p id="dp"></p><button type="button" id="again">Pick another size</button></div>
+  </section>
+  <section class="made" id="made">
+    <h2>Eleven weeks, one cymbal</h2>
+    <ol><li><b>Cast.</b> Copper and tin, poured into a pan the size of a pie.</li><li><b>Hammered.</b> Four thousand blows, by one person. You can see each one.</li><li><b>Left alone.</b> Six weeks on a shelf, until the metal stops moving. Then we hit it too.</li></ol>
+  </section>
+  <p class="sr" id="live" aria-live="polite"></p>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Every pixel of the metal is worked out: a domed bell, a bow, lathe grooves and 900 hammer marks under two lamps. */
+  (function metal() {
+    const cv = $('c'), N = cv.width, g = cv.getContext('2d'), im = g.createImageData(N, N), d = im.data, gx = new Float32Array(N * N), gy = new Float32Array(N * N);
+    let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 1500; i++) { const r = Math.sqrt(.05 + .9 * (i / 1500)) * .985 + (rnd() - .5) * .02, a = i * 2.39996 + (rnd() - .5) * .3, w = (.026 + rnd() * .02) * N / 2, k = -(.05 + rnd() * .075) * (r < .24 ? .3 : 1), x0 = (1 + r * Math.cos(a)) * N / 2, y0 = (1 + r * Math.sin(a)) * N / 2;
+      for (let y = Math.max(0, y0 - w | 0); y < Math.min(N, y0 + w); y++) for (let x = Math.max(0, x0 - w | 0); x < Math.min(N, x0 + w); x++) { const u = (x - x0) / w, v = (y - y0) / w, q = 1 - u * u - v * v; if (q > 0) { gx[y * N + x] += k * u * q * 2; gy[y * N + x] += k * v * q * 2; } } }
+    const G = 1500, gr = new Float32Array(G + 2), tone = new Float32Array(G + 2); let sl = 0, sm = 0; for (let i = 0; i < G + 2; i++) { sl = sl * .45 + (rnd() - .5); gr[i] = sl; sm = sm * .93 + (rnd() - .5) * .5; tone[i] = sm; }
+    const lamps = [[-1.0, -1.7, 1.25, 1.02, 15], [1.7, .35, .9, .72, 34], [-1.5, 1.1, .8, .5, 60]];
+    const ramp = [[0, 40, 22, 5], [.2, 92, 54, 13], [.42, 158, 103, 32], [.62, 209, 156, 66], [.8, 243, 208, 128], [1, 255, 244, 212]];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const px = (x + .5) / N * 2 - 1, py = (y + .5) / N * 2 - 1, r = Math.hypot(px, py), o = (y * N + x) * 4; if (r > 1) continue;
+      const c = px / (r || 1), s = py / (r || 1), ri = r * G | 0, b = r / .185;
+      let sl = b < 1 ? 1.15 * b * b * (1.35 - .35 * b) : b < 1.3 ? 1.15 * (1.3 - b) / .3 + .05 : .05 + .2 * r * r;
+      const raw = r > .195 && r < .245 ? 1 : 0; sl += gr[ri] * (raw ? .015 : .05);
+      const hx = gx[y * N + x], hy = gy[y * N + x], nx0 = sl * c + hx, ny0 = sl * s + hy, l = Math.hypot(nx0, ny0, 1), nx = nx0 / l, ny = ny0 / l, nz = 1 / l;
+      let tx = -s, ty = c, tz = -(tx * hx + ty * hy) * .85; const tl = Math.hypot(1, tz); tx /= tl; ty /= tl; tz /= tl;
+      let v = .02 + .14 * nz + tone[ri] * .04 - raw * .08;
+      for (const L of lamps) { let lx = L[0] - px, ly = L[1] - py, lz = L[2], q = Math.hypot(lx, ly, lz); lx /= q; ly /= q; lz /= q; let ax = lx - px * .28, ay = ly - py * .28, az = lz + 1; q = Math.hypot(ax, ay, az); ax /= q; ay /= q; az /= q;
+        const th = tx * ax + ty * ay + tz * az, nh = Math.max(0, nx * ax + ny * ay + nz * az), nl = Math.max(0, nx * lx + ny * ly + nz * lz); v += L[3] * nl * (.13 + .8 * Math.pow(Math.max(0, 1 - th * th), L[4]) * Math.pow(nh, 1.6)); }
+      if (b < 1.25 && b > .98) v *= .8 + .2 * Math.abs((b - 1.1) / .15); if (r > .988) v = v * .6 + .34 * Math.pow(.5 + .5 * (c * -.6 + s * -.8), 1.5);
+      v += (rnd() - .5) * .022; v = Math.min(1, Math.max(0, v)); let k = 1; while (k < 5 && ramp[k][0] < v) k++; const A = ramp[k - 1], B = ramp[k], m = (v - A[0]) / (B[0] - A[0]), warm = tone[(ri * .4 | 0)] * 6;
+      d[o] = A[1] + (B[1] - A[1]) * m + warm; d[o + 1] = A[2] + (B[2] - A[2]) * m; d[o + 2] = A[3] + (B[3] - A[3]) * m - warm; d[o + 3] = 255 * Math.min(1, (1 - r) * N / 2);
+    }
+    g.putImageData(im, 0, 0);
+  })();
+
+  const sizes = { 20: ['$540', '2,020', .87], 22: ['$620', '2,410', .92], 24: ['$710', '2,860', .97] }; let size = 22, sound = true, ac;
+  function draw() { const s = sizes[size]; $('price').textContent = s[0]; $('go').textContent = `Borrow the ${size} for 14 days`; $('spec').textContent = `${size} inch ride, ${s[1]} grams`; $('disc').style.setProperty('--s', s[2]); }
+  document.querySelectorAll('[name=size]').forEach((r) => r.addEventListener('change', () => { size = +r.value; draw(); }));
+
+  function play(r) {
+    if (!sound) return; ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime, out = ac.createGain(), base = 22 / size, bell = r < .19, edge = r > .78; out.gain.value = .5; out.connect(ac.destination);
+    const n = bell ? 16 : 44; for (let i = 0; i < n; i++) { const o = ac.createOscillator(), g = ac.createGain(), u = i / n, f = (bell ? 520 + 5200 * u * u : 240 + 8200 * Math.pow(u, 1.5)) * base * (1 + .07 * Math.sin(i * 12.9)), len = (bell ? 3.4 : edge ? 3.8 : 2.6) * (1.1 - u * .75); o.frequency.value = f; o.detune.value = Math.sin(i * 7) * 40; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime((bell ? .075 : .028) * (1 - u * .5), t + (edge ? .03 + u * .05 : .003)); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(out); o.start(t); o.stop(t + len); }
+    const len = edge ? 2.6 : 1.1, buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), a = buf.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = Math.random() * 2 - 1; const q = ac.createBufferSource(), h = ac.createBiquadFilter(), g = ac.createGain(); q.buffer = buf; h.type = 'highpass'; h.frequency.value = (edge ? 2600 : 5200) * base; g.gain.setValueAtTime(bell ? .03 : edge ? .42 : .13, t); g.gain.exponentialRampToValueAtTime(.0001, t + len); q.connect(h).connect(g).connect(out); q.start();
+  }
+  let raf; const M = $('metal');
+  function strike(x, y) { const r = Math.hypot(x, y); play(r);
+    const said = r < .19 ? 'That was the bell. Now try the rim.' : r > .78 ? 'That was the rim. Now try the bell.' : 'That was the bow, where the beat goes.'; $('hint').textContent = said; $('tap').innerHTML = said.replace('. ', '.<br>'); $('live').textContent = said;
+    if (calm) return; document.querySelectorAll('.ring').forEach((c) => { c.setAttribute('cx', x * 1000); c.setAttribute('cy', y * 1000); c.classList.remove('go'); void c.getBoundingClientRect(); c.classList.add('go'); });
+    M.style.setProperty('--ax', -y || .001); M.style.setProperty('--ay', x); const t0 = performance.now(), amp = 3 + 11 * r; cancelAnimationFrame(raf);
+    (function f(t) { const s = Math.max(0, (t - t0) / 1000), e = Math.exp(-s * 1.15); M.style.setProperty('--tilt', `${(-amp * e * Math.cos(s * 7.2) * Math.min(1, s * 14)).toFixed(3)}deg`); M.style.setProperty('--glare', e.toFixed(3)); if (s < 4.5) raf = requestAnimationFrame(f); else M.style.setProperty('--tilt', '0deg'); })(t0); }
+  M.addEventListener('click', (e) => { if (!e.detail) return strike(-.38, -.3); const b = $('disc').getBoundingClientRect(); strike((e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1); });
+  $('mute').onclick = () => { sound = !sound; $('mute').setAttribute('aria-pressed', sound); $('mute').textContent = sound ? 'Sound on' : 'Sound off'; };
+
+  const clear = () => { $('err').hidden = true; $('mail').removeAttribute('aria-invalid'); }; $('mail').addEventListener('input', clear);
+  function send() { const v = $('mail').value.trim(); if (!/^\S+@\S+\.\S{2,}$/.test(v)) { $('err').textContent = v ? 'That address is missing something, like the part after the dot.' : 'We need an email for delivery.'; $('err').hidden = false; $('mail').setAttribute('aria-invalid', 'true'); $('mail').focus({ preventScroll: true }); return; }
+    $('dh').textContent = `The ${size} is yours until 14 January.`; $('dp').textContent = `It leaves the workshop tomorrow in a wooden box. We wrote to ${v} with the day it arrives. Nothing to pay now.`; $('form').hidden = true; $('done').hidden = false; $('dh').focus({ preventScroll: true }); }
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); send(); });
+  $('again').onclick = () => { $('done').hidden = true; $('form').hidden = false; document.querySelector('[name=size]:checked').focus({ preventScroll: true }); };
+  draw(); const state = new URLSearchParams(location.search).get('state');
+  if (state === 'error') { $('mail').value = 'jo@drumroom'; send(); } if (state === 'confirmed') { $('mail').value = 'jo@drumroom.example'; send(); }
+</script>
+</body>
+</html>

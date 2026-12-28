@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden values</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 720px; margin: 0 auto; padding: 32px 24px 40px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .sec { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .sec > li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .line { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 104px; gap: 4px 16px; align-items: center; min-height: var(--h-lg); }
+  .line code { padding: 0; background: none; font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+  .name { min-width: 0; } .name code { font-weight: var(--fw-strong); } .name small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .val { min-width: 0; color: var(--text-muted); } .val.is-open { color: var(--text); }
+  .do { display: flex; gap: 4px; justify-content: flex-end; }
+  .form { display: grid; gap: 12px; padding: 12px 0 6px; }
+  .form .ui-form__actions { margin: 0; }
+  .form .ui-input { font-family: var(--font-mono); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+  .lead { margin: -4px 0 16px; color: var(--text-muted); }
+  .nothing { margin: 0; padding: 32px 16px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); text-align: center; color: var(--text-muted); } .nothing b { display: block; color: var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .line { grid-template-columns: minmax(0, 1fr) auto; } .do .ui-btn { --_h: 44px; } .val { grid-column: 1; grid-row: 2; } .do { grid-area: 1 / 2 / 3 / 3; align-self: center; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="ui-heading" style="margin-bottom:12px"><h2>Secret keys</h2></div>
+<p class="lead" id="lead">The website uses these to reach other services.</p>
+<ul class="sec" id="list"></ul>
+<p class="nothing" id="none" hidden><b>No secret keys yet</b>Add one when you connect a payment or email service.</p>
+<button class="ui-btn" type="button" id="add" style="margin-top:12px"><i data-ui-icon="plus"></i>Add secret</button>
+<form class="form" id="new" hidden novalidate><div class="two">
+  <div class="ui-field"><label class="ui-label" for="nk">Name</label><input class="ui-input" id="nk" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="MAPS_KEY" aria-describedby="nk-e"><p class="ui-error" id="nk-e" hidden></p></div>
+  <div class="ui-field"><label class="ui-label" for="nv">Value</label><div class="ui-control"><input class="ui-input" id="nv" type="password" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="nv" aria-label="Show value"><i data-ui-icon="eye"></i></button></div></div></div>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" id="once" checked><span class="ui-choice__text"><span>Never show it again after saving</span><span class="ui-small ui-muted">It can still be replaced</span></span></label>
+  <div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Save secret</button><button class="ui-btn" type="button" id="stop">Cancel</button></div></form>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="m-rep"><i data-ui-icon="refresh"></i><span>Replace value</span></button><button class="ui-menu__item ui-menu__item--danger" id="m-del"><i data-ui-icon="trash"></i><span>Remove</span></button></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = id => document.getElementById(id), list = $('list');
+/* a sealed value never comes back from the server: only its last four letters do */
+let data = [
+  { k: 'PAYMENTS_KEY', end: '7Qd2', sealed: true, note: 'Set 3 Nov by Malik Osei, used today' },
+  { k: 'MAIL_PASSWORD', v: 'harrow-street-41-lantern', end: 'tern', note: 'Set 12 Aug by Imogen Kerr, used today' },
+  { k: 'DELIVERY_API_KEY', v: 'dlv_9f27c0b1e4a84d5e', end: '4d5e', note: 'Set 20 Feb 2025, not used for 6 months' },
+];
+let shown = null, editing = null, forWhom = null, timer, may = true;
+/* the last four letters tell keys apart, but would give a short password away */
+const tip = v => v.length < 12 ? '' : v.slice(-4);
+const mask = d => '••••••••' + (d.end || '');
+function row(d) {
+  const open = shown === d.k, li = document.createElement('li'); li.dataset.k = d.k;
+  li.innerHTML = '<div class="line"><div class="name"><code>' + ui.escape(d.k) + '</code><small>' + ui.escape(d.note) + '</small></div><div class="val' + (open ? ' is-open' : '') + '"><code' + (open ? '' : ' aria-label="Hidden' + (d.end ? ', ends in ' + d.end : '') + '"') + '>' + ui.escape(open ? d.v : mask(d)) + '</code></div><div class="do">'
+    + (!may ? '' : (d.sealed ? '' : '<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-show aria-pressed="' + open + '" aria-label="' + (open ? 'Hide ' : 'Show ') + d.k + '">' + ui.icon(open ? 'eye-off' : 'eye') + '</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-copy="' + ui.escape(d.v) + '" aria-label="Copy ' + d.k + '">' + ui.icon('copy') + '</button>')
+    + '<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="more" data-ui-align="end" data-more aria-label="More for ' + d.k + '">' + ui.icon('more') + '</button>') + '</div></div>'
+    + (editing === d.k ? '<form class="form" data-rep novalidate><div class="ui-field"><label class="ui-label" for="rv">New value for ' + ui.escape(d.k) + '</label><div class="ui-control"><input class="ui-input" id="rv" type="password" autocomplete="off" aria-describedby="rv-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="rv" aria-label="Show value">' + ui.icon('eye') + '</button></div><p class="ui-help" id="rv-h">The current value works until you save.</p></div><div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Replace value</button><button class="ui-btn" type="button" data-stop>Cancel</button></div></form>' : '');
+  return li;
+}
+function draw() { list.replaceChildren(...data.map(row)); list.hidden = !data.length; $('none').hidden = data.length > 0; $('add').hidden = !may || !$('new').hidden; }
+const at = (k, sel) => { const li = [...list.children].find(l => l.dataset.k === k); return li && li.querySelector(sel); };
+const find = k => data.find(d => d.k === k);
+function hide() { clearTimeout(timer); shown = null; }
+list.addEventListener('click', e => {
+  const li = e.target.closest('li'); if (!li) return; const k = li.dataset.k;
+  if (e.target.closest('[data-more]')) forWhom = k;
+  if (e.target.closest('[data-show]')) {
+    const was = shown; hide(); if (was !== k) { shown = k; timer = setTimeout(() => { const had = at(k, '[data-show]') === document.activeElement; hide(); draw(); if (had) at(k, '[data-show]').focus(); }, 30000); }
+    draw(); at(k, '[data-show]').focus(); ui.say(shown ? 'Shown for 30 seconds' : 'Hidden');
+  }
+  if (e.target.closest('[data-stop]')) { editing = null; draw(); at(k, '[data-more]').focus(); }
+});
+list.addEventListener('keydown', e => { if (e.key === 'Escape' && editing) { const k = editing; editing = null; draw(); at(k, '[data-more]').focus(); } });
+list.addEventListener('submit', e => {
+  e.preventDefault(); const d = find(editing), v = $('rv').value.trim(); if (!v) return $('rv').focus();
+  const old = { ...d }; Object.assign(d, { v: d.sealed ? undefined : v, end: tip(v), note: 'Replaced just now by you' }); editing = null; hide(); draw(); at(d.k, '[data-more]').focus();
+  ui.toast(d.k + ' replaced', { action: 'Undo', ms: 10000, onAction() { Object.assign(d, old); draw(); } });
+});
+$('m-rep').onclick = () => { ui.hide($('more')); editing = forWhom; hide(); draw(); setTimeout(() => $('rv').focus()); };
+$('m-del').onclick = () => {
+  ui.hide($('more')); const i = data.findIndex(d => d.k === forWhom), d = data[i]; data.splice(i, 1); draw();
+  setTimeout(() => (data[i] ? at(data[i].k, '[data-more]') : $('add')).focus());
+  ui.toast(d.k + ' removed. It keeps working for 10 seconds.', { action: 'Undo', ms: 10000, onAction() { data.splice(i, 0, d); draw(); at(d.k, '[data-more]').focus(); } });
+};
+const fold = on => { $('new').hidden = !on; $('add').hidden = on; if (on) $('nk').focus(); else { $('new').reset(); $('nk-e').hidden = true; $('nk').removeAttribute('aria-invalid'); $('add').focus(); } };
+$('add').onclick = () => fold(true); $('stop').onclick = () => fold(false);
+$('new').addEventListener('keydown', e => { if (e.key === 'Escape') fold(false); });
+$('new').onsubmit = e => {
+  e.preventDefault(); const k = $('nk').value.trim(), v = $('nv').value.trim();
+  const t = !k ? 'Give it a name' : !/^[A-Za-z_][A-Za-z0-9_]*$/.test(k) ? 'Use only letters, numbers and _' : find(k) ? k + ' exists. Replace its value instead.' : '';
+  $('nk-e').hidden = !t; $('nk-e').innerHTML = t ? ui.icon('alert', 'sm') + '<span>' + ui.escape(t) + '</span>' : ''; if (t) { $('nk').setAttribute('aria-invalid', 'true'); return $('nk').focus(); }
+  $('nk').removeAttribute('aria-invalid'); if (!v) return $('nv').focus();
+  data.push({ k, v: $('once').checked ? undefined : v, end: tip(v), sealed: $('once').checked, note: 'Added just now by you' }); draw(); fold(false); ui.toast(k + ' saved', { kind: 'good' });
+};
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'empty') data = []; if (s === 'shown') shown = 'MAIL_PASSWORD'; if (s === 'replacing') editing = 'PAYMENTS_KEY';
+  if (s === 'no-permission') { may = false; $('lead').textContent = 'You can see which keys exist. Only Malik Osei and Imogen Kerr can show or replace them.'; }
+  if (s === 'adding') $('new').hidden = false;
+  draw();
+});
+</script>
+</body>
+</html>

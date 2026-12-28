@@ -99,6 +99,7 @@ The same column over the full width: it is the best of all the layouts on a phon
 - [Verified pages with owners](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md): A bar on each page says who checked it and when. Old pages go back to their owner.
 - Alternative to [Changelog stream by date](https://mj1618.github.io/handfeel-ui-library/index/types/changelog-pages/dated-changelog-stream.md) in Changelog and release pages: Releases run down one page by date: one story with a picture, then short lines.
 - Alternative to [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
+- Alternative to [What changed since you last read](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/changed-since-you-read.md) in Last updated and content freshness: A short list of what is new for you, with each change marked in the text.
 
 ## Tested by agents, not by people
 

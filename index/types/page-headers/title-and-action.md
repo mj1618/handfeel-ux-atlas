@@ -89,6 +89,7 @@ Title and count on the left, menu and main button on the right, all in one 40 px
 - [Sticky header that shrinks](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers/shrinks-and-stays.md): Scroll down and the header stays on top as one slim line with the main button.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - Alternative to [Primary, secondary and quiet buttons](https://mj1618.github.io/handfeel-ui-library/index/types/buttons/ranked-actions.md) in Buttons: One filled button for the main action, outlined and plain ones for the rest.
+- Alternative to [Section heading with action](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/heading-with-action.md) in Section and card headings: The name of the section on the left, one button for it on the right.
 - Alternative to [Basic toolbar](https://mj1618.github.io/handfeel-ui-library/index/types/toolbars/basic-toolbar.md) in Toolbars and menu bars: One row of grouped tools above the content. All of them are always in sight.
 
 ## Tested by agents, not by people

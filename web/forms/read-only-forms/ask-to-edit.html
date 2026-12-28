@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask to edit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 640px; margin: 0 auto; padding: 32px 24px 40px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .ui-textarea[readonly] { background: var(--bg); border-color: var(--line); resize: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 24px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .bar > .ui-icon { flex: none; }
+  .bar__text { flex: 1 1 220px; min-width: 0; }
+  .bar__text p { margin: 0; }
+  .bar__text b { font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .bar > .ui-btn { flex: 1 1 auto; } }
+  .ask { flex: 1 1 100%; display: grid; gap: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .ask .ui-form__actions { margin: 0; }
+  .bar .ui-btn[hidden], .ask[hidden] { display: none; }
+  #acts { margin-top: 24px; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="ui-heading" style="margin-bottom:12px"><h2>Customer details</h2></div>
+<form id="form">
+  <div class="bar" id="bar"><span id="ic"><i data-ui-icon="eye"></i></span><div class="bar__text"><p><b id="t1"></b></p><p class="ui-small ui-muted" id="t2"></p></div>
+    <button class="ui-btn" type="button" id="act" aria-expanded="false" aria-controls="ask">Ask to edit</button>
+    <div class="ask" id="ask" hidden>
+      <fieldset class="ui-choices"><legend class="ui-label">What you want to change</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="scope" checked><span>Only this customer, for a week</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="scope"><span>All customers, from now on</span></label></fieldset>
+      <div class="ui-field"><label class="ui-label" for="why">Why <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="why" rows="2" placeholder="They have a new invoice email"></textarea></div>
+      <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" type="button" id="send">Send request</button><button class="ui-btn" type="button" id="no">Cancel</button></div>
+    </div></div>
+  <div class="ui-fields"><div class="ui-field  " data-f="company"><label class="ui-label" for="company">Company name</label><input class="ui-input" id="company" readonly autocomplete="off" spellcheck="false" value="Bellbird Trading Pty Ltd"></div>
+<div class="ui-field is-half" data-f="email"><label class="ui-label" for="email">Invoice email</label><input class="ui-input" id="email" readonly type="email" autocomplete="off" spellcheck="false" value="accounts@bellbird.example"></div>
+<div class="ui-field is-half" data-f="phone"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" readonly type="tel" autocomplete="off" spellcheck="false" value="0491 570 006"></div>
+<div class="ui-field is-half" data-f="terms"><label class="ui-label" for="terms">Payment terms</label><input class="ui-input" id="terms" readonly value="30 days"><span class="ui-select" hidden><select id="terms-e" aria-label="Payment terms"><option>On receipt</option><option>14 days</option><option selected>30 days</option><option>45 days</option><option>60 days</option></select></span></div>
+<div class="ui-field is-half" data-f="limit"><label class="ui-label" for="limit">Credit limit</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="limit" readonly inputmode="decimal" spellcheck="false" value="5,000.00"></div></div>
+<div class="ui-field  " data-f="note"><label class="ui-label" for="note">Delivery note</label><textarea class="ui-textarea" id="note" rows="2" readonly>Use the side door on Harrow Street. Closed on Mondays.</textarea></div></div>
+  <div class="ui-form__actions" id="acts" hidden><button class="ui-btn ui-btn--primary">Save changes</button></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* one form, two modes. A menu has no read-only state in HTML, so it is swapped for a read-only text box with the same value. */
+function setEditable(form, on) {
+  form.querySelectorAll('[data-f]').forEach(f => {
+    const box = f.querySelector('.ui-input, .ui-textarea'), sel = f.querySelector('select');
+    if (sel) {
+      const had = f.contains(document.activeElement);
+      box.value = sel.value; box.hidden = on; sel.parentElement.hidden = !on;
+      f.querySelector('label').htmlFor = on ? sel.id : box.id;
+      if (had) (on ? sel : box).focus();
+    } else box.readOnly = !on;
+  });
+}
+const control = f => f.querySelector('select') || f.querySelector('.ui-input, .ui-textarea');
+const values = form => Object.fromEntries([...form.querySelectorAll('[data-f]')].map(f => [f.dataset.f, control(f).value]));
+const fill = (form, v) => form.querySelectorAll('[data-f]').forEach(f => { control(f).value = v[f.dataset.f]; });
+const $ = id => document.getElementById(id), form = $('form');
+let phase = 'view', timer;
+const TEXT = {
+  view: ['eye', 'You can view this customer', 'Imogen Kerr and Malik Osei can change it.', 'Ask to edit'],
+  waiting: ['clock', 'You asked to edit at 2:41 pm', 'Imogen and Malik have been told. The first to answer decides, usually within an hour.', 'Cancel request'],
+  approved: ['check-circle', 'You can edit this customer until Mon 4 Jan', 'Imogen Kerr said yes at 2:44 pm.', ''],
+  declined: ['info', 'Imogen Kerr said no at 2:44 pm', '"Send me the new email address and I will change it."', 'Ask again'],
+};
+function show(p) {
+  phase = p; const [icon, a, b, c] = TEXT[p];
+  $('ic').innerHTML = ui.icon(icon); $('t1').textContent = a; $('t2').textContent = b;
+  $('act').textContent = c; $('act').hidden = !c; fold(false);
+  setEditable(form, p === 'approved'); $('acts').hidden = p !== 'approved';
+}
+function fold(on) { $('ask').hidden = !on; $('act').setAttribute('aria-expanded', on); if (on) { $('act').hidden = true; $('why').focus(); } else $('act').hidden = !TEXT[phase][3]; }
+$('act').onclick = () => {
+  if (phase !== 'waiting') return fold(true);
+  clearTimeout(timer); show('view'); ui.say('Request cancelled');
+};
+$('no').onclick = () => { fold(false); $('act').focus(); };
+$('ask').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); $('no').click(); } });
+$('send').onclick = () => {
+  $('send').setAttribute('aria-busy', 'true');
+  setTimeout(() => {
+    $('send').removeAttribute('aria-busy'); show('waiting'); $('act').focus(); ui.settle($('bar')); ui.say('Request sent. ' + TEXT.waiting[2]);
+    timer = setTimeout(() => { const had = document.activeElement === $('act'); show('approved'); if (had) $('company').focus(); ui.toast('Imogen said yes. You can edit this customer now.', { kind: 'good' }); }, 6000);
+  }, 600);
+};
+form.onsubmit = e => { e.preventDefault(); if (phase === 'approved') ui.toast('Customer saved'); };
+document.addEventListener('ui:state', () => { show(TEXT[ui.state] ? ui.state : 'view'); if (ui.state === 'asking') fold(true); });
+</script>
+</body>
+</html>

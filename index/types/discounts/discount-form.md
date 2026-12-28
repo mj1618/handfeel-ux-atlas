@@ -98,6 +98,7 @@ One column, the summary after the form. A bar at the bottom always shows the off
 - [Form layouts](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts.md): Let someone fill in or change a record, however long the form is.
 - Alternative to [Bulk code generator](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/bulk-codes.md): Make hundreds of codes that work once each, then see who used which.
 - Alternative to [Promotion calendar](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/promotion-calendar.md): All promotions as bars on a time line; days where two add up are marked.
+- Alternative to [Loyalty program setup with a cost preview](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/program-setup.md) in Loyalty points and referrals: Set points and rewards; beside them, what last month's orders would have cost you.
 
 ## Tested by agents, not by people
 

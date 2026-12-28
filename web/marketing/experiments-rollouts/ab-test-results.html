@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B test results</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.v-letter { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); font-size: var(--fs-13); font-weight: var(--fw-strong); background: var(--wash-2); }
+.v-letter.is-b { background: color-mix(in oklab, var(--c1) 22%, var(--surface)); }
+.verdict { display: grid; gap: var(--sp-4); justify-items: start; max-width: 720px; }
+.verdict h2 { margin: 0; font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); text-wrap: balance; }
+.verdict > p { margin: 0; font-size: var(--fs-16); line-height: 1.55; text-wrap: pretty; }
+.so-far { display: grid; gap: var(--sp-2); width: min(100%, 420px); }
+.plot { position: relative; height: 128px; margin: 0 8px; }
+.plot__axis { position: absolute; inset: auto 0 28px; border-top: 1px solid var(--line-press); }
+.plot__tick { position: absolute; bottom: 0; transform: translateX(-50%); font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.plot__tick::before { content: ''; position: absolute; left: 50%; bottom: 25px; height: 6px; border-left: 1px solid var(--line-press); }
+.plot__zero { position: absolute; top: 24px; bottom: 28px; border-left: 2px solid var(--text-muted); } .plot__zero span { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); padding-bottom: 4px; white-space: nowrap; font-size: var(--fs-13); color: var(--text-muted); }
+.plot__range { position: absolute; top: 54px; height: 20px; border-radius: 10px; background: var(--tone, var(--text-muted)); }
+.plot__dot { position: absolute; top: 48px; width: 32px; height: 32px; margin-left: -16px; border-radius: 50%; border: 3px solid var(--surface); background: var(--tone, var(--text-muted)); }
+.plot__lab { position: absolute; top: 22px; transform: translateX(-50%); white-space: nowrap; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.is-good { --tone: var(--good); } .is-bad { --tone: var(--bad); }
+.pair { display: grid; gap: var(--sp-3); } .pair > div { display: grid; grid-template-columns: 24px minmax(0, 220px) minmax(60px, 1fr) auto; gap: var(--sp-3); align-items: center; }
+.pair__bar { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; } .pair__bar i { display: block; height: 100%; background: var(--text-muted); } .is-b .pair__bar i { background: var(--c1); }
+.watch { list-style: none; margin: 0; padding: 0; } .watch > li { display: grid; grid-template-columns: minmax(150px, 1.3fr) 92px 92px minmax(120px, 1.2fr) minmax(130px, .9fr); gap: var(--sp-4); align-items: center; min-height: 52px; padding: 8px 0; border-top: 1px solid var(--line); }
+.watch .watch__head { min-height: 32px; border: 0; font-size: var(--fs-13); color: var(--text-muted); } .watch .ui-num { text-align: right; } .watch__head span:nth-child(4) { display: flex; justify-content: space-between; }
+.mini { position: relative; height: 20px; } .mini::before { content: ''; position: absolute; inset: 0 auto 0 50%; border-left: 2px solid var(--line-field); } .mini i { position: absolute; top: 7px; height: 6px; border-radius: 3px; background: var(--tone, var(--text-muted)); }
+.sec { display: grid; gap: var(--sp-4); }
+@media (max-width: 640px) {
+  .verdict h2 { font-size: var(--fs-24); line-height: var(--lh-24); } .verdict .ui-row { width: 100%; } .verdict .ui-row .ui-btn { flex: 1 1 100%; }
+  .pair > div { grid-template-columns: 24px minmax(0, 1fr) auto; } .pair__bar { grid-column: 1 / -1; grid-row: 2; }
+  .watch .watch__head { display: none; } .watch > li { grid-template-columns: 1fr 1fr; gap: 6px var(--sp-3); padding: 12px 0; } .watch > li > :nth-child(1) { font-weight: var(--fw-medium); } .watch > li > :nth-child(5) { grid-column: 2; grid-row: 1; text-align: right; } .watch > li > :nth-child(4) { grid-column: 1 / -1; grid-row: 2; } .watch .ui-num { text-align: left; } .watch .ui-num + .ui-num { text-align: right; } .watch .ui-num::before { content: attr(data-l) ' '; color: var(--text-muted); }
+}
+</style>
+</head>
+<body>
+<div class="ui-page" style="max-width:1040px;margin-inline:auto">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">A/B tests</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Checkout on one page</h1><span class="ui-badge" id="badge"></span></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <section class="verdict" aria-labelledby="v" id="verdict" tabindex="-1"></section>
+  <div class="ui-stack ui-stack--lg" id="numbers">
+    <section class="sec" aria-labelledby="d-h"><div class="ui-heading ui-heading--rule"><h2 id="d-h">Where the real difference lies</h2></div>
+      <div class="plot" id="plot" role="img"></div><p class="ui-help" id="plot-h" style="margin:0"></p></section>
+    <section class="sec" aria-labelledby="p-h"><div class="ui-heading ui-heading--rule"><h2 id="p-h">Orders completed per 100 shoppers</h2></div><div class="pair" id="pair"></div></section>
+    <section class="sec" aria-labelledby="w-h"><div class="ui-heading ui-heading--rule"><h2 id="w-h">Also watched</h2></div>
+      <ul class="watch" id="watch"></ul></section>
+  </div>
+</div>
+<script>
+const $ = s => document.querySelector(s), nf = n => Math.round(n).toLocaleString('en-AU');
+const ALL = { // people and orders for A and B; every figure on the page is worked out from these
+  'default': { d: 14, a: [6012, 3126], b: [5984, 3291], w: [-.8, .2, -.6] },
+  'too-early': { d: 4, a: [1703, 884], b: [1694, 923], w: [.9, .1, -.4] },
+  'no-difference': { d: 14, a: [6012, 3126], b: [5984, 3135], w: [-.5, .2, -.3] },
+  'worse': { d: 14, a: [6012, 3126], b: [5984, 2961], w: [-3.1, .5, .7] },
+  'cannot-trust': { d: 14, a: [6012, 3126], b: [5306, 2972], w: [-.8, .2, -.6] } };
+let S, decided = null, open = false;
+const one = n => Math.abs(n).toFixed(1), sg = n => (n < -.0499 ? '\u2212' : n > .0499 ? '+' : '') + one(n);
+function calc(s) {
+  const [na, xa] = s.a, [nb, xb] = s.b, pa = xa / na, pb = xb / nb, h = 1.96 * Math.sqrt(pa * (1 - pa) / na + pb * (1 - pb) / nb), d = pb - pa;
+  const uneven = Math.abs(nb - na) / Math.sqrt(na + nb) > 3.3; // a 50/50 split that is this far off is not chance
+  return { ...s, na, nb, pa: pa * 100, pb: pb * 100, dif: d * 100, lo: (d - h) * 100, hi: (d + h) * 100, kind: uneven ? 'trust' : s.d < 14 ? 'early' : d - h > 0 ? 'better' : d + h < 0 ? 'worse' : 'same' };
+}
+const btn = (t, c, k = '') => `<button class="ui-btn ui-btn--lg ${k}" type="button" data-do="${c}">${t}</button>`;
+function draw() {
+  const r = S, k = r.kind, early = k === 'early';
+  $('#badge').textContent = early ? 'Running' : decided ? 'Decided' : 'Ended'; $('#badge').className = 'ui-badge' + (early ? ' ui-badge--accent' : '');
+  $('#lead').textContent = `${early ? '24 Dec, planned until 6 Jan' : '14 to 27 Dec'}. ${nf(r.na + r.nb)} shoppers took part.`;
+  const week = [r.lo, r.hi].map(x => nf(Math.round(Math.abs(x) * 6) * 10));
+  const T = {
+    better: ['One page sells more', `Of 100 shoppers, <b>${one(r.pb)}</b> ordered on one page and <b>${one(r.pa)}</b> in three steps. For everybody that is about ${week[0]} to ${week[1]} more orders a week.`, btn('Give everybody one page', 'b', 'ui-btn--primary') + btn('Keep three steps', 'a')],
+    worse: ['One page sells less', `Of 100 shoppers, <b>${one(r.pb)}</b> ordered on one page and <b>${one(r.pa)}</b> in three steps. Switching would cost about ${week[1]} to ${week[0]} orders a week.`, btn('Keep three steps', 'a', 'ui-btn--primary') + btn('Switch to one page anyway', 'b')],
+    same: ['No clear difference', `Both versions sell about the same: <b>${one(r.pb)}</b> and <b>${one(r.pa)}</b> orders per 100 shoppers. If there is a difference, it is smaller than ${one(Math.max(-r.lo, r.hi))} either way. Choose the one that is easier to look after.`, btn('Keep three steps', 'a', 'ui-btn--primary') + btn('Switch to one page', 'b')],
+    early: ['Too early to say', `${r.d} of 14 days have passed. Who is ahead now can still change, so let it run until 6 January.`, btn(open ? 'Hide the numbers so far' : 'Show the numbers so far', 'peek') + btn('Stop test', 'stop', 'ui-btn--ghost')],
+    trust: ['This result cannot be trusted', `B got ${nf(r.nb)} shoppers and A got ${nf(r.na)}, but the split was set to half and half. Shoppers are probably lost before B is counted. Repair that, then run the test again.`, btn('Run the test again', 'again', 'ui-btn--primary') + btn(open ? 'Hide the numbers' : 'Show the numbers anyway', 'peek')] };
+  let [title, text, acts] = T[k];
+  if (decided) { title = { b: 'Everybody gets one page', a: 'Everybody keeps three steps', stop: 'Test stopped, no result', again: 'The test starts again tomorrow' }[decided]; text = { b: 'Since today, 10:20 am. The result below stays here for reference.', a: 'Since today, 10:20 am. The result below stays here for reference.', stop: 'Everybody sees three steps again. The numbers so far are kept, and they do not decide anything.', again: 'It runs from 29 December to 11 January, with new shoppers and new numbers.' }[decided]; acts = btn('Undo', 'undo'); }
+  $('#verdict').innerHTML = `<h2 id="v">${title}</h2>${early && !decided ? `<div class="so-far"><progress class="ui-progress" max="14" value="${r.d}" aria-label="Days passed"></progress><span class="ui-small ui-muted">Day ${r.d} of 14</span></div>` : ''}<p>${text}</p><div class="ui-row ui-row--wrap">${acts}</div>`;
+  $('#numbers').hidden = (early || k === 'trust') && !open;
+  const tone = k === 'better' ? 'is-good' : k === 'worse' ? 'is-bad' : '';
+  const min = -6, max = 6, x = v => (v - min) / (max - min) * 100;
+  $('#plot').className = 'plot ' + tone;
+  $('#plot').innerHTML = `<div class="plot__axis"></div>${[-6, -3, 0, 3, 6].map(t => `<span class="plot__tick" style="left:${x(t)}%">${t ? sg(t).replace('.0', '') : '0'}</span>`).join('')}<div class="plot__zero" style="left:${x(0)}%"><span>Same as three steps</span></div>
+    <div class="plot__range" style="left:${x(r.lo)}%;width:${x(r.hi) - x(r.lo)}%"></div><div class="plot__dot" style="left:${x(r.dif)}%"></div>`;
+  $('#plot').setAttribute('aria-label', `Between ${sg(r.lo)} and ${sg(r.hi)} orders per 100 shoppers, best estimate ${sg(r.dif)}`);
+  $('#plot-h').innerHTML = `Measured: <b>${sg(r.dif)}</b> orders per 100 shoppers. The real difference is very likely between <b>${sg(r.lo)}</b> and <b>${sg(r.hi)}</b>. ${k === 'better' || k === 'worse' ? 'The bar does not touch zero, so luck alone is very unlikely.' : k === 'trust' ? 'With a wrong split, this bar means nothing.' : 'The bar crosses zero, so it could be luck.'}`;
+  $('#pair').innerHTML = [['A', 'Checkout in three steps', r.pa, r.a], ['B', 'Checkout on one page', r.pb, r.b]].map(([l, n, p, c]) => `<div class="is-${l.toLowerCase()}"><span class="v-letter is-${l.toLowerCase()}">${l}</span><span class="ui-two"><span>${n}</span><small>${nf(c[1])} orders, ${nf(c[0])} shoppers</small></span><span class="pair__bar" aria-hidden="true"><i style="width:${p}%"></i></span><b class="ui-num">${p.toFixed(1)}</b></div>`).join('');
+  const f = Math.sqrt(5984 / r.nb), W = [['Average order', 88.9, 2.3, 6, 1, v => ui.money(v)], ['Refunds per 100 orders', 2.1, .7, 1.8, -1, one], ['Questions per 100 orders', 1.8, .4, 1.8, -1, one]];
+  $('#watch').innerHTML = `<li class="watch__head" aria-hidden="true"><span></span><span class="ui-num">A</span><span class="ui-num">B</span><span><span>Worse</span><span>Better</span></span><span></span></li>` + W.map(([n, a, h, sc, dir, fmt], i) => { const d = r.w[i], hh = h * f, m = d * dir, lo = Math.max(-1, (m - hh) / sc), hi = Math.min(1, (m + hh) / sc), t = m - hh > 0 ? 'Better' : m + hh < 0 ? 'Worse' : 'No clear difference';
+    return `<li><span>${n}</span><span class="ui-num" data-l="A">${fmt(a)}</span><span class="ui-num" data-l="B">${fmt(a + d)}</span><span class="mini ${t === 'Better' ? 'is-good' : t === 'Worse' ? 'is-bad' : ''}" aria-hidden="true"><i style="left:${50 + lo * 50}%;width:${(hi - lo) * 50}%"></i></span><span${t[0] === 'N' ? ' class="ui-muted"' : ''}>${t}</span></li>`; }).join('');
+}
+$('#verdict').addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const c = b.dataset.do;
+  if (c === 'peek') { open = !open; draw(); $('[data-do=peek]').focus(); return; }
+  decided = c === 'undo' ? null : c; draw(); ui.settle($('#verdict')); $('#verdict').focus({ preventScroll: true }); ui.say($('#v').textContent);
+});
+document.addEventListener('ui:state', () => { S = calc(ALL[ui.state] || ALL.default); decided = null; open = false; draw(); });
+</script>
+</body>
+</html>

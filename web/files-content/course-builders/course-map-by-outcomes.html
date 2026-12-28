@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course map by learning outcomes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+.plain { list-style: none; padding: 0; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-segment { justify-self: start; }
+.grip { flex: none; width: 24px; height: 32px; display: grid; place-items: center; border: 0; background: none; color: var(--text-muted); cursor: grab; touch-action: none; border-radius: var(--r-sm); padding: 0; }
+.grip:hover { background: var(--wash-1); color: var(--text); }
+.is-drag { background: var(--wash-2); }
+.dropline { position: fixed; height: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; z-index: 50; }
+.ghost { position: fixed; z-index: 51; pointer-events: none; padding: 8px 12px; max-width: 300px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 639px) { .grip { width: 32px; height: 44px; } }
+@media (max-width: 639px) { .ui-pagehead__actions:has(.ui-btn + .ui-btn) { flex-basis: 100%; } .ui-pagehead__title { flex-basis: 60%; } }
+.mp { border-top: 1px solid var(--line-press); }
+.or { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1fr) 32px; gap: 8px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.or.is-head { padding: 0 0 8px; font-size: var(--fs-13); color: var(--text-muted); border: 0; }
+.goal { border: 0; background: none; font: inherit; font-weight: 600; color: inherit; text-align: left; padding: 6px 8px; margin: -2px 0 0 -8px; border-radius: var(--r-md); cursor: text; overflow-wrap: anywhere; }
+.goal:hover { background: var(--wash-1); }
+.cell { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.tk { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 2px 0 8px; min-height: 30px; background: var(--surface); }
+.tk > span { overflow-wrap: anywhere; padding: 4px 0; } .tk > .ui-icon { color: var(--text-muted); flex: none; }
+.gap { font-size: var(--fs-13); font-weight: 600; color: var(--warn); display: flex; gap: 4px; align-items: center; }
+.capt { display: none; }
+.ex { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 719px) { .or { grid-template-columns: minmax(0, 1fr) 40px; } .or.is-head { display: none; } .or > .cell { grid-column: 1 / -1; } .or > .more { grid-row: 1; grid-column: 2; } .capt { display: block; flex-basis: 100%; font-size: var(--fs-13); color: var(--text-muted); } .tk .ui-btn { min-width: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1120px">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Courses</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Support team basics</h1></div>
+    <p class="ui-pagehead__lead">What people can do at the end, where they learn it, and how you check it.</p>
+  </header>
+  <div class="ui-figs" role="tablist" aria-label="Show outcomes" id="figs"></div>
+  <div id="map" role="tabpanel" aria-label="Outcomes"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pickm" popover aria-label="Choose"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find in the course" aria-label="Find in the course"></label><div role="menu" id="pickl" aria-label="Lessons" style="max-height:300px;overflow:auto"></div><p class="ui-menu__none" hidden>Nothing by that name</p><div class="ui-menu__sep"></div><div role="menu" aria-label="New"><button class="ui-menu__item" id="fresh"><i data-ui-icon="plus"></i><span id="fresht"></span></button></div></div>
+<div class="ui-menu ui-menu--sheet" id="om" popover><button class="ui-menu__item" data-a="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-a="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-a="del"><i data-ui-icon="trash"></i><span>Delete outcome</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="lk" popover><div class="ui-menu__label">Which outcome does it serve?</div><div id="lkl"></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const KIND = { video: ['Video', 'video'], text: ['Text', 'file'], quiz: ['Quiz', 'list-check'], task: ['Task', 'check-circle'] };
+const COURSE = () => [
+  { id: 's1', name: 'Welcome', lessons: [['l1', 'How our support team works', 'video', 4, 1], ['l2', 'Your tools and logins', 'text', 6, 1], ['l3', 'Who to ask for what', 'text', 3, 1]] },
+  { id: 's2', name: 'Answering customers', lessons: [['l4', 'Reading a message properly', 'video', 7, 1], ['l5', 'Writing a clear first answer', 'text', 8, 1], ['l6', 'When a customer is angry', 'video', 9, 0], ['l7', 'Quiz: tone and clarity', 'quiz', 10, 1]] },
+  { id: 's3', name: 'Refunds and returns', lessons: [['l8', 'The refund policy in plain words', 'text', 6, 1], ['l9', 'Making a refund, step by step', 'video', 11, 0], ['l10', 'Refunds over $500', 'text', 4, 0], ['l11', 'Quiz: refund or not?', 'quiz', 10, 0]] },
+  { id: 's4', name: 'Your first week', lessons: [['l12', 'Sit with a colleague for a morning', 'task', 180, 0], ['l13', 'Final check', 'quiz', 15, 0]] }
+].map((s) => ({ ...s, lessons: s.lessons.map(([id, name, kind, min, live]) => ({ id, name, kind, min, live: !!live })) }));
+const mins = (n) => n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ''}` : `${n} min`;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const sum = (list) => list.reduce((n, l) => n + l.min, 0);
+const guess = (name) => /^(quiz|test|final|check)\b/i.test(name) ? 'quiz' : /^(video|watch)\b/i.test(name) ? 'video' : /^(task|assignment|practise|practice)\b/i.test(name) ? 'task' : 'text';
+// Put a lesson in another place. at = its new index in that section
+function moveLesson(course, id, to, at) { const from = course.find((s) => s.lessons.some((l) => l.id === id)), i = from.lessons.findIndex((l) => l.id === id), [l] = from.lessons.splice(i, 1), s = course.find((x) => x.id === to); if (from === s && at > i) at--; s.lessons.splice(Math.max(0, Math.min(at, s.lessons.length)), 0, l); return s; }
+// One step up or down, over the edge of a section
+function stepLesson(course, id, by) { const n = course.findIndex((s) => s.lessons.some((l) => l.id === id)), i = course[n].lessons.findIndex((l) => l.id === id), z = i + by; if (z >= 0 && z < course[n].lessons.length) return moveLesson(course, id, course[n].id, by > 0 ? z + 1 : z); const s = course[n + by]; return s ? moveLesson(course, id, s.id, by > 0 ? 0 : s.lessons.length) : null; }
+// Drag by the handle. Rows: [data-l]. Sections: [data-s] around them. done(id, section, index)
+function draggable(root, label, done) {
+  root.addEventListener('pointerdown', (e) => {
+    const grip = e.target.closest('.grip'); if (!grip || e.button) return; const row = grip.closest('[data-l]'); if (!row) return; e.preventDefault(); grip.focus();
+    const x0 = e.clientX, y0 = e.clientY; let live = false, line, ghost, to = null, raf = 0, y = y0, x = x0;
+    const start = () => { live = true; row.classList.add('is-drag'); line = Object.assign(document.createElement('div'), { className: 'dropline' }); ghost = Object.assign(document.createElement('div'), { className: 'ghost', textContent: label(row.dataset.l) }); document.body.append(line, ghost); document.body.style.userSelect = 'none'; loop(); };
+    const place = () => {
+      ghost.style.left = `${Math.min(x + 12, innerWidth - 200)}px`; ghost.style.top = `${y + 8}px`; let best = null;
+      for (const s of $$('[data-s]', root)) { const rows = $$('[data-l]', s).filter((r) => r.offsetParent), box = s.getBoundingClientRect();
+        if (!rows.length) { best = near(best, Math.abs(box.bottom - 8 - y), s.dataset.s, 0, box.bottom - 8, box); continue; }
+        rows.forEach((r, i) => { const b = r.getBoundingClientRect(); best = near(best, Math.abs(b.top - y), s.dataset.s, i, b.top, b); if (i === rows.length - 1) best = near(best, Math.abs(b.bottom - y), s.dataset.s, i + 1, b.bottom, b); }); }
+      to = best; if (to) Object.assign(line.style, { top: `${to.y - 1}px`, left: `${to.b.left}px`, width: `${to.b.width}px` });
+    };
+    const near = (best, d, s, i, yy, b) => !best || d < best.d ? { d, s, i, y: yy, b } : best;
+    const loop = () => { const by = y < 60 ? -8 : y > innerHeight - 60 ? 8 : 0; if (by) scrollBy(0, by); place(); raf = requestAnimationFrame(loop); };
+    const move = (ev) => { x = ev.clientX; y = ev.clientY; if (!live && Math.hypot(x - x0, y - y0) > 4) start(); };
+    const end = (ev) => { off(); if (live && ev.type === 'pointerup' && to) done(row.dataset.l, to.s, to.i); };
+    const esc_ = (ev) => { if (ev.key === 'Escape') { to = null; off(); } };
+    const off = () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', esc_, true); line?.remove(); ghost?.remove(); row.classList.remove('is-drag'); document.body.style.userSelect = ''; };
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', esc_, true);
+  });
+}
+const isCheck = (l) => l.kind === 'quiz' || l.kind === 'task';
+let L, O, filter = 'all', edit = 0, pick, side, seq = 50;
+const les = (id) => L.find((l) => l.id === id), loose = () => L.filter((l) => !O.some((o) => [...o.t, ...o.c].includes(l.id)) && l.id !== 'l13');
+const F = { all: () => true, check: (o) => !o.c.length, teach: (o) => !o.t.length };
+function draw() {
+  const n = (k) => O.filter(F[k]).length;
+  $('#figs').hidden = !O.length;
+  if (O.length) { if ($$('#figs button').length !== 4) $('#figs').innerHTML = ['all', 'check', 'teach', 'loose'].map((k) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="map" aria-selected="${k === filter}"><b></b><span></span></button>`).join(''); const V = { all: [O.length, 'Outcomes'], check: [n('check'), 'Never checked'], teach: [n('teach'), 'Never taught'], loose: [loose().length, 'Lessons without outcome'] }; $$('#figs button').forEach((b) => { const [x, t] = V[b.dataset.value]; b.children[0].textContent = x; b.children[1].textContent = t; }); }
+  if (!O.length) { $('#map').innerHTML = `<div class="ui-empty" style="padding-bottom:16px"><h3>What should people be able to do at the end?</h3><p>Write one thing you could watch them do. Lessons and checks come after.</p></div>${adder()}`; return; }
+  const list = filter === 'loose' ? [] : O.filter(F[filter]);
+  $('#map').innerHTML = (filter === 'loose' ? '' : `<div class="or is-head"><span>At the end they can</span><span>They learn it in</span><span>You check it with</span><span></span></div><div class="mp">${list.map(row).join('') || `<p class="ui-muted" style="padding:20px 0">${filter === 'check' ? 'Every outcome has a check.' : 'Every outcome is taught somewhere.'}</p>`}</div>${filter === 'all' ? adder() : ''}`) + (filter === 'all' || filter === 'loose' ? unused() : '');
+}
+const adder = () => `<form id="add" class="ui-field" style="margin-top:16px;max-width:560px"><label class="ui-label" for="new">Add an outcome</label><div class="ui-row"><input class="ui-input" id="new" autocomplete="off" placeholder="Explain a late delivery in two sentences" aria-describedby="newh"><button class="ui-btn">Add</button></div><p class="ui-help" id="newh">Begin with something you can see: write, choose, explain, repair.</p></form>`;
+const unused = () => `<section style="margin-top:${filter === 'loose' ? 8 : 40}px"><div class="ui-heading"><h2>Lessons without an outcome</h2></div>${loose().length ? loose().map((l) => `<div class="ex">${ui.icon(KIND[l.kind][1], 'sm')}<span class="grow">${esc(l.name)} <span class="ui-small ui-muted">${mins(l.min)}</span></span><button class="ui-btn ui-btn--sm" data-ui-menu="lk" data-link="${l.id}" aria-label="Link ${esc(l.name)} to an outcome">Link to outcome</button></div>`).join('') : '<p class="ui-muted" style="padding:8px 0">None. Every lesson leads somewhere.</p>'}</section>`;
+function cell(o, k) { const list = o[k]; return `<div class="cell" data-k="${k}"><span class="capt">${k === 't' ? 'They learn it in' : 'You check it with'}</span>${list.map((id) => { const l = les(id); return `<span class="tk">${ui.icon(KIND[l.kind][1], 'sm')}<span>${esc(l.name)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-off="${id}" aria-label="Take ${esc(l.name)} off this outcome">${ui.icon('x', 'sm')}</button></span>`; }).join('')}${list.length ? '' : `<span class="gap">${ui.icon('alert', 'sm')}${k === 't' ? 'Never taught' : 'Never checked'}</span>`}<button class="ui-btn ui-btn--sm ${list.length ? 'ui-btn--ghost ui-btn--icon' : ''}" data-ui-menu="pickm" data-put aria-label="${k === 't' ? 'Add a lesson for' : 'Add a check for'} ${esc(o.x)}">${ui.icon('plus', 'sm')}${list.length ? '' : k === 't' ? 'Add lesson' : 'Add check'}</button></div>`; }
+const row = (o) => `<div class="or" data-o="${o.id}">${edit === o.id ? `<input class="ui-input" data-x value="${esc(o.x)}" aria-label="Outcome">` : `<button class="goal" data-goal aria-label="Edit: ${esc(o.x)}">${esc(o.x)}</button>`}${cell(o, 't')}${cell(o, 'c')}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm more" data-ui-menu="om" data-ui-align="end" data-om aria-label="More for ${esc(o.x)}">${ui.icon('more')}</button></div>`;
+function options() { const list = L.filter((l) => side === 'c' ? isCheck(l) : !isCheck(l)); $('#pickl').innerHTML = list.map((l) => `<button class="ui-menu__item" role="menuitemcheckbox" aria-checked="${pick[side].includes(l.id)}" data-les="${l.id}">${ui.icon('check')}<span>${esc(l.name)}</span></button>`).join(''); $('#fresht').textContent = side === 'c' ? 'New quiz for this outcome' : 'New lesson for this outcome'; }
+const back = (was, t) => ui.toast(t, { action: 'Undo', onAction() { [L, O] = JSON.parse(was); draw(); } }), focusPut = () => $(`[data-o="${pick.id}"] [data-k="${side}"] [data-put]`)?.focus();
+function finish(f, save) { if (!edit) return; const o = O.find((x) => x.id === edit); edit = 0; if (save && f.value.trim()) o.x = f.value.trim(); draw(); }
+document.addEventListener('focusout', (e) => { if (e.target.matches?.('.or [data-x]')) finish(e.target, true); });
+document.addEventListener('keydown', (e) => { if (e.target.matches?.('.or [data-x]') && ['Enter', 'Escape'].includes(e.key)) { e.preventDefault(); const id = edit; finish(e.target, e.key === 'Enter'); $(`[data-o="${id}"] [data-goal]`)?.focus(); } });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, r = b.closest('[data-o]'), was = JSON.stringify([L, O]); if (r) { pick = O.find((o) => o.id === +r.dataset.o); side = b.closest('[data-k]')?.dataset.k ?? side; }
+  if ('goal' in d) { edit = pick.id; draw(); const f = $('.or [data-x]'); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+  if ('put' in d) options();
+  if (d.les) { const a = pick[side], i = a.indexOf(d.les); i < 0 ? a.push(d.les) : a.splice(i, 1); ui.hide($('#pickm')); draw(); focusPut(); ui.say(i < 0 ? 'Linked' : 'Taken off'); }
+  if (b.id === 'fresh') { const l = { id: `n${++seq}`, name: side === 'c' ? `Quiz: ${pick.x[0].toLowerCase()}${pick.x.slice(1)}` : pick.x, kind: side === 'c' ? 'quiz' : 'text', min: 5, live: false }; L.push(l); pick[side].push(l.id); ui.hide($('#pickm')); draw(); focusPut(); back(was, 'Added to the course as an empty draft'); }
+  if (d.off) { pick[side] = pick[side].filter((x) => x !== d.off); draw(); focusPut(); back(was, 'Taken off. The lesson stays in the course.'); }
+  if (d.link) { side = d.link; $('#lkl').innerHTML = O.map((o) => `<button class="ui-menu__item" data-out="${o.id}"><span>${esc(o.x)}</span></button>`).join(''); }
+  if (d.out) { O.find((o) => o.id === +d.out)[isCheck(les(side)) ? 'c' : 't'].push(side); draw(); ($('[data-link]') ?? $('#new'))?.focus(); back(was, 'Linked'); }
+  if (d.a) { const i = O.indexOf(pick), z = i + (d.a === 'up' ? -1 : 1); if (d.a === 'del') { O.splice(i, 1); draw(); back(was, 'Outcome deleted. Its lessons stay in the course.'); } else if (O[z]) { [O[i], O[z]] = [O[z], O[i]]; draw(); } }
+});
+$('#figs').addEventListener('ui:change', (e) => { if (e.target.closest('#figs') && filter !== e.detail.value) { filter = e.detail.value; draw(); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'new') $('#newh').textContent = /^(understand|know|learn|be aware|appreciate)\b/i.test(e.target.value) ? `“${e.target.value.split(' ')[0]}” cannot be watched. What would they do to show it?` : 'Begin with something you can see: write, choose, explain, repair.'; });
+document.addEventListener('submit', (e) => { if (e.target.id !== 'add') return; e.preventDefault(); const v = $('#new').value.trim(); if (!v) return; O.push({ id: ++seq, x: v[0].toUpperCase() + v.slice(1), t: [], c: [] }); draw(); $('#new').focus(); ui.say('Outcome added'); });
+document.addEventListener('ui:state', () => { L = COURSE().flatMap((s) => s.lessons); filter = 'all'; edit = 0;
+  O = [[1, 'Write a first answer that needs no second question', ['l4', 'l5'], ['l7']], [2, 'Calm an angry customer without promising too much', ['l6'], []], [3, 'Decide whether a refund is allowed', ['l8'], ['l11']], [4, 'Make a refund in the order system', ['l9', 'l2'], ['l12']], [5, 'Hand a case to a colleague without losing the thread', [], []]].map(([id, x, t, c]) => ({ id, x, t, c }));
+  if (ui.state === 'no-outcomes-yet') O = []; if (ui.state === 'never-checked') filter = 'check'; if (ui.state === 'complete') { O[1].c = ['l7']; O[4].t = ['l3', 'l10', 'l1']; O[4].c = ['l12']; }
+  $('#figs').innerHTML = ''; draw(); });
+</script>
+</body>
+</html>

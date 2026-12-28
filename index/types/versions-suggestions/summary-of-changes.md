@@ -93,6 +93,7 @@ Each change is a block: topic, values, meaning, then Decline and Accept across t
 - [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md) in Quotes and approvals by customers: Say on each line what should differ. The next version shows only what changed.
 - [Compare versions side by side](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
 - Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
+- Alternative to [What changed since you last read](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/changed-since-you-read.md) in Last updated and content freshness: A short list of what is new for you, with each change marked in the text.
 
 ## Tested by agents, not by people
 

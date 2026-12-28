@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrective action from a failed check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-8); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .top__nav { display: flex; gap: var(--sp-6); margin-right: auto; } .top__nav a { padding: 10px 0; color: var(--text-muted); text-decoration: none; } .top__nav a:hover, .top__nav [aria-current] { color: var(--text); }
+  .ui-page { width: 100%; max-width: 944px; margin-inline: auto; } .ui-pagehead__title { flex-wrap: wrap; } .pretty { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div, section, li, article)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); justify-content: space-between; } .top__nav { display: none; } }
+  .photo { position: relative; display: block; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 16 / 11; background: var(--surface-2); } .photo svg { display: block; width: 100%; height: 100%; }
+  .photo .ring { position: absolute; width: 26%; aspect-ratio: 1; margin: -13% 0 0 -13%; border: 3px solid oklch(.63 .24 28); border-radius: 50%; box-shadow: 0 0 0 1.500px oklch(1 0 0 / .85), inset 0 0 0 1.500px oklch(1 0 0 / .85); pointer-events: none; }
+  .ui-page { max-width: 1040px; } .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .find { display: grid; gap: var(--sp-4); min-width: 0; } .find h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; text-wrap: balance; }
+  .panel { display: grid; gap: var(--sp-5); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); min-width: 0; } .panel h2 { font-size: var(--fs-20); line-height: 28px; }
+  .who .ui-choice { align-items: center; } .sofort { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); } .sofort label { position: relative; display: grid; gap: 2px; align-content: start; padding: 10px var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .sofort label:hover { background: var(--wash-1); } .sofort input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .sofort b { font-weight: var(--fw-strong); } .sofort span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .sofort label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .sofort label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); } .ba figcaption { margin-top: 6px; font-size: var(--fs-13); color: var(--text-muted); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .play { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; padding-top: var(--sp-4); border-top: 1px dashed var(--line-press); } .play p { flex: 1 1 100%; }
+  @media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 480px) { .sofort { grid-template-columns: minmax(0, 1fr); } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 24V8l9-4 9 4v16zM10 15l3 3 5.500-6"/></svg><span>Northgate Offices</span></a>
+  <nav class="top__nav" aria-label="Main"><a href="#inspections" aria-current="page">Inspections</a><a href="#actions">Actions</a><a href="#sites">Sites</a></nav>
+  <span class="ui-avatar ui-avatar--1" role="img" aria-label="Signed in as Dana Whitlock">DW</span>
+</header>
+<main class="ui-page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#inspection">48 Carlisle Street, 28 December</a></li><li aria-current="page">Failed check</li></ol></nav>
+  <div class="duo"><section class="find" id="find" aria-label="What was found"></section><section class="panel" id="panel" aria-live="polite"></section></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, fromIso, MONTHS, DAYS } = ui.date;
+const some = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+function redraw(el, html) { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus({ preventScroll: true }); }
+// Drawn stand-ins for photos from the phone
+const SCENE = {
+  exit: (ok) => `<path fill="oklch(.9 .012 85)" d="M0 0h320v176H0z"/><path fill="oklch(.7 .015 70)" d="M0 176h320v44H0z"/><path fill="oklch(.55 .13 155)" d="M124 12h72v22h-72z"/><path fill="oklch(1 0 0)" d="M134 20h22v6h-22zM168 23l10-7v4h9v6h-9v4z"/><path fill="oklch(.62 .05 240)" d="M106 44h108v132H106z"/><path fill="oklch(.7 .045 240)" d="M112 50h46v126h-46zM162 50h46v126h-46z"/><path fill="oklch(.86 .02 230)" d="M120 60h30v40h-30zM170 60h30v40h-30z"/><path fill="oklch(.35 .01 240)" d="M114 116h92v6h-92z"/>${ok ? '' : '<path fill="oklch(.72 .07 70)" d="M128 128h62v60h-62z"/><path fill="oklch(.66 .075 68)" d="M172 128h18v60h-18z"/><path fill="oklch(.77 .065 74)" d="M140 90h44v38h-44z"/><path fill="oklch(.86 .04 80)" d="M156 90h10v38h-10zM150 128h10v60h-10z"/><path fill="oklch(.69 .07 66)" d="M194 146h48v46h-48z"/><path fill="oklch(.84 .04 80)" d="M214 146h9v46h-9z"/>'}`,
+  sink: (ok) => `<path fill="oklch(.55 .02 70)" d="M0 0h320v220H0z"/><path fill="oklch(.82 .015 80)" d="M24 18h272v202H24z"/><path fill="oklch(.72 .015 80)" d="M24 186h272v34H24z"/><path fill="oklch(.88 .004 240)" d="M96 0h128v34c0 14-10 20-24 20h-80c-14 0-24-6-24-20z"/><g fill="none" stroke="oklch(.96 .004 240)" stroke-width="16"><path d="M160 54v52c0 34 48 34 48 0V92h70"/></g><g fill="none" stroke="oklch(.76 .008 240)" stroke-width="3"><path d="M150 78h20M150 104h20M198 100h20"/></g><path fill="oklch(.66 .1 250)" d="M52 128h26v58H52z"/><path fill="oklch(.86 .05 95)" d="M84 140h20v46H84z"/>${ok ? '' : '<path fill="oklch(.7 .06 235)" d="M184 134c-4 7-4 11 0 11s4-4 0-11zM186 156c-4 7-4 11 0 11s4-4 0-11z"/><ellipse cx="190" cy="196" rx="62" ry="10" fill="oklch(.6 .05 235)"/><ellipse cx="180" cy="193" rx="30" ry="4" fill="oklch(.82 .03 235)"/>'}`,
+  gauge: (ok) => `<path fill="oklch(.86 .01 230)" d="M0 0h320v220H0z"/><path fill="oklch(.78 .012 230)" d="M0 0h84v220H0z"/><path fill="oklch(.55 .19 27)" d="M112 92c0-26 22-34 48-34s48 8 48 34v128h-96z"/><path fill="oklch(.63 .18 27)" d="M124 92c0-16 8-22 18-24v152h-18z"/><path fill="oklch(.96 .01 90)" d="M126 134h68v54h-68z"/><path fill="oklch(.4 .01 240)" d="M134 144h52v5h-52zM134 156h40v5h-40zM134 168h46v5h-46z"/><path fill="oklch(.3 .01 240)" d="M146 38h28v22h-28zM174 30h54v10h-54zM174 46h44v8h-44z"/><circle cx="160" cy="84" r="25" fill="oklch(.98 0 0)" stroke="oklch(.35 .01 240)" stroke-width="4"/><path d="M143 92a18 18 0 0 1 8-23" fill="none" stroke="oklch(.58 .2 27)" stroke-width="6"/><path d="M152 68a18 18 0 0 1 17 0" fill="none" stroke="oklch(.62 .15 150)" stroke-width="6"/><path d="M160 85l${ok ? '1-15' : '-14 3'}" stroke="oklch(.2 0 0)" stroke-width="3.500" stroke-linecap="round"/>` };
+const PHOTO_ALT = { exit: 'Three boxes stacked in front of the exit door', sink: 'Water drips from the pipe under the sink into a puddle', gauge: 'Extinguisher gauge with the needle in the red', 'exit-ok': 'The exit door with nothing in front of it', 'sink-ok': 'The pipe under the sink, dry', 'gauge-ok': 'Extinguisher gauge with the needle in the green' };
+const photo = (kind, ring) => { const [k, ok] = kind.split('-'); return `<span class="photo" role="img" aria-label="${PHOTO_ALT[kind]}"><svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENE[k](ok)}</svg>${ring ? `<span class="ring" style="left:${ring[0]}%;top:${ring[1]}%"></span>` : ''}</span>`; };
+
+const PEOPLE = [['Tom Barrera', 'Looks after this building. 2 jobs open', 'TB', 2], ['Hana Suzuki', 'Fire safety. No jobs open', 'HS', 5], ['Kestrel Fire Services', 'Contractor, gets it by email', 'KF', 4]];
+const RUSH = [['Today', 'Somebody could get hurt', 0], ['In 7 days', 'Has to work, no danger now', 7], ['In 30 days', 'Wear and looks', 30]];
+const day = (n) => { const d = addDays(today(), n); return `${DAYS[(d.getDay() + 6) % 7] || ''} ${d.getDate()} ${MONTHS[d.getMonth()]}`.trim(); }, short = (n) => { const d = addDays(today(), n); return `${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+let S;
+document.addEventListener('ui:state', () => { const s = ui.state, sink = s === 'already-reported';
+  S = { step: { 'handed-over': 'open', repaired: 'repaired', closed: 'closed', 'already-reported': 'known' }[s] || 'form', kind: sink ? 'sink' : 'gauge', who: 0, rush: 1, date: 7, back: '', title: sink ? 'Repair the drip under the kitchen sink' : 'Recharge or replace the extinguisher' };
+  const f = sink ? ['No leaks under the sink', 'Kitchen', 'Still drips. The bucket is full.', [59, 80]] : ['Fire extinguisher is charged and in date', 'Plant room', 'Needle is in the red. It was in the red last month too.', [50, 38]];
+  $('#find').innerHTML = `<div class="ui-stack ui-stack--sm"><p><span class="ui-badge ui-badge--bad">Failed</span></p><h1>${f[0]}</h1><p class="ui-muted">${f[1]}. Checked by Dana Whitlock today at 10:42 am.</p></div>${photo(S.kind, f[3])}<p class="pretty">${f[2]}</p>`; draw(false); });
+function draw(focus = true) {
+  const p = PEOPLE[S.who], first = p[0].split(' ')[0], P = $('#panel'), line = (st) => `<ol class="ui-timeline"><li class="is-done"><span>Found by Dana Whitlock</span><time>Today, 10:42 am</time></li><li class="${st > 0 ? 'is-done' : 'is-now'}"><${st ? 'span' : 'b'}>Given to ${p[0]}</${st ? 'span' : 'b'}><time>Today, 10:45 am. Due ${short(S.date)}</time></li><li class="${st > 1 ? 'is-done' : st === 1 ? 'is-now' : 'is-next'}">${st >= 1 ? `<b>Repaired by ${p[0]}</b><time>${short(2)}, 3:20 pm</time>` : `<span>${first} repairs it and takes a photo</span>`}</li><li class="${st > 1 ? 'is-done' : 'is-next'}">${st > 1 ? `<b>Checked by Dana Whitlock</b><time>${short(3)}, 9:05 am</time>` : '<span>You check it and close it</span>'}</li></ol>`;
+  if (S.step === 'form') P.innerHTML = `<h2 tabindex="-1">Who puts it right?</h2><div class="ui-field"><label class="ui-label" for="t">What has to be done</label><input class="ui-input" id="t" value="${ui.escape(S.title)}"></div>
+    <fieldset class="ui-choices"><legend>Who</legend><div class="ui-choices ui-choices--list who">${PEOPLE.map((q, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="who" value="${i}"${i === S.who ? ' checked' : ''}><span class="ui-avatar ui-avatar--sm ui-avatar--${q[3]}" aria-hidden="true">${q[2]}</span><span class="ui-choice__text"><span>${q[0]}</span><span class="ui-small ui-muted">${q[1]}</span></span></label>`).join('')}</div></fieldset>
+    <fieldset><legend class="ui-label" style="padding:0;margin-bottom:8px">Until when</legend><div class="sofort">${RUSH.map((r, i) => `<label><input type="radio" name="rush" value="${i}"${i === S.rush ? ' checked' : ''}><b>${r[0]}</b><span>${r[1]}</span></label>`).join('')}</div></fieldset>
+    <p class="ui-small ui-muted ui-row" style="align-items:start">${ui.icon('paperclip', 'sm')}<span>The photo, the note and the place go with it.</span></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="give"></button></div>`;
+  if (S.step === 'known') P.innerHTML = `<h2 tabindex="-1">Tom already has this one</h2><p class="pretty">“${S.title}”, given to Tom Barrera on 27 November. It was due on 4 December and is <b>24 days late</b>.</p><dl class="ui-dl ui-dl--start"><dt>Tom’s last note</dt><dd>“Waiting for the part.” 9 December</dd></dl><div class="acts"><button class="ui-btn ui-btn--primary" id="link">Add today’s photo to it</button><button class="ui-btn" id="new">It is something else</button></div>`;
+  if (S.step === 'open') P.innerHTML = `<div class="ui-stack ui-stack--sm"><h2 tabindex="-1">${S.linked ? 'Added to Tom’s job' : `${p[0]} has it`}</h2><p class="ui-muted">${S.back ? `Sent back: “${ui.escape(S.back)}”` : S.linked ? 'It now shows that the leak was still there on 28 December. Priya Nair is told, because it is late.' : `Due ${short(S.date)}. You hear from us when it is repaired, or if it gets late.`}</p></div>${S.linked ? '' : line(0)}<div class="acts"><button class="ui-btn" id="edit">${S.linked ? 'Give it to somebody else' : 'Change'}</button></div>${S.linked ? '' : `<div class="play"><p class="ui-small ui-muted">To try it out, play ${first}:</p><button class="ui-btn ui-btn--sm" id="fix">Send a photo of the repair</button></div>`}`;
+  if (S.step === 'repaired') P.innerHTML = `<div class="ui-stack ui-stack--sm"><h2 tabindex="-1">${first} says it is repaired. Is it?</h2><p class="ui-muted">“Recharged on site, new tag fitted.” ${short(2)}, 3:20 pm</p></div><div class="ba"><figure>${photo(S.kind)}<figcaption>Before, 28 December</figcaption></figure><figure>${photo(`${S.kind}-ok`)}<figcaption>After, ${short(2)}</figcaption></figure></div><div class="acts"><button class="ui-btn ui-btn--primary" id="yes">Yes, close it</button><button class="ui-btn" id="no">Not fixed yet</button></div><form id="nof" hidden class="ui-field" novalidate><label class="ui-label" for="why">What is still wrong?</label><textarea class="ui-textarea" id="why" rows="2" aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden>${ui.icon('alert', 'sm')}<span>${first} needs to know what to do</span></p><div style="margin-top:8px"><button class="ui-btn ui-btn--primary">Send it back to ${first}</button></div></form>`;
+  if (S.step === 'closed') P.innerHTML = `<div class="ui-stack ui-stack--sm"><h2 tabindex="-1">Closed after 3 days</h2><p class="ui-muted">Both photos are in the report. This check is marked “failed last time” at the next inspection.</p></div>${line(2)}<div class="ba"><figure>${photo(S.kind)}<figcaption>Before</figcaption></figure><figure>${photo(`${S.kind}-ok`)}<figcaption>After</figcaption></figure></div><div class="acts"><button class="ui-btn ui-btn--ghost" id="re">Open it again</button></div>`;
+  label(); if (focus) { $('h2', P).focus({ preventScroll: true }); $('h2', P).scrollIntoView({ block: 'nearest' }); ui.settle(P); }
+}
+const label = () => { const g = $('#give'); if (g) g.textContent = `Give it to ${PEOPLE[S.who][0].split(' ')[0]}, due ${short(S.date)}`; };
+const go = (step) => { S.step = step; draw(); };
+$('#panel').addEventListener('change', (e) => { if (e.target.name === 'who') S.who = +e.target.value; if (e.target.name === 'rush') { S.rush = +e.target.value; S.date = RUSH[S.rush][2]; } label(); });
+$('#panel').addEventListener('input', (e) => { if (e.target.id === 't') S.title = e.target.value; if (e.target.id === 'why') { $('#why-e').hidden = true; e.target.removeAttribute('aria-invalid'); } });
+$('#panel').addEventListener('submit', (e) => { e.preventDefault(); const w = $('#why').value.trim(); if (!w) { $('#why-e').hidden = false; $('#why').setAttribute('aria-invalid', 'true'); $('#why').focus(); return; } S.back = w; go('open'); });
+document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id;
+  if (id === 'give') { S.back = ''; go('open'); ui.toast(`${PEOPLE[S.who][0].split(' ')[0]} has the job`, { action: 'Take it back', onAction() { go('form'); } }); } if (id === 'link') { S.linked = true; go('open'); } if (id === 'new' || id === 'edit') { S.linked = false; go('form'); } if (id === 'fix') { S.back = ''; go('repaired'); }
+  if (id === 'yes') { go('closed'); ui.toast('Closed', { kind: 'good', action: 'Undo', onAction() { go('repaired'); } }); } if (id === 'no') { $('#nof').hidden = false; $('#why').focus(); } if (id === 're') go('open'); });
+</script>
+</body>
+</html>

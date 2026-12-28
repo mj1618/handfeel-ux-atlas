@@ -95,6 +95,8 @@ One column. The card keeps its parts and order, controls grow to 44 px, and the 
 - [Connection status list](https://mj1618.github.io/handfeel-ui-library/index/types/integrations/health-of-connections.md) in Integrations, API keys and webhooks: One row per connection: working or not, what waits, and the button that repairs it.
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
+- Alternative to [Clickable card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/clickable-card.md) in Cards and containers: The whole card is one link; buttons and menus on it still work by themselves.
+- Alternative to [Separate cards](https://mj1618.github.io/handfeel-ui-library/index/types/cards/separate-cards.md) in Cards and containers: Every item has its own card with its own text and buttons.
 
 ## Tested by agents, not by people
 

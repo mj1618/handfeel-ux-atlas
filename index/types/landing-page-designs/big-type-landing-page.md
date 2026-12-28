@@ -90,6 +90,9 @@ The headline breaks into three lines (Pay everyone. / Pay us / $49.), each fitte
 - [Text-only hero](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/words-first.md) in Hero sections: One very large sentence, a line under it and one button. No picture at all.
 - [Hero with a form](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/form-in-the-hero.md) in Hero sections: The promise on the left, a short form on the right. Sending it is the main action.
 - [Lead capture page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/lead-capture-page.md) in Landing pages: One offer and one email field, with no menu and nothing else to click.
+- Alternative to [Swiss grid hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/grid-hero.md) in Hero designs: White page, one huge tight headline, and flat bars that stand on the columns of a strict grid.
+- Alternative to [Phone on a colour field](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs/phone-in-colour-field.md) in App download page designs: One big phone on one flat, loud colour, and the colour changes with what is on the screen.
+- Alternative to [Poster event page](https://mj1618.github.io/handfeel-ui-library/index/types/event-page-designs/poster-event-page.md) in Event page designs: One evening as a screen-printed poster: the drawn title fills the screen, three inks, no photos.
 
 ## Tested by agents, not by people
 

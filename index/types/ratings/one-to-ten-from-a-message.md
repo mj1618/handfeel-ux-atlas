@@ -88,6 +88,7 @@ The boxes stand in two rows, 0 to 5 and 6 to 10, each 48 px high, so no one hits
 - [In-app survey card](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/in-app-survey.md): After a task, a small card in the corner asks one question. You can ignore or close it.
 - [Star rating with follow-up](https://mj1618.github.io/handfeel-ui-library/index/types/ratings/score-then-why.md): Press a star and it is saved. Then a short question appears that fits your score.
 - [Auto-advance choices](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/answer-moves-on.md) in Radio groups and choice cards: Click an answer and the next question appears. No Continue button.
+- Alternative to [Automatic review requests](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/automatic-review-requests.md) in Answering the reviews you receive: Set how many days after a stay or delivery everybody is asked, and see the message.
 
 ## Tested by agents, not by people
 

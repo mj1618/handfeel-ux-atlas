@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute a review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; } .wrap > * { min-width: 0; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); }
+  .stars { display: inline-flex; gap: 1px; vertical-align: -3px; } .stars svg { width: 16px; height: 16px; fill: color-mix(in oklab, var(--text) 18%, transparent); } .stars svg.on { fill: var(--text); } .stars--lg svg { width: 20px; height: 20px; }
+  .rv { display: grid; gap: 8px; min-width: 0; } .rv__head { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; } .rv__head span.at { color: var(--text-muted); font-size: var(--fs-13); } .rv__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 66ch; }
+  .ans { display: grid; gap: 4px; padding: 12px var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .ans p { text-wrap: pretty; overflow-wrap: anywhere; } .ans small { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; } .left { display: grid; gap: var(--sp-4); } .left .rv { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-4); } .proof { list-style: none; padding: 0; border-bottom: 1px solid var(--line); } .proof li { border-top: 1px solid var(--line); } .proof .ui-choice { padding: 10px 0; min-height: 44px; } .right { display: grid; gap: var(--sp-5); } .right form { display: grid; gap: var(--sp-5); } .files { list-style: none; padding: 0; } .files li { display: flex; gap: 8px; align-items: center; min-height: 44px; } .files span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .stat { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-13); } .stat .ui-icon { flex: none; }
+  .do { display: flex; flex-wrap: wrap; gap: 8px; } @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } } @media (max-width: 640px) { .do .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap" style="max-width:1040px">
+  <header class="top"><h1 id="h" tabindex="-1">Dispute this review</h1><p id="lead"></p></header>
+  <div class="cols"><section class="left" aria-label="The review"><article class="rv" id="rv"></article><p class="stat" id="stat"></p></section><section class="right" id="right"></section></div>
+</main>
+<script>
+/* ---- The same in every option of this type ---- */
+/* Harbour Lane Apartments, four holiday apartments. Guests review a stay. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const stars = (n, size = '') => `<span class="stars ${size && 'stars--' + size}" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map((i) => `<svg viewBox="0 0 20 20" class="${i <= n ? 'on' : ''}" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>`).join('')}</span>`;
+/* guest, stars, apartment, stayed, written, text, what the booking says */
+const REVIEWS = {
+  grant: ['Grant Bellamy', 2, 'Apartment 3', '19 to 21 December', 'Yesterday', 'The heating did not work on the first night and nobody answered the phone until 9 am. The bed was good and the view is lovely, but we were cold.', [['19 Dec, 9:40 pm', 'Two missed calls from Grant'], ['20 Dec, 9:05 am', 'Heating repaired: a valve was stuck'], ['20 Dec, 11:30 am', 'One night refunded, $185.00']], '#5521', '$370.00'],
+  chidi: ['Chidinma Okonkwo-Hargreaves', 1, 'Apartment 1', '12 to 14 December', 'Saturday', 'Mould in the bathroom and the owner shouted at us. Do not book. Stay at Bayview Suites instead.', [['All of 2026', 'No booking under this name or email'], ['12 to 14 Dec', 'Apartment 1 was empty, being painted']], 'None', 'None'],
+  aroha: ['Aroha Tamihana', 3, 'Apartment 2', '16 to 20 December', 'Friday', 'Clean and quiet. The parking space is much too narrow for our car, so we paid for the street.', [['15 Dec, 4:10 pm', 'Asked if a van fits. We said “it should”']], '#5508', '$740.00'],
+  tom: ['Tomasz Wierzbicki', 4, 'Apartment 4', '18 to 22 December', 'Thursday', 'Great kitchen. The Wi-Fi dropped a few times in the evening.', [['19 Dec, 8:15 pm', 'Router restarted from here']], '#5517', '$796.00'],
+  hyejin: ['Hye-jin Park', 5, 'Apartment 2', '20 to 23 December', 'Thursday', 'The best stay of our trip. Imogen even lent us a pram.', [['20 Dec', 'Pram lent for three days']], '#5519', '$555.00'],
+  nadia: ['Nadia Haddad', 5, 'Apartment 1', '21 to 24 December', 'Friday', '', [], '#5523', '$555.00'] };
+const G = (k) => { const [name, n, apt, stay, at, text, facts, no, paid] = REVIEWS[k]; return { k, name, first: name.split(' ')[0], n, apt, stay, at, text, facts, no, paid }; };
+
+/* ---- This option ---- */
+const g = G('chidi'); const RULE = [['never', 'Never stayed here', 'There is no booking behind it'], ['rival', 'Advertises somebody else', 'It sends people to another business'], ['hate', 'Insults or threatens a person', ''], ['priv', 'Shows private details', 'Names, phone numbers, addresses'], ['wrong', 'It is not true, or not fair', '']];
+$('#rv').innerHTML = `<div class="rv__head">${stars(g.n)}<b>${g.name}</b><span class="at">${g.at}, ${g.apt}</span></div><p class="rv__text">${esc(g.text)}</p>`;
+let s = ui.state, rule = s === 'default' ? 'never' : 'never', files = [], note = '';
+const STAT = { sent: ['clock', 'Still public. Only you see that it is in question.'], removed: ['check-circle', 'No longer public, and out of your average. 4.3 is now 4.4.'], kept: ['eye', 'Public, as before.'] };
+function form() { $('#right').innerHTML = `<form id="f"><fieldset class="ui-choices" id="why"><legend>Which rule does it break?</legend>${RULE.map(([k, t, w]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="${k}" ${k === rule ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${w ? `<span class="ui-small ui-muted">${w}</span>` : ''}</span></label>`).join('')}</fieldset>
+  <div class="ui-alert ui-alert--info" id="no" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">That breaks no rule</p><p>We cannot tell who is right about a stay, so a review like that stays. A calm public answer helps you more.</p></div><button class="ui-btn ui-btn--sm" type="button" id="ans2">Answer it</button></div>
+  <div id="ev" style="display:grid;gap:var(--sp-5)"><div><h2 style="margin-bottom:8px">What shows it</h2><ul class="proof">${g.facts.map(([t, w], i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" checked data-p="${i}"><span class="ui-choice__text"><span>${w}</span><span class="ui-small ui-muted">From your bookings, ${t.replace('All', 'all')}</span></span></label></li>`).join('')}</ul><ul class="files" id="files"></ul><button class="ui-btn ui-btn--sm" type="button" id="add" style="margin-top:12px"><i data-ui-icon="paperclip sm"></i>Attach the painter’s invoice</button><p class="ui-error" id="e" hidden><i data-ui-icon="alert sm"></i><span>Tick or attach at least one thing that shows it</span></p></div>
+  <div class="ui-field"><label class="ui-label" for="n">Anything else? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="n" rows="2" maxlength="500"></textarea></div><div class="do"><button class="ui-btn ui-btn--primary">Send dispute</button></div><p class="ui-small ui-muted">Decided within 3 working days. ${g.first} is asked for proof of the stay, and is told that you asked.</p></div></form>`;
+  const sw = () => { rule = $('#why input:checked').value; $('#no').hidden = rule !== 'wrong'; $('#ev').hidden = rule === 'wrong'; $('#ev').style.display = rule === 'wrong' ? 'none' : 'grid'; }; sw(); $('#why').onchange = sw; $('#n').value = note; list(); $('#add').onclick = () => { files.push('Painter invoice 14 December.pdf'); list(); $('#files button').focus(); }; $('#ans2').onclick = answer; $('#ev').addEventListener('change', () => { $('#e').hidden = true; });
+  $('#f').onsubmit = (e) => { e.preventDefault(); if (rule === 'wrong') return; note = $('#n').value; if (!$('[data-p]:checked') && !files.length) { $('#e').hidden = false; $('[data-p]').focus(); return; } s = 'sent'; draw(); scrollTo(0, 0); ui.settle($('#right')); $('#h').focus(); }; }
+function list() { $('#files').innerHTML = files.map((f, i) => `<li>${icon('file')}<span>${f}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-x="${i}" aria-label="Remove ${f}">${icon('x', 'sm')}</button></li>`).join(''); $('#add').hidden = !!files.length; $('#e').hidden = true; $$('[data-x]').forEach((b) => { b.onclick = () => { files.splice(+b.dataset.x, 1); list(); $('#add').focus(); }; }); }
+const answer = () => ui.toast('Opens the public answer');
+function draw() { $('#h').textContent = { sent: 'Your dispute is being decided', kept: 'The review stays', removed: 'The review was removed' }[s] || 'Dispute this review'; $('#lead').textContent = { sent: 'You have an answer by Thursday, 31 December.', kept: 'It breaks no rule. You can ask once more, with new proof.', removed: 'Chidinma could not show a booking.' }[s] || 'It can only be removed when it breaks a rule. A bad review is not enough.';
+  const st = STAT[s]; $('#stat').innerHTML = st ? icon(st[0], 'sm') + `<span>${st[1]}</span>` : icon('eye', 'sm') + '<span>Public. It stays so until the dispute is decided.</span>'; if (!st) { form(); return; } const sent = s === 'sent', t = RULE.find((x) => x[0] === rule)[1].toLowerCase();
+  $('#right').innerHTML = `<ol class="ui-timeline"><li class="is-done"><span>You sent the dispute: ${t}</span><time>Today, 10:25 am</time></li><li class="${sent ? 'is-now' : 'is-done'}"><b>${g.first} is asked for proof of the stay</b><time>${sent ? 'Until Wednesday, 30 December' : 'Tuesday'}</time></li>${sent ? '<li class="is-next"><span>Decision, by Thursday 31 December</span></li>' : `<li class="is-now"><b>${s === 'removed' ? 'Removed' : 'Stays public'}</b><time>Wednesday, 3:20 pm</time><p class="ui-small ui-muted">${s === 'removed' ? 'No booking and no receipt after two reminders.' : 'She sent a receipt for Apartment 1 on 12 December, booked under another name.'}</p></li>`}</ol>
+  <div class="do">${s === 'removed' ? '' : `<button class="ui-btn ui-btn--primary" id="ans">${sent ? 'Answer in public meanwhile' : 'Answer in public'}</button>`}${sent ? '<button class="ui-btn" id="wd">Withdraw</button>' : s === 'kept' ? '<button class="ui-btn" id="ag">Ask again with new proof</button>' : ''}</div>`;
+  if ($('#ans')) $('#ans').onclick = answer; const back = () => { s = 'default'; draw(); $('#h').focus(); }; if ($('#wd')) $('#wd').onclick = back; if ($('#ag')) $('#ag').onclick = back; }
+if (s === 'unfair') { rule = 'wrong'; s = 'default'; } draw();
+</script>
+</body>
+</html>

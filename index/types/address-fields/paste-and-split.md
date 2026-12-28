@@ -85,6 +85,8 @@ One column: the text on top, as high as its content, then the fields. Add to ope
 - [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md): One field per part. The country decides which fields there are and what they are called.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - [Barcode and code lookup field](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes/paste-or-scan-to-find.md) in Search and pick fields: Scan, paste or type a code and the record opens at once, with no list.
+- Alternative to [Smart paste button](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/smart-paste-button.md) in Paste text and fill the form: Copy an email, press one button, and the empty fields fill in. Undo takes it back.
+- Alternative to [Paste box with highlighted source](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/paste-and-review.md) in Paste text and fill the form: The pasted text stays on the left; every word that was used is marked with its field.
 - Alternative to [AI field suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/drafts-in-the-fields.md) in Writing and filling-in help: Empty fields get a suggested answer with its source; accept them one by one or all at once.
 
 ## Tested by agents, not by people

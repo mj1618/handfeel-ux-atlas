@@ -87,4 +87,5 @@ List and message are two screens. The notice stays above the reply with its butt
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
 - [Live presence avatars](https://mj1618.github.io/handfeel-ui-library/index/types/avatars/who-is-here-now.md) in People and avatars: Shows who has the page open right now; press an avatar to follow them.
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
+- Alternative to [Read-only and disabled fields](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/read-only-fields.md) in Read-only and disabled forms: The same form with quiet boxes: you can select and copy, but not type.
 - Alternative to [Live cursors](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/pointers-and-people.md): Everybody’s pointer moves over the page with a name; press a face to follow it.

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Points history with expiry dates</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .top { display: flex; align-items: center; gap: var(--sp-8); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .top__nav { display: flex; gap: var(--sp-6); margin-right: auto; } .top__nav a { padding: 10px 0; color: var(--text-muted); text-decoration: none; } .top__nav a:hover { color: var(--text); }
+  .ui-page { width: 100%; max-width: 944px; margin-inline: auto; }
+  .ui-pagehead__title { flex-wrap: wrap; } .ui-pagehead__lead, .pretty { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div, section)[tabindex="-1"]:focus { outline: 0; }
+  .big { font-size: 44px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: var(--fs-20); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); justify-content: space-between; } .top__nav { display: none; } }
+  .head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4) var(--sp-12); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); align-items: start; }
+  .ends { display: grid; gap: 2px; min-width: 0; } .ends li { display: grid; grid-template-columns: minmax(96px, auto) 90px minmax(0, 1fr); gap: var(--sp-4); align-items: center; min-height: 32px; font-variant-numeric: tabular-nums; } .ends .bar { height: 8px; border-radius: 4px; background: color-mix(in oklab, var(--text) 30%, var(--surface)); } .ends .is-first { font-weight: var(--fw-strong); } .ends .is-first .bar { background: var(--warn); }
+  .tip { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .tip p { flex: 1 1 260px; text-wrap: pretty; }
+  #tabs .ui-tab { min-width: 28px; }
+  .mon { padding: var(--sp-5) 0 var(--sp-1); font-size: var(--fs-13); font-weight: var(--fw-strong); color: var(--text-muted); }
+  .mv { border-bottom: 1px solid var(--line); } .mv summary { display: grid; grid-template-columns: 64px minmax(0, 1fr) 96px 96px 20px; gap: var(--sp-4); align-items: center; min-height: 48px; padding: 8px 0; cursor: pointer; list-style: none; } .mv summary::-webkit-details-marker { display: none; } .mv summary:hover { background: var(--wash-1); }
+  .mv summary > .ui-num:not(.d) { text-align: right; } .mv .n { font-weight: var(--fw-strong); } .mv .d, .mv .bal { color: var(--text-muted); } .mv summary > .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .mv[open] summary > .ui-icon { transform: rotate(180deg); } .mv .wait { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .mv dl { padding: 0 0 var(--sp-4) 80px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px var(--sp-5); width: fit-content; } .mv dt { color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: 64px minmax(0, 1fr) 96px 96px 20px; gap: var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); padding-top: var(--sp-3); } .cols span:nth-child(n+3) { text-align: right; }
+  @media (prefers-reduced-motion: reduce) { .mv summary > .ui-icon { transition: none; } }
+  @media (max-width: 640px) { .head { grid-template-columns: minmax(0, 1fr); } .ends li { grid-template-columns: 96px 80px minmax(0, 1fr); gap: var(--sp-3); } .cols { display: none; } .mv summary { grid-template-columns: minmax(0, 1fr) auto 16px; gap: 0 var(--sp-3); } .mv .d { grid-area: 2 / 1; font-size: var(--fs-13); } .mv .bal { grid-area: 2 / 2; font-size: var(--fs-13); } .mv .bal:not(:empty)::before { content: "Balance "; } .mv summary > .ui-icon { grid-column: 3; grid-row: 1 / 3; } .mv dl { padding-left: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM19 12h2a3 3 0 0 1 0 6h-2M9.500 3.500c-1.200 1.500 1.200 2 0 3.500M14.500 3.500c-1.200 1.500 1.200 2 0 3.500"/></svg><span>Fernlea Coffee</span></a>
+  <nav class="top__nav" aria-label="Main"><a href="#shop">Shop</a><a href="#subscriptions">Subscriptions</a><a href="#cafes">Cafes</a></nav>
+  <span class="ui-avatar ui-avatar--4" id="me" role="img" aria-label="Signed in as Nadia Rahman">NR</span>
+</header>
+<main class="ui-page">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#rewards">Your rewards</a></li><li aria-current="page">Points history</li></ol></nav>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Points history</h1></div></header>
+  <div id="body"><section class="head" id="head" aria-label="Points now"></section>
+  <div class="ui-tabs" role="tablist" aria-label="Show" id="tabs" style="margin-top:var(--sp-5)"><button class="ui-tab" role="tab" aria-controls="list" data-value="all">All</button><button class="ui-tab" role="tab" aria-controls="list" data-value="in">Earned</button><button class="ui-tab" role="tab" aria-controls="list" data-value="out">Used</button><button class="ui-tab" role="tab" aria-controls="list" data-value="end">Ended</button></div>
+  <div id="list"></div></div><div id="none" hidden></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, fromIso, MONTHS } = ui.date;
+const say = (iso, year) => { const d = fromIso(iso); return `${d.getDate()} ${MONTHS[d.getMonth()]}${year ? ` ${d.getFullYear()}` : ''}`; };
+const num = (n) => Math.abs(n).toLocaleString('en-AU'), pts = (n) => `${num(n)} point${n === 1 ? '' : 's'}`;
+// Draw a part again and keep the focus on the same control
+function redraw(el, html) { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus({ preventScroll: true }); }
+
+// Oldest first. Points last 6 months, until the end of that month. Using points takes the oldest first.
+const M = [
+  { d: '2026-05-08', t: 'Order #3866', n: 40, pay: 32 }, { d: '2026-06-03', t: 'Order #4012', n: 120, pay: 96 }, { d: '2026-06-24', t: 'Order #4127', n: 70, pay: 56 }, { d: '2026-07-11', t: 'Order #4205', n: 120, pay: 96 },
+  { d: '2026-10-28', t: 'Order #4790', n: 125, pay: 100 }, { d: '2026-11-03', t: 'Travel cup returned, order #4790', n: -25, back: 4, pay: -20 }, { d: '2026-11-30', t: 'Ended', n: -40, end: 'Earned on 8 May and not used within 6 months' },
+  { d: '2026-12-02', t: 'Oliver Grant placed a first order', n: 100, why: 'For inviting a friend' }, { d: '2026-12-09', t: 'Free 250 g bag of coffee', n: -250, used: 'Order #5071' }, { d: '2026-12-18', t: 'Order #5120', n: 80, pay: 64 }];
+const lastDay = (iso) => { const d = fromIso(iso); return ui.date.iso(new Date(d.getFullYear(), d.getMonth() + 7, 0)); };
+let rows, tab = 'all';
+function build() {
+  const s = ui.state, src = s === 'nothing-ending' ? M.slice(0).filter((m) => m.d > '2026-12-10') : M; let bal = 0; const lots = [];
+  rows = src.map((m) => { const r = { ...m }; if (m.n > 0) lots.push({ d: m.d, left: m.n, r }); else if (m.back !== undefined && lots[m.back]) lots[m.back].left += m.n; else { let need = -m.n; r.from = []; for (const l of lots) { const k = Math.min(l.left, need); if (k) { l.left -= k; need -= k; r.from.push(`${k} from ${say(l.d)}`); } } } bal += m.n; r.bal = bal; return r; });
+  const by = {}; lots.forEach((l) => { l.r.left = l.left; if (l.left) by[lastDay(l.d)] = (by[lastDay(l.d)] || 0) + l.left; }); return { bal, by: Object.entries(by).sort() };
+}
+document.addEventListener('ui:state', () => {
+  const s = ui.state, off = s === 'empty' || s === 'error'; $('#body').hidden = off; $('#none').hidden = !off;
+  if (off) { $('#none').innerHTML = s === 'empty' ? `<div class="ui-empty"><h3>Nothing here yet</h3><p>Points from your first order show up here, with the day they end.</p><div class="ui-empty__actions"><a class="ui-btn ui-btn--primary" href="#shop">Go to the shop</a></div></div>` : `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your history could not be loaded</p><p>Your points are safe.</p></div><button class="ui-btn ui-btn--sm" onclick="ui.setState('default')">Try again</button></div>`; return; }
+  const { bal, by } = build(), first = by[0], soon = first && (fromIso(first[0]) - today()) / 864e5 <= 60;
+  $('#head').innerHTML = `<p class="big">${num(bal)} <small>points</small></p><div><h2>${soon ? 'What ends when' : 'Nothing ends in the next two months'}</h2><ul class="ends">${by.map(([d, n], i) => `<li class="${i || !soon ? '' : 'is-first'}"><span>${say(d, d > '2027-01-31')}</span><span>${pts(n)}</span><span class="bar" style="width:${n / Math.max(...by.map((b) => b[1])) * 100}%"></span></li>`).join('')}</ul></div>
+    ${soon ? `<div class="tip"><p>Take any reward by ${say(first[0])} and these ${num(first[1])} go first. A free coffee and pastry costs 160.</p><a class="ui-btn" href="#rewards">See rewards</a></div>` : ''}`;
+  list();
+});
+function list() {
+  const is = { all: () => true, in: (r) => r.n > 0 || r.pay < 0 || r.wait, out: (r) => r.used, end: (r) => r.end }[tab], wait = ui.state === 'nothing-ending' ? [] : [{ d: '2026-12-22', t: 'Order #5182', n: 60, pay: 48, wait: true }];
+  const all = [...wait, ...rows.slice().reverse()].filter(is); let mon = '', html = '<div class="cols" aria-hidden="true"><span>Date</span><span>What happened</span><span>Points</span><span>Balance</span></div>';
+  for (const r of all) {
+    const d = fromIso(r.d), m = `${MONTHS[d.getMonth()]} ${d.getFullYear()}`; if (m !== mon) html += `<h3 class="mon">${mon = m}</h3>`;
+    const facts = r.wait ? [['Counts from', '5 January, when the return period is over'], ['Worked out as', '$48.00 at 1.25 points']] : r.pay > 0 ? [['Worked out as', `${ui.money(r.pay)} at 1.25 points`], ['Left of these', r.left ? `${num(r.left)}, until ${say(lastDay(r.d), true)}` : 'None, all used or ended']] : r.pay < 0 ? [['Worked out as', `${ui.money(r.pay)} at 1.25 points`]] : r.used ? [['Used on', r.used], ['Taken from', r.from.join(', ')]] : r.end ? [['Why', r.end]] : [['Why', r.why], ['Left of these', `${num(r.left)}, until ${say(lastDay(r.d), true)}`]];
+    html += `<details class="mv"><summary><span class="d ui-num">${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}</span><span>${r.t}</span><span class="ui-num n${r.wait ? ' wait' : ''}">${r.wait ? `${r.n} waiting` : `${r.n > 0 ? '+' : '−'}${num(r.n)}`}</span><span class="ui-num bal">${r.wait ? '' : num(r.bal)}</span>${ui.icon('chevron-down', 'sm')}</summary><dl>${facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></details>`;
+  }
+  $('#list').innerHTML = all.length ? html : '<p class="ui-muted" style="padding:var(--sp-6) 0">None in the last 12 months.</p>';
+}
+$('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; if (rows) list(); });
+</script>
+</body>
+</html>

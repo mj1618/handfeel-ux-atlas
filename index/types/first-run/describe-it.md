@@ -90,6 +90,7 @@ The text on top, the draft below; the page moves to the draft when it starts. Th
 - [Describe it to start](https://mj1618.github.io/handfeel-ui-library/index/types/template-gallery-pages/describe-it-to-start.md) in Template gallery pages: Say what you need in a sentence, get three drafts, with close templates under them.
 - [Prompt boxes](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes.md): Let someone ask an AI for something, with what it needs to know, and stay in charge.
 - Alternative to [Onboarding questions with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/first-run/questions-that-change-it.md): Answer three short questions; a preview of your workspace changes with every answer.
+- Alternative to [Conversational builder](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/conversational-builder.md) in AI assistant setup: Say what it should do. It drafts every part, and you accept or correct each one.
 
 ## Tested by agents, not by people
 

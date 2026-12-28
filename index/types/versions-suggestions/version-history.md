@@ -98,6 +98,8 @@ The document fills the screen. "Versions" and "Restore this version" stand in a 
 - [Compare versions side by side](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
 - [Side-by-side diff](https://mj1618.github.io/handfeel-ui-library/index/types/versions-suggestions/side-by-side-diff.md): Old version left, new version right, line by line, with unchanged lines folded away.
 - [Draft and publish](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/draft-and-publish.md) in Saving changes: Edits go into a draft. The live page changes only when you press Publish.
+- Alternative to [Older version notice](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/older-version-notice.md) in Last updated and content freshness: A bar that stays in view says this is an old version and takes you to the current one.
+- Alternative to [Staged rollout](https://mj1618.github.io/handfeel-ui-library/index/types/assistant-setup/staged-rollout.md) in AI assistant setup: Release to the team, then 10% of chats, then all, with a limit that stops it.
 - Alternative to [AI text attribution](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/who-wrote-what.md) in Writing and filling-in help: Marks which passages you typed, AI wrote or you pasted, and which nobody has checked.
 
 ## Tested by agents, not by people

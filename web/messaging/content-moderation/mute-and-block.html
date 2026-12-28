@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mute and block</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 760px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; }
+  .wrap--wide { max-width: 1180px; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .post > .ui-avatar { margin-top: 2px; }
+  .post__body { min-width: 0; display: grid; gap: 6px; }
+  .post__head { display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .post__who span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  .hid { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 48px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); color: var(--text-muted); } .hid > span { flex: 1 1 200px; min-width: 0; } .hid > .ui-icon { flex: none; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; } h2 { font-size: var(--fs-16); }
+  .cols > section { display: grid; gap: var(--sp-3); } .cols > section + section { border-left: 1px solid var(--line); padding-left: var(--sp-10); } .post__text { font-size: var(--fs-14); line-height: 21px; } .add { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: end; } .add .ui-field { min-width: 0; }
+  .grp { display: grid; } .grp h3 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); padding: 12px 0 4px; } .it { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; border-top: 1px solid var(--line); } .it .ui-two { flex: 1; min-width: 0; } .it > .ui-icon { flex: none; color: var(--text-muted); width: 24px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .cols > section + section { border: 0; padding: 0; } } @media (max-width: 480px) { .add { grid-template-columns: minmax(0, 1fr) auto; } .add .ui-field:first-child { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap wrap--wide">
+  <header class="top"><h1 id="h" tabindex="-1">Muted and blocked</h1><p>Hides things only for you. Nobody is told, and nothing is reported.</p></header>
+  <div class="cols">
+    <section aria-labelledby="a"><h2 id="a">What you do not see</h2>
+      <form class="add" id="add"><div class="ui-field"><label class="ui-label" for="word">Mute a word</label><input class="ui-input" id="word" autocomplete="off" aria-describedby="word-h"></div><div class="ui-field"><label class="ui-label" for="for">For</label><span class="ui-select"><select id="for"><option>30 days</option><option>7 days</option><option>Always</option></select></span></div><button class="ui-btn ui-btn--lg">Mute</button></form><p class="ui-small ui-muted" id="word-h" role="status">Capitals and endings do not matter.</p>
+      <div id="lists"></div></section>
+    <section aria-labelledby="b"><h2 id="b">How the thread looks for you</h2><div id="feed"></div></section>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Post"><button class="ui-menu__item" data-do="mute"><i data-ui-icon="bell-off"></i><span id="mt"></span></button><button class="ui-menu__item" data-do="block"><i data-ui-icon="lock"></i><span id="bt"></span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="report"><i data-ui-icon="flag"></i><span>Report post</span></button></div>
+<script>
+/* ---- The same in every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const PEOPLE = {
+  priya: ['Priya Raghunathan', 'PR', 5, 'Member since 2023'], marcus: ['Marcus Whitlam', 'MW', 3, 'Member since May 2025'],
+  dean: ['Dean Corrigan', 'DC', 2, 'Joined yesterday'], hyejin: ['Hye-jin Park', 'HP', 4, 'Member since 2024'],
+  tomasz: ['Tomasz Wierzbicki', 'TW', 6, 'Member since March'], nadia: ['Nadia Haddad', 'NH', 1, 'Joined today'],
+  owen: ['Owen Achterberg-Lindqvist', 'OA', 2, 'Joined today'], tess: ['Tess Vandermeer', 'TV', 3, 'Community team'] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`;
+const nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TOPIC = 'How do I record a deposit before the job is done?';
+const POSTS = {
+  ask: ['priya', 'Yesterday, 4:12 pm', 'A customer paid 30% up front for work in February. Do I put it on the final invoice, or does it need an invoice of its own?'],
+  good: ['tomasz', 'Yesterday, 5:03 pm', 'Make a deposit invoice for the 30%. When the job is done, the final invoice takes it off by itself.'],
+  rude: ['marcus', 'Yesterday, 6:40 pm', 'Are you really this stupid? It is on the first page of the manual. Stop wasting everybody’s time.'],
+  spam: ['dean', 'Today, 7:55 am', 'Why wait for customers to pay? We buy your unpaid invoices for cash, 3% fee. Go to quickcash-factoring.example or text me.'],
+  priv: ['hyejin', 'Today, 8:31 am', 'Mine looks like this and it works: Rosa Delgado, BSB 000-000, account 1234 5678, deposit $1,240 on 3 December.'],
+  off: ['tomasz', 'Today, 9:02 am', 'Different question: does anybody know a good plumber in Fitzroy?'],
+  fine: ['priya', 'Today, 9:20 am', 'I do not agree with the tutorial. It leaves out GST on deposits, and that cost me a day.'] };
+const post = (key, { end = '', under = '', text } = {}) => { const [who, at, words] = POSTS[key];
+  return `<article class="post" data-post="${key}">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b><span>${at}</span></div>${end}</div><p class="post__text">${text || esc(words)}</p>${under}</div></article>`; };
+
+/* ---- This option ---- */
+let list = [{ t: 'word', v: 'factoring', d: 'Until 27 January' }, { t: 'person', v: 'marcus', d: 'Until 4 January' }, { t: 'person', v: 'off', name: 'Bea Stanhope', d: 'Blocked. Cannot write to you either.', block: 1 }, { t: 'thread', v: 'Feature wishes for 2027', d: 'Always' }];
+if (ui.state === 'empty') list = []; const open = new Set(); let who = null; const SHOWN = ['ask', 'good', 'rude', 'spam', 'fine'];
+const DAYS = { '30 days': 'Until 27 January', '7 days': 'Until 4 January', Always: 'Always' };
+const hit = (k) => { const [w, , text] = POSTS[k]; const p = list.find((x) => x.t === 'person' && x.v === w); if (p) return { why: p.block ? `${nameOf(w)} is blocked` : `${nameOf(w)} is muted`, item: p }; const m = list.find((x) => x.t === 'word' && text.toLowerCase().includes(x.v.toLowerCase())); return m && { why: `has “${esc(m.v)}” in it`, item: m }; };
+function draw() { const G = [['person', 'People'], ['word', 'Words'], ['thread', 'Threads']];
+  $('#lists').innerHTML = list.length ? G.map(([t, name]) => { const l = list.filter((x) => x.t === t); return l.length ? `<div class="grp"><h3>${name}</h3>${l.map((x) => `<div class="it">${t === 'person' && !x.name ? face(x.v, 'sm') : icon(t === 'person' ? 'user' : t === 'word' ? 'hash' : 'chat')}<span class="ui-two ui-two--wrap"><span>${esc(x.name || (t === 'person' ? nameOf(x.v) : x.v))}</span><small>${x.d}</small></span><button class="ui-btn ui-btn--sm" data-off="${list.indexOf(x)}" aria-label="${x.block ? 'Unblock' : 'Unmute'} ${esc(x.name || (t === 'person' ? nameOf(x.v) : x.v))}">${x.block ? 'Unblock' : 'Unmute'}</button></div>`).join('')}</div>` : ''; }).join('') : '<div class="ui-empty"><h3>Nothing is hidden</h3><p>Mute a word here, or a person from the menu beside a post.</p></div>';
+  $('#feed').innerHTML = SHOWN.map((k) => { const h = hit(k), w = POSTS[k][0]; if (h && !open.has(k)) return `<div class="hid">${icon('eye-off', 'sm')}<span>Hidden: ${h.why}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-peek="${k}">Show once</button></div>`; return post(k, { end: `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-who="${w}" data-key="${k}" aria-label="More for the post by ${nameOf(w)}">${icon('more')}</button>` }); }).join(''); }
+const undo = (text, before) => ui.toast(text, { action: 'Undo', onAction() { list = before; draw(); } });
+$('#add').onsubmit = (e) => { e.preventDefault(); const i = $('#word'), v = i.value.trim(), h = $('#word-h'); if (!v) { i.focus(); return; } if (v.length < 3) { h.textContent = 'Too short. It would hide nearly everything.'; i.focus(); return; } if (list.some((x) => x.t === 'word' && x.v.toLowerCase() === v.toLowerCase())) { h.textContent = `“${v}” is muted already.`; i.select(); return; }
+  list.push({ t: 'word', v, d: DAYS[$('#for').value] }); open.clear(); const n = SHOWN.filter((k) => hit(k)?.item.v === v).length; draw(); h.textContent = `“${v}” is muted. It hides ${n || 'no'} post${n === 1 ? '' : 's'} in this thread.`; i.value = ''; i.focus(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; const before = [...list];
+  if (d.off) { const [x] = list.splice(+d.off, 1); draw(); undo(`${x.name || (x.t === 'person' ? nameOf(x.v) : `“${x.v}”`)} is back`, before); ($('[data-off]') || $('#word')).focus(); }
+  if (d.peek) { open.add(d.peek); draw(); $(`[data-key="${d.peek}"]`).focus(); } if (d.who) { who = d.who; $('#mt').textContent = `Mute ${first(who)} for 7 days`; $('#bt').textContent = `Block ${first(who)}`; $('[data-do="mute"]').disabled = list.some((x) => x.v === who); }
+  if (d.do === 'mute' || d.do === 'block') { list = list.filter((x) => x.v !== who); list.unshift({ t: 'person', v: who, d: d.do === 'mute' ? 'Until 4 January' : 'Blocked. Cannot write to you either.', block: d.do === 'block' }); open.clear(); draw(); undo(`${nameOf(who)} is ${d.do === 'mute' ? 'muted for 7 days' : 'blocked'}`, before); $('[data-peek]')?.focus(); }
+  if (d.do === 'report') ui.toast('Opens the report dialog'); });
+draw();
+</script>
+</body>
+</html>

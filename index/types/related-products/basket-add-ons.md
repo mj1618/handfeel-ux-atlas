@@ -86,6 +86,7 @@ The group takes the full width under its line. Price on top of the button at the
 - [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
 - [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md) in Shopping carts: Adding slides the whole cart in from the side, over the page you were on.
 - [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md) in Order confirmation and thank-you pages: After the order facts comes one extra that you add or decline with one press.
+- Alternative to [Spend and save progress bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/spend-and-save.md) in Promotion and sale sections: A bar shows how much more to spend for the next reward, with products that get you there.
 - Alternative to [Required accessory check](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/required-accessory-check.md): Lists what the product cannot run without; for each, add one that fits or say you have it.
 
 ## Tested by agents, not by people

@@ -98,7 +98,7 @@ One column. The summary is a folded line under the bar, "Your order, 3 items, $1
 - [One-page shop with checkout](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/one-page-shop-with-checkout.md) in Storefront: finding and buying: Products, delivery day, address and card are on one page. No basket, one Pay button.
 - Alternative to [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md) in Shopping carts: All lines on one page, with delivery, discount code and total beside them.
 - Alternative to [Card details form](https://mj1618.github.io/handfeel-ui-library/index/types/payment-fields/stacked-card-form.md) in Payment fields: Number, expiry, security code and name, each in its own labelled field.
-- Alternative to [Express wallet checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/express-wallet-checkout.md): A wallet button on top fills in address and card, so there is no form.
+- Alternative to [Reassurance beside checkout fields](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/reassurance-at-checkout-fields.md) in Shop promises: delivery, returns, warranty: One short reason under each field: why the phone, who sees the card, what you can undo.
 
 ## Tested by agents, not by people
 

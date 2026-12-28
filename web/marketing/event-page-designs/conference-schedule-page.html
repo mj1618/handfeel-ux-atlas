@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interchange 2027: two days for people who run public transport</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The programme is the page. Four rooms are four lines that leave the title and run down the timetable.
+     Black is one thing only: the route you choose. */
+  :root {
+    color-scheme: light;
+    --ground: #e8e7f0; --sheet: #ffffff; --ink: #14131c; --soft: #565365; --hair: #c3c0d2;
+    --l0: #0b7d5b; --l1: #cf1f55; --l2: #2348dc; --l3: #a95a00;
+    --t0: #cfe9df; --t1: #f9d6e0; --t2: #d7defb; --t3: #f6e0c4;
+    --din: "DIN Alternate", Bahnschrift, "DIN 1451 Std", "D-DIN", Barlow, "Noto Sans", "Liberation Sans", sans-serif;
+    --copy: "Avenir Next", "Segoe UI", "Noto Sans", "Open Sans", "Liberation Sans", sans-serif;
+    --edge: clamp(16px, 4vw, 72px); --gut: 46px; --step: 11px;
+  }
+  html { scroll-behavior: smooth; background: var(--ink); }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 500 18px/1.5 var(--copy); overflow-wrap: break-word; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; }
+  ul, ol { list-style: none; }
+  h1, h2, h3 { font-family: var(--din); font-weight: 700; color: inherit; }
+  h2 { font-size: clamp(38px, 5vw, 76px); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+  a { color: inherit; text-underline-offset: 4px; } svg { display: block; }
+  button { font-family: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .skip { position: absolute; left: 12px; top: -80px; z-index: 20; background: var(--ink); color: #fff; padding: 12px 18px; } .skip:focus { top: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 8px 26px; box-sizing: border-box; border: 0; background: var(--ink); color: #fff; font: 700 20px/1.2 var(--din); text-decoration: none; }
+  .btn:hover { background: var(--l2); }
+  .c0 { --c: var(--l0); --t: var(--t0); } .c1 { --c: var(--l1); --t: var(--t1); } .c2 { --c: var(--l2); --t: var(--t2); } .c3 { --c: var(--l3); --t: var(--t3); }
+
+  /* network: title, rooms and timetable share one drawing */
+  .net { position: relative; padding: 0 var(--edge); }
+  #lines { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  #lines path { fill: none; stroke-linejoin: round; stroke-linecap: butt; }
+  .net > :not(#lines) { position: relative; }
+  .top { display: flex; justify-content: space-between; gap: 24px; padding: 18px 0; font-size: 16px; border-bottom: 1px solid var(--hair); }
+  .top nav { display: flex; gap: 28px; } .top a { text-decoration: none; padding: 2px 0; } .top a:hover { text-decoration: underline; }
+  .head { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 88px); align-items: end; padding: 26px 0 0; }
+  h1 span { display: inline-block; white-space: nowrap; }
+  h1 { font-size: clamp(60px, 12vw, 210px); line-height: .92; letter-spacing: -.045em; margin-left: -.05em; }
+  .head .btn { margin-top: 16px; }
+  .when { font: 700 clamp(26px, 2.35vw, 38px)/1.05 var(--din); letter-spacing: -.01em; }
+  .head p + p { margin-top: 8px; line-height: 1.4; font-size: 17px; }
+  .run { height: 132px; }
+
+  .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding-left: 64px; margin-bottom: 8px; position: relative; z-index: 2; }
+  .days { display: flex; background: var(--sheet); padding: 5px; gap: 4px; }
+  .days button { min-height: 46px; border: 0; background: none; padding: 4px 20px; font: 700 20px/1.1 var(--din); }
+  .days [aria-pressed=true] { background: var(--ink); color: #fff; }
+  .days button:not([aria-pressed=true]):hover { background: var(--ground); }
+  .hints { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; font-size: 16px; background: var(--ground); padding: 4px 0 4px 12px; }
+  .hints button { background: none; border: 0; padding: 8px 0; font: 600 16px var(--copy); text-decoration: underline; text-underline-offset: 4px; }
+  .hints button:hover { text-decoration-thickness: 3px; }
+  .hints #clear { margin-left: 12px; } .hints [aria-pressed=true] { text-decoration: none; box-shadow: inset 0 -3px var(--ink); }
+
+  .board { display: grid; grid-template-columns: 64px repeat(4, minmax(0, 1fr)); column-gap: 10px; }
+  .rooms { display: contents; }
+  .rooms li { position: sticky; top: 0; z-index: 3; background: linear-gradient(90deg, transparent 18px, var(--c) 18px 28px, transparent 28px), var(--ground); padding: 12px 0 14px var(--gut); font: 700 24px/1.1 var(--din); grid-row: 1; }
+  .rooms small { display: block; font: 500 15px/1.35 var(--copy); color: var(--soft); margin-top: 2px; }
+  .rooms li.corner { background: var(--ground); }
+  #grid { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; grid-auto-rows: minmax(var(--step), auto); padding-bottom: 28px; }
+  .hour { grid-column: 1; font: 700 20px/1 var(--din); font-variant-numeric: tabular-nums; margin-top: -1px; padding-top: 10px; border-top: 2px solid var(--ink); }
+  .ses { position: relative; display: grid; grid-template-columns: var(--gut) minmax(0, 1fr); margin-bottom: 4px; }
+  .stop { appearance: none; border: 0; background: none; padding: 0; position: relative; min-height: 44px; }
+  .stop::before { content: ""; position: absolute; left: 11px; top: 8px; width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 5px solid var(--c); transition: transform .15s; }
+  .stop:hover::before { transform: scale(1.3); }
+  .stop[aria-pressed=true]::before { border-color: var(--ink); border-width: 6px; }
+  .talk { text-align: left; border: 0; padding: 9px 14px 12px; background: var(--t); font: 500 15px/1.35 var(--copy); display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; transition: background .15s, color .15s; }
+  .talk b { font: 700 19px/1.14 var(--din); text-wrap: pretty; } .talk .by { margin-top: 5px; } .talk .at { display: none; }
+  .talk:hover { box-shadow: inset 0 0 0 3px var(--c); }
+  .ses.on .talk { background: var(--c); color: #fff; } .ses.on .talk:hover { box-shadow: inset 0 0 0 3px var(--ink); }
+  .ses.all .talk, .ses.all.on .talk { background: var(--ink); color: #fff; }
+  .ses.all .talk b { font-size: clamp(22px, 2.3vw, 34px); }
+  .ses.break .talk { background: none; padding: 0 0 0 14px; justify-content: center; } .ses.break .talk > * { width: fit-content; background: var(--ground); padding: 2px 12px 2px 0; }
+  .ses.break .talk b { font-size: 24px; } .ses.break { grid-template-columns: var(--gut) minmax(0, 1fr); }
+  .ses.break .talk { cursor: default; box-shadow: none; }
+
+  .bar { position: sticky; bottom: 0; z-index: 5; margin: 0 calc(-1 * var(--edge)); padding: 12px var(--edge); background: var(--ink); color: #fff; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; }
+  .bar p { flex: 1 1 300px; line-height: 1.35; font-size: 17px; } .bar b { font: 700 24px/1.15 var(--din); display: block; }
+  .bar .sm { display: none; }
+  .bar button { background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; padding: 8px 0; }
+  .bar .btn { background: #fff; color: var(--ink); } .bar .btn:hover { background: var(--t2); } .bar :focus-visible { outline-color: #fff; }
+
+  dialog { border: 0; padding: 0; width: min(620px, calc(100vw - 32px)); background: #fff; color: var(--ink); }
+  dialog::backdrop { background: rgb(20 19 28 / .55); }
+  dialog header { background: var(--c); color: #fff; padding: 22px 28px 26px; } dialog header p { font: 700 19px/1.3 var(--din); padding-right: 60px; }
+  dialog h3 { font-size: clamp(30px, 5vw, 44px); line-height: 1.02; letter-spacing: -.01em; margin-top: 28px; }
+  dialog .in { padding: 22px 28px 28px; } dialog .in p + p { margin-top: 12px; } dialog .who { font: 700 21px/1.3 var(--din); }
+  dialog .btn { margin-top: 22px; } dialog .x { position: absolute; right: 14px; top: 12px; width: 48px; height: 48px; border: 0; background: none; color: #fff; font-size: 34px; line-height: 1; } dialog header :focus-visible { outline-color: #fff; outline-offset: -4px; }
+
+  /* the rest */
+  section.s { padding: clamp(64px, 8vw, 128px) var(--edge); }
+  .cars { background: var(--sheet); }
+  .cars .lead { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px clamp(32px, 5vw, 88px); align-items: end; }
+  .four { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; }
+  .four svg { width: 100%; } .four li > div { padding: 14px 20px 0 0; border-top: 10px solid var(--c); }
+  .four h3 { font-size: 27px; line-height: 1.1; } .four p { font-size: 16px; line-height: 1.45; margin-top: 4px; }
+  .trip { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; border-top: 2px solid var(--ink); }
+  .trip dt { font: 700 clamp(34px, 3.6vw, 54px)/1 var(--din); letter-spacing: -.02em; padding-top: 14px; } .trip dd { font-size: 16px; line-height: 1.45; padding-right: 20px; margin-top: 6px; }
+
+  .dep { background: var(--ink); color: #fff; } .dep h2 { max-width: 11em; }
+  .dep ol { margin-top: 36px; border-top: 1px solid #56536a; }
+  .dep button { width: 100%; text-align: left; border: 0; border-bottom: 1px solid #56536a; background: none; padding: 12px 0; display: grid; grid-template-columns: 7.6em 1.1fr 1.5fr 7.6em; gap: 4px 24px; align-items: baseline; font: 500 17px/1.35 var(--copy); }
+  .dep button:hover { background: #2a2838; } .dep :focus-visible { outline-color: #fff; outline-offset: -3px; }
+  .dep b { font: 700 clamp(24px, 2.6vw, 40px)/1.08 var(--din); letter-spacing: -.01em; }
+  .dep .tm, .dep .rm { font: 700 19px/1.2 var(--din); font-variant-numeric: tabular-nums; }
+  .dep .rm::before { content: ""; display: inline-block; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 5px solid var(--c); box-sizing: border-box; margin-right: 9px; vertical-align: -1px; box-shadow: 0 0 0 2px #fff; }
+
+  .fare .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px clamp(32px, 5vw, 88px); margin-top: 36px; align-items: start; }
+  .fares label { position: relative; display: grid; grid-template-columns: 28px 1fr auto; gap: 0 16px; align-items: center; padding: 14px 18px 14px 14px; border-top: 2px solid var(--ink); cursor: pointer; }
+  .fares label:last-of-type { border-bottom: 2px solid var(--ink); }
+  .fares input { appearance: none; width: 26px; height: 26px; margin: 0; border-radius: 50%; border: 5px solid var(--soft); background: #fff; }
+  .fares input:checked { border: 8px solid var(--ink); }
+  .fares label:has(:checked) { background: #fff; } .fares label:hover { background: #fff; }
+  .fares b { font: 700 26px/1.15 var(--din); display: block; } .fares small { font-size: 16px; line-height: 1.4; color: var(--soft); }
+  .fares strong { font: 700 clamp(34px, 3.8vw, 56px)/1 var(--din); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .clash { margin-top: 16px; background: var(--l1); color: #fff; padding: 16px 20px 18px; font-weight: 600; } .clash :focus-visible { outline-color: #fff; }
+  .clash button { background: #fff; color: var(--ink); border: 0; min-height: 44px; padding: 6px 16px; font: 700 17px/1.2 var(--din); margin: 12px 8px 0 0; }
+  .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+  .f2 label { font-weight: 600; font-size: 16px; display: block; margin-bottom: 6px; }
+  .f2 input { width: 100%; height: 54px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 0; background: #fff; padding: 0 14px; font: 500 18px var(--copy); color: var(--ink); }
+  .f2 input[aria-invalid=true] { border-color: var(--l1); box-shadow: inset 0 0 0 2px var(--l1); }
+  .err { display: block; color: #a8123f; font-weight: 600; font-size: 16px; line-height: 1.35; margin-top: 6px; }
+  .fare form .btn { margin-top: 24px; }
+  .strip { background: #fff; padding: 24px 26px 28px; } .strip h3 { font-size: 27px; line-height: 1.1; } .strip h4 { font: 700 18px/1.2 var(--din); margin: 20px 0 6px; }
+  .strip ol { position: relative; } .strip li { position: relative; padding: 5px 0 5px 34px; font-size: 16px; line-height: 1.35; }
+  .strip li::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 8px; background: var(--ink); } .strip li:first-child::before { top: 14px; } .strip li:last-child::before { bottom: calc(100% - 16px); }
+  .strip li::after { content: ""; position: absolute; left: 1px; top: 6px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 5px solid var(--c); }
+  .strip li b { font: 700 18px/1.2 var(--din); display: block; } .strip .none { padding: 0; }
+  .pass { border-top: 14px solid var(--ink); } .pass .cols { margin-top: 0; } .pass { margin-top: 32px; }
+  .pass .big { padding: 36px 0; } .pass .big h3 { font-size: clamp(48px, 8vw, 132px); line-height: .96; letter-spacing: -.03em; } .pass .big p { margin-top: 18px; max-width: 32em; }
+  .pass .big button { margin-top: 14px; padding: 8px 0; background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; font-size: 17px; }
+
+  .ask { background: var(--sheet); display: grid; grid-template-columns: 1fr 2fr; gap: 28px clamp(32px, 5vw, 88px); }
+  .ask dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; } .ask dt { font: 700 23px/1.2 var(--din); } .ask dd { margin-top: 6px; font-size: 17px; }
+
+  .end { position: relative; padding: 0 var(--edge); overflow: hidden; }
+  #term { position: absolute; inset: 0; width: 100%; height: 100%; } #term path { fill: none; stroke-width: 10; stroke-linejoin: round; }
+  .end .say { position: relative; padding: 250px 0 clamp(56px, 6vw, 96px); display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end; }
+  .end h2 { font-size: clamp(64px, 12.4vw, 218px); letter-spacing: -.045em; line-height: .92; margin-left: -.05em; }
+  footer { background: var(--ink); color: #fff; padding: 22px var(--edge); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; font-size: 16px; } footer :focus-visible { outline-color: #fff; }
+
+  @media (min-width: 1500px) { .board { column-gap: 18px; } .talk b { font-size: 21px; } .talk { font-size: 16px; } }
+  @media (max-width: 860px) {
+    :root { --gut: 66px; }
+    .top nav a:not(:last-child) { display: none; }
+    .head { grid-template-columns: minmax(0, 1fr); padding-top: 18px; } h1 { font-size: 16.6vw; } .head .btn { width: 100%; }
+    .run { height: 64px; } .hints { gap: 0 16px; } .hints #clear { margin: 0; } .hints #hl { width: 100%; } .hints button { padding: 6px 0 8px; }
+    .tools { padding-left: var(--gut); } .days { width: 100%; } .days button { flex: 1; padding: 4px 8px; } .hints { padding-left: 0; }
+    .board { display: block; } .rooms { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 8px 0 14px var(--gut); }
+    .rooms li { position: static; background: none; padding: 0; font-size: 18px; display: flex; align-items: center; gap: 7px; } .rooms li::before { content: ""; width: 18px; height: 6px; background: var(--c); } .rooms small, .rooms .corner { display: none; }
+    #grid { display: block; } .hour { display: none; }
+    .ses { margin-bottom: 8px; } .stop::before { left: calc(2px + var(--i) * 13px); top: 12px; width: 22px; height: 22px; }
+    .talk { padding: 10px 14px 13px; } .talk .at { display: block; font: 700 16px/1.2 var(--din); margin-bottom: 4px; } .talk b { font-size: 20px; }
+    .ses.break .talk { padding: 14px; } .ses.break .talk .at { margin: 0 0 2px; }
+    .bar { gap: 8px 20px; } .bar p { flex: 1 1 0; min-width: 0; font-size: 15px; } .bar { padding-block: 10px; } .bar b { font-size: 20px; } .bar .btn { padding: 8px 16px; font-size: 18px; min-height: 48px; } .bar .lg { display: none; } .bar .sm { display: inline; }
+    .cars .lead, .fare .cols, .ask, .ask dl, .end .say { grid-template-columns: 1fr; }
+    .four, .trip { grid-template-columns: 1fr 1fr; row-gap: 32px; } .four h3 { font-size: 22px; }
+    .dep button { grid-template-columns: 1fr auto; } .dep b { grid-column: 1 / -1; grid-row: 1; } .dep .ti { grid-column: 1 / -1; }
+    .f2 { grid-template-columns: 1fr; } .fare form .btn, .end .btn { width: 100%; }
+    .end .say { padding-top: 190px; } 
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#programme">Skip to the programme</a>
+<div class="net" id="net">
+  <svg id="lines" aria-hidden="true"></svg>
+  <div class="top"><span>Fourth year. 612 came to the third</span><nav aria-label="Page"><a href="#programme">Programme</a><a href="#rooms">Rooms</a><a href="#speakers">Speakers</a><a href="#fares">Fares</a></nav></div>
+  <header class="head">
+    <h1><span>Interchange</span></h1>
+    <div><p class="when">18 and 19 March 2027<br>Tannery Wharf, Port Ellery</p>
+    <p>Two days for the people who run buses, trams, trains and ferries. <span id="total"></span> talks in four rooms.</p>
+    <a class="btn" href="#fares">Book, from $360</a></div>
+  </header>
+  <div class="run" id="run"></div>
+  <main id="programme" tabindex="-1" style="outline:0">
+    <h2 class="ui-sr">Programme</h2>
+    <div class="tools">
+      <div class="days" role="group" aria-label="Day"><button type="button" data-day="0" aria-pressed="true">Thursday 18</button><button type="button" data-day="1" aria-pressed="false">Friday 19</button></div>
+      <div class="hints"><span id="hl">Draw me a route about</span><button type="button" data-hint="p">passengers</button><button type="button" data-hint="t">timetables</button><button type="button" data-hint="f">depots and power</button><button type="button" id="clear">Clear route</button></div>
+    </div>
+    <div class="board">
+      <ul class="rooms" aria-label="Rooms"><li class="corner" aria-hidden="true"></li><li class="c0">Tram Hall<small>420 seats</small></li><li class="c1">Bus Bay<small>90 seats, tables</small></li><li class="c2">Ferry Deck<small>140 seats, breezy</small></li><li class="c3">Rail Loft<small>110 seats, upstairs</small></li></ul>
+      <div id="grid"></div>
+    </div>
+    <div class="bar" id="bar"><p aria-live="polite" id="sum"></p><button type="button" id="undo" hidden>Undo</button><a class="btn" href="#fares" aria-label="Book with this route"><span class="lg">Book with this route</span><span class="sm">Book</span></a></div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="d-t"><header><p id="d-w"></p><h3 id="d-t"></h3><button type="button" class="x" aria-label="Close">&times;</button></header><div class="in"><p id="d-a"></p><p class="who" id="d-s"></p><button type="button" class="btn" id="d-b"></button></div></dialog>
+
+<section class="s cars" id="rooms" aria-labelledby="h-rooms">
+  <div class="lead"><h2 id="h-rooms">Four rooms that used to have wheels in them</h2><p>Tannery Wharf was the place where the whole city changed. It closed in 1988. The rooms kept their names, and no two are more than four minutes apart.</p></div>
+  <ul class="four">
+    <li class="c0"><svg viewBox="0 0 300 250" role="img" aria-label="A green tram under an arched glass roof"><path fill="var(--t0)" d="M0 250V120A150 105 0 0 1 300 120V250Z"/><path fill="none" stroke="#fff" stroke-width="5" d="M150 15V120M75 30V120M225 30V120M0 120H300M20 72H280"/><path stroke="#14131c" stroke-width="3" d="M0 132H300M128 158L150 134 172 158"/><path fill="var(--l0)" d="M24 236V180Q24 158 46 158H254Q276 158 276 180V236Z"/><path fill="#fff" d="M36 174H70V206H36ZM112 174H146V206H112ZM154 174H188V206H154ZM230 174H264V206H230Z"/><path fill="#14131c" d="M78 172H104V232H78ZM196 172H222V232H196ZM24 226H276V238H24Z"/><g fill="#14131c"><circle cx="58" cy="240" r="9"/><circle cx="88" cy="240" r="9"/><circle cx="212" cy="240" r="9"/><circle cx="242" cy="240" r="9"/></g></svg><div><h3>Tram Hall</h3><p>Openings, closings and the big talks. Sit left for the working clock.</p></div></li>
+    <li class="c1"><svg viewBox="0 0 300 250" role="img" aria-label="A red bus under a flat concrete canopy"><path fill="var(--t1)" d="M0 60H300V250H0Z"/><path fill="#14131c" d="M0 48H300V66H0Z"/><path fill="#fff" d="M38 66L60 250H16ZM262 66L284 250H240Z"/><path fill="var(--l1)" d="M34 234V130Q34 112 52 112H258Q274 112 276 130L282 190V234Z"/><path fill="#fff" d="M46 128H92V162H46ZM98 128H144V162H98ZM150 128H196V162H150Z"/><path fill="#14131c" d="M204 126H232V228H204ZM240 128H264L270 184H240Z"/><path fill="#fff" d="M34 186H198V192H34Z"/><g fill="#14131c"><circle cx="86" cy="232" r="19"/><circle cx="246" cy="232" r="16"/></g><g fill="#fff"><circle cx="86" cy="232" r="7"/><circle cx="246" cy="232" r="6"/></g></svg><div><h3>Bus Bay</h3><p>Workshops around long tables. Bring a pencil, we have the paper.</p></div></li>
+    <li class="c2"><svg viewBox="0 0 300 250" role="img" aria-label="A blue ferry at a jetty"><path fill="var(--t2)" d="M0 60H300V250H0Z"/><circle cx="236" cy="104" r="26" fill="#fff"/><path fill="#14131c" d="M150 56H176V112H150Z"/><path fill="#fff" d="M150 68H176V80H150Z"/><path fill="#fff" d="M92 108H220V146H92ZM60 142H252V188H60Z"/><path fill="#14131c" d="M104 118H124V134H104ZM134 118H154V134H134ZM164 118H184V134H164ZM194 118H210V134H194ZM74 154H98V174H74ZM110 154H134V174H110ZM146 154H170V174H146ZM182 154H206V174H182ZM218 154H242V174H218Z"/><path fill="var(--l2)" d="M22 186H282L254 232H52Z"/><path fill="none" stroke="#fff" stroke-width="5" d="M36 200H274"/><path fill="#14131c" d="M0 226Q12 218 25 226T50 226T75 226T100 226T125 226T150 226T175 226T200 226T225 226T250 226T275 226T300 226V250H0Z"/></svg><div><h3>Ferry Deck</h3><p>Open on the harbour side. Good talks, bad hats. Blankets by the door.</p></div></li>
+    <li class="c3"><svg viewBox="0 0 300 250" role="img" aria-label="An ochre train on a brick viaduct"><path fill="var(--t3)" d="M0 60H300V250H0Z"/><path fill="var(--l3)" d="M0 100Q0 84 14 84H224Q262 84 284 124L290 142H0Z"/><path fill="#fff" d="M0 98H34V120H0ZM74 98H108V120H74ZM116 98H150V120H116ZM192 98H224Q244 100 256 120H192Z"/><path fill="#14131c" d="M42 96H66V138H42ZM158 96H182V138H158ZM0 138H292V150H0Z"/><path stroke="#14131c" stroke-width="3" d="M0 66H300M110 84L126 66 142 84"/><path fill="#14131c" fill-rule="evenodd" d="M0 160H300V250H0ZM14 250V212A36 36 0 0 1 86 212V250ZM114 250V212A36 36 0 0 1 186 212V250ZM214 250V212A36 36 0 0 1 286 212V250Z"/></svg><div><h3>Rail Loft</h3><p>Up the ramp or the lift. Small room, hard questions, quiet carriage rules.</p></div></li>
+  </ul>
+  <dl class="trip"><div><dt>4 min</dt><dd>Tram 6 from Central to Tannery Wharf, every six minutes</dd></div><div><dt>11 min</dt><dd>Ferry F2 from Ellery Point, twice an hour</dd></div><div><dt>19 min</dt><dd>Bus 40 from the airport, to the door</dd></div><div><dt>0 cars</dt><dd>There is no car park. Two accessible bays on Hide Street</dd></div></dl>
+</section>
+
+<section class="s dep" id="speakers" aria-labelledby="h-dep"><h2 id="h-dep">Eight people to change your plans for</h2><ol id="deps"></ol></section>
+
+<section class="s fare" id="fares" aria-labelledby="h-fare">
+  <h2 id="h-fare">Fares</h2>
+  <form id="form" class="cols" novalidate>
+    <div>
+      <fieldset class="fares" id="tix"><legend class="ui-sr">Ticket</legend>
+        <label><input type="radio" name="t" value="both" checked><span><b>Both days</b><small>All rooms, lunch, and the harbour ferry on Thursday night</small></span><strong>$640</strong></label>
+        <label><input type="radio" name="t" value="0"><span><b>Thursday</b><small>All rooms and lunch</small></span><strong>$360</strong></label>
+        <label><input type="radio" name="t" value="1"><span><b>Friday</b><small>All rooms and lunch</small></span><strong>$360</strong></label>
+        <label><input type="radio" name="t" value="crew"><span><b>Drivers and depot crew</b><small>Both days. Show your operator card at the door</small></span><strong>$90</strong></label>
+      </fieldset>
+      <div class="clash" id="clash" role="alert" hidden></div>
+      <div class="f2"><div><label for="name">Name on the badge</label><input id="name" autocomplete="off"><span class="err" id="e-name" hidden></span></div>
+      <div><label for="mail">Work email</label><input id="mail" type="email" autocomplete="off"><span class="err" id="e-mail" hidden></span></div></div>
+      <button class="btn" id="buy"></button>
+    </div>
+    <aside class="strip" id="strip" aria-label="Your route"></aside>
+  </form>
+  <div class="pass" id="pass" tabindex="-1" hidden><div class="cols"><div class="big"><h3 id="p-h"></h3><p id="p-p"></p><button type="button" id="again">Change this booking</button></div><aside class="strip" id="p-strip" aria-label="Your route"></aside></div></div>
+</section>
+
+<section class="s ask" aria-labelledby="h-ask"><h2 id="h-ask">Asked at the counter</h2><dl>
+  <div><dt>Do I have to follow my route?</dt><dd>No. It holds no seat. It is there so you know where to stand up and when.</dd></div>
+  <div><dt>Can a colleague use my ticket?</dt><dd>Yes, until the morning itself. Change the name from the link in your email.</dd></div>
+  <div><dt>Will talks be recorded?</dt><dd>Tram Hall and Rail Loft are. Workshops in Bus Bay are not, so choose those first.</dd></div>
+  <div><dt>Can we pay by invoice?</dt><dd>Yes, for three people or more. Write to us before 1 March and we send one.</dd></div>
+  <div><dt>Is it step-free?</dt><dd>All four rooms are, with a hearing loop in each. Captions run in Tram Hall.</dd></div>
+  <div><dt>Refunds?</dt><dd>In full until 18 February, half until 11 March, then pass it on.</dd></div></dl></section>
+
+<section class="end" aria-labelledby="h-end"><svg id="term" aria-hidden="true"></svg><div class="say"><h2 id="h-end">All change</h2><a class="btn" href="#fares">Book, from $360</a></div></section>
+<footer><span>Interchange, 18 and 19 March 2027</span><span>Tannery Wharf, 2 Hide Street, Port Ellery</span><a href="mailto:hello@interchange.example">hello@interchange.example</a></footer>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ROOMS = ['Tram Hall', 'Bus Bay', 'Ferry Deck', 'Rail Loft'], DAYS = ['Thursday', 'Friday'];
+  /* day, room (-1 all), from, to, title, speaker, role, about, topic, on the board */
+  const S = [
+    [0, -1, '9.00', '9.45', 'Nobody remembers the good day', 'Marguerite Osei', 'Director, Port Ellery Transit', 'A service that works is invisible. How do you ask for money for something nobody notices? Opening talk, in Tram Hall.', '', 1],
+    [0, 0, '10.00', '10.40', 'Timetables you can say out loud', 'Idris Falk', 'Planner, Norrdal Buss', 'Every ten minutes, on the ten. What it cost Norrdal to make one sentence true, and what people did when it was.', 't', 1],
+    [0, 1, '10.00', '11.10', 'Draw your network on one page', 'Petra Lindqvist', 'Map maker', 'A workshop with pencils. Bring your worst corner. You leave with one page a stranger can use.', 'p'],
+    [0, 2, '10.00', '10.30', 'The bus that waits for the boat', 'Tomasi Vea', 'Harbour master, Ellery Ferries', 'Holding a bus for four minutes saves forty. A radio, a rule and a very patient driver.', 't'],
+    [0, 3, '10.00', '10.50', 'Charging forty trams overnight on one cable', 'Dr Yusra Haddad', 'Power engineer', 'The depot had one grid connection and six hours. The plan that made it enough.', 'f', 1],
+    [0, 0, '11.00', '11.45', 'What to say when it stops', 'Conor Whitlam', 'Announcer, Line 6', 'Twelve years on the microphone. The words that calm a full carriage, and three that never do.', 'p', 1],
+    [0, 2, '10.45', '11.45', 'Night boats, empty seats, full wards', 'Ngaire Tamihana', 'Hospital travel planner', 'The 4.40 am ferry carries eleven people. All of them are nurses. A case for counting differently.', 'p', 1],
+    [0, 3, '11.05', '11.45', 'Brakes, squeals and neighbours', 'Lech Baran', 'Track foreman', 'Where the noise comes from, played at full volume, then fixed in stages.', 'f'],
+    [0, -2, '11.45', '13.00', 'Lunch in the yard'],
+    [0, 0, '13.00', '13.45', 'The last mile is a footpath', 'Adaeze Nwosu', 'Street designer', 'People judge the bus by the walk to it. Six stops, before and after, with a pram.', 'p', 1],
+    [0, 1, '13.00', '14.15', 'Rebuild a timetable with string', 'Idris Falk and Mei Tan', 'Norrdal Buss, Port Ellery Transit', 'Workshop. Pins, string and a wall. You will find the four minutes you thought you did not have.', 't'],
+    [0, 2, '13.00', '13.35', 'Salt', 'Tomasi Vea', 'Harbour master, Ellery Ferries', 'What sea water does to doors, screens and budgets.', 'f'],
+    [0, 3, '13.00', '13.45', 'One ticket, nine operators', 'Sunniva Aas', 'Fares lead, Vestfjord region', 'Nine companies, one price and a very long table. How the money is split.', 'p'],
+    [0, 0, '14.30', '15.30', 'Six minutes, all day: was it worth it?', 'Four operators, one chair', 'Panel', 'Four cities went to a six-minute service. Two would do it again tomorrow.', 't'],
+    [0, 2, '14.00', '15.00', 'Drivers’ hour', 'Hosted by Bo Castellanos', 'Driver, route 40', 'No slides, no managers in the first two rows. Drivers say what the plan forgot.', 'p', 1],
+    [0, 3, '14.00', '14.50', 'Batteries at minus twenty', 'Dr Yusra Haddad', 'Power engineer', 'Range is a number for July. Two winters of data from real routes.', 'f'],
+    [0, -1, '15.50', '16.30', 'The map in your head', 'Petra Lindqvist', 'Map maker', 'Six hundred people draw their city from memory, at once. Then the ferry. In Tram Hall.', ''],
+    [1, -1, '9.30', '10.10', 'Forty years on the 7.12', 'Ruta Kalnins', 'Passenger', 'She has taken the same train since 1986, and kept notes. In Tram Hall.', '', 1],
+    [1, 0, '10.30', '11.15', 'Cut a stop, keep a friend', 'Mei Tan', 'Service planner', 'How to remove a stop and still be allowed back in the street.', 'p'],
+    [1, 1, '10.30', '11.45', 'Write the sign', 'Conor Whitlam', 'Announcer, Line 6', 'Workshop. Twenty real closures, one line each, read by people who have never been here.', 'p'],
+    [1, 2, '10.30', '11.05', 'A depot is a kitchen', 'Lech Baran', 'Track foreman', 'Everything has a shelf, everything goes out hot. Borrowing from people who feed 900 a night.', 'f'],
+    [1, 3, '10.30', '11.10', 'The honest countdown', 'Farid Mansour', 'Data engineer', 'Why two minutes lasts five, and how we stopped lying on the screens.', 't'],
+    [1, 2, '11.15', '11.45', 'Clock-face ferries', 'Sunniva Aas', 'Fares lead, Vestfjord region', 'Same minute, every hour, in every season but one.', 't'],
+    [1, -2, '11.45', '13.00', 'Lunch in the yard'],
+    [1, 0, '13.00', '13.45', 'Rain plan', 'Adaeze Nwosu', 'Street designer', 'Everybody arrives at once and wet. Platforms, floors and the science of the queue.', 'p'],
+    [1, 1, '13.00', '14.15', 'Depot layout with toy buses', 'Dr Yusra Haddad', 'Power engineer', 'Workshop. Sixty toy buses, twelve chargers, one gate. Nobody has solved it yet.', 'f'],
+    [1, 3, '13.00', '13.40', 'Spare minutes', 'Idris Falk', 'Planner, Norrdal Buss', 'Slack is not waste. Where to put it so that nobody sees it and everybody has it.', 't'],
+    [1, -1, '14.40', '15.20', 'Last service', 'Marguerite Osei and guests', 'Port Ellery Transit', 'What we take home, in twenty minutes, then questions until the tram. In Tram Hall.', '']
+  ].map((a, id) => { const m = (t) => { const [h, n] = t.split('.'); return h * 60 + +n; };
+    return { id, day: a[0], room: a[1], from: m(a[2]), to: m(a[3]), f: a[2], u: a[3], title: a[4], who: a[5], role: a[6], about: a[7], topic: a[8], star: a[9], all: a[1] === -1, rest: a[1] === -2 }; });
+  const talks = S.filter((s) => !s.rest);
+  $('#total').textContent = talks.length;
+  let day = 0, route = new Set(), hint = 'p', last = null, note = '';
+  const overlap = (a, b) => a.day === b.day && a.from < b.to && b.from < a.to;
+  const sorted = (d) => [...route].map((i) => S[i]).filter((s) => d === undefined || s.day === d).sort((a, b) => a.day - b.day || a.from - b.from);
+  const where = (s) => s.all ? ROOMS[0] : ROOMS[s.room];
+  function suggest(t) { const r = new Set(talks.filter((s) => s.all).map((s) => s.id)); talks.filter((s) => s.topic === t).sort((a, b) => a.from - b.from).forEach((s) => { if (![...r].some((i) => overlap(S[i], s))) r.add(s.id); }); return r; }
+  const change = (next, text, h = null) => { last = [new Set(route), hint]; route = next; hint = h; note = text; mark(); };
+  function toggle(id) {
+    const s = S[id], next = new Set(route); let text;
+    if (next.has(id)) { next.delete(id); text = `Off your route: ${s.title}.`; }
+    else { const out = [...next].map((i) => S[i]).filter((x) => overlap(x, s)); out.forEach((x) => next.delete(x.id)); next.add(id);
+      text = out.length ? `Same time, so it replaces ${out.map((x) => x.title).join(' and ')}.` : `On your route: ${s.title}.`; }
+    change(next, text);
+  }
+
+  /* timetable */
+  function build() {
+    const list = S.filter((s) => s.day === day).sort((a, b) => a.from - b.from || a.room - b.room), t0 = Math.floor(list[0].from / 30) * 30, row = (t) => (t - t0) / 5 + 1;
+    let hours = '';
+    for (let h = Math.ceil(t0 / 60) * 60; h <= Math.max(...list.map((s) => s.to)); h += 60) hours += `<div class="hour" style="grid-row:${row(h)} / span 4" aria-hidden="true">${h / 60}.00</div>`;
+    $('#grid').innerHTML = hours + list.map((s) => {
+      const i = s.room < 0 ? 0 : s.room;
+      return `<div class="ses c${i} ${s.all ? 'all' : ''} ${s.rest ? 'break' : ''}" data-id="${s.id}" style="--i:${i};grid-row:${row(s.from)} / ${row(s.to)};grid-column:${s.room < 0 ? '2 / -1' : s.room + 2}">` + (s.rest
+        ? `<span></span><div class="talk"><span class="at">${s.f} to ${s.u}</span><b>${s.title}</b></div></div>`
+        : `<button type="button" class="stop" aria-label="Put on my route: ${s.title}, ${s.f}"></button><button type="button" class="talk" aria-haspopup="dialog"><span class="at">${s.f} to ${s.u}, ${where(s)}</span><b>${s.title}</b><span class="by">${s.who}</span></button></div>`);
+    }).join('');
+    $$('.days button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.day === day));
+    mark();
+  }
+  function mark() {
+    $$('.ses').forEach((e) => { const on = route.has(+e.dataset.id); e.classList.toggle('on', on); $('.stop', e)?.setAttribute('aria-pressed', on); });
+    $$('[data-hint]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.hint === hint));
+    const r = sorted(day), moves = r.filter((s, i) => i && where(s) !== where(r[i - 1])).length;
+    $('#sum').innerHTML = r.length ? `<b>${DAYS[day]}: ${r.length} ${r.length === 1 ? 'talk' : 'talks'}, ${moves} ${moves === 1 ? 'change' : 'changes'}</b>${note || (hint ? 'A sample route. Tap stops to change it.' : `First at ${r[0].f}, done by ${r.at(-1).u}.`)}` : `<b>No route for ${DAYS[day]} yet</b>${note || 'Tap a stop on any line to start one.'}`;
+    $('.bar .lg').textContent = route.size ? 'Book with this route' : 'Book a ticket'; $('.bar .btn').setAttribute('aria-label', $('.bar .lg').textContent); $('#undo').hidden = !last; $('#clear').hidden = !route.size;
+    strip($('#strip')); draw();
+  }
+  function strip(el, only) {
+    const t = [0, 1].filter((d) => !only || only.includes(d)).map((d) => { const r = sorted(d); return r.length ? `<h4>${DAYS[d]} ${18 + d} March</h4><ol>${r.map((s) => `<li class="c${Math.max(0, s.room)}"><b>${s.title}</b>${s.f}, ${where(s)}</li>`).join('')}</ol>` : ''; }).join('');
+    el.innerHTML = '<h3>Your route</h3>' + (t || '<p style="margin-top:10px">Empty. That is fine: the ticket gets you into every room. <a href="#programme">Choose talks</a></p>');
+  }
+
+  /* drawing: measured from the page, so lines always meet their stops */
+  const wide = () => innerWidth > 860;
+  function turn(x1, y1, x2, y2, r = 16) { /* down, across, down */
+    if (Math.abs(x2 - x1) < 2) return `V${y2}`;
+    const s = Math.sign(x2 - x1);
+    if (Math.abs(x2 - x1) < 60) return `V${y2 - Math.abs(x2 - x1) - 14}L${x2} ${y2 - 14}V${y2}`;
+    const y = y2 - 24; return `V${y - r}Q${x1} ${y} ${x1 + s * r} ${y}H${x2 - s * r}Q${x2} ${y} ${x2} ${y + r}V${y2}`;
+  }
+  function draw() {
+    const net = $('#net').getBoundingClientRect(), g = $('#grid').getBoundingClientRect(), run = $('#run').getBoundingClientRect(), w = wide();
+    const dot = (e) => { const b = $('.stop', e).getBoundingClientRect(), i = +e.style.getPropertyValue('--i'); return [b.left - net.left + (w ? 23 : 13 + i * 13), b.top - net.top + (w ? 20 : 23)]; };
+    const xs = [0, 1, 2, 3].map((i) => { const e = $$('.ses:not(.all):not(.break)').find((n) => +n.style.getPropertyValue('--i') === i); return dot(e)[0]; });
+    const y0 = run.top - net.top, bottom = g.bottom - net.top;
+    let out = '';
+    [3, 2, 1, 0].forEach((i) => {
+      const y = y0 + (w ? 34 + (3 - i) * 16 : 18 + (3 - i) * 11), d = w ? 26 : 12;
+      out += `<path stroke="var(--l${i})" stroke-width="${w ? 10 : 6}" d="M${w ? 0 : -10} ${y}H${xs[i] - d}L${xs[i]} ${y + d}V${bottom}"/>`;
+    });
+    const r = sorted(day);
+    if (r.length) {
+      const p = r.map((s) => dot($(`.ses[data-id="${s.id}"]`)));
+      const d = `M${p[0]}` + p.slice(1).map((q, i) => turn(p[i][0], p[i][1], q[0], q[1])).join('');
+      out += `<path stroke="var(--ground)" stroke-width="${w ? 22 : 14}" d="${d}"/><path stroke="var(--ink)" stroke-width="${w ? 14 : 9}" d="${d}"/>`;
+    }
+    $('#lines').innerHTML = out;
+    /* terminus: the four lines come back together */
+    const e = $('.end').getBoundingClientRect(), hx = w ? e.width * .5 : e.width * .62;
+    $('#term').innerHTML = xs.map((x, i) => { const y = (w ? 96 : 78) + (3 - i) * (w ? 16 : 11), k = w ? 26 : 12, X = w ? x : e.width * (.12 + i * .1); return `<path stroke="var(--l${i})" ${w ? '' : 'style="stroke-width:6"'} d="M${X} 0V${y - k}L${X + k} ${y}H${e.width - (w ? 150 : 56)}"/>`; }).join('') +
+      `<rect x="${e.width - (w ? 170 : 70)}" y="${w ? 74 : 62}" width="${w ? 44 : 28}" height="${w ? 92 : 66}" rx="${w ? 22 : 14}" fill="#fff" stroke="var(--ink)" stroke-width="${w ? 12 : 8}"/>`;
+  }
+  /* the title always has the same width, whatever font the machine has */
+  function fit() { const h = $('h1'), t = h.firstElementChild, now = parseFloat(getComputedStyle(h).fontSize), size = Math.floor(now * (wide() ? Math.min(innerWidth * .57, h.clientWidth) : h.clientWidth) / t.offsetWidth); h.style.fontSize = $('.end h2').style.fontSize = size + 'px'; }
+  fit(); new ResizeObserver(draw).observe(document.body); addEventListener('resize', fit);
+
+  $('.days').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { day = +b.dataset.day; note = ''; build(); } });
+  $('.hints').addEventListener('click', (e) => { const h = e.target.dataset.hint; if (h) change(suggest(h), 'A sample route. Tap stops to change it.', h); });
+  $('#grid').addEventListener('click', (e) => { const s = e.target.closest('.ses'); if (!s || s.matches('.break')) return; e.target.closest('.stop') ? toggle(+s.dataset.id) : openTalk(+s.dataset.id); });
+  $('#undo').onclick = () => { [route, hint] = last; last = null; note = 'Put back.'; mark(); $('.hints button').focus(); };
+  $('#clear').onclick = () => { change(new Set(), 'Cleared.'); $('#undo').focus(); };
+
+  let open = 0; const dlg = $('#dlg');
+  function openTalk(id) { open = id; const s = S[id]; dlg.className = 'c' + Math.max(0, s.room); $('#d-w').textContent = `${DAYS[s.day]}, ${s.f} to ${s.u}, ${where(s)}`; $('#d-t').textContent = s.title; $('#d-a').textContent = s.about; $('#d-s').textContent = `${s.who}, ${s.role[0].toLowerCase() + s.role.slice(1)}`; $('#d-b').textContent = route.has(id) ? 'Take off my route' : 'Put on my route'; dlg.showModal(); }
+  $('#d-b').onclick = () => { toggle(open); dlg.close(); };
+  $('.x').onclick = () => dlg.close(); dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  $('#deps').innerHTML = talks.filter((s) => s.star).sort((a, b) => a.day - b.day || a.from - b.from).map((s) => `<li class="c${Math.max(0, s.room)}"><button type="button" data-id="${s.id}" aria-haspopup="dialog"><span class="tm">${DAYS[s.day].slice(0, 3)} ${s.f}</span><b>${s.who.replace('Hosted by ', '')}</b><span class="ti">${s.title}</span><span class="rm">${where(s)}</span></button></li>`).join('');
+  $('#deps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) openTalk(+b.dataset.id); });
+
+  /* booking */
+  const price = { both: 640, 0: 360, 1: 360, crew: 90 }, label = { both: 'both days', 0: 'Thursday', 1: 'Friday', crew: 'both days, crew' };
+  const tix = () => $('[name=t]:checked').value;
+  function fare(quiet) {
+    const t = tix(), off = t === '0' ? 1 : t === '1' ? 0 : -1, n = off < 0 ? 0 : sorted(off).length;
+    $('#buy').textContent = `Book ${label[t]}, $${price[t]}`;
+    if (!n) $('#clash').hidden = true;
+    else if (!quiet) { $('#clash').innerHTML = `This ticket is for ${label[t]}, but your route has ${n} ${n === 1 ? 'talk' : 'talks'} on ${DAYS[off]}.<br><button type="button" data-do="both">Take both days, $640</button><button type="button" data-do="drop">Leave ${DAYS[off]} out</button>`; $('#clash').hidden = false; }
+    return !n;
+  }
+  $('#tix').addEventListener('change', () => fare());
+  $('#clash').addEventListener('click', (e) => { const a = e.target.dataset.do; if (!a) return; if (a === 'both') $('[name=t][value=both]').checked = true; else { const off = tix() === '0' ? 1 : 0; change(new Set(sorted(1 - off).map((s) => s.id)), ''); } fare(); $('#buy').focus(); });
+  const need = (id, bad, text) => { const i = $('#' + id), e = $('#e-' + id); e.hidden = !bad; e.textContent = bad ? text : ''; i.setAttribute('aria-invalid', bad); bad ? i.setAttribute('aria-describedby', 'e-' + id) : i.removeAttribute('aria-describedby'); return bad ? i : null; };
+  const check = { name: () => need('name', !$('#name').value.trim(), 'Write the name for your badge.'), mail: () => need('mail', !/^\S+@\S+\.\S+$/.test($('#mail').value.trim()), 'Write a full email address, like ana@example.com.') };
+  Object.keys(check).forEach((k) => $('#' + k).addEventListener('input', () => { if ($('#' + k).getAttribute('aria-invalid') === 'true') check[k](); }));
+  const show = (done) => { $('#form').hidden = done; $('#pass').hidden = !done; $('#h-fare').textContent = done ? 'Booked' : 'Fares'; };
+  function pass() { const t = tix(); $('#p-h').textContent = `Mind the gap, ${$('#name').value.trim().split(/\s+/)[0]}.`; $('#p-p').textContent = `Booking IC-2207, ${label[t]}, $${price[t]}. Your ticket and route are on the way to ${$('#mail').value.trim()}. Doors at ${t === '1' ? '9.00' : '8.30'}, tram 6 to Tannery Wharf.`; strip($('#p-strip')); show(true); draw(); }
+  $('#form').addEventListener('submit', (e) => { e.preventDefault(); const bad = [check.name(), check.mail()].find(Boolean), ok = fare(); if (!ok) return $('#clash button').focus(); if (bad) return bad.focus(); pass(); $('#pass').focus({ preventScroll: true }); $('#fares').scrollIntoView(); });
+  $('#again').onclick = () => { show(false); $('#buy').focus(); };
+
+  route = suggest('p'); build(); fare(true);
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; show(false); last = null; note = '';
+    route = s === 'empty-route' ? new Set() : suggest('p'); hint = s === 'empty-route' ? null : 'p'; build();
+    if (s === 'wrong-day') { $('[name=t][value="0"]').checked = true; fare(); $('#fares').scrollIntoView({ behavior: 'instant' }); }
+    if (s === 'booked') { $('#name').value = 'Ana Pereira'; $('#mail').value = 'ana@example.com'; pass(); $('#fares').scrollIntoView({ behavior: 'instant' }); }
+  });
+</script>
+</body>
+</html>

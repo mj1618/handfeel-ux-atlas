@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting summary with transcript</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+.plain { list-style: none; padding: 0; }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 32px; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-segment { justify-self: start; }
+@media (max-width: 639px) { .ui-pagehead__actions:has(.ui-btn + .ui-btn) { flex-basis: 100%; } .ui-pagehead__title { flex-basis: 60%; } }
+.mn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); gap: 40px; align-items: start; }
+.pt { display: flex; align-items: flex-start; gap: 4px; margin: 0 -10px; border-radius: var(--r-md); }
+.pt:hover { background: var(--wash-1); }
+.pt.is-on { background: var(--wash-accent); }
+.pt__go { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: baseline; padding: 8px 10px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); }
+.pt__go > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pt__t { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.pt.is-on .pt__t { color: var(--text); font-weight: 600; }
+.pt > .ui-check { margin: 11px 0 0 10px; }
+.pt__more { margin-top: 2px; }
+.pt form { flex: 1; padding: 6px 10px; display: grid; gap: 8px; }
+.quote { margin: 0 0 8px; padding: 4px 0 8px 12px; border-left: 2px solid var(--line-press); display: grid; gap: 8px; }
+.quote p { overflow-wrap: anywhere; }
+.tr { position: sticky; top: 16px; height: min(740px, calc(100vh - 32px)); display: grid; grid-template-rows: auto auto minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.play { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.play .ui-range { flex: 1; min-width: 0; }
+.find { padding: 12px 16px 8px; }
+.lines { overflow-y: auto; padding: 4px 8px 24px; }
+.ln { padding: 8px; border-radius: var(--r-md); display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 8px; }
+.ln.is-src { background: var(--wash-accent); }
+.ln.is-now .ln__w { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ln__t { border: 0; background: none; font: inherit; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; text-align: left; padding: 2px 0; cursor: pointer; min-height: 24px; align-self: start; }
+.ln__t:hover { color: var(--text); text-decoration: underline; }
+.ln__who { justify-self: start; border: 0; background: none; padding: 2px 0; min-height: 24px; font: inherit; font-size: var(--fs-13); font-weight: 600; color: var(--text); cursor: pointer; }
+.ln__who:hover { text-decoration: underline; }
+.ln__w { grid-column: 2; }
+#tabs { display: none; }
+@media (max-width: 859px) {
+  .mn { display: block; }
+  #tabs { display: flex; }
+  .tr { position: static; height: auto; display: none; border: 0; border-radius: 0; overflow: visible; background: none; }
+  .play { position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; }
+  .find { padding: 12px 0 8px; } .lines { padding: 0; overflow: visible; }
+  .ln { padding: 8px 0; } .ln.is-src { margin: 0 -8px; padding: 8px; }
+  .ln__t, .ln__who { min-height: 44px; }
+  body[data-view="words"] .tr { display: grid; } body[data-view="words"] #sum { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Meetings</a></li><li aria-current="page">28 December</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Customer portal, weekly</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="copy"><i data-ui-icon="copy"></i>Copy summary</button><button class="ui-btn ui-btn--primary" data-ui-popover="share">Share</button></div>
+    <div class="ui-pagehead__lead meta"><span>Mon 28 Dec, 10:00 to 10:42 am</span><span id="names">Priya, Malik, Ailsa and one more</span></div>
+  </header>
+  <div class="ui-segment" id="tabs" role="group" aria-label="Show"><button aria-pressed="true" data-value="sum">Summary</button><button aria-pressed="false" data-value="words">Transcript</button></div>
+  <div class="mn">
+    <div id="sum"></div>
+    <aside class="tr" id="tr" aria-label="Recording and transcript"></aside>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="share" popover aria-label="Share"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="to">Who gets the summary</label><span class="ui-select"><select id="to"><option>The 4 people who were there</option><option>Everyone who was invited (6)</option><option>Anyone in the company with the link</option></select></span></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="withwords"><span class="ui-choice__text"><span>Include the recording and transcript</span><span class="ui-small ui-muted">Off: times are shown but cannot be opened</span></span></label><button class="ui-btn ui-btn--primary ui-btn--block" data-ui-close id="dosend">Share summary</button></div></div>
+<div class="ui-menu" id="ptmenu" popover><button class="ui-menu__item" data-a="edit"><i data-ui-icon="edit"></i><span>Correct the words</span></button><button class="ui-menu__item" data-a="copy"><i data-ui-icon="link"></i><span>Copy link to this moment</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-a="del"><i data-ui-icon="trash"></i><span>Take out</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="whomenu" popover><div class="ui-menu__label">Who is speaking?</div><div id="wholist"></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Everybody in the meeting
+const PEOPLE = {
+  pr: { name: 'Priya Raghunathan', first: 'Priya', ini: 'PR', c: 5 },
+  mo: { name: 'Malik Osei', first: 'Malik', ini: 'MO', c: 2 },
+  am: { name: 'Ailsa McKinnon', first: 'Ailsa', ini: 'AM', c: 1 },
+  th: { name: 'Tomás Herrera-Villanueva', first: 'Tomás', ini: 'TH', c: 3 }
+};
+const avatar = (id, size = 'sm') => PEOPLE[id] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id].c}" aria-hidden="true">${PEOPLE[id].ini}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const day = (iso) => { const d = ui.date.fromIso(iso); return `${d.toLocaleDateString('en-AU', { weekday: 'short' })} ${d.getDate()} ${d.toLocaleDateString('en-AU', { month: 'short' }).slice(0, 3)}`; };
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// A date typed without a year is the next one, never one that is over
+const ahead = (text) => { const d = ui.date.parse(text); return d && d < ui.date.today() && !/\d{4}/.test(text) ? ui.date.addMonths(d, 12) : d; };
+// [seconds, who, words]
+const WORDS = [
+  [8, 'pr', 'Morning all. Four things today: the launch date, the price page, the invoice import and support hours.'],
+  [64, 'pr', 'Launch first. We said the twelfth. Malik, is that still possible?'],
+  [81, 'mo', 'Not safely. The invoice import still fails on big files, and I want one full week of testing after it is fixed.'],
+  [104, 'th', 'If it slips, I would rather it slips once. Customers forgive one new date, not three.'],
+  [121, 'pr', 'Then let us say Tuesday the nineteenth of January, and we hold that.'],
+  [133, 'am', 'Agreed. The nineteenth also gives legal time for the price page.'],
+  [146, 'pr', 'Good. I will write to the twelve pilot customers by Wednesday so they hear it from us.'],
+  [402, 'th', 'What happens to the old portal? People have bookmarks, and last year’s invoices are in there.'],
+  [431, 'mo', 'We can leave it readable. No new uploads, just reading. It costs us almost nothing.'],
+  [447, 'pr', 'Until the end of March, then. After that we close it.'],
+  [724, 'am', 'Price page. The new text is ready, but legal has not seen the line about cancelling at any time.'],
+  [751, 'am', 'I will send them the changed page by the fifth. They usually need three days.'],
+  [768, 'mo', 'Can we also show prices with tax? Half of the support emails ask about that.'],
+  [783, 'am', 'Yes, both. With tax large, without tax below it.'],
+  [1260, 'mo', 'The import. Files over five hundred rows stop halfway and nobody gets a message.'],
+  [1284, 'th', 'That hit two customers last week. One of them typed everything in by hand.'],
+  [1302, 'mo', 'I will fix it by the eighth, and it will say which row it stopped at.'],
+  [1711, 'th', 'Support. If we open the phones on launch day we need a second line. I can get a quote.'],
+  [1729, 'pr', 'Business hours only for the first month. Then we look at the numbers.'],
+  [1744, 'th', 'Fine. Nine to five, weekdays.'],
+  [2118, 'pr', 'Between us: the agency has asked for a higher day rate. Please do not mention it to them yet.'],
+  [2140, 'am', 'Understood. Is that in the budget?'],
+  [2152, 'pr', 'Not yet. I will bring numbers next time. Thanks, everyone.']
+];
+const LENGTH = 2536;
+let points = [
+  { id: 1, k: 'd', x: 'Launch moves to Tuesday 19 January. No second change.', src: [4, 5] },
+  { id: 2, k: 'd', x: 'The old portal stays open for reading until 31 March, then closes.', src: [8, 9] },
+  { id: 3, k: 'd', x: 'Phone support in business hours only for the first month.', src: [18, 19] },
+  { id: 4, k: 't', x: 'Tell the 12 pilot customers about the new date', who: 'pr', due: '2026-12-30', src: [6] },
+  { id: 5, k: 't', x: 'Send the changed price page to legal', who: 'am', due: '2027-01-05', src: [11] },
+  { id: 6, k: 't', x: 'Fix the invoice import for files over 500 rows, and name the row where it stops', who: 'mo', due: '2027-01-08', src: [14, 16] },
+  { id: 7, k: 't', x: 'Get a quote for a second support phone line', who: 's4', due: '', src: [17] },
+  { id: 8, k: 'm', x: 'The import fails on large files, so 12 January was not safe. Testing needs one full week after the fix.', src: [2] },
+  { id: 9, k: 'm', x: 'The price page will show prices with tax large and without tax below.', src: [12, 13] },
+  { id: 10, k: 'm', x: 'Two customers lost work in the import last week. One typed everything in by hand.', src: [15] }
+];
+const PARTS = [['d', 'Decisions'], ['t', 'Action items'], ['m', 'Main points']];
+const lines = WORDS.map(([t, who, x]) => ({ t, who: who === 'th' ? 's4' : who, x }));
+const phone = matchMedia('(max-width: 859px)');
+const name = (id) => PEOPLE[id]?.name ?? 'Speaker 4';
+let on = 1, editing = 0, at = 121, playing = 0, speed = 1, target = null, mode = 'default', touched = 0;
+
+function sum() {
+  if (mode === 'processing') { $('#sum').innerHTML = `<div class="ui-stack ui-stack--lg"><div class="ui-alert ui-alert--info">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">The summary is being written</p><p>About 2 minutes. The transcript is ready to read, and you get an email when the rest is here.</p></div></div>${PARTS.map(([, h]) => `<section class="part"><div class="ui-heading"><h2>${h}</h2></div><span class="ui-skel" style="width:92%"></span><span class="ui-skel" style="width:74%"></span><span class="ui-skel" style="width:81%"></span></section>`).join('')}</div>`; return; }
+  const off = mode === 'no-recording';
+  $('#sum').innerHTML = PARTS.map(([k, h]) => { const list = points.filter((p) => p.k === k); return `<section class="part"><div class="ui-heading"><h2>${h}</h2><span class="ui-small ui-muted">${list.length || ''}</span></div>${list.length ? `<ul class="plain">${list.map((p) => row(p, off)).join('')}</ul>` : `<p class="ui-muted">None in this meeting.</p>`}</section>`; }).join('');
+}
+function row(p, off) {
+  if (editing === p.id) return `<li class="pt"><form data-edit="${p.id}"><label class="ui-sr" for="ed">Correct this line</label><textarea class="ui-textarea" id="ed" rows="2">${esc(p.x)}</textarea><span class="ui-row"><button class="ui-btn ui-btn--sm">Save</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-cancel>Cancel</button></span></form></li>`;
+  const task = p.k === 't' ? `<span class="ui-small ui-muted" style="display:block">${p.who === 's4' ? 'Speaker 4' : esc(name(p.who))}, ${p.due ? `by ${day(p.due)}` : 'no date'}</span>` : '';
+  const sel = !off && on === p.id;
+  return `<li><div class="pt${sel ? ' is-on' : ''}">${p.k === 't' ? `<input class="ui-check" type="checkbox" data-done="${p.id}" ${p.done ? 'checked' : ''} aria-label="Done: ${esc(p.x)}">` : ''}${off ? `<span class="pt__go" style="cursor:default"><span>${esc(p.x)}${task}</span></span>` : `<button class="pt__go" data-go="${p.id}" aria-pressed="${sel}"><span>${esc(p.x)}${task}</span><span class="pt__t"><span class="ui-sr">Said at </span>${clock(lines[p.src[0]].t)}</span></button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm pt__more" data-ui-menu="ptmenu" data-ui-align="end" data-pt="${p.id}" aria-label="More for: ${esc(p.x.slice(0, 40))}">${ui.icon('more')}</button></div>${sel && phone.matches ? `<div class="quote">${p.src.map((i) => `<p><b class="ui-small">${esc(name(lines[i].who))}</b><br>${esc(lines[i].x)}</p>`).join('')}<span class="ui-row"><button class="ui-btn ui-btn--sm" data-hear>${ui.icon('play', 'sm')}Play from ${clock(lines[p.src[0]].t)}</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-words>Open transcript</button></span></div>` : ''}</li>`;
+}
+function panel() {
+  if (mode === 'no-recording') { $('#tr').innerHTML = `<div class="ui-empty" style="grid-row:1/-1">${ui.icon('mic')}<h3>This meeting was not recorded</h3><p>The points were typed by Priya. Record the next one, and every line here will lead to the words behind it.</p></div>`; return; }
+  $('#tr').innerHTML = `<div class="play"><button class="ui-btn ui-btn--icon" id="pp" aria-label="Play">${ui.icon('play')}</button><input class="ui-range" type="range" id="seek" min="0" max="${LENGTH}" value="${at}" aria-label="Place in the recording"><span class="ui-small ui-num" id="now"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="speed" aria-label="Speed">1x</button></div>
+  <div class="find"><div class="ui-control ui-control--sm">${ui.icon('search')}<input class="ui-input" type="search" id="q" placeholder="Find a word" aria-label="Find a word in the transcript" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear">${ui.icon('x', 'sm')}</button></div></div><div class="lines" id="lines" tabindex="0" role="region" aria-label="Transcript, recording is silent in this demo"></div>`;
+  words(); mark();
+}
+function words() {
+  const q = $('#q').value.trim(), hits = lines.map((l, i) => [l, i]).filter(([l]) => !q || ui.matches(`${l.x} ${name(l.who)}`, q)), src = points.find((p) => p.id === on)?.src ?? [];
+  $('#lines').innerHTML = (q ? `<p class="ui-small ui-muted" style="padding:4px 8px">${hits.length ? `${hits.length} of ${lines.length} passages` : `Nobody said “${esc(q)}”. Try one word, or a name.`}</p>` : '') + hits.map(([l, i]) => `<div class="ln${!q && src.includes(i) ? ' is-src' : ''}" data-i="${i}"><button class="ln__t" data-at="${l.t}" aria-label="Play from ${clock(l.t)}">${clock(l.t)}</button><button class="ln__who" data-ui-menu="whomenu" data-who="${l.who}" aria-label="${esc(name(l.who))}, change who this is">${esc(name(l.who))}</button><span class="ln__w">${q ? ui.mark(l.x, q) : esc(l.x)}</span></div>`).join('');
+}
+function mark() {
+  if (!$('#seek')) return;
+  $('#seek').value = at; $('#now').textContent = `${clock(at)} / ${clock(LENGTH)}`;
+  let i = -1; lines.forEach((l, n) => { if (l.t <= at) i = n; });
+  $$('.ln').forEach((el) => el.classList.toggle('is-now', !!playing && +el.dataset.i === i));
+  if (playing && Date.now() - touched > 4000 && i !== mark.last) scrollTo_(i); mark.last = i;
+}
+function scrollTo_(i) { const box = $('#lines'), el = $(`.ln[data-i="${i}"]`); if (!el || phone.matches) return; box.scrollTo({ top: el.offsetTop - box.offsetTop - 60, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+function play(go = !playing) { clearInterval(playing); playing = go ? setInterval(() => { at = Math.min(LENGTH, at + speed / 4); if (at >= LENGTH) play(false); mark(); }, 250) : 0; const b = $('#pp'); if (b) { b.innerHTML = ui.icon(go ? 'pause' : 'play'); b.setAttribute('aria-label', go ? 'Pause' : 'Play'); } mark(); }
+function choose(id) {
+  on = phone.matches && on === id ? 0 : id; const p = points.find((x) => x.id === id); at = lines[p.src[0]].t;
+  sum(); if ($('#q').value) { $('#q').value = ''; } words(); mark(); scrollTo_(p.src[0]); $(`[data-go="${id}"]`)?.focus({ preventScroll: true });
+  if (on) ui.say(`${name(lines[p.src[0]].who)} said: ${lines[p.src[0]].x}`);
+}
+function show(v) { document.body.dataset.view = v; $$('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.go) return choose(+d.go);
+  if (d.pt) target = +d.pt;
+  if (d.at) { at = +d.at; play(true); return; }
+  if (b.id === 'pp') return play();
+  if (b.id === 'speed') { speed = { 1: 1.5, 1.5: 2, 2: 1 }[speed]; b.textContent = `${speed}x`; b.setAttribute('aria-label', `Speed ${speed}`); return; }
+  if ('hear' in d) { show('words'); play(true); $('#pp').focus(); return; }
+  if ('words' in d) { show('words'); $(`.ln.is-src`)?.scrollIntoView({ block: 'center' }); return; }
+  if ('cancel' in d) { const id = editing; editing = 0; sum(); $(`[data-pt="${id}"]`)?.focus(); return; }
+  if (d.who) { target = d.who; $('#wholist').innerHTML = Object.entries(PEOPLE).map(([k, p]) => `<button class="ui-menu__item" data-set="${k}">${avatar(k, 'xs')}<span>${esc(p.name)}</span></button>`).join(''); }
+  if (d.set) { const was = target, put = (from, to) => { lines.forEach((l) => { if (l.was === undefined ? l.who === from : false) l.who = to; }); points.forEach((p) => { if (p.who === from) p.who = to; }); }; const old = [lines.map((l) => l.who), points.map((p) => p.who)]; put(was, d.set); names(); sum(); words(); ui.toast(`${name(was)} is now ${name(d.set)} everywhere`, { action: 'Undo', onAction() { lines.forEach((l, i) => l.who = old[0][i]); points.forEach((p, i) => p.who = old[1][i]); names(); sum(); words(); } }); }
+  if (d.a === 'edit') { editing = target; setTimeout(() => { sum(); $('#ed').focus(); $('#ed').select(); }); }
+  if (d.a === 'copy') ui.toast('Link copied. It opens the recording at that moment.');
+  if (d.a === 'del') { const old = points; points = points.filter((p) => p.id !== target); sum(); ui.toast('Taken out of the summary', { action: 'Undo', onAction() { points = old; sum(); } }); }
+  if (b.id === 'copy') { b.classList.add('ui-btn--done'); b.lastChild.textContent = 'Copied'; setTimeout(() => { b.classList.remove('ui-btn--done'); b.lastChild.textContent = 'Copy summary'; }, 2000); }
+  if (b.id === 'dosend') ui.toast(`Shared with ${{ T: 'the 4 people who were there', E: 'everyone who was invited', A: 'the company' }[$('#to').value[0]]}`, { kind: 'good' });
+});
+const names = () => { $('#names').textContent = lines.some((l) => l.who === 's4') ? 'Priya, Malik, Ailsa and one more' : 'Priya, Malik, Ailsa and Tomás'; };
+document.addEventListener('submit', (e) => { e.preventDefault(); const p = points.find((x) => x.id === editing); p.x = $('#ed').value.trim() || p.x; editing = 0; sum(); $(`[data-pt="${p.id}"]`).focus(); });
+document.addEventListener('keydown', (e) => { if (e.target.id === 'ed') { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); } if (e.key === 'Escape') $('[data-cancel]').click(); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'q') words(); if (e.target.id === 'seek') { at = +e.target.value; mark(); } });
+document.addEventListener('change', (e) => { const id = e.target.dataset.done; if (id) points.find((p) => p.id === +id).done = e.target.checked; });
+$('#tabs').addEventListener('ui:change', (e) => show(e.detail.value));
+$('#tr').addEventListener('wheel', () => touched = Date.now(), { passive: true });
+phone.addEventListener('change', () => { sum(); });
+document.addEventListener('ui:state', () => { mode = ui.state; on = mode === 'default' ? 1 : 0; sum(); panel(); if (mode === 'search') { show('words'); $('#q').value = 'import'; words(); } else if (mode === 'default') requestAnimationFrame(() => scrollTo_(4)); });
+</script>
+</body>
+</html>

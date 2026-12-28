@@ -86,6 +86,7 @@ A sheet from the bottom with two wide buttons. Phones lock themselves, so many p
 - [Session expired dialog](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/sign-in-again-in-place.md): Your session ended: sign in again in a dialog, and nothing you typed is lost.
 - [Screen lock with PIN](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/quick-lock.md): Lock a shared screen, and unlock it or switch person with four digits.
 - Alternative to [Active sessions list](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/where-you-are-signed-in.md) in Profile and account security: See every device you are signed in on, and sign out any of them with one press.
+- Alternative to [Hold timer](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/booking-hold-timer.md) in Countdowns and time left: “We hold this time for 7:42 minutes”, with a button for more time before it ends.
 
 ## Tested by agents, not by people
 

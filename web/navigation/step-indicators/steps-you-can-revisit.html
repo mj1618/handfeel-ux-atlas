@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clickable stepper with status</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.box { width: 100%; max-width: 960px; margin-inline: auto; padding: var(--sp-10) var(--sp-8) var(--sp-12); }
+.live { min-width: 0; }
+.panel { max-width: 480px; margin-top: var(--sp-8); } .panel h2 { margin: 0 0 var(--sp-5); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .panel h2:focus { outline: none; }
+.panel form { display: grid; gap: var(--sp-5); } .panel form > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding-top: var(--sp-1); }
+.sum { margin: 0; } .sum > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .sum dt { color: var(--text-muted); } .sum dd { margin: 0; overflow-wrap: anywhere; }
+.sum .no { color: var(--bad); }
+.forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-10); margin-top: var(--sp-12); padding-top: var(--sp-8); border-top: 1px solid var(--line); } .forms h2 { grid-column: 1 / -1; margin: 0 0 calc(-1 * var(--sp-3)); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.forms figure { margin: 0; min-width: 0; display: grid; gap: var(--sp-3); align-content: start; } .forms figure.is-wide { grid-column: 1 / -1; } .forms figcaption { order: -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.ph { width: 100%; max-width: 344px; padding: var(--sp-5) var(--sp-4); border: 1px solid var(--line-press); border-radius: 20px; }
+.in { container-type: inline-size; min-width: 0; }
+@media (max-width: 720px) { .box { padding: var(--sp-6) var(--sp-4) var(--sp-10); } .panel { margin-top: var(--sp-6); } .forms { grid-template-columns: minmax(0, 1fr); } .acts .ui-btn { min-height: 44px; } .acts .ui-btn--primary { flex: 1; } }
+
+.rv { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .rv li { min-width: 0; }
+.rv :is(button, .b) { position: relative; width: 100%; height: 100%; min-height: 60px; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 10px; align-items: center; padding: 9px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.rv button:hover { background: var(--wash-1); } .rv button:active { background: var(--wash-2); } .rv .ui-icon, .rv .k { grid-row: 1 / 3; justify-self: center; } .rv .ui-icon { color: var(--text-muted); } .rv b { font-weight: var(--fw-medium); line-height: 20px; overflow-wrap: anywhere; } .rv small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; }
+.rv .k { width: 24px; height: 24px; border: 2px solid var(--line-field); border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-12); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.rv [aria-current] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--wash-accent); } .rv [aria-current] b { font-weight: var(--fw-strong); } .rv [aria-current] .k { border-color: var(--primary); color: var(--accent); } .rv [aria-current] small { color: var(--text); }
+.rv .is-done .ui-icon { color: var(--good); } .rv .is-bad :is(small, .ui-icon) { color: var(--bad); } .rv .is-locked { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); cursor: default; } .rv .is-locked:hover { background: var(--surface-2); }
+.why { min-height: 20px; margin: var(--sp-3) 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .why:empty { visibility: hidden; } .panel { margin-top: var(--sp-5); }
+.now { display: none; } .rv--one { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 720px) { .live > .now { display: grid; grid-template-columns: 24px minmax(0, 1fr) 20px; gap: 0 10px; align-items: center; width: 100%; min-height: 60px; padding: 9px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); text-align: left; } #ind { display: none; } #ind.is-open { display: block; margin-top: var(--sp-2); } .rv { grid-template-columns: minmax(0, 1fr); } }
+.now b { display: block; line-height: 20px; font-weight: var(--fw-strong); } .now small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .now .bad { color: var(--bad); } .now > .ui-icon:first-child { justify-self: center; } .now[aria-expanded="true"] > .ui-icon:last-child { rotate: 180deg; }
+.ph .now { display: grid; grid-template-columns: 24px minmax(0, 1fr) 20px; gap: 0 10px; align-items: center; min-height: 60px; padding: 9px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3); }
+.rv.is-many { grid-template-columns: repeat(4, minmax(0, 1fr)); } @media (max-width: 720px) { .rv.is-many { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="box">
+  <section class="live" aria-label="Add a customer"><button class="now" type="button" id="now" aria-expanded="false" aria-controls="ind"></button><nav id="ind" aria-label="Steps"></nav><p class="why" id="why" role="status"></p><div class="panel" id="panel"></div></section>
+  <section class="forms" id="forms" aria-label="Usual forms"></section>
+</main>
+<script>
+(() => {
+  /* The same task in every option: add a customer */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const F = {
+    company: { label: 'Company name', need: 'Enter the company name' }, phone: { label: 'Phone', type: 'tel', opt: true },
+    person: { label: 'Full name', need: 'Enter the name of your contact' }, email: { label: 'Email', type: 'email', need: 'Enter an email address', bad: 'Enter a whole address, such as name@company.example' },
+    other: { label: 'Deliveries go to a different address', check: true },
+    street: { label: 'Delivery address', need: 'Enter the delivery address' },
+    terms: { label: 'Payment terms', pick: ['7 days', '14 days', '30 days'] }, limit: { label: 'Credit limit', opt: true },
+    abn: { label: 'Business number', opt: true }, list: { label: 'Price list', pick: ['Standard', 'Trade', 'Wholesale'] }, notes: { label: 'Notes for the team', opt: true } };
+  const S = {
+    company: { name: 'Company', about: 'Name and phone number', ask: 'Which company is it?', fields: ['company', 'phone'] },
+    contact: { name: 'Contact', about: 'Who receives the invoices', ask: 'Who is your contact?', fields: ['person', 'email', 'other'] },
+    delivery: { name: 'Delivery', about: 'Where the goods go', ask: 'Where do deliveries go?', fields: ['street'] },
+    billing: { name: 'Billing', about: 'Payment terms and credit limit', ask: 'How do they pay?', fields: ['terms', 'limit'] },
+    tax: { name: 'Tax details', about: 'Business number', ask: 'What is their business number?', fields: ['abn'] },
+    prices: { name: 'Price list', about: 'Which prices they see', ask: 'Which prices do they get?', fields: ['list'] },
+    notes: { name: 'Notes', about: 'Anything the team should know', ask: 'Anything the team should know?', fields: ['notes'] },
+    review: { name: 'Review', about: 'Check it and add the customer', ask: 'Check the details', fields: [] } };
+  const vals = { company: 'Harbour & Finch Catering Supplies', phone: '03 5550 0142', person: 'Marguerite Osei', email: '', other: false, street: '', terms: '14 days', limit: '', abn: '', list: 'Trade', notes: '' };
+  const many = ui.state === 'many-steps';
+  const steps = () => (many ? ['company', 'contact', ...(vals.other ? ['delivery'] : []), 'tax', 'billing', 'prices', 'notes', 'review'] : ['company', 'contact', ...(vals.other ? ['delivery'] : []), 'billing', 'review']);
+  let at = { first: 'company', 'last-step': 'review', done: 'done' }[ui.state] || (many ? 'tax' : 'contact');
+  if (['last-step', 'done', 'many-steps'].includes(ui.state)) vals.email = 'accounts@harbourfinch.example';
+  const wrong = (id) => { const f = F[id], v = String(vals[id] ?? '').trim(); if (f.need && !v) return f.need; if (f.bad && !/^\S+@\S+\.\S+$/.test(v)) return f.bad; return ''; };
+  const now = () => at === 'done' ? steps().length : steps().indexOf(at);
+  const field = (id) => { const f = F[id];
+    if (f.check) return '<label class="ui-choice"><input class="ui-check" type="checkbox" id="f-' + id + '"' + (vals[id] ? ' checked' : '') + '><span>' + f.label + '</span></label>';
+    if (f.pick) return '<div class="ui-field"><label class="ui-label" for="f-' + id + '">' + f.label + '</label><span class="ui-select"><select id="f-' + id + '">' + f.pick.map((o) => '<option' + (o === vals[id] ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></span></div>';
+    return '<div class="ui-field"><label class="ui-label" for="f-' + id + '">' + f.label + (f.opt ? ' <span class="ui-label__hint">Optional</span>' : '') + '</label><input class="ui-input" id="f-' + id + '" type="' + (f.type || 'text') + '" autocomplete="off" aria-describedby="e-' + id + '" value="' + esc(vals[id]) + '"><p class="ui-error" id="e-' + id + '" hidden>' + ui.icon('alert', 'sm') + '<span></span></p></div>'; };
+  const fault = (id) => { const i = $('#f-' + id), e = $('#e-' + id), w = wrong(id); if (!e) return w; e.hidden = !w; $('span', e).textContent = w; w ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); return w; };
+  const summary = () => '<dl class="sum">' + steps().flatMap((s) => S[s].fields).filter((id) => !F[id].check).map((id) => '<div><dt>' + F[id].label + '</dt><dd' + (wrong(id) ? ' class="no"' : '') + '>' + (wrong(id) ? wrong(id) : esc(vals[id]) || 'Not given') + '</dd></div>').join('') + '</dl>';
+  const panel = $('#panel');
+  function draw(move) {
+    if (at === 'done') panel.innerHTML = '<h2 tabindex="-1">' + esc(vals.company) + ' is added</h2><p>You can send them a quote or an invoice now.</p><div class="acts"><button class="ui-btn" type="button" data-again>Add another customer</button></div>';
+    else { const s = S[at], last = at === 'review';
+      panel.innerHTML = '<h2 tabindex="-1">' + s.ask + '</h2><form novalidate>' + (last ? summary() : s.fields.map(field).join('')) + '<div class="acts"><button class="ui-btn ui-btn--primary">' + (last ? 'Add customer' : 'Next') + '</button>' + (now() ? '<button class="ui-btn" type="button" data-back>Back</button>' : '') + '</div></form>'; }
+    show(); if (move) { const h = $('h2', panel); h.focus({ preventScroll: true }); if (h.getBoundingClientRect().top < 40) scrollTo(0, 0); ui.settle($('.acts', panel)); } }
+  let go = (s) => { at = s; draw(true); };
+  panel.addEventListener('input', (e) => { const id = e.target.id.slice(2); if (!(id in vals)) return; vals[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (e.target.getAttribute('aria-invalid') && !wrong(id)) fault(id); if (id === 'other') show(); });
+  panel.addEventListener('submit', (e) => { e.preventDefault(); next(); });
+  function next() { const bad = S[at].fields.filter((id) => fault(id)); if (bad.length) { stuck(); $('#f-' + bad[0]).focus(); return; } moved?.(); go(steps()[now() + 1] || 'done'); }
+  panel.addEventListener('click', (e) => { if (e.target.closest('[data-back]')) go(steps()[now() - 1]); if (e.target.closest('[data-again]')) { for (const k in vals) vals[k] = k === 'other' ? false : F[k].pick ? vals[k] : ''; again?.(); go('company'); } });
+  var moved, again, stuck = () => show();
+  const start = () => { draw(); if (ui.state === 'problem') { vals.email = 'marguerite@harbourfinch'; draw(); S[at].fields.forEach((id) => fault(id)); stuck(); } };
+  const fig = (cap, html, wide) => '<figure' + (wide ? ' class="is-wide"' : '') + '><figcaption>' + cap + '</figcaption>' + html + '</figure>';
+
+  /* seen: steps somebody has been to and left. They are done, or have a problem. */
+  const seen = new Set(), W = { done: 'Done', bad: 'Email missing', now: 'You are here', open: 'Ready to fill in', locked: 'Locked' };
+  const ic = { done: 'check-circle', bad: 'alert', locked: 'lock' };
+  const kind = (s, i) => { const l = steps(), before = l.slice(0, i); if (seen.has(s) && s !== 'review') return S[s].fields.some(wrong) ? 'bad' : 'done'; if (s === at) return 'now'; return before.every((b) => seen.has(b)) ? 'open' : 'locked'; };
+  const say = (s, k) => k === 'bad' ? (S[s].fields.map((f) => wrong(f) && F[f].label + (String(vals[f]).trim() ? ' is not complete' : ' missing')).find(Boolean)) : s === at && k === 'done' ? 'Done, open now' : W[k];
+  const cell = (o) => '<' + (o.id ? 'button type="button" data-go="' + o.id + '"' : 'span') + ' class="' + (o.id ? '' : 'b ') + 'is-' + o.k + '"' + (o.here ? ' aria-current="step"' : '') + (o.k === 'locked' && o.id ? ' aria-disabled="true"' : '') + '>' + (ic[o.k] ? ui.icon(ic[o.k]) : '<span class="k" aria-hidden="true">' + o.n + '</span>') + '<b>' + o.name + '</b><small>' + o.text + '</small></' + (o.id ? 'button' : 'span') + '>';
+  let last = '';
+  const show = () => { const l = steps(), had = document.activeElement?.dataset?.go, n = now();
+    const list = l.map((s, i) => { const k = at === 'done' ? 'done' : kind(s, i); return { id: at === 'done' ? '' : s, k, n: i + 1, name: S[s].name, here: s === at, text: say(s, k) }; });
+    const html = '<ol class="rv' + (l.length > 5 ? ' is-many' : '') + '" style="--n:' + l.length + '">' + list.map((o) => '<li>' + cell(o) + '</li>').join('') + '</ol>'; if (html !== last) $('#ind').innerHTML = last = html; if (had) $('[data-go="' + had + '"]')?.focus({ preventScroll: true });
+    const bad = list.filter((o) => o.k === 'bad'), c = list[n]; $('#now').hidden = at === 'done'; if (c) $('#now').innerHTML = (c.k === 'bad' ? ui.icon('alert') : ui.icon('list-check')) + '<span><b>' + (n + 1) + ' of ' + l.length + ': ' + c.name + '</b><small' + (bad.length ? ' class="bad"' : '') + '>' + (bad.length ? bad[0].name + ': ' + bad[0].text.toLowerCase() : 'See all steps') + '</small></span>' + ui.icon('chevron-down'); };
+  const fold = (open) => { $('#ind').classList.toggle('is-open', open); $('#now').setAttribute('aria-expanded', open); };
+  $('#now').addEventListener('click', () => fold($('#now').getAttribute('aria-expanded') !== 'true'));
+  const why = (t = '') => { $('#why').textContent = t; };
+  $('#ind').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; const s = b.dataset.go, l = steps(); if (s === at) return fold(false);
+    if (b.getAttribute('aria-disabled')) { const first = l.find((x) => !seen.has(x)); return why(S[s].name + ' opens when ' + S[first].name + ' is filled in.'); }
+    if (at !== 'review') seen.add(at); why(); fold(false); go(s); if (seen.has(s)) S[s].fields.forEach(fault); });
+  /* Next keeps what is there and goes on; the step then shows what is missing. Only the last button insists. */
+  next = () => { why(); fold(false); if (at === 'review') { const s = steps().find((x) => S[x].fields.some(wrong)); if (s) { go(s); S[s].fields.forEach(fault); $('#f-' + S[s].fields.find(wrong)).focus(); return why('Add this first, then the customer can be added.'); } return go('done'); }
+    seen.add(at); const l = steps(); const s = l[now() + 1]; go(s); if (seen.has(s)) S[s].fields.forEach(fault); };
+  panel.addEventListener('input', () => { if (at !== 'done') show(); }); again = () => { seen.clear(); why(); };
+  const upTo = (id) => steps().slice(0, steps().indexOf(id)).forEach((s) => seen.add(s));
+  if (ui.state === 'default') at = 'billing'; if (ui.state === 'problem') { at = 'review'; }
+  if (at === 'done') { steps().forEach((s) => seen.add(s)); } else upTo(at);
+  draw(); if (ui.state === 'locked') { at = 'company'; seen.clear(); draw(); why('Billing opens when Company is filled in.'); }
+  const one = (k, name, text, here) => '<li>' + cell({ k, n: 3, name, text, here }) + '</li>';
+  $('#forms').innerHTML = '<h2>Usual forms</h2>' + fig('The five states', '<ol class="rv keys" style="--n:5">' + one('done', 'Company', 'Done') + one('bad', 'Contact', 'Email missing') + one('now', 'Billing', 'You are here', 1) + one('open', 'Documents', 'Ready to fill in') + one('locked', 'Review', 'Locked') + '</ol>', 1)
+    + fig('On a phone: one line that opens the list', '<div class="ph"><div class="now">' + ui.icon('list-check') + '<span><b>3 of 4: Billing</b><small class="bad">Contact: email missing</small></span>' + ui.icon('chevron-down') + '</div></div>') + fig('Only where the problem is, for a narrow place', '<ol class="rv" style="--n:2">' + one('bad', 'Contact', 'Email missing') + one('done', 'Billing', 'Done') + '</ol>');
+})();
+</script>
+</body>
+</html>

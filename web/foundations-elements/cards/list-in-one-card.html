@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One card with rows</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 720px; }
+  .ui-card { overflow: clip; }
+  .ui-card__head { min-height: 56px; padding: 10px 12px 10px var(--sp-5); } .ui-card__title { font-size: var(--fs-16); line-height: 24px; }
+  .ui-list__row { min-height: 64px; padding-inline: var(--sp-5); }
+  .ui-list__end { min-width: 0; } .ui-list__end > span { display: grid; justify-items: end; line-height: 20px; } .late { color: var(--bad); }
+  .all { display: flex; justify-content: center; width: 100%; min-height: 48px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-weight: var(--fw-medium); align-items: center; gap: 6px; cursor: pointer; } .all:hover { background: var(--wash-1); } .all:focus-visible { outline-offset: -2px; }
+  .skel { display: grid; gap: 8px; flex: 1; }
+  .detail { padding: var(--sp-5); display: grid; gap: var(--sp-2); } .detail :is(h1, p) { margin: 0; } .back { margin-bottom: var(--sp-4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .ui-list__row, .ui-card__head { padding-left: var(--sp-4); } .ui-list__row { padding-right: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Invoices of Harbour Supplies</h1>
+  <section class="ui-card" aria-labelledby="t" id="card">
+    <div class="ui-card__head"><h2 class="ui-card__title" id="t" tabindex="-1">Invoices <span class="ui-muted ui-num" id="n"></span></h2><button class="ui-btn ui-btn--sm" id="new">New invoice</button></div>
+    <div id="body"></div>
+  </section>
+  <div id="page" hidden><button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="arrow-left"></i>Invoices</button><div class="ui-card detail"><h1 class="ui-title" id="dt" tabindex="-1"></h1><p id="dd"></p></div></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const T = ui.date.today(), WHAT = ['Shelving, 4 bays', 'Pallet racking for the Newcastle warehouse, second stage with safety rails', 'Trolleys', 'Safety signs', 'Floor marking', 'Storage boxes', 'Ladder', 'Workbenches', 'Labels', 'Delivery', 'Shelving, 2 bays', 'Hooks', 'Lighting', 'Site visit'];
+  const AMT = [2090, 2200, 318.4, 96, 740, 412.5, 289, 3120, 54.9, 140, 1045, 76, 860, 180];
+  const rows = WHAT.map((w, i) => ({ no: 2051 - i, w, a: AMT[i], paid: i > 1, d: i === 0 ? -12 : i === 1 ? 9 : 0, on: ui.date.addDays(T, -20 - i * 13) }));
+  const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`;
+  const state = (r) => r.paid ? `<span class="ui-muted ui-small">Paid ${day(r.on)}</span>` : r.d < 0 ? `<span class="late ui-small">${-r.d} days late</span>` : `<span class="ui-muted ui-small">Due ${day(ui.date.addDays(T, r.d))}</span>`;
+  let all = ui.state === 'show-all';
+  function draw() {
+    const list = ui.state === 'empty' ? [] : all ? rows : rows.slice(0, 5);
+    $('n').textContent = ui.state === 'empty' || ui.state === 'loading' ? '' : rows.length;
+    if (ui.state === 'loading') { $('body').innerHTML = `<ul class="ui-list" aria-label="Loading" aria-busy="true">${'<li><div class="ui-list__row" style="cursor:default"><span class="skel"><span class="ui-skel" style="width:55%"></span><span class="ui-skel" style="width:30%"></span></span><span class="ui-skel" style="width:72px"></span></div></li>'.repeat(5)}</ul>`; return; }
+    if (!list.length) { $('body').innerHTML = '<div class="ui-empty"><h3>No invoices yet</h3><p>Invoices to Harbour Supplies appear here.</p></div>'; return; }
+    $('body').innerHTML = `<ul class="ui-list">${list.map((r) => `<li><a class="ui-list__row" href="#${r.no}" data-no="${r.no}"><span class="ui-two"><span>${e(r.w)}</span><small class="ui-num">INV-${r.no}</small></span><span class="ui-list__end"><span><span class="ui-num">${ui.money(r.a)}</span>${state(r)}</span>${ui.icon('chevron-right', 'sm')}</span></a></li>`).join('')}</ul>${rows.length > 5 ? `<button class="all" id="all" aria-expanded="${all}">${all ? 'Show fewer' : `Show all ${rows.length} invoices`}</button>` : ''}`;
+  }
+  draw();
+  $('body').addEventListener('click', (ev) => {
+    const a = ev.target.closest('[data-no]');
+    if (a) { ev.preventDefault(); const r = rows.find((x) => x.no === +a.dataset.no); $('page').dataset.from = r.no; $('dt').textContent = `Invoice INV-${r.no}`; $('dd').textContent = `${r.w}, ${ui.money(r.a)}`; $('card').hidden = true; $('page').hidden = false; ui.settle($('page')); $('dt').focus(); }
+    if (ev.target.closest('#all')) { all = !all; draw(); (all ? $('body').querySelectorAll('[data-no]')[5] : $('all')).focus(); }
+  });
+  $('back').onclick = () => { $('page').hidden = true; $('card').hidden = false; ui.settle($('card')); (document.querySelector(`[data-no="${$('page').dataset.from}"]`) || $('new')).focus(); };
+  $('new').onclick = () => { if (ui.state === 'loading') return; if (ui.state === 'empty') ui.state = 'default'; rows.unshift({ no: rows[0].no + 1, w: 'New invoice', a: 0, paid: false, d: 30, on: T }); draw(); $('body').querySelector('[data-no]').focus(); ui.say('Draft invoice added at the top'); };
+</script>
+</body>
+</html>

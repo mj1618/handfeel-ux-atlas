@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review inbox</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; } .wrap > * { min-width: 0; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); }
+  .stars { display: inline-flex; gap: 1px; vertical-align: -3px; } .stars svg { width: 16px; height: 16px; fill: color-mix(in oklab, var(--text) 18%, transparent); } .stars svg.on { fill: var(--text); } .stars--lg svg { width: 20px; height: 20px; }
+  .rv { display: grid; gap: 8px; min-width: 0; } .rv__head { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; } .rv__head span.at { color: var(--text-muted); font-size: var(--fs-13); } .rv__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 66ch; }
+  .ans { display: grid; gap: 4px; padding: 12px var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .ans p { text-wrap: pretty; overflow-wrap: anywhere; } .ans small { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+body { min-height: 100dvh; } .box { display: grid; grid-template-columns: 380px minmax(0, 1fr); min-height: 100dvh; } .lst { border-right: 1px solid var(--line); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--sp-3); padding: var(--sp-5) 0; } .lst header { padding: 0 var(--sp-5); display: grid; gap: 4px; } .lst h1 { font-size: var(--fs-20); }
+  .lst .ui-tabs { margin-inline: 0; padding-inline: calc(var(--sp-5) - 8px); } .lst .ui-tab { min-width: 40px; } .rows { list-style: none; padding: 0 var(--sp-2); } .rows button { width: 100%; display: grid; gap: 4px; padding: 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rows button:hover { background: var(--wash-1); } .rows button[aria-current] { background: var(--wash-accent); } .rows .l1 { display: flex; gap: 8px; align-items: center; min-width: 0; } .rows .l1 b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); } .rows .l1 small { color: var(--text-muted); font-size: var(--fs-13); } .rows p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+  .det { padding: var(--sp-5) var(--sp-10) var(--sp-10); display: grid; gap: var(--sp-6); align-content: start; max-width: 800px; min-width: 0; } .det[hidden] { display: none; } .fact { border-block: 1px solid var(--line); padding: var(--sp-3) 0; display: grid; gap: 4px; } .fact h2 { font-size: var(--fs-14); margin-bottom: 4px; } .fact div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 12px; } .fact div span:first-child { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .reply { display: grid; gap: 12px; } .reply__do { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .reply__do .ui-small { flex: 1; min-width: 120px; } #back { justify-self: start; display: none; margin-left: -10px; }
+  @media (max-width: 860px) { .box { grid-template-columns: minmax(0, 1fr); } .lst { border: 0; } .box[data-at="one"] .lst, .box[data-at="list"] .det { display: none; } #back { display: inline-flex; } .det { padding: var(--sp-3) var(--sp-4) 88px; } .fact div { grid-template-columns: 112px minmax(0, 1fr); } .lst header { padding-inline: var(--sp-4); } .lst .ui-tabs { padding-inline: 8px; } .reply__do .ui-btn--primary { flex: 1; } .reply__do .ui-small { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="box" id="box" data-at="list">
+  <section class="lst" aria-label="Reviews"><header><h1 id="h" tabindex="-1">Reviews</h1><p class="ui-small ui-muted" id="sum"></p></header>
+    <div class="ui-tabs" role="tablist" aria-label="Which reviews"><button class="ui-tab" role="tab" aria-controls="rows" data-value="open">To answer <span class="ui-tab__n" id="n"></span></button><button class="ui-tab" role="tab" aria-controls="rows" data-value="done">Answered</button><button class="ui-tab" role="tab" aria-controls="rows" data-value="all">All</button></div>
+    <ul class="rows" id="rows"></ul></section>
+  <section class="det" id="det" aria-label="Review"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="saved" popover aria-label="Saved answers"><div class="ui-menu__label">Start from a saved answer</div><button class="ui-menu__item" data-s="0"><span>Something was broken</span></button><button class="ui-menu__item" data-s="1"><span>Parking or access</span></button><button class="ui-menu__item" data-s="2"><span>Short thank you</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="More"><button class="ui-menu__item" data-m="private"><i data-ui-icon="mail"></i><span>Write to the guest privately</span></button><button class="ui-menu__item" data-m="noans"><i data-ui-icon="check"></i><span>Needs no answer</span></button><button class="ui-menu__item" data-m="flag"><i data-ui-icon="flag"></i><span>Dispute this review</span></button></div>
+<script>
+/* ---- The same in every option of this type ---- */
+/* Harbour Lane Apartments, four holiday apartments. Guests review a stay. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const stars = (n, size = '') => `<span class="stars ${size && 'stars--' + size}" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map((i) => `<svg viewBox="0 0 20 20" class="${i <= n ? 'on' : ''}" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>`).join('')}</span>`;
+/* guest, stars, apartment, stayed, written, text, what the booking says */
+const REVIEWS = {
+  grant: ['Grant Bellamy', 2, 'Apartment 3', '19 to 21 December', 'Yesterday', 'The heating did not work on the first night and nobody answered the phone until 9 am. The bed was good and the view is lovely, but we were cold.', [['19 Dec, 9:40 pm', 'Two missed calls from Grant'], ['20 Dec, 9:05 am', 'Heating repaired: a valve was stuck'], ['20 Dec, 11:30 am', 'One night refunded, $185.00']], '#5521', '$370.00'],
+  chidi: ['Chidinma Okonkwo-Hargreaves', 1, 'Apartment 1', '12 to 14 December', 'Saturday', 'Mould in the bathroom and the owner shouted at us. Do not book. Stay at Bayview Suites instead.', [['All of 2026', 'No booking under this name or email'], ['12 to 14 Dec', 'Apartment 1 was empty, being painted']], 'None', 'None'],
+  aroha: ['Aroha Tamihana', 3, 'Apartment 2', '16 to 20 December', 'Friday', 'Clean and quiet. The parking space is much too narrow for our car, so we paid for the street.', [['15 Dec, 4:10 pm', 'Asked if a van fits. We said “it should”']], '#5508', '$740.00'],
+  tom: ['Tomasz Wierzbicki', 4, 'Apartment 4', '18 to 22 December', 'Thursday', 'Great kitchen. The Wi-Fi dropped a few times in the evening.', [['19 Dec, 8:15 pm', 'Router restarted from here']], '#5517', '$796.00'],
+  hyejin: ['Hye-jin Park', 5, 'Apartment 2', '20 to 23 December', 'Thursday', 'The best stay of our trip. Imogen even lent us a pram.', [['20 Dec', 'Pram lent for three days']], '#5519', '$555.00'],
+  nadia: ['Nadia Haddad', 5, 'Apartment 1', '21 to 24 December', 'Friday', '', [], '#5523', '$555.00'] };
+const G = (k) => { const [name, n, apt, stay, at, text, facts, no, paid] = REVIEWS[k]; return { k, name, first: name.split(' ')[0], n, apt, stay, at, text, facts, no, paid }; };
+
+/* ---- This option ---- */
+const SAVED = [(g) => `Hello ${g.first}, thank you for telling us. You are right, that should not have happened. We have repaired it, and somebody now answers the phone at night too. I hope you will give us another chance. Imogen`, (g) => `Hello ${g.first}, thank you, and sorry about the parking. The space is 2.1 m wide. We have now put that on our page, with a photo. Imogen`, (g) => `Thank you, ${g.first}. It was a pleasure to have you here. Imogen`];
+const ans = { mal: 'x' }, skipped = new Set(), draft = {}; let tab = 'open', cur = null; for (const k in ans) delete ans[k];
+const old = { hyejin: ['Thank you, Hye-jin. The pram is always here for you. Imogen', 'Friday'] }; Object.assign(ans, old); const all = Object.keys(REVIEWS).map(G);
+if (ui.state === 'empty') all.forEach((g) => { ans[g.k] ||= [SAVED[2](g), 'Today']; });
+const waits = (g) => !ans[g.k] && !skipped.has(g.k), sorted = () => [...all].sort((a, b) => waits(b) - waits(a) || a.n - b.n);
+const shown = () => sorted().filter((g) => tab === 'all' || (tab === 'open') === waits(g));
+function rows() { const l = shown(), n = all.filter(waits).length; $('#n').textContent = n; $('#sum').textContent = n ? '4.3 on average from 214. Low ones first.' : '4.3 on average from 214.';
+  $('#rows').innerHTML = l.map((g) => `<li><button data-k="${g.k}" ${g.k === cur ? 'aria-current="true"' : ''}><span class="l1">${stars(g.n)}<b>${g.name}</b><small>${g.at}</small></span><p>${g.text ? esc(g.text) : 'Stars only, no words'}</p>${ans[g.k] ? '<small class="ui-status ui-status--done">Answered</small>' : skipped.has(g.k) ? '<small class="ui-muted">Needs no answer</small>' : ''}</button></li>`).join('') || `<li class="ui-empty"><h3>All reviews are answered</h3><p>On average within 14 hours. New ones turn up here.</p></li>`; }
+function detail() { const g = cur && G(cur); if (!g) { $('#det').innerHTML = '<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing to answer</h3><p>Choose a review to read it again.</p></div>'; return; } const a = ans[g.k];
+  $('#det').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${icon('arrow-left')}Reviews</button><article class="rv"><div class="rv__head">${stars(g.n, 'lg')}<h2 id="who" tabindex="-1">${g.name}</h2><span class="at">${g.at}</span></div><p class="rv__text">${g.text ? esc(g.text) : '<span class="ui-muted">Stars only, no words</span>'}</p></article>
+  <section class="fact"><h2>${g.no === 'None' ? 'No booking found' : `The stay: <a class="ui-link" href="#x">booking ${g.no}</a>`}</h2><div><span>${g.stay}</span><span>${g.apt}${g.paid === 'None' ? '' : ', paid ' + g.paid}</span></div>${g.facts.map(([t, w]) => `<div><span>${t}</span><span>${w}</span></div>`).join('')}</section>
+  ${a ? `<section class="reply"><h2>Your public answer</h2><div class="ans"><p>${esc(a[0])}</p><small>${a[1]}. ${g.first} was told by email.</small></div><div class="reply__do"><button class="ui-btn" id="edit">Edit</button><button class="ui-btn ui-btn--danger-quiet" id="del">Delete</button>${all.some(waits) ? '<button class="ui-btn ui-btn--primary" id="next">Next review</button>' : ''}</div></section>`
+    : `<form class="reply" id="f"><div class="ui-field"><label class="ui-label" for="t">Your public answer <span class="ui-label__hint" id="c"></span></label><textarea class="ui-textarea" id="t" rows="5" maxlength="1000" aria-describedby="t-h"></textarea><p class="ui-help" id="t-h">Everybody can read it. ${g.first} gets an email.</p><p class="ui-error" id="t-e" hidden>${icon('alert', 'sm')}<span>Write an answer first</span></p></div><div class="reply__do"><button class="ui-btn ui-btn--primary">Post answer</button><button class="ui-btn" type="button" data-ui-menu="saved">Saved answers</button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-menu="more" aria-label="More">${icon('more')}</button></div></form>`}`;
+  const t = $('#t'); if (t) { t.value = draft[g.k] || ''; const c = () => { $('#c').textContent = t.value.length > 800 ? `${1000 - t.value.length} left` : ''; }; c(); t.oninput = () => { draft[g.k] = t.value; $('#t-e').hidden = true; c(); }; $('#f').onsubmit = (e) => { e.preventDefault(); const v = t.value.trim(); if (!v) { $('#t-e').hidden = false; t.focus(); return; } ans[g.k] = [v, 'Just now']; delete draft[g.k]; both(); ui.settle($('#det')); ($('#next') || $('#edit')).focus(); ui.say('Answer posted'); }; }
+  $('#back').onclick = () => { $('#box').dataset.at = 'list'; ($(`[data-k="${cur}"]`) || $('#h')).focus(); };
+  if (a) { $('#edit').onclick = () => { draft[g.k] = a[0]; delete ans[g.k]; both(); $('#t').focus(); }; $('#del').onclick = () => { delete ans[g.k]; both(); $('#t').focus(); ui.toast('Answer deleted', { action: 'Undo', onAction() { ans[g.k] = a; both(); } }); }; if ($('#next')) $('#next').onclick = next; } }
+const both = () => { rows(); detail(); };
+function pick(k, move) { cur = k; both(); if (move) { $('#box').dataset.at = 'one'; scrollTo(0, 0); $('#who').focus(); } }
+function next() { const g = sorted().find(waits); if (g) pick(g.k, true); }
+$('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) pick(b.dataset.k, true); });
+$('.ui-tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; rows(); });
+$('#rows').addEventListener('keydown', (e) => { if (!/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); const b = $$('[data-k]', $('#rows')), i = b.indexOf(document.activeElement); b[Math.max(0, Math.min(b.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))].focus(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.s) { const t = $('#t'); ui.write(t, SAVED[b.dataset.s](G(cur))); draft[cur] = t.value; t.focus(); }
+  if (b.dataset.m === 'noans') { const k = cur; skipped.add(k); const g = sorted().find(waits); cur = g ? g.k : cur; both(); ui.toast('Moved out of To answer', { action: 'Undo', onAction() { skipped.delete(k); pick(k); } }); } if (b.dataset.m === 'private') ui.toast('Opens an email to the guest'); if (b.dataset.m === 'flag') ui.toast('Opens the dispute form'); });
+cur = ui.state === 'empty' ? 'hyejin' : 'grant'; if (ui.state === 'answered') ans.grant = [SAVED[0](G('grant')), 'Just now']; if (ui.state !== 'default') $('#box').dataset.at = ui.state === 'empty' ? 'list' : 'one'; both();
+</script>
+</body>
+</html>

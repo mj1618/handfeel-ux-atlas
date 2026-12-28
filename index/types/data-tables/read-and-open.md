@@ -93,7 +93,7 @@ No header and no columns. Each row is a list item: name with the price at the ri
 - [Two-line list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/two-line-rows.md) in Lists and feeds: A name, a quiet second line and a fact at the end. Press the row to open it.
 - [Simple list with search and filters](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/simple-list-with-search-and-filters.md) in List pages (index pages): A search box, one Filter button and plain rows. Nothing to set up.
 - Alternative to [Status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/quiet-dot-and-word.md) in Status badges: A small coloured label, or a dot and a word, that says what state something is in.
-- Alternative to [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- Alternative to [One card with rows](https://mj1618.github.io/handfeel-ui-library/index/types/cards/list-in-one-card.md) in Cards and containers: Many items share one card, with a thin line between the rows.
 
 ## Tested by agents, not by people
 

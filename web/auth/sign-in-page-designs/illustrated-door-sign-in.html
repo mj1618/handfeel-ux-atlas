@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Commonstair</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* One brick-red house on flat lilac, drawn in one projection. The form is the way up: each answer is a flight of stairs. */
+  :root {
+    color-scheme: light;
+    --sky: #cbbce4; --moon: #dfd4f0; --yard: #b3a0d3; --plum: #2c1236; --plum-soft: #4b2d57; --brick: #a83246; --brick-deep: #7c2138; --cream: #fff0d8; --white: #fffaf2; --leaf: #0f5b4b;
+    --head: Futura, Jost, "Century Gothic", "URW Gothic", "Avenir Next", "Trebuchet MS", "DejaVu Sans", sans-serif;
+    --prose: "Avenir Next", Avenir, Jost, "Segoe UI", "Noto Sans", "Trebuchet MS", sans-serif;
+  }
+  html { background: var(--brick-deep); overflow-x: clip; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; background: var(--sky); color: var(--plum); font: 500 18px/27px var(--prose); overflow-x: clip; }
+  h1, h2, p, ul { margin: 0; padding: 0; } ul { list-style: none; } a { color: inherit; } [hidden] { display: none !important; } button, input { font: inherit; color: inherit; } button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; border-radius: 2px; }
+  .plainlink { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; } .plainlink:hover, .foot a:hover { text-decoration-thickness: 3px; }
+
+  main { position: relative; overflow: hidden; min-height: 690px; box-sizing: border-box; padding: 26px clamp(20px, 5.2vw, 84px) 22px; display: flex; flex-direction: column; }
+  #scene { position: absolute; inset: 0; } #scene svg { display: block; width: 100%; height: 100%; }
+  .brand { position: relative; display: flex; align-items: center; gap: 12px; font: 700 23px/1.2 var(--head); letter-spacing: -.015em; } .brand svg { width: 34px; height: 34px; }
+  .way { position: relative; width: min(404px, 100%); margin-block: auto; padding-top: 14px; }
+  h1 { font: 700 clamp(56px, 6.3vw, 92px)/.9 var(--head); letter-spacing: -.045em; margin-left: -.04em; } h1:focus, h2:focus { outline: 0; }
+  .lead { margin: 18px 0 24px; text-wrap: pretty; }
+  form { display: grid; gap: 15px; }
+  label.name { display: block; margin-bottom: 5px; font: 700 17px/22px var(--head); }
+  .box { width: 100%; box-sizing: border-box; min-height: 52px; padding: 8px 16px; border: 0; border-bottom: 5px solid var(--plum); border-radius: 2px 2px 0 0; background: var(--white); font-size: 19px; } .box:focus { outline: 3px solid var(--plum); outline-offset: 0; } .box[aria-invalid] { border-bottom-color: var(--brick); background: #fff; }
+  .box:-webkit-autofill { box-shadow: 0 0 0 99px var(--white) inset; }
+  .pw { position: relative; } .pw .box { padding-right: 88px; } .pw button { position: absolute; right: 4px; top: 1px; bottom: 6px; padding: 0 13px; border: 0; background: none; font: 700 16px var(--head); text-decoration: underline; text-underline-offset: 3px; }
+  .err { width: fit-content; box-sizing: border-box; padding: 7px 16px 8px; background: var(--brick); color: #fff; font-size: 17px; line-height: 23px; font-weight: 600; } .err:empty { display: none; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; font-size: 17px; } .keep { display: flex; align-items: center; gap: 9px; cursor: pointer; } .keep input { width: 21px; height: 21px; margin: 0; accent-color: var(--plum); }
+  .btn { min-height: 58px; padding: 8px 24px; border: 0; border-radius: 2px; background: var(--leaf); color: #fff; font: 700 20px/24px var(--head); } .btn:hover { background: #0a4438; } .btn[aria-busy=true], .btn[aria-disabled=true] { background: var(--plum-soft); cursor: default; }
+  .btn--two { padding-inline: 12px; font-size: 18px; background: none; color: var(--plum); box-shadow: inset 0 0 0 2.5px var(--plum); } .btn--two:hover { background: var(--moon); }
+  .acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .foot { margin-top: 16px; font-size: 17px; }
+  #sent, #inside { position: relative; } h2 { font: 700 clamp(40px, 4.2vw, 58px)/1 var(--head); letter-spacing: -.035em; } #sent p { margin: 16px 0; } #sent b { overflow-wrap: anywhere; }
+  .board { margin: 22px 0 0; border-top: 5px solid var(--plum); } .board li { padding: 14px 0 15px; border-bottom: 1.5px solid var(--plum); } .board b { display: block; font: 700 21px/27px var(--head); } .board .btn { margin-top: 10px; min-height: 48px; font-size: 18px; }
+
+  /* The footer is the bottom step of the same stair */
+  footer { position: relative; background: var(--brick-deep); color: var(--cream); border-top: 20px solid var(--cream); padding: 18px clamp(20px, 5.2vw, 84px) 22px; display: flex; flex-wrap: wrap; gap: 4px 30px; font-size: 17px; } footer :focus-visible { outline-color: var(--cream); } footer span { margin-left: auto; }
+  #why { max-width: 410px; margin: auto; padding: 28px; border: 0; background: var(--white); color: var(--plum); border-bottom: 10px solid var(--brick); } #why::backdrop { background: rgb(44 18 54 / .55); } #why h2 { font-size: 30px; line-height: 34px; } #why p { margin: 12px 0 20px; }
+
+  @media (max-width: 1079px) {
+    main { padding: 18px 20px 40px; } .brand { font-size: 20px; gap: 9px; } .brand svg { width: 28px; height: 28px; } .btn--two { font-size: 17px; padding-inline: 8px; } .way { padding-top: 0; margin: 332px auto 0; width: min(480px, 100%); } #scene { inset: 0 0 auto; height: 372px; } h1 { font-size: clamp(54px, 17vw, 76px); } .lead { margin: 12px 0 20px; }
+    .plainlink, .foot a, footer a { min-height: 44px; display: inline-flex; align-items: center; } .keep { min-height: 44px; } footer { gap: 0 26px; } footer span { margin: 6px 0 0; width: 100%; }
+  }
+  body:has(#door[hidden]) #demo { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <div id="scene" role="img" aria-label="A tall red house on a lilac ground. Two flights of outside stairs lead up to a green door, and somebody in a yellow coat waits at the bottom."></div>
+  <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M0 34V25h9v-8h9V9h8V0h8v34z" fill="#a83246"/><path d="M0 25h9v-8h9V9h8V0h8v4h-4v9h-8v8h-9v8H0z" fill="#fff0d8"/></svg>Commonstair</div>
+  <div class="way">
+    <div id="door">
+      <h1 id="hello">Come on&nbsp;up.</h1>
+      <p class="lead" id="lead">Sign in to 48 Tilney Street: the laundry, the parcels and who has the ladder.</p>
+      <form id="form" novalidate>
+        <div><label class="name" for="email">Email</label><input class="box" id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="email-e"><p class="err" id="email-e"></p></div>
+        <div><label class="name" for="password">Password</label><div class="pw"><input class="box" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-e"><button type="button" id="show" aria-pressed="false" aria-label="Show password">Show</button></div><p class="err" id="password-e"></p></div>
+        <div class="row"><label class="keep"><input type="checkbox" id="keep" checked>Keep me signed in</label><button type="button" class="plainlink" id="forgot">Forgot password?</button></div>
+        <div class="acts"><button class="btn" id="go">Sign in</button><button type="button" class="btn btn--two" id="link">Email me a link</button></div>
+      </form>
+      <p class="foot">Just moved in? <a href="mailto:hello@commonstair.example?subject=I%20just%20moved%20in">Ask for your key</a></p>
+    </div>
+    <div id="sent" hidden></div>
+    <div id="inside" hidden></div>
+  </div>
+</main>
+<footer><a href="tel:+61355500148">Caretaker (03) 5550 0148</a><a href="mailto:help@commonstair.example">Help</a><button type="button" class="plainlink" id="priv">Privacy</button><button type="button" class="plainlink" id="demo">Fill in the demo account</button><span>Mind the third step.</span></footer>
+<dialog id="why" aria-labelledby="why-t"><h2 id="why-t">What the neighbours see</h2><p>Your first name, your floor and what you put on the board. Not your email, and not when you come and go.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape, still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---- The house. x runs down to the right, y down to the left, z up. One unit is one step wide. ---- */
+  const U = 42, A = Math.cos(Math.PI / 6), at = (x, y, z) => [(x - y) * A * U, ((x + y) / 2 - z) * U], n = (v) => v.toFixed(1);
+  const path = (pts) => `M${pts.map((p) => at(...p).map(n).join(' ')).join('L')}Z`;
+  const face = (pts, fill, more = '') => `<path d="${path(pts)}" fill="${fill}" ${more}/>`;
+  const RED = ['#f9bd9f', 'url(#lit)', 'url(#shade)'], CREAM = ['#fff0d8', '#f2c9a4', '#cf8f86'];
+  const box = (x, y, z, w, d, h, [t, l, r]) => face([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], l) + face([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], r) + face([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], t);
+  /** An arch or a plain opening on a wall: on = 'y' faces the reader's left, 'x' the right. */
+  const hole = (on, c, a, z, w, h, round = true) => { const p = (u, v) => (on === 'y' ? [a + u, c, z + v] : [c, a - u, z + v]), pts = [p(0, 0)]; if (round) for (let i = 0; i <= 14; i++) { const t = Math.PI * (1 - i / 14); pts.push(p(w / 2 + Math.cos(t) * w / 2, h - w / 2 + Math.sin(t) * w / 2)); } else pts.push(p(0, h), p(w, h)); pts.push(p(w, 0)); return pts; };
+  function pane(on, c, a, z, w, h, o = {}) {
+    const lit = o.lit, sill = on === 'y' ? box(a - .12, c, z - .14, w + .24, .22, .14, CREAM) : box(c, a - w - .12, z - .14, .22, w + .24, .14, CREAM), off = .16;
+    const inner = hole(on, c, a, z, w, h, o.round !== false).map(([x, y, q]) => (on === 'y' ? [Math.min(a + w, x + off), y, q] : [x, y - off < a - w ? a - w : y - off, q]));
+    const m = on === 'y' ? [[a + w / 2, c, z], [a + w / 2, c, z + h]] : [[c, a - w / 2, z], [c, a - w / 2, z + h]], k = on === 'y' ? [[a, c, z + h * .5], [a + w, c, z + h * .5]] : [[c, a, z + h * .5], [c, a - w, z + h * .5]];
+    return face(hole(on, c, a, z, w, h, o.round !== false), on === 'y' ? '#8f2a40' : '#5d1730') + `<path class="glass" ${o.id ? `id="${o.id}"` : ''} d="${path(inner)}" fill="${lit ? '#ffd675' : on === 'y' ? '#54305f' : '#3b1c48'}"/>${o.in ?? ''}<path d="${path(m)}${path(k)}" stroke="#fff0d8" stroke-width="2.6" fill="none"/>${sill}`;
+  }
+  const tree = (x, y, z, h, w = .62) => { const [a, b] = at(x, y, z), H = h * U, W = w * U; return `<ellipse cx="${n(a + 5)}" cy="${n(b + 2)}" rx="${n(W * .9)}" ry="${n(W * .42)}" fill="#2c1236" opacity=".2"/><path d="M${n(a)} ${n(b - H)}C${n(a + W * .75)} ${n(b - H * .62)} ${n(a + W)} ${n(b - H * .3)} ${n(a + W * .62)} ${n(b - 4)}Q${n(a)} ${n(b + W * .32)} ${n(a - W * .62)} ${n(b - 4)}C${n(a - W)} ${n(b - H * .3)} ${n(a - W * .75)} ${n(b - H * .62)} ${n(a)} ${n(b - H)}Z" fill="#1d7a62"/><path d="M${n(a)} ${n(b - H)}C${n(a + W * .75)} ${n(b - H * .62)} ${n(a + W)} ${n(b - H * .3)} ${n(a + W * .62)} ${n(b - 4)}Q${n(a + W * .3)} ${n(b + W * .14)} ${n(a + W * .06)} ${n(b + W * .16)}C${n(a + W * .4)} ${n(b - H * .3)} ${n(a + W * .2)} ${n(b - H * .7)} ${n(a)} ${n(b - H)}Z" fill="#0f5b4b"/>`; };
+  const pot = (x, y, z, s = 1, kind = 0) => { const [a, b] = at(x, y, z), k = 15 * s; const leaves = kind === 1 ? [-60, -35, -12, 12, 35, 60].map((d, i) => `<path d="M0 0Q${k * .5} ${-k * .9} 0 ${-k * (2.1 + (i % 2) * .4)}Q${-k * .5} ${-k * .9} 0 0" transform="translate(${n(a)} ${n(b - k)}) rotate(${d})" fill="${i % 2 ? '#1d7a62' : '#0f5b4b'}"/>`).join('') : `<circle cx="${n(a)}" cy="${n(b - k * 1.9)}" r="${n(k * 1.05)}" fill="#1d7a62"/><path d="M${n(a)} ${n(b - k * 2.95)}a${n(k * 1.05)} ${n(k * 1.05)} 0 0 1 0 ${n(k * 2.1)}a${n(k * 1.5)} ${n(k * 1.5)} 0 0 0 0 ${n(-k * 2.1)}" fill="#0f5b4b"/>${[[-.5, 2.1], [.1, 2.5], [-.1, 1.5], [.55, 1.7]].map(([u, v]) => `<circle cx="${n(a + u * k)}" cy="${n(b - v * k)}" r="${n(k * .17)}" fill="#ffd98a"/>`).join('')}`;
+    return leaves + `<path d="M${n(a - k * .75)} ${n(b - k)}h${n(k * 1.5)}l${n(-k * .25)} ${n(k * 1.05)}q${n(-k * .5)} ${n(k * .25)} ${n(-k)} 0z" fill="#efa93c"/><path d="M${n(a + k * .1)} ${n(b - k)}h${n(k * .65)}l${n(-k * .25)} ${n(k * 1.05)}q${n(-k * .2)} ${n(k * .15)} ${n(-k * .45)} ${n(k * .13)}z" fill="#c27a2c"/>`; };
+  const letter = (t, x, z, y, size, fill) => { const [a, b] = at(x, y, z); return `<text transform="matrix(${A} .5 0 1 ${n(a)} ${n(b)})" font-family="Futura, Jost, 'Century Gothic', 'URW Gothic', sans-serif" font-weight="700" font-size="${size}" letter-spacing="-3" fill="${fill}">${t}</text>`; };
+
+  const S = .58, S1 = .8, F1 = 5, F2 = 6, Z1 = F1 * S1, Z2 = Z1 + F2 * S; // two flights
+  function house() {
+    let o = '';
+    const grad = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+    o += `<defs>${grad('lit', '#ef7552', '#dc5743')}${grad('shade', '#b03649', '#7c2138')}</defs>`;
+    // yard, a slab on the lilac
+    o += box(0, -30, -.55, 30, 38.4, .55, ['#b3a0d3', '#927cb8', '#75609c']) + face([[1.05, 8.2, 0], [5.8, 8.2, 0], [5.8, 3.4, 0], [3.6, 3.4, 0]], '#75609c', 'opacity=".45"');
+    o += tree(.8, -2.3, 0, 5.4, .8) + tree(1.9, .3, 0, 4, .7) + tree(.8, 2.6, 0, 4.9, .75);
+    // main house
+    const T = 12.2; o += box(3, -6.4, 0, 9.4, 6.4, T, RED);
+    for (let z = 1; z < T; z += .9) for (let x = 3.3 + (z * 7 % 2); x < 12; x += 2.7) o += `<path d="${path([[x, 0, z], [x + .5, 0, z]])}" stroke="#c84638" stroke-width="2.4" opacity=".5"/>`;
+    o += pane('y', 0, 3.55, 1.2, 1.05, 2) + pane('y', 0, 3.55, 4.7, 1.05, 2, { id: 'w1' }) + pane('y', 0, 3.55, 8.4, 1.05, 2, { id: 'w4' });
+    o += letter('48', 8.95, 1.02 + 7.9, 0, 88, '#fff0d8');
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) o += pane('x', 12.4, -.75 - j * 1.9, 1.5 + i * 3.4, 1.05, 2, { lit: (i === 2 && j === 1) || (i === 1 && j === 0) });
+    // roof: parapet, stair head, washing
+    o += box(2.8, -6.6, T, 9.8, .3, .45, CREAM) + box(2.8, -6.3, T, .3, 6.1, .45, CREAM);
+    o += box(4, -5.4, T, 2.6, 2.4, 2.1, RED) + face(hole('y', -3, 4.8, T, 1, 1.5), '#8f2a40') + box(3.85, -5.55, T + 2.1, 2.9, 2.7, .2, CREAM);
+    const post = (x, y) => { const [a, b] = at(x, y, T), [, d] = at(x, y, T + 2); return `<path d="M${n(a)} ${n(b)}V${n(d)}" stroke="#2c1236" stroke-width="4" stroke-linecap="round"/>`; }; const [l0, l1] = at(7.3, -2.6, T + 1.9), [r0, r1] = at(11.6, -2.6, T + 1.9);
+    o += post(7.3, -2.6) + post(11.6, -2.6) + `<path d="M${n(l0)} ${n(l1)}Q${n((l0 + r0) / 2)} ${n((l1 + r1) / 2 + 16)} ${n(r0)} ${n(r1)}" fill="none" stroke="#2c1236" stroke-width="1.8"/>`;
+    [[.12, '#fffaf2', 0], [.34, '#0f5b4b', 1], [.56, '#ffd675', 0], [.78, '#fffaf2', 1]].forEach(([t, c, kind], i) => { const x = l0 + (r0 - l0) * t, y = l1 + (r1 - l1) * t + 32 * t * (1 - t); o += `<g class="wash" style="animation-delay:${-i * .7}s;transform-origin:${n(x)}px ${n(y)}px"><path transform="translate(${n(x)} ${n(y)}) skewY(27)" d="${kind ? 'M-12 0H12L20 11 13 15 11 11V34H-11V11L-13 15-20 11Z' : 'M-13 0H13V38H-13Z'}" fill="${c}"/></g>`; });
+    o += box(2.8, -.3, T, 9.8, .3, .45, CREAM) + box(12.1, -6.6, T, .5, 6.6, .45, CREAM) + pot(4, -.75, T + .3, 1.2, 1) + pot(5.1, -.75, T + .3, 1) + pot(10.9, -.75, T + .3, 1.1, 1);
+    // the door
+    const dx = 6.15, dw = 1.5, dh = 2.6; o += face(hole('y', 0, dx - .22, Z2, dw + .44, dh + .24), '#fff0d8') + `<path id="gap" d="${path(hole('y', 0, dx, Z2, dw, dh))}" fill="#5d1730"/><g id="leaf"></g>`;
+    { const [a, b] = at(dx - .75, 0, Z2 + 2.15); o += `<path d="M${n(a)} ${n(b - 12)}v8" stroke="#2c1236" stroke-width="3"/><circle id="lamp" cx="${n(a)}" cy="${n(b + 3)}" r="8" fill="#fff0d8"/>`; }
+    o += pane('y', 0, 5.95, Z2 + 3.3, 1.9, 1.2, { round: false, id: 'w3', in: `<g id="peek" clip-path="url(#pc)"></g>` }); o = o.replace('</defs>', `<clipPath id="pc"><path d="${path(hole('y', 0, 5.95, Z2 + 3.3, 1.9, 1.2, false))}"/></clipPath></defs>`);
+    // stair to the roof side, along the wall
+    for (let i = 0; i < 4; i++) o += box(8.3 + i * .8, 0, Z2 - .5 + i * .32 - .3, .8, 1.15, .62, CREAM); o += box(11.5, 0, Z2 + .45, 1.7, 1.15, .32, CREAM) + pot(12.4, .6, Z2 + .77, 1.05);
+    // top landing and second flight, back to front
+    o += box(5.5, 0, 0, 2.8, 1.3, Z2, [CREAM[0], RED[1], RED[2]]) + `<path id="spill" d="${path([[dx, 0, Z2], [dx + dw, 0, Z2], [dx + dw + .15, 1.3, Z2], [dx - .4, 1.3, Z2]])}" fill="#ffd675" opacity="0"/>` + pot(7.95, .55, Z2, .95, 1);
+    for (let i = F2 - 1; i >= 0; i--) o += box(5.8, 1.3 + (F2 - 1 - i) * .8, 0, 2.2, .8, Z1 + (i + .0) * S + .001, [CREAM[0], i % 2 ? '#ee9d78' : '#ef9470', RED[2]]);
+    const y1 = 1.3 + F2 * .8; // = 6.1
+    o += face(hole('x', 8, 4.9, 0, 1.7, 3), '#4a1230') + face(hole('x', 8, 2.7, 0, 1.2, 4.6), '#4a1230');
+    // first flight
+    for (let i = 0; i < F1; i++) o += box(5.8 - (F1 - i) * .95, y1, 0, .95, 2.1, (i + .5) * S1, [CREAM[0], RED[1], RED[2]]);
+    // first landing
+    o += box(5.8, y1, 0, 2.2, 2.1, Z1, [CREAM[0], RED[1], RED[2]]) + face(hole('y', y1 + 2.1, 6.25, 0, 1.3, 2.5), '#8f2a40') + face(hole('x', 8, y1 + 1.6, .9, 1.1, 1.5), '#5d1730');
+    o += pot(7.55, y1 + 1.7, Z1, 1.05);
+    // wash house in front, with a garden on its roof
+    o += box(10, 3, 0, 5.4, 5, 3.1, ['#4fa283', '#1d7a62', '#0f5b4b']) + box(9.85, 2.85, 3.1, 5.7, .3, .4, CREAM) + box(9.85, 3.15, 3.1, .3, 4.6, .4, CREAM);
+    o += tree(11, 4.1, 3.1, 2.5, .5) + pot(12.2, 3.9, 3.1, 1.2, 1) + pot(13.4, 3.9, 3.1, 1.2) + tree(14.6, 4.2, 3.1, 3, .55) + box(9.85, 7.75, 3.1, 5.7, .3, .4, CREAM) + box(15.25, 3.15, 3.1, .3, 4.6, .4, CREAM);
+    for (let i = 0; i < 2; i++) { const [a, b] = at(11.5 + i * 2.1, 8.05, 1.55); o += `<g transform="matrix(${A} .5 0 1 ${n(a)} ${n(b)})"><rect x="-34" y="-37" width="68" height="74" rx="5" fill="#fff0d8"/><circle r="22" fill="#2c1236"/><circle r="15" fill="${i ? '#54305f' : '#cbbce4'}"/>${i ? '' : '<path d="M-12 3q6-6 12 0t12 0v4a15 15 0 0 1-24 3z" fill="#fffaf2"/>'}<circle cx="24" cy="-29" r="3.4" fill="#e8694a"/></g>`; }
+    { const [a, b] = at(9.98, 5.3, 3.5); o += `<g transform="translate(${n(a)} ${n(b)})"><path d="M-13 0C-15-15-9-24-2-25L-3-34 3-30H9L15-34 14-25C19-18 13-13 11-12L13 0Z" fill="#2c1236"/><path d="M-12-2C-26 2-26 12-19 17" fill="none" stroke="#2c1236" stroke-width="5" stroke-linecap="round"/><circle cx="4" cy="-23" r="1.6" fill="#ffd675"/><circle cx="10" cy="-23" r="1.6" fill="#ffd675"/></g>`; }
+    return o + '<g id="who"></g>';
+  }
+  const person = (step, wave) => `<ellipse cy="1" rx="17" ry="6" fill="#2c1236" opacity=".22"/><g><path d="M-5-26L${-5 - step * 6} -2h8L1-22 ${4 + step * 6} -2h8L8-26Z" fill="#2c1236"/><path d="M-12-22C-14-44-9-54 1-55 11-54 15-44 14-22Q1-17-12-22Z" fill="#ffc34d"/><path d="M3-55C11-54 15-44 14-22Q9-19.500 4-19.300 9-38 3-55Z" fill="#e39a2c"/><path d="M-4-54Q1-49 7-54L8-50Q1-45-5-50Z" fill="#a83246"/><circle cx="2" cy="-63" r="9" fill="#8a5236"/><path d="M-8-62C-10-76 4-79 10-72 13-68 11-65 10-66 5-70 0-68-3-66Q-3-58-7-56Q-11-59-8-62Z" fill="#2c1236"/><circle cx="-8" cy="-69" r="5" fill="#2c1236"/>${wave ? '<path d="M10-46Q22-52 21-66" fill="none" stroke="#e39a2c" stroke-width="7" stroke-linecap="round"/><circle cx="21" cy="-69" r="4" fill="#8a5236"/>' : '<path d="M8-46Q17-38 14-29" fill="none" stroke="#e39a2c" stroke-width="7" stroke-linecap="round"/><path d="M6-29h17l-2 18H8Z" fill="#fffaf2"/><path d="M10-29q1-12-2-15M14-29l5-16" stroke="#1d7a62" stroke-width="4" stroke-linecap="round"/>'}</g>`;
+  const peek = () => { const [a, b] = at(6.9, 0, Z2 + 3.3); return `<path d="M${n(a - 60)} ${n(b - 90)}h120v140h-120z" fill="#ffd675"/><g transform="translate(${n(a)} ${n(b - 2)})"><path d="M-22 12C-20-10-10-14 0-14S20-10 22 12Z" fill="#0f5b4b"/><circle cy="-24" r="12" fill="#e9b08c"/><path d="M-13-24C-14-40 14-40 13-24 8-32-6-33-13-24Z" fill="#fffaf2"/><circle cy="-38" r="6" fill="#fffaf2"/><circle cx="-5" cy="-23" r="4" fill="none" stroke="#2c1236" stroke-width="1.7"/><circle cx="5" cy="-23" r="4" fill="none" stroke="#2c1236" stroke-width="1.7"/></g>`; };
+  function leaf(t) { const x = 6.15, w = 1.5, h = 2.6, c = Math.cos(t), s = Math.sin(t), pts = hole('y', 0, x, Z2, w, h).map(([a, , z]) => [x + (a - x) * c, (a - x) * s, z]), k = (u, v) => [x + u * c, u * s, Z2 + v], q = (a, b, d, e) => face([k(a, b), k(d, b), k(d, e), k(a, e)], '#0f5b4b');
+    const [a, b] = at(...k(1.22, 1.2)); $('leaf').innerHTML = face(pts, t > .5 ? '#0f5b4b' : '#1d7a62') + (t < 1.4 ? q(.25, .3, .68, 1) + q(.84, .3, 1.27, 1) + q(.25, 1.2, .68, 1.85) + q(.84, 1.2, 1.1, 1.85) + `<circle cx="${n(a)}" cy="${n(b)}" r="4" fill="#ffd675"/>` : ''); $('gap').setAttribute('fill', t > .02 ? '#ffd675' : '#5d1730'); $('spill').setAttribute('opacity', Math.min(1, t)); }
+
+  /* ---- Where the visitor stands: 0 yard, 1 first landing, 2 at the door ---- */
+  const Y1 = 1.3 + F2 * .8, YM = Y1 + 1.05, stops = [[.42, YM, 0]]; for (let i = 0; i < F1; i++) stops.push([5.8 - (F1 - i) * .95 + .5, YM, (i + .5) * S1]); stops.push([6.9, YM, Z1]); const L1 = stops.length - 1; for (let i = 0; i < F2; i++) stops.push([6.9, 1.3 + (F2 - 1 - i) * .8 + .45, Z1 + i * S]); stops.push([6.9, .75, Z2]); const L2 = stops.length - 1;
+  let pos = 0, goal = 0, run = 0, wave = false;
+  function stand() { const i = Math.min(Math.floor(pos), L2 - 1), f = pos - i, a = stops[i], b = stops[i + 1], hop = Math.sin(f * Math.PI) * .22, p = at(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.max(a[2] + (b[2] - a[2]) * f, f > .3 ? b[2] : a[2]) + hop); $('who').setAttribute('transform', `translate(${n(p[0])} ${n(p[1])})`); $('who').innerHTML = person(Math.sin(f * Math.PI), wave); }
+  function walk(to) { goal = to; if (still.matches || !$('who')) { pos = to; $('who') && stand(); return Promise.resolve(); } cancelAnimationFrame(run); let last = performance.now(); return new Promise((done) => { const go = (t) => { const d = Math.min(.05, (t - last) / 1000) * 7.5; last = t; pos = pos < goal ? Math.min(goal, pos + d) : Math.max(goal, pos - d); stand(); if (pos !== goal) run = requestAnimationFrame(go); else done(); }; run = requestAnimationFrame(go); }); }
+  let ajar = 0; const swing = (to) => new Promise((done) => { if (still.matches) { ajar = to; leaf(to); done(); return; } const from = ajar, t0 = performance.now(), go = (t) => { const k = Math.min(1, (t - t0) / 650); ajar = from + (to - from) * (1 - (1 - k) ** 3); leaf(ajar); k < 1 ? requestAnimationFrame(go) : done(); }; requestAnimationFrame(go); });
+  const lights = (n) => ['w1', 'w4', 'w3'].forEach((id, i) => $(id)?.setAttribute('fill', i < n ? '#ffd675' : '#54305f'));
+  function lay() {
+    const el = $('scene'), W = el.clientWidth, H = el.clientHeight, sm = innerWidth < 1080, k = sm ? Math.max(.52, Math.min(.7, W / 720)) : Math.max(.86, Math.min(H / 735, 1.25)), ox = sm ? W * .5 - 28 : Math.max(W * .606, Math.max(20, Math.min(84, W * .052)) + 426 + 8.4 * A * U * k), oy = sm ? H * .7 : H * .645;
+    const svg = el.querySelector('svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); $('world').setAttribute('transform', `translate(${n(ox)} ${n(oy)}) scale(${n(k * 100) / 100})`); const m = $('moon'); m.setAttribute('cx', sm ? W * .3 : W * .56); m.setAttribute('cy', sm ? 130 : H * .3); m.setAttribute('r', sm ? 90 : Math.min(230, H * .28));
+  }
+  $('scene').innerHTML = `<svg aria-hidden="true"><circle id="moon" fill="#dfd4f0"/><g id="world">${house()}</g></svg>`; leaf(0); stand(); lay(); new ResizeObserver(lay).observe($('scene'));
+
+  /* ---- The form ---- */
+  const good = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); let tries = 0, rest = 0, inside = false;
+  const climb = () => { if (inside) return; const a = good($('email').value), b = a && $('password').value.length > 0; lights(b ? 2 : a ? 1 : 0); return walk(b ? L2 : a ? L1 : 0); };
+  const fail = (i, t) => { $(`${i.id}-e`).textContent = t; i.setAttribute('aria-invalid', true); i.focus({ preventScroll: innerWidth >= 1080 }); }, clear = (i) => { $(`${i.id}-e`).textContent = ''; i.removeAttribute('aria-invalid'); $('peek').innerHTML = ''; };
+  const address = () => { const i = $('email'), v = i.value = i.value.trim(); if (!v) { fail(i, 'Enter your email address.'); return null; } if (!good(v)) { fail(i, 'This needs an @ and an ending, like name@post.example.'); return null; } clear(i); return v; };
+  ['email', 'password'].forEach((id) => { $(id).oninput = (e) => { clear(e.target); climb(); }; });
+  $('show').onclick = (e) => { const p = $('password'), s = p.type === 'password'; p.type = s ? 'text' : 'password'; e.target.textContent = s ? 'Hide' : 'Show'; e.target.setAttribute('aria-pressed', s); };
+  function view(id) { ['door', 'sent', 'inside'].forEach((v) => { $(v).hidden = v !== id; }); }
+  const wrong = () => { const p = $('password'); p.value = ''; tries++; walk(L2 - 2); lights(1); $('peek').innerHTML = peek();
+    if (tries >= 5) { rest = 60; const g = $('go'); fail(p, 'Five tries did not match. Wait a minute, or use a link by email.'); g.setAttribute('aria-disabled', true); $('link').focus(); const t = setInterval(() => { g.textContent = `Again in 0:${String(--rest).padStart(2, '0')}`; if (rest <= 0) { clearInterval(t); tries = 0; g.textContent = 'Sign in'; g.removeAttribute('aria-disabled'); clear(p); } }, 1000); return; }
+    fail(p, `That email and password do not match.${tries > 1 ? ` ${5 - tries} more ${tries === 4 ? 'try' : 'tries'}, then a short pause.` : ''}`); };
+  let booked = false;
+  async function enter(v, now) {
+    inside = true; tries = 0; const name = v.split('@')[0].split(/[._-]+/).filter(Boolean)[0], N = esc(name[0].toUpperCase() + name.slice(1)); clear($('password')); lights(3); if (now) pos = L2; await walk(L2); await swing(1.75); wave = true; stand();
+    const paint = () => { $('inside').innerHTML = `<h2 tabindex="-1">You’re in, ${N}.</h2><ul class="board"><li><b>${booked ? 'Drum 2 is yours at 3 pm' : 'Drum 2 is free at 3 pm'}</b>${booked ? 'We knock when it stops.' : 'The other one still has the football shirts in it.'}<br><button type="button" class="btn${booked ? ' btn--two' : ''}" data-book>${booked ? 'Give it back' : 'Take it'}</button></li><li><b>A parcel, second floor</b>Rosa took it in. She is home until six.</li><li><b>Ladder: Tom, top floor</b>Back on Wednesday.</li></ul><p class="foot"><button type="button" class="plainlink" data-out>Sign out</button></p>`; };
+    paint(); view('inside'); $('inside').querySelector('h2').focus({ preventScroll: true }); if (innerWidth < 1080) scrollTo(0, 0);
+    $('inside').onclick = async (e) => { if (e.target.closest('[data-book]')) { booked = !booked; paint(); $('inside').querySelector('[data-book]').focus(); ui.say(booked ? 'Drum 2 is yours at 3 pm' : 'Given back'); } if (e.target.closest('[data-out]')) { inside = false; wave = false; $('password').value = ''; $('lead').textContent = 'You are signed out. Mind how you go.'; view('door'); $('password').focus({ preventScroll: true }); swing(0); climb(); } };
+  }
+  $('form').onsubmit = (e) => { e.preventDefault(); const g = $('go'), p = $('password'); if (g.hasAttribute('aria-busy') || rest > 0) return; const v = address(); if (!v) return; if (!p.value) { fail(p, 'Enter your password.'); return; }
+    g.setAttribute('aria-busy', true); g.textContent = 'Knocking'; setTimeout(() => { g.removeAttribute('aria-busy'); g.textContent = 'Sign in'; p.value.length < 8 ? wrong() : enter(v); }, 800); };
+  function sent(v, what) { view('sent'); lights(1); walk(L1); $('sent').innerHTML = `<h2 tabindex="-1">Check your&nbsp;mail.</h2><p>If <b>${esc(v)}</b> has an account, a link to ${what} is on its way. It works once, for 15 minutes.</p><p>Nothing after a minute? Look in junk mail.</p><div class="acts"><button type="button" class="btn" data-open>Open the link</button><button type="button" class="btn btn--two" data-back>Back</button></div>`; $('sent').firstChild.focus({ preventScroll: true }); $('sent').onclick = (e) => { if (e.target.closest('[data-open]')) enter(v); if (e.target.closest('[data-back]')) { view('door'); $('email').focus(); climb(); } }; }
+  $('link').onclick = () => { const v = address(); if (v) sent(v, 'sign in'); }; $('forgot').onclick = () => { const v = address(); if (v) sent(v, 'choose a new password'); };
+  $('priv').onclick = () => $('why').showModal();
+  $('demo').onclick = () => { for (const [i, v] of [['email', 'ida@post.example'], ['password', 'upthestairs']]) { $(i).value = v; $(i).dispatchEvent(new Event('input', { bubbles: true })); $(i).dispatchEvent(new Event('change', { bubbles: true })); } $('go').focus(); };
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'default') return; $('email').value = 'ida@post.example'; pos = s === 'sent' ? L1 : L2; if (s === 'wrong') wrong(); if (s === 'sent') sent('ida@post.example', 'sign in'); if (s === 'signed-in') enter('ida@post.example', true); });
+</script>
+<style>@keyframes flap { 50% { transform: skewX(-7deg); } } .wash { animation: flap 2.8s ease-in-out infinite; } .glass { transition: fill .4s; } @media (prefers-reduced-motion: reduce) { .wash { animation: none; } .glass { transition: none; } }</style>
+</body>
+</html>

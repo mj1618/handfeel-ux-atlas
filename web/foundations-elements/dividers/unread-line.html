@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unread divider</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 720px; }
+  .ui-card { overflow: clip; position: relative; } .box { height: min(560px, calc(100vh - 132px)); overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-3) var(--sp-5); position: relative; } .box:focus-visible { outline-offset: -2px; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 56px; padding: 8px 12px 8px var(--sp-5); border-bottom: 1px solid var(--line); } .head h1 { margin: 0; font-size: var(--fs-16); line-height: 24px; min-width: 0; }
+  .new { display: flex; align-items: center; gap: var(--sp-3); margin: 0; padding: var(--sp-3) 0; color: var(--accent); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .new::before { content: ""; flex: 1; height: 1px; background: currentColor; } .new:focus { outline: 0; }
+  .msg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: var(--sp-2) 0; overflow-wrap: anywhere; align-items: start; } .msg p { margin: 0; } .msg b { font-weight: var(--fw-strong); } .msg time { color: var(--text-muted); font-size: var(--fs-13); margin-left: 6px; }
+  .jump { position: absolute; z-index: 2; top: 68px; left: 50%; transform: translateX(-50%); border-radius: 999px; box-shadow: var(--shadow); } ul { margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 640px) { .demo { padding: 0; } .ui-card { border-inline: 0; border-top: 0; border-radius: 0; } .box { height: calc(100vh - 58px); height: calc(100dvh - 58px); padding-inline: var(--sp-4); } .head { padding-left: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo"><div class="ui-card"><div class="head"><h1>Harbour Supplies</h1><button class="ui-btn ui-btn--sm" id="read">Mark as read</button></div><button class="ui-btn jump" id="jump" hidden></button><div class="box" id="box" tabindex="0" role="region" aria-label="Messages"></div></div></main>
+<div class="ui-menu ui-menu--sheet" id="act" popover><button class="ui-menu__item" id="from"><i data-ui-icon="mail"></i><span>Mark unread from here</span></button></div>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const P = { p: ['Priya Raghunathan', 'PR', 1], i: ['Imogen Kerr', 'IK', 3], m: ['Malik Osei', 'MO', 5] };
+  let list = [['p', '8:05 am', 'Can the second stage start on 11 January?'], ['i', '8:31 am', 'Yes. The racks arrive on the 8th.'], ['p', '8:33 am', 'Good. Please put order number PO-7741 on the invoice.'], ['i', '8:40 am', 'Done. I will send it again today.'], ['m', '9:02 am', 'I measured the back wall: 11.4 metres, not 12. We leave out one bay at the end and you pay less.'], ['i', '9:10 am', 'Then I change the quote before lunch.'], ['p', '11:20 am', 'The delivery came, but one box of bolts is missing.'], ['p', '11:21 am', 'It is the M10 size. We cannot put up the racks without them.'], ['m', '11:48 am', 'I can bring one at 2 pm.']];
+  let at = 6;
+  if (ui.state === 'many') { list = Array.from({ length: 48 }, (_, k) => [list[k % 9][0], `${8 + (k >> 3)}:${String((k % 8) * 7).padStart(2, '0')}`, list[k % 9][2]]); at = 14; }
+  if (ui.state === 'all-read') at = list.length;
+  let picked = 0;
+  function draw(keep) {
+    const top = $('box').scrollTop, n = list.length - at;
+    $('box').innerHTML = `<ul>${list.map(([w, t, x], i) => `${i === at ? `<li><h2 class="new" id="line" tabindex="-1">${n} new</h2></li>` : ''}<li class="msg"><span class="ui-avatar ui-avatar--${P[w][2]}">${P[w][1]}</span><div><p><b>${P[w][0]}</b><time>${t}</time></p><p>${e(x)}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="act" data-ui-align="end" data-k="${i}" aria-label="More for the message of ${t}">${ui.icon('more', 'sm')}</button></li>`).join('')}</ul>`;
+    $('read').hidden = !n; if (keep) $('box').scrollTop = top; else $('box').scrollTop = n ? Math.max(0, $('line').offsetTop - 120) : $('box').scrollHeight; watch();
+  }
+  function watch() { const l = $('line'), n = list.length - at, up = l && l.offsetTop + 30 < $('box').scrollTop, down = l && l.offsetTop > $('box').scrollTop + $('box').clientHeight - 30; $('jump').hidden = !(up || down); if (up || down) { const t = `${n} new since you left`; if ($('jump').dataset.t !== t + up) { $('jump').dataset.t = t + up; $('jump').innerHTML = `${ui.icon(up ? 'arrow-up' : 'arrow-down', 'sm')}${t}`; } } }
+  draw(); $('box').addEventListener('scroll', watch);
+  $('jump').onclick = () => { $('box').scrollTop = $('line').offsetTop - 60; $('line').focus({ preventScroll: true }); watch(); };
+  $('box').addEventListener('click', (ev) => { const b = ev.target.closest('[data-k]'); if (b) picked = +b.dataset.k; });
+  $('from').onclick = () => { at = picked; setTimeout(() => { draw(true); $('line').focus({ preventScroll: true }); ui.say(`${list.length - at} messages marked unread`); }, 30); };
+  $('read').onclick = () => { const was = at; at = list.length; draw(true); $('box').focus({ preventScroll: true }); ui.toast('Marked as read', { action: 'Undo', onAction: () => { at = was; draw(true); } }); };
+</script>
+</body>
+</html>

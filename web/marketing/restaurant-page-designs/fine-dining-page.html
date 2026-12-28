@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evenfall: dinner begins at sunset</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A visual direction of its own (webkit-spec 4.2). The page is one evening: every section is darker than the one before. */
+  :root {
+    --face: Baskerville, "Libre Baskerville", "Baskerville Old Face", "Palatino Linotype", "URW Palladio L", P052, "Noto Serif", Georgia, serif;
+    --day: #e9e3d8; --low: #ead3b4; --set: #d9a07c; --dusk: #59424f; --dark: #2a2029; --night: #150f10;
+    --ink: #2b1c1c; --pale: #f6ebdd; --flame: #f3b765; --edge: clamp(20px, 6vw, 112px);
+    --cloth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 .5h6M0 3.5h6' stroke='%23fff' stroke-opacity='.10'/%3E%3Cpath d='M.5 0v6M3.5 0v6' stroke='%23000' stroke-opacity='.035'/%3E%3C/svg%3E");
+  }
+  html { scroll-behavior: smooth; color-scheme: light; }
+  body { margin: 0; background: var(--night); color: var(--ink); font: 400 19px/1.6 var(--face); overflow-x: clip; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  h1, h2, h3 { font: inherit; text-wrap: balance; } p { text-wrap: pretty; }
+  a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 0; } [tabindex="-1"]:focus { outline: 0; } [id] { scroll-margin-top: 24px; }
+  .skip { position: absolute; left: 16px; top: -90px; z-index: 9; padding: 12px 18px; background: var(--ink); color: var(--pale); } .skip:focus { top: 12px; }
+  svg { display: block; overflow: visible; }
+
+  main { overflow-x: clip; }
+  .band { position: relative; margin-top: -1px; padding: 0 var(--edge); background: var(--cloth), linear-gradient(var(--c) calc(100% - var(--fall, 240px)), var(--n, var(--c))); }
+  .band.is-late { color: var(--pale); background-image: linear-gradient(var(--c) calc(100% - var(--fall, 240px)), var(--n, var(--c))); }
+  .big { font-size: clamp(34px, 4vw, 60px); line-height: 1.12; letter-spacing: -.015em; }
+  .when { font-style: italic; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 32px; border: 0; border-radius: 0; background: var(--ink); color: var(--pale); font: 400 19px/1.25 var(--face); text-decoration: none; cursor: pointer; } .btn:hover { background: #4d3232; }
+  .is-late .btn { background: var(--pale); color: var(--ink); } .is-late .btn:hover { background: var(--flame); }
+
+  /* The window light and the first plate */
+  .hero { --c: var(--day); --n: var(--day); min-height: min(860px, 100vh); display: grid; grid-template-rows: auto 1fr; overflow: clip; }
+  .light { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .plate { position: absolute; width: max(720px, 74vw); max-width: 1240px; right: -15vw; top: 50%; transform: translateY(-47%); }
+  .top { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 36px; padding: 28px 0; }
+  .name { margin-right: auto; font-size: 27px; letter-spacing: -.01em; text-decoration: none; } .top a:not(.name) { text-decoration: none; padding: 10px 0; } .top a:hover { text-decoration: underline; }
+  .hero__in { position: relative; z-index: 2; align-self: end; max-width: 560px; padding: 90px 0 72px; }
+  h1 { font-size: clamp(50px, 7.5vw, 116px) !important; line-height: .98 !important; letter-spacing: -.035em; }
+  .hero p { margin: 30px 0 34px; max-width: 23em; }
+
+  /* The room, seen from above */
+  .room { --c: var(--day); --n: var(--low); padding-top: 60px; padding-bottom: 260px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; }
+  .room figure { grid-column: 1 / -1; margin: 0 calc(var(--edge) * -1); overflow: clip; } .room h2 { grid-column: 1 / span 6; } .room .say { grid-column: 8 / span 5; } .say p + p { margin-top: 1em; }
+
+  /* Courses */
+  .course { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; padding-bottom: 200px; }
+  .course .plate { grid-row: 1; align-self: center; margin: -150px 0 -60px; } .course .txt { grid-row: 1; align-self: center; position: relative; z-index: 1; }
+  .txt h3 { margin: 10px 0 18px; } .txt p { max-width: 25em; } .also { margin-top: 44px; padding-top: 22px; border-top: 1px solid currentColor; max-width: 25em; } .also b { font-weight: 400; font-style: italic; }
+  .c1 { --c: var(--low); --n: var(--set); } .c1 .plate { grid-column: 1 / span 7; margin-left: -9vw; } .c1 .txt { grid-column: 8 / span 5; }
+  .c2 { --c: var(--set); --n: var(--dusk); --fall: 320px; padding-bottom: 330px; } .c2 .plate { grid-column: 5 / span 8; margin: -210px -12vw -120px 0; } .c2 .txt { grid-column: 1 / span 4; }
+  .c3 { --c: var(--dusk); --n: var(--dark); } .c3 .plate { grid-column: 1 / span 6; margin: -150px 0 -40px; } .c3 .txt { grid-column: 8 / span 5; }
+  .c4 { --c: var(--dark); --n: var(--night); --fall: 200px; padding-bottom: 130px; } .c4 .plate { grid-column: 6 / span 7; margin-right: -7vw; } .c4 .txt { grid-column: 1 / span 4; }
+
+  .cost { --c: var(--night); padding-top: 20px; padding-bottom: 150px; } .cost dl { display: grid; grid-template-columns: 5fr 3fr 3fr; gap: 24px; align-items: start; margin-top: 44px; } .cost div { padding-top: 16px; border-top: 1px solid #8d7768; } .cost dt { max-width: 15em; } .cost dd { font-size: clamp(44px, 5vw, 76px); line-height: 1; letter-spacing: -.03em; margin-bottom: 14px; } .cost div { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-height: 170px; } .cost div:first-child dd { font-size: clamp(88px, 14vw, 216px); letter-spacing: -.055em; margin-left: -.03em; } .cost .fine { margin-top: 30px; max-width: 36em; }
+
+  /* The booking: a year of sunsets */
+  .book { --c: var(--night); padding-bottom: 130px; } .book::before { content: ""; position: absolute; inset: -200px 0 0; background: radial-gradient(48% 46% at 74% 58%, #5f3418 0, #5f341855 45%, transparent 100%); pointer-events: none; } .book > * { position: relative; }
+  .book__h { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 24px; } .book__h h2 { grid-column: 1 / span 6; } .book__h p { grid-column: 8 / span 5; }
+  .year { margin: 34px 0 0; } .year svg { width: 100%; height: 210px; } .year text { font: 400 17px var(--face); fill: var(--pale); }
+  .months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); } .pick { position: relative; display: block; cursor: pointer; } .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; } .pick span { display: block; }
+  .months .pick > span { min-height: 48px; padding: 10px 0; border-top: 1px solid #8d7768; } .months input:checked + span { border-top: 5px solid var(--flame); padding-top: 6px; color: var(--flame); } .months input:hover + span { color: var(--flame); }
+  .pick input:focus-visible + span { outline: 2px solid var(--flame); outline-offset: 3px; }
+  .form { display: grid; grid-template-columns: 7fr 5fr; gap: 40px 8%; margin-top: 44px; align-items: start; }
+  .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .days .hd { font-style: italic; padding-bottom: 6px; }
+  .days .pick > span { min-height: 76px; padding: 9px 12px 10px; background: #ffffff10; } .days b { display: block; font-weight: 400; font-size: 27px; line-height: 1.15; } .days small { font-size: 17px; line-height: 1.3; }
+  .days input:not(:disabled):hover + span { background: #ffffff26; } .days input:checked + span { background: var(--flame); color: var(--ink); } .days input:disabled { cursor: default; } .days input:disabled + span { background: none; color: #cdb9a8; } .days input:disabled + span b { text-decoration: line-through; text-decoration-thickness: 1px; }
+  .f { display: block; margin-bottom: 22px; } .f > span { display: block; margin-bottom: 4px; } .f input, .f select { width: 100%; min-height: 52px; box-sizing: border-box; padding: 8px 0; border: 0; border-bottom: 1px solid #cdb9a8; border-radius: 0; background: transparent; color: var(--pale); font: 400 23px/1.3 var(--face); } .f select option { color: #000; } .f input:focus-visible, .f select:focus-visible { outline: 2px solid var(--flame); outline-offset: 4px; border-bottom-color: var(--flame); } .f [aria-invalid="true"] { border-bottom-color: #ffb39b; box-shadow: 0 2px #ffb39b; }
+  .f em, .err { display: block; color: #ffc0ab; margin-top: 6px; font-style: italic; } .f em:empty, .err:empty { display: none; }
+  .sum { margin: 6px 0 24px; min-height: 3.2em; } .form .btn { width: 100%; } .small { margin-top: 16px; font-size: 17px; }
+  .done { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; align-items: end; padding: 70px 0 30px; } .done h2 { grid-column: 1 / span 7; } .done h2 b { display: block; font-weight: 400; font-size: clamp(110px, 20vw, 300px); line-height: .8; letter-spacing: -.06em; margin: 0 0 34px -.04em; color: var(--flame); } .done div { grid-column: 8 / span 5; } .done p { margin: 0 0 16px; }
+  .link { padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; cursor: pointer; }
+
+  .know { --c: var(--night); padding-top: 30px; padding-bottom: 60px; } .know dl { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 38px 24px; } .know dl > div:nth-child(odd) { grid-column: 1 / span 5; } .know dl > div:nth-child(even) { grid-column: 7 / span 5; } .know dt { font-size: 27px; line-height: 1.25; margin-bottom: 8px; }
+  .end { --c: var(--night); padding-top: 0; padding-bottom: 40px; min-height: 620px; overflow: clip; display: grid; align-items: end; } .end .plate { position: absolute; width: max(620px, 62vw); max-width: 1000px; right: -12vw; top: -30px; } .end__in { position: relative; } .end .big { margin-bottom: 26px; max-width: 9em; } .end address { font-style: normal; } .end ul { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 26px; } .end li a { display: inline-block; padding: 10px 0; }
+
+  @media (prefers-reduced-motion: no-preference) { .hero .plate { animation: set 1.6s cubic-bezier(.2,.7,.2,1) both; } .light g { animation: lit 2.6s ease-out both; } @keyframes set { from { transform: translateY(-47%) translateX(60px) rotate(9deg); opacity: 0; } } @keyframes lit { from { opacity: 0; } } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (max-width: 860px) {
+    body { font-size: 18px; } .top { padding: 16px 0; gap: 0 20px; } .top .opt { display: none; }
+    .hero { min-height: 780px; } .hero .plate { width: 560px; right: -262px; top: 50px; transform: none; } .hero__in { padding: 40px 0 44px; } h1 { max-width: 5.2em; } .hero p { margin: 20px 0 24px; } .hero .btn { width: 100%; box-sizing: border-box; }
+    @keyframes set { from { transform: translateX(60px) rotate(9deg); opacity: 0; } }
+    .room { padding-top: 30px; padding-bottom: 220px; gap: 24px; } .room h2, .room .say { grid-column: 1 / -1; } .room figure svg { width: 210%; }
+    .course { display: flow-root; padding-bottom: 200px; } .course .plate, .c3 .plate { width: 118%; margin: -130px 0 14px -34%; } .c2 .plate, .c4 .plate { margin: -130px 0 14px 18%; } .c3 .plate { width: 92%; margin: -110px 0 20px 4%; } .c2 { padding-bottom: 330px; }
+    .cost { padding-bottom: 110px; } .cost dl { grid-template-columns: 1fr 1fr; gap: 30px 20px; } .cost div:first-child { grid-column: 1 / -1; } .cost div { min-height: 0; }
+    .book__h h2, .book__h p { grid-column: 1 / -1; } .year svg { height: 150px; } .done h2, .done div { grid-column: 1 / -1; } .done h2 { margin-bottom: 26px; } .form { grid-template-columns: minmax(0, 1fr); } .days .pick > span { padding: 8px; } .days small { font-size: 16px; }
+    .know dl > div:nth-child(n) { grid-column: 1 / -1; } .end { min-height: 800px; } .end .plate { width: 500px; right: -170px; top: -40px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+<header class="band hero">
+  <svg class="light" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs><g filter="url(#soft)" fill="#fffaf0" fill-opacity=".85" id="panes"></g></svg>
+  <div class="plate" id="p0"></div>
+  <nav class="top" aria-label="Main"><a class="name" href="#top">Evenfall</a><a class="opt" href="#room">The room</a><a class="opt" href="#menu">The menu</a><a class="opt" href="#know">Before you come</a><a href="#book">Book</a></nav>
+  <div class="hero__in" id="top">
+    <h1>Dinner begins at sunset.</h1>
+    <p>One room facing west, thirty-two guests and seven courses. The first plate lands as the sun touches the ridge. <span id="next"></span></p>
+    <a class="btn" href="#book">Choose an evening</a>
+  </div>
+</header>
+
+<main>
+<section class="band room" id="room">
+  <figure><svg id="plan" viewBox="0 0 1280 470" role="img" aria-label="The dining room from above: ten round tables, four tall windows along the west wall, and long shadows falling towards the open kitchen."></svg></figure>
+  <h2 class="big">Ten tables, four windows and no lamps until we need them.</h2>
+  <div class="say"><p>Evenfall is an old apple store on Tarrow Hill. We took out the shelves, kept the scales and turned every table to the west.</p><p>The cooking follows the light. Cold, sharp things while the sun is in the room; smoke and fire after it has gone. Everybody eats the same courses at the same time, so the room goes quiet together.</p></div>
+</section>
+
+<div id="menu">
+<section class="band course c1"><div class="plate" id="p1"></div><div class="txt"><p class="when">As the sun touches the ridge</p><h3 class="big">Tomato water, green oil, nothing else</h3><p>Forty kilos of tomatoes hung in muslin overnight. What drips through is clear, and tastes more of tomato than a tomato does.</p><p class="also"><b>Before it,</b> beetroot sliced thin enough to read through, with sheep’s curd and elderflower.</p></div></section>
+<section class="band course c2"><div class="plate" id="p2"></div><div class="txt"><p class="when">Twenty minutes after</p><h3 class="big">River trout in cucumber scales</h3><p>Smoked over apple prunings for nine minutes. Its own roe, and a sauce of buttermilk that we split on purpose.</p><p class="also"><b>With it,</b> the bread. Rye and burnt honey, one loaf to a table, butter from two farms down.</p></div></section>
+<section class="band is-late course c3"><div class="plate" id="p3"></div><div class="txt"><p class="when">The first star</p><h3 class="big">Hogget from the hill behind us</h3><p>Hung for five weeks, cooked on the bone and carved at the pass. Leek burnt black outside and sweet within.</p><p class="also"><b>Between,</b> a cup of the bones, reduced since morning. No spoon. You drink it.</p></div></section>
+<section class="band is-late course c4"><div class="plate" id="p4"></div><div class="txt"><p class="when">Dark, and the candles</p><h3 class="big">Quince, hay ice cream, honeycomb</h3><p>The quince takes eleven hours to turn that colour. The honeycomb takes four minutes, and shatters.</p><p class="also"><b>Last,</b> an apple from the old store, whole, with a knife.</p></div></section>
+</div>
+
+<section class="band is-late cost" id="price"><h2 class="big">One menu, one price</h2>
+  <dl><div><dt>A guest, for all seven courses, bread and water</dt><dd>$265</dd></div><div><dt>Seven wines, most from this valley</dt><dd>$145</dd></div><div><dt>Seven drinks without alcohol</dt><dd>$85</dd></div></dl>
+  <p class="fine">Service is in the price and we add nothing to the bill. We cook without gluten, without dairy or without animals if you tell us three days ahead.</p>
+</section>
+
+<section class="band is-late book" id="book">
+  <div class="book__h"><h2 class="big">Choose an evening, and the sun sets the time.</h2><p>In January we start late and in June we start at tea time. Please be at the door fifteen minutes before; the sun does not wait and neither can we.</p></div>
+  <form class="js" novalidate>
+    <figure class="year" aria-hidden="true"><svg id="curve" preserveAspectRatio="none"></svg></figure>
+    <fieldset class="months" id="months"><legend class="ui-sr">Month</legend></fieldset>
+    <div class="form">
+      <fieldset><legend class="ui-sr">Evening</legend><div class="days" id="days"></div><span class="err" id="e-day" role="alert"></span></fieldset>
+      <div>
+        <label class="f"><span>Guests</span><select name="n"><option value="1">One</option><option value="2" selected>Two</option><option value="3">Three</option><option value="4">Four</option><option value="5">Five</option><option value="6">Six, our largest table</option></select></label>
+        <label class="f"><span>Name</span><input name="who" autocomplete="name" aria-describedby="e-who"><em id="e-who"></em></label>
+        <label class="f"><span>Email</span><input name="mail" type="email" autocomplete="email" aria-describedby="e-mail"><em id="e-mail"></em></label>
+        <p class="sum" id="sum" aria-live="polite"></p>
+        <button class="btn">Ask for this table</button><p class="small">Nothing to pay now. You can cancel until two days before.</p>
+      </div>
+    </div>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden></div>
+</section>
+
+<section class="band is-late know" id="know"><h2 class="ui-sr">Before you come</h2><dl>
+  <div><dt>How long is dinner?</dt><dd>Three hours, a little more in winter. The last train down the valley leaves at 12:20 am and we know its timetable.</dd></div>
+  <div><dt>What if it is cloudy?</dt><dd>Then the room goes blue, not gold. We think it is better. Dinner starts at the same minute.</dd></div>
+  <div><dt>What should I wear?</dt><dd>Something you can sit in for three hours. The windows are old, so bring a layer from April.</dd></div>
+  <div><dt>Can children come?</dt><dd>From ten, if they are curious. They eat what you eat, at half the size and half the price.</dd></div>
+</dl></section>
+</main>
+
+<footer class="band is-late end"><div class="plate" id="p5"></div><div class="end__in">
+  <p class="big">That was all of it. Mind the step, it is dark out.</p>
+  <address>The Apple Store, 210 Ridge Road, Tarrow Hill<br>Wednesday to Saturday, from sunset<br><a href="tel:+61355500164">(03) 5550 0164</a>, answered from two in the afternoon</address>
+  <ul><li><a href="#top">Back to daylight</a></li><li><a href="#book">Choose an evening</a></li></ul>
+</div></footer>
+
+<script>
+(() => {
+  /* ---------- drawing: everything is seen from straight above, lit from the left ---------- */
+  let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + R() * (b - a), f = n => n.toFixed(1), $ = s => document.querySelector(s);
+  const pol = (r, a) => [500 + r * Math.cos(a), 500 + r * Math.sin(a)];
+  const leaf = (x, y, a, s, c) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${s})"><path d="M3 4C14-12 13-34 2-46-10-34-9-10 3 4Z" fill="#000" opacity=".22" transform="translate(5 3)"/><path d="M0 0C12-14 11-36 0-48-11-36-12-14 0 0Z" fill="${c}"/><path d="M0 0V-42" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/></g>`;
+  const bloom = (x, y, s, c = '#fffdf6') => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rr(0, 70))}) scale(${s})"><circle r="15" fill="#000" opacity=".2" cx="4" cy="3"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-10" rx="6.5" ry="9" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="4" fill="#e2b23c"/></g>`;
+  const drop = (x, y, r, c, o = 1) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${c}" opacity="${o}"/><circle cx="${f(x - r * .3)}" cy="${f(y - r * .35)}" r="${f(r * .24)}" fill="#fff" opacity=".75"/>`;
+  const blob = (cx, cy, r, k, n = 9) => { const p = [...Array(n)].map((_, i) => { const a = i / n * 6.283, q = r * rr(1 - k, 1 + k); return [cx + q * Math.cos(a), cy + q * Math.sin(a)]; }), m = (a, b) => `${f((a[0] + b[0]) / 2)} ${f((a[1] + b[1]) / 2)}`; return 'M' + m(p[n - 1], p[0]) + p.map((q, i) => `Q${f(q[0])} ${f(q[1])} ${m(q, p[(i + 1) % n])}`).join('') + 'Z'; };
+
+  function plate(id, o, dish) {
+    const g = o.glaze, well = o.well || 262, dots = [...Array(o.specks ?? 150)].map(() => { const r = 396 * Math.sqrt(R()), [x, y] = pol(r, R() * 6.283); return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(rr(.7, 2.6))}"/>`; }).join('');
+    $('#' + id).innerHTML = `<svg viewBox="0 0 1000 1000" aria-hidden="true"><defs>
+      <filter id="${id}b" filterUnits="userSpaceOnUse" x="-200" y="-100" width="1500" height="1300"><feGaussianBlur stdDeviation="${o.blur || 14}"/></filter><filter id="${id}s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+      <linearGradient id="${id}a" x1="0" y1=".2" x2="1" y2=".8"><stop stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient>
+      <linearGradient id="${id}w" x1="0" y1=".2" x2="1" y2=".8"><stop stop-color="${g[2]}"/><stop offset=".5" stop-color="${g[0]}"/><stop offset="1" stop-color="${g[3] || g[0]}"/></linearGradient>
+      <linearGradient id="${id}r" x1="0" y1=".2" x2="1" y2=".8"><stop stop-color="#fff" stop-opacity="${o.shine || .95}"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs>
+      <path d="M500 505L${500 + o.dx} ${505 + o.dx * .32}" stroke="${o.dark || '#4a2c26'}" stroke-opacity="${o.shade || .42}" stroke-width="790" stroke-linecap="round" filter="url(#${id}b)"/>${o.under || ''}
+      <circle cx="500" cy="500" r="400" fill="url(#${id}a)"/><g fill="none" stroke="#000" stroke-opacity=".035" stroke-width="3"><circle cx="500" cy="500" r="372"/><circle cx="500" cy="500" r="344"/><circle cx="500" cy="500" r="318"/><circle cx="500" cy="500" r="292"/></g>
+      <circle cx="500" cy="500" r="${well}" fill="url(#${id}w)"/><circle cx="500" cy="500" r="${well}" fill="none" stroke="url(#${id}r)" stroke-width="4" opacity=".6"/>
+      <g fill="${o.speck || '#6b4a35'}" opacity=".5">${dots}</g><circle cx="500" cy="500" r="395" fill="none" stroke="url(#${id}r)" stroke-width="10"/>${dish(id)}</svg>`;
+  }
+  const knife = '<g transform="translate(985 180) rotate(4)"><path d="M16 10h22c6 180 8 300-2 350H12z" fill="#3b2620" opacity=".35" transform="translate(34 12)" filter="url(#p0s)"/><path d="M4 0C26 30 30 200 26 352H4Z" fill="#f4f1ec"/><path d="M4 0C12 60 14 200 13 352H4Z" fill="#b9b1a8"/><rect x="0" y="348" width="30" height="270" rx="12" fill="#4a3027"/><path d="M7 360v240" stroke="#8a6450" stroke-width="4"/></g>';
+
+  // Beetroot: rings of thin slices, some candy-striped
+  const beet = () => { let s = `<path d="${blob(505, 505, 205, .06)}" fill="#8d1238" opacity=".22"/>`;
+    [[176, 13, 76], [116, 9, 68], [58, 5, 58]].forEach(([r, n, q], k) => { for (let i = 0; i < n; i++) { const a = i / n * 6.283 + k * .5, [x, y] = pol(r, a), candy = (i * 5 + k) % 4 === 1, gold = (i * 7 + k * 3) % 11 === 4, c = gold ? ['#e39b2d', '#f3bb58', '#c97b1a'] : candy ? ['#fbe3e4', '#cf3563', '#c22b58'] : ['#7c1036', '#a5234f', '#590824'], z = q * rr(.92, 1.08);
+      s += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a * 57)}) scale(1 ${f(rr(.9, 1))})"><circle r="${f(z)}" cx="7" cy="5" fill="#2c0512" opacity=".34"/><circle r="${f(z)}" fill="${c[0]}"/>${[.84, .64, .45, .26].map(t => `<circle r="${f(z * t)}" fill="none" stroke="${c[1]}" stroke-width="${candy ? 6.5 : 3}" opacity="${candy ? .95 : .75}"/>`).join('')}<circle r="${f(z - 1.5)}" fill="none" stroke="${c[2]}" stroke-width="3"/><path d="M${f(-z * .72)} ${f(-z * .4)}A${f(z * .84)} ${f(z * .84)} 0 0 1 ${f(z * .1)} ${f(-z * .82)}" stroke="#fff" stroke-opacity=".38" stroke-width="5" fill="none" stroke-linecap="round"/></g>`; } });
+    s += `<path d="${blob(508, 508, 50, .1)}" fill="#2c0512" opacity=".4"/><path d="${blob(500, 500, 50, .1)}" fill="#fffdf5"/><path d="M474 488c12-18 38-22 52-8M480 512c14 10 34 8 44-4" stroke="#d9cfbd" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    for (let i = 0; i < 7; i++) { const [x, y] = pol(rr(16, 170), i * .9); s += leaf(x, y, rr(0, 360), rr(.6, 1), i % 2 ? '#4f6b2c' : '#7c9340'); } for (let i = 0; i < 9; i++) { const [x, y] = pol(rr(20, 190), i * .7 + .4); s += bloom(x, y, rr(.7, 1.05)); } for (let i = 0; i < 12; i++) { const [x, y] = pol(rr(225, 256), i * .52 + rr(0, .3)); s += drop(x, y, rr(2.5, 8), '#a01a42'); } return s; };
+  // Clear broth with oil
+  const broth = id => { let s = `<defs><radialGradient id="${id}q" cx=".62" cy=".6" r=".7"><stop stop-color="#f6d59a"/><stop offset=".7" stop-color="#e3a765"/><stop offset="1" stop-color="#b9713c"/></radialGradient></defs><circle cx="500" cy="500" r="276" fill="url(#${id}q)"/><circle cx="500" cy="500" r="272" fill="none" stroke="#fff3d6" stroke-opacity=".7" stroke-width="3"/>`, put = [];
+    for (let t = 0; t < 900 && put.length < 95; t++) { const big = put.length < 9, r = big ? rr(20, 40) : rr(3, 14), d = Math.sqrt(R()) * (262 - r), a = R() * 6.283, [x, y] = pol(d, a); if (Math.abs(a - 3.9) < .5 && d > 110) continue; if (put.every(q => Math.hypot(q[0] - x, q[1] - y) > q[2] + r + 3)) { put.push([x, y, r]); s += `<circle cx="${f(x + r * .24)}" cy="${f(y + r * .2)}" r="${f(r)}" fill="#7b4215" opacity=".28"/>` + drop(x, y, r, R() > .3 ? '#5d7f1f' : '#8ba63a', .93) + `<path d="M${f(x + r * .5)} ${f(y + r * .55)}A${f(r * .74)} ${f(r * .74)} 0 0 0 ${f(x + r * .74)} ${f(y)}" stroke="#dbe98c" stroke-width="${f(r * .12)}" fill="none" stroke-linecap="round"/>`; } }
+    return s + '<path d="M296 420A220 220 0 0 1 420 296" stroke="#fff" stroke-width="16" stroke-linecap="round" fill="none" opacity=".55"/><path d="M284 470l3-18" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".5"/>'; };
+  // Trout under cucumber scales
+  const fish = id => { let s = `<path d="${blob(500, 512, 222, .07)}" fill="#f7ecc9"/><path d="${blob(500, 512, 222, .05)}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5"/>`; for (let i = 0; i < 46; i++) { const [x, y] = pol(rr(150, 212), R() * 6.283); s += drop(x, y + 10, rr(3, 13), '#5b7c22', .9); }
+    s += `<defs><clipPath id="${id}c"><path d="M-206 14C-200-60-120-88 10-86 120-84 208-56 212 4 210 60 120 88-6 88-130 88-200 72-206 14Z"/></clipPath><radialGradient id="${id}g"><stop stop-color="#eef3cd"/><stop offset=".62" stop-color="#cfdf98"/><stop offset=".9" stop-color="#9dbb5c"/><stop offset="1" stop-color="#35591f"/></radialGradient></defs><g transform="translate(500 500) rotate(-24)"><path d="M-206 14C-200-60-120-88 10-86 120-84 208-56 212 4 210 60 120 88-6 88-130 88-200 72-206 14Z" transform="translate(12 22)" fill="#3a2a14" opacity=".45" filter="url(#${id}s)"/><path d="M-206 14C-200-60-120-88 10-86 120-84 208-56 212 4 210 60 120 88-6 88-130 88-200 72-206 14Z" transform="translate(3 9)" fill="#e08a62"/><g clip-path="url(#${id}c)"><rect x="-220" y="-100" width="440" height="200" fill="#f0a27c"/>`;
+    for (let c = 9; c >= -1; c--) for (let r = 0; r < 5; r++) { const x = -216 + c * 47 + rr(-3, 3), y = -84 + r * 42 + (c % 2 ? 21 : 0) - 10; s += `<circle cx="${f(x + 5)}" cy="${f(y + 4)}" r="35" fill="#22350f" opacity=".34"/><circle cx="${f(x)}" cy="${f(y)}" r="35" fill="url(#${id}g)" opacity=".96"/>${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="${f(x)}" cy="${f(y - 13)}" rx="2.4" ry="5.5" fill="#fbfbe6" stroke="#b4c679" stroke-width="1" transform="rotate(${a} ${f(x)} ${f(y)})"/>`).join('')}`; }
+    s += '</g><path d="M-180-20C-150-66-60-78 40-76" stroke="#fff" stroke-opacity=".5" stroke-width="8" fill="none" stroke-linecap="round"/></g>';
+    for (let i = 0; i < 34; i++) { const a = R() * 6.283, d = Math.sqrt(R()) * 44; const x = 610 + d * Math.cos(a), y = 640 + d * .7 * Math.sin(a); s += `<circle cx="${f(x + 3)}" cy="${f(y + 3)}" r="10" fill="#6b1d05" opacity=".35"/>` + drop(x, y, 9.5, R() > .5 ? '#ee6a22' : '#f58a34'); } return s + leaf(560, 420, 40, 1.25, '#6b8a33') + leaf(590, 400, 78, 1, '#8aa548') + leaf(430, 560, 210, 1.1, '#6b8a33') + bloom(520, 455, 1.2, '#f7e27a') + bloom(400, 590, 1, '#f7e27a'); };
+  // Hogget and burnt leek
+  const meat = id => { const one = (x, y, a, z) => { const d = 'M-118 6C-122-58-62-92 6-90 84-88 126-46 120 14 114 76 52 94-14 90-78 88-114 60-118 6Z'; return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${z})"><path d="${d}" transform="translate(10 14)" fill="#0d0507" opacity=".55" filter="url(#${id}s)"/><path d="${d}" fill="#2f150f"/><path d="${d}" transform="scale(.93)" fill="url(#${id}m)"/><path d="M-70-34C-30-64 30-60 66-36M-84 4C-36-20 36-18 88 4M-64 44C-24 26 34 30 68 46" stroke="#f3b5ac" stroke-opacity=".28" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M84-60C108-36 112 10 96 46" stroke="#f0dcc0" stroke-width="13" fill="none" stroke-linecap="round"/>${[...Array(12)].map(() => `<rect x="${f(rr(-70, 60))}" y="${f(rr(-50, 50))}" width="6" height="6" fill="#fff" opacity=".8" transform="rotate(${f(rr(0, 40))})"/>`).join('')}</g>`; };
+    return `<defs><radialGradient id="${id}m"><stop stop-color="#cf5c66"/><stop offset=".6" stop-color="#b84753"/><stop offset=".88" stop-color="#8a3a38"/><stop offset="1" stop-color="#5d2a22"/></radialGradient></defs><path d="${blob(480, 560, 176, .1)}" fill="#3a0f0a"/><path d="M340 560c4 60 50 104 104 116" stroke="#d98a63" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>` +
+      [[610, 395, 62], [655, 455, 54]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-112" y="-26" width="236" height="66" rx="30" fill="#000" opacity=".4" filter="url(#${id}s)"/><rect x="-118" y="-32" width="236" height="60" rx="28" fill="#231a14"/><rect x="-110" y="-20" width="220" height="38" rx="18" fill="#c9cf8d"/>${[-12, -4, 4, 12].map(q => `<path d="M-100 ${q}H100" stroke="#8b9a4c" stroke-width="2.5"/>`).join('')}<path d="M-60-20v38M10-20v38M70-20v38" stroke="#2c2016" stroke-width="9" opacity=".75"/></g>`).join('') + one(425, 455, -14, 1) + one(515, 585, 16, .94) + leaf(585, 520, 60, 1.5, '#6d8a3a') + leaf(600, 550, 105, 1.2, '#8a2f3c') + leaf(360, 370, -30, 1.2, '#8a2f3c'); };
+  // Quince on a black plate
+  const sweet = id => { let s = `<defs><linearGradient id="${id}q" x1="0" x2="1"><stop stop-color="#f2925a"/><stop offset="1" stop-color="#a5361c"/></linearGradient><linearGradient id="${id}i" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset=".55" stop-color="#f1dfba"/><stop offset="1" stop-color="#b08a58"/></linearGradient></defs>`;
+    for (let i = 0; i < 90; i++) { const a = rr(2.2, 5), d = rr(90, 200), [x, y] = pol(d, a); s += `<rect x="${f(x)}" y="${f(y)}" width="${f(rr(4, 15))}" height="${f(rr(4, 12))}" rx="2" fill="${['#c98f4a', '#8a5a2a', '#e6bd7c'][i % 3]}" transform="rotate(${f(rr(0, 90))} ${f(x)} ${f(y)})"/>`; }
+    [[405, 575, -30], [470, 645, 8], [565, 640, 44], [625, 565, 74]].forEach(([x, y, a]) => { s += `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-66 6C-60-52 60-52 66 6 40-14-40-14-66 6Z" transform="translate(8 12)" fill="#000" opacity=".5"/><path d="M-66 6C-60-56 60-56 66 6 40-14-40-14-66 6Z" fill="url(#${id}q)"/><path d="M-46-14C-24-36 14-38 34-26" stroke="#ffe3c2" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/></g>`; });
+    s += `<g transform="translate(470 480) rotate(-28)"><path d="M-128 4C-80-66 76-68 126 2 80 62-76 66-128 4Z" transform="translate(12 18)" fill="#000" opacity=".55"/><path d="M-128 4C-80-66 76-68 126 2 80 62-76 66-128 4Z" fill="url(#${id}i)"/><path d="M-100-4C-56-46 56-48 104-4M-92 12C-50-18 54-20 94 10" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/><path d="M-84 26C-40 44 44 42 84 22" stroke="#9b7648" stroke-width="4" fill="none" opacity=".55"/></g>`;
+    [['M520 300L690 345 655 520 560 470Z', 0], ['M380 330L500 280 520 400 430 440Z', 1]].forEach(([d], k) => { s += `<path d="${d}" transform="translate(12 16)" fill="#000" opacity=".45"/><path d="${d}" fill="#e79a2f" opacity=".93"/><path d="${d}" fill="none" stroke="#ffd98c" stroke-width="4" stroke-linejoin="round"/>`; const b = k ? [420, 510, 310, 410] : [560, 660, 335, 470]; for (let i = 0; i < (k ? 13 : 22); i++) { const x = rr(b[0], b[1]), y = rr(b[2], b[3]), r = rr(4, 12); s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#a95d12"/><path d="M${f(x - r)} ${f(y)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y - r)}" stroke="#5d2c05" stroke-width="2.5" fill="none"/>`; } }); return s; };
+  // What is left
+  const crumbs = () => { let s = '<path d="M390 560C450 640 590 640 640 520" stroke="#a5361c" stroke-width="26" stroke-linecap="round" fill="none" opacity=".5"/><path d="M400 548C450 610 570 612 622 516" stroke="#e88a55" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>'; for (let i = 0; i < 46; i++) { const [x, y] = pol(rr(10, 230), R() * 6.283); s += `<rect x="${f(x)}" y="${f(y)}" width="${f(rr(3, 10))}" height="${f(rr(3, 8))}" rx="2" fill="${i % 2 ? '#c98f4a' : '#e6bd7c'}"/>`; } return s + '<g transform="translate(590 270) rotate(34)"><path d="M14 40c22 0 30 40 18 84-4 14-6 24-5 40l10 380H6L16 164c1-16-2-26-6-40-12-44-18-84 4-84z" fill="#000" opacity=".5" transform="translate(18 14)"/><path d="M10 26c24 0 34 44 20 92-5 16-6 26-5 40l10 390c1 14-31 14-30 0L15 158c1-14 0-24-5-40-14-48-24-92 0-92z" fill="#cdbda6"/><path d="M8 44c-10 14-6 50 4 74" stroke="#fff6e4" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 190l-4 340" stroke="#fff6e4" stroke-width="4" opacity=".7"/></g>'; };
+
+  plate('p0', { glaze: ['#fbf8f1', '#dcd3c5', '#d5cbbb', '#fffdf8'], dx: 74, blur: 16, shade: .4, under: knife }, beet);
+  plate('p1', { glaze: ['#f4ead9', '#cdb79b', '#b79a78', '#fbf0dc'], dx: 128, blur: 18, well: 292, dark: '#6b3a1e', shade: .42 }, broth);
+  plate('p2', { glaze: ['#c7d0cb', '#8f9c9a', '#7f8d8c', '#d9e0da'], dx: 200, blur: 24, dark: '#5a2a28', shade: .5, speck: '#33403f' }, fish);
+  plate('p3', { glaze: ['#8e8494', '#584c60', '#4f4457', '#9a90a0'], dx: 30, blur: 34, dark: '#1c1119', shade: .55, shine: .45, speck: '#241a28' }, meat);
+  plate('p4', { glaze: ['#332a2c', '#1b1516', '#120d0e', '#49382f'], dx: -44, blur: 34, dark: '#050203', shade: .8, shine: .55, speck: '#a8866a', specks: 90 }, sweet);
+  plate('p5', { glaze: ['#4a3c36', '#221a18', '#1b1412', '#5d483a'], dx: -44, blur: 30, dark: '#000', shade: .8, shine: .4, speck: '#a8866a', specks: 80 }, crumbs);
+
+  // Window panes across the cloth
+  let panes = ''; for (let c = 0; c < 3; c++) for (let r = 0; r < 4; r++) { const x = 60 + c * 236 + r * 118, y = -70 + r * 226 + c * 52; panes += `<path d="M${x} ${y}l212 46 102 196-212-46z"/>`; } $('#panes').innerHTML = panes;
+
+  // The room from above
+  let pl = '<rect width="1280" height="470" fill="#cdb99d"/>'; for (let y = 0; y < 470; y += 26) { pl += `<path d="M0 ${y}H1280" stroke="#a88f70" stroke-width="1.2" opacity=".6"/>`; for (let i = 0; i < 4; i++) { const x = rr(60, 1240); pl += `<path d="M${f(x)} ${y}v26" stroke="#a88f70" stroke-width="1.2" opacity=".6"/>`; } }
+  for (let i = 0; i < 4; i++) { const y = 26 + i * 112; pl += `<path d="M34 ${y}L980 ${y + 150}V${y + 226}L34 ${y + 84}Z" fill="#fff1cf" opacity=".62"/>`; }
+  pl += '<defs><filter id="rs" filterUnits="userSpaceOnUse" x="0" y="-60" width="1280" height="600"><feGaussianBlur stdDeviation="4"/></filter></defs>';
+  [[190, 96], [190, 262], [190, 412], [400, 176], [400, 338], [610, 92], [610, 256], [610, 416], [818, 172], [818, 340]].forEach(([x, y], k) => { const n = [2, 4, 2, 3, 4, 2, 6, 2, 4, 2][k], r = n > 4 ? 54 : n > 2 ? 48 : 40, ch = [...Array(n)].map((_, i) => { const a = i / n * 6.283 + (n === 2 ? 1.2 : .5); return [x + (r + 13) * Math.cos(a), y + (r + 13) * Math.sin(a), a * 57.3]; });
+    pl += `<g filter="url(#rs)" stroke="#6b4a2e" stroke-opacity=".5" stroke-linecap="round"><path d="M${x} ${y}l120 19" stroke-width="${r * 2 - 4}"/>${ch.map(c => `<path d="M${f(c[0])} ${f(c[1])}l60 10" stroke-width="22"/>`).join('')}</g>` + ch.map(c => `<g transform="translate(${f(c[0])} ${f(c[1])}) rotate(${f(c[2])})"><rect x="-13" y="-15" width="26" height="30" rx="6" fill="#7a4c30"/><rect x="8" y="-17" width="7" height="34" rx="3.5" fill="#4e2c1b"/></g>`).join('') + `<circle cx="${x}" cy="${y}" r="${r}" fill="#fbf7ee"/><circle cx="${x}" cy="${y}" r="${r - 1}" fill="none" stroke="#dccfb8" stroke-width="2"/>` + ch.map(c => { const px = x + (c[0] - x) * .56, py = y + (c[1] - y) * .56; return `<circle cx="${f(px + 4)}" cy="${f(py + 1)}" r="13" fill="#8a6c4c" opacity=".45"/><circle cx="${f(px)}" cy="${f(py)}" r="13" fill="${['#fff', '#e8e0d2', '#7c1036', '#c7d0cb'][k % 4]}" stroke="#bfae94" stroke-width="1"/>`; }).join('') + `<circle cx="${x}" cy="${y}" r="4" fill="#e4a13c"/>`; });
+  pl += '<rect x="0" y="0" width="30" height="470" fill="#5a3f33"/>' + [0, 1, 2, 3].map(i => `<rect x="4" y="${26 + i * 112}" width="22" height="84" fill="#fff6dc"/><path d="M15 ${26 + i * 112}v84M4 ${68 + i * 112}h22" stroke="#5a3f33" stroke-width="3"/>`).join('') + '<path d="M1010 40h52v390h-52z" fill="#6b4a2e" opacity=".45" transform="translate(20 6)" filter="url(#rs)"/><rect x="1000" y="34" width="54" height="402" fill="#4b3a36"/><rect x="1150" y="0" width="130" height="470" fill="#37292a"/>' + [70, 130, 190, 250, 310, 370].map(y => `<circle cx="1027" cy="${y}" r="15" fill="#efe6d8"/><circle cx="1027" cy="${y}" r="7" fill="#b23a4c"/>`).join('') + [90, 200, 310].map(y => `<circle cx="1212" cy="${y}" r="38" fill="#191112"/><circle cx="1212" cy="${y}" r="28" fill="${y === 200 ? '#d9772a' : '#59443e'}"/><rect x="1152" y="${y - 6}" width="34" height="12" rx="6" fill="#a0887a"/>`).join('') + '<circle cx="1102" cy="150" r="17" fill="#3a241c"/><path d="M1102 168c-24 0-36-8-36-18s12-18 36-18 34 8 34 18-10 18-34 18z" fill="#fbf7ee"/><circle cx="1098" cy="150" r="13" fill="#6a3c26"/><path d="M1106 338c-24 0-36-8-36-18s12-18 36-18 34 8 34 18-10 18-34 18z" fill="#fbf7ee"/><circle cx="1102" cy="320" r="13" fill="#c99a5a"/>';
+  $('#plan').innerHTML = pl;
+
+  /* ---------- the sun: real sunset times for Tarrow Hill ---------- */
+  const LAT = -37.7, LON = 144.2, MON = ['January', 'February', 'March', 'April', 'May', 'June'], WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], rad = Math.PI / 180;
+  const sun = d => { const n = (d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5 + 1, g = 2 * Math.PI / 365 * (n - 1 + .75), eq = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g)), de = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g), ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(LAT * rad) * Math.cos(de)) - Math.tan(LAT * rad) * Math.tan(de)) / rad; const summer = d.getUTCMonth() < 3 || (d.getUTCMonth() === 3 && d.getUTCDate() < 4) || d.getUTCMonth() > 9; return Math.round(720 - 4 * (LON - ha) - eq + 600 + (summer ? 60 : 0)); };
+  const clock = m => `${Math.floor(m / 60) - 12}:${String(m % 60).padStart(2, '0')}`, day = (m, d) => new Date(Date.UTC(2027, m, d)), long = d => `${WD[d.getUTCDay()]} ${d.getUTCDate()} ${d.getUTCFullYear() === 2026 ? 'December' : MON[d.getUTCMonth()]}`;
+  $('#next').textContent = `This Wednesday that is ${clock(sun(new Date(Date.UTC(2026, 11, 30))))}.`;
+  const form = $('form.js'), full = (m, d) => (m === 0 ? (d * 7) % 5 < 3 : m === 1 && d === 13) || (d * 3 + m) % 11 === 2;
+  let month = 0;
+  $('#months').insertAdjacentHTML('beforeend', MON.map((m, i) => `<label class="pick"><input type="radio" name="m" value="${i}"${i ? '' : ' checked'} aria-label="${m}"><span>${m.slice(0, 3)}</span></label>`).join(''));
+  function days(keep) { const last = new Date(Date.UTC(2027, month + 1, 0)).getUTCDate(); let s = ['Wed', 'Thu', 'Fri', 'Sat'].map(w => `<span class="hd" aria-hidden="true">${w}</span>`).join(''), first = true; for (let d = 1; d <= last; d++) { const w = day(month, d).getUTCDay(); if (w < 3) continue; if (first) { s += '<span></span>'.repeat(w - 3); first = false; } const t = clock(sun(day(month, d))), x = full(month, d); s += `<label class="pick"><input type="radio" name="d" value="${d}"${x ? ' disabled' : ''}${keep === d ? ' checked' : ''} aria-label="${long(day(month, d))}, ${x ? 'full' : t + ' pm'}"><span><b>${d}</b><small>${x ? 'Full' : t}</small></span></label>`; } $('#days').innerHTML = s; curve(); sum(); }
+  function curve() { const w = $('.year').clientWidth, h = $('#curve').clientHeight, y = m => 34 + (1250 - m) / (1250 - 1010) * (h - 60), pts = []; $('#curve').setAttribute('viewBox', `0 0 ${w} ${h}`); let prev = 0, line = ''; for (let i = 0; i < 181; i++) { const d = new Date(Date.UTC(2027, 0, 1 + i)), m = d.getUTCMonth(), dim = new Date(Date.UTC(2027, m + 1, 0)).getUTCDate(), x = (m + (d.getUTCDate() - .5) / dim) / 6 * w, v = sun(d); line += (prev && prev - v > 30 ? 'V' + f(y(v)) + 'L' : i ? 'L' : 'M') + f(x) + ' ' + f(y(v)); prev = v; pts.push([x, y(v), v]); }
+    const c = form.d && [].find.call(form.querySelectorAll('[name=d]'), q => q.checked), idx = Math.round((day(month, c ? +c.value : 15) - day(0, 1)) / 864e5), p = pts[idx], end = p[0] > w - 90;
+    $('#curve').innerHTML = `<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3b765" stop-opacity=".55"/><stop offset="1" stop-color="#b4532a" stop-opacity="0"/></linearGradient></defs><path d="${line}V${h}H0Z" fill="url(#cg)"/><path d="${line}" fill="none" stroke="#f3b765" stroke-width="2"/><path d="M${f(p[0])} ${f(p[1])}V${h}" stroke="#f6ebdd"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="13" fill="#f3b765"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="24" fill="#f3b765" opacity=".25"/><text x="${f(p[0] + (end ? -32 : 32))}" y="${f(p[1] - 8)}" text-anchor="${end ? 'end' : 'start'}">${clock(p[2])} pm</text>`; }
+  const chosen = () => { const c = form.querySelector('[name=d]:checked'); return c && day(month, +c.value); }, num = ['', 'one', 'two', 'three', 'four', 'five', 'six'];
+  const sum = () => { const d = chosen(); $('#sum').textContent = d ? `${long(d)}, a table for ${num[form.n.value]}. The sun sets at ${clock(sun(d))} pm; please be here by ${clock(sun(d) - 15)}.` : 'Pick an evening and we will tell you when the sun sets.'; };
+  form.addEventListener('change', e => { if (e.target.name === 'm') { month = +e.target.value; days(); } else { if (e.target.name === 'd') { $('#e-day').textContent = ''; curve(); } sum(); } });
+  const err = (k, t) => { $('#e-' + k).textContent = t; if (form[k]) t ? form[k].setAttribute('aria-invalid', 'true') : form[k].removeAttribute('aria-invalid'); return !!t; };
+  form.addEventListener('input', e => { if (['who', 'mail'].includes(e.target.name)) err(e.target.name, ''); });
+  function send(quiet) { const bad = [err('day', chosen() ? '' : 'Choose an evening first. The struck-out ones are full.') && 'day', err('who', form.who.value.trim() ? '' : 'We need a name for the table.') && 'who', err('mail', /^\S+@\S+\.\S+$/.test(form.mail.value.trim()) ? '' : 'This email is missing something. We send the confirmation there.') && 'mail'].filter(Boolean); if (bad.length) { if (!quiet) (bad[0] === 'day' ? form.querySelector('[name=d]:not(:disabled)') : form[bad[0]]).focus(); return; }
+    const d = chosen(), box = $('#done'); box.innerHTML = `<h2 class="big"><b></b><span></span></h2><div><p></p><button class="link" type="button">Change something</button></div>`; box.querySelector('b').textContent = clock(sun(d)); box.querySelector('span').textContent = ` ${long(d)}`; box.querySelector('p').textContent = `Thank you, ${form.who.value.trim()}. A table for ${num[form.n.value]} is held until noon tomorrow, and we are writing to ${form.mail.value.trim()} to confirm it. Come up the hill by ${clock(sun(d) - 15)} pm.`; form.hidden = true; box.hidden = false; box.querySelector('button').onclick = () => { box.hidden = true; form.hidden = false; curve(); form.who.focus(); }; if (!quiet) { box.focus({ preventScroll: true }); $('#book').scrollIntoView(); } }
+  form.addEventListener('submit', e => { e.preventDefault(); send(); });
+  addEventListener('resize', () => { if (!form.hidden) curve(); });
+  days();
+  if (ui.state === 'error') { form.mail.value = 'rosa.lindqvist@example'; send(true); } if (ui.state === 'confirmed') { month = 3; form.querySelectorAll('[name=m]')[3].checked = true; days(16); form.who.value = 'Rosa Lindqvist'; form.mail.value = 'rosa@example.com'; send(true); }
+  if (ui.state !== 'default') requestAnimationFrame(() => $('#book').scrollIntoView({ behavior: 'instant' }));
+})();
+</script>
+</body>
+</html>

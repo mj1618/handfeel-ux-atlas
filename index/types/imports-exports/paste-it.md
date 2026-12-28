@@ -91,8 +91,8 @@ The box stays. Fields come first as a short list, then each row is a card. The f
 - [Bulk add line items](https://mj1618.github.io/handfeel-ui-library/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
 - [Paste a list of emails](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/paste-a-messy-list.md) in Multi-selects and tag inputs: Paste names and emails in any format; each becomes a chip, and bad ones are listed.
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ui-library/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
+- Alternative to [Paste box with highlighted source](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/paste-and-review.md) in Paste text and fill the form: The pasted text stays on the left; every word that was used is marked with its field.
 - Alternative to [Dense data entry](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/dense-entry.md) in Form layouts: The whole record on one screen, filled with the keyboard only. Enter moves on.
-- Alternative to [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/paste-or-describe.md) in Form and field builders: Paste your questions, or describe the form, and check the form it makes beside it.
 
 ## Tested by agents, not by people
 

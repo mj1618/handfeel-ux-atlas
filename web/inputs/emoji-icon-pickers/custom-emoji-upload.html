@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload a custom emoji</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 32px 24px; } .card { max-width: 860px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .card > div { padding: 24px; min-width: 0; display: grid; gap: 20px; align-content: start; } .card > div + div { border-left: 1px solid var(--line); } .card h1, .card h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .foot { display: flex; gap: 8px; }
+  .samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .samples button { padding: 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); cursor: pointer; display: grid; gap: 4px; justify-items: center; font: inherit; font-size: var(--fs-12); line-height: var(--lh-12); min-width: 0; } .samples button:hover { background: var(--wash-1); } .samples svg { width: 100%; height: 44px; } .samples span { overflow-wrap: anywhere; }
+  .cut { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px; align-items: center; } .sq { position: relative; width: 128px; height: 128px; border: 1px solid var(--line-field); border-radius: var(--r-md); overflow: hidden; padding: 0; cursor: grab; touch-action: none; background: conic-gradient(var(--surface-2) 25%, var(--surface) 0 50%, var(--surface-2) 0 75%, var(--surface) 0) 0 0 / 16px 16px; } .sq:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .cut > div { display: grid; gap: 14px; min-width: 0; }
+  .em { display: inline-block; width: 1.4em; height: 1.4em; vertical-align: -.32em; } .em.is-tiny { width: 16px; height: 16px; vertical-align: -3px; } .on { border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 16px; display: grid; gap: 8px; } .on p { margin: 0; overflow-wrap: anywhere; } .on.is-light { background: var(--l); color: var(--d); } .on.is-dark { background: var(--d); color: var(--l); } .chip { display: inline-flex; gap: 6px; align-items: center; border: 1px solid currentColor; border-radius: 99px; padding: 2px 10px; font-size: var(--fs-13); line-height: 20px; justify-self: start; } .on .big { width: 64px; height: 64px; }
+  .sq .ui-pic { width: 100%; height: 100%; display: block; } .mine { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .mine li { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: var(--r-md); overflow-wrap: anywhere; min-width: 0; } .mine svg { width: 24px; height: 24px; flex: none; }
+  @media (max-width: 859px) { body { padding: 0; } .card { border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); } .card > div { padding: 16px; } .card > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main class="card">
+  <div><h1>Add an emoji for your team</h1>
+    <div id="choose"><label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop a picture here</b><span>PNG, JPG or GIF. A simple shape reads best when small.</span><input type="file" id="file" accept="image/*" aria-label="Choose a picture"></label><p class="ui-small ui-muted" style="margin:12px 0 6px">Or try a sample</p><div class="samples" id="samples"></div></div>
+    <form id="form" hidden style="display:none"><div style="display:grid;gap:20px"><div class="cut"><button class="sq" id="sq" type="button" aria-label="Picture in its square. Drag it, or use the arrow keys"></button><div><div class="ui-field"><label class="ui-label" for="zoom">Size</label><input class="ui-range" type="range" id="zoom" min="50" max="300" value="100"></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="clear"><span>Remove the white background</span></label><button class="ui-btn ui-btn--sm" type="button" id="other" style="justify-self:start">Another picture</button></div></div>
+      <div class="ui-field"><label class="ui-label" for="nm">Name</label><div class="ui-control"><span class="ui-control__affix">:</span><input class="ui-input" id="nm" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="32" aria-describedby="nmh"><span class="ui-control__affix">:</span></div><p class="ui-help" id="nmh"></p></div>
+      <div class="foot"><button class="ui-btn ui-btn--primary">Add for everyone</button><button class="ui-btn" type="button" id="cancel">Cancel</button></div></div></form></div>
+  <div><h2>How it will look</h2><div class="on is-light" id="light"></div><div class="on is-dark" id="dark"></div><div><p class="ui-small ui-muted" style="margin:0 0 8px">Added by your team</p><ul class="mine" id="mine"></ul></div></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), t = (v) => `rgb(${v})`, DEEP = [28, 58, 104], STAMP = [226, 92, 66], SUN = [246, 190, 60], PAPER = [255, 255, 255], INK = [30, 34, 40];
+document.documentElement.style.setProperty('--l', t(PAPER)); document.documentElement.style.setProperty('--d', t([27, 31, 38]));
+/* Drawn samples. w and h are the size of the picture; bg is its white ground. */
+const house = `<path d="M18 50 50 20l32 30v32H18z" fill="${t(DEEP)}"/><path d="M42 82V58h16v24z" fill="${t(SUN)}"/>`;
+const SAMPLES = [{ file: 'team-logo.png', w: 100, h: 100, bg: true, art: house }, { file: 'wide-logo.jpg', w: 260, h: 100, bg: true, art: `${house}<text x="96" y="66" font-size="44" font-weight="700" font-family="Arial, sans-serif" fill="${t(DEEP)}">Harrow</text>` }, { file: 'shipped-stamp.png', w: 100, h: 100, art: `<rect x="6" y="28" width="88" height="44" rx="8" transform="rotate(-8 50 50)" fill="${t(STAMP)}"/><text x="50" y="58" font-size="22" font-weight="700" text-anchor="middle" transform="rotate(-8 50 50)" font-family="Arial, sans-serif" fill="${t(PAPER)}">SENT</text>` }, { file: 'dark-star.png', w: 100, h: 100, art: `<path d="m50 10 12 26 28 4-20 20 5 29-25-14-25 14 5-29-20-20 28-4z" fill="${t(INK)}"/>` }];
+let team = [{ name: 'harrow', p: { ...SAMPLES[0], clear: true }, z: 100, x: 0, y: 0 }, { name: 'shipped', p: SAMPLES[2], z: 100, x: 0, y: 0 }], now = null; const TAKEN = { smile: 1, ship: 1, rocket: 1, thanks: 1 };
+const inner = (p, clear) => (p.url ? `<image href="${p.url}" width="${p.w}" height="${p.h}"/>` : `${p.bg && !clear ? `<path d="M0 0h${p.w}v100H0z" fill="${t(PAPER)}"/>` : ''}${p.art}`);
+/** A square cut: at 100 the short side fills it, below that the whole picture shows with see-through room around it. */
+const box = (e) => { const side = Math.min(e.p.w, e.p.h) * 100 / e.z; return [e.p.w / 2 - side / 2 - e.x, e.p.h / 2 - side / 2 - e.y, side, side]; };
+const pic = (e, k = 'em') => `<svg class="${k}" viewBox="${box(e).map((n) => n.toFixed(2)).join(' ')}" aria-hidden="true">${inner(e.p, e.clear ?? e.p.clear)}</svg>`;
+$('#samples').innerHTML = SAMPLES.map((p, i) => `<button type="button" data-s="${i}"><svg viewBox="0 0 ${p.w} ${p.h}" aria-hidden="true">${inner(p)}</svg><span>${p.file}</span></button>`).join('');
+const clean = (s) => s.toLowerCase().replace(/\.[a-z]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); const problem = (n) => (!n ? 'Give it a name people will type.' : /[^a-z0-9_-]/.test(n) ? 'Use small letters, numbers, - and _ only.' : n.length < 2 ? 'Use at least 2 letters.' : team.some((e) => e.name === n) || TAKEN[n] ? `:${n}: is taken. Try :${n}-2: or a clearer name.` : '');
+function draw() { const on = !!now; $('#choose').hidden = on; $('#form').hidden = !on; $('#form').style.display = on ? '' : 'none'; const e = now ?? team[0], n = on ? $('#nm').value || 'name' : e.name; if (on) $('#sq').innerHTML = pic(e, 'ui-pic');
+  for (const id of ['light', 'dark']) $(`#${id}`).innerHTML = `<p>Order 10482 is on its way ${pic(e)}</p><span class="chip">${pic(e, 'em is-tiny')} 3</span>`;
+  $('#mine').innerHTML = team.map((x) => `<li>${pic(x, '')}<span class="ui-small">:${ui.escape(x.name)}:</span></li>`).join(''); if (on) check(); }
+let tried = false; function check() { const bad = problem($('#nm').value), h = $('#nmh'), show = bad && (tried || $('#nm').value); $('#nm').setAttribute('aria-invalid', !!show); h.className = show ? 'ui-error' : 'ui-help'; h.innerHTML = show ? `${ui.icon('alert', 'sm')}<span>${bad}</span>` : `People type :${ui.escape($('#nm').value)}: or find it in the picker.`; return bad; }
+function start(p) { now = { p, z: p.w > p.h * 1.4 || p.h > p.w * 1.4 ? Math.round(Math.min(p.w, p.h) / Math.max(p.w, p.h) * 100) : 100, x: 0, y: 0, clear: false }; $('#zoom').min = Math.min(50, now.z); $('#zoom').value = now.z; $('#clear').checked = false; $('#clear').closest('label').hidden = !p.bg; $('#clear').closest('label').style.display = p.bg ? '' : 'none'; $('#nm').value = clean(p.file); tried = false; draw(); }
+const take = (f) => { if (!f) return; if (!/^image\//.test(f.type)) { ui.toast(`${f.name} is not a picture. Choose a PNG, JPG or GIF.`, { kind: 'bad' }); return; } const url = URL.createObjectURL(f), im = new Image(); im.onload = () => { start({ file: f.name, url, w: im.width, h: im.height }); $('#nm').focus(); }; im.onerror = () => ui.toast(`${f.name} could not be opened.`, { kind: 'bad' }); im.src = url; };
+$('#choose').addEventListener('ui:files', (e) => take([...e.detail.files][0])); $('#samples').onclick = (e) => { const b = e.target.closest('[data-s]'); if (b) { start(SAMPLES[+b.dataset.s]); $('#nm').focus(); $('#nm').select(); } };
+$('#nm').oninput = () => draw(); $('#zoom').oninput = (e) => { now.z = +e.target.value; draw(); }; $('#clear').onchange = (e) => { now.clear = e.target.checked; draw(); };
+let d0; $('#sq').addEventListener('pointerdown', (e) => { e.preventDefault(); $('#sq').focus({ focusVisible: false }); $('#sq').setPointerCapture(e.pointerId); d0 = { x: e.clientX, y: e.clientY, ox: now.x, oy: now.y }; }); $('#sq').addEventListener('pointermove', (e) => { if (!d0) return; const k = box(now)[2] / 128; now.x = d0.ox + (e.clientX - d0.x) * k; now.y = d0.oy + (e.clientY - d0.y) * k; draw(); }); for (const k of ['pointerup', 'pointercancel']) $('#sq').addEventListener(k, () => { d0 = null; });
+$('#sq').onkeydown = (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); const k = box(now)[2] / 32; now.x += d[0] * k; now.y += d[1] * k; draw(); };
+const leave = () => { now = null; draw(); $('#samples button').focus(); }; $('#cancel').onclick = leave; $('#other').onclick = leave;
+$('#form').onsubmit = (e) => { e.preventDefault(); tried = true; if (check()) { $('#nm').focus(); return; } const x = { ...now, name: $('#nm').value }; team.unshift(x); now = null; draw(); $('#samples button').focus({ preventScroll: true }); ui.toast(`:${x.name}: is ready for everyone`, { action: 'Undo', onAction() { team = team.filter((y) => y !== x); draw(); } }); };
+document.addEventListener('ui:state', () => { if (ui.state === 'default') start(SAMPLES[0]); if (ui.state === 'wide-picture') start(SAMPLES[1]); if (ui.state === 'name-taken') { start(SAMPLES[2]); $('#nm').value = 'shipped'; draw(); } draw(); });
+draw();
+</script>
+</body>
+</html>

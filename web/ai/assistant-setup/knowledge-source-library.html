@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge source library</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.ui-link { min-height: 24px; padding-block: 2px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .top .btns { margin-left: auto; }
+.q { align-self: flex-end; max-width: 86%; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: var(--surface-2); line-height: 20px; overflow-wrap: anywhere; }
+.a { max-width: 94%; line-height: 21px; overflow-wrap: anywhere; } .a .fine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 4px; }
+/* ---- this option ---- */
+main { max-width: 1120px; margin: 0 auto; padding: 24px 32px 40px; display: grid; gap: 20px; }
+.gap { border-bottom: 1px solid var(--line); padding: 16px 0; display: grid; gap: 10px; } .gap__head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .gap__head > div:first-child { flex: 1 1 280px; min-width: 0; } .gap .fine q { quotes: '“' '”'; }
+.gap form { display: grid; gap: 12px; max-width: 680px; padding-bottom: 8px; } .facts { display: grid; gap: 0; } .facts > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 8px 0; } .facts dt { color: var(--text-muted); }
+.paper { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-md); line-height: 22px; max-height: 260px; overflow-y: auto; } .paper p + p { margin-top: 10px; } .part { display: grid; gap: 8px; }
+.ui-table tbody tr { cursor: pointer; } .ui-table .ui-btn--link { justify-self: start; justify-content: flex-start; text-align: left; white-space: normal; height: auto; min-height: 24px; padding: 0; color: var(--text); font-weight: var(--fw-medium); } .off { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div><h1>What the assistant knows</h1><p class="fine">It answers only from these sources. When none fits, it passes the customer to a person.</p></div><div class="btns"><button class="ui-btn ui-btn--primary" data-ui-menu="kinds"><i data-ui-icon="plus"></i>Add a source</button></div></header>
+  <div class="ui-tabs" role="tablist" aria-label="Knowledge"><button class="ui-tab" role="tab" aria-controls="p1" data-value="sources">Sources <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" aria-controls="p2" data-value="gaps" id="tab2">Questions it could not answer <span class="ui-tab__n" id="n2"></span></button></div>
+  <section id="p1"></section><section id="p2"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover><button class="ui-menu__item" data-kind="site"><i data-ui-icon="globe"></i><span class="ui-two"><span>Website</span><small>Reads every page, again each night</small></span></button><button class="ui-menu__item" data-kind="file"><i data-ui-icon="file"></i><span class="ui-two"><span>File</span><small>PDF, Word or a spreadsheet, up to 20 MB</small></span></button><button class="ui-menu__item" data-kind="note"><i data-ui-icon="edit"></i><span class="ui-two"><span>Short answer</span><small>You write it, only the assistant reads it</small></span></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="one-b"></div><div class="ui-dialog__foot" id="one-f"></div></dialog>
+<dialog class="ui-dialog" id="new"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form class="ui-dialog__body ui-stack" id="new-f"></form><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" form="new-f">Add source</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, calm ? Math.min(ms, 150) : ms));
+/* The business: Brightwell Supplies, an online office shop. Its help assistant answers customers. */
+const SOURCES = [
+  { id: 'returns', name: 'Returns and refunds', kind: 'Help article', date: '12 Nov 2026' },
+  { id: 'policy', name: 'Returns policy 2024.pdf', kind: 'File', date: '3 Feb 2024' },
+  { id: 'delivery', name: 'Delivery times and costs', kind: 'Help article', date: '1 Dec 2026' },
+  { id: 'invoices', name: 'Invoices and payment', kind: 'Help article', date: '20 Oct 2026' },
+  { id: 'trade', name: 'Trade prices 2027.xlsx', kind: 'File', date: '15 Dec 2026' }];
+/* A stand-in for the model: it looks for what the question is about and answers from the sources that are switched on. */
+const answer = (question, o) => {
+  const has = (re) => re.test(question.toLowerCase()), on = (id) => o.on.has(id), out = (text, more, from) => ({ text: o.tone === 'short' ? text : o.tone === 'warm' ? `Happy to help. ${text} ${more}`.trim() : `${text} ${more}`.trim(), from });
+  if (has(/person|human|agent|complain|manager|angry|speak to/)) return { ...out('I will pass you to a person in our support team.', 'They have this chat, so you do not need to repeat anything.'), hand: true };
+  if (has(/return|send .*back|refund|money back|changed my mind/)) {
+    if (o.refund && has(/refund|money back/)) return out('I can refund that now, to the card you paid with.', 'It takes 3 to 5 working days to arrive. Which order is it?', on('policy') ? 'policy' : 'returns');
+    if (on('policy')) return out('You can return items within 14 days of delivery.', 'They must be unopened and in the original box.', 'policy');
+    if (on('returns')) return out('You can return items within 30 days of delivery, also when you have opened them.', 'Return delivery is free. Open your order and choose Return an item.', 'returns');
+  }
+  if (has(/where|track|order \d|my order|arrive|late/) && o.orders) return out('Order 4182 left our warehouse this morning and should arrive on Wednesday 30 December.', 'You can follow it from Your orders.', 'orders');
+  if (has(/deliver|shipping|postage|how long|arrive/) && on('delivery')) return out('Standard delivery takes 2 to 4 working days and is free over $80.', 'Below that it costs $9.50. Express arrives the next working day for $14.', 'delivery');
+  if (has(/invoice|receipt|pay|tax/) && on('invoices')) return out('Open Your orders, choose the order and press Download invoice.', 'We also email it when the order leaves us.', 'invoices');
+  if (has(/trade|discount|bulk|wholesale/) && on('trade')) return out('Trade accounts get 12% off chairs and desks, and 8% off everything else.', 'You see your prices after you sign in.', 'trade');
+  return { ...out('I could not find that in what I may read.', 'Shall I pass you to a person?'), missing: true };
+};
+/* ---- this option ---- */
+/* state: ok, reading, failed, old. used: answers in the last 30 days that came from it. */
+let list = [
+  { id: 'policy', name: 'Returns policy 2024.pdf', kind: 'File', date: '3 Feb 2024', who: 'Everyone', used: 212, state: 'old', why: 'Disagrees with “Returns and refunds”: 14 days here, 30 days there.', text: ['Returns. Items may be returned within 14 days of delivery.', 'They must be unopened and in the original box. The customer pays for return delivery.'] },
+  { id: 'warranty', name: 'Chair warranty terms (all manufacturers, scanned).pdf', kind: 'File', date: '9 Dec 2026', who: 'Everyone', used: 0, state: 'failed', why: 'The pages are pictures, so there is no text to read. Upload a PDF with text, or write a short answer.', text: [] },
+  { id: 'help', name: 'help.brightwell.example', kind: 'Website', date: 'Today, 2:10 am', who: 'Everyone', used: 1840, state: 'ok', text: ['48 pages read, 2 left out because they are empty.', 'Standard delivery takes 2 to 4 working days and is free over $80. Below that it costs $9.50.'] },
+  { id: 'returns', name: 'Returns and refunds', kind: 'Help article', date: '12 Nov 2026', who: 'Everyone', used: 96, state: 'ok', text: ['You can return items within 30 days of delivery, also when you have opened them.', 'Return delivery is free. Open your order and choose Return an item.'] },
+  { id: 'trade', name: 'Trade prices 2027.xlsx', kind: 'File', date: '15 Dec 2026', who: 'Trade customers', used: 58, state: 'ok', text: ['Chairs and desks: 12% off the list price. Everything else: 8% off.'] },
+  { id: 'xmas', name: 'Christmas opening hours', kind: 'Short answer', date: '18 Dec 2026', who: 'Everyone', used: 41, state: 'ok', text: ['We are closed from 25 to 28 December. Orders placed then leave on 29 December.'] }];
+let gaps = [
+  { id: 1, q: 'How long is the warranty on office chairs?', n: 34, eg: 'my chair broke after 14 months is it covered', near: 'warranty' },
+  { id: 2, q: 'Can I collect my order myself?', n: 21, eg: 'can i pick it up from the warehouse today' },
+  { id: 3, q: 'Do gift cards run out?', n: 9, eg: 'got a gift card from 2023 does it still work' },
+  { id: 4, q: 'Do you assemble desks?', n: 7, eg: 'does somebody put the standing desk together for us' },
+  { id: 5, q: 'Which printer paper fits a wide format printer?', n: 3, eg: 'paper for a 24 inch plotter?' }];
+let open = 0, seq = 0; const s0 = ui.state; if (s0 === 'empty') { list = []; gaps = []; } if (s0 === 'all-answered') gaps = [];
+const STATE = { ok: () => '<span class="ui-muted">Up to date</span>', old: () => '<span class="ui-badge ui-badge--warn">Out of date?</span>', failed: () => '<span class="ui-badge ui-badge--bad">Could not be read</span>', reading: () => '<span class="ui-badge">Reading</span>', off: () => '<span class="ui-muted">Switched off</span>' };
+const drawList = () => { $('#n1').textContent = list.length; $('#p1').innerHTML = !list.length ? `<div class="ui-empty"><h2>It does not know anything yet</h2><p>Start with your help pages. Most shops are ready after one website and two files.</p><div class="ui-empty__actions"><button class="ui-btn" data-kind="site">Add your website</button></div></div>` :
+  `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--roomy" data-ui-sort><thead><tr><th aria-sort="none"><button class="ui-sort">Source<i data-ui-icon="arrow-down"></i></button></th><th>State</th><th>Who gets it</th><th>Last changed</th><th class="is-num" aria-sort="none"><button class="ui-sort">Used in answers<i data-ui-icon="arrow-down"></i></button></th></tr></thead><tbody>${list.map((s) => `<tr data-id="${s.id}"><td data-m="title"><span class="ui-two ui-two--wrap"><button class="ui-btn ui-btn--link" data-open="${s.id}">${esc(s.name)}</button><small>${s.kind}</small></span></td><td data-m="status">${STATE[s.off ? 'off' : s.state]()}</td><td data-m="meta">${s.who}</td><td data-m="meta-end">${s.date}</td><td class="is-num" data-m="end" data-value="${s.used}">${s.used.toLocaleString('en-AU')}</td></tr>`).join('')}</tbody></table></div><p class="fine" style="margin-top:10px">Used in answers: the last 30 days.</p>`; };
+const drawGaps = () => { $('#n2').textContent = gaps.length; $('#p2').innerHTML = !gaps.length ? `<div class="ui-empty"><h2>${list.length ? 'Every question had an answer' : 'No questions yet'}</h2><p>${list.length ? 'New ones appear here within an hour of the chat.' : 'They appear here once customers use the assistant.'}</p></div>` : `<p class="fine">From the last 30 days, asked most often first. Similar questions are counted together.</p>` + gaps.map((g) => `<div class="gap" data-gap="${g.id}"><div class="gap__head"><div><h3>${g.q}</h3><p class="fine">Asked ${g.n} times, such as <q>${g.eg}</q></p></div>${open === g.id ? '' : `<div class="btns"><button class="ui-btn" data-write="${g.id}">Write an answer</button><button class="ui-btn ui-btn--ghost" data-skip="${g.id}">Leave to people</button></div>`}</div>${open === g.id ? `<form data-save="${g.id}">${g.near ? `<p class="fine">There is a source about this, but it could not be read: <button type="button" class="ui-link" data-open="${g.near}">${esc(list.find((s) => s.id === g.near)?.name ?? '')}</button></p>` : ''}<div class="ui-field"><label class="ui-label" for="ans">Answer</label><textarea class="ui-textarea" id="ans" rows="3" aria-describedby="ans-h"></textarea><p class="ui-help" id="ans-h">Only facts. The assistant finds the words.</p><p class="ui-error" id="ans-e" hidden><i data-ui-icon="alert sm"></i><span>Write the answer first</span></p></div><div class="ui-field"><label class="ui-label" for="ans-w">Who gets it</label><span class="ui-select"><select id="ans-w"><option>Everyone</option><option>Trade customers</option><option>Only our team</option></select></span></div><div class="btns"><button class="ui-btn ui-btn--primary">Save answer</button><button class="ui-btn" type="button" data-stop>Cancel</button></div></form>` : ''}</div>`).join(''); };
+const show = (id, by) => { const s = list.find((x) => x.id === id); $('#one-t').textContent = s.name; $('#one-b').innerHTML = `${s.why ? `<div class="ui-alert ui-alert--${s.state === 'failed' ? 'bad' : 'warn'}">${icon('alert')}<div class="ui-alert__body"><p>${s.why}</p></div></div>` : ''}
+  <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="use" ${s.off || s.state === 'failed' ? '' : 'checked'} ${s.state === 'failed' ? 'disabled' : ''}><span class="ui-choice__text"><span>Use it in answers</span><span class="ui-small ui-muted">Works at once, also for customers</span></span></label>
+  <div class="ui-field"><label class="ui-label" for="who">Who gets it</label><span class="ui-select"><select id="who">${['Everyone', 'Trade customers', 'Only our team'].map((w) => `<option ${w === s.who ? 'selected' : ''}>${w}</option>`).join('')}</select></span></div>
+  <dl class="facts"><div><dt>Kind</dt><dd>${s.kind}</dd></div><div><dt>Last changed</dt><dd>${s.date}</dd></div><div><dt>Used</dt><dd>In ${s.used.toLocaleString('en-AU')} answers in the last 30 days</dd></div></dl>
+  <div class="part"><h3>What the assistant reads</h3><div class="paper" tabindex="0">${s.text.length ? s.text.map((p) => `<p>${esc(p)}</p>`).join('') : '<p class="ui-muted">Nothing. There is no text in this file.</p>'}</div></div>`;
+  $('#one-f').innerHTML = `<button class="ui-btn ui-btn--danger-quiet is-start" data-del>Remove</button>${s.kind === 'Short answer' ? '' : `<button class="ui-btn" data-again>${s.kind === 'File' ? 'Upload a new version' : 'Read it again'}</button>`}`; $('#one').dataset.id = id; ui.open('one', by); };
+const draw = () => { drawList(); drawGaps(); };
+const read = (s) => { s.state = 'reading'; s.why = ''; drawList(); setTimeout(() => { s.state = 'ok'; s.date = 'Today'; drawList(); ui.say(`${s.name} is read`); }, 2200); };
+const remove = (s) => { const i = list.indexOf(s); list.splice(i, 1); draw(); ui.toast(`${s.name} removed`, { action: 'Undo', onAction: () => { list.splice(i, 0, s); draw(); } }); };
+const KIND = { site: ['Add a website', '<div class="ui-field"><label class="ui-label" for="nv">Address</label><input class="ui-input" id="nv" placeholder="https://" autofocus><p class="ui-help">Reads this page and every page below it.</p><p class="ui-error" id="nv-e" hidden><i data-ui-icon="alert sm"></i><span>Paste a full address that starts with https://</span></p></div>'], file: ['Add a file', '<label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop a file here</b><span>or choose one, up to 20 MB</span><input type="file" id="nv" aria-label="Choose a file"></label><p class="ui-error" id="nv-e" hidden><i data-ui-icon="alert sm"></i><span>Choose a file first</span></p>'], note: ['Write a short answer', '<div class="ui-field"><label class="ui-label" for="nt">About</label><input class="ui-input" id="nt" placeholder="Opening hours in January" autofocus></div><div class="ui-field"><label class="ui-label" for="nv">Answer</label><textarea class="ui-textarea" id="nv" rows="4"></textarea><p class="ui-error" id="nv-e" hidden><i data-ui-icon="alert sm"></i><span>Write what it is about and the answer</span></p></div>'] };
+let kind = '', dropped = null;
+const start = (k, by) => { kind = k; dropped = null; $('#new-t').textContent = KIND[k][0]; $('#new-f').innerHTML = KIND[k][1]; ui.open('new', by); };
+document.addEventListener('ui:files', (e) => { dropped = e.detail.files[0]; if (dropped) $('.ui-drop b').textContent = dropped.name; });
+$('#new-f').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#nv').value.trim(), t = $('#nt')?.value.trim(); let name = '', text = ['Read a moment ago.']; if (kind === 'site') { try { const u = new URL(v); if (u.protocol === 'https:') name = u.host + u.pathname.replace(/\/$/, ''); } catch {} } if (kind === 'file') name = (dropped ?? $('#nv').files[0])?.name ?? ''; if (kind === 'note' && v && t) { name = t; text = [v]; }
+  if (!name) { $('#nv-e').hidden = false; return $('#nv').focus(); } const s = { id: `n${++seq}`, name, kind: { site: 'Website', file: 'File', note: 'Short answer' }[kind], date: 'Today', who: 'Everyone', used: 0, state: 'ok', text }; list.unshift(s); ui.close('new'); draw(); if (kind !== 'note') read(s); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'), tr = e.target.closest('tr[data-id]'), d = b?.dataset ?? {}, cur = () => list.find((x) => x.id === $('#one').dataset.id);
+  if (d.kind) start(d.kind, b); else if (d.open) show(d.open, b); else if (!b && tr) show(tr.dataset.id, $('[data-open]', tr));
+  if (d.write) { open = +d.write; drawGaps(); $('#ans').focus(); } if ('stop' in d) { const id = open; open = 0; drawGaps(); $(`[data-write="${id}"]`).focus(); }
+  if (d.skip) { const i = gaps.findIndex((g) => g.id === +d.skip), g = gaps[i]; gaps.splice(i, 1); drawGaps(); ui.toast('It passes this question straight to a person', { action: 'Undo', onAction: () => { gaps.splice(i, 0, g); drawGaps(); } }); }
+  if ('del' in d) { const s = cur(); ui.close('one'); remove(s); } if ('again' in d) { const s = cur(); ui.close('one'); read(s); } });
+document.addEventListener('change', (e) => { const s = list.find((x) => x.id === $('#one').dataset.id); if (e.target.id === 'use') { s.off = !e.target.checked; drawList(); ui.say(s.off ? 'Switched off' : 'Switched on'); } if (e.target.id === 'who') { s.who = e.target.value; drawList(); } });
+document.addEventListener('submit', (e) => { if (!e.target.dataset.save) return; e.preventDefault(); const v = $('#ans').value.trim(); if (!v) { $('#ans-e').hidden = false; return $('#ans').focus(); } const i = gaps.findIndex((g) => g.id === open), g = gaps[i]; gaps.splice(i, 1); const s = { id: `n${++seq}`, name: g.q, kind: 'Short answer', date: 'Today', who: $('#ans-w').value, used: 0, state: 'ok', text: [v] }; list.unshift(s); open = 0; draw(); ($('[data-write]') ?? $('#tab2')).focus(); ui.settle($('#p2')); ui.toast(`Saved. It can answer this now, asked ${g.n} times last month.`, { action: 'Undo', onAction: () => { list.splice(list.indexOf(s), 1); gaps.splice(i, 0, g); draw(); } }); });
+draw();
+if (s0 === 'source-open') addEventListener('load', () => show('policy', $('[data-open="policy"]')));
+if (s0 === 'questions' || s0 === 'writing' || s0 === 'all-answered') { if (s0 === 'writing') { open = 1; drawGaps(); } addEventListener('load', () => $('#tab2').click()); }
+</script>
+</body>
+</html>

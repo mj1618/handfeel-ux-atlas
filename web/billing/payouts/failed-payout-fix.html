@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failed payout with bank details fix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.head { display: grid; gap: var(--sp-2); }
+.head svg { color: var(--bad); }
+.where { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-5); }
+#help { padding: 4px 0; }
+.two { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--sp-4); }
+@media (max-width: 480px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow" style="max-width:620px"><div id="page" class="ui-stack ui-stack--lg"></div></main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, m = ui.money, page = $('page');
+const CASES = {
+  'account-closed': { t: `Your bank sent back ${m(4286.35)}`, w: 'The account ending 4471 is closed. Tell us where to send the money instead.', ask: 'all', h: 'New bank account' },
+  'wrong-number': { t: `Your bank sent back ${m(4286.35)}`, w: 'There is no account with this number at your bank. One digit may be wrong. Compare it with your bank app.', ask: 'num', h: 'Check the number' },
+  'name-differs': { t: `Your bank sent back ${m(4286.35)}`, w: 'The account belongs to somebody with another name. Write the name exactly as your bank has it.', ask: 'name', h: 'Name on the account' }
+};
+const key = S === 'default' || !CASES[S] ? 'account-closed' : S, c = CASES[key];
+const field = (id, label, val, help, extra = '') => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><input class="ui-input" id="${id}" value="${val}" aria-describedby="${id}-h ${id}-e" autocomplete="off" ${extra}><p class="ui-error" id="${id}-e" hidden>${ui.icon('alert', 'sm')}<span></span></p>${help ? `<p class="ui-help" id="${id}-h">${help}</p>` : ''}</div>`;
+const kept = (l, v) => `<dt>${l}</dt><dd>${v}</dd>`;
+const nameF = v => field('nm', 'Account name', v, c.ask === 'name' ? 'For a company this is often the legal name, with Pty Ltd.' : '');
+const nums = (b, a) => `<div class="two">${field('bsb', 'BSB', b, '6 digits', 'inputmode="numeric"')}${field('acc', 'Account number', a, '6 to 9 digits', 'inputmode="numeric"')}</div>`;
+page.innerHTML = `<header class="head">${ui.icon('x-circle')}<h1>${c.t}</h1><p>${c.w}</p></header>
+<section class="where" aria-label="Where the money is"><ol class="ui-timeline"><li class="is-done"><span>Sent to account ending 4471</span><time>Thu 24 Dec</time></li><li class="is-done"><span>Sent back by the bank</span><time>Today, 8:20 am</time></li><li class="is-now"><b>Safe in your balance here</b><time>Nothing is lost, no fee</time></li><li class="is-next"><span>Sent again when you have fixed this</span><time>Next working day</time></li></ol></section>
+<form class="ui-stack" id="f" novalidate><h2 class="ui-title" style="font-size:var(--fs-16);margin:0">${c.h}</h2>
+${c.ask === 'all' ? nameF('Harrow Street Homewares Pty Ltd') + nums('', '') : c.ask === 'num' ? nums('063-104', '10384471') : nameF('Harrow Street')}
+${c.ask === 'name' ? `<dl class="ui-dl ui-dl--start">${kept('BSB', '063-104')}${kept('Account number', 'ending 4471')}</dl>` : c.ask === 'num' ? `<dl class="ui-dl ui-dl--start">${kept('Account name', 'Harrow Street Homewares Pty Ltd')}</dl>` : ''}
+<div class="ui-stack ui-stack--sm"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go" style="justify-self:start">Save and send again</button><p class="ui-small ui-muted">${m(4286.35)} leaves tomorrow, Tuesday 29 December, and arrives by Thursday 31 December. Later payouts go to the same account.</p></div></form>
+<p class="ui-small ui-muted">Did you not change or close anything? <button class="ui-link" type="button" id="help">Ask your bank with this reference</button></p><div id="refbox" hidden></div>`;
+const bad = (id, t) => { const i = $(id); if (!i) return true; const e = $(id + '-e'); e.hidden = !t; e.querySelector('span').textContent = t; if (t) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); return !t; };
+const dig = id => $(id).value.replace(/[\s-]/g, '');
+const test = {
+  nm: () => { const v = $('nm').value.trim(); return !v ? 'Write the name on the account' : key === 'name-differs' && v === 'Harrow Street' ? 'This is the name your bank did not accept' : ''; },
+  bsb: () => /^\d{6}$/.test(dig('bsb')) ? '' : dig('bsb') ? `A BSB has 6 digits, this has ${dig('bsb').length}` : 'Write the 6 digits of your branch',
+  acc: () => { const v = dig('acc'); return !v ? 'Write the account number' : !/^\d{6,9}$/.test(v) ? 'An account number has 6 to 9 digits' : v === '10384471' ? key === 'account-closed' ? 'This is the account that is closed' : 'This is the number your bank did not find' : ''; }
+};
+for (const id in test) if ($(id)) $(id).addEventListener('change', () => { if (id === 'bsb' && /^\d{6}$/.test(dig('bsb'))) ui.write($('bsb'), dig('bsb').replace(/(...)/, '$1-')); bad(id, test[id]()); });
+function done(name, end) {
+  page.innerHTML = `<header class="head"><h1 tabindex="-1" id="ok" style="outline:none">Fixed. ${m(4286.35)} is sent again tomorrow</h1><p>It arrives by <b>Thursday 31 December</b> in the account ending ${end}, in the name of ${ui.escape(name)}.</p></header>
+  <section class="where"><ol class="ui-timeline"><li class="is-done"><span>Bank details changed</span><time>Today, 9:41 am, by Imogen Kerr</time></li><li class="is-now"><b>Waiting to leave</b><time>Tue 29 Dec, 6:00 am</time></li><li class="is-next"><span>In your bank</span><time>Thu 31 Dec</time></li></ol></section>
+  <p class="ui-small ui-muted">We emailed the owner that the bank details changed. If that was not you, <button class="ui-link" type="button" id="stop">stop this payout</button>.</p>`;
+  $('ok').focus(); ui.settle(page);
+  $('stop').onclick = () => { page.innerHTML = `<header class="head"><h1 tabindex="-1" id="ok" style="outline:none">Payout stopped</h1><p>${m(4286.35)} stays in your balance. Payouts start again when the owner confirms the bank details.</p></header>`; $('ok').focus(); };
+}
+$('f').onsubmit = e => { e.preventDefault(); let first; for (const id in test) if ($(id) && !bad(id, test[id]()) && !first) first = $(id); if (first) return first.focus(); const g = $('go'); if (g.getAttribute('aria-busy')) return; g.setAttribute('aria-busy', 'true'); const n = $('nm') ? $('nm').value.trim() : 'Harrow Street Homewares Pty Ltd', a = $('acc') ? dig('acc').slice(-4) : '4471'; setTimeout(() => done(n, a), 700); };
+$('help').onclick = () => { $('refbox').hidden = false; $('refbox').innerHTML = `<dl class="ui-dl ui-dl--start"><dt>Bank reference</dt><dd>HSH7714052</dd><dt>Amount</dt><dd class="ui-num">${m(4286.35)}</dd><dt>Sent</dt><dd>Thu 24 Dec</dd></dl><button class="ui-btn ui-btn--sm" data-ui-copy="HSH7714052, $4,286.35, sent 24 December 2026">Copy</button>`; };
+if (S === 'fields-wrong') { $('bsb').value = '06310'; $('acc').value = '10384471'; bad('bsb', test.bsb()); bad('acc', test.acc()); }
+if (S === 'sent-again') done('Harrow Street Homewares Pty Ltd', '8205');
+</script>
+</body>
+</html>

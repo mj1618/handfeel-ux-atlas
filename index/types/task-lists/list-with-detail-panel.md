@@ -101,6 +101,7 @@ Under 860 px the list and the task are two screens. A row opens the task, the ar
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Task list with a details panel](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/task-list-with-details-panel.md) in Project home pages: The project opens on its open tasks. A side panel holds purpose, status, plan and files.
 - [Team board with task panel](https://mj1618.github.io/handfeel-ui-library/index/types/projects-screen/team-board-with-task-panel.md) in Project management pages: Tasks as cards in status columns; the one you press opens beside the board.
+- Alternative to [Recurring meeting notes](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/recurring-meeting-notes.md) in Meeting notes and action items: One page for a meeting that repeats. What is still open from earlier dates stands on top.
 
 ## Tested by agents, not by people
 

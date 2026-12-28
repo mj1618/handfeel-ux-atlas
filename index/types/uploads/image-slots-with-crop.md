@@ -81,12 +81,14 @@ Main photo across the full width, the others two in a row. No dragging between p
 - phone: The camera opens from the empty place, with the wanted frame drawn over the picture.
 - tablet: Drag with a finger after a short press, crop with two fingers.
 - desktop: Photo editor windows with a fixed crop shape.
+- Equivalent to [Crop, rotate and resize](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
 
 ## Also consider
 
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Product from photo](https://mj1618.github.io/handfeel-ui-library/index/types/product-editors/photo-first.md) in Product and variant editors: Drop photos in. Each becomes a filled-in draft that you correct and put on sale.
 - [Document checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
+- Alternative to [Focal point with previews](https://mj1618.github.io/handfeel-ui-library/index/types/image-editors/focal-point.md) in Image editors: Put one point on what matters. Every shape of the photo is shown beside it.
 - Alternative to [Choose by placement and size](https://mj1618.github.io/handfeel-ui-library/index/types/media-library-pages/choose-by-placement.md) in Media library pages: First say where the picture will go; then see only those that fit, as they will be cut.
 
 ## Tested by agents, not by people

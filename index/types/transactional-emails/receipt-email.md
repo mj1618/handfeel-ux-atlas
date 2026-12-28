@@ -86,6 +86,7 @@ The table keeps three columns: the item wraps, quantity and amount do not. The p
 - phone: A notification with shop and amount. Pressing it opens the receipt in the app. See [Notification centre on a phone](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/component.json): Piles on the lock screen: answer in the card, unfold a pile with a tap, swipe left for Later or Clear. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/notification-centres-on-phone/)
 - paper: The PDF is the printed form: the same order of parts on one light page.
 - web page: The page right after paying, with the same content. See [Receipt confirmation page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/receipt-confirmation.md) in Order confirmation and thank-you pages: The page is the receipt: number, items, tax and address on one sheet you can print.
+- Equivalent to [Receipt-style order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-as-receipt.md) in Order detail pages: The page is the receipt on paper: lines, tax, address. Print, save or email it.
 
 ## Also consider
 

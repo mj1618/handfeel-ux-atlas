@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holm Water control room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  :root {
+    /* The room is dark, the water is the light. Orange is only ever an alarm. */
+    --room: #07161a; --floor: #0c2127; --edge: #24434b; --edge-lit: #4f7d87;
+    --say: #e6f3f3; --quiet: #93b4b9; --water: #6fd3e6; --ice: #c9f1f6; --alarm: #ff8b4a;
+    --din: "DIN Alternate", Bahnschrift, "D-DIN", "Roboto Condensed", "Noto Sans Display", "Liberation Sans Narrow", "Segoe UI", sans-serif;
+    --body: "Avenir Next", "Segoe UI", "Noto Sans", "Liberation Sans", sans-serif;
+  }
+  html { background: var(--room); color-scheme: dark; }
+  body { background: var(--room); color: var(--say); font: 400 15px/22px var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3, p, ul, ol, dl, dt, dd, fieldset, legend { margin: 0; padding: 0; border: 0; } ul, ol { list-style: none; }
+  :focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+  h1, h2, dd b, .clock b { font-family: var(--din); font-weight: 600; }
+  h2 { font-size: 20px; line-height: 26px; }
+  .q { color: var(--quiet); } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .skip { position: absolute; left: 24px; top: -80px; z-index: 9; padding: 10px 16px; background: var(--ice); color: var(--room); } .skip:focus { top: 8px; }
+
+  .top { display: flex; align-items: center; gap: 28px; min-height: 60px; padding: 0 28px; border-bottom: 1px solid var(--edge); }
+  .mark { display: flex; align-items: center; gap: 12px; font: 600 21px/1 var(--din); margin-right: 12px; } .mark svg { width: 26px; height: 26px; }
+  .top a { display: inline-flex; align-items: center; min-height: 44px; color: var(--quiet); text-decoration: none; } .top a:hover { color: var(--say); text-decoration: underline; text-underline-offset: 6px; }
+  .clock { margin-left: auto; text-align: right; } .clock b { font-size: 21px; margin-left: 12px; font-variant-numeric: tabular-nums; }
+
+  .room { display: grid; grid-template-columns: minmax(0, 1fr) 376px; }
+  .left { min-width: 0; border-right: 1px solid var(--edge); }
+
+  .net { position: relative; aspect-ratio: 920 / 592; overflow: hidden; background: radial-gradient(60% 62% at 62% 48%, #12333b 0, #0c232a 46%, transparent 100%); }
+  .net > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .net h1 { position: absolute; left: 28px; bottom: 22px; width: min(45%, 520px); font-size: clamp(34px, 3.5vw, 54px); line-height: 1.04; letter-spacing: -.012em; text-wrap: balance; }
+  .net h1 em { font-style: normal; color: var(--alarm); }
+  .fig > div { position: absolute; left: calc(var(--x) / 9.2 * 1%); top: calc(var(--y) / 5.92 * 1%); padding-left: 11px; border-left: 1px solid var(--edge-lit); }
+  .fig dt { font-size: 14px; line-height: 18px; color: var(--quiet); }
+  .fig dd { line-height: 1; } .fig dd b { display: block; font-size: clamp(30px, 2.65vw, 42px); line-height: 1.12; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fig dd b small { font: 400 15px/1 var(--body); color: var(--quiet); margin-left: 5px; } .fig dd span { font-size: 13px; line-height: 17px; color: var(--quiet); display: block; }
+  .fig .is-bad { border-left: 3px solid var(--alarm); padding-left: 9px; } .fig .is-bad b { color: var(--alarm); }
+
+  .flow { stroke-dasharray: 2 15; animation: flow 1.5s linear infinite; } @keyframes flow { to { stroke-dashoffset: -17; } }
+  .ring { transform-box: fill-box; transform-origin: center; animation: ring 2.4s ease-out infinite; } .ring + .ring { animation-delay: 1.2s; } @keyframes ring { from { transform: scale(.25); opacity: 1; } to { transform: scale(1); opacity: 0; } }
+  .is-sent .ring { animation: none; opacity: 0; } .crew { display: none; } .is-sent .crew { display: block; }
+
+  .use { border-top: 1px solid var(--edge); padding: 18px 28px 22px; }
+  .use header { display: flex; flex-wrap: wrap; gap: 2px 20px; align-items: baseline; } .use header p { color: var(--quiet); } .use output { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .plot { position: relative; height: 158px; margin: 12px 0 26px 36px; cursor: crosshair; touch-action: pan-y; } .plot > svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .plot i { position: absolute; font-style: normal; font-size: 13px; line-height: 16px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .plot .y { left: -36px; transform: translateY(-50%); } .plot .x { top: calc(100% + 8px); transform: translateX(-50%); }
+  .plot .tag { color: var(--say); white-space: nowrap; } .plot .tag--bad { color: var(--alarm); }
+  .plot u { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ice); } .plot u::after { content: ""; position: absolute; left: -4px; top: var(--dot); width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: var(--ice); }
+
+  .rail { display: flex; flex-direction: column; min-width: 0; background: var(--floor); }
+  .rail > * { padding: 20px 24px; } .rail > * + * { border-top: 1px solid var(--edge); }
+  .al { margin: 10px -24px 0; }
+  .al label { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); padding: 11px 24px; cursor: pointer; }
+  .al label:hover { background: #12303a; } .al input, .crews input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .al label:has(:checked) { background: #17404c; box-shadow: inset 3px 0 var(--ice); } .al label:has(:focus-visible), .crews label:has(:focus-visible) { outline: 2px solid var(--ice); outline-offset: -2px; }
+  .al time { font: 600 16px/22px var(--din); font-variant-numeric: tabular-nums; color: var(--quiet); } .al b { font-weight: 600; } .al span span { display: block; color: #a9c6ca; font-size: 14px; line-height: 19px; }
+  .al .now b, .al .now time { color: var(--alarm); }
+  .al .done { display: grid; grid-template-columns: 52px minmax(0, 1fr); padding: 11px 24px; color: var(--quiet); }
+
+  .desk { margin-top: auto; color: var(--quiet); } .desk b { display: block; font: 600 20px/26px var(--din); color: var(--say); }
+  .send legend, .send .lab { color: var(--quiet); font-size: 14px; margin: 12px 0 6px; display: block; }
+  .crews { display: grid; border: 1px solid var(--edge-lit); }
+  .crews label { position: relative; display: flex; justify-content: space-between; gap: 12px; min-height: 44px; align-items: center; padding: 6px 14px; cursor: pointer; } .crews label + label { border-top: 1px solid var(--edge); }
+  .crews label:hover { background: #12303a; } .crews label:has(:checked) { background: var(--ice); color: var(--room); } .crews b { font: 600 17px/22px var(--din); } .crews span { text-align: right; }
+  .send input[type=text] { width: 100%; height: 44px; padding: 0 14px; background: var(--room); color: var(--say); border: 1px solid var(--edge-lit); border-radius: 0; font: inherit; } .send input::placeholder { color: var(--quiet); opacity: 1; }
+  .go { width: 100%; min-height: 52px; margin-top: 16px; padding: 8px 16px; border: 0; background: var(--alarm); color: #1b0d04; font: 600 19px/24px var(--din); cursor: pointer; } .go:hover { background: #ffa470; }
+  .err { margin-top: 8px; padding-left: 11px; border-left: 3px solid var(--alarm); color: #ffc09a; } .err button, .sent button { background: none; border: 0; padding: 0; min-height: 32px; color: var(--ice); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .sent b { display: block; font: 600 34px/38px var(--din); color: var(--ice); margin-bottom: 8px; } .sent button { margin-top: 12px; min-height: 44px; }
+    .sent:focus { outline: 0; }
+  [hidden] { display: none !important; }
+
+  .foot { display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 18px 28px 26px; border-top: 1px solid var(--edge); color: var(--quiet); font-size: 14px; } .foot b { color: var(--say); font-weight: 500; } .foot p:last-child { margin-left: auto; }
+
+  @media (min-width: 1500px) { .room { grid-template-columns: minmax(0, 1fr) 430px; } }
+  @media (max-width: 1080px) {
+    .room { grid-template-columns: minmax(0, 1fr); } .left { border-right: 0; } .rail { border-top: 1px solid var(--edge); }
+  }
+  @media (max-width: 860px) {
+    .top { padding: 10px 18px 6px; flex-wrap: wrap; gap: 0 22px; } .mark { margin: 0; } .top nav { order: 3; display: flex; gap: 22px; width: 100%; } .clock .q { display: none; }
+    .net { aspect-ratio: auto; display: flex; flex-direction: column; background: none; } .net > svg { position: static; order: 2; height: auto; aspect-ratio: 700 / 520; background: radial-gradient(60% 60% at 55% 48%, #12333b 0, transparent 100%); }
+    .net h1 { position: static; order: 1; width: auto; padding: 18px 18px 4px; font-size: 38px; } .lead { display: none; }
+    .fig { order: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; padding: 8px 18px 24px; } .fig > div { position: static; min-width: 0; } .fig dd b { font-size: 32px; } .fig .is-bad { order: -1; }
+    .use { padding-inline: 18px; } .use output { margin-left: 0; width: 100%; } .plot .x:nth-of-type(even), .plot .tag--us { display: none; }
+    .rail > * { padding-inline: 18px; } .al { margin-inline: -18px; } .al label, .al .done { padding-inline: 18px; } .foot { padding-inline: 18px; } .foot p:last-child { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .flow, .ring { animation: none; } .ring + .ring { opacity: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#alarms">Go to the alarms</a>
+<header class="top">
+  <span class="mark"><svg viewBox="0 0 26 26" fill="none" stroke="#6fd3e6" stroke-width="1.6" aria-hidden="true"><path d="M13 1.5 24 8v10.5L13 25 2 18.500V8z"/><path d="M2 14.500 13 21l11-6.500M2 11l11 6.500L24 11" /></svg>Holm Water</span>
+  <nav aria-label="On this screen" style="display:flex;gap:24px"><a href="#net">Network</a><a href="#use">Use today</a><a href="#alarms">Alarms</a></nav>
+  <p class="clock"><span class="q">Monday 28 December</span><b>19:42</b></p>
+</header>
+<main class="room">
+  <div class="left">
+    <section class="net" id="net" aria-label="The network now">
+      <svg viewBox="0 0 920 592" id="scene" role="img" aria-label="The network seen from above: the reservoir in the hills, the treatment works, the tower, and four parts of town. The main to Fennel Hill is marked as broken at Quarry Road."></svg>
+      <h1 id="say">Fennel Hill is losing <em>38 litres a second</em></h1>
+      <dl class="fig">
+        <div style="--x:28;--y:22" data-p="res"><dt>Reservoir</dt><dd><b>81<small>% full</small></b><span>47 days of water</span></dd></div>
+        <div style="--x:28;--y:318" data-p="works"><dt>Works, treated now</dt><dd><b>412<small>L/s</small></b><span>2 of 3 pumps on</span></dd></div>
+        <div style="--x:504;--y:22" data-p="tower"><dt>Tower</dt><dd><b>62<small>% full</small></b><span>empty in 10 h 50 min</span></dd></div>
+        <div class="is-bad" style="--x:746;--y:22" data-p="hill"><dt>Lowest pressure</dt><dd><b>27<small>m</small></b><span>Fennel Hill, limit 20</span></dd></div>
+        <div style="--x:760;--y:392" data-p="tap"><dt>Tap chlorine</dt><dd><b>0.6<small>mg/L</small></b><span>within 0.2 to 1.0</span></dd></div>
+        <div style="--x:760;--y:492" data-p="town"><dt>Town is using</dt><dd><b>431<small>L/s</small></b><span>393 is usual now</span></dd></div>
+      </dl>
+    </section>
+    <section class="use" id="use" aria-labelledby="ut">
+      <header><h2 id="ut">Water use today</h2><p>litres a second; dotted is a usual Monday</p><output id="read">Now: 431, usually 393</output></header>
+      <div class="plot" id="plot" tabindex="0" role="slider" aria-label="Water use by time of day" aria-valuemin="0" aria-valuemax="55" aria-valuenow="55"></div>
+    </section>
+  </div>
+  <aside class="rail" id="alarms" aria-label="Alarms">
+    <section>
+      <h2>Three alarms are open</h2>
+      <ul class="al" id="al">
+        <li><label class="now"><input type="radio" name="al" value="quarry" checked><time>18:52</time><span><b>Main broken, Quarry Road</b><span>Fennel Hill, 1,240 homes on low pressure</span></span></label></li>
+        <li><label><input type="radio" name="al" value="pump"><time>19:15</time><span><b>Pump 2 is running hot</b><span>Works, 71 °C, stops itself at 80</span></span></label></li>
+        <li><label><input type="radio" name="al" value="meter"><time>19:03</time><span><b>Meter has gone quiet</b><span>Eastfield, last heard 39 minutes ago</span></span></label></li>
+        <li class="done"><time>17:20</time><span>Chlorine back in range, closed</span></li>
+      </ul>
+    </section>
+    <section class="send">
+      <form id="form" novalidate>
+        <h2 id="ft">Send a crew to Quarry Road</h2>
+        <fieldset aria-describedby="err"><legend>Who can be there when</legend><div class="crews" id="crews"></div></fieldset>
+        <p class="err" id="err" role="alert" hidden></p>
+        <label class="lab" for="note">Tell them (optional)</label><input type="text" id="note" maxlength="80" autocomplete="off" placeholder="Close valve 14 first">
+        <button class="go">Send crew</button>
+      </form>
+      <div class="sent" id="sent" tabindex="-1" hidden></div>
+    </section>
+    <section class="desk"><b>Ines has the desk</b>until 22:00, then Tobias. Anything still open here goes to him by name.</section>
+  </aside>
+</main>
+<footer class="foot"><p>Figures refresh every 10 seconds</p><p>Last test of the emergency line: today, 14:00</p><p>Holm Water, 38,400 homes and one sea wall</p></footer>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), U = 13, C = .866 * U, OX = 470, OY = 20, f = n => n.toFixed(1);
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const P = (x, y, z = 0) => [OX + (x - y) * C, OY + (x + y) * U / 2 - z * U], S = p => f(p[0]) + ' ' + f(p[1]);
+  const at = (sx, sy) => { const d = (sx - OX) / C, s = (sy - OY) / U * 2; return [(s + d) / 2, (s - d) / 2]; };
+  const poly = (...p) => 'M' + p.map(S).join('L') + 'Z';
+  const out = [], add = s => out.push(s);
+  const path = (d, a) => add(`<path d="${d}" ${a}/>`);
+
+  // A hill is a stack of contour lines.
+  const wob = Array.from({ length: 4 }, () => rnd() * 6.3);
+  function ring(cx, cy, r, z, k = 1) { const n = 40, p = []; for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2, q = r * (1 + k * (.09 * Math.sin(2 * t + wob[0]) + .07 * Math.sin(3 * t + wob[1]) + .03 * Math.sin(5 * t + wob[2]))); p.push(P(cx + q * Math.cos(t), cy + q * Math.sin(t), z)); } return 'M' + p.map(S).join('L') + 'Z'; }
+  function hill(cx, cy, r, n, dz, top) { for (let i = 0; i < n; i++) { const q = r - (r - top) * i / (n - 1); path(ring(cx, cy, q, i * dz), `fill="hsl(192 46% ${9 + i * 1.5}%)" stroke="#3b6670" stroke-width=".8" stroke-opacity="${.45 + i * .1}"`); } }
+
+  function box(x, y, w, d, h, z = 0, o = {}) {
+    const c = o.c || 0, L = `hsl(193 40% ${13 + c}%)`, R = `hsl(193 42% ${9 + c}%)`, T = `hsl(193 34% ${19 + c}%)`, e = 'stroke="#4b7680" stroke-width=".7" stroke-linejoin="round"';
+    path(poly(P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x, y + d, z + h)), `fill="${L}" ${e}`);
+    path(poly(P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, z + h), P(x + w, y, z + h)), `fill="${R}" ${e}`);
+    if (o.roof) { const m = y + d / 2, k = h + o.roof;
+      path(poly(P(x + w, y, z + h), P(x + w, y + d, z + h), P(x + w, m, z + k)), `fill="${R}" ${e}`);
+      path(poly(P(x, y + d, z + h), P(x + w, y + d, z + h), P(x + w, m, z + k), P(x, m, z + k)), `fill="${T}" ${e}`); }
+    else path(poly(P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)), `fill="${T}" ${e}`);
+    let lit = '', dim = ''; const st = o.st || .62;
+    for (let v = .3; v + .3 < h; v += .62) {
+      for (let t = .22; t + .26 < w; t += st) { const q = poly(P(x + t, y + d, z + v), P(x + t + .26, y + d, z + v), P(x + t + .26, y + d, z + v + .34), P(x + t, y + d, z + v + .34)); rnd() < .5 ? lit += q : dim += q; }
+      for (let t = .22; t + .26 < d; t += st) { const q = poly(P(x + w, y + t, z + v), P(x + w, y + t + .26, z + v), P(x + w, y + t + .26, z + v + .34), P(x + w, y + t, z + v + .34)); rnd() < .4 ? lit += q : dim += q; }
+    }
+    if (!o.blind) { path(dim, 'fill="#234650"'); path(lit, 'fill="#dff8f2"'); }
+  }
+  function cyl(x, y, r, h, z, side, top, o = '') { const [a, b] = P(x, y, z), rx = r * 1.2247 * U, ry = rx * .577, H = h * U;
+    path(`M${f(a - rx)} ${f(b)}A${f(rx)} ${f(ry)} 0 0 0 ${f(a + rx)} ${f(b)}V${f(b - H)}A${f(rx)} ${f(ry)} 0 0 1 ${f(a - rx)} ${f(b - H)}Z`, `fill="${side}" stroke="#5d8d98" stroke-width=".8" ${o}`);
+    add(`<ellipse cx="${f(a)}" cy="${f(b - H)}" rx="${f(rx)}" ry="${f(ry)}" fill="${top}" stroke="#5d8d98" stroke-width=".8"/>`); return [a, b - H, rx, ry]; }
+  function quarter(sx, sy, n, m, make, z = 0) { const [cx, cy] = at(sx, sy); for (let k = 0; k <= n + m - 2; k++) for (let i = 0; i < n; i++) { const j = k - i; if (j < 0 || j >= m) continue; make(cx + (i - n / 2) * 2.35, cy + (j - m / 2) * 2.35, i, j, z); } }
+  const main = (pts, bad) => { const d = 'M' + pts.map(p => S(P(...p))).join('L'), c = bad ? '#ff8b4a' : '#6fd3e6';
+    path(d, `fill="none" stroke="${c}" stroke-width="13" stroke-opacity=".10" stroke-linejoin="round"`); path(d, `fill="none" stroke="${c}" stroke-width="6" stroke-opacity=".20" stroke-linejoin="round"`); path(d, `fill="none" stroke="${c}" stroke-width="2.200" stroke-linejoin="round"`); path(d, `class="flow" fill="none" stroke="#fff" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"`); };
+  const bend = (a, b, first = 'x') => first == 'x' ? [a, [b[0], a[1]], b] : [a, [a[0], b[1]], b];
+
+  add('<defs><linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8ea3"/><stop offset="1" stop-color="#a5ecf5"/></linearGradient><linearGradient id="tank" x1="0" x2="1"><stop offset="0" stop-color="#48b3c9"/><stop offset=".45" stop-color="#b8f2f8"/><stop offset="1" stop-color="#3ba0b6"/></linearGradient><radialGradient id="sea" cx=".7" cy=".1" r="1"><stop offset="0" stop-color="#114049"/><stop offset="1" stop-color="#081b20"/></radialGradient></defs>');
+  // Survey grid, one line every four plots
+  let g = ''; for (let i = -8; i < 80; i += 4) { g += 'M' + S(P(i, -30)) + 'L' + S(P(i, 80)) + 'M' + S(P(-30, i)) + 'L' + S(P(80, i)); } path(g, 'fill="none" stroke="#1a3a42" stroke-width=".7"');
+
+  // Sea and quay in the lower right
+  const edge = [at(420, 632), at(960, 320.200), at(1000, 700), at(420, 700)];
+  path(poly(...edge.map(p => P(...p, -.5))), 'fill="#0d2a31" stroke="#5d8d98" stroke-width="1"'); path(poly(...edge.map(p => P(...p, -1))), 'fill="url(#sea)"');
+  let wv = ''; for (let i = 0; i < 110; i++) { const a = 500 + rnd() * 410, b = 380 + rnd() * 205; if (b > 632 - (a - 420) * .577 + 16 && a < 745 || a > 745 && b > 372 && (b < 392 || b > 572)) wv += `M${f(a)} ${f(b)}q5 -3 10 0t10 0`; } path(wv, 'fill="none" stroke="#2d616c" stroke-width=".9" clip-path="url(#seaclip)"');
+  add(`<clipPath id="seaclip"><path d="${poly(...edge.map(p => P(...p, -1)))}"/></clipPath>`);
+
+  // Places
+  const R = at(172, 210), W = at(330, 332), T = at(458, 196), F = at(742, 224), O = at(560, 330), E = at(824, 340), H = at(590, 440), B = at(640, 238);
+  hill(...R, 9.6, 7, .62, 6); hill(...T, 4.300, 4, .45, 2.1); hill(...F, 6.6, 5, .4, 5);
+
+  // Mains first, so that buildings stand on them
+  const out1 = [R[0] + 6.8, R[1] + 5];
+  main([[R[0] + 5.200, R[1] + 5.200], [W[0] - 2.8, R[1] + 5.200], [W[0] - 2.8, W[1]]]);
+  main([[W[0], W[1] - 2], [T[0] + 2.8, W[1] - 2], [T[0] + 2.8, T[1] + 2]]);
+  const J = [O[0] - 5.4, W[1] - 2]; main([[T[0] + 2.8, W[1] - 2], [O[0] - 7, W[1] - 2], [O[0] - 7, O[1] + 1], [O[0], O[1] + 1]]);
+  main([[O[0] - 7, O[1] + 6.600], [H[0], O[1] + 6.600], [H[0], H[1]]]); main([[O[0] - 7, O[1] + 1], [O[0] - 7, O[1] + 6.600]]);
+  main([[O[0], O[1] - 6.500], [E[0], O[1] - 6.500], [E[0], E[1]]]); main([[O[0], O[1] + 1], [O[0], O[1] - 6.500]]);
+  main([[O[0] - 7, O[1] + 1], [O[0] - 7, F[1] + 1.5], [F[0] - 4, F[1] + 1.5]], 1);
+
+  // Reservoir: water, dam, valve house
+  path(ring(...R, 5.2, 3.72), 'fill="#081b20" stroke="#5d8d98" stroke-width="1"'); path(ring(...R, 4.95, 3.3), 'fill="url(#lake)"');
+  for (const k of [3.9, 2.8, 1.6]) path(ring(R[0] - .3, R[1] - .3, k, 3.3), 'fill="none" stroke="#e9fdff" stroke-opacity=".38" stroke-width=".7"');
+  { const p = [], q = []; for (let i = 0; i <= 14; i++) { const t = .12 + i / 14 * 1.35; p.push([R[0] + 6 * Math.cos(t), R[1] + 6 * Math.sin(t)]); q.push([R[0] + 5.5 * Math.cos(t), R[1] + 5.5 * Math.sin(t)]); }
+    path('M' + p.map(a => S(P(...a, 4.1))).join('L') + 'L' + p.slice().reverse().map(a => S(P(...a, 1.3))).join('L') + 'Z', 'fill="#1c4650" stroke="#86bcc7" stroke-width=".9"');
+    path(p.map((a, i) => 'M' + S(P(...a, 4.1)) + 'L' + S(P(...a, 1.3))).join(''), 'stroke="#3d6c77" stroke-width=".7"');
+    path('M' + p.map(a => S(P(...a, 4.1))).join('L') + 'L' + q.slice().reverse().map(a => S(P(...a, 4.1))).join('L') + 'Z', 'fill="#5d97a3" stroke="#c9f1f6" stroke-width=".8"'); }
+  let tr = ''; for (let i = 0; i < 34; i++) { const t = 1.7 + rnd() * 4.200, r = 6.500 + rnd() * 2.200, z = (9.600 - r) / 3.6 * 3.7, [a, b] = P(R[0] + r * Math.cos(t), R[1] + r * Math.sin(t), z); tr += `M${f(a)} ${f(b)}v-3m-3.200 0h6.400l-3.200 -9z`; } path(tr, 'fill="#10323a" stroke="#4b7680" stroke-width=".7" stroke-linejoin="round"');
+
+  // Tower on its hill, showing its level
+  { const [x, y] = T, z = 1.4; let l = ''; for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) l += 'M' + S(P(x + a, y + b, z)) + 'L' + S(P(x + a * .85, y + b * .85, z + 3.4)); l += 'M' + S(P(x - 1, y + 1, z)) + 'L' + S(P(x + .9, y + .9, z + 3)) + 'M' + S(P(x + 1, y + 1, z)) + 'L' + S(P(x - .9, y + .9, z + 3)) + 'M' + S(P(x + 1, y - 1, z)) + 'L' + S(P(x + .9, y + .9, z + 3)); path(l, 'stroke="#86bcc7" stroke-width="1.1" fill="none"'); path('M' + S(P(x, y, z)) + 'L' + S(P(x, y, z + 3.4)), 'stroke="#6fd3e6" stroke-width="3"');
+    cyl(x, y, 1.75, 3, z + 3.3, '#0f2d35', '#1b444e'); cyl(x, y, 1.75, 1.86, z + 3.3, 'url(#tank)', '#d5f8fb', 'stroke-opacity="0"'); const [a, b, rx, ry] = cyl(x, y, 1.75, 0, z + 6.3, 'none', '#17414b'); path(`M${f(a - rx)} ${f(b)}L${f(a)} ${f(b - 15)}L${f(a + rx)} ${f(b)}A${f(rx)} ${f(ry)} 0 0 1 ${f(a - rx)} ${f(b)}Z`, 'fill="#1f505b" stroke="#86bcc7" stroke-width=".8"'); }
+
+  // Works: hall and two settling tanks
+  { const [x, y] = W; box(x - 5, y - 4.5, 3.4, 5.4, 1.7, 0, { roof: .9, c: 2 }); box(x - 1.2, y - 5.2, 2.6, 2.4, 2.5, 0, { c: 2 }); box(x + 2, y - 5, 2, 2, 1.2, 0, { c: 1 });
+    for (const [i, j] of [[-.2, 1.4], [4.800, 1.4]]) { cyl(x + i, y + j, 1.9, .7, 0, '#17404a', '#2a5a65'); const [a, b, rx, ry] = cyl(x + i, y + j, 1.55, 0, .7, 'none', '#58bfd3'); path(`M${f(a - rx)} ${f(b)}L${f(a + rx * .1)} ${f(b)}`, 'stroke="#eafdff" stroke-width="1.600"'); add(`<circle cx="${f(a)}" cy="${f(b)}" r="2.500" fill="#eafdff"/>`); } }
+
+  // Town
+  quarter(F.sx || 742, 224, 4, 4, (x, y, i, j, z) => { if ((i == 0 && j == 3) || rnd() < .08) return; box(x, y, 1.45, 1.2, .95 + rnd() * .5, z, { roof: .62, c: 1 }); }, 1.6);
+  quarter(560, 330, 5, 5, (x, y, i, j) => { if (i == 2 && j == 2) { box(x, y, 1.5, 1.5, 5, 0, { c: 3 }); const p = P(x + .75, y + .75, 9); path(poly(P(x, y + 1.5, 5), P(x + 1.5, y + 1.5, 5), P(x + .75, y + .75, 8.6)) , 'fill="#2c5f6a" stroke="#86bcc7" stroke-width=".8"'); path(poly(P(x + 1.5, y, 5), P(x + 1.5, y + 1.5, 5), P(x + .75, y + .75, 8.6)), 'fill="#1b444e" stroke="#86bcc7" stroke-width=".8"'); return; } if (rnd() < .08) return; box(x, y, 1.6, 1.6, 1.4 + rnd() * 2.7, 0, { c: rnd() * 3 }); });
+  quarter(824, 330, 4, 3, (x, y) => box(x, y, 1.5, 1.2, .8, 0, { roof: .6 }));
+  quarter(596, 446, 5, 2, (x, y, i) => box(x, y, 1.9, 1.7, i % 2 ? 1.2 : 1.900, 0, i % 2 ? { roof: .6 } : { c: 2 }));
+  // Crane and boat
+  { const [x, y] = at(688, 462); let k = 'M' + S(P(x, y)) + 'L' + S(P(x, y, 6)) + 'M' + S(P(x + 1, y)) + 'L' + S(P(x + 1, y, 6)) + 'M' + S(P(x - 1.6, y, 6)) + 'L' + S(P(x + 4, y, 6)) + 'L' + S(P(x + .5, y, 7.500)) + 'L' + S(P(x - 1.600, y, 6)); for (let i = 0; i < 6; i++) k += 'M' + S(P(x + i % 2, y, i)) + 'L' + S(P(x + 1 - i % 2, y, i + 1)); k += 'M' + S(P(x + 3.3, y, 6)) + 'L' + S(P(x + 3.3, y, 2.500)); path(k, 'fill="none" stroke="#86bcc7" stroke-width="1"'); }
+  path('M634 560l8 9h40l10 -13h-14l-3 -8h-14v7z', 'fill="#17414b" stroke="#86bcc7" stroke-width=".9" stroke-linejoin="round"'); path('M665 552h3m3 0h3', 'stroke="#dff8f2" stroke-width="3"');
+
+  // The break
+  const X = P(O[0] - 7, F[1] + 5.500);
+  add(`<circle class="ring" cx="${X[0]}" cy="${X[1]}" r="34" fill="none" stroke="#ff8b4a" stroke-width="2"/><circle class="ring" cx="${X[0]}" cy="${X[1]}" r="34" fill="none" stroke="#ff8b4a" stroke-width="2"/><circle cx="${X[0]}" cy="${X[1]}" r="7" fill="#07161a" stroke="#ff8b4a" stroke-width="3"/><path d="M${X[0] - 2.500} ${X[1] - 2.500}l5 5m0 -5l-5 5" stroke="#ff8b4a" stroke-width="2"/>`);
+  add(`<g class="crew" id="crew" transform="translate(${f(X[0] - 44)} ${f(X[1] - 40)})"><path d="M44 32V20" stroke="#c9f1f6" stroke-width="1.500"/><path d="M12 0h64v20H12z" fill="#c9f1f6"/><text x="44" y="15" text-anchor="middle" font-size="14" font-weight="600" fill="#07161a" font-family="Bahnschrift, 'DIN Alternate', sans-serif" id="crewt">Crew 2</text></g>`);
+  // Leaders from figure to place
+  const L = (a, b, c, d, bad) => `<path class="lead" d="M${a} ${b}L${c} ${d}" stroke="${bad ? '#ff8b4a' : '#4f7d87'}" stroke-width="1" fill="none"/><circle class="lead" cx="${c}" cy="${d}" r="2.500" fill="${bad ? '#ff8b4a' : '#c9f1f6'}"/>`;
+  add(L(28, 94, 28, 94) .replace(/<circle.*/, '') + L(140, 60, 178, 142) + L(166, 344, 292, 338) + L(504, 90, 466, 102) + L(800, 96, 770, 176, 1) + L(756, 414, 646, 470));
+  $('#scene').innerHTML = out.join('');
+  const phone = matchMedia('(max-width: 860px)'), fit = () => $('#scene').setAttribute('viewBox', phone.matches ? '10 70 880 530' : '0 0 920 592'); phone.addEventListener('change', fit); fit();
+
+  // Chart: quarter hours from 06:00
+  const N = 65, NOW = 55, usual = [], today = [], bump = (t, c, w, h) => h * Math.exp(-((t - c) ** 2) / w);
+  for (let i = 0; i < N; i++) { const t = 6 + i / 4; usual.push(198 + bump(t, 7.7, 1.7, 205) + bump(t, 12.6, 3.4, 92) + bump(t, 19, 3.6, 186)); }
+  const fix = 393 / usual[NOW]; for (let i = 0; i < N; i++) usual[i] = Math.round(usual[i] * fix);
+  for (let i = 0; i <= NOW; i++) today.push(i == NOW ? 431 : Math.round(usual[i] + 7 * Math.sin(i * 1.3) + 4 * Math.sin(i * 2.9) + (i >= 52 ? [15, 27, 34][i - 52] : 0)));
+  const x = i => i / (N - 1) * 1000, y = v => 158 - (v - 150) / 330 * 158, line = (a, s = 0) => a.map((v, i) => (i ? 'L' : 'M') + f(x(i + s)) + ' ' + f(y(v))).join(''), nz = 'vector-effect="non-scaling-stroke" fill="none"';
+  const plot = $('#plot'), gap = 'M' + [...today.slice(51).map((v, i) => f(x(i + 51)) + ' ' + f(y(v))), ...usual.slice(51, NOW + 1).map((v, i) => f(x(i + 51)) + ' ' + f(y(v))).reverse()].join('L') + 'Z';
+  plot.innerHTML = `<svg viewBox="0 0 1000 158" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="uf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd3e6" stop-opacity=".34"/><stop offset="1" stop-color="#6fd3e6" stop-opacity="0"/></linearGradient></defs>${[200, 300, 400].map(v => `<path d="M0 ${y(v)}H1000" ${nz} stroke="#1f3d45"/>`).join('')}<path d="${line(today)}L${x(NOW)} 158L0 158Z" fill="url(#uf)"/><path d="${gap}" fill="#ff8b4a" fill-opacity=".55"/><path d="${line(usual)}" ${nz} stroke="#86a9af" stroke-width="1.500" stroke-dasharray="2 5"/><path d="${line(today)}" ${nz} stroke="#c9f1f6" stroke-width="2"/><path d="${line(today.slice(51), 51)}" ${nz} stroke="#ff8b4a" stroke-width="3"/></svg>` +
+    [200, 300, 400].map(v => `<i class="y" style="top:${y(v) / 1.58}%">${v}</i>`).join('') + [8, 10, 12, 14, 16, 18, 20].map(h => `<i class="x" style="left:${(h - 6) / 16 * 100}%">${String(h).padStart(2, '0')}:00</i>`).join('') +
+    `<i class="tag tag--us" style="right:0;top:14%">Usual Monday</i><i class="tag tag--bad" style="right:${100 - 81}%;top:-6px">Break, 18:52</i><u id="cur" style="left:${x(NOW) / 10}%;--dot:${y(431)}px"></u>`;
+  let cur = NOW; const hm = i => i == NOW ? '19:42' : String(6 + (i >> 2)).padStart(2, '0') + ':' + String(i % 4 * 15).padStart(2, '0');
+  const setCur = i => { cur = Math.max(0, Math.min(NOW, i)); const s = `${cur == NOW ? 'Now' : hm(cur)}: ${today[cur]}, usually ${usual[cur]}`; $('#cur').style.cssText = `left:${x(cur) / 10}%;--dot:${f(y(today[cur]))}px`; $('#read').textContent = s; plot.setAttribute('aria-valuenow', cur); plot.setAttribute('aria-valuetext', s + ' litres a second'); }; setCur(NOW);
+  plot.addEventListener('pointermove', e => { const r = plot.getBoundingClientRect(); setCur(Math.round((e.clientX - r.left) / r.width * (N - 1))); }); plot.addEventListener('pointerleave', () => setCur(NOW));
+  plot.addEventListener('keydown', e => { const d = { ArrowLeft: cur - 1, ArrowRight: cur + 1, ArrowDown: cur - 1, ArrowUp: cur + 1, Home: 0, End: NOW, PageUp: cur + 4, PageDown: cur - 4 }[e.key]; if (d != null) { e.preventDefault(); setCur(d); } });
+
+  // Send a crew
+  const A = { quarry: ['Quarry Road', [24, 41]], pump: ['the works', [38, 17]], meter: ['Eastfield', [19, 52]] }, sentTo = {};
+  const clock = m => { m += 19 * 60 + 42; return String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }, sel = () => $('[name=al]:checked').value, err = $('#err');
+  const sub = {}; for (const i of document.querySelectorAll('[name=al]')) sub[i.value] = $('span span', i.parentNode).textContent;
+  function draw() { for (const q in sub) $('span span', $(`[value=${q}]`).parentNode).textContent = sentTo[q] ? `Crew ${sentTo[q].c} there by ${clock(A[q][1][sentTo[q].c - 1])}` : sub[q]; const k = sel(), a = A[k], s = sentTo[k]; err.hidden = true; $('#form').hidden = !!s; $('#sent').hidden = !s;
+    $('#ft').textContent = 'Send a crew to ' + a[0]; const busy = c => Object.entries(sentTo).find(([q, v]) => v && v.c == c && q != k);
+    $('#crews').innerHTML = [1, 2, 3].map(c => { const b = busy(c); return `<label><input type="radio" name="crew" value="${c}"><b>Crew ${c}</b><span>${c == 3 ? 'on a job until 21:10' : b ? 'sent to ' + A[b[0]][0] : 'there by ' + clock(a[1][c - 1])}</span></label>`; }).join('');
+    if (s) { $('#sent').innerHTML = `<b>Crew ${s.c} is on the way</b><p>At ${a[0]} by ${clock(a[1][s.c - 1])}. They have the address${s.n ? ' and your note: “<span></span>”' : ' and the valve plan'}.</p><button type="button">Call crew ${s.c} back</button>`; if (s.n) $('#sent span').textContent = s.n; $('#sent button').onclick = () => { sentTo[k] = null; draw(); $('#crews input').focus(); }; }
+    const m = sentTo.quarry; $('.net').classList.toggle('is-sent', !!m); if (m) { $('#crewt').textContent = 'Crew ' + m.c; $('#say').innerHTML = `Crew ${m.c} reaches Quarry Road <em>by ${clock(A.quarry[1][m.c - 1])}</em>`; } else $('#say').innerHTML = 'Fennel Hill is losing <em>38 litres a second</em>'; }
+  $('#al').addEventListener('change', draw);
+  $('#crews').addEventListener('change', () => { err.hidden = true; });
+  $('#form').addEventListener('submit', e => { e.preventDefault(); const r = $('[name=crew]:checked'), k = sel(); let t = '', free = [1, 2].filter(c => !Object.values(sentTo).some(v => v && v.c == c)).sort((a, b) => A[k][1][a - 1] - A[k][1][b - 1])[0];
+    if (!r) t = 'Choose who goes.'; else if (r.value == 3) t = 'Crew 3 cannot leave before 21:10.'; else if (Object.values(sentTo).some(v => v && v.c == r.value)) t = `Crew ${r.value} is already on another job.`;
+    if (t) { err.hidden = false; err.innerHTML = t + ' ' + (free ? `<button type="button">Take crew ${free}, the closest</button>` : 'Call one back first.'); const b = $('button', err); if (b) b.onclick = () => { const c = $(`[name=crew][value="${free}"]`); c.checked = true; err.hidden = true; c.focus(); }; (r || $('[name=crew]')).focus(); return; }
+    sentTo[k] = { c: +r.value, n: $('#note').value.trim() }; $('#note').value = ''; draw(); $('#sent').focus({ preventScroll: true }); });
+  draw();
+  const st = new URLSearchParams(location.search).get('state'); if (st == 'error') { $('[name=crew][value="3"]').checked = true; $('.go').click(); } if (st == 'sent') { $('[name=crew][value="1"]').checked = true; $('.go').click(); }
+}
+</script>
+</body>
+</html>

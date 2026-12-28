@@ -3,28 +3,29 @@
 
 For somebody building a whole page. Find the screen, then its parts, in the order you would build them: frame, content, messages. Each id has a page: https://mj1618.github.io/handfeel-ui-library/index/types/<id>.md
 
-Left out below, because nearly every screen needs them: app-shells (for a signed-in product), empty-states, toasts, notification-centres.
+Left out below, because nearly every screen needs them: app-shells (for a signed-in product), empty-states, loading, toasts, notification-centres, banners.
 
 ## Sign-in and accounts
 
 - sign-in (login; log in): extra-checks, switchers
 - sign-up (registration; register): extra-checks, first-run, team-members, multi-step-forms, form-validation
 - account-recovery (Password reset and session timeout; auto sign-out): extra-checks, saving-changes, dialogs
+- sign-in-page-designs (login page design; centered login form): extra-checks, landing-page-designs
 
 ## Pages of any product
 
 - index-pages (list view; table page): page-headers, data-tables, table-filters, saved-views, bulk-actions, pagination, small-screen-tables
 - record-pages (detail page; object page): page-headers, list-and-detail, wayfinding, timelines, description-lists, tabs, status-labels, comments
 - list-and-detail (split view; three-pane layout): sidebars, data-tables, stacked-lists, search-boxes, table-filters
-- error-pages (404 page; page not found): search-boxes, saving-changes, loading, inline-messages, banners, share-dialogs
-- search-results-pages (SERP; AI overview): launchers, search-boxes, table-filters, pagination, loading
-- policy-pages (terms and conditions; legal page): wayfinding, accordions, change-history, footers, banners
+- error-pages (404 page; page not found): search-boxes, saving-changes, inline-messages, share-dialogs
+- search-results-pages (SERP; AI overview): launchers, search-boxes, table-filters, pagination
+- policy-pages (terms and conditions; legal page): wayfinding, accordions, change-history, footers
 - public-profile-pages (member page; creator page): navbars, tabs, avatars, card-grids, timelines, ratings, menus
 - directory-pages (listings; listing site): search-boxes, table-filters, pagination, card-grids, ratings
 - map-search-pages (split view search; store locator): maps, table-filters, search-boxes, card-grids, drawers
 - listing-detail-pages (Property and rental listing; real estate listing): date-ranges, maps, description-lists, tabs, ratings, comparisons, share-dialogs
 - template-gallery-pages (templates page; theme store): card-grids, search-boxes, table-filters, first-run, dialogs
-- status-pages (uptime page; incident page): timelines, status-labels, banners
+- status-pages (uptime page; incident page): timelines, status-labels
 - course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, uploads, stat-tiles
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, share-dialogs
 
@@ -33,14 +34,16 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - settings-pages (preferences; configuration page): saving-changes, team-members, permissions, checkboxes-switches, search-boxes
 - profile-security (account page; personal info): extra-checks, avatars, saving-changes, confirmations
 - notification-preferences (alert settings; preference centre): checkboxes-switches, saving-changes, date-time-fields, campaigns, working-hours, alert-watch
-- privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, banners, footers, confirmations
+- privacy-choices (Privacy settings and data requests; consent management): imports-exports, integrations, change-history, footers, confirmations
 
 ## Dashboards
 
-- dashboards (overview page; home page): stat-tiles, trend-charts, bar-share-charts, date-ranges, attention-insights, setup-checklists, loading
-- app-home-pages (home after sign-in; start page): sidebars, launchers, setup-checklists, stacked-lists, loading
+- dashboards (overview page; home page): stat-tiles, trend-charts, bar-share-charts, date-ranges, attention-insights, setup-checklists
+- app-home-pages (home after sign-in; start page): sidebars, launchers, setup-checklists, stacked-lists
+- dashboard-designs (admin dashboard design; dark mode dashboard): stat-tiles, trend-charts, bar-share-charts, attention-insights, landing-page-designs
 - analytics-report-pages (metrics page; reports page): date-ranges, stat-tiles, trend-charts, bar-share-charts, table-filters, data-tables, attention-insights, report-builders
 - report-library-pages (reports page; reporting page): report-builders, financial-reports, search-boxes, data-tables, permissions, share-dialogs
+- form-responses (survey results; response summary): form-builders, ratings, table-filters, bar-share-charts, saved-views
 - analytics-screen (report explorer; conversion funnel): analytics-report-pages, dashboards, trend-charts, bar-share-charts, stat-tiles, date-ranges, table-filters, report-builders
 
 ## Marketing pages
@@ -54,7 +57,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 ## Messaging
 
 - mail-inbox (message centre; messages page): sidebars, bulk-actions, stacked-lists
-- social-feeds (Feed pages; timeline): phone-navigation, stacked-lists, loading
+- social-feeds (Feed pages; timeline): phone-navigation, stacked-lists
 - discussion-pages (thread page; forum topic): message-composers, comments
 - education-screen (LMS page; learning management system): course-home-pages, lesson-pages, quizzes, editable-grids, triage-queues, comments, file-viewers, status-trackers
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
@@ -70,7 +73,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 ## Plans and billing
 
-- billing-pages (Billing, payment methods and cancelling; subscription management): plan-pickers, usage-limits, data-tables, banners, confirmations, inline-messages
+- billing-pages (Billing, payment methods and cancelling; subscription management): plan-pickers, usage-limits, data-tables, confirmations, inline-messages
 
 ## Storefront
 
@@ -79,11 +82,13 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - product-pages (PDP; item page): wayfinding, choice-lists, number-fields, accordions
 - baskets (Shopping carts; cart): number-fields, drawers
 - customer-account-pages (self-service account; member area): status-trackers, address-fields, returns-refunds, accordions
+- order-detail-pages (single order view; purchase details): status-trackers, returns-refunds, transactional-emails, timelines, extra-checks
 - order-confirmation-pages (thank you; success page): status-trackers, timelines, getting-paid, returns-refunds, inline-messages
 - order-history-pages (my orders; past purchases): status-trackers, returns-refunds, data-tables, table-filters, pagination, search-boxes, drawers
 - shop-home-pages (store homepage; online store landing): navbars, search-boxes, heroes, footers
 - storefront-screen (Storefront: finding and buying; ecommerce page): navbars, product-listings, product-pages, baskets, checkouts, order-confirmation-pages, search-boxes, table-filters
 - saved-items-pages (wishlist; wish list): comparisons, card-grids, share-dialogs
+- rewards-referrals (Loyalty points and referrals; refer a friend): discounts, usage-limits, share-dialogs
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
 
 ## CRM and support
@@ -96,15 +101,17 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - client-portal-pages (extranet; customer area): getting-paid, uploads, message-threads, status-trackers, timelines
 - crm-screen (sales dashboard; contact page): pipelines, customer-profiles, record-pages, timelines, attention-insights, message-composers, quotes, task-lists
 - help-desk-screen (support inbox; ticket page): support-inboxes, message-threads, message-composers, customer-profiles, triage-queues, returns-refunds, dashboards, chat-widgets
+- review-management (Answering the reviews you receive; customer reviews inbox): ratings, triage-queues, transactional-emails, campaigns
 
 ## Files and content
 
 - article-pages (Article and blog post; reading page): wayfinding, navbars, comments, footers, share-dialogs
 - docs-pages (Documentation pages; API reference): launchers, wayfinding, sidebars, accordions, tabs
+- content-freshness (last updated; out of date): date-time-text, change-history, versions-suggestions, status-labels
 - blog-index-pages (Blog and news front; post list): card-grids, search-boxes, tabs, pagination, table-filters, calls-to-action, footers
 - file-managers (documents page; files page): wayfinding, uploads, bulk-actions, table-filters, card-grids, share-dialogs, menus, confirmations
 - team-wiki-pages (knowledge base; internal docs): launchers, text-editors, trees-reordering, versions-suggestions
-- changelog-pages (what's new; release notes): product-tours, status-labels, tabs, banners
+- changelog-pages (what's new; release notes): product-tours, status-labels, tabs
 - media-library-pages (digital asset management; DAM): uploads, file-viewers, card-grids, table-filters, search-boxes, bulk-actions, share-dialogs, confirmations
 - content-screen (CMS page; content management system): text-editors, comments, versions-suggestions, page-builders, calendars, kanban, index-pages, media-library-pages
 - page-builders (website builder; page editor): saving-changes, text-editors, versions-suggestions, language-region-pickers, trees-reordering
@@ -115,9 +122,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 
 - slot-pickers (Booking pages and time slots; scheduling page): working-hours, calendars, date-time-fields, multi-step-forms
 - booking-screen (appointment page; scheduling screen): slot-pickers, calendars, my-bookings-pages, working-hours, event-editors, multi-step-forms, payment-fields, kanban
-- event-pages (ticket page; conference page): calendars, confirmations, banners
+- event-pages (ticket page; conference page): calendars, confirmations
 - my-bookings-pages (my appointments; reservations page): event-editors, calendars, stacked-lists, tabs, status-trackers, confirmations, drawers
-- availability-results-pages (flight search results; hotel room list): date-ranges, table-filters, date-time-fields, loading
+- availability-results-pages (flight search results; hotel room list): date-ranges, table-filters, date-time-fields
 - event-discovery-pages (what’s on; events page): date-time-fields, date-ranges, search-boxes
 - health-screen (clinic software; EHR): health-record-pages, booking-screen, record-pages, timelines, form-layouts, multi-step-forms, slot-pickers, message-threads
 

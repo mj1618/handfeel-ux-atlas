@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice to form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 760px; margin: 0 auto; padding: 32px; display: grid; gap: 20px; }
+  .lv { display: inline-flex; gap: 2px; align-items: center; height: 18px; flex: none; } .lv i { width: 3px; height: 8px; border-radius: 2px; background: var(--accent); transform: scaleY(.45); animation: lv .9s ease-in-out infinite alternate; }
+  .lv i:nth-child(2) { height: 14px; animation-duration: .6s; animation-delay: -.4s; } .lv i:nth-child(3) { height: 18px; animation-duration: .75s; animation-delay: -.6s; } .lv i:nth-child(4) { height: 12px; animation-duration: .5s; animation-delay: -.3s; } .lv i:nth-child(5) { animation-duration: .8s; animation-delay: -.5s; }
+  @keyframes lv { to { transform: scaleY(1); } }
+  .sim { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .rec { display: grid; gap: 8px; padding: 16px 20px; border-radius: var(--r-lg); background: var(--bg); }
+  .rec .top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .rec .top p { margin: 0; flex: 1 1 160px; display: flex; gap: 8px; align-items: center; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .rec .said { margin: 0; font-size: var(--fs-16); line-height: 26px; min-height: 26px; } .rec .said:empty { display: none; } .rec .said .soft { color: var(--text-muted); }
+  .rec .said mark { font-weight: inherit; text-decoration: none; background: var(--wash-accent); color: inherit; border-radius: 3px; padding: 1px 2px; } .rec .said mark.is-on { background: color-mix(in oklab, var(--accent) 30%, var(--surface)); box-shadow: 0 0 0 1.5px var(--accent); }
+  .ask { margin: 0; padding: 0 0 0 18px; font-size: var(--fs-14); line-height: 24px; }
+  .ui-form { max-width: none; } .ui-fields { align-items: start; }
+  .m { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .m.is-warn { color: var(--warn); } .m:empty { display: none; }
+  .is-new .ui-input, .is-new .ui-textarea { background-color: var(--wash-accent); }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .foot p { margin: 0; }
+  @media (max-width: 640px) { .stage { padding: 16px; } .rec { padding: 16px; } .rec .ui-btn { flex: 1 1 100%; } .foot .ui-btn { flex: 1 1 100%; } }
+  .ui-link { min-height: 24px; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+  <h1 class="ui-title" style="margin:0">Log a visit</h1>
+  <section class="rec" aria-label="Recording">
+    <div class="top"><p id="st"></p><button class="ui-btn ui-btn--sm" id="x" type="button" hidden>Cancel</button><button class="ui-btn ui-btn--primary" id="go" type="button"></button></div>
+    <p class="said" id="said"></p>
+    <ul class="ask" id="ask" hidden><li>Who you met, and at which customer</li><li>What they want, and for how much</li><li>What happens next, and by when</li></ul>
+  </section>
+  <form class="ui-form" id="form" novalidate hidden>
+    <div class="ui-fields" id="f"></div>
+    <div class="foot"><button class="ui-btn ui-btn--primary" id="save">Save visit</button><p class="ui-small ui-muted" id="done" role="status"></p></div>
+  </form>
+  <button class="ui-btn ui-btn--link" id="hand" type="button" style="justify-self:start">Fill in by hand</button>
+<!-- handfeel:component:end -->
+  <p class="sim">Simulated: this page does not listen. Press the button and it hears an example. The second time it hears a correction.</p>
+</main>
+<script>
+/* Simulated: nothing here uses the microphone. hear() plays one sentence the way a speech service sends it: a growing guess, then the final words. */
+function hear(words, { part, done, gap = 190, first = 450, tail = 900 }) {
+  const list = words.split(' '); let i = 0, over = false, t = setTimeout(step, first);
+  function step() { i++; part?.(list.slice(0, i).join(' '), list[i - 1]); t = setTimeout(i < list.length ? step : end, i < list.length ? gap + list[i - 1].length * 14 : tail); }
+  function end() { if (over) return; over = true; clearTimeout(t); done?.(list.slice(0, i).join(' '), i === list.length); }
+  return { stop: end, cancel() { over = true; clearTimeout(t); }, get heard() { return i; } };
+}
+const LEVELS = '<span class="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+
+const F = [['customer', 'Customer', 1], ['contact', 'Contact', 1], ['date', 'Date', 1], ['value', 'Order value', 1], ['next', 'Next step', 1], ['due', 'By', 1], ['notes', 'Notes', 0]];
+const LAB = Object.fromEntries(F.map((f) => [f[0], f[1]]));
+/* What a language service gives back: a value for each field, and the words it came from. */
+const ONE = 'I met Dana Whitelock at Bellbird Trading today. They want forty cartons of the spring range, about four thousand eight hundred dollars. Send her the price list.';
+const GOT = { customer: ['Bellbird Trading Pty Ltd', 'Bellbird Trading'], contact: ['Dana Whitlock', 'Dana Whitelock'], date: ['Mon 28 Dec 2026', 'today'], value: ['$4,800.00', 'about four thousand eight hundred dollars'], next: ['Send the price list', 'Send her the price list'], notes: ['Wants 40 cartons of the spring range.', 'forty cartons of the spring range'] };
+const TWO = 'Make it fifty cartons, five thousand two hundred dollars, and send it by Thursday.';
+const FIX = { value: ['$5,200.00', 'five thousand two hundred dollars'], due: ['Thu 31 Dec 2026', 'by Thursday'], notes: ['Wants 50 cartons of the spring range.', 'fifty cartons'] };
+const $ = (id) => document.getElementById(id); let run = null, on = false, turn = 0, was = {}, last = '', wait = 0;
+$('f').innerHTML = F.map(([k, l, half]) => `<div class="ui-field ${half ? 'is-half' : ''}" data-k="${k}"><label class="ui-label" for="${k}">${l}</label>${k === 'notes' ? '<textarea class="ui-textarea" id="notes" rows="2"></textarea>' : `<input class="ui-input" id="${k}" autocomplete="off" spellcheck="false">`}<p class="m" id="${k}-m"></p></div>`).join('');
+const box = (k) => document.querySelector(`[data-k="${k}"]`), msg = (k) => $(k + '-m');
+const link = (t, fn, name) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ui-link', textContent: t, onclick: fn }); if (name) b.setAttribute('aria-label', name); return b; };
+
+function said(text, marks) {                               /* the sentence, with the words behind each field marked */
+  let html = ui.escape(text); for (const [k, [, w]] of Object.entries(marks)) html = html.replace(ui.escape(w), `<mark data-m="${k}">${ui.escape(w)}</mark>`); $('said').innerHTML = html;
+}
+function drawTop() {
+  $('go').innerHTML = on ? 'Done' : ui.icon('mic') + (turn ? 'Speak to change it' : 'Start speaking'); $('x').hidden = !on; $('hand').hidden = on || turn > 0 || !$('form').hidden; $('ask').hidden = turn > 0 || (!on && !$('form').hidden);
+  $('go').classList.toggle('ui-btn--primary', on || !turn); if (on) $('st').innerHTML = LEVELS + 'Listening. Press Done when you have finished.'; else $('st').textContent = turn ? 'What you said' : 'Say it in your own words. For example:';
+}
+function fill(got, first) {
+  $('form').hidden = false; was = {}; let n = 0;
+  for (const [k] of F) {
+    box(k).classList.remove('is-new'); const m = msg(k), old = $(k).value; if (!got[k]) { if (first && !old) { m.className = 'm is-warn'; m.textContent = 'Not mentioned'; } else if (!first && m.classList.contains('is-fresh')) m.textContent = ''; continue; }
+    const [v, w] = got[k]; if (old && old !== v) was[k] = old; $(k).value = v; n++; m.className = 'm is-fresh'; m.replaceChildren();
+    if (!first) { box(k).classList.add('is-new'); m.append(old ? `Was ${old}` : 'New', ' ', link('Undo', () => { $(k).value = old; box(k).classList.remove('is-new'); m.textContent = old ? '' : 'Not mentioned'; $(k).focus(); }, `Undo ${LAB[k]}`)); }
+    else if (k === 'contact') { m.append(`Heard “${w}”. `, link('Use that', () => { $(k).value = w; m.textContent = 'Will be added as a new contact'; $(k).focus(); }, `Use ${w}`)); }
+  }
+  ui.say(first ? `${n} of ${F.length} fields filled. Check them, then save.` : `${n} fields changed`);
+}
+function stop(text, whole) {
+  on = false; run = null; const first = turn === 0; $('st').innerHTML = '<span class="ui-spinner ui-spinner--sm"></span> Finding the fields'; $('go').hidden = $('x').hidden = true;
+  wait = setTimeout(() => { $('go').hidden = false; if (!text) { drawTop(); $('st').textContent = 'Nothing was heard. Check which microphone is on, then try again.'; return; }
+    const src = first ? GOT : FIX; const got = Object.fromEntries(Object.entries(src).filter(([, [, w]]) => text.includes(w))); turn++; said(text, got); fill(got, first); drawTop(); const go = F.find(([k]) => (first ? k === 'customer' : got[k])); (go ? $(go[0]) : $('go')).focus({ preventScroll: true }); }, 800);
+}
+function start() {
+  if (ui.state === 'blocked') return blocked(); last = $('said').innerHTML; on = true; $('said').textContent = ''; $('done').textContent = ''; drawTop(); $('go').focus(); ui.say('Listening');
+  run = hear(turn ? TWO : ONE, { gap: 130, tail: 2500, part: (t) => { const w = t.split(' '), n = Math.max(0, w.length - 2); $('said').innerHTML = ui.escape(w.slice(0, n).join(' ')) + ' <span class="soft">' + ui.escape(w.slice(n).join(' ')) + '</span>'; }, done: stop });
+}
+function blocked() { $('st').textContent = 'The microphone is blocked for this site. Allow it beside the web address, or fill in by hand.'; ui.say($('st').textContent); }
+$('go').onclick = () => (on ? run.stop() : start());
+$('x').onclick = () => { run.cancel(); on = false; run = null; $('said').innerHTML = last; drawTop(); $('go').focus(); ui.say('Cancelled, nothing was changed'); };
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && on) { e.preventDefault(); $('x').click(); } });
+$('hand').onclick = () => { $('form').hidden = false; for (const [k] of F) msg(k).textContent = ''; drawTop(); $('customer').focus(); };
+for (const [k] of F) { const lit = (v) => $('said').querySelectorAll('mark').forEach((m) => m.classList.toggle('is-on', v && m.dataset.m === k)); $(k).addEventListener('focus', () => lit(true)); $(k).addEventListener('blur', () => lit(false));
+  $(k).addEventListener('input', () => { msg(k).textContent = ''; box(k).classList.remove('is-new'); $('done').textContent = ''; $(k).removeAttribute('aria-invalid'); }); }
+$('form').onsubmit = (e) => { e.preventDefault(); if (!$('customer').value.trim()) { $('customer').setAttribute('aria-invalid', 'true'); $('customer').focus(); $('done').textContent = 'Choose the customer before you save.'; return; } for (const [k] of F) box(k).classList.remove('is-new'); $('done').textContent = `Visit to ${$('customer').value} is saved.`; };
+document.addEventListener('ui:state', () => {
+  const st = ui.state; run?.cancel(); clearTimeout(wait); on = false; turn = 0; $('said').textContent = ''; $('go').hidden = false; $('form').hidden = true; for (const [k] of F) { $(k).value = ''; msg(k).textContent = ''; box(k).classList.remove('is-new'); }
+  if (['default', 'check', 'corrected-by-voice'].includes(st)) { turn = 1; said(ONE, GOT); fill(GOT, true); } if (st === 'corrected-by-voice') { turn = 2; said(TWO, FIX); fill(FIX, false); }
+  drawTop(); if (st === 'blocked') blocked(); if (st === 'listening') start();
+});
+</script>
+</body>
+</html>

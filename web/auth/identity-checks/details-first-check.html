@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check typed details first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.ui-link { min-height: 24px; padding-block: 2px; }
+.flow { max-width: 560px; margin: 0 auto; padding: 32px 24px 40px; display: grid; gap: 20px; } .flow > section { display: grid; gap: 20px; } [hidden] { display: none !important; }
+.lead { line-height: 22px; text-wrap: pretty; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .safe { display: grid; gap: 8px; } .safe li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .safe .ui-icon { color: var(--text-muted); }
+.idcard, .face { display: block; width: 100%; height: auto; } .idcard { border-radius: 4.5% / 7%; }
+@media (max-width: 640px) { .flow { padding: 20px 16px 24px; } .flow .acts .ui-btn { flex: 1 1 100%; } }
+/* ---- this option ---- */
+.found { border: 1px solid var(--line); border-radius: var(--r-lg); } .found li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 16px; align-items: center; line-height: 20px; } .found li + li { border-top: 1px solid var(--line); } .found small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .found .no { color: var(--bad); } .found .yes { color: var(--good); }
+.dob { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; } .dob label { display: grid; gap: 4px; font-size: var(--fs-13); color: var(--text-muted); } fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } legend { padding: 0; margin-bottom: 6px; } .next { display: grid; gap: 12px; padding-top: 4px; }
+</style>
+</head>
+<body>
+<main class="flow">
+  <section id="form"><div><h1 tabindex="-1">Confirm who you are</h1><p class="lead ui-muted">We compare your details with official records. Most people do not need to show an ID.</p></div>
+    <form class="ui-form" id="f" novalidate><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="nm">Full legal name</label><input class="ui-input" id="nm" autocomplete="name" value="Priya Raman" aria-describedby="nm-h nm-e"><p class="ui-help" id="nm-h">As on your licence or passport, with middle names.</p><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Write your first and last name</span></p></div>
+      <fieldset class="ui-field" aria-describedby="dob-e"><legend class="ui-label">Date of birth</legend><div class="dob"><label>Day<input class="ui-input" id="d" inputmode="numeric" maxlength="2" autocomplete="bday-day" value="14"></label><label>Month<input class="ui-input" id="m" inputmode="numeric" maxlength="2" autocomplete="bday-month" value="5"></label><label>Year<input class="ui-input" id="y" inputmode="numeric" maxlength="4" autocomplete="bday-year" value="1991"></label></div><p class="ui-error" id="dob-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></fieldset>
+      <div class="ui-field"><label class="ui-label" for="ad">Home address</label><input class="ui-input" id="ad" autocomplete="street-address" value="8 Linden Street, Carlton VIC 3053" aria-describedby="ad-h ad-e"><p class="ui-help" id="ad-h">Where you live, not a PO box.</p><p class="ui-error" id="ad-e" hidden><i data-ui-icon="alert sm"></i><span>Write street, suburb and postcode</span></p></div></div>
+      <div class="ui-form__actions"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Check my details</button><button class="ui-btn ui-btn--lg" type="button" data-doc>Show an ID instead</button></div><p class="fine">We ask the electoral roll and one credit register. It does not touch your credit score.</p></form></section>
+  <section id="busy" hidden><div><h1 tabindex="-1">Checking your details</h1><p class="lead ui-muted">Usually under 10 seconds.</p></div><progress class="ui-progress" aria-label="Checking"></progress></section>
+  <section id="yes" hidden><div><h1 tabindex="-1">That is all we need</h1><p class="lead ui-muted">Your details match. No ID, no photo. Your payouts are on.</p></div><ul class="found" id="yl"></ul><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ready>Go to payouts</button></div></section>
+  <section id="no" hidden><div><h1 tabindex="-1" id="nh"></h1><p class="lead ui-muted" id="np"></p></div><ul class="found" id="nl"></ul><div class="next"><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-doc>Show an ID</button><button class="ui-btn ui-btn--lg" id="edit">Correct my details</button></div><p class="fine" id="left"></p></div></section>
+  <section id="doc" hidden><div><h1 tabindex="-1">Show an ID</h1><p class="lead ui-muted">Your typed details are kept. You only take the photo.</p></div><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Which ID do you have?"><label class="ui-choice"><input class="ui-radio" type="radio" name="k" checked><span>Driver licence</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="k"><span>Passport</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="k"><span>Proof of age or other photo card</span></label></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="cam">Take a photo</button><button class="ui-btn ui-btn--lg" id="dback">Back</button></div></section>
+  <section id="down" hidden><div><h1 tabindex="-1">The register does not answer</h1><p class="lead ui-muted">That is not about you. Try again in a few minutes, or show an ID now.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-doc>Show an ID</button><button class="ui-btn ui-btn--lg" id="again">Try again</button></div></section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/* ---- this option ---- */
+/* The stand-in register knows one person: Priya Raman, 14 May 1991, 8 Linden Street. Two checks a day. */
+const views = ['form', 'busy', 'yes', 'no', 'doc', 'down']; let tries = 2, from = 'form';
+const show = (id, quiet) => { views.forEach((v) => { $(`#${v}`).hidden = v !== id; }); if (!quiet) { $(`#${id} h1`).focus(); scrollTo(0, 0); } ui.settle($(`#${id}`)); };
+const v = (id) => $(`#${id}`).value.trim(), date = () => { const [d, m, y] = [+v('d'), +v('m'), +v('y')], x = new Date(y, m - 1, d); return y > 1900 && x.getDate() === d && x.getMonth() === m - 1 ? x : null; };
+const wrong = { nm: () => /\S+\s+\S+/.test(v('nm')) ? '' : 'Write your first and last name', dob: () => { const x = date(); if (!x) return 'Write a real date, such as 14 5 1991'; const t = ui.date.today(); return new Date(x.getFullYear() + 18, x.getMonth(), x.getDate()) > t ? 'You must be 18 or older to be paid out' : ''; }, ad: () => /\d.*\D.*\d{4}/.test(v('ad')) ? '' : 'Write street, suburb and postcode' };
+const test = (k) => { const w = wrong[k](), e = $(`#${k}-e`); e.hidden = !w; if (w) $('span', e).textContent = w; (k === 'dob' ? ['d', 'm', 'y'] : [k]).forEach((i) => w ? $(`#${i}`).setAttribute('aria-invalid', 'true') : $(`#${i}`).removeAttribute('aria-invalid')); return !w; };
+['nm', 'ad', 'y'].forEach((i) => $(`#${i}`).addEventListener('change', () => test(i === 'y' ? 'dob' : i)));
+const look = () => { const n = v('nm').toLowerCase(), d = date(); return [['Name', v('nm'), /priya/.test(n) && /raman/.test(n)], ['Date of birth', d ? ui.date.text(d) : '', d && d.getFullYear() === 1991 && d.getMonth() === 4 && d.getDate() === 14], ['Home address', v('ad'), /\b8 linden/i.test(v('ad'))]]; };
+const rows = (l) => l.map(([a, b, ok]) => `<li><span class="${ok ? 'yes' : 'no'}">${icon(ok ? 'check' : 'x')}</span><span>${esc(b)}<small>${a}</small></span><span class="fine">${ok ? 'Confirmed' : 'Not found'}</span></li>`).join('');
+const answer = (quiet) => { const l = look(), no = l.filter((x) => !x[2]); if (!no.length) { $('#yl').innerHTML = rows(l); return show('yes', quiet); } tries--; $('#nh').textContent = no.length === 1 ? `We could not confirm your ${no[0][0].toLowerCase()}` : 'We could not confirm your details'; $('#np').textContent = no.length === 1 && no[0][0] === 'Home address' ? 'Records are often behind after a move. An ID settles it, or try your address before that.' : 'A small difference is enough, such as a missing middle name. An ID settles it.'; $('#nl').innerHTML = rows(l); $('#edit').hidden = tries < 1; $('#left').textContent = tries > 0 ? 'You can check corrected details one more time today.' : 'That was the last check of typed details today.'; show('no', quiet); };
+const check = async () => { show('busy'); await wait(1600); ui.state === 'register-down' && !check.once ? (check.once = true, show('down')) : answer(); };
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); const bad = ['nm', 'dob', 'ad'].filter((k) => !test(k)); if (bad.length) return $(`#${bad[0] === 'dob' ? 'd' : bad[0]}`).focus(); check(); }); $('#edit').addEventListener('click', () => { const bad = look().find((x) => !x[2]); show('form'); $(bad[0] === 'Name' ? '#nm' : bad[0] === 'Home address' ? '#ad' : '#d').focus(); }); $('#again').addEventListener('click', check);
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('doc' in b.dataset) { from = b.closest('section').id; show('doc'); } if ('ready' in b.dataset) ui.toast('Payouts are on. The first one leaves tomorrow.'); }); $('#dback').addEventListener('click', () => show(from)); $('#cam').addEventListener('click', () => ui.toast('The camera opens here. See ID photo capture.'));
+const s = ui.state; if (s === 'confirmed') answer(true); if (s === 'not-confirmed') { $('#ad').value = '22 Rathdowne Street, Carlton VIC 3053'; answer(true); } if (s === 'checking') show('busy', true); if (s === 'show-id') show('doc', true); if (s === 'register-down') show('down', true);
+</script>
+</body>
+</html>

@@ -91,6 +91,7 @@ One column. Status goes under the name and Upload fills the width. The camera is
 - [Image slots with crop](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/image-slots-with-crop.md): Named places show which photos you need; crop, swap or replace each in place.
 - [Task list form](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
+- Alternative to [ID photo capture](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/id-photo-capture.md) in Identity verification (ID and selfie): Hold your ID in the frame. It says what is wrong, and takes the photo when it is good.
 
 ## Tested by agents, not by people
 

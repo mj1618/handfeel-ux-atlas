@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Response letter with live preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.wrap { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--sp-8); align-items: start; }
+.left { position: sticky; top: var(--sp-6); }
+.desk { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); justify-items: center; }
+.ui-paper { width: 100%; max-width: 640px; padding: var(--sp-8); box-sizing: border-box; display: grid; gap: var(--sp-4); position: relative; }
+.ui-paper h1 { font-size: var(--fs-20); margin: 0; } .ui-paper h2 { font-size: var(--fs-14); margin: 0; }
+.ui-paper textarea { width: 100%; box-sizing: border-box; border: 1px dashed transparent; background: none; font: inherit; color: inherit; line-height: 1.55; resize: none; padding: var(--sp-1) var(--sp-2); margin: 0 calc(var(--sp-2) * -1); width: calc(100% + var(--sp-4)); border-radius: var(--r-sm); field-sizing: content; overflow: hidden; }
+.ui-paper textarea:hover { border-color: currentColor; } .ui-paper textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.ui-paper dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); margin: 0; } .ui-paper dt { font-weight: var(--fw-strong); } .ui-paper dd { margin: 0; overflow-wrap: anywhere; }
+.att { border: 1px solid currentColor; padding: var(--sp-4); display: grid; gap: var(--sp-2); }
+.scan { display: grid; gap: var(--sp-2); justify-items: start; }
+.scan svg { width: 100%; height: auto; max-height: 150px; }
+.pg { font-size: var(--fs-12); text-align: right; }
+.parts { list-style: none; margin: 0; padding: 0; }
+.parts li + li { border-top: 1px solid var(--line); }
+.parts .ui-choice { padding: var(--sp-2) 0; }
+.bottom { display: none; }
+@media (max-width: 860px) { .wrap { grid-template-columns: 1fr; gap: var(--sp-5); } .left { position: static; } .desk { padding: var(--sp-3); } .ui-paper { padding: var(--sp-5) var(--sp-4); } .ui-paper textarea { font-size: 16px; } .onlyw { display: none; }
+  .bottom { display: flex; gap: var(--sp-3); align-items: center; justify-content: space-between; position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-3) 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1080px"><div id="page"></div></main>
+<dialog class="ui-dialog" id="sd"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send this letter to the bank?</h2></div><div class="ui-dialog__body ui-stack"><p id="sp"></p><label class="ui-choice"><input class="ui-check" type="checkbox" id="sure"><span>I have read the letter as the bank will see it</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Read it again</button><button class="ui-btn ui-btn--primary" id="yes" disabled>Send, once and for all</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, m = ui.money, page = $('page');
+const LIMIT = 19;
+const P = [
+  { id: 'track', t: 'Tracking, delivered 15 December', pages: 1, on: true, h: `<dl><dt>Tracking number</dt><dd>3054 7718 2290</dd><dt>10 Dec, 4:05 pm</dt><dd>Picked up, Fitzroy</dd><dt>15 Dec, 9:02 am</dt><dd>With the driver</dd><dt>15 Dec, 1:12 pm</dt><dd>Delivered, signed “D Moreau”</dd><dt>Address</dt><dd>14 Rose Street, Fitzroy 3065</dd></dl>` },
+  { id: 'sign', t: 'Signature from the courier', pages: 1, on: true, h: `<svg viewBox="0 0 300 90" role="img" aria-label="Signature D Moreau"><path d="M20 70h260" stroke="currentColor" fill="none"/><path d="M40 60c5-30 10-42 18-38 14 7 4 38-14 38M78 58c4-20 8-30 12-30s2 20 6 20 6-22 11-20 0 26 4 28 8-14 14-14 6 14 0 14-6-10 2-12 10 10 16 10 8-12 12-12-2 14 4 14 10-14 16-12-6 6-4 10 12 4 16-2 4-10 10-8 0 12 6 12 12-10 24-14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>` },
+  { id: 'mail', t: 'Her message of 16 December', pages: 1, on: true, h: '<dl><dt>From</dt><dd>daniela@moreau.example</dd><dt>Date</dt><dd>16 December 2026, 8:14 am</dd></dl><p>Hello, the lamps are lovely. Which bulb do I need for the small one?</p>' },
+  { id: 'rcpt', t: 'Receipt for order 6187', pages: 1, on: true, h: '<dl><dt>2 table lamps “Wren”</dt><dd>$298.40</dd><dt>Delivery</dt><dd>$20.00</dd><dt>Paid by card</dt><dd>$318.40, 9 December 2026</dd></dl>' },
+  { id: 'rules', t: 'Our delivery and return rules', pages: S === 'too-long' ? 17 : 3, on: S === 'too-long', h: '<p>Terms of Harrow Street Homewares, as shown beside the Pay button on 9 December 2026. Section 4: delivery. Section 5: returns within 30 days.</p>' }];
+let body = 'Ms Moreau says that two lamps ordered on 9 December did not arrive. They did.\n\nThe courier delivered them to her address on Tuesday 15 December at 1:12 pm, and she signed for them (page 2 and 3). The next morning she wrote to us that the lamps are lovely and asked which bulb she needs (page 4).\n\nWe ask you to decide the dispute in our favour.';
+if (S === 'blank') { body = ''; P.forEach(p => p.on = false); }
+const pages = () => 1 + P.filter(p => p.on).reduce((s, p) => s + p.pages, 0);
+function draw() {
+  page.innerHTML = `<header class="ui-pagehead" style="margin-bottom:var(--sp-6)"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Disputes</a></li><li aria-current="page">Order 6187</li></ol></nav><div class="ui-pagehead__title"><h1>Your letter to the bank</h1></div><p class="ui-pagehead__lead">Daniela Moreau, ${m(318.4)}, did not arrive. Send it by <b style="color:var(--text)">Thursday 31 December, 5 pm</b>.</p></header>
+  <div class="wrap"><div class="left ui-stack"><fieldset class="ui-choices"><legend>Pages behind the letter</legend><ul class="parts">${P.map(p => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-p="${p.id}"${p.on ? ' checked' : ''}><span class="ui-choice__text"><span>${p.t}</span><span class="ui-small ui-muted">${p.pages === 1 ? '1 page' : p.pages + ' pages'}</span></span></label></li>`).join('')}</ul></fieldset>
+    <div><label class="ui-btn ui-btn--sm">${ui.icon('upload', 'sm')}Add a file<input type="file" class="ui-sr" id="file" accept=".pdf,.png,.jpg" aria-label="Add a file"></label></div><div id="count" aria-live="polite"></div><button class="ui-btn ui-btn--primary ui-btn--block onlyw" data-send>Send to the bank</button></div>
+  <div class="desk" id="desk"><article class="ui-paper" id="p1"><h1>Answer to the dispute on order 6187</h1><dl><dt>Shop</dt><dd>Harrow Street Homewares Pty Ltd</dd><dt>Customer</dt><dd>Daniela Moreau</dd><dt>Payment</dt><dd>${m(318.4)}, 9 December 2026, card ending 7730</dd><dt>Reason given</dt><dd>Did not arrive</dd></dl><textarea id="txt" aria-label="The letter" placeholder="Say what happened, with dates. Name the page that proves each point." rows="6"></textarea><p>Imogen Kerr, Harrow Street Homewares</p><p class="pg" data-pg></p></article><div id="atts" style="display:contents"></div></div></div>
+  <div class="bottom"><p class="ui-small"><b data-c></b></p><button class="ui-btn ui-btn--primary" data-send>Send to the bank</button></div>`;
+  $('txt').value = body; fit(); atts();
+  $('txt').addEventListener('input', () => { body = $('txt').value; fit(); check(); });
+  $('file').onchange = e => { const f = e.target.files[0]; if (!f) return; const id = 'f' + P.length; P.push({ id, t: f.name, pages: 1, on: true, h: `<p>${ui.escape(f.name)}</p>` }); draw(); page.querySelector(`[data-p=${id}]`).focus(); go(id); };
+}
+const fit = () => { const t = $('txt'); if (CSS.supports('field-sizing', 'content')) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; };
+function atts() {
+  let n = 1; $('atts').innerHTML = P.filter(p => p.on).map(p => { const a = n + 1; n += p.pages; return `<article class="ui-paper" id="a-${p.id}"><h2>${ui.escape(p.t)}</h2><div class="att"><div class="scan">${p.h}</div></div><p class="pg">${p.pages > 1 ? `Page ${a} to ${n}` : `Page ${a}`} of ${pages()}</p></article>`; }).join('');
+  check();
+}
+function check() {
+  const n = pages(), w = body.trim() ? body.trim().split(/\s+/).length : 0, refs = [...body.matchAll(/pages? (\d+)(?: and (\d+))?/g)].flatMap(r => [r[1], r[2]]).filter(Boolean).map(Number).filter(x => x > n);
+  page.querySelector('[data-pg]').textContent = `Page 1 of ${n}`;
+  const bad = n > LIMIT ? `${n} pages. The bank reads ${LIMIT} at most, so leave out ${n - LIMIT}.` : !w ? 'The letter is empty.' : '';
+  const warn = refs.length ? `The letter names page ${refs[0]}, but there are only ${n}.` : n === 1 ? 'No proof added yet.' : '';
+  $('count').innerHTML = bad ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>${bad}</span></p>` : warn ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>${warn}</p></div></div>` : `<p class="ui-small ui-muted">${n} pages of ${LIMIT} at most, ${w} words. Printed in black and white.</p>`;
+  page.querySelector('[data-c]').textContent = bad || warn || `${n} pages, ${w} words`;
+  page.querySelectorAll('[data-send]').forEach(b => b.disabled = !!bad);
+}
+const go = id => { const e = $('a-' + id); if (e && innerWidth > 860) e.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+page.addEventListener('change', e => { const id = e.target.dataset.p; if (!id) return; P.find(p => p.id === id).on = e.target.checked; atts(); if (e.target.checked) go(id); });
+page.addEventListener('click', e => { const b = e.target.closest('[data-send]'); if (b) { $('sp').textContent = `${pages()} pages go to the bank of Daniela Moreau. You cannot change them or add anything later.`; $('sure').checked = false; $('yes').disabled = true; ui.open('sd', b); } const a = e.target.closest('a'); if (a) { e.preventDefault(); ui.toast('This goes back to all disputes. Your letter is kept.'); } });
+$('sure').onchange = e => $('yes').disabled = !e.target.checked;
+$('yes').onclick = () => { ui.close('sd'); sent(); };
+function sent() { const n = pages(); page.innerHTML = `<div class="ui-stack ui-stack--lg" style="max-width:640px"><header class="ui-stack ui-stack--sm"><h1 class="ui-title" id="h" tabindex="-1" style="outline:none">Letter sent, ${n} pages</h1><p>Sent today at 9:41 am. The bank decides by about the end of March 2027, and we email you the result. If you win, ${m(343.4)} comes back.</p></header><div><button class="ui-btn" id="dl">${ui.icon('download')}Keep a copy</button></div></div>`; setTimeout(() => $('h').focus()); $('dl').onclick = () => ui.toast('PDF of the letter is ready', { kind: 'good' }); }
+S === 'sent' ? sent() : draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact date and time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > * { min-width: 0; }
+  .forms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0; }
+  .forms > div { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); }
+  .forms > div:nth-child(-n+2) { border-top: 0; }
+  .forms > div:nth-child(even):not(.wide) { border-left: 1px solid var(--line); }
+  .forms dt { margin-bottom: var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .forms dd { margin: 0; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; }
+  .forms .wide { grid-column: 1 / -1; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .bar .ui-choice { margin-left: auto; }
+  .none { color: var(--text-muted); }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .forms { grid-template-columns: minmax(0, 1fr); }
+    .forms > div { padding: var(--sp-3) var(--sp-4); border-left: 0 !important; }
+    .forms > div:nth-child(2) { border-top: 1px solid var(--line); }
+    .ui-table--reflow tbody [data-m="end"], .ui-table--reflow tbody [data-m="meta-end"] { text-align: right; }
+    .bar .ui-segment { width: 100%; }
+    .bar .ui-segment button { flex: 1; }
+    .bar .ui-choice { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Exact date and time</h1>
+  <div class="bar">
+    <div class="ui-segment" role="group" aria-label="Reader’s language" id="lang">
+      <button type="button" aria-pressed="true" value="en-AU">English (AU)</button>
+      <button type="button" aria-pressed="false" value="en-US">English (US)</button>
+      <button type="button" aria-pressed="false" value="de-DE">Deutsch</button>
+    </div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="h24"><span>24-hour clock</span></label>
+  </div>
+  <dl class="ui-card forms" data-ui-when="default us-format">
+    <div><dt>Date and time</dt><dd><time data-f="full"></time></dd></div>
+    <div><dt>Date only, when the time is not known</dt><dd><time data-f="date"></time></dd></div>
+    <div><dt>This year, so no year</dt><dd><time data-f="near"></time></dd></div>
+    <div><dt>Today, in a list of today</dt><dd><time data-f="time"></time></dd></div>
+    <div><dt>Written out, for letters and page titles</dt><dd><time data-f="long"></time></dd></div>
+    <div><dt>Month only, for a period</dt><dd><time data-f="month"></time></dd></div>
+    <div><dt>For logs and files, the same in every language</dt><dd><time class="ui-mono" data-f="iso"></time></dd></div>
+    <div><dt>No date yet</dt><dd class="none">Not sent yet</dd></div>
+  </dl>
+  <div class="ui-card" data-ui-when="in-a-table" hidden>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--card ui-table--reflow" data-ui-sort>
+      <thead><tr><th aria-sort="none"><button class="ui-sort" type="button">Invoice<i data-ui-icon="arrow-down"></i></button></th><th>Customer</th><th aria-sort="none"><button class="ui-sort" type="button">Due<i data-ui-icon="arrow-down"></i></button></th><th aria-sort="none"><button class="ui-sort" type="button">Last opened<i data-ui-icon="arrow-down"></i></button></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</main>
+<script>
+  const lang = document.getElementById('lang'), h24 = document.getElementById('h24'), today = ui.date.today();
+  const at = (days, h = 0, m = 0, sec = 0) => { const d = new Date(today); d.setDate(d.getDate() + days); d.setHours(h, m, sec); return d; };
+  const two = (n) => String(n).padStart(2, '0');
+
+  // The words come from the reader's language. Only the log form is fixed.
+  const FORMS = {
+    full: { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' },
+    date: { day: 'numeric', month: 'short', year: 'numeric' },
+    near: { weekday: 'short', day: 'numeric', month: 'short' },
+    time: { hour: 'numeric', minute: '2-digit' },
+    long: { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' },
+    month: { month: 'long', year: 'numeric' },
+  };
+  const SAMPLE = { full: at(-46, 9, 5), date: at(11), near: at(-6), time: at(0, 14, 40), long: at(11), month: at(-46), iso: at(0, 14, 40, 7) };
+  let where = 'en-AU';
+  function write(d, form) {
+    if (form === 'iso') return `${ui.date.iso(d)} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`;
+    const o = { ...FORMS[form] };
+    if (o.hour) o.hourCycle = h24.checked ? 'h23' : 'h12';
+    return new Intl.DateTimeFormat(where, o).format(d);
+  }
+
+  const INVOICES = [
+    ['INV-2046', 'Harbour Bakery', 11, at(0, 9, 5)], ['INV-2045', 'Priya Raghunathan', 4, at(-1, 16, 20)],
+    ['INV-2044', 'Bartholomew Fitzgerald-Nakamura', 3, null], ['INV-2043', 'Thornbury School', -2, at(-6, 11, 0)],
+    ['INV-2042', 'Mei-Ling Castellanos', -9, at(-13, 8, 45)], ['INV-2041', 'Oskar Lindgren', -26, at(-46, 13, 12)],
+  ];
+  function draw() {
+    document.querySelectorAll('[data-f]').forEach((el) => { const d = SAMPLE[el.dataset.f]; el.dateTime = ui.date.iso(d); el.textContent = write(d, el.dataset.f); });
+    document.getElementById('rows').innerHTML = INVOICES.map(([no, who, due, seen]) => `<tr><td class="ui-num" data-m="meta">${no}</td><td data-m="title">${who}</td>
+      <td class="ui-num" data-m="end" data-value="${+at(due)}">${write(at(due), 'date')}</td>
+      <td class="ui-num" data-m="meta-end" data-value="${seen ? +seen : 0}">${seen ? write(seen, 'full') : '<span class="none">Not opened yet</span>'}</td></tr>`).join('');
+  }
+  lang.addEventListener('ui:change', (e) => { where = e.detail.value; h24.checked = where === 'de-DE'; draw(); });
+  h24.onchange = draw;
+  document.addEventListener('ui:state', () => {
+    if (ui.state === 'us-format') { where = 'en-US'; lang.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.value === where)); }
+    draw();
+  });
+</script>
+</body>
+</html>

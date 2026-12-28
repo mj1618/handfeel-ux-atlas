@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quill and Ward, locksmiths: every price on one sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  :root {
+    /* An account book: cold blue paper, blue feint, a red cash rule, engraved keys, and your order written in with a pen. */
+    --paper: #e8eff4; --sheet: #f5f9fb; --feint: #a8c2d6; --rule: #c22f3d; --ink: #17203a; --soft: #48546f; --pen: #1d3fae; --cloth: #7c1c2b; --cloth-2: #4a0f1a; --wrong: #a3142a;
+    --plate: Copperplate, "Copperplate Gothic Bold", "Copperplate Gothic Light", "Bank Gothic", "Palatino Linotype", "Noto Serif", serif;
+    --book: Baskerville, "Libre Baskerville", "Baskerville Old Face", "Book Antiqua", "Noto Serif", Georgia, serif;
+    --edge: 56px;
+  }
+  html { scroll-behavior: smooth; background: var(--cloth-2); color-scheme: light; scroll-padding-top: 24px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/29px var(--book); -webkit-font-smoothing: antialiased; overflow-x: clip; font-variant-numeric: lining-nums tabular-nums; }
+  h1, h2, h3, p, ul, ol, dl, dt, dd, figure, blockquote { margin: 0; padding: 0; } ul, ol { list-style: none; } a { color: inherit; } p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+  .wrap { width: min(1320px, 100% - 2 * var(--edge)); margin-inline: auto; }
+  h1, h2, h3, .cp { font-family: var(--plate); font-weight: 400; font-variant-caps: small-caps; }
+  h1 { font-size: clamp(36px, 4.9vw, 72px); line-height: .9; letter-spacing: -.015em; } h2 { font-size: clamp(31px, 3.9vw, 56px); line-height: 1.05; letter-spacing: -.005em; text-wrap: balance; } h3 { font-size: 26px; line-height: 32px; }
+  .skip { position: absolute; left: 56px; top: -90px; z-index: 9; padding: 10px 16px; background: var(--ink); color: var(--sheet); } .skip:focus { top: 14px; }
+  .spine { height: 12px; background: repeating-linear-gradient(45deg, rgb(255 255 255 / .07) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgb(0 0 0 / .16) 0 1px, transparent 1px 3px), var(--cloth); }
+
+  .top { display: grid; grid-template-columns: auto 1fr auto; gap: 16px 40px; align-items: center; min-height: 80px; font-size: 17px; line-height: 23px; border-bottom: 1px solid var(--ink); }
+  .top .mark { font-size: 27px; line-height: 32px; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; } .top nav { display: flex; gap: 28px; justify-content: flex-end; } .top nav a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; } .top nav a:hover { text-decoration: underline; text-underline-offset: 5px; } .top .tel { font-size: 21px; display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: 5px; }
+  .hero { padding-top: 32px; } .say { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 40px; align-items: end; } .say .btn { margin-top: 16px; min-height: 50px; }
+  .board { position: relative; margin-top: 30px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border-top: 3px solid var(--ink); }
+  .board::before { content: ""; position: absolute; inset: 3px 0 auto; height: 1px; background: var(--ink); }
+  .board li { text-align: center; padding: 0 4px 18px; border-bottom: 1px solid var(--ink); font-size: 16px; line-height: 20px; } .board svg { display: block; width: 100%; max-width: 132px; height: auto; margin: 0 auto 8px; overflow: visible; }
+  .board .k { transform-origin: 50px 14px; } .board li:hover .k { animation: sway 1.4s ease-in-out; } @keyframes sway { 20% { rotate: 5deg; } 45% { rotate: -4deg; } 70% { rotate: 2deg; } } .board i { color: var(--soft); display: block; } .board b { font: 400 25px/30px var(--book); display: block; }
+
+  /* The sheet */
+  .book { display: grid; grid-template-columns: minmax(0, 1fr) 62px; margin-top: 76px; }
+  .title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; padding-bottom: 24px; grid-column: 1; }
+  .rate { border: 0; margin: 0; padding: 0; display: flex; } .rate legend { font-size: 17px; line-height: 24px; padding: 0 0 6px; } .rate label { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--ink); cursor: pointer; background: var(--sheet); } .rate label + label { border-left: 0; } .rate input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .rate label:has(:checked) { background: var(--ink); color: var(--sheet); } .rate label:has(:focus-visible) { outline: 3px solid var(--pen); outline-offset: 3px; z-index: 1; }
+  .sheet { grid-column: 1; background: var(--sheet); border: 1.5px solid var(--ink); position: relative; --cols: 74px minmax(0, 1fr) 74px 128px 124px 148px 132px; }
+  .r { display: grid; grid-template-columns: var(--cols); } .r > * { padding: 0 14px; min-width: 0; border-left: 1px solid var(--feint); display: flex; align-items: center; } .r > :first-child { border-left: 0; } .r > :nth-child(2) { border-left: 4px double var(--rule); } .r > :nth-child(7) { border-left: 4px double var(--rule); }
+  .r.h { font-size: 16px; line-height: 20px; border-bottom: 1.5px solid var(--ink); position: sticky; top: 0; z-index: 3; background: var(--sheet); } .r.h > * { padding-block: 10px; align-items: end; } .num { justify-content: flex-end; text-align: right; }
+  .r.s > :nth-child(2) { font: 400 27px/34px var(--plate); font-variant-caps: small-caps; padding-block: 26px 6px; flex-wrap: wrap; gap: 0 16px; align-items: baseline; } .r.s small { font: italic 400 17px/24px var(--book); color: var(--soft); font-variant-caps: normal; } .r.s, .r.l { border-bottom: 1px solid var(--feint); }
+  .r.l { min-height: 50px; } .r.l:hover { background: #e9f1f7; } .r.l > :nth-child(2) { padding-block: 8px; line-height: 25px; } .r .no { color: var(--soft); font-size: 17px; } .r .fig { font-style: italic; color: var(--soft); font-size: 16px; }
+  .p { font-size: 20px; } .sheet[data-rate="d"] .n1, .sheet[data-rate="n"] .d1 { color: #5d6a84; } .sheet[data-rate="d"] .d1, .sheet[data-rate="n"] .n1 { background: #dbe7f0; }
+  .r .q { padding: 0 6px; justify-content: space-between; } .q button { width: 40px; height: 44px; border: 0; background: none; color: var(--ink); font: 400 25px/1 var(--book); cursor: pointer; padding: 0; } .q button:hover { background: var(--feint); } .q input { width: 44px; height: 38px; box-sizing: border-box; border: 0; border-bottom: 1.5px solid var(--ink); background: none; text-align: center; font: italic 600 23px/1 var(--book); color: var(--pen); padding: 0; appearance: textfield; -moz-appearance: textfield; border-radius: 0; } .q input::-webkit-inner-spin-button { appearance: none; } .q input:disabled { border-bottom-style: dotted; border-color: var(--feint); } .q button:disabled { color: var(--feint); cursor: default; background: none; }
+  .amt { font: italic 600 23px/1 var(--book); color: var(--pen); }
+  .r.t { border-top: 1.5px solid var(--ink); min-height: 72px; } .r.t > :nth-child(2) { grid-column: 2 / 7; justify-content: flex-end; padding-block: 12px; text-align: right; } .r.t .amt { grid-column: 7; border-left: 4px double var(--rule); font-size: 27px; } .r.t .amt span { border-bottom: 4px double var(--pen); padding-bottom: 5px; }
+  .tabs { grid-column: 2; grid-row: 2; } .tabs ol { position: sticky; top: 24px; padding-top: 36px; } .tabs a { display: flex; align-items: center; gap: 10px; writing-mode: vertical-rl; width: 48px; min-height: 112px; box-sizing: border-box; padding: 12px 0 12px; justify-content: flex-start; text-decoration: none; font-size: 17px; line-height: 20px; background: var(--c); color: #fff; border: 1.5px solid var(--ink); border-left: 0; border-radius: 0 10px 10px 0; margin-bottom: -1px; transition: width .18s; } .tabs a[aria-current] { width: 62px; } .tabs a:hover { width: 58px; } .tabs .cp { font-size: 22px; writing-mode: horizontal-tb; }
+
+  .part { padding-top: 116px; }
+  .why { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: center; } .why svg { width: 100%; display: block; overflow: visible; } .why svg text { font: 400 17px var(--book); fill: var(--ink); } .why p { margin-top: 18px; } .why dl { margin-top: 22px; border-top: 1px solid var(--ink); } .why dl div { display: flex; justify-content: space-between; gap: 20px; padding: 9px 0; border-bottom: 1px solid var(--feint); } .why dl div:last-child { border-bottom: 4px double var(--ink); }
+  .jobs { margin-top: 34px; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); } .jobs li { display: grid; grid-template-columns: 150px 190px minmax(0, 1fr) 150px 110px; gap: 24px; padding: 11px 0; border-top: 1px solid var(--feint); } .jobs li:first-child { border: 0; font-size: 16px; line-height: 22px; color: var(--soft); } .jobs li > :nth-child(n+4) { text-align: right; } .jobs em { font-weight: 600; color: var(--pen); }
+  .part .after { margin-top: 26px; max-width: 58ch; }
+  .ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } details { border-top: 1px solid var(--ink); } details:last-child { border-bottom: 1px solid var(--ink); } summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; padding: 8px 0; font-size: 22px; line-height: 28px; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; } summary::after { content: ""; flex: none; width: 12px; height: 22px; border: 2px solid var(--ink); border-radius: 50% 50% 0 0 / 30% 30% 0 0; box-sizing: border-box; background: radial-gradient(circle at 50% 6px, var(--ink) 2.4px, transparent 3px), linear-gradient(var(--ink), var(--ink)) 50% 100% / 2px 10px no-repeat; } details[open] summary::after { rotate: 90deg; } details p { padding: 0 48px 22px 0; max-width: 60ch; }
+
+  .job { margin-top: 116px; background: var(--sheet); border-top: 1.5px solid var(--ink); } .job .g { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 80px; padding: 88px 0 96px; align-items: start; }
+  .slip { margin-top: 28px; border-top: 1.5px solid var(--ink); } .slip div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--feint); } .slip dd { font: italic 600 21px/29px var(--book); color: var(--pen); white-space: nowrap; } .slip div:last-child { border-bottom: 4px double var(--ink); } .slip.none { padding: 16px 0; border-bottom: 1px solid var(--ink); }
+  .f { margin-bottom: 18px; } .f label { display: block; margin-bottom: 5px; } .f input, .f select { box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: 400 19px/26px var(--book); } .f select { appearance: none; padding-right: 40px; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2317203a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; } .f [aria-invalid=true] { border-color: var(--wrong); box-shadow: 0 0 0 1.5px var(--wrong); } .err { color: var(--wrong); font-size: 17px; line-height: 24px; margin-top: 6px; } .err:empty { display: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 6px 28px; border: 0; border-radius: 0; background: var(--rule); color: #fff; font: 600 20px/26px var(--book); text-decoration: none; cursor: pointer; } .btn:hover { background: #a62532; } .btn:active { background: #861a26; } form .btn { width: 100%; } .fine { margin-top: 12px; font-size: 17px; line-height: 25px; color: var(--soft); }
+  .ok { border: 1.5px solid var(--ink); background: var(--paper); padding: 28px; } .ok:focus { outline: 0; } .ok p { margin-top: 10px; overflow-wrap: anywhere; } .ok .stamp { display: inline-block; margin-top: 18px; padding: 6px 16px 5px; border: 3px solid var(--rule); color: var(--rule); font: 400 25px/30px var(--plate); font-variant-caps: small-caps; rotate: -4deg; } .link { display: block; min-height: 44px; margin-top: 10px; padding: 0; border: 0; background: none; color: var(--pen); font: 400 18px/24px var(--book); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+  .carry { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; background: var(--ink); color: var(--sheet); transition: translate .25s; } .carry[hidden] { display: block; visibility: hidden; translate: 0 100%; } .carry .wrap { display: flex; align-items: center; gap: 12px 32px; min-height: 74px; } .carry strong { font: italic 600 29px/34px var(--book); } .carry span { margin-right: auto; } .carry :focus-visible { outline-color: #fff; }
+
+  .cover { position: relative; overflow: clip; color: #fff; background: repeating-linear-gradient(45deg, rgb(255 255 255 / .055) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgb(0 0 0 / .17) 0 1px, transparent 1px 3px), var(--cloth); }
+  .cover::before, .cover::after { content: ""; position: absolute; right: 0; width: 170px; height: 170px; background: var(--cloth-2); } .cover::before { top: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); } .cover::after { bottom: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+  .cover .wrap { position: relative; z-index: 1; padding: 104px 0 40px; } .label { background: var(--paper); color: var(--ink); width: min(720px, 100%); box-sizing: border-box; padding: 44px 48px 48px; outline: 1.5px solid var(--ink); outline-offset: -12px; } .label p { margin: 16px 0 26px; max-width: 40ch; } .foot { display: flex; flex-wrap: wrap; gap: 4px 36px; align-items: center; margin-top: 88px; font-size: 17px; line-height: 24px; padding-right: 170px; } .foot a { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: 5px; } .cover .foot :focus-visible { outline-color: #fff; }
+
+  @media (max-width: 1040px) { .sheet { --cols: 58px minmax(0, 1fr) 64px 84px 96px 136px 108px; } .r > * { padding-inline: 9px; } }
+  @media (max-width: 859px) {
+    :root { --edge: 20px; } body { font-size: 18px; line-height: 27px; } html { scroll-padding-top: 64px; }
+    .top { grid-template-columns: 1fr auto; min-height: 64px; gap: 0 12px; } .top nav { display: none; } .top .mark { font-size: 23px; } .top .tel { font-size: 18px; } .hero { padding-top: 28px; } .say { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .board { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 24px; } .board svg { max-width: 66px; } .top .mark { line-height: 25px; } .board li { padding-bottom: 12px; }
+    .book { display: block; margin-top: 60px; } .rate { width: 100%; } .rate label { flex: 1; justify-content: center; padding: 0 8px; }
+    .tabs { position: sticky; top: 0; z-index: 5; margin: 0 -20px; background: var(--paper); } .tabs ol { position: static; padding: 0 20px; display: flex; } .tabs li { flex: 1 1 auto; } .tabs a, .tabs a:hover, .tabs a[aria-current] { writing-mode: horizontal-tb; width: auto; min-height: 44px; height: 44px; padding: 0 2px; gap: 5px; justify-content: center; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 9px 9px 0 0; margin: 0 -1px 0 0; font-size: 15px; } .tabs .cp { display: none; } .tabs a[aria-current] { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+    .r.h { display: none; } .sheet { border-width: 1.5px 0; margin-inline: -20px; } .r { grid-template-columns: 50px minmax(0, 1fr) minmax(0, 1fr) 138px; } .r > * { border-left: 0; }
+    .r > :first-child { grid-row: 1 / 3; align-items: start; padding: 12px 4px 0 16px; } .r > :nth-child(2) { grid-column: 2 / 5; border-left: 4px double var(--rule); } .r.l > :nth-child(2) { padding: 11px 16px 4px 12px; } .r .fig { display: none; }
+    .r .p { justify-content: flex-start; text-align: left; flex-direction: column; align-items: flex-start; padding: 4px 8px 10px 12px; font-size: 20px; line-height: 24px; } .r .p::before { content: attr(data-l); font-size: 15px; line-height: 19px; } .r .d1 { border-left: 4px double var(--rule); }
+    .r .q { padding: 0 8px 6px 0; } .q button { width: 44px; } .r.l .amt { grid-column: 2 / 5; border-left: 4px double var(--rule); padding: 0 24px 12px; line-height: 24px; } .r.l .amt:empty { display: none; } .r > :first-child { grid-row: 1 / span 2; }
+    .r.t { grid-template-columns: minmax(0, 1fr) auto; } .r.t > :first-child { display: none; } .r.t > :nth-child(2) { grid-column: 1; border: 0; text-align: left; justify-content: flex-start; padding: 12px 16px; } .r.t .amt { grid-column: 2; border: 0; padding: 0 20px; }
+    .part { padding-top: 76px; } .why, .ask, .job .g { grid-template-columns: minmax(0, 1fr); gap: 32px; } .why svg text { font-size: 27px; } details p { padding-right: 0; } .jobs li:first-child { display: none; } .jobs li { grid-template-columns: 1fr auto; gap: 0 16px; } .jobs li > :nth-child(3) { grid-column: 1 / -1; } .jobs li > :nth-child(2) { text-align: right; } .jobs li > :nth-child(4) { text-align: left; } .jobs li > :nth-child(4)::before { content: "On the sheet "; } .jobs li > :nth-child(5)::before { content: "Paid "; }
+    .job { margin-top: 76px; } .job .g { padding: 60px 0; } .carry .wrap { min-height: 72px; gap: 14px; } .carry span { font-size: 16px; line-height: 20px; } .carry strong { font-size: 25px; } .carry .btn { padding: 6px 16px; min-height: 48px; }
+    .cover::before, .cover::after { width: 84px; height: 84px; } .cover .wrap { padding: 64px 0 28px; } .label { padding: 36px 28px; } .label .btn { width: 100%; box-sizing: border-box; } .foot { margin-top: 48px; padding-right: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .board li:hover .k { animation: none; } .carry, .tabs a { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#sheet">Skip to the price sheet</a>
+<div class="spine"></div>
+<header class="wrap" id="hero">
+  <div class="top"><a class="mark cp" href="#hero">Quill &amp; Ward, Locksmiths</a><nav aria-label="Page"><a href="#sheet">Prices</a><a href="#jobs">Last week’s bills</a><a href="#ask">Questions</a></nav><a class="tel" href="tel:0355500164">(03) 5550 0164</a></div>
+  <div class="hero"><div class="say"><h1>Every price we charge, on one sheet.</h1><div><p>Find your job, write how many, and the sheet adds it up. You pay that total.</p><a class="btn" href="#sheet">Find your job</a></div></div>
+    <ul class="board" id="board"></ul></div>
+</header>
+<div id="live" class="ui-sr" role="status"></div>
+
+<main class="wrap">
+<section class="book" id="sheet" aria-labelledby="sheet-h">
+  <div class="title"><h2 id="sheet-h">Sheet 14, from 1 July 2026</h2>
+    <fieldset class="rate"><legend>When do you need us?</legend><label><input type="radio" name="rate" value="d" checked>7 am to 6 pm</label><label><input type="radio" name="rate" value="n">After 6 pm</label></fieldset></div>
+  <nav class="tabs" aria-label="Parts of the sheet"><ol id="tabs"></ol></nav>
+  <div class="sheet" id="rows" data-rate="d"></div>
+</section>
+
+<section class="part why"><svg viewBox="0 0 760 400" role="img" aria-label="A lock cut open: five pins of different lengths rest on the cuts of the key and meet at one straight line" id="lock"></svg>
+  <div><h2>What $44 buys</h2><p>To rekey a lock we keep the lock and change the five small pins in it. The old key stops working and two new ones start.</p><dl><div><dt>Pins, set to a new key</dt><dd>$12</dd></div><div><dt>Two keys, cut and tested</dt><dd>$14</dd></div><div><dt>Twenty minutes of a locksmith</dt><dd>$18</dd></div><div><dt>Line B1 on the sheet</dt><dd>$44</dd></div></dl></div></section>
+
+<section class="part" id="jobs"><h2>The last five jobs, as billed</h2>
+  <ul class="jobs"><li><span>When</span><span>Where</span><span>What</span><span>On the sheet</span><span>Paid</span></li>
+  <li><span>Sunday, 9:40 pm</span><span>Alder Street</span><span>Front door opened, visit</span><span>$260</span><em>$260</em></li><li><span>Sunday, 11:15 am</span><span>Pell Road</span><span>Three locks rekeyed, visit</span><span>$165</span><em>$165</em></li><li><span>Saturday, 4 pm</span><span>At the counter</span><span>Four house keys, one padlock key</span><span>$44</span><em>$44</em></li><li><span>Saturday, 1:30 pm</span><span>Mercer Lane</span><span>Deadlock supplied and fitted, visit</span><span>$305</span><em>$305</em></li><li><span>Friday, 7:05 pm</span><span>Station car park</span><span>Car opened, visit</span><span>$275</span><em>$275</em></li></ul>
+  <p class="after">If a job turns out harder than the line says, that is our problem. We have paid for it 31 times since 1988 and we still print the sheet.</p></section>
+
+<section class="part ask" id="ask"><h2>Asked through the letterbox</h2><div>
+  <details open><summary>Is there really nothing on top?</summary><p>Nothing. Prices include GST, parking and the parts named in the line. If your job is not on the sheet, we write down a price before we touch it.</p></details>
+  <details><summary>Will you drill my lock?</summary><p>Hardly ever. We open 19 doors in 20 without harm. If we must drill, a new lock like your old one is included in line C1.</p></details>
+  <details><summary>How soon can you come?</summary><p>If you are locked out, within 45 minutes anywhere on the tram map. For other jobs, usually the same day.</p></details>
+  <details><summary>Do I have to prove I live there?</summary><p>Yes. Show us something with your name and the address, before or just after we open the door.</p></details>
+  <details><summary>How do I pay?</summary><p>By card or cash when the job is done. There is no deposit and no card fee.</p></details></div></section>
+</main>
+
+<section class="job" id="book"><div class="wrap g"><div><h2>Your job</h2><div id="slip"></div></div>
+  <div><form id="join" novalidate>
+    <div class="f"><label for="street">Street and suburb</label><input id="street" autocomplete="street-address" aria-describedby="street-e"><p class="err" id="street-e"></p></div>
+    <div class="f"><label for="tel">Phone</label><input id="tel" type="tel" autocomplete="tel" aria-describedby="tel-e"><p class="err" id="tel-e"></p></div>
+    <div class="f"><label for="when">When</label><select id="when"></select></div>
+    <p class="err" id="job-e" tabindex="-1" style="margin: 0 0 14px"></p><button class="btn" id="send">Book this job</button><p class="fine">We ring within ten minutes to confirm. You pay when it is done.</p></form>
+    <div class="ok" id="ok" tabindex="-1" hidden></div></div></div></section>
+
+<div class="carry" id="carry" hidden><div class="wrap"><span id="carry-t"></span><strong id="carry-n"></strong><a class="btn" href="#book" data-start>Book this</a></div></div>
+
+<footer class="cover"><div class="wrap"><div class="label"><h2>Locked out now?</h2><p>Ring us before you ring your brother-in-law. It is $205 by day and $260 at night, door open, all in.</p><a class="btn" href="tel:0355500164">Ring (03) 5550 0164</a></div>
+  <div class="foot"><span>Quill &amp; Ward, 88 Pell Road</span><span>Counter open 7 am to 6 pm, not Sundays</span><a href="#sheet">Prices</a><a href="#ask">Questions</a></div></div></footer>
+
+<script>
+const $ = (id) => document.getElementById(id), usd = (n) => '$' + n.toLocaleString('en-AU');
+/* ---- Keys, drawn as line engravings: rings are strokes, bodies are outlines, shade is hatching ---- */
+const keys = [
+  ['House key', 9, [], 'M50 34C73 34 87 50 87 69C87 86 77 95 68 103V122H63V262L52 277L40 263V252L33 244L40 235V222L28 212L40 201V188L34 180L40 171V157L30 148L40 139V122H32V103C23 95 13 86 13 69C13 50 27 34 50 34ZM50 45A9 9 0 1 0 50.1 45Z', 'M54 128V262M58 128V258M30 78H70M34 85H66'],
+  ['Lever key', 14, [[50, 60, 27, 25, 13]], 'M44 91H56V103H61V113H57V212H86V225H74V233H86V252H66V244H57V284H43V113H39V103H44Z', 'M39 108H61M43 274H57'],
+  ['Iron key', 95, [[50, 40, 13, 13, 9], [32, 68, 13, 13, 9], [68, 68, 13, 13, 9]], 'M43 80H57V94H64V102H57V108H62V114H57V204H92V216H80V223H92V233H80V240H92V254H57V292H43V114H38V108H43V102H36V94H43ZM66 220V238H71V220Z', 'M43 120H57M43 196H57M43 262H57'],
+  ['Car key', 165, [], 'M22 34H78Q88 34 88 46V104Q88 120 74 122H64V252L50 268L36 252V122H26Q12 120 12 104V46Q12 34 22 34ZM40 44H60V54H40Z', 'M50 130C44 140 56 150 50 160S44 180 50 190S56 210 50 220S46 236 50 246M24 66H76V108H24ZM32 80H68M32 87H68M32 94H68'],
+  ['Security key', 38, [], 'M18 36H82V104L70 114V126H65V270H35V126H30V114L18 104ZM50 46A8 8 0 1 0 50.1 46Z', 'M44 140a4 4 0 1 0 .1 0M56 156a4 4 0 1 0 .1 0M44 174a4 4 0 1 0 .1 0M44 192a4 4 0 1 0 .1 0M56 208a4 4 0 1 0 .1 0M44 226a4 4 0 1 0 .1 0M56 244a4 4 0 1 0 .1 0M28 76H72M28 84H72'],
+  ['Padlock key', 8, [], 'M50 36C66 36 74 46 74 58C74 70 68 76 61 82V94H57V170L50 180L42 171V162L36 155L42 148V138L34 130L42 122V94H39V82C32 76 26 70 26 58C26 46 34 36 50 36ZM50 45A7 7 0 1 0 50.1 45Z', 'M51 100V170'],
+  ['Tubular key', 24, [[50, 58, 25, 22, 12]], 'M42 84H58V100H66V108H63V196H37V108H34V100H42Z', 'M37 116H63M37 178H63M46 178V196M54 178V196'],
+  ['Safe key', 60, [[50, 54, 30, 17, 10]], 'M45 75H55V88H60V98H55V196H88V206H76V212H88V222H78V228H88V242H55V270H45V242H12V232H24V226H12V216H22V210H12V196H45V98H40V88H45Z', 'M40 93H60M45 262H55'],
+  ['Lift fob', 45, [[50, 44, 11, 11, 6]], 'M50 58C66 58 80 74 80 98V136C80 158 66 170 50 170S20 158 20 136V98C20 74 34 58 50 58ZM50 66A5 5 0 1 0 50.1 66Z', 'M50 96A20 20 0 1 0 50.1 96M50 103A13 13 0 1 0 50.1 103M50 110A6 6 0 1 0 50.1 110']];
+const arc = (x, y, a, b, f, t) => { const p = (q) => { const z = q * Math.PI / 180; return `${(x + a * Math.cos(z)).toFixed(1)} ${(y + b * Math.sin(z)).toFixed(1)}`; }; return `M${p(f)}A${a} ${b} 0 ${t - f > 180 ? 1 : 0} 1 ${p(t)}`; };
+$('board').innerHTML = keys.map(([n, pr, rings, d, more], i) => { const e = (w, c) => rings.map(([x, y, a, b, t]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="none" stroke="${c}" stroke-width="${t + w}"/>`).join('');
+  return `<li><svg viewBox="0 0 100 304" aria-hidden="true"><defs><pattern id="h${i}" width="4" height="2.7" patternUnits="userSpaceOnUse"><path d="M0 1.2H4" stroke="#17203a" stroke-width="1"/></pattern><pattern id="x${i}" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(48)"><path d="M0 1.500H3" stroke="#17203a" stroke-width=".85"/></pattern><mask id="m${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="110" height="310"><path d="${d}" fill="#fff" fill-rule="evenodd"/><path d="${d}" transform="translate(-11 -4)" fill="#000" fill-rule="evenodd"/></mask><mask id="n${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="110" height="310"><path d="${d}" fill="#fff" fill-rule="evenodd"/><path d="${d}" transform="translate(-5 -2)" fill="#000" fill-rule="evenodd"/></mask></defs>
+  <path d="M50-3V9a5 5 0 0 0 10 1" fill="none" stroke="#17203a" stroke-width="3.500" stroke-linecap="round"/><g class="k"><path d="${rings.length ? `M50 11V${rings[0][1] - rings[0][3]}` : 'M50 11C41 20 41 44 50 53C59 44 59 20 50 11'}" fill="none" stroke="#17203a" stroke-width="1.300"/>${e(4, '#17203a')}<path d="${d}" fill="#f5f9fb" stroke="#17203a" stroke-width="2.200" fill-rule="evenodd" stroke-linejoin="round"/>${e(0, '#f5f9fb')}
+  ${rings.map(([x, y, a, b, t]) => `<path d="${arc(x, y, a + t / 5, b + t / 5, -40, 150)}" fill="none" stroke="#17203a" stroke-width="${t * .6}" stroke-dasharray="1 1.900"/><path d="${arc(x, y, a - t / 3.4, b - t / 3.4, 170, 330)}" fill="none" stroke="#17203a" stroke-width="${t * .3}" stroke-dasharray=".9 2.200"/>`).join('')}
+  <rect width="110" height="310" fill="url(#h${i})" mask="url(#m${i})"/><rect width="110" height="310" fill="url(#x${i})" mask="url(#n${i})"/><path d="${more}" fill="none" stroke="#17203a" stroke-width="1.200"/></g></svg><i>Fig. ${i + 1}</i>${n}<b>$${pr}</b></li>`; }).join('');
+
+/* ---- The sheet ---- */
+const parts = [['A', 'Keys', 'cut at the counter while you wait', '#b02a38', [['House key', 9, 0, 1], ['Lever key, for older doors', 14, 0, 2], ['Iron key, made to fit your lock', 95, 0, 3], ['Car key, cut and programmed', 165, 0, 4], ['Security key, with your card', 38, 0, 5], ['Padlock key', 8, 0, 6], ['Tubular key', 24, 0, 7], ['Safe key', 60, 0, 8], ['Lift or gate fob, copied', 45, 0, 9]]],
+  ['B', 'Locks', 'at your door', '#1f6a50', [['One lock rekeyed, with two keys', 44, 66], ['Each further lock, same visit', 28, 42], ['Deadlock, supplied and fitted', 240, 320], ['Digital lock, supplied and fitted', 420, 0], ['Old mortice lock cleaned and set right', 85, 0], ['Window lock, supplied and fitted', 32, 0]]],
+  ['C', 'Locked out', 'we come within 45 minutes', '#2a5599', [['Front door opened', 140, 150], ['Car opened', 125, 165], ['Broken key taken out', 60, 90], ['Door made safe after a break-in', 180, 240]]],
+  ['D', 'Safes', 'any make, with proof that it is yours', '#6a4483', [['Safe opened, combination lost', 320, 0], ['Combination changed', 120, 0]]],
+  ['E', 'Coming to you', 'parking included', '#8a5a0c', [['Visit, up to 15 km. Added once for B, C and D', 65, 110], ['Each further 10 km', 18, 18], ['Written price for a job not listed here', 'Free', 'Free']]]];
+const lines = {}, qty = {}; let rate = 'd';
+$('tabs').innerHTML = parts.map(([k, n, , c]) => `<li><a href="#p${k}" style="--c:${c}"><span class="cp">${k}</span>${n === 'Coming to you' ? 'Visits' : n}</a></li>`).join('');
+const pr = (v) => v === 0 ? '<span aria-label="Not after 6 pm">none</span>' : typeof v === 'string' ? v : usd(v);
+$('rows').innerHTML = `<div class="r h" aria-hidden="true"><span>Line</span><span>Work</span><span>Drawn</span><span class="num d1">7 am to 6 pm</span><span class="num n1">After 6 pm</span><span class="num" style="justify-content:center">How many</span><span class="num">Amount</span></div>` + parts.map(([k, n, t, , ls]) => `<div class="r s" id="p${k}"><span></span><h3>${n} <small>${t}</small></h3><span></span><span></span><span></span><span></span><span></span></div>` + ls.map(([w, d, e, f], i) => { const id = k + (i + 1); lines[id] = { w, d, n: e }; return `<div class="r l" data-id="${id}"><span class="no">${id}</span><span>${w}</span><span class="fig">${f ? 'Fig. ' + f : ''}</span><span class="p num d1" data-l="By day">${pr(d)}</span><span class="p num n1" data-l="After 6 pm">${pr(e)}</span><span class="q">${typeof d === 'string' ? '' : `<button type="button" tabindex="-1" aria-label="One less: ${w}">−</button><input type="number" min="0" max="99" inputmode="numeric" aria-label="How many: ${w}"><button type="button" tabindex="-1" aria-label="One more: ${w}">+</button>`}</span><span class="amt num"></span></div>`; }).join('')).join('') + `<div class="r t"><span></span><span id="tot-t"></span><span class="amt num"><span id="tot"></span></span></div>`;
+const price = (id) => lines[id][rate], active = () => Object.keys(lines).filter((id) => qty[id] && price(id));
+function total(say) {
+  $('rows').dataset.rate = rate; const door = active().some((id) => 'BCD'.includes(id[0]));
+  if (!door) { if (qty.E1 === 'auto') qty.E1 = 0; } else if (!qty.E1) qty.E1 = 'auto';
+  document.querySelectorAll('.r.l').forEach((r) => { const id = r.dataset.id, i = r.querySelector('input'); if (!i) return; const off = !price(id), q = qty[id] === 'auto' ? 1 : qty[id] || 0; i.disabled = off; r.querySelectorAll('button').forEach((b, k) => b.disabled = off || (!k && (!q || (door && id === 'E1' && q === 1)))); if (document.activeElement !== i || +i.value !== q) i.value = q || ''; r.querySelector('.amt').textContent = q && !off ? usd(q * price(id)) : ''; });
+  const a = active(), s = a.reduce((t, id) => t + (qty[id] === 'auto' ? 1 : qty[id]) * price(id), 0), dead = Object.keys(qty).filter((id) => qty[id] && !price(id)).length;
+  $('tot').textContent = usd(s); $('tot-t').textContent = (a.length ? 'All you pay, GST included' : 'Write how many beside any line') + (dead ? `. ${dead} line${dead > 1 ? 's' : ''} we only do by day ${dead > 1 ? 'are' : 'is'} left out` : '');
+  $('carry').hidden = !a.length || atBook; $('carry-n').textContent = usd(s); $('carry-t').textContent = `${a.length} line${a.length === 1 ? '' : 's'}, ${rate === 'd' ? 'day' : 'night'} price`;
+  $('slip').innerHTML = a.length ? `<dl class="slip">${a.map((id) => { const q = qty[id] === 'auto' ? 1 : qty[id]; return `<div><dt>${id}. ${lines[id].w.replace(/\. Added.*/, '')}${q > 1 ? ', ' + q + ' of them' : ''}</dt><dd>${usd(q * price(id))}</dd></div>`; }).join('')}<div><dt>All you pay</dt><dd>${usd(s)}</dd></div></dl>` : '<p class="slip none">Nothing is written on the sheet yet. <a href="#sheet">Pick your job</a> and it appears here with its price.</p>';
+  $('when').innerHTML = (rate === 'd' ? ['Today, 2 to 4 pm', 'Today, 4 to 6 pm', 'Tomorrow, 8 to 10 am', 'Tomorrow, 10 am to noon'] : ['Tonight, as soon as you can', 'Tonight, 8 to 10 pm', 'Tomorrow, 6 to 8 pm']).map((t) => `<option>${t}</option>`).join('');
+  if (a.length) $('job-e').textContent = ''; if (say) $('live').textContent = `Total ${usd(s)}`; return s;
+}
+let atBook = false;
+const set = (id, q) => { q = Math.max(0, Math.min(99, Math.floor(q) || 0)); qty[id] = q; $('ok').hidden = true; $('join').hidden = false; total(true); };
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('.r').dataset.id, q = qty[id] === 'auto' ? 1 : qty[id] || 0; set(id, q + (b.textContent === '+' ? 1 : -1)); });
+$('rows').addEventListener('input', (e) => set(e.target.closest('.r').dataset.id, +e.target.value));
+document.querySelectorAll('[name=rate]').forEach((r) => r.addEventListener('change', () => { rate = r.value; total(true); }));
+new IntersectionObserver(([x]) => { atBook = x.isIntersecting || x.boundingClientRect.top < 0; total(); }, { rootMargin: '0px 0px -120px' }).observe($('book'));
+const tabs = [...document.querySelectorAll('.tabs a')], heads = [...document.querySelectorAll('.r.s')], mark = () => { let k = 0; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .4) k = i; }); tabs.forEach((t, i) => i === k ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')); }; addEventListener('scroll', mark, { passive: true }); mark();
+
+/* ---- The lock, cut open ---- */
+(() => { const cuts = [26, 44, 18, 38, 30], x0 = 300, st = 62, top = 206, blade = 262; let k = `M${x0 - 34} ${blade + 34}V${blade - 42}H${x0 - 14}`, p = '';
+  cuts.forEach((c, i) => { const x = x0 + i * st + 18, y = blade - 42 + c * .9; k += `L${x - 9} ${y}H${x + 9}L${x + 31} ${blade - 42 + 6}`; const y1 = y - 5, h = y1 - top;
+    p += `<rect x="${x - 14}" y="74" width="28" height="${y1 - 74}" fill="#f5f9fb" stroke="#17203a" stroke-width="1.500"/><path d="M${x - 11} ${top}H${x + 11}V${y1 - 9}L${x} ${y1 + 4}L${x - 11} ${y1 - 9}Z" fill="#c22f3d" stroke="#17203a" stroke-width="1.500"/><rect x="${x - 11}" y="162" width="22" height="43" fill="#c9d9e5" stroke="#17203a" stroke-width="1.500"/><path d="M${x - 9} 160${Array.from({ length: 6 }, (_, j) => `L${x + (j % 2 ? -9 : 9)} ${160 - (j + 1) * 13}`).join('')}" fill="none" stroke="#17203a" stroke-width="1.800"/>`; });
+  k += `L${x0 + 5 * st + 8} ${blade - 12}L${x0 + 5 * st - 12} ${blade + 34}Z`;
+  $('lock').innerHTML = `<defs><pattern id="sec" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 3H7" stroke="#17203a" stroke-width="1"/></pattern><pattern id="sec2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 2H5" stroke="#17203a" stroke-width=".8"/></pattern></defs>
+  <path d="M266 58H650V322H266Z" fill="#f5f9fb"/><path d="M266 58H650V322H266Z" fill="url(#sec)" stroke="#17203a" stroke-width="2.500"/><path d="M246 ${top}H636V306H246Z" fill="#f5f9fb"/><path d="M246 ${top}H636V306H246Z" fill="url(#sec2)" stroke="#17203a" stroke-width="2"/>${p}
+  <path d="M40 262C40 214 78 196 118 196C158 196 184 214 192 ${blade - 42}H${x0 - 30}V${blade + 34}H192C184 316 158 328 118 328C78 328 40 310 40 262ZM86 262A17 17 0 1 0 52 262A17 17 0 1 0 86 262Z" fill="#f5f9fb" stroke="#17203a" stroke-width="2.500" fill-rule="evenodd"/><path d="${k}" fill="#f5f9fb" stroke="#17203a" stroke-width="2.500" stroke-linejoin="round"/><path d="M196 ${blade + 6}H${x0 + 5 * st - 6}M196 ${blade + 12}H${x0 + 5 * st - 8}" stroke="#17203a" stroke-width="1.200"/>${Array.from({ length: 15 }, (_, i) => `<path d="M${104 + i * 5} ${326 - Math.max(0, i - 8) * 2.200}V${296 + i}" stroke="#17203a" stroke-width="1"/>`).join('')}
+  <path d="M226 ${top}H680" stroke="#c22f3d" stroke-width="2.500" stroke-dasharray="9 5"/><g stroke="#17203a" stroke-width="1.200" fill="none"><path d="M318 74V34H338"/><path d="M566 340V${blade - 30}" /></g>
+  <text x="346" y="40">Springs push the pins down</text><text x="688" y="${top - 12}">Turns</text><text x="688" y="${top + 24}">here</text><text x="650" y="364" text-anchor="end">The red pins are what we change</text>`; })();
+
+/* ---- Book ---- */
+const fail = (i, t) => { $(i + '-e').textContent = t; $(i).setAttribute('aria-invalid', !!t); return !t; };
+for (const i of ['street', 'tel']) $(i).addEventListener('input', () => fail(i, ''));
+function check() { const s = $('street').value.trim(), t = $('tel').value.replace(/\D/g, ''); const a = fail('street', s.length > 5 ? '' : 'Write the street and suburb, for example 12 Alder Street, Northcote.'), b = fail('tel', t.length > 7 ? '' : t ? 'That number is too short. Include the area code, such as (03) 5550 0123.' : 'Write a phone number. We ring it to confirm.'); const c = active().length; $('job-e').textContent = c ? '' : 'Write how many beside at least one line of the sheet first.'; return !a ? 'street' : !b ? 'tel' : !c ? 'job-e' : null; }
+function done(focus) { const s = total(); $('join').hidden = true; $('ok').hidden = false; $('ok').innerHTML = `<h3>Written in the book.</h3><p>${ui.escape($('when').value)}, ${ui.escape($('street').value.trim())}. We ring ${ui.escape($('tel').value.trim())} within ten minutes.</p><p>You pay ${usd(s)} when it is done, and not a dollar more.</p><span class="stamp">Job 2214</span><button class="link" type="button" id="undo">Change something</button>`; $('undo').onclick = () => { $('ok').hidden = true; $('join').hidden = false; $('street').focus(); }; if (focus) { $('ok').focus(); $('live').textContent = 'Your job is booked.'; } }
+$('join').addEventListener('submit', (e) => { e.preventDefault(); const bad = check(); bad ? $(bad).focus() : done(true); });
+document.querySelector('[data-start]').addEventListener('click', (e) => { e.preventDefault(); $('book').scrollIntoView(); ($('join').hidden ? $('ok') : $('street')).focus({ preventScroll: true }); });
+total();
+const go = (id) => requestAnimationFrame(() => $(id).scrollIntoView({ behavior: 'instant' })), fill = () => { qty.B1 = 1; qty.B2 = 2; qty.A1 = 1; total(); };
+if (ui.state === 'filled') { fill(); go('sheet'); } if (ui.state === 'night') { rate = 'n'; document.querySelector('[value=n]').checked = true; qty.C1 = 1; total(); go('pC'); }
+if (ui.state === 'error') { $('tel').value = '5550'; check(); go('book'); } if (ui.state === 'booked') { fill(); $('street').value = '12 Alder Street, Northcote'; $('tel').value = '(03) 5550 0123'; done(false); go('book'); }
+</script>
+</body>
+</html>

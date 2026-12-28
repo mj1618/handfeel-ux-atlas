@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A/B test setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.v-letter { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); font-size: var(--fs-13); font-weight: var(--fw-strong); background: var(--wash-2); color: var(--text); }
+.v-letter.is-b { background: color-mix(in oklab, var(--c1) 22%, var(--surface)); } .v-letter.is-c { background: color-mix(in oklab, var(--c2) 26%, var(--surface)); } .v-letter.is-d { background: color-mix(in oklab, var(--c3) 26%, var(--surface)); }
+.vers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--sp-4); }
+.ver { display: grid; gap: var(--sp-3); align-content: start; min-width: 0; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.ver__pic { display: block; width: 100%; height: 112px; border-radius: var(--r-md); background: var(--surface-2); }
+.ver__top { display: flex; align-items: center; gap: var(--sp-2); min-height: 32px; } .ver__top .ui-btn { margin-left: auto; }
+.ver__share { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--sp-3); align-items: center; }
+.split { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--surface-2); }
+.split span { flex: 0 0 auto; min-width: 0; transition: width var(--dur-2) var(--ease-out); }
+.s-a { background: var(--text-muted); } .s-b { background: var(--c1); } .s-c { background: var(--c2); } .s-d { background: var(--c3); }
+.main { display: grid; gap: var(--sp-8); min-width: 0; } .main > section { display: grid; gap: var(--sp-4); min-width: 0; }
+.plan { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.plan__words { margin: 0; font-size: var(--fs-16); line-height: 1.5; text-wrap: pretty; } .plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.plan li { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; } .plan li > :nth-child(2) { flex: 1; min-width: 0; } .plan .ui-num { white-space: nowrap; }
+.see { margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+.foot { display: none; }
+.run { display: grid; gap: var(--sp-6); max-width: 720px; }
+@media (max-width: 860px) {
+  .plan { position: static; } .plan .go { display: none; } html { --bar-bottom: 84px; }
+  .foot:not([hidden]) { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-3); margin: 0 -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .foot p { flex: 1; min-width: 0; margin: 0; }
+}
+</style>
+</head>
+<body>
+<div class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">A/B tests</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="h">New A/B test</h1><span class="ui-badge" id="badge">Draft</span></div>
+    <p class="ui-pagehead__lead" id="lead">Show two versions of the checkout to different shoppers and keep the one that sells more.</p>
+  </header>
+
+  <div class="ui-with-aside" id="edit">
+    <div class="main">
+      <section aria-labelledby="s1">
+        <div class="ui-heading"><h2 id="s1">Versions</h2><button class="ui-btn ui-btn--sm" id="add" type="button"><i data-ui-icon="plus sm"></i>Add a version</button></div>
+        <div class="vers" id="vers"></div>
+        <p class="ui-error" id="sum-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+        <div><button class="ui-btn ui-btn--sm" id="even" type="button">Split evenly</button></div>
+      </section>
+      <section aria-labelledby="s2">
+        <div class="ui-heading"><h2 id="s2">Who takes part</h2></div>
+        <div class="ui-field"><label class="ui-label" for="part">Shoppers who reach the checkout <output class="ui-label__hint" for="part" data-text="{}%"></output></label>
+          <input class="ui-range" type="range" id="part" min="10" max="100" step="10" value="100" aria-describedby="part-h">
+          <p class="ui-help" id="part-h"></p></div>
+      </section>
+      <section aria-labelledby="s3">
+        <div class="ui-heading"><h2 id="s3">What decides the winner</h2></div>
+        <div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="s3" id="goal">
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="orders" checked><span class="ui-choice__text"><span>Orders completed</span><span class="ui-small ui-muted">Now 52 of every 100 who reach the checkout</span></span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="sales"><span class="ui-choice__text"><span>Sales per shopper</span><span class="ui-small ui-muted">Now $46.20 on average</span></span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="fast"><span class="ui-choice__text"><span>Finished in under 3 minutes</span><span class="ui-small ui-muted">Now 31 of every 100</span></span></label></div>
+        <p class="ui-help">Refunds and questions to support are watched as well, and never decide.</p>
+      </section>
+      <section aria-labelledby="s4">
+        <div class="ui-heading"><h2 id="s4">How long</h2></div>
+        <div class="ui-row ui-row--wrap" style="--gap:16px;align-items:end;gap:16px">
+          <div class="ui-field"><label class="ui-label" for="start">Starts</label><div class="ui-control" data-ui-date id="startbox"><input class="ui-input" id="start" data-value="2026-12-28" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+          <div class="ui-field"><span class="ui-label" id="wk-l">Weeks</span><span class="ui-segment" role="group" aria-labelledby="wk-l" id="weeks"><button type="button" aria-pressed="false" data-value="1">1</button><button type="button" aria-pressed="true" data-value="2">2</button><button type="button" aria-pressed="false" data-value="3">3</button><button type="button" aria-pressed="false" data-value="4">4</button></span></div>
+        </div>
+        <p class="ui-help" id="ends"></p>
+      </section>
+      <section aria-labelledby="s5">
+        <div class="ui-heading"><h2 id="s5">When it ends</h2></div>
+        <div class="ui-choices" role="radiogroup" aria-labelledby="s5">
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="e" value="ask" checked><span>Tell me the result and let me decide</span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="e" value="auto"><span class="ui-choice__text"><span>Give everybody the winner</span><span class="ui-small ui-muted">Without a clear winner, everybody keeps A.</span></span></label></div>
+      </section>
+    </div>
+    <aside class="ui-aside" aria-label="The test in words"><div class="plan">
+      <p class="plan__words" id="words"></p>
+      <div class="split" id="bar" role="img"></div>
+      <ul id="counts"></ul>
+      <p class="see" id="see"></p>
+      <div class="ui-alert ui-alert--warn" id="few" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Probably too few shoppers</p><p>Most changes move orders by less than this. Run it longer or test fewer versions.</p></div></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block go" type="button">Start test</button>
+    </div></aside>
+  </div>
+  <div class="foot" id="foot"><p class="ui-small" id="foot-t"></p><button class="ui-btn ui-btn--primary ui-btn--lg go" type="button">Start test</button></div>
+
+  <div class="run" id="run" hidden>
+    <dl class="ui-dl ui-dl--rows" id="facts"></dl>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn" id="stop" type="button"><i data-ui-icon="stop"></i>Stop test</button><span class="ui-small ui-muted">Everybody would get A again. The versions and shares are locked, because changing them now would spoil the numbers.</span></div>
+  </div>
+</div>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, WEEK = 6000, L = 'ABCD';
+const nf = n => Math.round(n).toLocaleString('en-AU');
+const block = (x, y, w, h, f = '--line-press') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="var(${f})"/>`;
+const PICS = {
+  steps: [0, 1, 2].map(i => `<rect x="${20 + i * 66}" y="16" width="54" height="80" rx="4" fill="var(--surface)" stroke="var(--line-press)"/>` + block(27 + i * 66, 26, 22, 5) + block(27 + i * 66, 40, 40, 8, '--wash-3') + block(27 + i * 66, 53, 40, 8, '--wash-3') + block(27 + i * 66, 78, 40, 9, i === 2 ? '--c1' : '--line-press')).join('') + [0, 1].map(i => `<path d="M${76 + i * 66} 56h7" stroke="var(--text-muted)"/>`).join(''),
+  one: `<rect x="50" y="10" width="120" height="92" rx="4" fill="var(--surface)" stroke="var(--line-press)"/>` + block(60, 20, 34, 5) + block(60, 31, 56, 8, '--wash-3') + block(60, 43, 56, 8, '--wash-3') + block(60, 60, 34, 5) + block(60, 71, 56, 8, '--wash-3') + block(124, 20, 36, 42, '--wash-2') + block(124, 71, 36, 10, '--c1'),
+  pay: `<rect x="50" y="10" width="120" height="92" rx="4" fill="var(--surface)" stroke="var(--line-press)"/>` + block(60, 20, 48, 11, '--c1') + block(112, 20, 48, 11, '--c1') + block(60, 42, 34, 5) + block(60, 53, 100, 8, '--wash-3') + block(60, 65, 100, 8, '--wash-3') + block(60, 84, 100, 9, '--line-press'),
+  blank: `<rect x="50" y="10" width="120" height="92" rx="4" fill="none" stroke="var(--line-field)" stroke-dasharray="4 4"/>`
+};
+let vers = [{ name: 'Checkout in three steps', pic: 'steps', share: 50 }, { name: 'Checkout on one page', pic: 'one', share: 50 }], weeks = 2, start = '2026-12-28', missing = new Set();
+const pic = p => `<svg class="ver__pic" viewBox="0 0 220 112" aria-hidden="true">${PICS[p]}</svg>`;
+function drawVersions() {
+  $('#vers').innerHTML = vers.map((v, i) => `<div class="ver" role="group" aria-label="Version ${L[i]}">
+    <div class="ver__top"><span class="v-letter is-${L[i].toLowerCase()}">${L[i]}</span><span class="ui-small ui-muted">${i ? 'New' : 'What shoppers see now'}</span>${i > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-del="${i}" aria-label="Remove version ${L[i]}"><i data-ui-icon="x sm"></i></button>` : ''}</div>
+    ${pic(v.pic)}
+    <div class="ui-field"><label class="ui-label" for="n${i}">Name</label><input class="ui-input" id="n${i}" data-n="${i}" value="${esc(v.name)}" aria-describedby="ne${i}"><p class="ui-error" id="ne${i}" hidden><i data-ui-icon="alert sm"></i><span>Give this version a name</span></p></div>
+    <div class="ver__share"><div class="ui-control"><input class="ui-input ui-input--num" inputmode="numeric" data-s="${i}" value="${v.share}" aria-label="Share for version ${L[i]}"><span class="ui-control__affix">%</span></div><span class="ui-small ui-muted" data-c="${i}"></span></div></div>`).join('');
+  $('#add').disabled = vers.length > 3;
+}
+const part = () => +$('#part').value / 100, goal = () => $('[name=g]:checked').value, ends = () => $('[name=e]:checked').value;
+const sum = () => vers.reduce((a, v) => a + (v.share || 0), 0);
+const counts = () => vers.map(v => WEEK * weeks * part() * (v.share || 0) / 100);
+const GOAL = { orders: ['complete more orders', .4996, n => (n * 100).toFixed(1) + ' orders per 100 shoppers', .52], sales: ['spend more', 62, n => ui.money(n) + ' per shopper'], fast: ['finish in under 3 minutes more often', .4625, n => (n * 100).toFixed(1) + ' more fast checkouts per 100'] };
+const smallest = () => { const c = counts(), m = Math.min(...c.slice(1)); return 2.8 * GOAL[goal()][1] * Math.sqrt(1 / c[0] + 1 / m); };
+const endDate = () => ui.date.addDays(ui.date.fromIso(start), weeks * 7);
+function draw() {
+  const c = counts(), total = c.reduce((a, b) => a + b, 0), ok = sum() === 100 && vers.every(v => v.share > 0), d = smallest();
+  $('#sum-e').hidden = ok;
+  $('#sum-e span').textContent = vers.some(v => !(v.share > 0)) ? 'Every version needs at least 1%.' : `The shares add up to ${sum()}%. They need to make 100%.`;
+  vers.forEach((v, i) => { $(`[data-c="${i}"]`).textContent = `${nf(c[i])} shoppers`; $(`[data-s="${i}"]`).setAttribute('aria-invalid', !ok); });
+  $('#part-h').textContent = part() === 1 ? `All of them, about ${nf(WEEK)} a week.` : `About ${nf(WEEK * part())} a week. The other ${100 - part() * 100}% see A and are not counted.`;
+  const names = vers.slice(1).map((v, i) => L[i + 1]).join(', ').replace(/, (\w)$/, ' or $1');
+  $('#words').innerHTML = `<b>${nf(total)} shoppers</b> see one of ${vers.length} versions for <b>${weeks} ${weeks > 1 ? 'weeks' : 'week'}</b>. ${names} wins if shoppers <b>${GOAL[goal()][0]}</b> than with A.`;
+  $('#bar').innerHTML = vers.map((v, i) => `<span class="s-${L[i].toLowerCase()}" style="width:calc(${v.share || 0}% - 2px)"></span>`).join('');
+  $('#bar').setAttribute('aria-label', vers.map((v, i) => `${L[i]} ${v.share}%`).join(', '));
+  $('#counts').innerHTML = vers.map((v, i) => `<li><span class="v-letter is-${L[i].toLowerCase()}">${L[i]}</span><span>${esc(v.name) || 'No name yet'}</span><span class="ui-num">${nf(c[i])}</span></li>`).join('');
+  $('#see').innerHTML = ok ? `Large enough to show a difference of <b>${GOAL[goal()][2](d)}</b> or more. A smaller one will probably read as no difference.` : 'Correct the shares to see what this test can show.';
+  $('#even').hidden = ok && Math.max(...vers.map(v => v.share)) - Math.min(...vers.map(v => v.share)) < 2;
+  $('#few').hidden = !ok || d < (goal() === 'sales' ? 5 : .04);
+  $('#ends').textContent = `Ends ${ui.date.text(endDate())}. Whole weeks, so weekends count equally.`;
+  $('#foot-t').innerHTML = `<b>${nf(total)} shoppers</b><br>${weeks} ${weeks > 1 ? 'weeks' : 'week'}`;
+}
+function even() { const n = vers.length, b = Math.floor(100 / n); vers.forEach((v, i) => v.share = i < 100 - b * n ? b + 1 : b); }
+$('#vers').addEventListener('input', e => {
+  const n = e.target.dataset.n, s = e.target.dataset.s;
+  if (n) { vers[n].name = e.target.value.trim(); if (vers[n].name) { e.target.removeAttribute('aria-invalid'); $('#ne' + n).hidden = true; } }
+  if (s) { const x = parseInt(e.target.value, 10); vers[s].share = Number.isFinite(x) ? Math.min(100, Math.max(0, x)) : 0;
+    if (vers.length === 2) { vers[1 - s].share = 100 - vers[s].share; $(`[data-s="${1 - s}"]`).value = vers[1 - s].share; } }
+  draw();
+});
+$('#vers').addEventListener('focusout', e => { if (e.target.dataset.s) e.target.value = vers[e.target.dataset.s].share; });
+$('#vers').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; vers.splice(+b.dataset.del, 1); even(); drawVersions(); draw(); $('#add').focus(); });
+$('#add').onclick = () => { vers.push(vers.length === 2 ? { name: 'One page, pay buttons first', pic: 'pay' } : { name: '', pic: 'blank' }); even(); drawVersions(); draw(); $('#n' + (vers.length - 1)).focus(); };
+$('#even').onclick = () => { even(); vers.forEach((v, i) => $(`[data-s="${i}"]`).value = v.share); draw(); $('[data-s="0"]').focus(); };
+$('#part').oninput = draw;
+document.addEventListener('change', e => { if (e.target.matches('[name=g],[name=e]')) draw(); });
+$('#weeks').addEventListener('ui:change', e => { weeks = +e.detail.value; draw(); });
+$('#startbox').addEventListener('ui:change', e => { if (e.detail.value) { start = e.detail.value; draw(); } });
+function begin(quiet) {
+  const bad = vers.findIndex(v => !v.name);
+  if (bad > -1) { $('#n' + bad).setAttribute('aria-invalid', 'true'); $('#ne' + bad).hidden = false; $('#n' + bad).focus(); return; }
+  if (sum() !== 100 || vers.some(v => !(v.share > 0))) { $('[data-s="0"]').focus(); return; }
+  if ($('#start').getAttribute('aria-invalid') === 'true') { $('#start').focus(); return; }
+  const later = start > ui.date.iso(ui.date.today());
+  $('#edit').hidden = $('#foot').hidden = true; $('#run').hidden = false;
+  $('#h').textContent = 'Checkout on one page'; if (vers.length > 2) $('#h').textContent = 'Checkout, ' + vers.length + ' versions';
+  $('#badge').textContent = later ? 'Planned' : 'Running'; $('#badge').className = 'ui-badge ui-badge--accent';
+  $('#lead').textContent = later ? `Starts ${ui.date.text(ui.date.fromIso(start))} at midnight. The first numbers come a day later.` : 'Started today, 10:20 am. The first numbers come tomorrow morning.';
+  const c = counts();
+  $('#facts').innerHTML = [...vers.map((v, i) => [`${L[i]}. ${esc(v.name)}`, `${v.share}%, about ${nf(c[i])} shoppers`]), ['What decides', { orders: 'Orders completed', sales: 'Sales per shopper', fast: 'Finished in under 3 minutes' }[goal()]], ['Ends', ui.date.text(endDate())], ['Then', ends() === 'auto' ? 'Everybody gets the winner' : 'You get the result and decide']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  if (!quiet) { ui.settle($('#run')); scrollTo(0, 0); $('#stop').focus({ preventScroll: true }); ui.toast(later ? 'Test planned' : 'Test started', { kind: 'good', action: 'Undo', onAction: undo }); }
+}
+function undo() { $('#edit').hidden = $('#foot').hidden = false; $('#run').hidden = true; $('#h').textContent = 'New A/B test'; $('#badge').textContent = 'Draft'; $('#badge').className = 'ui-badge'; $('#lead').textContent = 'Show two versions of the checkout to different shoppers and keep the one that sells more.'; ui.settle($('#edit')); }
+document.querySelectorAll('.go').forEach(b => b.onclick = () => begin());
+$('#stop').onclick = () => { undo(); ui.toast('Test stopped. Everybody gets A again', { action: 'Undo', onAction: () => begin(true) }); $('#n0').focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  if (s === 'three-versions') { vers.push({ name: 'One page, pay buttons first', pic: 'pay' }); even(); }
+  if (s === 'too-few') { weeks = 1; $('#part').value = 20; document.querySelectorAll('#weeks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === '1')); }
+  if (s === 'error') { vers = [vers[0], { ...vers[1], name: '' }, { name: 'One page, pay buttons first', pic: 'pay', share: 40 }]; }
+  drawVersions(); draw();
+  if (s === 'error') queueMicrotask(() => { $('#n1').setAttribute('aria-invalid', 'true'); $('#ne1').hidden = false; });
+  if (s === 'running') begin(true);
+}, { once: true });
+</script>
+</body>
+</html>

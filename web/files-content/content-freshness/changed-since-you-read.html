@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What changed since you last read</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  .wrap { max-width: 776px; margin-inline: auto; padding: 36px 32px 48px; }
+  .art h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } .art h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin: 28px 0 6px; scroll-margin-top: 90px; }
+  .art p { font-size: 15px; line-height: 24px; text-wrap: pretty; } .art p + p { margin-top: 10px; }
+  .pt { width: 100%; border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; } .pt :is(th, td) { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .pt thead th { color: var(--text-muted); font-size: var(--fs-13); } .pt :is(th, td) + :is(th, td) { padding-left: 16px; } .pt :is(th, td):last-child { text-align: right; white-space: nowrap; }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 40px; } }
+  .sum { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 16px 18px; margin: 20px 0 8px; } .sum h2 { margin: 0; font-size: var(--fs-16); } .sum .sub { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .sum ul { list-style: none; margin: 12px 0 14px; padding: 0; display: grid; } .sum li + li { border-top: 1px solid var(--line); } .sum li a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; color: inherit; text-decoration: none; } .sum li a:hover span { text-decoration: underline; } .sum li .ui-icon { color: var(--text-muted); flex: none; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; } .quiet { color: var(--text-muted); font-size: var(--fs-14) !important; line-height: 20px !important; margin-top: 8px; }
+  ins { text-decoration: none; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); border-radius: 3px; padding: 1px 3px; margin-inline: -1px; } del { color: var(--text-muted); margin-right: 4px; } .plain ins { background: none; padding: 0; margin: 0; } .plain del { display: none; }
+  .hit { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; } .art :is(p, tr) { scroll-margin-block: 80px; } [tabindex="-1"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<main class="wrap"><article class="art" id="art"><h1>Delivery prices and times</h1><div id="sum"></div>
+  <h2>When orders leave</h2><p id="c2" tabindex="-1">Orders placed before <span data-c="1"><del>noon</del><ins>2 pm</ins></span> leave the same working day. Later orders leave the next morning.</p>
+  <h2>Prices</h2><table class="pt"><thead><tr><th scope="col">Service</th><th scope="col">Arrives in</th><th scope="col">Price</th></tr></thead><tbody><tr id="c1" tabindex="-1"><th scope="row">Standard</th><td>2 to 4 days</td><td><span data-c="1"><del>$8.90</del><ins>$9.50</ins></span></td></tr><tr><th scope="row">Express</th><td>Next working day</td><td>$17.40</td></tr><tr><th scope="row">New Zealand</th><td>6 to 9 days</td><td>$28.90</td></tr></tbody></table>
+  <h2>When a parcel is late</h2><p>Wait two working days after the last expected day, then open a case with the carrier.</p><p id="c3" tabindex="-1"><ins>Tell the customer the case number on the same day. The carrier now sends it by email.</ins></p></article></main>
+<script>
+const $ = (id) => document.getElementById(id), art = $('art'), box = $('sum');
+const C = [['c1', 'Standard delivery costs $9.50, was $8.90'], ['c2', 'Orders until 2 pm leave the same day, was noon'], ['c3', 'New: tell the customer the case number']];
+let marks = true, view;
+function show(v) { view = v;
+  if (v === 'first-visit' || v === 'nothing-changed') { art.classList.add('plain'); box.innerHTML = '<p class="quiet">Updated 3 December 2026' + (v === 'nothing-changed' ? '. Nothing has changed since you read it on 10 December.' : '') + '</p>'; return; }
+  if (v === 'read') { art.classList.add('plain'); box.innerHTML = '<p class="quiet" id="q" tabindex="-1">You are up to date. <button class="ui-link" id="again">Show the changes again</button></p>'; $('again').onclick = () => { marks = true; show('default'); $('h').focus(); }; return; }
+  if (v === 'rewritten') { art.classList.add('plain'); box.innerHTML = '<div class="sum"><h2 id="h" tabindex="-1">This page was rewritten since you read it</h2><p class="sub">You read it on 4 November. Ana Duarte rewrote it on 3 December.</p><p style="margin:12px 0 14px">Prices, order times and the steps for late parcels are all new. Read it again from the top.</p><div class="acts"><button class="ui-btn" id="got">Got it</button><a class="ui-link" href="#x">Open the version you read</a></div></div>'; $('got').onclick = got; return; }
+  art.classList.toggle('plain', !marks);
+  box.innerHTML = '<section class="sum" aria-labelledby="h"><h2 id="h" tabindex="-1">3 things changed since you read this</h2><p class="sub">You read it on 4 November. Ana Duarte changed it on 3 December.</p><ul>' + C.map(([id, t]) => '<li><a href="#' + id + '" data-to="' + id + '"><span>' + t + '</span>' + ui.icon('arrow-down', 'sm') + '</a></li>').join('') + '</ul><div class="acts"><button class="ui-btn" id="got">Got it</button><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="m"' + (marks ? ' checked' : '') + '><span>Mark changes in the text</span></label></div></section>';
+  $('got').onclick = got; $('m').onchange = (e) => { marks = e.target.checked; art.classList.toggle('plain', !marks); };
+}
+function got() { const was = view; show('read'); $('q').focus({ preventScroll: true }); }
+box.addEventListener('click', (e) => { const a = e.target.closest('[data-to]'); if (!a) return; e.preventDefault(); const el = $(a.dataset.to); if (!marks) { marks = true; $('m').checked = true; art.classList.remove('plain'); } el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 1600); });
+show(['first-visit', 'nothing-changed', 'read', 'rewritten'].includes(ui.state) ? ui.state : 'default');
+</script>
+</body>
+</html>

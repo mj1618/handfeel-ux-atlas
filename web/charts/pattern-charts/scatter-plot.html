@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scatter plot: units sold against margin</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; min-width: 0; } .ui-chart__tip { min-width: 150px; z-index: 4; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .detail { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); display: grid; gap: var(--sp-3); } .detail__h { display: flex; align-items: start; justify-content: space-between; gap: var(--sp-3); } .detail h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .detail p { margin: 0; color: var(--text-muted); }
+  .orders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 var(--sp-8); } .orders li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+  .off { border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 300px; display: grid; place-items: center; padding: var(--sp-6) var(--sp-4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .orders { grid-template-columns: minmax(0, 1fr); } }
+
+  /* this option */
+.area { position: relative; height: 460px; border-radius: var(--r-sm); touch-action: pan-y; } .area:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .area > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .dot { fill: color-mix(in oklab, var(--c1) 60%, transparent); stroke: var(--surface); stroke-width: 1.5; cursor: pointer; } .dot.is-dim { fill: var(--line-press); } .dot.is-on { fill: var(--c1); stroke: var(--text); stroke-width: 2; } .mid { stroke: var(--text-muted); stroke-dasharray: 4 4; shape-rendering: crispEdges; }
+  .name { fill: var(--text); font-size: 12px; pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .ax { fill: var(--text-muted); font-size: 13px; }
+  .quads { display: contents; } .quad { position: absolute; padding: 5px 10px; border: 1px solid var(--line-press); border-radius: 999px; background: var(--surface); font: inherit; font-size: var(--fs-13); line-height: 18px; color: var(--text); cursor: pointer; } .quad b { font-variant-numeric: tabular-nums; } .quad:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); } .quad[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .q0 { left: 44px; top: 0; } .q1 { right: 0; top: 0; } .q2 { left: 44px; bottom: 0; } .q3 { right: 0; bottom: 0; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 var(--sp-8); } .list button { display: grid; grid-template-columns: minmax(0, 1fr) 72px 48px; gap: var(--sp-3); width: 100%; min-height: 40px; align-items: center; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 6px 0; } .list button:hover { background: var(--wash-1); } .list span + span { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); } .numbers { --max: 480px; }
+  @media (max-width: 640px) { .area { height: 340px; } .quads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); } .quad { position: static; border-radius: var(--r-md); min-height: 48px; text-align: left; } .list { grid-template-columns: minmax(0, 1fr); } .list button { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><button class="ui-btn ui-btn--toggle" id="size" data-ui-press aria-pressed="false">Size by sales</button><span class="ui-segment" id="view" role="group" aria-label="Show as"><button type="button" data-value="chart" aria-pressed="true">Chart</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div></header>
+  <div id="chart"><div class="plot" id="plot"><div class="area" id="area" tabindex="0" role="application" aria-describedby="how"><svg aria-hidden="true"></svg></div><div class="quads" id="quads" role="group" aria-label="Four groups"></div><div class="ui-chart__tip" hidden></div></div>
+    <p class="foot" id="how" style="margin-top: var(--sp-3)"></p></div>
+  <div id="numbers" hidden></div>
+  <section class="detail" id="detail" hidden aria-live="polite"></section>
+</main>
+
+<script>
+  /* An invented online homewares shop. Orders from 1 January to 27 December 2026, made by rule, so every option of this type counts the same orders. No orders were recorded on 9 to 11 June: the counter was off. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, MON = ui.date.MONTHS;
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT'], KINDS = ['Bedding', 'Kitchen', 'Lighting', 'Rugs', 'Throws and blankets', 'Outdoor dining', 'Fans', 'Bathroom', 'Storage', 'Candles'];
+  const CARRIERS = ['Local van', 'Parcel lockers', 'Parcel post', 'Road express', 'Bulky freight'];
+  const LAST = 360, dateOf = (i) => ui.date.addDays(ui.date.fromIso('2026-01-01'), i), wd = (i) => (i + 3) % 7, OFF = [159, 160, 161];
+  const ORDERS = (() => {
+    let seed = 20261228; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const norm = () => Math.sqrt(-2 * Math.log(rnd() || .5)) * Math.cos(6.2832 * rnd()), cum = (w) => { let t = 0; const c = w.map((x) => (t += x)); return () => { const r = rnd() * t; return c.findIndex((x) => r < x); }; };
+    const WORK = [2, 1, .5, .4, .4, 1, 3, 7, 11, 13, 15, 18, 27, 22, 15, 14, 14, 16, 18, 24, 33, 29, 15, 6], REST = [3, 2, 1, .5, .4, .5, 2, 5, 12, 22, 29, 28, 24, 20, 18, 17, 16, 15, 15, 18, 22, 18, 10, 5];
+    const hours = DAYS.map((_, d) => cum((d > 4 ? REST : WORK).map((x, h) => x * (d === 6 && h > 17 ? 1.75 : d === 4 && h > 17 ? .55 : 1)))), WEEK = [1.02, 1.05, .98, .95, .84, .93, 1.22], SEASON = [.86, .8, .88, .92, 1.02, .9, .88, .9, .96, 1.06, 1.38, 1.3];
+    const kind = STATES.map((s) => cum([16, 15, 11, s === 'TAS' || s === 'ACT' ? 14 : 8, { TAS: 26, ACT: 20, VIC: 15, QLD: 4, NT: 1, WA: 6 }[s] ?? 10, { QLD: 17, NT: 15, WA: 16, TAS: 3 }[s] ?? 9, { NT: 24, QLD: 15, WA: 10, TAS: 1, VIC: 4 }[s] ?? 5, 9, 9, 8])), state = cum([31, 27, 19, 10, 7, 2.6, 2.2, 1.2]);
+    const FIRST = 'Margaux,Teodor,Aroha,Lachlan,Simone,Vikram,Petra,Gus,Halina,Omar,Bronte,Keiko,Ruben,Sadie,Winnie,Ilya,Noemi'.split(','), NAMES = 'Oyelaran,Brandt,Ngata,Fairweather,Castellanos,Menon,Hruska,Pemberton,Zielinska,Haddad,Ashworth,Mori,van der Westhuizen'.split(',');
+    const out = []; let no = 3204;
+    for (let i = 0; i <= LAST; i++) {
+      const d = dateOf(i), m = d.getMonth(), dd = d.getDate(), w = wd(i); if (OFF.includes(i)) continue;
+      let n = 30 * SEASON[m] * WEEK[w] * (1 + (rnd() - .5) * .34); if (m === 10 && dd > 25 && dd < 31) n *= dd === 27 ? 3.1 : 1.7; if (m === 11) n *= dd === 25 ? .05 : dd === 24 ? .5 : dd > 25 ? .7 : dd > 18 ? .85 : 1.15; if (m === 6 && dd > 19 && dd < 27) n *= 1.6; if (m === 0 && dd < 3) n *= .35;
+      const day = Array.from({ length: Math.round(n) }, () => ({ h: hours[w](), min: Math.floor(rnd() * 60) })).sort((a, b) => a.h - b.h || a.min - b.min);
+      for (const o of day) {
+        const trade = rnd() < .035, st = state(), k = kind[st](), r = rnd(), c = k === 5 && r < .5 || k === 3 && r < .4 ? 4 : st === 1 && r > .78 ? 0 : r > .62 ? 1 : r > .22 ? 2 : 3;
+        const days = Math.max(.3, [() => 1.1 + norm() * .3, () => 3.6 + norm() * .55, () => 1.3 + Math.exp(.55 + norm() * .62), () => 2.3 + norm() * .55 + (rnd() < .04 ? 3 : 0), () => 6.4 + norm() * 1.7 + (rnd() < .05 ? 5 : 0)][c]() * (st > 2 && c > 1 ? 1.12 : 1));
+        out.push({ no: no++, i, w, h: o.h, min: o.min, st, k, c, days: Math.round(days * 10) / 10, v: Math.round((trade ? 380 + Math.exp(5.4 + norm() * .8) : Math.max(9, Math.exp(4.36 + norm() * .56))) * 100) / 100, who: `${FIRST[Math.floor(rnd() * 17)]} ${NAMES[Math.floor(rnd() * 13)]}` });
+      }
+    }
+    return out;
+  })();
+  const num = (n) => n.toLocaleString('en-AU'), dollars = (n) => `$${num(Math.round(n))}`, plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`, sum = (a) => a.reduce((t, x) => t + x, 0), clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const day = (i, long) => { const d = dateOf(i); return `${long ? `${DAYS[wd(i)]} ` : ''}${d.getDate()} ${long ? MON[d.getMonth()] : MON[d.getMonth()].slice(0, 3)}`; }, hour = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`, span = (h) => `${h % 12 || 12}${(h < 12) === ((h + 1) % 24 < 12) ? '' : h < 12 ? ' am' : ' pm'} to ${hour(h + 1)}`;
+  const quant = (sorted, p) => { const x = (sorted.length - 1) * p, a = Math.floor(x); return sorted[a] + (sorted[Math.min(a + 1, sorted.length - 1)] - sorted[a]) * (x - a); };
+  const nice = (raw) => { const m = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .98) * m; };
+  const narrow = matchMedia('(max-width: 640px)');
+  const orderRows = (list, n = 6) => `<ul class="orders">${list.slice(-n).reverse().map((o) => `<li><span class="ui-two"><span>${esc(o.who)}</span><small>#${o.no}, ${day(o.i)}, ${o.h % 12 || 12}:${String(o.min).padStart(2, '0')} ${o.h < 12 ? 'am' : 'pm'}</small></span><span class="ui-num">${ui.money(o.v)}</span></li>`).join('')}</ul>`;
+  /* What was pressed, below the chart: a figure and the newest orders behind it. */
+  function detail(el, title, text, list, close) { let n = 6; const draw = () => { el.innerHTML = `<div class="detail__h"><div><h2>${title}</h2><p>${text}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close">${ui.icon('x')}</button></div>${list?.length ? orderRows(list, n) : ''}${list && list.length > n ? `<div><button class="ui-btn ui-btn--sm" type="button" data-more>Show ${Math.min(24, list.length - n)} more of ${num(list.length)}</button></div>` : ''}`; }; draw(); el.hidden = false; el.onclick = (e) => { if (e.target.closest('[data-shut]')) { el.hidden = true; close(); } if (e.target.closest('[data-more]')) { n += 24; draw(); $('[data-more]', el)?.focus({ preventScroll: true }); } }; }
+  function tipAt(plot, target, html) { const t = $(':scope > .ui-chart__tip', plot); if (!html) { t.hidden = true; return; } t.innerHTML = html; t.hidden = false; const p = plot.getBoundingClientRect(), r = target.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight; let y = r.top - p.top - h - 8; if (r.top - h - 8 < 4) y = r.bottom - p.top + 8; t.style.transform = 'none'; t.style.left = `${clamp(r.left - p.left + r.width / 2 - w / 2, 0, Math.max(0, p.width - w))}px`; t.style.top = `${y}px`; }
+
+  /* this option */
+const NAMES = [`Linen duvet cover,Flannel sheet set,Feather pillow,Cotton blanket cover,Stoneware dinner plates,Enamel roasting tin,Oak chopping board,Glass storage jars,Copper milk pan,Tea towel set,Paper floor lamp,Brass wall light,Clip-on desk lamp,Outdoor festoon lights,Wool rug 160 by 230,Jute runner,Bath mat,Mohair throw,Recycled wool blanket,Cotton picnic rug,Folding bistro table,Teak outdoor bench,Melamine picnic plates,Citronella lantern,Pedestal fan,Rechargeable desk fan,Waffle towels,Bamboo bath shelf,Soap dispenser,Seagrass basket,Stacking crates,Coat rack,Under-bed storage box with rolling lid and label holder,Soy candle fig,Beeswax tapers,Tea light holder,Ceramic planter,Wall mirror round,Felt desk mat,Linen cushion cover,Door mat,Laundry hamper`, ''][0].split(',');
+  const POINT = { 'Linen duvet cover': [512, 58, 189], 'Glass storage jars': [688, 46, 34], 'Tea towel set': [742, 61, 29], 'Soy candle fig': [606, 64, 38], 'Pedestal fan': [571, 14, 129], 'Melamine picnic plates': [454, 19, 32], 'Teak outdoor bench': [38, 22, 690], 'Mohair throw': [86, 67, 249], 'Copper milk pan': [64, 63, 96], 'Wool rug 160 by 230': [121, 52, 540], 'Coat rack': [47, 9, 74], 'Waffle towels': [533, 49, 59] };
+  const make = (list) => { let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; return list.map((name) => { const p = POINT[name] ?? [Math.round(40 + r() ** 1.7 * 460), Math.round(20 + r() * 40), Math.round(18 + r() ** 2 * 180)]; return { name, x: p[0], y: p[1], price: p[2], sales: p[0] * p[2] }; }); };
+  const Q4 = [['Sells little, earns well', 'Show these more: each sale is worth it.'], ['Sells well, earns well', 'Keep these in stock.'], ['Sells little, earns little', 'Ask whether to keep these.'], ['Sells well, earns little', 'A small price rise here changes the most.']];
+  let items = make(NAMES), quad = null, on = null, bySize = false, mx, my, pos = [], sel = null; const area = $('#area'), plot = $('#plot');
+  const mid = (f) => quant(items.map(f).sort((a, b) => a - b), .5), qOf = (p) => (p.y >= my ? 0 : 2) + (p.x >= mx ? 1 : 0), many = () => items.length > 100;
+  function draw() {
+    if (!items.length) return; mx = mid((p) => p.x); my = mid((p) => p.y);
+    const W = area.clientWidth, H = area.clientHeight, L = 44, B = narrow.matches ? 46 : 64, T = narrow.matches ? 10 : 34, step = nice(Math.max(...items.map((p) => p.x)) / (narrow.matches ? 4 : 7)), X1 = Math.ceil(Math.max(...items.map((p) => p.x)) / step) * step, x = (v) => L + v / X1 * (W - L - 12), y = (v) => T + (1 - v / 80) * (H - T - B), max = Math.max(...items.map((p) => p.sales));
+    pos = items.map((p) => ({ p, x: x(p.x), y: y(p.y), r: bySize ? 3 + Math.sqrt(p.sales / max) * (narrow.matches ? 15 : 22) : many() ? 4 : narrow.matches ? 6 : 7 }));
+    let s = ''; for (let v = 0; v <= 80; v += 20) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`;
+    for (let v = 0; v <= X1; v += step) s += `<text class="ui-chart__tick" x="${x(v)}" y="${H - B + 18}" text-anchor="middle">${num(v)}</text>`;
+    s += `<text class="ax" x="${narrow.matches ? W : (L + W) / 2}" y="${H - 8}" text-anchor="${narrow.matches ? 'end' : 'middle'}">Units sold in 2026 →</text><line class="mid" x1="${x(mx)}" x2="${x(mx)}" y1="${T}" y2="${y(0)}"/><line class="mid" x1="${L}" x2="${W}" y1="${y(my)}" y2="${y(my)}"/>`;
+    [...pos].sort((a, b) => b.r - a.r).forEach((d) => { s += `<circle class="dot ${quad !== null && qOf(d.p) !== quad ? 'is-dim' : ''} ${d.p === (sel ?? on) ? 'is-on' : ''}" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.r.toFixed(1)}" data-i="${items.indexOf(d.p)}"/>`; });
+    /* Names only where they fit: the outermost first. */
+    const boxes = pos.map((d) => [d.x - d.r, d.y - d.r, d.x + d.r, d.y + d.r]), hit = (a) => boxes.some((b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]); let left = many() ? 0 : narrow.matches ? 5 : 14;
+    [...pos].filter((d) => quad === null || qOf(d.p) === quad).sort((a, b) => Math.hypot((b.p.x - mx) / X1, (b.p.y - my) / 80) - Math.hypot((a.p.x - mx) / X1, (a.p.y - my) / 80)).forEach((d) => { if (!left) return; const w = d.p.name.length * 6.9 + 6; for (const [ax, anchor] of [[d.x + d.r + 5, 'start'], [d.x - d.r - 5, 'end']]) { const x0 = anchor === 'start' ? ax : ax - w, b = [x0, d.y - 9, x0 + w, d.y + 9]; if (x0 < L || x0 + w > W || hit(b) || (!narrow.matches && b[1] < 32)) continue; boxes.push(b); left--; s += `<text class="name" x="${ax}" y="${d.y + 4}" text-anchor="${anchor}">${esc(d.p.name)}</text>`; return; } });
+    $('svg', area).innerHTML = s;
+    $$('.quad').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.q === quad));
+  }
+  function frame() {
+    const c = [0, 1, 2, 3].map((q) => items.filter((p) => { mx = mid((z) => z.x); my = mid((z) => z.y); return qOf(p) === q; })), low = c[3].sort((a, b) => b.x - a.x);
+    $('#t').textContent = `${low.length} products sell well but earn little`; $('#sub').textContent = `${items.length} products, units sold and margin, 2026`;
+    $('#quads').innerHTML = Q4.map((q, i) => `<button class="quad q${i}" type="button" data-q="${i}" aria-pressed="false">${q[0]} <b>${c[i].length}</b></button>`).join('');
+    $('#how').textContent = `Up is margin, the share of the price you keep. The dashed lines are the middle product: ${num(Math.round(mx))} units and ${Math.round(my)}%.`; area.setAttribute('aria-label', 'Products by units sold and margin. Arrow keys go to the nearest product, Enter opens it.');
+    $('#numbers').innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll numbers" tabindex="0" role="region" aria-label="All products"><table class="ui-table ui-table--compact ui-table--sticky" data-ui-sort><thead><tr>${['Product', 'Units', 'Margin', 'Sales', 'Group'].map((h, i) => `<th class="${i && i < 4 ? 'is-num' : ''}" aria-sort="${i === 1 ? 'descending' : 'none'}"><button class="ui-sort">${h}${ui.icon('arrow-down')}</button></th>`).join('')}</tr></thead><tbody>${[...items].sort((a, b) => b.x - a.x).map((p) => `<tr><td>${esc(p.name)}</td><td class="is-num" data-value="${p.x}">${num(p.x)}</td><td class="is-num" data-value="${p.y}">${p.y}%</td><td class="is-num" data-value="${p.sales}">${dollars(p.sales)}</td><td>${Q4[qOf(p)][0]}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  const tip = (p) => { on = p; $$('.dot', area).forEach((c) => c.classList.toggle('is-on', items[c.dataset.i] === (p ?? sel))); tipAt(plot, p ? $(`.dot[data-i="${items.indexOf(p)}"]`, area) : area, p && `<b>${esc(p.name)}</b><p>${plural(p.x, 'unit')}, ${p.y}% margin</p><p>${dollars(p.sales)} in sales</p>`); };
+  const near = (e) => { const r = area.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, b = pos.map((d) => [Math.hypot(d.x - x, d.y - y) - d.r, d.p]).sort((a, z) => a[0] - z[0])[0]; return b && b[0] < 24 ? b[1] : null; };
+  area.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { const p = near(e); if (p !== on) tip(p); } }); area.addEventListener('pointerleave', () => tip(null)); area.addEventListener('blur', () => tip(null));
+  function openOne(p) { sel = p; quad = null; draw(); const q = qOf(p); detail($('#detail'), esc(p.name), `${plural(p.x, 'unit')} at $${p.price}, ${p.y}% margin, ${dollars(p.sales)} in sales. ${Q4[q][0]}. ${Q4[q][1]}`, null, () => { sel = null; draw(); area.focus({ preventScroll: true }); }); }
+  function openQuad(q) { sel = null; quad = quad === q ? null : q; draw(); if (quad === null) { $('#detail').hidden = true; return; } const l = items.filter((p) => qOf(p) === q).sort((a, b) => b.sales - a.sales), d = $('#detail');
+    detail(d, `${Q4[q][0]}: ${plural(l.length, 'product')}`, Q4[q][1], null, () => { quad = null; draw(); $(`.quad[data-q="${q}"]`).focus({ preventScroll: true }); }); d.insertAdjacentHTML('beforeend', `<ul class="list">${l.slice(0, 40).map((p) => `<li><button type="button" data-p="${items.indexOf(p)}" aria-label="${esc(p.name)}, ${p.x} units, ${p.y}% margin"><span>${esc(p.name)}</span><span>${num(p.x)}</span><span>${p.y}%</span></button></li>`).join('')}</ul>`); }
+  $('#detail').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { openOne(items[b.dataset.p]); $('#detail [data-shut]').focus({ preventScroll: true }); } });
+  area.addEventListener('click', (e) => { const p = near(e); if (p) { tip(null); openOne(p); } else if (sel) { sel = null; $('#detail').hidden = true; draw(); } });
+  area.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (e.key === 'Enter' && on) { openOne(on); return; } if (e.key === 'Escape') { tip(null); return; } if (!d) return; e.preventDefault();
+    const c = pos.find((k) => k.p === (on ?? sel)); if (!c) { tip([...items].sort((a, b) => b.sales - a.sales)[0]); } else { const n = pos.filter((k) => k !== c).map((k) => { const a = (k.x - c.x) * d[0] + (k.y - c.y) * d[1], s = Math.abs((k.x - c.x) * d[1]) + Math.abs((k.y - c.y) * d[0]); return [a > .5 ? a + s * 2 : Infinity, k.p]; }).sort((a, b) => a[0] - b[0])[0]; if (n?.[0] < Infinity) tip(n[1]); } if (on) ui.say(`${on.name}, ${on.x} units, ${on.y}% margin`); });
+  $('#quads').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) openQuad(+b.dataset.q); });
+  $('#size').addEventListener('click', () => queueMicrotask(() => { bySize = $('#size').getAttribute('aria-pressed') === 'true'; draw(); }));
+  const show = (v) => { $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); $('#chart').hidden = v === 'table'; $('#numbers').hidden = v !== 'table'; $('#detail').hidden = true; sel = quad = null; if (v === 'chart') draw(); $('#size').hidden = v === 'table'; };
+  $('#view').addEventListener('ui:change', (e) => show(e.detail.value)); new ResizeObserver(() => { if (area.clientWidth) draw(); }).observe(area);
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; sel = on = quad = null; bySize = s === 'bubbles'; $('#size').setAttribute('aria-pressed', bySize); items = make(s === 'many' ? Array.from({ length: 400 }, (_, i) => (NAMES[i] ? NAMES[i] : `${NAMES[i % 42]}, ${['white', 'grey', 'green', 'blue', 'clay', 'sand', 'black', 'rose', 'large'][Math.floor(i / 42) - 1]}`)) : NAMES);
+    frame(); show(s === 'table' ? 'table' : 'chart'); if (s === 'dot-open') openOne(items.find((p) => p.name === 'Pedestal fan')); if (s === 'group-open') openQuad(3);
+  });
+</script>
+</body>
+</html>

@@ -86,6 +86,7 @@ Unchanged, at the same spot. The link is 44 px high, so leave no other link righ
 - [Tooltips and popovers](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md): Explain something, show a preview or take a small change, right where the person is.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
 - Alternative to [Help popover](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips/press-for-help.md) in Tooltips and popovers: Press a small ? and a short explanation opens and stays until you close it.
+- Alternative to [Card with an inset panel](https://mj1618.github.io/handfeel-ui-library/index/types/cards/inset-well.md) in Cards and containers: A quiet tinted area inside a card for details that support it.
 
 ## Tested by agents, not by people
 

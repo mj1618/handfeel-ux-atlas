@@ -86,8 +86,8 @@ Name and value on two lines, an arrow at the right, rows at least 64 px. The row
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
 - [Searchable settings](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md): Type a word, see matching settings with their values, and jump to the right row.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md): Show the details of one record, and let people correct them.
+- Alternative to [Card with header and footer](https://mj1618.github.io/handfeel-ui-library/index/types/cards/card-with-header-and-footer.md) in Cards and containers: A title bar with an action on top, and a foot for Save, a total or the main button.
 - Alternative to [Account details with inline edit](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/account-details.md) in Profile and account security: Each detail is a row with an Edit button; the email changes only after a code.
-- Alternative to [Notification switch list](https://mj1618.github.io/handfeel-ui-library/index/types/notification-preferences/switch-list.md) in Notification preferences: One switch for each kind of notification, and all go to the same places.
 
 ## Tested by agents, not by people
 

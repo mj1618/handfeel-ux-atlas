@@ -84,6 +84,7 @@ The button is 48 px high and as wide as the screen. Rows have two lines. Everyth
 - [Card grids](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
 - [Product lists and shop filters](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings.md): Let shoppers get from many products to the few worth opening or buying.
 - Alternative to [Feed with new-posts button](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/stream-with-an-end.md) in Lists and feeds: New posts wait behind a button, and the end tells you that you are up to date.
+- Alternative to [Divider with a button](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/divider-with-button.md) in Dividers and grouping: A line with a button on it: show the rows left out here, or add one here.
 
 ## Tested by agents, not by people
 

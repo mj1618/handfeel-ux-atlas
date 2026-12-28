@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thrum: blankets and cloth woven by three people</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The page is one blanket: warp at the top, colour stripes for sections, a selvedge down the side, fringe at the end. */
+  :root {
+    color-scheme: light;
+    --wash: #d3dfe3; --indigo: #18264a; --wool: #f7f3e8; --pink: #ecbcb0; --madder: #a5331f; --weld: #e2b43c; --sky: #a9c3d3; --wood: #b98a58;
+    --head: "Gill Sans", "Gill Sans MT", "Gill Sans Nova", Lato, Carlito, Calibri, "Trebuchet MS", sans-serif;
+    --read: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", "DejaVu Serif", Georgia, serif;
+    --edge: clamp(26px, 5vw, 96px);
+  }
+  html { scroll-behavior: smooth; background: var(--indigo); overflow-x: clip; }
+  body { margin: 0; background: var(--wash); color: var(--indigo); font: 400 18px/28px var(--read); overflow-x: clip; overflow-wrap: break-word; position: relative; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, table { margin: 0; padding: 0; }
+  ul, ol { list-style: none; } canvas { display: block; }
+  a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; } a:hover { text-decoration-thickness: 3px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--madder); outline-offset: 3px; border-radius: 2px; }
+  .dark :focus-visible { outline-color: var(--weld); }
+  .skip { position: absolute; left: 16px; top: -80px; background: var(--indigo); color: var(--wool); padding: 12px 18px; z-index: 9; } .skip:focus { top: 12px; }
+  h1, h2, h3, .big { font-family: var(--head); font-weight: 700; letter-spacing: -.022em; text-wrap: balance; }
+  h1 { font-size: clamp(46px, 7.9vw, 120px); line-height: .92; }
+  h2 { font-size: clamp(40px, 6vw, 92px); line-height: .94; }
+  h3 { font-size: 25px; line-height: 28px; letter-spacing: -.01em; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 24px; border: 0; background: var(--madder); color: #fff; font: 700 19px/24px var(--head); border-radius: 2px; text-decoration: none; transition: background .15s, transform .15s; }
+  .btn:hover { background: #7f2414; } .btn:active { transform: translateY(2px); }
+  .btn.small { white-space: nowrap; min-height: 44px; padding: 8px 14px; font-size: 17px; background: transparent; color: var(--indigo); box-shadow: inset 0 0 0 2px var(--indigo); } .btn.small:hover { background: var(--indigo); color: var(--wool); }
+  .btn[data-in] { background: var(--indigo); color: var(--wool); }
+  section { position: relative; padding: clamp(72px, 9vw, 136px) var(--edge); }
+
+  /* the selvedge: the same five threads from header to fringe */
+  .selvedge { position: absolute; inset: 0 auto 0 max(6px, calc(var(--edge) * .28)); width: 15px; z-index: 3; pointer-events: none; background: linear-gradient(90deg, var(--madder) 0 3px, #0000 3px 4px, var(--wool) 4px 7px, #0000 7px 8px, var(--weld) 8px 11px, #0000 11px 12px, var(--sky) 12px 15px); }
+  .selvedge::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(160deg, #0003 0 1px, #fff3 1px 3px, #0000 3px 6px); }
+
+  /* hero: a loom */
+  .loom { padding: 0; isolation: isolate; min-height: min(900px, 38vw + 314px); display: flex; flex-direction: column; background: var(--wash); z-index: 4; }
+  .loom > canvas { position: absolute; left: 0; width: 100%; } #warp { inset-block: 0; height: 100%; z-index: -3; } #cloth { bottom: 0; z-index: -2; }
+  .reed { position: absolute; left: 0; right: 0; height: 26px; z-index: -1; background: linear-gradient(#d9ae79, #b98a58 40%, #8d6237); box-shadow: 0 10px 14px -4px #18264a66; }
+  .reed::before { content: ""; position: absolute; inset: -34px 0 100%; height: 34px; background: repeating-linear-gradient(90deg, #6d5a45 0 1px, #0000 1px 5px); border-top: 7px solid #a97b4a; opacity: .8; box-sizing: border-box; }
+  .reed::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(91deg, #0000 0 70px, #6d431a33 72px 73px, #0000 78px 180px); }
+  header { display: flex; align-items: center; gap: 12px 34px; padding: 18px var(--edge) 34px; position: relative; background: linear-gradient(#0000 calc(100% - 16px), #e0b985 0, #b98a58 calc(100% - 7px), #8d6237), var(--wash); box-shadow: 0 8px 10px -4px #18264a55; font: 600 19px/24px var(--head); }
+  header nav { display: flex; gap: 30px; }
+  header .mark { font: 700 34px/36px var(--head); letter-spacing: -.03em; text-decoration: none; margin-right: auto; }
+  header a:not(.mark) { text-decoration: none; padding: 10px 0; } header a:not(.mark):hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  .bagbtn { border: 0; background: var(--indigo); color: var(--wool); min-height: 44px; padding: 8px 18px; border-radius: 2px; font: 700 18px/22px var(--head); } .bagbtn:hover { background: var(--madder); }
+  .say { padding: clamp(24px, 3.4vw, 60px) var(--edge) 0; max-width: 1240px; }
+  .say p { font-size: 21px; line-height: 31px; max-width: 27em; margin-top: 22px; }
+  .tag { position: absolute; right: var(--edge); bottom: 28px; width: min(340px, 27vw); min-width: 290px; box-sizing: border-box; background: var(--wool); padding: 52px 26px 26px; clip-path: polygon(16% 0, 84% 0, 100% 48px, 100% 100%, 0 100%, 0 48px); }
+  .hang { position: absolute; right: var(--edge); bottom: 28px; width: min(340px, 27vw); min-width: 290px; filter: drop-shadow(0 14px 14px #18264a66); transform-origin: 50% -80px; animation: sway 4.5s ease-in-out 1 both; } .hang .tag { position: static; width: auto; min-width: 0; }
+  .hang > svg { position: absolute; left: 50%; bottom: calc(100% - 30px); margin-left: -22px; }
+  .tag::before { content: ""; position: absolute; top: 16px; left: 50%; margin-left: -9px; width: 18px; height: 18px; box-sizing: border-box; border: 4px solid var(--wood); border-radius: 50%; background: var(--indigo); }
+  @keyframes sway { 0% { rotate: -5deg; } 25% { rotate: 3.4deg; } 50% { rotate: -2deg; } 75% { rotate: 1deg; } 100% { rotate: 0deg; } }
+  .tag h2 { font-size: 31px; line-height: 32px; } .tag p { font-size: 17px; line-height: 25px; margin-top: 6px; }
+  .tag p.price { font: 700 34px/36px var(--read); margin: 14px 0; } .tag p.price small { font: 400 16px/20px var(--read); }
+  .yarns { border: 0; padding: 0; margin: 14px 0 0; display: flex; gap: 8px; } .yarns legend { font-size: 16px; line-height: 22px; padding: 0; margin-bottom: 8px; }
+  .yarns label { position: relative; width: 44px; height: 44px; border-radius: 50%; background: repeating-linear-gradient(58deg, #0002 0 1.5px, #fff2 1.5px 4px), repeating-radial-gradient(circle at 30% 120%, #0002 0 1px, #0000 1px 5px), var(--c); cursor: pointer; box-shadow: inset -5px -6px 10px #0004; }
+  .yarns input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .yarns label:has(:checked) { outline: 3px solid var(--indigo); outline-offset: 3px; } .yarns label:has(:focus-visible) { outline: 3px dashed var(--madder); outline-offset: 3px; }
+  .tag .btn { width: 100%; box-sizing: border-box; }
+  .fringe { width: 100%; height: 62px; } .under { position: relative; z-index: 5; margin-bottom: -62px; pointer-events: none; }
+
+  /* categories: plain sentence of links */
+  .kinds { padding-bottom: 0; padding-top: clamp(110px, 12vw, 180px); }
+  .kinds ul { display: flex; flex-wrap: wrap; gap: 6px .55em; font: 700 clamp(38px, 6vw, 92px)/1.06 var(--head); letter-spacing: -.025em; }
+  .kinds a { text-decoration: none; background: linear-gradient(var(--c), var(--c)) 0 92% / 100% 7px no-repeat; padding-bottom: 6px; transition: background-size .25s; } .kinds a:hover { background-size: 100% 46%; }
+  .kinds sup { font: 400 18px/1 var(--read); letter-spacing: 0; vertical-align: top; position: relative; top: .5em; margin-left: 4px; }
+
+  /* the rail: everything at one scale */
+  .rail { container-type: inline-size; padding-top: clamp(56px, 7vw, 100px); }
+  .rail .intro { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: 56px; } .rail .intro p { max-width: 25em; }
+  .hung { --cm: calc(100cqw / 438); display: grid; grid-template-columns: minmax(0, 140fr) minmax(0, 52fr) minmax(0, 57fr) minmax(0, 78fr) minmax(0, 84fr); column-gap: 26px; }
+  .hung li { position: relative; padding-top: 34px; scroll-margin-top: 90px; }
+  .hung li::before { content: ""; position: absolute; top: 14px; left: -27px; right: -1px; height: 15px; background: linear-gradient(#e0b985, #b98a58 45%, #8d6237); box-shadow: 0 6px 8px -2px #18264a55; }
+  .hung li:first-child::before { left: -200px; } .hung li:last-child::before { right: -600px; }
+  .hung .piece { position: relative; margin-top: -26px; width: calc(var(--w) * var(--cm)); filter: drop-shadow(7px 10px 7px #18264a50); transform-origin: 50% 8px; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); } .hung canvas { width: 100%; }
+  .hung li:hover .piece { transform: rotate(-.9deg); } .hung li:target h3 { text-decoration: underline; text-decoration-color: var(--madder); text-decoration-thickness: 4px; text-underline-offset: 5px; }
+  .hung h3 { margin-top: 24px; } .hung p { font-size: 16px; line-height: 23px; margin-top: 6px; } .hung p.cost { font: 700 22px/28px var(--read); margin: 8px 0 12px; }
+
+  /* what the money is */
+  .money { background: var(--pink); } .money .top { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 60px; align-items: end; }
+  .money figure { --bh: clamp(150px, 19vw, 280px); margin: 120px calc(var(--edge) * -1) 0; } #bar { width: 100%; height: var(--bh); box-shadow: 0 16px 20px -12px #18264a77; }
+  .money ol { display: grid; margin: 0 var(--edge); } .money li { padding: 18px 14px 0 0; font-size: 16px; line-height: 22px; min-width: 0; } .money li b { display: block; font: 700 27px/32px var(--read); } .money li.main b { font-size: clamp(44px, 6vw, 88px); line-height: 1.05; letter-spacing: -.03em; } .money li.main { font-size: 20px; line-height: 29px; padding-right: 40px; }
+
+  @media (min-width: 1101px) { .money li:nth-child(2) { width: max-content; max-width: 11em; justify-self: start; align-self: start; translate: 0 calc(-100% - var(--bh)); padding: 0 0 12px 12px; border-left: 3px solid var(--indigo); } .money li:nth-child(5) { margin-right: calc(var(--edge) * -.8); } .money li:nth-child(4) { padding-right: 18px; } }
+  /* the makers */
+  .makers { background: var(--indigo); color: var(--wool); } .makers ul { margin-top: 64px; display: grid; grid-template-columns: 5fr 4fr 3fr; gap: 48px clamp(28px, 4vw, 72px); align-items: end; }
+  .makers svg { display: block; width: 100%; height: auto; } .makers h3 { font-size: 38px; line-height: 42px; margin: 26px 0 6px; } .makers li p { color: #d9dfea; max-width: 25em; }
+
+  /* a customer, then help */
+  .word { background: var(--weld); } .word blockquote { font: 700 clamp(38px, 6.4vw, 100px)/.96 var(--head); letter-spacing: -.028em; max-width: 11.5em; text-wrap: balance; } .word figcaption { margin-top: 26px; font-size: 19px; }
+  .word .more { font-size: 20px; line-height: 30px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: 72px; } .word .more p:nth-child(1) { grid-column: 5 / 9; } .word .more p:nth-child(2) { grid-column: 9 / 13; }
+  .help { display: grid; grid-template-columns: 5fr 7fr; gap: 40px 60px; } .help details { border-top: 3px solid var(--indigo); } .help details:last-child { border-bottom: 3px solid var(--indigo); }
+  .help summary { list-style: none; cursor: pointer; padding: 18px 44px 18px 0; font: 700 25px/30px var(--head); letter-spacing: -.01em; position: relative; } .help summary::-webkit-details-marker { display: none; }
+  .help summary::before, .help summary::after { content: ""; position: absolute; right: 6px; top: 32px; width: 22px; height: 3px; background: var(--madder); } .help summary::after { rotate: 90deg; transition: rotate .2s; } details[open] summary::after { rotate: 0deg; }
+  .help details p { padding: 0 44px 24px 0; max-width: 34em; }
+
+  /* the end of the cloth */
+  .end { background: var(--madder); color: #fff; } .end :focus-visible { outline-color: var(--weld); }
+  .end h2 { font-size: clamp(46px, 9vw, 138px); line-height: .9; max-width: 9em; } .end .row { display: grid; grid-template-columns: 5fr 7fr; gap: 28px 60px; margin-top: 40px; align-items: start; }
+  form .line { display: flex; gap: 12px; align-items: stretch; } label.f { display: block; font: 700 18px/24px var(--head); margin-bottom: 6px; }
+  input.t { font: 400 19px/26px var(--read); color: var(--indigo); background: var(--wool); border: 2px solid var(--indigo); border-radius: 2px; min-height: 52px; padding: 8px 14px; box-sizing: border-box; width: 100%; min-width: 0; } input.t::placeholder { color: #5c6680; }
+  input.t[aria-invalid=true] { border-width: 4px; } .msg { min-height: 26px; margin-top: 8px; font-size: 17px; line-height: 25px; font-weight: 700; }
+  .end .btn { background: var(--weld); color: var(--indigo); white-space: nowrap; } .end .btn:hover { background: var(--wool); }
+  .end .foot { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 110px; font-size: 17px; } .end .foot b { font: 700 24px/28px var(--head); margin-right: auto; }
+  .last { background: var(--indigo); position: relative; } .last .fringe { height: 130px; }
+
+  /* the bag: a sheet of order paper */
+  dialog { margin: 0 0 0 auto; width: min(480px, 100vw); max-width: none; height: 100dvh; max-height: none; box-sizing: border-box; border: 0; border-left: 15px solid; border-image: linear-gradient(90deg, var(--madder) 0 25%, var(--wool) 25% 50%, var(--weld) 50% 75%, var(--sky) 75%) 0 0 0 100%; padding: 26px 28px 32px; background: var(--wool); color: var(--indigo); overflow: auto; }
+  dialog::backdrop { background: #18264aaa; } dialog[open] { animation: in .3s cubic-bezier(.2, .8, .3, 1); } @keyframes in { from { translate: 60px 0; opacity: 0; } }
+  dialog h2 { font-size: 44px; } dialog .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .x { background: none; border: 0; min-width: 44px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; font: 600 18px/24px var(--head); }
+  .lines { margin: 20px 0; border-top: 3px solid; } .lines li { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 14px 0 8px; border-bottom: 1px solid; } .lines b { font: 700 22px/26px var(--head); } .lines span { font-size: 16px; line-height: 22px; } .lines .n { font: 700 19px/26px var(--read); text-align: right; } .lines .x { justify-self: end; font-size: 16px; }
+  .sum { display: flex; justify-content: space-between; font: 700 24px/30px var(--read); margin-bottom: 26px; } dialog .fields { display: grid; grid-template-columns: 3fr 2fr; gap: 4px 12px; } dialog .btn { width: 100%; margin-top: 8px; } dialog .msg { grid-column: 1 / -1; color: var(--madder); }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 1100px) {
+    .hung { --cm: calc(min(100cqw, 620px) / 244); grid-template-columns: minmax(0, 140fr) minmax(0, 92fr); column-gap: 20px; row-gap: 54px; } .hung li:nth-child(1) { grid-column: 1; } .hung li:nth-child(3) { order: 2; } .hung li:nth-child(4) { order: 1; } .hung li:nth-child(even)::before, .hung li:nth-child(5)::before { left: -21px; } .hung li:nth-child(4)::before, .hung li:nth-child(5)::before { left: -200px; } .hung li:nth-child(2)::before, .hung li:nth-child(3)::before { left: -21px; right: -600px; }
+    .hung { max-width: 620px; }
+    .loom { min-height: 0; padding-bottom: 40px; } .say p { font-size: 19px; line-height: 28px; }
+    .hang { position: relative; right: auto; bottom: auto; margin: 150px auto 0; width: min(330px, 100% - var(--edge) * 2); min-width: 0; }
+    .hung li:nth-child(5) { order: 3; grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 24px; } .hung li:nth-child(5) h3 { margin-top: 40px; }
+    .money .top, .help, .end .row { grid-template-columns: 1fr; } .money ol { grid-template-columns: 1fr 1fr !important; gap: 8px 16px; } .money li.main { grid-column: 1 / -1; order: -1; } .money li { border-left: 12px solid var(--c); padding: 4px 0 4px 12px; margin-top: 14px; }
+  }
+  @media (max-width: 860px) {
+    header { gap: 8px 20px; } header nav { display: none; } header { padding-bottom: 30px; }
+    .selvedge { scale: .7 1; transform-origin: 0 0; }
+    .makers ul { grid-template-columns: 1fr; } .makers svg { max-width: 260px; } .makers li:nth-child(2) { padding-left: 18%; } .makers li:nth-child(3) { padding-left: 36%; }
+    .word .more { font-size: 20px; line-height: 30px; grid-template-columns: 1fr; margin-top: 48px; } .word .more p:nth-child(n) { grid-column: 1; }
+    .end .foot { margin-top: 72px; } .end .foot b { width: 100%; }
+  }
+  @media (max-width: 480px) { .btn.small { padding-inline: 10px; font-size: 16px; } form .line { flex-direction: column; } dialog { padding-inline: 20px; } dialog .fields { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#rail">Skip to the cloth</a>
+<div class="selvedge" aria-hidden="true"></div>
+<main>
+<section class="loom" id="top" aria-labelledby="h">
+  <canvas id="warp" aria-hidden="true"></canvas><canvas id="cloth" role="img" aria-label="A blanket half woven on a loom: wool white and pink, crossed with indigo, and one bright stripe"></canvas><div class="reed" aria-hidden="true"></div>
+  <header>
+    <a class="mark" href="#top">Thrum</a>
+    <nav aria-label="Main"><a class="nav" href="#rail">The cloth</a><a class="nav" href="#money">The price</a><a class="nav" href="#makers">Who weaves</a><a class="nav" href="#help">Post and mending</a></nav>
+    <button class="bagbtn" type="button" data-bag>Bag, <span data-count>0</span></button>
+  </header>
+  <div class="say">
+    <h1 id="h">Una is weaving this one now.</h1>
+    <p>Thrum is three weavers and four looms in a wool shed at Kettle Creek. We make about nine blankets a month, and sell them here.</p>
+  </div>
+  <div class="hang">
+    <svg width="44" height="190" viewBox="0 0 44 190" fill="none" stroke="#f7f3e8" stroke-width="3" aria-hidden="true"><path d="M20 0C14 60 30 100 20 184M25 0c8 60-6 100-3 184"/></svg>
+    <div class="tag">
+      <h2>Long Winter, no. 48</h2>
+      <p>140 by 200 cm. Off the loom on Thursday 31 December.</p>
+      <fieldset class="yarns"><legend>Your stripe: <b id="yarn">weld yellow</b></legend>
+        <label style="--c:#dba72c"><input type="radio" name="y" value="weld yellow" checked aria-label="Weld yellow"></label>
+        <label style="--c:#b23a24"><input type="radio" name="y" value="madder red" aria-label="Madder red"></label>
+        <label style="--c:#58703a"><input type="radio" name="y" value="moss green" aria-label="Moss green"></label>
+        <label style="--c:#6fa0bd"><input type="radio" name="y" value="creek blue" aria-label="Creek blue"></label>
+      </fieldset>
+      <p class="price">$1,180 <small>with post</small></p>
+      <button class="btn" type="button" data-add="winter">Keep this one for me</button>
+    </div>
+  </div>
+</section>
+<div class="under" aria-hidden="true"><canvas class="fringe" id="f1"></canvas></div>
+
+<section class="kinds" aria-label="Kinds of cloth"><ul>
+  <li><a href="#creek" style="--c:#b23a24">Blankets</a><sup>9</sup></li><li><a href="#scarf" style="--c:#dba72c">Scarves</a><sup>14</sup></li><li><a href="#cot" style="--c:#fff">Cot blankets</a><sup>4</sup></li><li><a href="#towel" style="--c:#6fa0bd">Tea towels</a><sup>31</sup></li><li><a href="#rug" style="--c:#58703a">Rugs</a><sup>3</sup></li>
+</ul></section>
+
+<section class="rail" id="rail" aria-labelledby="rh">
+  <div class="intro"><h2 id="rh">Off the loom<br>this week</h2><p>Hung at one scale, so you can see the sizes. The long blanket is two metres. Most of these exist once.</p></div>
+  <ul class="hung" id="hung"></ul>
+</section>
+
+<section class="money" id="money" aria-labelledby="mh">
+  <div class="top"><h2 id="mh">What $1,180 is made of</h2><p>A blanket like this takes one person about three days. Here is all of the money, woven to size. The widest stripe is the weaver.</p></div>
+  <figure><canvas id="bar" role="img" aria-label="Five stripes of cloth. Weaving is two thirds of the width, wool is 14 percent, the shed 10 percent, post and card fees 5 percent and dye 4 percent"></canvas>
+    <ol id="parts"></ol></figure>
+</section>
+
+<section class="makers dark" id="makers" aria-labelledby="wh">
+  <h2 id="wh">Look for the mark<br>in the corner</h2>
+  <ul>
+    <li><svg data-mark="bird" role="img" aria-label="Una's mark, a bird in cross stitch"></svg><h3>Una</h3><p>Blankets. Learnt from her aunt on the loom she still uses. Has never woven two alike and says she never will.</p></li>
+    <li><svg data-mark="tree" role="img" aria-label="Teodor's mark, a pine tree in cross stitch"></svg><h3>Teodor</h3><p>Scarves and rugs. Was a boat builder, which is why the rugs do not curl.</p></li>
+    <li><svg data-mark="star" role="img" aria-label="Mei's mark, a star in cross stitch"></svg><h3>Mei</h3><p>Tea towels, and all the dyeing. The blue hands are hers.</p></li>
+  </ul>
+</section>
+
+<section class="word" aria-label="From people who own one">
+  <figure><blockquote>“The dog chose it. We were allowed one corner.”</blockquote><figcaption>Priya, Ballarat. Creek blanket no. 31</figcaption></figure>
+  <div class="more"><p>“I sent back a moth hole after six years. It came home with a tiny red darn and no bill.”<br><b>Martin, Hobart</b></p><p>“You can feel where she stopped for lunch. I mean that as praise.”<br><b>Saoirse, Fremantle</b></p></div>
+</section>
+
+<section class="help" id="help" aria-labelledby="qh">
+  <h2 id="qh">Post, care and mending</h2>
+  <div>
+    <details open><summary>When does it arrive?</summary><p>We post on Tuesdays and Fridays. Two to five working days in Australia, included in the price. A blanket still on the loom goes in the first post after it is washed.</p></details>
+    <details><summary>Can I send it back?</summary><p>Yes, for 60 days, even if you have slept under it. We pay the post if we made a mistake; otherwise it is about $16.</p></details>
+    <details><summary>How do I wash it?</summary><p>Rarely. Hang it out on a damp day. If it must be washed: cold water, wool soap, no wringing, dry it flat.</p></details>
+    <details><summary>What if it tears?</summary><p>Send it home. We mend what we wove for as long as we are weaving, free. You only pay the post here.</p></details>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="eh">
+  <h2 id="eh">Four more come off the loom in January.</h2>
+  <div class="row"><p>We send one letter on the first of each month with pictures of everything that is finished. Most blankets go that day.</p>
+    <form id="news" novalidate><label class="f" for="nm">Your email</label><div class="line"><input class="t" id="nm" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="nmsg"><button class="btn">Send me the letter</button></div><p class="msg" id="nmsg" role="status"></p></form></div>
+  <div class="foot"><b>Thrum</b><span>The wool shed, 3 Weir Road, Kettle Creek</span><span>Open Saturdays, 10 to 3</span><a href="mailto:hello@thrum.example">hello@thrum.example</a></div>
+</section>
+</main>
+<footer class="last"><canvas class="fringe" id="f2" aria-hidden="true"></canvas><span class="ui-sr">A thrum is the end of the warp, left on the loom when the cloth is cut off.</span></footer>
+
+<dialog id="bag" aria-labelledby="bh">
+  <div class="head"><h2 id="bh" tabindex="-1">Your bag</h2><button class="x" type="button" data-close>Close</button></div>
+  <div id="full"><ul class="lines" id="lines"></ul><p class="sum"><span>Total, with post</span><span id="sum"></span></p>
+    <form id="order" novalidate><div class="fields"><div><label class="f" for="om">Email</label><input class="t" id="om" type="email" autocomplete="email" aria-describedby="omsg"></div><div><label class="f" for="op">Postcode</label><input class="t" id="op" inputmode="numeric" autocomplete="postal-code" maxlength="4" aria-describedby="omsg"></div><p class="msg" id="omsg" role="alert"></p></div><button class="btn">Order, pay on the invoice</button></form></div>
+  <div id="none"><p style="margin:20px 0">Nothing in it yet. The scarves are a good way to start.</p><button class="btn" type="button" data-close>Look at the cloth</button></div>
+  <div id="done" hidden><p style="margin:20px 0" id="thanks"></p><button class="btn" type="button" data-close>Back to the cloth</button></div>
+</dialog>
+<p class="ui-sr" role="status" id="live"></p>
+<script>
+const $ = id => document.getElementById(id), all = s => [...document.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = { wool: [243, 236, 220], pink: [226, 165, 152], indigo: [31, 47, 90], sky: [160, 190, 206], weld: [219, 167, 44], madder: [178, 58, 36], moss: [88, 112, 58], creek: [111, 160, 189], drab: [142, 128, 112], coal: [62, 58, 62] };
+const hash = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return s - Math.floor(s); };
+const tie = { twill: (i, j) => ((i + j) & 3) < 2, plain: (i, j) => (i + j) & 1, bone: (i, j) => { const k = i % 24; return (((k < 12 ? k : 23 - k) + j) & 3) < 2; }, diamond: (i, j) => { const k = i % 20, m = j % 20; return (((k < 10 ? k : 19 - k) + (m < 10 ? m : 19 - m)) & 3) < 2; }, face: (i, j) => ((i + j * 3) & 7) !== 0 };
+
+/* Weave a cloth thread by thread: each cell shows the warp or the weft, whichever is on top there. */
+function weave(w, h, t, warp, weft, up) {
+  const cv = document.createElement('canvas'); w = cv.width = Math.max(1, Math.round(w)); h = cv.height = Math.max(1, Math.round(h));
+  const g = cv.getContext('2d'), im = g.createImageData(w, h), d = im.data, nx = Math.ceil(w / t), ny = Math.ceil(h / t), A = [], B = [];
+  for (let i = 0; i < nx; i++) A.push(warp(i, nx)); for (let j = 0; j < ny; j++) B.push(weft(j, ny));
+  for (let y = 0, p = 0; y < h; y++) { const j = Math.floor(y / t), v = y / t - j;
+    for (let x = 0; x < w; x++, p += 4) { const i = Math.floor(x / t), u = x / t - i, a = up(i, j), c = a ? A[i] : B[j];
+      const across = a ? u : v, along = a ? v : u, st = a ? !up(i, j - 1) : up(i - 1, j), en = a ? !up(i, j + 1) : up(i + 1, j);
+      let s = .7 + .38 * Math.sin(Math.PI * (across * .9 + .05)); if (st) s *= .74 + .26 * Math.min(1, along * 2.2); if (en) s *= .74 + .26 * Math.min(1, (1 - along) * 2.2);
+      s *= .93 + .1 * hash(a ? i : j, a ? 7 : 3) + .09 * (hash(Math.floor((a ? y : x) / 2) + i * 3, (a ? x : y) + j) - .5);
+      d[p] = c[0] * s; d[p + 1] = c[1] * s; d[p + 2] = c[2] * s; d[p + 3] = 255; } }
+  g.putImageData(im, 0, 0); return cv;
+}
+const dpr = Math.min(2, window.devicePixelRatio || 1), at = (f, stops) => { for (const [e, c] of stops) if (f < e) return c; return stops.at(-1)[1]; };
+/* Knotted fringe: threads gather to a knot, then hang loose. */
+function fringe(cv, col) {
+  const w = cv.width = cv.clientWidth * dpr, h = cv.height = cv.clientHeight * dpr, g = cv.getContext('2d'), n = Math.max(12, Math.round(w / dpr / 24)), q = w / n; g.lineCap = 'round';
+  for (let k = 0; k < n; k++) { const m = (k + .5) * q, ky = h * (.3 + .05 * hash(k, 1));
+    for (let s = 0; s < 9; s++) { const c = col((k + s / 9) / n), l = .8 + .3 * hash(k, s), top = k * q + (s + .5) * q / 9, x = m + (s - 4) * q * .07 + (hash(s, k) - .5) * q * .3; g.strokeStyle = `rgb(${c.map(z => z * l)})`; g.lineWidth = 2.1 * dpr;
+      g.beginPath(); g.moveTo(top, -2); g.quadraticCurveTo(top, ky * .7, m, ky); g.quadraticCurveTo(m + (s - 4) * q * .05, h * .6, x, h * (.88 + .1 * hash(s, k + 9))); g.stroke(); }
+    const c = col((k + .5) / n); for (let s = 3; s--;) { g.fillStyle = `rgb(${c.map(z => z * (.62 + s * .19))})`; g.beginPath(); g.ellipse(m, ky + (1 - s) * 1.6 * dpr, q * .17 * (1 - .1 * (2 - s)), 3 * dpr, -.3, 0, 7); g.fill(); } }
+}
+/* the loom */
+const yarn = { 'weld yellow': C.weld, 'madder red': C.madder, 'moss green': C.moss, 'creek blue': C.creek };
+const narrow = () => innerWidth <= 1100, warpAt = f => at(f, [[.05, C.pink], [.1, C.wool], [.112, C.sky], [.3, C.wool], [.312, C.pink], [.324, C.wool], [.336, C.pink], [.58, C.wool], [.592, C.sky], [.7, C.wool], [.83, narrow() ? C.sky : C.indigo], [.842, C.weld], [.9, narrow() ? C.sky : C.indigo], [.94, C.pink], [1, C.wool]]);
+let run = 0;
+function loom(play) {
+  const box = $('top'), W = box.clientWidth, H = box.clientHeight, phone = narrow(), t = 5, ch = Math.round(Math.min(phone ? 470 : H * .44, phone ? 470 : 420, H - document.querySelector('.say').offsetTop - document.querySelector('.say').offsetHeight - 96)), acc = yarn[document.querySelector('[name=y]:checked').value], id = ++run;
+  const wv = $('warp'); wv.width = W * dpr; wv.height = H * dpr; const g = wv.getContext('2d');
+  for (let i = 0; i * t < W; i++) { const c = warpAt(i * t / W), l = .92 + .1 * hash(i, 2); g.fillStyle = `rgb(${c.map(z => z * l)})`; g.fillRect((i * t + 1.4) * dpr, 0, 2.1 * dpr, H * dpr); }
+  const cl = weave(W * dpr, ch * dpr, t * dpr, (i, n) => warpAt(i / n), (j, n) => { const r = n - j; return r < 6 ? C.indigo : r < 14 ? C.wool : r < 28 ? C.indigo : r < 32 ? acc : r < 40 ? C.indigo : r < 52 ? C.wool : r < 54 ? C.pink : r < 58 ? C.wool : r < 66 ? acc : C.wool; }, tie.twill);
+  const cv = $('cloth'); cv.width = cl.width; cv.height = cl.height; cv.style.height = ch + 'px'; const k = cv.getContext('2d'), reed = document.querySelector('.reed'), picks = Math.floor(ch / t);
+  const show = (n, lift) => { const y = ch - n * t; k.clearRect(0, 0, cv.width, cv.height); k.drawImage(cl, 0, y * dpr, cv.width, cv.height - y * dpr, 0, y * dpr, cv.width, cv.height - y * dpr); reed.style.top = H - n * t - 26 - lift + 'px'; };
+  if (!play || still) return show(picks, 0);
+  const t0 = performance.now(), dur = 2600; (function step(now) { if (id !== run) return; const f = Math.min(1, (now - t0) / dur), e = 1 - (1 - f) ** 2; show(Math.floor(picks * (.12 + .88 * e)), f < 1 ? Math.abs(Math.sin(f * 24)) * 26 : 0); if (f < 1) requestAnimationFrame(step); })(t0);
+}
+/* the rail */
+const P = {
+  winter: { n: 'Long Winter, no. 48', d: 'Blanket by Una', c: 1180 },
+  creek: { n: 'Creek blanket', d: 'Una, 22 hours. 140 by 200 cm, lambswool. No. 47 of its kind, and the only one.', c: 1180, w: 140, h: 200, t: 3, warp: (i, n) => at((i / n * 4) % 1, [[.36, C.madder], [.4, C.weld], [.5, C.indigo], [.62, C.wool], [.72, C.indigo], [.76, C.weld], [1, C.madder]]), weft: (j, n) => at((j / n * 5.6) % 1, [[.36, C.madder], [.4, C.weld], [.5, C.indigo], [.62, C.wool], [.72, C.indigo], [.76, C.weld], [1, C.madder]]), up: tie.twill, folds: 3, fr: 1 },
+  scarf: { n: 'Ferry scarf', d: 'Teodor, 4 hours. 30 by 190 cm. One of two.', c: 210, w: 30, h: 190, t: 2.5, warp: (i, n) => i < n * .16 || i > n * .84 ? C.indigo : C.weld, weft: (j, n) => j / n > .86 || j / n < .05 ? C.indigo : (j / n * 9) % 1 < .12 ? C.wool : C.weld, up: tie.bone, folds: 1, fr: 1 },
+  towel: { n: 'Tea towel', d: 'Mei, 50 minutes. Linen, 50 by 70 cm. 31 made.', c: 48, w: 50, h: 70, t: 2.5, warp: (i, n) => at(i / n, [[.12, C.wool], [.18, C.creek], [.22, C.wool], [.25, C.creek], [1, C.wool]]), weft: (j, n) => at(j / n, [[.7, C.wool], [.76, C.creek], [.8, C.wool], [.83, C.creek], [1, C.wool]]), up: tie.plain, folds: 1.4 },
+  cot: { n: 'Cot blanket', d: 'Una, 6 hours. 75 by 100 cm, merino. One of four.', c: 340, w: 75, h: 100, t: 3, warp: (i, n) => (i / n * 5) % 1 < .5 ? C.pink : C.wool, weft: (j, n) => (j / n * 6.6) % 1 < .5 ? C.pink : C.wool, up: tie.twill, folds: 2 },
+  rug: { n: 'Hall rug', d: 'Teodor, 11 hours. 80 by 150 cm, wool on linen. Lies flat.', c: 620, w: 80, h: 150, t: 3.5, warp: (i, n) => C.wool, weft: (j, n) => { const f = j / n; return f < .07 || f > .93 ? C.moss : f < .1 || f > .9 ? C.wool : (f * 6) % 1 < .16 ? C.madder : C.moss; }, up: tie.diamond, folds: 0, fr: 1 } };
+$('hung').innerHTML = ['creek', 'scarf', 'towel', 'cot', 'rug'].map(k => { const p = P[k]; return `<li id="${k}"><div class="piece" style="--w:${p.w}"><canvas data-cloth="${k}" role="img" aria-label="${p.n}, hanging from a rail"></canvas></div><div><h3>${p.n}</h3><p>${p.d}</p><p class="cost">$${p.c.toLocaleString('en-AU')}</p><button class="btn small" type="button" data-add="${k}" aria-label="Add ${p.n} to bag">Add to bag</button></div></li>`; }).join('');
+function hang(cv) {
+  const p = P[cv.dataset.cloth], w = cv.clientWidth, h = w * p.h / p.w, fr = p.fr ? 15 : 0, full = h + fr + 10; cv.width = w * dpr; cv.height = full * dpr; cv.style.height = full + 'px';
+  const g = cv.getContext('2d'), c = weave(w * dpr, h * dpr, p.t * dpr, p.warp, p.weft, p.up), W = cv.width, wave = x => p.folds ? Math.sin(x / W * Math.PI * 2 * p.folds + 1) + .4 * Math.sin(x / W * Math.PI * 2 * p.folds * 2.3) : 0;
+  if (fr) { g.lineWidth = 1.5 * dpr; for (let x = 2 * dpr; x < W; x += 3.4 * dpr) { const s = p.warp(Math.floor(x / (p.t * dpr)), W / (p.t * dpr)), y = h * dpr + wave(x) * 4 * dpr; g.strokeStyle = `rgb(${s.map(z => z * (.75 + .25 * hash(x, 1)))})`; g.beginPath(); g.moveTo(x, y - 3); g.lineTo(x + (hash(x, 4) - .5) * 5 * dpr, y + fr * dpr * (.8 + .2 * hash(x, 6))); g.stroke(); } }
+  for (let x = 0; x < W; x += 2) g.drawImage(c, x, 0, 2, c.height, x, 0, 2, h * dpr + wave(x) * 4 * dpr);
+  g.globalCompositeOperation = 'source-atop'; const st = 60; if (p.folds) { const gr = g.createLinearGradient(0, 0, W, 0); for (let i = 0; i <= st; i++) { const x = i / st * W, s = (wave(x + W / 90) - wave(x - W / 90)) * 1.3 / Math.max(1, p.folds) * 3; gr.addColorStop(i / st, s > 0 ? `rgba(12,18,40,${Math.min(.42, s * .5)})` : `rgba(255,250,235,${Math.min(.2, -s * .2)})`); } g.fillStyle = gr; g.fillRect(0, 0, W, cv.height); }
+  const v = g.createLinearGradient(0, 0, 0, 46 * dpr); v.addColorStop(0, 'rgba(255,250,235,.3)'); v.addColorStop(.3, 'rgba(255,250,235,.08)'); v.addColorStop(.45, 'rgba(12,18,40,.34)'); v.addColorStop(1, 'rgba(12,18,40,0)'); g.fillStyle = v; g.fillRect(0, 0, W, 46 * dpr); g.globalCompositeOperation = 'source-over';
+}
+/* the price as stripes */
+const parts = [[168, 'Wool, 2.4 kg from two farms up the road', C.wool], [48, 'Dye and soap', C.weld], [788, 'Una, 22 hours at $35.80. That is spinning up, threading 1,120 ends, weaving, washing and the corner mark.', C.indigo], [116, 'Shed, looms and light', C.madder], [60, 'Post and card fees', C.sky]];
+$('parts').style.gridTemplateColumns = parts.map(p => `minmax(0, ${p[0]}fr)`).join(' ');
+$('parts').innerHTML = parts.map((p, i) => `<li class="${i === 2 ? 'main' : ''}" style="--c:rgb(${p[2]})"><b>$${p[0]}</b>${p[1]}</li>`).join('');
+function bar() { const cv = $('bar'), w = cv.clientWidth, h = cv.clientHeight, e = parseFloat(getComputedStyle($('money')).paddingLeft), sum = parts.reduce((s, p) => s + p[0], 0); let a = e; const ends = parts.map((p, i) => [a += p[0] / sum * (w - 2 * e), p[2]]); ends.at(-1)[0] = w + 9;
+  const c = weave(w * dpr, h * dpr, 4 * dpr, i => at(i * 4, ends), j => at(0, [[1, C.wool]]), tie.face); cv.width = c.width; cv.height = c.height; cv.getContext('2d').drawImage(c, 0, 0); }
+/* cross stitch marks */
+const M = { bird: ['.....##......', '....####.....', '...##a##bb...', '....####.....', '#....####....', '##...######..', '.###cccc####.', '..##cccc###..', '...#######...', '.....b.b.....', '....bb.bb....'], tree: ['......c......', '.....###.....', '....##a##....', '...#######...', '.....###.....', '....#####....', '...##a#a##...', '..#########..', '....#####....', '...#######...', '..##a###a##..', '.###########.', '......b......', '......b......'],
+  star: Array.from({ length: 13 }, (_, y) => Array.from({ length: 13 }, (_, x) => { const a = Math.abs(x - 6), b = Math.abs(y - 6), L = Math.max(a, b), S = Math.min(a, b); return !a && !b ? 'a' : S >= 1 && S <= 3 && L - S >= 1 && L - S <= 3 ? (L - S === 2 && S === 2 ? 'c' : '#') : L === 6 && S === 6 ? 'b' : '.'; }).join('')) };
+const ink = { bird: { '#': '#ecbcb0', a: '#18264a', b: '#e2b43c', c: '#d4664f' }, tree: { '#': '#a9c3d3', a: '#f7f3e8', b: '#c99a63', c: '#e2b43c' }, star: { '#': '#e2b43c', a: '#d4664f', b: '#a9c3d3', c: '#f7f3e8' } };
+all('[data-mark]').forEach(s => { const r = M[s.dataset.mark], w = r[0].length + 2, h = r.length + 2; s.setAttribute('viewBox', `0 0 ${w * 10} ${h * 10}`); let o = `<rect width="${w * 10}" height="${h * 10}" fill="#22345f"/><g fill="#0e1935">`; for (let y = 0; y <= h; y++) for (let x = 0; x <= w; x++) o += `<circle cx="${x * 10}" cy="${y * 10}" r="1.1"/>`; o += '</g><g stroke-width="3.4" stroke-linecap="round">';
+  r.forEach((l, y) => [...l].forEach((c, x) => { const k = ink[s.dataset.mark][c]; if (k) { const X = x * 10 + 10, Y = y * 10 + 10; o += `<path d="M${X + 9} ${Y + 1}l-8 8" stroke="${k}" stroke-opacity=".62"/><path d="M${X + 1} ${Y + 1}l8 8" stroke="${k}"/>`; } })); s.innerHTML = o + '</g>'; });
+
+function paint(play) { loom(play); all('[data-cloth]').forEach(hang); bar(); fringe($('f1'), warpAt); fringe($('f2'), f => at((f * 6) % 1, [[.2, C.madder], [.3, C.weld], [.5, C.pink], [.7, C.wool], [.8, C.sky], [1, C.madder]])); }
+let lw = innerWidth, rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth !== lw) { lw = innerWidth; paint(false); } }, 120); });
+all('[name=y]').forEach(r => r.addEventListener('change', () => { $('yarn').textContent = r.value; loom(true); if (bag.has('winter')) draw(); }));
+
+/* bag and forms */
+const bag = new Set(), money = n => '$' + n.toLocaleString('en-AU'), okMail = v => /^\S+@\S+\.\S{2,}$/.test(v.trim());
+function draw() {
+  all('[data-count]').forEach(e => e.textContent = bag.size); $('full').hidden = !bag.size; $('none').hidden = !!bag.size; $('done').hidden = true; $('bh').textContent = 'Your bag';
+  $('lines').innerHTML = [...bag].map(k => `<li><b>${P[k].n}</b><span class="n">${money(P[k].c)}</span><span>${k === 'winter' ? 'Stripe in ' + document.querySelector('[name=y]:checked').value + '. Posted Tuesday 5 January' : 'Posted Tuesday 29 December'}</span><button class="x" type="button" data-out="${k}" aria-label="Take ${P[k].n} out">Take out</button></li>`).join('');
+  $('sum').textContent = money([...bag].reduce((s, k) => s + P[k].c, 0)); all('[data-add]').forEach(b => { const i = bag.has(b.dataset.add); b.toggleAttribute('data-in', i); b.textContent = i ? 'In your bag' : b.dataset.add === 'winter' ? 'Keep this one for me' : 'Add to bag'; });
+}
+const open = () => { draw(); if (!$('bag').open) $('bag').showModal(); $('bh').focus(); };
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) { if (e.target === $('bag')) $('bag').close(); return; } if (b.dataset.add) { bag.add(b.dataset.add); open(); } else if ('bag' in b.dataset) open(); else if (b.dataset.out) { bag.delete(b.dataset.out); draw(); $('bh').focus(); } else if ('close' in b.dataset) $('bag').close(); });
+$('order').addEventListener('submit', e => { e.preventDefault(); const m = $('om'), p = $('op'), bm = !okMail(m.value), bp = !/^\d{4}$/.test(p.value.trim()); m.setAttribute('aria-invalid', bm); p.setAttribute('aria-invalid', bp);
+  $('omsg').textContent = [bm && 'We need a whole email address, like name@example.com.', bp && 'The postcode has four digits.'].filter(Boolean).join(' '); if (bm || bp) return (bm ? m : p).focus();
+  const n = bag.size; bag.clear(); draw(); $('none').hidden = true; $('done').hidden = false; $('bh').textContent = 'It is yours.'; $('thanks').textContent = `Order 2048, ${n === 1 ? 'one piece' : n + ' pieces'}, is put aside. The invoice goes to ${m.value.trim()} today, and the parcel to postcode ${p.value.trim()} once it is paid.`; $('bh').focus(); });
+$('news').addEventListener('submit', e => { e.preventDefault(); const m = $('nm'), bad = !okMail(m.value); m.setAttribute('aria-invalid', bad); $('nmsg').textContent = bad ? 'That address is not complete. It needs a name, an @ and an ending.' : `Done. The January letter goes to ${m.value.trim()} on Friday.`; bad ? m.focus() : (m.value = ''); });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'default') return; bag.add('winter'); bag.add('towel'); open(); if (s === 'bag') return; if (s === 'sent') { $('om').value = 'priya@example.com'; $('op').value = '3350'; } else $('om').value = 'priya@'; $('order').requestSubmit(); });
+paint(true); draw();
+</script>
+</body>
+</html>

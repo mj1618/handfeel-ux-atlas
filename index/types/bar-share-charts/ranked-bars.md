@@ -92,8 +92,8 @@ Each row has two lines: name, figure and share (or change) on the first, a 12 px
 - [Stacked share bar](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/one-bar-in-parts.md): One long bar is the whole; its coloured parts show the shares, listed below.
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md) in Line charts and trends: Each line has its name and value at its end; press one to turn the others grey.
 - Alternative to [Grouped and stacked columns](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/parts-of-several-totals.md): One column per total, split into the same few parts, stacked or side by side.
-- Alternative to [Table of all locations](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/table-of-all-locations.md) in Dashboards: One row per site or client with the same figures. A press opens its dashboard.
-- Alternative to [Waterfall chart](https://mj1618.github.io/handfeel-ui-library/index/types/bar-share-charts/how-it-got-here.md): Steps up and down lead from the old total to the new one.
+- Alternative to [Histogram](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/histogram.md) in Heat maps, scatter plots and histograms: Columns count how many values fall in each range, with the middle one marked.
+- Alternative to [Scatter plot with four groups](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/scatter-plot.md) in Heat maps, scatter plots and histograms: One dot per product, two numbers as its place, and a name for each corner.
 
 ## Tested by agents, not by people
 

@@ -86,9 +86,9 @@ Yours comes first with the large button, the queue below it. Taking one opens it
 - [Previous and next record](https://mj1618.github.io/handfeel-ui-library/index/types/pagination/previous-and-next-record.md) in Pagination and loading more: From an open record, go straight to the next one, with "14 of 48" beside it.
 - [Live shared checklist](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/shared-list-that-holds-still.md) in Task lists and task pages: Several people tick one list at once; rows never move, each tick shows who.
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
+- Alternative to [Moderation queue](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/moderation-queue.md) in Reporting and moderating content: A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
 - Alternative to [Front desk arrivals list](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/who-is-here.md) in Team and resource planners: Today’s visits by what happens now: waiting, with somebody, expected, done. One button is the next step.
 - Alternative to [Alerts grouped by owner](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/whose-move.md) in Alerts and monitoring: Your problems on top, then what others are on, what recovers by itself, and what is coming up.
-- Alternative to [Delivery exception queue](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/delivery-exception-queue.md) in Logistics and delivery pages: Every failed or late delivery as a row, sorted by how long a decision still helps, with the best answer as a button.
 
 ## Tested by agents, not by people
 

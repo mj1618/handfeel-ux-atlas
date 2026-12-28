@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action panel with a field and button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); width: 100%; max-width: 900px; margin: 0 auto; padding: var(--sp-8); }
+  /* One panel: what it is, one line about it, one control. The control goes under the words when the panel is narrow. */
+  .wrap { container-type: inline-size; min-width: 0; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4) var(--sp-8); padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .panel :is(h2, h3) { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .big h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .panel p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; max-width: 68ch; }
+  .words { min-width: 0; } .full { grid-column: 1 / -1; min-width: 0; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .note { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: var(--fs-13); line-height: 20px; } .note > .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .panel .note { max-width: none; margin: var(--sp-2) 0 0; }
+  .panel .note.is-bad { color: var(--bad); } .panel .note.is-good { color: var(--good); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-8); padding-top: var(--sp-8); border-top: 1px solid var(--line); align-items: start; }
+  .form { min-width: 0; margin: 0; } .form > figcaption { margin-bottom: var(--sp-2); color: var(--text-muted); font-size: var(--fs-12); line-height: var(--lh-12); }
+  .form .panel { padding: var(--sp-4); gap: var(--sp-3) var(--sp-4); } .form .panel :is(h2, h3) { font-size: var(--fs-14); line-height: 20px; } .form .panel p { font-size: var(--fs-13); line-height: var(--lh-13); }
+  @media (max-width: 640px) { .demo { gap: var(--sp-8); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .panel { padding: var(--sp-4); } }
+
+  .fieldrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .fieldrow > .ui-input, .fieldrow > .ui-control { flex: 1 1 160px; max-width: 320px; min-width: 0; } .fieldrow .ui-select { flex: 1 1 160px; max-width: 320px; }
+  .under { min-height: 20px; margin-top: var(--sp-2); } .under .note { margin: 0; } .panel .under p { margin: 0; font-size: var(--fs-13); line-height: 20px; } .under b { color: var(--text); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
+  @container (max-width: 480px) { .big .fieldrow > .ui-input { flex-basis: 100%; max-width: none; } }
+</style>
+</head>
+<body>
+<main class="demo"><!-- handfeel:component:start -->
+<div class="wrap big"><section class="panel" aria-labelledby="h"><div class="words full"><h2 id="h"><label for="pre">Invoice number prefix</label></h2><p id="d">The letters before each invoice number. Invoices you have already sent keep theirs.</p></div>
+  <form class="full" id="form" novalidate><div class="fieldrow"><input class="ui-input" id="pre" value="HSS-" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="under d"><button class="ui-btn ui-btn--lg ui-btn--primary" id="save">Save</button><button class="ui-btn ui-btn--lg ui-btn--ghost" type="button" id="undo" hidden>Cancel</button></div><div class="under" id="under" role="status"></div></form></section></div>
+<div class="forms" role="group" aria-label="Other forms"><figure class="form wrap"><figcaption>A choice instead of typing</figcaption><div class="panel "><div class="words full"><h3><label for="cur">Currency for new invoices</label></h3><p>You can still change it on each invoice.</p></div><div class="fieldrow full"><span class="ui-select"><select id="cur"><option>Australian dollar (AUD)</option><option>New Zealand dollar (NZD)</option><option>US dollar (USD)</option></select></span><button class="ui-btn ui-btn--lg" data-say="Currency saved">Save</button></div></div></figure><figure class="form wrap"><figcaption>With a unit</figcaption><div class="panel "><div class="words full"><h3><label for="fee">Late fee</label></h3><p>Added once, 14 days after the due date.</p></div><div class="fieldrow full"><span class="ui-control" style="max-width:130px"><input class="ui-input ui-input--num" id="fee" inputmode="decimal" value="2.5"><span class="ui-control__affix">%</span></span><button class="ui-btn ui-btn--lg" data-say="Late fee saved">Save</button></div></div></figure><figure class="form wrap"><figcaption>Error: what to change</figcaption><div class="panel "><div class="words full"><h3><label for="rep">Reply-to address</label></h3><p>Where answers to your invoices arrive.</p></div><div class="full"><div class="fieldrow"><input class="ui-input" id="rep" type="email" value="accounts@harrowstreet" aria-invalid="true" aria-describedby="rep-e"><button class="ui-btn ui-btn--lg" id="repsave">Save</button></div><p class="note is-bad" id="rep-e"><i data-ui-icon="alert"></i><span>Add the ending, such as .com</span></p></div></div></figure><figure class="form wrap"><figcaption>Read only, with copy</figcaption><div class="panel "><div class="words full"><h3><label for="in">Address for bills</label></h3><p>Forward bills here and they are read for you.</p></div><div class="fieldrow full"><input class="ui-input" id="in" readonly value="bills-4471@in.harrow.example"><button class="ui-btn ui-btn--lg" data-ui-copy="#in">Copy</button></div></div></figure></div>
+<!-- handfeel:component:end --></main>
+<script>
+/* The same workspace settings in every option of this type: the invoicing side of a small design studio */
+const $ = (id) => document.getElementById(id), today = ui.date.today(), later = (n) => ui.date.addDays(today, n);
+const day = (d, y) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${y ? ` ${d.getFullYear()}` : ''}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+/* The line under the field shows what the next invoice will be called, before anything is saved */
+let saved = 'HSS-'; const field = $('pre');
+const problem = (v) => (!v.trim() ? 'Write at least one letter' : /[^A-Za-z0-9\-\/]/.test(v) ? `Take out ${/\s/.test(v) ? 'the space' : `“${v.match(/[^A-Za-z0-9\-\/]/)[0]}”`}. Letters, digits, - and / work` : '');
+const under = (kind, icon, html) => { $('under').innerHTML = kind ? `<p class="note ${kind}">${ui.icon(icon)}<span>${html}</span></p>` : `<p>${html}</p>`; };
+function look() { field.removeAttribute('aria-invalid'); const v = field.value.trim().toUpperCase(); $('undo').hidden = field.value === saved; under('', '', v ? `Next invoice: <b>${ui.escape(v)}2052</b>` : 'Write at least one letter'); }
+function bad(text) { field.setAttribute('aria-invalid', 'true'); under('is-bad', 'alert', ui.escape(text)); }
+function store(ok = true) { $('save').setAttribute('aria-busy', 'true'); const v = field.value.trim().toUpperCase(); setTimeout(() => { $('save').removeAttribute('aria-busy'); if (!ok) return bad('Could not be saved. Your text is still here, please try again.'); saved = v; field.value = v; $('undo').hidden = true; under('is-good', 'check', `Saved. The next invoice is ${ui.escape(v)}2052`); }, 500); }
+field.addEventListener('input', look);
+field.addEventListener('keydown', (e) => { if (e.key === 'Escape' && field.value !== saved) { ui.write(field, saved); look(); } });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); if ($('save').getAttribute('aria-busy') === 'true') return; const p = problem(field.value); if (p) { bad(p); return field.focus(); } if (field.value.trim().toUpperCase() === saved) return under('is-good', 'check', 'Nothing changed'); store(); });
+$('undo').addEventListener('click', () => { ui.write(field, saved); look(); field.focus(); });
+$('repsave').addEventListener('click', () => { const ok = /^\S+@\S+\.\S+$/.test($('rep').value.trim()); $('rep-e').hidden = ok; $('rep').toggleAttribute('aria-invalid', !ok); if (!ok) $('rep').setAttribute('aria-invalid', 'true'); ok ? ui.toast('Reply-to address saved') : $('rep').focus(); });
+look();
+if (ui.state === 'changed') { field.value = 'STUDIO/'; look(); }
+if (ui.state === 'error') { field.value = 'HSS #'; look(); bad(problem(field.value)); }
+if (ui.state === 'saved') { saved = field.value = 'STUDIO/'; look(); under('is-good', 'check', 'Saved. The next invoice is STUDIO/2052'); }
+if (ui.state === 'no-permission') { field.readOnly = true; $('save').remove(); under(' ', 'lock', 'Only owners can change this. Ask Malik Osei.'); }
+</script>
+</body>
+</html>

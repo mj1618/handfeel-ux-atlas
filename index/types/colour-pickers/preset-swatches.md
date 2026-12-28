@@ -84,6 +84,7 @@ Swatches 36 px in targets of at least 44 by 52, still five in a row. A palette o
 - [Swatch picker with live preview](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/see-it-as-you-choose.md) in Radio groups and choice cards: Click a colour and a preview of the real thing changes at once.
 - [Text colour menu](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/text-colour-menu.md): A toolbar button puts on the last colour. Its arrow opens brand and standard colours.
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/full-picker.md): Type or paste a colour code, or press the square and drag to a colour.
+- Alternative to [Icon picker with colour](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/icon-and-colour-picker.md) in Emoji and icon pickers: A small set of matching icons with a colour, shown at once in the real list.
 
 ## Tested by agents, not by people
 

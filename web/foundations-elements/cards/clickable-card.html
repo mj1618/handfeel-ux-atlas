@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clickable card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 920px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); margin: 0; padding: 0; list-style: none; } .grid > li { min-width: 0; display: grid; grid-template-rows: auto 1fr; }
+  /* The link is the title. Its ::after covers the card, so the whole card is one link with a short name. */
+  .press { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); align-content: start; padding: var(--sp-5); border-color: var(--line-press); overflow-wrap: anywhere; transition: border-color var(--dur-1), background var(--dur-1); }
+  .press h3 { margin: 0; padding-block: 4px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .press p { margin: 0; grid-column: 1 / -1; }
+  .press h3 a { color: inherit; text-decoration: none; outline: 0; } .press h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); }
+  .press:has(h3 a:hover), .is-hover { border-color: var(--text-muted); background: color-mix(in oklab, var(--text) 3%, var(--surface)); }
+  .press:has(h3 a:active), .is-down { background: color-mix(in oklab, var(--text) 8%, var(--surface)); }
+  .press h3 a:focus-visible::after, .is-focus::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .is-focus::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); }
+  .press .ui-btn { position: relative; z-index: 1; }
+  .press .go { align-self: center; color: var(--text-muted); margin-block: 6px; }
+  .off { border-style: dashed; background: none; } .off h3, .off p { color: var(--text-muted); }
+  .foot { grid-column: 1 / -1; margin-top: var(--sp-3); display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+  .back { margin-bottom: var(--sp-4); }
+  .open { padding: var(--sp-6); display: grid; gap: var(--sp-4); } .open h1 { margin: 0; } .open p { margin: 0; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .grid { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .press { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <div id="list" data-ui-when="default">
+    <h1 class="ui-sr">Clickable card</h1>
+    <ul class="grid">
+      <li><h2 class="cap">The whole card opens the project</h2><article class="ui-card press"><h3><a href="#website" data-p="Website redesign">Website redesign</a></h3><i class="go" data-ui-icon="chevron-right"></i><p class="ui-muted">Harbour Supplies</p><div class="foot"><span>8 of 12 tasks done</span><span class="ui-muted">Due 22 January</span></div></article></li>
+      <li><h2 class="cap">With its own menu</h2><article class="ui-card press"><h3><a href="#stock" data-p="Stock system">Stock system</a></h3><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" aria-label="More for Stock system"><i data-ui-icon="more"></i></button><p class="ui-muted">Bellbird Dental</p><div class="foot"><span id="stockState">3 of 9 tasks done</span><span class="ui-muted">Due 12 February</span></div></article></li>
+      <li><h2 class="cap">With its own button</h2><article class="ui-card press"><h3><a href="#fitout" data-p="Office fit-out, Newcastle and Lake Macquarie">Office fit-out, Newcastle and Lake Macquarie</a></h3><i class="go" data-ui-icon="chevron-right"></i><p class="ui-muted">Fitzgerald-Nakamura Engineering</p><div class="foot"><span>Waiting for approval</span><button class="ui-btn" id="approve">Approve quote</button></div></article></li>
+      <li><h2 class="cap">Cannot be opened</h2><article class="ui-card press off"><h3>Payroll move</h3><i class="go" data-ui-icon="lock"></i><p class="ui-muted">Only the finance team can open this project. Ask Imogen Kerr.</p></article></li>
+    </ul>
+  </div>
+  <div data-ui-when="looks" hidden>
+    <h1 class="ui-sr">How the card answers</h1>
+    <ul class="grid" id="looks"></ul>
+  </div>
+  <div id="page" data-ui-when="open" hidden>
+    <a class="ui-btn ui-btn--ghost back" href="#list" id="back"><i data-ui-icon="arrow-left"></i>Projects</a>
+    <div class="ui-card open"><h1 class="ui-title" id="title" tabindex="-1">Website redesign</h1><p class="ui-muted">The page the card leads to. Press Back and you are on the same card again.</p></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="copy"><i data-ui-icon="copy"></i><span>Copy link</span></button><button class="ui-menu__item" id="arch"><i data-ui-icon="archive"></i><span>Archive project</span></button></div>
+<script>
+  const $ = (id) => document.getElementById(id); let from = null;
+  $('looks').innerHTML = [['At rest', ''], ['Pointer over it', 'is-hover'], ['Keyboard focus', 'is-focus'], ['Pressed', 'is-down']].map(([t, c]) => `<li><h2 class="cap">${t}</h2><article class="ui-card press ${c}"><h3>Website redesign</h3><span class="go">${ui.icon('chevron-right')}</span><p class="ui-muted">Harbour Supplies</p><div class="foot"><span>8 of 12 tasks done</span><span class="ui-muted">Due 22 January</span></div></article></li>`).join('');
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('a[data-p]');
+    if (a && !(ev.metaKey || ev.ctrlKey || ev.shiftKey)) { ev.preventDefault(); from = a; $('title').textContent = a.dataset.p; $('list').hidden = true; $('page').hidden = false; ui.settle($('page')); $('title').focus(); }
+    if (ev.target.closest('#back')) { ev.preventDefault(); $('page').hidden = true; $('list').hidden = false; ui.settle($('list')); (from || document.querySelector('a[data-p]')).focus(); }
+  });
+  $('approve').onclick = (ev) => { const b = ev.currentTarget; b.innerHTML = `${ui.icon('check')}Approved`; b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); b.previousElementSibling.textContent = 'Quote $18,400.00'; ui.say('Quote approved'); };
+  $('copy').onclick = () => ui.toast('Link copied');
+  $('arch').onclick = () => { const s = $('stockState'), was = s.textContent; s.textContent = 'Archived'; ui.toast('Stock system archived', { action: 'Undo', onAction: () => { s.textContent = was; } }); };
+</script>
+</body>
+</html>

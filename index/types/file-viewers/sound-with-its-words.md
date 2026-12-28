@@ -92,6 +92,7 @@ The lanes and the player stay at the bottom, under the thumb. Find and the four 
 - [Player with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/player-with-transcript.md) in Video and audio pages: Everything that is said stands beside the video. Search it, press a sentence, hear it.
 - [Series page with episodes](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/show-page-with-episodes.md) in Video and audio pages: The series is the page. Press play on any episode and it plays in a bar at the foot.
 - [File preview with details panel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/file-preview-with-details.md): Opens any kind of file over the list, with the next file one arrow away and comments beside it.
+- Alternative to [Meeting summary with transcript](https://mj1618.github.io/handfeel-ui-library/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
 
 ## Tested by agents, not by people
 

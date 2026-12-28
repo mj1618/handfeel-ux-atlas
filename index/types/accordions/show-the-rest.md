@@ -84,6 +84,8 @@ The same 4 lines, which hold about half as many words, so more texts get a butto
 - [Accordion](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/questions-that-open.md): A stack of headings. Press one to open its text below it; several can be open.
 - [Key details with show all](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/few-then-all.md) in Details and inline editing: Five key details first, a button to show all 41, and a search box.
 - [Pagination and loading more](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md): Let someone move through a long list and find their place again.
+- Alternative to [Collapsible section heading](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/collapsible-section.md) in Section and card headings: Press the heading to fold the section. Closed, it still shows a count and the main fact.
+- Alternative to [Divider with a button](https://mj1618.github.io/handfeel-ui-library/index/types/dividers/divider-with-button.md) in Dividers and grouping: A line with a button on it: show the rows left out here, or add one here.
 
 ## Tested by agents, not by people
 

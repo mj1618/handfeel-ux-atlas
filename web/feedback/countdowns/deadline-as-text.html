@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadline as text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > * { min-width: 0; }
+  .forms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0; }
+  .forms > div { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); }
+  .forms > div:nth-child(-n+2) { border-top: 0; }
+  .forms > div:nth-child(even):not(.wide) { border-left: 1px solid var(--line); }
+  .forms dt { margin-bottom: var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .forms dd { margin: 0; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; }
+  .forms .wide { grid-column: 1 / -1; }
+  .clock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .clock > span { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .promise { padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+  .promise h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .promise .get { margin: 0; font-size: var(--fs-20); line-height: 28px; }
+  .promise .by { margin: var(--sp-1) 0 0; color: var(--text-muted); }
+  .due { display: inline-flex; gap: 6px; align-items: center; }
+  .due .ui-icon { flex: none; }
+  .bad { color: var(--bad); } .warn { color: var(--warn); }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .forms { grid-template-columns: minmax(0, 1fr); }
+    .forms > div { padding: var(--sp-3) var(--sp-4); border-left: 0 !important; }
+    .forms > div:nth-child(2) { border-top: 1px solid var(--line); }
+    .clock > span { width: 100%; }
+    .promise { padding: var(--sp-4); }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Deadline as text</h1>
+  <section class="ui-card promise">
+    <div><h2>Office chair, black</h2><span class="ui-num ui-muted">$249.00, in stock</span></div>
+    <div><p class="get" id="get"></p><p class="by" id="by"></p></div>
+    <div><button type="button" class="ui-btn ui-btn--primary" id="add">Add to basket</button></div>
+  </section>
+  <dl class="ui-card forms">
+    <div><dt>More than a week away</dt><dd data-end="11 17:00" data-word="Due"></dd></div>
+    <div><dt>This week</dt><dd data-end="3 17:00" data-word="Due"></dd></div>
+    <div><dt>Tomorrow</dt><dd data-end="1 12:00" data-word="Due"></dd></div>
+    <div><dt>Today</dt><dd data-end="0 17:00" data-word="Due"></dd></div>
+    <div><dt>Missed</dt><dd data-end="-3 17:00" data-word="Due"></dd></div>
+    <div><dt>Something ends by itself</dt><dd data-end="4 23:59" data-word="Trial ends"></dd></div>
+  </dl>
+  <div class="clock"><span id="clock"></span><button type="button" class="ui-btn ui-btn--sm" data-go="3600000">1 hour later</button><button type="button" class="ui-btn ui-btn--sm" data-go="86400000">1 day later</button><button type="button" class="ui-btn ui-btn--sm" data-go="0">Start again</button></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; }; // touch the page only when the words change
+
+  // The demo's clock starts at 2:40 pm on the demo's day and runs on. The buttons under the demo move it ahead.
+  let ahead = 0;
+  const START = ui.date.today().setHours(14, 40, 0, 0), born = performance.now();
+  const now = () => START + ahead + performance.now() - born;
+
+  const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  const DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+  const two = (n) => String(n).padStart(2, '0');
+  const time = (t) => { const d = new Date(t); return `${d.getHours() % 12 || 12}:${two(d.getMinutes())}\u00a0${d.getHours() < 12 ? 'am' : 'pm'}`; };
+  const longDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const shortDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const year = (t) => new Date(t).getFullYear();
+  const midnight = (t) => new Date(t).setHours(0, 0, 0, 0);
+  const daysTo = (t) => Math.round((midnight(t) - midnight(now())) / DAY); // calendar days, not 24-hour blocks
+  const s = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  const CUT = 17, OFF = ['2027-01-01']; // orders leave at 5 pm on working days
+  const works = (t) => { const d = new Date(t).getDay(); return d > 0 && d < 6 && !OFF.includes(ui.date.iso(new Date(t))); };
+  const next = (t) => { const d = new Date(midnight(t)); do d.setDate(d.getDate() + 1); while (!works(+d)); return +d; };
+  const left = (ms) => { const m = Math.ceil(ms / MIN), h = Math.floor(m / 60); return h ? `${h} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; };
+
+  function promise() {
+    const t = now(), cut = midnight(t) + CUT * HOUR, open = works(t) && t < cut;
+    const leaves = open ? midnight(t) : next(t), comes = next(leaves);
+    put($('get'), open ? `Order in the next ${left(cut - t)} to get it ${longDay(comes)}` : `Order now to get it ${longDay(comes)}`);
+    put($('by'), open ? 'Orders placed by 5:00 pm leave today.' : `Orders leave next on ${longDay(leaves)}.`);
+  }
+  function due(el) {
+    const [d, at] = el.dataset.end.split(' '), [h, m] = at.split(':'), day = new Date(START); day.setHours(0, 0, 0, 0); day.setDate(day.getDate() + +d);
+    const end = +day + h * HOUR + m * MIN, n = daysTo(end), missed = now() > end, word = el.dataset.word;
+    const date = longDay(end) + (year(end) === year(now()) ? '' : ` ${year(end)}`);
+    let text, tone = '';
+    if (missed) { const gone = -n; text = word === 'Due' ? `${gone ? s(gone, 'day') : left(now() - end)} overdue, was due ${date}` : `Trial ended ${date}`; tone = word === 'Due' ? 'bad' : ''; }
+    else if (n === 0) { text = `${word} today at ${time(end)}, in ${left(end - now())}`; tone = 'warn'; }
+    else if (n === 1) text = `${word} tomorrow at ${time(end)}`;
+    else text = `${word} ${date}, in ${s(n, 'day')}`;
+    if (el.dataset.now === text) return;
+    el.dataset.now = text; el.innerHTML = `<span class="due ${tone}">${tone ? ui.icon(tone === 'bad' ? 'alert' : 'clock', 'sm') : ''}<span>${text}</span></span>`;
+  }
+  function draw() { promise(); document.querySelectorAll('[data-end]').forEach(due); put($('clock'), `Demo clock: ${shortDay(now())}, ${time(now())}`); }
+  $('add').onclick = () => ui.toast('Office chair is in your basket');
+  document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { ahead = +b.dataset.go ? ahead + +b.dataset.go : 0; draw(); }; });
+  setInterval(draw, 1000);
+  document.addEventListener('ui:state', () => { ahead = { 'last-minutes': 2 * HOUR + 8 * MIN, 'after-the-cut-off': 3 * HOUR, 'a-day-later': DAY }[ui.state] ?? 0; draw(); });
+</script>
+</body>
+</html>

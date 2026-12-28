@@ -96,6 +96,9 @@ One column over the whole width, without the card. Fields and buttons are 44 px 
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md): No password: we email a link and a code that sign you in.
 - [Password reset by email link](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/link-in-the-mail.md) in Password reset and session timeout: Give your email, open the link, choose a new password, and you are signed in.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- Alternative to [Quiet centred card](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/quiet-centred-sign-in.md) in Sign-in page designs: One small sheet with the form in the middle of an almost empty, softly lit page.
+- Alternative to [Split with picture](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/split-picture-sign-in.md) in Sign-in page designs: Form on one half, one large picture of the business on the other, meeting at a shared edge.
+- Alternative to [Full colour field](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in-page-designs/colour-field-sign-in.md) in Sign-in page designs: The form is written straight on one strong colour that fills the page, with no card.
 
 ## Tested by agents, not by people
 

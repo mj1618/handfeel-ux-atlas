@@ -89,6 +89,7 @@ The text flows again at normal size and is not a shrunken page. The page list go
 - [One question per page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Plain summary beside legal text](https://mj1618.github.io/handfeel-ui-library/index/types/policy-pages/plain-summary-beside-legal-text.md) in Legal and policy pages: Each section has a short everyday summary next to the exact words.
 - Alternative to [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
+- Alternative to [Draw, type or upload tabs](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-type-or-upload.md) in Signature fields: Three tabs above one field: draw it, type your name, or add a picture.
 - Alternative to [Certificate with a check code](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/certificate-with-code.md) in Printed documents and PDFs: One page with a name, a date and a code. Anybody can scan it and see if it is real.
 
 ## Tested by agents, not by people

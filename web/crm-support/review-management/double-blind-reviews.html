@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double-blind reviews</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; } .wrap > * { min-width: 0; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); }
+  .stars { display: inline-flex; gap: 1px; vertical-align: -3px; } .stars svg { width: 16px; height: 16px; fill: color-mix(in oklab, var(--text) 18%, transparent); } .stars svg.on { fill: var(--text); } .stars--lg svg { width: 20px; height: 20px; }
+  .rv { display: grid; gap: 8px; min-width: 0; } .rv__head { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; } .rv__head span.at { color: var(--text-muted); font-size: var(--fs-13); } .rv__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 66ch; }
+  .ans { display: grid; gap: 4px; padding: 12px var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .ans p { text-wrap: pretty; overflow-wrap: anywhere; } .ans small { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: stretch; } .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); align-content: start; min-width: 0; } .card > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; }
+  .shut { display: grid; justify-items: center; align-content: center; text-align: center; gap: 8px; padding: var(--sp-8) var(--sp-4); border: 1px dashed var(--line-field); border-radius: var(--r-md); min-height: 180px; } .shut p { max-width: 34ch; color: var(--text-muted); text-wrap: pretty; } .rate { display: flex; border: 0; margin: 0; padding: 0; } .rate legend { padding: 0 0 4px; font-weight: var(--fw-medium); } .rate label { cursor: pointer; padding: 4px; position: relative; } .rate input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; } .rate svg { width: 28px; height: 28px; display: block; fill: color-mix(in oklab, var(--text) 18%, transparent); } .rate label:has(~ label input:checked) svg, .rate label:has(input:checked) svg { fill: var(--text); } .rate label:has(input:focus-visible) { outline: 2px solid var(--accent); border-radius: var(--r-sm); }
+  .form { display: grid; gap: var(--sp-4); } .days { display: grid; gap: 8px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .card { padding: var(--sp-4); } .shut { min-height: 0; padding: var(--sp-5) var(--sp-4); } .form .ui-btn--primary { width: 100%; } .rate label { padding: 8px; } }
+</style>
+</head>
+<body>
+<main class="wrap" style="max-width:1000px">
+  <header class="top"><h1 id="h" tabindex="-1"></h1><p id="lead"></p></header>
+  <div class="days" id="days"><progress class="ui-progress" max="14" value="7" aria-label="Days gone"></progress><div class="ui-spread ui-small ui-muted"><span>Left on 21 December</span><span id="end">Both open on 4 January at the latest</span></div></div>
+  <div class="two"><section class="card" id="mine" aria-labelledby="c1"></section><section class="card" id="his" aria-labelledby="c2"></section></div>
+</main>
+<script>
+/* ---- The same in every option of this type ---- */
+/* Harbour Lane Apartments, four holiday apartments. Guests review a stay. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const stars = (n, size = '') => `<span class="stars ${size && 'stars--' + size}" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map((i) => `<svg viewBox="0 0 20 20" class="${i <= n ? 'on' : ''}" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>`).join('')}</span>`;
+/* guest, stars, apartment, stayed, written, text, what the booking says */
+const REVIEWS = {
+  grant: ['Grant Bellamy', 2, 'Apartment 3', '19 to 21 December', 'Yesterday', 'The heating did not work on the first night and nobody answered the phone until 9 am. The bed was good and the view is lovely, but we were cold.', [['19 Dec, 9:40 pm', 'Two missed calls from Grant'], ['20 Dec, 9:05 am', 'Heating repaired: a valve was stuck'], ['20 Dec, 11:30 am', 'One night refunded, $185.00']], '#5521', '$370.00'],
+  chidi: ['Chidinma Okonkwo-Hargreaves', 1, 'Apartment 1', '12 to 14 December', 'Saturday', 'Mould in the bathroom and the owner shouted at us. Do not book. Stay at Bayview Suites instead.', [['All of 2026', 'No booking under this name or email'], ['12 to 14 Dec', 'Apartment 1 was empty, being painted']], 'None', 'None'],
+  aroha: ['Aroha Tamihana', 3, 'Apartment 2', '16 to 20 December', 'Friday', 'Clean and quiet. The parking space is much too narrow for our car, so we paid for the street.', [['15 Dec, 4:10 pm', 'Asked if a van fits. We said “it should”']], '#5508', '$740.00'],
+  tom: ['Tomasz Wierzbicki', 4, 'Apartment 4', '18 to 22 December', 'Thursday', 'Great kitchen. The Wi-Fi dropped a few times in the evening.', [['19 Dec, 8:15 pm', 'Router restarted from here']], '#5517', '$796.00'],
+  hyejin: ['Hye-jin Park', 5, 'Apartment 2', '20 to 23 December', 'Thursday', 'The best stay of our trip. Imogen even lent us a pram.', [['20 Dec', 'Pram lent for three days']], '#5519', '$555.00'],
+  nadia: ['Nadia Haddad', 5, 'Apartment 1', '21 to 24 December', 'Friday', '', [], '#5523', '$555.00'] };
+const G = (k) => { const [name, n, apt, stay, at, text, facts, no, paid] = REVIEWS[k]; return { k, name, first: name.split(' ')[0], n, apt, stay, at, text, facts, no, paid }; };
+
+/* ---- This option ---- */
+const g = G('grant'); let s = ui.state, me = { n: 0, t: '', p: '' }; const SAMPLE = { n: 4, t: 'Grant and his family left the apartment tidy and told us about the heating at once.', p: '' }; if (['waiting', 'open', 'alone'].includes(s)) me = { ...SAMPLE };
+const WORD = ['', 'Bad', 'Not so good', 'Fine', 'Good', 'Very good'];
+const pub = (n, t, who) => `<article class="rv">${stars(n, 'lg')}<p class="rv__text">${esc(t)}</p><p class="ui-small ui-muted">${who}</p></article>`;
+function draw() { $('#h').textContent = { waiting: 'Your review is sealed', open: 'Both reviews are open', alone: 'The time is up' }[s] || 'Review Grant’s stay'; $('#lead').textContent = { waiting: 'Grant has not written yet. He is told that you have, but not what.', open: 'Neither of you could see the other’s first. Nothing can be changed any more.', alone: 'Grant wrote nothing in 14 days, so yours is open on its own.' }[s] || 'Grant has written his. You read it when you have sent yours, so neither answers the other.'; $('#days').hidden = s === 'open' || s === 'alone';
+  const seal = (t, w) => `<div class="shut">${icon('lock')}<b>${t}</b><p>${w}</p></div>`;
+  $('#his').innerHTML = `<header><h2 id="c2">Grant about you</h2></header>` + (s === 'open' ? pub(g.n, g.text, 'Grant Bellamy, public since just now') + '<div><button class="ui-btn" id="ans">Answer in public</button></div>' : s === 'alone' ? seal('No review', 'He can no longer write one for this stay.') : s === 'waiting' ? seal('Not written yet', 'He has until 4 January. We remind him on 1 January.') : seal('Written and sealed', 'Opens when you send yours, or on 4 January.'));
+  $('#mine').innerHTML = `<header><h2 id="c1">You about Grant</h2></header>` + (s === 'open' || s === 'alone' ? pub(me.n, me.t, 'Harbour Lane Apartments, public since just now') : s === 'waiting' ? seal('Sent and sealed', 'You can change it until it opens.') + `<div class="ui-row"><button class="ui-btn" id="edit">Change it</button></div>` : `<form class="form" id="f" novalidate><fieldset class="rate" id="rate"><legend>How was he as a guest?</legend>${[1, 2, 3, 4, 5].map((i) => `<label><input type="radio" name="n" value="${i}" aria-label="${i} star${i > 1 ? 's' : ''}, ${WORD[i].toLowerCase()}" ${me.n === i ? 'checked' : ''}>${/<svg.*?<\/svg>/.exec(stars(1))[0].replace('class="on"', '')}</label>`).join('')}</fieldset><p class="ui-error" id="e1" hidden>${icon('alert', 'sm')}<span>Choose 1 to 5 stars</span></p>
+    <div class="ui-field"><label class="ui-label" for="t">What other hosts will read</label><textarea class="ui-textarea" id="t" rows="3" maxlength="600"></textarea><p class="ui-error" id="e2" hidden>${icon('alert', 'sm')}<span>Write a sentence</span></p></div><div class="ui-field"><label class="ui-label" for="p">Only for Grant <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="p" rows="2"></textarea></div><div><button class="ui-btn ui-btn--primary">${s === 'edit' ? 'Save and seal again' : 'Send and open both'}</button></div></form>`);
+  if ($('#f')) { $('#t').value = me.t; $('#p').value = me.p; $('#t').oninput = () => { $('#e2').hidden = true; }; $('#rate').onchange = () => { $('#e1').hidden = true; }; $('#f').onsubmit = (e) => { e.preventDefault(); const n = +($('#f input:checked')?.value || 0), t = $('#t').value.trim(); $('#e1').hidden = !!n; $('#e2').hidden = !!t; if (!n) { $('#f input').focus(); return; } if (!t) { $('#t').focus(); return; } me = { n, t, p: $('#p').value }; s = s === 'edit' ? 'waiting' : 'open'; draw(); ui.settle($('main')); scrollTo(0, 0); $('#h').focus(); }; }
+  if ($('#edit')) $('#edit').onclick = () => { s = 'edit'; draw(); $('#t').focus(); }; if ($('#ans')) $('#ans').onclick = () => ui.toast('Opens the public answer'); if (s === 'edit') { $('#h').textContent = 'Change your review'; $('#lead').textContent = 'Grant has not written yet, so nothing is open.'; $('#his').innerHTML = `<header><h2 id="c2">Grant about you</h2></header>` + seal('Not written yet', 'He has until 4 January.'); } }
+draw();
+</script>
+</body>
+</html>

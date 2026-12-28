@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar heat map: orders on each day of the year</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; min-width: 0; } .ui-chart__tip { min-width: 150px; z-index: 4; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .detail { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); display: grid; gap: var(--sp-3); } .detail__h { display: flex; align-items: start; justify-content: space-between; gap: var(--sp-3); } .detail h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .detail p { margin: 0; color: var(--text-muted); }
+  .orders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 var(--sp-8); } .orders li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+  .off { border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 300px; display: grid; place-items: center; padding: var(--sp-6) var(--sp-4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .orders { grid-template-columns: minmax(0, 1fr); } }
+  .heat { display: grid; grid-template-columns: var(--rh, 40px) repeat(var(--n), minmax(0, 1fr)); gap: 2px; } .heat [role=row] { display: contents; } .heat [role=columnheader], .heat [role=rowheader] { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; white-space: nowrap; align-self: center; min-width: 0; font-variant-numeric: tabular-nums; }
+  .cell { position: relative; height: var(--ch, 30px); border-radius: 3px; background: color-mix(in oklab, var(--_c, var(--c1)) var(--m, 0%), var(--surface)); cursor: pointer; display: grid; place-items: center; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .cell.is-zero { background: var(--surface-2); } .cell.is-none { background: repeating-linear-gradient(135deg, var(--line-press) 0 1px, transparent 1px 5px); cursor: default; } .cell.is-later { background: none; box-shadow: inset 0 0 0 1px var(--line); cursor: default; } .cell.is-out { visibility: hidden; }
+  .cell:hover { outline: 2px solid var(--text); outline-offset: -1px; } .cell:focus-visible, .cell[aria-selected=true] { outline: 2px solid var(--text); outline-offset: 1px; z-index: 1; }
+  .scale { display: flex; flex-wrap: wrap; align-items: end; gap: 2px var(--sp-1); font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .scale span { display: grid; gap: 3px; min-width: 54px; } .scale i { height: 12px; border-radius: 3px; background: color-mix(in oklab, var(--_c, var(--c1)) var(--m, 0%), var(--surface)); } .scale .is-zero i { background: var(--surface-2); } .scale .is-none i { background: repeating-linear-gradient(135deg, var(--line-press) 0 1px, transparent 1px 5px); }
+
+  /* this option */
+.blocks { display: grid; gap: var(--sp-5); } .heat [role=columnheader] { overflow: visible; } .under { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .ui-stats { margin: 0; } .nav { display: flex; gap: var(--sp-2); } #plot .heat { gap: 3px; }
+  @media (max-width: 640px) { #plot .heat { gap: 2px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools" id="tools"><span class="ui-segment" id="what" role="group" aria-label="Count"><button type="button" data-value="n" aria-pressed="true">Orders</button><button type="button" data-value="v" aria-pressed="false">Sales</button></span></div></header>
+  <div class="plot" id="plot"><div class="blocks" id="blocks"></div><div class="ui-chart__tip" hidden></div></div>
+  <div class="under" id="under"><div class="scale" id="scale"></div><p class="foot">Each square is a day, each column a week from Monday.</p></div>
+  <section class="detail" id="detail" hidden aria-live="polite"></section>
+  <dl class="ui-stats" id="stats"></dl>
+</main>
+
+<script>
+  /* An invented online homewares shop. Orders from 1 January to 27 December 2026, made by rule, so every option of this type counts the same orders. No orders were recorded on 9 to 11 June: the counter was off. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, MON = ui.date.MONTHS;
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT'], KINDS = ['Bedding', 'Kitchen', 'Lighting', 'Rugs', 'Throws and blankets', 'Outdoor dining', 'Fans', 'Bathroom', 'Storage', 'Candles'];
+  const CARRIERS = ['Local van', 'Parcel lockers', 'Parcel post', 'Road express', 'Bulky freight'];
+  const LAST = 360, dateOf = (i) => ui.date.addDays(ui.date.fromIso('2026-01-01'), i), wd = (i) => (i + 3) % 7, OFF = [159, 160, 161];
+  const ORDERS = (() => {
+    let seed = 20261228; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const norm = () => Math.sqrt(-2 * Math.log(rnd() || .5)) * Math.cos(6.2832 * rnd()), cum = (w) => { let t = 0; const c = w.map((x) => (t += x)); return () => { const r = rnd() * t; return c.findIndex((x) => r < x); }; };
+    const WORK = [2, 1, .5, .4, .4, 1, 3, 7, 11, 13, 15, 18, 27, 22, 15, 14, 14, 16, 18, 24, 33, 29, 15, 6], REST = [3, 2, 1, .5, .4, .5, 2, 5, 12, 22, 29, 28, 24, 20, 18, 17, 16, 15, 15, 18, 22, 18, 10, 5];
+    const hours = DAYS.map((_, d) => cum((d > 4 ? REST : WORK).map((x, h) => x * (d === 6 && h > 17 ? 1.75 : d === 4 && h > 17 ? .55 : 1)))), WEEK = [1.02, 1.05, .98, .95, .84, .93, 1.22], SEASON = [.86, .8, .88, .92, 1.02, .9, .88, .9, .96, 1.06, 1.38, 1.3];
+    const kind = STATES.map((s) => cum([16, 15, 11, s === 'TAS' || s === 'ACT' ? 14 : 8, { TAS: 26, ACT: 20, VIC: 15, QLD: 4, NT: 1, WA: 6 }[s] ?? 10, { QLD: 17, NT: 15, WA: 16, TAS: 3 }[s] ?? 9, { NT: 24, QLD: 15, WA: 10, TAS: 1, VIC: 4 }[s] ?? 5, 9, 9, 8])), state = cum([31, 27, 19, 10, 7, 2.6, 2.2, 1.2]);
+    const FIRST = 'Margaux,Teodor,Aroha,Lachlan,Simone,Vikram,Petra,Gus,Halina,Omar,Bronte,Keiko,Ruben,Sadie,Winnie,Ilya,Noemi'.split(','), NAMES = 'Oyelaran,Brandt,Ngata,Fairweather,Castellanos,Menon,Hruska,Pemberton,Zielinska,Haddad,Ashworth,Mori,van der Westhuizen'.split(',');
+    const out = []; let no = 3204;
+    for (let i = 0; i <= LAST; i++) {
+      const d = dateOf(i), m = d.getMonth(), dd = d.getDate(), w = wd(i); if (OFF.includes(i)) continue;
+      let n = 30 * SEASON[m] * WEEK[w] * (1 + (rnd() - .5) * .34); if (m === 10 && dd > 25 && dd < 31) n *= dd === 27 ? 3.1 : 1.7; if (m === 11) n *= dd === 25 ? .05 : dd === 24 ? .5 : dd > 25 ? .7 : dd > 18 ? .85 : 1.15; if (m === 6 && dd > 19 && dd < 27) n *= 1.6; if (m === 0 && dd < 3) n *= .35;
+      const day = Array.from({ length: Math.round(n) }, () => ({ h: hours[w](), min: Math.floor(rnd() * 60) })).sort((a, b) => a.h - b.h || a.min - b.min);
+      for (const o of day) {
+        const trade = rnd() < .035, st = state(), k = kind[st](), r = rnd(), c = k === 5 && r < .5 || k === 3 && r < .4 ? 4 : st === 1 && r > .78 ? 0 : r > .62 ? 1 : r > .22 ? 2 : 3;
+        const days = Math.max(.3, [() => 1.1 + norm() * .3, () => 3.6 + norm() * .55, () => 1.3 + Math.exp(.55 + norm() * .62), () => 2.3 + norm() * .55 + (rnd() < .04 ? 3 : 0), () => 6.4 + norm() * 1.7 + (rnd() < .05 ? 5 : 0)][c]() * (st > 2 && c > 1 ? 1.12 : 1));
+        out.push({ no: no++, i, w, h: o.h, min: o.min, st, k, c, days: Math.round(days * 10) / 10, v: Math.round((trade ? 380 + Math.exp(5.4 + norm() * .8) : Math.max(9, Math.exp(4.36 + norm() * .56))) * 100) / 100, who: `${FIRST[Math.floor(rnd() * 17)]} ${NAMES[Math.floor(rnd() * 13)]}` });
+      }
+    }
+    return out;
+  })();
+  const num = (n) => n.toLocaleString('en-AU'), dollars = (n) => `$${num(Math.round(n))}`, plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`, sum = (a) => a.reduce((t, x) => t + x, 0), clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const day = (i, long) => { const d = dateOf(i); return `${long ? `${DAYS[wd(i)]} ` : ''}${d.getDate()} ${long ? MON[d.getMonth()] : MON[d.getMonth()].slice(0, 3)}`; }, hour = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`, span = (h) => `${h % 12 || 12}${(h < 12) === ((h + 1) % 24 < 12) ? '' : h < 12 ? ' am' : ' pm'} to ${hour(h + 1)}`;
+  const quant = (sorted, p) => { const x = (sorted.length - 1) * p, a = Math.floor(x); return sorted[a] + (sorted[Math.min(a + 1, sorted.length - 1)] - sorted[a]) * (x - a); };
+  const nice = (raw) => { const m = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .98) * m; };
+  const narrow = matchMedia('(max-width: 640px)');
+  const orderRows = (list, n = 6) => `<ul class="orders">${list.slice(-n).reverse().map((o) => `<li><span class="ui-two"><span>${esc(o.who)}</span><small>#${o.no}, ${day(o.i)}, ${o.h % 12 || 12}:${String(o.min).padStart(2, '0')} ${o.h < 12 ? 'am' : 'pm'}</small></span><span class="ui-num">${ui.money(o.v)}</span></li>`).join('')}</ul>`;
+  /* What was pressed, below the chart: a figure and the newest orders behind it. */
+  function detail(el, title, text, list, close) { let n = 6; const draw = () => { el.innerHTML = `<div class="detail__h"><div><h2>${title}</h2><p>${text}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close">${ui.icon('x')}</button></div>${list?.length ? orderRows(list, n) : ''}${list && list.length > n ? `<div><button class="ui-btn ui-btn--sm" type="button" data-more>Show ${Math.min(24, list.length - n)} more of ${num(list.length)}</button></div>` : ''}`; }; draw(); el.hidden = false; el.onclick = (e) => { if (e.target.closest('[data-shut]')) { el.hidden = true; close(); } if (e.target.closest('[data-more]')) { n += 24; draw(); $('[data-more]', el)?.focus({ preventScroll: true }); } }; }
+  function tipAt(plot, target, html) { const t = $(':scope > .ui-chart__tip', plot); if (!html) { t.hidden = true; return; } t.innerHTML = html; t.hidden = false; const p = plot.getBoundingClientRect(), r = target.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight; let y = r.top - p.top - h - 8; if (r.top - h - 8 < 4) y = r.bottom - p.top + 8; t.style.transform = 'none'; t.style.left = `${clamp(r.left - p.left + r.width / 2 - w / 2, 0, Math.max(0, p.width - w))}px`; t.style.top = `${y}px`; }
+  /* A grid of shaded cells: one stop for Tab, arrow keys inside, Enter opens a cell, a mouse or finger reads it. */
+  const STEPS = [14, 32, 54, 77, 100];
+  const shade = (v, step) => (v ? STEPS[Math.min(4, Math.ceil(v / step) - 1)] : 0);
+  function heat(el, { name, rows, cols, cell, tip, pick, edge, rh, ch }) {
+    el.className = 'heat'; el.setAttribute('role', 'grid'); el.setAttribute('aria-label', name); el.style.setProperty('--n', cols.length); if (rh) el.style.setProperty('--rh', rh); if (ch) el.style.setProperty('--ch', ch);
+    el.innerHTML = `<div role="row"><span role="columnheader">${el.dataset.corner ?? '<span class="ui-sr">Row</span>'}</span>${cols.map((c) => `<span role="columnheader">${c}</span>`).join('')}</div>` + rows.map((r, y) => `<div role="row"><span role="rowheader">${r}</span>${cols.map((_, x) => { const k = cell(y, x); return `<div class="cell ${k.cls ?? ''}" role="gridcell" ${k.label ? `tabindex="-1" aria-label="${esc(k.label)}" aria-selected="false"` : ''} data-y="${y}" data-x="${x}" style="--m:${k.m ?? 0}%${k.c ? `;--_c:${k.c}` : ''}">${k.text ?? ''}</div>`; }).join('')}</div>`).join('');
+    const at = (y, x) => $(`.cell[data-y="${y}"][data-x="${x}"][tabindex]`, el), plot = el.closest('.plot'), first = $('.cell[tabindex]', el); if (first) first.tabIndex = 0;
+    const show = (c) => tipAt(plot, c, tip(+c.dataset.y, +c.dataset.x));
+    const roll = (c) => { $$('.cell[tabindex="0"]', plot).forEach((k) => { k.tabIndex = -1; }); c.tabIndex = 0; }, go = (c) => { roll(c); c.focus({ preventScroll: true }); c.scrollIntoView({ block: 'nearest' }); show(c); };
+    el.onpointerover = (e) => { const c = e.target.closest('.cell[tabindex]'); if (c && e.pointerType === 'mouse') show(c); }; el.onpointerleave = () => tipAt(plot);
+    el.onfocusin = (e) => { const c = e.target.closest('.cell'); if (c && c.matches(':focus-visible')) show(c); }; el.onfocusout = () => tipAt(plot);
+    el.onclick = (e) => { const c = e.target.closest('.cell[tabindex]'); if (!c) return; roll(c); choose(c); };
+    const choose = (c) => { const was = c.getAttribute('aria-selected') === 'true'; clear(plot); if (!was) c.setAttribute('aria-selected', 'true'); tipAt(plot); pick?.(was ? null : { y: +c.dataset.y, x: +c.dataset.x, c }); };
+    el.onkeydown = (e) => { const c = e.target.closest('.cell'); if (!c) return; let y = +c.dataset.y, x = +c.dataset.x; const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(c); return; } if (e.key === 'Escape') { tipAt(plot); return; } if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); const l = $$(`.cell[data-y="${y}"][tabindex]`, el); go(e.key === 'Home' ? l[0] : l.at(-1)); return; } if (!d) return;
+      e.preventDefault(); for (;;) { y += d[0]; x += d[1]; if (y < 0 || x < 0 || y >= rows.length || x >= cols.length) { const n = edge?.(y, x, d); if (n) go(n); return; } const n = at(y, x); if (n) { go(n); return; } } };
+    return { at, go, choose };
+  }
+  const clear = (plot) => $$('.cell[aria-selected=true]', plot).forEach((c) => c.setAttribute('aria-selected', 'false'));
+  const scaleOf = (step, unit, extra = '') => `<span class="is-zero"><i></i>None</span>${STEPS.map((m, i) => `<span style="--m:${m}%"><i></i>${unit(i ? step * i + 1 : 1)}${i < 4 ? `–${unit(step * (i + 1))}` : '+'}</span>`).join('')}${extra}`;
+
+  /* this option */
+let what = 'n', from = 0, maps = [], current = null;
+  const days = Array.from({ length: 365 }, () => []); ORDERS.forEach((o) => days[o.i].push(o));
+  const val = (i) => (what === 'n' ? days[i].length : sum(days[i].map((o) => o.v))), text = (v) => (what === 'n' ? plural(v, 'order') : dollars(v)), week = (i) => Math.floor((i + 3) / 7), M1 = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  const kindOf = (i) => (i < 0 || i > 364 ? 'is-out' : i > LAST ? 'is-later' : i < from || OFF.includes(i) ? 'is-none' : '');
+  function draw() {
+    const good = Array.from({ length: LAST + 1 }, (_, i) => i).filter((i) => !kindOf(i)), sorted = [...good].sort((a, b) => val(b) - val(a)), best = sorted[0], step = nice(val(sorted[Math.floor(sorted.length * .03)]) / 5), total = sum(good.map(val));
+    $('#t').textContent = `${day(best, true)} was the best day of 2026`; $('#sub').textContent = `${what === 'n' ? 'Orders' : 'Sales'} per day. ${text(total)} on ${good.length} days`;
+    const q = narrow.matches ? [0, 1, 2, 3].map((k) => [week(M1[k * 3]), week((M1[k * 3 + 3] ?? 365) - 1)]) : [[0, 52]];
+    $('#blocks').innerHTML = q.map(() => '<div></div>').join('');
+    maps = q.map(([a, b], n) => {
+      const cols = Array.from({ length: b - a + 1 }, (_, x) => x + a), lo = narrow.matches ? M1[n * 3] : 0, hi = narrow.matches ? (M1[n * 3 + 3] ?? 365) - 1 : 364, idx = (y, x) => { const i = (a + x) * 7 + y - 3; return i < lo || i > hi ? -1 : i; };
+      return heat($('#blocks').children[n], { name: narrow.matches ? `${MON[n * 3]} to ${MON[n * 3 + 2]}` : 'Orders on each day of 2026', rh: '30px', ch: narrow.matches ? '23px' : '18px', rows: DAYS.map((d, i) => (narrow.matches || i % 2 === 0 ? d.slice(0, 3) : `<span class="ui-sr">${d}</span>`)),
+        cols: cols.map((w) => { const m = M1.findIndex((f, k) => week(f) === w && f >= lo && f <= hi); return m < 0 ? '' : MON[m].slice(0, 3); }),
+        cell: (y, x) => { const i = idx(y, x), c = kindOf(i); if (c === 'is-out') return { cls: c }; const v = val(i); return { cls: c || (v ? '' : 'is-zero'), m: c ? 0 : shade(v, step), label: `${day(i, true)}: ${c === 'is-later' ? 'not yet' : c ? 'no data' : text(v)}` }; },
+        tip: (y, x) => { const i = idx(y, x), c = kindOf(i); return `<b>${c === 'is-later' ? 'Not yet' : c ? 'No data' : text(val(i))}</b><p>${day(i, true)}</p>${c === 'is-none' ? `<p>${i < from ? 'Before the shop opened' : 'Orders were not counted'}</p>` : ''}`; },
+        edge: (y, x, d) => { const o = maps[n + d[1]]; if (!o || !d[1]) return null; const l = $$(`.cell[data-y="${y}"][tabindex]`, $('#blocks').children[n + d[1]]); return d[1] > 0 ? l[0] : l.at(-1); },
+        pick: (p) => { if (!p) { $('#detail').hidden = true; return; } current = p.c; open(idx(p.y, p.x), p.c); } });
+    });
+    $('#scale').innerHTML = scaleOf(step, (n) => (what === 'n' ? n : n === 1 ? '$1' : `$${(n - (n % 100 ? 1 : 0)) / 1000}k`), '<span class="is-none"><i></i>No data</span>');
+    const wk = DAYS.map((_, w) => { const l = good.filter((i) => wd(i) === w); return [w, sum(l.map(val)) / l.length]; }).sort((a, b) => b[1] - a[1]), quiet = sorted.filter((i) => val(i) > 0).at(-1);
+    $('#stats').innerHTML = `<div class="ui-stat"><dt>Usual day</dt><dd>${what === 'n' ? num(val(sorted[sorted.length >> 1])) : dollars(val(sorted[sorted.length >> 1]))}</dd></div><div class="ui-stat"><dt>Strongest weekday</dt><dd>${DAYS[wk[0][0]]} <span class="ui-delta">${what === 'n' ? Math.round(wk[0][1]) : dollars(wk[0][1])} on average</span></dd></div><div class="ui-stat"><dt>Quietest day</dt><dd>${day(quiet)} <span class="ui-delta">${text(val(quiet))}</span></dd></div>`;
+  }
+  function open(i, c) {
+    const k = kindOf(i), l = days[i], shut = () => { clear($('#plot')); current?.focus(); };
+    if (k) { detail($('#detail'), day(i, true), k === 'is-later' ? 'This day is still to come.' : i < from ? 'The shop was not open yet.' : 'Orders were not counted from 9 to 11 June. The day was not empty: we do not know.', null, shut); return; }
+    const same = Array.from({ length: LAST + 1 }, (_, j) => j).filter((j) => wd(j) === wd(i) && !kindOf(j)), avg = sum(same.map(val)) / same.length, d = Math.round((val(i) / avg - 1) * 100);
+    detail($('#detail'), day(i, true), `${plural(l.length, 'order')}, ${dollars(sum(l.map((o) => o.v)))}. ${Math.abs(d) < 5 ? `A usual ${DAYS[wd(i)]}.` : `${Math.abs(d)}% ${d > 0 ? 'more' : 'less'} than a usual ${DAYS[wd(i)]}.`}`, l, shut);
+  }
+  $('#what').addEventListener('ui:change', (e) => { what = e.detail.value; $('#detail').hidden = true; draw(); });
+  narrow.addEventListener('change', () => { $('#detail').hidden = true; draw(); });
+  document.addEventListener('ui:state', () => {
+    const s = ui.state; what = 'n'; from = s === 'opened-in-august' ? 215 : 0; $('#detail').hidden = true; const off = s === 'loading'; $('#under').hidden = $('#stats').hidden = $('#tools').hidden = off;
+    if (off) { $('#t').textContent = 'Orders on each day of 2026'; $('#sub').textContent = 'Loading'; $('#blocks').innerHTML = '<span class="ui-skel" style="display:block;height:166px"></span>'; return; }
+    draw(); if (s === 'day-open') $('.cell[aria-label^="Friday 27 November"]').click(); if (s === 'no-data-open') $('.cell[aria-label^="Wednesday 10 June"]').click();
+  });
+</script>
+</body>
+</html>

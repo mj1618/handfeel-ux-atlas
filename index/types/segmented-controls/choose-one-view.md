@@ -89,7 +89,7 @@ It fills the width in equal parts, 44 px high. Three or four short words fit at 
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
 - Alternative to [Native select](https://mj1618.github.io/handfeel-ui-library/index/types/selects/system-list.md) in Selects: A styled field that opens the device's own list.
 - Alternative to [Radio button list](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/plain-list.md) in Radio groups and choice cards: Labels under a question, one line each. Click a line to select it.
-- Alternative to [Grid and list toggle](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/grid-or-list.md) in Card grids: One button switches the same items between picture cards and rows.
+- Alternative to [Section heading with tabs](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/heading-with-tabs.md) in Section and card headings: Tabs stand beside the title and switch what the section below shows.
 
 ## Tested by agents, not by people
 

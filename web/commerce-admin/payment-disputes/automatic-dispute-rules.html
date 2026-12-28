@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic dispute responses with rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+section > .ui-heading { margin-bottom: var(--sp-2); }
+.rule { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3) var(--sp-4); padding: var(--sp-4) 0; border-top: 1px solid var(--line); align-items: start; }
+.rule:last-of-type { border-bottom: 1px solid var(--line); }
+.rule .s { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); line-height: 1.9; }
+.rule .ui-control { width: 110px; } .rule .ui-switch { margin-top: 6px; }
+.rule .r { grid-column: 2; font-size: var(--fs-13); color: var(--text-muted); }
+.job { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); padding: var(--sp-4) 0; border-top: 1px solid var(--line); align-items: center; }
+.job:last-child { border-bottom: 1px solid var(--line); }
+.job .w { display: grid; gap: 2px; }
+@media (max-width: 640px) { .job { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow" style="max-width:840px">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Automatic answers</h1></div><p class="ui-pagehead__lead">Clear disputes are answered for you. You can step in until the moment they go out.</p></header>
+  <div id="top"></div>
+  <section aria-labelledby="qh"><div class="ui-heading"><h2 id="qh">Next up</h2></div><div id="jobs"></div></section>
+  <section aria-labelledby="rh"><div class="ui-heading"><h2 id="rh">Rules, the first that fits counts</h2></div>
+    <div class="rule"><input class="ui-switch" type="checkbox" role="switch" id="s1" aria-label="Accept small disputes" checked><div class="s"><span>Accept and pay back disputes under</span><span class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lim" inputmode="decimal" value="30.00" aria-label="Accept disputes under this amount"></span></div><p class="r" id="r1"></p></div>
+    <div class="rule"><input class="ui-switch" type="checkbox" role="switch" id="s2" aria-label="Answer when the proof is complete" checked><div class="s"><span>Send the prepared answer when the order has</span><span class="ui-select ui-select--sm"><select id="need" aria-label="Proof needed"><option value="t">tracking that ends at the address</option><option value="s" selected>tracking and a signature</option></select></span></div><p class="r" id="r2"></p></div>
+    <div class="rule"><span style="width:36px;display:grid;place-items:center;padding-top:6px"><i data-ui-icon="user"></i></span><div class="s"><b>Everything else waits for you</b></div><p class="r" id="r3"></p></div>
+    <p class="ui-small ui-muted" style="padding-top:var(--sp-3)">Answers go out 24 hours before the date of the bank, small ones are accepted after 2 days. The $25.00 fee is charged either way.</p></section>
+  <section aria-labelledby="lh"><div class="ui-heading"><h2 id="lh">Done for you</h2></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Dispute</th><th>What we did</th><th>Result</th><th class="is-num">Amount</th></tr></thead><tbody id="log"></tbody></table></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="an"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Prepared answer, order 6187</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p>Ms Moreau says that two lamps did not arrive. The courier delivered them on Tuesday 15 December at 1:12 pm to 14 Rose Street, Fitzroy, and she signed.</p><dl class="ui-dl ui-dl--start"><dt>Tracking</dt><dd>3054 7718 2290, delivered</dd><dt>Signature</dt><dd>D Moreau</dd><dt>Address</dt><dd>Same as the card address</dd><dt>Receipt</dt><dd>$318.40, 9 December</dd></dl><p class="ui-small ui-muted">Made only from what is in the order. Nothing is guessed.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="me">I will do it myself</button><button class="ui-btn ui-btn--primary" data-ui-close="now">Send it now</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, m = ui.money;
+let Q = [{ id: 'a', no: 6187, who: 'Daniela Moreau', amt: 318.4, why: 'did not arrive', sig: 1, trk: 1, when: 'Wednesday 30 December, 5 pm', due: 'Thu 31 Dec' }, { id: 'c', no: 6203, who: 'Okafor and Daughters', amt: 1245, why: 'not as described', due: 'Wed 6 Jan' }, { id: 'd', no: 6190, who: 'Leon Petrakis', amt: 96, why: 'did not arrive', trk: 1, when: 'Friday 8 January, 5 pm', due: 'Sat 9 Jan' }, { id: 'b', no: 6249, who: 'Sofia Brandt', amt: 24.5, why: 'did not make this payment', when: 'Wednesday 30 December, 9 am', due: 'Mon 11 Jan' }];
+if (S === 'nothing-waiting') Q = [];
+if (S === 'rules-off') { $('s1').checked = $('s2').checked = false; }
+if (S === 'wide-rules') { $('lim').value = '100.00'; $('need').value = 't'; }
+const PAST = [['s', 18.9], ['s', 24], ['t', 22.5], ['x', 29], ['s', 64], ['s', 189], ['s', 540], ['s', 311], ['t', 72.4], ['t', 96.5], ['x', 412], ['x', 233], ['x', 1245]];
+const lim = () => { const t = $('lim').value.replace(/[$,\s]/g, ''); return /^\d+(\.\d{0,2})?$/.test(t) ? +t : NaN; };
+const rule = (a, p) => $('s1').checked && a < lim() ? 'accept' : $('s2').checked && (p === 's' || (p === 't' && $('need').value === 't')) ? 'answer' : 'you';
+const job = q => q.own ? 'you' : rule(q.amt, q.sig ? 's' : q.trk ? 't' : 'x');
+function jobs() {
+  const order = { answer: 0, accept: 0, you: 1 };
+  $('jobs').innerHTML = Q.length ? Q.map(q => [q, job(q)]).sort((a, b) => order[b[1]] - order[a[1]]).map(([q, k]) => `<div class="job"><div class="w"><p><b>${q.who}</b>, ${m(q.amt)} <span class="ui-muted">${q.why}</span></p><p>${k === 'you' ? `<span class="ui-badge ui-badge--accent">Waits for you</span> Answer by ${q.due}, 5 pm` : k === 'answer' ? `Prepared answer goes out ${q.when || q.due}` : `Accepted and paid back Wednesday 30 December, 9 am`}</p></div><div class="ui-row">${k === 'you' ? `<button class="ui-btn ui-btn--sm" data-do="open" data-id="${q.id}">Answer</button>` : k === 'answer' && q.id === 'a' ? `<button class="ui-btn ui-btn--sm" data-do="see" data-id="${q.id}">Read the answer</button>` : `<button class="ui-btn ui-btn--sm" data-do="own" data-id="${q.id}">${k === 'accept' ? 'Do not accept' : 'I will do it myself'}</button>`}</div></div>`).join('') : `<p class="ui-muted">No open disputes. New ones show up here, with what will happen and when.</p>`;
+}
+function calc() {
+  if (isNaN(lim())) { $('r1').innerHTML = `<span class="ui-error">${ui.icon('alert', 'sm')}<span>Use an amount, such as 30.00</span></span>`; $('lim').setAttribute('aria-invalid', 'true'); return; }
+  $('lim').removeAttribute('aria-invalid');
+  const n = { accept: [0, 0], answer: [0, 0], you: [0, 0] }; PAST.forEach(p => { const k = n[rule(p[1], p[0])]; k[0]++; k[1] += p[1]; });
+  const w = k => n[k][0] === 1 ? '1 dispute' : n[k][0] + ' disputes';
+  $('r1').textContent = $('s1').checked ? `In the last 12 months: ${w('accept')}, ${m(n.accept[1])} paid back` : 'Off';
+  $('r2').textContent = $('s2').checked ? `In the last 12 months: ${w('answer')}, ${m(n.answer[1])} at stake` : 'Off';
+  $('r3').textContent = `In the last 12 months: ${w('you')}`;
+  $('top').innerHTML = !$('s1').checked && !$('s2').checked ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Nothing is answered for you</p><p>If you miss a date, the money goes back to the customer.</p></div></div>` : '';
+  jobs();
+}
+[$('s1'), $('s2'), $('need')].forEach(e => e.addEventListener('change', () => { calc(); ui.toast('Saved. Open disputes follow the new rule', { replace: true }); }));
+$('lim').addEventListener('input', calc);
+$('lim').addEventListener('change', () => { if (!isNaN(lim())) { ui.write($('lim'), m(lim(), '')); ui.toast('Saved. Open disputes follow the new rule', { replace: true }); } });
+const own = q => { q.own = true; jobs(); const b = $('jobs').querySelector(`[data-id=${q.id}]`); if (b) b.focus(); ui.toast(`Order ${q.no} now waits for you, until ${q.due}`, { action: 'Undo', onAction() { q.own = false; jobs(); } }); };
+$('jobs').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const q = Q.find(x => x.id === b.dataset.id); ({ open: () => ui.toast('This opens the proof list for order ' + q.no), see: () => ui.open('an', b), own: () => own(q) })[b.dataset.do](); });
+$('an').addEventListener('close', () => { const v = $('an').returnValue, q = Q.find(x => x.id === 'a'); $('an').returnValue = ''; if (!q) return; if (v === 'me') own(q); if (v === 'now') { Q = Q.filter(x => x !== q); L.unshift(['Daniela Moreau, 6187', 'You sent the prepared answer, today', 'With the bank', 318.4]); log(); jobs(); ui.toast('Answer sent to the bank', { kind: 'good' }); } });
+const L = [['Marguerite van der Westhuizen-Achterberg, 6097', 'Sent the answer on 11 Dec', 'With the bank', 189], ['Sofia Brandt, 5862', 'Accepted on 2 Dec', 'Paid back', 18.9], ['Hana Sugimoto, 5921', 'Sent the answer on 20 Sep', 'Won', 540]];
+const log = () => $('log').innerHTML = L.map(l => `<tr><td data-m="title" style="white-space:normal">${l[0]}</td><td data-m="meta">${l[1]}</td><td data-m="status">${l[2]}</td><td class="is-num" data-m="end">${m(l[3])}</td></tr>`).join('');
+log(); calc();
+if (S === 'answer-open') addEventListener('load', () => ui.open('an', $('jobs').querySelector('[data-do=see]')));
+</script>
+</body>
+</html>

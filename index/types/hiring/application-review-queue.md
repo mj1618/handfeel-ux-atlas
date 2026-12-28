@@ -94,3 +94,4 @@ The application first, the points below it, and the three buttons fixed at the b
 - [Anonymous answer review](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/anonymous-answer-review.md): Everyone’s answers to one question under each other, without names, each scored 1 to 5.
 - [Candidate pipeline board](https://mj1618.github.io/handfeel-ui-library/index/types/hiring/candidate-pipeline-board.md): A column for each stage; moving a card also decides what the candidate is told.
 - [Weighted scoring comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/weighted-scoring.md) in Comparisons: Say how much each point matters, and the list sorts itself by score.
+- Alternative to [Manual ID review](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/manual-id-review.md) in Identity verification (ID and selfie): For your team: ID, selfie and typed details side by side, with differences marked.

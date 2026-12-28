@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlap: one job, two people</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Two colours and one seam. Whatever crosses the seam changes colour. The seam stands where the week is divided. */
+  @property --seam { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+  :root { color-scheme: light; --green: #00503a; --pink: #ffb4c6; --edge: clamp(20px, 3.75vw, 72px);
+    --geo: Futura, "Futura PT", Jost, "Century Gothic", "URW Gothic", "Avenir Next", "Trebuchet MS", "DejaVu Sans", sans-serif; }
+  html { background: var(--green); } body { margin: 0; background: var(--pink); color: var(--green); font: 500 18px/27px var(--geo); overflow-x: clip; }
+  h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } ul { list-style: none; }
+  a { color: inherit; } button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+  .page { --seam: 50%; transition: --seam .7s cubic-bezier(.7, 0, .2, 1); position: relative; }
+  .page[data-days="2"] { --seam: 40%; } .page[data-days="3"] { --seam: 60%; }
+  .split { background: linear-gradient(90deg, var(--green) var(--seam), var(--pink) var(--seam)); }
+  .split--swap { background: linear-gradient(90deg, var(--pink) var(--seam), var(--green) var(--seam)); }
+  /* text that may lie across the seam */
+  .cross { color: transparent; background: linear-gradient(90deg, var(--pink) var(--seam), var(--green) var(--seam)); -webkit-background-clip: text; background-clip: text; }
+  .split--swap .cross { background-image: linear-gradient(90deg, var(--green) var(--seam), var(--pink) var(--seam)); }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 0; }
+  .skip { position: absolute; left: 12px; top: -80px; background: var(--pink); color: var(--green); padding: 12px 18px; z-index: 9; } .skip:focus { top: 12px; }
+
+  .hero { min-height: max(760px, 100svh); display: grid; grid-template-rows: auto auto 1fr auto; position: relative; overflow: hidden; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px var(--edge) 0; }
+  .logo { color: var(--pink); text-decoration: none; font-weight: 700; font-size: 25px; letter-spacing: -.02em; display: flex; gap: 11px; align-items: center; min-height: 44px; } .logo svg { width: 42px; }
+  nav { display: flex; gap: 30px; font-size: 16px; } nav a { text-decoration: none; padding: 10px 0; } nav a:hover, .more:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+  h1 { font-size: clamp(56px, 7.15vw, 124px); line-height: 1; font-weight: 700; letter-spacing: -.045em; text-align: center; padding: clamp(18px, 2.6vw, 44px) 0 .16em; }
+  .stage { position: relative; min-height: 500px; }
+  .duo { position: absolute; left: var(--seam); bottom: 0; height: 100%; aspect-ratio: 400 / 560; transform: translateX(-50%); display: block; }
+  .duo .l { --f: var(--pink); --b: var(--green); } .duo .r { --f: var(--green); --b: var(--pink); }
+  .f { fill: var(--f); } .b { fill: var(--b); } .sf { stroke: var(--f); fill: none; } .sb { stroke: var(--b); fill: none; }
+  .say { position: absolute; left: var(--edge); bottom: 40px; width: min(272px, 21.5vw); color: var(--pink); }
+  .say p { font-size: 20px; line-height: 29px; } .say .proof { font-size: 16px; line-height: 24px; margin-top: 20px; padding-top: 16px; border-top: 3px solid; } .proof b { display: block; font-size: 46px; line-height: 50px; letter-spacing: -.04em; }
+  .ask { position: absolute; right: var(--edge); bottom: 36px; width: min(290px, 19.6vw); }
+  .ask legend, .ask label.t { font-size: 16px; line-height: 22px; font-weight: 700; padding: 0; margin-bottom: 6px; display: block; }
+  .days { display: grid; grid-template-columns: repeat(3, 1fr); border: 3px solid var(--green); margin-bottom: 16px; position: relative; }
+  .days label { position: relative; text-align: center; padding: 8px 2px 9px; line-height: 26px; cursor: pointer; font-weight: 700; font-size: 20px; } .days label + label { border-left: 3px solid var(--green); }
+  .days input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+  .days label:has(:checked) { background: var(--green); color: var(--pink); } .days label:has(:focus-visible) { outline: 3px solid var(--green); outline-offset: 5px; }
+  .in { display: block; width: 100%; box-sizing: border-box; border: 0; border-bottom: 3px solid var(--green); background: none; padding: 5px 0 7px; font-size: 19px; line-height: 28px; border-radius: 0; margin-bottom: 14px; } .in::placeholder { color: var(--green); opacity: .82; }
+  .in:focus { outline: 3px solid var(--green); outline-offset: 3px; } .in[aria-invalid="true"] { border-bottom-width: 8px; margin-bottom: 4px; }
+  .err { font-size: 16px; line-height: 22px; font-weight: 700; margin-bottom: 12px; display: flex; gap: 8px; } .err::before { content: "!"; flex: none; width: 22px; height: 22px; background: var(--green); color: var(--pink); text-align: center; border-radius: 50%; } .err[hidden] { display: none; }
+  .go { display: block; width: 100%; min-height: 56px; border: 3px solid var(--green); background: var(--green); color: var(--pink); font-weight: 700; font-size: 19px; cursor: pointer; padding: 8px 14px; margin-top: 18px; } .go:hover { background: var(--pink); color: var(--green); } .go:active { transform: translateY(2px); }
+  .done h2 { font-size: 34px; line-height: 37px; letter-spacing: -.035em; } .done p { margin-top: 12px; } .more { background: none; border: 0; padding: 10px 0; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; cursor: pointer; margin-top: 6px; }
+  /* five days, each a fifth of the page: the seam always meets the week where it is divided */
+  .week { display: grid; grid-template-columns: repeat(5, 1fr); font-weight: 700; font-size: 17px; line-height: 60px; text-align: center; position: relative; }
+  .weekline { height: 3px; background: linear-gradient(90deg, var(--pink) var(--seam), var(--green) var(--seam)); }
+
+  .next { position: relative; padding: clamp(56px, 6.6vw, 112px) 0 clamp(64px, 7.5vw, 120px); }
+  .next h2 { font-size: clamp(38px, 5.1vw, 88px); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; text-align: center; padding: 0 20px .16em; }
+  .lists { display: grid; grid-template-columns: var(--seam) 1fr; margin-top: clamp(26px, 3.4vw, 60px); }
+  .lists ul { padding: 0 var(--edge); } .lists ul + ul { color: var(--pink); } .lists ul:first-child { text-align: right; }
+  .lists li { border-top: 3px solid; padding: 15px 0 21px; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.3; font-weight: 700; } .lists span { display: block; font-size: 17px; line-height: 25px; font-weight: 500; margin-top: 3px; }
+
+  @media (max-width: 1020px) {
+    .hero { min-height: 0; display: block; background: linear-gradient(90deg, var(--green) var(--seam), var(--pink) var(--seam)); }
+    nav a:not(:last-child) { display: none; } nav { font-size: 17px; }
+    h1 { font-size: clamp(56px, 18.4vw, 150px); line-height: .94; padding-top: 22px; } h1 span { display: block; }
+    .stage { min-height: 0; display: flex; flex-direction: column; } .duo { position: relative; height: auto; width: min(82vw, 460px); }
+    .ask, .say { position: static; width: auto; padding: 28px var(--edge) 32px; } .ask { background: var(--pink); order: 1; } .say { background: var(--green); order: 2; }
+    .ask > *, .say > * { max-width: 560px; margin-left: auto; margin-right: auto; }
+    .week { order: 0; line-height: 50px; font-size: 16px; }
+    .lists { display: block; } .next.split--swap { background: linear-gradient(90deg, var(--pink) var(--seam), var(--green) var(--seam)); padding-bottom: 0; } .next h2 { font-size: clamp(40px, 11vw, 80px); }
+    .lists ul { padding: 28px var(--edge) 22px; background: var(--pink); } .lists ul:first-child { text-align: left; } .lists ul + ul { background: var(--green); }
+  }
+  @media (min-width: 1021px) { .mweek { display: none; } } @media (max-width: 1020px) { .dweek { display: none; } }
+  @media (prefers-reduced-motion: no-preference) { .lid { animation: blink 6s infinite; } .r .lid { animation-delay: .9s; } @keyframes blink { 0%, 95%, 100% { transform: scaleY(0); } 97% { transform: scaleY(1); } } }
+  @media (prefers-reduced-motion: reduce) { .page { transition: none; } } .lid { transform-box: fill-box; transform-origin: top; transform: scaleY(0); }
+  @media (forced-colors: active) { .cross { color: CanvasText; background: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#ask">Go to the form</a>
+<div class="page" id="page" data-days="2.5">
+<section class="hero split">
+  <header>
+    <a class="logo" href="#top" aria-label="Overlap, home"><svg viewBox="0 0 42 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#ffb4c6"/><circle cx="28" cy="14" r="12.500" fill="none" stroke="#ffb4c6" stroke-width="3"/><path d="M21 1.900a14 14 0 0 1 0 24.200 14 14 0 0 1 0-24.200z" fill="#00503a"/></svg>Overlap</a>
+    <nav aria-label="Main"><a href="#next">How it works</a><a href="#next">For employers</a><a href="#ask">Find a match</a></nav>
+  </header>
+  <h1 class="cross" id="top"><span>One job, </span><span>two people.</span></h1>
+  <main class="stage">
+    <svg class="duo" viewBox="0 0 400 560" role="img" aria-label="One portrait made of two people: the left half has combed hair and glasses, the right half has curls and an earring. They hold one mug.">
+      <defs>
+        <clipPath id="L"><path d="M0 0h200.300v560H0z"/></clipPath><clipPath id="R"><path d="M199.700 0H400v560H199.700z"/></clipPath>
+        <clipPath id="hairL"><path d="M200 22C128 14 88 62 90 128c0 26 4 44 9 60l12-4c2-34 8-58 22-74 20 6 48 2 67-10z"/></clipPath>
+        <clipPath id="coat"><path d="M0 560c0-104 20-150 72-170l78-30 50 60 50-60 78 30c52 20 72 66 72 170z"/></clipPath>
+      </defs>
+      <g clip-path="url(#L)"><g class="l">
+        <g clip-path="url(#coat)"><path class="f" d="M0 330h200v230H0z"/><g class="sb" stroke-width="5"><path d="M8 330v240M26 330v240M44 330v240M62 330v240M80 330v240M98 330v240M116 330v240M134 330v240M152 330v240M170 330v240M188 330v240"/></g>
+          <path class="b" d="M150 352l-26 26 14 34-22 8 84 140V420z"/><path class="f" d="M150 360l50 62v138l-70-134 22-8-14-36z"/><path class="b" d="M200 420l-15 14 9 22-16 104h22z"/></g>
+        <path class="f" d="M158 290h42v132l-46-56z"/><path class="b" d="M158 318c14 12 28 17 42 18v9c-16 0-31-5-42-14z"/>
+        <path class="f" d="M103 186c-13-6-22 2-20 20 2 20 12 34 24 32z"/><path class="f" d="M200 70c-66 0-96 40-96 108 0 78 34 146 96 146z"/>
+        <g clip-path="url(#hairL)"><path class="f" d="M80 0h130v200H80z"/><g class="sb" stroke-width="6"><path d="M206 30c-60-4-112 26-112 170M206 43c-54-4-99 24-101 150M206 56c-48-4-86 18-94 120M206 69c-40-2-70 10-88 60M206 82c-30 0-52 4-74 28M206 17c-70-6-124 34-124 150"/></g></g>
+        <path class="sb" stroke-width="9" d="M124 160c12-10 32-12 48-5"/><circle class="sb" cx="151" cy="194" r="29" stroke-width="7"/><path class="sb" stroke-width="7" d="M180 190c6-6 13-8 21-8M122 190l-20-5"/>
+        <circle class="b" cx="152" cy="195" r="10"/><path class="f lid" d="M136 182h32v26h-32z"/>
+        <path class="sb" stroke-width="7" d="M200 236h-13c-8 0-11-7-6-13" stroke-linecap="round"/><path class="sb" stroke-width="7" stroke-linecap="round" d="M204 277c-20 1-34-3-46-13"/>
+        <path class="b" d="M200 248c-18-4-36 0-46 12 14 4 32 2 46-1z"/>
+      </g></g>
+      <g clip-path="url(#R)"><g class="r">
+        <g class="f"><circle cx="212" cy="46" r="40"/><circle cx="258" cy="52" r="38"/><circle cx="298" cy="84" r="38"/><circle cx="322" cy="128" r="38"/><circle cx="332" cy="176" r="37"/><circle cx="328" cy="224" r="36"/></g>
+        <g class="sb" stroke-width="5.500"><g id="cu"><circle cx="212" cy="46" r="29"/><circle cx="212" cy="46" r="17"/><circle cx="212" cy="46" r="5"/></g><use href="#cu" x="46" y="6"/><use href="#cu" x="86" y="38"/><use href="#cu" x="110" y="82"/><use href="#cu" x="120" y="130"/><use href="#cu" x="116" y="178"/></g>
+        <g clip-path="url(#coat)"><path class="f" d="M200 330h200v230H200z"/><path class="sb" stroke-width="13" d="M190 432c60 0 120-16 220-10M190 462c60 0 130-16 220-8M190 492c60 0 130-14 220-6M190 522c60 0 130-12 220-4M190 552c60 0 130-10 220-2M250 402c40-2 90-10 150-8"/></g>
+        <path class="b" d="M200 280h50v92l-50 50z"/><path class="f" d="M200 290h42v74l-42 36z"/><path class="b" d="M200 336c16-1 30-6 42-18v13c-12 8-26 13-42 14z"/>
+        <path class="f" d="M196 352c20 0 42-6 58-16l8 40c-18 14-42 22-66 22z"/><path class="sb" stroke-width="5" d="M196 352c20 0 42-6 58-16M212 354l3 42M228 351l5 42M243 345l7 40"/>
+        <path class="b" d="M200 64c72 0 102 44 102 114 0 82-38 152-102 152z"/><path class="f" d="M200 74c64 0 95 40 95 104 0 76-34 146-95 146z"/>
+        <path class="b" d="M200 66c50 2 92 32 96 92-18-10-30-24-38-42-14 16-34 22-58 20z"/><path class="f" d="M200 66c46 2 84 26 92 74-12-8-22-20-30-38-14 16-36 24-62 23z"/>
+        <circle class="sf" cx="299" cy="284" r="19" stroke-width="7"/><path class="f" d="M291 190c14-8 24 0 22 18-2 20-12 34-26 32z"/><path class="sb" stroke-width="4" d="M299 202c-8 4-9 14-5 22"/>
+        <path class="sb" stroke-width="8" d="M224 160c14-14 36-14 52-2"/><path class="b" d="M222 198c12-20 40-22 56 0-14 14-40 16-56 0z"/><circle class="f" cx="250" cy="195" r="11"/><path class="f lid" d="M220 178h60v30h-60z"/><path class="sb" stroke-width="5" d="M220 198c14-22 44-22 60 0l10-6M272 184l8-8"/>
+        <path class="b" d="M200 256c10-6 14-6 20-2 10 6 18 8 28 12-12 18-28 26-48 26z"/><path class="sf" stroke-width="4" d="M200 271c16 2 32 0 48-5"/>
+      </g></g>
+      <!-- one mug, two hands -->
+      <g clip-path="url(#L)"><g class="l"><path class="b" d="M118 462c0-34 164-34 164 0v104H118z"/><path class="sf" stroke-width="6" d="M130 462c0 22 140 22 140 0v106H130z"/><ellipse class="sf" stroke-width="6" cx="200" cy="462" rx="70" ry="16"/><ellipse class="f" cx="200" cy="465" rx="57" ry="7"/><g class="f" stroke="#00503a" stroke-width="6"><rect x="88" y="488" width="82" height="25" rx="12.500"/><rect x="84" y="510" width="94" height="25" rx="12.500"/><rect x="88" y="532" width="86" height="25" rx="12.500"/></g></g></g>
+      <g clip-path="url(#R)"><g class="r"><path class="b" d="M118 462c0-34 164-34 164 0v104H118z"/><path class="sf" stroke-width="6" d="M130 462c0 22 140 22 140 0v106H130z"/><ellipse class="sf" stroke-width="6" cx="200" cy="462" rx="70" ry="16"/><ellipse class="f" cx="200" cy="465" rx="57" ry="7"/><g class="f" stroke="#ffb4c6" stroke-width="6"><rect x="230" y="488" width="82" height="25" rx="12.500"/><rect x="222" y="510" width="94" height="25" rx="12.500"/><rect x="226" y="532" width="86" height="25" rx="12.500"/></g></g></g>
+      </svg>
+    <div class="mweek"><div class="weekline"></div><div class="week cross" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div></div>
+    <div class="say">
+      <p>Overlap finds the other half of a full-time job, so you both get a career and a week.</p>
+      <p class="proof"><b>9 in 10</b> pairs still share the job a year later.</p>
+    </div>
+    <div class="ask" id="ask">
+      <form id="form" novalidate>
+        <fieldset><legend>Days you want to work</legend>
+          <div class="days"><label><input type="radio" name="days" value="2">2</label><label><input type="radio" name="days" value="2.5" checked>2½</label><label><input type="radio" name="days" value="3">3</label></div></fieldset>
+        <label class="t" for="role">Your work</label><input class="in" id="role" name="role" autocomplete="organization-title" placeholder="Accounts manager" aria-describedby="role-e"><p class="err" id="role-e" hidden></p>
+        <label class="t" for="mail">Email</label><input class="in" id="mail" name="mail" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="mail-e"><p class="err" id="mail-e" hidden></p>
+        <button class="go">Find my other half</button>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden><h2>Half of it is settled.</h2><p id="doneText"></p><button class="more" type="button" id="again">Change my days</button></div>
+    </div>
+  </main>
+  <div class="dweek"><div class="weekline"></div><div class="week cross" aria-hidden="true"><span>Monday</span><span>Tuesday</span><span>Wednesday</span><span>Thursday</span><span>Friday</span></div></div>
+</section>
+<section class="next split--swap" id="next" aria-labelledby="nh">
+  <h2 class="cross" id="nh">Some things halve. Some double.</h2>
+  <div class="lists">
+    <ul><li>One salary<span>Paid by the day, with leave and super in step.</span></li><li>One inbox<span>Shared, so a customer never hears “I only work Tuesdays”.</span></li><li>One Wednesday<span>The handover, an hour together, is part of the job.</span></li></ul>
+    <ul><li>Two heads<span>On the problem that beat one of them on Monday.</span></li><li>Two sets of holidays<span>Somebody who knows the work is nearly always in.</span></li><li>Two careers<span>Both names on the door, both in line for the next one.</span></li></ul>
+  </div>
+</section>
+</div>
+<script>
+  const $ = (s) => document.querySelector(s), page = $('#page'), form = $('#form');
+  const pick = (d) => { page.dataset.days = d; form.days.value = d; };
+  const err = (id, t) => { const e = $('#' + id + '-e'); e.textContent = t; e.hidden = !t; $('#' + id).setAttribute('aria-invalid', !!t); return t ? $('#' + id) : null; };
+  const check = () => [err('role', form.role.value.trim() ? '' : 'Tell us the work you do.'), err('mail', /^\S+@\S+\.\S+$/.test(form.mail.value.trim()) ? '' : 'We need an email like you@example.com.')].find(Boolean);
+  const finish = (focus) => {
+    const d = form.days.value, other = { 2: 'Wednesday to Friday', 2.5: 'the second half of the week', 3: 'Thursday and Friday' }[d];
+    $('#doneText').textContent = `We are looking for somebody in your line of work (${form.role.value.trim()}) who wants ${other}. The first name goes to ${form.mail.value.trim()} within a week.`;
+    form.hidden = true; $('#done').hidden = false; if (focus) $('#done').focus();
+  };
+  form.addEventListener('change', (e) => { if (e.target.name === 'days') pick(e.target.value); });
+  form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') err(e.target.id, ''); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const bad = check(); bad ? bad.focus() : finish(true); });
+  $('#again').addEventListener('click', () => { form.hidden = false; $('#done').hidden = true; form.querySelector(':checked').focus(); });
+  document.addEventListener('ui:state', () => { const s = ui.state;
+    form.hidden = false; $('#done').hidden = true; err('role', ''); err('mail', ''); pick(s === 'three-days' ? '3' : '2.5');
+    if (s === 'error') { form.role.value = 'Payroll officer'; form.mail.value = 'imogen@'; check(); }
+    if (s === 'done') { form.role.value = 'Payroll officer'; form.mail.value = 'imogen@example.com'; finish(); }
+  });
+</script>
+</body>
+</html>

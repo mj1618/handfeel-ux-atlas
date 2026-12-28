@@ -110,6 +110,7 @@ One column, places up to 48 px wide and 56 px high, number keyboard. The system 
 - [Magic link sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md) in Sign-in: No password: we email a link and a code that sign you in.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
 - [Email code verification](https://mj1618.github.io/handfeel-ui-library/index/types/connect-and-verify/email-code.md) in Connecting and verifying domains, banks and email: We email a 6-digit code to the address, and you type it here.
+- Alternative to [Guest order lookup](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/guest-order-lookup.md) in Order detail pages: Type order number and email, then a code from the email. The order opens without an account.
 - Alternative to [Password reset by code](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery/code-on-the-same-page.md) in Password reset and session timeout: Type a six-digit code and a new password without leaving the page.
 
 ## Tested by agents, not by people

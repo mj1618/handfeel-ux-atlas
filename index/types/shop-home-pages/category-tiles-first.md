@@ -90,6 +90,7 @@ Tiles become compact, two across and 92 px high, with the picture at the right e
 - [All products grid](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-pages/all-products-on-the-front-page.md): The whole shop as one grid with prices; pressing a category filters it.
 - [Mega menu](https://mj1618.github.io/handfeel-ui-library/index/types/navbars/wide-panel.md) in Navbars: Click Products and a wide panel shows every product group in columns.
 - Alternative to [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+- Alternative to [Promotion tiles](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/promotion-tiles.md) in Promotion and sale sections: Two to five offers side by side, each tile with its own words and picture.
 
 ## Tested by agents, not by people
 

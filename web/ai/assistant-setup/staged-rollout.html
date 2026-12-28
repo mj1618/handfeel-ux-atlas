@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staged rollout</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.ui-link { min-height: 24px; padding-block: 2px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .top .btns { margin-left: auto; }
+.q { align-self: flex-end; max-width: 86%; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: var(--surface-2); line-height: 20px; overflow-wrap: anywhere; }
+.a { max-width: 94%; line-height: 21px; overflow-wrap: anywhere; } .a .fine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 4px; }
+/* ---- this option ---- */
+main { max-width: 880px; margin: 0 auto; padding: 24px 32px 40px; display: grid; gap: 24px; }
+.stages { display: grid; } .stage { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 16px; padding-bottom: 20px; } .stage:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 26px; bottom: 2px; width: 2px; background: var(--line); } .stage.is-done:not(:last-child)::before { background: var(--accent); }
+.dot { width: 24px; height: 24px; border: 2px solid var(--line-field); border-radius: 50%; display: grid; place-items: center; background: var(--surface); } .is-done .dot { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .is-now .dot { border-color: var(--accent); } .is-now .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); } .is-stop .dot { border-color: var(--bad); } .is-stop .dot::after { background: var(--bad); }
+.stage__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; min-height: 24px; } .stage h2 { line-height: 24px; } .open { margin-top: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 20px; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .nums { width: 100%; border-collapse: collapse; line-height: 20px; } .nums th { font-weight: var(--fw-regular); color: var(--text-muted); text-align: right; font-size: var(--fs-13); padding: 0 0 6px 12px; } .nums th:first-child, .nums tbody th { text-align: left; padding-left: 0; } .nums tbody th { color: var(--text); font-size: var(--fs-14); } .nums td { text-align: right; font-variant-numeric: tabular-nums; padding-left: 12px; white-space: nowrap; } .nums tbody tr > * { border-top: 1px solid var(--line); padding-block: 9px; } .nums td b { font-weight: var(--fw-strong); }
+.limit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; line-height: 24px; } .limit .ui-input { width: 72px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .acts .ui-btn--ghost { margin-left: auto; }
+#alert:empty { display: none; }
+@media (max-width: 640px) { main { padding: 16px; } .stage { gap: 0 12px; } .open { margin-left: -36px; padding: 16px; } .stage .open { background: var(--surface); position: relative; } .acts .ui-btn { flex: 1 1 100%; } .acts .ui-btn--ghost { margin-left: 0; } .share .ui-segment { width: 100%; } .share .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div><h1>Release version 7</h1><p class="fine" id="sub"></p></div><div class="btns"><button class="ui-btn" id="vers" data-ui-dialog="hist"><i data-ui-icon="history"></i>Versions</button></div></header>
+  <div id="alert" role="status"></div>
+  <ol class="stages" id="stages"></ol>
+</main>
+<dialog class="ui-dialog" id="back"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Go back to version 6 for everybody?</h2></div><div class="ui-dialog__body"><p>Customers get version 6 at once, also in chats that are open now. Version 7 stays as a draft with its results.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep version 7</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Go back to version 6</button></div></dialog>
+<dialog class="ui-dialog" id="hist"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Versions</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-list ui-list--flush"><li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>Version 7</span><small>28 December, Malik Osei. Answers about returns and warranty, looks up orders.</small></span></li><li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>Version 6</span><small>9 December, Imogen Kerr. Trade prices for 2027.</small></span></li><li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>Version 5</span><small>14 November, Imogen Kerr. First version for customers.</small></span></li></ul></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, calm ? Math.min(ms, 150) : ms));
+/* ---- this option ---- */
+/* at: which stage is open. pct: share of the website chats. The numbers grow with the share. */
+let at = 2, pct = 10, stopped = '', limit = 35; const s = ui.state;
+if (innerWidth <= 640) document.documentElement.dataset.uiToasts = 'top';
+const STAGES = [['Test with past questions', '47 of 50 answers good'], ['Your team only', '12 people asked 86 questions in 4 days'], ['Part of the website chats', ''], ['All website chats', ''], ['Email too', '']];
+const LATER = ['', '', 'Starts with 1 chat in 10', 'Version 6 is then only kept to go back to', 'Drafts replies first, a person sends them'];
+const RES = () => stopped === 'limit' ? [['Chats so far', '212', '1,904'], ['Solved without a person', '52%', '61%'], ['Passed to a person', '<b>38%</b>', '31%'], ['Rated poor', '9%', '6%']] : [['Chats so far', { 10: '212', 25: '530', 50: '1,058' }[pct] ?? '2,116', { 10: '1,904', 25: '1,586', 50: '1,058' }[pct] ?? '0'], ['Solved without a person', '68%', '61%'], ['Passed to a person', '24%', '31%'], ['Rated poor', '4%', '6%']];
+const table = () => `<table class="nums"><thead><tr><th scope="col">Since Thursday</th><th scope="col">Version 7</th><th scope="col">Version 6</th></tr></thead><tbody>${RES().map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table>`;
+const limits = () => `<div class="limit"><label for="lim">Stop by itself when it passes more than</label><input class="ui-input ui-input--num" id="lim" inputmode="numeric" value="${limit}" aria-describedby="lim-e"><span>% to a person</span></div><p class="ui-error" id="lim-e" hidden>${icon('alert', 'sm')}<span>Write a number from 1 to 100</span></p>`;
+const panel = (i) => { const go = (t) => `<button class="ui-btn ui-btn--primary" data-next>${t}</button>`, back = '<button class="ui-btn ui-btn--ghost" data-ui-dialog="back">Go back to version 6</button>';
+  if (i === 2) return `<div class="open"><div class="share"><b id="sh">Version 7 answers</b><span class="ui-segment" id="pct" role="group" aria-labelledby="sh">${[10, 25, 50].map((p) => `<button aria-pressed="${p === pct}" data-value="${p}">${p}%</button>`).join('')}</span><span class="ui-muted">of new chats</span></div>${table()}<div>${limits()}</div><div class="acts">${stopped ? '<button class="ui-btn ui-btn--primary" data-resume>Start again at 10%</button>' : go('Release to all website chats') + '<button class="ui-btn" data-pause>Pause</button>'}${back}</div></div>`;
+  if (i === 3) return `<div class="open">${table()}<div>${limits()}</div><div class="acts">${stopped ? '<button class="ui-btn ui-btn--primary" data-resume>Start again at 10%</button>' : go('Add email') + '<button class="ui-btn" data-pause>Pause</button>'}${back}</div></div>`;
+  return `<div class="open"><p>It writes a draft under each support email. A person reads it and sends it.</p><div class="acts"><button class="ui-btn" data-end>Stop drafts in email</button>${back}</div></div>`; };
+const draw = () => { $('#sub').textContent = at < 0 ? 'Version 6 answers everybody.' : stopped ? 'Version 6 answers everybody while version 7 is stopped.' : at === 2 ? `Version 7 answers ${pct} of 100 website chats. Version 6 answers the rest.` : at === 3 ? 'Version 7 answers all website chats.' : 'Version 7 answers all website chats and drafts replies to emails.';
+  $('#alert').innerHTML = at < 0 ? `<div class="ui-alert ui-alert--info">${icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">You went back to version 6</p><p>Version 7 is a draft again. Its results are kept.</p></div><button class="ui-btn ui-btn--sm" data-resume>Release version 7 again</button></div>` : stopped === 'limit' ? `<div class="ui-alert ui-alert--bad">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Version 7 stopped itself at 7:40 am</p><p>It passed 38% of chats to a person, and your limit is 35%. Most of them asked about parcels before New Year. Version 6 took over.</p></div><button class="ui-btn ui-btn--sm" data-chats>See those chats</button></div>` : stopped ? `<div class="ui-alert ui-alert--info">${icon('pause')}<div class="ui-alert__body"><p>Paused. New chats go to version 6, open ones finish with version 7.</p></div></div>` : '';
+  $('#stages').innerHTML = STAGES.map(([t, d], i) => { const st = i < at || (at < 0 && i < 2) ? 'done' : i === at ? 'now' : ''; return `<li class="stage${st ? ` is-${st}` : ''}${st === 'now' && stopped === 'limit' ? ' is-stop' : ''}" ${st === 'now' ? 'aria-current="step"' : ''}><span class="dot">${st === 'done' ? icon('check', 'sm') : ''}</span><div><div class="stage__head"><h2 tabindex="-1">${t}</h2><span class="fine">${st === 'done' ? (i === 2 ? 'Better than version 6 on every count' : i === 3 ? 'Since today' : 'Done') : st === 'now' ? (stopped ? 'Stopped' : 'Running') : ''}</span></div>${st === 'now' ? '' : `<p class="fine">${st === 'done' ? d : LATER[i] || d}</p>`}${st === 'now' ? panel(i) : ''}</div></li>`; }).join(''); };
+const focusNow = () => $('.is-now h2')?.focus();
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if ('next' in d) { const was = at; at++; draw(); focusNow(); ui.settle($('.is-now')); ui.toast(was === 2 ? 'Version 7 answers all website chats now' : 'It drafts replies to emails now', { action: 'Undo', onAction: () => { at = was; draw(); focusNow(); } }); }
+  if ('pause' in d) { stopped = 'hand'; draw(); $('[data-resume]').focus(); ui.settle($('.is-now')); } if ('resume' in d) { stopped = ''; at = 2; pct = 10; draw(); focusNow(); ui.toast('Version 7 answers 10% of new chats'); }
+  if ('end' in d) { at = 3; draw(); focusNow(); } if ('chats' in d) ui.toast('Opens the 81 chats it passed to a person'); });
+document.addEventListener('ui:change', (e) => { if (!e.target.closest('#pct')) return; const was = pct; pct = +e.detail.value; draw(); $(`#pct [data-value="${pct}"]`).focus(); if (!stopped && was !== pct) ui.toast(`Version 7 gets ${pct}% of new chats`, { action: 'Undo', onAction: () => { pct = was; draw(); } }); });
+document.addEventListener('change', (e) => { if (e.target.id !== 'lim') return; const n = +e.target.value, ok = n >= 1 && n <= 100; $('#lim-e').hidden = ok; e.target.setAttribute('aria-invalid', !ok); if (ok) { limit = Math.round(n); if (n < 24 && !stopped && at >= 2) ui.toast(`It passes 24% now, so a limit of ${limit}% stops it with the next chat`, { kind: 'warn' }); else ui.toast(`It stops by itself above ${limit}%`); } });
+$('#back').addEventListener('close', (e) => { if (e.target.returnValue === 'yes') { at = -1; stopped = ''; draw(); $('[data-resume]').focus(); } });
+if (s === 'stopped-itself') stopped = 'limit'; if (s === 'paused') stopped = 'hand'; if (s === 'everybody') at = 3; if (s === 'went-back') at = -1; draw();
+</script>
+</body>
+</html>

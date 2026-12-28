@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numbered stepper</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.box { width: 100%; max-width: 960px; margin-inline: auto; padding: var(--sp-10) var(--sp-8) var(--sp-12); }
+.live { min-width: 0; }
+.panel { max-width: 480px; margin-top: var(--sp-8); } .panel h2 { margin: 0 0 var(--sp-5); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .panel h2:focus { outline: none; }
+.panel form { display: grid; gap: var(--sp-5); } .panel form > * { min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding-top: var(--sp-1); }
+.sum { margin: 0; } .sum > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--sp-3); padding: 10px 0; border-bottom: 1px solid var(--line); } .sum dt { color: var(--text-muted); } .sum dd { margin: 0; overflow-wrap: anywhere; }
+.sum .no { color: var(--bad); }
+.forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-10); margin-top: var(--sp-12); padding-top: var(--sp-8); border-top: 1px solid var(--line); } .forms h2 { grid-column: 1 / -1; margin: 0 0 calc(-1 * var(--sp-3)); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.forms figure { margin: 0; min-width: 0; display: grid; gap: var(--sp-3); align-content: start; } .forms figure.is-wide { grid-column: 1 / -1; } .forms figcaption { order: -1; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+.ph { width: 100%; max-width: 344px; padding: var(--sp-5) var(--sp-4); border: 1px solid var(--line-press); border-radius: 20px; }
+.in { container-type: inline-size; min-width: 0; }
+@media (max-width: 720px) { .box { padding: var(--sp-6) var(--sp-4) var(--sp-10); } .panel { margin-top: var(--sp-6); } .forms { grid-template-columns: minmax(0, 1fr); } .acts .ui-btn { min-height: 44px; } .acts .ui-btn--primary { flex: 1; } }
+
+/* Numbered stepper. It looks at its own width, not the screen's. */
+.st { display: flex; margin: 0; padding: 0; list-style: none; }
+.st li { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; color: var(--text-muted); } .st li:last-child { flex: 0 1 auto; }
+.st li:not(:last-child)::after { content: ""; flex: 1 1 16px; min-width: 16px; height: 2px; margin-right: 10px; background: var(--line-press); } .st li.is-done::after { background: var(--primary) !important; }
+.st__c { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--line-field); border-radius: 50%; background: var(--surface); font-size: var(--fs-14); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.st__t { min-width: 0; line-height: 20px; overflow-wrap: anywhere; } .st__t small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.st .is-done { color: var(--text); } .st .is-done .st__c { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .st .is-now { color: var(--text); font-weight: var(--fw-strong); } .st .is-now .st__c { border-color: var(--primary); color: var(--accent); box-shadow: 0 0 0 4px var(--wash-accent); }
+.st .is-bad .st__c { border-color: var(--bad); color: var(--bad); background: var(--surface); box-shadow: none; } .st .is-bad .st__t, .st .is-bad small { color: var(--bad); }
+/* Names under the circles: more than five steps, or less than 150 px for each */
+.st.is-under li { flex: 1 1 0; flex-direction: column; align-items: flex-start; gap: 8px; } .st.is-under li::after { position: absolute; top: 15px; left: 40px; right: 8px; margin: 0; min-width: 0; } .st.is-under .st__t { padding-right: 12px; }
+@container (max-width: 639px) { .st:not(.is-phone) li { flex: 1 1 0; flex-direction: column; align-items: flex-start; gap: 8px; } .st:not(.is-phone) li::after { position: absolute; top: 15px; left: 40px; right: 8px; margin: 0; min-width: 0; } .st__t { padding-right: 12px; } }
+.st__now { display: none; margin: var(--sp-3) 0 0; justify-content: space-between; gap: var(--sp-4); } .st__now b { font-weight: var(--fw-strong); } .st__now span { color: var(--text-muted); text-align: right; } .st__now .bad { color: var(--bad); }
+@container (max-width: 519px) { .st.st li { flex: 1 1 8px; flex-direction: row; align-items: center; gap: 0; } .st.st li:last-child { flex: none; } .st.st li::after { position: static; margin: 0 4px; min-width: 4px; flex: 1 1 4px; } .st__c { width: 28px; height: 28px; font-size: var(--fs-13); } .st .is-now .st__c { box-shadow: 0 0 0 3px var(--wash-accent); }
+  .st__t { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } .st__now { display: flex; } }
+</style>
+</head>
+<body>
+<main class="box">
+  <section class="live" aria-label="Add a customer"><div id="ind"></div><div class="panel" id="panel"></div></section>
+  <section class="forms" id="forms" aria-label="Usual forms"></section>
+</main>
+<script>
+(() => {
+  /* The same task in every option: add a customer */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const F = {
+    company: { label: 'Company name', need: 'Enter the company name' }, phone: { label: 'Phone', type: 'tel', opt: true },
+    person: { label: 'Full name', need: 'Enter the name of your contact' }, email: { label: 'Email', type: 'email', need: 'Enter an email address', bad: 'Enter a whole address, such as name@company.example' },
+    other: { label: 'Deliveries go to a different address', check: true },
+    street: { label: 'Delivery address', need: 'Enter the delivery address' },
+    terms: { label: 'Payment terms', pick: ['7 days', '14 days', '30 days'] }, limit: { label: 'Credit limit', opt: true },
+    abn: { label: 'Business number', opt: true }, list: { label: 'Price list', pick: ['Standard', 'Trade', 'Wholesale'] }, notes: { label: 'Notes for the team', opt: true } };
+  const S = {
+    company: { name: 'Company', about: 'Name and phone number', ask: 'Which company is it?', fields: ['company', 'phone'] },
+    contact: { name: 'Contact', about: 'Who receives the invoices', ask: 'Who is your contact?', fields: ['person', 'email', 'other'] },
+    delivery: { name: 'Delivery', about: 'Where the goods go', ask: 'Where do deliveries go?', fields: ['street'] },
+    billing: { name: 'Billing', about: 'Payment terms and credit limit', ask: 'How do they pay?', fields: ['terms', 'limit'] },
+    tax: { name: 'Tax details', about: 'Business number', ask: 'What is their business number?', fields: ['abn'] },
+    prices: { name: 'Price list', about: 'Which prices they see', ask: 'Which prices do they get?', fields: ['list'] },
+    notes: { name: 'Notes', about: 'Anything the team should know', ask: 'Anything the team should know?', fields: ['notes'] },
+    review: { name: 'Review', about: 'Check it and add the customer', ask: 'Check the details', fields: [] } };
+  const vals = { company: 'Harbour & Finch Catering Supplies', phone: '03 5550 0142', person: 'Marguerite Osei', email: '', other: false, street: '', terms: '14 days', limit: '', abn: '', list: 'Trade', notes: '' };
+  const many = ui.state === 'many-steps';
+  const steps = () => (many ? ['company', 'contact', ...(vals.other ? ['delivery'] : []), 'tax', 'billing', 'prices', 'notes', 'review'] : ['company', 'contact', ...(vals.other ? ['delivery'] : []), 'billing', 'review']);
+  let at = { first: 'company', 'last-step': 'review', done: 'done' }[ui.state] || (many ? 'tax' : 'contact');
+  if (['last-step', 'done', 'many-steps'].includes(ui.state)) vals.email = 'accounts@harbourfinch.example';
+  const wrong = (id) => { const f = F[id], v = String(vals[id] ?? '').trim(); if (f.need && !v) return f.need; if (f.bad && !/^\S+@\S+\.\S+$/.test(v)) return f.bad; return ''; };
+  const now = () => at === 'done' ? steps().length : steps().indexOf(at);
+  const field = (id) => { const f = F[id];
+    if (f.check) return '<label class="ui-choice"><input class="ui-check" type="checkbox" id="f-' + id + '"' + (vals[id] ? ' checked' : '') + '><span>' + f.label + '</span></label>';
+    if (f.pick) return '<div class="ui-field"><label class="ui-label" for="f-' + id + '">' + f.label + '</label><span class="ui-select"><select id="f-' + id + '">' + f.pick.map((o) => '<option' + (o === vals[id] ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></span></div>';
+    return '<div class="ui-field"><label class="ui-label" for="f-' + id + '">' + f.label + (f.opt ? ' <span class="ui-label__hint">Optional</span>' : '') + '</label><input class="ui-input" id="f-' + id + '" type="' + (f.type || 'text') + '" autocomplete="off" aria-describedby="e-' + id + '" value="' + esc(vals[id]) + '"><p class="ui-error" id="e-' + id + '" hidden>' + ui.icon('alert', 'sm') + '<span></span></p></div>'; };
+  const fault = (id) => { const i = $('#f-' + id), e = $('#e-' + id), w = wrong(id); if (!e) return w; e.hidden = !w; $('span', e).textContent = w; w ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); return w; };
+  const summary = () => '<dl class="sum">' + steps().flatMap((s) => S[s].fields).filter((id) => !F[id].check).map((id) => '<div><dt>' + F[id].label + '</dt><dd' + (wrong(id) ? ' class="no"' : '') + '>' + (wrong(id) ? wrong(id) : esc(vals[id]) || 'Not given') + '</dd></div>').join('') + '</dl>';
+  const panel = $('#panel');
+  function draw(move) {
+    if (at === 'done') panel.innerHTML = '<h2 tabindex="-1">' + esc(vals.company) + ' is added</h2><p>You can send them a quote or an invoice now.</p><div class="acts"><button class="ui-btn" type="button" data-again>Add another customer</button></div>';
+    else { const s = S[at], last = at === 'review';
+      panel.innerHTML = '<h2 tabindex="-1">' + s.ask + '</h2><form novalidate>' + (last ? summary() : s.fields.map(field).join('')) + '<div class="acts"><button class="ui-btn ui-btn--primary">' + (last ? 'Add customer' : 'Next') + '</button>' + (now() ? '<button class="ui-btn" type="button" data-back>Back</button>' : '') + '</div></form>'; }
+    show(); if (move) { const h = $('h2', panel); h.focus({ preventScroll: true }); if (h.getBoundingClientRect().top < 40) scrollTo(0, 0); ui.settle($('.acts', panel)); } }
+  let go = (s) => { at = s; draw(true); };
+  panel.addEventListener('input', (e) => { const id = e.target.id.slice(2); if (!(id in vals)) return; vals[id] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (e.target.getAttribute('aria-invalid') && !wrong(id)) fault(id); if (id === 'other') show(); });
+  panel.addEventListener('submit', (e) => { e.preventDefault(); next(); });
+  function next() { const bad = S[at].fields.filter((id) => fault(id)); if (bad.length) { stuck(); $('#f-' + bad[0]).focus(); return; } moved?.(); go(steps()[now() + 1] || 'done'); }
+  panel.addEventListener('click', (e) => { if (e.target.closest('[data-back]')) go(steps()[now() - 1]); if (e.target.closest('[data-again]')) { for (const k in vals) vals[k] = k === 'other' ? false : F[k].pick ? vals[k] : ''; again?.(); go('company'); } });
+  var moved, again, stuck = () => show();
+  const start = () => { draw(); if (ui.state === 'problem') { vals.email = 'marguerite@harbourfinch'; draw(); S[at].fields.forEach((id) => fault(id)); stuck(); } };
+  const fig = (cap, html, wide) => '<figure' + (wide ? ' class="is-wide"' : '') + '><figcaption>' + cap + '</figcaption>' + html + '</figure>';
+
+  /* list: [{ name, note, is: 'done' | 'now' | 'bad' | '' }] */
+  const numbered = (list, o = {}) => { const n = list.findIndex((s) => s.now), cur = list[n], after = list[n + 1];
+    return '<div class="in"><ol class="st' + (o.under || list.length > 5 ? ' is-under' : '') + '" aria-label="' + (o.label || 'Steps') + '">' + list.map((s, i) => '<li class="' + (s.is ? 'is-' + s.is : '') + '"' + (s.now ? ' aria-current="step"' : '') + '><span class="st__c" aria-hidden="true">' + (s.is === 'done' ? ui.icon('check', 'sm') : s.is === 'bad' ? '!' : i + 1) + '</span><span class="st__t">' + s.name + (s.note ? '<small>' + s.note + '</small>' : '') + '<span class="ui-sr">' + ({ done: ', done', bad: ', has a problem' }[s.is] || '') + '</span></span></li>').join('') + '</ol>'
+      + '<p class="st__now" aria-hidden="true">' + (cur ? '<b' + (cur.is === 'bad' ? ' class="bad"' : '') + '>' + cur.name + '</b><span>' + (after ? 'Next: ' + after.name : 'Last step') + '</span>' : '<b>All done</b>') + '</p></div>'; };
+
+  let problem = false;
+  const show = () => { $('#ind').innerHTML = numbered(steps().map((s, i) => ({ name: S[s].name, now: i === now(), is: i < now() ? 'done' : i === now() ? (problem ? 'bad' : 'now') : '' }))); problem = false; };
+  stuck = () => { problem = true; show(); };
+  panel.addEventListener('change', () => { if (at !== 'done' && !S[at].fields.some(wrong)) show(); });
+  start();
+  const L = (names, n, bad) => names.map((x, i) => ({ name: x, now: i === n, is: i < n ? 'done' : i === n ? (bad ? 'bad' : 'now') : '' })), A = ['Company', 'Contact', 'Billing', 'Review'];
+  $('#forms').innerHTML = '<h2>Usual forms</h2>' + fig('Names under the numbers, with a note', numbered([{ name: 'Company', is: 'done' }, { name: 'Contact', is: 'now', now: 1 }, { name: 'Price list', note: 'Optional' }, { name: 'Review' }], { under: 1, label: 'Names under the numbers' }), 1)
+    + fig('Something is missing in this step', numbered(L(A, 2, 1).map((s, i) => i === 2 ? { ...s, note: 'Payment terms missing' } : s), { label: 'With a problem' }), 1)
+    + fig('On a phone: only the current name stays', '<div class="ph">' + numbered(L(A, 1), { label: 'On a phone' }) + '</div>') + fig('On a phone with eight steps: the most that fits', '<div class="ph">' + numbered(L(['Company', 'Contact', 'Delivery', 'Tax', 'Billing', 'Prices', 'Notes', 'Review'], 3), { label: 'Eight steps on a phone' }) + '</div>');
+})();
+</script>
+</body>
+</html>

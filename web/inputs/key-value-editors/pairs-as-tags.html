@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>key:value tags</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 600px; margin: 0 auto; padding: 32px 24px 40px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 48px; padding: 7px 8px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); cursor: text; }
+  .box:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .tag { display: inline-flex; max-width: 100%; align-items: stretch; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); font-size: var(--fs-13); line-height: 20px; overflow: hidden; }
+  .tag button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .tag__edit { display: flex; min-width: 0; padding: 0 !important; text-align: left; }
+  .tag__edit span { padding: 4px 8px; overflow-wrap: anywhere; } .tag__k { flex: 0 0 auto; max-width: 12em; background: var(--surface-2); color: var(--text-muted); } .tag__v { font-weight: var(--fw-medium); }
+  .tag__x { display: grid; place-items: center; width: 28px; border-left: 1px solid var(--line) !important; }
+  .tag button:hover { background: var(--wash-1); } .tag button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .tag.is-marked { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .box input { flex: 1 1 140px; min-width: 100px; height: 30px; padding: 0 4px; border: 0; outline: 0; background: none; color: var(--text); font: inherit; }
+  .sug { min-width: 260px; max-width: calc(100vw - 32px); padding: 4px; }
+  @media (max-width: 640px) { .box input { height: 44px; font-size: var(--fs-16); flex-basis: 160px; } .tag { min-height: 44px; } .tag__edit span { display: flex; align-items: center; } .tag__x { width: 44px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="ui-field"><label class="ui-label" for="in">Tags of this website</label>
+  <div class="box" id="box"><input id="in" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" aria-describedby="how err" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+  <p class="ui-help" id="how">Type name:value, then Enter. Such as team:web</p>
+  <p class="ui-error" id="err" hidden></p></div>
+<div class="ui-popover sug" id="sug" popover="manual"><div class="ui-listbox" id="opts" role="listbox" aria-label="Suggestions"></div></div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = id => document.getElementById(id), box = $('box'), input = $('in');
+/* names and values already used on other websites */
+const USED = { env: ['live', 'test', 'demo'], region: ['au-east', 'au-west', 'nz-north'], team: ['web', 'payments', 'warehouse'], owner: ['imogen.kerr', 'malik.osei', 'priya.nair'], currency: ['aud', 'nzd', 'usd'], 'cost-centre': ['4100', '4200'] };
+let tags = [], marked = -1, editing = null;
+const tidy = t => t.trim().toLowerCase().replace(/\s+/g, '-');
+const split = t => { const i = t.indexOf(':'); return i < 0 ? [tidy(t), null] : [tidy(t.slice(0, i)), tidy(t.slice(i + 1))]; };
+function draw() {
+  box.querySelectorAll('.tag').forEach(t => t.remove());
+  tags.forEach(([k, v], i) => { const s = document.createElement('span'); s.className = 'tag' + (i === marked ? ' is-marked' : '');
+    s.innerHTML = '<button class="tag__edit" type="button" data-i="' + i + '" aria-label="Edit ' + ui.escape(k + ':' + v) + '"><span class="tag__k">' + ui.escape(k) + '</span><span class="tag__v">' + ui.escape(v) + '</span></button><button class="tag__x" type="button" data-x="' + i + '" aria-label="Remove ' + ui.escape(k + ':' + v) + '">' + ui.icon('x', 'sm') + '</button>'; box.insertBefore(s, input); });
+}
+function error(t) { $('err').hidden = !t; $('how').hidden = !!t; $('err').innerHTML = t ? ui.icon('alert', 'sm') + '<span>' + ui.escape(t) + '</span>' : ''; if (t) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+function commit() {
+  const raw = input.value; if (!raw.trim()) { editing = null; return true; }
+  const [k, v] = split(raw);
+  if (!k) { error('Put a name before the colon, such as team:web'); return false; }
+  if (!v) { error('Add a value for ' + k + ', such as ' + k + ':' + ((USED[k] || ['web'])[0])); return false; }
+  const i = tags.findIndex(t => t[0] === k), at = editing;
+  if (i > -1) { const old = tags[i][1]; tags[i] = [k, v]; if (old !== v) ui.toast(k + ' changed from ' + old + ' to ' + v, { action: 'Undo', onAction() { const j = tags.findIndex(t => t[0] === k); if (j > -1) tags[j] = [k, old]; draw(); } }); else ui.say(k + ':' + v + ' is already there'); }
+  else { tags.splice(at ?? tags.length, 0, [k, v]); ui.say(k + ':' + v + ' added'); }
+  editing = null; input.value = ''; marked = -1; error(''); draw(); suggest(); return true;
+}
+/* first names, and after the colon the values of that name */
+function suggest() {
+  const t = input.value, i = t.indexOf(':'), k = tidy(i < 0 ? t : t.slice(0, i)), part = tidy(i < 0 ? '' : t.slice(i + 1));
+  const has = tags.map(x => x[0]);
+  const items = i < 0 ? Object.keys(USED).filter(n => !has.includes(n) && n.includes(k)).map(n => [n + ':', n, USED[n].slice(0, 3).join(', ')]) : (USED[k] || []).filter(v => v.includes(part)).map(v => [k + ':' + v, v, k]);
+  $('opts').innerHTML = items.map(([set, a, b]) => '<div class="ui-option" role="option" data-set="' + ui.escape(set) + '"><span class="ui-option__text">' + ui.mark(a, i < 0 ? k : part) + '</span><span class="ui-option__end">' + ui.escape(b) + '</span></div>').join('');
+  nav.refresh();
+  const on = items.length > 0 && document.activeElement === input; input.setAttribute('aria-expanded', on);
+  if (on) ui.show($('sug'), box, { align: 'start', manual: true }); else ui.hide($('sug'));
+}
+const nav = ui.listbox(input, $('opts'), { first: false, pick(o, e) { input.value = o.dataset.set; error(''); input.focus(); if (o.dataset.set.endsWith(':')) suggest(); else commit(); } });
+input.addEventListener('input', () => { if (marked > -1) { marked = -1; draw(); } error(''); if (input.value.includes(',')) { input.value = input.value.replace(/,/g, ''); if (commit()) return; } suggest(); });
+input.addEventListener('focus', suggest);
+input.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== input) { ui.hide($('sug')); input.setAttribute('aria-expanded', 'false'); if (input.value.trim()) commit(); marked = -1; draw(); } }, 120); });
+input.addEventListener('keydown', e => {
+  if (e.isComposing) return;
+  if (e.key === 'Enter' && !e.defaultPrevented && !nav.active) { e.preventDefault(); commit(); }
+  if (e.key === 'Escape') { ui.hide($('sug')); input.setAttribute('aria-expanded', 'false'); }
+  if (e.key === 'Backspace' && !input.value && tags.length) { e.preventDefault(); if (marked < 0) { marked = tags.length - 1; draw(); ui.say(tags[marked].join(':') + ' marked. Press Backspace again to remove.'); } else { remove(marked); input.focus(); } }
+});
+input.addEventListener('paste', e => {
+  const parts = e.clipboardData.getData('text').split(/[\s,;]+/).filter(p => /^[^:]+:.+/.test(p)); if (parts.length < 2) return;
+  e.preventDefault(); const before = [...tags]; parts.forEach(p => { const [k, v] = split(p), i = tags.findIndex(t => t[0] === k); if (i > -1) tags[i] = [k, v]; else tags.push([k, v]); }); draw(); suggest();
+  ui.toast(parts.length + ' tags added', { action: 'Undo', onAction() { tags = before; draw(); } });
+});
+function remove(i) { const t = tags[i]; tags.splice(i, 1); marked = -1; draw(); suggest(); ui.toast(t.join(':') + ' removed', { action: 'Undo', onAction() { tags.splice(i, 0, t); draw(); } }); }
+box.addEventListener('mousedown', e => { if (e.target === box) { e.preventDefault(); input.focus(); } });
+box.addEventListener('click', e => {
+  const x = e.target.closest('[data-x]'), b = e.target.closest('[data-i]');
+  if (x) { remove(+x.dataset.x); input.focus(); }
+  if (b) { if (input.value.trim() && !commit()) return; const i = +b.dataset.i, t = tags[i]; tags.splice(i, 1); draw(); editing = i; input.value = t.join(':'); input.focus(); input.setSelectionRange(t[0].length + 1, input.value.length); input.dataset.old = t.join(':'); suggest(); }
+});
+input.addEventListener('keydown', e => { if (e.key === 'Escape' && editing !== null) { input.value = input.dataset.old; commit(); } });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; tags = s === 'empty' ? [] : [['env', 'live'], ['region', 'au-east'], ['team', 'web'], ['currency', 'aud']];
+  if (s === 'many') tags.push(['owner', 'imogen.kerr'], ['cost-centre', '4100'], ['contract', 'bellbird-trading-support-and-hosting-2026-2028'], ['tier', 'gold'], ['backup', 'daily'], ['framework', 'none'], ['opened', '2019'], ['language', 'en-au'], ['reviewed', '2026-11-03']);
+  draw(); if (s === 'error') { input.value = 'owner'; commit(); }
+  if (s === 'choosing') setTimeout(() => { input.focus(); input.value = 'owner:'; suggest(); }, 60);
+});
+</script>
+</body>
+</html>

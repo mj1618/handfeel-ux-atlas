@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outline beside the lesson editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+.plain { list-style: none; padding: 0; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-segment { justify-self: start; }
+.grip { flex: none; width: 24px; height: 32px; display: grid; place-items: center; border: 0; background: none; color: var(--text-muted); cursor: grab; touch-action: none; border-radius: var(--r-sm); padding: 0; }
+.grip:hover { background: var(--wash-1); color: var(--text); }
+.is-drag { background: var(--wash-2); }
+.dropline { position: fixed; height: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; z-index: 50; }
+.ghost { position: fixed; z-index: 51; pointer-events: none; padding: 8px 12px; max-width: 300px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 639px) { .grip { width: 32px; height: 44px; } }
+@media (max-width: 639px) { .ui-pagehead__actions:has(.ui-btn + .ui-btn) { flex-basis: 100%; } .ui-pagehead__title { flex-basis: 60%; } }
+body { height: 100vh; }
+.shell { display: grid; grid-template-columns: 320px minmax(0, 1fr); height: 100vh; }
+.lft { border-right: 1px solid var(--line); overflow-y: auto; padding: 20px 12px 80px; }
+.lft h1 { font-size: var(--fs-16); line-height: var(--lh-16); padding: 0 8px; }
+.lft h2 { font-size: var(--fs-13); font-weight: 600; padding: 0 8px; display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+.lft section { margin-top: 16px; }
+.it { display: flex; align-items: center; border-radius: var(--r-md); }
+.it:hover { background: var(--wash-1); } .it.is-on { background: var(--wash-accent); }
+.it .grip { opacity: 0; } .it:hover .grip, .it .grip:focus-visible, .it.is-on .grip { opacity: 1; }
+.it__b { flex: 1; min-width: 0; display: flex; gap: 8px; align-items: center; min-height: 36px; padding: 6px 8px 6px 2px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); }
+.it.is-on .it__b { font-weight: 600; } .it__b .ui-icon { color: var(--text-muted); }
+.rgt { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; background: var(--surface); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px; border-bottom: 1px solid var(--line); min-width: 0; }
+.top .saved { flex: 1; min-width: 60px; }
+.scr { overflow-y: auto; padding: 32px 24px 96px; }
+.doc { max-width: 680px; margin: 0 auto; display: grid; gap: 16px; }
+.ttl, .txt { width: 100%; border: 1px solid transparent; background: none; color: inherit; font: inherit; resize: none; padding: 6px 8px; margin: 0 -9px; width: calc(100% + 18px); border-radius: var(--r-md); field-sizing: content; overflow: hidden; display: block; }
+.ttl { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.txt { font-size: var(--fs-16); line-height: 1.6; }
+.ttl:hover, .txt:hover { border-color: var(--line-press); } .ttl:focus, .txt:focus { border-color: var(--line-field); }
+.blk { display: grid; grid-template-columns: minmax(0, 1fr) 36px; gap: 12px; align-items: start; }
+.vid { aspect-ratio: 16 / 9; background: var(--surface-2); border-radius: var(--r-lg); display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; padding: 16px; overflow-wrap: anywhere; }
+.box { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 12px; }
+.fil { display: flex; align-items: center; gap: 12px; }
+.opt { display: flex; gap: 8px; align-items: center; }
+.opt .ui-input { flex: 1; min-width: 0; }
+.adds { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 16px; border-top: 1px dashed var(--line-press); }
+.read p { font-size: var(--fs-16); line-height: 1.6; white-space: pre-line; }
+.bck { display: none; }
+@media (max-width: 859px) {
+  .shell { grid-template-columns: minmax(0, 1fr); } .rgt { display: none; } .lft { border: 0; }
+  body[data-view="lesson"] .rgt { display: grid; } body[data-view="lesson"] .lft { display: none; }
+  .bck { display: inline-flex; } .top { padding: 8px 12px; } .scr { padding: 16px 16px 96px; } .it .grip { opacity: 1; } .it__b { min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="lft" aria-label="Course outline"><a class="ui-link ui-link--quiet ui-small ui-muted" href="#x" style="padding:0 8px">All courses</a><h1>Support team basics</h1><p class="ui-small ui-muted" id="tot" style="padding:0 8px"></p><div id="out"></div></nav>
+  <main class="rgt"><div class="top"><button class="ui-btn ui-btn--ghost ui-btn--icon bck" id="bck" aria-label="Back to the outline"><i data-ui-icon="arrow-left"></i></button><div class="ui-segment" id="mode" role="group" aria-label="View"><button aria-pressed="true" data-value="edit">Edit</button><button aria-pressed="false" data-value="see">As a learner</button></div><span class="ui-small ui-muted saved" id="saved" role="status"></span><span id="pubs"></span></div><div class="scr" id="scr"></div></main>
+</div>
+<div class="ui-menu ui-menu--sheet" id="bm" popover><button class="ui-menu__item" data-a="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-a="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-a="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const KIND = { video: ['Video', 'video'], text: ['Text', 'file'], quiz: ['Quiz', 'list-check'], task: ['Task', 'check-circle'] };
+const COURSE = () => [
+  { id: 's1', name: 'Welcome', lessons: [['l1', 'How our support team works', 'video', 4, 1], ['l2', 'Your tools and logins', 'text', 6, 1], ['l3', 'Who to ask for what', 'text', 3, 1]] },
+  { id: 's2', name: 'Answering customers', lessons: [['l4', 'Reading a message properly', 'video', 7, 1], ['l5', 'Writing a clear first answer', 'text', 8, 1], ['l6', 'When a customer is angry', 'video', 9, 0], ['l7', 'Quiz: tone and clarity', 'quiz', 10, 1]] },
+  { id: 's3', name: 'Refunds and returns', lessons: [['l8', 'The refund policy in plain words', 'text', 6, 1], ['l9', 'Making a refund, step by step', 'video', 11, 0], ['l10', 'Refunds over $500', 'text', 4, 0], ['l11', 'Quiz: refund or not?', 'quiz', 10, 0]] },
+  { id: 's4', name: 'Your first week', lessons: [['l12', 'Sit with a colleague for a morning', 'task', 180, 0], ['l13', 'Final check', 'quiz', 15, 0]] }
+].map((s) => ({ ...s, lessons: s.lessons.map(([id, name, kind, min, live]) => ({ id, name, kind, min, live: !!live })) }));
+const mins = (n) => n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ''}` : `${n} min`;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const sum = (list) => list.reduce((n, l) => n + l.min, 0);
+const guess = (name) => /^(quiz|test|final|check)\b/i.test(name) ? 'quiz' : /^(video|watch)\b/i.test(name) ? 'video' : /^(task|assignment|practise|practice)\b/i.test(name) ? 'task' : 'text';
+// Put a lesson in another place. at = its new index in that section
+function moveLesson(course, id, to, at) { const from = course.find((s) => s.lessons.some((l) => l.id === id)), i = from.lessons.findIndex((l) => l.id === id), [l] = from.lessons.splice(i, 1), s = course.find((x) => x.id === to); if (from === s && at > i) at--; s.lessons.splice(Math.max(0, Math.min(at, s.lessons.length)), 0, l); return s; }
+// One step up or down, over the edge of a section
+function stepLesson(course, id, by) { const n = course.findIndex((s) => s.lessons.some((l) => l.id === id)), i = course[n].lessons.findIndex((l) => l.id === id), z = i + by; if (z >= 0 && z < course[n].lessons.length) return moveLesson(course, id, course[n].id, by > 0 ? z + 1 : z); const s = course[n + by]; return s ? moveLesson(course, id, s.id, by > 0 ? 0 : s.lessons.length) : null; }
+// Drag by the handle. Rows: [data-l]. Sections: [data-s] around them. done(id, section, index)
+function draggable(root, label, done) {
+  root.addEventListener('pointerdown', (e) => {
+    const grip = e.target.closest('.grip'); if (!grip || e.button) return; const row = grip.closest('[data-l]'); if (!row) return; e.preventDefault(); grip.focus();
+    const x0 = e.clientX, y0 = e.clientY; let live = false, line, ghost, to = null, raf = 0, y = y0, x = x0;
+    const start = () => { live = true; row.classList.add('is-drag'); line = Object.assign(document.createElement('div'), { className: 'dropline' }); ghost = Object.assign(document.createElement('div'), { className: 'ghost', textContent: label(row.dataset.l) }); document.body.append(line, ghost); document.body.style.userSelect = 'none'; loop(); };
+    const place = () => {
+      ghost.style.left = `${Math.min(x + 12, innerWidth - 200)}px`; ghost.style.top = `${y + 8}px`; let best = null;
+      for (const s of $$('[data-s]', root)) { const rows = $$('[data-l]', s).filter((r) => r.offsetParent), box = s.getBoundingClientRect();
+        if (!rows.length) { best = near(best, Math.abs(box.bottom - 8 - y), s.dataset.s, 0, box.bottom - 8, box); continue; }
+        rows.forEach((r, i) => { const b = r.getBoundingClientRect(); best = near(best, Math.abs(b.top - y), s.dataset.s, i, b.top, b); if (i === rows.length - 1) best = near(best, Math.abs(b.bottom - y), s.dataset.s, i + 1, b.bottom, b); }); }
+      to = best; if (to) Object.assign(line.style, { top: `${to.y - 1}px`, left: `${to.b.left}px`, width: `${to.b.width}px` });
+    };
+    const near = (best, d, s, i, yy, b) => !best || d < best.d ? { d, s, i, y: yy, b } : best;
+    const loop = () => { const by = y < 60 ? -8 : y > innerHeight - 60 ? 8 : 0; if (by) scrollBy(0, by); place(); raf = requestAnimationFrame(loop); };
+    const move = (ev) => { x = ev.clientX; y = ev.clientY; if (!live && Math.hypot(x - x0, y - y0) > 4) start(); };
+    const end = (ev) => { off(); if (live && ev.type === 'pointerup' && to) done(row.dataset.l, to.s, to.i); };
+    const esc_ = (ev) => { if (ev.key === 'Escape') { to = null; off(); } };
+    const off = () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', esc_, true); line?.remove(); ghost?.remove(); row.classList.remove('is-drag'); document.body.style.userSelect = ''; };
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', esc_, true);
+  });
+}
+const T = (x) => ({ k: 'text', x }), V = (x, len) => ({ k: 'video', x, len }), F = (x, len) => ({ k: 'file', x, len }), Q = (x, o, r) => ({ k: 'question', x, o, r });
+const BODY = {
+  l1: [V('how-support-works.mp4', '3:48'), T('We are eleven people in two shifts. Every message gets a first answer within four working hours.')], l2: [T('You need three logins: the help desk, the order system and the team chat. They are in your welcome email.'), F('Login checklist.pdf', '84 KB')], l3: [T('Money questions go to Dana. Broken parcels go to the warehouse chat. If you do not know, ask your buddy first.')],
+  l4: [V('reading-a-message.mp4', '6:55'), T('Read to the end before you type. The real question is often in the last line.')], l5: [T('A good first answer says what you understood, what happens next, and by when.\n\nWrite as you would to a colleague you like.'), Q('Which first line is clearest?', ['We have received your request.', 'Your refund of $42 is on its way and arrives by Friday.', 'Please bear with us.'], 1)], l6: [], l7: [Q('A customer writes in capital letters. What do you do first?', ['Answer in the same tone', 'Say what you can fix, and by when', 'Wait a day'], 1)],
+  l8: [T('Customers can send anything back for 30 days. After that we decide case by case.'), F('Refund policy 2026.pdf', '212 KB')],
+  l9: [V('making-a-refund.mp4', '9:12'), T('Open the order, choose Refund, and pick the items. The money goes back the way it came.\n\nAlways write the reason. The warehouse reads it.'), F('Refund steps on one page.pdf', '96 KB'), Q('The customer paid with a gift card. Where does the money go?', ['To their bank account', 'Back to the gift card', 'To store credit'], 1)],
+  l10: [T('Anything over $500 needs a second pair of eyes. Ask your team lead in the refund chat.')], l11: [Q('A jacket comes back after 34 days, unworn. What now?', ['Refund it', 'Refuse it', 'Ask your team lead'], 2)], l12: [T('Sit beside a colleague from nine to twelve. Write down three things that surprised you.')], l13: [Q('How fast is our first answer?', ['Within four working hours', 'The same week', 'When we can'], 0)]
+};
+let c, body, on, mode, seq = 100, pick, t, ans = {};
+const all = () => c.flatMap((s) => s.lessons), les = (id = on) => all().find((l) => l.id === id);
+function left() {
+  const L = all(); $('#tot').textContent = `${plural(L.length, 'lesson')}, ${plural(L.filter((l) => !l.live).length, 'draft')}`;
+  $('#out').innerHTML = c.map((s) => `<section data-s="${s.id}"><h2>${esc(s.name)}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-new="${s.id}" data-ui-tip="Add a lesson" aria-label="Add a lesson to ${esc(s.name)}">${ui.icon('plus', 'sm')}</button></h2>${s.lessons.map((l) => `<div class="it${l.id === on ? ' is-on' : ''}" data-l="${l.id}"><button class="grip" aria-label="Move ${esc(l.name)}. Use the up and down keys">${ui.icon('grip', 'sm')}</button><button class="it__b" data-open="${l.id}" ${l.id === on ? 'aria-current="true"' : ''}>${ui.icon(KIND[l.kind][1], 'sm')}<span class="grow">${esc(l.name)}</span>${l.live ? '' : '<span class="ui-badge">Draft</span>'}</button></div>`).join('')}</section>`).join('');
+}
+function right() {
+  const l = les(), b = body[on];
+  $('#pubs').innerHTML = l.live ? `<button class="ui-btn" id="pub">Back to draft</button>` : `<button class="ui-btn ui-btn--primary" id="pub">Publish lesson</button>`;
+  if (mode === 'see') return see(l, b);
+  $('#scr').innerHTML = `<div class="doc"><textarea class="ttl" rows="1" id="ttl" aria-label="Lesson name">${esc(l.name)}</textarea>${b.length ? '' : '<p class="ui-muted">Nothing in this lesson yet. Begin with one of these.</p>'}${b.map(block).join('')}<div class="adds"><span class="ui-small ui-muted">Add</span>${[['text', 'Text', 'list'], ['video', 'Video', 'video'], ['file', 'File', 'paperclip'], ['question', 'Question', 'help']].map(([k, n, i]) => `<button class="ui-btn ui-btn--sm" data-put="${k}">${ui.icon(i, 'sm')}${n}</button>`).join('')}</div></div>`;
+  $$('#scr textarea').forEach(fit);
+}
+const NAME = { text: 'text', video: 'video', file: 'file', question: 'question' };
+function block(b, i) {
+  const more = `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="bm" data-ui-align="end" data-blk="${i}" aria-label="More for ${NAME[b.k]} ${i + 1}">${ui.icon('more')}</button>`, up = (w) => `<label class="ui-btn ui-btn--sm">${w}<input type="file" class="ui-sr" data-file="${i}" ${b.k === 'video' ? 'accept="video/*"' : ''}></label>`;
+  return `<div class="blk" data-i="${i}">${b.k === 'text' ? `<textarea class="txt" rows="2" data-x aria-label="Text ${i + 1}" placeholder="Write">${esc(b.x)}</textarea>`
+    : b.k === 'video' ? `<div class="vid">${ui.icon(b.x ? 'play' : 'video')}<span>${b.x ? `${esc(b.x)}<br><span class="ui-small ui-muted">${b.len ?? ''}</span>` : 'No video yet'}</span>${up(b.x ? 'Replace' : 'Choose a video')}</div>`
+    : b.k === 'file' ? `<div class="box fil">${ui.icon('file')}<span class="ui-two ui-two--wrap grow"><span>${b.x ? esc(b.x) : 'No file yet'}</span><small>${b.x ? `${b.len ?? ''}. Learners can download it` : 'PDF, document or sheet, up to 50 MB'}</small></span>${up(b.x ? 'Replace' : 'Choose')}</div>`
+    : `<div class="box"><div class="ui-field"><label class="ui-label" for="q${i}">Question</label><input class="ui-input" id="q${i}" data-x value="${esc(b.x)}"></div><fieldset class="ui-stack ui-stack--sm" style="border:0;padding:0;margin:0"><legend class="ui-small ui-muted" style="padding:0 0 8px">Mark the right answer</legend>${b.o.map((o, n) => `<div class="opt"><input class="ui-radio" type="radio" name="r${i}" data-r="${n}" ${b.r === n ? 'checked' : ''} aria-label="Answer ${n + 1} is right"><input class="ui-input" data-o="${n}" value="${esc(o)}" aria-label="Answer ${n + 1}"></div>`).join('')}</fieldset><div><button class="ui-btn ui-btn--sm" data-opt="${i}">Add answer</button></div></div>`}${more}</div>`;
+}
+function see(l, b) {
+  const L = all().filter((x) => x.live || x.id === on), next = L[L.findIndex((x) => x.id === on) + 1];
+  $('#scr').innerHTML = `<div class="doc read">${l.live ? '' : `<div class="ui-alert"><div class="ui-alert__body"><p>This lesson is a draft. Learners do not see it yet.</p></div></div>`}<h2 style="font-size:var(--fs-24);line-height:var(--lh-24)">${esc(l.name)}</h2>${b.length ? b.map((x, i) => x.k === 'text' ? `<p>${esc(x.x)}</p>` : x.k === 'video' ? `<div class="vid">${ui.icon('play')}<span>${x.x ? `Video, ${x.len ?? ''}` : 'Video is missing'}</span></div>` : x.k === 'file' ? `<div class="box fil">${ui.icon('file')}<span class="grow">${esc(x.x || 'File is missing')}</span>${ui.icon('download')}</div>` : `<fieldset class="box" style="margin:0"><legend class="ui-sr">Question</legend><b>${esc(x.x)}</b>${x.o.map((o, n) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="a${i}" data-ans="${i}" value="${n}" ${ans[on + i] === n ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}<p class="ui-small" style="font-size:var(--fs-13)" data-res="${i}" role="status">${verdict(x, ans[on + i])}</p></fieldset>`).join('') : '<p class="ui-muted">This lesson is empty.</p>'}<div>${next ? `<button class="ui-btn ui-btn--lg" data-open="${next.id}">Next: ${esc(next.name)}</button>` : '<p class="ui-muted">That was the last lesson.</p>'}</div></div>`;
+}
+const verdict = (q, n) => n === undefined ? '' : n === q.r ? 'Right.' : `Not quite. It is “${esc(q.o[q.r])}”`;
+const fit = (el) => { if (!CSS.supports('field-sizing', 'content')) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight + 2}px`; } };
+function save() { $('#saved').textContent = 'Saving'; clearTimeout(t); t = setTimeout(() => $('#saved').textContent = les().live ? 'Saved. Learners see it' : 'Saved', 700); }
+function open(id, focus) { on = id; document.body.dataset.view = 'lesson'; $('#saved').textContent = ''; left(); right(); $('#scr').scrollTop = 0; if (focus) $('#ttl')?.select(); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, B = body[on];
+  if (d.open) { open(d.open); if (matchMedia('(max-width: 859px)').matches) $('#bck').focus(); else $(`.it [data-open="${d.open}"]`).focus(); }
+  if (d.new) { const s = c.find((x) => x.id === d.new), l = { id: `l${++seq}`, name: 'New lesson', kind: 'text', min: 5, live: false }; s.lessons.push(l); body[l.id] = []; mode = 'edit'; $$('#mode button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === 'edit')); open(l.id, true); }
+  if (b.id === 'bck') { document.body.dataset.view = 'outline'; $(`.it [data-open="${on}"]`).focus(); }
+  if (b.id === 'pub') { const l = les(); l.live = !l.live; left(); right(); $('#pub').focus(); ui.toast(l.live ? 'Published. Learners see it now.' : 'Back to draft. Learners no longer see it.', { action: 'Undo', onAction() { l.live = !l.live; left(); right(); } }); }
+  if (d.put) { B.push({ text: T(''), video: V(''), file: F(''), question: Q('', ['', ''], 0) }[d.put]); right(); save(); const n = $(`.blk[data-i="${B.length - 1}"]`); n.querySelector('textarea, input:not([type=radio])').focus(); n.scrollIntoView({ block: 'nearest' }); }
+  if (d.opt) { B[d.opt].o.push(''); right(); $$(`.blk[data-i="${d.opt}"] [data-o]`).at(-1).focus(); }
+  if (d.blk) { pick = +d.blk; $('[data-a="up"]').disabled = !pick; $('[data-a="down"]').disabled = pick === B.length - 1; }
+  if (d.a) { const id = on; if (d.a === 'del') { const [x] = B.splice(pick, 1), at = pick; ui.toast('Deleted', { action: 'Undo', onAction() { body[id].splice(at, 0, x); if (on === id) right(); } }); } else { const z = pick + (d.a === 'up' ? -1 : 1); [B[pick], B[z]] = [B[z], B[pick]]; } right(); save(); }
+});
+document.addEventListener('input', (e) => {
+  const d = e.target.dataset, i = e.target.closest('.blk')?.dataset.i; if (e.target.tagName === 'TEXTAREA') fit(e.target);
+  if (e.target.id === 'ttl') { les().name = e.target.value.replace(/\n/g, ' ') || 'Lesson without a name'; $(`.it[data-l="${on}"] .grow`).textContent = les().name; save(); }
+  if ('x' in d) { body[on][i].x = e.target.value; save(); } if (d.o) { body[on][i].o[d.o] = e.target.value; save(); }
+});
+document.addEventListener('change', (e) => { const d = e.target.dataset, B = body[on]; if (d.r) { B[e.target.closest('.blk').dataset.i].r = +d.r; save(); } if (d.file && e.target.files[0]) { const f = e.target.files[0]; Object.assign(B[d.file], { x: f.name, len: `${Math.max(1, Math.round(f.size / 1024))} KB` }); right(); save(); } if (d.ans) { ans[on + d.ans] = +e.target.value; $(`[data-res="${d.ans}"]`).textContent = verdict(B[d.ans], +e.target.value).replace(/&[^;]+;/g, ''); } });
+document.addEventListener('keydown', (e) => { if (e.target.id === 'ttl' && e.key === 'Enter') { e.preventDefault(); $('.blk textarea, .blk input')?.focus(); } if (e.target.classList?.contains('grip') && /^Arrow(Up|Down)$/.test(e.key)) { e.preventDefault(); const id = e.target.closest('[data-l]').dataset.l, s = stepLesson(c, id, e.key === 'ArrowUp' ? -1 : 1); if (s) after(id, s); } });
+const after = (id, s) => { left(); $(`.it[data-l="${id}"] .grip`).focus(); ui.say(`Now ${s.lessons.findIndex((l) => l.id === id) + 1} of ${s.lessons.length} in ${s.name}`); };
+draggable($('#out'), (id) => les(id).name, (id, s, i) => after(id, moveLesson(c, id, s, i)));
+$('#mode').addEventListener('ui:change', (e) => { mode = e.detail.value; right(); });
+document.addEventListener('ui:state', () => { c = COURSE(); body = structuredClone(BODY); on = ui.state === 'empty-lesson' ? 'l6' : 'l9'; mode = ui.state === 'as-a-learner' ? 'see' : 'edit'; document.body.dataset.view = ui.state === 'default' ? 'outline' : 'lesson'; $$('#mode button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.value === mode)); if (ui.state === 'published') all().forEach((l) => l.live = true); left(); right(); });
+</script>
+</body>
+</html>

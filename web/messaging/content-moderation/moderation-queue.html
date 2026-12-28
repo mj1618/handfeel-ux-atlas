@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderation queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 760px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; }
+  .wrap--wide { max-width: 1180px; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .post > .ui-avatar { margin-top: 2px; }
+  .post__body { min-width: 0; display: grid; gap: 6px; }
+  .post__head { display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .post__who span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  .hid { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 48px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); color: var(--text-muted); } .hid > span { flex: 1 1 200px; min-width: 0; } .hid > .ui-icon { flex: none; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+.q { list-style: none; padding: 0; } .q > li { display: grid; grid-template-columns: 24px minmax(0, 1fr) 232px; gap: 4px 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); align-items: start; } .q > li:focus-within { background: linear-gradient(var(--wash-1), var(--wash-1)); }
+  .q .ui-check { margin-top: 3px; } .q__main { min-width: 0; display: grid; gap: 6px; } .q__why { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; } .q__why b { font-weight: var(--fw-strong); }
+  .q__text { font-size: var(--fs-14); line-height: 21px; max-width: 62ch; text-wrap: pretty; overflow-wrap: anywhere; } .q__who { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); } .q__who b { color: var(--text); font-weight: var(--fw-medium); }
+  .q__do { display: flex; gap: 8px; justify-content: flex-end; } .q__do .ui-btn-group { flex: none; } .q .is-hist { color: var(--warn); font-weight: var(--fw-medium); }
+  .q li.is-done { grid-template-columns: 24px minmax(0, 1fr) auto; color: var(--text-muted); } .q li.is-done > .ui-icon { color: var(--good); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; } .bulkrow { min-height: 44px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .bulkrow b { font-weight: var(--fw-medium); }
+  @media (max-width: 760px) { .q > li { grid-template-columns: 24px minmax(0, 1fr); } .q__do { grid-column: 1 / -1; justify-content: stretch; padding-top: 6px; } .q__do > * { flex: 1; } .q__do .ui-btn-group > :first-child { flex: 1; } .q .ui-check { margin-top: 0; } .q li.is-done .ui-btn { grid-column: 2; justify-self: start; } .keys { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap wrap--wide" style="max-width:980px">
+  <header class="top"><h1 id="h" tabindex="-1">Reported posts</h1><p id="lead"></p></header>
+  <div class="ui-tabs" role="tablist" aria-label="Reported posts"><button class="ui-tab" role="tab" aria-controls="open" data-value="open">To decide <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" aria-controls="past" data-value="past">Decided <span class="ui-tab__n" id="n2"></span></button></div>
+  <div id="open">
+    <div class="bar"><div class="bulkrow" id="bulk"><label class="ui-choice"><input class="ui-check" type="checkbox" id="all"><span id="alltext">Select all</span></label><button class="ui-btn ui-btn--sm" id="bk" hidden>Keep</button><button class="ui-btn ui-btn--sm" id="br" hidden data-ui-menu="rules">Remove as</button></div>
+      <label class="ui-row"><span class="ui-small ui-muted">Sort</span><span class="ui-select ui-select--sm"><select id="sort" aria-label="Sort"><option value="n">Most reports</option><option value="old">Waiting longest</option></select></span></label></div>
+    <ul class="q" id="list"></ul>
+    <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Nothing left to decide</h3><p>New reports turn up here. Everybody who reported a post has been told what you decided.</p></div>
+    <p class="ui-small ui-muted keys">Up and down move between posts, <kbd class="ui-kbd">K</kbd> keeps, <kbd class="ui-kbd">R</kbd> removes, <kbd class="ui-kbd">X</kbd> selects.</p>
+  </div>
+  <div id="past"><ul class="q" id="log"></ul></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="rules" popover aria-label="Remove because of"><div class="ui-menu__label">Remove because of</div></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="More"><button class="ui-menu__item" data-m="thread"><i data-ui-icon="chat"></i><span>Open in its thread</span></button><button class="ui-menu__item" data-m="warn"><i data-ui-icon="alert"></i><span>Remove and warn</span></button></div>
+<script>
+/* ---- The same in every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const PEOPLE = {
+  priya: ['Priya Raghunathan', 'PR', 5, 'Member since 2023'], marcus: ['Marcus Whitlam', 'MW', 3, 'Member since May 2025'],
+  dean: ['Dean Corrigan', 'DC', 2, 'Joined yesterday'], hyejin: ['Hye-jin Park', 'HP', 4, 'Member since 2024'],
+  tomasz: ['Tomasz Wierzbicki', 'TW', 6, 'Member since March'], nadia: ['Nadia Haddad', 'NH', 1, 'Joined today'],
+  owen: ['Owen Achterberg-Lindqvist', 'OA', 2, 'Joined today'], tess: ['Tess Vandermeer', 'TV', 3, 'Community team'] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`;
+const nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TOPIC = 'How do I record a deposit before the job is done?';
+const POSTS = {
+  ask: ['priya', 'Yesterday, 4:12 pm', 'A customer paid 30% up front for work in February. Do I put it on the final invoice, or does it need an invoice of its own?'],
+  good: ['tomasz', 'Yesterday, 5:03 pm', 'Make a deposit invoice for the 30%. When the job is done, the final invoice takes it off by itself.'],
+  rude: ['marcus', 'Yesterday, 6:40 pm', 'Are you really this stupid? It is on the first page of the manual. Stop wasting everybody’s time.'],
+  spam: ['dean', 'Today, 7:55 am', 'Why wait for customers to pay? We buy your unpaid invoices for cash, 3% fee. Go to quickcash-factoring.example or text me.'],
+  priv: ['hyejin', 'Today, 8:31 am', 'Mine looks like this and it works: Rosa Delgado, BSB 000-000, account 1234 5678, deposit $1,240 on 3 December.'],
+  off: ['tomasz', 'Today, 9:02 am', 'Different question: does anybody know a good plumber in Fitzroy?'],
+  fine: ['priya', 'Today, 9:20 am', 'I do not agree with the tutorial. It leaves out GST on deposits, and that cost me a day.'] };
+const post = (key, { end = '', under = '', text } = {}) => { const [who, at, words] = POSTS[key];
+  return `<article class="post" data-post="${key}">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b><span>${at}</span></div>${end}</div><p class="post__text">${text || esc(words)}</p>${under}</div></article>`; };
+
+/* ---- This option ---- */
+const RULES = { spam: 'Spam or advertising', rude: 'Rude or abusive', priv: 'Private details', off: 'Wrong place' };
+/* key, rule most named, reports by reason, hours waiting, note about the writer, colleague looking at it */
+let items = [['spam', 'spam', '4 people: spam', 2, '3 posts, all with this link'], ['rude', 'rude', '2 people: rude', 15, 'Warned on 14 November', 'hist'], ['priv', 'priv', '1 person: private details', 1, '61 posts, no removals'],
+  ['off', 'off', '1 person: wrong place', 1, '24 posts, no removals'], ['fine', 'rude', '1 person: rude', 1, '112 posts, no removals', '', 'Tess is looking at this']].map(([k, rule, why, h, note, hist, busy]) => ({ k, rule, why, n: +why[0], h, note, hist, busy }));
+let log = [{ k: 'x', text: 'Earn $900 a week from home', who: 'Bea Stanhope', did: 'Removed as spam', by: 'Tess, 9:48 am' }, { k: 'y', text: 'You have misread the question.', who: 'Marcus Whitlam', did: 'Kept', by: 'You, Sunday' }];
+if (ui.state === 'empty') items = [];
+const done = {}; const picked = new Set(); let target = null;
+$('#rules').insertAdjacentHTML('beforeend', Object.entries(RULES).map(([k, v]) => `<button class="ui-menu__item" data-rule="${k}"><span>${v}</span></button>`).join(''));
+const row = (i) => { const [who, , words] = POSTS[i.k]; if (done[i.k]) return `<li class="is-done" data-k="${i.k}">${icon('check-circle')}<span><b>${done[i.k]}</b> Post by ${nameOf(who)}. ${done[i.k].startsWith('Kept') ? 'Whoever reported it is told in 5 minutes.' : 'Both sides are told in 5 minutes.'}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${i.k}">Undo</button></li>`;
+  return `<li data-k="${i.k}"><input class="ui-check" type="checkbox" data-pick="${i.k}" aria-label="Select the post by ${nameOf(who)}" ${picked.has(i.k) ? 'checked' : ''}>
+  <div class="q__main"><div class="q__why"><b>${i.why}</b><span class="ui-small ui-muted">waiting ${i.h} hour${i.h > 1 ? 's' : ''}</span>${i.busy ? `<span class="ui-small ui-muted ui-row" style="gap:6px">${face('tess', 'xs')}${i.busy}</span>` : ''}</div>
+  <p class="q__text">${esc(words)}</p><div class="q__who">${face(who, 'xs')}<b>${nameOf(who)}</b><span class="${i.hist ? 'is-hist' : ''}">${i.note}</span></div></div>
+  <div class="q__do"><button class="ui-btn" data-keep="${i.k}">Keep</button><span class="ui-btn-group" id="g-${i.k}"><button class="ui-btn" data-remove="${i.k}" aria-label="Remove as ${RULES[i.rule].toLowerCase()}">Remove</button><button class="ui-btn ui-btn--icon" data-ui-menu="rules" data-for="${i.k}" data-ui-align="end" data-ui-anchor="g-${i.k}" aria-label="Remove for another reason">${icon('chevron-down', 'sm')}</button></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-for="${i.k}" data-ui-align="end" aria-label="More">${icon('more')}</button></div></li>`; };
+const left = () => items.filter((i) => !done[i.k]);
+function draw() { const by = $('#sort').value; const l = [...items].sort((a, b) => by === 'n' ? b.n - a.n || b.h - a.h : b.h - a.h); $('#list').innerHTML = l.map(row).join(''); counts(); }
+function counts() { const l = left(); $('#n1').textContent = l.length; $('#n2').textContent = log.length + Object.keys(done).length; $('#none').hidden = !!l.length || !!items.length; $('.bar').hidden = !l.length; $('#lead').textContent = l.length ? 'The oldest has waited ' + Math.max(...l.map((i) => i.h)) + ' hours. We promise an answer within 24.' : items.length ? 'All decided. You can still undo until you leave.' : 'Nobody is waiting for an answer.';
+  const n = picked.size; $('#all').checked = n > 0 && n === l.length; $('#all').indeterminate = n > 0 && n < l.length; $('#alltext').textContent = n ? n + ' selected' : 'Select all'; $('#bk').hidden = $('#br').hidden = !n; $('.keys').hidden = !l.length;
+  $('#log').innerHTML = [...items.filter((i) => done[i.k]).map((i) => ({ text: POSTS[i.k][2], who: nameOf(POSTS[i.k][0]), did: done[i.k].replace('.', ''), by: 'You, just now' })), ...log].map((d) => `<li style="grid-template-columns:minmax(0,1fr) auto"><span class="ui-two"><span>${esc(d.text)}</span><small>${d.who}</small></span><span class="ui-two" style="text-align:right"><span>${d.did}</span><small>${d.by}</small></span></li>`).join(''); }
+function decide(keys, words) { const at = $(`li[data-k="${keys.at(-1)}"]`), rows = $$('#list > li'), nextLi = rows.slice(rows.indexOf(at) + 1).find((r) => !r.classList.contains('is-done') && !keys.includes(r.dataset.k));
+  keys.forEach((k) => { done[k] = words; picked.delete(k); $(`li[data-k="${k}"]`).outerHTML = row(items.find((i) => i.k === k)); });
+  counts(); ui.settle($('#list')); (nextLi ? $('[data-keep]', nextLi) : $(`[data-undo="${keys.at(-1)}"]`)).focus({ preventScroll: false });
+  if (keys.length > 1) ui.toast(`${keys.length} posts: ${words.toLowerCase().replace('.', '')}`, { action: 'Undo', onAction() { keys.forEach((k) => delete done[k]); draw(); } }); else ui.say(`${words} ${left().length} left`); }
+const asRule = (r) => `Removed as ${RULES[r].toLowerCase()}.`;
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.keep) decide([d.keep], 'Kept.'); if (d.remove) decide([d.remove], asRule(items.find((i) => i.k === d.remove).rule)); if (d.for) target = [d.for]; if (b.id === 'br') target = [...picked];
+  if (d.rule) { ui.hide($('#rules')); decide(target, asRule(d.rule)); } if (b.id === 'bk') decide([...picked], 'Kept.');
+  if (d.m === 'warn') decide(target, 'Removed, with a warning.'); if (d.m === 'thread') ui.toast('Opens the topic at this post');
+  if (d.undo) { delete done[d.undo]; $(`li[data-k="${d.undo}"]`).outerHTML = row(items.find((i) => i.k === d.undo)); counts(); $(`[data-keep="${d.undo}"]`).focus(); } });
+$('#list').addEventListener('change', (e) => { const k = e.target.dataset.pick; if (k) { e.target.checked ? picked.add(k) : picked.delete(k); counts(); } });
+$('#all').onchange = () => { const on = $('#all').checked; picked.clear(); if (on) left().forEach((i) => picked.add(i.k)); $$('[data-pick]').forEach((c) => { c.checked = on; }); counts(); };
+$('#sort').onchange = draw;
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || $('.ui-menu:popover-open') || e.target.matches('select, [role=tab]') || $('#open').hidden) return; const rows = $$('#list > li:not(.is-done)'), li = e.target.closest?.('#list > li'), at = rows.indexOf(li);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); $('[data-keep]', rows[Math.max(0, Math.min(rows.length - 1, at < 0 ? 0 : at + (e.key === 'ArrowDown' ? 1 : -1)))])?.focus(); }
+  else if (at >= 0) { const k = li.dataset.k; if (e.key === 'k') decide([k], 'Kept.'); if (e.key === 'r') decide([k], asRule(items.find((i) => i.k === k).rule)); if (e.key === 'x') { const c = $('[data-pick]', li); c.checked = !c.checked; c.checked ? picked.add(k) : picked.delete(k); counts(); } } });
+if (ui.state === 'selected') { picked.add('spam'); picked.add('off'); }
+if (ui.state === 'decided') { done.spam = asRule('spam'); done.fine = 'Kept.'; }
+draw();
+</script>
+</body>
+</html>

@@ -94,6 +94,9 @@ Everything is one column: headline, address check, then the product. The field k
 - [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
 - [Interactive demo landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/interactive-demo-landing-page.md) in Landing pages: The first screen is a working tool you can use without an account.
 - [Hero with product screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/heroes/see-it-at-work.md) in Hero sections: Headline and button on top, a large picture of the product below that plays on request.
+- Alternative to [Product on flat colour hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/product-on-colour-hero.md) in Hero designs: The product stands in a flat room of its own colour; choose a finish and the room follows.
+- Alternative to [Dark technical pricing](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs/dark-technical-pricing.md) in Pricing page designs: A near-black page where sliders reshape a 3D week of columns, and their volume is your bill.
+- Alternative to [Soft light and colour hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/gradient-light-hero.md) in Hero designs: The colours are light from one opening in a wall, and the whole page is lit by it.
 
 ## Tested by agents, not by people
 

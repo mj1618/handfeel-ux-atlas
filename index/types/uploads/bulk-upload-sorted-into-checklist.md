@@ -106,6 +106,7 @@ The area says "Choose all your papers, or take photos". Answers stand under the 
 - [Dropzone with file list](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/dropzone-with-file-list.md): Drop files on one area or press it; each file gets its own row below.
 - [Column mapping import](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- Alternative to [Bulk upload files into lessons](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/bulk-upload-lessons.md) in Course builders: Drop a folder. Each file becomes a draft lesson with a clean name, in the right order.
 
 ## Tested by agents, not by people
 

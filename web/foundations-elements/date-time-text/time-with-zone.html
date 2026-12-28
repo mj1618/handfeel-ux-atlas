@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time with time zone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > * { min-width: 0; }
+  .forms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0; }
+  .forms > div { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); }
+  .forms > div:nth-child(-n+2) { border-top: 0; }
+  .forms > div:nth-child(even):not(.wide) { border-left: 1px solid var(--line); }
+  .forms dt { margin-bottom: var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .forms dd { margin: 0; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; }
+  .forms .wide { grid-column: 1 / -1; }
+  .call { padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+  .call h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .zone { color: var(--text-muted); font-size: var(--fs-14); }
+  .people { margin: 0; padding: 0; list-style: none; }
+  .people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .people .end { text-align: right; font-variant-numeric: tabular-nums; }
+  .people small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .people small.odd { color: var(--warn); }
+  .show { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .forms { grid-template-columns: minmax(0, 1fr); }
+    .forms > div { padding: var(--sp-3) var(--sp-4); border-left: 0 !important; }
+    .forms > div:nth-child(2) { border-top: 1px solid var(--line); }
+    .people li { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+    .call { padding: var(--sp-4); }
+    .big { font-size: var(--fs-20); line-height: 28px; }
+    .show .ui-segment { width: 100%; }
+    .show .ui-segment button { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Time with time zone</h1>
+  <div class="ui-alert ui-alert--info" id="moved" hidden><i data-ui-icon="globe"></i><div class="ui-alert__body"><p class="ui-alert__title">You seem to be in Auckland now</p><p>Times are still shown in Sydney time.</p></div><button type="button" class="ui-btn ui-btn--sm" id="switch">Use Auckland time</button></div>
+  <section class="ui-card call">
+    <h2>Quarterly review with Pellrowe Supplies</h2>
+    <div class="show"><span id="showName">Show in</span><div class="ui-segment" role="group" aria-labelledby="showName" id="zone"><button type="button" aria-pressed="true" value="mine">Your time</button><button type="button" aria-pressed="false" value="theirs">Their time</button><button type="button" aria-pressed="false" value="utc">UTC</button></div></div>
+    <div aria-live="polite"><time class="big" id="big"></time><div class="zone" id="zoneName"></div></div>
+    <ul class="people" id="people" aria-label="Local time for each person"></ul>
+    <p class="ui-small" id="shift" hidden></p>
+  </section>
+  <dl class="ui-card forms">
+    <div><dt>Everybody is in one zone</dt><dd id="f0"></dd></div>
+    <div><dt>Yours, with the city</dt><dd id="f1"></dd></div>
+    <div><dt>Yours and theirs</dt><dd id="f2"></dd></div>
+    <div><dt>With the difference from UTC, for logs</dt><dd id="f3"></dd></div>
+  </dl>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let me = { city: 'Sydney', tz: 'Australia/Sydney' }, show = 'mine';
+  const them = { who: 'Maya Okafor', city: 'Los Angeles', tz: 'America/Los_Angeles' };
+  const PEOPLE = [{ who: 'You' }, them, { who: 'Tomasz Wieczorek', city: 'Warsaw', tz: 'Europe/Warsaw' }, { who: 'Aroha Ngata', city: 'Auckland', tz: 'Pacific/Auckland' }];
+  // One moment, kept in UTC. Everything on the page is worked out from it.
+  let at = Date.UTC(2027, 0, 11, 20, 0);
+
+  const part = (tz, o, t = at) => new Intl.DateTimeFormat('en-AU', { timeZone: tz, ...o }).format(t).replace(',', '');
+  const time = (tz, t) => part(tz, { hour: 'numeric', minute: '2-digit', hourCycle: 'h12' }, t);
+  const day = (tz, t) => part(tz, { weekday: 'short', day: 'numeric', month: 'short' }, t);
+  const hour = (tz) => +part(tz, { hour: 'numeric', hourCycle: 'h23' });
+  const offset = (tz, t = at) => new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' }).formatToParts(t).find((p) => p.type === 'timeZoneName').value.replace('GMT', 'UTC').replace('-', '−');
+  const dayNo = (tz) => Date.parse(new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(at)) / 864e5;
+
+  function draw() {
+    const base = show === 'mine' ? me : show === 'theirs' ? them : { city: 'UTC', tz: 'UTC' };
+    $('big').dateTime = new Date(at).toISOString();
+    $('big').textContent = `${day(base.tz)}, ${time(base.tz)}`;
+    $('zoneName').textContent = show === 'utc' ? 'UTC, the same everywhere' : `${base.city} time, ${offset(base.tz)}`;
+    $('people').innerHTML = PEOPLE.map((p) => {
+      const z = p.tz ? p : me, gap = dayNo(z.tz) - dayNo(base.tz), h = hour(z.tz), odd = h < 8 || h >= 19;
+      const note = [gap ? `${day(z.tz)}, ${gap < 0 ? 'the day before' : 'the day after'}` : 'Same day', odd ? (h < 7 || h >= 22 ? 'at night' : h < 12 ? 'before work' : 'after work') : ''].filter(Boolean).join(', ');
+      return `<li><span>${p.who}<small>${z.city}, ${offset(z.tz)}</small></span><span class="end">${time(z.tz)}<small class="${odd ? 'odd' : ''}">${note}</small></span></li>`;
+    }).join('');
+    $('f0').textContent = time(me.tz);
+    $('f1').textContent = `${time(me.tz)} ${me.city} time`;
+    $('f2').textContent = `${time(me.tz)} for you, ${time(them.tz)} in ${them.city}`;
+    $('f3').textContent = `${part(me.tz, { day: 'numeric', month: 'short', year: 'numeric' })}, ${part(me.tz, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })} (${offset(me.tz)})`;
+  }
+  $('zone').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+  $('switch').onclick = () => { me = { city: 'Auckland', tz: 'Pacific/Auckland' }; $('moved').hidden = true; draw(); ui.toast('Times are now in Auckland time', { action: 'Undo', onAction() { me = { city: 'Sydney', tz: 'Australia/Sydney' }; $('moved').hidden = false; draw(); } }); };
+  document.addEventListener('ui:state', () => {
+    $('moved').hidden = ui.state !== 'travelling';
+    if (ui.state === 'clocks-change') {
+      at = Date.UTC(2027, 2, 15, 20, 0); // the first meeting after Los Angeles moved its clocks on 14 March
+      $('shift').hidden = false; $('shift').textContent = `The clocks in Los Angeles went forward on Sunday 14 March. This weekly call stays at 7:00 am for you, and is at ${time(them.tz)} for Maya. Last week it was ${time(them.tz, at - 7 * 864e5)}.`;
+    }
+    draw();
+  });
+</script>
+</body>
+</html>

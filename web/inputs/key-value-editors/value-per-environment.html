@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A value for each environment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 920px; margin: 0 auto; padding: 32px 24px 40px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .grid { display: grid; border-top: 1px solid var(--line); }
+  .gr { display: grid; grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 1.2fr)) var(--h-lg); gap: 0 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .gr--head { padding: 8px 0; font-size: var(--fs-13); font-weight: var(--fw-medium); border-top: 0; } .gr--head small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-12); color: var(--text-muted); }
+  .gr code { padding: 0; background: none; font-family: var(--font-mono); font-size: var(--fs-13); font-weight: var(--fw-strong); overflow-wrap: anywhere; min-width: 0; }
+  .gr .ui-input { font-family: var(--font-mono); font-size: var(--fs-13); }
+  .gr [data-e]:not([data-e="all"]):placeholder-shown { background: var(--surface); border-color: var(--line); }
+  .gr .ui-input::placeholder { color: var(--text-muted); opacity: 1; }
+  .cell { min-width: 0; } .cell .ui-error { margin: 4px 0 0; }
+  .kv__del { width: var(--h-lg); height: var(--h-lg); }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 12px; } .tools .ui-choice { min-height: 32px; align-items: center; }
+  #seg { display: none; }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; } .foot p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .nothing { margin: 0; padding: 24px 0; color: var(--text-muted); }
+  @media (max-width: 720px) {
+    #seg { display: flex; width: 100%; } #seg button { flex: 1; }
+    .gr--head { display: none; }
+    .gr { grid-template-columns: minmax(0, 1fr) 44px; gap: 6px 8px; padding: 12px 0; } .gr code { font-size: var(--fs-14, 14px); }
+    .gr .cell { display: none; grid-area: 2 / 1 / 3 / 3; } .gr > .kv__del { grid-area: 1 / 2; width: 44px; height: 44px; }
+    .grid[data-show="all"] .cell:nth-of-type(1), .grid[data-show="test"] .cell:nth-of-type(2), .grid[data-show="live"] .cell:nth-of-type(3) { display: block; }
+    .gr .ui-input { font-size: var(--fs-16); }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="ui-heading" style="margin-bottom:12px"><h2>Website variables</h2></div>
+<form id="form" novalidate>
+  <div class="tools"><span class="ui-segment" role="group" aria-label="Environment" id="seg"><button type="button" aria-pressed="true" data-value="all">Default</button><button type="button" aria-pressed="false" data-value="test">Test</button><button type="button" aria-pressed="false" data-value="live">Live</button></span>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="only"><span id="only-t">Only those that differ</span></label></div>
+  <div class="gr gr--head" aria-hidden="true"><span>Name</span><span>Default</span><span>Test website</span><span>Live website</span></div>
+  <div class="grid" id="list" data-show="all"></div>
+  <p class="nothing" id="none" hidden>Every value is the same everywhere.</p>
+  <button class="ui-btn" type="button" id="add" style="margin-top:12px"><i data-ui-icon="plus"></i>Add variable</button>
+  <div class="foot"><button class="ui-btn ui-btn--primary">Save</button><p id="msg" role="status">Empty boxes use the default.</p></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = id => document.getElementById(id), list = $('list'), ENV = [['all', 'default'], ['test', 'test website'], ['live', 'live website']];
+const START = [['STORE_NAME', 'Bellbird Trading', 'Bellbird TEST', ''], ['SUPPORT_EMAIL', 'help@bellbird.example', 'web-team@bellbird.example', ''], ['CURRENCY', 'AUD', '', ''], ['LOW_STOCK_AT', '5', '', '20'], ['ORDER_PREFIX', 'BB-', 'TEST-', '']];
+let was = '';
+const rows = () => [...list.children], box = (r, e) => r.querySelector('[data-e="' + e + '"]'), nameOf = r => { const k = r.querySelector('[data-k]'); return k.value !== undefined ? k.value.trim() : k.textContent; };
+const snap = () => JSON.stringify(rows().map(r => [nameOf(r), ...ENV.map(([e]) => box(r, e).value)]));
+function add(k, a = '', t = '', l = '') {
+  const r = document.createElement('div'); r.className = 'gr'; r.setAttribute('role', 'group'); r.setAttribute('aria-label', k || 'New variable');
+  r.innerHTML = (k ? '<code data-k>' + ui.escape(k) + '</code>' : '<input class="ui-input" data-k aria-label="Name" placeholder="NAME" autocomplete="off" autocapitalize="off" spellcheck="false">')
+    + ENV.map(([e, n]) => '<div class="cell"><input class="ui-input" data-e="' + e + '" autocomplete="off" spellcheck="false" placeholder=" "><p class="ui-error" hidden></p></div>').join('')
+    + '<button class="ui-btn ui-btn--ghost ui-btn--icon kv__del" type="button" aria-label="Remove ' + ui.escape(k || 'new variable') + '">' + ui.icon('x', 'sm') + '</button>';
+  [a, t, l].forEach((v, i) => { box(r, ENV[i][0]).value = v; }); list.append(r); hint(r); return r;
+}
+/* an empty box shows the default it will use */
+function hint(r) {
+  const d = box(r, 'all').value;
+  ENV.forEach(([e, n], i) => { const b = box(r, e); if (i) b.placeholder = d || 'No value'; else b.placeholder = 'No default'; b.setAttribute('aria-label', (nameOf(r) || 'New variable') + ', ' + n + (i && !b.value ? ', uses the default' : '')); });
+}
+const differs = r => ['test', 'live'].some(e => box(r, e).value && box(r, e).value !== box(r, 'all').value);
+function missing(r) {
+  const none = !box(r, 'all').value, out = ['test', 'live'].filter(e => none && !box(r, e).value);
+  ['test', 'live'].forEach(e => { const p = box(r, e).nextElementSibling, on = out.includes(e); p.hidden = !on; p.innerHTML = on ? ui.icon('alert', 'sm') + '<span>No value here</span>' : ''; if (on) box(r, e).setAttribute('aria-invalid', 'true'); else box(r, e).removeAttribute('aria-invalid'); });
+  return out.length;
+}
+function filter() { const on = $('only').checked; let n = 0; rows().forEach(r => { const hide = on && !differs(r) && nameOf(r); r.style.display = hide ? 'none' : ''; n += !hide; }); $('none').hidden = n > 0 || !on; }
+function count() { $('only-t').textContent = 'Only those that differ (' + rows().filter(differs).length + ')'; }
+function note(keep) { count(); if (!keep) $('msg').textContent = snap() === was ? 'Empty boxes use the default.' : 'Changes not saved. Empty boxes use the default.'; }
+list.addEventListener('input', e => { const r = e.target.closest('.gr'); hint(r); if (r.querySelector('[aria-invalid]')) missing(r); note(); });
+list.addEventListener('focusout', e => { if (e.target.matches('[data-e]') && e.target.dataset.e !== 'all' && e.target.value === box(e.target.closest('.gr'), 'all').value && e.target.value) { const r = e.target.closest('.gr'); e.target.value = ''; hint(r); note(); ui.say('Same as the default, so it uses the default'); } });
+list.addEventListener('keydown', e => {
+  if (!e.target.matches('input')) return; const r = e.target.closest('.gr'), col = e.target.dataset.e;
+  const go = d => { let n = r; do n = d > 0 ? n.nextElementSibling : n.previousElementSibling; while (n && n.style.display === 'none'); const t = n && col && box(n, col); if (t) { e.preventDefault(); t.focus(); t.select(); } };
+  if (e.key === 'ArrowDown' || e.key === 'Enter') { if (e.key === 'Enter') e.preventDefault(); if (col) go(1); else box(r, $('list').dataset.show).focus(); } if (e.key === 'ArrowUp') go(-1);
+});
+list.addEventListener('click', e => {
+  const b = e.target.closest('.kv__del'); if (!b) return; const r = b.closest('.gr'), next = r.nextElementSibling, k = nameOf(r); r.remove(); note(); filter(); (next ? next.querySelector('.kv__del') : $('add')).focus();
+  if (k) ui.toast(k + ' removed from all websites', { action: 'Undo', onAction() { list.insertBefore(r, next && next.isConnected ? next : null); note(); filter(); } });
+});
+$('seg').addEventListener('ui:change', e => { list.dataset.show = e.detail.value; });
+$('only').onchange = filter;
+$('add').onclick = () => { $('only').checked = false; filter(); add('').querySelector('[data-k]').focus(); note(); };
+$('form').onsubmit = e => {
+  e.preventDefault();
+  rows().forEach(r => { if (!nameOf(r) && ENV.every(([x]) => !box(r, x).value)) r.remove(); });
+  const names = rows().map(nameOf), odd = rows().find((r, i) => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(names[i]) || names.indexOf(names[i]) !== i);
+  if (odd) { const k = odd.querySelector('[data-k]'); k.setAttribute('aria-invalid', 'true'); $('msg').textContent = !nameOf(odd) ? 'Give the new variable a name' : names.filter(n => n === nameOf(odd)).length > 1 ? nameOf(odd) + ' is already in the list' : 'Use only letters, numbers and _ in the name'; return k.focus(); }
+  const gaps = rows().filter(missing);
+  if (gaps.length) { const f = gaps[0].querySelector('[data-e][aria-invalid]'); if (getComputedStyle($('seg')).display !== 'none') { list.dataset.show = f.dataset.e; $('seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === f.dataset.e)); } $('msg').textContent = nameOf(gaps[0]) + ' has no value for the ' + (f.dataset.e === 'test' ? 'test' : 'live') + ' website'; return f.focus(); }
+  rows().forEach(r => { const k = r.querySelector('input[data-k]'); if (k) { const c = document.createElement('code'); c.dataset.k = ''; c.textContent = k.value.trim(); k.replaceWith(c); hint(r); } });
+  const same = snap() === was; was = snap(); $('msg').textContent = same ? 'Nothing was changed' : 'Saved for test and live';
+};
+document.addEventListener('ui:state', () => {
+  const s = ui.state; list.replaceChildren(); START.forEach(x => add(...x)); was = snap();
+  if (s === 'missing') { missing(add('RETURN_DAYS', '', '14', '')); was = snap(); note(); list.dataset.show = 'live'; $('seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'live')); $('msg').textContent = 'RETURN_DAYS has no value for the live website'; return; }
+  if (s === 'only-different') { $('only').checked = true; filter(); } note();
+});
+</script>
+</body>
+</html>

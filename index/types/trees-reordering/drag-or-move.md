@@ -101,7 +101,7 @@ Handle with a 44 px target at the left, number, name, price and the more button;
 - [Customizable sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/your-own-order.md) in Sidebars: Pin, reorder and hide items. Hidden ones move under More.
 - [Kanban board](https://mj1618.github.io/handfeel-ui-library/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - Alternative to [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/drag-and-drop-builder.md) in Form and field builders: Drag questions from the left onto the real form, and set the chosen one at the right.
-- Alternative to [Ranking question](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/rank-the-answers.md) in Radio groups and choice cards: Click answers in the order you like them, or drag them. A number shows the place.
+- Alternative to [Course outline with sections and lessons](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/course-outline.md) in Course builders: Sections and lessons in one list. Type to add, drag to move, publish what is ready.
 
 ## Tested by agents, not by people
 

@@ -6,8 +6,8 @@ Every piece is **mapped** (we know it exists), **built** (it is live here and pa
 
 | Stage | Pages and components for the web (types) | Pieces for other devices |
 |---|---|---|
-| Planned, not built | 44 types, 4 more options | 17 sets of device versions, 0 components |
-| **Built** | 235 types, 1531 options | 301 |
+| Planned, not built | 0 types, 4 more options | 17 sets of device versions, 0 components |
+| **Built** | 279 types, 1801 options | 301 |
 | **Tested** side by side / test and fix | 209 types, 1372 options | 296 |
 | Final test | not used | 296 |
 | First use without help | not used | 16 of 196 everyday ones |
@@ -17,50 +17,7 @@ Every piece is **mapped** (we know it exists), **built** (it is live here and pa
 
 Types, most useful first:
 
-- `cards` (93, foundations-elements): Cards and containers. 7 options planned
-- `section-headings` (84, page-headers): Section and card headings. 6 options planned
-- `step-indicators` (76, navigation): Step indicators and steppers. 6 options planned
-- `date-time-text` (74, foundations-elements): Dates and times as text. 5 options planned
-- `hero-designs` (73, marketing): Hero designs. 8 options planned
-- `action-panels` (72, settings): Single action panels. 5 options planned
-- `shop-home-designs` (71, marketing): Shop home page designs. 6 options planned
-- `order-detail-pages` (70, storefront): Order detail page for shoppers. 4 options planned
-- `dashboard-designs` (69, dashboards): Dashboard visual designs. 6 options planned
-- `phone-main-actions` (69, navigation): Main action on a phone. 5 options planned
-- `read-only-forms` (68, forms): Read-only and disabled forms. 5 options planned
-- `pricing-page-designs` (67, marketing): Pricing page designs. 5 options planned
-- `dividers` (66, foundations-elements): Dividers and grouping. 5 options planned
-- `sign-in-page-designs` (64, auth): Sign-in page designs. 5 options planned
-- `shop-promises` (62, storefront): Shop promises: delivery, returns, warranty. 4 options planned
-- `promotion-sections` (60, storefront): Promotion and sale sections. 5 options planned
-- `app-download-designs` (59, marketing): App download page designs. 5 options planned
-- `display-density` (58, settings): Row density and display settings. 4 options planned
-- `portfolio-designs` (58, marketing): Portfolio designs. 5 options planned
-- `restaurant-page-designs` (58, marketing): Restaurant and cafe page designs. 5 options planned
-- `event-page-designs` (57, marketing): Event and conference page designs. 5 options planned
-- `key-value-editors` (57, inputs): Key and value editors. 5 options planned
-- `content-sections` (56, marketing): Long text sections on marketing pages. 5 options planned
-- `product-zoom` (55, storefront): Looking closely at product pictures. 5 options planned
-- `form-responses` (52, dashboards): Answers to a form or survey. 6 options planned
-- `pattern-charts` (50, charts): Heat maps, scatter and spread charts. 6 options planned
-- `assistant-setup` (49, ai): Setting up an assistant. 6 options planned
-- `paste-to-fill` (48, forms): Paste text and fill the form. 3 options planned
-- `identity-checks` (47, auth): Proving who you are. 7 options planned
-- `voice-input-fields` (47, inputs): Speaking instead of typing. 4 options planned
-- `countdowns` (46, feedback): Countdowns and time left. 4 options planned
-- `payouts` (46, billing): Money on its way to you. 6 options planned
-- `signature-fields` (46, inputs): Signature fields. 4 options planned
-- `content-moderation` (45, messaging): Reporting and moderating content. 6 options planned
-- `image-editors` (44, files-content): Editing a picture. 6 options planned
-- `rewards-referrals` (43, storefront): Rewards and inviting friends. 6 options planned
-- `content-freshness` (42, files-content): Is this page up to date?. 4 options planned
-- `review-management` (42, crm-support): Answering the reviews you receive. 6 options planned
-- `inspections` (41, projects): Inspections and repeated checks. 6 options planned
-- `emoji-icon-pickers` (40, inputs): Emoji and icon pickers. 5 options planned
-- `meeting-notes` (39, ai): Notes and decisions from a meeting. 6 options planned
-- `course-builders` (37, files-content): Building a course. 5 options planned
-- `payment-disputes` (36, commerce-admin): Payment disputes. 5 options planned
-- `experiments-rollouts` (35, marketing): Tests and gradual release. 5 options planned
+none
 
 More options for types that exist: `about-pages/team-section`, `blog-index-pages/latest-posts-section`, `text-fields/field-with-attached-button`, `status-labels/removable-chips`
 
@@ -70,7 +27,7 @@ Components: none
 
 ## To review
 
-Built, never tested (26 types): `connect-and-verify` (60), `sync-presence` (60), `agent-work` (57), `team-schedulers` (57), `product-tours` (56), `form-builders` (55), `analytics-screen` (54), `tree-tables` (54), `budgets-forecasts` (53), `content-screen` (53), `banking-screen` (52), `campaigns` (52), `page-builders` (52), `ai-screen` (51), `gantt` (50), `rosters` (50), `pay-runs` (48), `hiring` (47), `automation-runs` (46), `code-blocks` (46), `hr-screen` (46), `alert-watch` (45), `education-screen` (44), `funnel-retention-charts` (42), `health-screen` (40), `quizzes` (40)
+Built, never tested (70 types): `cards` (93), `section-headings` (84), `step-indicators` (76), `date-time-text` (74), `sign-in-page-designs` (73), `action-panels` (72), `dashboard-designs` (70), `order-detail-pages` (70), `phone-main-actions` (69), `pricing-page-designs` (68), `read-only-forms` (68), `hero-designs` (67), `content-freshness` (66), `dividers` (66), `shop-home-designs` (66), `shop-promises` (62), `promotion-sections` (61), `connect-and-verify` (60), `sync-presence` (60), `app-download-designs` (59), `display-density` (58), `event-page-designs` (58), `form-responses` (58), `agent-work` (57), `key-value-editors` (57), `team-schedulers` (57), `content-sections` (56), `pattern-charts` (56), `product-tours` (56), `product-zoom` (56), `restaurant-page-designs` (56), `form-builders` (55), `analytics-screen` (54), `countdowns` (54), `payouts` (54), `tree-tables` (54), `budgets-forecasts` (53), `content-screen` (53), `assistant-setup` (52), `banking-screen` (52), `campaigns` (52), `content-moderation` (52), `page-builders` (52), `portfolio-designs` (52), `ai-screen` (51), `gantt` (50), `identity-checks` (50), `review-management` (50), `rewards-referrals` (50), `rosters` (50), `image-editors` (49), `paste-to-fill` (48), `pay-runs` (48), `emoji-icon-pickers` (47), `hiring` (47), `voice-input-fields` (47), `automation-runs` (46), `code-blocks` (46), `hr-screen` (46), `meeting-notes` (46), `signature-fields` (46), `alert-watch` (45), `education-screen` (44), `inspections` (44), `experiments-rollouts` (42), `funnel-retention-charts` (42), `payment-disputes` (41), `health-screen` (40), `quizzes` (40), `course-builders` (38)
 
 Some options not tested (0 types): none
 

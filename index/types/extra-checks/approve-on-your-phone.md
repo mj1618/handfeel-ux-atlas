@@ -94,6 +94,7 @@ Paying on the phone that has the app: the title is "Approve it in the Pebblecrof
 - [One-time code input](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
 - [Step-up authentication](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks/just-before-it-matters.md): A dialog asks you to confirm it is you, only when you do something risky.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md) in Sign-in: One button, then your fingerprint, face or screen lock.
+- Alternative to [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
 - Alternative to [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
 
 ## Tested by agents, not by people

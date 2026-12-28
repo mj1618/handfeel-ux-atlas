@@ -87,8 +87,8 @@ Fills the screen. The foot with total and Checkout stays at the thumb. Keep shop
 - [Drawers and sheets](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md): View or edit one record without leaving the page.
 - [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
 - Alternative to [Modal drawer](https://mj1618.github.io/handfeel-ui-library/index/types/drawers/over-the-page.md) in Drawers and sheets: Slides over the dimmed page. Finish or close it to go back.
-- Alternative to [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md) in Related products and add-ons: Up to three small extras under a line in the basket, each added with one press.
-- Alternative to [Product tiles with cart](https://mj1618.github.io/handfeel-ui-library/index/types/point-of-sale/product-tiles-with-cart.md) in Point of sale and till screens: Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
+- Alternative to [Promises at the cart total](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promises-in-cart.md) in Shop promises: delivery, returns, warranty: What is missing for free delivery above the total, arrival and return days below the button.
+- Alternative to [Spend and save progress bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/spend-and-save.md) in Promotion and sale sections: A bar shows how much more to spend for the next reward, with products that get you there.
 
 ## Tested by agents, not by people
 

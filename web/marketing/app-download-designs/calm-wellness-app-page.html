@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slowsand: a breathing app that keeps no score</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A visual direction of its own (webkit-spec 4.2): colours and type are set here, not by the kit's themes. */
+  :root {
+    --sand: #d8d9d0; --lit: #eff0e9; --dip: #b3b6aa; --ink: #262c27; --soft: #4c544c; --moss: #3d4c23; --moss-l: #8d9c4a; --leaf: #b5341c; --night: #1b2726; --night-lit: #2f403d; --night-dip: #111a1a; --moon: #dfe6dc;
+    --show: Athelas, Constantia, "Source Serif 4", "Source Serif Pro", Gelasio, "Noto Serif", Georgia, serif;
+    --read: Seravek, "Gill Sans Nova", Calibri, "Source Sans 3", "Source Sans Pro", Ubuntu, "DejaVu Sans", sans-serif;
+    --edge: clamp(22px, 7vw, 116px);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .22 0 0 0 0 .18 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E");
+  }
+  html { scroll-behavior: smooth; color-scheme: light; }
+  body { margin: 0; background: var(--sand) var(--grain); color: var(--ink); font: 400 19px/1.6 var(--read); overflow-x: clip; }
+  h1, h2, h3, p, ul, dl, dd, dt, figure, blockquote, fieldset, legend { margin: 0; padding: 0; } ul { list-style: none; } fieldset { border: 0; min-width: 0; }
+  h1, h2, h3, .say { font-family: var(--show); font-weight: 400; letter-spacing: -.012em; text-wrap: balance; } p { text-wrap: pretty; }
+  h1 { font-size: clamp(50px, 6.6vw, 108px); line-height: 1; letter-spacing: -.025em; } h2 { font-size: clamp(36px, 4.4vw, 68px); line-height: 1.06; letter-spacing: -.02em; }
+  a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; } .night :focus-visible { outline-color: var(--moon); } [tabindex="-1"]:focus { outline: 0; }
+  .skip { position: absolute; left: 16px; top: -90px; z-index: 9; padding: 12px 18px; background: var(--ink); color: var(--lit); } .skip:focus { top: 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 34px; border: 0; border-radius: 29px; background: var(--moss); color: #fbfbf4; font: 400 19px/1.25 var(--read); text-decoration: none; cursor: pointer; transition: background .5s; } .btn:hover { background: #2c3819; }
+  .plain { min-height: 48px; padding: 8px 2px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: pointer; }
+
+  /* raked sand: one path, drawn twice; light falls from the top left */
+  .bed { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .bed path:not(.stone) { fill: none; stroke-linecap: round; }
+  .bed .dip { stroke: var(--dip); } .bed .lit { stroke: var(--lit); } .bed path.flat { fill: var(--sand); } .night .bed .dip { stroke: var(--night-dip); } .night .bed .lit { stroke: var(--night-lit); } .night .bed path.flat { fill: var(--night); }
+  .bed .stone { stroke: none; }
+
+  .top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px 36px; padding: 26px var(--edge) 0; } .brand { margin-right: auto; font: 400 27px/48px var(--show); text-decoration: none; letter-spacing: -.01em; } .top nav { display: flex; gap: 6px; } .top nav a { padding: 0 16px; border-radius: 24px; background: var(--sand); } .top nav a { line-height: 48px; text-decoration: none; } .top nav a:hover { text-decoration: underline; }
+  .hero { position: relative; min-height: max(810px, min(100vh, 980px)); overflow: hidden; }
+  .hero .words { position: relative; z-index: 2; width: min(47vw, 760px); padding: clamp(126px, 12.6vw, 190px) 0 0 var(--edge); } .hero .words p { max-width: 23em; margin: 28px 0 32px; font-size: 21px; } .acts { display: flex; flex-wrap: wrap; gap: 12px 30px; align-items: center; }
+  .phone { position: absolute; z-index: 1; width: 264px; height: 548px; transform: translate(-50%, -50%) rotate(9deg); border-radius: 46px; background: #171b18; padding: 9px; box-shadow: 1px 1px 0 1px #59615a inset, 14px 18px 26px #2b30286b, 3px 4px 5px #2b302880; }
+  .screen { position: relative; height: 100%; border-radius: 37px; overflow: hidden; background: #26332c; color: #eef1e4; text-align: center; } .screen svg { position: absolute; inset: 0; width: 100%; height: 100%; } .screen p { position: absolute; left: 0; right: 0; margin: 0; } .screen .bt { top: 56px; font: 400 31px/1.2 var(--show); } .screen .bl { bottom: 62px; font-size: 17px; } .screen .bn { bottom: 34px; font-size: 15px; color: #c2cbb6; }
+
+  .sit { position: relative; padding: clamp(80px, 9vw, 140px) 0 0; } .sit .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 20px 60px; align-items: end; padding: 0 var(--edge); }
+  .row { position: relative; height: clamp(230px, 27vw, 400px); margin-top: 54px; overflow: hidden; } .row label { position: absolute; top: 0; bottom: 0; cursor: pointer; } .row input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .row label span { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 3px 16px; border-radius: 20px; background: var(--sand); white-space: nowrap; } .row input:checked + span { background: var(--moss); color: #fbfbf4; } .row input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .row .g { transition: opacity .9s; } .row .on .lit { stroke: #fbfcf4; } .row .on .dip { stroke: #8c9270; }
+  .told { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 12px 60px; padding: 40px var(--edge) 0; align-items: baseline; } .told .say { font-size: clamp(30px, 3.2vw, 48px); line-height: 1.15; } .told p + p { max-width: 32em; font-size: 21px; }
+
+  .month { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px clamp(40px, 6vw, 96px); align-items: end; padding: clamp(110px, 13vw, 200px) 0 0 var(--edge); } .month p { margin-top: 22px; max-width: 24em; }
+  .tray { position: relative; height: clamp(380px, 45vw, 700px); border: 13px solid #4a4f49; border-right: 0; border-radius: 6px 0 0 6px; box-shadow: inset 7px 8px 12px #3c423a80, 0 2px 0 #6b7169; overflow: hidden; background: var(--sand) var(--grain); } .tag { position: absolute; padding: 5px 13px 6px; border-radius: 3px; background: #f7f7f1; font-size: 16px; line-height: 1.35; box-shadow: 1px 2px 3px #2b302855; }
+
+  .inside { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 70px 28px; padding: clamp(100px, 12vw, 180px) var(--edge) 0; } .inside h3 { font-size: 21px; font-family: var(--read); letter-spacing: 0; color: var(--soft); margin-bottom: 14px; } .inside .hear { grid-column: 1 / 7; } .inside .never { grid-column: 8 / 13; margin-top: 110px; } .inside li { font: 400 clamp(27px, 2.9vw, 42px)/1.22 var(--show); padding: 5px 0; } .inside .never li { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 1px; } .inside li small { font: 400 17px/1.4 var(--read); color: var(--soft); display: block; }
+
+  .band { position: relative; height: 210px; margin-top: clamp(70px, 9vw, 130px); }
+  .word { padding: clamp(60px, 7vw, 100px) var(--edge) 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px 28px; } .word blockquote p { text-wrap: pretty; } .word .big { grid-column: 1 / 11; } .word .big p { font: 400 clamp(32px, 4.5vw, 70px)/1.13 var(--show); letter-spacing: -.02em; } .word .mid { grid-column: 4 / 8; } .word .mid + .mid { grid-column: 9 / 13; } .word footer { margin-top: 14px; color: var(--soft); font-size: 17px; }
+
+  .pay { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 28px; padding: clamp(110px, 12vw, 180px) var(--edge) 0; } .pay h2 { grid-column: 1 / 6; } .pay dl { grid-column: 6 / 13; } .pay dl > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 4px 24px; padding: 24px 0; border-top: 1px solid #8f9487; align-items: baseline; } .pay dt { white-space: nowrap; font: 400 34px/1.1 var(--show); font-variant-numeric: lining-nums; } h1, h2, li, .say { font-variant-numeric: lining-nums; } .pay p { grid-column: 6 / 13; color: var(--soft); }
+  .ask { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 30px 28px; padding: clamp(100px, 11vw, 160px) var(--edge) clamp(100px, 12vw, 180px); } .ask h2 { grid-column: 1 / 6; } .ask > div { grid-column: 6 / 13; } .ask details { border-top: 1px solid #8f9487; } .ask details:last-child { border-bottom: 1px solid #8f9487; } .ask summary { text-wrap: balance; display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; font: 400 24px/1.35 var(--show); cursor: pointer; list-style: none; } .ask summary::-webkit-details-marker { display: none; } .ask summary::after { content: ""; flex: none; width: 13px; height: 13px; margin-top: 10px; border: 1.5px solid var(--ink); border-radius: 50%; transition: background .5s; } .ask details[open] summary::after { background: var(--ink); } .ask details p { padding: 0 40px 24px 0; max-width: 34em; }
+
+  .night { position: relative; background: var(--night); color: var(--moon); overflow: hidden; } .night .in { position: relative; z-index: 2; padding: clamp(90px, 10vw, 150px) var(--edge) 0; min-height: 700px; display: flex; flex-direction: column; } .night h2 { font-size: clamp(44px, 6vw, 96px); line-height: 1; } .night .lead { margin: 24px 0 34px; max-width: 25em; font-size: 21px; }
+  .night form, .sent { width: min(480px, 100%); } .night label.l { display: block; margin-bottom: 8px; } .pair { display: flex; gap: 10px; flex-wrap: wrap; } .pair input { flex: 1 1 220px; min-width: 0; height: 58px; padding: 0 24px; border: 1px solid #8ea096; border-radius: 29px; background: #111a1a; color: #fff; font: 400 20px/1 var(--read); } .pair input::placeholder { color: #a9b6ac; } .pair .btn { background: var(--moon); color: #18211f; flex: 0 1 auto; } .pair .btn:hover { background: #fff; } .pair input[aria-invalid="true"] { border-color: #ffab92; box-shadow: 0 0 0 1px #ffab92; } .err { margin-top: 10px; color: #ffbca8; } @media (max-width: 620px) { .err:not(:empty) + .fine { display: none; } } .fine { margin-top: 14px; font-size: 17px; color: #b8c4ba; } .sent .say { font-size: 38px; line-height: 1.15; }
+  .foot { display: flex; flex-wrap: wrap; gap: 6px 32px; margin-top: auto; padding: 90px 0 32px; font-size: 17px; } .foot a { line-height: 44px; text-decoration: none; } .foot a:hover { text-decoration: underline; } .foot span { margin-right: auto; line-height: 44px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .live .breath { animation: breath 10s infinite cubic-bezier(.45, 0, .4, 1); transform-origin: 123px 268px; } .live .wave { animation: wave 10s infinite both; animation-delay: calc(var(--k) * .28s); } .still .breath, .still .wave { animation-play-state: paused; }
+    @keyframes breath { 0%, 100% { transform: scale(.8); } 40% { transform: scale(1.14); } }
+    @keyframes wave { 0%, 80%, 100% { opacity: .62; } 40% { opacity: 1; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } #pause { display: none; } }
+
+  @media (max-width: 860px) {
+    body { font-size: 18px; } .top { padding-top: 14px; } .top nav a:not(:last-child) { display: none; }
+    .hero { min-height: 1180px; } .hero .words { width: auto; padding: 100px var(--edge) 0; } .hero .words p { font-size: 19px; margin: 20px 0 24px; }
+    .sit .head, .told, .month { grid-template-columns: minmax(0, 1fr); } .row { margin-top: 34px; height: 190px; } .row label span { padding: 3px 9px; font-size: 16px; } .told { padding-top: 28px; } .told p + p { font-size: 19px; }
+    .month { padding-top: 110px; } .month .tray { margin-top: 6px; } .tag { font-size: 15px; }
+    .inside { display: block; } .inside .never { margin: 60px 0 0 14%; } .band { height: 150px; }
+    .word, .pay, .ask { display: block; } .word .mid { margin: 44px 0 0 14%; } .pay dl, .ask > div { margin-top: 30px; } .pay p { margin-top: 20px; } .pay dl > div { grid-template-columns: minmax(0, 1fr); } .ask summary { font-size: 21px; }
+    .night .in { min-height: 940px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#get">Skip to the download link</a>
+<header class="top"><a class="brand" href="#top" id="top">Slowsand</a><nav aria-label="Main"><a href="#sit">How it goes</a><a href="#pay">Price</a><a href="#ask">Questions</a><a href="#get">Get the app</a></nav></header>
+
+<main>
+<section class="hero" id="hero">
+  <svg class="bed" id="bed-hero" aria-hidden="true"></svg>
+  <div class="words">
+    <h1>Sand keeps no&nbsp;score.</h1>
+    <p>Slowsand is a breathing app for the end of the day. You pick a stone, breathe beside it, and go to bed. No streaks, and nobody missed you.</p>
+    <div class="acts"><a class="btn" href="#get">Get Slowsand</a><button class="plain" id="pause" type="button" aria-pressed="false">Pause the breathing</button></div>
+  </div>
+  <div class="phone" id="phone" role="img" aria-label="Slowsand on a phone lying in raked sand: a stone, the words Breathe out, and four minutes to go">
+    <div class="screen" aria-hidden="true"><svg id="app" viewBox="0 0 246 530" preserveAspectRatio="xMidYMid slice"></svg><p class="bt" id="bt">Breathe out</p><p class="bl">4 minutes to go</p><p class="bn">Tap to stop. That is fine too.</p></div>
+  </div>
+</section>
+
+<section class="sit" id="sit">
+  <div class="head"><h2>Small stones are short. Big ones take a while.</h2><p>That is the whole menu. Choose one here and see what the evening looks like.</p></div>
+  <fieldset class="row" id="row"><legend class="ui-sr">Length of the sit</legend><svg class="bed" id="bed-row" aria-hidden="true"></svg></fieldset>
+  <div class="told" aria-live="polite"><p class="say" id="t1"></p><p id="t2"></p></div>
+</section>
+
+<section class="month">
+  <div><h2>December, from above.</h2><p>Every sit leaves its stone in the garden, where you put it. Eleven evenings this month. The other seventeen are only sand, so there is nothing to catch up on.</p></div>
+  <figure class="tray" id="tray" role="img" aria-label="A garden seen from above: eleven stones of different size in raked sand, two of them with a note"><svg class="bed" id="bed-tray" aria-hidden="true"></svg></figure>
+</section>
+
+<section class="inside" aria-label="What is in the app">
+  <div class="hear"><h3>What you can hear</h3><ul><li>Rain on a tin roof</li><li>A rake, in gravel</li><li>One bell, far off<small>It rings at the end, then lets you sit for as long as you like.</small></li><li>Nothing<small>The most used sound we have.</small></li></ul></div>
+  <div class="never"><h3>What you will not find</h3><ul><li>Day 47!</li><li>We missed you</li><li>Your calm score</li><li>Friends</li></ul></div>
+</section>
+
+<div class="band"><svg class="bed" id="bed-band" aria-hidden="true"></svg></div>
+
+<section class="word" aria-label="What people say">
+  <blockquote class="big"><p>I stopped for all of October. When I came back the garden was exactly as I had left it. I nearly cried, and then I breathed for three minutes.</p><footer>Imogen, nurse, uses the small stone</footer></blockquote>
+  <blockquote class="mid"><p>My daughter asks for the rain one. She is asleep before the second breath and I do the rest.</p><footer>Tomas, two years in</footer></blockquote>
+  <blockquote class="mid"><p>Rated 4.8 by 2,140 people. We ask once, after your tenth stone, and never again.</p><footer>From the app stores, December 2026</footer></blockquote>
+</section>
+
+<section class="pay" id="pay">
+  <h2>The small stone is free.</h2>
+  <dl><div><dt>Free</dt><dd>The three-minute stone, rain and silence, and a garden that never fills up. For as long as you like.</dd></div><div><dt>$38 a&nbsp;year</dt><dd>All four stones, every sound and the night garden. One reminder a week before it renews, with the way out in the same email.</dd></div></dl>
+  <p>One price for a household of up to five gardens.</p>
+</section>
+
+<section class="ask" id="ask">
+  <h2>Before you lie down</h2>
+  <div>
+    <details open><summary>Will it remind me?</summary><p>Only if you ask it to. You pick an hour, it shows one line, and it goes away again if you do nothing.</p></details>
+    <details><summary>Does somebody talk me through it?</summary><p>No. The stone grows as you breathe in and settles as you breathe out. If you close your eyes, the phone taps your palm softly instead.</p></details>
+    <details><summary>Does it work without a connection?</summary><p>Yes, all of it. The garden lives on your phone. We do not know when you sit or for how long.</p></details>
+    <details><summary>Is it a treatment for anxiety?</summary><p>No. It is a quiet habit. If your nights are hard for weeks, talk to a doctor as well.</p></details>
+  </div>
+</section>
+</main>
+
+<section class="night" id="get" aria-labelledby="get-h">
+  <svg class="bed" id="bed-night" aria-hidden="true"></svg>
+  <div class="in">
+    <h2 id="get-h" tabindex="-1">Tonight, then.</h2>
+    <p class="lead">Leave your mobile number and we send one text with the link. For iPhone and Android.</p>
+    <form id="form" novalidate><label class="l" for="tel">Mobile number</label><div class="pair"><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="0400 000 000" aria-describedby="err fine"><button class="btn">Send me the link</button></div><p class="err" id="err" role="alert"></p><p class="fine" id="fine">One text. We delete the number tomorrow.</p></form>
+    <div class="sent" id="sent" hidden><p class="say" id="sent-h" tabindex="-1"></p><p class="fine">It can take a minute. That is a good minute to put the kettle on.</p><button class="plain" type="button" id="again">Use another number</button></div>
+    <footer class="foot"><span>Slowsand is made by four people in Hobart.</span><a href="#ask">Privacy</a><a href="#ask">Help</a><a href="#top">Back to daylight</a></footer>
+  </div>
+</section>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), N = (n) => Math.round(n * 10) / 10;
+  const rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  /* outline of a stone: r grows by k, the unevenness fades with distance */
+  const blob = (x, y, r, seed, k = 0, sq = .82) => {
+    const a = rnd(seed * 7919 + 13), w = [2, 3, 5].map((m) => [m, (.1 / Math.sqrt(m)) * (.6 + a()), a() * 6.3]), n = 28, tilt = a() * 3, P = [];
+    for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2; let q = 1; w.forEach(([m, h, p]) => q += h * Math.cos(m * t + p)); const f = r * Math.exp(-k / (r * 1.6)), R = r * 1 + k + (q - 1) * f, s = 1 - (1 - sq) * Math.min(1, (r + k * .35) / (r + k)); const u = R * Math.cos(t), v = R * Math.sin(t) * s; P.push([x + u * Math.cos(tilt) - v * Math.sin(tilt), y + u * Math.sin(tilt) + v * Math.cos(tilt)]); }
+    let d = `M${N(P[0][0])} ${N(P[0][1])}`; for (let i = 0; i < n; i++) { const [p0, p1, p2, p3] = [P[(i + n - 1) % n], P[i], P[(i + 1) % n], P[(i + 2) % n]]; d += `C${N(p1[0] + (p2[0] - p0[0]) / 6)} ${N(p1[1] + (p2[1] - p0[1]) / 6)} ${N(p2[0] - (p3[0] - p1[0]) / 6)} ${N(p2[1] - (p3[1] - p1[1]) / 6)} ${N(p2[0])} ${N(p2[1])}`; }
+    return d + 'Z';
+  };
+  const relief = (d, g, extra = '') => `<g ${extra}><path class="dip" stroke-width="${N(g * .4)}" d="${d}"/><path class="lit" stroke-width="${N(g * .27)}" d="${d}" transform="translate(${N(-g * .27)} ${N(-g * .27)})"/></g>`;
+  const defs = (id, dark) => `<defs><radialGradient id="${id}b" cx=".34" cy=".26" r=".85"><stop offset="0" stop-color="${dark ? '#77878a' : '#a3aaa8'}"/><stop offset=".38" stop-color="${dark ? '#4a5a5d' : '#6d7675'}"/><stop offset="1" stop-color="${dark ? '#182022' : '#2c3334'}"/></radialGradient>
+    <filter id="${id}r" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="4" seed="4" result="n"/><feDiffuseLighting in="n" surfaceScale="5.5" diffuseConstant="1.05" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting><feBlend in="SourceGraphic" in2="l" mode="multiply" result="m"/><feComponentTransfer in="m" result="c"><feFuncR type="linear" slope="1.25"/><feFuncG type="linear" slope="1.25"/><feFuncB type="linear" slope="1.25"/></feComponentTransfer><feComposite in="c" in2="SourceAlpha" operator="in"/></filter>
+    <filter id="${id}s" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs>`;
+  /* a stone with its rings, and moss at the foot of it */
+  const stone = (id, x, y, r, seed, g, rings, moss, cls = '') => {
+    let d = ''; for (let k = 1; k <= rings; k++) d += blob(x, y, r, seed, k * g + g * .1);
+    let m = ''; if (moss) { const a = rnd(seed + 5); for (let i = 0; i < r * 5; i++) { const t = moss + (a() - .5) * 2.1, w = 1 - Math.abs(t - moss) / 1.05, q = r * (1.02 - (a() ** 1.6) * .42 * w + a() * .06), s = r * (.012 + a() * .034); m += `<circle cx="${N(x + q * Math.cos(t))}" cy="${N(y + q * Math.sin(t) * .86)}" r="${N(s)}" fill="${['#4d5c26', '#62732f', '#7d8d3c', '#98a654', '#3b491f'][a() * 5 | 0]}"/>`; } }
+    return `<g class="g ${cls}"><path class="flat stone" d="${blob(x, y, r, seed, (rings + .55) * g)}"/>${relief(d, g)}<path class="stone" d="${blob(x + r * .13, y + r * .17, r * 1.03, seed)}" fill="#20261f" opacity=".5" filter="url(#${id}s)"/><path class="stone" d="${blob(x, y, r, seed)}" fill="url(#${id}b)" filter="url(#${id}r)"/>${m}</g>`;
+  };
+  const leaf = (x, y, s, a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path class="stone" style="fill:#20261f;opacity:.35" transform="translate(3 4)" d="M0 26C-3 14-20 16-25 5c8 2 11 0 9-4-3-6-9-9-9-15 6 5 11 5 13 0 1-6 7-10 12-22 5 12 11 16 12 22 2 5 7 5 13 0 0 6-6 9-9 15-2 4 1 6 9 4-5 11-22 9-25 21z"/><path class="stone" style="fill:#b5341c" d="M0 26C-3 14-20 16-25 5c8 2 11 0 9-4-3-6-9-9-9-15 6 5 11 5 13 0 1-6 7-10 12-22 5 12 11 16 12 22 2 5 7 5 13 0 0 6-6 9-9 15-2 4 1 6 9 4-5 11-22 9-25 21z"/><path d="M0 40V-24M0 14L-15-6M0 14L15-6" style="stroke:#e07a5c;stroke-width:1.4"/></g>`;
+  const size = (el) => { const b = el.getBoundingClientRect(); el.setAttribute('viewBox', `0 0 ${Math.round(b.width)} ${Math.round(b.height)}`); return [Math.round(b.width), Math.round(b.height)]; };
+  /* lines that run along the bottom and turn up beside the words */
+  const bend = (W, H, x0, y0, r0, g, flip) => { let d = ''; for (let i = 0; i * g < Math.max(W - x0, H - y0) + g; i++) { const o = i * g, y = y0 + o, x = x0 + o, r = r0 + o; d += flip ? `M${W + 9} ${N(y)}H${N(W - x + r)}A${r} ${r} 0 0 1 ${N(W - x)} ${N(y - r)}V-9` : `M-9 ${N(y)}H${N(x - r)}A${r} ${r} 0 0 0 ${N(x)} ${N(y - r)}V-9`; } return d; };
+  const flat = (W, H, g, from = 0) => { let d = ''; for (let y = from + g * .6; y < H + g; y += g) d += `M-9 ${N(y)}H${W + 9}`; return d; };
+  const rr = (x, y, w, h, r) => `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+
+  const minutes = [[3, 'Three minutes', '18 breaths. For the bathroom floor, the parked car, the lift that is not coming. Short enough that you do not need to decide.'], [7, 'Seven minutes', '42 breaths, in for four seconds and out for six. Most people pick this one, and most of them after ten at night.'], [12, 'Twelve minutes', '72 breaths. Somewhere around the thirtieth you stop counting. The bell will find you.'], [20, 'Twenty minutes', '120 breaths. For the nights when you were going to lie awake anyway.']];
+  let pick = 1;
+  function draw() {
+    const small = innerWidth <= 860, g = small ? 10 : 13;
+    { const el = $('bed-hero'), [W, H] = size(el), px = small ? W * .52 : Math.min(W * .775, W - 215), py = small ? H - 345 : H * .5, pw = 264, ph = 548, rings = small ? 5 : 9; let s = defs('h');
+      s += relief(small ? bend(W, H, W - 26, H - 640 + 20, 40, g) : bend(W, H, W * .565, H - 128, 150, g), g);
+      let R = ''; for (let k = 1; k <= rings; k++) R += relief(rr(-pw / 2 - k * g - 3, -ph / 2 - k * g - 3, pw + 2 * k * g + 6, ph + 2 * k * g + 6, 46 + k * g), g, `class="wave" style="--k:${k}"`);
+      const e = (rings + .5) * g + 3; s += `<g transform="translate(${N(px)} ${N(py)}) rotate(9)"><path class="flat stone" d="${rr(-pw / 2 - e, -ph / 2 - e, pw + 2 * e, ph + 2 * e, 46 + e)}"/>${R}</g>`;
+      s += small ? stone('h', W * .1, H - 90, 44, 9, g, 4, 2.4) + stone('h', W * .97, H - 640, 30, 5, g, 3, 0) + leaf(W * .86, H - 44, .62, 40) : stone('h', W * .505, H - 92, 64, 9, g, 5, 2.5) + stone('h', W * .985, H * .93, 92, 6, g, 5, 3.6) + stone('h', W * .59, H - 196, 21, 3, g, 3, 0) + leaf(W * .33, H - 64, .8, 38);
+      el.innerHTML = s; $('phone').style.cssText = `left:${N(px)}px;top:${N(py)}px`; }
+    { const el = $('bed-row'), [W, H] = size(el), m = small ? 0 : W * .055, c = (W - 2 * m) / 4, k = small ? .2 : .118; let s = defs('w') + relief(flat(W, H, g), g);
+      minutes.forEach((_, i) => { const r = c * [.13, .19, .26, .33][i] * (small ? .88 : .86), q = small ? 2 : Math.max(2, Math.floor((c * .5 - r) / g) + (i === pick ? 1 : 0)); s += stone('w', m + c * (i + .5), H * .44, r, [3, 11, 9, 6][i], g, Math.min(q, i > 1 ? 4 : 5), i % 2 ? 2.2 + i * .4 : 0, i === pick ? 'on' : ''); });
+      el.innerHTML = s; document.querySelectorAll('#row label').forEach((l, i) => { l.style.left = m + c * i + 'px'; l.style.width = c + 'px'; }); }
+    { const el = $('bed-tray'), [W, H] = size(el), u = Math.min(W / 800, H / 560), t = small ? 9 : 12; let s = defs('t') + relief(bend(W, H, W * .3, H * .3, 60, t, true), t);
+      [[.2, .28, 60, 9, 5, 2.4], [.45, .2, 24, 3, 3, 0], [.62, .36, 40, 11, 4, 3.4], [.86, .2, 30, 5, 3, 0], [.34, .6, 34, 6, 4, 0], [.13, .8, 22, 12, 3, 0], [.55, .8, 66, 14, 5, 2], [.83, .62, 52, 6, 4, 2.8], [.95, .92, 24, 7, 3, 0], [.31, .9, 20, 8, 2, 0], [.72, .1, 16, 4, 2, 0]].forEach(([x, y, r, sd, k, m]) => s += stone('t', W * x, H * y, r * Math.max(u, .62), sd, t, small ? Math.min(k, 3) : k, m)); el.innerHTML = s; }
+    { const el = $('bed-band'), [W, H] = size(el); let d = ''; for (let i = 0; i < 9; i++) { const y = g + i * g, x = W * (small ? .42 : .62), r = 58; d += `M-9 ${y}H${N(x - i * g * .0)}C${N(x + 120)} ${y} ${N(x + 60)} ${N(H - 9 * g + i * g)} ${N(x + 190)} ${N(H - 9 * g + i * g)}H${W + 9}`; } el.innerHTML = defs('b') + relief(d, g) + (small ? stone('b', W * .2, H * .8, 26, 11, g, 3, 0) : stone('b', W * .84, H * .28, 36, 11, g, 3, 2.6)); }
+    { const el = $('bed-night'), [W, H] = size(el); let s = defs('n', 1) + `<defs><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7f9a92" stop-opacity=".42"/><stop offset="1" stop-color="#7f9a92" stop-opacity="0"/></radialGradient></defs>` + relief(small ? bend(W, H, W - 24, H - 390, 50, g) : bend(W, H, Math.max(W * .56, 640), H - 190, 150, g), g);
+      s += `<ellipse cx="${W * (small ? .5 : .74)}" cy="${H * (small ? .8 : .36)}" rx="${small ? 260 : 520}" ry="${small ? 220 : 380}" fill="url(#glow)"/>`; s += small ? stone('n', W * .62, H - 235, 82, 14, g, 5, 2.4) + stone('n', W * .12, H - 200, 26, 3, g, 3, 0) : stone('n', W * .79, H * .42, 138, 14, g, 8, 2.4) + stone('n', W * .95, H * .84, 44, 9, g, 4, 0) + stone('n', W * .63, H * .76, 30, 3, g, 3, 0); s += leaf(small ? W * .26 : W * .6, small ? H - 318 : H * .36, .8, -30); el.innerHTML = s; }
+  }
+  { let d = ''; for (let k = 7; k >= 1; k--) d += `<path class="wave" style="--k:${k * .5}" d="${blob(123, 268, 46, 9, k * 13)}" fill="none" stroke="#6d8069" stroke-width="2.2" opacity=".62"/>`; $('app').innerHTML = defs('a') + d + `<g class="breath"><path d="${blob(130, 277, 48, 9)}" fill="#0d1310" opacity=".6" filter="url(#as)"/><path d="${blob(123, 268, 46, 9)}" fill="url(#ab)" filter="url(#ar)"/></g>`; }
+
+  minutes.forEach(([m], i) => { const l = document.createElement('label'); l.innerHTML = `<input type="radio" name="len" value="${m}"${i === pick ? ' checked' : ''}><span>${m} min</span>`; l.firstChild.onchange = () => { pick = i; tell(); draw(); }; $('row').append(l); });
+  const tell = () => { $('t1').textContent = minutes[pick][1]; $('t2').textContent = minutes[pick][2]; }; tell();
+  $('tray').insertAdjacentHTML('beforeend', '<span class="tag" style="left:27%;top:36%">3 Dec, 12 min<br>could not sleep</span><span class="tag" style="left:62%;top:84%">19 Dec, 20 min<br>last day of work</span>');
+  draw(); let w = innerWidth, t; addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(draw, 120); });
+
+  /* one breath is ten seconds: in for four, out for six */
+  const hero = $('hero'), pause = $('pause'); hero.classList.add('live'); let base = performance.now(), held = 0, off = false;
+  setInterval(() => { if (off || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const s = ((performance.now() - base) / 1000) % 10, v = s < 4 ? 'Breathe in' : 'Breathe out'; if ($('bt').textContent !== v) $('bt').textContent = v; }, 200);
+  pause.onclick = () => { off = !off; hero.classList.toggle('still', off); pause.setAttribute('aria-pressed', off); pause.textContent = off ? 'Breathe again' : 'Pause the breathing'; if (off) held = performance.now(); else base += performance.now() - held; };
+
+  const tel = $('tel'), err = $('err');
+  const check = (v) => { const n = v.replace(/[\s()-]/g, ''); if (!n) return 'Type your mobile number first.'; if (/[^\d+]/.test(n)) return 'That has a letter in it. Digits only, please.'; if (/^0/.test(n) ? !/^04\d{8}$/.test(n) : !/^\+\d{8,15}$/.test(n)) return /^04/.test(n) ? `A mobile number has 10 digits. This one has ${n.length}.` : 'Start with 04, or with + and your country code.'; return ''; };
+  const send = (focus = true) => { const e = check(tel.value); err.textContent = e; e ? tel.setAttribute('aria-invalid', 'true') : tel.removeAttribute('aria-invalid'); if (e) { if (focus) tel.focus(); return; } $('form').hidden = true; $('sent').hidden = false; $('sent-h').textContent = `The link is on its way to ${tel.value.trim()}.`; if (focus) $('sent-h').focus(); };
+  $('form').onsubmit = (e) => { e.preventDefault(); send(); }; tel.oninput = () => { if (err.textContent && !check(tel.value)) { err.textContent = ''; tel.removeAttribute('aria-invalid'); } };
+  $('again').onclick = () => { $('sent').hidden = true; $('form').hidden = false; tel.select(); tel.focus(); };
+  document.querySelectorAll('a[href="#get"]').forEach((a) => a.addEventListener('click', () => setTimeout(() => tel.focus({ preventScroll: true }), 50)));
+  const st = new URLSearchParams(location.search).get('state'); if (st === 'wrong-number' || st === 'sent') { tel.value = st === 'sent' ? '0400 555 014' : '0400 555'; send(false); $('get').scrollIntoView({ behavior: 'instant' }); }
+})();
+</script>
+</body>
+</html>

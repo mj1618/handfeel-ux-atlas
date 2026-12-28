@@ -90,6 +90,7 @@ The same buttons over the full width. The provider often has its app on the phon
 - [Email-first sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md): Type your email first, then get the right next step: password, SSO or sign-up.
 - [Passkey sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md): One button, then your fingerprint, face or screen lock.
 - [Single-page sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/one-short-form.md) in Sign-up and joining: Email, password and one button. Everything else is asked later.
+- Alternative to [Share from a digital ID](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/digital-id-wallet.md) in Identity verification (ID and selfie): Your ID app sends only the facts asked for, after you agree with face or PIN.
 
 ## Tested by agents, not by people
 

@@ -79,6 +79,7 @@ The same page. The bar has two lines, with "Mark as seen" filling the rest of th
 - [Edit conflict: compare and choose](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/someone-else-changed-it.md) in Saving changes: A colleague saved first: see both versions side by side and choose which to keep.
 - [Record page with changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/changes-since-last-visit.md) in Record pages and their headers: A line says what others changed since you last opened it, and marks each change.
 - Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ui-library/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
+- Alternative to [What changed since you last read](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/changed-since-you-read.md) in Last updated and content freshness: A short list of what is new for you, with each change marked in the text.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button with a countdown</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > * { min-width: 0; }
+  .forms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0; }
+  .forms > div { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); }
+  .forms > div:nth-child(-n+2) { border-top: 0; }
+  .forms > div:nth-child(even):not(.wide) { border-left: 1px solid var(--line); }
+  .forms dt { margin-bottom: var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .forms dd { margin: 0; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; }
+  .forms .wide { grid-column: 1 / -1; }
+  .clock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .clock > span { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .ask { padding: var(--sp-8) var(--sp-6); display: grid; justify-items: center; gap: var(--sp-4); text-align: center; }
+  .ask h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; }
+  .ask p { margin: 0; }
+  .ask .ui-btn { min-width: 208px; font-variant-numeric: tabular-nums; }
+  .ask #note { min-height: 20px; }
+  .forms .ui-btn { font-variant-numeric: tabular-nums; pointer-events: none; }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .forms { grid-template-columns: minmax(0, 1fr); }
+    .forms > div { padding: var(--sp-3) var(--sp-4); border-left: 0 !important; }
+    .forms > div:nth-child(2) { border-top: 1px solid var(--line); }
+    .clock > span { width: 100%; }
+    .ask { padding: var(--sp-6) var(--sp-4); }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Button with a countdown</h1>
+  <section class="ui-card ask">
+    <div><h2>Confirm your email</h2><p class="ui-muted">We sent a link to maya@pellrowe.example</p></div>
+    <button type="button" class="ui-btn ui-btn--lg" id="again" aria-describedby="note"></button>
+    <p class="ui-small ui-muted" id="note"></p>
+  </section>
+  <dl class="ui-card forms">
+    <div><dt>Waiting</dt><dd><span class="ui-btn" aria-disabled="true">Send again in 0:24</span></dd></div>
+    <div><dt>Ready</dt><dd><span class="ui-btn">Send again</span></dd></div>
+    <div><dt>Sending</dt><dd><span class="ui-btn" aria-disabled="true"><span class="ui-spinner"></span>Sending</span></dd></div>
+    <div><dt>Too many times</dt><dd><span class="ui-btn" aria-disabled="true">Send again at 3:10&nbsp;pm</span></dd></div>
+  </dl>
+  <div class="clock"><span id="clock"></span><button type="button" class="ui-btn ui-btn--sm" id="skip">Skip the wait</button></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; }; // touch the page only when the words change
+
+  // The demo's clock starts at 2:40 pm on the demo's day and runs on. The buttons under the demo move it ahead.
+  let ahead = 0;
+  const START = ui.date.today().setHours(14, 40, 0, 0), born = performance.now();
+  const now = () => START + ahead + performance.now() - born;
+
+  const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  const DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+  const two = (n) => String(n).padStart(2, '0');
+  const time = (t) => { const d = new Date(t); return `${d.getHours() % 12 || 12}:${two(d.getMinutes())}\u00a0${d.getHours() < 12 ? 'am' : 'pm'}`; };
+  const longDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const shortDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const year = (t) => new Date(t).getFullYear();
+  const midnight = (t) => new Date(t).setHours(0, 0, 0, 0);
+  const daysTo = (t) => Math.round((midnight(t) - midnight(now())) / DAY); // calendar days, not 24-hour blocks
+  const s = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  // The wait grows with each send, so asking again and again gets slower. After the last one it is half an hour.
+  const WAITS = [30, 60, 120, 1800];
+  let sent = 1, ready = now() + WAITS[0] * 1000, sending = false, wasReady = false;
+  const button = $('again');
+  function draw() {
+    const n = Math.max(0, Math.ceil((ready - now()) / 1000)), long = sent >= WAITS.length;
+    button.setAttribute('aria-disabled', sending || n > 0);
+    button.toggleAttribute('aria-busy', sending);
+    put(button, sending ? 'Sending' : !n ? 'Send again' : n > 600 ? `Send again at ${time(ready)}` : `Send again in ${Math.floor(n / 60)}:${two(n % 60)}`);
+    if (!sending) put($('note'), n && long ? `Sent ${sent} times. Look in your spam folder, or check the address.` : sent > 1 && n ? 'Sent again just now. Only the newest link works.' : n ? 'It can take a minute to arrive.' : 'Nothing there? Look in your spam folder first.');
+    if (!n && !wasReady && !sending) ui.say('You can send the email again.');
+    wasReady = !n;
+    put($('clock'), `Demo clock: ${shortDay(now())}, ${time(now())}`);
+  }
+  button.onclick = () => {
+    if (button.getAttribute('aria-disabled') === 'true') { if (!sending) ui.say(button.textContent); return; }
+    sending = true; draw();
+    setTimeout(() => { sending = false; if (sent >= WAITS.length) sent = 0; sent++; ready = now() + WAITS[sent - 1] * 1000; draw(); ui.say('Email sent again.'); }, 900);
+  };
+  $('skip').onclick = () => { if (ready > now()) ahead += ready - now() + 1; draw(); };
+  setInterval(draw, 250);
+  document.addEventListener('ui:state', () => {
+    if (ui.state === 'ready') ready = now();
+    if (ui.state === 'too-many-times') { sent = 4; ready = now() + 1800e3; }
+    draw();
+  });
+</script>
+</body>
+</html>

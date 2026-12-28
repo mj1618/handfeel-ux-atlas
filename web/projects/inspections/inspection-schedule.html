@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspection schedule: done, due and missed</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .top { display: flex; align-items: center; gap: var(--sp-8); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .top__nav { display: flex; gap: var(--sp-6); margin-right: auto; } .top__nav a { padding: 10px 0; color: var(--text-muted); text-decoration: none; } .top__nav a:hover, .top__nav [aria-current] { color: var(--text); }
+  .ui-page { width: 100%; max-width: 944px; margin-inline: auto; } .ui-pagehead__title { flex-wrap: wrap; } .pretty { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div, section, li, article)[tabindex="-1"]:focus { outline: 0; }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); justify-content: space-between; } .top__nav { display: none; } }
+  .ui-page { max-width: 1200px; } .wk { width: 100%; border-collapse: separate; border-spacing: 0; } .wk :is(th, td) { padding: 0; border-bottom: 1px solid var(--line); text-align: center; font-weight: var(--fw-regular); } .wk thead th { padding: 8px 4px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); vertical-align: bottom; } .wk thead .is-now { color: var(--text); font-weight: var(--fw-strong); }
+  .wk tbody th { text-align: left; padding: 10px var(--sp-4) 10px 0; } .wk .is-now { background: var(--wash-accent); } .wk td.sum { text-align: left; padding-left: var(--sp-4); font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .wk td.sum.is-bad { color: var(--bad); font-weight: var(--fw-strong); }
+  .m { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: 4px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: var(--fw-strong) var(--fs-14)/20px var(--font-ui); cursor: pointer; } .m:hover { background: var(--wash-2); } .m i, .key i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-style: normal; } .m .ui-icon, .key .ui-icon { width: 15px; height: 15px; stroke-width: 2.200; }
+  .is-done i { color: var(--text-muted); } .is-prob i { border: 1.500px solid var(--text); color: var(--text); font-size: var(--fs-13); } .is-late i { border: 1.500px dashed var(--line-field); } .is-missed i { background: var(--bad); color: var(--surface); } .is-over i { background: var(--bad); color: var(--surface); border-radius: 7px; } .is-due i { border: 2px solid var(--accent); } .is-plan i { width: 6px; height: 6px; background: var(--line-field); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; align-items: center; gap: 6px; } .key li:not(.is-plan) i { width: 22px; height: 22px; } .key .is-plan i { width: 6px; height: 6px; }
+  #pop { width: 320px; } .pop { display: grid; gap: var(--sp-3); } .pop .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .cards { display: none; }
+  @media (max-width: 860px) { .grid { display: none; } .key { display: none; } .cards { display: grid; gap: var(--sp-6); } .strip { display: flex; margin-left: -7px; } .strip .m { width: 40px; margin: 0; } .site { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 24V8l9-4 9 4v16zM10 15l3 3 5.500-6"/></svg><span>Northgate Offices</span></a>
+  <nav class="top__nav" aria-label="Main"><a href="#inspections" aria-current="page">Inspections</a><a href="#actions">Actions</a><a href="#sites">Sites</a></nav>
+  <span class="ui-avatar ui-avatar--1" role="img" aria-label="Signed in as Dana Whitlock">DW</span>
+</header>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Weekly safety inspections</h1></div><div class="ui-pagehead__actions"><a class="ui-btn" href="#new"><i data-ui-icon="plus"></i>Add a schedule</a></div></header>
+  <div id="body"><div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div><div id="view" style="padding-top:var(--sp-5)"></div></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h3>No inspections planned</h3><p>Choose a checklist, the places and how often. Each week then has a mark here.</p><div class="ui-empty__actions"><a class="ui-btn ui-btn--primary" href="#new">Add a schedule</a></div></div>
+</main>
+<div class="ui-popover" id="pop" popover aria-labelledby="pop-t"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, fromIso, MONTHS, DAYS } = ui.date;
+const some = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+function redraw(el, html) { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus({ preventScroll: true }); }
+
+// d done, digit done with that many problems, l done late, m missed, o overdue, u due, p planned, - not planned
+const SITES = [['48 Carlisle Street', 'Dana Whitlock', 'd1dd2upp'], ['12 Harbour Parade', 'Tom Barrera', 'mdmmmopp', 'a'], ['Station Street depot', 'Tom Barrera', 'ddlddupp'], ['Fernside Business Park, buildings A to D', 'Hana Suzuki', '111111pp', 'b'], ['7 Mercer Lane', 'Dana Whitlock', 'dddmddpp'], ['200 Victoria Road, levels 1 to 6', 'Hana Suzuki', 'dddddupp'], ['Eastgate car park', 'Nobody yet', '----oupp'], ['Kingsley House', 'Dana Whitlock', 'ddddddpp']];
+const FROM = -35, NOW = 5, mon = (i) => addDays(today(), FROM + i * 7), lab = (d) => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+const KIND = { d: ['is-done', 'Done', () => ui.icon('check')], l: ['is-late', 'Done late', () => ui.icon('check')], m: ['is-missed', 'Missed', () => ui.icon('x')], o: ['is-over', 'Overdue', () => '!'], u: ['is-due', 'Due this week', () => ''], p: ['is-plan', 'Planned', () => ''] };
+const kind = (c) => /\d/.test(c) ? ['is-prob', `Done, ${some(+c, 'problem', 'problems')}`, () => c] : KIND[c];
+let R, F, open;
+document.addEventListener('ui:state', () => { const s = ui.state; R = SITES.map(([n, w, c, f]) => ({ n, w, c: [...c], f, why: {} })); if (s === 'all-done') R.forEach((r) => { r.c = r.c.map((c, i) => i > NOW || c === '-' ? c : 'd'); r.f = ''; if (r.w === 'Nobody yet') r.w = 'Tom Barrera'; }); F = { 'filtered-to-missed': 'missed', }[s] || 'all'; $('#body').hidden = s === 'empty'; $('#none').hidden = s !== 'empty'; figs(); draw(); });
+const pastOf = (r) => r.c.slice(0, NOW), miss = (r) => pastOf(r).filter((c, i) => c === 'm' && !r.why[i]).length, todo = (r) => r.c.filter((c, i) => c === 'o' || c === 'u' && i <= NOW).length, again = (r) => r.f || '';
+const FIL = { all: () => true, todo: (r) => todo(r), missed: miss, again };
+function figs() { const n = (f) => R.reduce((t, r) => t + f(r), 0), l = [['all', R.length, 'Places'], ['todo', n(todo), 'To do now'], ['missed', n(miss), 'Missed, no reason'], ['again', R.filter(again).length, 'Go wrong again and again']]; $('#figs').innerHTML = l.map(([v, k, t]) => `<button class="ui-fig${k && v === 'missed' ? ' ui-fig--bad' : ''}" role="tab" id="f-${v}" aria-controls="view" aria-selected="${v === F}" data-value="${v}"><b>${k}</b><span>${t}</span></button>`).join(''); }
+const cell = (r, i) => { const c = r.c[i]; if (c === '-') return ''; const k = kind(c), id = R.indexOf(r); return `<button class="m ${k[0]}" data-r="${id}" data-i="${i}" aria-haspopup="dialog" aria-label="${r.n}, week of ${lab(mon(i))}: ${k[1]}${r.why[i] ? `, ${r.why[i]}` : ''}"><i>${k[2]()}</i></button>`; };
+const note = (r) => { const m = pastOf(r).filter((c) => c === 'm').length, p = pastOf(r).filter((c) => /\d/.test(c)).length, of = pastOf(r).filter((c) => c !== '-').length; return r.f === 'a' ? ['is-bad', `Missed ${m} of ${of}`] : r.f === 'b' ? ['is-bad', 'Same check fails every week'] : m ? ['', `Missed ${m} of ${of}`] : ['', of < 5 ? 'New here' : 'On time']; };
+function draw() {
+  const rows = R.filter(FIL[F]); const head = R[0].c.map((_, i) => i);
+  $('#view').innerHTML = !rows.length ? `<div class="ui-empty"><h3>${F === 'missed' ? 'Nothing missed' : F === 'todo' ? 'Nothing to do now' : 'Nothing keeps going wrong'}</h3><p>${F === 'todo' ? 'The next inspections are due from 4 January.' : 'In the last five weeks.'}</p></div>` : `<div class="grid"><table class="wk"><caption class="ui-sr">Places by week. Arrow keys move between the marks</caption><thead><tr><th style="text-align:left" scope="col">Place</th>${head.map((i) => `<th scope="col" class="${i === NOW ? 'is-now' : ''}">${i === NOW ? 'This week<br>' : ''}${lab(mon(i))}</th>`).join('')}<th scope="col"><span class="ui-sr">Summary</span></th></tr></thead><tbody>${rows.map((r) => `<tr><th scope="row"><span class="ui-two ui-two--wrap"><span>${r.n}</span><small>${r.w}</small></span></th>${head.map((i) => `<td class="${i === NOW ? 'is-now' : ''}">${cell(r, i)}</td>`).join('')}<td class="sum ${note(r)[0]}">${note(r)[1]}</td></tr>`).join('')}</tbody></table></div>
+  <div class="cards">${sheet(rows)}</div><ul class="key" style="padding-top:var(--sp-5)" aria-label="What the marks mean">${['d', '2', 'l', 'm', 'o', 'u', 'p'].map((c) => `<li class="${kind(c)[0]}"><i>${kind(c)[2]()}</i>${/\d/.test(c) ? 'Done, with this many problems' : kind(c)[1]}</li>`).join('')}</ul>`;
+  const ms = $$('.grid .m'); ms.forEach((m) => { m.tabIndex = -1; }); const st = ms.find((m) => +m.dataset.i === NOW) || ms[0]; if (st) st.tabIndex = 0;
+}
+function sheet(rows) { const now = rows.flatMap((r) => r.c.map((c, i) => [r, c, i]).filter(([, c, i]) => c === 'o' || c === 'u' && i <= NOW)).sort((a, b) => (b[1] === 'o') - (a[1] === 'o'));
+  return `${now.length && (F === 'all' || F === 'todo') ? `<section><h2>To do now</h2><ul class="ui-list ui-list--flush">${now.map(([r, c, i]) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${r.n}</span><small>${c === 'o' ? `<b style="color:var(--bad)">Overdue</b>, ${i < NOW ? 'last week' : 'since this morning'}` : 'By 3 January'}. ${r.w}</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--sm" data-r="${R.indexOf(r)}" data-i="${i}">Open</button></span></li>`).join('')}</ul></section>` : ''}${F === 'todo' ? '' : `<section><h2>Last five weeks</h2>${rows.map((r) => `<div class="site"><div class="ui-spread"><b style="font-weight:var(--fw-medium);min-width:0;flex:1">${r.n}</b><span class="ui-small ${note(r)[0] ? '' : 'ui-muted'}"${note(r)[0] ? ' style="color:var(--bad)"' : ''}>${note(r)[1]}</span></div><div class="strip">${r.c.slice(0, NOW + 1).map((_, i) => cell(r, i)).join('')}</div></div>`).join('')}</section>`}`; }
+const WHY = ['Building was closed', 'Nobody was available', 'Done, but not recorded'];
+function pop(b) {
+  const r = R[b.dataset.r], i = +b.dataset.i, c = r.c[i], k = kind(c), p = $('#pop'), none = r.w === 'Nobody yet'; open = { r, i };
+  const body = c === 'm' ? r.why[i] ? `<p>${r.why[i]}.</p><div class="acts"><button class="ui-btn ui-btn--sm" data-do="unwhy">Change the reason</button></div>` : `<p>Nobody did it, and nobody said why.</p><div class="acts" role="group" aria-label="Reason">${WHY.map((w) => `<button class="ui-btn ui-btn--sm" data-why="${w}">${w}</button>`).join('')}</div>`
+    : c === 'o' || c === 'u' ? `<p>${c === 'o' ? i < NOW ? 'Was due by 27 December.' : 'Was due this morning, 9 am.' : 'Due by Sunday 3 January.'} ${none ? 'Nobody has it yet.' : ''}</p><div class="acts">${none ? '' : '<a class="ui-btn ui-btn--primary ui-btn--sm" href="#start">Start it</a>'}<button class="ui-btn ui-btn--sm${none ? ' ui-btn--primary' : ''}" data-do="give">${none ? 'Give it to Tom Barrera' : r.w === 'Tom Barrera' ? 'Give it to Hana Suzuki' : 'Give it to Tom Barrera'}</button>${none ? '' : '<button class="ui-btn ui-btn--sm" data-do="nudge">Remind</button>'}</div>`
+    : c === 'p' ? '<p>The mark opens on Monday at 7 am.</p>' : `<p>${c === 'l' ? 'Two days late. ' : ''}${/\d/.test(c) ? r.f === 'b' ? 'Emergency lights in building C, five weeks in a row.' : 'Fire extinguisher in the plant room.' : 'All checks passed.'}</p><div class="acts"><a class="ui-btn ui-btn--sm" href="#report">See the report</a></div>`;
+  p.innerHTML = `<div class="pop"><div><h2 id="pop-t">${k[1]}</h2><p class="ui-small ui-muted">${r.n}, week of ${lab(mon(i))}. ${r.w}</p></div>${body}</div>`; ui.show(p, b);
+}
+$('#figs').addEventListener('ui:change', (e) => { if (!e.detail.value || e.detail.value === F) return; F = e.detail.value; draw(); });
+const again2 = (r, i) => { const l = $$(`.m[data-r="${R.indexOf(r)}"][data-i="${i}"]`).find((m) => m.offsetParent) || $('#f-all'); l.focus(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.r) return pop(b); const d = b.dataset; if (!open) return; const { r, i } = open;
+  if (d.why) { r.why[i] = d.why; if (d.why === WHY[2]) r.c[i] = 'l'; ui.hide($('#pop')); figs(); draw(); again2(r, i); ui.toast('Reason saved', { action: 'Undo', onAction() { delete r.why[i]; r.c[i] = 'm'; figs(); draw(); } }); }
+  if (d.do === 'unwhy') { delete r.why[i]; figs(); draw(); const m = $$(`.m[data-r="${R.indexOf(r)}"][data-i="${i}"]`).find((x) => x.offsetParent); ui.hide($('#pop')); if (m) { m.focus(); pop(m); } }
+  if (d.do === 'give') { const was = r.w; r.w = r.w === 'Tom Barrera' ? 'Hana Suzuki' : 'Tom Barrera'; ui.hide($('#pop')); draw(); again2(r, i); ui.toast(`${r.w} has it now`, { action: 'Undo', onAction() { r.w = was; draw(); } }); } if (d.do === 'nudge') { ui.hide($('#pop')); again2(r, i); ui.toast(`${r.w} was reminded`, { kind: 'good' }); } });
+$('#view').addEventListener('keydown', (e) => { const m = e.target.closest('.grid .m'), d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (!m || !d) return; e.preventDefault(); const td = m.closest('td'), tr = td.parentNode; let r = tr, x = td.cellIndex, n; do { if (d[0]) r = d[0] > 0 ? r.nextElementSibling : r.previousElementSibling; x += d[1]; n = r?.cells[x]; } while (n && !$('.m', n) && x > 0); const t = n && $('.m', n); if (t) { m.tabIndex = -1; t.tabIndex = 0; t.focus(); } });
+</script>
+</body>
+</html>

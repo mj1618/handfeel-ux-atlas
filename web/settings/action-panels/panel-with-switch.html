@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action panel with a switch</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); width: 100%; max-width: 900px; margin: 0 auto; padding: var(--sp-8); }
+  /* One panel: what it is, one line about it, one control. The control goes under the words when the panel is narrow. */
+  .wrap { container-type: inline-size; min-width: 0; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4) var(--sp-8); padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .panel :is(h2, h3) { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .big h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .panel p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; max-width: 68ch; }
+  .words { min-width: 0; } .full { grid-column: 1 / -1; min-width: 0; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .note { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: var(--fs-13); line-height: 20px; } .note > .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .panel .note { max-width: none; margin: var(--sp-2) 0 0; }
+  .panel .note.is-bad { color: var(--bad); } .panel .note.is-good { color: var(--good); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-8); padding-top: var(--sp-8); border-top: 1px solid var(--line); align-items: start; }
+  .form { min-width: 0; margin: 0; } .form > figcaption { margin-bottom: var(--sp-2); color: var(--text-muted); font-size: var(--fs-12); line-height: var(--lh-12); }
+  .form .panel { padding: var(--sp-4); gap: var(--sp-3) var(--sp-4); } .form .panel :is(h2, h3) { font-size: var(--fs-14); line-height: 20px; } .form .panel p { font-size: var(--fs-13); line-height: var(--lh-13); }
+  @media (max-width: 640px) { .demo { gap: var(--sp-8); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .panel { padding: var(--sp-4); } }
+
+  .words label { cursor: pointer; } .more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .more .ui-select { width: 150px; } .more p { flex: 1 1 200px; margin: 0; }
+  .ctl { display: flex; align-items: center; gap: var(--sp-3); min-height: 28px; } .ctl > span { color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 22px; text-align: right; }
+</style>
+</head>
+<body>
+<main class="demo"><!-- handfeel:component:start -->
+<div class="wrap big"><section class="panel" aria-labelledby="h"><div class="words"><h2 id="h"><label for="sw">Payment reminders</label></h2><p id="d">Email customers when an invoice is late. It stops as soon as they pay.</p><div id="out" role="status"></div></div>
+  <div class="ctl"><span id="word" aria-hidden="true">On</span><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="sw" aria-describedby="d" checked></div>
+  <div class="more full" id="more"><label for="after">First reminder</label><span class="ui-select"><select id="after"><option value="1">1 day late</option><option value="3" selected>3 days late</option><option value="7">7 days late</option><option value="14">14 days late</option></select></span><p id="next"></p></div></section></div>
+<div class="forms" role="group" aria-label="Other forms"><figure class="form wrap"><figcaption>Off</figcaption><div class="panel "><div class="words"><h3>Thank-you email</h3><p>Sent when an invoice is paid in full.</p></div><input class="ui-switch" type="checkbox" role="switch" aria-label="Thank-you email" ></div></figure><figure class="form wrap"><figcaption>On</figcaption><div class="panel "><div class="words"><h3>Copy of every invoice</h3><p>Goes to accounts@harrowstreet.example.</p></div><input class="ui-switch" type="checkbox" role="switch" aria-label="Copy of every invoice" checked></div></figure><figure class="form wrap"><figcaption>Saving, when it takes over a second</figcaption><div class="panel "><div class="words"><h3>Card payments</h3><p>Customers can pay on the invoice page.</p></div><span class="ctl"><span class="ui-spinner" role="img" aria-label="Saving"></span><input class="ui-switch" type="checkbox" role="switch" aria-label="Card payments" checked></span></div></figure><figure class="form wrap"><figcaption>Could not be saved: it goes back</figcaption><div class="panel "><div class="words"><h3>Online quotes</h3><p>Customers accept with one press.</p><p class="note is-bad"><i data-ui-icon="x-circle"></i><span>Still off. We could not save it, please try again.</span></p></div><input class="ui-switch" type="checkbox" role="switch" aria-label="Online quotes" ></div></figure><figure class="form wrap"><figcaption>Locked by the plan</figcaption><div class="panel "><div class="words"><h3>Remove our name</h3><p>Invoices show only your own logo.</p><p class="note"><i data-ui-icon="lock"></i><span>Part of the Team plan. <a class="ui-link" href="#plans">Compare plans</a></span></p></div><input class="ui-switch" type="checkbox" role="switch" aria-label="Remove our name" disabled></div></figure><figure class="form wrap"><figcaption>Set by an admin</figcaption><div class="panel "><div class="words"><h3>Two-step sign-in</h3><p>Asked at every new device.</p><p class="note"><i data-ui-icon="lock"></i><span>Required for everybody by Malik Osei.</span></p></div><input class="ui-switch" type="checkbox" role="switch" aria-label="Two-step sign-in" checked disabled></div></figure></div>
+<!-- handfeel:component:end --></main>
+<script>
+/* The same workspace settings in every option of this type: the invoicing side of a small design studio */
+const $ = (id) => document.getElementById(id), today = ui.date.today(), later = (n) => ui.date.addDays(today, n);
+const day = (d, y) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${y ? ` ${d.getFullYear()}` : ''}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+const LATE = [['Carpet clean, Bellbird Primary School', 2], ['Menus, Okafor and Daughters', 2], ['Signs, Pell and Rowe', 6]];
+let turn = 0;
+function next() { const n = +$('after').value, go = LATE.filter(([, late]) => late < n).length; $('next').textContent = go ? `${go} ${go === 1 ? 'reminder is' : 'reminders are'} planned. The first goes out ${day(later(Math.min(...LATE.filter(([, l]) => l < n).map(([, l]) => n - l))))} at 9 am.` : 'Nothing planned: every late customer has had this one.'; }
+const left = () => { const n = LATE.filter(([, late]) => late < +$('after').value).length; return n ? `${n} planned ${n === 1 ? 'reminder' : 'reminders'} will not go out.` : ''; };
+function show(on) { $('word').textContent = on ? 'On' : 'Off'; $('more').hidden = !on; next(); }
+const say = (kind, icon, text) => { $('out').innerHTML = text ? `<p class="note ${kind}">${ui.icon(icon)}<span>${text}</span></p>` : ''; };
+$('sw').addEventListener('change', () => {
+  const on = $('sw').checked, mine = ++turn; show(on); say();
+  if (navigator.onLine) return say('is-good', 'check', on ? 'Turned on' : `Turned off. ${left()}`);
+  $('sw').setAttribute('aria-busy', 'true'); setTimeout(() => { if (mine !== turn) return; $('sw').removeAttribute('aria-busy'); $('sw').checked = !on; show(!on); say('is-bad', 'x-circle', `Still ${on ? 'off' : 'on'}. We could not save it, please try again.`); }, 700);
+});
+$('after').addEventListener('change', () => { next(); say('is-good', 'check', 'Saved'); });
+show(true);
+if (ui.state === 'off') { $('sw').checked = false; show(false); }
+if (ui.state === 'error') { $('sw').checked = false; show(false); say('is-bad', 'x-circle', 'Still off. We could not save it, please try again.'); }
+if (ui.state === 'locked') { $('sw').disabled = $('after').disabled = true; say('', 'lock', 'Only owners can change this. Ask Malik Osei.'); }
+</script>
+</body>
+</html>

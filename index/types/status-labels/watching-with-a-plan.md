@@ -84,6 +84,7 @@ The badge goes under the name, full width and 44 px high. The panel is almost as
 - [Status badge with reason](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/state-with-reason.md): Shows why and since when under the badge. Press it for details and the next step.
 - [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md) in Work queues and triage: Put a row away until a day you choose. It comes back sooner if the person writes.
 - [Mute until threshold](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
+- Alternative to [Time left in a list (SLA timer)](https://mj1618.github.io/handfeel-ui-library/index/types/countdowns/time-left-in-a-list.md) in Countdowns and time left: Each row says how long is left or how late it is, and the most urgent one is on top.
 
 ## Tested by agents, not by people
 

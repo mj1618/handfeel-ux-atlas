@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey answers, question by question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { margin: 0; color: var(--text-muted); }
+  .top__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .fill { height: 100%; border-radius: 3px; background: var(--_f, var(--c1)); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+
+  /* this option */
+.q { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: var(--sp-3) var(--sp-10); padding: var(--sp-6) 0; border-top: 1px solid var(--line); }
+  .q h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); text-wrap: balance; } .q__n { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .q p { margin: var(--sp-1) 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .bars { display: grid; gap: 2px; }
+  .bar { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 44px 32px; gap: var(--sp-3); align-items: center; width: 100%; min-height: 36px; padding: 4px var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .bar:hover, .col:hover { background: var(--wash-1); } .bar[aria-pressed=true], .col[aria-pressed=true] { background: var(--wash-accent); }
+  .bar b, .bar i { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; } .bar i { color: var(--text-muted); } .bar b { font-weight: var(--fw-strong); }
+  .track { position: relative; height: 18px; border-radius: 3px; background: var(--surface-2); } .was { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+  .cols { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 2px; }
+  .col { display: grid; grid-template-rows: 112px 20px; gap: 4px; padding: 4px 2px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; cursor: pointer; text-align: center; font-variant-numeric: tabular-nums; }
+  .col span { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; font-size: var(--fs-13); } .col em { font-style: normal; display: block; margin: 0 12%; border-radius: 3px 3px 0 0; background: var(--c1); min-height: 1px; } .col small { font-size: var(--fs-13); color: var(--text-muted); }
+  .parts { display: grid; grid-template-columns: 7fr 2fr 2fr; gap: 2px; margin-top: var(--sp-2); } .parts div { border-top: 2px solid var(--line-press); padding: var(--sp-2) 4px 0; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); text-align: center; } .parts b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 22px; }
+  .says { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); } .says p { margin: 0; color: var(--text); font-size: var(--fs-14); line-height: 21px; max-width: 64ch; overflow-wrap: anywhere; } .says small { color: var(--text-muted); font-size: var(--fs-13); } .more { margin-top: var(--sp-4); } .find { max-width: 320px; margin-bottom: var(--sp-4); }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .key { display: inline-block; width: 2px; height: 14px; background: var(--text); vertical-align: -2px; margin-right: 6px; }
+  @media (max-width: 760px) { .q { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .bar { grid-template-columns: minmax(0, 1fr) 44px 28px; gap: 2px var(--sp-2); min-height: 48px; padding: 6px 0; } .bar .track { grid-column: 1 / -1; grid-row: 2; height: 12px; } .cols { gap: 0; } .col { min-height: 44px; } .parts { gap: 4px; } .parts div { padding-inline: 0; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>Customer survey</h1><p id="sub"></p></div><div class="top__tools"><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>Export</button></div></header>
+  <div class="chips" id="chips" hidden></div>
+  <div id="out"></div>
+</main>
+
+<script>
+  /* A customer survey of an invented work-planning app: 148 answers, 1 to 27 December 2026. Made by rule, so every option of this type shows the same people and adds up to the same numbers. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const PLANS = ['Starter', 'Team', 'Business'], ROLES = ['Owner or director', 'Office manager', 'Project manager', 'Bookkeeper', 'Something else'];
+  const USES = ['Tasks', 'Calendar', 'Time sheets', 'Invoices', 'Reports', 'Phone app'];
+  const EASE = ['Very hard', 'Hard', 'Neither', 'Easy', 'Very easy'];
+  const Q = [
+    { id: 'rec', kind: 'score', text: 'How likely are you to recommend us to a colleague?', hint: '0 is not at all, 10 is very likely' },
+    { id: 'role', kind: 'one', text: 'What is your role?', options: ROLES },
+    { id: 'uses', kind: 'many', text: 'What do you use most weeks?', hint: 'Choose all that apply', options: USES },
+    { id: 'ease', kind: 'scale', text: 'How easy is it to find what you need?', options: EASE },
+    { id: 'text', kind: 'text', text: 'What should we improve first?', hint: 'Optional' },
+    { id: 'ok', kind: 'one', text: 'May we contact you about your answers?', options: ['Yes', 'No'] }];
+  const THEMES = ['Reports and export', 'Phone app', 'Invoices', 'Calendar sync', 'Help and support', 'Price', 'Speed'];
+  /* theme numbers | words. No theme: nobody has sorted it yet. */
+  const WORDS = `0|I need to send the monthly report to our accountant and there is no export to Excel. I copy the numbers by hand every month.
+1|The phone app logs me out most mornings, so the crew on site just stop using it.
+0|Reports can only be shown by week. We bill by calendar month, so the totals never match our invoices.
+2|Please let us put our purchase order number on the invoice. Two of our biggest customers will not pay without it.
+3|Meetings I move in Outlook stay at the old time in your calendar until the next day.
+0,6|The hours report takes nearly a minute to open since we passed 200 projects.
+4|I waited four days for an answer about a double charge. The answer was good when it came.
+1|On the phone I cannot see who else is on a job. On the computer I can.
+5|We are three people and pay for five. A price per person would suit us better.
+0|A saved report should remember my filters. I set the same six filters every Monday.
+2|When a customer pays part of an invoice it still says unpaid in the list.
+1,3|Calendar on the phone shows only my own jobs, not the team.
+4|The help pages still show the old menu. I could not find where approvals went.
+0|Would love a report of planned hours against actual hours, by person.
+6|Everything is slow between 8 and 9 in the morning, just when we plan the day.
+1|Time sheets on the phone need a big start and stop button. My team wear gloves.
+2|Copying last month's invoice should also copy the notes at the bottom.
+|Honestly nothing. It does what we need and my team learned it in a morning.
+0|Let me schedule the report as an email to our directors on the first of the month.
+3|Google Calendar events come in twice when somebody accepts an invitation.
+5|The step from Team to Business is large. We only need approvals, not the rest.
+1|Photos from the phone do not upload when the signal is weak, and there is no warning that they are missing.
+4|More short videos please. The one about time sheets was very good.
+2|Two tax rates on one invoice would save us a second invoice for every overseas customer.
+0|Totals per customer in the reports, not only per project.
+|The new menu is much better than the old one. Thank you.
+6,1|The phone app is slow to open on older phones. We have six of them in the vans.
+3|Public holidays should show in the calendar by themselves.
+2|I would like a reminder before an invoice is due, not only after.
+0|The PDF of a report cuts off the last two columns.
+4|It would help to talk to the same person each time. I explained our set-up three times.
+1|Please bring approvals to the phone. I am the only one who can approve and I am rarely at a desk.
+|asdf
+5|Our plan went up 18% and the email did not say why.
+0|Charts look nice but I cannot get to the numbers behind them.
+2|Invoice numbers should continue from our old system. We started again at 1.
+3|I would like to colour jobs by customer in the calendar.
+|Bring back the weekly summary email. I read it every Monday with my coffee.
+4|Chat answers fast, but it closes before I have finished typing.
+0,2|Show unpaid invoices next to the hours in one report, so I know which projects cost us money.
+1|Dark mode on the phone for early starts.
+6|Search takes several seconds when I type a customer name.
+|A way to hide projects we finished years ago.
+2|Let customers pay by card straight from the invoice.
+0|I need the raw data. Any format, even a plain file.
+1|Notifications on the phone arrive twice.`.split('\n').map((s) => { const [t, w] = s.split('|'); return { themes: t ? t.split(',').map(Number) : [], words: w }; });
+  const PEOPLE = (() => {
+    let seed = 1228; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const pick = (a, w) => { let r = rnd() * w.reduce((x, y) => x + y, 0); return a[w.findIndex((x) => (r -= x) < 0)] ?? a.at(-1); };
+    const FIRST = 'Imogen,Malik,Priya,Tobias,Ailsa,Kenji,Rosa,Declan,Farida,Hugo,Nadia,Callum,Mei,Oscar,Zara,Ethan,Leila,Marcus,Freya,Dimitri,Anika,Joel,Sunita,Patrick,Noor,Stella,Rafael,Bridget,Amir,Clara,Winston,Yuki,Gemma,Tariq,Elise,Samuel,Ingrid'.split(','),
+      LAST = 'Kowalczyk,Osei,Raghunathan,Lindqvist,McKinnon,Tanaka,Delgado,Byrne,Haidari,Fontaine,Petrova,Fraser,Wong,Hartley,Siddiqui,Novak,Farahani,Whitfield,Andersen,Papadakis,Sharma,Mercer,Iyer,Gallagher,Rahman,Moretti,Oliveira'.split(','),
+      FIRM = 'Harbour Bakery,Northside Plumbing,Bellbird Landscapes,Corner Print Studio,Pell & Rowe Architects,Eastgate Dental,Kettle Creek Farm Supplies,Mason Street Joinery,Alder Accounting,Quayside Events,Redgum Electrical,Lantern Physiotherapy,Westbrook Removals,Tilly & Sons Roofing,Fieldhouse Interiors,Blue Door Property Management and Maintenance,Summit Signs,Orchard Lane Childcare'.split(',');
+    const slot = new Map([0, 1, 3, 5].map((n, i) => [n, i])); let k = 4; while (slot.size < WORDS.length) { const n = Math.floor(rnd() * 148); if (!slot.has(n)) slot.set(n, k++); }
+    let at = Date.UTC(2026, 11, 27, 17, 42);
+    return Array.from({ length: 148 }, (_, i) => {
+      const w = slot.has(i) ? WORDS[slot.get(i)] : null, plan = i === 0 ? 'Business' : pick(PLANS, [46, 60, 42]), glad = w && !w.themes.length && w.words.length > 40, junk = w?.words === 'asdf';
+      const role = i === 0 ? ROLES[1] : pick(ROLES, plan === 'Starter' ? [60, 14, 8, 8, 10] : plan === 'Team' ? [26, 28, 26, 14, 6] : [10, 30, 34, 20, 6]);
+      const rec = junk ? 5 : glad ? 9 + Math.round(rnd()) : pick([10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], w ? [4, 9, 20, 24, 18, 10, 7, 5, 2, 1, 1] : plan === 'Business' ? [14, 18, 24, 20, 10, 6, 4, 2, 1, 1, 0] : [32, 30, 20, 9, 4, 3, 1, 1, 0, 0, .5]);
+      const ease = junk ? 2 : Math.max(0, Math.min(4, Math.round(rec / 2.6 + rnd() * 1.6 - .5)));
+      const p = { Tasks: .93, Calendar: .68, 'Time sheets': plan === 'Starter' ? .24 : .62, Invoices: plan === 'Business' ? .44 : .55, Reports: plan === 'Business' ? .74 : plan === 'Team' ? .4 : .16, 'Phone app': .47 };
+      const uses = junk ? [...USES] : USES.filter((u) => rnd() < p[u] || (w && ((u === 'Reports' && w.themes.includes(0)) || (u === 'Phone app' && w.themes.includes(1)) || (u === 'Invoices' && w.themes.includes(2))))), skipRole = rnd() < .05, skipEase = rnd() < .07;
+      const first = FIRST[(i * 11 + 3) % 37], last = LAST[(i * 7 + 5) % 27], firm = FIRM[(i * 5 + (i / 18 | 0)) % 18];
+      const r = { id: 148 - i, i, name: `${first} ${last}`, mail: `${first}.${last}`.toLowerCase() + '@' + firm.toLowerCase().replace(/ and .*/, '').replace(/[^a-z]/g, '') + '.example', firm, plan, at: new Date(at), secs: junk ? 11 : Math.round(70 + rnd() * 130 + (w ? w.words.length * .8 : 0)),
+        rec, role: skipRole ? null : role, uses, ease: skipEase ? null : ease, text: w?.words ?? null, themes: w ? [...w.themes] : [], ok: rnd() < .04 ? null : (w && !junk ? rnd() < .72 : rnd() < .3) || i < 2 ? 'Yes' : 'No' };
+      at -= Math.round((60 + rnd() * 380) * 6e4 * (i < 20 ? .7 : .78)); const h = new Date(at).getUTCHours(); if (h < 7) at -= (h + 3) * 36e5; return r;
+    });
+  })();
+  const when = (d, short) => { const h = d.getUTCHours(), t = `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`, day = `${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}`; return short ? day : `${day}, ${t}`; };
+  const took = (s) => (s < 60 ? `${s} seconds` : `${Math.floor(s / 60)} min ${s % 60} s`);
+  const answer = (p, q) => (q.id === 'ease' ? (p.ease === null ? null : EASE[p.ease]) : q.id === 'uses' ? (p.uses.length ? p.uses : null) : p[q.id]);
+  const chose = (p, q, o) => { const a = answer(p, q); return Array.isArray(a) ? a.includes(o) : a === o; };
+  const percent = (n, of) => (of ? Math.round(n / of * 100) : 0), plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const initials = (p) => p.name.split(' ').map((x) => x[0]).join(''), avatar = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.name.length % 6 + 1}" aria-hidden="true">${initials(p)}</span>`;
+
+  /* this option */
+let people = PEOPLE, filter = null, all = false, query = '';
+  const out = $('#out'), few = () => ui.state === 'few';
+  const base = () => (few() ? PEOPLE.slice(-3) : PEOPLE);
+  /* The question the filter comes from keeps everybody, so another answer can be pressed next. */
+  const set = (q) => (filter?.q === q ? base() : people);
+  function bars(q, opts) {
+    const people = set(q);
+    const got = people.filter((p) => answer(p, q) !== null).length, max = Math.max(1, ...opts.map((o) => percent(people.filter((p) => chose(p, q, o)).length, got)));
+    const whole = base(), wn = whole.filter((p) => answer(p, q) !== null).length;
+    return `<div class="bars">${opts.map((o) => { const n = people.filter((p) => chose(p, q, o)).length, v = percent(n, got), w = percent(whole.filter((p) => chose(p, q, o)).length, wn), on = filter?.q === q && filter.o === o;
+      return `<button class="bar" type="button" data-q="${q.id}" data-o="${esc(o)}" aria-pressed="${on}" aria-label="${esc(o)}: ${n} of ${got}, ${v}%"><span>${esc(o)}</span><span class="track"><span class="fill" style="display:block;width:${v}%"></span>${filter && filter.q !== q ? `<span class="was" style="left:${w}%"></span>` : ''}</span><b>${few() ? n : `${v}%`}</b><i>${few() ? `of ${got}` : n}</i></button>`; }).join('')}</div>`;
+  }
+  function score(q) {
+    const people = set(q);
+    const n = (v) => people.filter((p) => p.rec === v).length, max = Math.max(1, ...Array.from({ length: 11 }, (_, i) => n(i))), t = people.length, part = (a, b) => people.filter((p) => p.rec >= a && p.rec <= b).length;
+    return `<div class="cols">${Array.from({ length: 11 }, (_, i) => `<button class="col" type="button" data-q="rec" data-o="${i}" aria-pressed="${filter?.q === q && filter.o === i}" aria-label="Score ${i}: ${plural(n(i), 'answer')}"><span>${n(i) || ''}<em style="height:${n(i) / max * 88}px"></em></span><small>${i}</small></button>`).join('')}</div>
+      <div class="parts"><div><b>${percent(part(0, 6), t)}%</b>unhappy, 0 to 6</div><div><b>${percent(part(7, 8), t)}%</b>neutral</div><div><b>${percent(part(9, 10), t)}%</b>happy</div></div>`;
+  }
+  function says() {
+    const list = people.filter((p) => p.text), hit = list.filter((p) => ui.matches(p.text, query)), show = all ? hit : hit.slice(0, 3);
+    return hit.length ? `<ul class="says">${show.map((p) => `<li><p>${query ? ui.mark(p.text, query) : esc(p.text)}</p><small>${esc(p.name)}, ${esc(p.firm)}. Score ${p.rec}. ${when(p.at, true)}</small></li>`).join('')}</ul>` : `<p>${query ? `No comment has “${esc(query)}” in it.` : 'None of these people wrote a comment.'}</p>`;
+  }
+  function draw() {
+    const total = base().length;
+    people = filter ? base().filter((p) => chose(p, filter.q, filter.o)) : base();
+    $('#sub').textContent = `${total} answers, ${few() ? 'since 1 December' : '1 to 27 December'}`; $('#csv').hidden = false;
+    $('#chips').hidden = !filter;
+    if (filter) $('#chips').innerHTML = `<span class="ui-chip"><button type="button" id="chip">${esc(filter.q.text.replace(/\?$/, ''))} <b>${esc(String(filter.o))}</b></button><button type="button" id="clear" aria-label="Show everybody again">${ui.icon('x', 'sm')}</button></span><span class="ui-small">Showing <b>${people.length} of ${total}</b> answers. <span class="ui-muted"><span class="key"></span>marks everybody</span></span>`;
+    out.innerHTML = Q.map((q, i) => {
+      const people = set(q), got = people.filter((p) => answer(p, q) !== null).length, skip = people.length - got, w = people.filter((p) => p.text).length;
+      const avg = (people.reduce((t, p) => t + p.rec, 0) / (people.length || 1)).toFixed(1);
+      return `<section class="q" aria-labelledby="h-${q.id}"><div><h2 id="h-${q.id}"><span class="q__n">${i + 1}.</span> ${q.text}</h2><p>${got} answered${skip ? `, ${skip} skipped` : ''}${q.kind === 'score' ? `. Average ${avg}` : ''}${q.kind === 'many' ? '. People could choose several, so this adds up to more than 100%' : ''}</p></div><div>${
+        q.kind === 'score' ? score(q) : q.kind === 'text' ? `${w > 3 ? `<div class="ui-control ui-control--sm find" ${all ? '' : 'hidden'}><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Search the comments" placeholder="Search ${w} comments" value="${esc(query)}"></div>` : ''}<div id="says">${says()}</div>${w > 3 ? `<button class="ui-btn ui-btn--sm more" type="button" id="more" aria-expanded="${all}">${all ? 'Show only the latest 3' : `Show all ${w} comments`}</button>` : ''}`
+          : bars(q, q.kind === 'one' && q.id === 'role' ? [...q.options].sort((a, b) => (a === ROLES[4]) - (b === ROLES[4]) || base().filter((p) => chose(p, q, b)).length - base().filter((p) => chose(p, q, a)).length) : q.id === 'uses' ? [...q.options].sort((a, b) => base().filter((p) => chose(p, q, b)).length - base().filter((p) => chose(p, q, a)).length) : q.options)}</div></section>`;
+    }).join('');
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-q]');
+    if (b) { const q = Q.find((x) => x.id === b.dataset.q), o = q.kind === 'score' ? +b.dataset.o : b.dataset.o, y = b.getBoundingClientRect().top; filter = filter?.q === q && filter.o === o ? null : { q, o }; draw(); const n = $(`[data-q="${b.dataset.q}"][data-o="${CSS.escape(b.dataset.o)}"]`); n.focus({ preventScroll: true }); scrollBy(0, n.getBoundingClientRect().top - y); ui.say(filter ? `${people.length} of ${base().length} answers` : 'Everybody again'); }
+    if (e.target.closest('#clear')) { filter = null; draw(); $('#out .bar, #out .col')?.focus({ preventScroll: true }); }
+    if (e.target.closest('#more')) { all = !all; query = ''; draw(); (all ? $('#find') : $('#more')).focus({ preventScroll: true }); }
+    if (e.target.closest('#csv')) ui.toast(`${people.length} answers saved as customer-survey.csv`);
+    if (e.target.closest('#retry')) ui.setState('default');
+  });
+  out.addEventListener('input', (e) => { if (e.target.id === 'find') { query = e.target.value; $('#says').innerHTML = says(); } });
+  document.addEventListener('ui:state', () => {
+    filter = null; all = false; query = '';
+    if (ui.state === 'empty') { $('#chips').hidden = true; $('#csv').hidden = true; $('#sub').textContent = 'Open since this morning'; out.innerHTML = `<div class="ui-empty">${ui.art('search')}<h3>No answers yet</h3><p>Send the link to somebody. Each answer shows here as soon as it arrives.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-copy="survey.example/customers">Copy the link</button></div></div>`; return; }
+    if (ui.state === 'loading') { $('#sub').textContent = 'Loading answers'; out.innerHTML = Q.slice(0, 4).map((q, i) => `<section class="q"><div><h2><span class="q__n">${i + 1}.</span> ${q.text}</h2></div><div class="bars">${[80, 55, 34].map((w) => `<span class="ui-skel" style="width:${w}%;height:18px;margin:9px 0"></span>`).join('')}</div></section>`).join(''); return; }
+    if (ui.state === 'filtered') filter = { q: Q[1], o: ROLES[2] };
+    draw(); if (ui.state === 'comments') { all = true; query = 'invoice'; draw(); $('#h-text').scrollIntoView(); }
+  });
+</script>
+</body>
+</html>

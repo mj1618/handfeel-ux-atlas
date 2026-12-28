@@ -85,6 +85,7 @@ The four choices are stacked at full width. No thanks and the action share one l
 - [Snooze until date or reply](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/later-with-a-date.md): Put a row away until a day you choose. It comes back sooner if the person writes.
 - [Grouped notifications](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/grouped-by-thing.md) in Notification centres: All updates about one task are one row with a count. Unfold it, or mute it.
 - Alternative to [Next best action cards](https://mj1618.github.io/handfeel-ui-library/index/types/attention-insights/do-this-next.md) in To-do cards and insights: Each card names one thing to do, why, and a button that does it.
+- Alternative to [Mute and block list](https://mj1618.github.io/handfeel-ui-library/index/types/content-moderation/mute-and-block.md) in Reporting and moderating content: Hide words, people or threads for yourself, and see all of it in one list.
 - Alternative to [Mute until threshold](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch/quiet-until-worse.md) in Alerts and monitoring: Mute a known problem up to a limit. It speaks again only if it gets worse, or on a day.
 
 ## Tested by agents, not by people

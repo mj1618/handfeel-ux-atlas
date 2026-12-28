@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date divider</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 720px; }
+  .ui-card { overflow: clip; } .box { height: min(600px, calc(100vh - 64px)); overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--sp-5) var(--sp-4); position: relative; border-radius: inherit; } .box:focus-visible { outline-offset: -2px; }
+  /* The date stays at the top while its day scrolls by. */
+  .day { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: var(--sp-3); margin: 0; padding: var(--sp-3) 0; background: var(--surface); font: inherit; } .day::before, .day::after { content: ""; flex: 1; height: 1px; background: var(--line-press); } .day:focus { outline: 0; }
+  .day .ui-btn { font-weight: var(--fw-medium); }
+  .msg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--sp-3); padding: var(--sp-2) 0; overflow-wrap: anywhere; } .msg p { margin: 0; } .msg b { font-weight: var(--fw-strong); } .msg time { color: var(--text-muted); font-size: var(--fs-13); margin-left: 6px; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 640px) { .demo { padding: 0; } .ui-card { border-inline: 0; border-top: 0; border-radius: 0; } .box { height: calc(100vh - 2px); height: calc(100dvh - 2px); padding-inline: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo"><h1 class="ui-sr">Messages with Harbour Supplies</h1><div class="ui-card"><div class="box" id="box" tabindex="0" role="region" aria-label="Messages"></div></div></main>
+<div class="ui-menu ui-menu--sheet" id="days" popover></div>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape, T = ui.date.today(), D = ui.date;
+  const P = { p: ['Priya Raghunathan', 'PR', 1], i: ['Imogen Kerr', 'IK', 3], m: ['Malik Osei', 'MO', 5] };
+  let days = [
+    [-26, [['i', '9:12 am', 'Quote Q-318 is attached. It is valid until 15 January.'], ['p', '2:40 pm', 'Thanks. I will show it to our warehouse manager.']]],
+    [-7, [['p', '10:05 am', 'Can the second stage start on 11 January?'], ['i', '10:31 am', 'Yes. The racks arrive on the 8th.'], ['p', '10:33 am', 'Good. Please put order number PO-7741 on the invoice.']]],
+    [-6, [['m', '8:20 am', 'I measured the back wall today: 11.4 metres, not 12. We leave out one bay at the end and you pay less.'], ['p', '9:02 am', 'Fine with us.']]],
+    [-1, [['p', '4:15 pm', 'The delivery came, but one box of bolts is missing.'], ['m', '4:48 pm', 'Sorry about that. I will bring one tomorrow.']]],
+    [0, [['m', '7:55 am', 'I am there at 9 with the bolts.'], ['p', '9:20 am', 'Got them, thank you.'], ['i', '9:41 am', 'I have also sent the new invoice.']]],
+  ];
+  if (ui.state === 'one-day') days = days.slice(-1);
+  if (ui.state === 'a-year') days = Array.from({ length: 40 }, (_, i) => [-(39 - i) * 9, days[i % 5][1]]);
+  const name = (n) => { const d = D.addDays(T, n), y = d.getFullYear() !== T.getFullYear() ? ` ${d.getFullYear()}` : ''; return n === 0 ? 'Today' : n === -1 ? 'Yesterday' : `${D.DAYS[(d.getDay() + (D.DAYS[0].startsWith('Mon') ? 6 : 0)) % 7]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}${y}`; };
+  $('box').innerHTML = days.map(([n, ms], i) => `<section aria-labelledby="d${i}" data-i="${i}"><h2 class="day" tabindex="-1" id="d${i}">${days.length > 1 ? `<button class="ui-btn ui-btn--sm" data-ui-menu="days">${name(n)}${ui.icon('chevron-down', 'sm')}</button>` : `<span class="ui-muted">${name(n)}</span>`}</h2><ul>${ms.map(([w, t, x]) => `<li class="msg"><span class="ui-avatar ui-avatar--${P[w][2]}">${P[w][1]}</span><div><p><b>${P[w][0]}</b><time>${t}</time></p><p>${e(x)}</p></div></li>`).join('')}</ul></section>`).join('');
+  /* A year of days is too long for a menu: then it offers one entry per month. */
+  const jumps = days.map(([n], i) => ({ i, n, m: D.addDays(T, n).getMonth() })).filter((x, k, a) => days.length <= 10 || !k || a[k - 1].m !== x.m).reverse();
+  $('days').innerHTML = `<div class="ui-menu__label">Go to</div>${jumps.map((x) => { const d = D.addDays(T, x.n); return `<button class="ui-menu__item" data-to="${x.i}"><span>${days.length <= 10 ? name(x.n) : `${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`}</span></button>`; }).join('')}`;
+  const go = (i) => { const s = $('box').querySelector(`[data-i="${i}"]`); $('box').scrollTop = s.offsetTop; };
+  $('days').addEventListener('click', (ev) => { const b = ev.target.closest('[data-to]'); if (!b) return; go(b.dataset.to); setTimeout(() => { $(`d${b.dataset.to}`).focus({ preventScroll: true }); }, 30); ui.say(name(days[b.dataset.to][0])); });
+  if (ui.state !== 'from-the-start') $('box').scrollTop = $('box').scrollHeight;
+</script>
+</body>
+</html>

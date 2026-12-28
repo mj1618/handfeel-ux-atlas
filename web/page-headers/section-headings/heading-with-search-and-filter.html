@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section heading with search and filter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); width: 100%; max-width: 900px; margin: 0 auto; padding: var(--sp-8); }
+  /* The heading row: words, then what can be done. The description runs underneath both. */
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-3); margin-bottom: var(--sp-3); }
+  .head h2, .head h3 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .head .n { margin-left: 6px; color: var(--text-muted); font-size: var(--fs-16); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  .head > p { grid-column: 1 / -1; margin: 2px 0 0; max-width: 64ch; color: var(--text-muted); text-wrap: pretty; }
+  .acts { display: flex; align-items: center; gap: var(--sp-2); }
+  .rows { border-top: 1px solid var(--line); }
+  :is(.rows, .panel, .in) .ui-list__row { min-height: 52px; } :is(.rows, .panel, .in) .ui-badge { min-width: 62px; justify-content: center; }
+  :is(.rows, .panel, .in) .ui-num { min-width: 84px; text-align: right; }
+  .is-new { background: var(--wash-accent); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-8) var(--sp-10); padding-top: var(--sp-8); border-top: 1px solid var(--line); }
+  .form { min-width: 0; margin: 0; } .form > figcaption { margin-bottom: var(--sp-3); color: var(--text-muted); font-size: var(--fs-12); line-height: var(--lh-12); }
+  .form .head { margin-bottom: var(--sp-2); min-height: 32px; } .form .head h3 { font-size: var(--fs-16); line-height: var(--lh-16); } .form .head .n { font-size: var(--fs-14); } .form .head > p { font-size: var(--fs-13); line-height: var(--lh-13); }
+  .mini { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .mini li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 7px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: var(--lh-13); } .mini span:last-child:not(:first-child) { color: var(--text-muted); text-align: right; }
+  @media (max-width: 640px) { .demo { gap: var(--sp-8); padding: var(--sp-5) var(--sp-4) var(--sp-8); } :is(.rows, .panel, .in) .ui-badge { min-width: 0; padding-inline: 6px; } :is(.rows, .panel, .in) .ui-badge--plain { padding-inline: 0; } :is(.rows, .panel, .in) .ui-list__end { flex-direction: column; align-items: flex-end; gap: 2px; } }
+
+  .box { container-type: inline-size; }
+  .findhead { display: grid; grid-template-columns: minmax(0, 1fr) 240px auto; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-3); } .findhead h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .findhead .n { margin-left: 6px; color: var(--text-muted); font-size: var(--fs-16); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  .findhead .ui-control { min-width: 0; }
+  @container (max-width: 620px) { .findhead { grid-template-columns: minmax(0, 1fr) auto; } .findhead h2 { grid-column: 1 / -1; } }
+  .rows { min-height: 320px; } .none { display: grid; justify-items: start; gap: var(--sp-2); padding: var(--sp-6) 0; } .none p { margin: 0; }
+  .form .ui-control { width: 100%; } .swap { grid-column: 1 / -1; }
+  .findhead .ui-btn.is-on { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="demo"><!-- handfeel:component:start -->
+<section class="box" aria-labelledby="h">
+  <div class="findhead"><h2 id="h">Invoices<span class="n" id="n">12</span></h2>
+    <div class="ui-control" id="findbox"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Number or words" aria-label="Search invoices" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear search"><i data-ui-icon="x sm"></i></button></div>
+    <button class="ui-btn" id="stbtn" data-ui-menu="st" data-ui-align="end"><span id="stl">Status</span><i data-ui-icon="chevron-down sm"></i></button></div>
+  <div class="ui-menu" id="st" popover></div>
+  <div class="rows" id="rows"></div>
+</section>
+<div class="forms" role="group" aria-label="Other forms">
+  <figure class="form"><figcaption>Search behind an icon, when room is short</figcaption><div class="head" id="ih"><h3>Contacts</h3><div class="acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="opens" aria-label="Search contacts"><i data-ui-icon="search"></i></button></div></div><ul class="mini" id="people"></ul></figure>
+  <figure class="form"><figcaption>Filter only: a short list with clear groups</figcaption><div class="head"><h3>Quotes</h3><div class="acts"><span class="ui-select ui-select--sm"><select aria-label="Show quotes" id="qs"><option>All</option><option>Sent</option><option>Draft</option></select></span></div></div><ul class="mini" id="quotes"></ul></figure>
+</div>
+<!-- handfeel:component:end --></main>
+<script>
+/* The same customer in every option of this type: a primary school that buys cleaning */
+const $ = (id) => document.getElementById(id), today = ui.date.today(), later = (n) => ui.date.addDays(today, n);
+const day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+/* number, what for, days until due, amount, paid */
+const INVOICES = [
+  ['INV-2051', 'December cleaning, all buildings', 21, 4290, 0], ['INV-2047', 'Window cleaning, two storeys', 14, 1180, 0], ['INV-2039', 'Carpet clean, library and staff room', -5, 865.5, 0],
+  ['INV-2032', 'November cleaning, all buildings', -9, 4290, 1], ['INV-2024', 'Graffiti removal, north wall and bike shelter', -20, 540, 1], ['INV-2016', 'October cleaning, all buildings', -39, 4290, 1],
+  ['INV-2009', 'Gutters and downpipes', -48, 720, 1], ['INV-1998', 'September cleaning, all buildings', -70, 4290, 1], ['INV-1987', 'Hall floor, strip and seal', -84, 2150, 1],
+  ['INV-1979', 'August cleaning, all buildings', -101, 4290, 1], ['INV-1966', 'High dusting, gym', -119, 610, 1], ['INV-1958', 'July cleaning, all buildings', -131, 4290, 1],
+].map(([no, what, due, sum, paid]) => ({ no, what, due, sum, status: paid ? 'Paid' : due < 0 ? 'Overdue' : 'Unpaid' }));
+const QUOTES = [['Q-318', 'Cleaning for 2027, all buildings', 14, 51480, 'Sent'], ['Q-311', 'Solar panel wash, twice a year', 6, 1960, 'Sent'], ['Q-302', 'Pressure wash, courtyard', -30, 890, 'Draft']].map(([no, what, due, sum, status]) => ({ no, what, due, sum, status }));
+const PAYMENTS = [['Bank transfer', 'INV-2032', -8, 4290], ['Bank transfer', 'INV-2024', -19, 540], ['Card ending 4471', 'INV-2016', -36, 4290], ['Bank transfer', 'INV-2009', -47, 720]].map(([no, what, due, sum]) => ({ no, what, due, sum, status: '' }));
+const line = (r) => r.status === 'Paid' || r.status === '' ? `Paid ${day(later(r.due))}` : r.status === 'Draft' ? 'Not sent yet' : r.status === 'Sent' ? `Open until ${day(later(r.due))}` : `Due ${day(later(r.due))}`;
+const badge = (s) => s ? `<span class="ui-badge ${s === 'Overdue' ? 'ui-badge--bad' : s === 'Paid' ? 'ui-badge--plain' : ''}">${s}</span>` : '';
+const row = (r, hit = '') => `<li><a class="ui-list__row" href="#${r.no.replace(/\W/g, '')}"><span class="ui-two"><span>${ui.mark(r.what, hit)}</span><small>${ui.mark(r.no, hit)}, ${line(r)}</small></span><span class="ui-list__end"><span class="ui-num">${ui.money(r.sum)}</span>${badge(r.status)}</span></a></li>`;
+const waiting = (n = 3) => `<div class="ui-list--flush" aria-busy="true" role="status"><span class="ui-sr">Loading</span>${`<div class="ui-list__row"><span class="ui-two"><span class="ui-skel" style="width:46%"></span><span class="ui-skel" style="width:28%;margin-top:8px"></span></span><span class="ui-skel" style="width:72px"></span></div>`.repeat(n)}</div>`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); });
+
+let status = '', all = INVOICES;
+const inStatus = (r, s) => !s || r.status === s || (s === 'Unpaid' && r.status === 'Overdue');
+const words = (r) => `${r.no} ${r.what}`;
+function menu() {
+  const q = $('find').value.trim();
+  $('st').innerHTML = [['', 'Any status'], ['Unpaid', 'Unpaid'], ['Overdue', 'Overdue'], ['Paid', 'Paid']].map(([v, t]) => `<button class="ui-menu__item" role="menuitemradio" data-value="${v}" aria-checked="${v === status}">${ui.icon('check')}<span>${t}</span><span class="ui-menu__end">${all.filter((r) => inStatus(r, v) && ui.matches(words(r), q)).length}</span></button>`).join('');
+}
+let told;
+function draw() {
+  const q = $('find').value.trim(), hits = all.filter((r) => inStatus(r, status) && ui.matches(words(r), q)), on = q || status;
+  $('n').textContent = on ? `${hits.length} of ${all.length}` : all.length; $('stl').textContent = status || 'Status'; $('stbtn').classList.toggle('is-on', !!status); $('stbtn').setAttribute('aria-label', `Status: ${status || 'any'}`);
+  $('rows').innerHTML = hits.length ? `<ul class="ui-list ui-list--flush">${hits.map((r) => row(r, q)).join('')}</ul>`
+    : `<div class="none"><p class="ui-strong">No ${status ? status.toLowerCase() + ' ' : ''}invoices${q ? ` with “${ui.escape(q)}”` : ''}</p>${q && status && all.some((r) => ui.matches(words(r), q)) ? `<p class="ui-muted">${all.filter((r) => ui.matches(words(r), q)).length} with another status.</p>` : ''}<button class="ui-btn" id="clear">Show all ${all.length}</button></div>`;
+  clearTimeout(told); if (on) told = setTimeout(() => ui.say(`${hits.length} of ${all.length} invoices`), 500);
+}
+$('find').addEventListener('input', draw);
+$('find').addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('find').value) { e.preventDefault(); $('find').value = ''; draw(); } });
+$('stbtn').addEventListener('click', menu, true);
+$('st').addEventListener('click', (e) => { const b = e.target.closest('[data-value]'); if (b) { status = b.dataset.value; ui.hide($('st')); draw(); } });
+$('rows').addEventListener('click', (e) => { if (e.target.closest('#clear')) { status = ''; $('find').value = ''; draw(); $('find').focus(); } });
+menu(); draw();
+if (ui.state === 'searched') queueMicrotask(() => { $('find').value = 'all buildings'; $('find').dispatchEvent(new Event('input', { bubbles: true })); });
+if (ui.state === 'filtered') { status = 'Unpaid'; draw(); }
+if (ui.state === 'no-match') queueMicrotask(() => { status = 'Unpaid'; $('find').value = 'gutters'; $('find').dispatchEvent(new Event('input', { bubbles: true })); });
+if (ui.state === 'few') { all = INVOICES.slice(0, 3); $('findbox').hidden = $('stbtn').hidden = true; draw(); }
+if (ui.state === 'loading') { $('rows').innerHTML = waiting(5); $('n').hidden = true; }
+
+/* the two small forms */
+const PEOPLE = [['Imogen Kerr', 'Business manager'], ['Malik Osei', 'Caretaker'], ['Priya Raghunathan', 'Accounts'], ['Ailsa McKinnon', 'Front office']];
+const people = (q = '') => { const hits = PEOPLE.filter((p) => ui.matches(p.join(' '), q)); $('people').innerHTML = hits.map(([a, b]) => `<li><span>${ui.mark(a, q)}</span><span>${ui.mark(b, q)}</span></li>`).join('') || `<li><span>Nobody called “${ui.escape(q)}”</span></li>`; }; people();
+$('opens').addEventListener('click', () => {
+  $('ih').innerHTML = `<div class="ui-control ui-control--sm swap">${ui.icon('search')}<input class="ui-input" type="search" aria-label="Search contacts" placeholder="Search contacts"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Close search">${ui.icon('x', 'sm')}</button></div>`;
+  const box = $('ih').querySelector('input'); box.focus(); box.addEventListener('input', () => people(box.value.trim()));
+  const shut = () => { $('ih').innerHTML = `<h3>Contacts</h3><div class="acts"></div>`; $('ih').lastElementChild.append(opens); people(); opens.focus(); };
+  $('ih').querySelector('button').addEventListener('click', shut); box.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
+}); const opens = $('opens');
+const quotes = () => { $('quotes').innerHTML = QUOTES.filter((q) => $('qs').selectedIndex === 0 || q.status === $('qs').value).map((q) => `<li><span>${q.what}</span><span>${q.status}</span></li>`).join(''); }; $('qs').addEventListener('change', quotes); quotes();
+</script>
+</body>
+</html>

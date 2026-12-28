@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out-of-date warning banner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  .wrap { max-width: 776px; margin-inline: auto; padding: 36px 32px 48px; }
+  .art h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } .art h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin: 28px 0 6px; scroll-margin-top: 90px; }
+  .art p { font-size: 15px; line-height: 24px; text-wrap: pretty; } .art p + p { margin-top: 10px; }
+  .pt { width: 100%; border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; } .pt :is(th, td) { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .pt thead th { color: var(--text-muted); font-size: var(--fs-13); } .pt :is(th, td) + :is(th, td) { padding-left: 16px; } .pt :is(th, td):last-child { text-align: right; white-space: nowrap; }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 40px; } }
+  .note { margin-bottom: 24px; } .note .ui-alert__body p + p { margin-top: 2px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .note .ui-alert__title { font-size: var(--fs-16); line-height: 24px; }
+  .flag { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; font-size: var(--fs-13) !important; line-height: 18px !important; } .flag .ui-icon { color: var(--warn); flex: none; } .flag[hidden] { display: none; }
+  @media (min-width: 641px) { #ask { width: 360px; } } #ask { } #ask .ui-btn { margin-top: 12px; }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="ui-alert ui-alert--warn note" id="note"></div>
+  <article class="art"><h1>Delivery prices and times</h1>
+    <h2>When orders leave</h2><p>Orders placed before 2 pm leave the same working day. Later orders leave the next morning.</p>
+    <h2>Prices</h2><table class="pt"><thead><tr><th scope="col">Service</th><th scope="col">Arrives in</th><th scope="col">Price</th></tr></thead><tbody><tr><th scope="row">Standard</th><td>2 to 4 days</td><td>$8.90</td></tr><tr><th scope="row">Express</th><td>Next working day</td><td>$16.80</td></tr><tr><th scope="row">New Zealand</th><td>6 to 9 days</td><td>$27.50</td></tr></tbody></table><p class="flag" id="flag"><i data-ui-icon="alert sm"></i><span id="flagt"></span></p>
+    <h2>When a parcel is late</h2><p>Wait two working days after the last expected day, then open a case with the carrier. Tell the customer the case number.</p></article>
+  <div class="ui-popover ui-popover--sheet" id="ask" popover aria-label="Ask Tom Becker"><div class="ui-field"><label class="ui-label" for="q">What should Tom look at?</label><textarea class="ui-textarea" id="q" rows="3">Please check the prices. I need them for a customer.</textarea></div><button class="ui-btn ui-btn--primary" id="send">Ask Tom</button></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), note = $('note'), FLAG = 'From March 2026. Check with the carrier before you quote.';
+const S = {
+  default: { t: 'This page may be out of date', p: 'It was last checked on 2 March 2026. A check was due on 1 September.', b: ['ask', 'ok'], flag: FLAG },
+  'known-wrong': { kind: 'bad', icon: 'x-circle', t: 'The prices on this page are wrong', p: 'Carriers changed them on 1 December. Tom Becker is updating the page.', b: ['now'], flag: 'Old prices. Do not quote these.' },
+  asked: { t: 'This page may be out of date', p: 'You asked Tom Becker today. You get a message when he has checked it.', b: ['take'], flag: FLAG },
+  checked: { gone: true },
+  'no-owner': { t: 'This page may be out of date', p: 'It was last checked on 2 March 2026, and nobody looks after it now.', b: ['mine', 'ok'], flag: FLAG }
+};
+const B = { ask: '<button class="ui-btn" data-ui-popover="ask" id="askb">Ask Tom to check it</button>', ok: '<button class="ui-btn ui-btn--ghost" data-go="checked">I checked it, it is right</button>', now: '<a class="ui-btn" href="#x">See today’s carrier prices</a>', take: '<button class="ui-btn ui-btn--ghost" data-go="default">Take back</button>', mine: '<button class="ui-btn" data-go="mine">I will look after it</button>' };
+let cur = 'default', prev;
+function show(k, told) {
+  prev = cur; cur = k; const s = S[k];
+  if (s.gone) { note.className = 'note'; note.innerHTML = '<p class="ui-muted" tabindex="-1" id="done">Checked 28 December 2026 by you</p>'; $('flag').hidden = true; }
+  else { note.className = 'ui-alert ui-alert--' + (s.kind || 'warn') + ' note'; note.innerHTML = ui.icon(s.icon || 'alert') + '<div class="ui-alert__body"><p class="ui-alert__title" tabindex="-1" id="done">' + s.t + '</p><p>' + s.p + '</p><div class="acts">' + s.b.map((x) => B[x]).join('') + '</div></div>'; $('flag').hidden = !s.flag; $('flagt').textContent = s.flag || ''; }
+  if (told) $('done').focus({ preventScroll: true });
+}
+note.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return;
+  if (b.dataset.go === 'mine') { S.default = { ...S.default, p: 'It was last checked on 2 March 2026. You look after it since today.', b: ['ok'] }; show('default', true); return; }
+  const from = cur; show(b.dataset.go, true); if (cur === 'checked') ui.toast('Marked as checked. Next check in 6 months.', { kind: 'good', action: 'Undo', onAction() { show(from, true); } }); });
+$('send').addEventListener('click', () => { ui.hide($('ask')); show('asked', true); ui.say('Tom has been asked'); });
+show(S[ui.state] ? ui.state : 'default');
+</script>
+</body>
+</html>

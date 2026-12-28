@@ -89,3 +89,4 @@ The same cards at full width. The kind of answer goes under the question, the co
 - [Document-style form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/document-style-builder.md): Write the form like a page of text; type / to turn a line into a question.
 - [Drag-and-drop form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/drag-and-drop-builder.md): Drag questions from the left onto the real form, and set the chosen one at the right.
 - [Form from pasted text or AI prompt](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/paste-or-describe.md): Paste your questions, or describe the form, and check the form it makes beside it.
+- Alternative to [Outline beside the lesson editor](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/outline-with-lesson-editor.md) in Course builders: The outline stays at the left. The lesson you pick is edited at the right.

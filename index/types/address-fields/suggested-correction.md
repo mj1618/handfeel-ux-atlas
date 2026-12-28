@@ -87,6 +87,7 @@ The cards stack, suggestion first, each with its button at full width. Both fit 
 - [Non-blocking warning](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
 - [Partial submit with held rows](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/hold-only-the-doubtful.md) in Validation and errors: Good rows are sent; the few that look wrong wait in a list for your answer.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/search-then-check.md): Start typing the street, pick a suggestion, and all the fields fill in.
+- Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/suggestions-to-accept.md) in Paste text and fill the form: New values appear under each field. Nothing changes until you press Accept.
 
 ## Tested by agents, not by people
 

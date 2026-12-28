@@ -89,7 +89,8 @@ Themes stand in rows, picture left and name right. Text sizes and row heights ar
 - [Radio cards](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/cards-with-facts.md) in Radio groups and choice cards: Each option is a card with its price and details, side by side.
 - [Autosave with a status line](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/saves-itself.md) in Saving changes: No Save button. A line beside the title says Saving, Saved or Not saved.
 - Alternative to [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md) in Settings pages: See the real invoice or email, and click any part of it to change its settings.
-- Alternative to [Ready-made colour themes](https://mj1618.github.io/handfeel-ui-library/index/types/colour-pickers/ready-made-themes.md) in Colour pickers: Choose a finished set of four matching colours, then change one if you like.
+- Alternative to [Density for the whole product](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/density-for-the-whole-product.md) in Row density and display settings: Choose it once in the account menu, and every page, form and list follows.
+- Alternative to [Display settings with a preview](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/display-settings-with-preview.md) in Row density and display settings: A settings page where a sample list shows each change before you save.
 
 ## Tested by agents, not by people
 

@@ -94,6 +94,7 @@ One column: text box, role, then the groups. The bar with the cost and a full-wi
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
 - Alternative to [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+- Alternative to [Refer a friend with a status list](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/refer-a-friend.md) in Loyalty points and referrals: Your link to copy, a field to invite by email, and one row per friend with where it stands.
 
 ## Tested by agents, not by people
 

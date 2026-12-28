@@ -80,7 +80,7 @@ Text wraps to 2 or 3 lines with the button below it, at the left. The cross stay
 - [Offline queue indicator](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/waiting-to-send.md) in Offline, sync and live presence: “4 changes waiting” opens to show what has not been sent, and counts down when it goes.
 - Alternative to [Required action banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/must-act.md): Cannot be closed: names the deadline and stays on every page until it is solved.
 - Alternative to [Planned maintenance banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/ahead-of-time.md): Announces a date and time, then changes its words before, during and after the event.
-- Alternative to [Offline banner](https://mj1618.github.io/handfeel-ui-library/index/types/sync-presence/offline-banner.md) in Offline, sync and live presence: A line at the top says you are offline, what still works, and when it tries again.
+- Alternative to [Announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/announcement-bar.md) in Promotion and sale sections: One line above the header on every page, with an arrow to the next message.
 
 ## Tested by agents, not by people
 

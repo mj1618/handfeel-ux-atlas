@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payouts overview page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.next { display: grid; gap: var(--sp-5); padding: var(--sp-6); }
+.next .sum { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); }
+.next .when { font-size: var(--fs-16); line-height: var(--lh-16); }
+.way { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.way li { border-top: 3px solid var(--border); padding-top: var(--sp-2); display: grid; gap: 2px; align-content: start; }
+.way li.on { border-color: var(--accent); }
+.way li b { font-weight: var(--fw-strong); }
+.part { border-bottom: 1px solid var(--line); }
+.part summary, .part .flat { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: var(--sp-3); padding: var(--sp-3) var(--sp-2); align-items: start; }
+.part summary { cursor: pointer; list-style: none; min-height: 44px; border-radius: var(--r-md); }
+.part summary::-webkit-details-marker { display: none; }
+.part summary:hover { background: var(--wash-1); }
+.part summary > svg { margin-top: 3px; transition: transform var(--dur-1); }
+.part[open] summary > svg { transform: rotate(90deg); }
+.part .in { padding: 0 var(--sp-2) var(--sp-4) calc(16px + var(--sp-3) + var(--sp-2)); display: grid; gap: var(--sp-3); }
+.held { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); }
+.held p { grid-column: 1; margin: 0; }
+.held .ui-num { grid-column: 2; grid-row: 1; }
+.total { display: flex; justify-content: space-between; padding: var(--sp-3) var(--sp-2); font-weight: var(--fw-strong); }
+p { margin: 0; }
+@media (max-width: 640px) {
+  .next { padding: var(--sp-4); }
+  .way { grid-template-columns: 1fr; gap: 0; }
+  .way li { border-top: 0; border-left: 3px solid var(--border); padding: 0 0 var(--sp-3) var(--sp-3); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Payouts</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="schedule">Every Monday<i data-ui-icon="chevron-down sm"></i></button></div>
+  </header>
+  <div id="page" class="ui-stack ui-stack--lg"></div>
+</main>
+<dialog class="ui-dialog" id="sch"><div class="ui-dialog__head"><h2 class="ui-dialog__title">When you are paid</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><fieldset class="ui-choices" id="days"><legend>Send my money</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="Every working day"><span>Every working day</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="Every Monday" checked><span>Every Monday</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="On the 1st of the month"><span>On the 1st of the month</span></label></fieldset></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save</button></div></dialog>
+<script>
+const page = document.getElementById('page'), S = ui.state;
+const m = ui.money;
+const sumLines = [['38 sales', 5012.80], ['2 refunds', -299.52], ['Card fees', -99.13], ['Dispute on order 6187, with its $25.00 fee', -343.40], ['Postage credit', 15.60]];
+const past = [['Mon 21 Dec', 'Wed 23 Dec', 6918.40], ['Mon 14 Dec', 'Wed 16 Dec', 5302.75], ['Thu 10 Dec', 'Mon 14 Dec', 3871.20], ['Mon 30 Nov', 'Wed 2 Dec', 7446.15]];
+const part = (title, why, amount, inside, open) => `<details class="part"${open ? ' open' : ''}><summary>${ui.icon('chevron-right', 'sm')}<span class="ui-two ui-two--wrap"><span>${title}</span><small>${why}</small></span><span class="ui-num ui-strong">${m(amount)}</span></summary><div class="in">${inside}</div></details>`;
+const next = `<section class="ui-card next" aria-labelledby="nx">
+  <div><h2 id="nx" class="ui-muted" style="font-size:var(--fs-14);font-weight:var(--fw-regular);margin:0">On the way to your bank</h2>
+  <p class="sum ui-num">${m(4286.35)}</p><p class="when">Arrives <b>Wednesday 30 December</b> in Business account ending 4471</p></div>
+  <ol class="way"><li class="on"><b>Sent</b><span class="ui-small ui-muted">Today, 6:00 am</span></li><li class="on" aria-current="step"><b>With the banks</b><span class="ui-small ui-muted">Now. Usually 2 working days</span></li><li><b>In your account</b><span class="ui-small ui-muted">Wed 30 Dec, by 6 pm</span></li></ol>
+  <div><button class="ui-btn" data-ui-toggle="made" aria-expanded="false" id="madeb">What is in this payout</button>
+  <div id="made" hidden style="margin-top:var(--sp-4)"><dl class="ui-totals">${sumLines.map(l => `<dt>${l[0]}</dt><dd>${m(l[1])}</dd>`).join('')}<div class="ui-totals__sum"><dt>Payout</dt><dd>${m(4286.35)}</dd></div></dl></div></div>
+</section>`;
+const still = open => `<section aria-labelledby="st"><div class="ui-heading"><h2 id="st">Still with us</h2></div>
+  ${part('Goes with the next payout', 'Leaves Monday 4 January, in your bank Wednesday 6 January', 1940.60, '<p class="ui-small">15 sales from 23 to 25 December, less fees. Sales that clear before Sunday night are added, so this will grow.</p>')}
+  ${part('Not ready yet', 'Ready Thursday 31 December', 712.30, '<p class="ui-small">7 card sales from the last 2 days. A card payment takes 3 days to clear before we can send it on.</p>')}
+  ${part('Held back', '2 reasons, first release Monday 11 January', 533.20, `<div class="held"><b>Dispute on order 6187</b><span class="ui-num">${m(318.40)}</span><p class="ui-small ui-muted">Daniela Moreau says her order did not arrive. Held until her bank decides, which can take until the end of March. <a class="ui-link" href="#dispute">Answer by Thu 31 Dec</a></p></div>
+  <div class="held"><b>Order 6231 waits for delivery</b><span class="ui-num">${m(214.80)}</span><p class="ui-small ui-muted">A large order from Northgate Dental Group. Released when tracking says it was delivered, at the latest on Monday 11 January.</p></div>`, open)}
+  <p class="total"><span>All together</span><span class="ui-num">${m(3186.10)}</span></p></section>`;
+const recent = rows => `<section aria-labelledby="rc"><div class="ui-heading"><h2 id="rc">Arrived</h2><a class="ui-link ui-small" style="padding:4px 0" href="#all">All payouts</a></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>In your bank</th><th>Sent</th><th class="is-num">Amount</th></tr></thead><tbody>${rows.map(r => `<tr><td data-m="title">${r[1]}</td><td data-m="meta" class="ui-muted">Sent ${r[0]}</td><td class="is-num" data-m="end">${m(r[2])}</td></tr>`).join('')}</tbody></table></div></section>`;
+const alertBox = (k, i, t, p, b) => `<div class="ui-alert ui-alert--${k}">${ui.icon(i)}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p><p>${p}</p></div>${b ? `<button class="ui-btn ui-btn--sm" id="act">${b}</button>` : ''}</div>`;
+const views = {
+  default: () => next + still(false) + recent(past),
+  'held-open': () => next + still(true) + recent(past),
+  'nothing-coming': () => `<section class="ui-card next"><div><p class="ui-muted">Next payout</p><p class="sum">Nothing to send yet</p><p class="when">There were no sales since the last payout. We look again on <b>Monday 4 January</b>.</p></div></section>` + recent(past),
+  'first-payout': () => `<section class="ui-card next"><div><p class="ui-muted">Your first payout</p><p class="sum ui-num">${m(486.20)}</p><p class="when">Leaves <b>Monday 4 January</b>, in your bank by Wednesday 6 January</p></div><p class="ui-small ui-muted">The first one takes 7 days after your first sale, while we check your bank account. After that it is 3 days.</p></section>`,
+  failed: () => alertBox('bad', 'x-circle', `${m(4286.35)} came back from your bank`, 'Business account ending 4471 is closed. The money is safe with us. Add another account and we send it again the next working day.', 'Fix bank details') + still(false) + recent(past),
+  negative: () => alertBox('warn', 'alert', `Your balance is ${m(-86.20)}`, 'You refunded more than you sold since the last payout. New sales pay this off first. If it is still below zero on Monday 11 January, we take the rest from the account ending 4471.') + `<section class="ui-card next"><div><p class="ui-muted">Next payout</p><p class="sum">Paused</p><p class="when">Starts again when your balance is above zero.</p></div></section>` + recent(past),
+  loading: () => `<div class="ui-card next" aria-busy="true" aria-label="Loading your payouts"><span class="ui-skel" style="width:40%"></span><span class="ui-skel" style="width:55%;height:32px"></span><span class="ui-skel" style="width:70%"></span></div><span class="ui-skel" style="width:30%"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span>`,
+  error: () => alertBox('bad', 'alert', 'We could not load your payouts', 'This does not change when your money arrives. Payouts already sent keep going.', 'Try again')
+};
+page.innerHTML = (views[S] || views.default)();
+const act = document.getElementById('act');
+if (act) act.onclick = () => { if (S === 'error') { page.innerHTML = views.default(); ui.enhance(page); } else ui.toast('This opens the bank details'); };
+page.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); ui.toast(a.hash === '#all' ? 'This opens the payout history' : 'This opens the dispute'); } });
+const sb = document.getElementById('schedule'), sch = document.getElementById('sch');
+sb.onclick = () => ui.open('sch', sb);
+sch.addEventListener('close', () => { if (sch.returnValue !== 'save') return; const v = sch.querySelector(':checked').value; sb.firstChild.data = v; ui.toast(v + ', from the next payout on'); });
+</script>
+</body>
+</html>

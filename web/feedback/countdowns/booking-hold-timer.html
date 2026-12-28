@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold timer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > * { min-width: 0; }
+  .clock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .clock > span { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .hold { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); }
+  .hold > div { flex: 1 1 220px; min-width: 0; }
+  .hold p { margin: 0; }
+  .hold .say { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .hold .why { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .hold > .ui-icon { flex: none; }
+  .hold.is-soon { background: color-mix(in oklab, var(--warn) 10%, var(--surface)); }
+  .hold.is-over { background: var(--surface-2); }
+  .hold { border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .what { padding: var(--sp-5); display: grid; gap: var(--sp-5); }
+  .what h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .what form { display: grid; gap: var(--sp-4); max-width: 400px; }
+  .what .ui-btn { justify-self: start; }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .clock > span { width: 100%; }
+    .hold, .what { padding-inline: var(--sp-4); }
+    .hold .ui-btn { width: 100%; }
+    .what .ui-btn { justify-self: stretch; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Hold timer</h1>
+  <div class="ui-card">
+    <div class="hold" id="hold" role="group" aria-label="Your hold">
+      <i data-ui-icon="clock"></i>
+      <div><p class="say" id="say" role="timer" aria-live="off"></p><p class="why" id="why"></p></div>
+      <button type="button" class="ui-btn" id="more" hidden></button>
+    </div>
+    <div class="what">
+      <div><h2>First consultation, 45 minutes</h2><span class="ui-muted">Tuesday 5 January, 10:00 am with Dr Aroha Ngata</span></div>
+      <form id="form" novalidate>
+        <div class="ui-field"><label class="ui-label" for="name">Name</label><input class="ui-input" id="name" autocomplete="off" value="Priya Raghunathan"></div>
+        <div class="ui-field"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" type="tel" inputmode="tel" autocomplete="off"><p class="ui-error" id="phoneError" hidden>Enter a phone number, so we can reach you if the time changes.</p></div>
+        <button class="ui-btn ui-btn--primary" id="book">Book this time</button>
+      </form>
+    </div>
+  </div>
+  <div class="clock"><span id="clock"></span><button type="button" class="ui-btn ui-btn--sm" data-to="119900">2 minutes left</button><button type="button" class="ui-btn ui-btn--sm" data-to="5900">5 seconds left</button></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; }; // touch the page only when the words change
+
+  // The demo's clock starts at 2:40 pm on the demo's day and runs on. The buttons under the demo move it ahead.
+  let ahead = 0;
+  const START = ui.date.today().setHours(14, 40, 0, 0), born = performance.now();
+  const now = () => START + ahead + performance.now() - born;
+
+  const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  const DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+  const two = (n) => String(n).padStart(2, '0');
+  const time = (t) => { const d = new Date(t); return `${d.getHours() % 12 || 12}:${two(d.getMinutes())}\u00a0${d.getHours() < 12 ? 'am' : 'pm'}`; };
+  const longDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const shortDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const year = (t) => new Date(t).getFullYear();
+  const midnight = (t) => new Date(t).setHours(0, 0, 0, 0);
+  const daysTo = (t) => Math.round((midnight(t) - midnight(now())) / DAY); // calendar days, not 24-hour blocks
+  const s = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  const HOLD = 8 * MIN, SOON = 2 * MIN;
+  // held, over (still free), gone (somebody else has it), booked. The end is a moment the server gave, not a counter.
+  let phase = 'held', end = now() + HOLD, taken = false, was;
+  const left = () => Math.max(0, Math.ceil((end - now()) / 1000));
+  function draw() {
+    let n = left();
+    if (phase === 'held' && !n) phase = taken ? 'gone' : 'over';
+    const soon = phase === 'held' && n <= SOON / 1000, key = phase + soon;
+    if (phase === 'held') put($('say'), `We hold this time for ${n >= 60 ? `${Math.floor(n / 60)}:${two(n % 60)} minutes` : s(n, 'second')}`);
+    if (key !== was) {
+      const lostFocus = document.activeElement === $('more');
+      $('hold').classList.toggle('is-soon', soon); $('hold').classList.toggle('is-over', phase === 'over' || phase === 'gone');
+      if (phase !== 'held') put($('say'), { over: 'Your hold has ended, but the time is still free', gone: 'Somebody else has booked this time', booked: 'Booked for Tuesday 5 January, 10:00 am' }[phase]);
+      put($('why'), { held: soon ? 'Need longer? What you typed stays.' : `Until ${time(end)} nobody else can book it. You can ask for more time.`, over: 'What you typed is still here.', gone: 'What you typed is kept for the new time.', booked: 'We sent the details to your phone.' }[phase]);
+      $('more').hidden = !(soon || phase === 'over' || phase === 'gone');
+      put($('more'), { held: 'Keep it 8 more minutes', over: 'Hold it again', gone: 'Take 10:45 am instead', booked: '' }[phase]);
+      $('book').disabled = phase !== 'held';
+      if (phase === 'booked') { $('form').hidden = true; $('hold').tabIndex = -1; $('hold').focus(); }
+      else if (lostFocus && $('more').hidden) { $('hold').tabIndex = -1; $('hold').focus({ preventScroll: true }); }
+      if (was && (soon || phase !== 'held')) ui.say(soon ? '2 minutes left on your hold. You can keep it for 8 more minutes.' : $('say').textContent);
+      was = key;
+    }
+    put($('clock'), `Demo clock: ${shortDay(now())}, ${time(now())}`);
+  }
+  $('more').onclick = () => {
+    if (phase === 'gone') { document.querySelector('.what .ui-muted').textContent = 'Tuesday 5 January, 10:45 am with Dr Aroha Ngata'; taken = false; }
+    phase = 'held'; end = now() + HOLD; draw(); ui.say('Held for 8 minutes.');
+  };
+  $('form').onsubmit = (e) => {
+    e.preventDefault();
+    const bad = !$('phone').value.trim();
+    $('phoneError').hidden = !bad; $('phone').setAttribute('aria-invalid', bad);
+    if (bad) return $('phone').focus();
+    if (phase === 'held') { phase = 'booked'; draw(); $('say').textContent = `Booked: ${document.querySelector('.what .ui-muted').textContent}`; }
+  };
+  $('phone').oninput = () => { $('phoneError').hidden = true; $('phone').removeAttribute('aria-invalid'); };
+  document.querySelectorAll('[data-to]').forEach((b) => { b.onclick = () => { if (phase !== 'held') { phase = 'held'; end = now() + HOLD; } ahead += end - +b.dataset.to - now(); draw(); }; });
+  setInterval(draw, 250);
+  document.addEventListener('ui:state', () => {
+    if (ui.state === 'nearly-over') end = now() + 119900;
+    if (ui.state === 'ended') end = now();
+    if (ui.state === 'taken') { taken = true; end = now(); }
+    draw();
+  });
+</script>
+</body>
+</html>

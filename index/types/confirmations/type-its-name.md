@@ -89,6 +89,7 @@ A sheet from the bottom. The focus starts on Keep the project, not in the field,
 - [Scheduled deletion with grace period](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/wait-then-gone.md): It is erased on a set date, and anyone can stop it until then.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md): A dialog lists what will be lost and who is affected before you confirm.
 - [Delete account flow](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/leaving.md) in Profile and account security: See what is deleted and what stays, confirm, then have 30 days to come back.
+- Alternative to [Danger zone panel](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels/danger-zone-panel.md) in Action panels (single settings): A red-edged box at the end with transfer, archive and delete.
 
 ## Tested by agents, not by people
 

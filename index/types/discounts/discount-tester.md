@@ -86,6 +86,7 @@ Basket first, result below. A bar at the bottom always shows the total and "1 of
 - [Discount form with summary](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/discount-form.md): Fill in the rule on the left; one sentence on the right says what shoppers get.
 - [Rule test on past records](https://mj1618.github.io/handfeel-ui-library/index/types/rule-builders/test-on-past.md) in Rule and condition builders: Before it goes live, see which past records the rule would have caught, held or missed.
 - [Shopping carts](https://mj1618.github.io/handfeel-ui-library/index/types/baskets.md): See what you are buying and what it costs, change it, and go on to pay.
+- Alternative to [Loyalty program setup with a cost preview](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/program-setup.md) in Loyalty points and referrals: Set points and rewards; beside them, what last month's orders would have cost you.
 
 ## Tested by agents, not by people
 

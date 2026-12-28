@@ -87,6 +87,7 @@ One row per product: box, picture 84 px, words, price. The plus signs go. Total 
 - [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md): Up to three small extras under a line in the basket, each added with one press.
 - [Recommendation row](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/recommendation-row.md): A row of product cards under the page, with a heading that says why they are there.
 - [Shop the look page](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
+- Alternative to [Mix and match bundle](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/mix-and-match-bundle.md) in Promotion and sale sections: Fill three empty places with any products and pay one price for the set.
 
 ## Tested by agents, not by people
 

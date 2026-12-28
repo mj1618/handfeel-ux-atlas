@@ -91,6 +91,8 @@ Each code is a card: code, name, status, order. The figures scroll sideways. The
 - [Gift card manager](https://mj1618.github.io/handfeel-ui-library/index/types/discounts/gift-cards.md): Find a card by its last 4 characters and see its balance and every change to it.
 - [Imports and exports](https://mj1618.github.io/handfeel-ui-library/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Promo code banner](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/promo-code-banner.md) in Promotion and sale sections: Shows a discount code with one button that puts it on your basket.
+- Alternative to [Digital stamp card](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/stamp-card.md) in Loyalty points and referrals: Ten circles that fill up; when all are stamped, the next one is free.
 
 ## Tested by agents, not by people
 

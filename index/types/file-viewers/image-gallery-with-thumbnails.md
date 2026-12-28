@@ -86,6 +86,7 @@ The picture runs from edge to edge and is swiped. The arrows are left out, the s
 - [Image lightbox](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/picture-in-full.md): Press a photo and it fills the dark screen; arrows step through the set, a press zooms in.
 - [Carousel](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/row-that-slides.md): A row of cards that slides sideways; the last one is cut off to show there is more.
 - [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- Alternative to [Large pictures in a column](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/large-picture-column.md) in Product image zoom and size views: All pictures stand large below each other, while price and button stay beside them.
 
 ## Tested by agents, not by people
 

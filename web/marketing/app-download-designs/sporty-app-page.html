@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackline: swim sets for your pace, counted from your wrist</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A visual direction of its own (webkit-spec 4.2): colours and type are set here, not by the kit's themes. */
+  :root {
+    --water: #35c4de; --deep: #14a3cc; --line: #06243a; --tile: #f3fafa; --grout: #e0eff1; --cap: #ffdf1f; --rope: #ec3b24; --soft: #35566a; --bad: #a81c0a;
+    --hard: "Avenir Next Condensed", "Barlow Condensed", "Roboto Condensed", "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", "Liberation Sans Narrow", "DejaVu Sans Condensed", sans-serif;
+    --read: "Avenir Next", Avenir, "Segoe UI", "Nunito Sans", "Noto Sans", Ubuntu, sans-serif;
+    --edge: clamp(18px, 4vw, 64px); --lane: clamp(236px, 24vw, 390px);
+    --caustic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='.0115 .0135' numOctaves='1' seed='8' stitchTiles='stitch' result='n'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -9 0 0 0 1' result='a'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 -9 0 0 1' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='a'/%3E%3CfeMergeNode in='b'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23c)'/%3E%3C/svg%3E");
+  }
+  html { scroll-behavior: smooth; color-scheme: light; overflow-x: clip; }
+  body { margin: 0; background: var(--water); color: var(--line); font: 500 18px/1.5 var(--read); overflow-x: clip; }
+  h1, h2, h3, p, ul, ol, dl, dd, dt, figure, blockquote, fieldset, legend { margin: 0; padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+  h1, h2, h3, .big { font-family: var(--hard); font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.02em; line-height: .86; text-wrap: balance; } p { text-wrap: pretty; }
+  h1 { font-size: clamp(76px, 14.7vw, 236px); line-height: .83; } h2 { font-size: clamp(50px, 7.6vw, 124px); }
+  a { color: inherit; } :focus-visible { outline: 4px solid var(--line); outline-offset: 3px; border-radius: 2px; } .dark :focus-visible { outline-color: var(--cap); } [tabindex="-1"]:focus { outline: 0; }
+  .skip { position: absolute; left: 16px; top: -90px; z-index: 20; padding: 12px 18px; background: var(--line); color: #fff; } .skip:focus { top: 12px; }
+
+  /* the pool: water under everything, one lane down the right side of the page */
+  .pool { position: relative; background: linear-gradient(var(--water), var(--deep)); } .pool::before { content: ""; position: absolute; inset: 0; background: var(--caustic); background-position: 0 var(--drift, 0px); opacity: .55; mix-blend-mode: soft-light; } .pool::after { content: ""; position: absolute; inset: 0; background: var(--caustic); background-size: 380px 380px; background-position: 90px calc(var(--drift, 0px) * -.6); opacity: .2; }
+  .lane { position: absolute; z-index: 2; right: clamp(14px, 3vw, 60px); top: 0; bottom: 150px; width: calc(var(--lane) - clamp(14px, 3vw, 60px)); pointer-events: none; }
+  .lane::before, .lane::after { content: ""; position: absolute; top: 0; bottom: 0; width: 13px; background: linear-gradient(90deg, #0004, #fff6 35%, #fff0 60%, #0003), repeating-linear-gradient(#0000 0 14px, #06243a55 14px 16px), repeating-linear-gradient(var(--rope) 0 128px, #fff 128px 256px); border-radius: 7px; box-shadow: 16px 0 9px -2px #06243a40; } .lane::before { left: 0; } .lane::after { right: 0; }
+  .black { position: absolute; z-index: 1; top: -4px; bottom: 262px; right: calc(clamp(14px, 3vw, 60px) + (var(--lane) - clamp(14px, 3vw, 60px)) / 2 - 17px); width: 34px; background: var(--line); opacity: .86; } .black::after { content: ""; position: absolute; bottom: 0; left: -43px; right: -43px; height: 34px; background: inherit; }
+  .swim { position: sticky; top: calc(50vh - 215px); height: 430px; display: flex; justify-content: center; } .swim svg { height: 100%; width: auto; overflow: visible; transform: rotate(180deg); transition: transform .5s cubic-bezier(.3, .1, .2, 1); } .swim.up svg { transform: none; }
+  .met { position: absolute; right: calc(100% - 34px); top: 44%; padding: 7px 14px 5px; background: var(--line); color: var(--cap); font: italic 900 34px/1 var(--hard); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .top { position: relative; z-index: 5; display: flex; align-items: center; gap: 8px 30px; padding: 18px var(--edge) 0; } .brand { font: italic 900 31px/48px var(--hard); letter-spacing: -.01em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 10px; } .brand i { width: 34px; height: 10px; background: var(--line); transform: skewX(-12deg); } .top nav { display: flex; gap: 26px; margin-left: 26px; } .top nav a { line-height: 48px; text-decoration: none; font-weight: 600; } .top nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .hero { position: relative; z-index: 3; min-height: max(700px, calc(100vh - 66px)); padding: clamp(20px, 3.4vw, 50px) calc(var(--lane) + 20px) 60px var(--edge); display: flex; flex-direction: column; }
+  .hero h1 { filter: url(#wet); margin-right: -40px; position: relative; } .hero .go { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 40px; margin-top: auto; padding-top: 44px; align-items: end; } .hero .go > p { font-size: 21px; line-height: 1.42; font-weight: 600; max-width: 24em; }
+  .join label { display: block; font-weight: 700; margin-bottom: 7px; } .pair { display: flex; background: #fff; box-shadow: 0 0 0 4px var(--line); } .pair input { flex: 1; min-width: 0; height: 62px; padding: 0 18px; border: 0; border-radius: 0; background: none; color: var(--line); font: 600 20px/1 var(--read); outline-offset: -4px !important; } .pair input::placeholder { color: #56717f; } .btn { min-height: 62px; padding: 8px 24px 6px; border: 0; border-radius: 0; background: var(--cap); color: var(--line); font: italic 900 25px/1 var(--hard); text-transform: uppercase; cursor: pointer; } .btn:hover { background: var(--line); color: var(--cap); } .pair .btn { border-left: 4px solid var(--line); outline-offset: -8px; }
+  .err { margin-top: 10px; } .err:not(:empty) { padding: 7px 12px; background: #fff; color: var(--bad); font-weight: 700; box-shadow: 0 0 0 2px var(--bad); } .note { margin-top: 9px; font-size: 16px; font-weight: 600; } .done { padding: 20px 22px 18px; background: var(--cap); box-shadow: 0 0 0 4px var(--line); } .done .big { font-size: 42px; line-height: .92; overflow-wrap: anywhere; } .done p + p { margin-top: 10px; } .done button { min-height: 44px; padding: 0; border: 0; background: none; font: 700 17px/1.3 var(--read); color: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+  /* the deck: white mosaic, a coping of blue tiles on the edge of the water */
+  .deck { position: relative; z-index: 1; margin-right: var(--lane); padding: clamp(80px, 8.6vw, 140px) calc(clamp(24px, 4vw, 64px) + 42px) clamp(80px, 8.6vw, 140px) var(--edge); background: linear-gradient(var(--grout) 2px, #0000 2px) 0 0 / 28px 28px, linear-gradient(90deg, var(--grout) 2px, #0000 2px) 0 0 / 28px 28px, var(--tile); box-shadow: 14px 0 22px -4px #06243a66; }
+  .deck::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 42px; background: linear-gradient(#ffffff70 2px, #0000 2px) 0 0 / 21px 21px, linear-gradient(90deg, #ffffff70 2px, #0000 2px) 0 0 / 21px 21px, linear-gradient(90deg, #1c6fb0, #155a93); border-right: 5px solid #e9f4f4; }
+  .deck.dark { background: linear-gradient(#0b3350 2px, #0000 2px) 0 0 / 28px 28px, linear-gradient(90deg, #0b3350 2px, #0000 2px) 0 0 / 28px 28px, var(--line); color: #eaf6f8; } .gap { height: clamp(110px, 13vw, 190px); position: relative; }
+
+  .plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 326px); gap: 30px clamp(28px, 4vw, 70px); align-items: start; } .plan .lead { margin: 20px 0 36px; max-width: 26em; }
+  .pace { display: grid; grid-template-columns: 62px minmax(0, 1fr) 62px; align-items: center; background: #fff; box-shadow: 0 0 0 4px var(--line); } .pace button { height: 124px; border: 0; background: none; color: var(--line); font: 900 44px/1 var(--hard); cursor: pointer; } .pace button:hover { background: var(--cap); } .pace output { text-align: center; font: italic 900 clamp(76px, 9vw, 132px)/1 var(--hard); letter-spacing: -.03em; font-variant-numeric: tabular-nums; padding-top: 8px; }
+  .pace input { grid-column: 1 / -1; width: 100%; margin: 0; height: 44px; border-top: 4px solid var(--line); appearance: none; background: repeating-linear-gradient(90deg, var(--line) 0 2px, #0000 2px calc(100% / 22)) 12px 0 / calc(100% - 24px) 12px no-repeat, var(--water); cursor: pointer; } .pace input::-webkit-slider-thumb { appearance: none; width: 24px; height: 44px; background: var(--rope); border: 4px solid var(--line); } .pace input::-moz-range-thumb { width: 18px; height: 38px; background: var(--rope); border: 4px solid var(--line); border-radius: 0; }
+  .plan h3 { font-size: 28px; margin: 32px 0 12px; } .plan .lead + h3 { margin-top: 0; } .mins { display: grid; grid-template-columns: repeat(3, 1fr); box-shadow: 0 0 0 4px var(--line); background: #fff; } .mins label { position: relative; text-align: center; font: italic 900 30px/62px var(--hard); cursor: pointer; } .mins label + label { border-left: 4px solid var(--line); } .mins input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .mins label:has(:checked) { background: var(--line); color: var(--cap); } .mins label:has(:focus-visible) { outline: 4px solid var(--rope); outline-offset: 5px; }
+  .hand { border-radius: 44px; background: #0a0f14; padding: 10px; box-shadow: 14px 20px 0 #06243a24; } .face { border-radius: 35px; overflow: hidden; background: #fff; min-height: 610px; display: flex; flex-direction: column; } .face header { padding: 30px 22px 16px; background: var(--cap); } .face header p { font-weight: 700; font-size: 16px; } .face header .big { font-size: 56px; margin-top: 8px; } .face li { padding: 13px 22px 12px; border-bottom: 3px solid var(--line); } .face li b { display: block; font: italic 900 37px/.95 var(--hard); letter-spacing: -.01em; } .face li span { font-size: 16px; } .face li.main { background: var(--water); } .face footer { margin-top: auto; padding: 14px 22px 24px; font-weight: 700; font-size: 16px; }
+
+  .wrist { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 clamp(26px, 4vw, 70px); padding-top: 0; padding-bottom: 0; } .wrist { overflow: clip; } .wrist > svg { overflow: visible; width: 100%; height: 100%; min-height: 780px; display: block; } .wrist > div { padding: clamp(80px, 8.6vw, 140px) 0; } .wrist dl { margin-top: 40px; } .wrist dl > div { padding: 22px 0; border-top: 4px solid var(--line); } .wrist dt { font: italic 900 38px/.95 var(--hard); text-transform: uppercase; letter-spacing: -.01em; } .wrist dd { margin-top: 9px; max-width: 29em; }
+
+  .race .sum { max-width: 32em; margin: 20px 0 46px; } .race figure + figure { margin-top: 30px; } .race figcaption { display: flex; justify-content: space-between; align-items: end; gap: 14px; font-weight: 600; } .race figcaption b { font: italic 900 60px/.9 var(--hard); } .bars { display: flex; gap: 3px; margin-top: 10px; height: 92px; } .bars i { flex: 0 0 auto; background: var(--water); color: var(--line); font: italic 900 25px/1 var(--hard); display: flex; align-items: end; padding: 0 0 8px 8px; min-width: 0; box-sizing: border-box; } .june i { background: var(--cap); } .race blockquote { margin-top: 56px; } .race blockquote p { font: italic 900 clamp(34px, 4vw, 62px)/.95 var(--hard); text-transform: uppercase; letter-spacing: -.015em; } .race blockquote footer { margin-top: 16px; } .also { margin-top: 34px; padding-top: 18px; border-top: 2px solid #4b7a92; }
+
+  .blocks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 52px; align-items: end; } .block { background: #fff; box-shadow: 0 0 0 4px var(--line); } .block > b { display: block; padding: 18px 18px 6px; background: var(--line); color: #fff; font: italic 900 110px/.8 var(--hard); } .block > div { padding: 20px 18px 24px; } .block .big { font-size: 48px; } .block p + p { margin-top: 12px; font-size: 17px; } .block:nth-child(2) > b { background: var(--rope); padding-top: 92px; } .block:nth-child(1) > b { padding-top: 40px; }
+  .quiz details { border-top: 4px solid var(--line); } .quiz details:last-of-type { border-bottom: 4px solid var(--line); } .quiz > div { margin-top: 44px; } .quiz summary { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0 14px; font: italic 900 32px/1 var(--hard); cursor: pointer; list-style: none; } .quiz summary::-webkit-details-marker { display: none; } .quiz summary::after { content: "+"; font-style: normal; } .quiz details[open] summary::after { content: "\2212"; } .quiz details p { padding: 0 40px 22px 0; max-width: 36em; }
+
+  .end { position: relative; z-index: 3; padding: clamp(80px, 9vw, 150px) calc(var(--lane) + 30px) clamp(80px, 8vw, 120px) var(--edge); } .end h2 { font-size: clamp(66px, 12vw, 196px); filter: url(#wet); } .end .join { max-width: 560px; margin-top: 34px; } .end > p { margin-top: 20px; max-width: 25em; font-weight: 600; font-size: 20px; }
+  .wall { position: relative; z-index: 4; border-top: 16px solid var(--cap); background: linear-gradient(#ffffff70 2px, #0000 2px) 0 0 / 21px 21px, linear-gradient(90deg, #ffffff70 2px, #0000 2px) 0 0 / 21px 21px, #155a93; height: 42px; box-shadow: 0 -12px 18px -6px #06243a66; }
+  .foot { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 30px; padding: 34px var(--edge) 38px; background: linear-gradient(var(--grout) 2px, #0000 2px) 0 0 / 28px 28px, linear-gradient(90deg, var(--grout) 2px, #0000 2px) 0 0 / 28px 28px, var(--tile); } .foot p { margin-right: auto; } .foot a { line-height: 44px; font-weight: 600; padding: 0 4px; }
+  .still { display: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .swim svg { transition: none; } }
+  @media (max-width: 1080px) and (min-width: 801px) { .top nav { gap: 18px; margin-left: 8px; } .top nav a:nth-child(-n+2) { display: none; } .plan, .hero .go { grid-template-columns: minmax(0, 1fr); } .blocks { grid-template-columns: minmax(0, 1fr); } .block > b { padding-top: 18px !important; } .plan .hand { max-width: 326px; } }
+  @media (max-width: 800px) {
+    :root { --lane: 0px; } .lane, .black { display: none; } h1 { font-size: clamp(60px, 18.6vw, 150px); } h2 { font-size: clamp(48px, 16vw, 100px); } .top nav { margin-left: auto; } .top nav a:not(:last-child) { display: none; }
+    .hero { min-height: 0; padding-right: var(--edge); padding-bottom: 0; } .hero h1 { margin-right: 0; } .hero .go { display: block; padding-top: 24px; } .hero .go > p { font-size: 19px; margin-bottom: 24px; } .pair { display: block; } .pair input { width: 100%; } .pair .btn { width: 100%; border: 0; border-top: 4px solid var(--line); }
+    .still { display: block; position: relative; z-index: 3; height: 330px; margin: 26px 0 0; } .still::before { content: ""; position: absolute; left: 0; right: 0; top: 148px; height: 26px; background: var(--line); opacity: .86; } .still::after { content: ""; position: absolute; left: 0; right: 0; bottom: 14px; height: 11px; border-radius: 6px; background: repeating-linear-gradient(90deg, #0000 0 12px, #06243a55 12px 14px), repeating-linear-gradient(90deg, var(--rope) 0 98px, #fff 98px 196px); box-shadow: 0 13px 8px -2px #06243a40; } .still svg { position: absolute; height: 380px; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); margin-top: -4px; overflow: visible; }
+    .still.wallward { height: 280px; margin: 44px 0 0; } .still.wallward::before { right: 74px; } .still.wallward svg { height: 300px; }
+    .deck { margin: 0; padding: 74px var(--edge) 78px; } .deck::after { left: 0; right: 0; width: auto; top: auto; height: 28px; border: 0; border-bottom: 4px solid #e9f4f4; box-shadow: 0 10px 12px #06243a55; } .gap { height: 110px; }
+    .plan, .blocks { grid-template-columns: minmax(0, 1fr); } .hand { max-width: 326px; margin: 14px auto 0; width: 100%; } .wrist { display: block; } .wrist > svg { min-height: 0; height: auto; max-height: 480px; margin-top: -74px; overflow: hidden; } .wrist > div { padding: 40px 0 0; } .bars { height: 66px; gap: 2px; } .bars i { font-size: 17px; padding: 0 0 5px 3px; } .race figcaption b { font-size: 48px; }
+    .block { display: grid; grid-template-columns: 104px minmax(0, 1fr); } .block > b, .block:nth-child(n) > b { padding: 18px 12px; font-size: 92px; } .end { padding: 70px var(--edge) 0; } .quiz summary { font-size: 28px; }
+  }
+</style>
+</head>
+<body class="pool">
+<a class="skip" href="#tel1">Skip to the download form</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wet" x="-3%" y="-6%" width="106%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".005 .013" numOctaves="1" seed="21"/><feDisplacementMap in="SourceGraphic" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div class="black" aria-hidden="true"></div>
+<div class="lane" aria-hidden="true"><div class="swim" id="swim"><span class="met" id="met">0 m</span></div></div>
+
+<header class="top"><a class="brand" href="#top" id="top"><i></i>Blackline</a><nav aria-label="Main"><a href="#plan">Your set</a><a href="#price">Price</a><a href="#ask">Questions</a><a href="#get">Get the app</a></nav></header>
+<main>
+<section class="hero">
+  <h1>Stop counting tiles.</h1>
+  <div class="go"><p>Blackline writes tonight’s swim for your pace, counts every length from your wrist and has your splits ready before you have your breath back.</p><div class="join" data-join="1"></div></div>
+</section>
+<div class="still" aria-hidden="true"></div>
+
+<section class="deck plan" id="plan">
+  <div>
+    <h2>What’s your hundred?</h2>
+    <p class="lead">The time for 100 metres, swum hard but not silly. Every rest in the set comes from this one number.</p>
+    <h3 id="ph">Your 100 metres</h3>
+    <div class="pace"><button type="button" id="less" aria-label="Five seconds faster">&minus;</button><output id="po" for="pr"></output><button type="button" id="more" aria-label="Five seconds slower">+</button><input type="range" id="pr" min="70" max="180" step="5" value="115" aria-labelledby="ph"></div>
+    <fieldset><legend class="ui-sr">Time in the water</legend><h3 aria-hidden="true">Time in the water</h3><div class="mins"><label><input type="radio" name="m" value="30">30 min</label><label><input type="radio" name="m" value="45" checked>45 min</label><label><input type="radio" name="m" value="60">60 min</label></div></fieldset>
+  </div>
+  <div class="hand"><div class="face" role="group" aria-label="Your set, as the app shows it" aria-live="polite"><header><p>Tonight, your set</p><p class="big" id="tot"></p></header><ol id="set"></ol><footer id="dur"></footer></div></div>
+</section>
+<div class="gap"></div>
+
+<section class="deck wrist">
+  <svg viewBox="0 0 330 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A watch showing length 6 of 8, 48 seconds">
+    <defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#b92611"/><stop offset=".2" stop-color="#f4553c"/><stop offset=".75" stop-color="#ec3b24"/><stop offset="1" stop-color="#a51f0c"/></linearGradient><linearGradient id="cs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3f5"/><stop offset=".5" stop-color="#98a8b0"/><stop offset="1" stop-color="#4c5e68"/></linearGradient></defs>
+    <path d="M52-900H278L262 262H68z" fill="url(#st)"/><path d="M68 530H262L278 1700H52z" fill="url(#st)"/><g fill="#7d1608"><rect x="153" y="640" width="24" height="13" rx="6"/><rect x="153" y="680" width="24" height="13" rx="6"/><rect x="153" y="720" width="24" height="13" rx="6"/><rect x="153" y="760" width="24" height="13" rx="6"/></g><path d="M70 30H260M72 70H258" stroke="#8f1d0c" stroke-width="3" opacity=".5"/>
+    <ellipse cx="183" cy="418" rx="152" ry="172" fill="#06243a" opacity=".22"/><rect x="298" y="330" width="22" height="58" rx="9" fill="url(#cs)"/><rect x="299" y="420" width="13" height="76" rx="6" fill="#71828b"/>
+    <rect x="24" y="226" width="282" height="340" rx="84" fill="url(#cs)"/><rect x="36" y="238" width="258" height="316" rx="73" fill="#0a0f14"/>
+    <g fill="none" stroke-width="13"><rect x="55" y="257" width="220" height="278" rx="56" stroke="#1d3441"/><rect x="55" y="257" width="220" height="278" rx="56" stroke="#ffdf1f" pathLength="100" stroke-dasharray="72 100"/></g>
+    <g fill="#fff" text-anchor="middle" style="font-family:var(--hard)"><text x="165" y="322" font-size="25" font-weight="700" fill="#7fd9ea">8 × 50</text><text x="162" y="419" font-size="98" font-weight="900" font-style="italic" fill="#ffdf1f" letter-spacing="-3">0:48</text><text x="165" y="474" font-size="32" font-weight="800">6 of 8</text><text x="165" y="506" font-size="21" font-weight="600" fill="#b9ccd4">go again in 0:22</text></g>
+    <g fill="#dff6fb" stroke="#4e96ab" stroke-width="1.5"><path d="M60 205c0 9-7 14-13 14s-12-5-12-13 9-14 14-14 11 5 11 13z"/><path d="M268 594c0 6-5 10-10 10s-8-4-8-9 6-9 10-9 8 3 8 8z"/><circle cx="100" cy="600" r="7"/><circle cx="238" cy="170" r="9"/><circle cx="118" cy="128" r="5"/><path d="M285 262c0 7-6 11-11 11s-9-4-9-10 6-10 11-10 9 3 9 9z"/></g><g fill="#fff"><circle cx="43" cy="200" r="3"/><circle cx="236" cy="167" r="2.6"/><circle cx="272" cy="258" r="2.4"/></g>
+  </svg>
+  <div><h2>Leave the phone in the locker.</h2>
+    <dl><div><dt>It counts. You swim.</dt><dd>The watch feels the turn, not the clock. Stop to fix your goggles and length six is still length six.</dd></div><div><dt>It taps when it is time to go</dt><dd>Two short taps before the send-off, one long one on it. No pace clock to squint at.</dd></div><div><dt>It knows a full lane</dt><dd>Somebody slow in front? Hold the crown. The hundreds become fifties and the rest stays honest.</dd></div></dl></div>
+</section>
+<div class="gap"></div>
+
+<section class="deck dark race">
+  <h2>Same swimmer. 74 seconds sooner.</h2>
+  <p class="sum">Dana’s 400 metres, in March and in June. Each block is 50 metres; the number is seconds. She did not get stronger first. She stopped starting too fast.</p>
+  <figure class="march"><figcaption><span>March, first test</span><b>8:12</b></figcaption><div class="bars" role="img" aria-label="Seconds for each 50 metres in March: 52, 57, 60, 63, 65, 66, 66, 63"></div></figure>
+  <figure class="june"><figcaption><span>June, after 26 sets</span><b>6:58</b></figcaption><div class="bars" role="img" aria-label="Seconds for each 50 metres in June: 50, 52, 53, 53, 53, 53, 53, 51"></div></figure>
+  <blockquote><p>“I used to swim the first fifty for the people watching. There are no people watching.”</p><footer>Dana, Tuesday and Friday, lane 3</footer></blockquote>
+  <p class="also">Rated 4.7 by 3,908 swimmers. 61 clubs set their squads in it.</p>
+</section>
+<div class="gap"></div>
+
+<section class="deck" id="price">
+  <h2>Pick a lane.</h2>
+  <div class="blocks"><div class="block"><b aria-hidden="true">1</b><div><p class="big">Free</p><p>One new set a week. Counts every length you swim, for good.</p></div></div><div class="block"><b aria-hidden="true">4</b><div><p class="big">$9 a month</p><p>A set for every swim, tests every six weeks, and splits you can compare. First 14 days free.</p></div></div><div class="block"><b aria-hidden="true">8</b><div><p class="big">$4 each</p><p>For clubs from ten swimmers. One coach writes, everybody’s watch gets their own send-offs.</p></div></div></div>
+</section>
+<div class="gap"></div>
+
+<section class="deck quiz" id="ask">
+  <h2>Before you dive in</h2>
+  <div><details open><summary>Do I need a watch?</summary><p>To count lengths, yes: any watch that runs apps and may get wet to 50 metres. Without one you still get the set, on a page you can print and stick to a wet kickboard.</p></details><details><summary>I can swim about four lengths. Is this for me?</summary><p>Yes. Set your hundred to 3:00 and you get 25s with a proper rest. Most people who start there swim 400 without stopping by week nine.</p></details><details><summary>My pool is 33 metres long. Really.</summary><p>Any length from 15 to 50 metres works. Odd pools get odd sets, and the sums still come out at the end you left your towel.</p></details><details><summary>What happens to my data?</summary><p>Your swims are yours. Export or delete them in the app. A club coach sees only the sets they wrote.</p></details></div>
+</section>
+</main>
+
+<section class="end" id="get" aria-labelledby="get-h"><h2 id="get-h">Touch the wall.</h2><p id="score">That was the whole page. Now do it wet: we text you the link, for iPhone and Android.</p><div class="join" data-join="2"></div></section>
+<div class="still wallward" aria-hidden="true"></div>
+<div class="wall" aria-hidden="true"></div>
+<footer class="foot"><p>Blackline Swim. Written between sessions in Newcastle.</p><a href="#ask">Privacy</a><a href="#ask">Help</a><a href="#top">Back to the blocks</a></footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), all = (q) => [...document.querySelectorAll(q)], N = (n) => Math.round(n * 10) / 10, mmss = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+
+  /* the swimmer from above, head up. t is the point in the stroke, 0 to 2 pi */
+  let uid = 0;
+  function swimmer(t, id) {
+    const arm = (side, p) => { const c = Math.cos(p), s = Math.sin(p), over = s < 0, sx = 150 + side * 41, sy = 152, hx = sx + side * (over ? 34 * -s : -20 * s) - side * 8 * Math.max(0, c), hy = sy - 122 * c, ex = (sx + hx) / 2 + side * (over ? 32 * -s + 3 : 9 * s + 4), ey = (sy + hy) / 2 + (over ? -8 * s : 6); return { over, sx, sy, ex, ey, hx, hy, c, side }; };
+    const A = arm(-1, t), B = arm(1, t + Math.PI * .92), k = Math.sin(t * 3) * 9;
+    const limb = (a, col, lt) => { const an = Math.atan2(a.hx - a.ex, -(a.hy - a.ey)) * 180 / Math.PI; return `<path d="M${a.sx} ${a.sy}L${N(a.ex)} ${N(a.ey)}" stroke="${col}" stroke-width="27"/><path d="M${N(a.ex)} ${N(a.ey)}L${N(a.hx)} ${N(a.hy)}" stroke="${col}" stroke-width="20"/><ellipse cx="0" cy="-9" rx="10.5" ry="17" transform="translate(${N(a.hx)} ${N(a.hy)}) rotate(${N(an)})" fill="${col}"/>${lt ? `<path d="M${a.sx - a.side * 3} ${a.sy - 5}L${N(a.ex - 4)} ${N(a.ey - 4)}L${N(a.hx - 4)} ${N(a.hy)}" stroke="${lt}" stroke-width="6" opacity=".6"/>` : ''}`; };
+    const torso = 'M150 127C172 128 197 134 200 152C199 187 184 206 180 233C179 251 187 263 184 284L116 284C113 263 121 251 120 233C116 206 101 187 100 152C103 134 128 128 150 127Z';
+    const leg = (s, d) => `M${150 + s * 34} 276C${150 + s * 36} 308 ${150 + s * 27} ${330 + d * .4} ${150 + s * 25} ${352 + d * .6}L${150 + s * 23} ${392 + d}C${150 + s * 22} ${408 + d} ${150 + s * 9} ${408 + d} ${150 + s * 9} ${392 + d}L${150 + s * 5} ${340 + d * .4}L${150 + s * 1} 282Z`;
+    const sil = `<g fill="#06243a" stroke-linecap="round" stroke-linejoin="round">${limb(A, '#06243a')}${limb(B, '#06243a')}<path d="${torso}"/><path d="${leg(-1, k)}"/><path d="${leg(1, -k)}"/><ellipse cx="150" cy="106" rx="22" ry="27"/></g>`;
+    const wet = (a) => limb(a, '#5d938e', ''), dry = (a) => limb(a, '#b4734a', '#e2ab7d');
+    let foam = ''; for (let i = 0; i < 44; i++) { const a = i * 2.4 + t * 2, r = 4 + (i * 37 % 41); foam += `<circle cx="${N(150 + Math.cos(a) * r * 1.05)}" cy="${N(398 + (i * 53 % 50) - 12 + Math.sin(a) * 9)}" r="${N(1.8 + (i * 29 % 60) / 10)}" fill="#fff" opacity="${N(.5 + (i % 5) / 10)}"/>`; }
+    const splash = [A, B].map((a) => Math.abs(a.c) > .8 ? [0, 1, 2, 3, 4, 5, 6].map((i) => `<circle cx="${N(a.hx + Math.cos(i * .9) * (13 + i * 2))}" cy="${N(a.hy - 10 * Math.sign(a.c) + Math.sin(i * .9) * 14)}" r="${2 + i % 3 * 1.4}" fill="#fff" opacity=".85"/>`).join('') : '').join('');
+    return `<defs><filter id="f${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter></defs><g opacity=".3" transform="translate(-32 -34)" filter="url(#f${id})">${sil}</g>
+      <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M126 88C134 70 166 70 174 88" stroke-width="6" opacity=".85"/><path d="M103 190C92 260 66 320 38 384" stroke-width="5" opacity=".7"/><path d="M197 190C208 260 234 320 262 384" stroke-width="5" opacity=".7"/><path d="M92 230C80 280 48 340 12 398M208 230C220 280 252 340 288 398" stroke-width="2.5" opacity=".6"/><path d="M118 300C108 340 104 370 92 412M182 300C192 340 196 370 208 412" stroke-width="3" opacity=".55"/></g>
+      <g stroke-linecap="round" stroke-linejoin="round">${A.over ? '' : wet(A)}${B.over ? '' : wet(B)}<path d="${leg(-1, k)}" fill="#8b8468"/><path d="${leg(1, -k)}" fill="#7f8a72"/>${foam}<path d="${torso}" fill="#b4734a"/><path d="M150 134C166 140 184 142 192 152C190 176 180 190 176 206M150 134C134 140 116 142 108 152C110 176 120 190 124 206" stroke="#8c5230" stroke-width="3" fill="none" opacity=".6"/><path d="M128 146C118 150 114 162 118 174" stroke="#e2ab7d" stroke-width="7" fill="none" opacity=".7"/><path d="M127 138L150 188L173 138" stroke="#0a2f4d" stroke-width="10" fill="none"/><path d="M116 286C113 263 121 251 120 233C117 216 112 204 109 194C126 203 142 199 150 184C158 199 174 203 191 194C188 204 183 216 180 233C179 251 187 263 184 286C172 298 128 298 116 286Z" fill="#0a2f4d"/><path d="M120 233C117 216 112 204 109 194L116 197C124 214 127 230 126 246C125 262 121 274 124 292L116 286C113 263 121 251 120 233Z" fill="#ec3b24"/><path d="M180 233C183 216 188 204 191 194L184 197C176 214 173 230 174 246C175 262 179 274 176 292L184 286C187 263 179 251 180 233Z" fill="#ec3b24"/>${A.over ? dry(A) : ''}${B.over ? dry(B) : ''}${splash}<ellipse cx="150" cy="107" rx="22" ry="27" fill="#ffdf1f"/><path d="M150 80V134" stroke="#06243a" stroke-width="4"/><path d="M137 88C132 96 131 108 134 118" stroke="#fff" stroke-width="5" fill="none" opacity=".85"/><path d="M129 112C131 128 142 134 150 134S169 128 171 112" stroke="#b89a00" stroke-width="3" fill="none"/></g>`;
+  }
+  const put = (box, t) => { let s = box.querySelector('svg'); if (!s) { s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 300 440'); box.append(s); box._id = ++uid; } s.innerHTML = swimmer(t, box._id); };
+  all('.still').forEach((b, i) => put(b, i ? 3.3 : 5.75));
+  const swim = $('swim'), calm = matchMedia('(prefers-reduced-motion: reduce)'); let last = 0, tick = 0;
+  const scroll = () => { tick = 0; const y = Math.max(0, scrollY), full = document.documentElement.scrollHeight - innerHeight, q = full > 0 ? Math.min(1, y / full) : 0; put(swim, calm.matches ? 5.75 : 5.75 + y / 92); if (y > last + 2) swim.classList.remove('up'); else if (y < last - 2) swim.classList.add('up'); last = y; $('met').textContent = `${Math.round(q * 80) * 5} m`; if (!calm.matches) document.body.style.setProperty('--drift', `${Math.round(y * .16)}px`); };
+  addEventListener('scroll', () => { tick = tick || requestAnimationFrame(scroll); }, { passive: true }); scroll();
+
+  /* the set: rest and repeats follow from the pace */
+  const pr = $('pr'), r5 = (n) => Math.round(n / 5) * 5;
+  function plan() {
+    const p = +pr.value, slow = p >= 170, min = +document.querySelector('[name=m]:checked').value, warm = slow ? 100 : 200, a = slow ? 25 : 50, b = slow ? 50 : 100;
+    const so = (d) => r5(p * d / 100 + (d === 25 ? 25 : d === 50 ? 15 : 20)), sa = so(a), sb = so(b); let left = min * 60 - (warm + 100) * p * 1.2 / 100 - 120; const nb = Math.max(2, Math.floor(left * .55 / sb)); left -= nb * sb; const na = Math.max(2, Math.floor(left / sa / 2) * 2), m = warm + 100 + na * a + nb * b, d = (warm + 100) * p * 1.2 / 100 + 120 + na * sa + nb * sb;
+    $('po').textContent = mmss(p); pr.setAttribute('aria-valuetext', `${Math.floor(p / 60)} minutes ${p % 60} seconds`); $('tot').textContent = `${m.toLocaleString('en-AU')} m`;
+    $('set').innerHTML = `<li><b>${warm} easy</b><span>any stroke, breathe</span></li><li class="main"><b>${na} × ${a}</b><span>go every ${mmss(sa)}, swim ${mmss(p * a / 100)}</span></li><li class="main"><b>${nb} × ${b}</b><span>go every ${mmss(sb)}, swim ${mmss(p * b / 100)}</span></li><li><b>100 loose</b><span>slower than you want to</span></li>`; $('dur').textContent = `About ${Math.round(d / 60)} minutes. Out by ${min > 45 ? 'eight' : 'half past seven'}.`.replace(/ Out.*/, ' You finish where you started.');
+    $('less').disabled = p <= 70; $('more').disabled = p >= 180;
+  }
+  pr.oninput = plan; all('[name=m]').forEach((r) => r.onchange = plan); $('less').onclick = () => { pr.stepDown(); plan(); }; $('more').onclick = () => { pr.stepUp(); plan(); }; plan();
+
+  const top = 492; [['.march', [52, 57, 60, 63, 65, 66, 66, 63]], ['.june', [50, 52, 53, 53, 53, 53, 53, 51]]].forEach(([q, v]) => document.querySelector(q + ' .bars').innerHTML = v.map((n) => `<i style="width:calc((100% - 21px) * ${N(n / top * 1000) / 1000})">${n}</i>`).join(''));
+
+  const check = (v) => { const n = v.replace(/[\s()-]/g, ''); if (!n) return 'No number, no app. Type your mobile number.'; if (/[^\d+]/.test(n)) return 'Digits only, please.'; if (/^0/.test(n) ? !/^04\d{8}$/.test(n) : !/^\+\d{8,15}$/.test(n)) return /^04/.test(n) ? `${n.length} digits. A mobile number has 10.` : 'Start with 04, or + and your country code.'; return ''; };
+  const boxes = all('[data-join]'); let sent = '';
+  const paint = () => boxes.forEach((b) => { const i = b.dataset.join; b.innerHTML = sent ? `<div class="done" tabindex="-1"><p class="big">Sent to ${sent.replace(/ /g, '&nbsp;')}</p><p>Open it on your phone. Your ${mmss(+pr.value)} hundred is already filled in.</p><button type="button">Wrong number? Change it</button></div>` : `<form novalidate><label for="tel${i}">Mobile number</label><div class="pair"><input id="tel${i}" type="tel" inputmode="tel" autocomplete="tel" placeholder="0400 000 000" aria-describedby="err${i} note${i}"><button class="btn">Text me the app</button></div><p class="err" id="err${i}" role="alert"></p><p class="note" id="note${i}">One text with the link. iPhone and Android.</p></form>`;
+    if (sent) b.querySelector('button').onclick = () => { sent = ''; paint(); $('tel' + i).focus(); };
+    else { const f = b.firstChild, inp = f.querySelector('input'), er = f.querySelector('.err'); f.onsubmit = (e) => { e.preventDefault(); const m = check(inp.value); er.textContent = m; if (m) { inp.setAttribute('aria-invalid', 'true'); inp.focus({ preventScroll: true }); return; } sent = inp.value.trim().replace(/[^\d+ ()-]/g, ''); paint(); b.firstChild.focus({ preventScroll: true }); }; inp.oninput = () => { if (er.textContent && !check(inp.value)) { er.textContent = ''; inp.removeAttribute('aria-invalid'); } }; } });
+  paint();
+  const st = new URLSearchParams(location.search).get('state'); if (st === 'wrong-number') { $('tel1').value = '0400 555'; boxes[0].firstChild.requestSubmit(); document.activeElement.blur(); } if (st === 'sent') { sent = '0400 555 014'; paint(); }
+})();
+</script>
+</body>
+</html>

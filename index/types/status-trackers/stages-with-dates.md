@@ -87,7 +87,6 @@ The stages run down the page, name above date, with the line at the left. This h
 - watch: One glance: the current stage in words, a ring of five parts and the expected day.
 - voice: "Your order is on the way. It arrives on Wednesday between 9 and 1." The date, never the list of stages.
 - email: The heading and a still picture of the stages as a table, with one button to the live page.
-- Equivalent to [Order status email](https://mj1618.github.io/handfeel-ui-library/index/types/transactional-emails/order-status-email.md) in Transactional emails: The same email comes at each stage, with the arrival day on top and all stages below.
 
 ## Also consider
 
@@ -97,6 +96,7 @@ The stages run down the page, name above date, with the line at the left. This h
 - [Confirmation that becomes order tracking](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-that-becomes-tracking.md) in Order confirmation and thank-you pages: The thank-you page later shows packing, shipping and delivery at the same address.
 - [Record page with stage path](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
+- Alternative to [Status-first order page](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/status-first-order.md) in Order detail pages: The arrival day is the page title, with the steps under it. Items and sums come below.
 - Alternative to [What happens next page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/what-happens-next.md) in Order confirmation and thank-you pages: A dated list shows every step after the order, and marks the ones you have to do.
 - Alternative to [Latest order first](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
 

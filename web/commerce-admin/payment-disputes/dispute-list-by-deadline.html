@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispute list by deadline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+section > .ui-heading { margin-bottom: var(--sp-2); }
+tbody tr[data-i] { cursor: pointer; }
+td .ui-btn--link { font-weight: var(--fw-medium); text-align: left; }
+.due b { font-weight: var(--fw-strong); }
+.due.soon { color: var(--bad); }
+.quote { background: var(--surface-2); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); }
+th:nth-child(1) { width: 25%; } th:nth-child(2) { width: 30%; } th:nth-child(3) { width: 27%; }
+.ui-table--reflow td[data-m="status"] .ui-muted { white-space: normal; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1080px">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Disputes</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="find" hidden><div class="ui-control" style="max-width:360px"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Order, customer or amount" aria-label="Find a dispute" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div id="body" class="ui-stack ui-stack--lg"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="d"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="db"></div><div class="ui-dialog__foot" id="df"></div></dialog>
+<script>
+const $ = id => document.getElementById(id), m = ui.money, D = ui.date, S = ui.state, T = D.today();
+const txt = d => D.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + D.MONTHS[d.getMonth()].slice(0, 3);
+let A = [
+  { who: 'Tobias Lindqvist', no: 6241, amt: 64.9, why: 'Did not make this payment', say: 'I do not recognise this shop and did not buy this.', in: 1 },
+  { who: 'Daniela Moreau', no: 6187, amt: 318.4, why: 'Did not arrive', say: 'I ordered two lamps on 9 December and nothing has arrived.', in: 3 },
+  { who: 'Okafor and Daughters', no: 6203, amt: 1245, why: 'Not as described', say: 'The tables are pine. The page says oak.', in: 9, draft: '3 of 5 proofs added' },
+  { who: 'Bellbird Primary School', no: 6158, amt: 412, why: 'Charged twice', say: 'We see two payments of the same amount on 3 December.', in: 14 }];
+const B = [
+  { who: 'Marguerite van der Westhuizen-Achterberg', no: 6097, amt: 189, why: 'Did not arrive', sent: '11 Dec', by: '11 March' },
+  { who: 'Leon Petrakis', no: 6044, amt: 96.5, why: 'Did not make this payment', sent: '30 Nov', by: '28 February' }];
+const C = [
+  { who: 'Hana Sugimoto', no: 5921, amt: 540, why: 'Did not arrive', r: 'Won', n: '$565.00 came back on 14 Dec' },
+  { who: 'Daniel Osei', no: 5880, amt: 72.4, why: 'Not as described', r: 'Lost', n: '$97.40 lost, with the fee' },
+  { who: 'Sofia Brandt', no: 5862, amt: 18.9, why: 'Did not make this payment', r: 'Accepted', n: 'You paid back $18.90, fee $25.00' },
+  { who: 'Harbour Bakery', no: 5790, amt: 233, why: 'Charged twice', r: 'Won', n: '$258.00 came back on 20 Nov' }];
+if (S === 'missed') { A[0].in = -1; }
+if (S === 'nothing-open') A = [];
+if (S === 'many') { const w = ['Mira Castellanos', 'Priya Raghunathan', 'Ailsa McKinnon', 'Yusuf Demir', 'Imogen Kerr'], y = ['Did not arrive', 'Did not make this payment', 'Not as described', 'Charged twice']; for (let i = 0; i < 44; i++) A.push({ who: w[i % 5], no: 6140 - i, amt: Math.round((20 + i * 91.7 % 640) * 10) / 10, why: y[i % 4], say: 'I would like my money back.', in: 2 + i % 19 }); }
+let shown = 12;
+const due = a => a.in < 0 ? `<span class="due"><b>Missed</b> <span class="ui-muted">${txt(D.addDays(T, a.in))}</span></span>` : `<span class="due${a.in <= 2 ? ' soon' : ''}"><b>${a.in === 1 ? 'Tomorrow' : a.in + ' days left'}</b></span> <span class="ui-muted">${txt(D.addDays(T, a.in))}, 5 pm</span>`;
+const tab = (h, r) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${h.map((x, i) => `<th${i === 3 ? ' class="is-num"' : ''}>${x}</th>`).join('')}</tr></thead><tbody>${r}</tbody></table></div>`;
+const line = (k, i, x, c3) => `<tr data-i="${k}${i}"><td data-m="title"><button class="ui-btn ui-btn--link ui-btn--wrap">${ui.escape(x.who)}</button></td><td data-m="meta"><span class="ui-muted">Order ${x.no}.</span> ${x.why}${x.draft ? ` <span class="ui-badge">Draft, ${x.draft}</span>` : ''}</td><td data-m="status">${c3}</td><td class="is-num" data-m="end">${m(x.amt)}</td></tr>`;
+function draw() {
+  const b = $('body');
+  if (S === 'loading') { b.innerHTML = '<div class="ui-stack" aria-busy="true" aria-label="Loading disputes">' + '<span class="ui-skel" style="height:36px"></span>'.repeat(6) + '</div>'; return; }
+  if (S === 'none-ever') { b.innerHTML = `<div class="ui-empty">${ui.art('done')}<h3>No disputes</h3><p>When a customer asks their bank to take a payment back, it shows up here with the date you must answer by. We email you too.</p></div>`; return; }
+  if (S === 'error') { b.innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">We could not load your disputes</p><p>There may be some that need an answer soon. Try again, or call us on 1800 555 014.</p></div><button class="ui-btn ui-btn--sm" id="ag">Try again</button></div>`; $('ag').onclick = () => location.search = ''; return; }
+  const q = $('q').value.trim(), f = x => ui.matches(x.who + ' ' + x.no + ' ' + x.amt.toFixed(2) + ' ' + x.why, q);
+  const a = A.map((x, i) => [x, i]).filter(p => f(p[0])).sort((p, r) => p[0].in - r[0].in), open = a.filter(p => p[0].in >= 0);
+  $('find').hidden = A.length < 10;
+  $('lead').textContent = open.length ? `${open.length} ${open.length === 1 ? 'needs' : 'need'} an answer, ${m(open.reduce((s, p) => s + p[0].amt, 0))} in all. No answer means the money goes back.` : 'Nothing needs an answer.';
+  const bb = B.filter(f), cc = C.filter(f);
+  b.innerHTML = (a.length ? `<section><div class="ui-heading"><h2>Answer these</h2></div>${tab(['Customer', 'What they told their bank', 'Answer by', 'Amount'], a.slice(0, shown).map(p => line('A', p[1], p[0], due(p[0]))).join(''))}${a.length > shown ? `<p style="padding-top:var(--sp-3)"><button class="ui-btn ui-btn--sm" id="more">Show all ${a.length}</button></p>` : ''}</section>` : q ? '' : `<div class="ui-alert">${ui.icon('check-circle')}<div class="ui-alert__body"><p>Nothing to answer. We email you as soon as a new dispute comes in.</p></div></div>`)
+    + (bb.length ? `<section><div class="ui-heading"><h2>With the bank</h2></div>${tab(['Customer', 'What they told their bank', 'Decision by', 'Amount'], bb.map((x, i) => line('B', B.indexOf(x), x, `About ${x.by} <span class="ui-muted">answered ${x.sent}</span>`)).join(''))}</section>` : '')
+    + (cc.length ? `<section><div class="ui-heading"><h2>Decided</h2></div>${tab(['Customer', 'What they told their bank', 'Result', 'Amount'], cc.map(x => line('C', C.indexOf(x), x, `<b>${x.r}</b> <span class="ui-muted">${x.n}</span>`)).join(''))}</section>` : '')
+    + (!a.length && !bb.length && !cc.length ? `<div class="ui-empty"><h3>No dispute matches “${ui.escape(q)}”</h3></div>` : '');
+  if ($('more')) $('more').onclick = () => { shown = 999; draw(); b.querySelectorAll('tbody button')[12].focus(); };
+}
+let cur;
+$('body').addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (tr) show(tr.dataset.i, tr.querySelector('button')); });
+function show(key, by) {
+  const k = key[0], x = { A, B, C }[k][+key.slice(1)]; cur = x;
+  $('dt').textContent = `${x.who}, ${m(x.amt)}`;
+  $('db').innerHTML = `${k === 'A' ? `<p>${x.in < 0 ? 'The date has passed. ' + m(x.amt) + ' went back to the customer, and the $25.00 fee stays.' : `Answer by <b>${txt(D.addDays(T, x.in))}, 5 pm</b>. After that the bank decides for the customer.`}</p><div><p class="ui-small ui-muted">What the customer told the bank</p><p class="quote">${x.say}</p></div>` : k === 'B' ? `<p>You answered on ${x.sent}. The bank decides by about ${x.by}. Nothing more to do.</p>` : `<p><b>${x.r}.</b> ${x.n}.</p>`}
+    <dl class="ui-dl"><dt>Order</dt><dd>${x.no}</dd><dt>Reason</dt><dd>${x.why}</dd><dt>Amount</dt><dd class="ui-num">${m(x.amt)}</dd><dt>Fee, back if you win</dt><dd class="ui-num">${m(25)}</dd></dl>`;
+  $('df').innerHTML = k === 'A' && x.in >= 0 ? `<button class="ui-btn" id="acc">Accept, pay it back</button><button class="ui-btn ui-btn--primary" id="ans">${x.draft ? 'Go on with the answer' : 'Answer'}</button>` : `<button class="ui-btn" data-ui-close>Close</button>`;
+  if ($('ans')) { $('ans').onclick = () => { ui.close('d'); ui.toast('This opens the answer for order ' + x.no); }; $('acc').onclick = () => {
+    $('db').innerHTML = `<p><b>Pay back ${m(x.amt)} to ${ui.escape(x.who)}?</b></p><p>The $25.00 fee stays. You cannot answer this dispute any more after this.</p>`;
+    $('df').innerHTML = `<button class="ui-btn" id="no">Go back</button><button class="ui-btn ui-btn--danger" id="yes">Accept and pay back ${m(x.amt)}</button>`;
+    ui.settle($('df')); $('no').focus(); $('no').onclick = () => { ui.close('d'); show(key, by); };
+    $('yes').onclick = () => { ui.close('d'); A.splice(A.indexOf(x), 1); C.unshift({ ...x, r: 'Accepted', n: `You paid back ${m(x.amt)}, fee $25.00` }); draw(); ui.toast(`Accepted. ${m(x.amt)} goes back to ${x.who}`); }; }; }
+  ui.open('d', by);
+}
+$('q').addEventListener('input', () => { shown = 12; draw(); });
+draw();
+</script>
+</body>
+</html>

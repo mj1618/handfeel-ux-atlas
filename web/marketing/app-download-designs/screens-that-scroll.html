@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadline: tides, depth and anchor watch for small boats</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The page is a sea chart. The phone stays put and is a window on it: the same water, at night, with the app on top. Scrolling sails the boat. */
+  :root {
+    color-scheme: light;
+    --ink: #13213b; --land: #f1dfac; --paper: #fbfcfa; --shoal: #a5d0e4; --rose: #b00f63; --rose-l: #ff7dbd; --night: #091729; --foam: #e8f1f6;
+    --din: "DIN Alternate", Bahnschrift, "D-DIN", Barlow, "Roboto Condensed", "Arial Narrow", "Avenir Next Condensed", "DejaVu Sans Condensed", sans-serif;
+    --body: Seravek, "Gill Sans Nova", "Segoe UI", Ubuntu, "Noto Sans", "Trebuchet MS", sans-serif;
+    --water: Baskerville, "Libre Baskerville", "Baskerville Old Face", "Times New Roman", "Liberation Serif", serif;
+    --edge: clamp(20px, 5.4vw, 104px); --pw: clamp(270px, min(27vw, 42svh), 372px);
+  }
+  html { background: var(--night); overflow-x: clip; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 19px/1.5 var(--body); overflow-x: clip; overflow-wrap: break-word; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } ul, ol { list-style: none; }
+  h1, h2, h3 { font-family: var(--din); font-weight: 700; line-height: .98; letter-spacing: -.02em; text-wrap: balance; } h2 { font-size: clamp(40px, 5vw, 78px); } h2:focus { outline: 0; } p { text-wrap: pretty; }
+  a { color: inherit; text-underline-offset: 4px; } button, input { font: inherit; color: inherit; } button { border: 0; background: none; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; } .night :focus-visible { outline-color: var(--rose-l); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: absolute; left: 16px; top: -90px; z-index: 9; padding: 12px 20px; background: var(--ink); color: #fff; } .skip:focus { top: 12px; }
+  .wrap { max-width: 1520px; margin-inline: auto; padding-inline: var(--edge); }
+
+  /* Chart margin on top */
+  .top { background: var(--paper); border-bottom: 2px solid var(--ink); position: relative; z-index: 5; } .top::after, .foot::before { content: ""; display: block; height: 9px; border-top: 1px solid var(--ink); background: repeating-linear-gradient(90deg, var(--ink) 0 60px, var(--paper) 60px 120px); }
+  .top .wrap { display: flex; align-items: center; gap: 6px 34px; min-height: 66px; } .logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-right: auto; font: 700 27px/1 var(--din); text-decoration: none; } .logo svg { width: 20px; height: 40px; }
+  .top nav { display: flex; gap: 4px 30px; } .top nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; text-decoration: none; } .top nav a:hover { text-decoration: underline; }
+
+  /* Sea: chart below, text on the land, phone on the water */
+  .sea { position: relative; background: var(--land); overflow: clip; border-bottom: 2px solid var(--ink); --cx: min(72.500vw, 1400px); }
+  .chart { position: absolute; top: 0; left: calc(var(--cx) - 640px); pointer-events: none; }
+  .day { --c0: #fbfcfa; --c10: #dcedf4; --c5: #bcdcea; --c2: #93c5dd; --dry: #b5c695; --land: #f1dfac; --coast: #13213b; --cont: #5f97b8; --num: #294b6b; --rt: #b00f63; --name: #1f4c70; --old: #13213b; }
+  .dark { --c0: #0a1d35; --c10: #0f2c4c; --c5: #154067; --c2: #1d5a86; --dry: #3b6358; --land: #57513f; --coast: #d9c98f; --cont: #3c7ca8; --num: #8fb7d3; --rt: #ff4fa5; --name: #b9d8ec; --old: #dfe9f0; }
+  .grid { position: absolute; left: 0; top: 0; bottom: 0; width: 15px; border-right: 2px solid var(--ink); background: repeating-linear-gradient(var(--ink) 0 60px, var(--paper) 60px 120px) 0 0 / 8px 100% no-repeat, var(--paper); }
+  .sea__g { position: relative; display: grid; grid-template-columns: calc(var(--cx) - var(--pw) / 2) var(--pw); }
+  .ch, .hero { grid-column: 1; box-sizing: border-box; padding: 40px clamp(70px, 7.4vw, 130px) 40px var(--edge); display: flex; flex-direction: column; justify-content: center; }
+  .hero { min-height: calc(100svh - 77px); grid-row: 1; } .ch { min-height: 112svh; } .chs { grid-column: 1; grid-row: 2; } .chs .ch:last-child { min-height: 100svh; }
+  h1 { font-size: clamp(56px, 9vw, 142px); line-height: .9; letter-spacing: -.03em; } .hero p.lead { font-size: 22px; line-height: 1.45; margin: 26px 0 22px; max-width: 25em; }
+  .t { font: 700 40px/1 var(--din); color: var(--rose); margin-bottom: 14px; } .ch p { max-width: 27em; margin-top: 22px; font-size: 21px; } .ch .fact { font: italic 24px/1.35 var(--water); margin-top: 20px; color: #1f4c70; }
+
+  /* Phone */
+  .stage { grid-column: 2; grid-row: 1 / 3; position: relative; } .stick { position: sticky; top: calc((100svh - var(--pw) * 2.060) / 2); height: calc(var(--pw) * 2.060); } .stage { padding-top: max(16px, calc((100svh - 77px - var(--pw) * 2.060) / 2)); }
+  .bgl { display: none; }
+  .ph { position: relative; z-index: 1; width: var(--pw); height: calc(var(--pw) * 2.060); box-sizing: border-box; border-radius: calc(var(--pw) * .15); padding: calc(var(--pw) * .034); background: #050b14; box-shadow: 0 0 0 2px #45566b, 0 0 0 10px rgb(251 252 250 / .75); font-size: calc(var(--pw) / 20); line-height: 1.3; }
+  .sc { position: relative; height: 100%; border-radius: calc(var(--pw) * .118); overflow: hidden; background: #0a1d35; color: var(--foam); }
+  .lens { position: absolute; left: 0; top: 0; will-change: transform; } .sc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#071222 6%, rgb(7 18 34 / 0) 52%, rgb(7 18 34 / 0) 88%, #071222); pointer-events: none; }
+  .bar { position: absolute; z-index: 2; inset: .8em 1.300em auto; display: flex; justify-content: space-between; font: 700 .95em/1.4 var(--din); } .sc::before { content: ""; position: absolute; z-index: 3; left: 50%; top: 1em; width: 4em; height: 1em; margin-left: -2em; border-radius: 1em; background: #050b14; }
+  .boat { position: absolute; z-index: 2; left: 0; top: 66%; width: 3em; height: 3em; margin: -1.500em; } .boat svg { width: 100%; height: 100%; display: block; }
+  .swing { position: absolute; z-index: 1; left: 0; top: 66%; width: 9.500em; height: 9.500em; margin: -4.750em; border-radius: 50%; border: .16em dashed var(--rose-l); background: rgb(255 79 165 / .16); box-sizing: border-box; opacity: 0; scale: .5; transition: opacity .3s, scale .5s cubic-bezier(.2, 1.3, .4, 1); } [data-at="5"] .swing { opacity: 1; scale: 1; }
+  .card { position: absolute; z-index: 2; inset: 3.100em .9em auto; opacity: 0; translate: 0 1em; visibility: hidden; transition: opacity .28s, translate .35s, visibility 0s .28s; } .card.on { opacity: 1; translate: 0; visibility: visible; transition-delay: 0s; }
+  .card h3 { font-size: 1.900em; line-height: 1.04; padding: 0 .1em; } .card p { font-size: 1em; padding: 0 .2em; margin-top: .4em; } .card .box { margin-top: .8em; background: #13304f; border-radius: 1em; padding: .8em .95em; } .box svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .row { display: flex; justify-content: space-between; gap: .6em; } .row div { font-size: .92em; } .row b { display: block; font: 700 1.500em/1.2 var(--din); }
+  .huge { font: 700 6.400em/.9 var(--din); letter-spacing: -.04em; display: flex; align-items: baseline; gap: .06em; } .huge small { font-size: .32em; letter-spacing: 0; } .btn { display: block; margin-top: .7em; padding: .6em; border-radius: .7em; background: #ff7dbd; color: #240716; text-align: center; font: 700 1.100em/1.2 var(--din); }
+
+  /* Form */
+  .get { max-width: 500px; } .get fieldset { display: flex; } .get fieldset label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-bottom: 0; cursor: pointer; font: 700 18px/1 var(--din); } .get fieldset label + label { border-left: 0; } .get fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .get fieldset label:has(:checked) { background: var(--ink); color: #fff; } .get fieldset label:has(:focus-visible) { outline: 3px solid var(--rose); outline-offset: 2px; z-index: 1; }
+  .get__r { display: flex; border: 2px solid var(--ink); background: #fff; } .get__r input { flex: 1; min-width: 0; width: 100%; height: 60px; box-sizing: border-box; border: 0; background: none; padding: 0 16px; font-size: 21px; color: var(--ink); } .get__r input::placeholder { color: #5b6675; opacity: 1; } .get__r input:focus-visible { outline-offset: 4px; }
+  .get__r button { flex: none; min-height: 60px; padding: 0 24px; background: var(--rose); color: #fff; font: 700 21px/1 var(--din); } .get__r button:hover { background: #8a0a4c; } .get__e { margin-top: 10px; padding: 10px 14px; background: #fff; border-left: 6px solid var(--rose); color: var(--ink); font-size: 18px; line-height: 1.35; } .get [hidden] { display: none; }
+  .ok { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); padding: 18px 22px 12px; } .ok b { font: 700 28px/1.15 var(--din); } .ok button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; color: var(--rose); }
+
+  /* Log */
+  .log { padding-block: clamp(80px, 9vw, 150px); } .log__h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 60px; } .log__h p { font: 700 24px/1.25 var(--din); } .log__h p b { font-size: 92px; line-height: .85; letter-spacing: -.04em; margin-right: 10px; }
+  .log ol { margin-top: 48px; border-top: 2px solid var(--ink); } .log li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 250px; gap: 8px 40px; padding: 26px 0 30px; border-bottom: 1px solid #8ea0b3; align-items: baseline; } .log time { font: 700 22px/1.2 var(--din); } .log blockquote { font: italic 30px/1.28 var(--water); } .log li:nth-child(2) blockquote { font-size: clamp(34px, 4.1vw, 62px); line-height: 1.08; letter-spacing: -.01em; }
+
+  /* Price on the shoal, with the compass */
+  .price { position: relative; background: var(--shoal); overflow: clip; border-block: 2px solid var(--ink); } .price .wrap { position: relative; padding-block: clamp(80px, 9vw, 150px); } .rose { position: absolute; right: max(-260px, -14vw); top: 50%; width: clamp(420px, 60vw, 960px); aspect-ratio: 1; translate: 0 -50%; } .rose svg { width: 100%; height: 100%; display: block; }
+  .tar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.250fr); max-width: 860px; margin-top: 46px; border: 2px solid var(--ink); background: var(--paper); position: relative; } .tar > div { padding: 28px 30px 30px; } .tar > div + div { border-left: 2px solid var(--ink); } .tar b { display: block; font: 700 clamp(84px, 9.600vw, 150px)/.9 var(--din); letter-spacing: -.045em; } .tar div + div b { color: var(--rose); } .tar h3 { font-size: 26px; margin: 14px 0 10px; letter-spacing: -.01em; }
+
+  .qs { background: var(--land); } .qs .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.700fr); gap: 34px clamp(40px, 6vw, 110px); padding-block: clamp(80px, 9vw, 150px); }
+  .qs details { border-top: 2px solid var(--ink); } .qs details:last-child { border-bottom: 2px solid var(--ink); } .qs summary { display: grid; grid-template-columns: 56px 1fr; align-items: baseline; padding: 18px 0; cursor: pointer; font: 700 26px/1.2 var(--din); list-style: none; } .qs summary::-webkit-details-marker { display: none; } .qs summary::before { content: attr(data-d); font: italic 26px/1 var(--water); color: #1f4c70; } .qs summary:hover { color: var(--rose); } .qs [open] summary { color: var(--rose); } .qs details p { padding: 0 0 24px 56px; max-width: 36em; }
+
+  .night { position: relative; background: var(--night); color: var(--foam); overflow: clip; border-top: 2px solid var(--ink); } .night .wrap { position: relative; min-height: 700px; box-sizing: border-box; padding-block: 90px; display: flex; flex-direction: column; justify-content: center; } .night h2 { font-size: clamp(54px, 8vw, 128px); line-height: .9; max-width: 6.200em; } .night p.lead { font-size: 22px; margin: 26px 0 24px; max-width: 19em; } .night .get__r, .night .get fieldset label { border-color: var(--foam); } .night .get fieldset label:has(:checked) { background: var(--foam); color: var(--ink); }
+  .anch { position: absolute; right: 0; top: 0; width: 60%; height: 100%; mask-image: linear-gradient(90deg, transparent 6%, #000 36%); } .anch svg { width: 100%; height: 100%; display: block; }
+  .foot { background: var(--paper); font-size: 18px; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 14px 40px; align-items: center; padding-block: 34px; } .foot p { margin-right: auto; max-width: 34em; } .foot .logo { margin-right: 0; } .foot a:not(.logo) { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 999px) {
+    .ch { scroll-margin-top: 54svh; }
+    :root { --pw: clamp(210px, 33svh, 300px); } .top nav a:not(:last-child) { display: none; }
+    .sea { overflow: visible; } .sea > .chart, .grid { display: none; } .sea__g { display: block; }
+    .hero { min-height: 0; padding: 40px var(--edge) 44px; } h1 { font-size: clamp(56px, 17vw, 120px); } .hero p.lead { font-size: 21px; margin: 18px 0; } .get { max-width: none; }
+    .stage { display: contents; } .stick { top: 0; z-index: 3; height: 54svh; overflow: clip; background: #dcedf4; border-block: 2px solid var(--ink); } .bgl { display: block; } .ph { margin: 18px auto 0; }
+    .ch, .chs .ch:last-child { min-height: 64svh; justify-content: flex-start; padding: 34px var(--edge) 40px; } .chs .ch:last-child { min-height: 46svh; } .t { font-size: 24px; margin-bottom: 8px; } .ch h2 { font-size: clamp(33px, 9vw, 60px); } .ch p { font-size: 19px; line-height: 1.42; margin-top: 12px; max-width: 32em; } .ch .fact { font-size: 21px; margin-top: 10px; }
+    .log li { grid-template-columns: minmax(0, 1fr); } .log blockquote { font-size: 27px; } .log__h p b { display: block; margin-bottom: 8px; }
+    .rose { width: 560px; right: -380px; top: 30px; translate: none; } .tar, .qs .wrap { grid-template-columns: minmax(0, 1fr); } .tar > div + div { border-left: 0; border-top: 2px solid var(--ink); order: 0; }
+    .anch { width: 100%; height: 340px; mask-image: none; } .night .wrap { padding-top: 370px; justify-content: flex-start; }
+  }
+  @media (max-width: 440px) { .get__r { flex-direction: column; } .get__r input { flex: none; } .qs summary { grid-template-columns: 44px 1fr; font-size: 24px; } .qs details p { padding-left: 44px; } .tar > div { padding: 24px 20px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" id="top"><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 20 40" aria-hidden="true"><path d="M10 0V18" stroke="#13213b" stroke-width="3"/><path d="M4 7H16M4 13H16" stroke="#b00f63" stroke-width="3"/><path d="M7 17H13L17 40H3Z" fill="#13213b"/></svg>Leadline</a><nav aria-label="Page"><a href="#c1">A day with it</a><a href="#log">From the log</a><a href="#price">Price</a><a href="#questions">Questions</a><a href="#get">Get the app</a></nav></div></header>
+<main id="main">
+<section class="sea" aria-label="One passage with Leadline">
+  <svg class="chart day" id="page-chart" aria-hidden="true"></svg><div class="grid" aria-hidden="true"></div>
+  <div class="sea__g">
+    <div class="hero" data-ch><div data-land><h1>Know the water under&nbsp;you.</h1><p class="lead">Leadline turns today’s tide and your own keel into one number. Scroll, and take the boat from Merrin to Saltern Cove.</p><div class="get" data-get="a"></div></div></div>
+    <div class="stage"><div class="stick" id="stick">
+      <svg class="chart day bgl" id="bg-lens" aria-hidden="true"></svg>
+      <div class="ph" id="phone" data-at="0" role="img" aria-label="The Leadline app on a phone. Its map shows the same water as the chart behind it, and the screen changes with each part of the day.">
+        <div class="sc" id="sc"><svg class="lens dark" id="lens"></svg><div class="bar"><span id="clock">06:05</span><span id="tide"></span></div>
+          <div class="card on"><h3>Merrin to Saltern Cove</h3><p>Good to go from 06:10</p><div class="box row"><div>Distance<b>31 nm</b></div><div>Wind<b>W 12 kn</b></div><div>Arrive<b>15:30</b></div></div></div>
+          <div class="card"><h3>The bar is open</h3><p>Cross it before 08:35</p><div class="box"><svg viewBox="0 0 260 96"><rect id="win" y="4" height="72" fill="#ff7dbd" opacity=".34"/><path id="curve" fill="none" stroke="#e8f1f6" stroke-width="3.500"/><path d="M0 77H260" stroke="#6f93b2" stroke-width="1.500"/><circle id="now" r="7" fill="#ff7dbd" stroke="#091729" stroke-width="2"/><g fill="#e8f1f6" font-size="14" font-family="sans-serif"><text x="0" y="94">04</text><text x="122" y="94">10</text><text x="244" y="94">16</text></g></svg></div></div>
+          <div class="card"><p>Under your keel</p><div class="huge"><span id="keel">3.4</span><small>m</small></div><div class="box"><svg viewBox="0 -4 260 66"><path id="prof" fill="#57a0cc"/><path d="M0 3H260" stroke="#e8f1f6" stroke-width="2"/><path d="M0 -3H22L16 7H4Z" fill="#ff7dbd"/></svg><p style="padding:0;margin-top:.7em">The next two miles</p></div></div>
+          <div class="card"><h3>Wind goes south-west at noon</h3><div class="box"><div class="row"><div>New line<b>+22 min</b></div><div>Shallowest<b>5.2 m</b></div></div><span class="btn">Take the new line</span></div></div>
+          <div class="card"><h3>Jo can see you</h3><p>Last seen just now, 6 nm out</p><div class="box"><b style="font:700 1.200em/1.3 var(--din)">Not in by 17:00?</b><p style="padding:0">We text Jo where you were last, and the number of the coast guard.</p></div></div>
+          <div class="card"><h3>Holding</h3><p>The boat swings inside the ring.</p><div class="box row"><div>Moved<b>4 m</b></div><div>Under you<b id="hold">4.1 m</b></div><div>Wake me<b>On</b></div></div></div>
+          <div class="swing"></div><div class="boat" id="boat"><svg viewBox="0 0 48 48"><path d="M24 45C36 34 38 20 33 6H15C10 20 12 34 24 45Z" fill="#fff" stroke="#091729" stroke-width="3"/><path d="M24 36C29 30 30 22 28 14H20C18 22 19 30 24 36Z" fill="#ff4fa5"/></svg></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="chs">
+      <article class="ch" data-ch id="c1"><div data-land><p class="t" style="margin-top:0">06:20</p><h2>The door is only open for a while.</h2><p>Most harbours have a sandbar across the way out. Leadline adds the tide to the chart and tells you when you clear it with half a metre to spare.</p><p class="fact">Today: 06:10 to 08:35</p></div></article>
+      <article class="ch" data-ch><div data-land><p class="t" style="margin-top:0">08:05</p><h2>The depth you have, not the one on paper.</h2><p>Printed depths are for the lowest tide of the year. This is the water at this minute, less your own keel, for where you are and the two miles ahead.</p><p class="fact">Keep scrolling and watch it change</p></div></article>
+      <article class="ch" data-ch><div data-land><p class="t" style="margin-top:0">10:40</p><h2>The wind turned. So did the line.</h2><p>When the forecast changes under way, you get one better line and what it costs you. You decide. Nothing moves until you take it.</p><p class="fact">Works from the last forecast when there is no signal</p></div></article>
+      <article class="ch" data-ch><div data-land><p class="t" style="margin-top:0">13:15</p><h2>Somebody ashore knows.</h2><p>Give one person your plan. They see a dot and a time, no app needed. If you are late, they hear from us before they start to worry.</p><p class="fact">One tap when you are in, and it ends</p></div></article>
+      <article class="ch" data-ch><div data-land><p class="t" style="margin-top:0">15:30</p><h2>Sleep. It counts the metres.</h2><p>Drop the anchor, press once. Leadline draws the ring your boat may swing in and rings loudly when you leave it, even on silent.</p><p class="fact">Uses about 6 percent of the battery a night</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="log" id="log"><div class="wrap"><div class="log__h"><h2>From the log</h2><p><b>4.9</b>from 1,870 skippers, both stores</p></div><ol>
+  <li><time datetime="2026-11-14">14 November</time><blockquote>Came over the bar at Easterby with 0.6 under us. It had said 0.6.</blockquote><p>Ines, on Kittiwake, 7.4 m</p></li>
+  <li><time datetime="2026-12-02">2 December</time><blockquote>03:10, anchor dragging, alarm going, everyone up, nobody hurt. Tea.</blockquote><p>Callum, on Second Thoughts, 9.1 m</p></li>
+  <li><time datetime="2026-12-19">19 December</time><blockquote>My wife stopped ringing the harbour master. He has written to say thanks.</blockquote><p>Ravi, on Plain Sailing, 6.2 m</p></li>
+</ol></div></section>
+
+<section class="price" id="price"><div class="rose" id="rose" aria-hidden="true"></div><div class="wrap"><h2>Two prices,<br>no small print</h2><div class="tar"><div><b>$0</b><h3>Harbour and home</h3><p>Tides, depth and anchor watch within 10 miles of one harbour you choose.</p></div><div><b>$48</b><h3>Every chart we have, for a year</h3><p>All passages, new lines under way and the person ashore. For one boat and everyone on it. Try it free for 30 days.</p></div></div></div></section>
+
+<section class="qs" id="questions"><div class="wrap"><h2>Before you cast&nbsp;off</h2><div>
+  <details open><summary data-d="1₂">Can I leave the paper chart at home?</summary><p>No. Leadline is for planning and for a second opinion. Carry what the rules where you sail ask for, and look out of the window.</p></details>
+  <details><summary data-d="3₅">Where do the depths come from?</summary><p>From the official surveys of each country, updated every week. Where a survey is older than 20 years, the water is drawn with dots and the app says so.</p></details>
+  <details><summary data-d="6">Does it work without signal?</summary><p>Yes. Charts and tides are on the phone. New forecasts and the person ashore need signal now and then, and the app shows how old its forecast is.</p></details>
+  <details><summary data-d="11">Which waters are covered?</summary><p>Australia, New Zealand, the British Isles and the North Sea. The Baltic follows in autumn 2027.</p></details>
+</div></div></section>
+
+<section class="night" id="get"><div class="anch" aria-hidden="true"><svg class="dark" id="anch"></svg></div><div class="wrap"><h2>Be home by low water.</h2><p class="lead">We text you one link that opens the right store. Then we forget the number.</p><div class="get" data-get="b"></div></div></section>
+</main>
+<footer class="foot"><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 20 40" aria-hidden="true"><path d="M10 0V18" stroke="#13213b" stroke-width="3"/><path d="M4 7H16M4 13H16" stroke="#b00f63" stroke-width="3"/><path d="M7 17H13L17 40H3Z" fill="#13213b"/></svg>Leadline</a><p>Merrin and Saltern Cove are invented. Do not sail by this page.</p><a href="#questions">Where the depths come from</a><a href="mailto:crew@leadline.example">crew@leadline.example</a></div></footer>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const sea = $('.sea'), stick = $('#stick'), phone = $('#phone'), sc = $('#sc'), boat = $('#boat'), cards = $$('.card'), chs = $$('[data-ch]');
+const TIMES = [6.08, 6.33, 8.08, 10.67, 13.25, 15.5], X0 = 360, XW = 1840, C = 1000;            // the phone's middle is always x = 1000 on the chart
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), soft = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, bell = (v, m, s) => Math.exp(-(((v - m) / s) ** 2));
+const tide = h => 2.3 + 1.7 * Math.cos((h - 9.2) / 12.4 * 2 * Math.PI), KEEL = 1.4;
+let M;                                                                                            // everything measured on the page
+
+function measure() {
+  const wide = matchMedia('(min-width: 1000px)').matches, vh = innerHeight, st = sea.getBoundingClientRect(), top = st.top + scrollY, pw = phone.offsetWidth, ph = phone.offsetHeight;
+  const stTop = wide ? Math.max((vh - ph) / 2, 0) : 0, stH = wide ? 0 : stick.offsetHeight, bo = (wide ? 0 : 18) + pw * .034 + (ph - pw * .068) * .66;
+  const focus = wide ? vh / 2 : stH + (vh - stH) * .42;
+  const at = chs.map((c, i) => { const r = c.getBoundingClientRect(); return Math.max(0, r.top + scrollY + (wide ? r.height / 2 : Math.min(r.height / 2, 190)) - focus); }); at[0] = 0;
+  const first = (wide ? sea.querySelector('.stage').getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(sea.querySelector('.stage')).paddingTop) : chs[0].getBoundingClientRect().bottom + scrollY);
+  const boatAt = s => Math.max(first, s + stTop) - top + bo;                                       // boat on the chart for a scroll position
+  const land = wide ? $$('[data-land]').map(e => { const r = e.getBoundingClientRect(); return [r.top + scrollY - top, r.bottom + scrollY - top]; }) : [];
+  return { wide, vh, top, pw, ph, H: Math.ceil(st.height), at, first, stTop, bo, boatAt, y: at.map(boatAt), land };
+}
+
+/* The sea bed: one function gives the contours, the printed depths and the number on the phone */
+const route = y => { const [a, b, c, d, e, f] = M.y; return C + 26 * Math.sin((y - a) / 260) * soft(a, a + 200, y) * (1 - soft(f - 160, f, y)) + 58 * bell(y, d + 40, 190) * (y > b ? 1 : 0); };
+const coastL = y => { let k = 0; M.land.forEach(([t, b]) => k = Math.max(k, soft(t - 190, t - 40, y) * (1 - soft(b + 40, b + 190, y)))); return C - M.pw / 2 - (M.wide ? 285 : 150) + k * (M.wide ? 225 : 0) + 16 * Math.sin(y / 47) + 11 * Math.sin(y / 23 + 1); };
+const coastR = y => C + M.pw / 2 + 330 + 150 * Math.sin(y / 420 + 2.4) + 40 * Math.sin(y / 130) + 14 * Math.sin(y / 41);
+function depth(x, y) {
+  const s = x - coastL(y), r = coastR(y) - x, near = Math.min(s, r); if (near < -70) return -5;
+  let d = near < 0 ? near / 14 : 15 * (1 - Math.exp(-near / 175)) + Math.max(0, r - 200) * .004;
+  if (near > 0) d += (Math.sin(x / 61 + y / 137) * 1.300 + Math.sin(y / 71 - x / 113) * 1.500 + Math.sin(x / 29 + 2) * Math.sin(y / 37) * .8) * Math.min(1, near / 90);
+  const [y0, y1, y2, y3, y4, y5] = M.y, w = bell(x, route(y), 46); if (near > 0) d = d * (1 - w * .5) + (4.600 + 1.600 * Math.sin(y / 190)) * w * .5;
+  if (near > 0) { const k = .94 * bell(y, y2 + 70, 230) * bell(x, route(y), 190), q = .9 * bell(y, y5, 190) * bell(x, C, 210); d += (2.500 + 1.300 * Math.sin(y / 31) + .7 * Math.sin(x / 34 + y / 90) - d) * k; d += (4.900 - d) * q; }
+  d -= 9 * bell(y, y1 + 30, 62) * bell(x, C, 330) * (near > 0 ? 1 : 0) * (1.050 - .2 * bell(x, C, 50));                      // the bar
+  d -= 14 * bell(x, C - 62, 52) * bell(y, y3 + 30, 92);                                            // the bank the new line goes round
+  d -= 12 * bell(x, C + M.pw / 2 + 105, 70) * bell(y, (y1 + y2) / 2 + 150, 120) + 13 * bell(x, C + M.pw / 2 + 120, 60) * bell(y, (y3 + y4) / 2 + 60, 130);
+  if (Math.abs(x - route(y)) < 30) d = Math.max(d, .6); return d;
+}
+/* Marching squares: closed, smoothed outlines of everything shallower than a level */
+const SEG = { 1: [[3, 2]], 2: [[2, 1]], 4: [[1, 0]], 8: [[0, 3]], 3: [[3, 1]], 12: [[1, 3]], 6: [[2, 0]], 9: [[0, 2]], 14: [[2, 3]], 13: [[1, 2]], 11: [[0, 1]], 7: [[3, 0]], 5: [[3, 2], [1, 0]], 10: [[0, 3], [2, 1]] };
+function outline(v, nx, ny, g, lvl) {
+  const val = (i, j) => i < 0 || j < 0 || i >= nx || j >= ny ? 99 : v[j * nx + i], next = new Map(), pt = new Map(), W = nx + 4;
+  const edge = (i, j, e) => { const [a, b, c, d, k] = e === 0 ? [i, j, i + 1, j, 0] : e === 1 ? [i + 1, j, i + 1, j + 1, 1] : e === 2 ? [i, j + 1, i + 1, j + 1, 0] : [i, j, i, j + 1, 1], key = ((b + 2) * W + a + 2) * 2 + k; if (!pt.has(key)) { const p = val(a, b), q = val(c, d), t = p === 99 || q === 99 ? .5 : clamp((lvl - p) / (q - p), .02, .98); pt.set(key, [X0 + (a + (c - a) * t) * g, (b + (d - b) * t) * g]); } return key; };
+  for (let j = -1; j < ny; j++) for (let i = -1; i < nx; i++) { const n = (val(i, j) < lvl) * 8 + (val(i + 1, j) < lvl) * 4 + (val(i + 1, j + 1) < lvl) * 2 + (val(i, j + 1) < lvl) * 1; (SEG[n] || []).forEach(([a, b]) => next.set(edge(i, j, a), edge(i, j, b))); }
+  let out = ''; while (next.size) { const s = next.keys().next().value, L = []; let k = s; while (next.has(k)) { L.push(pt.get(k)); const n = next.get(k); next.delete(k); k = n; } if (L.length < 5) continue; const mid = (p, q) => `${((p[0] + q[0]) / 2).toFixed(1)} ${((p[1] + q[1]) / 2).toFixed(1)}`; out += 'M' + mid(L[L.length - 1], L[0]); L.forEach((p, i) => out += `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${mid(p, L[(i + 1) % L.length])}`); out += 'Z'; } return out;
+}
+const hash = (i, j) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); };
+const rose = (r, col, w = 1) => { let s = ''; for (let a = 0; a < 360; a += 2) { const l = a % 30 ? a % 10 ? .035 : .065 : .1; s += `M0 ${-r}V${(-r * (1 - l)).toFixed(1)}`; s = s.replace(/M0 (\S+)V(\S+)$/, (_, p, q) => { const t = a * Math.PI / 180, x = Math.sin(t), y = Math.cos(t); return `M${(-p * x).toFixed(1)} ${(p * y).toFixed(1)}L${(-q * x).toFixed(1)} ${(q * y).toFixed(1)}`; }); }
+  const star = [0, 90, 180, 270].map(a => `<g transform="rotate(${a})"><path d="M0 ${-r * .74}L${r * .1} ${-r * .1}L0 0Z" fill="${col}"/><path d="M0 ${-r * .74}L${-r * .1} ${-r * .1}L0 0Z"/><path d="M0 ${-r * .46}L${r * .06} ${-r * .13}L0 0L${-r * .06} ${-r * .13}Z" transform="rotate(45)"/></g>`).join('');
+  return `<g fill="none" stroke="${col}" stroke-width="${w}"><circle r="${r}"/><circle r="${r * .78}"/><path d="${s}"/>${star}</g>` + [0, 90, 180, 270].map(a => `<text transform="rotate(${a}) translate(0 ${-r * .82})" text-anchor="middle" fill="${col}" style="font:700 ${r * .07}px var(--din)">${String(a).padStart(3, '0')}°</text>`).join(''); };
+
+function draw() {
+  M = measure(); const g = 17, nx = Math.ceil(XW / g) + 1, ny = Math.ceil(M.H / g) + 1, v = new Float32Array(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) v[j * nx + i] = depth(X0 + i * g, j * g);
+  const area = (l, fill, line, w = 1) => `<path d="${outline(v, nx, ny, g, l)}" fill="var(--${fill})" stroke="var(--${line})" stroke-width="${w}"/>`, [y0, y1, y2, y3, y4, y5] = M.y, R = C + M.pw / 2;
+  const NAMES = [], name = (x, y, a, s = 25, an = 'start') => { const w = Math.max(...a.map(t => t.length)) * s * .56, l = an === 'end' ? x - w : x; NAMES.push([l - 12, y - s - 6, l + w + 12, y + (a.length - 1) * s * 1.15 + 20]); return `<text text-anchor="${an}" fill="var(--name)" style="font:italic ${s}px var(--water);letter-spacing:.06em">${a.map((t, i) => `<tspan x="${x}" y="${y + i * s * 1.15}">${t}</tspan>`).join('')}</text>`; }, cove = i => (M.y[i] + M.y[i + 1]) / 2, L = C - M.pw / 2 - 40;
+  const words = name(R + 34, cove(1) + 130, ['The', 'Sow']) + name(R + 34, cove(3) + 150, ['Gannet', 'Bank']) + name(R + 34, y2 + 210, ['M E R R I N', 'S O U N D'], 21) + name(R + 34, y5 - 40, ['Saltern', 'Roads']) + (M.wide ? ['Dunlin Cove', 'Long Strand', 'Hollow Bay', 'Pilots’ Hole'].map((n, i) => name(L, cove(i + 1) + 6, [n], 25, 'end')).join('') : '');
+  let nums = ''; for (let j = 0; j * 58 < M.H; j++) for (let i = 0; i * 66 < XW; i++) { const x = X0 + (i + .5 * (j % 2) + (hash(i, j) - .5) * .5) * 66, y = 30 + (j + (hash(j, i + 9) - .5) * .5) * 58, d = depth(x, y); if (d < .3 || Math.abs(x - route(y)) < 34 && y > y0 - 60 || NAMES.some(b => x > b[0] - 14 && x < b[2] && y > b[1] && y < b[3])) continue; const n = Math.floor(d), f = Math.floor((d - n) * 10); nums += `<tspan x="${x.toFixed(0)}" y="${y.toFixed(0)}">${n}</tspan>${n < 10 && f ? `<tspan dy="4" font-size="11">${f}</tspan>` : ''}`; }
+  let line = ''; for (let y = y0; y <= y5; y += 12) line += `${line ? 'L' : 'M'}${route(y).toFixed(1)} ${y.toFixed(1)}`;
+  const can = (x, y) => `<g transform="translate(${x} ${y})" stroke="var(--coast)" stroke-width="1.500"><path d="M-6 -20H6V-4H-6Z" fill="#e0252f"/><path d="M0 -4V4"/><circle cy="6" r="2.500" fill="var(--c0)"/></g>`, cone = (x, y) => `<g transform="translate(${x} ${y})" stroke="var(--coast)" stroke-width="1.500"><path d="M0 -22L8 -4H-8Z" fill="#1c9a5b"/><path d="M0 -4V4"/><circle cy="6" r="2.500" fill="var(--c0)"/></g>`;
+  const light = (x, y, t) => `<g transform="translate(${x} ${y})"><path d="M0 0C14 -8 32 -28 40 -44C26 -36 6 -16 0 0Z" fill="var(--rt)"/><circle r="4" fill="var(--coast)"/>${t ? `<text x="10" y="18" fill="var(--name)" style="font:15px var(--body)">${t}</text>` : ''}</g>`;
+  const rock = (x, y) => `<path d="M${x - 6} ${y}h12M${x} ${y - 6}v12" stroke="var(--coast)" stroke-width="1.800"/>`, walls = `<path d="M${coastL(y0 + 70) - 10} ${y0 + 66}C${C - 120} ${y0 + 54} ${C - 80} ${y0 + 70} ${C - 38} ${y0 + 92}M${C + 200} ${y0 - 40}C${C + 150} ${y0 + 20} ${C + 90} ${y0 + 60} ${C + 48} ${y0 + 84}" fill="none" stroke="var(--coast)" stroke-width="7"/>${light(C - 38, y0 + 92)}`;
+  let grid = ''; for (let y = 240; y < M.H; y += 480) grid += `M${X0} ${y}H${X0 + XW}`;
+  $('#page-chart').innerHTML = `<defs><clipPath id="done"><rect id="doneR" x="0" y="0" width="3000" height="0"/></clipPath></defs><g id="bed"><rect x="${X0 - 4}" width="${XW + 8}" height="${M.H}" fill="var(--c0)"/>${area(10, 'c10', 'cont')}${area(5, 'c5', 'cont')}${area(2, 'c2', 'cont')}<path d="${grid}M1210 0V${M.H}" stroke="var(--coast)" stroke-width=".7" opacity=".55"/>${area(0, 'dry', 'cont', 1.5)}${area(-1.5, 'land', 'coast', 2)}
+    <text fill="var(--num)" style="font:italic 17px var(--water)">${nums}</text>${walls}
+    ${can(C - 62, y1 - 34)}${cone(C + 62, y1 - 24)}${can(C - 66, y1 + 108)}${cone(C + 58, y1 + 116)}${cone(C + 88, y2 + 60)}${can(C - 84, y4 - 30)}${rock(C - 60, y3 + 10)}${rock(C - 44, y3 + 58)}${rock(C - 78, y3 + 60)}
+    <g transform="translate(${R + 205} ${y1 + 40})">${rose(118, 'var(--rt)')}</g>
+    ${words}${light(R + 120, cove(3) + 90, 'Fl 5s')}</g>
+    <g id="way" fill="none"><path d="M${route(y3 - 270).toFixed(0)} ${y3 - 270}L${C - 14} ${y3 + 330}" stroke="var(--old)" stroke-width="2" stroke-dasharray="3 7"/><path d="${line}" stroke="var(--rt)" stroke-width="3" stroke-dasharray="11 8"/><path d="${line}" stroke="var(--rt)" stroke-width="5" clip-path="url(#done)"/></g>`;
+  const pc = $('#page-chart'); pc.setAttribute('viewBox', `${X0} 0 ${XW} ${M.H}`); pc.setAttribute('width', XW); pc.setAttribute('height', M.H);
+  const win = (el, w) => { el.setAttribute('viewBox', `${C - w / 2} 0 ${w} ${M.H}`); el.setAttribute('width', w); el.setAttribute('height', M.H); el.innerHTML = '<use href="#bed"/><use href="#way"/>'; };
+  win($('#lens'), sc.offsetWidth); if (!M.wide) { const b = $('#bg-lens'); win(b, Math.min(innerWidth, 999)); b.style.left = 0; b.style.top = 0; }
+  const an = $('#anch'), aw = 700; an.setAttribute('viewBox', `${C - (M.wide ? 330 : aw / 2)} ${y5 - 330} ${aw} ${M.wide ? 640 : 520}`); an.setAttribute('preserveAspectRatio', 'xMidYMid slice'); an.innerHTML = `<use href="#bed"/><use href="#way"/><circle cx="${C}" cy="${y5 - 20}" r="112" fill="#ff4fa5" fill-opacity=".16" stroke="#ff7dbd" stroke-width="2.500" stroke-dasharray="8 7"/><g transform="translate(${C} ${y5}) scale(1.150) rotate(24) translate(-24 -24)"><path d="M24 45C36 34 38 20 33 6H15C10 20 12 34 24 45Z" fill="#fff" stroke="#091729" stroke-width="3"/><path d="M24 36C29 30 30 22 28 14H20C18 22 19 30 24 36Z" fill="#ff4fa5"/></g>`;
+  sail();
+}
+/* Tide card */
+{ const X = h => (h - 4) / 12 * 260, Y = t => 74 - t * 16.500; let d = ''; for (let h = 4; h <= 16; h += .25) d += `${d ? 'L' : 'M'}${X(h).toFixed(1)} ${Y(tide(h)).toFixed(1)}`; $('#curve').setAttribute('d', d); $('#win').setAttribute('x', X(6.17)); $('#win').setAttribute('width', X(8.58) - X(6.17)); window.dot = h => { $('#now').setAttribute('cx', X(h)); $('#now').setAttribute('cy', Y(tide(h))); }; }
+$('#rose').innerHTML = `<svg viewBox="-405 -405 810 810">${rose(400, '#b00f63', 1.6)}</svg>`;
+
+let was = -1;
+function sail() {
+  const s = scrollY, a = M.at; let i = 0; while (i < 4 && s >= a[i + 1]) i++;
+  const t = clamp((s - a[i]) / Math.max(1, a[i + 1] - a[i]), 0, 1), hour = TIMES[i] + (TIMES[i + 1] - TIMES[i]) * t, at = t > .5 ? i + 1 : i;
+  const box = (M.wide ? stick : stick).getBoundingClientRect().top + s - M.top, y = clamp(box + M.bo, M.y[0], M.y[5]), x = route(y), up = tide(hour + .1) > tide(hour);
+  $('#lens').style.transform = `translate3d(0, ${-(box + (M.wide ? 0 : 18) + M.pw * .034)}px, 0)`; if (!M.wide) $('#bg-lens').style.transform = `translate3d(0, ${-box}px, 0)`;
+  const sway = at === 5 ? 24 : 0, px = x - C + sc.offsetWidth / 2; boat.style.left = px + 'px'; $('.swing').style.left = px + 'px'; boat.style.rotate = (Math.atan2(route(y + 8) - route(y - 8), 16) * -57.3 - sway).toFixed(1) + 'deg'; $('#doneR').setAttribute('height', y.toFixed(1));
+  $('#clock').textContent = `${String(Math.floor(hour)).padStart(2, '0')}:${String(Math.floor(hour % 1 * 60 + .01)).padStart(2, '0')}`; $('#tide').textContent = `Tide ${tide(hour).toFixed(1)} m ${up ? '↑' : '↓'}`; dot(clamp(hour, 4, 16));
+  const under = y => Math.max(.5, depth(route(y), y) + tide(hour) - KEEL); if (at === 5) $('#hold').textContent = under(y).toFixed(1) + ' m'; if (at === 2) { $('#keel').textContent = under(y).toFixed(1); let d = 'M0 4'; for (let k = 0; k <= 32; k++) d += `L${k * 8.125} ${(3 + Math.min(11, under(y + k * 12)) * 5.200).toFixed(1)}`; $('#prof').setAttribute('d', d + 'L260 4Z'); }
+  if (at !== was) { was = at; cards.forEach((c, n) => c.classList.toggle('on', n === at)); phone.dataset.at = at; }
+}
+let tick; addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(sail); }, { passive: true });
+
+/* Text me the link */
+$$('[data-get]').forEach(g => { const k = g.dataset.get; g.innerHTML = `<form novalidate><fieldset><legend class="sr">Your phone</legend><label><input type="radio" name="os-${k}" value="iPhone" checked>iPhone</label><label><input type="radio" name="os-${k}" value="Android">Android</label></fieldset><label class="sr" for="tel-${k}">Mobile number</label><div class="get__r"><input id="tel-${k}" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" aria-describedby="err-${k}"><button>Text me the app</button></div><p class="get__e" id="err-${k}" role="alert" hidden></p></form><div class="ok" tabindex="-1" hidden></div>`;
+  const f = g.querySelector('form'), t = g.querySelector('[type=tel]'), e = g.querySelector('.get__e'), o = g.querySelector('.ok'), fail = m => { e.textContent = m; e.hidden = !m; m ? t.setAttribute('aria-invalid', 'true') : t.removeAttribute('aria-invalid'); };
+  f.addEventListener('submit', ev => { ev.preventDefault(); const n = t.value.replace(/^\s*\+61/, '0').replace(/\D/g, ''); const m = !n ? 'Enter a mobile number first. The link goes there.' : !n.startsWith('04') ? 'That is not a mobile number. Mobiles start with 04.' : n.length !== 10 ? `That number has ${n.length} digits. A mobile has 10, such as 0400\u00a0555\u00a0014.` : ''; fail(m); if (m) return t.focus();
+    f.hidden = true; o.hidden = false; o.innerHTML = `<b>On its way to ${n.replace(/(\d{4})(\d{3})(\d{3})/, '$1&nbsp;$2&nbsp;$3')}</b><p>Open the link on your ${f.querySelector(':checked').value}. Nothing after a minute? Check the number.</p><button type="button">Change the number</button>`; o.focus({ preventScroll: true }); o.querySelector('button').onclick = () => { o.hidden = true; f.hidden = false; t.select(); t.focus(); }; });
+  t.addEventListener('input', () => e.hidden || fail('')); g.demo = v => { t.value = v; f.requestSubmit(); }; });
+
+draw(); let w = innerWidth, rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { const n = measure(); if (innerWidth !== w || Math.abs(n.H - M.H) > 40) { w = innerWidth; draw(); } }, 150); }).observe(sea);
+if (ui.state === 'wrong-number') $('[data-get]').demo('0400 555'); if (ui.state === 'sent') $('[data-get]').demo('0400 555 014');
+const go = { 'under-keel': 2, anchored: 5 }[ui.state]; if (go) { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, M.at[go]); }
+</script>
+</body>
+</html>

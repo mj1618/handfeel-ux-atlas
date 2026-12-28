@@ -90,7 +90,7 @@ Same order. The sentence and the buttons go under the bar. In the breakdown the 
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
 - Alternative to [Spending limit](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/your-own-ceiling.md): You type the most you want to spend a month, when to be told, and what stops at the limit.
 - Alternative to [Storage cleanup](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers/storage-cleanup.md) in File managers: What fills your storage, largest first. Tick files and see how much space you win.
-- Alternative to [Prepaid credit with auto top-up](https://mj1618.github.io/handfeel-ui-library/index/types/usage-limits/prepaid-credits.md): You pay in advance, see how long the credit lasts, and let your card refill it below a set amount.
+- Alternative to [Membership tiers with a benefits table](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/membership-tiers.md) in Loyalty points and referrals: Your level and its last day, what is missing for the next one, and all levels side by side.
 
 ## Tested by agents, not by people
 

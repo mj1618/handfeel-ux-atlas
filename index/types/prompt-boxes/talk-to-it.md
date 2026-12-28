@@ -83,6 +83,8 @@ The main form. Speak is a large button in reach of the thumb; Done takes its pla
 
 - [Prompt box](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/standard-prompt-box.md): A box that grows as you type, takes files, and swaps Send for Stop while it works.
 - [Prompt suggestions](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/start-from-examples.md): Real requests under the box. Press one, change the marked word, send.
+- Alternative to [Text field with microphone button](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/microphone-in-field.md) in Speaking instead of typing: A normal field with a microphone in it. Press, say it, and the words are filled in.
+- Alternative to [Live dictation](https://mj1618.github.io/handfeel-ui-library/index/types/voice-input-fields/live-dictation.md) in Speaking instead of typing: Talk and watch the text appear. Grey words are still a guess, black ones have settled.
 
 ## Tested by agents, not by people
 

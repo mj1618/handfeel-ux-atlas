@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card with an inset panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 1000px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .demo section { min-width: 0; } .stack { display: grid; gap: var(--sp-6); min-width: 0; }
+  .pad { padding: var(--sp-5); display: grid; gap: var(--sp-4); overflow-wrap: anywhere; } .pad :is(h3, p) { margin: 0; } .pad h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  /* One step darker than the card, no border, a smaller corner. */
+  .well { padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); display: grid; gap: var(--sp-3); }
+  .well .ui-muted { color: color-mix(in oklab, var(--text) 78%, var(--surface)); }
+  .big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+  .line { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); } .line > :first-child { min-width: 0; } .line > .ui-btn { flex: none; }
+  .sum { padding-top: var(--sp-3); border-top: 1px solid var(--line-press); font-weight: var(--fw-strong); }
+  .fold { justify-self: start; } .fold .ui-icon { transition: transform var(--dur-1); } .fold[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .stack { gap: var(--sp-5); } .pad { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Card with an inset panel</h1>
+  <section><h2 class="cap">Details to copy</h2><div class="ui-card pad"><div><h3>Pay invoice INV-2051</h3><p class="big ui-num">$2,090.00</p><p class="ui-muted">Pay by bank transfer before 16 January.</p></div>
+    <div class="well"><div class="line"><span><span class="ui-small ui-muted">Account name</span><br>Kerr and Daughters Pty Ltd</span><button class="ui-btn ui-btn--sm" data-ui-copy="Kerr and Daughters Pty Ltd" aria-label="Copy account name">Copy</button></div><div class="line"><span><span class="ui-small ui-muted">BSB</span><br><span class="ui-num">062-000</span></span><button class="ui-btn ui-btn--sm" data-ui-copy="062-000" aria-label="Copy BSB">Copy</button></div><div class="line"><span><span class="ui-small ui-muted">Account</span><br><span class="ui-num">1048 2217</span></span><button class="ui-btn ui-btn--sm" data-ui-copy="10482217" aria-label="Copy account number">Copy</button></div><div class="line"><span><span class="ui-small ui-muted">Reference</span><br>INV-2051</span><button class="ui-btn ui-btn--sm" data-ui-copy="INV-2051" aria-label="Copy reference">Copy</button></div></div>
+    <p>We send a receipt when the money arrives, usually the next working day.</p></div></section>
+  <div class="stack">
+    <section><h2 class="cap">How a figure was worked out</h2><div class="ui-card pad"><div><h3>Next invoice, 1 January</h3><p class="big ui-num">$132.00</p></div>
+      <button class="ui-btn ui-btn--sm ui-btn--fold fold" id="how" aria-expanded="true" aria-controls="sum">How we got this<i data-ui-icon="chevron-down sm"></i></button>
+      <div class="well" id="sum"><div class="line"><span>Team plan, 6 people</span><span class="ui-num">$108.00</span></div><div class="line"><span>1 person added on 14 December</span><span class="ui-num">$12.00</span></div><div class="line"><span>GST</span><span class="ui-num">$12.00</span></div><div class="line sum"><span>Total</span><span class="ui-num">$132.00</span></div></div></div></section>
+    <section><h2 class="cap">Settings that depend on a switch</h2><div class="ui-card pad"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked id="rem" aria-controls="opts"><span class="ui-choice__text"><b>Payment reminders</b><span class="ui-small ui-muted">Emailed to customers who are late</span></span></label>
+      <div class="well" id="opts"><div class="ui-field"><label class="ui-label" for="first">First reminder</label><span class="ui-select"><select id="first"><option>3 days late</option><option>7 days late</option><option>14 days late</option></select></span></div><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Attach the invoice</span></label></div></div></section>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fold = (open) => { $('how').setAttribute('aria-expanded', open); $('sum').hidden = !open; };
+  $('how').onclick = () => fold($('sum').hidden);
+  $('rem').onchange = () => { $('opts').hidden = !$('rem').checked; };
+  if (ui.state === 'closed') { fold(false); $('rem').checked = false; $('opts').hidden = true; }
+</script>
+</body>
+</html>

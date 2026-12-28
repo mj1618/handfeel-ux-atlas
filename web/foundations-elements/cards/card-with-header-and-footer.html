@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card with header and footer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 1000px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; }
+  .ui-card { overflow-wrap: anywhere; }
+  .ui-card__head { min-height: 56px; padding: 10px 12px 10px var(--sp-5); } .ui-card__title { font-size: var(--fs-16); line-height: 24px; }
+  .ui-card__body { padding: var(--sp-5); display: grid; gap: var(--sp-5); }
+  .ui-card__foot { padding: var(--sp-3) var(--sp-5); min-height: 60px; flex-wrap: wrap; }
+  .ui-card__foot .push { margin-left: auto; }
+  .lines { margin: 0; display: grid; gap: var(--sp-3); } .lines > div { display: flex; justify-content: space-between; gap: var(--sp-4); } .lines dd { margin: 0; }
+  .facts { margin: 0; display: grid; gap: var(--sp-4); } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { margin: 0; }
+  .total { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  #saved { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .ui-card__head { padding-left: var(--sp-4); } .ui-card__body, .ui-card__foot { padding-inline: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Card with header and footer</h1>
+  <form class="ui-card" id="bill" novalidate aria-labelledby="t1">
+    <div class="ui-card__head"><h2 class="ui-card__title" id="t1">Billing details</h2><span id="saved" hidden>Saved just now</span><button class="ui-btn ui-btn--sm" type="button" id="edit">Edit</button></div>
+    <div class="ui-card__body" id="body"></div>
+    <div class="ui-card__foot" id="foot" hidden><span class="ui-small" id="msg" role="alert"></span><span class="ui-row push"><button class="ui-btn" type="button" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save</button></span></div>
+  </form>
+  <section class="ui-card" aria-labelledby="t2">
+    <div class="ui-card__head"><h2 class="ui-card__title" id="t2">Invoice INV-2051</h2><span class="ui-badge ui-badge--bad" style="margin-right:8px">12 days late</span></div>
+    <div class="ui-card__body"><dl class="lines"><div><dt>Shelving, 4 bays</dt><dd class="ui-num">$1,760.00</dd></div><div><dt>Delivery to Newcastle</dt><dd class="ui-num">$140.00</dd></div><div><dt>GST</dt><dd class="ui-num">$190.00</dd></div></dl></div>
+    <div class="ui-card__foot"><span class="total">Total <span class="ui-num">$2,090.00</span></span><button class="ui-btn push" id="remind">Send reminder</button></div>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const data = { company: 'Harbour Supplies Pty Ltd', email: 'accounts@harbour.example', terms: '30 days' };
+  const NAMES = { company: 'Company name', email: 'Email for invoices', terms: 'Payment terms' };
+  let tries = 0;
+  function read() {
+    $('foot').hidden = true; $('edit').hidden = false; $('msg').textContent = '';
+    $('body').innerHTML = `<dl class="facts">${Object.keys(NAMES).map((k) => `<div><dt>${NAMES[k]}</dt><dd>${e(data[k])}</dd></div>`).join('')}</dl>`;
+  }
+  function edit() {
+    $('foot').hidden = false; $('edit').hidden = true; $('saved').hidden = true;
+    $('body').innerHTML = `<div class="ui-field"><label class="ui-label" for="company">${NAMES.company}</label><input class="ui-input" id="company" autocomplete="off" value="${e(data.company)}"></div>
+      <div class="ui-field"><label class="ui-label" for="email">${NAMES.email}</label><input class="ui-input" id="email" type="email" autocomplete="off" value="${e(data.email)}" aria-describedby="err"><p class="ui-error" id="err" hidden>Enter an email address, such as accounts@harbour.example</p></div>
+      <div class="ui-field"><label class="ui-label" for="terms">${NAMES.terms}</label><span class="ui-select"><select id="terms">${['On receipt', '7 days', '14 days', '30 days'].map((t) => `<option${t === data.terms ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>`;
+  }
+  const back = () => { read(); $('edit').focus(); };
+  $('edit').onclick = () => { edit(); $('company').focus(); };
+  $('cancel').onclick = back;
+  $('bill').addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !$('foot').hidden && !ev.target.closest('select')) back(); });
+  $('bill').onsubmit = (ev) => {
+    ev.preventDefault(); if ($('save').getAttribute('aria-busy')) return;
+    const bad = !/^\S+@\S+\.\S+$/.test($('email').value.trim());
+    $('err').hidden = !bad; $('email').toggleAttribute('aria-invalid', bad); if (bad) { $('email').setAttribute('aria-invalid', 'true'); return $('email').focus(); }
+    $('msg').textContent = ''; $('save').setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      $('save').removeAttribute('aria-busy');
+      if (ui.state === 'not-saved' && tries++ < 1) return void ($('msg').textContent = 'Not saved, no connection. Your changes are still here.');
+      for (const k in NAMES) data[k] = $(k).value.trim();
+      back(); $('saved').hidden = false; ui.say('Billing details saved');
+    }, 600);
+  };
+  $('remind').onclick = (ev) => { const b = ev.currentTarget; b.innerHTML = `${ui.icon('check')}Reminder sent`; b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); ui.say('Reminder sent'); };
+  if (ui.state === 'editing' || ui.state === 'not-saved') edit(); else read();
+  if (ui.state === 'not-saved') { $('email').value = 'invoices@harbour.example'; $('msg').textContent = 'Not saved, no connection. Your changes are still here.'; tries = 1; }
+</script>
+</body>
+</html>

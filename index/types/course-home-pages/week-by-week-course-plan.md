@@ -85,6 +85,7 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 - [Assignments and due dates page](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/assignments-and-due-dates-page.md): Work to hand in, by date: late, due, marked. Each task lists the lessons it needs.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+- Alternative to [Drip schedule and prerequisites](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/drip-schedule.md) in Course builders: Each section opens at once, on a date, after some days, or after the one before it.
 - Alternative to [Class announcements stream](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/class-announcements-stream.md): The newest message from the teacher comes first, with its lessons and questions attached.
 - Alternative to [Care plan with daily tasks](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/care-plan-page.md) in Health record and test result pages: Today's tasks to tick off, what the clinic does and when, and how close the goals are.
 

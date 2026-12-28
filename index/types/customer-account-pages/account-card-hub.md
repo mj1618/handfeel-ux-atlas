@@ -93,6 +93,7 @@ One card under the other at full width, less padding, button across the card. Si
 - [Single-page account](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/single-page-account.md): All sections on one page. Press Change to edit a line in place.
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md) in Settings pages: Each row shows what a setting is set to now. Press it to change that one thing.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
+- Alternative to [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/points-balance.md) in Loyalty points and referrals: Your points on top, the next reward and how far it is, then the rewards you can take today.
 
 ## Tested by agents, not by people
 

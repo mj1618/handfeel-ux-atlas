@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Berthline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A nautical chart that is also the product. Buff is land, blue is shallow, white is deep, magenta is whatever a person has to act on. */
+  :root {
+    color-scheme: light;
+    --land: #ecd596; --land-deep: #d9bb6b; --shoal: #a5cfdd; --mid: #c6e1e8; --deep: #e4f0f1; --white: #fff; --ink: #12283a; --soft: #3d5566; --mag: #b01068; --mag-deep: #860a4e;
+    --sign: "DIN Alternate", Bahnschrift, "D-DIN", Barlow, "Roboto Condensed", "Avenir Next", "Segoe UI", "DejaVu Sans Condensed", sans-serif;
+    --prose: "PT Sans", "Fira Sans", "Segoe UI", "Noto Sans", "Helvetica Neue", sans-serif;
+    --quay: 168px;
+  }
+  html { background: var(--ink); overflow-x: clip; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto minmax(584px, 1fr) auto; background: var(--deep); color: var(--ink); font: 400 17px/25px var(--prose); overflow-x: clip; }
+  h1, h2, p { margin: 0; } a { color: inherit; } [hidden] { display: none !important; }
+  button, input { font: inherit; color: inherit; } button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--mag); outline-offset: 3px; border-radius: 3px; }
+  .plainlink { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .plainlink:hover { color: var(--mag); text-decoration-thickness: 2px; }
+
+  .top { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; min-height: 64px; box-sizing: border-box; padding: 8px 28px; background: var(--ink); color: var(--white); }
+  .top :focus-visible { outline-color: var(--land); }
+  .brand { display: flex; align-items: center; gap: 11px; font: 700 25px/1 var(--sign); letter-spacing: -.01em; } .brand svg { width: 44px; }
+  .top p { font-size: 16px; } .top b { font: 700 17px/1.3 var(--sign); } .end { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; } .end .plainlink:hover { color: var(--land); }
+
+  main { position: relative; overflow: hidden; }
+  #board { position: absolute; inset: 0; } #board > svg { display: block; position: absolute; inset: 0; }
+  #board text { font-family: var(--sign); font-weight: 700; fill: var(--ink); } #board .snd { font: italic 400 14px var(--prose); fill: #2c5165; } #board .hr { font-size: 14px; fill: var(--soft); } #board .nm { font-size: 16px; } #board .tm { font: 400 14px var(--prose); fill: var(--soft); }
+  #board .halo { paint-order: stroke; stroke: var(--deep); stroke-width: 4px; stroke-linejoin: round; }
+  .ship { cursor: pointer; } .ship:focus { outline: 0; } .ship .ring { opacity: 0; } .ship:focus-visible .ring, .ship.is-on .ring { opacity: 1; } .ship:hover .ring { opacity: .5; } .ship.is-on:hover .ring { opacity: 1; }
+
+  /* The form is the largest ship in port */
+  #hull { position: absolute; z-index: 2; left: calc(var(--quay) + 34px); top: calc(30px + (100% - 30px) * .5833); translate: 0 calc(-50% + 5px); width: min(980px, 100% - var(--quay) - 116px); box-sizing: border-box; padding: 23px 168px 23px 52px; transition: transform 1.15s cubic-bezier(.6, 0, .75, .3), visibility 0s 1.15s; }
+  #hull > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 16px 14px rgb(18 40 58 / .3)); } #hull .in { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 0 44px; }
+  .away #hull { transform: translateX(120vw); visibility: hidden; } .back #hull { transition: transform .8s cubic-bezier(.15, .8, .3, 1); }
+  h1 { font: 700 clamp(50px, 5.4vw, 72px)/.92 var(--sign); letter-spacing: -.025em; } h1:focus, h2:focus { outline: 0; }
+  .left { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; } .left .plainlink { text-align: left; } .left p { text-wrap: pretty; } .left .foot { margin-top: auto; }
+  form { display: grid; gap: 10px; min-width: 0; }
+  label.name { display: block; margin-bottom: 5px; font: 700 16px/20px var(--sign); }
+  .box { width: 100%; box-sizing: border-box; min-height: 48px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 3px; background: var(--white); font-size: 18px; } .box:focus { outline: 3px solid var(--mag); outline-offset: 1px; } .box[aria-invalid] { border-color: var(--mag); background: #fdf1f7; }
+  .pw { position: relative; } .pw .box { padding-right: 84px; } .pw button { position: absolute; right: 4px; top: 4px; bottom: 4px; padding: 0 14px; border: 0; background: none; font: 700 15px var(--sign); text-decoration: underline; text-underline-offset: 3px; }
+  .err { margin-top: 5px; color: var(--mag-deep); font-weight: 700; font-size: 16px; line-height: 21px; } .err:empty { display: none; }
+  .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; } .keep { display: flex; align-items: center; gap: 9px; cursor: pointer; } .keep input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; } .btn { flex: 1 1 150px; min-height: 52px; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 3px; background: none; font: 700 19px/22px var(--sign); } .btn:hover { background: var(--mid); }
+  .btn--go { background: var(--mag); border-color: var(--mag); color: var(--white); } .btn--go:hover { background: var(--mag-deep); border-color: var(--mag-deep); } .btn[aria-busy=true], .btn[aria-disabled=true] { background: var(--soft); border-color: var(--soft); color: var(--white); cursor: default; }
+  .top .btn { flex: none; min-height: 44px; padding: 4px 20px; font-size: 17px; }
+  #sent { display: grid; gap: 14px; align-content: start; } #sent h2 { font: 700 32px/36px var(--sign); letter-spacing: -.01em; } #sent b { overflow-wrap: anywhere; }
+
+  /* The note about one ship */
+  #slip { position: absolute; z-index: 2; right: 28px; bottom: 24px; width: min(350px, 100% - 32px); box-sizing: border-box; padding: 20px 22px 22px; background: var(--white); border: 2px solid var(--ink); border-radius: 3px; box-shadow: 0 14px 30px rgb(18 40 58 / .24); }
+  #slip.up { bottom: auto; top: 44px; }
+  #slip h2 { font: 700 28px/32px var(--sign); padding-right: 60px; } #slip dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 12px 0 0; } #slip dt { color: var(--soft); } #slip dd { margin: 0; } #slip .shut { position: absolute; right: 18px; top: 22px; min-height: 32px; }
+  #slip .clash { margin-top: 14px; padding-top: 12px; border-top: 2px solid var(--mag); color: var(--mag-deep); font-weight: 700; } #slip .btn { width: 100%; margin-top: 14px; }
+
+  /* Footer: the tide, on the same hours as the board */
+  footer { position: relative; z-index: 3; height: 128px; background: var(--white); border-top: 3px solid var(--ink); overflow: hidden; } #tide { position: absolute; inset: 0; } #tide text { font: 700 14px var(--sign); fill: var(--ink); } #tide .t2 { font: 400 14px var(--prose); }
+  .legal { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 2px 26px; box-sizing: border-box; padding: 6px 28px 10px; font-size: 15px; } .legal span { margin-left: auto; } #why { max-width: 400px; margin: auto; padding: 24px 26px; border: 2px solid var(--ink); border-radius: 3px; background: var(--white); color: var(--ink); } #why::backdrop { background: rgb(18 40 58 / .5); } #why .btn { margin-top: 16px; }
+
+  @media (max-width: 1100px) { :root { --quay: 120px; } #hull { left: calc(var(--quay) + 16px); width: calc(100% - var(--quay) - 40px); padding-right: 130px; padding-left: 36px; } #hull .in { gap: 0 30px; } .wind { display: none; } }
+  @media (max-width: 899px) {
+    :root { --quay: 46px; } body { grid-template-rows: auto auto auto; }
+    .top { padding: 8px 16px; min-height: 58px; } .top p { order: 3; width: 100%; font-size: 15px; line-height: 20px; padding-bottom: 4px; } .brand { font-size: 22px; } .brand svg { width: 36px; } .end { gap: 8px 16px; }
+    main { padding: 206px 0 34px; } .away main { padding: 0; height: 640px; }
+    #hull { position: relative; left: auto; top: auto; translate: none; width: min(560px, 100% - 32px); margin: 0 auto; padding: 128px 26px 34px; } #hull .in { display: flex; flex-direction: column; gap: 10px; } .left { display: contents !important; } #hull .left .foot { order: 3; margin: 0; } #form, #sent { margin-top: 6px; } #look { align-self: flex-start; }
+    .away #hull { position: absolute; top: 200px; transform: translateY(-130vh); } .left { gap: 10px; } h1 { font-size: 56px; } .left .foot { margin-top: 0; } .left .plainlink, .left .foot a, .legal a, .legal button, .row button, .end .plainlink { min-height: 44px; } .legal a, .left .foot a { display: inline-flex; align-items: center; } .keep { min-height: 44px; }
+    #slip { right: 16px; bottom: 16px; } footer { height: auto; } .legal { position: relative; padding: 78px 16px 10px; gap: 0 22px; } .legal span { margin: 0; width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) { #hull, .back #hull { transition: none; } }
+  .away #demo, body:has(#form[hidden]) #demo { display: none; }
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M2 3h24q11 1 16 9-5 8-16 9H2z" fill="#ecd596"/><path d="M8 8h13v8H8z" fill="#b01068"/></svg>Berthline</span>
+  <p><b>Port of Kelling Sound</b> &nbsp;Monday 28 December, <span class="wind">wind south-west 14 knots, </span>14:20</p>
+  <div class="end" id="end"></div>
+</header>
+
+<main>
+  <div id="board"></div>
+  <section id="hull" aria-label="Sign in">
+    <svg id="deck" aria-hidden="true"></svg>
+    <div class="in">
+      <div class="left">
+        <h1>Sign in</h1>
+        <p id="reason">Anyone may watch the board. Sign in to move a ship.</p>
+        <button type="button" class="plainlink" id="look">Look at the board first</button>
+        <p class="foot">New in the office? <a href="mailto:crew@berthline.example?subject=An%20account%20for%20Kelling%20Sound">Ask for an account</a></p>
+      </div>
+      <form id="form" novalidate>
+        <div><label class="name" for="email">Work email</label><input class="box" id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="email-e"><p class="err" id="email-e"></p></div>
+        <div><label class="name" for="password">Password</label><div class="pw"><input class="box" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-e"><button type="button" id="show" aria-pressed="false" aria-label="Show password">Show</button></div><p class="err" id="password-e"></p></div>
+        <div class="row"><label class="keep"><input type="checkbox" id="keep" checked>Keep me signed in</label><button type="button" class="plainlink" id="forgot">Forgot password?</button></div>
+        <div class="acts"><button class="btn btn--go" id="go">Sign in</button><button type="button" class="btn" id="link">Email me a link</button></div>
+      </form>
+      <div id="sent" hidden></div>
+    </div>
+  </section>
+  <aside id="slip" aria-live="polite" hidden></aside>
+</main>
+
+<footer>
+  <div id="tide" role="img" aria-label="Tide today: high 4.6 metres at 15:10, low 0.9 metres at 21:25"></div>
+  <div class="legal"><a href="tel:+61355500188">Harbour desk (03) 5550 0188</a><a href="mailto:help@berthline.example">Help</a><button type="button" class="plainlink" id="priv">Privacy</button><button type="button" class="plainlink" id="demo">Fill in the demo account</button><span>Heights in metres. Not to be used for navigation.</span></div>
+</footer>
+<dialog id="why" aria-labelledby="why-t"><h2 id="why-t" style="font: 700 26px/30px var(--sign)">What the public can see</h2><p style="margin-top: 10px">Ship, berth and hours: the same as on the board at the harbour gate. Crew, cargo papers and bills need an account.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+
+<script>
+  const $ = (id) => document.getElementById(id), esc = ui.escape, still = matchMedia('(prefers-reduced-motion: reduce)');
+  const NOW = 14 + 1 / 3, C = { red: '#d9472b', navy: '#1c3f63', green: '#1f6a59', ochre: '#e3a11f', black: '#23303a', grey: '#7f95a1' };
+  const SHIPS = [
+    { id: 'corrie', name: 'Corrie Belle', kind: 'ferry', what: 'Car ferry, 96 m', by: 'Sandhamn', berth: 1, from: 11.25, to: 15.75, c: 'navy', b: 54 },
+    { id: 'halvard', name: 'Halvard', kind: 'bulk', what: 'Grain carrier, 118 m', by: 'Osterly', berth: 1, from: 17, to: 23.4, c: 'green', b: 58 },
+    { id: 'ostrava', name: 'Ostrava Star', kind: 'box', what: 'Container ship, 142 m', by: 'Port Amery', berth: 2, from: 10.4, to: 18.5, c: 'red', b: 64 },
+    { id: 'linnet', name: 'Linnet', kind: 'fish', what: 'Trawler, 28 m', by: 'the Long Bank', berth: 2, from: 20.25, to: 22.75, c: 'ochre', b: 42 },
+    { id: 'pell', name: 'Pell Trader', kind: 'tank', what: 'Fuel tanker, 104 m', by: 'Vane Point', berth: 3, from: 15.5, to: 23.5, c: 'black', b: 56 },
+    { id: 'moss', name: 'Tern of Moss', kind: 'ferry', what: 'Island ferry, 62 m', by: 'Moss', berth: 5, from: 19, to: 23.6, c: 'red', b: 50 },
+    { id: 'skerry', name: 'Skerry Light', kind: 'wood', what: 'Timber ship, 110 m', by: 'Nordvik', berth: 6, from: 10.7, to: 18.4, c: 'green', b: 60 },
+    { id: 'marten', name: 'Marten', kind: 'box', what: 'Container feeder, 88 m', by: 'Port Amery', berth: 6, from: 17.6, to: 22.6, c: 'navy', b: 54, clash: true },
+  ];
+  const time = (h) => `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
+  const who = { in: null }; let on = null, wanted = null;
+
+  /* ---- Drawing ships from above ---- */
+  const hull = (w, h, b) => `M5 0H${w - b}C${w - b * .45} ${h * .02} ${w - b * .12} ${h * .3} ${w} ${h / 2}C${w - b * .12} ${h * .7} ${w - b * .45} ${h * .98} ${w - b} ${h}H5Q0 ${h} 0 ${h - 5}V5Q0 0 5 0Z`;
+  const rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const rect = (x, y, w, h, f, more = '') => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" fill="${f}" ${more}/>`;
+  function cargo(s, w, h, bow) {
+    const r = rnd(s.name.length * 991 + 7), p = 8, a = w - bow - 6; let o = '';
+    const house = (x, ww) => rect(x, p - 3, ww, h - 2 * p + 6, '#fff', 'stroke="#12283a" stroke-width="1.2"') + rect(x + ww - 6, p + 1, 3, h - 2 * p - 2, '#12283a') + `<circle cx="${x + ww * .35}" cy="${h / 2}" r="${Math.min(6, ww * .22)}" fill="${C[s.c]}" stroke="#12283a"/>`;
+    if (s.kind === 'box') {
+      o += house(8, 26); const cw = 17, rows = Math.floor((h - 2 * p) / 9), rh = (h - 2 * p) / rows, cols = ['#d9472b', '#1c3f63', '#e3a11f', '#fff', '#5b9fb5', '#1f6a59', '#d9472b', '#b9c7cc'];
+      for (let x = 42, i = 0; x + cw < a + bow * .3; x += cw + (++i % 2 ? 1 : 5)) for (let y = 0; y < rows; y++) { if (x > a && (y === 0 || y === rows - 1)) continue; if (r() > .07) o += rect(x, p + y * rh, cw, rh - 1, cols[Math.floor(r() * cols.length)]); }
+    } else if (s.kind === 'ferry') {
+      o += rect(12, p, a - 2, h - 2 * p, '#fff', 'rx="7" stroke="#12283a" stroke-width="1.2"');
+      for (let y = 0; y < 3; y++) o += `<path d="M18 ${p + 6 + y * (h - 2 * p - 12) / 2}H${w * .26}" stroke="${C.grey}" stroke-width="1.5" stroke-dasharray="9 5"/>`;
+      o += rect(w * .3, p + 5, a - w * .3 - 12, h - 2 * p - 10, C.ochre, 'opacity=".35"') + [.42, .5].map((x) => `<ellipse cx="${w * x}" cy="${h / 2}" rx="9" ry="6" fill="${C[s.c]}" stroke="#12283a"/>`).join('');
+      for (let x = w * .3; x < a - 20; x += 24) o += rect(x, p - 1.5, 15, 4, C.red, 'rx="2"') + rect(x, h - p - 2.5, 15, 4, C.red, 'rx="2"'); o += rect(a - 8, p + 3, 4, h - 2 * p - 6, '#12283a');
+    } else if (s.kind === 'bulk') {
+      o += house(8, 26); const n = Math.max(3, Math.round((a - 46) / 58)), cw = (a - 46) / n;
+      for (let i = 0; i < n; i++) { const x = 46 + i * cw; o += rect(x, p + 4, cw - 12, h - 2 * p - 8, '#e8dcb6', 'stroke="#12283a" stroke-width="1.2"') + `<path d="M${x + (cw - 12) / 2} ${p + 4}V${h - p - 4}" stroke="#12283a"/>`; if (i % 2) o += `<path d="M${x - 6} ${h / 2}L${x + cw * .6} ${p + 2}" stroke="${C.red}" stroke-width="3"/><circle cx="${x - 6}" cy="${h / 2}" r="4.5" fill="${C.red}"/>`; }
+    } else if (s.kind === 'tank') {
+      o += house(8, 28) + `<path d="M44 ${h / 2 - 4}H${a}M44 ${h / 2}H${a}M44 ${h / 2 + 4}H${a}" stroke="${C.red}" stroke-width="1.6"/>`;
+      for (let x = 62; x < a - 8; x += 40) o += `<circle cx="${x}" cy="${h * .29}" r="6" fill="#fff" stroke="#12283a"/><circle cx="${x + 18}" cy="${h * .71}" r="6" fill="#fff" stroke="#12283a"/>`; o += rect(a * .55, p, 7, h - 2 * p, C.ochre);
+    } else if (s.kind === 'wood') {
+      o += house(8, 26); const n = Math.max(2, Math.round((a - 44) / 84)), cw = (a - 44) / n;
+      for (let i = 0; i < n; i++) { const x = 44 + i * cw; o += rect(x, p - 1, cw - 9, h - 2 * p + 2, '#8d5a2c'); for (let y = p + 1; y < h - p - 1; y += 4.4) o += `<path d="M${x + 1 + r() * 4} ${y + 1}H${x + cw - 11 - r() * 5}" stroke="${r() > .5 ? '#e2b06a' : '#c98d47'}" stroke-width="3"/>`; o += rect(x + cw * .28, p - 3, 2, h - 2 * p + 6, '#12283a') + rect(x + cw * .62, p - 3, 2, h - 2 * p + 6, '#12283a'); }
+    } else o += rect(w * .5, p, w * .16, h - 2 * p, '#fff', 'stroke="#12283a"') + `<circle cx="${w * .24}" cy="${h / 2}" r="${h * .22}" fill="none" stroke="#1f6a59" stroke-width="5" stroke-dasharray="3 1.5"/><path d="M${w * .4} ${h / 2}H6" stroke="#12283a" stroke-width="2"/>`;
+    return o;
+  }
+
+  /* ---- The board: berths down the quay, hours across the water ---- */
+  const small = () => innerWidth < 900;
+  const span = () => (small() ? [12, 20.4] : [10, 24]);
+  function draw() {
+    const el = $('board'), W = el.clientWidth, H = el.clientHeight, sm = small(), Q = sm ? 46 : innerWidth < 1101 ? 120 : 168, [a, z] = span(), top = 30;
+    const live = document.body.classList.contains('away'), lane = sm && !live ? 86 : (H - top) / 6, X = (h) => Q + (h - a) / (z - a) * (W - Q), Y = (b) => top + (b - 1) * lane;
+    const wave = (off, amp, k) => { let d = `M${Q} 0H${Q + off + Math.sin(k) * amp}`; for (let y = 0; y <= H; y += 40) d += `S${(Q + off + Math.sin(y / 97 + k) * amp + Math.sin(y / 41 + k * 2) * amp * .3).toFixed(0)} ${y + 20} ${(Q + off + Math.sin((y + 40) / 97 + k) * amp + Math.sin((y + 40) / 41 + k * 2) * amp * .3).toFixed(0)} ${y + 40}`; return `${d}H${Q}Z`; };
+    const w = W - Q; let o = `<rect width="${W}" height="${H}" fill="#e4f0f1"/>`;
+    [[.8, 60, 1, '#d5e9ed'], [.5, 54, 2.4, '#c6e1e8'], [.2, 36, .4, '#a5cfdd']].forEach(([f, amp, k, c]) => { o += `<path d="${wave(w * f, amp * (sm ? .4 : 1), k)}" fill="${c}" stroke="#6fa5b8" stroke-width="1"/>`; });
+    // compass rose, printed in magenta as on every chart
+    const cx = W - (sm ? 30 : 128), cy = sm ? 180 : top + lane * 2.55, R = sm ? 90 : 190; let rose = ''; for (let i = 0; i < 72; i++) { const t = i * Math.PI / 36, l = i % 6 ? (i % 2 ? 6 : 10) : 18; rose += `M${(cx + Math.cos(t) * R).toFixed(1)} ${(cy + Math.sin(t) * R).toFixed(1)}L${(cx + Math.cos(t) * (R - l)).toFixed(1)} ${(cy + Math.sin(t) * (R - l)).toFixed(1)}`; }
+    o += `<g fill="none" stroke="#b01068" stroke-width="1" opacity=".5"><path d="${rose}"/><circle cx="${cx}" cy="${cy}" r="${R}"/><circle cx="${cx}" cy="${cy}" r="${R * .72}"/><path d="M${cx} ${cy - R - 16}L${cx + 9} ${cy}L${cx} ${cy + R}L${cx - 9} ${cy}ZM${cx - R} ${cy}H${cx + R}"/></g>`;
+    const r = rnd(77), put = [], dry = (x, y) => put.some(([a, b]) => Math.abs(a - x) < 62 && Math.abs(b - y) < 30) || Math.abs(x - X(NOW)) < 24 || SHIPS.some((s) => x > X(s.from) - 26 && x < X(s.to) + 12 && Math.abs(y - (Y(s.berth) + lane * .52)) < lane * .5);
+    for (let i = 0; i < 300; i++) { const x = Q + 20 + r() * (w - 50), y = top + 18 + r() * (H - top - 26), f = (x - Q) / w; if (dry(x, y)) continue; put.push([x, y]); o += `<text class="snd" x="${x.toFixed(0)}" y="${y.toFixed(0)}">${Math.floor(3 + f * 15 + r() * 3)}<tspan dy="4" font-size="10">${Math.floor(r() * 9)}</tspan></text>`; }
+    for (let h = Math.ceil(a); h < z; h++) if (!sm || h % 2 === 0) o += `<path d="M${X(h)} ${top}V${H}" stroke="#3d5566" stroke-width="1" stroke-dasharray="1 6"/>${h > a && Math.abs(X(h) - X(NOW)) > 52 ? `<text class="hr halo" x="${X(h)}" y="20" text-anchor="middle">${h}:00</text>` : ''}`;
+    for (let b = 2; b < 7; b++) o += `<path d="M${Q} ${Y(b)}H${W}" stroke="#6fa5b8" stroke-width="1"/>`;
+    // ships
+    for (const s of SHIPS) {
+      if (s.from > z || s.to < a) continue; const x = X(s.from), sw = Math.min(X(s.to), W + 60) - x, h = Math.min(s.b, lane * .62), y = Y(s.berth) + lane * .42 - h / 2, bow = Math.min(sw * .3, h * 1.05), due = s.from > NOW, bad = s.clash && s.berth > 5;
+           o += `<g class="ship${on === s.id ? ' is-on' : ''}" data-ship="${s.id}" ${live ? `tabindex="0" role="button" aria-label="${s.name}, berth ${Math.round(s.berth)}, ${time(s.from)} to ${time(s.to)}${bad ? ', overlaps' : ''}"` : ''} transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path class="ring" d="${hull(sw + 12, h + 12, bow + 4)}" transform="translate(-6 -6)" fill="none" stroke="#b01068" stroke-width="3"/>
+        <path d="${hull(sw, h, bow)}" fill="#12283a" opacity=".16" transform="translate(4 7)"/><path d="${hull(sw, h, bow)}" fill="${due ? '#f7fafa' : C[s.c]}" stroke="${due ? C[s.c] : '#12283a'}" stroke-width="${due ? 2.5 : 1.5}" ${due ? 'stroke-dasharray="8 4"' : ''}/>${due ? '' : `<path d="${hull(sw - 8, h - 8, bow - 2)}" transform="translate(4 4)" fill="#f0e7cf"/>`}<g opacity="${due ? .42 : 1}">${cargo(s, sw, h, bow)}</g>
+        ${bad ? `<path d="M0 -8V${h + 8}M${X(18.4) - x} -8V${h + 8}" stroke="#b01068" stroke-width="2.5"/><rect x="0" y="-8" width="${X(18.4) - x}" height="${h + 16}" fill="#b01068" opacity=".28"/>` : ''}
+        <text class="nm halo" x="${bad ? X(18.4) - x + 8 : Math.max(2, Q + 8 - x)}" y="${h + 20}">${sm && W - x < 110 ? s.name.split(' ')[0] : s.name}${Math.min(X(s.to), W) - Math.max(x, Q) > (sm ? 170 : 190) ? `<tspan class="tm" dx="9" style="font:400 14px var(--prose);fill:#3d5566">${bad ? 'late, overlaps 50 min' : due ? `due ${time(s.from)}` : `leaves ${time(s.to)}`}</tspan>` : ''}</text></g>`;
+    }
+    // the quay
+    o += `<path d="M0 0H${Q}V${H}H0Z" fill="#ecd596"/><path d="M${Q - 9} 0H${Q}V${H}H${Q - 9}Z" fill="#d9bb6b"/><path d="M${Q} 0V${H}" stroke="#12283a" stroke-width="3"/>`;
+    for (let b = 1; b < 7; b++) { const y = Y(b), who = b === 4 && !live && !sm ? 'yours' : SHIPS.some((s) => Math.round(s.berth) === b && s.from < NOW && s.to > NOW) ? 'taken' : 'free now';
+      if (b > 1) o += `<path d="M0 ${y}H${Q - 9}" stroke="#b08f3c"/>`;
+      o += sm ? `<text x="17" y="${y + lane / 2 + 9}" font-size="26" text-anchor="middle">${b}</text>` : `<text x="${Q > 130 ? 28 : 16}" y="${y + lane / 2 + 15}" font-size="54" letter-spacing="-2">${b}</text><text class="tm" x="${Q > 130 ? 66 : 50}" y="${y + lane / 2 + 14}" style="fill:${b === 4 && !live ? '#860a4e' : '#3b3a22'};${b === 4 && !live ? 'font-weight:700' : ''}">${who}</text>`;
+      if (!sm) [.24, .76].forEach((f) => { o += `<circle cx="${Q - 4.5}" cy="${y + lane * f}" r="4.5" fill="#12283a"/>`; }); }
+    const nx = X(NOW); o += `<path d="M${nx} 26V${H}" stroke="#b01068" stroke-width="2.5"/><rect x="${nx - 27}" y="4" width="54" height="23" rx="2" fill="#b01068"/><text x="${nx}" y="21" text-anchor="middle" font-size="15" style="fill:#fff">14:20</text>`;
+    if (!sm && !live) { const hb = $('hull').getBoundingClientRect(), mb = el.getBoundingClientRect(), hx = hb.left - mb.left, ht = hb.top - mb.top; [[Y(3) + lane * .24, ht + 34], [Y(4) + lane * .24, ht + hb.height * .42], [Y(4) + lane * .76, ht + hb.height * .58], [Y(5) + lane * .76, ht + hb.height - 34]].forEach(([y1, y2]) => { o += `<path d="M${Q - 4} ${y1}Q${(Q + hx) / 2} ${Math.max(y1, y2) + 12} ${hx + 12} ${y2}" fill="none" stroke="#12283a" stroke-width="2.5"/>`; }); }
+    const had = document.activeElement?.dataset?.ship; el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" ${live ? 'role="group" aria-label="Berths and hours"' : 'role="img" aria-label="The port today: eight ships at six berths. Marten is late and overlaps Skerry Light at berth 6."'}>${o}</svg>`; if (had) el.querySelector(`[data-ship="${had}"]`)?.focus();
+    deck(); tide(Q, W, a, z);
+  }
+  function deck() {
+    const el = $('hull'), w = el.offsetWidth, h = el.offsetHeight, s = $('deck'); s.setAttribute('viewBox', `0 0 ${w} ${h}`); let o = '';
+    if (small()) { const b = 124, p = (i) => `M${i} ${b}C${i + 4} ${b * .5} ${w * .3} ${i + 14} ${w / 2} ${i}C${w * .7} ${i + 14} ${w - i - 4} ${b * .5} ${w - i} ${b}V${h - 12 - i}Q${w - i} ${h - i} ${w - 12 - i} ${h - i}H${12 + i}Q${i} ${h - i} ${i} ${h - 12 - i}Z`;
+      o = `<path d="${p(0)}" fill="#12283a"/><path d="${p(7)}" fill="#fff"/><g fill="none" stroke="#12283a" stroke-width="2"><path d="M${w / 2 - 44} 92H${w / 2 + 44}M${w / 2 - 30} 62L${w / 2 - 14} 84M${w / 2 + 30} 62L${w / 2 + 14} 84"/><circle cx="${w / 2}" cy="52" r="8" fill="#ecd596"/><rect x="${w / 2 - 17}" y="78" width="34" height="13" rx="6" fill="#b01068"/></g>`;
+    } else { const b = innerWidth < 1101 ? 120 : 160, y = h / 2;
+      o = `<path d="${hull(w, h, b)}" fill="#12283a"/><path d="${hull(w - 20, h - 18, b - 6)}" transform="translate(8 9)" fill="#fff"/><g fill="none" stroke="#12283a" stroke-width="2"><path d="M${w - b + 14} 30Q${w - b + 40} ${y} ${w - b + 14} ${h - 30}"/><path d="M${w - b + 64} ${y - 14}L${w - b * .36} ${y - 34}M${w - b + 64} ${y + 14}L${w - b * .36} ${y + 34}"/><circle cx="${w - 44}" cy="${y}" r="9" fill="#ecd596"/><rect x="${w - b + 46}" y="${y - 24}" width="18" height="48" rx="8" fill="#b01068"/><circle cx="${w - b + 32}" cy="${y - 62}" r="5" fill="#12283a"/><circle cx="${w - b + 32}" cy="${y + 62}" r="5" fill="#12283a"/></g><path d="M24 34V${h - 34}" stroke="#12283a" stroke-width="2"/><g fill="#12283a"><circle cx="17" cy="34" r="3.5"/><circle cx="17" cy="${h - 34}" r="3.5"/></g>`; }
+    s.innerHTML = o;
+  }
+  function tide(Q, W, a, z) {
+    const H = small() ? 72 : 86, X = (h) => Q + (h - a) / (z - a) * (W - Q), v = (h) => 2.75 + 1.85 * Math.cos((h - 15.17) / 6.25 * Math.PI), Y = (h) => H - 6 - v(h) * 12.5; let d = `M0 ${Y(a - Q / (W - Q) * (z - a))}`; for (let x = 0; x <= W + 8; x += 8) d += `L${x} ${Y(a + (x - Q) / (W - Q) * (z - a)).toFixed(1)}`;
+    const mark = (h, t, u) => (h < z ? `<circle cx="${X(h)}" cy="${Y(h)}" r="5" fill="#fff" stroke="#12283a" stroke-width="2.5"/><text text-anchor="middle" x="${X(h)}" y="${Y(h) + (u ? 25 : -17)}">${t}</text>` : '');
+    const y = Y(NOW); $('tide').innerHTML = `<svg width="${W}" height="260" aria-hidden="true"><path d="${d}V260H0Z" fill="#c6e1e8"/><path d="${d}" fill="none" stroke="#12283a" stroke-width="2.5"/><path d="M${X(NOW)} 0V${y}" stroke="#b01068" stroke-width="2.5"/>${mark(15.17, small() ? 'High water 4.6 m' : 'High water 4.6 m at 15:10', true)}${mark(21.42, 'Low water 0.9 m at 21:25')}</svg>`;
+  }
+
+  /* ---- The note on a ship, and the one thing an account is for ---- */
+  function slip(id) {
+    on = id; const s = SHIPS.find((x) => x.id === id), el = $('slip'); el.hidden = !s; draw(); if (!s) return; el.classList.toggle('up', s.berth > 3); const bad = s.clash && s.berth > 5;
+    el.innerHTML = `<h2>${s.name}</h2><button type="button" class="plainlink shut" data-shut>Close</button><dl><dt>Ship</dt><dd>${s.what}</dd><dt>From</dt><dd>${s.by}</dd><dt>Berth</dt><dd>${Math.round(s.berth)}, ${time(s.from)} to ${time(s.to)}</dd></dl>${bad ? `<p class="clash">Late. Overlaps Skerry Light by 50 minutes.</p><button type="button" class="btn btn--go" data-move>${who.in ? 'Move to berth 4' : 'Sign in to move her'}</button>` : s.clash ? '<p style="margin-top:12px"><b>Moved to berth 4.</b> The pilot has been told.</p>' : ''}`;
+  }
+  function move() {
+    const s = SHIPS.find((x) => x.id === 'marten'); if (still.matches) { s.berth = 4; slip('marten'); return; }
+    const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 900); s.berth = k === 1 ? 4 : 5.99 - 1.99 * (k * k * (3 - 2 * k)); if (k < 1) { draw(); requestAnimationFrame(step); } else slip('marten'); }; requestAnimationFrame(step);
+  }
+  $('board').addEventListener('click', (e) => { const s = e.target.closest('[data-ship]'); if (s && document.body.classList.contains('away')) slip(s.dataset.ship); });
+  $('board').addEventListener('keydown', (e) => { const s = e.target.closest('[data-ship]'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); slip(s.dataset.ship); } if (e.key === 'Escape') slip(null); });
+  $('slip').addEventListener('click', (e) => { if (e.target.closest('[data-shut]')) { const id = on; slip(null); document.querySelector(`[data-ship="${id}"]`)?.focus(); } if (e.target.closest('[data-move]')) { if (who.in) move(); else moor('To move Marten to berth 4.'); } });
+
+  /* ---- The door ---- */
+  function bar() {
+    $('end').innerHTML = who.in ? `<span>${esc(who.in)}</span><button type="button" class="plainlink" data-out>Sign out</button>` : document.body.classList.contains('away') ? '<button type="button" class="btn btn--go" data-in>Sign in</button>' : '';
+  }
+  function leave() { document.body.classList.remove('back'); document.body.classList.add('away'); $('hull').inert = true; bar(); draw(); }
+  function moor(reason) { document.body.classList.add('back'); document.body.classList.remove('away'); $('hull').inert = false; slip(null); bar(); form(true); if (reason) $('reason').textContent = reason; (($('email').value) ? $('password') : $('email')).focus({ preventScroll: true }); if (small()) scrollTo(0, 0); }
+  $('end').addEventListener('click', (e) => { if (e.target.closest('[data-in]')) moor(); if (e.target.closest('[data-out]')) { who.in = null; $('password').value = ''; moor('You are signed out. The board stays up for everyone.'); } });
+  $('look').onclick = () => { leave(); slip('marten'); document.querySelector('[data-in]').focus(); ui.say('The form has moved away. Choose a ship to read about it.'); };
+  function form(open) { $('form').hidden = !open; $('sent').hidden = open; }
+  const fail = (i, t) => { $(`${i.id}-e`).textContent = t; i.setAttribute('aria-invalid', true); i.focus({ preventScroll: !small() }); deck(); }, clear = (i) => { if (!i.hasAttribute('aria-invalid')) return; $(`${i.id}-e`).textContent = ''; i.removeAttribute('aria-invalid'); draw(); };
+  const address = () => { const i = $('email'), v = i.value = i.value.trim(); if (!v) { fail(i, 'Enter your work email.'); return null; } if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { fail(i, 'This needs an @ and an ending, like name@port.example.'); return null; } clear(i); return v; };
+  let tries = 0, rest = 0;
+  $('email').oninput = (e) => clear(e.target); $('password').oninput = (e) => clear(e.target);
+  $('show').onclick = (e) => { const p = $('password'), s = p.type === 'password'; p.type = s ? 'text' : 'password'; e.target.textContent = s ? 'Hide' : 'Show'; e.target.setAttribute('aria-pressed', s); };
+  const enter = (v) => { who.in = v.split('@')[0].split(/[._-]+/).filter(Boolean).map((x) => x[0].toUpperCase() + x.slice(1)).join(' '); leave(); setTimeout(() => { slip('marten'); document.querySelector('[data-out]').focus({ preventScroll: true }); }, still.matches ? 0 : 900); if (small()) scrollTo(0, 0); ui.say(`Signed in as ${who.in}. Berth 4 is free.`); };
+  const wrong = () => { const p = $('password'); p.value = ''; tries++; if (tries >= 5) { rest = 60; const g = $('go'); fail(p, 'Five tries did not match. Wait a minute, or use a link by email.'); g.setAttribute('aria-disabled', true); $('link').focus(); const t = setInterval(() => { g.textContent = `Again in 0:${String(--rest).padStart(2, '0')}`; if (rest <= 0) { clearInterval(t); tries = 0; g.textContent = 'Sign in'; g.removeAttribute('aria-disabled'); clear(p); } }, 1000); return; } fail(p, `That email and password do not match.${tries > 1 ? ` ${5 - tries} more ${tries === 4 ? 'try' : 'tries'}, then a short pause.` : ''}`); };
+  $('form').onsubmit = (e) => { e.preventDefault(); const g = $('go'), p = $('password'); if (g.hasAttribute('aria-busy') || rest > 0) return; const v = address(); if (!v) return; if (!p.value) { fail(p, 'Enter your password.'); return; }
+    g.setAttribute('aria-busy', true); g.textContent = 'Checking'; setTimeout(() => { g.removeAttribute('aria-busy'); g.textContent = 'Sign in'; if (p.value.length < 8) wrong(); else { tries = 0; enter(v); } }, 700); };
+  function sent(v, what) { form(false); $('sent').innerHTML = `<h2 tabindex="-1">Check your mail</h2><p>If <b>${esc(v)}</b> has an account, a link to ${what} is on its way. It works once, for 15 minutes.</p><p>Nothing after a minute? Look in junk mail.</p><div class="acts"><button type="button" class="btn btn--go" data-open>Open the link</button><button type="button" class="btn" data-back>Back</button></div>`; $('sent').firstChild.focus({ preventScroll: true }); draw(); $('sent').onclick = (e) => { if (e.target.closest('[data-open]')) enter(v); if (e.target.closest('[data-back]')) { form(true); draw(); $('email').focus(); } }; }
+  $('link').onclick = () => { const v = address(); if (v) sent(v, 'sign in'); }; $('forgot').onclick = () => { const v = address(); if (v) sent(v, 'choose a new password'); };
+  $('priv').onclick = () => $('why').showModal();
+  $('demo').onclick = () => { for (const [i, v] of [['email', 'ida.lund@kelling.example'], ['password', 'highwater']]) { $(i).value = v; $(i).dispatchEvent(new Event('input', { bubbles: true })); $(i).dispatchEvent(new Event('change', { bubbles: true })); } $('go').focus(); };
+
+  document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'default') return; $('email').value = 'ida.lund@kelling.example';
+    if (s === 'wrong') wrong(); if (s === 'sent') sent($('email').value, 'sign in'); if (s === 'looking') { leave(); slip('marten'); } if (s === 'signed-in') { still.matches || $('hull').style.setProperty('transition', 'none'); who.in = 'Ida Lund'; leave(); slip('marten'); } });
+  bar(); draw(); new ResizeObserver(() => draw()).observe($('board')); new ResizeObserver(() => draw()).observe($('hull').querySelector('.in')); document.fonts?.ready.then(draw);
+</script>
+</body>
+</html>

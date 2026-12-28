@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge-to-edge card on a phone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 1080px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8); align-items: start; }
+  .label { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 32px; margin-bottom: var(--sp-2); } .label .cap { margin: 0; }
+  .screen { border: 1px solid var(--line-press); border-radius: 12px; overflow: clip; background: var(--bg); } .phone { border-radius: 28px; }
+  /* The page in the frame looks at its own width, so both frames hold the same markup. */
+  .app { container: app / inline-size; } .in { padding: var(--sp-6); display: grid; gap: var(--sp-5); }
+  .in h2 { margin: 0; } .ui-card { overflow: clip; } .ui-card__head { min-height: 52px; padding-left: var(--sp-5); } .ui-list__row { padding-inline: var(--sp-5); } .ui-list__row > .ui-two { overflow: hidden; }
+  .pad { padding: var(--sp-4) var(--sp-5); } .pad p { margin: 0; }
+  @container app (max-width: 480px) {
+    .in { padding: var(--sp-5) var(--sp-4); }
+    .in.edge { padding-inline: 0; } .in.edge > h2 { padding-inline: var(--sp-4); }
+    .in.edge .ui-card { border-inline: 0; border-radius: 0; }
+    .ui-card__head { padding-left: var(--sp-4); } .ui-list__row, .pad { padding-inline: var(--sp-4); }
+  }
+  .alone { display: none; }
+  @media (max-width: 860px) {
+    .demo { padding: 0; } .pair { display: block; } .pair > section:first-child, .pair .cap { display: none; } .label { margin: 0; padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); background: var(--surface); }
+    .screen { border: 0; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Edge-to-edge card on a phone</h1>
+  <div class="pair">
+    <section aria-label="Wide screen"><div class="label"><h2 class="cap">Wide screen: a card with space around it</h2></div><div class="screen"><div class="app"><div class="in edge" data-page></div></div></div></section>
+    <section aria-label="Phone"><div class="label"><h2 class="cap" id="pc">Phone: edge to edge</h2><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="m"><span>Side margins</span></label></div><div class="screen phone"><div class="app"><div class="in edge" data-page id="ph"></div></div></div></section>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const rows = [['Shelving, 4 bays', 'INV-2051, 12 days late', '$2,090.00'], ['Pallet racking, second stage', 'INV-2050, due 6 January', '$2,200.00'], ['Trolleys', 'INV-2049, paid', '$318.40'], ['Safety signs', 'INV-2048, paid', '$96.00']];
+  document.querySelectorAll('[data-page]').forEach((p) => {
+    p.innerHTML = `<h2 class="ui-title">Harbour Supplies</h2>
+      <section class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">Contact</h3><button class="ui-btn ui-btn--sm" data-ui-copy="02 5550 0142" aria-label="Copy phone number">Copy</button></div><div class="pad"><p>Priya Raghunathan</p><p class="ui-muted ui-num">02 5550 0142</p></div></section>
+      <section class="ui-card"><div class="ui-card__head"><h3 class="ui-card__title">Invoices</h3></div><ul class="ui-list">${rows.map((r) => `<li><button class="ui-list__row" type="button" data-row><span class="ui-two"><span>${r[0]}</span><small>${r[1]}</small></span><span class="ui-list__end"><span class="ui-num">${r[2]}</span></span></button></li>`).join('')}</ul></section>`;
+    p.addEventListener('click', (ev) => { const r = ev.target.closest('[data-row]'); if (!r) return; const on = r.getAttribute('aria-current'); p.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current')); if (!on) r.setAttribute('aria-current', 'true'); });
+  });
+  const set = () => { $('ph').classList.toggle('edge', !$('m').checked); $('pc').textContent = $('m').checked ? 'Phone: with side margins' : 'Phone: edge to edge'; };
+  $('m').onchange = set; if (ui.state === 'with-margins') { $('m').checked = true; } set();
+</script>
+</body>
+</html>

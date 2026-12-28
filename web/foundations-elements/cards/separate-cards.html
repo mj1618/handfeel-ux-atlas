@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separate cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 720px; }
+  .stack { display: grid; gap: var(--sp-4); margin: 0; padding: 0; list-style: none; }
+  .item { display: grid; gap: var(--sp-3); padding: var(--sp-5); overflow-wrap: anywhere; } .item:focus { outline: 0; } .item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .item :is(h2, p) { margin: 0; } .item h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top { display: flex; justify-content: space-between; gap: var(--sp-4); align-items: start; } .top > div { min-width: 0; } .top > .ui-num { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .done { padding-block: var(--sp-3); display: flex; align-items: center; gap: var(--sp-3); } .done > span { flex: 1; min-width: 0; } .done .ui-icon { color: var(--good); flex: none; }
+  .head { margin: 0 0 var(--sp-4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .item { padding: var(--sp-4); } .done { padding-block: var(--sp-2); } .stack { gap: var(--sp-3); } .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-title head" id="h"></h1>
+  <ul class="stack" id="stack"></ul>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  let items = [
+    { no: 2051, who: 'Harbour Supplies', a: 2090, late: 12, note: 'Priya wrote on 22 December: “We paid this last week.”', first: 'Mark as paid', did: 'marked as paid', second: 'Send reminder' },
+    { no: 2047, who: 'Bellbird Dental', a: 740, late: 6, note: 'Two reminders sent. No answer yet.', first: 'Call 02 5550 0188', did: 'call noted for today', second: 'Mark as paid' },
+    { no: 2044, who: 'Bartholomew Fitzgerald-Nakamura and Partners Engineering Pty Ltd', a: 3120, late: 3, note: 'They ask for the purchase order number PO-7741 on the invoice.', first: 'Add number and send again', did: 'sent again with PO-7741', second: 'Mark as paid' },
+  ];
+  if (ui.state === 'many') items = Array.from({ length: 12 }, (_, i) => ({ ...items[i % 3], no: 2051 - i * 2, late: 12 - i, who: ['Harbour Supplies', 'Bellbird Dental', 'Coastal Vets', 'Northside Plumbing'][i % 4] }));
+  if (ui.state === 'all-done') items.forEach((x) => { x.done = x.did; });
+  const card = (x) => x.done ? `<li class="ui-card item done" tabindex="-1" data-no="${x.no}">${ui.icon('check-circle')}<span>${e(x.who)}, INV-${x.no}: ${e(x.done)}</span><button class="ui-btn ui-btn--sm" data-undo>Undo</button></li>`
+    : `<li class="ui-card item" tabindex="-1" data-no="${x.no}"><div class="top"><div><h2>${e(x.who)}</h2><p class="ui-muted"><span class="ui-num">INV-${x.no}</span>, ${x.late} ${x.late === 1 ? 'day' : 'days'} late</p></div><span class="ui-num">${ui.money(x.a)}</span></div><p>${e(x.note)}</p><div class="acts"><button class="ui-btn" data-do="0">${e(x.first)}</button><button class="ui-btn ui-btn--ghost" data-do="1">${e(x.second)}</button></div></li>`;
+  const count = () => { const n = items.filter((x) => !x.done).length; $('h').textContent = n ? `${n} late ${n === 1 ? 'invoice' : 'invoices'}` : 'No late invoices left'; };
+  $('stack').innerHTML = items.map(card).join(''); count();
+  $('stack').addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const li = b.closest('li'), x = items.find((i) => i.no === +li.dataset.no);
+    x.done = 'undo' in b.dataset ? '' : b.dataset.do === '0' ? x.did : x.second === 'Send reminder' ? 'reminder sent' : 'marked as paid';
+    const t = document.createElement('template'); t.innerHTML = card(x); const now = t.content.firstChild; li.replaceWith(now); ui.settle(now); now.focus(); count(); ui.say(x.done ? `${x.who}: ${x.done}` : 'Undone');
+  });
+</script>
+</body>
+</html>

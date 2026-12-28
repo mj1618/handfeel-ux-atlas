@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Running: drop 07, open until Thursday</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The page is a public pool seen from above. It starts on the deck and gets deeper with every section. */
+  :root {
+    --ink: #071019; --tile: #f3f7f2; --red: #ee2f1b; --sun: #ffd814; --night: #051a40;
+    --sign: "DIN Alternate", "Bahnschrift", "D-DIN", "DIN 2014", "Roboto Condensed", "Oswald", "Liberation Sans Narrow", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --x: clamp(16px, 3.1vw, 56px); --huge: clamp(48px, 8vw, 124px);
+  }
+  html { scroll-behavior: smooth; background: var(--night); }
+  body { margin: 0; overflow-x: clip; background: var(--night); color: var(--ink); font: 700 19px/1.36 var(--sign); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; min-width: 0; } ol, ul { list-style: none; }
+  h2 { font: 700 var(--huge)/.86 var(--sign); text-transform: uppercase; letter-spacing: -.035em; text-wrap: balance; }
+  h3 { font: 700 clamp(28px, 2.7vw, 40px)/.95 var(--sign); text-transform: uppercase; letter-spacing: -.02em; }
+  p { text-wrap: pretty; } a { color: inherit; } svg { display: block; }
+  :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; border-radius: 0; box-shadow: 0 0 0 3px #fff; } [tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .skip { position: absolute; left: 16px; top: -90px; z-index: 9; background: var(--ink); color: #fff; padding: 12px 18px; } .skip:focus { top: 10px; }
+
+  .btn { font: 700 21px/1.1 var(--sign); text-transform: uppercase; letter-spacing: -.01em; color: #fff; background: var(--ink); border: 0; border-radius: 0; min-height: 60px; padding: 14px 24px; display: inline-flex; align-items: center; justify-content: space-between; gap: 26px; text-align: left; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: #fff; color: var(--ink); } .btn.sun { background: var(--sun); color: var(--ink); } .btn.sun:hover { background: #fff; }
+
+  /* the deck */
+  .deck { position: relative; z-index: 3; background: var(--tile); background-image: linear-gradient(#d3dcd6 1px, transparent 1px), linear-gradient(90deg, #d3dcd6 1px, transparent 1px); background-size: 32px 32px; padding: 0 var(--x); display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; box-shadow: 0 7px 0 #fff, 0 12px 0 #a9bdbb, 0 30px 26px rgb(0 60 80 / .4); }
+  .deck a, .deck button { font: 700 19px/1 var(--sign); text-transform: uppercase; color: inherit; background: none; border: 0; padding: 0; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
+  .deck nav { display: flex; gap: clamp(18px, 3vw, 44px); } .deck nav a:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  .deck .mark { font-size: 25px; letter-spacing: -.03em; gap: 10px; } .deck .mark svg { width: 34px; height: 34px; } .deck .bagb { background: var(--ink); color: #fff; padding: 0 16px; } .deck .bagb:hover { background: var(--red); color: var(--ink); }
+
+  /* the water */
+  .pool { position: relative; isolation: isolate; overflow-x: clip; background: linear-gradient(180deg, #86e2e2 0, #55cfdc 9%, #2fb3d3 24%, #2a9fcd 38%, #1669ad 52%, #0e4c93 66%, #0a3573 80%, #051a40 95%); }
+  .pool::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(rgb(255 255 255 / .22) 1.5px, transparent 1.5px), linear-gradient(90deg, rgb(255 255 255 / .22) 1.5px, transparent 1.5px); background-size: 32px 32px; mask-image: linear-gradient(#000, rgb(0 0 0 / .35)); }
+  .light { position: absolute; inset: 0; z-index: -1; pointer-events: none; mask-image: linear-gradient(#000 0, rgb(0 0 0 / .75) 25%, rgb(0 0 0 / .12) 62%, transparent 80%); background-size: 620px 620px; }
+  section, .deepest { position: relative; padding: clamp(116px, 12.4vw, 200px) var(--x) 0; }
+  .mark-m { position: absolute; right: 0; top: clamp(24px, 2.6vw, 44px); background: var(--tile); color: var(--ink); font: 700 clamp(24px, 2.6vw, 38px)/1 var(--sign); padding: 13px var(--x) 13px 16px; box-shadow: 0 0 0 3px rgb(255 255 255 / .4); } .mark-m small { display: block; font-size: 16px; line-height: 1; margin-bottom: 4px; text-transform: uppercase; }
+  .cloth { overflow: visible; }
+
+  .hero { padding-top: 38px; min-height: calc(max(100svh, 660px) - 64px); display: flex; flex-direction: column; justify-content: space-between; gap: 26px; }
+  .mosaic { width: 100%; height: auto; overflow: visible; } .hero .short { display: none; }
+  .hero .float { position: absolute; width: min(37vw, 78vh); right: 18vw; top: -78px; transform: rotate(-101deg); filter: drop-shadow(-30px -14px 10px rgb(0 70 100 / .5)); pointer-events: none; }
+  .hero .row { display: grid; grid-template-columns: 5fr 4fr auto; gap: 20px 48px; align-items: end; padding-bottom: 34px; } .hero .row p { max-width: 24em; } .hero .row b { display: block; font-size: 28px; line-height: 1.02; text-transform: uppercase; letter-spacing: -.02em; }
+
+  /* the lanes */
+  .lanes { padding-inline: 0; } .lanes .head { padding: 0 var(--x); display: grid; grid-template-columns: 8fr 4fr; gap: 20px 48px; align-items: end; } .lanes .head p { padding-right: 90px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 60px; position: relative; }
+  .rope { position: absolute; top: -30px; bottom: -70px; width: 20px; margin-left: -10px; z-index: 0; filter: drop-shadow(14px 18px 5px rgb(0 60 100 / .38)); background: radial-gradient(ellipse 10px 9px at 50% 50%, #ff6a54 0 20%, var(--red) 60%, #a81c0e 97%, transparent) 0 0 / 20px 80px, radial-gradient(ellipse 10px 9px at 50% 50%, #ff6a54 0 20%, var(--red) 60%, #a81c0e 97%, transparent) 0 20px / 20px 80px, radial-gradient(ellipse 10px 9px at 50% 50%, #fff 0 50%, #b9cdd0 97%, transparent) 0 40px / 20px 80px, radial-gradient(ellipse 10px 9px at 50% 50%, #fff 0 50%, #b9cdd0 97%, transparent) 0 60px / 20px 80px; }
+  .rope:nth-of-type(1) { left: 33.333%; } .rope:nth-of-type(2) { left: 66.667%; }
+  .piece { padding: 0 clamp(22px, 2.9vw, 52px) 76px; display: flex; flex-direction: column; } .piece:nth-child(3n+2) { translate: 0 64px; }
+  .piece .art { margin: 0 -8% 14px; transform: rotate(var(--r)); transition: transform .6s cubic-bezier(.2, 1.4, .4, 1); filter: drop-shadow(26px 40px 11px rgb(0 60 100 / .4)); } .piece:hover .art { transform: rotate(calc(var(--r) * -.6)) translateY(-8px); }
+  .piece .art svg { width: 100%; height: auto; } .piece .tt { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; } .piece .tt span { font-size: 28px; }
+  .piece p { margin: 8px 0 14px; max-width: 22em; } .sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sizes button { font: 700 19px/1 var(--sign); min-width: 52px; min-height: 52px; padding: 0 12px; border: 0; border-radius: 0; background: var(--tile); color: var(--ink); cursor: pointer; } .sizes button:hover { background: var(--ink); color: #fff; } .sizes button[disabled] { background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--ink) calc(50% - 1.5px) calc(50% + 1.5px), transparent calc(50% + 1.5px)), rgb(255 255 255 / .28); color: var(--ink); cursor: not-allowed; }
+  .left { font-size: 17px; margin-top: 10px; }
+  .no { background: var(--red); color: var(--ink); padding: 10px 14px; margin-top: 10px; font-size: 19px; }
+
+  /* the board */
+  .board { background: var(--tile); border: clamp(8px, 1vw, 16px) solid #0b4aa2; outline: 3px solid #fff; padding: clamp(24px, 3.4vw, 56px); position: relative; margin-top: 20px; box-shadow: 40px 60px 30px rgb(0 40 90 / .35); transform: rotate(-.7deg); }
+  .board::before { content: ""; position: absolute; inset: 9px; pointer-events: none; background: radial-gradient(circle 7px, #9fb0b6 0 40%, #5a6d76 60% 95%, transparent) 0 0 / 16px 16px no-repeat, radial-gradient(circle 7px, #9fb0b6 0 40%, #5a6d76 60% 95%, transparent) 100% 0 / 16px 16px no-repeat, radial-gradient(circle 7px, #9fb0b6 0 40%, #5a6d76 60% 95%, transparent) 0 100% / 16px 16px no-repeat, radial-gradient(circle 7px, #9fb0b6 0 40%, #5a6d76 60% 95%, transparent) 100% 100% / 16px 16px no-repeat; }
+  .board h2 { color: #0b4aa2; } .board ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px clamp(24px, 3vw, 52px); margin-top: 38px; }
+  .board li svg { width: min(100%, 250px); height: auto; margin-bottom: 14px; } .board li p { margin-top: 6px; max-width: 21em; }
+
+  /* size */
+  .deep { color: #fff; } .deep :focus-visible { outline-color: var(--sun); box-shadow: none; }
+  .size .in { display: grid; grid-template-columns: 5fr 7fr; gap: 30px clamp(30px, 5vw, 90px); align-items: center; } .size .pick { display: flex; gap: 6px; margin: 30px 0 22px; } .size .pick label { cursor: pointer; } .size .pick input { position: absolute; opacity: 0; }
+  .size .pick span { display: grid; place-items: center; min-width: 68px; height: 68px; font-size: 26px; box-shadow: inset 0 0 0 3px #fff; } .size .pick input:checked + span { background: #fff; color: var(--ink); } .size .pick input:focus-visible + span { outline: 4px solid var(--sun); outline-offset: 3px; }
+  .size output { display: block; font-size: clamp(28px, 2.9vw, 44px); line-height: 1.04; text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 18px; } .size .fig svg { width: 100%; height: auto; overflow: visible; } .size .fig text { font: 700 19px var(--sign); fill: #fff; }
+
+  /* lockers */
+  .lockers ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 50px calc(var(--x) * -1) 0; background: #02142f; padding: 12px; }
+  .door { background: var(--c); color: var(--ink); min-height: 440px; padding: 24px clamp(16px, 1.7vw, 28px) 26px; display: flex; flex-direction: column; box-shadow: inset 0 0 0 2px rgb(0 0 0 / .35), inset 7px 7px 0 rgb(255 255 255 / .28), inset -7px -7px 0 rgb(0 0 0 / .13); position: relative; }
+  .door .n { font-size: 62px; line-height: .8; letter-spacing: -.04em; } .door .vent { height: 66px; margin: 22px 0 26px; background: repeating-linear-gradient(180deg, rgb(0 0 0 / .72) 0 6px, rgb(255 255 255 / .35) 6px 8px, transparent 8px 22px); }
+  .door blockquote { background: #f6efda; padding: 14px 15px 15px; font-size: 21px; line-height: 1.18; margin-right: 22px; transform: rotate(var(--r)); box-shadow: 0 3px 5px rgb(0 0 0 / .3); clip-path: polygon(0 2%, 2% 0, 98% 1%, 100% 3%, 99% 50%, 100% 98%, 97% 100%, 3% 99%, 0 97%, 1% 45%); } .door .who { margin-top: auto; padding-top: 24px; font-size: 17px; padding-right: 44px; } .door .lock { position: absolute; right: 16px; bottom: 26px; width: 38px; }
+
+  .times .in { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(30px, 5vw, 90px); } .times dl { border-top: 4px solid #fff; } .times dl div { display: grid; grid-template-columns: 9em 1fr; gap: 2px 24px; padding: 17px 0; border-bottom: 2px solid #6f95cc; } .times dt { font-size: 25px; line-height: 1.1; text-transform: uppercase; }
+
+  .deepest { padding-bottom: 28px; } .deepest .mosaic { margin-bottom: 40px; } .deepest .two { display: flex; justify-content: space-between; align-items: end; gap: 28px 60px; flex-wrap: wrap; } .deepest .two p { max-width: 25em; font-size: 23px; line-height: 1.25; }
+  .drain { width: 190px; margin: 90px auto 60px; } .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 34px; border-top: 4px solid #fff; padding-top: 14px; } .foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; } .foot a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; } .foot span { display: inline-flex; align-items: center; min-height: 44px; }
+
+
+  /* the bag */
+  dialog.bag { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(540px, 100vw); max-width: none; height: 100dvh; max-height: none; border: 0; padding: 0; color: var(--ink); background: var(--tile); overflow: auto; overscroll-behavior: contain; } dialog.bag::backdrop { background: rgb(5 26 64 / .72); }
+  dialog.bag[open] { animation: in .32s cubic-bezier(.2, .9, .3, 1); } @keyframes in { from { transform: translateX(100%); } }
+  .bag .pad { padding: 18px clamp(16px, 5vw, 32px) 32px; } .bag .bar { display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px; } .bag h2 { font-size: 68px; } .bag .x { font: 700 19px/1 var(--sign); text-transform: uppercase; background: none; border: 0; min-height: 44px; min-width: 44px; padding: 0; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; cursor: pointer; color: inherit; }
+  .bag li { display: grid; grid-template-columns: 78px 1fr auto; gap: 0 14px; align-items: center; background: #46c3da; margin-bottom: 6px; padding: 8px 14px 8px 8px; } .bag li svg { width: 78px; height: 78px; } .bag li b { display: block; font-size: 23px; line-height: 1.05; text-transform: uppercase; } .bag .r { text-align: right; } .bag .r .x { font-size: 17px; }
+  .bag .sum { display: flex; justify-content: space-between; font-size: 27px; padding: 10px 0 0; } .field { margin-top: 16px; display: grid; gap: 5px; } .field input { font: 700 22px/1.2 var(--sign); color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 0; min-height: 56px; padding: 8px 12px; width: 100%; } .field input[aria-invalid="true"] { background: #ffe3de; border-color: #c31f0d; } .field .hint { font-size: 17px; } .field .err { font-size: 18px; background: var(--red); padding: 7px 12px; justify-self: start; }
+  .bag form .btn { width: 100%; margin: 22px 0 12px; } .bag form .btn:hover { background: #0b4aa2; color: #fff; }
+  .band { background: var(--sun); margin: 26px calc(clamp(16px, 5vw, 32px) * -1); padding: 24px clamp(16px, 5vw, 32px) 26px 74px; position: relative; } .band::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 30px; background: radial-gradient(circle 9px, var(--ink) 95%, transparent) 0 6px / 30px 42px; } .band .big { font-size: 74px; line-height: .85; letter-spacing: -.04em; display: block; } .bars { height: 46px; margin-top: 16px; background: repeating-linear-gradient(90deg, var(--ink) 0 3px, transparent 3px 7px, var(--ink) 7px 13px, transparent 13px 16px, var(--ink) 16px 18px, transparent 18px 25px); }
+
+  @media (prefers-reduced-motion: no-preference) { .hero .float { animation: drop 1.5s cubic-bezier(.2, .9, .3, 1) both; } @keyframes drop { from { translate: 130px -90px; rotate: 16deg; } } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+  @media (max-width: 1040px) { .hero .row { grid-template-columns: 1fr auto; } .hero .row > :nth-child(2) { grid-row: 2; } .size .in, .times .in { grid-template-columns: 1fr; } .lockers ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) {
+    .deck nav a { display: none; } .deck .mark { font-size: 22px; }
+    .hero { padding-top: 30px; } .hero .short { display: block; } .hero .long { display: none; } .hero .float { width: 50vw; right: -7vw; top: -14px; transform: rotate(-101deg); } .hero .row { grid-template-columns: 1fr; padding-bottom: 28px; } .hero .row > :nth-child(2) { grid-row: auto; } .hero .btn { width: 100%; }
+    .lanes .head { grid-template-columns: 1fr; } .lanes .head p { padding: 0; } .mark-m { top: 26px; } .grid { grid-template-columns: 1fr; margin-top: 30px; } .rope:nth-of-type(1) { left: 14px; bottom: 0; } .rope:nth-of-type(2) { display: none; }
+    .piece { padding: 0 var(--x) 64px 44px; } .piece:nth-child(3n+2) { translate: none; } .piece .art { width: 88%; margin: 0 auto 14px; }
+    .board { margin: 40px -6px 0; } .board ul { grid-template-columns: 1fr; gap: 30px; } .board li { display: grid; grid-template-columns: 116px 1fr; gap: 0 18px; align-items: start; } .board li svg { width: 116px; grid-row: 1 / 3; } .board h3 { align-self: end; }
+    .lockers ul { grid-template-columns: 1fr; } .door { min-height: 0; } .door .vent { margin: 16px 0 20px; } .door blockquote { font-size: 23px; } .times dl div { grid-template-columns: 1fr; } .deepest .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#drop">Skip to the drop</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="cloth" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".0062 .0085" numOctaves="3" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="13" xChannelSelector="R" yChannelSelector="G" result="g"/>
+    <feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="a"/><feGaussianBlur in="a" stdDeviation="13" result="puff"/>
+    <feComposite in="puff" in2="n" operator="arithmetic" k1=".62" k2=".4" k3="0" k4="0" result="hgt"/>
+    <feDiffuseLighting in="hgt" surfaceScale="30" diffuseConstant="1.2" lighting-color="#fff" result="lit"><feDistantLight azimuth="236" elevation="56"/></feDiffuseLighting>
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="1" seed="3" result="w"/><feColorMatrix in="w" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .24 0 0 0 -.07" result="weave"/>
+    <feComposite in="g" in2="lit" operator="arithmetic" k1=".74" k2=".27" k3="0" k4="0" result="c"/><feComposite in="weave" in2="g" operator="in" result="wv"/><feMerge result="mm"><feMergeNode in="c"/><feMergeNode in="wv"/></feMerge><feComposite in="mm" in2="g" operator="in"/>
+  </filter>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+  <pattern id="rib" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1.5 0V7" stroke="#000" stroke-opacity=".34" stroke-width="2"/></pattern>
+</defs></svg>
+
+<header class="deck">
+  <a class="mark" href="#drop" aria-label="No Running, home"><svg viewBox="0 0 200 200" aria-hidden="true" data-pic="run"></svg>No Running</a>
+  <nav aria-label="Main"><a href="#drop">The drop</a><a href="#rules">Rules</a><a href="#size">Sizes</a><a href="#times">Post and returns</a><button class="bagb" type="button" data-bag>Bag <span data-count>&nbsp;0</span></button></nav>
+</header>
+
+<div class="pool" id="pool"><div class="light" aria-hidden="true"></div>
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div><h1 class="vh" id="h1">No Running. Clothes for standing around.</h1>
+    <svg class="mosaic long" aria-hidden="true" data-words="NO|RUNNING"></svg><svg class="mosaic short" aria-hidden="true" data-words="NO|RUN|NING"></svg></div>
+  <svg class="float cloth" viewBox="0 0 600 600" role="img" aria-label="A red hooded sweatshirt floating in the pool" data-art="hood"></svg>
+  <div class="row"><p><b>Clothes for standing around.</b> Never sportswear, since 2016.</p><p>Drop 07, The Shallow End. Six pieces, 140 of each. The gate closes Thursday at 7 pm.</p><a class="btn" href="#drop">See the drop</a></div>
+</section>
+
+<section class="lanes" id="drop" aria-labelledby="drop-h">
+  <div class="mark-m"><small>Shallow</small>0.9 m</div>
+  <div class="head"><h2 id="drop-h">Six things floating</h2><p>Press your size and it is in the bag. A line through a size means gone, for good.</p></div>
+  <div class="grid"><i class="rope" aria-hidden="true"></i><i class="rope" aria-hidden="true"></i></div>
+</section>
+
+<section id="rules" aria-labelledby="rules-h">
+  <div class="mark-m"><small>Chest</small>1.4 m</div>
+  <div class="board"><h2 id="rules-h">Pool rules</h2><ul>
+    <li><svg viewBox="0 0 200 200" aria-hidden="true" data-pic="run"></svg><h3>No running</h3><p>A drop stays open four days. Nobody has to be fast, and bots have to queue like you.</p></li>
+    <li><svg viewBox="0 0 200 200" aria-hidden="true" data-pic="bomb"></svg><h3>No bombing</h3><p>Two of a piece each. Big splashes leave nothing for the others.</p></li>
+    <li><svg viewBox="0 0 200 200" aria-hidden="true" data-pic="dive"></svg><h3>No diving in</h3><p>Look at the size chart first. Everything is cut wide on purpose.</p></li>
+    <li><svg viewBox="0 0 200 200" aria-hidden="true" data-pic="push"></svg><h3>No pushing</h3><p>No countdown clocks. The number left is the number left. We count them by hand at noon.</p></li>
+    <li><svg viewBox="0 0 200 200" aria-hidden="true" data-pic="cry"></svg><h3>No crying</h3><p>30 days to send it back, and we pay the post. Worn once is fine. Wet is not.</p></li>
+    <li><svg viewBox="0 0 200 200" aria-hidden="true" data-pic="shower"></svg><h3>Shower first</h3><p>Wash it cold and hang it up. The red runs for two washes, then never again.</p></li>
+  </ul></div>
+</section>
+
+<section class="size deep" id="size" aria-labelledby="size-h">
+  <div class="mark-m"><small>Chin</small>1.6 m</div>
+  <div class="in"><div><h2 id="size-h">How wide is wide?</h2><fieldset class="pick" style="border:0;padding:0;margin-inline:0"><legend class="vh">Size</legend></fieldset><output aria-live="polite" id="fit"></output><p>That is the House Rules tee, laid flat. The hood is 3 cm wider all round. Between two sizes, take the smaller one.</p></div>
+  <div class="fig"><svg viewBox="0 0 700 600" role="img" aria-label="The tee drawn in all four sizes, one inside the other, with the chosen size filled in" id="fig"></svg></div></div>
+</section>
+
+<section class="lockers deep" aria-labelledby="lock-h">
+  <div class="mark-m"><small>Over your head</small>2.2 m</div>
+  <h2 id="lock-h">Left in the lockers</h2>
+  <ul>
+    <li class="door" style="--c:#ffd814;--r:-2deg"><span class="n">107</span><div class="vent"></div><blockquote>Wore the hood to three pools. Swam in none of them.</blockquote><p class="who">Dario, has not run since school</p></li>
+    <li class="door" style="--c:#5fd0dd;--r:1.5deg"><span class="n">108</span><div class="vent"></div><blockquote>My nan said it looks like a sign. I said it is a sign.</blockquote><p class="who">Precious, House Rules tee, size M</p></li>
+    <li class="door" style="--c:#ff6a54;--r:-1deg"><span class="n">109</span><div class="vent"></div><blockquote>Got there on day three and they still had mine. Who does that?</blockquote><p class="who">Kit, Lane short, size XL</p></li>
+    <li class="door" style="--c:#f3f7f2;--r:2deg"><span class="n">110</span><div class="vent"></div><blockquote>Four years, one hood. The red is better now than it was.</blockquote><p class="who">Oluwaseun, drop 02</p></li>
+  </ul>
+</section>
+
+<section class="times deep" id="times" aria-labelledby="times-h">
+  <div class="mark-m"><small>Dark</small>3.0 m</div>
+  <div class="in"><h2 id="times-h">Post and returns</h2><dl>
+    <div><dt>Out the door</dt><dd>The next working day. This drop leaves from Tuesday 29 December.</dd></div>
+    <div><dt>Post</dt><dd>$9 in Australia, free from $150. Two to five days, with a text when it is close.</dd></div>
+    <div><dt>Coming back</dt><dd>30 days, free label in the parcel. Money back within three days of it landing.</dd></div>
+    <div><dt>The shop</dt><dd>The old ticket booth, 88 Baths Lane, Footscray. Thursday to Sunday, noon to 6 pm.</dd></div>
+  </dl></div>
+</section>
+</main>
+
+<footer class="deepest deep">
+  <div class="mark-m"><small>Deep end</small>3.8 m</div>
+  <h2 class="vh">Last one out</h2><svg class="mosaic" aria-hidden="true" data-words="LAST|ONE|OUT" data-pale></svg>
+  <div class="two"><p>The gate closes Thursday 31 December at 7 pm. What is left goes to the lifeguards, and drop 08 opens in February.</p><a class="btn sun" href="#drop">Swim back up to the drop</a></div>
+  <svg class="drain" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  <div class="foot"><span>No Running, 88 Baths Lane, Footscray</span><a href="mailto:lifeguard@norunning.example">lifeguard@norunning.example</a><a href="#times">Post and returns</a><a href="#size">Sizes</a></div>
+</footer>
+</div>
+<dialog class="bag" id="bag" aria-labelledby="bag-h"><div class="pad" id="bag-in"></div></dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], usd = (n) => '$' + n;
+/* ---------- Letters laid in tiles ---------- */
+const ABC = { N: '11...11 111..11 1111.11 1111111 11.1111 11..111 11...11 11...11 11...11', O: '.1111. 111111 11..11 11..11 11..11 11..11 11..11 111111 .1111.', R: '11111. 111111 11..11 11..11 111111 11111. 11.11. 11..11 11..11', U: '11..11 11..11 11..11 11..11 11..11 11..11 11..11 111111 .1111.', I: '11 11 11 11 11 11 11 11 11', G: '.1111. 111111 11..11 11.... 11.111 11.111 11..11 111111 .1111.', L: '11.... 11.... 11.... 11.... 11.... 11.... 11.... 111111 111111', A: '.1111. 111111 11..11 11..11 111111 111111 11..11 11..11 11..11', S: '.1111. 111111 11..11 111... .1111. ...111 11..11 111111 .1111.', T: '111111 111111 ..11.. ..11.. ..11.. ..11.. ..11.. ..11.. ..11..', E: '111111 111111 11.... 11111. 11111. 11.... 11.... 111111 111111' };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+/* water bends straight lines: every corner is moved a little, tiles stay crisp */
+const bend = (x, y) => `${(x + 3.4 * Math.sin(y / 31 + x / 210) + 2 * Math.sin(y / 13 + x / 90)).toFixed(1)} ${(y + 3 * Math.sin(x / 47 + y / 120)).toFixed(1)}`;
+$$('[data-words]').forEach((svg) => {
+  const inline = 'pale' in svg.dataset && innerWidth > 760, words = inline ? [svg.dataset.words.replace(/\|/g, ' ')] : svg.dataset.words.split('|'), T = 20, tones = 'pale' in svg.dataset ? ['#cfeaf2', '#e8f6f6', '#b5dbe9', '#f6fbf8'] : ['#0a1626', '#0d2034', '#081019', '#143049'];
+  let out = '', max = 0, y = 0;
+  for (const w of words) { let x = 0; for (const ch of w) { if (ch === ' ') { x += 3; continue; } const rows = ABC[ch].split(' '); rows.forEach((r, j) => [...r].forEach((c, i) => { if (c === '1') out += `<path d="M${bend((x + i) * T + 1, (y + j) * T + 1)}L${bend((x + i) * T + 19, (y + j) * T + 1)}L${bend((x + i) * T + 19, (y + j) * T + 19)}L${bend((x + i) * T + 1, (y + j) * T + 19)}Z" fill="${tones[Math.floor(rnd() * 4)]}"/>` + (rnd() > .62 ? `<path d="M${bend((x + i) * T + 4, (y + j) * T + 5)}L${bend((x + i) * T + 13, (y + j) * T + 5)}" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>` : ''); })); x += rows[0].length + 1; } max = Math.max(max, x - 1); y += 10; }
+  svg.setAttribute('viewBox', `0 0 ${max * T} ${(y - 1) * T}`); svg.innerHTML = out;
+});
+/* light on the floor of a pool, drawn once and tiled */
+$('.light').style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="620" height="620"><filter id="f" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="turbulence" baseFrequency=".0113 .0145" numOctaves="2" seed="8" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -7 0 0 0 .92"/><feGaussianBlur stdDeviation=".9"/></filter><rect width="620" height="620" filter="url(#f)"/></svg>')}")`;
+
+/* ---------- Signs ---------- */
+const man = 'fill="none" stroke="#071019" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"', wave = (y) => `<path d="M28 ${y}q12-11 24 0t24 0t24 0t24 0t24 0t24 0" fill="none" stroke="#0b7fc0" stroke-width="9" stroke-linecap="round"/>`;
+const PIC = {
+  run: `<circle cx="122" cy="46" r="14" fill="#071019"/><g ${man}><path d="M110 72L92 112L122 128L112 164"/><path d="M92 112L78 138L44 140"/><path d="M110 74L78 76L62 98M112 76L134 98L158 90"/></g>`,
+  bomb: `<circle cx="112" cy="50" r="14" fill="#071019"/><g ${man}><path d="M96 70C76 78 74 104 88 114L126 92L130 122"/><path d="M98 76L130 100"/></g>${wave(160)}<g stroke="#0b7fc0" stroke-width="8" stroke-linecap="round"><path d="M58 138L44 116M142 138L158 116M100 142V132"/></g>`,
+  dive: `<circle cx="70" cy="92" r="14" fill="#071019"/><g ${man}><path d="M98 90L124 58L164 50M124 58L146 78L168 74M98 90L78 138M104 94L92 140"/></g>${wave(162)}`,
+  push: `<circle cx="66" cy="48" r="13" fill="#071019"/><circle cx="142" cy="60" r="13" fill="#071019"/><g ${man} stroke-width="14"><path d="M62 74L58 114L76 158M58 114L38 156M64 80L104 86"/><path d="M130 82L122 120L148 142L168 134M124 118L118 152M130 86L158 78"/></g>`,
+  cry: `<circle cx="100" cy="76" r="34" fill="none" stroke="#071019" stroke-width="13"/><path d="M86 94q14-14 28 0M86 70h4M110 70h4" ${man} stroke-width="8"/><g fill="#0b7fc0"><path d="M54 98q-15 22 0 26q15-4 0-26ZM146 98q-15 22 0 26q15-4 0-26ZM46 136q-15 22 0 26q15-4 0-26ZM154 136q-15 22 0 26q15-4 0-26Z"/></g><path d="M66 160c8-24 60-24 68 0" ${man}/>`,
+  shower: `<circle cx="112" cy="70" r="14" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M112 98V130L104 166M112 130L124 166M112 100L92 122M112 100L134 120"/><path d="M52 166V34H104" stroke-width="9"/></g><path d="M92 34h38l8 13H84Z" fill="#fff"/><g stroke="#bfe6ff" stroke-width="6" stroke-linecap="round"><path d="M82 60l-4 16M146 60l4 16M76 92l-3 14M152 92l3 14"/></g>`
+};
+$$('[data-pic]').forEach((s) => { const k = s.dataset.pic; s.innerHTML = k === 'shower' ? `<circle cx="100" cy="100" r="96" fill="#0b4aa2"/>${PIC[k]}` : `<circle cx="100" cy="100" r="88" fill="#fff"/>${PIC[k]}<circle cx="100" cy="100" r="88" fill="none" stroke="#ee2f1b" stroke-width="15"/><path d="M38 38L162 162" stroke="#ee2f1b" stroke-width="15"/>`; });
+
+/* ---------- The clothes: flat shapes, folds in the seams, one cloth filter over the lot ---------- */
+const fold = (d, w = 14, o = .34) => `<path d="${d}" fill="none" stroke="#000" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round" filter="url(#soft)"/>`, seam = (d, c = '#000', o = .4) => `<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="2.4"/>`, both = (s) => s + `<g transform="matrix(-1 0 0 1 600 0)">${s}</g>`;
+const word = (t, x, y, s, f, more = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-weight="700" style="font-family:var(--sign);letter-spacing:-.03em" ${more}>${t}</text>`;
+const TEE = 'M222 96C190 104 150 118 128 134C100 160 70 214 52 262C48 272 52 278 62 282L128 312C138 316 144 312 148 304L164 268C168 360 166 450 162 520C162 530 168 536 178 537C260 544 340 544 422 537C432 536 438 530 438 520C434 450 432 360 436 268L452 304C456 312 462 316 472 312L538 282C548 278 552 272 548 262C530 214 500 160 472 134C450 118 410 104 378 96C360 126 330 134 300 134C270 134 240 126 222 96Z';
+const ART = {
+  hood: () => { const c = '#f0341f'; return both(`<path d="M300 128H218C180 140 140 158 118 186C92 240 58 340 34 432C30 446 36 452 48 456L96 470C108 473 114 468 118 456C132 408 148 360 162 326C166 400 164 470 160 536C160 548 166 554 178 555C220 559 260 560 301 560Z" fill="${c}"/><path d="M38 414L126 440L118 460C113 472 106 473 96 470L48 456C36 452 30 446 34 432Z" fill="#b92213"/><path d="M38 414L126 440L118 460C113 472 106 473 96 470L48 456C36 452 30 446 34 432Z" fill="url(#rib)"/><path d="M161 508C205 513 250 515 301 515V560C260 560 220 559 178 555C166 554 160 548 160 536Z" fill="#b92213"/><path d="M161 508C205 513 250 515 301 515V560C260 560 220 559 178 555C166 554 160 548 160 536Z" fill="url(#rib)"/>${fold('M164 318C178 270 172 226 158 190', 10, .4)}${fold('M166 330C196 320 214 330 236 352', 16)}${fold('M84 300C104 306 118 320 124 340', 12, .3)}${fold('M178 480C196 440 192 410 200 380', 14, .26)}${seam('M216 134C190 170 176 230 164 322')}`)
+    + `<path d="M214 142C190 92 222 34 300 28C378 34 410 92 386 142C368 178 330 194 300 196C270 194 232 178 214 142Z" fill="#d92a17"/><path d="M243 128C236 92 258 66 300 63C342 66 364 92 357 128C346 152 322 166 300 170C278 166 254 152 243 128Z" fill="#6d0f07"/>${fold('M250 90C268 74 332 74 350 90', 12, .5)}${seam('M300 28V64')}${seam('M236 132C226 88 252 58 300 55C348 58 374 88 364 132C352 160 322 176 300 180C278 176 248 160 236 132Z')}
+      <path d="M224 398H376L412 474L406 508H194L188 474Z" fill="${c}"/>${fold('M194 512C260 518 340 518 406 512', 10, .4)}${seam('M224 398H376L412 474M224 398L188 474', '#000', .55)}${seam('M230 404H370L403 474M230 404L197 474', '#fff', .5)}
+      ${word('OFF', 300, 290, 96, '#fff')}${word('DUTY', 300, 362, 84, '#fff')}<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M272 168C266 194 274 212 268 236"/><path d="M328 168C336 190 324 206 334 226"/></g><path d="M268 232v14M334 222v14" stroke="#ddd" stroke-width="12" stroke-linecap="round"/>`; },
+  tee: () => `<path d="M222 96C240 82 360 82 378 96C360 130 240 130 222 96Z" fill="#a9b6b5"/><path d="${TEE}" fill="#f7faf5"/>${both(fold('M168 270C196 262 214 272 236 296', 16, .3) + fold('M96 210C120 226 140 246 150 276', 12, .22) + fold('M176 500C196 470 190 430 204 404', 14, .2) + seam('M150 128C154 180 160 220 165 268', '#000', .3) + seam('M58 268L146 306', '#000', .3))}${seam('M214 100C240 140 270 146 300 146C330 146 360 140 386 100', '#000', .34)}${seam('M164 520C260 528 340 528 436 520', '#000', .3)}
+    <g transform="translate(210 176) scale(.9)"><circle cx="100" cy="100" r="88" fill="#fff"/>${PIC.run}<circle cx="100" cy="100" r="88" fill="none" stroke="#ee2f1b" stroke-width="17"/><path d="M38 38L162 162" stroke="#ee2f1b" stroke-width="17"/></g>${word('WALK', 300, 432, 74, '#071019')}`,
+  short: () => { const d = 'M170 120H430C438 120 442 126 443 134C460 250 486 360 506 462C508 474 502 480 490 482L336 500C326 501 320 496 318 486L300 290L282 486C280 496 274 501 264 500L110 482C98 480 92 474 94 462C114 360 140 250 157 134C158 126 162 120 170 120Z', side = 'M186 164C176 250 156 360 134 478'; return `<path d="${d}" fill="#17202c"/>${both(`<path d="${side}" fill="none" stroke="#f6f8f4" stroke-width="30"/><path d="${side}" fill="none" stroke="#ee2f1b" stroke-width="30" stroke-dasharray="27 27"/><path d="${side}" fill="none" stroke="#071019" stroke-width="30" stroke-dasharray="3 24"/>` + fold('M290 300C262 316 236 320 214 350', 16, .6) + fold('M260 480C250 430 262 390 256 350', 14, .5) + seam('M112 464L280 482', '#fff', .35))}<path d="M160 118H440L445 166H155Z" fill="#0b1119"/><path d="M160 118H440L445 166H155Z" fill="url(#rib)" opacity=".9"/>${seam('M300 166V292', '#fff', .3)}<path d="M284 150C276 190 262 206 268 236M316 150C326 184 336 196 328 226" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>${word('140', 384, 440, 60, '#fff', 'transform="rotate(-6 384 440)"')}`; },
+  cap: () => `<path d="M118 330C92 384 104 436 150 452C240 482 380 482 470 452C516 436 528 384 502 330C400 366 220 366 118 330Z" fill="#0c3f94"/>${seam('M116 372C122 408 136 428 160 436C246 464 374 464 460 436C484 428 498 408 504 372', '#fff', .4)}${seam('M112 356C116 398 130 418 156 426C244 454 376 454 464 426C490 418 504 398 508 356', '#fff', .3)}<path d="M124 338C114 206 200 122 310 122C420 122 506 206 496 338C400 368 220 368 124 338Z" fill="#1356bd"/>${fold('M130 340C230 368 390 368 490 340', 12, .55)}${seam('M310 124C308 200 308 290 310 360', '#000', .5)}${seam('M306 124C230 170 196 250 192 354M314 124C390 170 424 250 428 354', '#000', .42)}<ellipse cx="310" cy="121" rx="17" ry="9" fill="#0c3f94"/><g fill="#0a2f70"><circle cx="258" cy="190" r="5"/><circle cx="362" cy="190" r="5"/></g>${word('3.8 M', 310, 312, 92, '#ffd814')}`,
+  towel: () => `<path d="M128 44C240 34 372 52 476 40C482 190 470 380 480 556C360 566 240 550 124 560C132 380 120 200 128 44Z" fill="#f7faf5"/><path d="M127 96C240 86 372 104 477 92V150C372 162 240 144 127 154ZM125 460C240 450 360 466 477 456V512C360 522 240 506 125 516Z" fill="#ee2f1b"/><path d="M286 196H318V416H286ZM222 196H382V226H222Z" fill="#071019"/><path d="M222 386H382V416H222Z" fill="#071019"/>${word('4', 174, 336, 104, '#0b7fc0')}${word('4', 432, 336, 104, '#0b7fc0')}${fold('M130 300C220 280 300 330 474 296', 18, .22)}${fold('M200 50C190 200 214 380 190 556', 16, .16)}<path d="M126 562q6 14 0 22M144 562q4 14 0 22M162 562q6 14 0 22M180 562q4 14 0 22M200 561q6 14 0 22M220 561q4 14 0 22M240 560q6 14 0 22M260 560q4 14 0 22M280 560q6 14 0 22M300 560q4 14 0 22M320 560q6 14 0 22M340 560q4 14 0 22M360 560q6 14 0 22M380 560q4 14 0 22M400 560q6 14 0 22M420 559q4 14 0 22M440 559q6 14 0 22M460 558q4 14 0 22M476 556q6 14 0 22" stroke="#e9efe8" stroke-width="5" fill="none"/>`,
+  slide: () => { const one = (t, tr) => `<g transform="${tr}"><path d="M70 40C116 30 148 78 146 150C145 210 130 250 134 320C138 390 116 430 78 430C40 430 20 390 24 320C28 250 4 210 6 140C8 84 32 46 70 40Z" fill="#e0b800"/><path d="M71 54C108 48 134 88 132 150C131 210 118 250 121 320C124 380 106 416 78 416C50 416 34 380 37 320C40 250 18 210 20 142C22 92 42 58 71 54Z" fill="#ffd814"/><g stroke="#c39e00" stroke-width="5" stroke-linecap="round"><path d="M50 326h56M48 344h60M49 362h58M53 380h50"/></g>${fold('M4 232C50 250 110 250 150 228', 14, .5)}<path d="M-4 120C40 92 112 92 156 116C162 150 160 190 154 226C108 248 48 250 2 230C-6 190 -8 156 -4 120Z" fill="#141d28"/>${seam('M4 128C44 102 110 102 149 124M10 222C52 240 106 238 147 218', '#fff', .5)}<g transform="translate(76 196)">${word(t, 0, 0, 74, '#fff')}</g></g>`; return one('NO', 'translate(112 70) rotate(-9 75 230)') + one('RUN', 'translate(334 92) rotate(8 75 230)'); }
+};
+const pic = (k) => `<g filter="url(#cloth)">${ART[k]()}</g>`;
+$('[data-art]').innerHTML = pic('hood');
+
+const PIECES = [
+  { id: 'hood', name: 'Lifeguard hood', price: 165, r: 4, left: 61, text: '480 gram cotton, double at the hood. Red all the way through.', sizes: ['S', 'M', 'L', 'XL'], gone: ['S'] },
+  { id: 'tee', name: 'House Rules tee', price: 70, r: -5, left: 88, text: 'The sign from our own wall, printed thick enough to feel.', sizes: ['S', 'M', 'L', 'XL'], gone: [] },
+  { id: 'short', name: 'Lane short', price: 95, r: 6, left: 34, text: 'Dry in twenty minutes. Lane rope down both sides.', sizes: ['S', 'M', 'L', 'XL'], gone: ['M', 'L'] },
+  { id: 'cap', name: 'Deep End cap', price: 60, r: -7, left: 102, text: 'Six panels and a stiff brim. Stitched depth on the front.', sizes: ['One size'], gone: [] },
+  { id: 'towel', name: 'Lane 4 towel', price: 85, r: 5, left: 47, text: '90 by 170 cm, heavy loop. Big enough to change behind.', sizes: ['One size'], gone: [] },
+  { id: 'slide', name: 'Wet floor slides', price: 55, r: -3, left: 19, text: 'Left foot, right foot, clear instructions.', sizes: ['38', '40', '42', '44'], gone: ['40'] }
+];
+const by = (id) => PIECES.find((p) => p.id === id);
+$('.grid').insertAdjacentHTML('beforeend', `<ul style="display:contents">${PIECES.map((p) => `<li class="piece" data-id="${p.id}"><div class="art" style="--r:${p.r}deg"><svg class="cloth" viewBox="0 0 600 600" aria-hidden="true">${pic(p.id)}</svg></div><div class="tt"><h3>${p.name}</h3><span>${usd(p.price)}</span></div><p>${p.text}</p><div class="sizes" role="group" aria-label="${p.name}, add a size to the bag">${p.sizes.map((s) => `<button type="button" data-size="${s}" ${p.gone.includes(s) ? `disabled aria-label="${s}, gone"` : `aria-label="Add ${p.name}, ${s}"`}>${s}</button>`).join('')}</div><p class="left">${p.left} of 140 left</p><p class="no" role="alert" hidden></p></li>`).join('')}</ul>`);
+
+/* ---------- Sizes ---------- */
+const FIT = { S: [57, 70, .8], M: [61, 73, .88], L: [65, 76, .96], XL: [69, 79, 1.04] };
+$('.pick').insertAdjacentHTML('beforeend', Object.keys(FIT).map((s) => `<label><input type="radio" name="fit" value="${s}" ${s === 'L' ? 'checked' : ''}><span>${s}</span></label>`).join(''));
+const fit = (s) => {
+  const [c, l, k] = FIT[s], at = (q) => `translate(${330 - 300 * q} ${12 + 90 * (1 - q)}) scale(${q})`, L = 330 - 138 * k, R = 330 + 138 * k, top = 12 + 90 * (1 - k) + 96 * k, bot = 12 + 90 * (1 - k) + 540 * k;
+  $('#fit').textContent = `${s}: chest ${c}\u00a0cm, length ${l}\u00a0cm`;
+  $('#fig').innerHTML = `<g transform="${at(k)}"><g filter="url(#cloth)"><path d="M222 96C240 82 360 82 378 96C360 130 240 130 222 96Z" fill="#9fb1b4"/><path d="${TEE}" fill="#f7faf5"/>${both(fold('M168 270C196 262 214 272 236 296', 16, .3))}</g></g>` + Object.entries(FIT).filter(([n]) => n !== s).map(([, v]) => `<path d="${TEE}" transform="${at(v[2])}" fill="none" stroke="${v[2] < k ? '#0e4c93' : '#fff'}" stroke-width="2.5" stroke-dasharray="7 7" vector-effect="non-scaling-stroke"/>`).join('')
+    + `<g stroke="#ee2f1b" stroke-width="5"><path d="M${L} 330H${R}M${L} 316v28M${R} 316v28"/></g><rect x="284" y="306" width="92" height="46" fill="#ee2f1b"/><text x="330" y="338" text-anchor="middle" style="font-size:27px;fill:#071019">${c} cm</text><g stroke="#ffd814" stroke-width="5"><path d="M640 ${top}V${bot}M626 ${top}h28M626 ${bot}h28"/></g><rect x="596" y="306" width="92" height="46" fill="#ffd814"/><text x="642" y="338" text-anchor="middle" style="font-size:27px;fill:#071019">${l} cm</text>`;
+};
+$('.pick').addEventListener('change', (e) => fit(e.target.value)); fit('L');
+
+$$('.door').forEach((d) => d.insertAdjacentHTML('beforeend', '<svg class="lock" viewBox="0 0 40 56" aria-hidden="true"><path d="M10 26V15a10 10 0 0 1 20 0v11" fill="none" stroke="#6c7a80" stroke-width="6"/><rect x="3" y="24" width="34" height="29" rx="4" fill="#071019"/><circle cx="20" cy="36" r="4" fill="#ffd814"/><path d="M20 38v8" stroke="#ffd814" stroke-width="3"/></svg>'));
+$('.drain').innerHTML = '<circle cx="100" cy="100" r="98" fill="#8fa9c6"/><circle cx="100" cy="100" r="86" fill="#c9d8e6"/>' + [30, 50, 70].map((r, k) => Array.from({ length: [8, 14, 20][k] }, (_, i, a = i / [8, 14, 20][k] * Math.PI * 2) => `<circle cx="${100 + r * Math.cos(a)}" cy="${100 + r * Math.sin(a)}" r="6.5" fill="#030d22"/>`).join('')).join('') + '<circle cx="100" cy="100" r="9" fill="#5f7a99"/><path d="M94 94l12 12" stroke="#22364f" stroke-width="3"/>';
+
+/* ---------- The bag ---------- */
+const dlg = document.getElementById('bag'), inn = document.getElementById('bag-in'), form = { email: '', mobile: '', postcode: '' };
+let bag = [], errors = {}, ordered = false, opener = null;
+const total = () => bag.reduce((s, b) => s + by(b.id).price, 0), post = () => (total() >= 150 ? 0 : 9);
+const paint = () => {
+  $$('[data-count]').forEach((n) => { n.innerHTML = '&nbsp;' + (ordered ? 0 : bag.length); });
+  const bar = (t) => `<div class="bar"><h2 id="bag-h" tabindex="-1">${t}</h2><button class="x" type="button" data-close>Close</button></div>`;
+  if (ordered) { inn.innerHTML = `${bar('You’re in')}<p>It leaves the booth on Tuesday 29 December. We text ${ui.escape(form.mobile)} when it is close to ${ui.escape(form.postcode)}.</p><div class="band"><span>Your number, keep it on</span><span class="big">4471</span><p>${bag.map((b) => by(b.id).name + ', ' + b.size).join('<br>')}</p><div class="bars" aria-hidden="true"></div></div><p>We sent ${ui.escape(form.email)} a link to pay ${usd(total() + post())}. It works until the gate closes on Thursday at 7 pm.</p><p style="margin-top:22px"><button class="btn" type="button" data-again>Back to the pool</button></p>`; return; }
+  if (!bag.length) { inn.innerHTML = `${bar('Bag')}<p>Empty, like a pool in July. Press a size and it lands here.</p><p style="margin-top:22px"><button class="btn" type="button" data-close>See the drop</button></p>`; return; }
+  const field = (k, l, h, a) => `<div class="field"><label for="f-${k}">${l}</label><input id="f-${k}" name="${k}" value="${ui.escape(form[k])}" ${a} aria-describedby="h-${k}" ${errors[k] ? 'aria-invalid="true"' : ''}><span id="h-${k}" class="${errors[k] ? 'err' : 'hint'}">${errors[k] || h}</span></div>`;
+  inn.innerHTML = `${bar('Bag')}<ul>${bag.map((b, i) => `<li><svg class="cloth" viewBox="0 0 600 600" aria-hidden="true">${pic(b.id)}</svg><span><b>${by(b.id).name}</b>${b.size}</span><span class="r">${usd(by(b.id).price)}<br><button class="x" type="button" data-out="${i}" aria-label="Remove ${by(b.id).name}, ${b.size}">Remove</button></span></li>`).join('')}</ul><p class="sum"><span>${post() ? 'With $9 post' : 'Post is free'}</span><span>${usd(total() + post())}</span></p>
+    <form novalidate>${field('email', 'Email', 'For the link to pay.', 'type="email" autocomplete="email"')}${field('mobile', 'Mobile', 'One text, when the parcel is close.', 'type="tel" autocomplete="tel"')}${field('postcode', 'Postcode', 'Australia only, sorry.', 'inputmode="numeric" maxlength="4" autocomplete="postal-code"')}<button class="btn" type="submit"><span>Get them out of the water</span><span>${usd(total() + post())}</span></button><p class="hint">You pay by link. Nothing is charged now.</p></form>`;
+};
+const openBag = (from) => { opener = from || opener; if (ordered) { ordered = false; bag = []; } paint(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; $('#bag-h').focus(); };
+const add = (id, size, from) => {
+  if (ordered) { ordered = false; bag = []; }
+  $$('.no').forEach((n) => { n.hidden = true; });
+  if (bag.filter((b) => b.id === id).length >= 2) { const n = $(`[data-id="${id}"] .no`); n.hidden = false; n.textContent = 'No bombing. You already have two of these, and two is the rule.'; return; }
+  bag.push({ id, size }); errors = {}; openBag(from);
+};
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); let b;
+  if ((b = q('[data-size]'))) add(b.closest('.piece').dataset.id, b.dataset.size, b); else if ((b = q('[data-bag]'))) openBag(b);
+  else if (q('[data-close]') || e.target === dlg) dlg.close(); else if ((b = q('[data-out]'))) { const o = bag.splice(+b.dataset.out, 1)[0]; paint(); $('#bag-h').focus(); ui.say(by(o.id).name + ' removed'); }
+  else if (q('[data-again]')) { dlg.close(); ordered = false; bag = []; paint(); }
+});
+dlg.addEventListener('close', () => { if (opener && opener.isConnected) opener.focus(); });
+inn.addEventListener('input', (e) => { if (e.target.name in form) form[e.target.name] = e.target.value; });
+const order = () => {
+  errors = {}; for (const k in form) form[k] = form[k].trim();
+  if (!/^\S+@\S+\.\S+$/.test(form.email)) errors.email = form.email ? 'That email is missing a piece. Like name@place.com.' : 'We need an email for the link.';
+  if (form.mobile.replace(/\D/g, '').length < 10) errors.mobile = form.mobile ? 'Too short. A mobile has ten digits.' : 'We need a mobile for the text.';
+  if (!/^\d{4}$/.test(form.postcode)) errors.postcode = 'Four digits.';
+  const f = Object.keys(errors)[0]; ordered = !f; paint(); if (f) document.getElementById('f-' + f).focus(); else { dlg.scrollTop = 0; $('#bag-h').focus(); }
+};
+inn.addEventListener('submit', (e) => { e.preventDefault(); order(); });
+paint();
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state; if (dlg.open) dlg.close(); bag = []; ordered = false; errors = {}; Object.assign(form, { email: '', mobile: '', postcode: '' });
+  const two = [{ id: 'hood', size: 'L' }, { id: 'slide', size: '42' }];
+  if (s === 'order-error') { bag = two; Object.assign(form, { email: 'teo@example.com', mobile: '0491 57', postcode: '30' }); openBag($('[data-bag]')); order(); }
+  else if (s === 'ordered') { bag = two; Object.assign(form, { email: 'teo@example.com', mobile: '0491 570 156', postcode: '3011' }); openBag($('[data-bag]')); order(); }
+  else if (s === 'limit') { bag = [{ id: 'tee', size: 'M' }, { id: 'tee', size: 'L' }]; paint(); add('tee', 'L'); $('[data-id="tee"]').scrollIntoView({ behavior: 'instant', block: 'center' }); } else paint();
+}));
+</script>
+</body>
+</html>

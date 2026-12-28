@@ -80,6 +80,7 @@ The same page. The fields of the open part start at the left edge instead of und
 - phone: The same page works as it is. For paying, hand over to the phone’s own payment sheet, which is already a folded summary with Change.
 - tablet: With room at the side, keep the answers or the order in a second column that stays in sight. See [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md) in Form layouts: A summary beside the form shows price and date changing as you answer.
 - car: Do not. Offer the last answers again as one button (“Same as last time”), and leave the rest for the phone.
+- Equivalent to [Vertical stepper with descriptions](https://mj1618.github.io/handfeel-ui-library/index/types/step-indicators/vertical-steps-with-text.md) in Step indicators and steppers: Steps in a column with a line of text each. Done steps show what you answered.
 
 ## Also consider
 
@@ -89,7 +90,6 @@ The same page. The fields of the open part start at the left edge instead of und
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md) in Form layouts: All fields stand one below the other, with the button at the end.
 - Alternative to [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
 - Alternative to [Accordion with value summary](https://mj1618.github.io/handfeel-ui-library/index/types/accordions/heading-with-an-answer.md) in Accordions and show more: Each closed row shows its current value; open it to change that value.
-- Alternative to [Pre-visit check-in form](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
 
 ## Tested by agents, not by people
 

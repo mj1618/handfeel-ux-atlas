@@ -1,0 +1,896 @@
+{
+  "id": "experiments-rollouts",
+  "name": "A/B tests and feature rollouts",
+  "section": "marketing",
+  "job": "Show a change to some people first, compare, then give it to everybody or take it back.",
+  "summary": "A/B test setup and results, staged rollout, feature flags with rules, email test, flag list.",
+  "usefulness": 42,
+  "aka": [
+    "ab testing",
+    "split test",
+    "experiment",
+    "feature flag",
+    "feature toggle",
+    "feature switch",
+    "staged rollout",
+    "percentage rollout",
+    "gradual release",
+    "canary release",
+    "kill switch",
+    "targeting rules",
+    "multivariate test",
+    "email split test",
+    "holdout"
+  ],
+  "tags": [
+    "testing",
+    "release",
+    "flags",
+    "statistics",
+    "audience"
+  ],
+  "decide": [
+    {
+      "if": "Somebody wants to know which of two versions works better",
+      "use": "ab-test-setup",
+      "because": "Versions, shares, goal and length stand on one page, with what the test can show before it starts."
+    },
+    {
+      "if": "A test is running or over, and somebody has to decide",
+      "use": "ab-test-results",
+      "because": "It opens with the answer in words, so nobody reads a lead as a win."
+    },
+    {
+      "if": "The change is already decided, and you only want to release it safely",
+      "use": "staged-rollout",
+      "because": "A few people meet a fault, not everybody, and one button takes it back."
+    },
+    {
+      "if": "Certain customers, countries or plans should get a feature and others not",
+      "use": "feature-flag-rules",
+      "because": "Rules in order say who gets what, and you can try any person before you save."
+    },
+    {
+      "if": "You send one email to a long list",
+      "use": "email-test-winner",
+      "because": "A small part of the list tests it, and most people get the better version the same day."
+    },
+    {
+      "if": "There are more than about ten flags or tests",
+      "use": "feature-flag-list",
+      "because": "It shows what is on for whom, and brings up the ones that can go."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Question it answers",
+      "Who gets the change",
+      "Ends with",
+      "Skill needed",
+      "Work to build"
+    ],
+    "rows": {
+      "ab-test-setup": [
+        "Which version is better?",
+        "Random shares, side by side",
+        "A result after set weeks",
+        "Some: goal and length",
+        "Medium"
+      ],
+      "ab-test-results": [
+        "Is it decided yet?",
+        "Already set",
+        "A decision",
+        "Low: read one sentence",
+        "High: honest statistics"
+      ],
+      "staged-rollout": [
+        "Is it safe for everybody?",
+        "Random share that grows",
+        "100%, or taken back",
+        "Low: one button",
+        "High: live figures, limits"
+      ],
+      "feature-flag-rules": [
+        "Who should get it?",
+        "People who fit a rule",
+        "Nothing: stays until changed",
+        "High: conditions, order",
+        "High: rules, tester, review"
+      ],
+      "email-test-winner": [
+        "Which email for the rest?",
+        "10 to 50% test it",
+        "Winner sent by itself",
+        "Low",
+        "Medium"
+      ],
+      "feature-flag-list": [
+        "What is on now?",
+        "Shown for every flag",
+        "Old flags removed",
+        "Low",
+        "Low"
+      ]
+    }
+  },
+  "smallVariations": [
+    "Two, three or four versions in one test. Each extra version needs more people",
+    "Changing the subject, the sender or the picture in an email test",
+    "Shares that shift towards the leader while the test runs (a bandit)",
+    "Three, four or six rollout steps, and hours or days between them",
+    "Result as a range, a chance to win, or both. Keep the sentence on top",
+    "Results split by phone and computer, marked as less certain",
+    "Production and staging as tabs, a menu, or side by side",
+    "A kept-out group that gets nothing new, to measure many changes together",
+    "Approval by a second person before a flag changes in production"
+  ],
+  "pitfalls": [
+    "Calling a winner because it is ahead today. Say \"too early\" until the planned end, and hide the numbers behind a press.",
+    "Showing a chance or a p-value without saying what to do. Start with one sentence and one button.",
+    "Starting a test that is too small to show anything. Say before the start what difference it can show.",
+    "Reporting a result when the groups came out uneven. A 50/50 test with 5,300 and 6,000 people is broken, not decided.",
+    "Choosing people again at every step. Whoever got the new version keeps it as the share grows.",
+    "A rollback that asks questions. It is one press, works at once, and can be undone.",
+    "Rules where the order matters and the page does not say so. Say that the first match decides, and mark rules nobody can reach.",
+    "Percentages without people. \"10%\" means little, \"430 of 4,464 a week\" can be judged.",
+    "Saving a flag to production by accident. Name the place on the button and list the changes in words.",
+    "Flags that stay for years. Give each an owner and a day to look at it again.",
+    "Choosing the best email by opens. Some mail apps open every message by themselves."
+  ],
+  "usedIn": [
+    "analytics-screen",
+    "settings-pages",
+    "shop-orders-screen",
+    "campaigns"
+  ],
+  "goesWith": [
+    "rule-builders",
+    "campaigns",
+    "trend-charts",
+    "approvals",
+    "change-history",
+    "confirmations",
+    "alert-watch"
+  ],
+  "sources": [
+    {
+      "title": "Create an A/B Test",
+      "url": "https://mailchimp.com/help/create-ab-tests/",
+      "product": "Mailchimp",
+      "publisher": "Mailchimp",
+      "howUsed": "A slider for the share of recipients, at least 10%, a summary with the number of people per version, winner by opens, clicks, revenue or by hand after a set time, then the winner goes to the rest. Basis for email-test-winner and the shares in ab-test-setup.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Creating feature flags",
+      "url": "https://posthog.com/docs/feature-flags/creating-feature-flags",
+      "product": "PostHog",
+      "publisher": "PostHog",
+      "howUsed": "Condition sets with property filters and their own rollout percentage, several variants with shares, and an option to stop at the first match. Basis for feature-flag-rules.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Turning flags on and off",
+      "url": "https://launchdarkly.com/docs/home/flags/toggle",
+      "product": "LaunchDarkly",
+      "publisher": "LaunchDarkly",
+      "howUsed": "A switch per environment with Review and save, and what everybody gets while it is off. Basis for the switch and the review in feature-flag-rules.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Guarded rollouts",
+      "url": "https://launchdarkly.com/docs/home/releases/guarded-rollouts",
+      "product": "LaunchDarkly",
+      "publisher": "LaunchDarkly",
+      "howUsed": "Traffic grows in steps while chosen metrics are watched, each step needs a minimum number of people, and a regression can roll the release back by itself. Basis for the limits in staged-rollout.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Release app updates with staged rollouts",
+      "url": "https://support.google.com/googleplay/android-developer/answer/6346149?hl=en",
+      "product": "Google Play Console",
+      "publisher": "Google Play Console",
+      "howUsed": "A percentage of random users that only grows by hand, and the same group kept for the next release. Basis for the hand-pressed steps in staged-rollout.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Experiment results",
+      "url": "https://docs.growthbook.io/app/experiment-results",
+      "product": "GrowthBook",
+      "publisher": "GrowthBook",
+      "howUsed": "Chance to win with clear, lost and inconclusive ranges, plus a check for uneven groups that comes before any decision. Basis for the verdicts in ab-test-results.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "How to read experiment results",
+      "url": "https://docs.statsig.com/experiments/interpreting-results/read-results",
+      "product": "Statsig",
+      "publisher": "Statsig",
+      "howUsed": "Primary and secondary metrics with a difference and an interval, green, red or grey when it is not clear. Basis for the range plot.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Analyzing experiment results",
+      "url": "https://posthog.com/docs/experiments/analyzing-results",
+      "product": "PostHog",
+      "publisher": "PostHog",
+      "howUsed": "People per version checked against the planned split, and an interval bar per metric against the baseline. Basis for the range plot and the uneven split state.",
+      "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "Technical debt",
+      "url": "https://docs.getunleash.io/concepts/technical-debt",
+      "product": "Unleash",
+      "publisher": "Unleash",
+      "howUsed": "Flags become potentially stale after their expected lifetime and can be marked stale one by one or together. Basis for the clean-up part of feature-flag-list.",
+      "accessed": "2026-12-28",
+      "verified": true
+    }
+  ],
+  "variants": [
+    {
+      "id": "ab-test-setup",
+      "name": "A/B test setup",
+      "usefulness": 42,
+      "idea": "Set two versions, their shares, what decides and how long, with the test in words beside it.",
+      "bestFor": "Testing a page, price, offer or feature when you can wait one to four weeks for an answer.",
+      "avoidWhen": "Fewer than about 1,000 people a week see it, or the change goes live whatever the result.",
+      "tradeoffs": {
+        "gains": [
+          "Everything that decides the test is on one page",
+          "People see how many shoppers each version gets",
+          "Says before the start what difference the test can show"
+        ],
+        "costs": [
+          "Needs a known starting figure and weekly traffic to calculate with",
+          "A long page on a phone",
+          "Nothing can be changed once it runs"
+        ]
+      },
+      "seenIn": [
+        "PostHog",
+        "Mailchimp",
+        "GrowthBook"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title, \"Draft\" and one line about the purpose",
+          "Versions side by side: letter, small picture, name, share in %, number of people. A is always what people see now",
+          "Who takes part: a slider from 10 to 100% with people a week under it",
+          "What decides: three radio choices, each with its figure today",
+          "Start date, 1 to 4 weeks, and the end date worked out",
+          "When it ends: tell me, or give everybody the winner",
+          "Beside it, always in view: the test as one sentence, a bar with the shares, people per version, the smallest difference it can show, and Start test"
+        ],
+        "flow": [
+          "The page opens with A and B at 50% each and everything else filled in with a sensible start",
+          "Name the versions and change what does not fit. The sentence and the numbers follow every change",
+          "Press Start test. The page turns into a locked summary with one button, Stop test",
+          "Undo in the note takes the start back. Stop test gives everybody A again and can also be undone"
+        ],
+        "behaviour": [
+          "With two versions, changing one share changes the other to make 100",
+          "With three or four versions the shares are free, and an error says what they add up to. Split evenly corrects it and shows only when they are uneven",
+          "Adding or removing a version splits evenly again. Four versions at most, A and B cannot be removed",
+          "People per version = weekly people x weeks x share in the test x share of the version",
+          "Smallest difference = 2.8 x spread x root of (1/A + 1/smallest version): 80% chance to see it, 5% risk of luck",
+          "Above 4 orders per 100 a warning says there are probably too few people. It warns and does not block",
+          "Whole weeks only, so that every weekday counts equally",
+          "With \"give everybody the winner\", no clear winner means everybody keeps A"
+        ],
+        "states": [
+          "Default: two versions, half and half",
+          "Three versions: thirds, and a larger smallest difference",
+          "Too few: one week and 20% taking part, with the warning",
+          "Error: a version without a name and shares that do not make 100%",
+          "Running: locked summary with the end date and Stop test"
+        ],
+        "keyboard": [
+          "Tab: through versions, slider, choices, dates, then Start test",
+          "Arrow keys: slider by 10%, radio choices and weeks",
+          "Enter in a field does not start the test"
+        ],
+        "phone": "One column. The versions stack, the plan comes after the form, and a bar at the bottom keeps the people, the weeks and Start test in reach.",
+        "a11y": [
+          "Each version is a group named \"Version A\"",
+          "Shares have their own label, and errors are linked to the field",
+          "The bar has a text with the shares",
+          "Start with an error moves the focus to the first field to correct"
+        ],
+        "copy": [
+          "The plan as a sentence: \"12,000 shoppers see one of 2 versions for 2 weeks. B wins if shoppers complete more orders than with A.\"",
+          "\"Large enough to show a difference of 2.6 orders per 100 shoppers or more\"",
+          "No \"variant\", \"control\", \"hypothesis\" or \"MDE\" for people who are not analysts"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same form in one column, with the summary in a bar at the bottom. Most people only check or stop a test here"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Form and plan side by side in landscape, plan under the form in portrait"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A message on the planned end day with the result in one sentence and a link"
+        }
+      ],
+      "alternatives": [
+        "email-test-winner",
+        "staged-rollout",
+        "campaigns/who-what-when"
+      ],
+      "states": [
+        "default",
+        "three-versions",
+        "too-few",
+        "error",
+        "running"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "staged-rollout",
+      "name": "Staged rollout",
+      "usefulness": 41,
+      "idea": "Give a change to 5, 20, 50, then 100% of people, and take it back with one button.",
+      "bestFor": "Risky changes that are already decided: a new checkout, a new app version, a new price engine.",
+      "avoidWhen": "You need to know which version is better, or the change is small and easy to correct.",
+      "tradeoffs": {
+        "gains": [
+          "A fault reaches a few people, not everybody",
+          "One clear next step, with its number of people",
+          "Can stop by itself when a limit is passed"
+        ],
+        "costs": [
+          "Two versions have to run side by side for days",
+          "Needs live figures for new and old",
+          "Small steps show only large problems"
+        ]
+      },
+      "seenIn": [
+        "Google Play Console",
+        "LaunchDarkly"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title with one status: Not started, Rolling out, On hold, Taken back, For everybody",
+          "Four steps in a row: percent, bar, Done / Now / Next / Later, and since when or how many a week",
+          "The question of the moment as a title, one reason, the next step as main button, and Take it back at the far end",
+          "Is it going well: three figures for new and old, the limit, and within or over",
+          "Moving on: by hand, or by itself every 3 days while all is within the limits. A box to hold when a limit is passed",
+          "What happened: who did what and when, newest first"
+        ],
+        "flow": [
+          "Before the start, change the first three percentages if you like, then press Start at 5%",
+          "Watch the figures. When enough people have used it, the title says Ready for 50%",
+          "Press Go to 50%. It works at once and can be undone",
+          "If a limit is passed the rollout holds, and Take it back for everybody becomes the main button",
+          "At 100% the last job is to remove the old version. Until then it can still be taken back"
+        ],
+        "behaviour": [
+          "People are chosen at random by a fixed number per person. Whoever has the new version keeps it at the next step",
+          "A step is judged only after a minimum number of people, here 300. Before that the figures show a dash and \"No numbers yet\"",
+          "Steps have to grow. An error shows when one is not larger than the one before",
+          "By itself: moves on after 3 days when every figure is within its limit, never past a hold",
+          "Going on although a limit is passed asks first and names the damage: \"about 90 failed payments a week\"",
+          "Taking back needs no question. It works at once, says how many people had seen the new version, and offers Undo",
+          "Every step, hold and return is written to the list with name and time"
+        ],
+        "states": [
+          "Default: at 20%, all within the limits",
+          "Not started: the first three percentages can be edited",
+          "On hold: the step turns red, the reason is the title, taking back is the main button",
+          "Taken back: who has what now, Undo, and Start again",
+          "Everybody: remove the old version, or still take it back"
+        ],
+        "keyboard": [
+          "Tab: percentages (before the start), main button, take back, choices",
+          "Enter or Space: press. After a step the focus goes to the new title, so a second Enter does nothing",
+          "Escape: close the question"
+        ],
+        "phone": "The steps become four rows with the percentage at the left. The buttons fill the width, the next step above taking back.",
+        "a11y": [
+          "The steps are an ordered list, the present one has aria-current=\"step\"",
+          "After each press the new title is read out",
+          "Over the limit is said in words, not only in red"
+        ],
+        "copy": [
+          "Buttons name the number: \"Go to 50%\"",
+          "\"Take it back for everybody\", not \"Roll back\" or \"Abort\"",
+          "Limits as \"Stops above 2.0%\"",
+          "\"Everybody has the old checkout again. About 470 shoppers had seen one page.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page. A push message for a hold opens it with Take it back first"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "\"On hold at 20%: payments fail\" with one button, Take it back"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "status-trackers-on-terminal",
+          "how": "Steps with their time and what is live, and a command to go on or back"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "Reads the present step and the figure over its limit. Taking back needs a spoken yes"
+        }
+      ],
+      "alternatives": [
+        "feature-flag-rules",
+        "ab-test-setup",
+        "campaigns/standby-then-go"
+      ],
+      "states": [
+        "default",
+        "not-started",
+        "on-hold",
+        "taken-back",
+        "everybody"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "ab-test-results",
+      "name": "A/B test results",
+      "usefulness": 40,
+      "idea": "Opens with the verdict in words, then shows the range the real difference lies in.",
+      "bestFor": "Anybody who has to decide after a test and is not a statistician.",
+      "avoidWhen": "Analysts need many measures, groups and methods: give them a table with settings, and this on top.",
+      "tradeoffs": {
+        "gains": [
+          "One sentence and one button to decide",
+          "A lead is not mistaken for a win",
+          "Says it when the numbers cannot be trusted"
+        ],
+        "costs": [
+          "Hides detail that analysts look for",
+          "Somebody has to choose the main measure beforehand",
+          "People still want to peek at a running test"
+        ]
+      },
+      "seenIn": [
+        "GrowthBook",
+        "Statsig",
+        "PostHog"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title, Running / Ended / Decided, dates and people",
+          "Verdict in large words, two lines of reason, one or two decision buttons",
+          "Where the real difference lies: a line with zero marked \"Same as three steps\", a thick bar for the range, a dot for what was measured",
+          "Each version: name, orders, people, bar and rate",
+          "Also watched: other measures with A, B, a small range and Better, Worse or No clear difference"
+        ],
+        "flow": [
+          "Read the verdict",
+          "Press the main button to follow it, or the other one",
+          "The title says what everybody gets since when, with Undo. The numbers stay",
+          "While it runs, press Show the numbers so far to see them"
+        ],
+        "behaviour": [
+          "Range = measured difference plus or minus 1.96 standard errors",
+          "Better or worse only when the planned time is over and the range does not touch zero",
+          "Before the planned end the verdict is always Too early to say, however large the lead",
+          "Before any verdict, the group sizes are compared with the planned split. Off by more than 3.3 standard deviations: This result cannot be trusted, and the numbers are folded away",
+          "The gain is also given for a week and for everybody, as a range: \"about 70 to 290 more orders a week\"",
+          "In the small ranges right always means better, also for refunds and questions, where less is good",
+          "No clear difference: the main button keeps what there is"
+        ],
+        "states": [
+          "Default: B is better",
+          "Too early: day 4 of 14, progress, numbers folded away",
+          "No difference: how large a difference could still be hidden",
+          "Worse: keep the old one is the main button",
+          "Cannot trust: uneven groups, what probably happened, run it again"
+        ],
+        "keyboard": [
+          "Tab: decision buttons first, then the page",
+          "Enter: decide. The focus goes to the new verdict"
+        ],
+        "phone": "One column with full-width buttons. Each watched measure becomes a small block: name and verdict, range, then A and B.",
+        "a11y": [
+          "The range has a text: \"Between +1.2 and +4.8 orders per 100 shoppers, best estimate +3.0\"",
+          "Green and red always come with a word",
+          "The new verdict is read out after deciding"
+        ],
+        "copy": [
+          "Verdicts: \"One page sells more\", \"No clear difference\", \"Too early to say\", \"This result cannot be trusted\"",
+          "Rates as people: \"Of 100 shoppers, 55.0 ordered on one page and 52.0 in three steps\"",
+          "\"Very likely between\", never \"significant\", \"p\" or \"confidence level\" in the main text"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Verdict and buttons fill the first screen, the numbers follow below"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "One line when a test ends: \"One page sells more\". Deciding waits for a larger screen"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The verdict sentence and the range, with a button to the page"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Too early to say, 10 days to go\", or the verdict with the range"
+        }
+      ],
+      "alternatives": [
+        "bar-share-charts",
+        "attention-insights",
+        "ab-test-setup"
+      ],
+      "states": [
+        "default",
+        "too-early",
+        "no-difference",
+        "worse",
+        "cannot-trust"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "feature-flag-rules",
+      "name": "Feature flag with targeting rules",
+      "usefulness": 38,
+      "idea": "Switch a feature on for chosen people with rules in order, and try one person beside them.",
+      "bestFor": "Software with plans, countries, staff or test customers who should get a feature earlier or not at all.",
+      "avoidWhen": "Everybody should get it in the end and it does not matter who is first: a staged rollout is simpler.",
+      "tradeoffs": {
+        "gains": [
+          "Exact control over who gets a feature",
+          "Any person can be tried before saving, with the reason",
+          "Shows people a week for each rule"
+        ],
+        "costs": [
+          "The order of rules has to be understood",
+          "A wrong rule can switch a feature on for thousands",
+          "Needs facts about people while the page loads"
+        ]
+      },
+      "seenIn": [
+        "PostHog",
+        "LaunchDarkly",
+        "Unleash"
+      ],
+      "spec": {
+        "anatomy": [
+          "Name, key, and what the flag decides",
+          "Switch On / Off and Production / Staging",
+          "\"Read from the top. The first rule that fits a shopper decides.\"",
+          "Numbered rules: If property, is or is not, value. And adds up to three conditions. Then a percentage, and how many of how many people a week",
+          "Up, down and delete for each rule",
+          "A last line for everybody else, which cannot be moved or deleted",
+          "Beside it: Try one person, with the answer and the reason, and how many of all people get it",
+          "A bar at the bottom with the number of changes that are not live, Discard, and Review and save"
+        ],
+        "flow": [
+          "Change a rule. The people count, the tried person and the total follow at once, and nothing is live yet",
+          "Choose a person. The rule that decides is outlined, and the reason stands in words",
+          "Press Review and save. A window lists the changes in words and the people before and after",
+          "Press Save to Production. Undo stays for a few seconds"
+        ],
+        "behaviour": [
+          "The first rule that fits decides, even when the person is not in its percentage. The rules below are then not read",
+          "A percentage uses a fixed number from 1 to 100 per person and flag, so the same people stay in as it grows",
+          "People a week come from last week and are recalculated for the draft",
+          "A rule that the rules above empty says \"Nobody gets here: the rules above take them all\"",
+          "Changes of one place stay when you look at the other",
+          "Staging saves without the window",
+          "Switching off keeps the rules and also has to be saved",
+          "Deleting a rule happens at once in the draft, with Undo",
+          "Without the right to change it, fields are locked and the page says who can"
+        ],
+        "states": [
+          "Default: three rules and everybody else",
+          "Off: everybody gets the old version, the rules are kept",
+          "Not live yet: two changes and the save bar",
+          "Unreachable rule: the warning in place of the count",
+          "View only: locked, with the names of who can change it"
+        ],
+        "keyboard": [
+          "Tab: switch, place, each rule from left to right, then its tools",
+          "Up and down buttons move a rule, and the focus moves with it",
+          "Escape: close the window and go on editing"
+        ],
+        "phone": "Each rule is a card: number and tools on top, conditions under each other, then percentage and people. Try one person comes after the rules, the save bar stays at the bottom.",
+        "a11y": [
+          "Rules are an ordered list, and every select has a name",
+          "\"Now rule 2\" is read out after moving",
+          "The answer for the tried person is a live region",
+          "No dragging needed to change the order"
+        ],
+        "copy": [
+          "\"If Country is New Zealand, 50% get the new checkout\"",
+          "The answer first: \"Gets one page\". Then why: \"Rule 3 decides. 50% there get it, and this shopper is one of them.\"",
+          "The button names the place: \"Save to Production\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Mostly for switching off and trying a person. Rules are cards in one column"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Rules and tester side by side in landscape"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A command that prints the rule that decides for one person, and one that switches the flag off"
+        }
+      ],
+      "alternatives": [
+        "rule-builders/decision-table",
+        "rule-builders/condition-rows",
+        "permissions",
+        "staged-rollout"
+      ],
+      "states": [
+        "default",
+        "off",
+        "not-live-yet",
+        "unreachable-rule",
+        "view-only"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "email-test-winner",
+      "name": "Email A/B test that sends the winner",
+      "usefulness": 36,
+      "idea": "10% get email A, 10% get B, and the other 80% get the winner a few hours later.",
+      "bestFor": "Newsletters and offers to more than about 5,000 people, where the answer is needed the same day.",
+      "avoidWhen": "The list is short, or the message has to reach everybody at the same time.",
+      "tradeoffs": {
+        "gains": [
+          "Most people get the better email",
+          "The whole flow is one bar",
+          "Runs by itself, and asks when it is too close"
+        ],
+        "costs": [
+          "The rest get it hours later",
+          "A few hours favour people who read at once",
+          "A small list ends in a tie"
+        ]
+      },
+      "seenIn": [
+        "Mailchimp"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title and status",
+          "One bar in true proportion: A, B and the winner, each with percent and people",
+          "Slider for the customers in the test, 10 to 50%, with the difference that size can show",
+          "Two subject lines, A and B",
+          "The winner has more clicks, opens or sales. Wait for 2, 4, 8 or 24 hours. If it is too close: ask me or send A",
+          "Day and time of the test",
+          "Beside it, what will happen as three moments with their times, and Schedule both"
+        ],
+        "flow": [
+          "Write the second subject line",
+          "Move the slider. Bar and people follow",
+          "Check the three moments and press Schedule both",
+          "While the test runs, see both rates, send the leader now or do not send the rest",
+          "After the wait the winner goes out by itself. If it is too close, the page asks: Send A or Send B"
+        ],
+        "behaviour": [
+          "Test people are chosen at random, half for each subject line",
+          "Too close = the difference is smaller than 1.96 standard errors",
+          "The time of the winner is worked out. After 9 pm or before 6 am a warning suggests an earlier start or a shorter wait",
+          "Opens can be chosen, with the note that some mail apps open every email by themselves",
+          "The same or an empty subject line stops the scheduling and says why",
+          "After sending by hand there are 30 seconds to stop it",
+          "Nobody gets both versions"
+        ],
+        "states": [
+          "Default: draft with 20% in the test",
+          "Testing: rates so far and time left",
+          "Winner sent: the last part takes the colour of the winner",
+          "Too close: a choice is needed, and nobody else has got anything",
+          "Error: both subject lines are the same"
+        ],
+        "keyboard": [
+          "Arrow keys: slider by 10%",
+          "Tab: subject lines, choices, day, time, then Schedule both"
+        ],
+        "phone": "The bar stays in proportion, with its three labels in one row below. A bar at the bottom keeps the number of people, the time and Schedule both.",
+        "a11y": [
+          "Bar parts have text labels in the same order",
+          "Errors are linked to the subject line",
+          "A new status is read out"
+        ],
+        "copy": [
+          "\"The winner\" for the rest, not \"remaining recipients\"",
+          "\"Too close to call. 5 clicks apart is no more than luck.\"",
+          "\"Send B to the rest now\" says which one and to whom"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same in one column. A push message asks only when it is too close"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "\"Too close to call\" opens on the phone. Choosing needs both subject lines in full"
+        }
+      ],
+      "alternatives": [
+        "ab-test-setup",
+        "campaigns/who-what-when",
+        "campaigns/standby-then-go"
+      ],
+      "states": [
+        "default",
+        "testing",
+        "winner-sent",
+        "too-close",
+        "error"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "crm",
+        "any"
+      ]
+    },
+    {
+      "id": "feature-flag-list",
+      "name": "Feature flag list",
+      "usefulness": 34,
+      "idea": "Every flag with who gets it, its owner and a switch, and old ones to clean up on top.",
+      "bestFor": "Teams with more than about ten flags and tests, and anybody asking \"what is on right now?\".",
+      "avoidWhen": "There are only a few: show them on the settings page of the feature.",
+      "tradeoffs": {
+        "gains": [
+          "Shows in one look what is on and for whom",
+          "Old flags come up by themselves",
+          "A broken feature can be switched off from here"
+        ],
+        "costs": [
+          "A switch in a list is easy to press, so it has to ask",
+          "Needs an owner and a review day for each flag",
+          "Says nothing about how a test is going"
+        ]
+      },
+      "seenIn": [
+        "Unleash",
+        "LaunchDarkly",
+        "PostHog"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title and New flag",
+          "Ready to clean up: name, why it can go, owner, Remove and Keep",
+          "Figures that filter: All, On for some, On for everybody, Off",
+          "Search",
+          "Table: name and key, who gets it in words with a bar, kind, owner, changed, switch"
+        ],
+        "flow": [
+          "Clean up first: Remove takes the flag away and leaves people what they have. Keep marks it as kept for good",
+          "Press a figure or type to find a flag",
+          "Press the name to open its rules",
+          "Press a switch that is on: a window says who loses the feature, then Switch off now",
+          "New flag asks for a name and a day to look at it again, and creates it switched off"
+        ],
+        "behaviour": [
+          "Sorted by last change, newest first",
+          "Ready to clean up = on for everybody or off for more than 90 days, a decided test, or past its review day. \"For good\" and \"Emergency switch\" never appear there",
+          "Switching off asks, because customers lose something. Switching on brings back the rules it had, at once, with Undo",
+          "Removing offers Undo for 10 seconds",
+          "The key is made from the name in small letters. The same key twice is an error",
+          "Search covers name, key, kind and owner, within the chosen figure",
+          "25 rows at a time, then Show more"
+        ],
+        "states": [
+          "Default: 12 flags, 3 to clean up",
+          "Many: 72 flags",
+          "Nothing found: repeats the words and offers all flags",
+          "Empty: what a flag is for, and New flag"
+        ],
+        "keyboard": [
+          "/: search",
+          "Arrow left and right: the figures",
+          "Space: a switch. The window opens on Leave it on"
+        ],
+        "phone": "Each row is a card: name, key and switch on top, who gets it with the bar, then kind and day. The owner is left out and can be searched.",
+        "a11y": [
+          "Every switch is named after its flag",
+          "The bar has the share as text",
+          "After cleaning up, the focus goes to the next one"
+        ],
+        "copy": [
+          "Who gets it in words: \"Staff, half of New Zealand, 10% of the rest\"",
+          "Why it can go: \"On for everybody since 4 May. The old version is not used any more.\"",
+          "\"Switch off Pay in instalments?\" with the number of people"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "small-screen-tables",
+          "how": "Rows become cards with the switch at the right"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the emergency switches, each with a second press"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A table with name, share and owner that can be filtered, and one command to switch a flag off"
+        }
+      ],
+      "alternatives": [
+        "data-tables",
+        "settings-pages",
+        "integrations"
+      ],
+      "states": [
+        "default",
+        "many",
+        "nothing-found",
+        "empty"
+      ],
+      "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    }
+  ],
+  "created": "2026-12-28"
+}

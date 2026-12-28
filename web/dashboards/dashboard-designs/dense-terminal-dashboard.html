@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slackwater: buying desk for the fish auction</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A text-mode screen: one letter width, one blue, everything on the same cell. Cyan names things, white is a value,
+     yellow is where you are and what you can do, pink is down or refused. */
+  :root {
+    color-scheme: dark;
+    --blue: #0b12a0; --deep: #070b6e; --line: #6f86ff; --cyan: #7fe9ff; --white: #ffffff; --yellow: #ffe552; --pink: #ffa3bd; --dim: #bcc8ff;
+    --mono: Menlo, "Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+    --bar-bottom: 72px;
+  }
+  html { background: var(--deep); scroll-padding: 16px 0 72px; }
+  body { margin: 0; background: var(--blue); color: var(--white); font: 400 13px/22px var(--mono); font-variant-ligatures: none; min-height: 100vh; }
+  h1, h2, p, dl, dd, dt, ol, figure { margin: 0; padding: 0; font: inherit; } ol { list-style: none; }
+  button, input { font: inherit; color: inherit; border: 0; border-radius: 0; background: none; padding: 0; margin: 0; min-width: 0; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; border-radius: 0; }
+  .skip { position: absolute; left: 8px; top: -60px; background: var(--yellow); color: var(--deep); padding: 4px 12px; z-index: 5; } .skip:focus { top: 4px; }
+  .cy { color: var(--cyan); } .dn { color: var(--pink); } .di { color: var(--dim); } .r { text-align: right; white-space: nowrap; }
+
+  .menu { display: flex; flex-wrap: wrap; gap: 0 24px; background: var(--cyan); color: var(--deep); padding: 2px 16px; align-items: baseline; }
+  .menu h1 { font-weight: 700; } .menu .t { margin-left: auto; font-weight: 700; }
+  .menu button { min-height: 24px; text-decoration: underline; text-underline-offset: 3px; } .menu :focus-visible { outline-color: var(--deep); outline-offset: 0; }
+
+  .figs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 12px 16px 0; border: 1px solid var(--line); }
+  .figs > div { padding: 6px 12px 8px; border-left: 1px solid var(--line); min-width: 0; } .figs > div:first-child { border-left: 0; }
+  .figs dt { color: var(--cyan); } .figs dd { font-size: 22px; line-height: 28px; font-weight: 700; white-space: nowrap; }
+  .figs dd + dd { font-size: 12px; line-height: 18px; font-weight: 400; color: var(--dim); white-space: normal; }
+  .figs .hit dd:first-of-type { background: var(--yellow); color: var(--deep); }
+
+  main { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 20px 12px; padding: 20px 16px; align-items: stretch; }
+  .p { position: relative; border: 1px solid var(--line); padding: 16px 12px 10px; min-width: 0; outline: 1px solid transparent; }
+  .p:focus-within { border: 3px double var(--cyan); padding: 14px 10px 8px; }
+  .p > h2 { position: absolute; top: -12px; left: 12px; background: var(--blue); color: var(--cyan); padding: 0 8px; font-weight: 700; line-height: 22px; max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; }
+  .p:focus-within > h2 { background: var(--cyan); color: var(--deep); top: -14px; left: 10px; }
+  .p > .tr { position: absolute; top: -12px; right: 12px; background: var(--blue); padding: 0 8px; line-height: 22px; color: var(--dim); }
+
+  table { width: 100%; border-collapse: collapse; } caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  th { font-weight: 400; color: var(--cyan); text-align: left; padding: 0 6px; border-bottom: 1px solid var(--line); } th.r { text-align: right; }
+  td { padding: 0 6px; height: 24px; } tbody tr { cursor: pointer; } tbody tr:nth-child(3n) td { border-bottom: 1px dotted #4456d8; }
+  td button { width: 100%; text-align: left; display: block; min-height: 24px; } tbody button:focus-visible { outline-offset: -2px; outline-color: var(--deep); }
+  tbody tr:hover { background: #1c27c4; }
+  tbody tr[aria-selected=true], tbody tr[aria-selected=true] td, tbody tr[aria-selected=true] td button { background: var(--yellow); color: var(--deep); } tbody tr[aria-selected=true] * { color: var(--deep); }
+  td .sp { letter-spacing: -1px; color: var(--cyan); }
+  .tick { background: var(--white); color: var(--deep) !important; }
+
+  .fish { display: block; width: 100%; height: auto; margin: 2px 0 8px; }
+  .fh { display: flex; justify-content: space-between; gap: 4px 16px; align-items: flex-end; flex-wrap: wrap; }
+  .fh svg { height: 49px; width: auto; display: block; max-width: 100%; }
+  .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin-top: 8px; }
+  .kv div { display: flex; justify-content: space-between; gap: 8px; border-top: 1px dotted #6577ee; } .kv dt { color: var(--cyan); }
+
+  .chart { display: block; width: 100%; height: 236px; touch-action: pan-y; cursor: crosshair; }
+  .chart text { font: 12px var(--mono); fill: var(--dim); }
+  .seg { display: inline-flex; } .seg button { min-height: 24px; padding: 0 8px; color: var(--dim); } .seg button[aria-pressed=true] { background: var(--cyan); color: var(--deep); font-weight: 700; }
+
+  form .row { display: grid; grid-template-columns: 12ch minmax(0, 1fr) auto; gap: 0 8px; align-items: center; margin-bottom: 6px; }
+  form label { color: var(--cyan); }
+  form input { background: var(--deep); border-bottom: 2px solid var(--cyan); min-height: 32px; padding: 0 8px; width: 100%; font-weight: 700; font-size: 16px; text-align: right; caret-color: var(--yellow); }
+  form input:focus { outline: 2px solid var(--yellow); outline-offset: 0; } form input[aria-invalid=true] { border-color: var(--pink); background: #4a0d68; }
+  .step { display: flex; } .step button { width: 32px; min-height: 32px; border: 1px solid var(--line); font-weight: 700; } .step button + button { border-left: 0; } .step button:hover { background: var(--cyan); color: var(--deep); }
+  .sum { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 6px 0; } .sum b { font-size: 18px; }
+  #after div { display: flex; justify-content: space-between; border-top: 1px dotted #6577ee; } #after dt { color: var(--cyan); } #after div:last-child { margin-bottom: 0; }
+  .go { width: 100%; min-height: 40px; background: var(--yellow); color: var(--deep); font-weight: 700; font-size: 15px; } .go:hover { background: var(--white); } .go:focus-visible { outline: 2px solid var(--white); }
+  .msg { margin-top: 8px; min-height: 44px; } .msg.bad { background: var(--pink); color: #2c0440; padding: 0 8px; } .msg.ok { background: var(--cyan); color: var(--deep); padding: 0 8px; }
+  .msg button { text-decoration: underline; text-underline-offset: 3px; font-weight: 700; min-height: 24px; }
+
+  .cmd { grid-column: 1 / -1; } .cmd form { display: flex; gap: 8px; align-items: center; font-size: 16px; }
+  .cmd form input { text-align: left; background: transparent; border: 0; min-height: 28px; } .cmd input::placeholder { color: var(--dim); opacity: 1; font-weight: 400; } .cmd form button { background: var(--yellow); color: var(--deep); font-weight: 700; padding: 0 16px; min-height: 28px; }
+  .tape { border-top: 1px dotted #6577ee; margin-top: 6px; padding-top: 4px; } .tape li { display: grid; grid-template-columns: 9ch 9ch minmax(0, 1fr); gap: 8px; }
+  .tape li:first-child { color: var(--yellow); }
+
+  .keys { position: sticky; bottom: 0; background: var(--deep); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 1px; }
+  .keys button { display: flex; text-align: left; background: var(--deep); min-height: 28px; align-items: stretch; line-height: 28px; } .keys kbd { font: inherit; font-weight: 700; color: var(--white); padding: 0 8px; background: none; border: 0; box-shadow: none; min-width: 5ch; text-align: right; } .keys span { flex: 1; background: var(--cyan); color: var(--deep); padding: 0 8px; min-width: 0; overflow: hidden; }
+  .keys button:hover span { background: var(--yellow); } .keys :focus-visible { outline-offset: -2px; outline-color: var(--deep); } .keys button:focus-visible span { background: var(--yellow); }
+  .foot { padding: 0 16px 16px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 0 32px; justify-content: space-between; } .foot b { color: var(--cyan); font-weight: 400; }
+  .quick { display: none; }
+
+  @media (min-width: 1440px) { body { font-size: 14px; line-height: 24px; } td { height: 27px; } .chart { height: 280px; } .figs dd { font-size: 26px; line-height: 32px; } }
+  @media (max-width: 1100px) { .c2 { display: none; } }
+  @media (max-width: 860px) {
+    main { grid-template-columns: minmax(0, 1fr); padding: 20px 10px; } .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 10px 10px 0; }
+    .figs > div { border-top: 1px solid var(--line); } .figs > div:nth-child(odd) { border-left: 0; } .figs > div:nth-child(-n+2) { border-top: 0; }
+    .p-lots { order: 1; } .p-fish { order: 2; } .p-tick { order: 3; } .p-chart { order: 4; } .cmd { order: 5; }
+    td { height: 44px; } td button { min-height: 44px; } .c1 { display: none; } .menu { padding: 6px 12px; gap: 0 16px; } .menu button { min-height: 44px; } .menu .kon { display: none; }
+    .step button { width: 44px; min-height: 44px; } form input { min-height: 44px; } .go { min-height: 48px; } .seg button { min-height: 44px; padding: 0 12px; } .p-chart { margin-top: 12px; } .p-chart #read { padding-top: 14px; } .p > .tr.seg { top: -22px; } .p-chart > h2 { max-width: 50%; }
+    .cmd form button, .cmd form input { min-height: 44px; } .msg button { min-height: 44px; } .foot { padding-bottom: 20px; display: block; } .foot span { display: block; }
+    .keys { display: none; } .quick { display: grid; grid-template-columns: minmax(0, 1fr) auto; position: sticky; bottom: 0; background: var(--cyan); color: var(--deep); align-items: center; z-index: 3; }
+    .quick p { padding: 6px 12px; line-height: 20px; } .quick b { display: block; } .quick button { background: var(--yellow); font-weight: 700; min-height: 56px; padding: 0 28px; font-size: 15px; } .quick :focus-visible { outline: 3px solid var(--deep); outline-offset: -5px; }
+      .tape li { grid-template-columns: 9ch minmax(0, 1fr); gap: 0 8px; } .tape li > :nth-child(3) { grid-column: 2; }
+  }
+  .blink { display: inline-block; width: 1ch; height: 1.1em; background: var(--yellow); vertical-align: text-bottom; animation: bl 1.1s steps(2) 6; } @keyframes bl { to { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .blink { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#ticket">Go to the order</a>
+<header class="menu">
+  <h1>Slackwater</h1>
+  <span>Port Merrow fish auction</span>
+  <span class="t">Mon 28 Dec <span id="clock">06:42:10</span></span>
+  <button type="button" id="kon" class="kon" aria-pressed="true">Letter keys on</button>
+  <button type="button" id="hold" aria-pressed="false">Hold prices</button>
+</header>
+
+<dl class="figs" id="figs"></dl>
+
+<main>
+  <section class="p p-lots" aria-labelledby="h-lots">
+    <h2 id="h-lots">Lots on the floor</h2><span class="tr">12 open</span>
+    <table><caption>Lots on the floor. Choose one to see its price and buy it.</caption>
+      <thead><tr><th>Lot</th><th class="c1">Boat</th><th class="c2">Grade</th><th class="r">Left kg</th><th class="r c1">Bid</th><th class="r">Ask</th><th class="r">Change</th><th class="c1">Since 5:00</th><th class="r c1">You need</th></tr></thead>
+      <tbody id="lots"></tbody></table>
+  </section>
+  <section class="p p-fish" aria-labelledby="h-fish"><h2 id="h-fish"></h2><div id="fish"></div></section>
+  <section class="p p-chart" aria-labelledby="h-chart">
+    <h2 id="h-chart"></h2><span class="tr seg" role="group" aria-label="Minutes in each bar"><button type="button" data-w="2" aria-pressed="true">2 min</button><button type="button" data-w="5" aria-pressed="false">5 min</button></span>
+    <p id="read" class="di"></p>
+    <svg class="chart" id="chart" tabindex="0" role="img"></svg>
+  </section>
+  <section class="p p-tick" id="ticket" aria-labelledby="h-tick">
+    <h2 id="h-tick">Buy</h2><span class="tr" id="tlot"></span>
+    <form id="order" novalidate>
+      <div class="row"><label for="kg">Kilos</label><input id="kg" inputmode="numeric" autocomplete="off" aria-describedby="msg"><span class="step"><button type="button" data-f="kg" data-d="-10" aria-label="10 kilos less">-</button><button type="button" data-f="kg" data-d="10" aria-label="10 kilos more">+</button></span></div>
+      <div class="row"><label for="lim">Up to $/kg</label><input id="lim" inputmode="decimal" autocomplete="off" aria-describedby="msg"><span class="step"><button type="button" data-f="lim" data-d="-0.1" aria-label="10 cents less">-</button><button type="button" data-f="lim" data-d="0.1" aria-label="10 cents more">+</button></span></div>
+      <dl id="after"></dl><p class="sum"><span class="cy">At most</span><b id="sum"></b></p>
+      <button class="go" id="go"></button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+  <section class="p cmd" aria-labelledby="h-cmd">
+    <h2 id="h-cmd">Command</h2>
+    <form id="cli"><label for="line">&gt;</label><input id="line" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="buy 40 snapper 18.60" aria-label="Command, for example: buy 40 snapper 18.60"><button>Run</button></form>
+    <ol class="tape" id="tape" aria-label="Your trades and messages, newest first"></ol>
+  </section>
+</main>
+<footer class="foot"><span>Crates of 10 kg. The clock closes at 8:00. Fees 2.5 percent, billed Friday.</span><span>Floor desk <b>(03) 5550 0164</b></span></footer>
+<nav class="keys" aria-label="Keys">
+  <button type="button" data-k="/"><kbd>/</kbd><span>Command</span></button><button type="button" data-k="b"><kbd>B</kbd><span>Buy</span></button><button type="button" data-k="j"><kbd>J</kbd><span>Next lot</span></button><button type="button" data-k="k"><kbd>K</kbd><span>Lot before</span></button><button type="button" data-k="c"><kbd>C</kbd><span>Chart 2/5</span></button><button type="button" data-k="h"><kbd>H</kbd><span>Hold</span></button>
+</nav>
+<div class="quick"><p><b id="qn"></b><span id="qp"></span></p><button type="button" id="qb">Buy</button></div>
+
+<script>
+const $ = (id) => document.getElementById(id), num = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+/* lot, species, boat, grade, kg, ask, change since open */
+const LOTS = [[1042,'Snapper','Early Ellen','A',320,18.6,.8],[1043,'Flathead','Patience','A',210,14.2,-.45],[1044,'Kingfish','Early Ellen','A+',480,22.9,1.35],[1045,'Whiting','Second Wind','A',160,19.75,-.2],[1046,'Yellowfin','Marrow Star','A+',640,31.4,2.1],[1047,'John dory','Patience','A',110,27.8,.55],[1048,'Snapper','Kittiwake','B',260,15.9,-.7],[1049,'Flathead','Old Tom','B',180,12.35,-.6],[1050,'Kingfish','Kittiwake','A',300,21.6,.4],[1051,'Whiting','Old Tom','B',90,16.1,0],[1052,'Yellowfin','Second Wind','B',420,26.5,-1.15],[1053,'John dory','Marrow Star','B',70,24.2,.3]]
+  .map(([id, sp, boat, gr, kg, ask, ch]) => ({ id, sp, boat, gr, kg, ask, ch, open: ask - ch, bid: +(ask - .1 - (id % 3) * .05).toFixed(2) }));
+const need = { Snapper: 180, Flathead: 120, Kingfish: 240, Whiting: 90, Yellowfin: 150, 'John dory': 80 };
+let bought = 1240, spent = 21804, lots = 19, lot = LOTS[0], width = 2, hold = false, cur = null; const LIMIT = 40000, MARKET = 17.96;
+const tape = [['06:38:51','Bought','70 kg flathead, lot 1039, at 13.90. $973.00'],['06:31:07','Bought','120 kg kingfish, lot 1031, at 21.80. $2,616.00'],['06:24:40','Missed','Lot 1027 went to another buyer at 19.10, you stopped at 18.80']];
+
+/* every lot has its own morning: 50 two-minute steps that end at the ask */
+LOTS.forEach((l) => { let s = l.id * 7919 % 2147483647; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647; let p = l.open; const n = 50; l.st = [];
+  for (let i = 0; i < n; i++) { const pull = (l.ask - l.open) * (i / (n - 1)) + l.open + Math.sin(i / 7 + l.id) * l.ask * .018 * (1 - i / n); const o = p; p = i === n - 1 ? l.ask : p + (pull - p) * .35 + (rnd() - .5) * l.ask * .014; l.st.push({ o, c: p, h: Math.max(o, p) + rnd() * l.ask * .005, l: Math.min(o, p) - rnd() * l.ask * .005, v: Math.round((20 + rnd() * rnd() * 160) / 10) * 10 }); } });
+const spark = (l) => { const v = l.st.filter((_, i) => i % 5 === 4).map((x) => x.c), a = Math.min(...v), b = Math.max(...v); return v.map((x) => '▁▂▃▄▅▆▇█'[Math.round((x - a) / (b - a || 1) * 7)]).join(''); };
+const chg = (l) => l.ch === 0 ? '0.00' : (l.ch > 0 ? '▲' : '▼') + Math.abs(l.ch).toFixed(2);
+
+function figs(hit) { const avg = spent / bought, un = (MARKET - avg) / MARKET * 100, todo = Object.values(need).reduce((a, b) => a + b, 0);
+  const F = [['Bought today', num(bought) + ' kg', lots + ' lots, 8 boats'], ['Spent', '$' + num(spent), 'of $' + num(LIMIT)], ['Average paid', '$' + avg.toFixed(2), 'per kilo'], [un >= 0 ? 'Under market' : 'Over market', Math.abs(un).toFixed(1) + '%', 'market $' + MARKET.toFixed(2)], ['Still to buy', num(todo) + ' kg', Object.values(need).filter(Boolean).length + ' kinds, by 8:00'], ['Credit left', '$' + num(LIMIT - spent), 'resets Friday']];
+  $('figs').innerHTML = F.map(([a, b, c], i) => `<div class="${hit && [0, 1, 4, 5].includes(i) ? 'hit' : ''}"><dt>${a}</dt><dd>${b}</dd><dd>${c}</dd></div>`).join(''); }
+
+function rows() { $('lots').innerHTML = LOTS.map((l) => `<tr data-id="${l.id}" aria-selected="${l === lot}"><td><button type="button" tabindex="${l === lot ? 0 : -1}" aria-current="${l === lot}">${l.id} ${l.sp}</button></td><td class="c1">${l.boat}</td><td class="c2">${l.gr}</td><td class="r">${l.kg}</td><td class="r c1">${l.bid.toFixed(2)}</td><td class="r" data-ask>${l.ask.toFixed(2)}</td><td class="r ${l.ch < 0 ? 'dn' : ''}" data-ch>${chg(l)}</td><td class="c1"><span class="sp" aria-hidden="true">${spark(l)}</span></td><td class="r c1">${need[l.sp] ? need[l.sp] + ' kg' : '<span class="di">done</span>'}</td></tr>`).join(''); }
+
+/* ---- pictures out of cells: digits 5 by 7, fish 78 by 27 ---- */
+const FONT = { 0:'01110100011001110101110011000101110',1:'00100011000010000100001000010001110',2:'01110100010000100110010001000011111',3:'11110000010000101110000010000111110',4:'00010001100101010010111110001000010',5:'11111100001111000001000011000101110',6:'00110010001000011110100011000101110',7:'11111000010001000100010000100001000',8:'01110100011000101110100011000101110',9:'01110100011000101111000010001001100','.':'0000001','$':'00100011111010001110001011111000100' };
+function digits(t) { let x = 0, r = ''; for (const c of t) { const f = FONT[c], w = c === '.' ? 1 : 5; [...f].forEach((b, i) => { if (b === '1') r += `<rect x="${x + i % w}" y="${Math.floor(i / w)}" width=".92" height=".92"/>`; }); x += w + 1; } return `<svg viewBox="0 0 ${x - 1} 7" fill="#ffe552" role="img" aria-label="${t} dollars a kilo">${r}</svg>`; }
+/* H height, a where the back is highest, tl tail spread, colours back / flank / belly / fins */
+const KIND = { Snapper: { H: 10.6, a: .7, L: 54, tl: 9, c: ['#e8517f','#ffa3bd','#ffffff','#ff7fa3'], dots: 1, fin: [.22, .8, 4.2] }, Flathead: { H: 5.2, a: .5, L: 60, tl: 5, c: ['#a98b3a','#e3c56a','#ffffff','#ffe552'], blot: 1, fin: [.34, .58, 3.6], flat: 1 }, Kingfish: { H: 7.6, a: .8, L: 57, tl: 11, c: ['#3f8fe8','#7fe9ff','#ffffff','#ffe552'], stripe: '#ffe552', fin: [.42, .92, 2.4] }, Whiting: { H: 5.6, a: .8, L: 58, tl: 6.5, c: ['#8fb6d8','#dcebff','#ffffff','#7fe9ff'], stripe: '#ffffff', fin: [.3, .6, 4] }, Yellowfin: { H: 9, a: .82, L: 57, tl: 12.5, c: ['#4770ff','#7fe9ff','#ffffff','#ffe552'], sick: 1, fin: [.34, .5, 3.4] }, 'John dory': { H: 11.4, a: .85, L: 46, tl: 5.5, c: ['#a98b3a','#e3c56a','#ffe552','#ffe552'], spot: 1, fin: [.2, .82, 5.4], comb: 1 } };
+const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function fish(sp) { const k = KIND[sp], W = 78, HH = 29, cy = 15, x0 = (W - k.L - 12) / 2, g = {}, put = (x, y, c) => { if (x >= 0 && x < W && y >= 0 && y < HH) g[x + ',' + y] = c; };
+  const half = (t) => t <= 0 || t >= 1 ? 0 : k.H * Math.pow(Math.sin(Math.PI * Math.pow(t, k.a)), .78) * (1 - .1 * t) + (t > .8 ? .5 : 0);
+  for (let x = 0; x < W; x++) { const t = (x + .5 - x0) / k.L, h = half(t), up = k.flat ? h * .8 : h, dn = k.flat ? h * .62 : h * .92;
+    const [f0, f1, fh] = k.fin; if (t > f0 && t < f1) { const u = (t - f0) / (f1 - f0), e = fh * Math.pow(1 - u, .7) * Math.min(1, u * 5) + (k.comb && x % 3 === 0 ? 2 : 0); for (let y = 0; y < e; y++) put(x, Math.round(cy - up - y), (x + y) % 3 ? k.c[3] : k.c[0]); }
+    if (t > .62 && t < .86) { const u = (t - .62) / .24, e = (k.sick ? 4.6 : 3) * (1 - u) * Math.min(1, u * 6); for (let y = 0; y < e; y++) put(x + Math.round(y * .8), Math.round(cy + dn + y), k.c[3]); }
+    if (t > .28 && t < .42) { const u = (t - .28) / .14; for (let y = 0; y < 3.4 * (1 - u); y++) put(x + y, Math.round(cy + dn + y), k.c[3]); }
+    for (let y = Math.round(cy - up); y <= Math.round(cy + dn) && h > .4; y++) { const v = (y - cy + up) / (up + dn), d = (BAYER[(y % 4) * 4 + x % 4] + .5) / 16, q = v * 2.5 - .25 + (d - .5) * .9; let c = k.c[Math.max(0, Math.min(2, Math.round(q)))];
+      if (k.stripe && Math.abs(v - .46) < .055 && t > .16) c = k.stripe; if (k.dots && v < .5 && t > .25 && t < .9 && (x * 5 + y * 7) % 17 === 0) c = '#7fe9ff'; if (k.blot && v < .55 && Math.sin(x * .55) + Math.cos(y * 1.3 + x * .2) > 1) c = '#7a6124';
+      if (Math.abs(t - .235 - .03 * Math.sin(v * Math.PI)) < .5 / k.L && v > .15 && v < .9) c = k.c[0]; put(x, y, c); }
+    if (k.sick && t > .68 && t < .95 && x % 3 === 0) { put(x, Math.round(cy - up - 1), k.c[3]); put(x, Math.round(cy + dn + 1), k.c[3]); } }
+  for (let i = 0; i < 12; i++) { const e = 1.2 + k.tl * Math.pow(i / 11, k.sick ? 1.7 : 1.05), inn = i > 5 ? (i - 5) * (k.tl / 9) : -1; for (let y = -Math.round(e); y <= Math.round(e); y++) if (Math.abs(y) > inn) put(Math.round(x0 + k.L - 1.5 + i), cy + y, (i + Math.abs(y)) % 4 === 3 ? k.c[1] : k.c[3] === '#7fe9ff' ? '#8fb6d8' : k.c[3]); }
+  for (let i = 0; i < 9; i++) for (let y = 0; y < 1 + i * .32; y++) put(Math.round(x0 + k.L * .3 + i), Math.round(cy + 1 + y + i * .15), k.c[3]);
+  const ex = Math.round(x0 + k.L * .12), ey = Math.round(cy - half(.12) * .3); [[0,-1],[1,-1],[-1,0],[2,0],[0,1],[1,1]].forEach(([a, b]) => put(ex + a, ey + b, '#ffffff')); put(ex, ey, '#070b6e'); put(ex + 1, ey, '#070b6e');
+  for (let i = 0; i < 4; i++) put(Math.round(x0 + i), cy + 2, '#070b6e');
+  if (k.spot) for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const r = Math.hypot(a, b); if (r < 4.3) put(Math.round(x0 + k.L * .52 + a), cy - 1 + b, r < 3 ? '#070b6e' : '#ffffff'); }
+  const by = {}; for (const q in g) { const [x, y] = q.split(','); (by[g[q]] ||= []).push(`M${x} ${y}h.9v.9h-.9z`); }
+  let ruler = ''; for (let i = 0; i <= 70; i += 2) ruler += `<rect x="${4 + i}" y="${30}" width=".3" height="${i % 10 ? 1 : 2}" fill="#7fe9ff"/>`;
+  return `<svg class="fish" viewBox="0 0 78 33" role="img" aria-label="Drawing of a ${sp.toLowerCase()} on a ruler">${Object.entries(by).map(([c, d]) => `<path fill="${c}" d="${d.join('')}"/>`).join('')}${ruler}</svg>`; }
+
+function detail() { const l = lot; $('h-fish').textContent = `${l.id} ${l.sp}`;
+  $('fish').innerHTML = `${fish(l.sp)}<div class="fh">${digits(l.ask.toFixed(2))}<p class="r"><span class="${l.ch < 0 ? 'dn' : ''}">${chg(l)}</span> <span class="cy">since 5:00</span><br>$ a kilo, grade ${l.gr}</p></div><dl class="kv"><div><dt>Left</dt><dd>${l.kg} kg</dd></div><div><dt>Need</dt><dd>${need[l.sp]} kg</dd></div><div><dt>Boat</dt><dd>${l.boat}</dd></div><div><dt>Buyers</dt><dd>${3 + l.id % 5}</dd></div></dl>`;
+  $('h-chart').textContent = `${l.sp} ${l.id}`; $('tlot').textContent = `lot ${l.id}`; $('qn').textContent = `${l.id} ${l.sp}`; $('qp').textContent = `$${l.ask.toFixed(2)} a kilo, ${l.kg} kg left`; $('go').textContent = `Buy ${l.sp.toLowerCase()}`; }
+
+/* ---- chart in cells: bright body = went up, hollow pink = went down, kilos sold under it ---- */
+let bars = [], step = 12;
+function chart() { const s = $('chart'), W = s.clientWidth || 600, H = s.clientHeight || 236, k = width / 2, L = lot.st; bars = [];
+  if (k === 1) bars = L.map((b, i) => ({ ...b, m: i * 2 })); else for (let m = 0; m < 100; m += 5) { const q = L.slice(Math.floor(m / 2), Math.max(Math.floor(m / 2) + 1, Math.floor((m + 5) / 2))); bars.push({ o: q[0].o, c: q[q.length - 1].c, h: Math.max(...q.map((b) => b.h)), l: Math.min(...q.map((b) => b.l)), v: q.reduce((a, b) => a + b.v, 0), m }); }
+  const hi = Math.max(...bars.map((b) => b.h)), lo = Math.min(...bars.map((b) => b.l)), pr = 52, vh = 44, top = 8, ph = H - vh - 34, cell = 4, y = (p) => top + Math.round((hi - p) / (hi - lo) * ph / cell) * cell, vm = Math.max(...bars.map((b) => b.v)); step = (W - pr) / bars.length; const bw = Math.max(3, Math.floor(step * .68)); let r = '';
+  for (let i = 0; i < 5; i++) { const p = hi - (hi - lo) * i / 4, yy = y(p); r += `<line x1="0" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="#4456d8" stroke-dasharray="2 6"/>${Math.abs(yy - y(lot.ask)) > 14 ? `<text x="${W}" y="${yy + 4}" text-anchor="end">${p.toFixed(2)}</text>` : ''}`; }
+  bars.forEach((b, i) => { const x = Math.round(i * step + (step - bw) / 2), up = b.c >= b.o, a = y(Math.max(b.o, b.c)), z = Math.max(a + 4, y(Math.min(b.o, b.c))), c = up ? '#7fe9ff' : '#ffa3bd'; r += `<rect x="${x + bw / 2 - 1}" y="${y(b.h)}" width="2" height="${Math.max(4, y(b.l) - y(b.h))}" fill="${c}"/>`; for (let q = a; q < z; q += cell) r += `<rect x="${x}" y="${q}" width="${bw}" height="3" fill="${c}"/>`;
+    const n = Math.max(1, Math.round(b.v / vm * vh / cell)); for (let q = 0; q < n; q++) r += `<rect x="${x}" y="${H - 22 - q * cell}" width="${bw}" height="3" fill="#6f86ff"/>`;
+    if (b.m % (W < 500 ? 40 : 20) === 0) r += `<text x="${x}" y="${H - 3}">${tm(b.m)}</text>`; });
+  const ya = y(lot.ask); r += `<line x1="0" x2="${W - pr}" y1="${ya}" y2="${ya}" stroke="#ffe552"/><rect x="${W - pr + 2}" y="${ya - 9}" width="${pr - 2}" height="18" fill="#ffe552"/><text x="${W}" y="${ya + 4}" text-anchor="end" style="fill:#070b6e;font-weight:700">${lot.ask.toFixed(2)}</text>`;
+  if (cur !== null && bars[cur]) r += `<rect x="${Math.round(cur * step)}" y="0" width="${Math.ceil(step)}" height="${H - 18}" fill="#ffe552" fill-opacity=".28"/>`;
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = r; s.setAttribute('aria-label', `${lot.sp} from 5:00 to 6:40, from ${lot.open.toFixed(2)} to ${lot.ask.toFixed(2)} dollars a kilo. Left and right arrows read each bar.`);
+  const b = bars[cur ?? bars.length - 1]; $('read').innerHTML = `${tm(b.m)} <span class="cy">from</span> ${b.o.toFixed(2)} <span class="cy">to</span> ${b.c.toFixed(2)} <span class="cy">sold</span> ${b.v} kg`; }
+const tm = (m) => `${5 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+
+function log(kind, text) { tape.unshift([$('clock').textContent, kind, text]); tape.length = Math.min(tape.length, 5); drawTape(); }
+const drawTape = () => { $('tape').innerHTML = tape.map((t) => `<li><span>${t[0]}</span><span>${t[1]}</span><span>${ui.escape(t[2])}</span></li>`).join(''); };
+function sum() { const k = +$('kg').value, p = +$('lim').value; $('sum').textContent = k > 0 && p > 0 ? '$' + num(k * p, 2) : '$0.00';
+  const n = need[lot.sp] - (k || 0), c = LIMIT - spent - (k || 0) * lot.ask, m = (lot.ask / lot.open - 1) * 100; $('after').innerHTML = [['Ask against 5:00', (m >= 0 ? '+' : '\u2212') + Math.abs(m).toFixed(1) + '%'], ['Then still needed', n >= 0 ? num(n) + ' kg' : num(-n) + ' kg too many'], ['Then credit left', c >= 0 ? '$' + num(c) : 'not enough']].map((x) => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join(''); }
+function pick(id, focus) { lot = LOTS.find((l) => l.id === +id) || lot; cur = null; rows(); detail(); chart(); $('kg').value = Math.min(40, lot.kg); $('lim').value = lot.ask.toFixed(2); say('', ''); sum(); if (focus) document.querySelector('#lots [aria-selected=true] button').focus(); }
+function say(kind, html, bad) { const m = $('msg'); m.className = 'msg ' + kind; m.innerHTML = html || 'Fills at the ask, never above your price.'; ['kg', 'lim'].forEach((f) => $(f).setAttribute('aria-invalid', f === bad)); }
+
+function buy() { const raw = $('kg').value.trim(), k = +raw, p = +$('lim').value.replace('$', ''), l = lot; let e, f = 'kg', fix;
+  if (!raw || !(k > 0)) e = 'How many kilos? Write a number, in tens.';
+  else if (k % 10) { fix = Math.min(l.kg, Math.ceil(k / 10) * 10); e = `Crates hold 10 kg, so ${raw} does not work.`; }
+  else if (k > l.kg) { fix = l.kg; e = l.kg ? `Only ${l.kg} kg left in lot ${l.id}.` : `Lot ${l.id} is sold out. Choose another lot.`; if (!l.kg) fix = 0; }
+  else if (!(p > 0)) { f = 'lim'; e = 'Up to what price a kilo?'; }
+  else if (k * l.ask > LIMIT - spent) { fix = Math.min(l.kg, Math.floor((LIMIT - spent) / l.ask / 10) * 10); e = `That costs $${num(k * l.ask, 2)}. You have $${num(LIMIT - spent)} of credit left.`; }
+  else if (p < l.ask) { f = 'lim'; e = `Not sold: the ask is ${l.ask.toFixed(2)}, you stop at ${p.toFixed(2)}.`; fix = l.ask.toFixed(2); }
+  if (e) { say('bad', e + (fix ? ` <button type="button" id="fix">Use ${fix}</button>` : ''), f); if (fix) $('fix').onclick = () => { $(f).value = fix; sum(); say('', ''); $('go').focus(); }; $(f).focus(); return false; }
+  const cost = k * l.ask; bought += k; spent += cost; l.kg -= k; need[l.sp] = Math.max(0, need[l.sp] - k); lots++; figs(true); rows(); detail(); $('kg').value = ''; sum(); log('Bought', `${k} kg ${l.sp.toLowerCase()}, lot ${l.id}, at ${l.ask.toFixed(2)}. $${num(cost, 2)}`);
+  say('ok', `Yours: ${k} kg at ${l.ask.toFixed(2)}, $${num(cost, 2)}. Collect at gate 3, ticket ${8800 + tape.length + l.id % 100}.`); return true; }
+
+function run(t) { const w = t.trim().toLowerCase().replace(/[$,]/g, '').split(/\s+/); if (!w[0]) return; const name = w.filter((x) => isNaN(x) && !['buy', 'lot', 'at', 'kg'].includes(x)).join(' '), n = w.filter((x) => x !== '' && !isNaN(x)).map(Number), idn = n.find((x) => LOTS.some((l) => l.id === x)), hit = idn ? LOTS.find((l) => l.id === idn) : name && LOTS.find((l) => l.sp.toLowerCase().startsWith(name)), rest = n.filter((x) => x !== idn);
+  if (!hit) { log('Unknown', `"${t}". Try: buy 40 snapper 18.60, or 1047`); ui.say('Not understood. Try: buy 40 snapper 18.60'); return; }
+  if (hit !== lot) pick(hit.id); if (w[0] === 'buy') { if (rest[0]) $('kg').value = rest[0]; $('lim').value = (rest[1] || lot.ask).toFixed(2); sum(); const ok = buy(); if (!ok) log('Refused', $('msg').firstChild.textContent.trim()); else { $('line').value = ''; ui.say($('msg').textContent); } } else { log('Showing', `lot ${lot.id}, ${lot.sp.toLowerCase()} from ${lot.boat}`); $('line').value = ''; } }
+
+let letters = true; $('kon').onclick = () => { letters = !letters; $('kon').setAttribute('aria-pressed', letters); $('kon').textContent = letters ? 'Letter keys on' : 'Letter keys off'; };
+const KEY = { '/': () => $('line').focus(), b: () => { $('ticket').scrollIntoView({ block: 'nearest' }); $('kg').focus(); $('kg').select(); }, j: () => next(1), k: () => next(-1), c: () => setW(width === 2 ? 5 : 2), h: () => $('hold').click() };
+const next = (d) => { const i = LOTS.indexOf(lot) + d; if (LOTS[i]) pick(LOTS[i].id, true); };
+const setW = (w) => { width = w; cur = null; document.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.w === w)); chart(); };
+document.addEventListener('keydown', (e) => { if (e.target.matches('input')) { if (e.key === 'Escape') { say('', ''); document.querySelector('#lots [aria-selected=true] button').focus(); } return; } if (e.metaKey || e.ctrlKey || e.altKey || !letters) return; const f = KEY[e.key.toLowerCase()]; if (f) { e.preventDefault(); f(); } });
+document.querySelector('.keys').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) KEY[b.dataset.k](); });
+$('lots').addEventListener('click', (e) => { const r = e.target.closest('tr'); if (r) pick(r.dataset.id, true); });
+$('lots').addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); next(e.key === 'ArrowDown' ? 1 : -1); } });
+document.querySelectorAll('[data-w]').forEach((b) => b.onclick = () => setW(+b.dataset.w));
+const at = (e) => { const r = $('chart').getBoundingClientRect(), i = Math.floor((e.clientX - r.left) / step); const n = i >= 0 && i < bars.length ? i : null; if (n !== cur) { cur = n; chart(); } };
+$('chart').addEventListener('pointermove', at); $('chart').addEventListener('pointerdown', at); $('chart').addEventListener('pointerleave', () => { cur = null; chart(); });
+$('chart').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); cur = Math.max(0, Math.min(bars.length - 1, (cur ?? bars.length) + (e.key === 'ArrowLeft' ? -1 : 1))); chart(); ui.say($('read').textContent); } });
+document.querySelectorAll('.step button').forEach((b) => b.onclick = () => { const f = $(b.dataset.f), v = Math.max(0, (+f.value || 0) + +b.dataset.d); f.value = b.dataset.f === 'lim' ? v.toFixed(2) : Math.round(v); sum(); });
+['kg', 'lim'].forEach((f) => $(f).addEventListener('input', () => { sum(); if ($(f).getAttribute('aria-invalid') === 'true') say('', ''); }));
+$('order').onsubmit = (e) => { e.preventDefault(); buy(); }; $('cli').onsubmit = (e) => { e.preventDefault(); run($('line').value); };
+$('qb').onclick = () => { $('ticket').scrollIntoView({ block: 'start' }); $('kg').focus({ preventScroll: true }); };
+$('hold').onclick = () => { hold = !hold; $('hold').setAttribute('aria-pressed', hold); $('hold').textContent = hold ? 'Prices held' : 'Hold prices'; };
+
+/* prices of the other lots move; the one you are buying stays still until you leave it */
+let sec = 6 * 3600 + 42 * 60 + 10, beat = 0;
+setInterval(() => { if (hf.paused) return; sec++; const z = (n) => String(n).padStart(2, '0'); $('clock').textContent = `${z(Math.floor(sec / 3600))}:${z(Math.floor(sec / 60) % 60)}:${z(sec % 60)}`;
+  document.querySelectorAll('.tick').forEach((x) => x.classList.remove('tick')); if (hold || hf.reducedMotion || ++beat % 2) return;
+  const l = LOTS[(beat * 5 + 3) % 12]; if (l === lot) return; const d = [.05, -.05, .1, -.1][beat % 4]; l.ask = +(l.ask + d).toFixed(2); l.bid = +(l.bid + d).toFixed(2); l.ch = +(l.ch + d).toFixed(2); const s = l.st[49]; s.c = l.ask; s.h = Math.max(s.h, s.c); s.l = Math.min(s.l, s.c);
+  const r = document.querySelector(`tr[data-id="${l.id}"]`), c = r.querySelector('[data-ask]'), h = r.querySelector('[data-ch]'); c.textContent = l.ask.toFixed(2); c.classList.add('tick'); h.textContent = chg(l); h.className = 'r ' + (l.ch < 0 ? 'dn' : ''); }, 1000);
+
+if (innerWidth < 600) setW(5); figs(); drawTape(); pick(1042); new ResizeObserver(chart).observe($('chart'));
+document.addEventListener('ui:state', () => { if (ui.state === 'bought') { pick(1044); $('kg').value = 120; sum(); buy(); } if (ui.state === 'refused') { pick(1046); $('kg').value = 620; sum(); buy(); } });
+</script>
+</body>
+</html>

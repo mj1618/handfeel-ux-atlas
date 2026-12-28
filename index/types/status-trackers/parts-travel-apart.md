@@ -89,6 +89,7 @@ Cards take the full width and the tracker in an open card runs down. The item li
 - [Combined status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/worst-one-speaks.md) in Status badges: One badge for a whole group: the worst status inside it, and how many have it.
 - [Two-part status badge](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels/several-parts-of-one-state.md) in Status badges: Two statuses in one badge: payment on the left, delivery on the right.
 - [Shared event across timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/one-thing-many-histories.md) in Activity and timelines: One email or call shows on several records, with links to each of them.
+- Alternative to [Order grouped by parcel](https://mj1618.github.io/handfeel-ui-library/index/types/order-detail-pages/order-by-parcel.md) in Order detail pages: Each parcel is a block with its own arrival day, steps, items and tracking number.
 
 ## Tested by agents, not by people
 

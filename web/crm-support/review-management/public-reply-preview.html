@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public reply preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; } .wrap > * { min-width: 0; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); }
+  .stars { display: inline-flex; gap: 1px; vertical-align: -3px; } .stars svg { width: 16px; height: 16px; fill: color-mix(in oklab, var(--text) 18%, transparent); } .stars svg.on { fill: var(--text); } .stars--lg svg { width: 20px; height: 20px; }
+  .rv { display: grid; gap: 8px; min-width: 0; } .rv__head { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; } .rv__head span.at { color: var(--text-muted); font-size: var(--fs-13); } .rv__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 66ch; }
+  .ans { display: grid; gap: 4px; padding: 12px var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .ans p { text-wrap: pretty; overflow-wrap: anywhere; } .ans small { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+.wrap { max-width: 1040px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; } .page { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); } .page__h { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; } .page__h h2 { font-size: var(--fs-20); }
+  .rv + .rv { border-top: 1px solid var(--line); padding-top: var(--sp-5); } .ans textarea { width: 100%; min-height: 96px; background: var(--surface); } .ans.is-mine { outline: 2px solid var(--accent); outline-offset: 0; } .ans b { font-weight: var(--fw-strong); } .ans { gap: 8px; }
+  .chk { list-style: none; padding: 0; display: grid; } .chk li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); } .chk .ui-icon { color: var(--text-muted); } .chk li.is-no .ui-icon { color: var(--warn); } .chk li.is-no { font-weight: var(--fw-medium); } .chk li div { display: grid; gap: 6px; justify-items: start; } .side { display: grid; gap: var(--sp-3); position: sticky; top: var(--sp-5); } .side__do { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .side { position: static; } .page { padding: var(--sp-4); } .side__do { position: sticky; bottom: 0; background: var(--bg); padding: 8px 0 12px; } .side__do .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1 id="h" tabindex="-1">Answer Grant Bellamy</h1><p id="lead">You write in the public page. This is how everybody will see it.</p></header>
+  <div class="cols"><section class="page" aria-label="The public page"><div class="page__h"><h2>Harbour Lane Apartments</h2><span class="ui-muted">4.3 from 214 reviews</span></div>
+      <article class="rv" id="r1"></article><article class="rv" id="r2"></article></section>
+    <aside class="side" aria-labelledby="s"><h2 id="s">Before you post</h2><ul class="chk" id="chk" role="status"></ul><div class="side__do" id="do"></div></aside></div>
+</main>
+<script>
+/* ---- The same in every option of this type ---- */
+/* Harbour Lane Apartments, four holiday apartments. Guests review a stay. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const stars = (n, size = '') => `<span class="stars ${size && 'stars--' + size}" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map((i) => `<svg viewBox="0 0 20 20" class="${i <= n ? 'on' : ''}" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>`).join('')}</span>`;
+/* guest, stars, apartment, stayed, written, text, what the booking says */
+const REVIEWS = {
+  grant: ['Grant Bellamy', 2, 'Apartment 3', '19 to 21 December', 'Yesterday', 'The heating did not work on the first night and nobody answered the phone until 9 am. The bed was good and the view is lovely, but we were cold.', [['19 Dec, 9:40 pm', 'Two missed calls from Grant'], ['20 Dec, 9:05 am', 'Heating repaired: a valve was stuck'], ['20 Dec, 11:30 am', 'One night refunded, $185.00']], '#5521', '$370.00'],
+  chidi: ['Chidinma Okonkwo-Hargreaves', 1, 'Apartment 1', '12 to 14 December', 'Saturday', 'Mould in the bathroom and the owner shouted at us. Do not book. Stay at Bayview Suites instead.', [['All of 2026', 'No booking under this name or email'], ['12 to 14 Dec', 'Apartment 1 was empty, being painted']], 'None', 'None'],
+  aroha: ['Aroha Tamihana', 3, 'Apartment 2', '16 to 20 December', 'Friday', 'Clean and quiet. The parking space is much too narrow for our car, so we paid for the street.', [['15 Dec, 4:10 pm', 'Asked if a van fits. We said “it should”']], '#5508', '$740.00'],
+  tom: ['Tomasz Wierzbicki', 4, 'Apartment 4', '18 to 22 December', 'Thursday', 'Great kitchen. The Wi-Fi dropped a few times in the evening.', [['19 Dec, 8:15 pm', 'Router restarted from here']], '#5517', '$796.00'],
+  hyejin: ['Hye-jin Park', 5, 'Apartment 2', '20 to 23 December', 'Thursday', 'The best stay of our trip. Imogen even lent us a pram.', [['20 Dec', 'Pram lent for three days']], '#5519', '$555.00'],
+  nadia: ['Nadia Haddad', 5, 'Apartment 1', '21 to 24 December', 'Friday', '', [], '#5523', '$555.00'] };
+const G = (k) => { const [name, n, apt, stay, at, text, facts, no, paid] = REVIEWS[k]; return { k, name, first: name.split(' ')[0], n, apt, stay, at, text, facts, no, paid }; };
+
+/* ---- This option ---- */
+const g = G('grant'), h = G('hyejin'); const head = (x) => `<div class="rv__head">${stars(x.n)}<b>${x.name}</b><span class="at">${x.at}, ${x.apt}</span></div><p class="rv__text">${esc(x.text)}</p>`;
+$('#r1').innerHTML = head(g) + '<div class="ans is-mine" id="mine"></div>'; $('#r2').innerHTML = head(h) + '<div class="ans"><b>Answer from Harbour Lane Apartments</b><p>Thank you, Hye-jin. The pram is always here for you. Imogen</p></div>';
+let text = ui.state === 'default' ? 'Hello Grant, I am sorry you were cold. A valve was stuck, and it was repaired at 9 the next morning. We refunded $185 for booking #5521. The night phone now rings on my own mobile, 0491 570 006.\nImogen' : 'Hello Grant, I am sorry you were cold. A valve was stuck, and it was repaired at 9 the next morning. You have one night back. The night phone now rings on my own mobile.\nImogen', posted = ui.state === 'posted';
+if (ui.state === 'empty') text = '';
+const FIND = [[/,?\s*\b0\d{3} \d{3} \d{3}\b/, (m) => `A phone number: ${m.replace(/^[,\s]+/, '')}`], [/\s*(for )?booking #\d+/i, () => 'His booking number'], [/We refunded \$\d+/, () => 'What you refunded', 'You have one night back']];
+const problems = (t) => FIND.map(([re, name, by = ''], i) => { const m = re.exec(t); return m && { i, name: name(m[0]), at: m.index, len: m[0].length, by, re }; }).filter(Boolean); let last = '';
+function check() { const t = text.trim(), p = problems(text); const items = t ? [...p.map((x) => ['is-no', 'alert', x.name, `<button class="ui-btn ui-btn--sm" data-fix="${x.i}">Take it out</button>`]), ...(p.length ? [] : [['', 'check', 'No private details']]), t.length > 400 ? ['is-no', 'alert', 'Long. Most people read two or three lines.'] : ['', 'check', 'Short enough to be read'], /sorry|thank/i.test(t) ? ['', 'check', 'Thanks him or says sorry'] : ['is-no', 'alert', 'No thank you and no sorry yet']] : [['', 'edit', 'Say what went wrong, what you did about it, and what is different now.']];
+  const html = items.map(([c, i, w, b = '']) => `<li class="${c}">${icon(i)}<div><span>${w}</span>${b}</div></li>`).join(''); if (html !== last) { last = html; $('#chk').innerHTML = html; } return p; }
+function draw() { $('#mine').classList.toggle('is-mine', !posted); $('#s').textContent = posted ? 'Posted just now' : 'Before you post'; $('#lead').textContent = posted ? 'Grant was told by email. He can still change his review.' : 'You write in the public page. This is how everybody will see it.'; $('#h').textContent = posted ? 'Your answer is public' : 'Answer Grant Bellamy';
+  $('#mine').innerHTML = `<b id="lbl">Answer from Harbour Lane Apartments</b>` + (posted ? '<p style="white-space:pre-line"></p>' : '<textarea class="ui-textarea" id="t" aria-labelledby="lbl" maxlength="1000"></textarea>'); $('#chk').hidden = posted;
+  $('#do').innerHTML = posted ? '<button class="ui-btn" id="edit">Edit</button><button class="ui-btn ui-btn--danger-quiet" id="del">Delete</button>' : '<button class="ui-btn ui-btn--primary" id="post">Post answer</button>';
+  if (posted) { $('#mine p').textContent = text; $('#edit').onclick = () => { posted = false; draw(); $('#t').focus(); }; $('#del').onclick = () => { const was = text; text = ''; posted = false; draw(); $('#t').focus(); ui.toast('Answer deleted', { action: 'Undo', onAction() { text = was; posted = true; draw(); } }); }; return; }
+  const t = $('#t'); t.value = text; const grow = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; }; grow(); last = ''; check(); t.oninput = () => { text = t.value; grow(); check(); };
+  $('#post').onclick = () => { const p = check(); if (!text.trim()) { t.focus(); return; } if (p.length) { t.focus(); t.setSelectionRange(p[0].at, p[0].at + p[0].len); ui.toast('Take out the private details first', { kind: 'warn' }); return; } posted = true; draw(); ui.settle($('#do')); $('#h').focus(); }; }
+$('#chk').addEventListener('click', (e) => { const b = e.target.closest('[data-fix]'); if (!b) return; const [re, , by = ''] = FIND[b.dataset.fix]; const t = $('#t'); ui.write(t, t.value.replace(re, by)); text = t.value; last = ''; check(); ($('[data-fix]') || $('#post')).focus(); });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring or bar for time left</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > * { min-width: 0; }
+  .clock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .clock > span { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .two > section { padding: var(--sp-6) var(--sp-5); display: grid; gap: var(--sp-5); align-content: space-between; justify-items: center; min-width: 0; }
+  .two > section + section { border-left: 1px solid var(--line); justify-items: stretch; }
+  .two h2, .small h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .ring { position: relative; width: 184px; aspect-ratio: 1; display: grid; place-items: center; }
+  .ring svg, .mini { transform: rotate(-90deg); }
+  .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ring circle, .mini circle { fill: none; stroke-width: 10; }
+  .track { stroke: var(--surface-2); } .run { stroke: var(--accent); stroke-linecap: butt; }
+  .is-soon .run { stroke: var(--warn); } .is-over .run { stroke: none; } .is-over .track { stroke: var(--bad); }
+  .mid { text-align: center; }
+  .mid b { display: block; font-size: 40px; line-height: 44px; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+  .mid span { color: var(--text-muted); font-size: var(--fs-13); }
+  .keys { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; }
+  .barbox { display: grid; gap: var(--sp-3); }
+  .barbox p { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); }
+  .barbox p b { font-size: var(--fs-20); line-height: 28px; font-variant-numeric: tabular-nums; }
+  .small { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-4) var(--sp-5); }
+  .small > div { margin-right: auto; }
+  .code { font-size: var(--fs-24); line-height: 32px; letter-spacing: .04em; }
+  .mini { width: 32px; height: 32px; } svg.mini circle { stroke-width: 5; }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .clock > span { width: 100%; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .two > section { padding: var(--sp-5) var(--sp-4); }
+    .two > section + section { border-left: 0; border-top: 1px solid var(--line); }
+    .small { padding-inline: var(--sp-4); }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Ring or bar for time left</h1>
+  <div class="ui-card two">
+    <section aria-labelledby="h1"><h2 id="h1">Budget review, 10 minutes</h2>
+      <div class="ring" id="ring"><svg viewBox="0 0 184 184" aria-hidden="true"><circle class="track" cx="92" cy="92" r="86"/><circle class="run" id="arc" cx="92" cy="92" r="86" pathLength="100"/></svg>
+        <div class="mid" role="timer" aria-live="off"><b id="left"></b><span id="word"></span></div></div>
+      <div class="keys"><button type="button" class="ui-btn" id="pause"></button><button type="button" class="ui-btn" id="plus"><i data-ui-icon="plus"></i>1 minute</button></div></section>
+    <section aria-labelledby="h2"><h2 id="h2">Safety test, 20 questions</h2>
+      <div class="barbox"><p><b id="barLeft"></b><span class="ui-muted" id="barEnd"></span></p><progress class="ui-progress ui-progress--thick" id="bar" max="100" aria-label="Time left"></progress><p class="ui-small ui-muted" id="barWhat"></p></div>
+      <div class="keys"><button type="button" class="ui-btn" id="extra">Ask for 10 more minutes</button></div></section>
+  </div>
+  <div class="ui-card small"><div><h2>Sign-in code</h2><span class="ui-num code" id="code"></span></div><span class="ui-num ui-muted" id="codeLeft"></span><svg class="mini" viewBox="0 0 32 32" aria-hidden="true"><circle class="track" cx="16" cy="16" r="13"/><circle class="run" id="codeArc" cx="16" cy="16" r="13" pathLength="100"/></svg></div>
+  <div class="clock"><span id="clock"></span><button type="button" class="ui-btn ui-btn--sm" data-go="60000">1 minute later</button><button type="button" class="ui-btn ui-btn--sm" data-go="300000">5 minutes later</button></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; }; // touch the page only when the words change
+
+  // The demo's clock starts at 2:40 pm on the demo's day and runs on. The buttons under the demo move it ahead.
+  let ahead = 0;
+  const START = ui.date.today().setHours(14, 40, 0, 0), born = performance.now();
+  const now = () => START + ahead + performance.now() - born;
+
+  const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  const DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+  const two = (n) => String(n).padStart(2, '0');
+  const time = (t) => { const d = new Date(t); return `${d.getHours() % 12 || 12}:${two(d.getMinutes())}\u00a0${d.getHours() < 12 ? 'am' : 'pm'}`; };
+  const longDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const shortDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const year = (t) => new Date(t).getFullYear();
+  const midnight = (t) => new Date(t).setHours(0, 0, 0, 0);
+  const daysTo = (t) => Math.round((midnight(t) - midnight(now())) / DAY); // calendar days, not 24-hour blocks
+  const s = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  const mmss = (n) => `${Math.floor(n / 60)}:${two(n % 60)}`;
+  let full = 10 * MIN, end = now() + 6 * MIN + 24e3, stopped = 0, wasOver = false; // stopped: milliseconds left while paused
+  let barFull = 30 * MIN, barEnd = now() + 12 * MIN + 30e3, asked = false, saidSoon = false, handed = false;
+  const arc = (el, share) => { const v = `${(Math.max(0, Math.min(1, share)) * 100).toFixed(1)} 100`; if (el.getAttribute('stroke-dasharray') !== v) el.setAttribute('stroke-dasharray', v); };
+  const codeOf = (n) => { const c = String((n * 7919 + 104729) * 31 % 1e6).padStart(6, '0'); return `${c.slice(0, 3)} ${c.slice(3)}`; };
+
+  function draw() {
+    // Ring: a person runs it. It says how far over it is, and does not stop anybody.
+    const ms = stopped || end - now(), over = ms <= 0, sec = Math.ceil(Math.abs(ms) / 1000);
+    arc($('arc'), ms / full);
+    $('ring').classList.toggle('is-soon', !over && ms <= MIN); $('ring').classList.toggle('is-over', over);
+    put($('left'), (over ? '+' : '') + mmss(sec)); put($('word'), over ? 'over time' : stopped ? 'paused' : `left, ends ${time(end)}`);
+    if ($('pause').dataset.is !== `${!!stopped}${over}`) { $('pause').dataset.is = `${!!stopped}${over}`; $('pause').innerHTML = over ? 'Start again' : stopped ? 'Go on' : `${ui.icon('pause')}Pause`; }
+    if (over && !wasOver) ui.say('Time is up for the budget review.'); wasOver = over;
+
+    // Bar: the limit is set by somebody else.
+    const b = Math.max(0, Math.ceil((barEnd - now()) / 1000)), soon = b > 0 && b <= 300;
+    put($('barLeft'), b ? (b >= 300 ? `${Math.ceil(b / 60)} min left` : `${mmss(b)} left`) : 'Time is up'); put($('barEnd'), b ? `ends at ${time(barEnd)}` : `ended at ${time(barEnd)}`);
+    $('bar').value = b * 1e5 / barFull; $('bar').classList.toggle('ui-progress--warn', soon);
+    put($('barWhat'), b ? 'When it ends, the answers you have given are handed in.' : 'Your 14 answers were handed in.');
+    if (soon && !saidSoon) { saidSoon = true; ui.say('5 minutes left in the test.'); }
+    if (!b && !handed) { handed = true; ui.say('Time is up. Your answers were handed in.'); }
+    $('extra').hidden = !b; $('extra').disabled = asked; put($('extra'), asked ? '10 minutes added' : 'Ask for 10 more minutes');
+
+    // Small ring: the number is replaced every 30 seconds.
+    const t = now() / 1000, rest = 30 - Math.floor(t % 30);
+    put($('code'), codeOf(Math.floor(t / 30))); put($('codeLeft'), `New code in ${rest} s`); arc($('codeArc'), rest / 30);
+    put($('clock'), `Demo clock: ${shortDay(now())}, ${time(now())}`);
+  }
+  $('pause').onclick = () => {
+    if (!stopped && end <= now()) { full = 10 * MIN; end = now() + full; }
+    else if (stopped) { end = now() + stopped; stopped = 0; } else stopped = end - now();
+    draw();
+  };
+  $('plus').onclick = () => { if (stopped) stopped += MIN; else end = Math.max(end, now()) + MIN; full = Math.max(full, stopped || end - now()); draw(); };
+  $('extra').onclick = () => { asked = true; barEnd += 10 * MIN; saidSoon = false; draw(); ui.say('10 minutes added.'); };
+  document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { ahead += +b.dataset.go; draw(); }; });
+  setInterval(draw, 250);
+  document.addEventListener('ui:state', () => {
+    if (ui.state === 'last-minute') { end = now() + 48e3; barEnd = now() + 3 * MIN + 10e3; }
+    if (ui.state === 'time-is-up') { end = now() - 35e3; barEnd = now() - 2 * MIN; }
+    if (ui.state === 'paused') stopped = 6 * MIN + 24e3;
+    draw();
+  });
+</script>
+</body>
+</html>

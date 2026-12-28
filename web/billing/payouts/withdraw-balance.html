@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withdraw balance form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.bal { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); }
+.amount { font-size: var(--fs-24); font-weight: var(--fw-strong); }
+.big.ui-control { min-height: 56px; }
+.quick { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ui-choice .cost { margin-left: auto; padding-left: var(--sp-3); white-space: nowrap; }
+.sumbox { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5); display: grid; gap: var(--sp-3); }
+.get { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+.done { display: grid; gap: var(--sp-4); }
+.wait { display: flex; justify-content: space-between; gap: var(--sp-4); }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow" style="max-width:600px">
+  <div id="page"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), m = ui.money, S = ui.state;
+const none = S === 'nothing-ready', used = S === 'limit-reached';
+const free = none ? 0 : 1940.60, waiting = [['Clears Thursday 31 December', 712.30], ['Held for a dispute and a delivery', 533.20]];
+const page = $('page');
+page.innerHTML = `<form id="form" class="ui-stack ui-stack--lg" novalidate>
+  <header><h1 class="ui-title">Withdraw money</h1></header>
+  <div><p class="ui-muted">Ready to withdraw</p><p class="bal ui-num">${m(free)}</p>
+    <details class="ui-small" style="margin-top:var(--sp-2)"${none ? ' open' : ''}><summary class="ui-muted" style="cursor:pointer;padding:var(--sp-1) 0">${m(1245.50)} more is not ready yet</summary><div class="ui-stack ui-stack--sm" style="padding-top:var(--sp-2)">${waiting.map(w => `<p class="wait"><span>${w[0]}</span><span class="ui-num">${m(w[1])}</span></p>`).join('')}</div></details></div>
+  ${none ? `<div class="ui-alert ui-alert--info">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">Nothing to withdraw today</p><p>${m(712.30)} from your last sales is ready on Thursday 31 December.</p></div></div><div><button class="ui-btn" type="button" id="tell">Tell me when it is ready</button></div>` : `
+  <div class="ui-field"><label class="ui-label" for="a">How much</label>
+    <div class="ui-control ui-control--xl big"><span class="ui-control__affix">$</span><input class="ui-input amount" id="a" inputmode="decimal" autocomplete="off" aria-describedby="ae"><span class="ui-control__affix">AUD</span></div>
+    <p class="ui-error" id="ae" hidden>${ui.icon('alert', 'sm')}<span></span></p>
+    <div class="quick" style="margin-top:var(--sp-2)"><button class="ui-btn ui-btn--sm" type="button" data-v="500">$500</button><button class="ui-btn ui-btn--sm" type="button" data-v="1000">$1,000</button><button class="ui-btn ui-btn--sm" type="button" data-v="${free}">All ${m(free)}</button></div></div>
+  <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How fast">
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="std"><span class="ui-choice__text"><span>Standard</span><span class="ui-small ui-muted">Wednesday 30 December, by 6 pm</span></span><span class="cost">Free</span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="s" value="now"${used ? ' disabled' : ''}><span class="ui-choice__text"><span>Instant</span><span class="ui-small ui-muted">${used ? 'You have used your $5,000 for today. Back at midnight.' : 'Within 30 minutes, also at night and on holidays'}</span></span><span class="cost" id="fee">1%, at least $0.50</span></label></div>
+  <div class="ui-field"><label class="ui-label" for="to">To</label><span class="ui-select"><select id="to"><option>Business account ending 4471</option><option>Savings account ending 0926</option></select></span></div>
+  <div class="sumbox" aria-live="polite" id="sum"></div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button>
+  <p class="ui-small ui-muted">What you leave here goes out with the normal payout on Monday 4 January.</p>`}
+</form>`;
+if ($('tell')) $('tell').onclick = e => { e.currentTarget.outerHTML = `<button class="ui-btn ui-btn--done" type="button" aria-disabled="true">${ui.icon('check')}We will email you on Thursday</button>`; };
+if ($('a')) {
+  const a = $('a'), fast = () => page.querySelector('[name=s]:checked').value === 'now';
+  const val = () => { const t = a.value.replace(/[$,\s]/g, ''); return /^\d*(\.\d{0,2})?$/.test(t) && t !== '' && t !== '.' ? +t : NaN; };
+  const problem = () => { const v = val(); if (a.value.trim() === '') return 'Type an amount'; if (isNaN(v)) return 'Use numbers only, such as 250 or 250.50'; if (v > free) return `You can withdraw up to ${m(free)} today`; if (v < 1) return 'The smallest withdrawal is $1.00'; return ''; };
+  const fee = v => fast() ? Math.max(.5, Math.round(v) / 100) : 0;
+  const err = t => { $('ae').hidden = !t; $('ae').querySelector('span').textContent = t; a.toggleAttribute('aria-invalid', !!t); if (t) a.setAttribute('aria-invalid', 'true'); };
+  const draw = () => {
+    const bad = problem(), v = bad ? 0 : val(), f = v ? fee(v) : 0;
+    $('fee').textContent = fast() && v ? m(f) : '1%, at least $0.50';
+    $('sum').innerHTML = v ? `${f ? `<p class="wait"><span>You withdraw</span><span class="ui-num">${m(v)}</span></p><p class="wait"><span>Fee</span><span class="ui-num">${m(-f)}</span></p>` : ''}<p class="wait get"><span>You get</span><span class="ui-num">${m(v - f)}</span></p><p class="ui-small ui-muted">${fast() ? 'By about 10:15 am today' : 'By Wednesday 30 December, 6 pm'}. ${m(free - v)} stays in your balance.</p>` : `<p class="ui-muted">Type an amount to see what you get, and when.</p>`;
+    $('go').textContent = v ? `Withdraw ${m(v)}` : 'Withdraw';
+  };
+  const std = page.querySelector('[value=std]'), now = page.querySelector('[value=now]');
+  (S === 'instant' ? now : std).checked = true;
+  if (S === 'instant' || S === 'default' || S === 'done' || used) a.value = '500.00';
+  if (S === 'too-much') a.value = '2,500.00';
+  a.addEventListener('input', () => { if (!problem() || val() > free) err(val() > free ? problem() : ''); draw(); });
+  a.addEventListener('change', () => { if (!isNaN(val())) ui.write(a, m(val(), '')); err(problem()); draw(); });
+  page.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { ui.write(a, m(+b.dataset.v, '')); err(''); draw(); });
+  page.querySelectorAll('[name=s]').forEach(r => r.onchange = draw);
+  const done = () => {
+    const v = val(), f = fee(v), quick = fast(), to = $('to').value;
+    page.innerHTML = `<section class="done"><div><p class="ui-muted">${quick ? 'On its way now' : 'On its way'}</p><h1 class="bal ui-num" tabindex="-1" id="ok" style="margin:0;outline:none">${m(v - f)}</h1><p>${quick ? 'In your account by about 10:15 am today' : 'In your account by Wednesday 30 December, 6 pm'}</p></div>
+    <dl class="ui-dl"><dt>To</dt><dd>${to}</dd><dt>Withdrawn</dt><dd class="ui-num">${m(v)}</dd><dt>Fee</dt><dd class="ui-num">${f ? m(f) : 'None'}</dd><dt>Bank reference</dt><dd>${quick ? 'HSH7714189' : 'Tonight, when it leaves'}</dd><dt>Left in your balance</dt><dd class="ui-num">${m(free - v)}</dd></dl>
+    <div class="ui-row ui-row--wrap">${quick ? '' : '<button class="ui-btn" id="undo">Cancel withdrawal</button><span class="ui-small ui-muted">Possible until 6 pm today</span>'}</div></section>`;
+    $('ok').focus(); ui.settle(page);
+    if ($('undo')) $('undo').onclick = () => { location.search = ''; };
+  };
+  $('form').onsubmit = e => { e.preventDefault(); const t = problem(); if (t) { err(t); a.focus(); return; } const g = $('go'); if (g.getAttribute('aria-busy')) return; g.setAttribute('aria-busy', 'true'); setTimeout(done, 700); };
+  if (S === 'too-much') err(problem());
+  draw();
+  if (S === 'done') done();
+}
+</script>
+</body>
+</html>

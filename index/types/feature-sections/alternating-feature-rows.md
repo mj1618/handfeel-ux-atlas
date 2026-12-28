@@ -78,6 +78,7 @@ One column under 860 px: text first, then its picture, in every row. 20 px betwe
 - [Feature tabs with screenshot](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-tabs-with-screenshot.md): Press a feature on the left and the large picture on the right changes.
 - [Sticky scroll features](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/sticky-scroll-features.md): Texts scroll past while one picture stays in place and changes with them.
 - [Product screenshot landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/product-screenshot-landing-page.md) in Landing pages: A large product picture fills the first screen, and each section shows another part.
+- Alternative to [Text with a sticky picture](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/sticky-picture-beside-text.md) in Long text sections on marketing pages: The text scrolls while one picture stays beside it. Numbers link the two.
 
 ## Tested by agents, not by people
 

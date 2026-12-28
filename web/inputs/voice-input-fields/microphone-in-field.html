@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text field with microphone button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1000px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 32px; margin-bottom: 32px; }
+  .cap { margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-12); line-height: 16px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .one { max-width: 440px; margin: 0 auto 32px; }
+  .lv { display: inline-flex; gap: 2px; align-items: center; height: 18px; flex: none; } .lv i { width: 3px; height: 8px; border-radius: 2px; background: var(--accent); transform: scaleY(.45); animation: lv .9s ease-in-out infinite alternate; }
+  .lv i:nth-child(2) { height: 14px; animation-duration: .6s; animation-delay: -.4s; } .lv i:nth-child(3) { height: 18px; animation-duration: .75s; animation-delay: -.6s; } .lv i:nth-child(4) { height: 12px; animation-duration: .5s; animation-delay: -.3s; } .lv i:nth-child(5) { animation-duration: .8s; animation-delay: -.5s; }
+  @keyframes lv { to { transform: scaleY(1); } }
+  .sim { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .mf { min-width: 0; } .mf .ui-control.is-live { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .mf .ui-control:has(textarea) { height: auto; align-items: flex-end; } .mf textarea { flex: 1; min-width: 0; border: 0; background: none; box-shadow: none; outline: none; min-height: 76px; resize: none; padding-inline: 0; }
+  .mf .mic { color: var(--text); } .mf .is-live .mic { color: var(--accent); }
+  .msg { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0; min-height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .msg:empty { display: block; }
+  .msg.is-bad { color: var(--text); } .msg.is-bad > .ui-icon { color: var(--bad); align-self: flex-start; margin-top: 2px; } .msg.is-bad > span { flex: 1; min-width: 160px; }
+  .stop { width: 12px; height: 12px; border-radius: 3px; background: currentColor; display: block; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px; } .grid { gap: 24px; } }
+  .ui-link { min-height: 24px; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid" id="grid" data-ui-when="default forms-and-states"></div>
+<div class="one" id="one" hidden></div>
+<!-- handfeel:component:end -->
+<p class="sim">Simulated: this page does not listen. Press a microphone and it hears an example.</p>
+</main>
+<script>
+/* Simulated: nothing here uses the microphone. hear() plays one sentence the way a speech service sends it: a growing guess, then the final words. */
+function hear(words, { part, done, gap = 190, first = 450, tail = 900 }) {
+  const list = words.split(' '); let i = 0, over = false, t = setTimeout(step, first);
+  function step() { i++; part?.(list.slice(0, i).join(' '), list[i - 1]); t = setTimeout(i < list.length ? step : end, i < list.length ? gap + list[i - 1].length * 14 : tail); }
+  function end() { if (over) return; over = true; clearTimeout(t); done?.(list.slice(0, i).join(' '), i === list.length); }
+  return { stop: end, cancel() { over = true; clearTimeout(t); }, get heard() { return i; } };
+}
+const LEVELS = '<span class="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+
+/* what is heard, what is written, and the likely names when the words are close to something you already have */
+const CELLS = [
+  { cap: 'Ready', label: 'Company', heard: 'Bellbird Trading' },
+  { cap: 'Listening', label: 'Contact', heard: 'Dana Whitlock', start: 'listening' },
+  { cap: 'Writing it down', label: 'Job title', heard: 'Operations manager', start: 'working' },
+  { cap: 'Unsure about a name', label: 'Contact', heard: 'Dana Whitelock', near: ['Dana Whitlock'], start: 'check' },
+  { cap: 'Amount', label: 'Amount', heard: 'four hundred and eighty dollars', write: '$480.00', start: 'filled' },
+  { cap: 'Date', label: 'Due', heard: 'the eighth of January', write: 'Fri 8 Jan 2027', start: 'filled' },
+  { cap: 'Several lines, adds at the cursor', label: 'Note', area: true, value: 'Deliver to the side door.', heard: 'The dock closes at three.' },
+  { cap: 'Microphone blocked', label: 'Company', heard: 'Bellbird Trading', start: 'blocked' },
+  { cap: 'Nothing heard', label: 'Company', heard: 'Bellbird Trading', start: 'silent' },
+];
+let live = null, uid = 0;                                    /* one microphone: starting a second field stops the first */
+
+function voiceField(c) {
+  const id = 'v' + ++uid; const el = document.createElement('div'); el.className = 'ui-field mf';
+  el.innerHTML = `<label class="ui-label" for="${id}">${c.label}</label><div class="ui-control">${c.area ? `<textarea class="ui-textarea" id="${id}" rows="3"></textarea>` : `<input class="ui-input" id="${id}" autocomplete="off" spellcheck="false">`}<span class="lvs" hidden style="display:none">${LEVELS}</span><button class="ui-btn ui-btn--ghost ui-btn--icon mic" type="button"></button></div><p class="msg" id="${id}-m"></p>`;
+  const input = el.querySelector('input, textarea'), box = el.querySelector('.ui-control'), mic = el.querySelector('.mic'), msg = el.querySelector('.msg'), lvs = el.querySelector('.lvs');
+  input.setAttribute('aria-describedby', id + '-m'); input.value = c.value ?? ''; let run = null, before = '', wait = 0, state = 'ready';
+  const link = (t, fn, cls = 'ui-link') => { const b = Object.assign(document.createElement('button'), { type: 'button', className: cls, textContent: t }); b.onclick = fn; return b; };
+
+  function show(s, extra) {
+    state = s; const on = s === 'listening'; box.classList.toggle('is-live', on); lvs.hidden = !on; lvs.style.display = on ? '' : 'none';
+    mic.innerHTML = on ? '<span class="stop"></span>' : s === 'working' ? '<span class="ui-spinner ui-spinner--sm"></span>' : ui.icon('mic');
+    mic.setAttribute('aria-label', on ? `Stop listening for ${c.label}` : s === 'working' ? 'Cancel' : `Speak ${c.label}`); input.placeholder = '';
+    msg.className = 'msg'; msg.replaceChildren();
+    if (on) msg.textContent = 'Listening. It stops when you do.';
+    if (s === 'working') msg.textContent = 'Writing it down';
+    if (s === 'filled') msg.append(c.write ? `Heard “${c.heard}”.` : 'Filled in by voice.', link('Undo', () => { ui.write(input, before); show('ready'); input.focus(); }));
+    if (s === 'check') msg.append(`Did you mean`, ...c.near.map((n) => link(n, () => { ui.write(input, n); show('ready'); input.focus(); ui.say(`Changed to ${n}`); }, 'ui-btn ui-btn--sm ui-btn--wrap')), link('Keep as it is', () => { show('ready'); input.focus(); }));
+    if (s === 'blocked' || s === 'silent') { msg.classList.add('is-bad'); const w = document.createElement('span'); w.append(s === 'blocked' ? 'The microphone is blocked for this site. Allow it beside the web address, or type. ' : 'Nothing was heard. Check which microphone is on, or type. ', link('Try again', start)); msg.innerHTML = ui.icon('alert', 'sm'); msg.append(w); }
+    if (extra !== 'quiet' && s !== 'ready') ui.say(msg.textContent);
+  }
+  function write(text) {
+    before = input.value; const out = c.write ?? text;
+    if (c.area && input.value) { const at = input.selectionEnd ?? input.value.length; const a = input.value.slice(0, at).trimEnd(), b = input.value.slice(at).trimStart(); ui.write(input, [a, out, b].filter(Boolean).join(' ')); const p = (a ? a.length + 1 : 0) + out.length; input.setSelectionRange(p, p); } else ui.write(input, out);
+    show(c.near ? 'check' : 'filled');
+  }
+  function start() {
+    live?.(); live = stop; show('listening'); mic.focus();
+    run = hear(c.heard, { gap: 260, tail: 1100, done: (t, whole) => { run = null; if (live === stop) live = null; if (!t) return show('silent'); show('working'); wait = setTimeout(() => write(whole ? c.heard : t), 650); } });
+  }
+  function stop() { if (run) run.stop(); else if (state === 'listening') { show('working', 'quiet'); wait = setTimeout(() => write(c.heard), 650); } }
+  function cancel() { run?.cancel(); run = null; clearTimeout(wait); if (live === stop) live = null; show('ready'); }
+  mic.onclick = () => (state === 'listening' ? stop() : state === 'working' ? cancel() : start());
+  mic.addEventListener('mousedown', (e) => e.preventDefault());
+  el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (state === 'listening' || state === 'working')) { e.preventDefault(); cancel(); ui.say('Stopped, nothing was changed'); } if (ui.isKey(e, 'alt+v')) { e.preventDefault(); mic.click(); } });
+  input.addEventListener('input', (e) => { if (!e.isTrusted) return; if (state === 'listening' || state === 'working') { run?.cancel(); run = null; clearTimeout(wait); if (live === stop) live = null; } if (state !== 'ready') show('ready'); });
+  const s = c.start ?? 'ready'; if (s === 'filled') input.value = c.write ?? c.heard; if (s === 'check') input.value = c.heard; show(s, 'quiet'); if (s === 'listening') live = stop;
+  return el;
+}
+document.addEventListener('ui:state', () => {
+  const st = ui.state, all = st === 'default' || st === 'forms-and-states'; live = null; const g = document.getElementById('grid'), one = document.getElementById('one'); g.hidden = !all; one.hidden = all; g.replaceChildren(); one.replaceChildren();
+  if (all) for (const c of CELLS) { const s = document.createElement('section'); s.append(Object.assign(document.createElement('h2'), { className: 'cap', textContent: c.cap }), voiceField(c)); g.append(s); }
+  else one.append(voiceField({ ...CELLS[3], start: { 'listening': 'listening', 'check-the-name': 'check', blocked: 'blocked', 'nothing-heard': 'silent' }[st] }));
+});
+</script>
+</body>
+</html>

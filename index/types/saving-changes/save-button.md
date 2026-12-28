@@ -88,6 +88,7 @@ Both buttons share the full width, Save at the left, 40 px high or more. The res
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation/beside-each-field.md) in Validation and errors: The message appears under a field when you leave it, and goes once it is right.
 - [Undo instead of confirm](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/do-it-and-offer-undo.md) in Confirmations and undo: It is deleted at once, and the row offers Undo.
 - [Ask what the change applies to](https://mj1618.github.io/handfeel-ui-library/index/types/saving-changes/ask-what-it-applies-to.md): Save asks how far the change goes: new orders only, existing quotes too, or from a date.
+- Alternative to [Action panel with a field and button](https://mj1618.github.io/handfeel-ui-library/index/types/action-panels/panel-with-field.md) in Action panels (single settings): One field with its own Save button, and a line that shows the result.
 
 ## Tested by agents, not by people
 

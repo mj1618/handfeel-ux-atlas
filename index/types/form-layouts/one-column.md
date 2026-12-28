@@ -92,8 +92,8 @@ The same column at full width. Fields are 44 px high with 16 px text. Start and 
 - [Stepper wizard](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/numbered-steps.md) in Multi-step forms: Named steps in a line on top; you fill in one step at a time and press Next.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md): A small dialog asks for two things. The full form is one press away.
 - Alternative to [Address form](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/address-form.md) in Address and place fields: One field per part. The country decides which fields there are and what they are called.
+- Alternative to [Heading and space, no card](https://mj1618.github.io/handfeel-ui-library/index/types/cards/no-card.md) in Cards and containers: No box at all: a heading, and more space above it than below it.
 - Alternative to [Choose the type, then its own form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/pick-the-kind-first.md): First choose a type from a short page. The next page asks only what that type needs.
-- Alternative to [Form with live summary](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/with-live-summary.md): A summary beside the form shows price and date changing as you answer.
 
 ## Tested by agents, not by people
 

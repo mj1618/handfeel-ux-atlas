@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space only</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  body { background: var(--surface); }
+  .demo { max-width: 640px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-6); }
+  form { display: grid; gap: 48px; } .group { display: grid; gap: var(--in, 16px); min-width: 0; margin: 0; padding: 0; border: 0; position: relative; }
+  .group h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--in, 16px); }
+  form.even { gap: 24px; } .even .group { --in: 24px; } .even .ui-field { gap: 20px; }
+  /* The measured gaps: a tint with the number in it. */
+  .gap { display: none; } .show .gap { display: grid; place-items: center; position: absolute; left: 0; right: 0; background: color-mix(in oklab, var(--accent) 14%, var(--surface)); color: var(--text); font-size: var(--fs-12); font-weight: var(--fw-medium); }
+  .g-out { top: 100%; height: 48px; } .even .g-out { height: 24px; } .g-in { top: 24px; height: var(--in, 16px); }
+  .end { justify-self: start; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-4); } .two { grid-template-columns: minmax(0, 1fr); } form { gap: 40px; } .g-out { height: 40px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">New customer</h1>
+  <div class="bar"><div class="ui-segment" role="group" aria-label="Spacing" id="seg"><button aria-pressed="true" data-value="grouped">Grouped by space</button><button aria-pressed="false" data-value="even">Even gaps</button></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="m"><span>Show the gaps</span></label></div>
+  <form id="f" novalidate>
+    <div class="group" role="group" aria-labelledby="g1"><h2 id="g1">Company</h2><span class="gap g-in" aria-hidden="true"></span><div class="ui-field"><label class="ui-label" for="co">Company name</label><input class="ui-input" id="co" value="Harbour Supplies Pty Ltd"></div><div class="ui-field"><label class="ui-label" for="abn">Business number</label><input class="ui-input" id="abn" value="51 824 753 556"></div><span class="gap g-out" aria-hidden="true"></span></div>
+    <div class="group" role="group" aria-labelledby="g2"><h2 id="g2">Contact</h2><span class="gap g-in" aria-hidden="true"></span><div class="two"><div class="ui-field"><label class="ui-label" for="na">Name</label><input class="ui-input" id="na" value="Priya Raghunathan"></div><div class="ui-field"><label class="ui-label" for="ph">Phone</label><input class="ui-input" id="ph" type="tel" value="02 5550 0142"></div></div><div class="ui-field"><label class="ui-label" for="em">Email</label><input class="ui-input" id="em" type="email" value="priya@harbour.example"></div><span class="gap g-out" aria-hidden="true"></span></div>
+    <div class="group" role="group" aria-labelledby="g3"><h2 id="g3">Invoices</h2><span class="gap g-in" aria-hidden="true"></span><div class="ui-field"><label class="ui-label" for="te">Payment terms</label><span class="ui-select"><select id="te"><option>30 days</option><option>14 days</option><option>On receipt</option></select></span></div></div>
+  </form>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), f = $('f');
+  const mark = () => document.querySelectorAll('.gap').forEach((g) => { g.textContent = g.offsetHeight ? `${g.offsetHeight} px` : ''; });
+  const even = (on) => { f.classList.toggle('even', on); mark(); }, show = (on) => { f.classList.toggle('show', on); $('m').checked = on; mark(); };
+  $('seg').addEventListener('ui:change', (ev) => even(ev.detail.value === 'even'));
+  $('m').onchange = () => show($('m').checked); addEventListener('resize', mark); f.onsubmit = (ev) => ev.preventDefault();
+  if (ui.state === 'gaps-shown') show(true);
+  if (ui.state === 'even-gaps') { even(true); document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'even')); }
+</script>
+</body>
+</html>

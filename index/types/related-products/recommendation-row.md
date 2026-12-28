@@ -87,6 +87,7 @@ The row scrolls sideways with the finger and the next card always peeks in by ab
 - [Frequently bought together](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/frequently-bought-together.md): This product plus two or three others with tick boxes, one total and one button.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - [Shop the look page](https://mj1618.github.io/handfeel-ui-library/index/types/product-listings/shop-the-look-page.md) in Product lists and shop filters: A furnished room with numbers on it. Buy one thing in it, or all of them.
+- Alternative to [Sale products with old and new prices](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/deal-product-row.md) in Promotion and sale sections: A row of reduced products, each with old price, new price and an Add button.
 
 ## Tested by agents, not by people
 

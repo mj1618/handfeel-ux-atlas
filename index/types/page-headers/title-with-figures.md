@@ -83,6 +83,7 @@ Two by two instead of a row that scrolls, because a hidden figure tells nothing.
 - [Stat tiles as filters](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/press-to-filter.md) in Figures and stat tiles: Tiles above a list count its rows. Press one to show only those rows.
 - [Filters](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - Alternative to [Record page with highlights strip](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages/summary-strip.md) in Record pages and their headers: Six key details in a strip under the title. Click one to see more or change it.
+- Alternative to [Section heading with search and filter](https://mj1618.github.io/handfeel-ui-library/index/types/section-headings/heading-with-search-and-filter.md) in Section and card headings: A search box and one filter stand in the heading and narrow the list below.
 
 ## Tested by agents, not by people
 

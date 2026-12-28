@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review and share the recap</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+.plain { list-style: none; padding: 0; }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 32px; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-segment { justify-self: start; }
+@media (max-width: 639px) { .ui-pagehead__actions:has(.ui-btn + .ui-btn) { flex-basis: 100%; } .ui-pagehead__title { flex-basis: 60%; } }
+.rv { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
+.ck { display: grid; gap: 0; }
+.ckrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.ckrow .grow { flex: 1 1 220px; }
+.ckrow.is-ok { color: var(--text-muted); }
+.ln { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; }
+.ln .ui-btn { margin: -2px 0; }
+.ln.is-off .grow { color: var(--text-muted); text-decoration: line-through; }
+.ln .grow > small { display: block; font-size: var(--fs-13); color: var(--text-muted); text-decoration: none; }
+.ln mark { padding: 0 2px; }
+.side { position: sticky; top: 16px; display: grid; gap: 20px; }
+.ppl { display: grid; gap: 2px; }
+.ppl .ui-choice { padding: 4px 0; }
+.foot { display: none; }
+.mail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; }
+@media (max-width: 859px) {
+  .rv { display: block; } .side { position: static; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .side .send { display: none; }
+  .foot { display: flex; gap: 8px; position: sticky; bottom: 0; margin: 0 -16px; padding: 12px 16px; background: var(--bg); border-top: 1px solid var(--line); z-index: 3; } .foot .ui-btn--primary { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1120px">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Meetings</a></li><li aria-current="page">28 December</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Customer portal, weekly</h1><span id="stat"></span></div>
+    <div class="ui-pagehead__lead meta"><span>Mon 28 Dec, 42 minutes</span><span id="lead"></span></div>
+  </header>
+  <div class="rv"><div id="doc"></div><aside class="side" id="side" aria-label="Who gets it"></aside></div>
+  <div class="foot" data-ui-foot id="foot"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="who" popover><div class="ui-menu__label">Who does it?</div><div id="wholist"></div></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="prev"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What they get</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="mail"></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Everybody in the meeting
+const PEOPLE = {
+  pr: { name: 'Priya Raghunathan', first: 'Priya', ini: 'PR', c: 5 },
+  mo: { name: 'Malik Osei', first: 'Malik', ini: 'MO', c: 2 },
+  am: { name: 'Ailsa McKinnon', first: 'Ailsa', ini: 'AM', c: 1 },
+  th: { name: 'Tomás Herrera-Villanueva', first: 'Tomás', ini: 'TH', c: 3 }
+};
+const avatar = (id, size = 'sm') => PEOPLE[id] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id].c}" aria-hidden="true">${PEOPLE[id].ini}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const day = (iso) => { const d = ui.date.fromIso(iso); return `${d.toLocaleDateString('en-AU', { weekday: 'short' })} ${d.getDate()} ${d.toLocaleDateString('en-AU', { month: 'short' }).slice(0, 3)}`; };
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// A date typed without a year is the next one, never one that is over
+const ahead = (text) => { const d = ui.date.parse(text); return d && d < ui.date.today() && !/\d{4}/.test(text) ? ui.date.addMonths(d, 12) : d; };
+const GUESTS = [['mo', 'Malik Osei', 'Was there'], ['am', 'Ailsa McKinnon', 'Was there'], ['th', 'Tomás Herrera-Villanueva', 'Was there'], ['jo', 'Joanna Lindqvist', 'Invited, did not come'], ['ag', 'Ravi, Northlight Agency', 'Outside your company, did not come']];
+let L, checks, to, phase, words, undo, editing = 0;
+function reset() {
+  L = [
+    { id: 1, k: 'd', x: 'Launch moves to Tuesday 19 January. No second change.' }, { id: 2, k: 'd', x: 'The old portal stays open for reading until 31 March, then closes.' }, { id: 3, k: 'd', x: 'Phone support in business hours only for the first month.' },
+    { id: 4, k: 't', x: 'Tell the 12 pilot customers about the new date', who: 'pr', due: '2026-12-30' }, { id: 5, k: 't', x: 'Send the changed price page to legal', who: 'am', due: '2027-01-05' }, { id: 6, k: 't', x: 'Fix the invoice import for files over 500 rows', who: 'mo', due: '2027-01-08' }, { id: 7, k: 't', x: 'Get a quote for a second support phone line', who: '', due: '' },
+    { id: 8, k: 'm', x: 'The import fails on large files, so 12 January was not safe.' }, { id: 9, k: 'm', x: 'Thomas says customers forgive one new date, not three.', bad: 'Thomas' }, { id: 10, k: 'm', x: 'The agency has asked for a higher day rate. It is not in the budget yet.' }];
+  checks = [{ id: 'name', line: 9, ok: false }, { id: 'owner', line: 7, ok: false }, { id: 'private', line: 10, ok: false }];
+  to = new Set(['mo', 'am', 'th']); phase = 'check'; words = false; editing = 0;
+}
+const line = (id) => L.find((l) => l.id === id), openN = () => checks.filter((c) => !c.ok).length;
+const TEXT = {
+  name: () => ['Is “Thomas” Tomás Herrera-Villanueva?', '<button class="ui-btn ui-btn--sm" data-c="name" data-y="1">Yes, correct it</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-c="name" data-y="0">No, leave it</button>', 'Name corrected'],
+  owner: () => ['Nobody was named for the phone quote.', '<button class="ui-btn ui-btn--sm" data-c="owner" data-ui-menu="who">Choose who</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-c="owner" data-y="0">Leave it open</button>', 'Phone quote settled'],
+  private: () => ['“Do not mention it to them yet” was said about the agency’s day rate.', '<button class="ui-btn ui-btn--sm" data-c="private" data-y="1">Keep it out</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-c="private" data-y="0">Share it</button>', 'Day rate settled']
+};
+const task = (l) => l.k === 't' ? `<small>${PEOPLE[l.who]?.name ?? 'Nobody yet'}, ${l.due ? `by ${day(l.due)}` : 'no date'}</small>` : '';
+function doc() {
+  if (phase === 'sent') { $('#doc').innerHTML = `<div class="ui-stack ui-stack--lg"><div class="ui-alert ui-alert--good">${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Sent to ${to.size} ${to.size === 1 ? 'person' : 'people'} at 11:06 am</p><p>What you keep changing here changes for them too. They see “Corrected by Priya”.</p></div></div>${mail()}</div>`; return; }
+  const n = openN();
+  $('#doc').innerHTML = `<section class="part"><div class="ui-heading"><h2>${n ? `Check ${n} ${n === 1 ? 'thing' : 'things'} first` : 'Checked'}</h2></div><div class="ck">${checks.map((c) => { const [q, b, done] = TEXT[c.id](); return `<div class="ckrow${c.ok ? ' is-ok' : ''}">${ui.icon(c.ok ? 'check' : 'help')}<span class="grow">${c.ok ? done : q}</span>${c.ok ? `<button class="ui-btn ui-btn--sm ui-btn--ghost" data-re="${c.id}">Change</button>` : `<span class="ui-row">${b}</span>`}</div>`; }).join('')}</div></section>${[['d', 'Decisions'], ['t', 'Action items'], ['m', 'Main points']].map(([k, h]) => `<section class="part"><div class="ui-heading"><h2>${h}</h2></div><div>${L.filter((l) => l.k === k).map(lineHtml).join('')}</div></section>`).join('')}`;
+}
+function lineHtml(l) {
+  if (editing === l.id) return `<form class="ln" data-f><input class="ui-input" id="ed" aria-label="Edit this line" value="${esc(l.x)}"><button class="ui-btn">Save</button></form>`;
+  const c = checks.find((c) => c.line === l.id && !c.ok), x = c && l.bad ? esc(l.x).replace(l.bad, `<mark>${l.bad}</mark>`) : c ? `<mark>${esc(l.x)}</mark>` : esc(l.x);
+  return `<div class="ln${l.off ? ' is-off' : ''}" data-l="${l.id}"><span class="grow">${x}${task(l)}</span>${l.off ? '<span class="ui-badge">Only you</span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ed aria-label="Edit: ${esc(l.x.slice(0, 40))}">${ui.icon('edit')}</button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-off aria-pressed="${!!l.off}" aria-label="${l.off ? 'Share again' : 'Keep out'}: ${esc(l.x.slice(0, 40))}">${ui.icon(l.off ? 'eye-off' : 'eye')}</button></div>`;
+}
+const mail = () => `<article class="mail"><p class="ui-small ui-muted">From Priya Raghunathan</p><h2 class="ui-title" style="margin:4px 0 20px">Customer portal, 28 December: what we decided</h2>${[['d', 'Decisions'], ['t', 'Action items'], ['m', 'Main points']].map(([k, h]) => { const list = L.filter((l) => l.k === k && !l.off); return list.length ? `<section class="part" style="margin-top:20px;gap:4px"><h3>${h}</h3>${list.map((l) => `<p style="padding:4px 0">${esc(l.x)}${l.k === 't' ? `<br><span class="ui-small ui-muted">${PEOPLE[l.who]?.name ?? 'Nobody yet'}, ${l.due ? `by ${day(l.due)}` : 'no date'}</span>` : ''}</p>`).join('')}</section>` : ''; }).join('')}${words ? '<p style="margin-top:20px"><a class="ui-link" href="#x">Open the transcript</a></p>' : ''}</article>`;
+const label = () => to.size ? `Send to ${to.size} ${to.size === 1 ? 'person' : 'people'}` : 'Choose who gets it';
+function side() {
+  if (phase === 'sent') { $('#side').innerHTML = `<div class="ui-stack"><h2>Who has it</h2><ul class="plain ui-stack ui-stack--sm">${GUESTS.filter(([k]) => to.has(k)).map(([, n]) => `<li>${esc(n)}</li>`).join('')}</ul><button class="ui-btn" id="stopit">Stop sharing</button></div>`; $('#foot').hidden = true; $('#foot').style.display = 'none'; }
+  else {
+    const out = to.has('ag');
+    $('#foot').hidden = false; $('#foot').style.display = '';
+    $('#side').innerHTML = `<fieldset class="ui-choices ppl"><legend>Who gets it</legend>${GUESTS.map(([k, n, s]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-to="${k}" ${to.has(k) ? 'checked' : ''}><span class="ui-choice__text"><span>${esc(n)}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join('')}</fieldset><div id="warn"></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="words" ${words ? 'checked' : ''}><span class="ui-choice__text"><span>Add the transcript</span><span class="ui-small ui-muted">Every word, also what you keep out</span></span></label><div class="ui-stack ui-stack--sm send"><button class="ui-btn ui-btn--primary ui-btn--block" data-send></button><button class="ui-btn ui-btn--block" data-ui-dialog="prev">See what they get</button></div>`;
+    $('#foot').innerHTML = `<button class="ui-btn ui-btn--lg" data-ui-dialog="prev">Preview</button><button class="ui-btn ui-btn--lg ui-btn--primary" data-send></button>`;
+    live();
+  }
+  $('#stat').innerHTML = phase === 'sent' ? '<span class="ui-badge">Shared</span>' : '<span class="ui-badge">Not shared yet</span>'; $('#lead').textContent = phase === 'sent' ? '' : 'Only you can see it until you send it';
+}
+function live() { const rate = line(10); $$('[data-send]').forEach((b) => { b.textContent = label(); b.disabled = !to.size; }); $('#warn').innerHTML = to.has('ag') && (!rate.off || words) ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>Ravi is from the agency. The ${words ? 'transcript' : 'recap'} still has the line about their day rate.</p></div></div>` : ''; }
+function settle(id, yes) { const c = checks.find((x) => x.id === id), l = line(c.line); c.ok = true; if (id === 'name' && yes) l.x = l.x.replace('Thomas', 'Tomás'); if (id === 'private') l.off = yes; doc(); live(); const next = $('.ckrow:not(.is-ok) button'); if (next) next.focus(); else { ui.say('All checked'); $('[data-send]').offsetParent ? $('[data-send]').focus() : $('#foot .ui-btn--primary').focus(); } }
+let cPick;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, l = line(+b.closest('[data-l]')?.dataset.l);
+  if (d.y) return settle(d.c, d.y === '1');
+  if (d.c === 'owner') $('#wholist').innerHTML = Object.entries(PEOPLE).map(([k, p]) => `<button class="ui-menu__item" data-set="${k}">${avatar(k, 'xs')}<span>${esc(p.name)}</span></button>`).join('');
+  if (d.set) { line(7).who = d.set; setTimeout(() => settle('owner')); }
+  if (d.re) { const c = checks.find((x) => x.id === d.re); c.ok = false; if (c.id === 'private') line(10).off = false; if (c.id === 'name') line(9).x = 'Thomas says customers forgive one new date, not three.'; if (c.id === 'owner') line(7).who = ''; doc(); live(); $(`[data-c="${d.re}"]`).focus(); }
+  if ('off' in d) { l.off = !l.off; if (l.id === 10) checks[2].ok = true; doc(); live(); $(`[data-l="${l.id}"] [data-off]`).focus(); }
+  if ('ed' in d) { editing = l.id; doc(); $('#ed').focus(); }
+  if ('send' in d) { if (openN()) { const n = openN(); const row = $('.ckrow:not(.is-ok)'); row.scrollIntoView({ block: 'center' }); row.querySelector('button').focus(); ui.toast(`Answer the ${n === 1 ? 'last question' : `${n} questions`} at the top first`); return; } phase = 'sent'; doc(); side(); ui.settle($('#doc')); scrollTo(0, 0); ui.toast(`Sent. You can take it back for 10 seconds`, { ms: 10000, action: 'Undo', onAction() { phase = 'check'; doc(); side(); } }); }
+  if (b.id === 'stopit') { phase = 'check'; doc(); side(); ui.toast('Nobody else can open it now. Emails already read cannot be taken back.'); }
+});
+$('#prev').addEventListener('ui:open', () => $('#mail').innerHTML = mail());
+document.addEventListener('submit', (e) => { e.preventDefault(); const l = line(editing); l.x = $('#ed').value.trim() || l.x; editing = 0; doc(); $(`[data-l="${l.id}"] [data-ed]`).focus(); });
+document.addEventListener('keydown', (e) => { if (e.target.id === 'ed' && e.key === 'Escape') { const id = editing; editing = 0; doc(); $(`[data-l="${id}"] [data-ed]`).focus(); } });
+document.addEventListener('change', (e) => { const k = e.target.dataset.to; if (k) { e.target.checked ? to.add(k) : to.delete(k); live(); } if (e.target.id === 'words') { words = e.target.checked; live(); } });
+document.addEventListener('ui:state', () => { reset(); if (ui.state !== 'default') { checks.forEach((c) => c.ok = true); line(9).x = line(9).x.replace('Thomas', 'Tomás'); line(7).who = 'th'; line(10).off = true; } if (ui.state === 'sent') phase = 'sent'; if (ui.state === 'outside-person') { line(10).off = false; to.add('ag'); } doc(); side(); });
+</script>
+</body>
+</html>

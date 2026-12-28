@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time left in a list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > * { min-width: 0; }
+  .clock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .clock > span { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .left { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .left.over { color: var(--bad); font-weight: var(--fw-strong); } .left.soon { color: var(--warn); font-weight: var(--fw-strong); } .left.calm { color: var(--text-muted); }
+  td.act { text-align: right; }
+  col.c1 { width: 44%; } col.c2 { width: 32%; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); }
+  .top p { margin: 0; }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .clock > span { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Time left in a list</h1>
+  <div class="top"><p id="sum" aria-live="polite"></p><button type="button" class="ui-btn ui-btn--sm" id="sort" hidden>Sort by time left</button></div>
+  <div class="ui-card" id="card"><div class="ui-tablewrap"><table class="ui-table ui-table--card ui-table--reflow">
+    <colgroup><col class="c1"><col class="c2"><col></colgroup>
+    <thead><tr><th>Ticket</th><th aria-sort="ascending">Next answer due</th><th><span class="ui-sr">Action</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="ui-empty" id="none" tabindex="-1" hidden><i data-ui-icon="check-circle"></i><h3>Everybody has an answer</h3><p>New tickets come in here, the most urgent first.</p></div></div>
+  <div class="clock"><span id="clock"></span><button type="button" class="ui-btn ui-btn--sm" data-go="600000">10 minutes later</button><button type="button" class="ui-btn ui-btn--sm" data-go="3600000">1 hour later</button></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; }; // touch the page only when the words change
+
+  // The demo's clock starts at 2:40 pm on the demo's day and runs on. The buttons under the demo move it ahead.
+  let ahead = 0;
+  const START = ui.date.today().setHours(14, 40, 0, 0), born = performance.now();
+  const now = () => START + ahead + performance.now() - born;
+
+  const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  const DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+  const two = (n) => String(n).padStart(2, '0');
+  const time = (t) => { const d = new Date(t); return `${d.getHours() % 12 || 12}:${two(d.getMinutes())}\u00a0${d.getHours() < 12 ? 'am' : 'pm'}`; };
+  const longDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const shortDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const year = (t) => new Date(t).getFullYear();
+  const midnight = (t) => new Date(t).setHours(0, 0, 0, 0);
+  const daysTo = (t) => Math.round((midnight(t) - midnight(now())) / DAY); // calendar days, not 24-hour blocks
+  const s = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  // due: when the first answer is promised. paused: milliseconds that were left when the clock stopped.
+  const T = [
+    ['Cannot sign in after the update', 'Harbour Bakery', -26 * MIN], ['Charged twice in December', 'Priya Raghunathan', 11 * MIN],
+    ['Delivery address is wrong on order 1047', 'Bartholomew Fitzgerald-Nakamura', 48 * MIN], ['How do I add a second user?', 'Thornbury School', 2 * HOUR + 35 * MIN],
+    ['Export of all invoices for the accountant', 'Mei-Ling Castellanos', 1.6 * DAY], ['Card reader does not connect', 'Oskar Lindgren', 0, 3 * HOUR + 5 * MIN],
+  ].map(([what, who, left, paused], i) => ({ id: 3118 - i * 3, what, who, due: START + left, paused, done: 0 }));
+  let list = T, dirty = false;
+  const span = (ms) => { const m = Math.max(1, Math.ceil(ms / MIN)), h = Math.floor(m / 60); return m < 60 ? `${m} min` : h < 24 ? `${h} h${m % 60 ? ` ${m % 60} min` : ''}` : s(Math.round(h / 24), 'day'); };
+  const rank = (t) => (t.done ? 2e15 : t.paused ? 1e15 : t.due);
+  const kind = (t) => { const left = t.due - now(); return t.done ? 'done' : t.paused ? 'paused' : left <= 0 ? 'over' : left <= 30 * MIN ? 'soon' : 'plenty'; };
+  function words(t) {
+    const k = kind(t), left = t.due - now();
+    if (k === 'done') return `<span class="left calm">${ui.icon('check', 'sm')}Answered ${t.done > t.due && !t.paused ? 'late' : 'in time'}</span>`;
+    if (k === 'paused') return `<span class="left calm">${ui.icon('pause', 'sm')}${span(t.paused)}, waiting for them</span>`;
+    if (k === 'over') return `<span class="left over">${ui.icon('alert', 'sm')}${span(Math.floor(-left / MIN) * MIN)} late</span>`;
+    return `<span class="left ${k}">${k === 'soon' ? ui.icon('clock', 'sm') : ''}${span(left)} left</span>`;
+  }
+  function rows() { // only when rows come, go or move
+    list = [...list].sort((a, b) => rank(a) - rank(b)); dirty = false;
+    $('rows').innerHTML = list.map((t) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${t.what}</span><small>#${t.id}, ${t.who}</small></span></td><td data-m="status" data-t="${t.id}"></td><td class="act" data-m="end"><button type="button" class="ui-btn ui-btn--sm" data-answer="${t.id}" aria-label="Answer ticket ${t.id}">Answer</button></td></tr>`).join('');
+    $('card').firstElementChild.hidden = !list.length; $('none').hidden = list.length > 0;
+    draw();
+  }
+  function draw() {
+    list.forEach((t) => { const td = document.querySelector(`[data-t="${t.id}"]`), html = words(t); if (td.was !== html) { td.was = html; td.innerHTML = html; td.title = t.paused || t.done ? '' : `Due ${shortDay(t.due)}, ${time(t.due)}`; } });
+    const n = (k) => list.filter((t) => kind(t) === k).length, open = list.filter((t) => !t.done).length;
+    put($('sum'), !open ? 'Nothing is waiting for an answer.' : [n('over') && `${n('over')} late`, n('soon') && `${n('soon')} due in the next 30 minutes`].filter(Boolean).join(', ') || 'None is late or due in the next 30 minutes.');
+    $('sort').hidden = !dirty;
+    put($('clock'), `Demo clock: ${shortDay(now())}, ${time(now())}`);
+  }
+  $('rows').onclick = (e) => {
+    const b = e.target.closest('[data-answer]'); if (!b) return;
+    const t = T.find((x) => x.id === +b.dataset.answer), next = b.closest('tr').nextElementSibling?.querySelector('button') ?? b.closest('tr').previousElementSibling?.querySelector('button');
+    t.done = now(); dirty = true; b.hidden = true; draw(); (next && !next.hidden ? next : $('sort')).focus({ preventScroll: true });
+    ui.toast(`Ticket ${t.id} answered`, { action: 'Undo', onAction() { t.done = 0; b.hidden = false; draw(); b.focus({ preventScroll: true }); } });
+  };
+  $('sort').onclick = () => { list = list.filter((t) => !t.done); rows(); ui.toast.clear(); (document.querySelector('[data-answer]') ?? $('none')).focus({ preventScroll: true }); };
+  document.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => { ahead += +b.dataset.go; draw(); }; });
+  setInterval(draw, 1000);
+  document.addEventListener('ui:state', () => { if (ui.state === 'none-late') list = T.filter((t) => t.due - now() > HOUR || t.paused); if (ui.state === 'nothing-left') list = []; rows(); });
+</script>
+</body>
+</html>

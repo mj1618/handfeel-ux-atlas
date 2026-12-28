@@ -85,7 +85,9 @@ One column. Headline at about 20% of the width still in three lines, the engravi
 
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
 - [Playful landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/playful-landing-page.md): Bright flat colours, big round shapes and drawn characters that react when you press them.
+- Alternative to [Quiet luxury shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/luxury-minimal-shop.md) in Shop home page designs: A few objects on one long table, in soft daylight, with very little text and no boxes.
 - Alternative to [Full-picture landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/full-picture-landing-page.md): One large scene fills the first screen, text sits on it, and a picture leads every section.
+- Alternative to [Dense catalogue shop](https://mj1618.github.io/handfeel-ui-library/index/types/shop-home-designs/catalogue-shop.md) in Shop home page designs: A printed parts catalogue: thirty line drawings with numbers and prices, and yellow for what you picked.
 
 ## Tested by agents, not by people
 

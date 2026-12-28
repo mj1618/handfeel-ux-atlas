@@ -93,6 +93,7 @@ One column. The button goes under the text of its row, 44 px high. In the ready 
 - [Setup page grouped by area](https://mj1618.github.io/handfeel-ui-library/index/types/setup-checklists/setup-page-by-area.md): Areas on the left with their progress, the tasks of one area on the right.
 - [Application with approval](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
 - [Quick-create dialog](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/quick-then-more.md) in Form layouts: A small dialog asks for two things. The full form is one press away.
+- Alternative to [Verification pending](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/verification-pending.md) in Identity verification (ID and selfie): Shows since when we check, until when, what you can do now and what waits.
 - Alternative to [Onboarding tracker](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/onboarding-tracker.md) in HR screens: A column per new starter, a row per task. The head of each column says if the person can start.
 
 ## Tested by agents, not by people

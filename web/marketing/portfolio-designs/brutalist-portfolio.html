@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLUMP pours skateparks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The browser's own typefaces, ruled tables, real scale. The page is a stack of slabs and every top edge is a section through something we poured. */
+  :root {
+    color-scheme: light; --air: #f3f3f0; --mud: #b9b8b1; --ink: #000; --pen: #0000e6; --spray: #ff5cb3; --m: 40px;
+    --times: "Times New Roman", Times, "Liberation Serif", Tinos, serif; --type: "Courier New", Courier, "Liberation Mono", Cousine, monospace;
+  }
+  html { scroll-behavior: smooth; background: var(--mud); }
+  body { margin: 0; background: var(--air); color: var(--ink); font: 400 20px/26px var(--times); overflow-wrap: break-word; overflow-x: clip; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, table, fieldset { margin: 0; padding: 0; border: 0; } ul, ol { list-style: none; }
+  h1, h2, h3 { font-weight: 700; font-family: var(--times); }
+  a { color: var(--pen); text-decoration: underline; text-underline-offset: 2px; } a:hover { background: var(--spray); color: #000; }
+  :focus-visible { outline: 4px solid var(--pen); outline-offset: 2px; border-radius: 0; }
+  button, input, select, textarea { border-radius: 0; font: 700 17px/22px var(--type); color: #000; }
+  code, .t { font: 700 15px/21px var(--type); }
+  .skip { position: absolute; left: 0; top: -90px; background: var(--spray); padding: 10px; z-index: 9; color: #000; } .skip:focus { top: 0; }
+  .press { display: inline-block; box-sizing: border-box; background: #ddd; border: 4px outset #eee; padding: 10px 18px; cursor: pointer; font: 700 20px/26px var(--times); color: #000; text-decoration: none; }
+  .press:hover { background: var(--spray); } .press:active { border-style: inset; }
+
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; border-bottom: 3px solid #000; font: 700 15px/21px var(--type); position: relative; z-index: 3; background: var(--air); }
+  .bar a, .bar span { padding: 9px 12px 8px; } .bar nav { display: flex; flex-wrap: wrap; } .bar nav a { border-left: 3px solid #000; }
+
+  /* A slab: air above, a poured edge, concrete below */
+  .slab { position: relative; } .air { position: relative; }
+  .edge { display: block; width: 100%; position: relative; z-index: 1; margin-bottom: -1px; overflow: visible; }
+  .body { position: relative; z-index: 2; background: var(--fill); color: var(--on, #000); padding: 18px 20px 0; }
+  .slab a { color: inherit; } .slab a:hover { color: #000; }
+  .hero h1 { position: absolute; left: -.035em; bottom: -.22em; font-size: 38.5vw; line-height: .8; letter-spacing: -.055em; z-index: 0; white-space: nowrap; margin-left: .04em; }
+  .hero .air { height: 26vw; } .hero .say { position: absolute; right: 20px; top: 14px; z-index: 2; }
+  .hero .body { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 2.4fr); gap: 20px 40px; padding-bottom: 92px; }
+  .lead { font: 700 clamp(30px, 3.1vw, 54px)/1 var(--times); letter-spacing: -.02em; }
+
+  .job h2 { font-size: clamp(56px, 12.4vw, 210px); line-height: .82; letter-spacing: -.05em; }
+  .job .air { padding: 64px 20px 0; } .job .edge { margin-top: 0; }
+  .job .air.over h2 { margin-bottom: calc(var(--m) * -1.1); }
+  .job .body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 40px; padding-bottom: 70px; }
+  .plan { background: var(--air); border: 3px solid #000; color: #000; align-self: start; }
+  .plan svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .cut { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 14px; align-items: center; border-top: 3px solid #000; padding: 6px 12px; }
+  .cut input { appearance: none; width: 100%; height: 32px; margin: 0; background: linear-gradient(#000,#000) center/100% 3px no-repeat; cursor: ew-resize; }
+  .cut input::-webkit-slider-thumb { appearance: none; width: 22px; height: 32px; background: var(--spray); border: 3px solid #000; border-radius: 0; } .cut input::-moz-range-thumb { width: 16px; height: 26px; background: var(--spray); border: 3px solid #000; border-radius: 0; }
+  table { border-collapse: collapse; width: 100%; } .facts th, .facts td { border: 2px solid currentColor; padding: 5px 9px 4px; text-align: left; vertical-align: top; } .facts th { font: 700 15px/21px var(--type); width: 7.2em; } .facts { margin-bottom: 18px; }
+  .facts td { font-size: 20px; line-height: 24px; }
+
+  .rest { background: var(--air); padding: 70px 20px 60px; } .rest h2, .who h2, .money h2, .ask h2 { font-size: clamp(46px, 7.6vw, 128px); line-height: .86; letter-spacing: -.045em; }
+  .rest table { margin-top: 26px; } .rest caption { text-align: left; } .rest th { font: 700 15px/21px var(--type); text-align: left; } .rest th, .rest td { border-top: 2px solid #000; padding: 7px 12px 6px 0; vertical-align: baseline; } .rest td:first-child { font: 700 clamp(24px, 2.6vw, 40px)/1.05 var(--times); letter-spacing: -.02em; } .rest .n { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; } .rest .n + .n { padding-left: 14px; } .rest tr:hover td { background: var(--spray); }
+  .bars { display: block; height: 14px; background: repeating-linear-gradient(90deg, #000 0 2px, #0000 2px 5px); min-width: 2px; }
+  .who { background: #fff; border-top: 3px solid #000; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .who > div { padding: 20px; } .who .pic { border-right: 3px solid #000; padding: 0; background: var(--spray); display: flex; align-items: flex-end; min-height: 460px; overflow: hidden; } .who .pic svg { width: 100%; height: auto; display: block; }
+  .who p { margin-top: 18px; max-width: 32em; } .who h2 + p { margin-top: 34px; } blockquote { margin: 34px 0 0; border-left: 14px solid #000; padding-left: 16px; } blockquote p { font: 700 clamp(26px, 2.7vw, 42px)/1.04 var(--times); letter-spacing: -.02em; margin: 0; } cite { display: block; margin-top: 8px; font: 700 15px/21px var(--type); }
+
+  .money .body, .ask .body { padding-bottom: 60px; }
+  .money table { margin-top: 24px; } .money th, .money td { border-top: 3px solid currentColor; text-align: left; padding: 10px 16px 12px 0; vertical-align: top; } .money th { font: 700 clamp(24px, 2.8vw, 44px)/1 var(--times); letter-spacing: -.02em; width: 34%; } .money td:last-child { font: 700 clamp(24px, 2.8vw, 44px)/1 var(--times); text-align: right; padding-right: 0; white-space: nowrap; }
+  .ask form { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 40px; margin-top: 26px; align-items: start; }
+  .box { background: var(--air); border: 3px solid #000; padding: 14px 16px 18px; min-width: 0; } .box label { display: block; margin-top: 14px; } .box label:first-child { margin-top: 0; }
+  .box input:not([type=range]), .box select { width: 100%; box-sizing: border-box; height: 48px; border: 4px inset #ccc; background: #fff; padding: 4px 10px; margin-top: 4px; min-width: 0; }
+  .box input[type=range] { appearance: none; width: 100%; height: 40px; margin: 6px 0 0; background: linear-gradient(#000,#000) center/100% 3px no-repeat; cursor: ew-resize; } .box input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 40px; background: var(--spray); border: 3px solid #000; border-radius: 0; } .box input[type=range]::-moz-range-thumb { width: 20px; height: 34px; background: var(--spray); border: 3px solid #000; border-radius: 0; }
+  .sum { font: 700 clamp(38px, 5vw, 76px)/.9 var(--times); letter-spacing: -.045em; margin: 10px 0 12px; } .lot svg { display: block; width: 100%; height: auto; margin-top: 12px; }
+  .err { display: block; background: #000; color: #fff; font: 700 15px/21px var(--type); padding: 6px 10px; margin-top: 4px; } .err:empty { display: none; } .box .press { margin-top: 20px; width: 100%; font-size: 26px; line-height: 32px; }
+  .stamp { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 26px 40px; margin-top: 26px; align-items: start; } .stamp h3 { font-size: clamp(40px, 6.6vw, 110px); line-height: .84; letter-spacing: -.045em; color: #42413b; text-shadow: 2px 2px 1px #fff, -1px -1px 0 #1d1c19; } .stamp[hidden], form[hidden] { display: none; }
+  .ask .body > .t { display: block; margin-top: 60px; border-top: 3px solid #000; padding-top: 10px; } .foot a { padding: 4px 0; } .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; }
+
+  @media (max-width: 800px) {
+    :root { --m: 21px; } .bar nav { width: 100%; border-top: 3px solid #000; } .bar nav a { flex: 1 1 auto; text-align: center; padding: 11px 4px 10px; } .bar nav a:first-child { border-left: 0; }
+    .hero .air { height: auto; padding-top: 14px; } .hero .say { position: static; width: auto; padding: 0 16px; } .hero h1 { position: static; margin: 26px 0 -.24em; }
+    .body { padding: 14px 16px 0; } .job .air { padding: 52px 16px 0; } .hero .body, .job .body, .who, .ask form, .stamp { grid-template-columns: minmax(0, 1fr); } .job h2 { font-size: 18.5vw; } .job .air.over h2 { margin-bottom: 4px; }
+    .rest { padding: 54px 16px 50px; } .rest .hide { display: none; } .who .pic { border-right: 0; border-bottom: 3px solid #000; min-height: 0; } .who > div:not(.pic) { padding: 20px 16px 40px; }
+    .money tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; } .money th { width: auto; } .money td:nth-child(2) { grid-row: 2; grid-column: 1 / -1; border: 0; padding-top: 0; order: 3; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<header class="bar"><span>SLUMP Pty Ltd, concrete</span><nav aria-label="Main"><a href="#work">Work</a><a href="#us">Us</a><a href="#money">Money</a><a href="#ask">Send your ground</a></nav></header>
+<main>
+  <div class="slab hero" data-park="hero" style="--fill:var(--mud)">
+    <div class="air"><p class="say t scale"></p><h1>Slump</h1></div>
+    <svg class="edge" role="img" aria-label="Section through a skatepark: a ramp, a deep bowl, a shallow bowl and a kerb, with a person standing beside it."></svg>
+    <div class="body"><p class="lead">We pour skateparks. <span style="white-space:nowrap">Twenty-three</span> so far. Nobody has sent one back.</p><p>Every edge on this page is a cut through concrete that exists, at one scale. The person is 1.7 m. The wheel is yours: move the pointer, or scroll.</p><p><a class="press" href="#ask">Send your ground</a></p></div>
+  </div>
+  <div id="work"></div>
+  <section class="rest"><h2>The other nineteen</h2>
+    <table><caption class="t">Not drawn here. Ride them and see.</caption><thead><tr><th scope="col">Where</th><th scope="col">What</th><th scope="col" class="hide">Concrete</th><th scope="col" class="n">m³</th><th scope="col" class="n">Year</th></tr></thead><tbody id="rows"></tbody></table>
+    <p style="margin-top:20px"><button class="press" id="more" aria-expanded="false">Show the last eleven</button></p>
+  </section>
+  <section class="who" id="us"><div class="pic"></div><div><h2>Two people, one pump truck</h2>
+    <p>Dag Orlow sets out the shapes. Nerida Pask runs the pour. We design it, we dig it, we trowel it by hand, and then we ride it before you do. If it is wrong we find out first, with our knees.</p>
+    <p>Slump is how far wet concrete sinks when you lift the cone away. Too much and the wall slides to the bottom. Ours is 60 mm. We check every truck and send back one in nine.</p>
+    <blockquote><p>“They made the council engineer drop in.”</p><cite>Farah Wendt, parks, Shire of Merrin</cite></blockquote>
+    <blockquote><p>“Four years, no cracks. I look every winter.”</p><cite>Col Baptiste, works depot, Tarn Bay</cite></blockquote></div></section>
+  <section class="slab money" id="money" data-park="steps" style="--fill:#000;--on:#fff"><div class="air" style="height:70px"></div><svg class="edge" aria-hidden="true"></svg><div class="body"><h2>What it costs</h2>
+    <table><tbody><tr><th scope="row">Drawings</th><td>Site visit, ground test, three meetings with whoever will ride it, plan and sections you can tender with anybody.</td><td>$18,000</td></tr><tr><th scope="row">Flat and ledges</th><td>Slab, kerbs, banks, steps. Drained, sealed, ridden in.</td><td>$540 / m²</td></tr><tr><th scope="row">Bowls</th><td>Anything with a curve in it. Sprayed, cut and trowelled by hand.</td><td>$890 / m²</td></tr><tr><th scope="row">Coming back</th><td>Year one and year five. We fix what moved.</td><td>$0</td></tr></tbody></table></div></section>
+  <section class="slab ask" id="ask" data-park="flat" style="--fill:var(--mud)"><div class="air" style="background:#000;height:50px"></div><svg class="edge" aria-hidden="true" style="background:#000"></svg><div class="body"><h2>Send your ground</h2>
+    <form novalidate><div class="box lot"><label class="t" for="area">How much ground have you got?</label><input type="range" id="area" min="100" max="2000" step="20" value="600"><p class="sum" id="sum" role="status"></p><p id="fit"></p><div id="lot"></div></div>
+      <div class="box"><label class="t" for="where">Where is it?</label><input id="where" autocomplete="off" aria-describedby="where-e"><span class="err" id="where-e"></span><label class="t" for="under">What is under it now?</label><select id="under"><option>Grass</option><option>Old tennis court</option><option>Car park</option><option>Landfill</option><option>We do not know</option></select><label class="t" for="mail">Your email</label><input id="mail" type="email" autocomplete="email" aria-describedby="mail-e"><span class="err" id="mail-e"></span><button class="press">Send it</button></div></form>
+    <div class="stamp" hidden></div>
+    <div class="t"><div class="foot"><span>SLUMP, Lot 4 Quarry Road, Merrin</span><a href="tel:+61355500117">(03) 5550 0117</a><a href="mailto:pour@example.com">pour@example.com</a><span>Do not walk on wet concrete</span></div></div></div></section>
+</main>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], F = n => +n.toFixed(1), W = 40, D = 18;
+/* Ground as heights in metres over a 40 x 18 m site. A bowl is an outline of circles joined by straight walls; its wall is a true arc. */
+const seg = (x, y, a, b, c, d) => { const u = c - a, v = d - b, t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v || 1))); return Math.hypot(x - a - t * u, y - b - t * v); };
+const smin = (a, b, k) => { const h = Math.max(0, Math.min(1, .5 + .5 * (b - a) / k)); return b + (a - b) * h - k * h * (1 - h); };
+let probe = false; const bowl = (depth, R, parts, k = 1.2) => Object.assign((x, y) => { let d = 99; for (const [a, b, c, e, r] of parts) d = smin(d, seg(x, y, a, b, c, e) - r, k); d = -d; if (probe) return d; if (d <= 0) return 0; const t = Math.min(1, d / R); return -depth * Math.sqrt(1 - (1 - t) ** 2); }, { bowl: true });
+const box = (x0, y0, x1, y1, h, run = 0, dir = 1) => (x, y) => { if (x < x0 || x > x1 || y < y0 || y > y1) return 0; if (!run) return h; const t = Math.min(1, dir > 0 ? (x - x0) / run : (x1 - x) / run); return h * Math.min(1, t); };
+const quarter = (x0, x1, y0, y1, h, dir) => (x, y) => { if (x < x0 || x > x1 || y < y0 || y > y1) return 0; const L = h * 1.35, t = Math.min(1, dir > 0 ? (x - x0) / L : (x1 - x) / L); return h * (1 - Math.sqrt(1 - t * t)) + (t >= 1 ? 0 : 0); };
+const steps = (x0, x1, y0, y1, h, n) => (x, y) => x < x0 || x > x1 || y < y0 || y > y1 ? 0 : -h * Math.min(n, Math.floor((x - x0) / .42) + 1) / n;
+const parks = {
+  hero: { cut: 9, f: [quarter(3.2, 9, 0, 18, 2.1, -1), (x, y) => x <= 3.2 ? 2.1 : 0, bowl(3.1, 2.7, [[17, 9, 19.5, 9, 4.3]]), bowl(1.5, 1.7, [[28, 9, 31, 9, 3.4]]), box(36.4, 0, 40, 18, .45)] },
+  merrin: { name: 'Merrin', fill: '#b9b8b1', on: '#000', cut: 9.4, man: 33.2, f: [bowl(3, 2.6, [[12, 10.5, 12, 10.5, 4.6], [12, 10.5, 20, 8, 2.7], [20.5, 7.5, 20.5, 7.5, 3.7]]), bowl(1.6, 1.8, [[20, 8, 29, 11, 2.6], [30, 11.4, 30, 11.4, 4.1]]), bowl(1.6, 1.6, [[29, 11, 34, 6, 2.2]])],
+    facts: [['What', 'Three bowls joined, no way out but up'], ['Deep', '3.0 m, then 1.6 m'], ['Concrete', '412 m³, 31 trucks, 3 sent back'], ['For', 'Shire of Merrin, 2026'], ['Was', 'A bowling green']], text: 'They asked for “something for the young people”. The oldest regular is 71. He uses the shallow end, in the mornings, with a helmet he made.' },
+  tarn: { name: 'Tarn Bay', fill: '#0000e6', on: '#fff', cut: 7, man: 20.5, f: [bowl(2.2, 2.2, [[5, 5, 5, 13, 1.9], [5, 13, 14, 13, 1.9], [14, 13, 14, 5, 1.9], [14, 5, 24, 5, 1.9], [24, 5, 24, 13, 1.9], [24, 13, 34.5, 13, 1.9], [34.500, 13, 34.5, 4.6, 1.9]], .5)],
+    facts: [['What', 'One ditch, 62 metres, folded six times'], ['Deep', '2.2 m, all of it'], ['Concrete', '288 m³, 22 trucks'], ['For', 'Tarn Bay Surf Club, 2022'], ['Was', 'A stormwater drain. It still is']], text: 'When it rains the park closes itself. Two hours after it stops it is dry, and cleaner than we left it.' },
+  court: { name: 'Court 9', fill: '#ff5cb3', on: '#000', cut: 6, man: 12.4, f: [quarter(1.4, 6, 1, 17, 1.8, -1), (x, y) => x <= 1.4 && y > 1 && y < 17 ? 1.8 : 0, box(14.5, 4, 20, 7.4, .45), box(14.5, 10.5, 20, 14, .3), box(22.500, 3, 29.8, 15, .9, 2.8, 1), steps(29.8, 31.9, 3, 9, 0, 5), quarter(34, 38.600, 1, 17, 2.4, 1), (x, y) => x >= 38.6 ? 2.4 : 0, box(24.600, 11, 29.8, 11.6, 1.3)],
+    facts: [['What', 'Two walls, a bank, two ledges, one rail'], ['High', '2.4 m at the fence'], ['Concrete', '96 m³, 8 trucks'], ['For', 'Eastfall Tennis Club, 2024'], ['Was', 'Court 9. The other eight still play']], text: 'The tennis club had one court too many and no members under fifty. Now it has a waiting list and a noise agreement. The lines are still under there.' },
+  dam: { name: 'The Dam', fill: '#000', on: '#fff', cut: 9, man: 34.6, f: [bowl(3.6, 3.3, [[19.500, 9, 19.5, 9, 7.6]]), bowl(1.2, 2, [[19.5, 9, 31, 9, 2.7]], .5), (x, y) => { const d = Math.hypot(x - 19.5, y - 9); return d < 2.6 ? 1.5 * Math.sqrt(1 - (d / 2.6) ** 2) : 0; }],
+    facts: [['What', 'One round bowl with a hill in the middle'], ['Deep', '3.6 m. That is a storey'], ['Concrete', '530 m³ in nine days'], ['For', 'Kettle Creek, 2019'], ['Was', 'A dam. Obviously']], text: 'The town kept the hole when the water went. We made it round. The hill in the middle is what is left of the island where somebody’s uncle proposed.' },
+  steps: { cut: 9, f: [steps(6, 8.2, 0, 18, 1.1, 5), (x, y) => x > 8.1 ? -1.1 : 0, box(14, 0, 18, 18, .45), box(23, 0, 30, 18, 1.1, 3, 1), (x, y) => x > 30 ? 1.1 : 0] }, flat: { cut: 9, f: [bowl(.5, .5, [[33, 9, 33.6, 9, .6]])] }
+};
+const h = (p, x, y) => { let up = 0, dn = 0; for (const f of p.f) { const v = f(x, y); if (v > up) up = v; if (v < dn) dn = v; } return up + dn; };
+
+/* Plan: heights every 20 cm as contour lines (marching squares), and hatching on the walls */
+function plan(id) { const p = parks[id], s = .25, nx = W / s, ny = D / s, g = []; for (let j = 0; j <= ny; j++) { g.push([]); for (let i = 0; i <= nx; i++) { const v = h(p, i * s, j * s) + 1e-4; g[j].push(v * Math.abs(v)); } }
+  const rim = g.map((q, j) => q.map((_, i) => { probe = true; let m = -9; for (const f of p.f) if (f.bowl) m = Math.max(m, f(i * s, j * s)); probe = false; return m + 1e-5; }));
+  const k = 20, pt = (a, b) => F(a * k) + ' ' + F(b * k), lines = (lv, g) => { let d = ''; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = g[j][i], b = g[j][i + 1], c = g[j + 1][i + 1], e = g[j + 1][i], q = []; const L = (u, v) => (lv - u) / (v - u); if (a > lv != b > lv) q.push([(i + L(a, b)) * s, j * s]); if (b > lv != c > lv) q.push([(i + 1) * s, (j + L(b, c)) * s]); if (e > lv != c > lv) q.push([(i + L(e, c)) * s, (j + 1) * s]); if (a > lv != e > lv) q.push([i * s, (j + L(a, e)) * s]); for (let n = 0; n + 1 < q.length; n += 2) d += 'M' + pt(...q[n]) + 'L' + pt(...q[n + 1]); } return d; };
+  let lo = 0, hi = 0; g.forEach(r => r.forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); })); let o = ''; const st = .2;
+  for (let v = -st; v > -Math.sqrt(-lo); v -= st) o += `<path d="${lines(-v * v, g)}" fill="none" stroke="#0000e6" stroke-width="1.3"/>`; for (let v = st; v < Math.sqrt(hi); v += st) o += `<path d="${lines(v * v, g)}" fill="none" stroke="#000" stroke-width="1.2"/>`;
+  o = `<path d="${lines(0, rim)}${lines(.001, g)}" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round"/>` + o; let dots = ''; for (let y = 1; y < D; y++) for (let x = 1; x < W; x++) { const v = h(p, x, y); dots += Math.abs(v) < .02 ? `M${x * k - 2} ${y * k}h4M${x * k} ${y * k - 2}v4` : ''; }
+  const spot = (() => { let m = [0, 0, 0]; g.forEach((r, j) => r.forEach((v, i) => { if (v < m[0] - .01) m = [v, i, j]; })); return m; })();
+  return `<svg viewBox="0 0 ${W * k} ${D * k}" role="img" aria-label="Plan of ${p.name} from above with a height line every 20 centimetres. A pink line marks the cut."><path d="${dots}" stroke="#000" stroke-width="1" opacity=".5"/>${o}<rect class="band" x="0" width="${W * k}" height="7" fill="#ff5cb3" stroke="#000" stroke-width="2"/><path d="M${W * k - 132} ${D * k - 56}h126v50h-126Z" fill="#f3f3f0"/><path d="M${W * k - 118} ${D * k - 22}h100M${W * k - 118} ${D * k - 28}v12M${W * k - 18} ${D * k - 28}v12" stroke="#000" stroke-width="3"/><text x="${W * k - 68}" y="${D * k - 30}" text-anchor="middle" font-family="'Courier New','Liberation Mono',monospace" font-weight="700" font-size="17">5 m</text></svg>`; }
+
+/* Section: the same ground cut at y, drawn at --m pixels to the metre, never stretched */
+const man = (x, y, m, flip) => { const u = m * 1.7 / 100, fig = '<path d="M-9 0L-4 -46L-9 -72L-20 -50L-24 -52L-14 -80Q-4 -88 8 -80L15 -54L11 -52L6 -66L7 -46L10 0H2L0 -40L-1 0Z"/><circle cx="0" cy="-93" r="8"/><path d="M14 -50L24 -4L19 -2L10 -48Z"/>'; return `<g transform="translate(${F(x)} ${F(y)}) scale(${F(u * (flip ? -100 : 100)) / 100} ${F(u * 100) / 100})" stroke-linejoin="round"><g stroke="#000" stroke-width="13">${fig}</g><g fill="#fff" stroke="#fff" stroke-width="4">${fig}</g></g>`; };
+const slabs = [], calm = matchMedia('(prefers-reduced-motion: reduce)');
+function section(s) { const { el, p } = s, w = el.clientWidth, m = Math.max(w / W, parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m'))), off = Math.max(0, (W - w / m) / 2) * (s.id === 'hero' ? .35 : 1) , X = px => Math.max(0, Math.min(W, (w / m > W ? px / (w / W) : px / m + off))), H = p.top + p.low, c = [];
+  for (let px = 0; px <= w; px += 2) c.push([px, (p.top - h(p, X(px), p.cut)) * m]); s.c = c; s.m = m; const svg = $('.edge', el), hh = Math.ceil(H * m); svg.setAttribute('viewBox', `0 0 ${w} ${hh}`); svg.style.height = hh + 'px';
+  const line = 'M' + c.map(q => F(q[0]) + ' ' + F(q[1])).join('L'), fill = getComputedStyle(el).getPropertyValue('--fill'); let o = `<path d="${line}V${hh + 1}H0Z" fill="${fill}"/><path d="${line}" fill="none" stroke="#000" stroke-width="${s.id === 'steps' || s.id === 'dam' ? 0 : 5}" stroke-linejoin="round"/>`;
+  if (p.man != null) { const mx = w < 801 ? w * (s.id === 'court' ? .56 : s.id === 'hero' ? .93 : .06) : p.man * (w / m > W ? w / W : m) - (w / m > W ? 0 : off * m), i = Math.max(0, Math.min(c.length - 1, Math.round(mx / 2))); o += man(mx, c[i][1] - 2, m, mx > w / 2); }
+  svg.innerHTML = o + (s.wheel ? `<g class="wheel"><circle r="${F(m * .3)}" fill="#ff5cb3" stroke="#000" stroke-width="4"/><circle r="${F(m * .09)}"/><path d="M0 ${F(-m * .3)}V${F(-m * .12)}" stroke="#000" stroke-width="3"/></g>` : ''); roll(s, s.at ?? .5); }
+function roll(s, t) { s.at = t; const g = $('.wheel', s.el); if (!g) return; const r = s.m * .3, c = s.c, i = Math.max(2, Math.min(c.length - 3, Math.round(t * (c.length - 1)))); let y = 1e9; const n = Math.ceil(r / 2); for (let k = -n; k <= n; k++) { const q = c[i + k]; if (q) y = Math.min(y, q[1] - Math.sqrt(Math.max(0, r * r - (k * 2) ** 2))); } g.setAttribute('transform', `translate(${F(c[i][0])} ${F(y - 2)}) rotate(${F(c[i][0] / r * 57.3)})`); }
+
+$('#work').innerHTML = ['merrin', 'tarn', 'court', 'dam'].map((id, n) => { const p = parks[id]; return `<section class="slab job" data-park="${id}" style="--fill:${p.fill};--on:${p.on}"><div class="air" ><h2>${p.name}</h2></div><svg class="edge" aria-hidden="true"></svg><div class="body"><figure class="plan">${plan(id)}<figcaption class="cut"><label class="t" for="c-${id}">Move the cut</label><input type="range" id="c-${id}" min="0.6" max="17.4" step="0.2" value="${p.cut}"><output class="t"></output></figcaption></figure><div><table class="facts"><tbody>${p.facts.map(f => `<tr><th scope="row">${f[0]}</th><td>${f[1]}</td></tr>`).join('')}</tbody></table><p>${p.text}</p></div></div></section>`; }).join('');
+$$('[data-park]').forEach(el => { const id = el.dataset.park, p = parks[id]; let lo = 0, hi = 0; for (let x = 0; x <= W; x += .4) for (let y = .4; y < D; y += .6) { const v = h(p, x, y); lo = Math.min(lo, v); hi = Math.max(hi, v); } p.top = Math.max(hi, id === 'flat' ? .1 : .3) + (p.man != null || id === 'hero' ? 0 : .15); p.low = -lo + .3; if (id === 'hero') p.man = 24.2; const s = { id, el, p, wheel: !['steps', 'flat'].includes(id) }; slabs.push(s);
+  const cut = $('.cut input', el); if (cut) { const say = () => { p.cut = +cut.value; section(s); $('.band', el).setAttribute('y', p.cut * 20 - 3.5); $('output', el).textContent = p.cut.toFixed(1) + ' m'; cut.setAttribute('aria-valuetext', p.cut.toFixed(1) + ' metres from the top of the plan'); }; cut.addEventListener('input', say); s.say = say;
+    const sv = $('.plan svg', el); let on = false; const at = e => { const r = sv.getBoundingClientRect(); cut.value = (e.clientY - r.top) / r.height * D; say(); }; sv.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { on = true; sv.setPointerCapture(e.pointerId); } at(e); }); sv.addEventListener('pointermove', e => on && at(e)); sv.addEventListener('pointerup', () => on = false); sv.addEventListener('pointercancel', () => on = false); }
+  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.target.closest('.plan')) roll(s, e.clientX / innerWidth); }); });
+const layout = () => { const h1 = $('.hero h1'), full = document.documentElement.clientWidth; h1.style.fontSize = ''; if (h1.scrollWidth > full) h1.style.fontSize = parseFloat(getComputedStyle(h1).fontSize) * full / h1.scrollWidth * .98 + 'px'; slabs.forEach(s => s.say ? s.say() : section(s)); const m = slabs[0].m; $('.scale').textContent = `1 metre = ${Math.round(m)} pixels, all the way down.`; };
+let lw = 0; new ResizeObserver(() => { if (document.body.clientWidth !== lw) { lw = document.body.clientWidth; layout(); } }).observe(document.body);
+addEventListener('scroll', () => { if (calm.matches) return; requestAnimationFrame(() => slabs.forEach(s => { if (!s.wheel) return; const r = $('.edge', s.el).getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) roll(s, Math.max(.03, Math.min(.97, 1 - (r.top + r.height / 2) / innerHeight))); })); }, { passive: true });
+
+const rest = [['Quarrel Point', 'Bowl', 340, 2025], ['Low Head', 'Ditch', 122, 2025], ['Saint Orrin', 'Street', 88, 2024], ['Bellwether', 'Bowl and street', 415, 2023], ['Fig Tree Pocket Road', 'Mini ramp, indoors', 34, 2023], ['Marrow Flat', 'Bowl', 298, 2022], ['Dunmore East', 'Street', 140, 2021], ['Under the ring road', 'Banks', 76, 2021], ['Pell', 'Bowl', 260, 2020], ['Old Swimming Pool, Vance', 'A swimming pool', 12, 2020], ['Hobbs Lane', 'Street', 95, 2018], ['Tin City', 'Ditch', 180, 2018], ['Lower Merrin', 'Kerb', 3, 2017], ['Cape Ransom', 'Bowl', 366, 2017], ['North Eastfall', 'Street', 110, 2016], ['Yarrow', 'Bowl and street', 390, 2015], ['Behind the library, Pell', 'Ledges', 21, 2014], ['Stokes', 'Mini ramp', 40, 2013], ['Dag’s mum’s place', 'Bowl', 28, 2011]];
+let all = false; const rows = () => { $('#rows').innerHTML = rest.slice(0, all ? 19 : 8).map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="hide"><span class="bars" style="width:${F(r[2] / 4.2)}%"></span></td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join(''); $('#more').textContent = all ? 'Hide the last eleven' : 'Show the last eleven'; $('#more').setAttribute('aria-expanded', all); }; rows(); $('#more').onclick = () => { all = !all; rows(); };
+
+/* Dag and Nerida, in halftone, on a pour */
+$('.pic').innerHTML = (() => { let dots = ''; for (let y = 0; y < 46; y++) for (let x = 0; x < 52; x++) { const px = x * 10 + (y % 2) * 5, py = y * 10, d = Math.hypot(px - 380, py - 120), r = 1 + Math.max(0, 3.6 - Math.abs(d - 150) / 34); dots += `<circle cx="${px}" cy="${py}" r="${F(r)}"/>`; }
+  return `<svg viewBox="0 0 520 600" role="img" aria-label="Two people in work clothes: one kneels and trowels a curved wall, the other holds a pump hose over the shoulder."><g fill="#000" opacity=".9">${dots}</g><path d="M0 600V200C40 200 58 330 140 420S330 520 520 522V600Z" fill="#b9b8b1" stroke="#000" stroke-width="7"/><path d="M0 268C36 290 70 392 150 462S350 556 520 560" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="3 9"/>
+  <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M520 118C470 100 430 130 402 176C380 214 330 226 288 214" fill="none" stroke-width="34"/><path d="M520 118C470 100 430 130 402 176C380 214 330 226 288 214" fill="none" stroke="#fff" stroke-width="22"/><path d="M292 196L262 206L268 236L296 230Z" fill="#000"/><path d="M262 214C236 236 222 280 214 330" fill="none" stroke="#b9b8b1" stroke-width="17"/><path d="M262 214C236 236 222 280 214 330" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="6 8"/>
+  <path d="M372 300L356 516H398L418 372L436 520H478L466 296Z" fill="#0000e6"/><path d="M350 512H400V536H338Q336 518 350 512ZM434 514H482V538H424Q424 520 434 514Z" fill="#000"/><path d="M366 310C356 250 362 190 392 172H444C474 182 480 250 470 312Z" fill="#fff"/><path d="M448 184C486 200 492 176 470 146L446 128L432 146L450 170" fill="#fff"/><path d="M384 186C352 204 338 216 330 226L346 244C366 236 384 226 400 212" fill="#fff"/><path d="M402 176V156H434V176Q418 188 402 176Z" fill="#e8b08c"/><path d="M394 108H440V138Q438 164 416 164T394 138Z" fill="#e8b08c"/><path d="M388 112C386 78 446 76 446 112L456 118H384Z" fill="#fff"/><path d="M440 118C460 130 456 172 446 184" fill="none" stroke-width="12"/><path d="M404 134H408M420 134H424" /><path d="M404 150Q412 154 420 149" fill="none" stroke-width="4"/>
+  <path d="M112 474L196 420L232 470L282 506L268 528L196 512L170 480L120 508Z" fill="#000"/><path d="M196 424C170 380 158 330 184 304C214 292 244 320 250 356L246 440C232 454 210 446 196 424Z" fill="#0000e6"/><path d="M186 322C160 352 130 372 108 380L118 402C150 398 186 380 208 352" fill="#fff"/><path d="M80 356L132 418" stroke-width="15"/><path d="M106 376L122 392" stroke="#fff" stroke-width="8"/><path d="M182 256C176 220 226 208 236 242L238 282Q222 306 200 298Q182 290 182 256Z" fill="#8a5638"/><path d="M178 250C176 214 216 204 236 224L240 250Q206 240 178 250Z" fill="#000"/><path d="M194 264H197M212 262H215" stroke-width="5"/><path d="M184 278Q204 316 238 284V262Q226 288 184 278Z" fill="#000"/></g></svg>`; })();
+
+const area = $('#area'), form = $('.ask form'), money = n => '$' + (Math.round(n / 5000) * 5000).toLocaleString('en-AU');
+function lot() { const a = +area.value, w = Math.sqrt(a * 1.7), d = a / w; $('#sum').textContent = `${a.toLocaleString('en-AU')} m² is ${money(18000 + a * 540)} to ${money(18000 + a * 890)}`; $('#fit').textContent = a < 240 ? 'Room for a mini ramp or some very good kerbs.' : a < 700 ? 'About the size of Court 9.' : a < 1300 ? 'Merrin would fit.' : 'You could put The Dam in here and still park.'; area.setAttribute('aria-valuetext', a + ' square metres');
+  const k = 9.4, X = 8, Y = 8; let g = ''; for (let i = 0; i <= 58; i += 2) g += `M${X + i * k} ${Y}v${34 * k}`; for (let j = 0; j <= 34; j += 2) g += `M${X} ${Y + j * k}h${58 * k}`; $('#lot').innerHTML = `<svg viewBox="0 0 562 338" role="img" aria-label="Your ground beside a bus, seen from above, at one scale."><path d="${g}" stroke="#000" stroke-width=".6" opacity=".45"/><rect x="${X}" y="${Y}" width="${F(w * k)}" height="${F(d * k)}" fill="#ff5cb3" stroke="#000" stroke-width="4"/><g transform="translate(${X + 1.2 * k} ${Y + 1.2 * k})"><rect width="${12.5 * k}" height="${2.5 * k}" fill="#fff" stroke="#000" stroke-width="3"/><text x="${6.25 * k}" y="${1.8 * k}" text-anchor="middle" font-family="'Courier New','Liberation Mono',monospace" font-weight="700" font-size="16">a bus</text></g></svg>`; }
+area.addEventListener('input', lot); lot();
+const where = $('#where'), mail = $('#mail'), err = (f, t) => { $('#' + f.id + '-e').textContent = t; f.setAttribute('aria-invalid', !!t); return !t; }, tests = { where: () => err(where, where.value.trim() ? '' : 'We need a place. A street or a town will do.'), mail: () => err(mail, /^\S+@\S+\.\S{2,}$/.test(mail.value.trim()) ? '' : 'That is not an email address yet. Ours is pour@example.com.') };
+[where, mail].forEach(f => f.addEventListener('input', () => f.getAttribute('aria-invalid') === 'true' && tests[f.id]()));
+form.addEventListener('submit', e => { e.preventDefault(); const a = tests.where(), b = tests.mail(); if (!a || !b) { (a ? mail : where).focus(); return; } sent(); });
+function sent(quiet) { form.hidden = true; const s = $('.stamp'); s.hidden = false; s.innerHTML = `<h3 tabindex="-1">${ui.escape(where.value.trim())}<br>28.12.26</h3><div class="box"><p>Received. ${(+area.value).toLocaleString('en-AU')} m², ${$('#under').value.toLowerCase()}. Nerida rings or writes to ${ui.escape(mail.value.trim())} by 8 January, when the yard opens again.</p><p style="margin-top:12px">Until then: take one photo from each corner and find out where the water goes.</p><button class="press" id="undo">Scrape it off</button></div>`; $('#undo').onclick = () => { s.hidden = true; form.hidden = false; where.focus(); }; if (!quiet) $('h3', s).focus(); }
+document.addEventListener('ui:state', () => { const go = q => requestAnimationFrame(() => requestAnimationFrame(() => $(q).scrollIntoView({ block: 'start', behavior: 'instant' })));
+  if (ui.state === 'cut-moved') { const c = $('#c-merrin'); c.value = 6.4; c.dispatchEvent(new Event('input')); go('[data-park=merrin]'); }
+  if (ui.state === 'errors') { area.value = 1400; lot(); where.value = 'Old depot, Vance'; mail.value = 'robin@'; tests.mail(); go('#ask'); }
+  if (ui.state === 'sent') { where.value = 'Old depot, Vance'; mail.value = 'robin@example.com'; sent(true); go('#ask'); } });
+})();
+</script>
+</body>
+</html>

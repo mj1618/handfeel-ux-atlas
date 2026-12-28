@@ -107,6 +107,7 @@ Nobody can scan the phone they hold. If the form itself is open on a phone, "Tak
 - [Document checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/document-checklist.md): A list of the documents you need, each with its own upload button and status.
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
 - [QR code sign-in](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md) in Sign-in: Scan a code with a phone that is already signed in, and confirm there.
+- Alternative to [Continue on your phone (QR code)](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/continue-on-phone.md) in Identity verification (ID and selfie): Scan a code, take the photos on your phone, and the computer carries on by itself.
 
 ## Tested by agents, not by people
 

@@ -89,6 +89,7 @@ One column. The line with Accept all comes first and the sources are 44 px high 
 - [Prefilled form to check](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
 - [Bill capture with document view](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/bill-capture-beside-document.md) in Bills, receipts and expense claims: The bill is on the left, the fields read from it are on the right, ready to check.
 - [Paste an address](https://mj1618.github.io/handfeel-ui-library/index/types/address-fields/paste-and-split.md) in Address and place fields: Paste a whole address from an email. It is split into the fields for you.
+- Alternative to [Suggested values to accept](https://mj1618.github.io/handfeel-ui-library/index/types/paste-to-fill/suggestions-to-accept.md) in Paste text and fill the form: New values appear under each field. Nothing changes until you press Accept.
 
 ## Tested by agents, not by people
 

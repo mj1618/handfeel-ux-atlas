@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warn, limit, suspend or ban</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 760px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; }
+  .wrap--wide { max-width: 1180px; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .post > .ui-avatar { margin-top: 2px; }
+  .post__body { min-width: 0; display: grid; gap: 6px; }
+  .post__head { display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .post__who span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  .hid { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 48px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); color: var(--text-muted); } .hid > span { flex: 1 1 200px; min-width: 0; } .hid > .ui-icon { flex: none; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+.cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; } h2 { font-size: var(--fs-16); }
+  .ui-choice--card { align-items: flex-start; } .steps { display: grid; gap: 8px; } .steps .ui-choice__text { flex: 1; } .can { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font-size: var(--fs-13); } .can span { display: inline-flex; gap: 4px; align-items: center; } .can .is-no { color: var(--text-muted); }
+  .steps .ui-badge { margin-left: 6px; } .long { display: grid; gap: 8px; } .long .ui-segment { justify-self: start; } .msg { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: 12px; } .msg p { text-wrap: pretty; } .msg .ui-textarea { min-height: 76px; }
+  .right { display: grid; gap: var(--sp-3); position: sticky; top: var(--sp-6); } .hist { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .foot { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; border-top: 1px solid var(--line); padding-top: var(--sp-4); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .right { position: static; } } @media (max-width: 640px) { .foot { position: sticky; bottom: 0; background: var(--bg); margin: 0 calc(-1 * var(--sp-4)); padding: 8px var(--sp-4) 12px; z-index: 2; } .foot .ui-btn { flex: 1; } .long .ui-segment { justify-self: stretch; } .long .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap wrap--wide" style="max-width:1080px">
+  <header class="top"><h1 id="h" tabindex="-1">What happens to Marcus Whitlam?</h1><p id="lead">His post was removed for an insult. He was warned for the same on 14 November.</p></header>
+  <form id="f"><div class="cols" id="cols">
+    <div class="ui-stack ui-stack--lg"><div class="steps" id="steps" role="radiogroup" aria-label="Step"></div>
+      <div class="long" id="long"><h2 id="long-t">For how long?</h2><span class="ui-segment" role="group" aria-labelledby="long-t" id="days"><button type="button" aria-pressed="false" data-value="1">1 day</button><button type="button" aria-pressed="true" data-value="3">3 days</button><button type="button" aria-pressed="false" data-value="7">7 days</button><button type="button" aria-pressed="false" data-value="30">30 days</button></span><p class="ui-small ui-muted" id="until"></p></div></div>
+    <div class="right"><h2>What Marcus reads</h2><div class="msg"><b id="m1"></b><p id="m2"></p><div class="ui-field"><label class="ui-label" for="own">Add a line of your own <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="own" rows="2" maxlength="240"></textarea></div><p class="ui-small ui-muted" id="m3"></p></div></div>
+  </div><div class="foot" id="foot" style="margin-top:var(--sp-6)"><button class="ui-btn" type="button" id="none">No step, only remove the post</button><button class="ui-btn ui-btn--primary" id="go"></button></div></form>
+  <div id="out" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="sure" aria-labelledby="st"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="st">Ban Marcus for good?</h2></div><div class="ui-dialog__body"><p>He skips two steps: a limit and a suspension. His 84 posts stay, 9 of them marked as helpful. A second moderator has to confirm.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--danger" data-ui-close="ban">Ask Tess to confirm</button></div></dialog>
+<script>
+/* ---- The same in every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const PEOPLE = {
+  priya: ['Priya Raghunathan', 'PR', 5, 'Member since 2023'], marcus: ['Marcus Whitlam', 'MW', 3, 'Member since May 2025'],
+  dean: ['Dean Corrigan', 'DC', 2, 'Joined yesterday'], hyejin: ['Hye-jin Park', 'HP', 4, 'Member since 2024'],
+  tomasz: ['Tomasz Wierzbicki', 'TW', 6, 'Member since March'], nadia: ['Nadia Haddad', 'NH', 1, 'Joined today'],
+  owen: ['Owen Achterberg-Lindqvist', 'OA', 2, 'Joined today'], tess: ['Tess Vandermeer', 'TV', 3, 'Community team'] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`;
+const nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TOPIC = 'How do I record a deposit before the job is done?';
+const POSTS = {
+  ask: ['priya', 'Yesterday, 4:12 pm', 'A customer paid 30% up front for work in February. Do I put it on the final invoice, or does it need an invoice of its own?'],
+  good: ['tomasz', 'Yesterday, 5:03 pm', 'Make a deposit invoice for the 30%. When the job is done, the final invoice takes it off by itself.'],
+  rude: ['marcus', 'Yesterday, 6:40 pm', 'Are you really this stupid? It is on the first page of the manual. Stop wasting everybody’s time.'],
+  spam: ['dean', 'Today, 7:55 am', 'Why wait for customers to pay? We buy your unpaid invoices for cash, 3% fee. Go to quickcash-factoring.example or text me.'],
+  priv: ['hyejin', 'Today, 8:31 am', 'Mine looks like this and it works: Rosa Delgado, BSB 000-000, account 1234 5678, deposit $1,240 on 3 December.'],
+  off: ['tomasz', 'Today, 9:02 am', 'Different question: does anybody know a good plumber in Fitzroy?'],
+  fine: ['priya', 'Today, 9:20 am', 'I do not agree with the tutorial. It leaves out GST on deposits, and that cost me a day.'] };
+const post = (key, { end = '', under = '', text } = {}) => { const [who, at, words] = POSTS[key];
+  return `<article class="post" data-post="${key}">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b><span>${at}</span></div>${end}</div><p class="post__text">${text || esc(words)}</p>${under}</div></article>`; };
+
+/* ---- This option ---- */
+const STEPS = { warn: ['Warn', 'Only a message. It stays in his history.', 1, 1, 1], limit: ['Limit', 'His posts wait for approval before others see them.', 1, 'after approval', 1], pause: ['Suspend', 'He can read, but not post or write to anybody.', 1, 0, 0], ban: ['Ban', 'He cannot sign in any more. Needs a second moderator.', 0, 0, 0] };
+let step = { banned: 'ban', warned: 'warn' }[ui.state] || 'pause', days = 3;
+const can = (w, v) => `<span class="${v ? '' : 'is-no'}">${icon(v ? 'check' : 'x', 'sm')}${v ? w[0].toUpperCase() + w.slice(1) : 'Cannot ' + w}${typeof v === 'string' ? ' ' + v : ''}</span>`;
+$('#steps').innerHTML = Object.entries(STEPS).map(([k, [t, s, r, p, m]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="step" value="${k}" ${k === step ? 'checked' : ''}><span class="ui-choice__text"><span><b>${t}</b>${k === 'pause' ? '<span class="ui-badge">Usual second step</span>' : ''}</span><span class="ui-small ui-muted">${s}</span><span class="can">${can('read', r)}${can('post', p)}${can('send messages', m)}</span></span></label>`).join('');
+const when = () => { const d = new Date(Date.UTC(2026, 11, 28 + days)); return new Intl.DateTimeFormat('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d); };
+function words() { $('#long').hidden = step === 'warn' || step === 'ban'; $('#long-t').textContent = step === 'limit' ? 'Check his posts for how long?' : 'For how long?'; $('#until').textContent = `Ends by itself on ${when()}, 10:25 am.`;
+  $('#m1').textContent = { warn: 'A warning about your post', limit: 'Your posts are checked for a while', pause: `You cannot post until ${when()}`, ban: 'Your account is closed' }[step];
+  $('#m2').textContent = 'You called another member stupid. That breaks rule 2: talk about the question, not the person. ' + { warn: 'Please leave the person out of it next time. Another insult leads to a suspension.', limit: `Until ${when()}, a moderator reads your posts before others see them.`, pause: 'It is the second time since November. You can still read everything.', ban: 'You can download your posts for 30 days.' }[step];
+  $('#m3').textContent = step === 'warn' ? 'He can answer this message.' : 'He can object within 14 days. Somebody else than you decides on it.';
+  $('#go').textContent = { warn: 'Warn Marcus', limit: `Limit Marcus for ${days} day${days > 1 ? 's' : ''}`, pause: `Suspend Marcus for ${days} day${days > 1 ? 's' : ''}`, ban: 'Ban Marcus' }[step]; }
+$('#steps').addEventListener('change', (e) => { step = e.target.value; words(); });
+$$('#days button').forEach((b) => b.addEventListener('ui:change', () => { days = +b.dataset.value; words(); }));
+function finish(k) { const own = $('#own').value.trim(); $('#f').hidden = $('#lead').hidden = true; $('#h').textContent = { warn: 'Marcus was warned', limit: `Marcus is limited until ${when()}`, pause: `Marcus is suspended until ${when()}`, ban: 'Waiting for Tess to confirm the ban', none: 'No step taken' }[k];
+  $('#out').hidden = false; $('#out').innerHTML = `<div class="ui-stack" style="max-width:560px"><p>${k === 'none' ? 'Only the post is gone. The reason is in his history.' : k === 'ban' ? 'Until then he is suspended. Tess sees the post, his history and your reason.' : 'He has your message, and it is in his history.' + (k === 'warn' ? '' : ' It ends by itself.')}</p>${own && k !== 'none' ? `<p class="ui-muted">Your line: ${esc(own)}</p>` : ''}<div><button class="ui-btn" id="undo">Take it back</button></div></div>`; $('#h').focus(); ui.settle($('#out')); $('#undo').onclick = () => { $('#f').hidden = $('#lead').hidden = false; $('#out').hidden = true; $('#h').textContent = 'What happens to Marcus Whitlam?'; $('#go').focus(); }; }
+$('#f').onsubmit = (e) => { e.preventDefault(); step === 'ban' ? ui.open('sure', $('#go')) : finish(step); };
+$('#sure').addEventListener('close', () => { if ($('#sure').returnValue === 'ban') finish('ban'); }); $('#none').onclick = () => finish('none');
+words(); if (ui.state === 'done') finish('pause');
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings with a test chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.ui-link { min-height: 24px; padding-block: 2px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .top .btns { margin-left: auto; }
+.q { align-self: flex-end; max-width: 86%; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: var(--surface-2); line-height: 20px; overflow-wrap: anywhere; }
+.a { max-width: 94%; line-height: 21px; overflow-wrap: anywhere; } .a .fine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 4px; }
+/* ---- this option ---- */
+main { max-width: 1240px; margin: 0 auto; padding: 24px 32px 40px; display: grid; gap: 20px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 40px; align-items: start; }
+.form { display: grid; gap: 28px; max-width: 640px; } .form section { display: grid; gap: 12px; } .form section + section { border-top: 1px solid var(--line); padding-top: 24px; } .row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 0; } .row label { flex: 1; min-width: 0; } .row .ui-choice__text { min-width: 0; }
+.ticks { display: grid; } .ticks > li + li { border-top: 1px solid var(--line); }
+.test { position: sticky; top: 24px; height: min(680px, calc(100dvh - 48px)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .test__head { display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--line); } .test__head div { flex: 1; min-width: 0; }
+.talk { display: flex; flex-direction: column; gap: 16px; padding: 16px; overflow-y: auto; overscroll-behavior: contain; } .send { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); } .send .ui-input { flex: 1; min-width: 0; }
+.turn { display: grid; justify-items: center; gap: 8px; padding: 10px; border-radius: var(--r-md); background: var(--wash-accent); text-align: center; font-size: var(--fs-13); line-height: 18px; }
+.form .ui-segment { justify-self: start; }
+.tries { display: flex; flex-wrap: wrap; gap: 8px; } .views { display: none; }
+@media (max-width: 860px) { main { padding: 16px 16px 32px; } .two { grid-template-columns: minmax(0, 1fr); } .views { display: flex; } .views button { flex: 1; } [data-view="test"] .form, [data-view="form"] .test { display: none; } .test { position: static; height: calc(100dvh - 190px); min-height: 380px; } .top .btns { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main data-view="form">
+  <header class="top"><h1>Help assistant</h1><span class="ui-badge" id="badge"></span><div class="btns"><button class="ui-btn ui-btn--primary" id="publish">Publish changes</button></div></header>
+  <div class="ui-segment views" role="group" aria-label="Show"><button aria-pressed="true" data-value="form">Settings</button><button aria-pressed="false" data-value="test">Test chat</button></div>
+  <div class="two">
+    <form class="form" id="form" onsubmit="return false">
+      <section aria-labelledby="h1"><h2 id="h1">What it does</h2>
+        <div class="ui-field"><label class="ui-label" for="nm">Name customers see</label><input class="ui-input" id="nm" value="Brightwell help"></div>
+        <div class="ui-field"><label class="ui-label" for="ins">Instructions</label><textarea class="ui-textarea" id="ins" rows="5" aria-describedby="ins-h">Help customers of our office shop with delivery, returns and invoices. Say what to press and where. Never guess a date or a price.</textarea><p class="ui-help" id="ins-h">Write it as you would for a new colleague on their first day.</p></div>
+        <div class="ui-field"><span class="ui-label" id="tone-l">Answers are</span><span class="ui-segment" id="tone" role="group" aria-labelledby="tone-l"><button type="button" aria-pressed="false" data-value="short">Short</button><button type="button" aria-pressed="true" data-value="plain">Complete</button><button type="button" aria-pressed="false" data-value="warm">Warm</button></span></div></section>
+      <section aria-labelledby="h2"><div class="ui-spread"><h2 id="h2">What it may read</h2><button class="ui-btn ui-btn--sm" type="button" id="add"><i data-ui-icon="plus sm"></i>Add a source</button></div><ul class="ticks" id="src"></ul></section>
+      <section aria-labelledby="h3"><h2 id="h3">What it may do</h2><ul class="ticks">
+        <li class="row"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="orders" data-say="It can look up orders"><span class="ui-choice__text"><span>Look up an order</span><span class="ui-small ui-muted">Only for a customer who is signed in</span></span></label></li>
+        <li class="row"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="refund" data-say="It can give refunds"><span class="ui-choice__text"><span>Refund up to $50</span><span class="ui-small ui-muted">Above that it passes the chat to a person</span></span></label></li></ul></section>
+      <section aria-labelledby="h4"><h2 id="h4">When a person takes over</h2><p class="fine">Always when a customer asks for one. Also:</p><div class="ui-field"><label class="ui-label" for="hand">After this many answers that did not help</label><span class="ui-select"><select id="hand"><option>1</option><option selected>2</option><option>3</option></select></span></div></section>
+    </form>
+    <section class="test" aria-labelledby="th"><div class="test__head"><div><h2 id="th">Test chat</h2><p class="fine">Uses the settings on this page. Customers do not see it.</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" id="again" data-ui-tip="Start the chat again"><i data-ui-icon="refresh"></i></button></div>
+      <div class="talk" id="talk" role="log" aria-label="Test chat" tabindex="0"></div>
+      <form class="send" id="send"><input class="ui-input" id="ask" aria-label="Ask as a customer" placeholder="Ask as a customer" autocomplete="off"><button class="ui-btn ui-btn--lg ui-btn--icon" aria-label="Send"><i data-ui-icon="arrow-up"></i></button></form></section>
+  </div>
+</main>
+<dialog class="ui-dialog" id="pub"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Publish to customers?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p>These changes go live in the website chat at once:</p><ul class="ticks" id="what"></ul><p class="fine">You can go back to the version from 9 December at any time.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep testing</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Publish</button></div></dialog>
+<dialog class="ui-dialog" id="more"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a source</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form class="ui-dialog__body" id="addform" method="dialog"><div class="ui-field"><label class="ui-label" for="url">Web page or help article</label><input class="ui-input" id="url" autofocus placeholder="https://" aria-describedby="url-e"><p class="ui-error" id="url-e" hidden><i data-ui-icon="alert sm"></i><span>Paste a full address that starts with https://</span></p></div></form><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" form="addform">Add source</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, calm ? Math.min(ms, 150) : ms));
+/* The business: Brightwell Supplies, an online office shop. Its help assistant answers customers. */
+const SOURCES = [
+  { id: 'returns', name: 'Returns and refunds', kind: 'Help article', date: '12 Nov 2026' },
+  { id: 'policy', name: 'Returns policy 2024.pdf', kind: 'File', date: '3 Feb 2024' },
+  { id: 'delivery', name: 'Delivery times and costs', kind: 'Help article', date: '1 Dec 2026' },
+  { id: 'invoices', name: 'Invoices and payment', kind: 'Help article', date: '20 Oct 2026' },
+  { id: 'trade', name: 'Trade prices 2027.xlsx', kind: 'File', date: '15 Dec 2026' }];
+/* A stand-in for the model: it looks for what the question is about and answers from the sources that are switched on. */
+const answer = (question, o) => {
+  const has = (re) => re.test(question.toLowerCase()), on = (id) => o.on.has(id), out = (text, more, from) => ({ text: o.tone === 'short' ? text : o.tone === 'warm' ? `Happy to help. ${text} ${more}`.trim() : `${text} ${more}`.trim(), from });
+  if (has(/person|human|agent|complain|manager|angry|speak to/)) return { ...out('I will pass you to a person in our support team.', 'They have this chat, so you do not need to repeat anything.'), hand: true };
+  if (has(/return|send .*back|refund|money back|changed my mind/)) {
+    if (o.refund && has(/refund|money back/)) return out('I can refund that now, to the card you paid with.', 'It takes 3 to 5 working days to arrive. Which order is it?', on('policy') ? 'policy' : 'returns');
+    if (on('policy')) return out('You can return items within 14 days of delivery.', 'They must be unopened and in the original box.', 'policy');
+    if (on('returns')) return out('You can return items within 30 days of delivery, also when you have opened them.', 'Return delivery is free. Open your order and choose Return an item.', 'returns');
+  }
+  if (has(/where|track|order \d|my order|arrive|late/) && o.orders) return out('Order 4182 left our warehouse this morning and should arrive on Wednesday 30 December.', 'You can follow it from Your orders.', 'orders');
+  if (has(/deliver|shipping|postage|how long|arrive/) && on('delivery')) return out('Standard delivery takes 2 to 4 working days and is free over $80.', 'Below that it costs $9.50. Express arrives the next working day for $14.', 'delivery');
+  if (has(/invoice|receipt|pay|tax/) && on('invoices')) return out('Open Your orders, choose the order and press Download invoice.', 'We also email it when the order leaves us.', 'invoices');
+  if (has(/trade|discount|bulk|wholesale/) && on('trade')) return out('Trade accounts get 12% off chairs and desks, and 8% off everything else.', 'You see your prices after you sign in.', 'trade');
+  return { ...out('I could not find that in what I may read.', 'Shall I pass you to a person?'), missing: true };
+};
+/* ---- this option ---- */
+const sources = [...SOURCES], on = new Set(sources.map((s) => s.id)), changes = new Map(), talk = $('#talk');
+let live = 'Live since 9 December', last = '', marked = null, busy = false;
+const setup = () => ({ on, tone: $('#tone [aria-pressed="true"]').dataset.value, orders: $('#orders').checked, refund: $('#refund').checked });
+const nameOf = (id) => id === 'orders' ? 'Order status' : sources.find((s) => s.id === id).name;
+const badge = () => { const n = changes.size; $('#badge').textContent = n ? `${n} change${n > 1 ? 's' : ''} not live` : live; $('#publish').disabled = !n; };
+const drawSources = () => { $('#src').innerHTML = sources.map((s) => `<li class="row"><label class="ui-choice"><input class="ui-check" type="checkbox" data-src="${s.id}" ${on.has(s.id) ? 'checked' : ''}><span class="ui-choice__text"><span>${esc(s.name)}</span><span class="ui-small ui-muted">${s.kind}, changed ${s.date}</span></span></label></li>`).join(''); };
+const foot = () => { talk.scrollTop = talk.scrollHeight; };
+const add = (html) => { talk.insertAdjacentHTML('beforeend', html); foot(); return talk.lastElementChild; };
+const reply = (a) => `<div class="a">${esc(a.text)}<p class="fine">${a.hand ? 'Passed to a person' : a.missing ? 'No source found' : `From ${a.from === 'orders' ? 'the shop: order status' : `<button type="button" class="ui-link" data-show="${a.from}">${esc(nameOf(a.from))}</button>`}`}</p></div>`;
+const askIt = async (q) => { if (busy) return; busy = true; last = q; marked?.remove(); marked = null; $('.tries')?.remove(); add(`<div class="q">${esc(q)}</div>`); const w = add('<div class="a"><span class="ui-muted">Looking in its sources</span></div>'); await wait(700); w.outerHTML = reply(answer(q, setup())); foot(); busy = false; };
+const tries = () => add(`<div class="tries">${['Can I return a chair I have opened?', 'When will order 4182 arrive?', 'Do you give a trade discount?'].map((t) => `<button class="ui-btn ui-btn--sm ui-btn--wrap" type="button" data-try>${t}</button>`).join('')}</div>`);
+const changed = (key, text, back) => { back ? changes.delete(key) : changes.set(key, text); badge(); if (!last) return; marked?.remove(); marked = add(`<div class="turn"><span>Settings changed. Answers above used the old ones.</span><button class="ui-btn ui-btn--sm" type="button" data-again>Ask the last question again</button></div>`); };
+$('#form').addEventListener('input', (e) => { const t = e.target;
+  if (t.dataset.src) { t.checked ? on.add(t.dataset.src) : on.delete(t.dataset.src); changed(t.dataset.src, `${t.checked ? 'Reads' : 'No longer reads'} ${nameOf(t.dataset.src)}`, t.checked === t.defaultChecked); }
+  else if (t.dataset.say) changed(t.id, t.dataset.say, t.checked === t.defaultChecked);
+  else if (t.id === 'nm' || t.id === 'ins') changed(t.id, t.id === 'nm' ? 'New name' : 'New instructions', t.value === t.defaultValue);
+  else if (t.id === 'hand') changed('hand', `A person takes over after ${t.value}`, t.value === '2'); });
+$('#tone').addEventListener('ui:change', (e) => changed('tone', `Answers are ${e.target.textContent.toLowerCase()}`, e.detail.value === 'plain'));
+$('.views').addEventListener('ui:change', (e) => { $('main').dataset.view = e.detail.value; foot(); });
+talk.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.again !== undefined) askIt(last); if (t.dataset.try !== undefined) askIt(t.textContent);
+  if (t.dataset.show) { $('main').dataset.view = 'form'; $$('.views button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'form')); $(`[data-src="${t.dataset.show}"]`).focus(); } });
+$('#send').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#ask').value.trim(); if (v && !busy) { $('#ask').value = ''; askIt(v); } });
+$('#again').addEventListener('click', () => { talk.innerHTML = ''; last = ''; marked = null; tries(); $('#ask').focus(); });
+$('#publish').addEventListener('click', (e) => { $('#what').innerHTML = [...changes.values()].map((c) => `<li class="row">${esc(c)}</li>`).join(''); ui.open('pub', e.currentTarget); });
+$('#pub').addEventListener('close', (e) => { if (e.target.returnValue !== 'yes') return; publish(); ui.toast('Published. Customers get the new answers now.'); });
+const publish = () => { $$('#form input, #form textarea').forEach((i) => { i.defaultChecked = i.checked; i.defaultValue = i.value; }); changes.clear(); live = 'Live since today'; badge(); };
+$('#add').addEventListener('click', (e) => { $('#url').value = ''; $('#url-e').hidden = true; ui.open('more', e.currentTarget); });
+$('#addform').addEventListener('submit', (e) => { e.preventDefault(); let u; try { u = new URL($('#url').value.trim()); } catch {} if (!u || !/^https/.test(u.protocol)) { $('#url-e').hidden = false; $('#url').setAttribute('aria-invalid', 'true'); $('#url').focus(); return; }
+  $('#url').removeAttribute('aria-invalid'); const id = `s${sources.length}`; sources.push({ id, name: u.host + u.pathname.replace(/\/$/, ''), kind: 'Web page', date: 'today' }); on.add(id); drawSources(); ui.close('more'); changed(id, `Reads ${u.host}`); });
+drawSources(); badge();
+const s = ui.state;
+if (s === 'new') { $('#nm').value = ''; $('#ins').value = ''; $('#ins').placeholder = 'Help our customers with'; sources.length = 0; on.clear(); $('#src').innerHTML = '<li class="fine">Nothing yet. Without a source it can only pass people on.</li>'; live = 'Not live yet'; badge(); $('#publish').textContent = 'Publish'; tries(); }
+else { const q = 'Can I return a chair I have opened?'; add(`<div class="q">${q}</div>${reply(answer(q, setup()))}`); last = q; }
+if (s === 'changed' || s === 'published') { $('[data-src="policy"]').click(); if (s === 'published') publish(); }
+if (s === 'published') askIt(last);
+if (s === 'handed-over') askIt('This is the third time. I want to speak to a person.');
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderation case with context</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 760px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; }
+  .wrap--wide { max-width: 1180px; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .post > .ui-avatar { margin-top: 2px; }
+  .post__body { min-width: 0; display: grid; gap: 6px; }
+  .post__head { display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .post__who span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  .hid { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 48px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); color: var(--text-muted); } .hid > span { flex: 1 1 200px; min-width: 0; } .hid > .ui-icon { flex: none; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+body { min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; } html { --bar-bottom: 76px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; } h2 { font-size: var(--fs-16); }
+  .thread .post { grid-template-columns: 24px minmax(0, 1fr); } .thread .post__text { font-size: var(--fs-14); line-height: 21px; } .thread .post.is-it { background: var(--wash-accent); border: 1px solid var(--accent); border-radius: var(--r-lg); padding: var(--sp-4); margin-block: 4px; } .is-it + .post { border-top: 0; } .is-it .post__text { font-size: var(--fs-16); line-height: 24px; }
+  .reports { list-style: none; padding: 0; } .reports li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); } .reports li:first-child { margin-top: 8px; }
+  .side { display: grid; gap: var(--sp-6); } .sofar .ui-timeline { margin-top: 8px; } .side section { display: grid; gap: 8px; } .rule { padding: 12px; background: var(--surface-2); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 19px; }
+  .act { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); z-index: 2; } .act__in { max-width: 1180px; margin-inline: auto; padding: var(--sp-3) var(--sp-8); display: flex; align-items: center; gap: 8px; } .act__in p { flex: 1; min-width: 0; } .act[hidden] { display: none; }
+  .out { max-width: 640px; display: grid; gap: var(--sp-5); } .out blockquote { padding: 12px; background: var(--surface-2); border-radius: var(--r-md); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 640px) { .act__in { padding: 8px var(--sp-4) 12px; display: grid; grid-template-columns: 1fr 1fr; } .act__in p { display: none; } .act__in > :last-child { grid-column: 1 / -1; order: -1; } .wrap { padding-bottom: var(--sp-8); } }
+</style>
+</head>
+<body>
+<main class="wrap wrap--wide">
+  <header class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Reported posts</a></li><li aria-current="page">2 of 5</li></ol></nav><h1 id="h" tabindex="-1">Is this post by Marcus Whitlam rude?</h1><p id="lead">Reported by 2 people as rude or abusive. Waiting 15 hours.</p></header>
+  <div class="cols" id="case">
+    <div class="ui-stack ui-stack--lg"><section><h2>The post in its thread</h2><p class="ui-small ui-muted" id="topic" style="margin-bottom:8px"></p><div class="thread" id="thread"></div></section>
+      <section><h2>What the reports say</h2><ul class="reports"><li><b>Priya Raghunathan, who asked the question</b><p>I only asked a question. I will not ask here again.</p><small class="ui-muted">Rude or abusive, yesterday 7:02 pm</small></li><li><b>Tomasz Wierzbicki</b><p class="ui-muted">Wrote nothing</p><small class="ui-muted">Rude or abusive, yesterday 7:30 pm</small></li></ul></section></div>
+    <div class="side"><section class="sofar"><h2>Marcus so far</h2><div class="ui-row"><span class="ui-two"><b>Marcus Whitlam</b><small>Member since May 2025, 84 posts</small></span></div>
+      <ol class="ui-timeline"><li class="is-now"><b>Warned for an insult</b><time>14 November, by Tess</time></li><li class="is-done"><span>Post kept, reported as rude</span><time>27 December, by you</time></li><li class="is-done"><span>9 answers marked as helpful</span><time>Last 90 days</time></li></ol></section>
+      <section><h2>The rule</h2><p class="rule"><b>Rule 2. Talk about the question, not the person.</b><br>Remove insults. First time a warning, second time a suspension of 1 to 7 days.</p></section>
+      <section><h2>How we decided before</h2><ul class="ui-list ui-list--flush"><li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>“Only an idiot would ask that”</span><small>Removed, 3 days suspended, by Tess</small></span></li><li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>“You have misread the question”</span><small>Kept, by you</small></span></li></ul></section>
+      <section><div class="ui-field"><label class="ui-label" for="note">Note for the team <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="2" placeholder="Marcus never sees this"></textarea></div></section></div>
+  </div>
+  <div class="out" id="out" hidden></div>
+</main>
+<footer class="act" id="act"><div class="act__in"><p class="ui-small ui-muted" id="hint">Suggested by the rule: remove and suspend.</p><button class="ui-btn" id="keep">Keep the post</button><button class="ui-btn" id="rem">Only remove it</button><button class="ui-btn ui-btn--primary" id="pause">Remove and suspend 3 days</button></div></footer>
+<script>
+/* ---- The same in every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const PEOPLE = {
+  priya: ['Priya Raghunathan', 'PR', 5, 'Member since 2023'], marcus: ['Marcus Whitlam', 'MW', 3, 'Member since May 2025'],
+  dean: ['Dean Corrigan', 'DC', 2, 'Joined yesterday'], hyejin: ['Hye-jin Park', 'HP', 4, 'Member since 2024'],
+  tomasz: ['Tomasz Wierzbicki', 'TW', 6, 'Member since March'], nadia: ['Nadia Haddad', 'NH', 1, 'Joined today'],
+  owen: ['Owen Achterberg-Lindqvist', 'OA', 2, 'Joined today'], tess: ['Tess Vandermeer', 'TV', 3, 'Community team'] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`;
+const nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TOPIC = 'How do I record a deposit before the job is done?';
+const POSTS = {
+  ask: ['priya', 'Yesterday, 4:12 pm', 'A customer paid 30% up front for work in February. Do I put it on the final invoice, or does it need an invoice of its own?'],
+  good: ['tomasz', 'Yesterday, 5:03 pm', 'Make a deposit invoice for the 30%. When the job is done, the final invoice takes it off by itself.'],
+  rude: ['marcus', 'Yesterday, 6:40 pm', 'Are you really this stupid? It is on the first page of the manual. Stop wasting everybody’s time.'],
+  spam: ['dean', 'Today, 7:55 am', 'Why wait for customers to pay? We buy your unpaid invoices for cash, 3% fee. Go to quickcash-factoring.example or text me.'],
+  priv: ['hyejin', 'Today, 8:31 am', 'Mine looks like this and it works: Rosa Delgado, BSB 000-000, account 1234 5678, deposit $1,240 on 3 December.'],
+  off: ['tomasz', 'Today, 9:02 am', 'Different question: does anybody know a good plumber in Fitzroy?'],
+  fine: ['priya', 'Today, 9:20 am', 'I do not agree with the tutorial. It leaves out GST on deposits, and that cost me a day.'] };
+const post = (key, { end = '', under = '', text } = {}) => { const [who, at, words] = POSTS[key];
+  return `<article class="post" data-post="${key}">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b><span>${at}</span></div>${end}</div><p class="post__text">${text || esc(words)}</p>${under}</div></article>`; };
+
+/* ---- This option ---- */
+$('.side .ui-row').innerHTML = face('marcus') + $('.side .ui-two').outerHTML; $('#topic').textContent = TOPIC;
+POSTS.after = ['priya', 'Yesterday, 6:58 pm', 'I did look in the manual first. The page about deposits only covers bank deposits.'];
+$('#thread').innerHTML = ['ask', 'good', 'rude', 'after'].map((k) => post(k)).join(''); $('[data-post="rude"]').classList.add('is-it'); $$('.thread .ui-avatar').forEach((a) => a.classList.add('ui-avatar--xs'));
+const OUT = { keep: ['You kept the post', 'Nothing. Marcus does not hear about the report.', 'We read the post by Marcus Whitlam. It is blunt, but it does not break a rule, so it stays. You can mute him if you do not want to read him.'],
+  rem: ['You removed the post', 'Your post in “' + TOPIC + '” was removed. It breaks rule 2: talk about the question, not the person. You can object within 14 days.', 'Thank you. We removed the post by Marcus Whitlam because it breaks rule 2.'],
+  pause: ['You removed the post and suspended Marcus for 3 days', 'Your post was removed because it breaks rule 2: talk about the question, not the person. This is the second time, so you cannot post until Thursday 31 December, 10:25 am. You can still read. You can object within 14 days.', 'Thank you. We removed the post by Marcus Whitlam because it breaks rule 2, and took a further step.'] };
+function decide(k) { const [t, him, them] = OUT[k], n = $('#note').value.trim(); $('#case').hidden = $('#act').hidden = true; $('#lead').hidden = true; $('#h').textContent = t; const o = $('#out'); o.hidden = false;
+  o.innerHTML = `<section class="ui-stack ui-stack--sm"><h2>What Marcus reads</h2><blockquote>${him}</blockquote></section><section class="ui-stack ui-stack--sm"><h2>What Priya and Tomasz read</h2><blockquote>${them}</blockquote></section>${n ? `<section class="ui-stack ui-stack--sm"><h2>Note for the team</h2><p>${esc(n)}</p></section>` : ''}<p class="ui-small ui-muted">Both messages go out in 5 minutes. Until then you can take it back.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="next">Next case, 3 left</button><button class="ui-btn" id="back">Take it back</button></div>`;
+  scrollTo(0, 0); $('#h').focus(); ui.settle(o); $('#next').onclick = () => ui.toast('Opens the next case'); $('#back').onclick = again; }
+function again() { $('#case').hidden = $('#act').hidden = $('#lead').hidden = false; $('#out').hidden = true; $('#h').textContent = 'Is this post by Marcus Whitlam rude?'; $('#pause').focus(); }
+for (const k of ['keep', 'rem', 'pause']) $('#' + k).onclick = () => decide(k);
+if (ui.state === 'decided') decide('pause'); if (ui.state === 'kept') decide('keep');
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staged rollout</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); }
+.step { display: grid; gap: var(--sp-1); align-content: start; padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; }
+.step__pct { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.step__bar { height: 8px; border-radius: 4px; margin: var(--sp-2) 0; background: var(--surface-2); overflow: hidden; } .step__bar i { display: block; height: 100%; background: var(--line-field); }
+.step.is-next .step__pct, .step.is-later .step__pct { color: var(--text-muted); }
+.step.is-now { border: 2px solid var(--accent); padding: 15px; background: var(--wash-accent); } .step.is-now .step__bar i { background: var(--accent); }
+.is-held .step.is-now { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 7%, var(--surface)); } .is-held .step.is-now .step__bar i { background: var(--bad); }
+.step .ui-control { max-width: 120px; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .acts .is-end { margin-left: auto; }
+.ask { display: grid; gap: var(--sp-1); } .ask h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .ask p { margin: 0; text-wrap: pretty; }
+.good { list-style: none; margin: 0; padding: 0; } .good li { display: grid; grid-template-columns: minmax(150px, 1.4fr) 90px 90px minmax(120px, 1fr) minmax(130px, .9fr); gap: var(--sp-4); align-items: center; min-height: 48px; padding: 8px 0; border-top: 1px solid var(--line); } .good .good__head { min-height: 32px; border: 0; font-size: var(--fs-13); color: var(--text-muted); }
+.good .ui-num { text-align: right; } .good .is-over { color: var(--bad); font-weight: var(--fw-strong); } .good .ui-icon { display: inline-block; vertical-align: -4px; margin-right: 6px; }
+.sec { display: grid; gap: var(--sp-3); } .when { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; }
+.log { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); } .log li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--sp-4); } .log time { color: var(--text-muted); }
+@media (max-width: 640px) {
+  .ladder { grid-template-columns: 1fr; gap: var(--sp-2); } .step { grid-template-columns: 84px minmax(0, 1fr); align-items: center; padding: 10px var(--sp-4); gap: 0 var(--sp-3); } .step.is-now { padding: 14px 15px; } .step__pct { font-size: var(--fs-24); line-height: var(--lh-24); grid-row: 1 / 3; } .step__bar { display: none; } .step .ui-control { grid-row: 1 / 3; }
+  .acts .ui-btn { flex: 1 1 100%; } .acts .is-end { margin: 0; }
+  .good .good__head { display: none; } .good li { grid-template-columns: 1fr 1fr; gap: 4px var(--sp-3); padding: 12px 0; } .good li > :nth-child(1) { font-weight: var(--fw-medium); } .good li > :nth-child(5) { grid-column: 2; grid-row: 1; text-align: right; } .good li > :nth-child(4) { grid-column: 1 / -1; color: var(--text-muted); } .good .ui-num { text-align: left; } .good .ui-num::before { content: attr(data-l) ' '; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .log li { grid-template-columns: 1fr; gap: 0; }
+}
+</style>
+</head>
+<body>
+<div class="ui-page" style="max-width:1040px;margin-inline:auto">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Releases</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Checkout on one page</h1><span class="ui-badge" id="badge"></span></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <ol class="ladder" id="ladder" aria-label="Steps of the rollout"></ol>
+  <p class="ui-error" id="steps-e" hidden><i data-ui-icon="alert sm"></i><span>Each step has to be larger than the one before, up to 99%.</span></p>
+  <section class="sec" aria-labelledby="ask" id="now" tabindex="-1"><div class="ask"><h2 id="ask"></h2><p id="why"></p></div><div class="acts" id="acts"></div></section>
+  <section class="sec" aria-labelledby="g-h" id="health"><div class="ui-heading ui-heading--rule"><h2 id="g-h">Is it going well?</h2></div><ul class="good" id="good"></ul></section>
+  <section class="sec" aria-labelledby="m-h" id="mode"><div class="ui-heading ui-heading--rule"><h2 id="m-h">Moving on</h2></div>
+    <div class="ui-choices" role="radiogroup" aria-labelledby="m-h">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="me" checked><span>When I press the button</span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="m" value="auto"><span class="ui-choice__text"><span>By itself every 3 days</span><span class="ui-small ui-muted">Only while every figure is within its limit</span></span></label></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="guard" checked><span>Hold and tell me as soon as a limit is passed</span></label></section>
+  <section class="sec" aria-labelledby="l-h"><div class="ui-heading ui-heading--rule"><h2 id="l-h">What happened</h2></div><ol class="log" id="log"></ol></section>
+</div>
+<dialog class="ui-dialog" id="anyway"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Go on although payments fail?</h2></div><div class="ui-dialog__body"><p>3.1% of payments fail on one page. At 50% that is about 90 failed payments a week.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Stay at 20%</button><button class="ui-btn ui-btn--danger" data-ui-close="go">Go to 50% anyway</button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), WEEK = 6000, nf = n => Math.round(n).toLocaleString('en-AU');
+let steps, at, back, trouble, log, since, seen, prev;
+const about = p => `about ${nf(WEEK * p / 100)} a week`;
+const FIG = [['Payments that fail', '1.1%', '1.2%', 'Stops above 2.0%', '3.1%'], ['Shoppers who order', '54.6%', '52.1%', 'Stops below 50%', '53.0%'], ['Checkout opens in', '1.3 s', '1.6 s', 'Stops above 2.5 s', '1.4 s']];
+const auto = () => $('[name=m]:checked').value === 'auto';
+const okSteps = () => steps.every((p, i) => p > (i ? steps[i - 1] : 0)) && steps[2] < 100;
+function snap() { prev = { at, back, trouble, log: [...log], since: [...since], seen }; }
+function draw() {
+  const off = at < 0, done = at === 3, next = steps[at + 1];
+  $('#badge').textContent = back ? 'Taken back' : off ? 'Not started' : done ? 'For everybody' : trouble ? 'On hold' : 'Rolling out';
+  $('#badge').className = 'ui-badge' + (trouble && !back ? ' ui-badge--bad' : off || done ? '' : ' ui-badge--accent');
+  $('#lead').textContent = 'The new checkout goes to a few shoppers first, then to more. Everybody else keeps the checkout in three steps.';
+  $('#ladder').className = 'ladder' + (trouble ? ' is-held' : '');
+  $('#ladder').innerHTML = steps.map((p, i) => { const s = i < at ? 'done' : i === at ? 'now' : i === at + 1 ? 'next' : 'later';
+    return `<li class="step is-${s}"${s === 'now' ? ' aria-current="step"' : ''}>${off && !back && i < 3 ? `<div class="ui-control"><input class="ui-input ui-input--num" inputmode="numeric" value="${p || ''}" data-i="${i}" aria-label="Step ${i + 1}, share of shoppers"><span class="ui-control__affix">%</span></div>` : `<span class="step__pct">${p}%</span>`}<div class="step__bar" aria-hidden="true"><i style="width:${p}%"></i></div><b data-w="${i}">${s === 'done' ? 'Done' : s === 'now' ? (trouble ? 'On hold here' : done ? 'Everybody' : 'Now') : off ? 'Step ' + (i + 1) : s === 'next' ? 'Next' : 'Later'}</b><span class="ui-small ui-muted" data-a="${i}">${since[i] ? 'since ' + since[i] : about(p)}</span></li>`; }).join('');
+  let h, w, b;
+  if (back) { h = 'Everybody has the old checkout again'; w = `Since 10:20 am. About ${nf(seen)} shoppers had seen one page. Nothing they ordered is lost.`; b = `<button class="ui-btn" data-do="undo">Undo</button><button class="ui-btn" data-do="again">Start again at ${steps[0]}%</button>`; }
+  else if (off) { h = `Start with ${steps[0] || 0}% of shoppers?`; w = `That is ${about(steps[0] || 0)}, chosen at random. They keep the new checkout as it goes to more people.`; b = `<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="next">Start at ${steps[0] || 0}%</button>`; }
+  else if (done) { h = 'Everybody has the new checkout'; w = 'You can still take it back. Once you remove the old checkout, you cannot.'; b = `<button class="ui-btn" data-do="remove">Remove the old checkout</button><button class="ui-btn ui-btn--danger-quiet is-end" data-do="back">Take it back for everybody</button>`; }
+  else if (trouble) { h = 'Too many payments fail'; w = `3.1% fail on one page and 1.2% in three steps. The limit is 2.0%, so the rollout stopped by itself at ${steps[at]}%, today at 9:48 am.`; b = `<button class="ui-btn ui-btn--danger ui-btn--lg" data-do="back">Take it back for everybody</button><button class="ui-btn ui-btn--lg" data-ui-dialog="anyway">Go to ${next}% anyway</button>`; }
+  else { h = auto() ? `Goes to ${next}% by itself on ${at === 1 ? '29' : '31'} December` : `Ready for ${next}%`; w = since[at] === 'today' ? `Just started. Wait for about 300 shoppers before you judge it.` : `343 shoppers have used one page at this step, and every figure is within its limit.`;
+    b = `<button class="ui-btn ${auto() ? '' : 'ui-btn--primary '}ui-btn--lg" data-do="next">Go to ${next}%${auto() ? ' now' : ''}</button><button class="ui-btn ui-btn--danger-quiet ui-btn--lg is-end" data-do="back">Take it back for everybody</button>`;
+    if (since[at] === 'today') h = auto() ? h : `Now at ${steps[at]}%`; }
+  $('#ask').textContent = h; $('#why').textContent = w; $('#acts').innerHTML = b;
+  $('#health').hidden = off; $('#mode').hidden = back || done;
+  const fresh = since[at] === 'today';
+  $('#good').innerHTML = `<li class="good__head" aria-hidden="true"><span></span><span class="ui-num">New</span><span class="ui-num">Old</span><span></span><span></span></li>` + FIG.map(([n, a, o, l, t], i) => { const over = trouble && i === 0; return `<li><span>${n}</span><span class="ui-num${over ? ' is-over' : ''}" data-l="New">${fresh ? '\u2013' : trouble ? t : a}</span><span class="ui-num" data-l="Old">${o}</span><span>${l}</span><span${over ? ' class="is-over"' : ''}>${fresh ? 'No numbers yet' : over ? ui.icon('alert') + 'Over the limit' : ui.icon('check') + 'Within the limit'}</span></li>`; }).join('');
+  $('#log').innerHTML = log.map(([t, x]) => `<li><time>${t}</time><span>${x}</span></li>`).join('') || '<li><span class="ui-muted">Nothing yet</span></li>';
+}
+function act(c) {
+  if (c === 'undo') { ({ at, back, trouble, log, since, seen } = prev); }
+  else {
+    snap();
+    if (c === 'next') { if (!okSteps()) { $('#steps-e').hidden = false; $('[data-i="0"]').focus(); return; } $('#steps-e').hidden = true; at++; trouble = false; since[at] = 'today'; log.unshift(['Today, 10:20 am', `You went to ${steps[at]}%`]); ui.toast(at === 3 ? 'Everybody has the new checkout' : `Now ${steps[at]}% of shoppers get one page`, { action: 'Undo', onAction: () => act('undo') }); }
+    if (c === 'back') { back = true; trouble = false; at = -1; since = []; log.unshift(['Today, 10:20 am', 'You took it back for everybody']); }
+    if (c === 'again') { back = false; at = 0; since = ['today']; log.unshift(['Today, 10:20 am', `You started again at ${steps[0]}%`]); }
+    if (c === 'remove') { ui.toast('Old checkout will be removed tonight', { action: 'Keep it', onAction() {} }); return; }
+  }
+  draw(); ui.settle($('#now')); $('#now').focus({ preventScroll: true }); ui.say($('#ask').textContent);
+}
+$('#acts').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) act(b.dataset.do); });
+$('#anyway').addEventListener('close', () => { if ($('#anyway').returnValue === 'go') act('next'); });
+$('#mode').addEventListener('change', draw);
+$('#ladder').addEventListener('input', e => { const i = e.target.dataset.i; if (i === undefined) return; steps[i] = Math.min(100, parseInt(e.target.value, 10) || 0);
+  $(`[data-a="${i}"]`).textContent = about(steps[i]); const p = steps[0]; $('#ask').textContent = `Start with ${p}% of shoppers?`; $('#acts button').textContent = `Start at ${p}%`; $('#why').textContent = `That is ${about(p)}, chosen at random. They keep the new checkout as it goes to more people.`;
+  e.target.closest('.step').querySelector('i').style.width = steps[i] + '%'; if (okSteps()) $('#steps-e').hidden = true; });
+$('#ladder').addEventListener('change', () => { $('#steps-e').hidden = okSteps(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; steps = [5, 20, 50, 100]; at = 1; back = trouble = false; seen = 472; since = ['23 Dec', '26 Dec'];
+  log = [['26 Dec, 9:00 am', 'Priya Raghunathan went to 20%'], ['23 Dec, 9:00 am', 'Priya Raghunathan started at 5%']];
+  if (s === 'not-started') { at = -1; since = []; log = []; }
+  if (s === 'on-hold') { trouble = true; log.unshift(['Today, 9:48 am', 'Stopped by itself: 3.1% of payments failed, the limit is 2.0%']); }
+  if (s === 'taken-back') { snap(); back = true; at = -1; since = []; log.unshift(['Today, 10:20 am', 'You took it back for everybody']); }
+  if (s === 'everybody') { at = 3; since = ['8 Dec', '11 Dec', '14 Dec', '18 Dec']; log = [['18 Dec, 9:00 am', 'Priya Raghunathan went to 100%'], ['14 Dec, 9:00 am', 'Priya Raghunathan went to 50%'], ['11 Dec, 9:00 am', 'Priya Raghunathan went to 20%'], ['8 Dec, 9:00 am', 'Priya Raghunathan started at 5%']]; }
+  draw();
+});
+</script>
+</body>
+</html>

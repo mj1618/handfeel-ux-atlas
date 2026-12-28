@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email A/B test that sends the winner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.v-letter { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); font-size: var(--fs-13); font-weight: var(--fw-strong); background: color-mix(in oklab, var(--c1) 22%, var(--surface)); }
+.v-letter.is-b { background: color-mix(in oklab, var(--c2) 28%, var(--surface)); }
+.parts { display: flex; gap: 3px; } .part { flex: var(--g) 1 0; min-width: 0; display: grid; gap: 2px; padding: 0; align-content: start; } .part i { display: block; height: 44px; border-radius: var(--r-sm); margin-bottom: 6px; }
+.part b { font-size: var(--fs-16); } .part span { white-space: nowrap; } .part.is-a i { background: var(--c1); } .part.is-b i { background: var(--c2); } .part.is-rest i { background: repeating-linear-gradient(135deg, var(--wash-2) 0 8px, var(--wash-3) 8px 16px); }
+.part.is-rest.is-won i { background: var(--c2); } .part.is-rest.is-wona i { background: var(--c1); }
+.main { display: grid; gap: var(--sp-8); min-width: 0; } .main > section { display: grid; gap: var(--sp-4); min-width: 0; }
+.subj { display: grid; gap: var(--sp-3); } .subj > div { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); align-items: center; } .subj .ui-error { grid-column: 2; }
+.cond { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--sp-4); }
+.side { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-5); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .side h2, .res h2 { margin: 0; font-size: var(--fs-16); } .side .ui-timeline span, .side .ui-timeline b { text-wrap: pretty; }
+.res { display: grid; gap: var(--sp-6); max-width: 760px; } .res h2.big { font-size: var(--fs-24); line-height: var(--lh-24); } .res p { margin: 0; text-wrap: pretty; }
+.duel { display: grid; gap: var(--sp-4); } .duel > div { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 6px var(--sp-3); align-items: center; } .duel .track { grid-column: 2 / -1; height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; } .duel .track i { display: block; height: 100%; background: var(--c1); } .duel .is-b .track i { background: var(--c2); } .duel b { font-size: var(--fs-16); }
+.part__sm { display: none; }
+.foot { display: none; }
+@media (max-width: 860px) { .side { position: static; } .side .go { display: none; } html { --bar-bottom: 84px; } .foot:not([hidden]) { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; gap: var(--sp-3); margin: 0 -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .foot p { flex: 1; min-width: 0; margin: 0; } }
+@media (max-width: 640px) { .parts { flex-wrap: wrap; } .part i { display: none; } .part { flex: 1 0 28%; padding-left: 8px; order: 2; border-left: 4px solid var(--c1); } .part.is-b, .part.is-rest.is-won { border-color: var(--c2); } .part.is-rest { border-color: var(--line-field); } .part.is-rest.is-wona { border-color: var(--c1); } .part__sm { display: flex; gap: 3px; flex: 1 0 100%; height: 32px; margin-bottom: var(--sp-2); } .part__sm i { border-radius: var(--r-sm); } .part b { font-size: var(--fs-14); } .res .ui-row .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<div class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Emails</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Summer sale email</h1><span class="ui-badge" id="badge">Draft</span></div>
+    <p class="ui-pagehead__lead" id="lead">Test two subject lines on a few customers first. The rest get the one that does better.</p>
+  </header>
+  <section aria-label="Who gets what"><div class="parts" id="parts"></div></section>
+  <div class="ui-with-aside" id="edit">
+    <div class="main">
+      <section><div class="ui-field"><label class="ui-label" for="size">Customers in the test <span class="ui-label__hint" id="size-o"></span></label><input class="ui-range" type="range" id="size" min="10" max="50" step="10" value="20" aria-describedby="size-h"><p class="ui-help" id="size-h"></p></div></section>
+      <section aria-labelledby="s1"><div class="ui-heading"><h2 id="s1">Subject lines</h2></div>
+        <div class="subj">
+          <div><span class="v-letter">A</span><input class="ui-input" id="a" aria-label="Subject line A" value="Our summer sale starts today" aria-describedby="a-e"><p class="ui-error" id="a-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+          <div><span class="v-letter is-b">B</span><input class="ui-input" id="b" aria-label="Subject line B" value="30% off everything for the kitchen, until Sunday" aria-describedby="b-e"><p class="ui-error" id="b-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+        <p class="ui-help">Only the subject line differs. Otherwise you would not know what made the difference.</p></section>
+      <section aria-labelledby="s2"><div class="ui-heading"><h2 id="s2">Choosing the winner</h2></div>
+        <div class="cond">
+          <div class="ui-field"><label class="ui-label" for="by">The winner has more</label><span class="ui-select"><select id="by"><option value="clicks">Clicks</option><option value="opens">Opens</option><option value="sales">Sales</option></select></span></div>
+          <div class="ui-field"><label class="ui-label" for="wait">Wait for</label><span class="ui-select"><select id="wait"><option value="2">2 hours</option><option value="4" selected>4 hours</option><option value="8">8 hours</option><option value="24">1 day</option></select></span></div>
+          <div class="ui-field"><label class="ui-label" for="tie">If it is too close</label><span class="ui-select"><select id="tie"><option value="ask">Ask me</option><option value="a">Send A</option></select></span></div></div>
+        <p class="ui-help" id="by-h"></p></section>
+      <section aria-labelledby="s3"><div class="ui-heading"><h2 id="s3">Test goes out</h2></div>
+        <div class="cond"><div class="ui-field"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date id="daybox"><input class="ui-input" id="day" data-value="2026-12-29" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+          <div class="ui-field"><label class="ui-label" for="hour">Time</label><span class="ui-select"><select id="hour"><option value="7">7:00 am</option><option value="9" selected>9:00 am</option><option value="12">12:00 pm</option><option value="17">5:00 pm</option></select></span></div></div></section>
+    </div>
+    <aside class="ui-aside" aria-label="What will happen"><div class="side"><h2>What will happen</h2><ol class="ui-timeline" id="plan"></ol><div class="ui-alert ui-alert--warn" id="late" hidden><i data-ui-icon="moon"></i><div class="ui-alert__body"><p>Most customers would get it at night. Start earlier or wait less.</p></div></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block go" type="button">Schedule both</button></div></aside>
+  </div>
+  <div class="foot" id="foot"><p class="ui-small" id="foot-t"></p><button class="ui-btn ui-btn--primary ui-btn--lg go" type="button">Schedule both</button></div>
+  <section class="res" id="res" tabindex="-1" hidden></section>
+</div>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, ALL = 24000, nf = n => Math.round(n).toLocaleString('en-AU');
+let day = '2026-12-29', stage = 'draft', won = null, snap, timer;
+const size = () => +$('#size').value, each = () => ALL * size() / 200, rest = () => ALL - each() * 2, by = () => $('#by').value;
+const clock = h => `${h % 12 || 12}:00 ${h % 24 < 12 ? 'am' : 'pm'}`;
+const when = add => { const h = +$('#hour').value + add; return `${ui.date.text(ui.date.addDays(ui.date.fromIso(day), Math.floor(h / 24)))}, ${clock(h % 24)}`; };
+function bar() {
+  const e = each(), r = rest(), s = size() / 2, w = won ? (won === 'A' ? ' is-wona' : ' is-won') : '';
+  $('#parts').innerHTML = `<div class="part__sm" aria-hidden="true"><i style="flex:${s};background:var(--c1)"></i><i style="flex:${s};background:var(--c2)"></i><i style="flex:${100 - 2 * s};background:var(${won ? (won === 'A' ? '--c1' : '--c2') : '--wash-3'})"></i></div>` + [['is-a', s, 'A', e], ['is-b', s, 'B', e], ['is-rest' + w, 100 - 2 * s, won ? won + ', the winner' : 'The winner', r]].map(([c, p, t, n]) => `<div class="part ${c}" style="--g:${p}"><i aria-hidden="true"></i><b>${t}</b><span class="ui-small ui-muted ui-num">${p}%, ${nf(n)}</span></div>`).join('');
+}
+function draw() {
+  bar(); const e = each(), w = +$('#wait').value, rate = { clicks: .04, opens: .32, sales: .009 }[by()], d = 2.8 * Math.sqrt(2 * rate * (1 - rate) / e) * 100;
+  $('#size-o').textContent = `${size()}%, ${nf(e * 2)} of ${nf(ALL)}`;
+  $('#size-h').textContent = `Large enough to show a difference of about ${d.toFixed(1)} ${by()} per 100 customers. ${size() === 50 ? 'Half of the customers never get the winner first.' : ''}`;
+  $('#by-h').textContent = { clicks: 'Clicks are safer than opens: some mail apps open every email by themselves.', opens: 'Some mail apps open every email by themselves, so opens can mislead. Clicks are safer.', sales: 'Sales are few in a short time. Wait a day, or it will often be too close.' }[by()];
+  $('#plan').innerHTML = [[`${nf(e * 2)} customers get A or B`, when(0)], [`The one with more ${by()} wins. ${$('#tie').value === 'ask' ? 'If it is too close, we ask you' : 'If it is too close, A wins'}`, when(w)], [`The other ${nf(rest())} get the winner`, 'Right after that']].map(([t, m]) => `<li class="is-next"><span>${t}</span><time>${m}</time></li>`).join('');
+  const h = (+$('#hour').value + w) % 24; $('#late').hidden = !(h >= 21 || h < 6);
+  $('#foot-t').innerHTML = `<b>${nf(e * 2)} first</b><br>${when(0)}`;
+}
+const check = () => { const a = $('#a').value.trim(), b = $('#b').value.trim(); const put = (id, t) => { $('#' + id + '-e').hidden = !t; $('#' + id + '-e span').textContent = t; t ? $('#' + id).setAttribute('aria-invalid', 'true') : $('#' + id).removeAttribute('aria-invalid'); };
+  put('a', a ? '' : 'Write a subject line'); put('b', !b ? 'Write a second subject line' : a.toLowerCase() === b.toLowerCase() ? 'Both are the same. Change one of them' : ''); return !!a && !!b && a.toLowerCase() !== b.toLowerCase(); };
+const R = { testing: [96, 129], decided: [98, 141], close: [101, 106] };
+function result(k, focus) {
+  stage = k; $('#edit').hidden = $('#foot').hidden = k !== 'draft'; $('#res').hidden = k === 'draft';
+  const B = { draft: 'Draft', planned: 'Planned', testing: 'Test running', decided: 'Sent', close: 'Needs you', stopped: 'Stopped' }[k]; $('#badge').textContent = B; $('#badge').className = 'ui-badge' + (k === 'close' ? ' ui-badge--warn' : k === 'testing' || k === 'planned' ? ' ui-badge--accent' : '');
+  if (k === 'draft') { draw(); return; }
+  bar(); const e = each(), s = [$('#a').value, $('#b').value], c = R[k === 'stopped' ? 'testing' : snap || k] || R[k], r = nf(rest());
+  const duel = c ? `<div class="duel">${s.map((t, i) => `<div class="is-${'ab'[i]}"><span class="v-letter is-${'ab'[i]}">${'AB'[i]}</span><span>${esc(t)}</span><b class="ui-num">${(c[i] / e * 100).toFixed(1)}</b><span class="track" aria-hidden="true"><i style="width:${c[i] / e * 1000}%"></i></span></div>`).join('')}<p class="ui-small ui-muted">Clicks per 100 customers. ${c[0]} and ${c[1]} clicks from ${nf(e)} emails each.</p></div>` : '';
+  const b = (t, d, p = '') => `<button class="ui-btn ui-btn--lg ${p}" type="button" data-do="${d}">${t}</button>`;
+  const X = {
+    planned: ['Planned', `The test goes to ${nf(e * 2)} customers on ${when(0)}.`, b('Change', 'draft')],
+    testing: ['B is ahead, 1 hour 50 minutes to go', `The test went out at 9:00 am. At 1:00 pm the winner goes to the other ${r} customers.`, b('Send B to the rest now', 'B') + b('Do not send the rest', 'stopped', 'ui-btn--danger-quiet')],
+    decided: [snap ? `${won} goes to the rest` : `${won} won`, `${r} ${snap ? `more customers are getting ${won} now. You can still stop it for 30 seconds.` : `more customers got ${won} today at 1:00 pm.`}`, snap ? b('Stop sending', 'unsend') : ''],
+    close: ['Too close to call', `5 clicks apart is no more than luck. ${r} customers are still waiting, so choose the one you like better.`, b('Send A', 'A') + b('Send B', 'B')],
+    stopped: ['The rest will not get it', `${nf(e * 2)} customers got the test. ${r} get nothing.`, b('Undo', 'testing')] }[k];
+  $('#lead').textContent = `Test: two subject lines, ${nf(e * 2)} of ${nf(ALL)} customers.`;
+  $('#res').innerHTML = `<div class="ui-stack"><h2 class="big" id="r-h">${X[0]}</h2><p>${X[1]}</p><div class="ui-row ui-row--wrap">${X[2]}</div></div>${duel}`;
+  if (focus) { ui.settle($('#res')); $('#res').focus({ preventScroll: true }); ui.say(X[0]); }
+}
+$('#res').addEventListener('click', e => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'A' || d === 'B') { won = d; snap = stage; result('decided', true); clearTimeout(timer); timer = setTimeout(() => { if (snap) { $('[data-do=unsend]')?.remove(); $('#res p').textContent = `${nf(rest())} more customers got ${won} today.`; snap = null; } }, 30000); }
+  else if (d === 'unsend') { const s = snap; won = snap = null; result(s, true); }
+  else { result(d, true); if (d === 'draft') { $('#lead').textContent = 'Test two subject lines on a few customers first. The rest get the one that does better.'; ui.settle($('#edit')); $('#a').focus(); } } });
+document.querySelectorAll('.go').forEach(b => b.onclick = () => { if (!check()) { $('[aria-invalid=true]').focus(); return; } if ($('#day').getAttribute('aria-invalid') === 'true') { $('#day').focus(); return; } scrollTo(0, 0); result('planned', true); ui.toast('Test scheduled', { kind: 'good' }); });
+['a', 'b'].forEach(id => $('#' + id).addEventListener('input', () => { if ($('.subj [aria-invalid=true]')) check(); }));
+['size', 'by', 'wait', 'tie', 'hour'].forEach(id => $('#' + id).addEventListener('input', draw));
+$('#daybox').addEventListener('ui:change', e => { if (e.detail.value) { day = e.detail.value; draw(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; draw(); if (s === 'testing') result('testing'); if (s === 'winner-sent') { won = 'B'; result('decided'); } if (s === 'too-close') result('close'); if (s === 'error') { $('#b').value = $('#a').value; check(); } }, { once: true });
+</script>
+</body>
+</html>

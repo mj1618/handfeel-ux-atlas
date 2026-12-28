@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown with days, hours and minutes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > * { min-width: 0; }
+  .clock { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+  .clock > span { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .offer { padding: var(--sp-8) var(--sp-6); display: grid; justify-items: center; gap: var(--sp-5); text-align: center; }
+  .offer h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; }
+  .offer p { margin: 0; }
+  .offer .end { color: var(--text-muted); margin-top: var(--sp-1); }
+  .units { display: grid; grid-template-columns: repeat(4, minmax(0, 104px)); gap: var(--sp-3); width: 100%; justify-content: center; }
+  .units[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 104px)); }
+  .units[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 104px)); }
+  .units > div { padding: var(--sp-4) var(--sp-1) var(--sp-3); background: var(--surface-2); border-radius: var(--r-lg); min-width: 0; }
+  .units b { display: block; font-size: 40px; line-height: 44px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .units span { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-5); align-items: center; }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .clock > span { width: 100%; }
+    .offer { padding: var(--sp-6) var(--sp-4); }
+    .units { gap: var(--sp-2); }
+    .units b { font-size: 32px; line-height: 36px; }
+    .line { padding-inline: var(--sp-4); }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Countdown with days, hours and minutes</h1>
+  <section class="ui-card offer">
+    <div><h2 id="title"></h2><p class="end" id="end"></p></div>
+    <div class="units" id="units" role="timer" aria-live="off"></div>
+    <button type="button" class="ui-btn ui-btn--primary" id="act"></button>
+  </section>
+  <div class="ui-card line"><span class="ui-small ui-muted">The same in one line</span><span class="ui-num" id="oneLine"></span></div>
+  <div class="clock"><span id="clock"></span><button type="button" class="ui-btn ui-btn--sm" data-left="527940000">6 days left</button><button type="button" class="ui-btn ui-btn--sm" data-left="2537000">Last hour</button><button type="button" class="ui-btn ui-btn--sm" data-left="10900">Last 10 seconds</button></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; }; // touch the page only when the words change
+
+  // The demo's clock starts at 2:40 pm on the demo's day and runs on. The buttons under the demo move it ahead.
+  let ahead = 0;
+  const START = ui.date.today().setHours(14, 40, 0, 0), born = performance.now();
+  const now = () => START + ahead + performance.now() - born;
+
+  const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  const DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+  const two = (n) => String(n).padStart(2, '0');
+  const time = (t) => { const d = new Date(t); return `${d.getHours() % 12 || 12}:${two(d.getMinutes())}\u00a0${d.getHours() < 12 ? 'am' : 'pm'}`; };
+  const longDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const shortDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const year = (t) => new Date(t).getFullYear();
+  const midnight = (t) => new Date(t).setHours(0, 0, 0, 0);
+  const daysTo = (t) => Math.round((midnight(t) - midnight(now())) / DAY); // calendar days, not 24-hour blocks
+  const s = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  // The end is a real moment. A reload, another tab or another day never starts it again.
+  const END = +new Date(midnight(START)).setDate(new Date(START).getDate() + 6) + 23 * HOUR + 59 * MIN;
+  let was;
+  function draw() {
+    const left = Math.max(0, Math.ceil((END - now()) / 1000)), over = left === 0;
+    const d = Math.floor(left / 86400), h = Math.floor(left / 3600) % 24, m = Math.floor(left / 60) % 60, sec = left % 60;
+    // Leading units go when they reach nought.
+    const parts = d ? [[d, 'day'], [h, 'hour'], [m, 'minute'], [sec, 'second']] : left >= 3600 ? [[h, 'hour'], [m, 'minute'], [sec, 'second']] : [[m, 'minute'], [sec, 'second']];
+    const shape = over ? 'over' : parts.length;
+    if (shape !== was) {
+      $('units').hidden = over; $('units').dataset.n = parts.length;
+      $('units').innerHTML = parts.map(() => '<div><b></b><span></span></div>').join('');
+      put($('title'), over ? 'This offer has ended' : '20% off the yearly plan');
+      put($('end'), `${over ? 'It ended on' : 'Ends'} ${longDay(END)} at ${time(END)}, Sydney time`);
+      put($('act'), over ? 'See the plans' : 'Get the yearly plan');
+      if (over && was) ui.say('This offer has ended.');
+      was = shape;
+    }
+    [...$('units').children].forEach((el, i) => { const [n, word] = parts[i]; put(el.firstChild, i ? two(n) : String(n)); put(el.lastChild, n === 1 ? word : `${word}s`); });
+    const words = over ? 'Ended' : d ? `Ends in ${s(d, 'day')} ${h} h` : left >= 3600 ? `Ends in ${h} h ${m} min` : left >= 60 ? `Ends in ${m} min` : `Ends in ${left} s`;
+    put($('oneLine'), words); $('units').setAttribute('aria-label', words);
+    put($('clock'), `Demo clock: ${shortDay(now())}, ${time(now())}`);
+  }
+  const jump = (left) => { ahead += END - left - now(); draw(); };
+  document.querySelectorAll('[data-left]').forEach((b) => { b.onclick = () => jump(+b.dataset.left); });
+  $('act').onclick = () => ui.toast(was === 'over' ? 'This would open the plans' : 'Yearly plan chosen at 20% off');
+  setInterval(draw, 250);
+  document.addEventListener('ui:state', () => { ({ 'last-hour': () => jump(2537e3), 'last-seconds': () => jump(10900), ended: () => jump(-3600e3) }[ui.state] ?? draw)(); });
+</script>
+</body>
+</html>

@@ -80,6 +80,7 @@ The same field. The system sheet offers photos, camera and files. Buttons are at
 - tablet: The same field. A file can also be dragged from another app in split view.
 - desktop: The Open window of the system.
 - kiosk: A scanner or a card reader takes the paper. Nobody has files there.
+- Equivalent to [Bulk upload files into lessons](https://mj1618.github.io/handfeel-ui-library/index/types/course-builders/bulk-upload-lessons.md) in Course builders: Drop a folder. Each file becomes a draft lesson with a clean name, in the right order.
 
 ## Also consider
 
@@ -88,6 +89,7 @@ The same field. The system sheet offers photos, camera and files. Buttons are at
 - [Receipt photo expense claim](https://mj1618.github.io/handfeel-ui-library/index/types/bills-expenses/receipt-photo-claim.md) in Bills, receipts and expense claims: Photograph a receipt, check what was read, and send the claim.
 - [Upload from phone by QR code](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/upload-from-phone-by-qr-code.md): Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 - Alternative to [Manual option alongside](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/manual-option-alongside.md) in Device permission prompts: The way without permission stands next to the button: type it, choose a file, get an email.
+- Alternative to [Custom emoji upload](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/custom-emoji-upload.md) in Emoji and icon pickers: Upload a picture, name it, and see it at real size on light and dark before you add it.
 
 ## Tested by agents, not by people
 

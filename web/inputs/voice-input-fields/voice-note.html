@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice note with transcript</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 720px; margin: 0 auto; padding: 32px; display: grid; gap: 20px; }
+  .lv { display: inline-flex; gap: 2px; align-items: center; height: 18px; flex: none; } .lv i { width: 3px; height: 8px; border-radius: 2px; background: var(--accent); transform: scaleY(.45); animation: lv .9s ease-in-out infinite alternate; }
+  .lv i:nth-child(2) { height: 14px; animation-duration: .6s; animation-delay: -.4s; } .lv i:nth-child(3) { height: 18px; animation-duration: .75s; animation-delay: -.6s; } .lv i:nth-child(4) { height: 12px; animation-duration: .5s; animation-delay: -.3s; } .lv i:nth-child(5) { animation-duration: .8s; animation-delay: -.5s; }
+  @keyframes lv { to { transform: scaleY(1); } }
+  .sim { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .rec { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 44px; } .rec p { margin: 0; flex: 1 1 150px; display: flex; gap: 10px; align-items: center; font-size: var(--fs-14); }
+  .rec .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); flex: none; } .rec.is-paused .dot { background: var(--text-muted); } .rec.is-paused .lv i { animation: none; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+  .note { display: grid; gap: 12px; } .note + .note { border-top: 1px solid var(--line); padding-top: 24px; }
+  .note header { display: flex; gap: 8px; align-items: center; } .note header div { flex: 1; min-width: 0; } .note h2 { margin: 0; font-size: var(--fs-14); line-height: 20px; } .note header p { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .play { display: flex; gap: 12px; align-items: center; } .wave { flex: 1; min-width: 0; height: 44px; position: relative; } .wave svg { width: 100%; height: 100%; display: block; } .wave rect { fill: var(--line-field); } .wave rect.p { fill: var(--accent); }
+  .wave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .wave:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .tx { margin: 0; font-size: var(--fs-16); line-height: 24px; } .tx button { font: inherit; color: inherit; text-align: start; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px; width: 100%; border: 0; background: none; padding: 6px 8px; margin: 0; border-radius: 4px; cursor: pointer; } .tx small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .tx button.is-now small { color: var(--text); } .tx button:hover { background: var(--wash-1); } .tx button.is-now { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); } .tx button:focus-visible { outline: 2px solid var(--accent); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .row p { margin: 0; flex: 1 1 200px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .big { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+  @media (max-width: 640px) { .stage { padding: 16px; } .rec .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+  <div class="ui-heading" style="margin:0"><h1 style="font-size:var(--fs-16);margin:0;flex:1">Notes on Bellbird Trading</h1><button class="ui-btn ui-btn--primary" id="new" type="button"><i data-ui-icon="mic"></i>Record a note</button></div>
+  <section class="rec" id="rec" aria-label="Recording" hidden><p><span class="dot"></span><span id="r-lv"></span><b class="ui-num" id="r-t">0:00</b><span class="ui-muted" id="r-s"></span></p><button class="ui-btn" id="r-x" type="button">Discard</button><button class="ui-btn" id="r-p" type="button">Pause</button><button class="ui-btn ui-btn--primary" id="r-ok" type="button">Save note</button></section>
+  <div class="ui-alert ui-alert--warn" id="err" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The microphone is blocked for this site</p><p>Allow it beside the web address, then press Record a note again.</p></div></div>
+  <ul class="list" id="list"></ul>
+  <div class="ui-empty" id="empty" hidden><h2 style="font-size:var(--fs-16)">No notes yet</h2><p>Record what was said, or type it. The words are written out for you, and the sound is kept beside them.</p></div>
+<!-- handfeel:component:end -->
+  <p class="sim">Simulated: this page neither listens nor makes a sound. Recording and playing only move the time.</p>
+</main>
+<script>
+/* Simulated: nothing here uses the microphone. hear() plays one sentence the way a speech service sends it: a growing guess, then the final words. */
+function hear(words, { part, done, gap = 190, first = 450, tail = 900 }) {
+  const list = words.split(' '); let i = 0, over = false, t = setTimeout(step, first);
+  function step() { i++; part?.(list.slice(0, i).join(' '), list[i - 1]); t = setTimeout(i < list.length ? step : end, i < list.length ? gap + list[i - 1].length * 14 : tail); }
+  function end() { if (over) return; over = true; clearTimeout(t); done?.(list.slice(0, i).join(' '), i === list.length); }
+  return { stop: end, cancel() { over = true; clearTimeout(t); }, get heard() { return i; } };
+}
+const LEVELS = '<span class="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+
+/* A transcript is a list of phrases, each with the second at which it starts. */
+const A = { id: 'a', who: 'Imogen Tran', when: 'Today, 2:41 pm', len: 24, tx: [[0, 'I met Dana Whitlock at the Marrickville store.'], [5, 'She wants forty cartons of the spring range by Friday the eighth.'], [11, 'The freezer in aisle two was fixed last week, so there is room again.'], [18, 'I promised to send her the new price list tomorrow.']] };
+const B = { id: 'b', who: 'Marcus Hale', when: '14 Dec, 9:05 am', len: 9, tx: [[0, 'Dana rang about the late delivery.'], [4, 'I said we would credit the freight on the next invoice.']] };
+const C = [[0, 'Dana called back.'], [3, 'She has the price list and will confirm the order on Wednesday.']];
+const $ = (id) => document.getElementById(id), mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, '0')}`;
+let notes = [], play = null, secs = 0, tick = 0, paused = false, uid = 0;
+
+function drawNote(n) {
+  const li = document.createElement('li'); li.className = 'note'; li.dataset.id = n.id; const bars = 60; let h = '';
+  for (let i = 0; i < bars; i++) { const a = 8 + Math.abs(Math.sin(i * 1.7 + n.len) * 18 + Math.sin(i * .55) * 14); const y = Math.min(42, a); h += `<rect x="${i * 5}" y="${22 - y / 2}" width="3" height="${y}" rx="1.5"/>`; }
+  li.innerHTML = `<header><div><h2>${n.who}</h2><p>${n.when}</p></div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-a="edit" type="button">Edit words</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-a="del" type="button" aria-label="Delete note">${ui.icon('trash')}</button></header>
+    <div class="play"><button class="ui-btn ui-btn--icon big" data-a="play" type="button"></button><div class="wave"><svg viewBox="0 0 298 44" preserveAspectRatio="none" aria-hidden="true">${h}</svg><input type="range" min="0" max="${n.len}" step="1" value="0" aria-label="Position in the recording"></div><span class="ui-num ui-small ui-muted" data-t></span><button class="ui-btn ui-btn--sm" data-a="speed" type="button" aria-label="Speed">1×</button></div><div data-tx></div>`;
+  li.querySelector('.wave input').addEventListener('input', (e) => { n.at = +e.target.value; sync(n); });
+  li.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'play') toggle(n); if (a === 'edit') edit(n); if (a === 'del') del(n); if (a === 'speed') { n.speed = { 1: 1.5, 1.5: 2, 2: 1 }[n.speed || 1]; e.target.closest('button').textContent = n.speed + '×'; if (play?.n === n) { stop(); toggle(n); } } });
+  n.el = li; words(n); sync(n); return li;
+}
+function words(n) {
+  const w = n.el.querySelector('[data-tx]'); w.replaceChildren(); n.el.querySelector('[data-a="edit"]').hidden = !n.tx;
+  if (!n.tx) { const r = document.createElement('div'); r.className = 'row'; r.setAttribute('role', 'status');
+    if (n.wait === 'fail') { r.innerHTML = '<p>The words could not be written out. The recording is safe.</p>'; const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--sm', textContent: 'Try again' }); b.onclick = () => write(n, C_OR(n)); const t = Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--sm', textContent: 'Type it' }); t.onclick = () => edit(n); r.append(b, t); }
+    else r.innerHTML = '<p><span class="ui-spinner ui-spinner--sm"></span> Writing out the words. You can play the note now, or leave this page.</p>'; w.append(r); return; }
+  const p = document.createElement('div'); p.className = 'tx'; n.tx.forEach(([s, t]) => { const b = Object.assign(document.createElement('button'), { type: 'button', innerHTML: `<small>${mmss(s)}</small><span>${ui.escape(t)}</span>` }); b.dataset.s = s; b.setAttribute('aria-label', `${t} Play from ${mmss(s)}`); b.onclick = () => { n.at = s; if (play?.n !== n) toggle(n); sync(n); }; p.append(b); }); w.append(p);
+  if (n.edited) w.insertAdjacentHTML('beforeend', '<p class="ui-help">Words changed by hand. The recording is as it was.</p>');
+}
+const C_OR = (n) => n.later || C;
+function sync(n) {
+  const at = n.at || 0, on = play?.n === n; n.el.querySelectorAll('.wave rect').forEach((r, i) => r.classList.toggle('p', at > 0 && i / 60 < at / n.len)); const inp = n.el.querySelector('.wave input'); inp.value = at; inp.setAttribute('aria-valuetext', `${mmss(at)} of ${mmss(n.len)}`);
+  n.el.querySelector('[data-t]').textContent = at ? `${mmss(at)} / ${mmss(n.len)}` : mmss(n.len); const b = n.el.querySelector('[data-a="play"]'); if (b.dataset.on !== String(on)) { b.dataset.on = on; b.innerHTML = ui.icon(on ? 'pause' : 'play'); b.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+  const now = n.tx?.filter(([s]) => s <= at).pop()?.[0]; n.el.querySelectorAll('.tx button').forEach((x) => { const y = at > 0 || on ? +x.dataset.s === now : false; x.classList.toggle('is-now', y); });
+}
+function stop() { if (!play) return; clearInterval(play.t); const n = play.n; play = null; sync(n); }
+function toggle(n) { if (play?.n === n) return stop(); stop(); if ((n.at || 0) >= n.len) n.at = 0; play = { n, t: setInterval(() => { n.at = Math.min(n.len, (n.at || 0) + .25); if (n.at >= n.len) { stop(); n.at = 0; } sync(n); }, 250 / (n.speed || 1)) }; sync(n); }
+function edit(n) {
+  stop(); const w = n.el.querySelector('[data-tx]'), old = n.tx ? n.tx.map((t) => t[1]).join(' ') : ''; const f = document.createElement('form'); f.innerHTML = `<div class="ui-field"><label class="ui-label" for="e-${n.id}">Words of this note</label><textarea class="ui-textarea" id="e-${n.id}" rows="4"></textarea></div><div class="row" style="margin-top:12px"><button class="ui-btn ui-btn--primary ui-btn--sm">Save words</button><button class="ui-btn ui-btn--sm" type="button">Cancel</button></div>`;
+  w.replaceChildren(f); n.el.querySelector('[data-a="edit"]').hidden = true; const ta = f.querySelector('textarea'); ta.value = old; ta.focus(); const back = () => { words(n); sync(n); n.el.querySelector('[data-a="edit"]').focus(); };
+  f.onsubmit = (e) => { e.preventDefault(); const v = ta.value.trim(); if (v && v !== old) { const s = v.match(/[^.!?]+[.!?]*\s*/g); n.tx = s.map((t, i) => [n.tx?.[i]?.[0] ?? Math.min(n.len - 1, Math.round(i * n.len / s.length)), t.trim()]); n.edited = true; } back(); }; f.querySelector('[type=button]').onclick = back; f.onkeydown = (e) => { if (e.key === 'Escape') back(); };
+}
+function del(n) { stop(); const i = notes.indexOf(n); notes.splice(i, 1); draw(); ($('list').querySelectorAll('[data-a="del"]')[i] || $('new')).focus(); ui.toast('Note deleted', { action: 'Undo', ms: 10000, onAction() { notes.splice(i, 0, n); draw(); } }); }
+function draw() { $('list').replaceChildren(...notes.map(drawNote)); $('empty').hidden = notes.length > 0 || !$('rec').hidden; }
+function write(n, tx) { n.wait = 'busy'; words(n); setTimeout(() => { n.tx = tx.filter(([s]) => s < n.len); if (!n.tx.length) n.tx = [tx[0]]; if (n.el.isConnected) { words(n); sync(n); } ui.say('The words are ready: ' + n.tx.map((t) => t[1]).join(' ')); }, 1800); }
+
+function recBar() { $('rec').classList.toggle('is-paused', paused); $('r-t').textContent = mmss(secs); $('r-s').textContent = paused ? 'Paused' : 'Recording'; $('r-p').textContent = paused ? 'Go on' : 'Pause'; $('r-lv').innerHTML = LEVELS; }
+function record() { if (ui.state === 'blocked') { $('err').hidden = false; return; } stop(); $('new').disabled = true; $('rec').hidden = false; $('empty').hidden = true; secs = 0; paused = false; recBar(); tick = setInterval(() => { if (!paused) { secs++; $('r-t').textContent = mmss(secs); } }, 1000); $('r-ok').focus(); ui.say('Recording'); }
+function closeRec() { clearInterval(tick); $('rec').hidden = true; $('new').disabled = false; $('new').focus(); draw(); }
+$('new').onclick = record; $('r-p').onclick = () => { paused = !paused; recBar(); ui.say(paused ? 'Paused' : 'Recording'); };
+$('r-ok').onclick = () => { const n = { id: 'n' + ++uid, who: 'Imogen Tran', when: 'Just now', len: Math.max(1, secs), tx: null }; notes.unshift(n); closeRec(); write(n, C); n.el.querySelector('[data-a="play"]').focus(); };
+$('r-x').onclick = () => { const s = secs; closeRec(); if (s > 1) ui.toast('Recording discarded', { action: 'Undo', ms: 10000, onAction() { const n = { id: 'n' + ++uid, who: 'Imogen Tran', when: 'Just now', len: s, tx: null }; notes.unshift(n); draw(); write(n, C); } }); };
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('rec').hidden) $('r-x').click(); });
+document.addEventListener('ui:state', () => {
+  const st = ui.state; stop(); clearInterval(tick); $('rec').hidden = true; $('new').disabled = false; $('err').hidden = st !== 'blocked'; notes = st === 'empty' ? [] : [{ ...A }, { ...B }]; if (st === 'default' || st === 'notes') notes[0].at = 6;
+  if (st === 'no-words-yet') notes.unshift({ id: 'w', who: 'Imogen Tran', when: 'Just now', len: 7, tx: null, wait: 'busy' }); if (st === 'words-failed') notes.unshift({ id: 'w', who: 'Imogen Tran', when: 'Just now', len: 7, tx: null, wait: 'fail' });
+  draw(); if (st === 'recording') { record(); secs = 12; recBar(); }
+});
+</script>
+</body>
+</html>

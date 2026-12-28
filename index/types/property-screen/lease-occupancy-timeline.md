@@ -94,6 +94,7 @@ The names move above the bars, with the end written on the right (“Ends 31 Jan
 - [HR deadline list](https://mj1618.github.io/handfeel-ui-library/index/types/hr-screen/hr-deadline-list.md) in HR screens: Every certificate, contract and probation that ends, by date, with what happens if nobody acts.
 - [Property list with detail](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
 - [Data tables](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Room by room, compared with last time](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/room-by-room.md) in Inspections and safety checklists: Pick a room on the plan; each check shows last time's answer and photo beside today's.
 
 ## Tested by agents, not by people
 

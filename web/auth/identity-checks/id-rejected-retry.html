@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID rejected, try again</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.ui-link { min-height: 24px; padding-block: 2px; }
+.flow { max-width: 560px; margin: 0 auto; padding: 32px 24px 40px; display: grid; gap: 20px; } .flow > section { display: grid; gap: 20px; } [hidden] { display: none !important; }
+.lead { line-height: 22px; text-wrap: pretty; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .safe { display: grid; gap: 8px; } .safe li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .safe .ui-icon { color: var(--text-muted); }
+.idcard, .face { display: block; width: 100%; height: auto; } .idcard { border-radius: 4.5% / 7%; }
+@media (max-width: 640px) { .flow { padding: 20px 16px 24px; } .flow .acts .ui-btn { flex: 1 1 100%; } }
+/* ---- this option ---- */
+.flow { max-width: 720px; } .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .shots figure { margin: 0; display: grid; gap: 8px; align-content: start; } .shots .pic { position: relative; } .shots figcaption { display: flex; gap: 8px; line-height: 20px; } .shots figcaption .ui-icon { flex: none; } .bad .ui-icon { color: var(--bad); } .ok .ui-icon { color: var(--good); }
+.glare::after { content: ""; position: absolute; inset: 0; border-radius: 4.5% / 7%; background: radial-gradient(circle at 66% 42%, oklch(1 0 0) 0 12%, oklch(1 0 0 / .85) 20%, transparent 42%); } .spot { position: absolute; border: 3px solid oklch(.55 .22 27); border-radius: 10px; box-shadow: 0 0 0 2px oklch(1 0 0); z-index: 1; }
+.names { border: 1px solid var(--line); border-radius: var(--r-lg); } .names > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 16px; padding: 12px 16px; line-height: 20px; } .names > div + div { border-top: 1px solid var(--line); } .names dt { color: var(--text-muted); } .names mark { font-weight: var(--fw-strong); }
+.ways { border-top: 1px solid var(--line); padding-top: 16px; } .ways h2 { margin-bottom: 4px; }
+.shots figure:only-child { grid-column: 1 / -1; max-width: 360px; }
+@media (max-width: 640px) { .shots { gap: 12px; } .names > div { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="flow">
+  <div><h1 id="h" tabindex="-1"></h1><p class="lead ui-muted" id="lead"></p></div>
+  <div id="proof"></div>
+  <div><div class="acts" id="acts"></div><p class="fine" id="left" style="margin-top:10px"></p></div>
+  <section class="ways" aria-labelledby="wh"><h2 id="wh">Another way</h2><ul class="ui-list ui-list--flush" id="ways"></ul></section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/* Drawn stand-ins for photos: an invented licence and an invented face. turn: -1 to 1 turns the head. */
+const LOOKS = [['.76 .07 58', '.68 .07 55', '.27 .03 50', 1], ['.85 .04 60', '.77 .05 55', '.6 .08 75', 0], ['.5 .06 50', '.43 .06 48', '.2 .01 50', 1], ['.81 .06 72', '.73 .06 68', '.2 .02 280', 0]];
+const face = (turn = 0, look = 0) => { const x = turn * 9, [skin, neck, hair, long] = LOOKS[look]; return `<path d="M8 130c2-26 20-34 42-34s40 8 42 34z" fill="oklch(.5 .07 250)"/><path d="M41 84h18v16c0 6-18 6-18 0z" fill="oklch(${neck})"/><path d="${long ? 'M22 60c-6-38 12-50 29-50s34 12 28 50c-1 14-4 24-8 30H29c-4-6-6-16-7-30z' : 'M27 56c-6-34 8-42 24-42s29 8 23 42z'}" fill="oklch(${hair})"/><ellipse cx="${50 + x * .2}" cy="58" rx="22" ry="29" fill="oklch(${skin})"/><path d="M${27 + x * .3} 50c4-18 12-23 24-23s20 6 22 23c-6-8-14-12-22-13-8 1-18 5-24 13z" fill="oklch(${hair})"/><g transform="translate(${x} 0)"><path d="M37 51q5-3 9 0M54 51q5-3 9 0" fill="none" stroke="oklch(.3 .03 50)" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="58" r="2.4" fill="oklch(.25 .02 50)"/><circle cx="58" cy="58" r="2.4" fill="oklch(.25 .02 50)"/><path d="M50 59l-2 9h4" fill="none" stroke="oklch(.58 .07 50)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 75q7 5 14 0" fill="none" stroke="oklch(.5 .11 25)" stroke-width="2.4" stroke-linecap="round"/></g>`; };
+const idCard = (o = {}) => { const d = { name: 'Priya Raman', birth: '14 May 1991', exp: '22 Aug 2029', num: '048 217 663', addr: ['8 Linden Street', 'Carlton VIC 3053'], ...o }, t = (x, y, s, v, w = 400, c = '.25 .03 250') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="oklch(${c})">${esc(v)}</text>`, l = '.48 .03 250';
+  return `<svg class="idcard" viewBox="0 0 320 202" role="img" aria-label="${o.back ? 'Back of a driver licence' : `Driver licence of ${esc(d.name)}`}" font-family="var(--font-ui)"><rect width="320" height="202" rx="14" fill="oklch(.93 .035 190)"/><path d="M0 150c60-40 110 20 170-10s90-50 150-30v78a14 14 0 0 1-14 14H14a14 14 0 0 1-14-14z" fill="oklch(.89 .05 190)"/>${o.back ? `<rect y="22" width="320" height="34" fill="oklch(.3 .02 250)"/>${t(20, 84, 9, 'Card number', 400, l)}${t(20, 100, 14, 'P 6620 4418', 600)}${t(20, 126, 9, 'May drive', 400, l)}${t(20, 142, 14, 'Cars up to 4.5 tonnes', 600)}<g fill="oklch(.25 .02 250)">${[0, 5, 8, 14, 17, 24, 28, 31, 38, 43, 46, 52, 57, 60, 67, 71, 78, 82].map((x, i) => `<rect x="${200 + x}" y="92" width="${i % 3 ? 2 : 4}" height="56"/>`).join('')}</g>` : `<rect width="320" height="34" rx="14" fill="oklch(.42 .08 210)"/><rect y="18" width="320" height="16" fill="oklch(.42 .08 210)"/>${t(16, 23, 13, 'DRIVER LICENCE', 700, '.98 0 0')}${t(252, 23, 11, 'Victoria', 400, '.98 0 0')}<svg x="16" y="48" width="86" height="112" viewBox="0 0 100 130"><rect width="100" height="130" fill="oklch(.86 .02 230)"/>${face(0, d.look)}</svg>${t(118, 58, 9, 'Name', 400, l)}${t(118, 74, d.name.length > 20 ? 11.5 : 15, d.name, 700)}${t(118, 94, 9, 'Date of birth', 400, l)}${t(118, 109, 13, d.birth, 600)}${t(218, 94, 9, 'Expires', 400, l)}${t(218, 109, 13, d.exp, 600)}${t(118, 128, 9, 'Address', 400, l)}${t(118, 143, 12, d.addr[0], 500)}${t(118, 158, 12, d.addr[1], 500)}${t(16, 184, 9, 'Licence number', 400, l)}${t(90, 184, 12, d.num, 600)}`}</svg>`; };
+/* ---- this option ---- */
+/* Every reason names what was seen, where, and what to do. Nothing says "failed" without a reason. */
+const spot = (l, t, w, h) => `<span class="spot" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></span>`, fig = (cls, inner, cap) => `<figure class="${cls}"><div class="pic">${inner}</div><figcaption>${icon(cls === 'bad' ? 'x-circle' : 'check-circle')}<span>${cap}</span></figcaption></figure>`;
+const WAYS = { passport: ['Use your passport', 'Only one photo, and it works right now', 'arrow-right'], person: ['Show a person in a video call', '5 minutes, next free time today at 5:30 pm', 'video'], post: ['Go to a post office', 'Bring your licence and the code 7QK 4M2', 'pin'] };
+const R = {
+  default: { h: 'Light covers your date of birth', lead: 'So we could not accept this photo of your licence. Everything else was fine.', proof: () => `<div class="shots">${fig('bad', `<div class="pic glare">${idCard()}${spot(36, 42, 42, 16)}</div>`, 'Your photo. We cannot read this part.')}${fig('ok', idCard(), 'What we need: every line readable.')}</div>`, act: 'Take a new photo', tip: 'Lay it flat, away from the lamp or window.', left: 2 },
+  expired: { h: 'Your licence has expired', lead: 'It ran out on 3 October 2026. We can only accept an ID that is still valid.', proof: () => `<div class="shots">${fig('bad', `${idCard({ exp: '3 Oct 2026' })}${spot(66, 42, 31, 16)}`, 'Expired 86 days ago.')}</div>`, act: 'Use your passport', tip: 'Renewed it already? The paper confirmation with your photo is fine too.', left: 2, ways: ['person', 'post'], second: 'Take a photo of my new licence' },
+  'other-name': { h: 'Your licence shows another name', lead: 'The names must be the same before we can pay you.', proof: () => `<dl class="names"><div><dt>You typed</dt><dd>Priya <mark>Raman</mark></dd></div><div><dt>On your licence</dt><dd>Priya Lakshmi <mark>Venkataraman</mark></dd></div></dl>`, act: 'Change my name to the one on my licence', tip: 'If you changed your name, send the marriage or name change certificate instead.', second: 'Send a certificate', left: 2, ways: ['passport', 'person'] },
+  'no-tries-left': { h: 'We could not read your licence three times', lead: 'You can take new photos again tomorrow at 2:14 pm. The two ways below work today.', proof: () => '', left: 0, ways: ['person', 'post'] } };
+let k = R[ui.state] ? ui.state : 'default', left = R[k].left;
+const draw = () => { const r = R[k]; $('#h').textContent = r.h; $('#lead').textContent = r.lead; $('#proof').innerHTML = r.proof(); $('#proof').hidden = !r.proof(); $('#acts').parentElement.hidden = !r.act; $('#acts').innerHTML = r.act ? `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--wrap" id="main">${r.act}</button>${r.second ? `<button class="ui-btn ui-btn--lg ui-btn--wrap" id="second">${r.second}</button>` : ''}` : ''; $('#left').textContent = r.act ? `${r.tip}${k === 'other-name' ? '' : ` ${left} more tr${left > 1 ? 'ies' : 'y'} today.`}` : '';
+  $('#wh').textContent = r.act ? 'Another way' : 'What works today'; $('#ways').innerHTML = (r.ways ?? ['passport', 'person', 'post']).map((w) => `<li><button class="ui-list__row" data-way="${w}">${icon(WAYS[w][2])}<span class="ui-two ui-two--wrap"><span>${WAYS[w][0]}</span><small>${WAYS[w][1]}</small></span><span class="ui-list__end">${icon('chevron-right', 'sm')}</span></button></li>`).join(''); };
+const sent = (t, p) => { $('#h').textContent = t; $('#lead').textContent = p; $('#proof').hidden = $('#acts').parentElement.hidden = $('.ways').hidden = true; $('#h').focus(); };
+const busy = async (b, f) => { b.setAttribute('aria-busy', 'true'); await wait(1100); f(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'main') busy(b, () => { if (k === 'default') { left--; if (left === 1 && ui.state === 'default') return sent('We have your new photo', 'It is sharp and complete. The check goes on and usually takes a few minutes. We email you.'); } sent(k === 'other-name' ? 'Your name is now Priya Lakshmi Venkataraman' : 'We have your passport', k === 'other-name' ? 'It matches your licence, so the check is done. Your payouts are on.' : 'The check goes on and usually takes a few minutes. We email you.'); });
+  if (b.id === 'second') busy(b, () => sent('We have it', 'A person looks at it within 1 working day. We email you.')); if (b.dataset.way) ui.toast({ passport: 'The camera opens here for your passport', person: 'The times for a video call open here', post: 'The nearest post offices open here' }[b.dataset.way]); });
+draw();
+</script>
+</body>
+</html>

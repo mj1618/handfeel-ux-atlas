@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live dictation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 760px; margin: 0 auto; padding: 40px 32px; display: grid; gap: 16px; }
+  .lv { display: inline-flex; gap: 2px; align-items: center; height: 18px; flex: none; } .lv i { width: 3px; height: 8px; border-radius: 2px; background: var(--accent); transform: scaleY(.45); animation: lv .9s ease-in-out infinite alternate; }
+  .lv i:nth-child(2) { height: 14px; animation-duration: .6s; animation-delay: -.4s; } .lv i:nth-child(3) { height: 18px; animation-duration: .75s; animation-delay: -.6s; } .lv i:nth-child(4) { height: 12px; animation-duration: .5s; animation-delay: -.3s; } .lv i:nth-child(5) { animation-duration: .8s; animation-delay: -.5s; }
+  @keyframes lv { to { transform: scaleY(1); } }
+  .sim { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .pad { border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+  .pad:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .ed { position: relative; } .ed textarea, .mir { display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 20px; border: 0; font: inherit; font-family: var(--font-ui); font-size: var(--fs-16); line-height: 28px; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: break-word; }
+  .ed textarea { position: absolute; inset: 0; height: 100%; background: none; color: transparent; caret-color: var(--text); resize: none; outline: none; overflow: hidden; } .ed textarea::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+  .ed textarea::placeholder { color: var(--text-muted); }
+  .mir { min-height: 236px; color: var(--text); } .mir .soft { color: var(--text-muted); } .mir u { text-decoration: underline dotted var(--warn) 2px; text-underline-offset: 4px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); min-height: 40px; } .bar .t { flex: 1; min-width: 90px; font-size: var(--fs-13); color: var(--text-muted); display: flex; gap: 8px; align-items: center; }
+  .fix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; } .fix b { font-weight: var(--fw-strong); } .fix p { margin: 0; }
+  .say { margin: 0; font-size: var(--fs-13); line-height: 22px; color: var(--text-muted); } .say b { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 640px) { .stage { padding: 16px; } .ed textarea, .mir { padding: 16px; line-height: 26px; } .bar { position: sticky; bottom: 0; background: var(--surface); } .bar .ui-btn { flex: 1; } .bar .t { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+  <div class="ui-field"><label class="ui-label" for="t">Visit note</label>
+  <div class="pad">
+    <div class="ed"><div class="mir" id="mir" aria-hidden="true"></div><textarea id="t" spellcheck="false" aria-describedby="hint" placeholder="Type, or press Dictate and talk"></textarea></div>
+    <div class="bar"><span class="t" id="t-s"></span><button class="ui-btn" id="cancel" type="button" hidden>Cancel</button><button class="ui-btn ui-btn--primary" id="go" type="button" data-ui-key="mod+shift+m"></button></div>
+  </div></div>
+  <div id="fix" role="group" aria-label="Words to check"></div>
+  <div class="ui-alert ui-alert--warn" id="err" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="err-h"></p><p id="err-t"></p></div></div>
+  <p class="say" id="hint">You can say <b>new line</b>, <b>full stop</b> and <b>scratch that</b>.</p>
+<!-- handfeel:component:end -->
+  <p class="sim">Simulated: this page does not listen. Press Dictate and it hears an example note.</p>
+</main>
+<script>
+/* Simulated: nothing here uses the microphone. hear() plays one sentence the way a speech service sends it: a growing guess, then the final words. */
+function hear(words, { part, done, gap = 190, first = 450, tail = 900 }) {
+  const list = words.split(' '); let i = 0, over = false, t = setTimeout(step, first);
+  function step() { i++; part?.(list.slice(0, i).join(' '), list[i - 1]); t = setTimeout(i < list.length ? step : end, i < list.length ? gap + list[i - 1].length * 14 : tail); }
+  function end() { if (over) return; over = true; clearTimeout(t); done?.(list.slice(0, i).join(' '), i === list.length); }
+  return { stop: end, cancel() { over = true; clearTimeout(t); }, get heard() { return i; } };
+}
+const LEVELS = '<span class="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+
+const $ = (id) => document.getElementById(id);
+const SAID = ['I met Dana Whitelock at the Marrickville store.', 'She wants the spring order by Friday 8 January.', 'new line', 'The freezer in aisle two is still broken.', 'scratch that', 'The freezer in aisle two was fixed last week.', 'Send her the new price list.'];
+const NEAR = { 'Dana Whitelock': ['Dana Whitlock', 'a contact at Bellbird Trading'] };
+let run = null, on = false, at = 0, soft = '', before = '', chunks = [], secs = 0, tick = 0, quiet = 0, idx = 0, kept = new Set();
+const ta = $('t');
+
+function draw() {                                          /* the text is drawn behind the field, so words not settled yet can be grey and doubtful ones underlined */
+  const v = ta.value, m = $('mir'); m.replaceChildren(); const pieces = on ? [[v.slice(0, at), 0], [soft && (at && !/\s$/.test(v.slice(0, at)) ? ' ' : '') + soft, 1], [v.slice(at), 0]] : [[v, 0]];
+  for (const [t, grey] of pieces) { if (!t) continue; if (grey) { m.append(Object.assign(document.createElement('span'), { className: 'soft', textContent: t })); continue; }
+    let rest = t; for (const w of open()) { const i = rest.indexOf(w); if (i < 0) continue; m.append(rest.slice(0, i), Object.assign(document.createElement('u'), { textContent: w })); rest = rest.slice(i + w.length); } m.append(rest); }
+  m.append('\u200b');
+}
+const open = () => Object.keys(NEAR).filter((w) => ta.value.includes(w) && !kept.has(w));
+function drawFix() {
+  const f = $('fix'), o = on ? [] : open(); f.replaceChildren(...o.map((w) => {
+    const d = document.createElement('div'); d.className = 'fix'; d.innerHTML = `<p>Did you mean <b>${NEAR[w][0]}</b>, ${NEAR[w][1]}?</p>`;
+    const b = (t, fn) => { const x = Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--sm ui-btn--wrap', textContent: t }); x.onclick = fn; d.append(x); };
+    b('Change it', () => { const i = ta.value.indexOf(w); ta.focus(); ta.setSelectionRange(i, i + w.length); insert(NEAR[w][0]); draw(); drawFix(); ui.say(`Changed to ${NEAR[w][0]}`); }); b(`Keep ${w}`, () => { kept.add(w); draw(); drawFix(); ta.focus(); }); return d; }));
+}
+const insert = (s) => { if (!document.execCommand('insertText', false, s)) ta.setRangeText(s, ta.selectionStart, ta.selectionEnd, 'end'); };   /* goes in as typed text, so Ctrl+Z works */
+function add(s) {
+  ta.focus({ preventScroll: true }); ta.setSelectionRange(at, at); const pre = ta.value.slice(0, at); const text = s === '\n' ? '\n' : (pre && !/\s$/.test(pre) ? ' ' : '') + s; insert(text); chunks.push(text.length); at += text.length;
+}
+function scratch() { const n = chunks.pop(); if (!n) return; ta.focus({ preventScroll: true }); ta.setSelectionRange(at - n, at); if (!document.execCommand('delete')) ta.setRangeText('', at - n, at, 'end'); at -= n; }
+function bar() {
+  $('go').innerHTML = on ? 'Done' : ui.icon('mic') + (ta.value ? 'Dictate more' : 'Dictate'); $('cancel').hidden = !on; const s = $('t-s'); s.replaceChildren();
+  if (on) { s.innerHTML = LEVELS; s.append(quiet ? 'Still listening. Take your time.' : `Listening, ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`); } else if (ta.value) s.textContent = `${ta.value.trim().split(/\s+/).length} words`;
+}
+function next() {
+  if (!on) return; if (idx >= SAID.length) { quiet = 1; bar(); run = { stop() {}, cancel() {} }; tail = setTimeout(() => finish(), 8000); return; }
+  const s = SAID[idx++]; quiet = 0; run = hear(s, { gap: 170, tail: 420, first: 380, part: (t) => { soft = t; draw(); }, done: (t, whole) => { soft = ''; if (whole && s === 'new line') { add('\n'); ui.say('New line'); } else if (whole && s === 'scratch that') { scratch(); ui.say('Last sentence removed'); } else if (t) add(t); draw(); bar(); if (on) next(); } });
+}
+let tail = 0;
+function start() {
+  if (ui.state === 'blocked') return fail('blocked'); $('err').hidden = true; before = ta.value; at = ta === document.activeElement || ta.value ? ta.selectionEnd : 0; if (idx >= SAID.length) idx = SAID.length - 1; if (!ta.value) idx = 0; on = true; chunks = []; secs = 0; quiet = 0; ta.focus({ preventScroll: true });
+  tick = setInterval(() => { secs++; bar(); }, 1000); draw(); drawFix(); bar(); ui.say('Listening'); next();
+}
+function end() { on = false; soft = ''; clearInterval(tick); clearTimeout(tail); draw(); bar(); drawFix(); }
+function finish() { if (!on) return; const r = run; on = false; r?.stop(); end(); ta.focus({ preventScroll: true }); ta.setSelectionRange(at, at); const o = open().length; ui.say(`Stopped. ${ta.value.slice(0, 400)}` + (o ? ` ${o} word to check.` : '')); }
+$('go').onclick = () => (on ? finish() : start());
+$('go').addEventListener('mousedown', (e) => e.preventDefault());
+$('cancel').onclick = () => { const said = ta.value; run?.cancel(); end(); ta.focus(); ta.select(); insert(before); if (!before) { ta.value = ''; } draw(); bar(); drawFix(); if (said !== before) ui.toast('Dictation removed', { action: 'Undo', onAction() { ta.value = said; draw(); bar(); drawFix(); } }); };
+ta.addEventListener('keydown', (e) => { if (!on) return; if (e.key === 'Escape') { e.preventDefault(); $('cancel').click(); } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key.length === 1 || /Enter|Backspace|Delete|Arrow/.test(e.key))) finish(); });
+ta.addEventListener('input', () => { draw(); if (!on) { bar(); drawFix(); } });
+ta.addEventListener('pointerdown', () => { if (on) finish(); });                 /* touching the text to correct something ends the dictation first */
+function fail(k) { $('err').hidden = false; $('err-h').textContent = k === 'blocked' ? 'The microphone is blocked for this site' : 'The connection dropped while you were talking'; $('err-t').textContent = k === 'blocked' ? 'Allow it beside the web address, then press Dictate again. You can also type.' : 'Everything up to here is kept. Press Dictate more to go on.'; ui.say($('err-h').textContent); }
+document.addEventListener('ui:state', () => {
+  const st = ui.state; run?.cancel(); end(); $('err').hidden = true; kept.clear(); idx = 0; ta.value = ''; const DONE = SAID[0] + ' ' + SAID[1] + '\n' + SAID[5] + ' ' + SAID[6];
+  if (st === 'default' || st === 'listening') { ta.value = SAID[0]; at = ta.value.length; soft = 'She wants the spring order by'; on = true; secs = 7; chunks = [at]; draw(); bar(); drawFix(); idx = 1;
+    tick = setInterval(() => { secs++; bar(); }, 1000); run = hear('Friday 8 January.', { gap: 260, first: 1600, part: (t) => { soft = 'She wants the spring order by ' + t; draw(); }, done: () => { soft = ''; if (!on) { if (!ta.value.includes('spring')) add(SAID[1]); return; } add(SAID[1]); idx = 2; draw(); next(); } }); return; }
+  if (st === 'words-to-check') { ta.value = DONE; idx = SAID.length; } if (st === 'connection-lost') { ta.value = SAID[0] + ' ' + SAID[1]; idx = 2; fail('lost'); } if (st === 'blocked') fail('blocked');
+  draw(); bar(); drawFix();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payout breakdown from sales to bank</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.big { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); margin: 0; }
+.ladder { border-top: 1px solid var(--line); }
+.step { border-bottom: 1px solid var(--line); }
+.step > summary, .sumrow { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: start; padding: var(--sp-3) var(--sp-2); }
+.step > summary { cursor: pointer; list-style: none; border-radius: var(--r-md); min-height: 44px; }
+.step > summary::-webkit-details-marker { display: none; }
+.step > summary:hover { background: var(--wash-1); }
+.step > summary > svg { margin-top: 3px; transition: transform var(--dur-1); }
+.step[open] > summary > svg { transform: rotate(90deg); }
+.amt { font-size: var(--fs-16); font-weight: var(--fw-medium); }
+.sumrow { border-bottom: 3px double var(--text); font-weight: var(--fw-strong); font-size: var(--fs-20); }
+.in { padding: 0 var(--sp-2) var(--sp-5) calc(16px + var(--sp-3) + var(--sp-2)); display: grid; gap: var(--sp-3); }
+.in .ui-control { max-width: 320px; }
+.pf { display: none; }
+@media (max-width: 640px) { .pf { display: inline; } .in { padding-left: var(--sp-2); } .sumrow { font-size: var(--fs-16); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow" style="max-width:820px">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#p">Payouts</a></li><li aria-current="page" id="crumb">PO-1052</li></ol></nav>
+    <div class="ui-pagehead__title"><h1 class="big ui-num" id="h"></h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>Export lines</button></div>
+    <p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="note"></div>
+  <section aria-label="How this payout adds up"><div class="ladder" id="l"></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), m = ui.money, S = ui.state;
+const plus = n => (n > 0 ? '+' : '') + m(n);
+const people = ['Mira Castellanos', 'Okafor and Daughters', 'Tobias Lindqvist', 'Bellbird Primary School', 'Priya Raghunathan', 'Ailsa McKinnon', 'Daniel Osei', 'Hana Sugimoto', 'Northgate Dental Group', 'Marguerite van der Westhuizen-Achterberg', 'Leon Petrakis', 'Sofia Brandt', 'Imogen Kerr', 'Yusuf Demir', 'Harbour Bakery'];
+let s = 7; const rnd = () => (s = s * 48271 % 2147483647) / 2147483647, sales = [];
+for (let i = 0; i < 38; i++) sales.push({ c: Math.round((20 + rnd() * rnd() * 520) * 10) * 10 });
+sales[37].c += 501280 - sales.reduce((a, b) => a + b.c, 0);
+sales.forEach((o, i) => { o.no = 6229 - i; o.who = people[i % 15]; o.day = 24 - Math.floor(i / 6.4); o.fee = Math.round(o.c * .0175 + 30); });
+const est = S === 'not-final', neg = S === 'below-zero';
+const total = neg ? -86.20 : est ? 1940.60 : 4286.35;
+let list = sales; if (est) { list = sales.slice(0, 15); for (let k = 0; k < 9; k++) { const g = list.reduce((a, b) => a + b.c - b.fee, 0); list[3].c += 194060 + 15800 - g; list[3].fee = Math.round(list[3].c * .0175 + 30); } } if (neg) list = sales.slice(3, 5);
+const gross = list.reduce((a, b) => a + b.c, 0) / 100, fees = list.reduce((a, b) => a + b.fee, 0) / 100;
+$('h').textContent = m(total);
+$('crumb').textContent = est ? 'Next payout' : neg ? 'PO-1040' : 'PO-1052';
+$('lead').textContent = est ? 'So far. Leaves Monday 4 January, in your bank Wednesday 6 January.' : neg ? 'Taken from Business account ending 4471 on Wednesday 7 October.' : 'Sent today, in Business account ending 4471 on Wednesday 30 December.';
+if (est) $('note').innerHTML = `<div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p>Sales and refunds until Sunday 3 January, midnight, still change this sum.</p></div></div>`;
+if (neg) $('note').innerHTML = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p>Refunds were higher than sales in this week, so we took the difference from your bank account.</p></div></div>`;
+const other = Math.round((total - gross + fees) * 100) / 100;
+const tbl = (head, rows) => `<div class="ui-tablewrap"><table class="ui-table ui-table--compact ui-table--reflow"><thead><tr>${head.map((h, i) => `<th${i > 1 ? ' class="is-num"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const row = o => `<tr><td data-m="title"><a class="ui-link" href="#o">${o.no}</a> <span class="ui-muted">${o.day} Dec</span></td><td data-m="meta">${o.who}</td><td class="is-num" data-m="end">${m(o.c / 100)}</td><td class="is-num" data-m="meta-end">${m(-o.fee / 100)} <span class="pf">fee</span></td></tr>`;
+const refund = (no, who, why, n) => `<tr><td data-m="title"><a class="ui-link" href="#o">${no}</a></td><td data-m="meta">${who}. ${why}</td><td class="is-num" data-m="end">${m(-n)}</td></tr>`;
+const steps = [{ id: 'sales', t: 'Sales', w: `${list.length} orders, what customers paid`, n: gross, h: '<div id="so"></div>' }];
+if (neg) steps.push({ id: 'refunds', t: 'Refunds', w: '1 order', n: other, h: tbl(['Order', 'Customer', 'Amount'], [refund(6031, 'Northgate Dental Group', 'Cancelled before delivery', -other)]) });
+else if (est) steps.push({ id: 'refunds', t: 'Refunds', w: '1 order so far', n: other, h: tbl(['Order', 'Customer', 'Amount'], [refund(6204, 'Yusuf Demir', 'Changed his mind', -other)]) });
+else steps.push({ id: 'refunds', t: 'Refunds', w: '2 orders', n: -299.52, h: tbl(['Order', 'Customer', 'Amount'], [refund(6172, 'Hana Sugimoto', 'Sent back in full', 189), refund(6155, 'Leon Petrakis', 'One of three items broken', 110.52)]) });
+steps.push({ id: 'fees', t: 'Card fees', w: '1.75% and 30 cents for each sale', n: -fees, h: `<dl class="ui-dl"><dt>1.75% of ${m(gross)}</dt><dd class="ui-num">${m(-(fees - list.length * .3))}</dd><dt>30 cents, ${list.length} times</dt><dd class="ui-num">${m(-list.length * .3)}</dd></dl><p class="ui-small ui-muted">Each order is rounded to a cent. The fee of a refunded sale does not come back.</p>` });
+if (!neg && !est) steps.push(
+  { id: 'dispute', t: 'Dispute on order 6187', w: 'Held until the bank decides', n: -343.40, h: `<dl class="ui-dl"><dt>Held back</dt><dd class="ui-num">${m(-318.40)}</dd><dt>Dispute fee</dt><dd class="ui-num">${m(-25)}</dd></dl><p class="ui-small ui-muted">Both come back in a later payout if you win.</p><p><a class="ui-link" href="#d">Open the dispute</a></p>` },
+  { id: 'credit', t: 'Postage credit', w: 'A label you did not use', n: 15.60, h: '<p class="ui-small">Label for order 6160, cancelled on Friday 18 December.</p>' });
+$('l').innerHTML = steps.map(x => `<details class="step" id="s-${x.id}"><summary>${ui.icon('chevron-right', 'sm')}<span class="ui-two ui-two--wrap"><span>${x.t}</span><small>${x.w}</small></span><span class="amt ui-num">${plus(x.n)}</span></summary><div class="in">${x.h}</div></details>`).join('') + `<div class="sumrow"><span></span><span>${neg ? 'Taken from your bank' : est ? 'Next payout so far' : 'Sent to your bank'}</span><span class="ui-num">${m(total)}</span></div>`;
+let all = false;
+$('so').innerHTML = `<div class="ui-control"${list.length < 9 ? ' hidden' : ''}>${ui.icon('search')}<input class="ui-input" id="q" type="search" aria-label="Find an order in this payout" placeholder="Order number or customer"></div><div id="sl"></div>`;
+function orders() {
+  const q = $('q').value.trim(), hit = list.filter(o => ui.matches(o.no + ' ' + o.who, q)), n = all || q ? hit.length : 8;
+  $('sl').innerHTML = hit.length ? tbl(['Order', 'Customer', 'Paid', 'Fee'], hit.slice(0, n).map(row)) + (hit.length > n ? `<p style="margin-top:var(--sp-3)"><button class="ui-btn ui-btn--sm" id="more">Show all ${hit.length}</button></p>` : '') : `<p class="ui-muted">“${ui.escape(q)}” is not in this payout.</p>`;
+  if ($('more')) $('more').onclick = () => { all = true; orders(); $('sl').querySelectorAll('a')[8].focus(); };
+}
+$('q').addEventListener('input', orders); orders();
+const o = { 'sales-open': 'sales', 'dispute-open': 'dispute' }[S]; if (o) $('s-' + o).open = true;
+document.addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); ui.toast({ '#o': 'This opens the order', '#d': 'This opens the dispute', '#p': 'This goes back to all payouts' }[a.hash]); } });
+$('csv').onclick = () => ui.toast(`Spreadsheet with ${list.length} sales is ready`, { kind: 'good' });
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action panel with a button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); width: 100%; max-width: 900px; margin: 0 auto; padding: var(--sp-8); }
+  /* One panel: what it is, one line about it, one control. The control goes under the words when the panel is narrow. */
+  .wrap { container-type: inline-size; min-width: 0; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4) var(--sp-8); padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .panel :is(h2, h3) { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .big h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .panel p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; max-width: 68ch; }
+  .words { min-width: 0; } .full { grid-column: 1 / -1; min-width: 0; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .note { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: var(--fs-13); line-height: 20px; } .note > .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .panel .note { max-width: none; margin: var(--sp-2) 0 0; }
+  .panel .note.is-bad { color: var(--bad); } .panel .note.is-good { color: var(--good); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-8); padding-top: var(--sp-8); border-top: 1px solid var(--line); align-items: start; }
+  .form { min-width: 0; margin: 0; } .form > figcaption { margin-bottom: var(--sp-2); color: var(--text-muted); font-size: var(--fs-12); line-height: var(--lh-12); }
+  .form .panel { padding: var(--sp-4); gap: var(--sp-3) var(--sp-4); } .form .panel :is(h2, h3) { font-size: var(--fs-14); line-height: 20px; } .form .panel p { font-size: var(--fs-13); line-height: var(--lh-13); }
+  @media (max-width: 640px) { .demo { gap: var(--sp-8); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .panel { padding: var(--sp-4); } }
+  @container (max-width: 480px) { .big .panel.is-stack { grid-template-columns: minmax(0, 1fr); } .big .panel.is-stack > .acts > .ui-btn { flex: 1; } }
+  .line { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) 0; } .line + .line { border-top: 1px solid var(--line); } .form .lines { padding-block: 4px; } .line p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="demo"><!-- handfeel:component:start -->
+<div class="wrap big"><section class="panel is-stack" aria-labelledby="h"><div class="words"><h2 id="h">Export your data</h2><p id="d">Get one zip file with every invoice, bill and contact. We email you a link when it is ready.</p><div id="out" role="status"></div></div><div class="acts" id="acts"></div></section></div>
+<div class="forms" role="group" aria-label="Other forms"><figure class="form wrap"><figcaption>Button below, for a longer explanation</figcaption><div class="panel "><div class="words full"><h3>Move from another tool</h3><p>Bring your customers, products and unpaid invoices with you. You see what will be added before anything is saved, and you can take it all back for 7 days.</p></div><div class="acts full"><button class="ui-btn" data-say="The import opens here">Start import</button><a class="ui-btn ui-btn--link" href="#help">What can be moved</a></div></div></figure><figure class="form wrap"><figcaption>A link, when the work is on another page</figcaption><div class="panel "><div class="words"><h3>Invoice design</h3><p>Logo, colours and the words at the bottom.</p></div><a class="ui-btn" href="#design">Open designer</a></div></figure><figure class="form wrap"><figcaption>Working</figcaption><div class="panel "><div class="words"><h3>Recalculate tax</h3><p>For every draft invoice, with the rates of today.</p></div><button class="ui-btn" aria-busy="true">Recalculate</button></div></figure><figure class="form wrap"><figcaption>Not possible now, and why</figcaption><div class="panel "><div class="words"><h3>Close the year 2026</h3><p><span id="why">Possible once 3 bank lines are matched.</span> <a class="ui-link" href="#bank">Match them</a></p></div><button class="ui-btn" disabled aria-describedby="why">Close year</button></div></figure><figure class="form wrap"><figcaption>With when it last happened</figcaption><div class="panel "><div class="words"><h3>Sync with your bank</h3><p>Last done today at 9:02 am. 4 new lines.</p></div><button class="ui-btn" data-say="Synced. No new lines.">Sync now</button></div></figure><figure class="form wrap"><figcaption>In a stack: panels share one box</figcaption><div class="panel lines"><div class="words full" style="display:grid;gap:0"><div class="line"><div><h3>Customers</h3><p>48 customers</p></div><button class="ui-btn ui-btn--sm" data-say="Customers.csv is ready">Export<span class="ui-sr"> customers</span></button></div><div class="line"><div><h3>Products</h3><p>112 products</p></div><button class="ui-btn ui-btn--sm" data-say="Products.csv is ready">Export<span class="ui-sr"> products</span></button></div></div></div></figure></div>
+<!-- handfeel:component:end --></main>
+<script>
+/* The same workspace settings in every option of this type: the invoicing side of a small design studio */
+const $ = (id) => document.getElementById(id), today = ui.date.today(), later = (n) => ui.date.addDays(today, n);
+const day = (d, y) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${y ? ` ${d.getFullYear()}` : ''}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+let timer;
+const go = (word = 'Export data', kind = 'ui-btn--primary') => { $('acts').innerHTML = `<button class="ui-btn ${kind}" id="go">${word}</button>`; };
+const note = (kind, icon, html) => { $('out').innerHTML = html ? `<p class="note ${kind}">${icon ? ui.icon(icon) : ''}<span>${html}</span></p>` : ''; };
+function busy() { $('go').setAttribute('aria-busy', 'true'); note('', '', ''); }
+function done() { $('acts').innerHTML = '<button class="ui-btn" id="stop">Cancel export</button>'; note('is-good', 'check', 'Started at 2:41 pm. The link goes to imogen@harrowstreet.example in about 10 minutes.'); }
+function start(ok) { busy(); timer = setTimeout(() => { const had = document.activeElement === $('go') || document.activeElement === document.body; if (ok) done(); else fail(); if (had) ($('stop') || $('go')).focus({ preventScroll: true }); ui.settle($('acts')); }, 900); }
+function fail() { go('Try again', ''); note('is-bad', 'x-circle', 'The export could not start. Nothing was sent.'); }
+$('acts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-busy') === 'true') return; if (b.id === 'go') start(true); if (b.id === 'stop') { go(); note('', '', 'Export cancelled. No email will be sent.'); $('go').focus(); } });
+go();
+if (ui.state === 'working') busy(); if (ui.state === 'done') done(); if (ui.state === 'error') fail();
+if (ui.state === 'no-permission') { $('acts').remove(); note('', 'lock', 'Only owners can export everything. Ask Malik Osei.'); }
+</script>
+</body>
+</html>

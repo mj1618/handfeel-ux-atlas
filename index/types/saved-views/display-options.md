@@ -80,6 +80,7 @@ A sheet from the bottom with a title and a cross. Column buttons are 44 px high.
 - [Column chooser panel](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/pick-and-order-columns.md): A panel beside the table lists every column: tick, drag into order, pin to the left.
 - [Column header menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/from-the-column-itself.md): Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 - [Table with grouped rows](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/grouped-rows.md) in Data tables: Rows sit under group headings that show a count and totals and can be collapsed.
+- Alternative to [Display menu](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/display-menu.md) in Row density and display settings: One Display button holds density, grouping, order and columns.
 
 ## Tested by agents, not by people
 

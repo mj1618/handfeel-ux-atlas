@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date ranges and durations</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .demo { max-width: 720px; margin: 0 auto; padding: var(--sp-6); display: grid; gap: var(--sp-4); }
+  .demo > * { min-width: 0; }
+  .forms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0; }
+  .forms > div { padding: var(--sp-4) var(--sp-5); border-top: 1px solid var(--line); }
+  .forms > div:nth-child(-n+2) { border-top: 0; }
+  .forms > div:nth-child(even):not(.wide) { border-left: 1px solid var(--line); }
+  .forms dt { margin-bottom: var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .forms dd { margin: 0; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; }
+  .forms .wide { grid-column: 1 / -1; }
+  .own { padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+  .own fieldset { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr); gap: var(--sp-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+  .own .ui-input { min-width: 0; width: 100%; }
+  .own output { display: block; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .own .len { color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) {
+    .demo { padding: var(--sp-4); }
+    .forms { grid-template-columns: minmax(0, 1fr); }
+    .forms > div { padding: var(--sp-3) var(--sp-4); border-left: 0 !important; }
+    .forms > div:nth-child(2) { border-top: 1px solid var(--line); }
+    .own { padding: var(--sp-4); }
+    .own fieldset { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Date ranges and durations</h1>
+  <div class="bar">
+    <div class="ui-segment" role="group" aria-label="Style" id="style"><button type="button" aria-pressed="true" value="dash">With a dash</button><button type="button" aria-pressed="false" value="to">With “to”</button></div>
+  </div>
+  <dl class="ui-card forms">
+    <div><dt>Same day</dt><dd data-r="29 14:00 29 15:30"></dd></div>
+    <div><dt>Same day, over midday</dt><dd data-r="29 11:30 29 13:00"></dd></div>
+    <div><dt>Over midnight</dt><dd data-r="29 22:00 30 06:00"></dd></div>
+    <div><dt>Whole days, same month</dt><dd data-r="35 39"></dd></div>
+    <div><dt>Over two months</dt><dd data-r="60 63"></dd></div>
+    <div><dt>Over two years</dt><dd data-r="28 34"></dd></div>
+    <div><dt>No end yet</dt><dd data-r="35"></dd></div>
+    <div><dt>Lengths of time</dt><dd>45 s, 12 min, 1 h 30 min, 3 days</dd></div>
+  </dl>
+  <section class="ui-card own" aria-label="Try your own">
+    <div><output id="out" for="d1 h1 d2 h2"></output><span class="len" id="len"></span></div>
+    <fieldset><legend class="ui-sr">Your own range</legend>
+      <div class="ui-field"><label class="ui-label" for="d1">Starts</label><input class="ui-input" type="date" id="d1" value="2026-12-29"></div>
+      <div class="ui-field"><label class="ui-label" for="h1">At</label><input class="ui-input" type="time" id="h1" value="09:00"></div>
+      <div class="ui-field"><label class="ui-label" for="d2">Ends</label><input class="ui-input" type="date" id="d2" value="2026-12-29"></div>
+      <div class="ui-field"><label class="ui-label" for="h2">At</label><input class="ui-input" type="time" id="h2" value="12:30"></div>
+    </fieldset>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="allDay"><span>Whole days</span></label>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; }; // touch the page only when the words change
+
+  // The demo's clock starts at 2:40 pm on the demo's day and runs on. The buttons under the demo move it ahead.
+  let ahead = 0;
+  const START = ui.date.today().setHours(14, 40, 0, 0), born = performance.now();
+  const now = () => START + ahead + performance.now() - born;
+
+  const MONTHS = 'January February March April May June July August September October November December'.split(' ');
+  const DAYS = 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
+  const two = (n) => String(n).padStart(2, '0');
+  const time = (t) => { const d = new Date(t); return `${d.getHours() % 12 || 12}:${two(d.getMinutes())}\u00a0${d.getHours() < 12 ? 'am' : 'pm'}`; };
+  const longDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`; };
+  const shortDay = (t) => { const d = new Date(t); return `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`; };
+  const year = (t) => new Date(t).getFullYear();
+  const midnight = (t) => new Date(t).setHours(0, 0, 0, 0);
+  const daysTo = (t) => Math.round((midnight(t) - midnight(now())) / DAY); // calendar days, not 24-hour blocks
+  const s = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  let to = false;
+  const clockOnly = (t) => { const d = new Date(t); return d.getMinutes() === 0 && d.getHours() === 12 ? '12:00' : `${d.getHours() % 12 || 12}:${two(d.getMinutes())}`; };
+  const half = (t) => (new Date(t).getHours() < 12 ? 'am' : 'pm');
+  const mon = (t) => MONTHS[new Date(t).getMonth()].slice(0, 3), num = (t) => new Date(t).getDate();
+
+  // Say only once what both ends share: the year, then the month, then the day, then am or pm.
+  function range(a, b, whole) {
+    const dash = to ? ' to ' : ' – ', y = year(a) !== year(b), other = year(b) !== year(now());
+    if (b == null) return `From ${num(a)} ${mon(a)} ${year(a)}`;
+    const same = midnight(a) === midnight(b);
+    if (whole) {
+      const end = `${num(b)} ${mon(b)}${y || other ? ` ${year(b)}` : ''}`;
+      if (same) return `${shortDay(a)}${other ? ` ${year(a)}` : ''}`;
+      if (y) return `${num(a)} ${mon(a)} ${year(a)}${dash}${end}`;
+      return mon(a) === mon(b) ? `${num(a)}${dash}${end}` : `${num(a)} ${mon(a)}${dash}${end}`;
+    }
+    const day = (t) => shortDay(t) + (y || year(t) !== year(now()) ? ` ${year(t)}` : '');
+    if (!same) return `${day(a)}, ${time(a)}${dash}${day(b)}, ${time(b)}`;
+    if (a === b) return `${day(a)}, ${time(a)}`;
+    return `${day(a)}, ${half(a) === half(b) ? clockOnly(a) : time(a)}${dash}${time(b)}`;
+  }
+  // Two units at most.
+  function length(ms, whole) {
+    if (whole) return s(Math.round(ms / DAY) + 1, 'day');
+    const m = Math.round(ms / MIN), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), r = m % 60;
+    return d ? s(d, 'day') + (h ? ` ${h} h` : '') : h ? `${h} h${r ? ` ${r} min` : ''}` : `${m} min`;
+  }
+
+  const dec = (day, at = '0:00') => { const [h, m] = at.split(':'); return +new Date(2026, 11, +day, +h, +m); };
+  function samples() {
+    document.querySelectorAll('[data-r]').forEach((el) => {
+      const p = el.dataset.r.split(' ');
+      el.textContent = p.length === 4 ? range(dec(p[0], p[1]), dec(p[2], p[3])) : range(dec(p[0]), p[1] ? dec(p[1]) : null, true);
+    });
+  }
+  function own() {
+    const whole = $('allDay').checked, at = (d, h) => +new Date(`${$(d).value}T${whole ? '00:00' : $(h).value}`);
+    $('h1').disabled = $('h2').disabled = whole;
+    const a = at('d1', 'h1'), b = at('d2', 'h2'), bad = b < a;
+    $('d2').setAttribute('aria-invalid', bad);
+    if (Number.isNaN(a) || Number.isNaN(b)) { $('out').textContent = 'Not set'; $('len').textContent = 'Fill in both ends.'; return; }
+    $('out').textContent = bad ? 'The end is before the start' : range(a, b, whole);
+    $('len').textContent = bad ? 'Choose a later end.' : a === b && !whole ? 'No length' : length(b - a, whole);
+  }
+  $('style').addEventListener('ui:change', (e) => { to = e.detail.value === 'to'; samples(); own(); });
+  document.querySelector('.own').addEventListener('input', own);
+  document.addEventListener('ui:state', () => {
+    if (ui.state === 'with-to') { to = true; $('style').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.value === 'to')); }
+    if (ui.state === 'over-midnight') { $('h1').value = '22:00'; $('d2').value = '2026-12-30'; $('h2').value = '06:00'; }
+    if (ui.state === 'end-before-start') $('d2').value = '2026-12-28';
+    samples(); own();
+  });
+</script>
+</body>
+</html>

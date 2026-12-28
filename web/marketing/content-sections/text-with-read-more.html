@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short text with "read more"</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+  h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; } p { text-wrap: pretty; }
+  .wrap { width: min(1120px, 100% - 64px); margin-inline: auto; padding-block: 72px; }
+  h2 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.022em; }
+  .lead { margin-top: var(--sp-4); font-size: 20px; line-height: 30px; color: var(--text-muted); }
+  .text { font-size: 17px; line-height: 28px; max-width: 640px; }
+  .text h3 { margin-top: 40px; font-size: 20px; line-height: 28px; letter-spacing: -.01em; scroll-margin-top: 32px; }
+  .text h3 + p { margin-top: var(--sp-2); } .text p + p { margin-top: var(--sp-4); }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); padding-block: 40px; } h2 { font-size: 26px; line-height: 32px; } .lead { font-size: 18px; line-height: 27px; } .text { font-size: var(--fs-16); line-height: 26px; } .text h3 { margin-top: 32px; } }
+  .col { max-width: 640px; margin-inline: auto; } .points { margin-top: var(--sp-5); padding: 0; list-style: none; } .points li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; } .points li + li { margin-top: 8px; } .points .ui-icon { margin-top: 4px; color: var(--text-muted); }
+  #rest h3:focus { outline: 0; } .tog { margin-top: 24px; margin-inline-start: -8px; } .tog .ui-icon { transition: transform var(--dur-2); } .tog[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+  .foot { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line-press); }
+  #cost { display: inline-block; padding-block: 4px; }
+  @media (max-width: 640px) { .tog { min-height: 44px; } #cost { padding-block: 9px; } }
+</style>
+</head>
+<body>
+<main>
+<!-- handfeel:component:start -->
+<section class="wrap" aria-labelledby="h"><div class="text col"><h2 id="h">Why invoices get paid late, and what we do about it</h2><p class="lead">Most late payers are not bad payers. The invoice went to the wrong person, got buried, or was awkward to pay. We built every step around those reasons.</p>
+<ul class="points"><li><i data-ui-icon="check"></i><span>Every invoice goes to the person who pays, not to a general inbox.</span></li><li><i data-ui-icon="check"></i><span>One button pays it, by card or bank transfer.</span></li><li><i data-ui-icon="check"></i><span>Three polite reminders go out, and stop when the money arrives.</span></li></ul>
+<div id="rest" hidden="until-found"><h3 id="part-1">It reaches the person who pays</h3><p>An invoice sent to a general address waits for somebody to pass it on. When you add a customer, we ask once who pays the bills. Every invoice goes to that person, with a copy to whoever ordered the work.</p><p>If the message bounces, you hear within a minute, on the invoice itself.</p><h3 id="part-2">It can be paid on the spot</h3><p>The invoice opens in the browser with the amount, the due date and one button. Customers pay by card, bank transfer or direct debit, without making an account.</p><p>Card payments cost you 1.7% plus 30 cents. Bank transfers cost nothing.</p><h3 id="part-3">Reminders go out by themselves</h3><p>A short message goes out three days before the due date, on the day, and a week after. It is written in your words and comes from your address. It stops the moment the money arrives, so nobody is asked twice.</p><p>You can leave a customer out, or hold one invoice while you sort out a question.</p><h3 id="part-4">You know what is coming</h3><p>The home page shows what to expect each week, based on how each customer has paid before. It is an estimate, and we say so. When a customer starts paying later than usual, you see it before it hurts.</p><p>Your accountant can see the same page, without a second licence.</p></div>
+<button class="ui-btn ui-btn--ghost ui-btn--fold tog" id="tog" aria-expanded="false" aria-controls="rest"><i data-ui-icon="chevron-down sm"></i><span>Read how it works (2 minutes)</span></button>
+<p class="foot">Next: <a class="ui-link" href="#part-2" id="cost">what a payment costs you</a></p></div></section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const rest = document.getElementById('rest'), tog = document.getElementById('tog');
+const set = (open) => { if (open) rest.removeAttribute('hidden'); else rest.setAttribute('hidden', 'until-found'); tog.setAttribute('aria-expanded', open); tog.querySelector('span').textContent = open ? 'Show less' : 'Read how it works (2 minutes)'; };
+const go = (h) => { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'nearest' }); };
+tog.addEventListener('click', () => { const open = tog.getAttribute('aria-expanded') !== 'true'; set(open);
+  if (open) { const h = rest.querySelector('h3'); h.tabIndex = -1; h.focus({ preventScroll: true }); } // the text opens below the last line read: the page does not move
+  else { tog.scrollIntoView({ block: 'center' }); tog.focus({ preventScroll: true }); } });
+rest.addEventListener('beforematch', () => set(true)); // the browser's own "find in page" opens it
+document.getElementById('cost').addEventListener('click', (e) => { e.preventDefault(); set(true); const h = document.getElementById('part-2'); h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start' }); });
+const asked = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+if (asked && rest.contains(asked)) { set(true); go(asked); } // a link to a part inside opens it
+document.addEventListener('ui:state', () => { if (ui.state === 'open') set(true); });
+</script>
+</body>
+</html>

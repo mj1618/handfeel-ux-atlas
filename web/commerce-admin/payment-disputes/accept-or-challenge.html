@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accept or challenge page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); }
+.facts h2, .pick h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin: 0 0 var(--sp-3); }
+.quote { background: var(--surface-2); border-radius: var(--r-md); padding: var(--sp-4); display: grid; gap: var(--sp-2); }
+.know { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.know li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-2); }
+.know .yes svg { color: var(--good); } .know .no svg { color: var(--text-muted); }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.way { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); align-content: start; cursor: pointer; grid-template-rows: auto auto 1fr; }
+.way:hover { background: var(--wash-1); }
+.way:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+.way:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.way .t { display: flex; gap: var(--sp-3); align-items: center; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.way .big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); display: block; }
+.way ul { align-content: start; margin: 0; padding: 0 0 0 18px; display: grid; gap: var(--sp-1); }
+.act { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; }
+@media (max-width: 760px) { .facts, .ways { grid-template-columns: 1fr; } .way { padding: var(--sp-4); gap: var(--sp-3); }
+  .act { position: sticky; bottom: 0; background: var(--surface); padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .act .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow" style="max-width:880px"><div id="page" class="ui-stack ui-stack--lg"></div></main>
+<dialog class="ui-dialog" id="ok"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="okt"></h2></div><div class="ui-dialog__body"><p id="okp"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" id="oky"></button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), m = ui.money, S = ui.state, page = $('page');
+const strong = { who: 'Daniela Moreau', no: 6187, amt: 318.4, reason: 'did not arrive', say: 'I ordered two lamps on 9 December and nothing has arrived. The shop did not write back.', by: 'Thursday 31 December, 5 pm', left: '3 days left', fee: 25,
+  know: [[1, 'Delivered on Tuesday 15 December', 'Tracking ends at her suburb, Fitzroy 3065'], [1, 'Signed for by “D Moreau”', 'Photo of the door from the courier'], [1, 'She wrote to you on 16 December', 'She asked how to change the bulb'], [0, 'No refund has been paid', '']],
+  odds: 'You have what banks ask for in this case', past: 'You won 4 of your last 5 with a signature', time: 'About 10 minutes. The proof is filled in from the order', pick: 'fight' };
+const weak = { ...strong, who: 'Tobias Lindqvist', no: 6241, amt: 64.9, reason: 'did not make this payment', say: 'I do not recognise this shop and did not buy this.', by: 'Tuesday 29 December, 5 pm', left: 'Due tomorrow',
+  know: [[0, 'The bank did not check who was paying', 'No code or face check on this payment'], [0, 'Sent to another suburb than the card address', 'Geelong 3220, card in Carlton 3053'], [0, 'First order from this customer', 'Nothing to compare it with']],
+  odds: 'Nothing here shows that he made this payment', past: 'You won 0 of your last 3 without a card check', time: 'About 20 minutes. You have to find the proof yourself', pick: '' };
+const ask = { ...strong, ask: true, fee: 0, reason: 'does not recognise the payment', say: 'What is this payment for?', by: 'Monday 11 January, 5 pm', left: '14 days left', odds: 'Tell the bank what was bought. Most questions end there', past: 'It is only a question so far, no money has been taken', time: 'About 5 minutes. Order and receipt are filled in' };
+const c = S === 'weak-proof' ? weak : S === 'only-a-question' ? ask : strong;
+const li = k => `<li class="${k[0] ? 'yes' : 'no'}">${ui.icon(k[0] ? 'check' : 'minus')}<span class="ui-two ui-two--wrap"><span>${k[1]}</span>${k[2] ? `<small>${k[2]}</small>` : ''}</span></li>`;
+const lose = c.amt + c.fee;
+function choose(sel) {
+  page.innerHTML = `<header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Disputes</a></li><li aria-current="page">Order ${c.no}</li></ol></nav>
+  <div class="ui-pagehead__title"><h1>${c.who} ${c.ask ? 'asks about' : 'wants'} ${m(c.amt)}${c.ask ? '' : ' back'}</h1></div>
+  <p class="ui-pagehead__lead">Answer by <b style="color:var(--text)">${c.by}</b>. ${c.left}. ${c.ask ? 'No answer can turn this into a dispute.' : 'No answer counts as accepting.'}</p></header>
+  <div class="facts"><section><h2>What the customer told the bank</h2><div class="quote"><p>${c.say}</p><p class="ui-small ui-muted">Reason from the bank: ${c.reason}</p></div></section><section><h2>What your order shows</h2><ul class="know">${c.know.map(li).join('')}</ul></section></div>
+  <form id="f" class="pick"><h2 id="wh">What do you want to do?</h2><div class="ways" role="radiogroup" aria-labelledby="wh">
+    <label class="way"><span class="t"><input class="ui-radio" type="radio" name="w" value="fight">${c.ask ? 'Answer the question' : 'Challenge it'}</span><span><span class="big ui-num">${c.ask ? 'Keep ' + m(c.amt) : 'Get back ' + m(lose)}</span><span class="ui-small ui-muted">${c.ask ? 'if the bank is satisfied' : 'if you win, the fee too'}</span></span><ul><li>${c.odds}</li><li>${c.past}</li><li>${c.time}</li><li>${c.ask ? 'The bank answers within 2 weeks' : 'The bank decides by the end of March'}</li></ul></label>
+    <label class="way"><span class="t"><input class="ui-radio" type="radio" name="w" value="accept">${c.ask ? 'Refund now' : 'Accept it'}</span><span><span class="big ui-num">${c.ask ? 'Pay back' : 'Lose'} ${m(lose)}</span><span class="ui-small ui-muted">${c.ask ? 'no fee, because it is not a dispute yet' : `${m(c.amt)} back to the customer and ${m(c.fee)} fee`}</span></span><ul><li>Done today, no more work</li><li>${c.ask ? 'The question is closed and does not count against you' : 'Counts as a dispute, like a lost one'}</li><li>Cannot be changed later</li></ul></label></div>
+  <div class="act" style="margin-top:var(--sp-5)"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go" disabled>Choose one</button></div></form>`;
+  const draw = () => { const v = page.querySelector('[name=w]:checked'), g = $('go'); g.disabled = !v; g.textContent = !v ? 'Choose one' : v.value === 'fight' ? (c.ask ? 'Write the answer' : 'Collect the proof') : c.ask ? `Refund ${m(c.amt)}` : `Accept and pay back ${m(c.amt)}`; };
+  page.querySelectorAll('[name=w]').forEach(r => { r.checked = r.value === sel; r.onchange = draw; }); draw();
+  $('f').onsubmit = e => { e.preventDefault(); const v = page.querySelector('[name=w]:checked').value; if (v === 'fight') return end('fight');
+    $('okt').textContent = `Pay back ${m(c.amt)} to ${c.who}?`; $('okp').textContent = c.ask ? 'The question is closed. You cannot take a refund back.' : `With the fee this costs you ${m(lose)}. After this you cannot send proof, even if you find some.`; $('oky').textContent = `Pay back ${m(c.amt)}`; ui.open('ok', $('go')); };
+}
+$('ok').addEventListener('close', () => { if ($('ok').returnValue === 'yes') end('accept'); });
+function end(k) {
+  const V = { fight: ['Challenge started', `Nothing is sent yet. Send your proof by ${c.by}.`, `<button class="ui-btn ui-btn--primary" id="p">Open the proof list</button><button class="ui-btn" id="u">Change my choice</button>`],
+    accept: [`Accepted. ${m(c.amt)} goes back to ${c.who}`, `It is on the card in 5 to 10 working days. ${c.fee ? `The ${m(c.fee)} fee was taken with the dispute.` : 'There was no fee.'} Nothing more to do.`, ''],
+    late: ['The date has passed', `You could answer until Monday 21 December. ${m(c.amt)} went back to the customer and the ${m(25)} fee stays. This cannot be reopened.`, '<button class="ui-btn" id="s">Remind me earlier next time</button>'] }[k];
+  page.innerHTML = `<header class="ui-stack ui-stack--sm"><p class="ui-muted">Dispute on order ${c.no}</p><h1 class="ui-title" tabindex="-1" id="h" style="outline:none">${V[0]}</h1><p>${V[1]}</p></header><div class="ui-row ui-row--wrap">${V[2]}</div>`;
+  $('h').focus(); ui.settle(page);
+  if ($('u')) { $('u').onclick = () => { choose('fight'); page.querySelector('[name=w]:checked').focus(); }; $('p').onclick = () => ui.toast('This opens the proof list'); }
+  if ($('s')) $('s').onclick = e => { e.currentTarget.outerHTML = `<span class="ui-row">${ui.icon('check')}We will email you 7, 3 and 1 days before the date</span>`; };
+}
+S === 'accepted' ? end('accept') : S === 'too-late' ? end('late') : choose('');
+page.addEventListener('click', e => { if (e.target.closest('.ui-crumbs a')) { e.preventDefault(); ui.toast('This goes back to all disputes'); } });
+</script>
+</body>
+</html>

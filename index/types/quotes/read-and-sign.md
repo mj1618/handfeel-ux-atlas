@@ -97,6 +97,7 @@ One column, with the place to sign after the terms. Total and "Accept and sign" 
 - [Quote with change requests](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/ask-for-a-change.md): Say on each line what should differ. The next version shows only what changed.
 - [Quotes and invoices to approve and pay](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/approve-and-pay-portal.md) in Client portal pages: Open quotes and invoices with their lines, total and button on one page.
 - Alternative to [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md) in Printed documents and PDFs: Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
+- Alternative to [Draw your signature](https://mj1618.github.io/handfeel-ui-library/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
 
 ## Tested by agents, not by people
 

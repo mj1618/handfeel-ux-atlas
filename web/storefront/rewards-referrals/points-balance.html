@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Points balance with rewards to claim</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .top { display: flex; align-items: center; gap: var(--sp-8); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .top__nav { display: flex; gap: var(--sp-6); margin-right: auto; } .top__nav a { padding: 10px 0; color: var(--text-muted); text-decoration: none; } .top__nav a:hover { color: var(--text); }
+  .ui-page { width: 100%; max-width: 944px; margin-inline: auto; }
+  .ui-pagehead__title { flex-wrap: wrap; } .ui-pagehead__lead, .pretty { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div, section)[tabindex="-1"]:focus { outline: 0; }
+  .big { font-size: 44px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: var(--fs-20); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); justify-content: space-between; } .top__nav { display: none; } }
+  .pic { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--r-md); background: var(--bg); color: var(--text); } .pic svg { width: 44px; height: 44px; }
+  .now { display: grid; gap: var(--sp-5); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); }
+  .now__next { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .now__next b { font-weight: var(--fw-strong); }
+  .rail { position: relative; height: 12px; margin: 0 0 40px; border-radius: 6px; background: var(--surface-2); }
+  .rail__fill { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--primary); transition: width var(--dur-3) var(--ease-out); }
+  .rail__soon { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: color-mix(in oklab, var(--primary) 32%, var(--surface)); }
+  .rail li { position: absolute; top: -4px; width: 20px; height: 20px; margin-left: -20px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-field); display: grid; place-items: center; }
+  .rail li.is-got { border-color: var(--primary); background: var(--primary); color: var(--on-primary); } .rail li.is-got .ui-icon { width: 14px; height: 14px; stroke-width: 2.500; }
+  .rail li span { position: absolute; top: 26px; right: 0; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; color: var(--text-muted); font-variant-numeric: tabular-nums; } .rail li.is-next span { color: var(--text); font-weight: var(--fw-strong); }
+  @media (prefers-reduced-motion: reduce) { .rail__fill { transition: none; } }
+  @media (forced-colors: active) { .rail { border: 1px solid; } .rail__fill { background: Highlight; } }
+  .gifts li { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); } .gifts li:last-child { border-bottom: 0; }
+  .gifts div { flex: 1; min-width: 0; } .gifts b { display: block; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .gifts p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .gifts .cost { min-width: 76px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .gifts .to-go { color: var(--text-muted); }
+  .ready { border-color: var(--line-press); } .ready .code { font: var(--fw-strong) var(--fs-20)/28px var(--font-mono); letter-spacing: .04em; overflow-wrap: anywhere; }
+  .ready__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-4); } .ready__in > div { flex: 1 1 200px; min-width: 0; }
+  .earn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--sp-3) var(--sp-8); } .earn dt { font-weight: var(--fw-strong); } .earn dd { color: var(--text-muted); }
+  .only-s { display: none; }
+  @media (max-width: 640px) { .only-s { display: block; color: var(--text); } .gifts li { gap: var(--sp-3); } .gifts .pic { width: 52px; height: 52px; } .gifts li:has(.ui-btn) .cost { display: none; } .rail li:not(.is-next) span { display: none; } .rail li.is-next.is-low span { right: auto; left: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM19 12h2a3 3 0 0 1 0 6h-2M9.500 3.500c-1.200 1.500 1.200 2 0 3.500M14.500 3.500c-1.200 1.500 1.200 2 0 3.500"/></svg><span>Fernlea Coffee</span></a>
+  <nav class="top__nav" aria-label="Main"><a href="#shop">Shop</a><a href="#subscriptions">Subscriptions</a><a href="#cafes">Cafes</a></nav>
+  <span class="ui-avatar ui-avatar--4" id="me" role="img" aria-label="Signed in as Nadia Rahman">NR</span>
+</header>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Your rewards</h1></div><div class="ui-pagehead__actions"><a class="ui-btn" href="#history"><i data-ui-icon="history"></i>Points history</a></div></header>
+  <div class="ui-stack ui-stack--lg" id="page"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="take" aria-labelledby="take-t">
+  <button class="ui-sheet__grip" type="button" aria-label="Pull down to close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="take-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><dl class="ui-dl"><dt>You have</dt><dd class="ui-num" id="t-have"></dd><dt>This costs</dt><dd class="ui-num" id="t-cost"></dd><dt>You keep</dt><dd class="ui-num"><b id="t-keep"></b></dd></dl><p class="ui-muted pretty">You get a code that works until 27 January. Change your mind before you use it, and the points come back.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="yes"></button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, fromIso, MONTHS } = ui.date;
+const say = (iso, year) => { const d = fromIso(iso); return `${d.getDate()} ${MONTHS[d.getMonth()]}${year ? ` ${d.getFullYear()}` : ''}`; };
+const num = (n) => Math.abs(n).toLocaleString('en-AU'), pts = (n) => `${num(n)} point${n === 1 ? '' : 's'}`;
+// Draw a part again and keep the focus on the same control
+function redraw(el, html) { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus({ preventScroll: true }); }
+const REWARDS = [
+  { id: 'off5', at: 100, name: '$5 off any order', note: 'Online or in a cafe', pic: 'note' },
+  { id: 'cup', at: 160, name: 'Free coffee and pastry', note: 'In any of our cafes', pic: 'cup' },
+  { id: 'bag', at: 250, name: 'Free 250 g bag of coffee', note: 'Any single origin or blend', pic: 'bag' },
+  { id: 'off25', at: 400, name: '$25 off any order', note: 'Online or in a cafe', pic: 'note' },
+  { id: 'class', at: 600, name: 'Brewing class for two', note: 'Saturdays, 90 minutes', pic: 'jug' }];
+const ART = {
+  bag: '<path d="M13 9h18l2 6v22a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V15z" fill="var(--surface)"/><path d="M12 15h20M13 9V6h18v3"/><path d="M17 22h10v8H17z" fill="color-mix(in oklab, var(--accent) 22%, var(--surface))"/>',
+  cup: '<path d="M8 18h22v9a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9z" fill="var(--surface)"/><path d="M30 20h3a4 4 0 0 1 0 9h-3.500M6 39h26M15 7c-2 2.500 2 4 0 6.500M23 7c-2 2.500 2 4 0 6.500"/><path d="M8 22h22" stroke="var(--accent)"/>',
+  note: '<path d="M6 13h32v5a4 4 0 0 0 0 8v5H6v-5a4 4 0 0 0 0-8z" fill="var(--surface)"/><path d="M27 14v3M27 21v3M27 28v3" /><path d="M18.500 18.500c-1-1.500-5.500-1.500-5.500 1s5.500 1.500 5.500 4-4.500 2.500-5.500 1M15.700 16.500v11" stroke="var(--accent)"/>',
+  jug: '<path d="M14 6h16l-6 13c6 2 9 6 9 11a7 7 0 0 1-7 7h-8a7 7 0 0 1-7-7c0-5 3-9 9-11z" fill="var(--surface)"/><path d="M12.500 28h19a14 14 0 0 1 .5 3 6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="color-mix(in oklab, var(--accent) 22%, var(--surface))" stroke="none"/><path d="M18 19h8"/>' };
+const pic = (kind) => `<span class="pic"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ART[kind]}</svg></span>`;
+
+const RATE = 1.25; // Silver earns 1.25 points for each dollar
+const START = { default: 340, new: 0, 'not-enough-yet': 70, 'all-rewards': 820, 'code-waiting': 90 };
+let have, soon, ending, ready, picked;
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; have = START[s] ?? 340; soon = s === 'default' ? 60 : 0; ending = s === 'default' ? 60 : 0;
+  ready = s === 'code-waiting' ? [{ ...REWARDS[2], code: 'FERN-7K2Q' }] : []; s === 'error' ? failed() : draw();
+});
+function failed() {
+  $('#page').innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Your points could not be loaded</p><p>They are safe. This is a problem on our side.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`;
+}
+function draw() {
+  const can = REWARDS.filter((r) => r.at <= have).reverse(), later = REWARDS.filter((r) => r.at > have), next = later[0], max = REWARDS.at(-1).at, at = (n) => Math.min(100, n / max * 100);
+  const gap = next ? next.at - have : 0;
+  const line = !next ? 'You have enough for every reward.' : !have ? `Your first order earns points. <b>${next.name}</b> costs ${num(next.at)}.`
+    : `<b>${num(gap)} to go</b> for ${next.name.replace('Free', 'a free').replace('Brewing', 'a brewing')}. ${soon >= gap ? `The ${num(soon)} points from order #5182 get you there on 5 January.` : `That is about $${Math.ceil(gap / RATE)} of shopping.`}`;
+  redraw($('#page'), `
+  <section class="now" aria-label="Your points"><p class="big" id="have">${num(have)} <small>${have === 1 ? 'point' : 'points'}</small></p><p class="now__next">${line}</p>
+    <div class="rail">${soon ? `<span class="rail__soon" style="width:${at(have + soon)}%"></span>` : ''}<span class="rail__fill" style="width:${at(have)}%"></span><ol aria-label="Rewards by points">
+      ${REWARDS.map((r) => `<li class="${r.at <= have ? 'is-got' : r === next ? `is-next${r.at < 200 ? ' is-low' : ''}` : ''}" style="left:${at(r.at)}%">${r.at <= have ? ui.icon('check', 'sm') : ''}<span>${num(r.at)}<span class="ui-sr"> points: ${r.name}</span></span></li>`).join('')}</ol></div>
+    ${ending ? `<p class="ui-row">${ui.icon('clock', 'sm')}<span>${pts(ending)} end on 31 January. Any reward uses the oldest points first.</span></p>` : ''}</section>
+  ${ready.length ? `<section class="ui-stack ui-stack--sm"><h2 id="ready-t" tabindex="-1">Ready to use</h2>${ready.map((r, i) => `<div class="ui-card ready"><div class="ready__in">${pic(r.pic)}<div><b>${r.name}</b><p class="code">${r.code}</p><p class="ui-small ui-muted">Until 27 January. Enter it at the checkout or show it in a cafe.</p></div><span class="ui-row ui-row--wrap"><button class="ui-btn" data-ui-copy="${r.code}">Copy code</button><button class="ui-btn ui-btn--ghost" id="back${i}" data-back="${i}">Give back</button></span></div></div>`).join('')}</section>` : ''}
+  ${can.length ? `<section><h2>You can take now</h2><ul class="gifts">${can.map((r) => `<li>${pic(r.pic)}<div><b>${r.name}</b><p>${r.note}<span class="only-s">${pts(r.at)}</span></p></div><span class="cost">${pts(r.at)}</span><button class="ui-btn" id="g-${r.id}" data-take="${r.id}" aria-label="Get ${r.name} for ${pts(r.at)}">Get it</button></li>`).join('')}</ul></section>` : ''}
+  ${later.length ? `<section><h2>${can.length ? 'Later' : 'What your points can become'}</h2><ul class="gifts">${later.map((r) => `<li>${pic(r.pic)}<div><b>${r.name}</b><p>${r.note}</p></div><span class="cost">${pts(r.at)}<br><span class="ui-small to-go">${have ? `${num(r.at - have)} to go` : ''}</span></span></li>`).join('')}</ul></section>` : ''}
+  <section class="ui-stack ui-stack--sm"><h2>How you earn</h2><dl class="earn"><div><dt>1.25 points for each $1</dt><dd>As a Silver member, online and in cafes</dd></div><div><dt>100 points for a friend</dt><dd>When they place their first order. <a class="ui-link" href="#invite">Invite someone</a></dd></div><div><dt>50 points on your birthday</dt><dd>They arrive that morning</dd></div></dl></section>`);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.take) { picked = REWARDS.find((r) => r.id === b.dataset.take); $('#take-t').textContent = picked.name; $('#t-have').textContent = pts(have); $('#t-cost').textContent = pts(picked.at); $('#t-keep').textContent = pts(have - picked.at); $('#yes').textContent = `Use ${pts(picked.at)}`; ui.open('take', b); }
+  if (b.id === 'yes') { have -= picked.at; ending = Math.max(0, ending - picked.at); ready.unshift({ ...picked, code: `FERN-${['7K2Q', '4MXD', '9TBW', '2HRC', '6PLN'][ready.length % 5]}` }); ui.close('take'); draw(); requestAnimationFrame(() => { $('#ready-t').focus(); $('#ready-t').scrollIntoView({ block: 'center' }); ui.settle($('#ready-t').parentElement); }); ui.say(`Your code is ready. You keep ${pts(have)}`); }
+  if (b.dataset.back) { const r = ready.splice(+b.dataset.back, 1)[0]; have += r.at; if (ui.state === 'default') ending = 60; draw(); $(`#g-${r.id}`).focus(); ui.toast(`${pts(r.at)} are back`, { kind: 'good' }); }
+  if (b.id === 'again') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { have = 340; soon = ending = 60; draw(); $('#have').setAttribute('tabindex', '-1'); $('#have').focus(); }, 700); }
+});
+</script>
+</body>
+</html>

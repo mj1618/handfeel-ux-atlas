@@ -91,7 +91,7 @@ One column. Side fields become buttons under the title, or plain text for people
 - [Task list with detail panel](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/list-with-detail-panel.md): The list stays on the left; the task you pick opens beside it, ready to edit.
 - Alternative to [Log time on a task](https://mj1618.github.io/handfeel-ui-library/index/types/time-tracking/log-time-on-a-task.md) in Time tracking and timesheets: Type "1h 30m" on the task itself and see what is left of the estimate.
 - Alternative to [Nested tasks (outline)](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/nested-subtasks.md): Tasks inside tasks: Tab moves one level in, Enter starts the next.
-- Alternative to [Task dependencies](https://mj1618.github.io/handfeel-ui-library/index/types/task-lists/what-waits-for-what.md): A map of which task waits for which, and the one that holds up the most.
+- Alternative to [Corrective action from a failed check](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/corrective-action.md) in Inspections and safety checklists: Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
 
 ## Tested by agents, not by people
 

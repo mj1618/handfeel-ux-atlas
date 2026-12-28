@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recurring meeting notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+.plain { list-style: none; padding: 0; }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 32px; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-segment { justify-self: start; }
+@media (max-width: 639px) { .ui-pagehead__actions:has(.ui-btn + .ui-btn) { flex-basis: 100%; } .ui-pagehead__title { flex-basis: 60%; } }
+.rm { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 48px; align-items: start; }
+.dates { position: sticky; top: 16px; display: grid; gap: 2px; }
+.op { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; gap: 0 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.op.is-done .grow > span:first-child { text-decoration: line-through; color: var(--text-muted); }
+.op small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.mt { padding-top: 24px; border-top: 1px solid var(--line); margin-top: 32px; scroll-margin-top: 16px; }
+.mt h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
+.mt h3 { font-size: var(--fs-14); font-weight: 600; margin-top: 16px; }
+.mt li { padding: 4px 0; overflow-wrap: anywhere; }
+.old summary { cursor: pointer; padding: 14px 0; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; list-style: none; border-top: 1px solid var(--line); }
+.old summary::-webkit-details-marker { display: none; }
+.old summary b { min-width: 100px; } .old summary:hover b { text-decoration: underline; }
+.old .in { padding: 0 0 20px; } .old h3 { font-size: var(--fs-14); margin-top: 12px; } .old li { padding: 4px 0; }
+@media (max-width: 859px) { .rm { display: block; } .dates { display: none; } }
+@media (max-width: 639px) { .op { grid-template-columns: 24px minmax(0, 1fr) auto; } .op .when { grid-column: 2; justify-self: start; margin-left: -10px; } .op > .last { grid-row: 1; grid-column: 3; } .old summary { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1040px">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Meetings</a></li><li aria-current="page">Every Monday, 10:00 am</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Customer portal, weekly</h1></div>
+    <div class="ui-pagehead__actions"><span class="ui-segment" id="show" role="group" aria-label="Show"><button aria-pressed="true" data-value="all">Notes</button><button aria-pressed="false" data-value="d">All decisions</button></span></div>
+    <div class="ui-pagehead__lead meta"><span>Priya, Malik, Ailsa and Tomás</span><span id="count"></span></div>
+  </header>
+  <div class="rm"><nav class="dates" id="dates" aria-label="Meetings by date"></nav><div id="view"></div></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="when" popover aria-label="New date"><div class="ui-stack"><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" data-day="2027-01-04">Next meeting, 4 Jan</button><button class="ui-btn ui-btn--sm" data-day="2027-01-11">The one after</button></div><div class="ui-cal" data-ui-calendar id="cal" data-min="2026-12-28"></div></div></div>
+<div class="ui-menu ui-menu--sheet" id="opmenu" popover><button class="ui-menu__item" data-a="talk"><i data-ui-icon="chat"></i><span>Put on today’s agenda</span></button><button class="ui-menu__item" data-a="origin"><i data-ui-icon="history"></i><span>Go to where it came up</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-a="drop"><i data-ui-icon="x"></i><span>Not needed any more</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Everybody in the meeting
+const PEOPLE = {
+  pr: { name: 'Priya Raghunathan', first: 'Priya', ini: 'PR', c: 5 },
+  mo: { name: 'Malik Osei', first: 'Malik', ini: 'MO', c: 2 },
+  am: { name: 'Ailsa McKinnon', first: 'Ailsa', ini: 'AM', c: 1 },
+  th: { name: 'Tomás Herrera-Villanueva', first: 'Tomás', ini: 'TH', c: 3 }
+};
+const avatar = (id, size = 'sm') => PEOPLE[id] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id].c}" aria-hidden="true">${PEOPLE[id].ini}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const day = (iso) => { const d = ui.date.fromIso(iso); return `${d.toLocaleDateString('en-AU', { weekday: 'short' })} ${d.getDate()} ${d.toLocaleDateString('en-AU', { month: 'short' }).slice(0, 3)}`; };
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// A date typed without a year is the next one, never one that is over
+const ahead = (text) => { const d = ui.date.parse(text); return d && d < ui.date.today() && !/\d{4}/.test(text) ? ui.date.addMonths(d, 12) : d; };
+const PAST = [
+  { d: '2026-12-21', dec: ['Prices are shown with tax on every page'], act: ['Send example files for the import, Tomás', 'Check the old portal for bookmarks, Malik'], note: ['Import tests failed on two of nine files', 'Price page text is nearly ready'] },
+  { d: '2026-12-14', dec: ['Twelve pilot customers, not twenty', 'Welcome emails come from Priya, not from “the team”'], act: ['Ask the agency for the final icons, Ailsa', 'Write the help page about signing in, Tomás'], note: ['Two pilot customers asked for a second login for their bookkeeper'] },
+  { d: '2026-12-07', dec: ['Customers sign in with a link by email. No passwords'], act: ['Set up the test system, Malik'], note: ['The agency starts on 9 December'] },
+  { d: '2026-11-30', dec: ['The portal replaces the old one. No running both for good'], act: ['Collect the ten most common support questions, Tomás'], note: ['First meeting of this group'] }
+];
+let open, gone, agenda, notes, show = 'all', pick, first;
+const reset = () => { first = false; gone = 0; notes = { note: ['Import still fails on big files, so 12 January is not safe'], d: ['Launch on Tuesday 19 January. No second change'], t: [] }; agenda = ['Launch date', 'Price page', 'Support hours after launch'];
+  open = [[1, 'Get the final icons from the agency', 'am', '2026-12-18', '2026-12-14', 2], [2, 'Write the help page about signing in', 'th', '2026-12-21', '2026-12-14', 2], [3, 'Send example files for the import', 'th', '2026-12-28', '2026-12-21', 1], [4, 'Check which old pages people have bookmarked', 'mo', '2027-01-08', '2026-12-21', 1]].map(([id, x, who, due, from, times]) => ({ id, x, who, due, from, times })); };
+const TODAY = '2026-12-28', short = (iso) => day(iso).replace(/^\w+ /, '');
+function draw() {
+  const left = open.filter((o) => !o.done).length;
+  $('#count').textContent = first ? 'First meeting' : `${PAST.length + 1} meetings since 30 November`;
+  $('#dates').innerHTML = `<ul class="ui-nav"><li><a class="ui-nav__item" href="#today" aria-current="true"><span>Today</span></a></li>${first ? '' : PAST.map((p) => `<li><a class="ui-nav__item" href="#m${p.d}"><span>${day(p.d)}</span></a></li>`).join('')}</ul>`;
+  if (show === 'd') { $('#view').innerHTML = `<section><div class="ui-control" style="max-width:360px;margin-bottom:8px">${ui.icon('search')}<input class="ui-input" type="search" id="q" aria-label="Find a decision" placeholder="Find a decision"></div><div id="decs"></div></section>`; decs(); return; }
+  $('#view').innerHTML = `${first ? '' : `<section aria-labelledby="oh"><div class="ui-heading"><h2 id="oh">Still open from before</h2><span class="ui-small ui-muted">${left ? `${left} open` : ''}</span></div>${open.length ? `<ul class="plain">${open.map(op).join('')}</ul>` : ''}${left ? '' : `<p class="ui-muted" style="padding:12px 0">Everything from earlier meetings is done.</p>`}</section>`}
+  <section class="mt" id="today" ${first ? 'style="margin-top:0;border-top:0;padding-top:0"' : ''}><h2>Today, 28 December</h2><h3>Agenda</h3><ol style="padding-left:20px" id="ag">${agenda.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>${[['note', 'Notes'], ['d', 'Decisions'], ['t', 'Action items']].map(([k, h]) => `<h3>${h}</h3><ul class="plain" data-list="${k}">${notes[k].map(li).join('')}</ul><form data-add="${k}"><input class="ui-input" autocomplete="off" aria-label="Add to ${h.toLowerCase()}" placeholder="${{ note: 'Write a note', d: 'What did you settle?', t: 'Malik send the test plan by fri' }[k]}"></form>`).join('')}</section>
+  ${first ? `<p class="ui-muted ui-small" style="margin-top:32px">Next Monday, what is still open from today stands at the top of this page.</p>` : `<section style="margin-top:40px"><div class="ui-heading" style="margin-bottom:8px"><h2>Earlier</h2></div>${PAST.map(old).join('')}</section>`}`;
+}
+const li = (x) => `<li>${typeof x === 'string' ? esc(x) : `${esc(x.x)} <span class="ui-small ui-muted">${PEOPLE[x.who]?.first ?? 'Nobody yet'}, ${x.due ? `by ${day(x.due)}` : 'no date'}</span>`}</li>`;
+function op(o) { const late = !o.done && o.due < TODAY; return `<li class="op${o.done ? ' is-done' : ''}" data-o="${o.id}"><input class="ui-check" type="checkbox" ${o.done ? 'checked' : ''} aria-label="Done: ${esc(o.x)}"><span class="grow"><span>${esc(o.x)}</span><small>${PEOPLE[o.who].name}. ${o.times > 1 ? `Open for ${o.times} meetings` : 'New last Monday'}</small></span><button class="ui-btn ui-btn--ghost when" data-ui-popover="when" data-when aria-label="Due ${day(o.due)}${late ? ', late' : ''}. Change the date">${late ? `<span class="ui-badge ui-badge--bad">Late, ${short(o.due)}</span>` : `<span>${o.due === TODAY ? 'Due today' : day(o.due)}</span>`}</button><button class="ui-btn ui-btn--ghost ui-btn--icon last" data-ui-menu="opmenu" data-ui-align="end" data-more aria-label="More for: ${esc(o.x)}">${ui.icon('more')}</button></li>`; }
+const old = (p) => `<details class="old" id="m${p.d}"><summary><b>${day(p.d)}</b><span class="ui-small ui-muted">${p.dec.length} ${p.dec.length === 1 ? 'decision' : 'decisions'}, ${p.act.length} action ${p.act.length === 1 ? 'item' : 'items'}</span></summary><div class="in">${[['Decisions', p.dec], ['Action items', p.act], ['Notes', p.note]].map(([h, a]) => `<h3>${h}</h3><ul class="plain">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div></details>`;
+function decs() { const q = $('#q').value.trim(), all = [[TODAY, notes.d], ...(first ? [] : PAST.map((p) => [p.d, p.dec]))].flatMap(([d, a]) => a.map((x) => [d, x])).filter(([, x]) => ui.matches(x, q)); $('#decs').innerHTML = all.length ? `<dl class="ui-dl ui-dl--rows ui-dl--start">${all.map(([d, x]) => `<div><dt>${d === TODAY ? 'Today' : day(d)}</dt><dd>${ui.mark(x, q)}</dd></div>`).join('')}</dl>` : `<p class="ui-muted" style="padding:16px 0">No decision with “${esc(q)}”.</p>`; }
+function jump(id) { const el = document.getElementById(id); if (!el) return; if (el.tagName === 'DETAILS') el.open = true; el.scrollIntoView({ block: 'start' }); (el.querySelector('summary') ?? el).focus?.(); }
+function setShow(v) { show = v; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); draw(); }
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('#dates a'); if (a) { e.preventDefault(); if (show !== 'all') setShow('all'); jump(a.hash.slice(1)); $$('#dates a').forEach((x) => x.toggleAttribute('aria-current', x.hash === a.hash)); $(`#dates a[href="${a.hash}"]`)?.setAttribute('aria-current', 'true'); return; }
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, row = b.closest('[data-o]'); if (row) pick = open.find((o) => o.id === +row.dataset.o);
+  if ('when' in d) queueMicrotask(() => $('#cal').uiSet(pick.due < TODAY ? '' : pick.due));
+  if (d.day) move(d.day);
+  if (d.a === 'talk') { agenda.push(pick.x); $('#ag').insertAdjacentHTML('beforeend', `<li>${esc(pick.x)}</li>`); ui.toast('Added to today’s agenda'); }
+  if (d.a === 'origin') setTimeout(() => jump(`m${pick.from}`));
+  if (d.a === 'drop') { const was = open; open = open.filter((o) => o !== pick); draw(); ui.toast('Closed as not needed. It stays in the notes of that day.', { action: 'Undo', onAction() { open = was; draw(); } }); }
+});
+function move(iso) { const o = pick, was = o.due; o.due = iso; ui.hide($('#when')); draw(); $(`[data-o="${o.id}"] [data-when]`)?.focus(); ui.toast(`New date: ${day(iso)}`, { action: 'Undo', onAction() { o.due = was; draw(); } }); }
+document.addEventListener('ui:change', (e) => { if (e.target.id === 'cal') move(e.detail.value); if (e.target.closest?.('#show')) { show = e.detail.value; draw(); } });
+document.addEventListener('change', (e) => { const row = e.target.closest('[data-o]'); if (row) { const o = open.find((x) => x.id === +row.dataset.o); o.done = e.target.checked; draw(); $(`[data-o="${o.id}"] input`).focus(); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'q') decs(); });
+document.addEventListener('submit', (e) => { const k = e.target.dataset.add; if (!k) return; e.preventDefault(); const f = e.target.querySelector('input'); let x = f.value.trim(); if (!x) return; if (k === 't') { const flat = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(), p = Object.entries(PEOPLE).find(([, q]) => flat(x).startsWith(`${flat(q.first)} `)); if (p) x = x.replace(/^\S+\s+(to |will )?/i, ''); const m = x.match(/\s+by\s+([^,]+)$/i), d = m && ahead(m[1]); if (d) x = x.slice(0, m.index); x = { x: x[0].toUpperCase() + x.slice(1), who: p?.[0], due: d ? ui.date.iso(d) : '' }; } notes[k].push(x); $(`[data-list="${k}"]`).insertAdjacentHTML('beforeend', li(x)); f.value = ''; ui.say('Added'); });
+document.addEventListener('ui:state', () => { reset(); show = 'all'; if (ui.state === 'first-meeting') { first = true; notes = { note: [], d: [], t: [] }; } if (ui.state === 'all-done') open = []; if (ui.state === 'all-decisions') return setShow('d'); draw(); });
+</script>
+</body>
+</html>

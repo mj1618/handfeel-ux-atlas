@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divider with a button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 1040px; }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > section { min-width: 0; }
+  .ui-card { padding: var(--sp-3) var(--sp-5); overflow-wrap: anywhere; } ul { margin: 0; padding: 0; list-style: none; }
+  .ev { display: flex; justify-content: space-between; gap: var(--sp-4); padding: 10px 0; } .ev > :first-child { min-width: 0; } .ev > :last-child { white-space: nowrap; color: var(--text-muted); } .ev:focus { outline: 0; } .ev:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .cut { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; } .cut::before, .cut::after { content: ""; flex: 1 1 16px; height: 1px; background: var(--line-press); }
+  .err { margin: 0; text-align: center; color: var(--bad); font-size: var(--fs-13); }
+  /* The line between two rows, with the button in the middle of it. */
+  .put { position: relative; height: 1px; background: var(--line-press); } .put button { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 50%; }
+  .put:last-child { background: none; height: 56px; } .put:last-child button { width: auto; height: auto; min-height: var(--h-md); padding: 0 12px; border-radius: var(--r-md); }
+  .ln { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: var(--sp-2); padding: 20px 0; } .total { display: flex; justify-content: space-between; padding: var(--sp-3) 0; font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .ui-card { padding-inline: var(--sp-4); } .ln { padding: 22px 0; } .put:not(:last-child) button { width: 32px; height: 32px; } .put:not(:last-child) button::after { content: ""; position: absolute; inset: -6px; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Divider with a button</h1>
+  <div class="forms">
+    <section><h2 class="cap">Shows what is hidden in between</h2><div class="ui-card"><ul id="log"></ul></div></section>
+    <section><h2 class="cap">Adds a row exactly here</h2><div class="ui-card"><div id="lines"></div><p class="total" style="margin:0"><span>Total</span><span class="ui-num" id="sum"></span></p></div></section>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), e = ui.escape;
+  const first = [['Imogen sent a reminder for INV-2051', 'Today']], last = [['First order, storage boxes', '18 Feb'], ['Customer added by Malik Osei', '3 Feb']];
+  const mid = [['Priya called about delivery', '21 Dec'], ['INV-2050 sent', '7 Dec'], ['Note added by Imogen', '1 Dec'], ['INV-2049 paid', '12 Nov'], ['Address changed to 18 Wharf Road', '5 Nov'], ['INV-2048 paid', '30 Oct'], ['Terms changed to 30 days', '19 Oct'], ['INV-2047 paid', '17 Oct'], ['INV-2046 paid', '4 Sep']];
+  let mode = ui.state === 'opened' ? 'open' : ui.state === 'loading' ? 'busy' : ui.state === 'failed' ? 'fail' : 'shut';
+  const ev = ([t, d], c = '') => `<li class="ev" ${c}><span>${e(t)}</span><span>${d}</span></li>`;
+  function log() {
+    $('log').innerHTML = first.map((x) => ev(x)).join('') + (mode === 'open' ? mid.map((x) => ev(x, 'tabindex="-1" data-mid')).join('') + '<li class="cut"><button class="ui-btn ui-btn--sm" id="less">Hide 9 updates</button></li>' : `<li><div class="cut"><button class="ui-btn ui-btn--sm" id="show" ${mode === 'busy' ? 'aria-busy="true"' : ''}>${mode === 'fail' ? 'Try again' : 'Show 9 updates'}</button></div>${mode === 'fail' ? '<p class="err" role="alert">Could not load 9 updates. Check your connection.</p>' : ''}</li>`) + last.map((x) => ev(x)).join('');
+  }
+  log();
+  $('log').addEventListener('click', (x) => {
+    const b = x.target.closest('button'); if (!b || b.getAttribute('aria-busy')) return;
+    if (b.id === 'less') { mode = 'shut'; log(); return $('show').focus(); }
+    b.setAttribute('aria-busy', 'true');
+    setTimeout(() => { mode = 'open'; log(); $('log').querySelector('[data-mid]').focus(); ui.say('9 updates shown'); }, 500);
+  });
+  let id = 0; const lines = [['Shelving, 4 bays', 1760], ['Delivery to Newcastle', 140], ['Assembly on site', 360]].map(([t, a]) => ({ id: id++, t, a }));
+  const put = (i, end) => { const d = document.createElement('div'); d.className = 'put'; d.innerHTML = `<button class="ui-btn" type="button" aria-label="${end ? 'Add line at the end' : `Add a line after ${e(lines[i - 1].t || 'the empty line')}`}">${ui.icon('plus', 'sm')}${end ? 'Add line' : ''}</button>`; d.firstChild.onclick = () => { const n = { id: id++, t: '', a: 0 }; lines.splice(i, 0, n); draw(); $(`t${n.id}`).focus(); ui.say('Empty line added'); }; return d; };
+  const total = () => { $('sum').textContent = ui.money(lines.reduce((s, l) => s + l.a, 0)); };
+  function draw() {
+    const box = $('lines'); box.textContent = '';
+    lines.forEach((l, i) => {
+      const r = document.createElement('div'); r.className = 'ln'; r.innerHTML = `<input class="ui-input" id="t${l.id}" aria-label="Description, line ${i + 1}" placeholder="Description" value="${e(l.t)}"><input class="ui-input ui-input--num" inputmode="decimal" aria-label="Amount, line ${i + 1}" value="${l.a ? ui.money(l.a, '') : ''}" placeholder="0.00">`;
+      r.firstChild.oninput = (x) => { l.t = x.target.value; }; r.lastChild.onchange = (x) => { l.a = parseFloat(x.target.value.replace(/[^\d.-]/g, '')) || 0; x.target.value = l.a ? ui.money(l.a, '') : ''; total(); };
+      r.onkeydown = (x) => { if (x.key === 'Escape' && !l.t && !l.a && lines.length > 1) { lines.splice(i, 1); draw(); $(`t${lines[Math.max(0, i - 1)].id}`).focus(); } };
+      box.append(r, put(i + 1, i === lines.length - 1));
+    }); total();
+  }
+  draw();
+</script>
+</body>
+</html>

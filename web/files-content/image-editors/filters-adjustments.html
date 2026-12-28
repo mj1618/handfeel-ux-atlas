@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filters and adjustments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); } .defs { position: absolute; }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) 304px; grid-template-areas: "top top" "stage side" "foot foot"; }
+  .ed__top { grid-area: top; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); } .ed__top > div { flex: 1; min-width: 0; } .ed__top h1 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; } .ed__top p { margin: 0; overflow-wrap: anywhere; }
+  .stage { grid-area: stage; min-width: 0; background: var(--surface-2); padding: 24px; display: grid; place-items: center; align-content: center; min-height: 500px; }
+  .side { grid-area: side; min-width: 0; border-left: 1px solid var(--line); padding: 20px; display: grid; gap: 24px; align-content: start; } .side h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: var(--fw-strong); margin: 0 0 8px; }
+  .ed__foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 var(--r-lg) var(--r-lg); } .ed__foot p { flex: 1 1 200px; margin: 0; min-width: 0; }
+  .pic { display: block; width: 100%; height: 100%; }
+  @media (max-width: 859px) { body { padding: 0; } .ed { border: 0; border-radius: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage" "side" "foot"; } .stage { min-height: 0; padding: 16px; } .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px; } .ed__foot { position: sticky; bottom: 0; z-index: 5; border-radius: 0; } .ed__foot p { flex-basis: 100%; } .ed__foot .ui-btn { flex: 1; } }
+  .photo { position: relative; width: min(100%, 640px); aspect-ratio: 4 / 3; touch-action: pan-y; overflow: hidden; border-radius: 4px; } .layer { position: absolute; inset: 0; } .tint { position: absolute; inset: 0; mix-blend-mode: soft-light; pointer-events: none; }
+  .split { position: absolute; top: 0; bottom: 0; width: 44px; margin-left: -22px; padding: 0; border: 0; background: none; cursor: ew-resize; touch-action: none; } .split::before { content: ""; position: absolute; inset: 0 auto 0 21px; width: 2px; background: var(--on-primary); box-shadow: 0 0 0 1px var(--scrim); } .split::after { content: ""; position: absolute; left: 6px; top: calc(50% - 16px); width: 32px; height: 32px; border-radius: 50%; background: var(--on-primary); border: 2px solid var(--primary); } .split:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .word { position: absolute; top: 12px; padding: 2px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: var(--lh-12); pointer-events: none; }
+  .under { width: min(100%, 640px); display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: 12px; }
+  .looks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; } .looks label { position: relative; display: grid; gap: 4px; font-size: var(--fs-12); line-height: var(--lh-12); text-align: center; cursor: pointer; } .looks input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; z-index: 1; } .looks .thumb { position: relative; aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden; } .looks label:has(:checked) .thumb { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .looks label:has(:checked) { font-weight: var(--fw-strong); } .looks label:has(:focus-visible) .thumb { outline: 3px solid var(--accent); outline-offset: 5px; }
+  .sliders { display: grid; gap: 14px; } .side .ui-heading { margin: 0; } .side .ui-heading h2 { margin: 0; }
+  @media (max-width: 859px) { .stage { position: sticky; top: 0; z-index: 4; padding: 0 0 8px; } .photo { border-radius: 0; width: min(100%, 46vh); } .under { padding: 0 16px; margin-top: 8px; } .looks { display: flex; overflow-x: auto; margin: 0 -16px; padding: 6px 16px 8px; gap: 12px; } .looks label { flex: 0 0 64px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><div><h1>Light and colour</h1><p class="ui-small ui-muted">table-lamp.jpg, 4,000 × 3,000 pixels</p></div>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button></header>
+  <section class="stage" aria-label="Photo">
+    <div class="photo" id="photo"></div>
+    <div class="under"><button class="ui-btn ui-btn--toggle" id="both" type="button" data-ui-press aria-pressed="false">Before and after</button><button class="ui-btn" id="auto" type="button"><i data-ui-icon="sparkle"></i>Fix automatically</button></div>
+  </section>
+  <section class="side" aria-label="Tools">
+    <fieldset class="ui-choices" style="display:block"><legend style="margin-bottom:8px">Filter</legend><div class="looks" id="looks"></div></fieldset>
+    <div class="sliders" id="sliders"></div>
+  </section>
+  <footer class="ed__foot"><p class="ui-small ui-muted" id="note">The original stays, so you can come back and change this.</p><button class="ui-btn" id="reset" type="button">Back to original</button><button class="ui-btn ui-btn--primary" id="save" type="button">Save photo</button></footer>
+</main>
+<script>
+/* The drawn sample photo, 1200 by 900 units for 4000 by 3000 pixels. A photo keeps its colours in every theme, so they do not come from the theme. */
+const C = { wall: [222, 214, 200], wall2: [190, 180, 164], sun: [255, 246, 224], table: [186, 138, 92], table2: [150, 104, 64], grain: [132, 88, 52], lamp: [38, 92, 104], stem: [178, 140, 74], stem2: [120, 90, 42], card: [202, 162, 114], card2: [170, 128, 82], card3: [220, 184, 138], tape: [228, 212, 180], paper: [250, 249, 246], ink: [40, 38, 36], shade: [60, 40, 24], glow: [255, 226, 160] };
+const tone = (v) => `rgb(${v})`, of = (k) => tone(C[k]);
+document.body.insertAdjacentHTML('afterbegin', `<svg class="defs" width="0" height="0" aria-hidden="true"><defs>
+<linearGradient id="g-wall" x1="0" x2="1" y2=".6"><stop offset="0" stop-color="${of('sun')}" stop-opacity=".55"/><stop offset="1" stop-color="${of('wall2')}" stop-opacity=".55"/></linearGradient>
+<linearGradient id="g-table" x2="0" y2="1"><stop offset="0" stop-color="${of('table')}"/><stop offset="1" stop-color="${of('table2')}"/></linearGradient>
+<linearGradient id="g-round" x2="1"><stop offset="0" stop-color="${of('paper')}" stop-opacity=".28"/><stop offset=".35" stop-color="${of('paper')}" stop-opacity=".06"/><stop offset="1" stop-color="${of('ink')}" stop-opacity=".42"/></linearGradient>
+<linearGradient id="g-stem" x2="1"><stop offset="0" stop-color="${of('stem')}"/><stop offset=".3" stop-color="${of('glow')}"/><stop offset="1" stop-color="${of('stem2')}"/></linearGradient>
+<g id="ph-bg"><path d="M-80-80h1360v730H-80z" style="fill:var(--ph-wall, ${of('wall')})"/><path d="M-80-80h1360v730H-80z" fill="url(#g-wall)"/><path d="M620-80h190L560 650H370zM860-80h150L760 650H610z" fill="${of('sun')}" opacity=".42"/><path d="M-80 645h1360v340H-80z" fill="url(#g-table)"/><path d="M-80 645h1360v7H-80z" fill="${of('sun')}" opacity=".35"/><path d="M-80 700q500 14 1360-4M-80 772q640-16 1360 10M-80 850q420 16 1360-6" fill="none" stroke="${of('grain')}" stroke-width="3" opacity=".35"/></g>
+<g id="ph-box"><ellipse cx="970" cy="772" rx="205" ry="20" fill="${of('shade')}" opacity=".38"/><path d="M790 500h340v270H790z" fill="${of('card')}"/><path d="M790 500l44-46h252l44 46z" fill="${of('card3')}"/><path d="M930 454h60l6 46v270h-72V500z" fill="${of('tape')}" opacity=".75"/><path d="M1092 500h38v270h-38z" fill="${of('card2')}" opacity=".55"/><path d="M818 560h196v132H818z" fill="${of('paper')}"/><g fill="${of('ink')}" font-family="Arial, sans-serif" font-size="19"><text x="830" y="586" font-weight="700">Imogen Hart</text><text x="830" y="610">14 Station Street</text><text x="830" y="633">Tel. 555 0148</text><path d="M830 648h5v32h-5zM839 648h2v32h-2zM846 648h7v32h-7zM858 648h3v32h-3zM866 648h8v32h-8zM879 648h2v32h-2zM886 648h5v32h-5zM896 648h8v32h-8zM910 648h3v32h-3zM918 648h6v32h-6zM930 648h2v32h-2zM937 648h7v32h-7z"/></g></g>
+<g id="ph-lamp-shadow"><ellipse cx="452" cy="756" rx="150" ry="17" fill="${of('shade')}" opacity=".45"/></g>
+<g id="ph-lamp"><path d="M424 420h14v310h-14z" fill="url(#g-stem)"/><circle cx="431" cy="560" r="17" fill="url(#g-stem)"/><path d="M330 742q0-34 101-36 101 2 101 36v10q-101 16-202 0z" style="fill:var(--ph-lamp, ${of('lamp')})"/><path d="M330 742q0-34 101-36 101 2 101 36v10q-101 16-202 0z" fill="url(#g-round)"/><path d="M352 196h158l66 228q-145 22-290 0z" style="fill:var(--ph-lamp, ${of('lamp')})"/><path d="M352 196h158l66 228q-145 22-290 0z" fill="url(#g-round)"/><path d="M286 424q145 22 290 0l-3-12q-142 20-284 0z" fill="${of('glow')}" opacity=".9"/><path d="M352 196h158l2 9H350z" fill="${of('glow')}" opacity=".6"/><path d="M478 716l22 12-12 5 20 9" fill="none" stroke="${of('paper')}" stroke-width="4"/></g>
+</defs></svg>`);
+/** The whole photo. The camera was held a little crooked: tilt puts that in. */
+const scene = ({ box = true, tilt = -2.4, style = '' } = {}) => `<g style="${style}" transform="rotate(${tilt} 600 450) scale(1.05) translate(-28 -22)"><use href="#ph-bg"/>${box ? '<use href="#ph-box"/>' : ''}<use href="#ph-lamp-shadow"/><use href="#ph-lamp"/></g>`;
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n)), fmt = (n) => Math.round(n).toLocaleString('en');
+/** Undo and redo for the whole edit. `get` returns the state, `set` puts one back and draws it. */
+const steps = { past: [], next: [], get: null, set: null, start: '',
+  begin(get, set) { this.get = () => JSON.stringify(get()); this.set = (s) => { set(JSON.parse(s)); this.show(); }; this.last = this.start = this.get(); this.show(); },
+  mark() { const now = this.get(); if (now === this.last) return; this.past.push(this.last); this.next = []; this.last = now; this.show(); },
+  go(from, to, word) { if (!from.length) return; to.push(this.last); this.last = from.pop(); this.set(this.last); ui.say(word); },
+  undo() { this.go(this.past, this.next, 'Undone'); }, redo() { this.go(this.next, this.past, 'Done again'); },
+  reset() { if (this.last === this.start) return; this.past.push(this.last); this.next = []; this.last = this.start; this.set(this.last); },
+  show() { for (const [id, off] of [['undo', !this.past.length], ['redo', !this.next.length], ['reset', this.last === this.start]]) { const b = document.getElementById(id); if (b) { const had = document.activeElement === b; b.disabled = off; if (off && had) $('.stage [tabindex="0"], .stage button')?.focus(); } } } };
+$('#undo')?.addEventListener('click', () => steps.undo()); $('#redo')?.addEventListener('click', () => steps.redo()); $('#reset')?.addEventListener('click', () => { steps.reset(); ui.toast('Back to the original', { action: 'Undo', onAction: () => steps.undo() }); });
+addEventListener('keydown', (e) => { if (e.target.matches('textarea, input:not([type=range]):not([type=radio]):not([type=checkbox])')) return; if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); steps.redo(); } else if (ui.isKey(e, 'mod+z')) { e.preventDefault(); steps.undo(); } });
+/** Drag with mouse, pen or finger. `move` gets the way from the start, in pixels of the screen. */
+function dragging(el, start, move, end) { el.addEventListener('pointerdown', (e) => { if (e.button) return; const go = start(e); if (go === false) return; e.preventDefault(); el.setPointerCapture(e.pointerId); const x = e.clientX, y = e.clientY;
+  const m = (ev) => move(ev.clientX - x, ev.clientY - y, ev), u = (ev) => { el.removeEventListener('pointermove', m); el.removeEventListener('pointerup', u); el.removeEventListener('pointercancel', u); end?.(ev); };
+  el.addEventListener('pointermove', m); el.addEventListener('pointerup', u); el.addEventListener('pointercancel', u); }); }
+const SLIDERS = [['light', 'Brightness'], ['contrast', 'Contrast'], ['colour', 'Colour'], ['warm', 'Warmth']];
+const LOOKS = [['none', 'None', [0, 0, 0, 0]], ['bright', 'Bright', [24, 4, 6, 0]], ['warm', 'Warm', [10, 4, 8, 45]], ['cool', 'Cool', [12, 6, -6, -45]], ['vivid', 'Vivid', [10, 18, 40, 6]], ['soft', 'Soft', [20, -22, -14, 10]], ['faded', 'Faded', [18, -28, -40, 16]], ['mono', 'Black and white', [16, 14, -100, 0]]];
+const ZERO = { light: 0, contrast: 0, colour: 0, warm: 0 }; const setOf = ([light, contrast, colour, warm]) => ({ light, contrast, colour, warm });
+let s = { look: 'none', ...ZERO }, both = false, at = 50;
+/** This photo was taken too dark: the base value stands for that. */
+const css = (v) => `filter:brightness(${(0.72 * (1 + v.light / 60)).toFixed(3)}) contrast(${(1 + v.contrast / 100).toFixed(2)}) saturate(${(1 + v.colour / 100).toFixed(2)})`;
+const tint = (w) => (w ? `<div class="tint" style="background:${w > 0 ? 'var(--ph-warm)' : 'var(--ph-cool)'};opacity:${(Math.abs(w) / 110).toFixed(2)}"></div>` : '');
+document.documentElement.style.setProperty('--ph-warm', `rgb(${[255, 150, 30]})`); document.documentElement.style.setProperty('--ph-cool', `rgb(${[40, 120, 255]})`);
+const pic = (label, vb = '0 0 1200 900') => `<svg class="pic" viewBox="${vb}" preserveAspectRatio="xMidYMid slice" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}>${scene({ tilt: 0 })}</svg>`;
+$('#photo').innerHTML = `<div class="layer" id="after"><div class="layer" id="lit">${pic('Table lamp with the changes')}</div><div id="tint"></div></div><div class="layer" id="before" style="${css(ZERO)}" hidden>${pic('')}</div><span class="word" style="left:12px" data-both hidden>Before</span><span class="word" style="right:12px" data-both hidden>After</span><button class="split" id="split" type="button" role="slider" aria-label="Line between before and after" aria-valuemin="0" aria-valuemax="100" data-both hidden></button>`;
+$('#looks').innerHTML = LOOKS.map(([id, n, v]) => { const o = setOf(v); return `<label><input type="radio" name="look" value="${id}"><span class="thumb"><span class="layer" style="${css(o)}">${pic('', '160 130 560 560')}</span>${tint(o.warm)}</span><span>${n}</span></label>`; }).join('');
+$('#sliders').innerHTML = SLIDERS.map(([id, n]) => `<div class="ui-field"><label class="ui-label" for="r-${id}">${n} <output class="ui-label__hint ui-num" id="o-${id}"></output></label><input class="ui-range" type="range" id="r-${id}" data-s="${id}" min="-100" max="100"></div>`).join('');
+const sign = (n) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
+function draw() { $('#lit').style.cssText = css(s); $('#tint').innerHTML = tint(s.warm); const l = $(`#looks input[value="${s.look}"]`); if (l) l.checked = true; else $$('#looks input').forEach((i) => { i.checked = false; });
+  for (const [id] of SLIDERS) { $(`#r-${id}`).value = s[id]; $(`#o-${id}`).textContent = sign(s[id]); }
+  for (const e of $$('[data-both]')) e.hidden = !both; $('#before').hidden = !both; $('#before').style.clipPath = `inset(0 ${100 - at}% 0 0)`; $('#split').style.left = `${at}%`; $('#split').setAttribute('aria-valuenow', Math.round(at)); $('#both').setAttribute('aria-pressed', both); }
+const touch = () => { steps.mark(); saved(false); };
+$('#looks').onchange = (e) => { s = { look: e.target.value, ...setOf(LOOKS.find((x) => x[0] === e.target.value)[2]) }; draw(); touch(); };
+$('#sliders').addEventListener('input', (e) => { const n = +e.target.value; s[e.target.dataset.s] = Math.abs(n) < 3 ? 0 : n; const same = LOOKS.find(([, , v]) => SLIDERS.every(([k], i) => s[k] === v[i])); s.look = same ? same[0] : ''; draw(); });
+$('#sliders').addEventListener('change', touch); $('#sliders').addEventListener('dblclick', (e) => { const k = e.target.dataset.s; if (k) { s[k] = 0; draw(); touch(); } });
+$('#auto').onclick = () => { s = { look: '', light: 22, contrast: 8, colour: 6, warm: -8 }; draw(); touch(); ui.toast('Made brighter, and the white a little cooler', { action: 'Undo', onAction: () => steps.undo() }); };
+$('#both').addEventListener('click', () => setTimeout(() => { both = $('#both').ariaPressed === 'true'; draw(); if (both) $('#split').focus({ focusVisible: false }); }));
+let from; dragging($('#split'), () => { from = at; }, (dx) => { at = clamp(from + (dx / $('#photo').clientWidth) * 100, 0, 100); draw(); });
+$('#split').addEventListener('keydown', (e) => { const d = { ArrowLeft: -5, ArrowRight: 5, Home: -100, End: 100 }[e.key]; if (!d) return; e.preventDefault(); at = clamp(at + d, 0, 100); draw(); });
+function saved(on) { $('#save').innerHTML = on ? `${ui.icon('check')}Saved` : 'Save photo'; $('#save').classList.toggle('ui-btn--done', on); $('#save').classList.toggle('ui-btn--primary', !on); on ? $('#save').setAttribute('aria-disabled', 'true') : $('#save').removeAttribute('aria-disabled'); $('#note').textContent = on ? 'Saved. The shop shows this version now.' : 'The original stays, so you can come back and change this.'; }
+$('#save').onclick = () => { if ($('#save').ariaDisabled !== 'true') { saved(true); ui.say('Saved'); } };
+steps.begin(() => s, (x) => { s = x; saved(false); draw(); });
+document.addEventListener('ui:state', () => { if (ui.state === 'default') { s = { look: 'bright', ...setOf(LOOKS[1][2]) }; both = true; } if (ui.state === 'mono') s = { look: 'mono', ...setOf(LOOKS[7][2]) }; draw(); steps.mark(); if (ui.state === 'saved') { s = { look: 'warm', ...setOf(LOOKS[2][2]) }; draw(); steps.mark(); saved(true); } });
+draw();
+</script>
+</body>
+</html>

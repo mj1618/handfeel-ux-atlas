@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payout schedule settings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-8); align-items: start; }
+.sub { padding: var(--sp-1) 0 var(--sp-2) 28px; }
+.side { position: sticky; top: var(--sp-6); background: var(--surface-2); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.side ol { list-style: none; margin: 0; padding: 0; display: grid; }
+.side li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.side li small { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); }
+.side li.moved b { background: var(--wash-accent); border-radius: var(--r-sm); }
+.short { max-width: 220px; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: var(--sp-6); } .side { position: static; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow" style="max-width:960px">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Payout schedule</h1></div><p class="ui-pagehead__lead">When we send your money to Business account ending 4471.</p></header>
+  <div id="locked" style="display:contents"></div>
+  <form class="ui-stack ui-stack--lg" id="form" data-ui-dirty="bar">
+    <div class="grid"><div class="ui-stack ui-stack--lg">
+      <fieldset class="ui-choices" id="how"><legend>How often</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="day"><span class="ui-choice__text"><span>Every working day</span><span class="ui-small ui-muted">Many small amounts on your bank statement</span></span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="week" checked><span>Every week</span></label>
+        <div class="sub" data-for="week"><span class="ui-select short"><select id="wd" aria-label="Day of the week"><option value="1" selected>On Monday</option><option value="2">On Tuesday</option><option value="3">On Wednesday</option><option value="4">On Thursday</option><option value="5">On Friday</option></select></span></div>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="month"><span>Every month</span></label>
+        <div class="sub" data-for="month" hidden><span class="ui-select short"><select id="md" aria-label="Day of the month"><option value="1">On the 1st</option><option value="15">On the 15th</option><option value="28">On the 28th</option><option value="31">On the last day</option></select></span></div>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="hand"><span class="ui-choice__text"><span>Only when I ask</span><span class="ui-small ui-muted">Money waits here until you press Withdraw, 90 days at most</span></span></label>
+      </fieldset>
+      <div class="ui-field short"><label class="ui-label" for="min">Smallest payout</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="min" inputmode="decimal" value="0.00" aria-describedby="mh me"></div>
+        <p class="ui-error" id="me" hidden><i data-ui-icon="alert sm"></i><span>Use an amount from 0 to 10,000</span></p></div>
+      <p class="ui-help" id="mh" style="margin-top:calc(var(--sp-4) * -1)">If less than this is ready, it waits for the next date.</p>
+    </div>
+    <aside class="side" aria-labelledby="nh"><h2 id="nh" style="font-size:var(--fs-16);margin:0">Your next three payouts</h2><ol id="next" aria-live="polite"></ol><p class="ui-small ui-muted" id="foot"></p></aside></div>
+    <div class="ui-savebar" id="bar" hidden><p>Not saved yet</p><button class="ui-btn" type="reset">Discard</button><button class="ui-btn ui-btn--primary">Save schedule</button></div>
+  </form>
+</main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, S = ui.state, m = ui.money;
+const HOL = { '2027-01-01': 'New Year', '2027-01-26': 'Australia Day', '2027-03-26': 'Good Friday', '2027-03-29': 'Easter Monday' };
+const off = d => d.getDay() % 6 === 0 || HOL[D.iso(d)];
+const onward = d => { while (off(d)) d = D.addDays(d, 1); return d; };
+const arrive = d => { let n = 2; while (n) { d = D.addDays(d, 1); if (!off(d)) n--; } return d; };
+const txt = d => D.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + D.MONTHS[d.getMonth()].slice(0, 3);
+const how = () => $('how').querySelector('input:checked').value;
+const start = D.today(), PER_DAY = 740, START = 1940;
+let before = [];
+function dates() {
+  const r = how(), out = []; let min = +$('min').value.replace(/[$,\s]/g, ''); if (!(min >= 0 && min <= 10000)) min = 0;
+  let last = start, sent = 0, skipped = 0;
+  for (let i = 1; i < 400 && out.length < 3; i++) {
+    const d = D.addDays(start, i); let is = false;
+    if (r === 'day') is = !off(d);
+    if (r === 'week') is = d.getDay() === +$('wd').value;
+    if (r === 'month') { const end = D.addDays(D.addMonths(new Date(d.getFullYear(), d.getMonth(), 1), 1), -1).getDate(); is = d.getDate() === Math.min(+$('md').value, end); }
+    if (!is) continue;
+    const amt = START + PER_DAY * (i - 1) - sent;
+    if (amt < min) { skipped++; continue; }
+    const real = onward(d);
+    out.push({ d: real, moved: +real !== +d ? HOL[D.iso(d)] || 'a weekend' : '', amt, skipped }); sent += amt; skipped = 0;
+  }
+  return out;
+}
+function draw() {
+  document.querySelectorAll('[data-for]').forEach(e => e.hidden = e.dataset.for !== how());
+  $('min').closest('.ui-field').hidden = $('mh').hidden = how() === 'hand';
+  if (how() === 'hand') { $('next').innerHTML = '<li><span>No dates. You press Withdraw when you want the money.</span></li>'; $('foot').textContent = 'Money that has waited 90 days is sent by itself, because we may not keep it longer.'; before = []; return; }
+  const list = dates();
+  $('next').innerHTML = list.map((x, i) => `<li class="${before[i] && before[i] !== D.iso(x.d) ? 'moved' : ''}"><b>${txt(x.d)}</b><span class="ui-num">about ${m(Math.round(x.amt / 10) * 10).replace('.00', '')}</span><small>In your bank ${txt(arrive(x.d))}.${x.moved ? ` Moved from ${x.moved === 'a weekend' ? 'the weekend' : 'the ' + x.moved + ' holiday'}.` : ''}${x.skipped ? ` ${x.skipped === 1 ? 'One date' : x.skipped + ' dates'} skipped, not enough yet.` : ''}</small></li>`).join('');
+  before = list.map(x => D.iso(x.d));
+  $('foot').textContent = 'Amounts are a guess from your last 12 weeks.';
+}
+const minBad = () => { const t = $('min').value.replace(/[$,\s]/g, ''), bad = !/^\d+(\.\d{0,2})?$/.test(t) || +t > 10000; $('me').hidden = !bad; $('min').setAttribute('aria-invalid', bad); return bad; };
+$('min').addEventListener('change', () => { if (!minBad()) ui.write($('min'), m(+$('min').value.replace(/[$,\s]/g, ''), '')); draw(); });
+$('min').addEventListener('input', draw);
+$('form').addEventListener('change', e => { if (e.target.id !== 'min') draw(); });
+$('form').addEventListener('reset', () => setTimeout(() => { minBad(); draw(); }));
+$('form').addEventListener('submit', e => { if (minBad()) { e.preventDefault(); e.stopImmediatePropagation(); $('min').focus(); return; } e.preventDefault(); const l = how() === 'hand' ? null : dates()[0]; ui.toast(l ? `Saved. Next payout ${txt(l.d)}` : 'Saved. Money waits until you ask for it', { kind: 'good' }); }, true);
+if (S === 'daily-with-minimum') { document.querySelector('[value=day]').checked = true; $('min').value = '2,500.00'; }
+if (S === 'monthly') document.querySelector('[value=month]').checked = true;
+if (S === 'by-hand') document.querySelector('[value=hand]').checked = true;
+if (S === 'no-permission') { $('form').querySelectorAll('input,select').forEach(e => e.disabled = true); $('locked').innerHTML = `<div class="ui-alert">${ui.icon('lock')}<div class="ui-alert__body"><p>Only the owner can change this. Ask Imogen Kerr.</p></div></div>`; }
+draw();
+</script>
+</body>
+</html>

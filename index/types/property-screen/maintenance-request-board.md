@@ -97,6 +97,7 @@ One column at a time under four tabs with counts: New, Owner, Booked, Done. A fi
 - [Staff day timeline](https://mj1618.github.io/handfeel-ui-library/index/types/team-schedulers/people-across-the-day.md) in Team and resource planners: A row per person, hours across, and waiting jobs on top. Choose a job and every gap it fits lights up.
 - [Dispatch board with map](https://mj1618.github.io/handfeel-ui-library/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 - [Property list with detail](https://mj1618.github.io/handfeel-ui-library/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
+- Alternative to [Corrective action from a failed check](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/corrective-action.md) in Inspections and safety checklists: Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
 
 ## Tested by agents, not by people
 

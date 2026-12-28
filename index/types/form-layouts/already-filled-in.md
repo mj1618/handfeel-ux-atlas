@@ -92,7 +92,7 @@ The same single column. Questions keep the quote above the answer. In the folded
 - [Single-column form](https://mj1618.github.io/handfeel-ui-library/index/types/form-layouts/one-column.md): All fields stand one below the other, with the button at the end.
 - Alternative to [Review and submit step](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms/check-then-send.md) in Multi-step forms: All answers on one page, each with a Change button, before you send.
 - Alternative to [Bulk upload sorted into a checklist](https://mj1618.github.io/handfeel-ui-library/index/types/uploads/bulk-upload-sorted-into-checklist.md) in File uploads: Drop all papers at once; each goes to its place on the list, and a doubtful one asks.
-- Alternative to [Pre-visit check-in form](https://mj1618.github.io/handfeel-ui-library/index/types/health-screen/pre-visit-check-in.md) in Health app screens: Before the visit, patients confirm or correct what the clinic knows, one part at a time.
+- Alternative to [Check typed details first](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/details-first-check.md) in Identity verification (ID and selfie): Type name, birth date and address. An ID is asked for only if records do not agree.
 
 ## Tested by agents, not by people
 

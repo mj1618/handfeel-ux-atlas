@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd Drawer: a museum of ordinary things</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Scissors, paste and four printed papers. Objects are drawn in grey, printed as a halftone and cut out with a white edge. */
+  :root { color-scheme: light; --ground: #d3d4cd; --blue: #1f3fc6; --yellow: #f7c61d; --red: #c2231a; --ink: #151318; --paper: #f7f2e6; --edge: clamp(18px, 4.2vw, 80px);
+    --slab: Rockwell, "Rockwell Nova", Superclarendon, "Roboto Slab", "Bookman Old Style", "URW Bookman", "DejaVu Serif", serif; --didot: Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", "Times New Roman", "Liberation Serif", serif; --block: Impact, Haettenschweiler, "Anton", "Arial Narrow Bold", "League Gothic", "DejaVu Sans Condensed", sans-serif; --type: "American Typewriter", "Courier New", "Nimbus Mono PS", "DejaVu Sans Mono", monospace; }
+  html { background: var(--blue); } body { margin: 0; background: var(--ground); color: var(--ink); font: 400 19px/28px var(--slab); overflow-x: clip; }
+  h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } ul { list-style: none; } a { color: inherit; } button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; } .skip { position: absolute; left: 12px; top: -80px; background: var(--ink); color: var(--paper); padding: 12px 18px; z-index: 20; } .skip:focus { top: 12px; }
+  .hero { position: relative; min-height: max(780px, 100svh); overflow: clip; display: flex; flex-direction: column; }
+  header { position: relative; z-index: 6; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--edge) 0; }
+  .logo { font: 400 30px/44px var(--block); text-transform: uppercase; text-decoration: none; letter-spacing: .01em; } .logo span { background: var(--ink); color: var(--paper); padding: 3px 9px 4px; display: inline-block; line-height: 30px; } .logo span + span { background: none; color: var(--ink); padding-left: 7px; }
+  nav { display: flex; gap: 8px; font-size: 17px; } nav a { background: var(--paper); text-decoration: none; padding: 8px 14px; } nav a:hover { background: var(--yellow); }
+
+  /* the halftone: grey art + dot screen at half strength, then hard contrast */
+  .cut { position: absolute; display: block; filter: drop-shadow(1px 1px 0 rgb(0 0 0 / .28)) drop-shadow(3px 6px 5px rgb(10 8 20 / .3)); transform: rotate(var(--r, 0deg)); }
+  .clip { display: block; position: relative; overflow: hidden; background: #fff; isolation: isolate; } .tone { display: block; position: relative; overflow: hidden; background: #fff; filter: contrast(9); } .tone svg { display: block; width: 100%; height: auto; }
+  .tone::after { content: ""; position: absolute; inset: -45%; background: radial-gradient(circle closest-side, #000, #fff) 0 0 / var(--dot, 4.500px) var(--dot, 4.500px); opacity: .5; transform: rotate(38deg); }
+  .clip::before, .clip::after { content: ""; position: absolute; inset: 0; z-index: 2; mix-blend-mode: multiply; background: var(--tint, var(--paper)); } .clip::after { mix-blend-mode: lighten; background: var(--press, var(--ink)); }
+
+  .art { position: absolute; z-index: 1; left: 69.500%; bottom: 0; width: clamp(500px, min(47vw, (100svh - 100px) * .8), 780px); aspect-ratio: 600 / 740; transform: translateX(-50%); } 
+  .sheet, .sheet i { position: absolute; } .sheet { left: -4%; top: -16%; width: 118%; height: 126%; filter: drop-shadow(0 3px 7px rgb(10 8 20 / .28)); transform: rotate(-2deg); } .sheet i { inset: 0; background: #fbf9f3; clip-path: polygon(0.0% 0.4%,3.8% 0.9%,7.7% 0.6%,11.5% 1.0%,15.4% 1.0%,19.2% 0.1%,23.1% 0.0%,26.9% 1.3%,30.8% 0.4%,34.6% 0.4%,38.5% 1.6%,42.3% 0.8%,46.2% 1.3%,50.0% 0.8%,53.8% 1.0%,57.7% 0.2%,61.5% 1.0%,65.4% 1.4%,69.2% 0.8%,73.1% 1.2%,76.9% 1.1%,80.8% 0.1%,84.6% 1.2%,88.5% 0.9%,92.3% 0.5%,96.2% 0.0%,99.0% 0.0%,99.5% 3.8%,99.2% 7.7%,99.0% 11.5%,99.2% 15.4%,99.0% 19.2%,99.6% 23.1%,99.1% 26.9%,99.5% 30.8%,99.0% 34.6%,99.0% 38.5%,99.9% 42.3%,99.8% 46.2%,99.8% 50.0%,98.9% 53.8%,99.5% 57.7%,99.3% 61.5%,99.7% 65.4%,99.4% 69.2%,99.6% 73.1%,99.6% 76.9%,99.3% 80.8%,99.3% 84.6%,99.0% 88.5%,99.2% 92.3%,99.0% 96.2%,100.0% 98.6%,96.2% 98.4%,92.3% 98.9%,88.5% 99.7%,84.6% 98.6%,80.8% 98.5%,76.9% 98.6%,73.1% 99.1%,69.2% 98.9%,65.4% 99.7%,61.5% 98.7%,57.7% 99.1%,53.8% 99.5%,50.0% 99.9%,46.2% 98.6%,42.3% 98.4%,38.5% 99.9%,34.6% 98.7%,30.8% 99.3%,26.9% 99.8%,23.1% 99.5%,19.2% 98.8%,15.4% 98.6%,11.5% 99.9%,7.7% 99.0%,3.8% 99.9%,0.8% 100.0%,0.4% 96.2%,1.0% 92.3%,1.1% 88.5%,0.6% 84.6%,1.1% 80.8%,0.3% 76.9%,0.1% 73.1%,0.7% 69.2%,0.0% 65.4%,0.2% 61.5%,0.5% 57.7%,0.7% 53.8%,0.2% 50.0%,0.0% 46.2%,1.0% 42.3%,0.4% 38.5%,1.1% 34.6%,1.0% 30.8%,0.4% 26.9%,0.5% 23.1%,0.6% 19.2%,0.7% 15.4%,0.7% 11.5%,0.6% 7.7%,0.7% 3.8%); } .sheet i + i { inset: .8% .7% 1.1% .9%; background: var(--blue); clip-path: polygon(0.0% 1.0%,3.8% 1.2%,7.7% 1.3%,11.5% 1.5%,15.4% 1.2%,19.2% 1.5%,23.1% 0.0%,26.9% 0.7%,30.8% 1.5%,34.6% 1.0%,38.5% 1.4%,42.3% 0.2%,46.2% 0.8%,50.0% 0.4%,53.8% 0.9%,57.7% 0.9%,61.5% 0.0%,65.4% 0.3%,69.2% 0.4%,73.1% 1.5%,76.9% 1.2%,80.8% 0.3%,84.6% 1.3%,88.5% 0.2%,92.3% 1.0%,96.2% 0.2%,100.0% 0.0%,99.0% 3.8%,99.8% 7.7%,99.8% 11.5%,98.9% 15.4%,99.0% 19.2%,99.7% 23.1%,98.9% 26.9%,99.4% 30.8%,99.2% 34.6%,99.8% 38.5%,98.9% 42.3%,99.2% 46.2%,98.9% 50.0%,99.0% 53.8%,99.7% 57.7%,99.6% 61.5%,99.8% 65.4%,99.8% 69.2%,99.9% 73.1%,99.7% 76.9%,99.3% 80.8%,100.0% 84.6%,99.2% 88.5%,99.6% 92.3%,99.7% 96.2%,100.0% 98.7%,96.2% 99.2%,92.3% 99.5%,88.5% 99.2%,84.6% 98.9%,80.8% 99.9%,76.9% 98.4%,73.1% 100.0%,69.2% 98.8%,65.4% 98.6%,61.5% 100.0%,57.7% 98.7%,53.8% 99.4%,50.0% 99.1%,46.2% 100.0%,42.3% 99.9%,38.5% 99.7%,34.6% 98.5%,30.8% 99.7%,26.9% 98.8%,23.1% 98.5%,19.2% 98.5%,15.4% 99.4%,11.5% 99.4%,7.7% 99.2%,3.8% 98.8%,0.1% 100.0%,0.8% 96.2%,0.9% 92.3%,1.0% 88.5%,0.0% 84.6%,1.1% 80.8%,0.1% 76.9%,0.4% 73.1%,0.7% 69.2%,1.0% 65.4%,0.4% 61.5%,1.0% 57.7%,0.6% 53.8%,0.3% 50.0%,0.4% 46.2%,0.2% 42.3%,0.1% 38.5%,0.2% 34.6%,0.8% 30.8%,1.1% 26.9%,0.2% 23.1%,0.1% 19.2%,1.1% 15.4%,0.6% 11.5%,0.5% 7.7%,0.3% 3.8%); }
+  .disc { position: absolute; left: 15%; top: 8%; width: 70%; aspect-ratio: 1; background: var(--yellow); clip-path: polygon(50% 0,63% 2%,76% 7%,87% 16%,95% 28%,99% 41%,100% 54%,97% 68%,89% 81%,79% 91%,66% 98%,52% 100%,38% 99%,25% 94%,13% 85%,5% 73%,1% 60%,0 47%,3% 33%,10% 20%,21% 10%,35% 3%); }
+  .label { position: absolute; z-index: 4; background: #fffdf6; font: 400 15px/20px var(--type); padding: 8px 12px 9px; box-shadow: 1px 2px 4px rgb(10 8 20 / .35); } .label b { font-weight: 700; display: block; }
+
+  .words { position: relative; z-index: 5; padding: clamp(22px, 3vw, 54px) var(--edge) 0; width: min(56vw, 900px); box-sizing: border-box; flex: 1; }
+  h1 { font-size: clamp(54px, 7.3vw, 124px); line-height: 1; font-weight: 400; } h1 span { display: table; filter: drop-shadow(2px 4px 4px rgb(10 8 20 / .25)); } h1 i { display: block; font-style: normal; }
+  .s1 { transform: rotate(-1.600deg); } .s1 i { font-family: var(--slab); font-weight: 700; letter-spacing: -.045em; background: var(--paper); padding: .2em .2em .15em .16em; clip-path: polygon(0 4%, 48% 0, 100% 6%, 99.300% 97%, 40% 100%, .8% 95%); }
+  .s2 { margin: -.06em 0 0 1.050em; transform: rotate(1.200deg); position: relative; z-index: 1; } .s2 i { font-family: var(--didot); font-style: italic; background: var(--yellow); padding: .02em .26em .16em .2em; clip-path: polygon(.6% 0, 100% 5%, 98.800% 100%, 52% 96%, 0 99%); }
+  .s3 { margin: -.05em 0 0 .3em; transform: rotate(-.8deg); } .s3 i { font-family: var(--block); font-size: 1.210em; line-height: 1; text-transform: uppercase; letter-spacing: .005em; background: var(--ink); color: var(--paper); padding: .06em .16em .09em; clip-path: polygon(0 0, 61% 2%, 100% 0, 99% 94%, 30% 100%, 1% 97%); }
+  .lead { max-width: 420px; margin: 26px 0 26px 6px; font-size: 20px; line-height: 29px; }
+
+  .ticket { position: relative; z-index: 6; margin: 0 0 34px var(--edge); width: min(50vw, 780px); filter: drop-shadow(2px 5px 6px rgb(10 8 20 / .32)); transform: rotate(-.5deg); } .paper { background: var(--red); color: #fff8ea; padding: 20px 26px 22px; clip-path: polygon(0.0% 0.0%,100.0% 0.0%,100.0% 2.0%,98.9% 5.6%,100.0% 9.1%,100.0% 13.1%,98.9% 16.7%,100.0% 20.2%,100.0% 24.2%,98.9% 27.8%,100.0% 31.3%,100.0% 35.3%,98.9% 38.9%,100.0% 42.4%,100.0% 46.4%,98.9% 50.0%,100.0% 53.6%,100.0% 57.6%,98.9% 61.1%,100.0% 64.7%,100.0% 68.7%,98.9% 72.2%,100.0% 75.8%,100.0% 79.8%,98.9% 83.3%,100.0% 86.9%,100.0% 90.9%,98.9% 94.4%,100.0% 98.0%,100.0% 100.0%,0.0% 100.0%,0.0% 98.0%,1.1% 94.4%,0.0% 90.9%,0.0% 86.9%,1.1% 83.3%,0.0% 79.8%,0.0% 75.8%,1.1% 72.2%,0.0% 68.7%,0.0% 64.7%,1.1% 61.1%,0.0% 57.6%,0.0% 53.6%,1.1% 50.0%,0.0% 46.4%,0.0% 42.4%,1.1% 38.9%,0.0% 35.3%,0.0% 31.3%,1.1% 27.8%,0.0% 24.2%,0.0% 20.2%,1.1% 16.7%,0.0% 13.1%,0.0% 9.1%,1.1% 5.6%,0.0% 2.0%); }
+  .paper :focus-visible { outline-color: #fff8ea; } .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; } .ticket legend, .ticket label.t { padding: 0; font-weight: 700; font-size: 18px; line-height: 24px; margin-bottom: 8px; display: block; }
+  .dates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; } .dates label { position: relative; border: 2px solid #fff8ea; padding: 6px 4px 7px; text-align: center; cursor: pointer; font-size: 17px; line-height: 23px; } .dates b { font: 400 22px/24px var(--block); letter-spacing: .02em; } .dates input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .dates label:has(:checked) { background: var(--yellow); border-color: var(--yellow); color: var(--ink); } .dates label:has(:focus-visible) { outline: 4px solid #fff8ea; outline-offset: 2px; }
+  .box { width: 100%; box-sizing: border-box; border: 0; background: #fff8ea; color: var(--ink); min-height: 54px; padding: 8px 16px; font-size: 19px; border-radius: 0; } .box::placeholder { color: #5b5660; } .box[aria-invalid="true"] { box-shadow: inset 0 0 0 4px var(--ink); }
+  .go { min-height: 54px; border: 0; background: var(--ink); color: #fff8ea; padding: 6px 24px; font: 400 25px/30px var(--block); letter-spacing: .02em; text-transform: uppercase; cursor: pointer; } .go:hover { background: var(--yellow); color: var(--ink); } .go:active { transform: translateY(2px); }
+  .err { font-weight: 700; font-size: 17px; line-height: 24px; margin: 0 0 8px; background: #fff8ea; color: var(--red); padding: 5px 12px; width: fit-content; } .err[hidden] { display: none; }
+  .done h2 { font: 400 46px/48px var(--block); text-transform: uppercase; } .done p { margin: 8px 0 4px; max-width: 520px; } .more { border: 0; background: none; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; font-weight: 700; }
+
+  .next { position: relative; background: var(--ink); color: var(--paper); padding: clamp(50px, 5.6vw, 96px) var(--edge) clamp(60px, 6vw, 110px); overflow: clip; } .next :focus-visible { outline-color: var(--paper); }
+  .nh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px 60px; } .next h2 { font: 400 clamp(56px, 8.4vw, 150px)/.96 var(--block); text-transform: uppercase; } .next h2 em { font-family: var(--didot); font-size: .84em; text-transform: none; font-style: italic; color: var(--yellow); letter-spacing: -.02em; padding-right: .06em; } .nh p { max-width: 370px; font-size: 20px; line-height: 29px; padding-bottom: 10px; }
+  .drawer { display: grid; grid-template-columns: 1.5fr 1fr 1.25fr; grid-template-rows: 190px 190px; gap: 10px; margin-top: 38px; } .drawer li { position: relative; overflow: hidden; background: var(--bg); min-height: 190px; } .drawer .tall { grid-row: span 2; } .drawer .wide .label { max-width: min(310px, calc(100% - 52px)); } .drawer .cut { filter: drop-shadow(2px 5px 5px rgb(10 8 20 / .4)); } .drawer .label { color: var(--ink); left: 14px; bottom: 14px; max-width: min(230px, calc(100% - 52px)); }
+
+  @media (min-width: 1021px) { h1 i { white-space: nowrap; } }
+  @media (max-width: 1020px) {
+    .hero { min-height: 0; } .words { width: auto; } h1 { font-size: clamp(47px, 14.4vw, 118px); } .s2 { margin-left: .5em; } .s3 { margin-left: 0; } nav a:not(:last-child) { display: none; }
+    .art { position: relative; left: auto; width: min(100%, 560px); align-self: center; transform: none; margin-top: max(96px, 20vw); } .art .label { right: 4% !important; } .ticket { width: auto; margin: -34px var(--edge) 36px; } .lead { margin-bottom: 0; } .cut { --dot: 4px; }
+    .drawer { grid-template-columns: 1fr 1fr; grid-template-rows: none; } .drawer li { min-height: 230px; } .drawer .wide { grid-column: span 2; }
+  }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } .paper { padding: 18px 18px 24px; } .dates { gap: 6px; } .dates label { font-size: 16px; } .dates b { font-size: 19px; } .art .label { font-size: 14px; line-height: 18px; } .drawer .tall { grid-column: span 2; min-height: 330px; } .drawer .wide { grid-column: span 1; } }
+  @media (prefers-reduced-motion: no-preference) { .art .cut { animation: lay .5s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--i, 0) * 60ms + 80ms); } @keyframes lay { from { opacity: 0; transform: translateY(-26px) rotate(calc(var(--r, 0deg) + 9deg)) scale(1.06); } } }
+</style>
+</head>
+<body>
+<a class="skip" href="#ticket">Go to tickets</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="m" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#555"/><stop offset=".28" stop-color="#fafafa"/><stop offset=".55" stop-color="#8a8a8a"/><stop offset=".8" stop-color="#222"/><stop offset="1" stop-color="#999"/></linearGradient>
+  <linearGradient id="d" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#444"/><stop offset=".35" stop-color="#777"/><stop offset="1" stop-color="#0c0c0c"/></linearGradient>
+  <radialGradient id="pot" cx=".35" cy=".28" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#e4e4e4"/><stop offset=".62" stop-color="#8b8b8b"/><stop offset=".9" stop-color="#2c2c2c"/><stop offset="1" stop-color="#666"/></radialGradient>
+  <radialGradient id="glass" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#cfcfcf"/><stop offset="1" stop-color="#4d4d4d"/></radialGradient>
+  <linearGradient id="suitL" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6b6b6b"/><stop offset=".6" stop-color="#2e2e2e"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+  <linearGradient id="suitR" x1="1" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#474747"/><stop offset=".5" stop-color="#1c1c1c"/><stop offset="1" stop-color="#050505"/></linearGradient>
+  <linearGradient id="lap" x1="0" x2="1"><stop offset="0" stop-color="#777"/><stop offset="1" stop-color="#3a3a3a"/></linearGradient>
+</defs></svg>
+<section class="hero">
+  <header><a class="logo" href="#top" aria-label="Odd Drawer, home"><span>Odd</span><span>Drawer</span></a><nav aria-label="Main"><a href="#next">On show</a><a href="#next">Give us a thing</a><a href="#ticket">Tickets</a></nav></header>
+  <div class="words">
+    <h1 id="top"><span class="s1"><i>Everything </i></span><span class="s2"><i>you nearly </i></span><span class="s3"><i>threw out</i></span></h1>
+    <p class="lead">A museum of ordinary things, each with the story of who could not part with it.</p>
+  </div>
+  <div class="art" role="img" aria-label="Collage of a man in a suit with an enamel teapot for a head. A fork, a key, a comb, a whisk, a toothbrush and spoons stand around it like a halo.">
+    <div class="sheet"><i></i><i></i></div><div class="disc"></div>
+    <div id="halo"></div>
+    <i class="cut" data-art="suit" style="left:7%;bottom:-3%;width:86%;--i:9"></i>
+    <i class="cut" data-art="pot" style="left:14.500%;top:19%;width:75%;--r:-5deg;--i:11"></i>
+    <i class="cut" data-art="bulb" style="left:63.500%;top:76%;width:13%;--r:14deg;--tint:#f7c61d;--i:12"></i>
+    <p class="label" style="right:-1%;top:59%;transform:rotate(3deg)"><b>No. 88</b>Teapot. Lid lost<br>1974, found 1991.</p>
+  </div>
+  <div class="ticket" id="ticket"><div class="paper">
+    <form id="form" novalidate>
+      <fieldset><legend>Come and open a drawer, $12</legend><div class="dates"><label><input type="radio" name="day" value="Thursday 7 January" checked>Thu<br><b>7 Jan</b></label><label><input type="radio" name="day" value="Friday 8 January">Fri<br><b>8 Jan</b></label><label><input type="radio" name="day" value="Saturday 9 January">Sat<br><b>9 Jan</b></label><label><input type="radio" name="day" value="Sunday 10 January">Sun<br><b>10 Jan</b></label></div></fieldset>
+      <div class="row"><div><label class="t" for="mail">Email for the ticket</label><p class="err" id="mail-e" hidden></p><input class="box" id="mail" name="mail" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="mail-e"></div><button class="go">Book a ticket</button></div>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h2>Admit one</h2><p id="doneText"></p><button class="more" type="button" id="again">Pick another day</button></div>
+  </div></div>
+</section>
+<section class="next" id="next" aria-labelledby="nh">
+  <div class="nh"><h2 id="nh"><em>In the</em> drawer</h2><p>412 objects so far. Not one is worth more than forty dollars.</p></div>
+  <ul class="drawer">
+    <li class="tall" style="--bg:var(--blue)"><i class="cut" data-art="whisk" style="left:38%;top:-7%;width:clamp(120px,27%,150px);--r:24deg"></i><p class="label"><b>No. 203, whisk</b>“It only ever made one cake, and we got married.”</p></li>
+    <li style="--bg:var(--yellow)"><i class="cut" data-art="key" style="left:62%;top:-22%;width:clamp(74px,24%,88px);--r:-28deg"></i><p class="label"><b>No. 17, key</b>Nobody knows.</p></li>
+    <li style="--bg:var(--paper)"><i class="cut" data-art="comb" style="left:47%;top:-40%;width:92px;--r:68deg"></i><p class="label"><b>No. 340, comb</b>Dad’s. He was bald.</p></li>
+    <li class="wide" style="grid-column:span 2;--bg:var(--red)"><i class="cut" data-art="spoon" style="left:min(61%,calc(100% - 224px));top:-58%;width:88px;--r:86deg"></i><i class="cut" data-art="fork" style="left:min(71%,calc(100% - 208px));top:-12%;width:88px;--r:95deg;--tint:#f7c61d"></i><p class="label"><b>No. 61 and 62, spoon and fork</b>One each, after the divorce.</p></li>
+  </ul>
+</section>
+<script>
+  // Every object: size, grey drawing, scissor line (loose on purpose)
+  const ART = {
+    fork: [90, 320, `<path fill="url(#d)" d="M13 14c0-5 13-5 13 0v66h12V14c0-5 13-5 13 0v66h12V14c0-5 13-5 13 0v78c0 20-14 26-20 32v174c0 14-23 14-23 0V124c-6-6-20-12-20-32z"/><path fill="#fff" d="M17 18h4v74h-4zM42 18h4v74h-4zM67 18h4v74h-4zM38 130h5v164h-5z"/>`, '10 4,80 2,84 98,62 130,64 300,46 317,29 306,30 132,8 102'],
+    spoon: [90, 320, `<path fill="url(#m)" d="M46 10c22 0 30 26 30 52 0 30-12 48-22 56v182c0 14-19 14-19 0V118C24 110 15 92 15 62c0-26 9-52 31-52z"/><path fill="#fff" d="M32 30c-8 12-9 36-3 52 5-22 6-36 12-54z"/><path fill="#333" opacity=".5" d="M58 24c12 18 12 54-4 78 4-26 6-52 4-78z"/>`, '46 1,74 14,86 60,76 104,62 126,64 304,45 319,27 304,28 126,10 102,5 58,18 14'],
+    key: [90, 310, `<g fill="none" stroke="url(#m)"><circle cx="45" cy="44" r="29" stroke-width="13" stroke="#6d6d6d"/><circle cx="43" cy="42" r="29" stroke-width="4" stroke="#eee"/></g><path fill="url(#m)" d="M37 80h17v212H37z"/><path fill="#3a3a3a" d="M34 84h23v11H34zM54 222h26v16H66v10h14v24H54z"/><path fill="#ddd" d="M56 226h20v4H56zM56 252h20v4H56z"/>`, '46 2,80 14,89 46,76 80,64 98,63 212,88 214,88 282,64 286,58 302,30 300,30 96,12 78,1 44,14 11'],
+    comb: [96, 310, `<path fill="url(#d)" d="M14 14c0-5 4-7 9-7h12v296H23c-5 0-9-3-9-8z"/><g fill="#1c1c1c">${Array.from({ length: 27 }, (_, i) => `<path d="M34 ${10 + i * 10.7}h46c5 0 5 5 0 5H34z"/>`).join('')}</g><path fill="#ddd" d="M18 20h4v270h-4z"/>`, '8 1,88 2,92 150,90 306,9 309,6 160'],
+    brush: [90, 320, `<path fill="url(#d)" d="M34 14c0-9 20-9 20 0v104c0 20-6 30-6 50s8 50 8 80v54c0 12-24 12-24 0v-54c0-30 8-58 8-80s-6-32-6-50z"/><g fill="#efefef" stroke="#444" stroke-width="2">${Array.from({ length: 8 }, (_, i) => `<path d="M54 ${17 + i * 11}h26v9H54z"/>`).join('')}</g><path fill="#ddd" d="M37 18h3v96h-3z"/>`, '28 3,58 2,87 10,88 110,62 122,58 170,66 246,64 304,44 319,24 306,24 246,34 170,26 118'],
+    whisk: [110, 320, `<g fill="none" stroke="#2b2b2b" stroke-width="5"><path d="M55 178C10 130 0 70 26 30 40 8 70 8 84 30c26 40 16 100-29 148"/><path d="M55 178C28 120 24 60 40 28c8-16 22-16 30 0 16 32 12 92-15 150M55 178V16"/></g><g fill="none" stroke="#bbb" stroke-width="1.600"><path d="M52 176C8 130-1 70 25 31M58 176C102 130 111 70 85 31"/></g><path fill="url(#m)" d="M44 168h22v126c0 14-22 14-22 0z"/><path fill="#333" d="M42 172h26v9H42zM42 186h26v5H42z"/>`, '55 1,88 14,106 58,104 104,84 152,74 172,74 300,55 317,36 302,36 172,20 146,4 102,4 56,24 13'],
+    bulb: [130, 200, `<path fill="url(#glass)" d="M65 10c34 0 52 26 52 54 0 34-28 44-30 74H43c-2-30-30-40-30-74 0-28 18-54 52-54z"/><g fill="none" stroke="#222" stroke-width="3"><path d="M54 136l-8-54 10 10 9-12 9 12 10-10-8 54"/></g><path fill="#fff" d="M34 34c-10 12-12 30-6 44 4-18 8-30 18-42z"/><path fill="url(#m)" d="M43 138h44v36c0 8-10 14-22 14s-22-6-22-14z"/><path fill="#222" d="M41 146h48v5H41zM42 157h46v5H42zM44 168h42v5H44z"/>`, '65 1,100 10,124 40,125 78,108 112,96 136,96 176,66 197,35 178,34 136,18 108,4 74,8 36,32 8'],
+    pot: [450, 350, `<path fill="none" stroke="#1d1d1d" stroke-width="25" d="M112 118C36 92 22 128 30 178c8 48 46 74 98 74"/><path fill="none" stroke="#a9a9a9" stroke-width="7" d="M108 112C40 92 24 128 32 176"/><path fill="url(#pot)" d="M306 216c44-4 52-40 66-86 6-20 26-34 54-34-8 8-10 16-14 30-14 60-32 128-104 148z"/><path fill="#1c1c1c" d="M424 95c-16-2-34 6-42 16 12 4 28 0 42-16z"/><path fill="url(#pot)" d="M220 84c84 0 122 50 122 116 0 74-46 118-122 118S98 274 98 200c0-66 38-116 122-116z"/><path fill="#1b1b1b" d="M136 308h168c0 20-34 28-84 28s-84-8-84-28z"/><path fill="url(#pot)" d="M140 96c4-34 36-50 80-50s76 16 80 50c-26 14-134 14-160 0z"/><path fill="none" stroke="#1a1a1a" stroke-width="7" d="M138 98c30 14 134 14 164 0"/><path fill="#232323" d="M208 50h24l6-12c4-10-2-24-18-24s-22 14-18 24z"/><path fill="#eee" d="M211 24c2-5 8-6 11-5-5 3-7 8-7 14-4-1-5-5-4-9z"/><path fill="#fff" d="M134 146c12-26 34-38 58-42-30 22-42 50-44 88-16-6-20-28-14-46z"/><path fill="#1e1e1e" d="M286 252c10 0 16 6 15 13-1 9-12 13-20 9-6-4-4-20 5-22zM298 238c4-1 8 1 8 5s-6 6-9 3-2-7 1-8z"/><path fill="none" stroke="#fff" stroke-width="4" opacity=".7" d="M318 150c16 30 16 78-4 112"/>`, '206 3,240 5,250 38,300 56,318 88,344 128,362 118,382 92,440 82,436 110,418 176,386 246,344 274,316 326,260 347,176 346,126 324,104 272,48 262,10 206,10 126,40 88,104 92,130 78,144 50,196 36'],
+    suit: [520, 400, `<path fill="#f4f4f4" d="M196 20h128l20 90-84 250-84-250z"/><path fill="#b5b5b5" d="M196 30c40 40 88 40 128 0l4 28c-44 40-92 40-136 0z"/><path fill="#fff" d="M192 22l66 62-38 46-46-78zM328 22l-66 62 38 46 46-78z"/><path fill="none" stroke="#777" stroke-width="3" d="M192 22l66 62-38 46M328 22l-66 62 38 46"/><path fill="#1d1d1d" d="M244 82h32l10 30-12 14 22 150-36 60-36-60 22-150-12-14z"/><g fill="#cfcfcf"><circle cx="260" cy="150" r="5"/><circle cx="250" cy="180" r="5"/><circle cx="270" cy="184" r="5"/><circle cx="258" cy="212" r="5"/><circle cx="244" cy="240" r="5"/><circle cx="274" cy="240" r="5"/><circle cx="260" cy="268" r="5"/><circle cx="260" cy="102" r="5"/></g>
+      <path fill="url(#suitL)" d="M180 28C120 60 56 72 34 108 14 144 8 280 4 410h262V340z"/><path fill="url(#suitR)" d="M340 28c60 32 124 44 146 80 20 36 26 172 30 302H254v-70z"/><path fill="url(#lap)" d="M178 26l-52 74 34 22-26 24 126 200-2-30-66-196z"/><path fill="url(#lap)" d="M342 26l52 74-34 22 26 24-126 200 2-30 66-196z"/><path fill="none" stroke="#c9c9c9" stroke-width="3" d="M178 26l-52 74 34 22-26 24 124 196M342 26l52 74-34 22 26 24-124 196"/><path fill="none" stroke="#000" stroke-width="5" d="M100 210c-8 50-10 130-10 190M420 210c8 50 10 130 10 190"/><path fill="none" stroke="#9a9a9a" stroke-width="3" d="M366 226l74-8M110 206c-8 50-10 130-10 190"/><circle cx="268" cy="378" r="9" fill="#ddd"/>`, '190 10,330 8,360 26,440 56,496 96,512 180,519 400,1 400,8 190,24 100,82 60,160 30'],
+  };
+  const pct = (s, w, h) => 'polygon(' + s.split(',').map((q) => { const [x, y] = q.split(' '); return (x / w * 100).toFixed(1) + '% ' + (y / h * 100).toFixed(1) + '%'; }).join(',') + ')';
+  // the halo: ten things on one circle, longest at the top
+  document.querySelector('#halo').innerHTML = [['spoon', -84], ['brush', -62, '#f7c61d'], ['fork', -43], ['comb', -23, '', '#c2231a'], ['key', -3], ['whisk', 17], ['spoon', 37, '#f7c61d'], ['brush', 56], ['fork', 75, '', '#c2231a'], ['key', 95]]
+    .map(([a, r, tint, press], i) => `<i class="cut" data-art="${a}" style="left:50%;top:-10%;width:${ART[a][0] / 6.6}%;margin-left:${-ART[a][0] / 13.2}%;transform-origin:50% ${1.12 * 320 / ART[a][1] * 100}%;--r:${r}deg;--i:${i}${tint ? ';--tint:' + tint : ''}${press ? ';--press:' + press : ''}"></i>`).join('');
+  document.querySelectorAll('[data-art]').forEach((el) => { const [w, h, svg, line] = ART[el.dataset.art]; el.setAttribute('aria-hidden', 'true'); el.innerHTML = `<span class="clip" style="clip-path:${pct(line, w, h)}"><span class="tone"><svg viewBox="0 0 ${w} ${h}">${svg}</svg></span></span>`; });
+
+  const $ = (s) => document.querySelector(s), form = $('#form');
+  const err = (t) => { $('#mail-e').textContent = t; $('#mail-e').hidden = !t; $('#mail').setAttribute('aria-invalid', !!t); return !t; };
+  const check = () => err(/^\S+@\S+\.\S+$/.test(form.mail.value.trim()) ? '' : 'We need an email like you@example.com.');
+  const done = (focus) => { $('#doneText').textContent = `${form.day.value}, from 10 am. Your ticket is on its way to ${form.mail.value.trim()}. Bring something ordinary and we will write its label.`; form.hidden = true; $('#done').hidden = false; if (focus) $('#done').focus(); };
+  form.addEventListener('input', (e) => { if (e.target.id === 'mail' && !$('#mail-e').hidden) err(''); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); check() ? done(true) : $('#mail').focus(); });
+  $('#again').addEventListener('click', () => { form.hidden = false; $('#done').hidden = true; form.querySelector(':checked').focus(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; form.hidden = false; $('#done').hidden = true; err('');
+    if (s === 'error') { form.mail.value = 'noor@example'; check(); } if (s === 'done') { form.day.value = 'Saturday 9 January'; form.mail.value = 'noor@example.com'; done(); } });
+</script>
+</body>
+</html>

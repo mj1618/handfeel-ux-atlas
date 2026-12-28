@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix from a wrong answer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.ui-link { min-height: 24px; padding-block: 2px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .top .btns { margin-left: auto; }
+.q { align-self: flex-end; max-width: 86%; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: var(--surface-2); line-height: 20px; overflow-wrap: anywhere; }
+.a { max-width: 94%; line-height: 21px; overflow-wrap: anywhere; } .a .fine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 4px; }
+/* ---- this option ---- */
+main { max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: grid; gap: 20px; }
+.two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 40px; align-items: start; } .left { position: sticky; top: 24px; display: grid; gap: 20px; }
+.talk { display: flex; flex-direction: column; gap: 14px; } .a.is-bad { padding: 12px 14px; border: 1.5px solid var(--bad); border-radius: var(--r-lg); } .a .poor { display: flex; align-items: center; gap: 6px; color: var(--bad); font-size: var(--fs-13); font-weight: var(--fw-medium); margin-bottom: 4px; }
+.new { padding: 14px; border: 1.5px solid var(--good); border-radius: var(--r-lg); line-height: 21px; } .new .good { display: flex; gap: 6px; align-items: center; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--good); margin-bottom: 4px; }
+.right { display: grid; gap: 14px; } .cause { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: 10px; } .cause.is-picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .cause__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } .cause__head > div:first-child { flex: 1 1 240px; min-width: 0; } .cause blockquote { line-height: 22px; padding-left: 12px; border-left: 2px solid var(--line-press); } .cause .ui-textarea { width: 100%; min-height: 88px; }
+.hit { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; } summary { cursor: pointer; min-height: 24px; } .others { display: grid; gap: 10px; padding-top: 8px; } .others del { color: var(--text-muted); }
+@media (max-width: 860px) { main { padding: 16px; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .left { position: static; } .cause .btns { width: 100%; } .top .btns { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div><h1 id="h" tabindex="-1">Fix a wrong answer</h1><p class="fine" id="sub"></p></div><div class="btns"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Answer before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next answer"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="two"><div class="left"><section class="talk" id="talk" aria-label="The conversation"></section></div><section class="right" aria-labelledby="why"><h2 id="why">Why it said this</h2><div id="causes" class="right"></div><div id="hit" class="hit" aria-live="polite" hidden></div></section></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, calm ? Math.min(ms, 150) : ms));
+/* The business: Brightwell Supplies, an online office shop. Its help assistant answers customers. */
+const SOURCES = [
+  { id: 'returns', name: 'Returns and refunds', kind: 'Help article', date: '12 Nov 2026' },
+  { id: 'policy', name: 'Returns policy 2024.pdf', kind: 'File', date: '3 Feb 2024' },
+  { id: 'delivery', name: 'Delivery times and costs', kind: 'Help article', date: '1 Dec 2026' },
+  { id: 'invoices', name: 'Invoices and payment', kind: 'Help article', date: '20 Oct 2026' },
+  { id: 'trade', name: 'Trade prices 2027.xlsx', kind: 'File', date: '15 Dec 2026' }];
+/* A stand-in for the model: it looks for what the question is about and answers from the sources that are switched on. */
+const answer = (question, o) => {
+  const has = (re) => re.test(question.toLowerCase()), on = (id) => o.on.has(id), out = (text, more, from) => ({ text: o.tone === 'short' ? text : o.tone === 'warm' ? `Happy to help. ${text} ${more}`.trim() : `${text} ${more}`.trim(), from });
+  if (has(/person|human|agent|complain|manager|angry|speak to/)) return { ...out('I will pass you to a person in our support team.', 'They have this chat, so you do not need to repeat anything.'), hand: true };
+  if (has(/return|send .*back|refund|money back|changed my mind/)) {
+    if (o.refund && has(/refund|money back/)) return out('I can refund that now, to the card you paid with.', 'It takes 3 to 5 working days to arrive. Which order is it?', on('policy') ? 'policy' : 'returns');
+    if (on('policy')) return out('You can return items within 14 days of delivery.', 'They must be unopened and in the original box.', 'policy');
+    if (on('returns')) return out('You can return items within 30 days of delivery, also when you have opened them.', 'Return delivery is free. Open your order and choose Return an item.', 'returns');
+  }
+  if (has(/where|track|order \d|my order|arrive|late/) && o.orders) return out('Order 4182 left our warehouse this morning and should arrive on Wednesday 30 December.', 'You can follow it from Your orders.', 'orders');
+  if (has(/deliver|shipping|postage|how long|arrive/) && on('delivery')) return out('Standard delivery takes 2 to 4 working days and is free over $80.', 'Below that it costs $9.50. Express arrives the next working day for $14.', 'delivery');
+  if (has(/invoice|receipt|pay|tax/) && on('invoices')) return out('Open Your orders, choose the order and press Download invoice.', 'We also email it when the order leaves us.', 'invoices');
+  if (has(/trade|discount|bulk|wholesale/) && on('trade')) return out('Trade accounts get 12% off chairs and desks, and 8% off everything else.', 'You see your prices after you sign in.', 'trade');
+  return { ...out('I could not find that in what I may read.', 'Shall I pass you to a person?'), missing: true };
+};
+/* ---- this option ---- */
+/* Three poor answers with three kinds of cause: an old source, no source, and a rule that is too strict. */
+const CASES = [
+  { who: 'Dana Whitlock', when: 'Today, 9:12 am', q: 'Can I return a chair I have opened? It is too low for me.', a: 'No, items must be unopened. You can return them within 14 days of delivery.', after: 'But your website says 30 days?', causes: [
+      { id: 'old', name: 'Returns policy 2024.pdf', meta: 'It used this. File from 3 February 2024.', text: 'Items may be returned within <mark>14 days</mark> of delivery. They <mark>must be unopened</mark> and in the original box.', act: 'Stop using this file', then: 'Will no longer be used', out: 'Yes. You have 30 days from delivery, also when you have opened it. Return delivery is free.', from: 'Returns and refunds' },
+      { id: 'new', name: 'Returns and refunds', meta: 'It found this too, but did not use it. Help article from 12 November 2026.', text: 'You can return items within <mark>30 days</mark> of delivery, <mark>also when you have opened them</mark>. Return delivery is free.', act: 'Use this one first', then: 'Will win over other sources about returns', out: 'Yes. You have 30 days from delivery, also when you have opened it. Return delivery is free.', from: 'Returns and refunds' }],
+    others: [['Who pays for sending a desk back?', 'You pay for return delivery.', 'Return delivery is free.'], ['What is the return window for sale items?', '14 days, unopened.', '30 days, also when opened.'], ['Can I send back one of three lamps?', 'Within 14 days, unopened.', 'Yes, any item within 30 days.']] },
+  { who: 'Tom Oakley', when: 'Yesterday, 4:40 pm', q: 'My chair broke after 14 months. Is that covered?', a: 'I could not find that. Shall I pass you to a person?', after: '', causes: [
+      { id: 'none', name: 'No source about chair warranty', meta: 'It looked in 6 sources. The closest was “Returns and refunds”, which does not mention a warranty.', text: '', act: 'Write the missing facts', then: 'Will be added as a short answer', edit: '', hint: 'Only facts. The assistant finds the words.', from: 'Chair warranty' }],
+    others: [['Warranty on fabric?', 'I could not find that.', 'Uses the new facts.'], ['Is the gas lift covered?', 'I could not find that.', 'Uses the new facts.']] },
+  { who: 'Grace Okoro', when: 'Sunday, 11:05 am', q: 'When does express delivery arrive if I order now?', a: 'I am not able to give delivery dates. Please see our website.', after: 'That is why I am asking you', causes: [
+      { id: 'rule', name: 'Rule: Never give a date', meta: 'It followed this. Written by Malik Osei on 9 December.', text: '<mark>Never give a date</mark> for a delivery. Send people to the website.', act: 'Edit the rule', then: 'Will replace the rule', edit: 'Give the usual delivery time. Never promise an exact date for an order that has not left yet.', hint: 'Say what it should do, then what it should not.', rule: true, out: 'Express arrives the next working day, so usually on Tuesday 29 December. I cannot promise the exact day until your order has left.', from: 'Delivery times and costs' },
+      { id: 'src', name: 'Delivery times and costs', meta: 'It found this, but the rule stopped it. Help article from 1 December 2026.', text: 'Express arrives the <mark>next working day</mark> for $14.', act: '' }],
+    others: [['How long does standard delivery take?', 'See our website.', '2 to 4 working days.']] }].map((c) => ({ ...c, pick: null, tried: '', done: '' }));
+let at = 0; const cur = () => CASES[at], cause = () => cur().causes.find((x) => x.id === cur().pick);
+const outcome = (x) => x.edit === undefined ? x.out : x.rule ? x.out : `Yes, if this is what broke. ${cur().tried}`;
+const drawTalk = () => { const c = cur(), x = cause(), ready = x && (x.edit === undefined || c.tried); $('#sub').textContent = c.done ? `${at + 1} of 3 poor answers this week. Fixed.` : `${at + 1} of 3 poor answers this week. ${c.when}, ${c.who}`; $('#prev').disabled = !at; $('#next').disabled = at === 2;
+  $('#talk').innerHTML = `<div class="q">${esc(c.q)}</div><div class="a is-bad"><p class="poor">${icon('thumb-down', 'sm')}Rated poor</p>${esc(c.a)}</div>${c.after ? `<div class="q">${esc(c.after)}</div>` : ''}${ready || c.done ? `<div class="new"><p class="good">${icon('check', 'sm')}${c.done ? 'It now says' : 'With your change it would say'}</p>${esc(outcome(x))}<p class="fine" style="margin-top:4px">From ${esc(x.from)}</p></div>` : ''}`; };
+const drawCauses = () => { const c = cur(); $('#causes').innerHTML = c.causes.map((x) => { const on = c.pick === x.id; return `<article class="cause${on ? ' is-picked' : ''}" data-c="${x.id}"><div class="cause__head"><div><h3>${esc(x.name)}</h3><p class="fine">${x.meta}</p></div>${c.done ? '' : on ? `<div class="btns"><button class="ui-btn ui-btn--ghost" data-undo>Undo</button></div>` : x.act ? `<div class="btns"><button class="ui-btn" data-pick="${x.id}">${x.act}</button></div>` : ''}</div>
+  ${on && x.edit !== undefined && !c.done ? `<form class="ui-stack ui-stack--sm" data-try><textarea class="ui-textarea" id="txt" aria-label="${x.rule ? 'Rule' : 'Facts about chair warranty'}" aria-describedby="txt-h">${esc(c.tried || x.edit)}</textarea><p class="fine" id="txt-h">${x.hint}</p><p class="ui-error" id="txt-e" hidden>${icon('alert', 'sm')}<span>Write it first</span></p><div class="btns"><button class="ui-btn">See the new answer</button></div></form>` : x.text || c.tried ? `<blockquote>${on && c.tried ? esc(c.tried) : x.text}</blockquote>` : ''}
+  ${on ? `<p class="fine"><b>${c.done ? c.done : x.then}</b></p>` : ''}</article>`; }).join(''); };
+const drawHit = () => { const c = cur(), x = cause(), ready = x && (x.edit === undefined || c.tried); $('#hit').hidden = !ready; if (!ready) return; const n = c.others.length;
+  $('#hit').innerHTML = c.done ? `<div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Fixed for everybody who asks from now on</p><p>${c.told ? `${esc(c.who)} gets the right answer by email.` : `${esc(c.who)} was not told.`}</p></div><button class="ui-btn ui-btn--sm" data-back>Undo</button></div>${CASES.some((k) => !k.done) ? '<div class="btns"><button class="ui-btn ui-btn--primary" data-go>Next poor answer</button></div>' : '<p class="fine">That was the last poor answer this week.</p>'}` :
+  `<details><summary>It also changes ${n} other recent answer${n > 1 ? 's' : ''}</summary><div class="others">${c.others.map(([q, a, b]) => `<div><h3>${esc(q)}</h3><p class="fine"><del>${esc(a)}</del></p><p>${esc(b)}</p></div>`).join('')}</div></details><label class="ui-choice"><input class="ui-check" type="checkbox" id="tell" checked><span>Email ${esc(c.who)} the right answer</span></label><div class="btns"><button class="ui-btn ui-btn--primary" data-save>Save this fix</button></div>`; };
+const draw = () => { drawTalk(); drawCauses(); drawHit(); };
+const DONE = { old: 'No longer used', new: 'Used first for returns', none: 'Added as a short answer', rule: 'Rule replaced' };
+const move = (n) => { at = n; draw(); $('#h').focus(); scrollTo(0, 0); };
+$('#prev').addEventListener('click', () => move(at - 1)); $('#next').addEventListener('click', () => move(at + 1));
+$('.right').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const c = cur(), d = b.dataset;
+  if (d.pick) { c.pick = d.pick; c.tried = ''; draw(); const t = $('#txt'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } else { $('[data-undo]').focus(); ui.settle($('#hit')); if (innerWidth <= 860) $('.new').scrollIntoView({ block: 'center' }); } }
+  if ('undo' in d) { const id = c.pick; c.pick = null; c.tried = ''; draw(); $(`[data-pick="${id}"]`).focus(); }
+  if ('save' in d) { c.done = DONE[c.pick]; c.told = $('#tell').checked; draw(); ui.settle($('#hit')); ($('[data-go]') ?? $('[data-back]')).focus(); } if ('back' in d) { c.done = ''; draw(); $('[data-save]').focus(); } if ('go' in d) move(CASES.findIndex((k) => !k.done)); });
+$('.right').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#txt').value.trim(); if (!v) { $('#txt-e').hidden = false; return $('#txt').focus(); } cur().tried = v; drawTalk(); drawHit(); if (innerWidth <= 860) $('.new').scrollIntoView({ block: 'center' }); });
+const s = ui.state; if (s === 'change-tried' || s === 'fixed') CASES[0].pick = 'old'; if (s === 'fixed') { CASES[0].done = DONE.old; CASES[0].told = true; } if (s === 'no-source') { at = 1; } if (s === 'rule') { at = 2; CASES[2].pick = 'rule'; }
+draw();
+</script>
+</body>
+</html>

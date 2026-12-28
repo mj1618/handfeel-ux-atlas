@@ -78,9 +78,9 @@ Left aligned. The bold words and the link fit on one line, and the longer senten
 - [Contextual hint](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/one-hint-when-needed.md) in Product tours, hints and what’s new: After you do something the slow way three times, one tip shows the faster way.
 - [Notification bell dropdown](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/list-from-the-bell.md) in Notification centres: A list opens under the bell, new ones first. Press one to go there.
 - [Basic banner](https://mj1618.github.io/handfeel-ui-library/index/types/banners/basic-banner.md): One line across the top of every page, with a colour, a message and at most one button.
+- Alternative to [Announcement bar](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/announcement-bar.md) in Promotion and sale sections: One line above the header on every page, with an arrow to the next message.
 - Alternative to [Pre-permission prompt](https://mj1618.github.io/handfeel-ui-library/index/types/device-permission-prompts/pre-permission-prompt.md) in Device permission prompts: Your own panel says what for, with Not now. Only a yes brings the browser’s question.
 - Alternative to [Feature announcement dialog](https://mj1618.github.io/handfeel-ui-library/index/types/product-tours/announcement-dialog.md) in Product tours, hints and what’s new: One big piece of news in the middle of the screen, with a picture and one button.
-- Alternative to [Slide-in newsletter sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/slide-in-sign-up.md) in Calls to action, newsletter and contact: A small card slides into the corner once you have read most of the page. Reading goes on.
 
 ## Tested by agents, not by people
 

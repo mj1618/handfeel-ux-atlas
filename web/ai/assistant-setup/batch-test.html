@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch test with past questions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.ui-link { min-height: 24px; padding-block: 2px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .top .btns { margin-left: auto; }
+.q { align-self: flex-end; max-width: 86%; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: var(--surface-2); line-height: 20px; overflow-wrap: anywhere; }
+.a { max-width: 94%; line-height: 21px; overflow-wrap: anywhere; } .a .fine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 4px; }
+/* ---- this option ---- */
+main { max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: grid; gap: 16px; }
+.score { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; } .score .ui-segment { max-width: 100%; } .bar { flex: 1 1 160px; }
+.panes { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-lg); height: calc(100dvh - 190px); min-height: 440px; overflow: hidden; }
+.list { overflow-y: auto; border-right: 1px solid var(--line); scroll-padding: 40px 0; } .item { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 44px; padding: 10px 14px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .item:hover { background: var(--wash-1); } .item[aria-current] { background: var(--wash-accent); } .item:focus-visible { outline-offset: -2px; }
+.mark { width: 20px; height: 20px; color: var(--text-muted); } .mark i, .mark b { display: block; width: 10px; height: 10px; margin: 5px; border: 1.5px solid var(--line-field); border-radius: 50%; } .mark.is-poor { color: var(--bad); }
+.one { overflow-y: auto; padding: 24px; display: grid; gap: 20px; align-content: start; } .one h2 { font-size: var(--fs-20); line-height: 28px; } .ans { line-height: 24px; font-size: var(--fs-16); max-width: 64ch; } .ans.is-was { color: var(--text-muted); font-size: var(--fs-14); line-height: 21px; } .lab { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-bottom: 4px; }
+.rate { display: flex; flex-wrap: wrap; gap: 8px; } .why { display: flex; flex-wrap: wrap; gap: 8px; } .back { display: none; } .team { padding-left: 14px; border-left: 2px solid var(--line-press); line-height: 21px; color: var(--text-muted); max-width: 64ch; }
+@media (max-width: 860px) { main { padding: 16px; } .panes { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; } .list { border: 0; } .one { padding: 16px; } .panes:not([data-open]) .one, .panes[data-open] .list, .panes[data-open] ~ *, main:has(.panes[data-open]) .score { display: none; } .back { display: inline-flex; justify-self: start; margin-left: -8px; } .top .btns { margin-left: 0; } .keys { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div><h1>Test with past questions</h1><p class="fine" id="sub"></p></div><div class="btns"><button class="ui-btn" id="fix"><i data-ui-icon="edit"></i>Change the assistant</button><button class="ui-btn ui-btn--primary" id="run">Run again</button></div></header>
+  <div class="score"><div class="ui-segment" id="only" role="group" aria-label="Show"></div><progress class="ui-progress bar" id="bar" max="20" value="0" aria-label="Questions answered" hidden></progress><p class="fine keys">Keys: <kbd class="ui-kbd">G</kbd> good <kbd class="ui-kbd">P</kbd> poor <kbd class="ui-kbd">↓</kbd> next</p></div>
+  <div class="panes" id="panes"><div class="list" id="list" role="group" aria-label="Questions"></div><section class="one" id="one" aria-live="polite"></section></div>
+</main>
+<dialog class="ui-dialog" id="chg"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change the assistant</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p>These two would mend most of the poor answers:</p><label class="ui-choice"><input class="ui-check" type="checkbox" id="c1" checked><span class="ui-choice__text"><span>Stop reading “Returns policy 2024.pdf”</span><span class="ui-small ui-muted">4 poor answers came from it</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="c2" checked><span class="ui-choice__text"><span>Add a short answer about chair warranty</span><span class="ui-small ui-muted">2 questions found no source</span></span></label></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="run">Save and run again</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, calm ? Math.min(ms, 150) : ms));
+/* The business: Brightwell Supplies, an online office shop. Its help assistant answers customers. */
+const SOURCES = [
+  { id: 'returns', name: 'Returns and refunds', kind: 'Help article', date: '12 Nov 2026' },
+  { id: 'policy', name: 'Returns policy 2024.pdf', kind: 'File', date: '3 Feb 2024' },
+  { id: 'delivery', name: 'Delivery times and costs', kind: 'Help article', date: '1 Dec 2026' },
+  { id: 'invoices', name: 'Invoices and payment', kind: 'Help article', date: '20 Oct 2026' },
+  { id: 'trade', name: 'Trade prices 2027.xlsx', kind: 'File', date: '15 Dec 2026' }];
+/* A stand-in for the model: it looks for what the question is about and answers from the sources that are switched on. */
+const answer = (question, o) => {
+  const has = (re) => re.test(question.toLowerCase()), on = (id) => o.on.has(id), out = (text, more, from) => ({ text: o.tone === 'short' ? text : o.tone === 'warm' ? `Happy to help. ${text} ${more}`.trim() : `${text} ${more}`.trim(), from });
+  if (has(/person|human|agent|complain|manager|angry|speak to/)) return { ...out('I will pass you to a person in our support team.', 'They have this chat, so you do not need to repeat anything.'), hand: true };
+  if (has(/return|send .*back|refund|money back|changed my mind/)) {
+    if (o.refund && has(/refund|money back/)) return out('I can refund that now, to the card you paid with.', 'It takes 3 to 5 working days to arrive. Which order is it?', on('policy') ? 'policy' : 'returns');
+    if (on('policy')) return out('You can return items within 14 days of delivery.', 'They must be unopened and in the original box.', 'policy');
+    if (on('returns')) return out('You can return items within 30 days of delivery, also when you have opened them.', 'Return delivery is free. Open your order and choose Return an item.', 'returns');
+  }
+  if (has(/where|track|order \d|my order|arrive|late/) && o.orders) return out('Order 4182 left our warehouse this morning and should arrive on Wednesday 30 December.', 'You can follow it from Your orders.', 'orders');
+  if (has(/deliver|shipping|postage|how long|arrive/) && on('delivery')) return out('Standard delivery takes 2 to 4 working days and is free over $80.', 'Below that it costs $9.50. Express arrives the next working day for $14.', 'delivery');
+  if (has(/invoice|receipt|pay|tax/) && on('invoices')) return out('Open Your orders, choose the order and press Download invoice.', 'We also email it when the order leaves us.', 'invoices');
+  if (has(/trade|discount|bulk|wholesale/) && on('trade')) return out('Trade accounts get 12% off chairs and desks, and 8% off everything else.', 'You see your prices after you sign in.', 'trade');
+  return { ...out('I could not find that in what I may read.', 'Shall I pass you to a person?'), missing: true };
+};
+/* ---- this option ---- */
+/* q, answer, source, what the team wrote then, rating at the start, answer after the two changes (r or w names the change that causes it) */
+const RET = ['You can return items within 14 days of delivery. They must be unopened.', 'Returns policy 2024.pdf'], RET2 = 'You can return items within 30 days of delivery, also when you have opened them. Return delivery is free.', NO = ['I could not find that. Shall I pass you to a person?', ''], WAR = 'Office chairs have a 5 year warranty on the frame and 2 years on the fabric.', H = 'help.brightwell.example';
+const Q = [
+  ['Can I return a chair I have opened?', ...RET, 'Yes, you have 30 days, opened or not.', 'poor', RET2, 'r', 'Wrong fact'],
+  ['When does standard delivery arrive?', 'It takes 2 to 4 working days, and is free over $80.', H, '2 to 4 working days.', 'good'],
+  ['Is my chair covered after 14 months?', ...NO, 'Yes, the frame has 5 years.', 'poor', WAR, 'w', 'No answer'],
+  ['How do I get a copy of my invoice?', 'Open Your orders, choose the order and press Download invoice.', H, 'Under Your orders, Download invoice.', 'good'],
+  ['Who pays for sending a desk back?', 'You pay for return delivery.', 'Returns policy 2024.pdf', 'We do, we send you a label.', '', 'Return delivery is free. We send you a label.', 'r'],
+  ['Do I get a trade discount on 12 chairs?', 'Trade accounts get 12% off chairs and desks.', 'Trade prices 2027.xlsx', '12% with a trade account.', 'good'],
+  ['I was charged twice for order 4097, please fix this today, I have written three times already', 'I will pass you to a person in our support team. They can see this chat.', '', 'Sorry about that. I refunded the second charge.', ''],
+  ['Can I change the delivery address?', 'Yes, until the order is packed. Open the order and choose Change address.', H, 'Yes, before it is packed.', ''],
+  ['What is the return window for sale items?', ...RET, '30 days, as for everything.', '', RET2, 'r'],
+  ['Do you deliver to Tasmania?', 'Yes. Standard delivery takes 4 to 6 working days.', H, 'Yes, 4 to 6 days.', ''],
+  ['Warranty on fabric?', ...NO, '2 years.', '', WAR, 'w'],
+  ['How do I pay by bank transfer?', 'Choose Bank transfer at checkout. We send the details with the invoice.', H, 'Choose it at checkout.', ''],
+  ['My parcel says delivered but it is not here', 'Look with your neighbours first. If it is not there tomorrow, I pass you to a person.', H, 'I opened a claim with the courier.', ''],
+  ['Can I send back one of the three lamps?', ...RET, 'Yes, any part of the order.', '', 'Yes. You can return any item of an order within 30 days.', 'r'],
+  ['Are you open between Christmas and New Year?', 'We are closed from 25 to 28 December. Orders leave again on 29 December.', 'Christmas opening hours', 'Back on the 29th.', ''],
+  ['How much is express delivery?', '$14, and it arrives the next working day.', H, '$14.', ''],
+  ['Can you match a price?', ...NO, 'No, sorry, we do not match prices.', ''],
+  ['How do I close my account?', 'Open Settings, then Account, then Close account.', H, 'In Settings, Account.', ''],
+  ['Is the standing desk in stock in white?', 'I cannot see stock. The product page shows it next to the colour.', H, 'Yes, 14 in stock.', ''],
+  ['Do gift cards run out?', ...NO, 'After 3 years.', '']].map((r, i) => ({ i, q: r[0], a: r[1], from: r[2], team: r[3], rate: r[4], next: r[5], by: r[6], why: r[7] ?? '' }));
+const REASONS = ['Wrong fact', 'No answer', 'Not what was asked', 'Too long', 'Wrong tone', 'Should be a person']; let at = 0, only = 'all', runNo = 3, running = false, ran = false, done = 20;
+const mark = (x) => x.wait ? '<i></i>' : x.rate === 'good' ? icon('check') : x.rate === 'poor' ? icon('x') : '<i></i>', word = (x) => x.rate === 'good' ? 'Good' : x.rate === 'poor' ? 'Poor' : 'Not rated';
+const shown = () => Q.filter((x) => only === 'all' || (only === 'poor' ? x.rate === 'poor' : only === 'changed' ? x.was : !x.rate));
+const drawTop = () => { const n = (r) => Q.filter((x) => x.rate === r).length, c = Q.filter((x) => x.was).length; $('#sub').textContent = running ? `Run ${runNo}: ${done} of 20 answered` : `Run ${runNo}, today. 20 questions customers asked in December. ${n('good')} good, ${n('poor')} poor.`;
+  const opts = [['all', 'All', 20], ...(ran && !running ? [['changed', 'Changed', c]] : []), ['open', 'Not rated', n('')], ['poor', 'Poor', n('poor')]]; $('#only').innerHTML = opts.map(([v, t, k]) => `<button aria-pressed="${v === only}" data-value="${v}">${t} ${k}</button>`).join(''); $('#bar').hidden = !running; $('.keys').hidden = running; $('#run').disabled = $('#fix').disabled = running; };
+const drawList = () => { const l = shown(); $('#list').innerHTML = l.length ? l.map((x) => `<button class="item" data-i="${x.i}" ${x.i === at ? 'aria-current="true"' : ''}><span class="mark${x.rate === 'poor' ? ' is-poor' : ''}">${mark(x)}<span class="ui-sr">${word(x)}</span></span><span>${esc(x.q)}</span>${x.was ? '<span class="ui-badge ui-badge--accent">Changed</span>' : x.wait ? '<span class="fine">Waiting</span>' : ''}</button>`).join('') : `<p class="fine" style="padding:20px">${only === 'poor' ? 'No poor answers.' : 'Every answer is rated.'}</p>`; };
+const drawOne = () => { const x = Q[at]; $('#one').innerHTML = x.wait ? `<h2>${esc(x.q)}</h2><p class="ui-muted">Waiting for its turn</p>` : `<button class="ui-btn ui-btn--ghost back" data-back>${icon('arrow-left')}Questions</button><div><p class="lab">Question ${at + 1} of 20</p><h2>${esc(x.q)}</h2></div>
+  ${x.was ? `<div><p class="lab">Run ${runNo - 1} said</p><p class="ans is-was">${esc(x.was)}</p></div>` : ''}<div><p class="lab">${x.was ? `Run ${runNo} says` : 'The assistant says'}</p><p class="ans">${esc(x.a)}</p><p class="fine" style="margin-top:6px">${x.from ? `From ${esc(x.from)}` : /pass you to a person in/.test(x.a) ? 'Passed to a person' : 'No source found'}</p></div>
+  <div><p class="lab">Your team wrote then</p><p class="team">${esc(x.team)}</p></div>
+  <div class="rate" role="group" aria-label="Rate this answer"><button class="ui-btn ui-btn--lg ui-btn--toggle" data-rate="good" aria-pressed="${x.rate === 'good'}">${icon('thumb-up')}Good</button><button class="ui-btn ui-btn--lg ui-btn--toggle" data-rate="poor" aria-pressed="${x.rate === 'poor'}">${icon('thumb-down')}Poor</button></div>
+  ${x.rate === 'poor' ? `<div><p class="lab" id="wl">What is wrong?</p><div class="why" role="group" aria-labelledby="wl">${REASONS.map((r) => `<button class="ui-btn ui-btn--sm ui-btn--toggle" data-why="${r}" aria-pressed="${x.why === r}">${r}</button>`).join('')}</div></div>` : ''}`; };
+const draw = () => { drawTop(); drawList(); drawOne(); };
+const go = (i, focus) => { at = i; $$('.item').forEach((b) => +b.dataset.i === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); drawOne(); const b = $(`.item[data-i="${i}"]`); b?.scrollIntoView({ block: 'nearest' }); if (focus) b?.focus({ preventScroll: true }); };
+const step = (d) => { const l = shown(), k = l.findIndex((x) => x.i === at), n = l[Math.max(0, Math.min(l.length - 1, k + d))]; if (n) go(n.i, innerWidth > 860); };
+const rate = (r) => { const x = Q[at]; if (x.wait || running) return; x.rate = x.rate === r ? '' : r; if (r === 'good') x.why = ''; drawTop(); const it = $(`.item[data-i="${at}"]`); if (it) { const m = $('.mark', it); m.className = `mark${x.rate === 'poor' ? ' is-poor' : ''}`; m.innerHTML = `${mark(x)}<span class="ui-sr">${word(x)}</span>`; } ui.say(word(x));
+  if (x.rate === 'good') { const l = shown(), rest = Q.slice(at + 1).concat(Q).find((y) => !y.rate); drawOne(); if (rest) { go(rest.i, false); ui.settle($('#one')); } } else drawOne(); if (innerWidth > 860) $(`.item[data-i="${at}"]`)?.focus({ preventScroll: true }); };
+const run = async (fast) => { if (running) return; const c1 = $('#c1').checked, c2 = $('#c2').checked; running = true; runNo++; done = 0; only = 'all'; Q.forEach((x) => { x.wait = true; x.was = ''; }); draw(); const bar = $('#bar'); for (const x of Q) { if (!fast) await wait(130); if (ui.state === 'running' && done >= 8) return; x.wait = false; done++; if (x.next && ((x.by === 'r' && c1) || (x.by === 'w' && c2))) { x.was = x.a; x.a = x.next; x.next = ''; x.from = x.by === 'r' ? 'Returns and refunds' : 'Chair warranty'; x.rate = ''; x.why = ''; } if (!fast) { bar.value = done; drawTop(); drawList(); if (x.i === at) drawOne(); } }
+  running = false; ran = true; const ch = Q.filter((x) => x.was); if (ch.length) { only = 'changed'; at = ch[0].i; } draw(); if (!fast && !document.activeElement.closest('main button, main a, main input')) $(innerWidth > 860 ? '.item[aria-current]' : '#only [aria-pressed="true"]')?.focus({ preventScroll: true }); if (!fast) ui.toast(ch.length ? `${ch.length} answers changed. Rate those, the other ${20 - ch.length} kept their rating.` : 'No answer changed. Every rating is kept.'); };
+$('#only').addEventListener('ui:change', (e) => { only = e.detail.value; const l = shown(); if (l.length && !l.some((x) => x.i === at)) at = l[0].i; drawList(); drawOne(); });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('.item'); if (!b) return; go(+b.dataset.i); $('#panes').dataset.open = ''; if (innerWidth <= 860) { scrollTo(0, 0); $('[data-back]').focus(); } });
+$('#one').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.rate) rate(b.dataset.rate); if (b.dataset.why) { Q[at].why = b.dataset.why; drawOne(); $(`[data-why="${b.dataset.why}"]`).focus(); } if ('back' in b.dataset) { delete $('#panes').dataset.open; $(`.item[data-i="${at}"]`)?.focus(); } });
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || $('dialog[open]') || /input|textarea|select/i.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (k === 'g') rate('good'); else if (k === 'p') rate('poor'); else if (e.target.closest('.list, body:not(:has(:focus))') && (k === 'arrowdown' || k === 'arrowup')) { e.preventDefault(); step(k === 'arrowdown' ? 1 : -1); } });
+$('#run').addEventListener('click', () => { $('#c1').checked = $('#c2').checked = false; run(); }); $('#fix').addEventListener('click', (e) => { $('#c1').checked = $('#c2').checked = true; ui.open('chg', e.currentTarget); }); $('#chg').addEventListener('close', (e) => { if (e.target.returnValue === 'run') run(); });
+draw(); if (ui.state === 'running') run(); if (ui.state === 'after-a-change') run(true); if (ui.state === 'all-good') { Q.forEach((x) => { x.rate = 'good'; }); only = 'poor'; draw(); } if (ui.state === 'answer-open') { $('#panes').dataset.open = ''; go(2); }
+</script>
+</body>
+</html>

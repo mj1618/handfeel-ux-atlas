@@ -93,9 +93,9 @@ One column. The summary follows the lines. A bar at the bottom keeps "Total with
 - [Cart grouped by seller](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/split-by-seller.md): Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
 - [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.
+- Alternative to [Promises at the cart total](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promises-in-cart.md) in Shop promises: delivery, returns, warranty: What is missing for free delivery above the total, arrival and return days below the button.
 - Alternative to [Product listing with cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-listing-with-cart-drawer.md) in Storefront: finding and buying: Filter a grid of products. Add one, and the basket slides in with the total.
 - Alternative to [Basket add-ons](https://mj1618.github.io/handfeel-ui-library/index/types/related-products/basket-add-ons.md) in Related products and add-ons: Up to three small extras under a line in the basket, each added with one press.
-- Alternative to [Thank-you page with add-on offer](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-one-next-offer.md) in Order confirmation and thank-you pages: After the order facts comes one extra that you add or decline with one press.
 
 ## Tested by agents, not by people
 

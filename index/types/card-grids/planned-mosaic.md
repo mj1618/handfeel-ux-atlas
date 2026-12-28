@@ -86,7 +86,7 @@ Two columns. The large and wide tiles take the full width, the two number tiles 
 - [Customisable widget dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/arrange-it-yourself.md) in Dashboards: Add, move, resize and remove widgets until the dashboard suits you.
 - [Bento feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md) in Feature sections: Tiles of different sizes, each with a cropped picture; the biggest matters most.
 - Alternative to [Featured post with card grid](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/featured-post-and-grid.md) in Blog and news front pages: One large post at the top, then all others as cards with pictures.
-- Alternative to [News front page](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/newspaper-front-page.md) in Blog and news front pages: Stories in different sizes, placed by an editor: the biggest matters most.
+- Alternative to [Promotion tiles](https://mj1618.github.io/handfeel-ui-library/index/types/promotion-sections/promotion-tiles.md) in Promotion and sale sections: Two to five offers side by side, each tile with its own words and picture.
 
 ## Tested by agents, not by people
 

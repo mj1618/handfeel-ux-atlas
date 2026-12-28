@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership tiers with a benefits table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .top { display: flex; align-items: center; gap: var(--sp-8); height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); color: inherit; text-decoration: none; } .brand svg { width: 28px; height: 28px; color: var(--primary); }
+  .top__nav { display: flex; gap: var(--sp-6); margin-right: auto; } .top__nav a { padding: 10px 0; color: var(--text-muted); text-decoration: none; } .top__nav a:hover { color: var(--text); }
+  .ui-page { width: 100%; max-width: 944px; margin-inline: auto; }
+  .ui-pagehead__title { flex-wrap: wrap; } .ui-pagehead__lead, .pretty { text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  :is(h1, h2, h3, p, div, section)[tabindex="-1"]:focus { outline: 0; }
+  .big { font-size: 44px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .big small { font-size: var(--fs-20); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); justify-content: space-between; } .top__nav { display: none; } }
+  .lead { display: grid; gap: var(--sp-5); } .lead h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; }
+  .way { position: relative; display: grid; gap: var(--sp-2); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .way > p:first-child { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .way b { font-weight: var(--fw-strong); }
+  .way .ui-progress { width: 100%; height: 10px; } .ends { display: flex; justify-content: space-between; gap: var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .turn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--sp-4) var(--sp-8); } .turn dt { color: var(--text-muted); font-size: var(--fs-13); } .turn dd { text-wrap: pretty; }
+  .perks { width: 100%; border-collapse: collapse; } .perks :is(th, td) { padding: 12px var(--sp-4); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; } .perks thead th { padding-top: var(--sp-4); vertical-align: bottom; } .perks tr > :first-child { padding-left: 0; font-weight: var(--fw-regular); }
+  .perks thead b { display: block; font-size: var(--fs-16); font-weight: var(--fw-strong); } .perks thead small { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+  .perks .is-you { background: var(--wash-accent); } .perks thead .is-you { border-radius: var(--r-lg) var(--r-lg) 0 0; } .perks tbody tr:last-child .is-you { border-radius: 0 0 var(--r-lg) var(--r-lg); } .perks tbody tr:last-child > * { border-bottom: 0; }
+  .perks td .ui-icon { color: var(--text); } .perks .no { color: var(--text-muted); } .perks .up { font-weight: var(--fw-strong); } .you { margin-bottom: 4px; } .pick { display: none; }
+  @media (max-width: 640px) { .lead h1 { font-size: 28px; line-height: 34px; } .pick { display: flex; } .pick button { flex: 1; } .perks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .perks :is(td, th):not(:first-child):not(.is-shown) { display: none; } .perks td.is-you { background: none; } .perks td { text-align: right; } .perks :is(td, th) { padding-inline: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM19 12h2a3 3 0 0 1 0 6h-2M9.500 3.500c-1.200 1.500 1.200 2 0 3.500M14.500 3.500c-1.200 1.500 1.200 2 0 3.500"/></svg><span>Fernlea Coffee</span></a>
+  <nav class="top__nav" aria-label="Main"><a href="#shop">Shop</a><a href="#subscriptions">Subscriptions</a><a href="#cafes">Cafes</a></nav>
+  <span class="ui-avatar ui-avatar--4" id="me" role="img" aria-label="Signed in as Nadia Rahman">NR</span>
+</header>
+<main class="ui-page">
+  <header class="lead" id="lead"></header>
+  <section class="ui-stack ui-stack--sm" aria-labelledby="pk-t"><h2 id="pk-t">What each level gives you</h2><span class="ui-segment pick" role="group" aria-label="Level" id="pick"></span><table class="perks" id="perks"></table></section>
+  <section class="ui-accordion"><details><summary>What counts towards a level?</summary><p>What you pay for coffee and goods, online and in cafes, from 1 January to 31 December. Delivery, gift cards and the part you pay with points do not count. Things you return are taken off again.</p></details><details><summary>Do my points change when my level does?</summary><p>No. The points you have stay yours. Only the rate for new points changes.</p></details></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { today, addDays, fromIso, MONTHS } = ui.date;
+const say = (iso, year) => { const d = fromIso(iso); return `${d.getDate()} ${MONTHS[d.getMonth()]}${year ? ` ${d.getFullYear()}` : ''}`; };
+const num = (n) => Math.abs(n).toLocaleString('en-AU'), pts = (n) => `${num(n)} point${n === 1 ? '' : 's'}`;
+// Draw a part again and keep the focus on the same control
+function redraw(el, html) { const id = el.contains(document.activeElement) && document.activeElement.id; el.innerHTML = html; if (id) document.getElementById(id)?.focus({ preventScroll: true }); }
+
+const LV = [{ n: 'Member', at: 0 }, { n: 'Silver', at: 300 }, { n: 'Gold', at: 600 }];
+const PERKS = [['Points for each $1', '1', '1.25', '1.5'], ['Free delivery', 'From $60', 'From $40', 'Always'], ['Birthday', 'Free coffee', 'Free coffee and 50 points', 'Free coffee and 100 points'], ['New harvests', '', '', '2 days before everyone'], ['Grinder service', '', 'Half price', 'Free']];
+// level now, spent this year, level next year before spending more
+const WHO = { default: [1, 472, 1], 'level-at-risk': [1, 210, 0], 'top-level': [2, 911, 2], 'just-joined': [0, 0, 0], 'just-reached': [2, 604, 2] };
+let view;
+document.addEventListener('ui:state', draw);
+function draw() {
+  const s = ui.state, [lv, spent, after] = WHO[s] || WHO.default, up = LV[lv + 1], keep = LV[lv], risk = after < lv, goal = risk ? keep.at : (up || keep).at, left = goal - spent; view = lv;
+  const until = lv ? risk ? 'until 31 December' : 'until 31 December 2027' : '';
+  const line = s === 'just-joined' ? `Spend <b>$300 in a year</b> and you are Silver, from that day until the end of the next year.` : risk ? `Spend <b>$${left} more by 31 December</b> and you stay ${keep.n} for all of 2027.` : up ? `Spend <b>$${left} more by 31 December</b> and you are ${up.n} until the end of 2027.` : `You are at the top level, and $600 a year keeps you there.`;
+  $('#lead').innerHTML = `<div class="ui-stack ui-stack--sm">${s === 'just-reached' ? '<p><span class="ui-badge ui-badge--good">New since order #5204</span></p>' : ''}<h1>You are ${keep.n} ${until}</h1></div>
+  <div class="way"><p>${line}</p><progress class="ui-progress${risk ? ' ui-progress--warn' : ''}" max="${goal}" value="${Math.min(spent, goal)}" aria-label="Spent this year towards ${risk ? keep.n : (up || keep).n}"></progress><p class="ends"><span>$${spent} spent in 2026</span><span>$${goal} ${risk ? `keeps ${keep.n}` : up ? up.n : 'reached'}</span></p>${risk || up && lv ? '<p><a class="ui-btn" href="#shop">Go to the shop</a></p>' : ''}</div>
+  ${lv || spent ? `<dl class="turn"><div><dt>If you buy nothing more this year</dt><dd>${risk ? `You are ${LV[after].n} from 1 January. Your points stay.` : `You stay ${keep.n} for all of 2027.`}</dd></div><div><dt>On 1 January</dt><dd>Counting starts again at $0. ${lv ? `$${keep.at} in 2027 keeps ${risk ? `or brings back ${keep.n}` : `${keep.n} for 2028`}.` : ''}</dd></div></dl>` : ''}`;
+  $('#pick').innerHTML = LV.map((l, i) => `<button type="button" aria-pressed="${i === view}" data-value="${i}">${l.n}</button>`).join(''); table(lv);
+}
+function table(lv = (WHO[ui.state] || WHO.default)[0]) {
+  const c = (i) => `${i === lv ? 'is-you ' : ''}${i === view ? 'is-shown' : ''}`;
+  $('#perks').innerHTML = `<caption class="ui-sr">Benefits by level</caption><thead><tr><th scope="col"><span class="ui-sr">Benefit</span></th>${LV.map((l, i) => `<th scope="col" class="${c(i)}">${i === lv ? '<span class="ui-small you" style="display:block">You are here</span>' : ''}<b>${l.n}</b><small>${l.at ? `$${l.at} a year` : 'Free to join'}</small></th>`).join('')}</tr></thead><tbody>${PERKS.map(([n, ...v]) => `<tr><th scope="row">${n}</th>${v.map((x, i) => `<td class="${c(i)}${i > lv && x !== v[lv] ? ' up' : ''}">${x || '<span class="no">No</span>'}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+$('#pick').addEventListener('ui:change', (e) => { view = +e.detail.value; table(); });
+</script>
+</body>
+</html>

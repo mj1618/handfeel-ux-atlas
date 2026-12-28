@@ -86,6 +86,7 @@ A sheet over the lower half, with the list visible and changing above it. Rows a
 - [Column header menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/from-the-column-itself.md): Press a column heading to sort, move, pin, fit or hide it. Drag its edge to resize.
 - [Display options menu](https://mj1618.github.io/handfeel-ui-library/index/types/saved-views/display-options.md): One menu sets grouping, sorting, row height and, with on-off buttons, the columns.
 - [Priority columns with expandable rows](https://mj1618.github.io/handfeel-ui-library/index/types/small-screen-tables/priority-columns.md) in Tables on small screens: The table keeps the columns that fit. Press a row to unfold the others.
+- Alternative to [Display menu](https://mj1618.github.io/handfeel-ui-library/index/types/display-density/display-menu.md) in Row density and display settings: One Display button holds density, grouping, order and columns.
 - Alternative to [Transfer list](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects/two-lists.md) in Multi-selects and tag inputs: Available on the left, selected on the right; move items across and put them in order.
 
 ## Tested by agents, not by people

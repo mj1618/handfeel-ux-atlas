@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart paste button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1080px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 48px; align-items: start; }
+  .src { background: var(--bg); border-radius: var(--r-lg); padding: 16px 20px 20px; min-width: 0; }
+  .src .ui-heading { margin: 0 0 8px; }
+  .src p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .top h1 { margin: 0; }
+  .res { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: var(--r-md); background: var(--wash-1); font-size: var(--fs-13); line-height: 20px; }
+  .res p { margin: 0; flex: 1 1 200px; }
+  .res.is-bad { background: color-mix(in oklab, var(--warn) 10%, var(--surface)); }
+  .ui-form { max-width: none; }
+  .tag { font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--accent); }
+  .is-pasted .ui-input, .is-pasted select { background-color: var(--wash-accent); }
+  .alt { display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .more { display: none; }
+  @media (max-width: 860px) {
+    .stage { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px; }
+    .src { padding: 12px 16px; } .src p { max-height: 60px; overflow: hidden; } .src.is-open p { max-height: none; } .more { display: inline-flex; }
+    .top .ui-btn { flex: 1 1 100%; } .ui-form__actions .ui-btn { flex: 1; }
+  }
+  .ui-link { min-height: 24px; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="src" id="src" aria-labelledby="src-h">
+    <div class="ui-heading"><h2 id="src-h">An email</h2><button class="ui-btn ui-btn--sm" id="copy" type="button"><i data-ui-icon="copy"></i>Copy text</button></div>
+    <p id="mail"></p>
+    <button class="ui-btn ui-btn--link more" id="more" type="button" aria-expanded="false">Show all of it</button>
+  </section>
+<!-- handfeel:component:start -->
+  <form class="ui-form" id="form" novalidate aria-labelledby="h">
+    <div class="top"><h1 class="ui-title" id="h">New customer</h1><button class="ui-btn ui-btn--primary" id="paste" type="button" data-ui-tip-key="mod+v"><i data-ui-icon="sparkle"></i>Paste and fill</button></div>
+    <div class="res" id="res"><p id="res-t"></p><button class="ui-btn ui-btn--sm" id="undo" type="button" hidden>Undo</button></div>
+    <div class="ui-field" id="by-hand" hidden><label class="ui-label" for="hand">Paste the text here</label><textarea class="ui-textarea" id="hand" rows="3"></textarea></div>
+    <div class="ui-fields">
+      <div class="ui-field is-half" data-k="company"><label class="ui-label" for="company">Company</label><input class="ui-input" id="company" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field is-half" data-k="abn"><label class="ui-label" for="abn">ABN</label><input class="ui-input" id="abn" inputmode="numeric" autocomplete="off"></div>
+      <div class="ui-field is-half" data-k="contact"><label class="ui-label" for="contact">Contact</label><input class="ui-input" id="contact" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field is-half" data-k="phone"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" type="tel" autocomplete="off"></div>
+      <div class="ui-field" data-k="email"><label class="ui-label" for="email">Email for invoices</label><input class="ui-input" id="email" type="email" autocomplete="off"></div>
+      <div class="ui-field" data-k="address"><label class="ui-label" for="address">Delivery address</label><input class="ui-input" id="address" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field is-half" data-k="terms"><label class="ui-label" for="terms">Payment terms</label><span class="ui-select"><select id="terms"><option value="">Choose</option><option>On receipt</option><option>7 days</option><option>14 days</option><option>30 days</option><option>60 days</option></select></span></div>
+      <div class="ui-field is-half" data-k="note"><label class="ui-label" for="note">Delivery note</label><input class="ui-input" id="note" autocomplete="off"></div>
+    </div>
+    <div class="ui-form__actions"><button class="ui-btn" id="save">Save customer</button></div>
+  </form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* The text everybody pastes, and a small reader that finds the fields in it. A real product asks a language model or a service; the answer has the same shape:
+   for each field a value, where it stood in the text, and the other candidates. */
+const MAIL = `From: Priya Raman <priya@bellbirdtrading.example>
+Subject: New account
+
+Hi Tom,
+
+Thanks for the call. Please set us up as a customer. We are Bellbird Trading Pty Ltd, ABN 42 600 118 273.
+
+Deliveries go to Unit 4, 18 Foundry Lane, Marrickville NSW 2204. The loading dock closes at 3 pm.
+
+Could we have 30 day terms? Please send invoices to accounts@bellbirdtrading.example.
+
+Priya Raman
+Operations Manager
+0491 570 156
+Office 02 5550 0142`;
+const LABEL = { company: 'Company', abn: 'ABN', contact: 'Contact', phone: 'Phone', email: 'Email', address: 'Delivery address', terms: 'Payment terms', note: 'Delivery note' };
+const KEYS = Object.keys(LABEL);
+const DAY_TERMS = ['On receipt', '7 days', '14 days', '30 days', '60 days'];
+
+function readText(text) {
+  const all = (re, to = (m) => m[1] ?? m[0]) => [...text.matchAll(re)].map((m) => {
+    const raw = m[1] ?? m[0]; const start = m.index + m[0].indexOf(raw);
+    return { value: to(m).replace(/\s+/g, ' ').trim(), start, end: start + raw.length };
+  });
+  const out = {};
+  const put = (k, list, best = 0, why = '') => {
+    if (!list.length) return;
+    const seen = new Set([list[best].value]);
+    out[k] = { ...list[best], why, others: list.filter((x) => !seen.has(x.value) && seen.add(x.value)) };
+  };
+  const CAP = "[A-Z][\\w&'’-]*";
+  put('company', all(new RegExp(`(${CAP}(?: (?:${CAP}|&))* (?:Pty\\.? Ltd|Ltd|Inc|LLC|GmbH|Co))\\b`, 'g')));
+  put('abn', all(/\b(\d{2} ?\d{3} ?\d{3} ?\d{3})\b/g, (m) => m[1].replace(/\s/g, '').replace(/^(..)(...)(...)(...)$/, '$1 $2 $3 $4')));
+  const names = [...all(/^From: *"?([^<"\n]+?)"? *</gm), ...all(/(?:regards|thanks|cheers),?\s*\n+ *([A-Z][\w'-]+(?: [A-Z][\w'-]+){1,2}) *$/gim),
+    ...all(/^(?:[\w ]+: *)?([A-Z][a-z'-]+ [A-Z][a-z'-]+)(?=,? +(?:0|\+61)\d)/gm)];
+  if (!names.length) names.push(...all(/^([A-Z][a-z'-]+ [A-Z][a-z'-]+) *$/gm).filter((n) => !/account|order|manager|team|sales/i.test(n.value)));
+  put('contact', names);
+  const phones = all(/((?:\+61 ?|\b0)[2-478](?:[ -]?\d){8})\b/g);
+  put('phone', phones, 0, 'The first number under the name');
+  const mails = all(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g);
+  const forBills = mails.findIndex((m) => /invoices? (?:go )?to\s*$/i.test(text.slice(Math.max(0, m.start - 24), m.start)));
+  put('email', mails, Math.max(0, forBills), forBills >= 0 ? 'The text sends invoices here' : '');
+  put('address', all(/((?:(?:Unit|Suite|Level|Shop|Flat) ?\w+, *)?\d+[A-Za-z]? [A-Z][\w' ]+?(?:Street|St|Road|Rd|Lane|Avenue|Ave|Drive|Way|Parade)\b[^\n.]*?\b(?:NSW|VIC|QLD|SA|WA|TAS|ACT|NT) \d{4})/g));
+  put('terms', all(/\b((?:7|14|30|60)[ -]?days?)\b/gi, (m) => parseInt(m[1], 10) + ' days'));
+  if (!out.terms) put('terms', all(/\b(on receipt)\b/gi, () => 'On receipt'));
+  return out;
+}
+/* Sentences with something in them that found no field. Greetings and pleasantries are not worth a line. */
+function leftOver(text, found) {
+  const used = Object.values(found).flatMap((f) => [f, ...f.others]).map((f) => [f.start, f.end]); const rows = [];
+  for (const m of text.matchAll(/[^\n.?!]+(?:\.(?=\S)[^\n.?!]+)*[.?!]?/g)) {
+    const start = m.index + (m[0].length - m[0].trimStart().length); const s = m[0].trim();
+    if (s.split(/\s+/).length < 4 || /^(hi|hello|dear|from|subject|thanks|thank you|please set|could we|kind|best)\b/i.test(s)) continue;
+    if (used.some(([a, b]) => a < start + s.length && b > start)) continue;
+    rows.push({ value: s, start, end: start + s.length });
+  }
+  return rows;
+}
+
+const $ = (id) => document.getElementById(id);
+const box = (k) => document.querySelector(`[data-k="${k}"]`);
+$('mail').textContent = MAIL;
+for (const k of KEYS) {                                   /* one line under each field for "also in the text", and a mark beside the label */
+  box(k).insertAdjacentHTML('beforeend', '<p class="alt" hidden></p>');
+  box(k).querySelector('label').insertAdjacentHTML('beforeend', '<span class="tag" hidden>Pasted</span>');
+}
+let before = null, last = '', copied = '', work = 0;
+const vals = () => Object.fromEntries(KEYS.map((k) => [k, $(k).value]));
+
+function mark(k, on) { box(k).classList.toggle('is-pasted', on); box(k).querySelector('.tag').hidden = !on; }
+function offer(k, words, value, use = 'Use this') {
+  const p = box(k).querySelector('.alt'); p.hidden = !value; p.replaceChildren(); if (!value) return;
+  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ui-link', textContent: use });
+  b.setAttribute('aria-label', `Use ${value} as ${LABEL[k]}`);
+  b.onclick = () => { const old = $(k).value; $(k).value = value; mark(k, true); offer(k, 'Before:', old, 'Put back'); $(k).focus(); };
+  p.append(`${words} ${value} `, b);
+}
+function say(text, { undo = '', bad = false } = {}) {
+  $('res-t').textContent = text; $('res').classList.toggle('is-bad', bad); $('undo').hidden = !undo; $('undo').textContent = undo || 'Undo'; ui.say(text);
+}
+function clearMarks() { for (const k of KEYS) { mark(k, false); offer(k); } }
+
+function fill(text, quiet) {
+  const found = readText(text); const keys = KEYS.filter((k) => found[k]);
+  $('by-hand').hidden = true;
+  if (!keys.length) { say('Nothing in that text fits these fields. Copy the part with the name, address or number, and paste again.', { bad: true }); return; }
+  before = vals(); last = text; clearMarks(); let n = 0, kept = 0, ask = 0;
+  for (const k of keys) {
+    const f = found[k];
+    if ($(k).value && $(k).value !== f.value) { kept++; offer(k, 'In the text:', f.value); continue; }
+    if ($(k).value === f.value) continue;
+    $(k).value = f.value; mark(k, true); n++;
+    if (f.others[0]) { ask++; offer(k, 'Also in the text:', f.others[0].value); }
+  }
+  const parts = [n ? `${n} ${n === 1 ? 'field' : 'fields'} filled from your clipboard.` : 'No empty field to fill.'];
+  if (kept) parts.push(`${kept} you had filled in ${kept === 1 ? 'was' : 'were'} left alone.`);
+  if (ask) parts.push(`${ask} ${ask === 1 ? 'has' : 'have'} a second answer below.`);
+  say(parts.join(' '), { undo: 'Undo' });
+}
+function busyFill(text) {                                 /* the button shows it is working while the text is read; fields stay usable */
+  const my = ++work; $('paste').setAttribute('aria-busy', 'true');
+  setTimeout(() => { if (my !== work) return; $('paste').removeAttribute('aria-busy'); fill(text); }, 700);
+}
+const askByHand = () => { $('by-hand').hidden = false; $('hand').value = ''; say('The browser does not let this page read the clipboard. Paste into the box instead.', { bad: true }); $('hand').focus(); };
+
+$('paste').onclick = async () => {
+  if (ui.state === 'clipboard-blocked') return askByHand();
+  let text = copied;
+  if (!text) { try { text = await navigator.clipboard.readText(); } catch { return askByHand(); } }
+  if (!text.trim()) return say('Your clipboard has no text. Copy the email first, then press Paste and fill.', { bad: true });
+  busyFill(text);
+};
+$('hand').addEventListener('paste', () => setTimeout(() => busyFill($('hand').value)));
+$('hand').addEventListener('change', () => { if ($('hand').value.trim() && !$('by-hand').hidden) busyFill($('hand').value); });
+addEventListener('paste', (e) => {                        /* Ctrl or Cmd V with no field in focus does the same as the button */
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const text = e.clipboardData?.getData('text/plain'); if (text) { e.preventDefault(); busyFill(text); }
+});
+$('undo').onclick = () => {
+  if ($('undo').textContent !== 'Undo') return fill(last);
+  for (const k of KEYS) $(k).value = before[k]; clearMarks(); say('Taken back. The form is as it was.', { undo: 'Fill again' });
+};
+for (const k of KEYS) $(k).addEventListener('input', () => { mark(k, false); offer(k); });
+$('copy').onclick = () => { copied = MAIL; navigator.clipboard?.writeText(MAIL).catch(() => {}); $('copy').innerHTML = ui.icon('check') + 'Copied'; ui.say('Copied'); setTimeout(() => { $('copy').innerHTML = ui.icon('copy') + 'Copy text'; }, 2000); };
+addEventListener('copy', () => { copied = ''; });
+$('more').onclick = () => { const o = $('src').classList.toggle('is-open'); $('more').textContent = o ? 'Show less' : 'Show all of it'; $('more').setAttribute('aria-expanded', o); };
+$('form').onsubmit = (e) => {
+  e.preventDefault();
+  if (!$('company').value.trim()) { $('company').setAttribute('aria-invalid', 'true'); $('company').focus(); return say('Enter the company before you save.', { bad: true }); }
+  clearMarks(); say(`${$('company').value} is saved as a customer.`);
+};
+$('company').addEventListener('input', () => $('company').removeAttribute('aria-invalid'));
+
+document.addEventListener('ui:state', () => {
+  const st = ui.state; work++; copied = ''; $('paste').removeAttribute('aria-busy'); $('by-hand').hidden = true; clearMarks(); for (const k of KEYS) $(k).value = '';
+  if (st === 'default' || st === 'filled') fill(MAIL);
+  else if (st === 'some-already-filled') { $('company').value = 'Bellbird Trading Pty Ltd'; $('contact').value = 'Dana Whitlock'; $('terms').value = '14 days'; fill(MAIL); }
+  else if (st === 'nothing-found') fill('See you on Thursday, and thanks again for lunch.');
+  else if (st === 'clipboard-blocked') askByHand();
+  else say('Copy an email, a signature or a note. Then press Paste and fill, or ' + ui.keyText('mod+v') + '.');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divider with label</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .demo { margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+  .cap { margin: 0 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .demo { max-width: 1000px; }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); align-items: start; } .forms > section { min-width: 0; }
+  .ui-card { padding: var(--sp-5); display: grid; gap: var(--sp-5); overflow-wrap: anywhere; }
+  .lab { display: flex; align-items: center; gap: var(--sp-3); margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); } .lab::before, .lab::after { content: ""; flex: 1 1 24px; height: 1px; background: var(--line-press); } .lab > span { min-width: 0; text-align: center; }
+  .lab--start { color: var(--text); font-weight: var(--fw-strong); } .lab--start::before { display: none; } .lab--start > span { text-align: left; } .lab .ui-num { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .rows { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .rows li { display: flex; justify-content: space-between; gap: var(--sp-4); } .rows li > :first-child { min-width: 0; } .set { display: grid; gap: var(--sp-3); }
+  @media (max-width: 760px) { .demo { padding: var(--sp-4); } .forms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .ui-card { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <h1 class="ui-sr">Divider with label</h1>
+  <div class="forms" data-ui-when="default">
+    <section><h2 class="cap">Between two ways to do one thing</h2><form class="ui-card" id="f" novalidate><div class="ui-field"><label class="ui-label" for="mail">Work email</label><input class="ui-input" id="mail" type="email" autocomplete="email" aria-describedby="err"><p class="ui-error" id="err" hidden>Enter your email, such as priya@harbour.example</p></div><button class="ui-btn ui-btn--primary ui-btn--block" id="go">Continue with email</button><p class="lab"><span>or</span></p><button class="ui-btn ui-btn--block" type="button" id="sso"><i data-ui-icon="key"></i>Use company sign-in</button></form></section>
+    <section><h2 class="cap">Names the group below, on the left</h2><div class="ui-card"><div class="set"><h3 class="lab lab--start"><span>Open</span></h3><ul class="rows"><li><span>Shelving, 4 bays</span><span class="ui-num">$2,090.00</span></li><li><span>Pallet racking, second stage</span><span class="ui-num">$2,200.00</span></li></ul></div><div class="set"><h3 class="lab lab--start"><span>Paid <span class="ui-num">12</span></span></h3><ul class="rows"><li><span>Trolleys</span><span class="ui-num">$318.40</span></li><li><span>Safety signs</span><span class="ui-num">$96.00</span></li></ul></div></div></section>
+    <section><h2 class="cap">Marks where something changed</h2><div class="ui-card"><ul class="rows"><li><span>Priya paid INV-2049</span><span class="ui-muted">12 Nov</span></li></ul><p class="lab"><span>Terms changed from 14 to 30 days</span></p><ul class="rows"><li><span>Imogen sent INV-2050</span><span class="ui-muted">7 Dec</span></li></ul></div></section>
+    <section><h2 class="cap">Marks the end</h2><div class="ui-card"><ul class="rows"><li><span>Safety signs</span><span class="ui-num">$96.00</span></li><li><span>Floor marking</span><span class="ui-num">$740.00</span></li></ul><p class="lab"><span>All 14 invoices shown</span></p></div></section>
+  </div>
+  <div class="forms" data-ui-when="long-label" hidden>
+    <section><h2 class="cap">Long label in the middle wraps, the lines stay</h2><div class="ui-card"><p class="lab"><span>Bartholomew Fitzgerald-Nakamura moved this customer to the Newcastle and Lake Macquarie team</span></p></div></section>
+    <section><h2 class="cap">Long label on the left</h2><div class="ui-card"><h3 class="lab lab--start"><span>Invoices for the second stage of the Newcastle warehouse <span class="ui-num">128</span></span></h3></div></section>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const done = (b, t) => { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(t); }, 600); };
+  $('f').onsubmit = (ev) => { ev.preventDefault(); const v = $('mail').value.trim(), bad = !/^\S+@\S+\.\S+$/.test(v); $('err').hidden = !bad; if (bad) { $('mail').setAttribute('aria-invalid', 'true'); return $('mail').focus(); } $('mail').removeAttribute('aria-invalid'); done($('go'), `We sent a code to ${v}`); };
+  $('sso').onclick = () => done($('sso'), 'Opening your company sign-in');
+</script>
+</body>
+</html>

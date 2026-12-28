@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose from known names</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 680px; margin: 0 auto; padding: 32px 24px 40px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .props { display: grid; border-top: 1px solid var(--line); }
+  .prop { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) var(--h-lg); gap: 0 16px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .prop__name { display: block; min-width: 0; padding-top: 7px; overflow-wrap: anywhere; font-weight: var(--fw-medium); }
+  .prop__name small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .prop .ui-choice { width: fit-content; min-height: var(--h-lg); align-items: center; }
+  .prop .ui-help, .prop .ui-error { margin: 4px 0 0; }
+  .kv__del { width: var(--h-lg); height: var(--h-lg); }
+  .pick { width: 380px; max-width: calc(100vw - 24px); padding: 0; }
+  .pick .ui-control { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+  .pick .ui-listbox { max-height: 300px; overflow: auto; padding: 4px; }
+  .pick .ui-option { align-items: start; }
+  .pick .ui-option small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+  .foot p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) {
+    .prop { grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; }
+    .prop__name { padding-top: 10px; } .prop > .prop__val { grid-area: 2 / 1 / 3 / 3; } .prop > .kv__del { grid-area: 1 / 2; width: 44px; height: 44px; }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="ui-heading" style="margin-bottom:12px"><h2>Website variables</h2></div>
+<form id="form" novalidate>
+  <div class="props" id="list"></div>
+  <button class="ui-btn" type="button" id="add" style="margin-top:12px" aria-haspopup="listbox"><i data-ui-icon="plus"></i>Add variable</button>
+  <div class="ui-popover pick" id="pick" popover aria-label="Add a variable"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" role="combobox" aria-expanded="true" aria-controls="opts" aria-label="Find a name, or type your own" placeholder="Find a name, or type your own" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus></div><div class="ui-listbox" id="opts" role="listbox" aria-label="Known names"></div></div>
+  <div class="foot"><button class="ui-btn ui-btn--primary">Save</button><p id="msg" role="status"></p></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = id => document.getElementById(id), list = $('list');
+/* what the website knows about: name, what it does, kind of value, starting value, needed */
+const KNOWN = [
+  ['STORE_NAME', 'Shown on receipts and emails', 'text', '', true],
+  ['CURRENCY', 'Prices are shown in this currency', ['AUD', 'NZD', 'USD', 'EUR', 'GBP'], 'AUD', true],
+  ['SUPPORT_EMAIL', 'Customers can reply to this address', 'email', '', true],
+  ['LOW_STOCK_AT', 'Warn when fewer than this are left', 'number', '5'],
+  ['ORDER_PREFIX', 'Stands before every order number', 'text', 'BB-'],
+  ['GUEST_CHECKOUT', 'Buy without an account', 'switch', 'true'],
+  ['RETURN_DAYS', 'How long customers can send things back', 'number', '30'],
+  ['TIME_ZONE', 'Used for order times and reports', ['Australia/Sydney', 'Australia/Perth', 'Pacific/Auckland'], 'Australia/Sydney'],
+  ['HOLIDAY_NOTICE', 'Line at the top of every page', 'text', ''],
+  ['SHIPS_FROM_POSTCODE', 'Used to work out delivery prices', 'number', ''],
+];
+let was = '';
+const props = () => [...list.children];
+const value = p => { const c = p.querySelector('[data-v]'); return c.type === 'checkbox' ? String(c.checked) : c.value.trim(); };
+const snap = () => JSON.stringify(props().map(p => [p.dataset.k, value(p)]));
+function add(k, v) {
+  const d = KNOWN.find(x => x[0] === k) || [k, 'Your own name. The website does not use it by itself.', 'text', ''], kind = d[2], val = v ?? d[3], id = 'v-' + k;
+  const p = document.createElement('div'); p.className = 'prop'; p.dataset.k = k;
+  const at = ' id="' + id + '" data-v aria-describedby="' + id + '-d ' + id + '-e"';
+  const box = Array.isArray(kind) ? '<span class="ui-select"><select' + at + '>' + kind.map(o => '<option' + (o === val ? ' selected' : '') + '>' + o + '</option>').join('') + '</select></span>'
+    : kind === 'switch' ? '<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch"' + at + (val === 'true' ? ' checked' : '') + ' aria-label="' + ui.escape(k) + '"><span data-on>' + (val === 'true' ? 'On' : 'Off') + '</span></label>'
+    : '<input class="ui-input"' + at + ' autocomplete="off" spellcheck="false"' + (kind === 'number' ? ' inputmode="numeric"' : kind === 'email' ? ' type="email"' : '') + ' value="' + ui.escape(val) + '">';
+  p.innerHTML = '<label class="prop__name" for="' + id + '">' + ui.escape(k) + '<small id="' + id + '-d">' + ui.escape(d[1]) + '</small></label><div class="prop__val">' + box + '<p class="ui-error" id="' + id + '-e" hidden></p></div>'
+    + (d[4] ? '<span></span>' : '<button class="ui-btn ui-btn--ghost ui-btn--icon kv__del" type="button" aria-label="Remove ' + ui.escape(k) + '">' + ui.icon('x', 'sm') + '</button>');
+  list.append(p); return p;
+}
+function check(p) {
+  const d = KNOWN.find(x => x[0] === p.dataset.k) || [], v = value(p), e = p.querySelector('.ui-error'), c = p.querySelector('[data-v]');
+  const t = d[4] && !v ? 'The website needs this one' : d[2] === 'number' && v && !/^[0-9]+$/.test(v) ? 'Use a whole number, such as 5' : d[2] === 'email' && v && !/^[^@ ]+@[^@ ]+\.[^@ ]+$/.test(v) ? 'Write a full address, such as help@bellbird.example' : '';
+  e.hidden = !t; e.innerHTML = t ? ui.icon('alert', 'sm') + '<span>' + t + '</span>' : ''; if (t) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid'); return !t;
+}
+const note = () => { $('msg').textContent = snap() === was ? '' : 'Changes not saved'; };
+list.addEventListener('input', e => { const p = e.target.closest('.prop'), on = p.querySelector('[data-on]'); if (on) on.textContent = e.target.checked ? 'On' : 'Off'; if (!p.querySelector('.ui-error').hidden) check(p); note(); });
+list.addEventListener('focusout', e => { const p = e.target.closest('.prop'); if (e.target.matches('[data-v]')) check(p); });
+list.addEventListener('click', e => {
+  const b = e.target.closest('.kv__del'); if (!b) return; const p = b.closest('.prop'), next = p.nextElementSibling;
+  p.remove(); note(); $('add').focus();
+  ui.toast(p.dataset.k + ' removed', { action: 'Undo', onAction() { list.insertBefore(p, next && next.isConnected ? next : null); note(); p.querySelector('[data-v]').focus(); } });
+});
+/* the list of names */
+const clean = t => t.trim().toUpperCase().replace(/[^A-Z0-9_]+/g, '_').replace(/^[0-9_]+/, '');
+function draw() {
+  const q = $('find').value, used = props().map(p => p.dataset.k), free = KNOWN.filter(d => !used.includes(d[0]) && ui.matches(d[0].replace(/_/g, ' ') + ' ' + d[0] + ' ' + d[1], q)), own = clean(q);
+  const had = used.includes(own);
+  $('opts').innerHTML = free.map(d => '<div class="ui-option" role="option" data-k="' + d[0] + '"><span class="ui-option__text">' + ui.mark(d[0], q) + '<small>' + ui.mark(d[1], q) + '</small></span></div>').join('')
+    + (had ? '<div class="ui-option" role="option" data-go="' + own + '"><span class="ui-option__text">' + own + '<small>Already in the list. Go to it.</small></span></div>' : own && !KNOWN.some(d => d[0] === own) ? '<div class="ui-option" role="option" data-k="' + own + '">' + ui.icon('plus') + '<span class="ui-option__text">Add ' + own + '<small>As your own name</small></span></div>' : '')
+    || '<div class="ui-listbox__label">Every known name is in use. Type your own.</div>';
+  nav.refresh();
+}
+const nav = ui.listbox($('find'), $('opts'), { first: true, pick(o) {
+  ui.hide($('pick')); let p;
+  if (o.dataset.go) p = props().find(x => x.dataset.k === o.dataset.go); else { p = add(o.dataset.k); note(); ui.say(o.dataset.k + ' added'); }
+  setTimeout(() => p.querySelector('[data-v]').focus());
+} });
+$('find').oninput = draw;
+const openList = () => { $('find').value = ''; draw(); ui.show($('pick'), $('add'), { align: 'start' }); $('find').focus(); };
+$('add').onclick = openList;
+$('form').onsubmit = e => {
+  e.preventDefault(); const bad = props().filter(p => !check(p));
+  if (bad.length) { $('msg').textContent = bad.length + ' to fix'; return bad[0].querySelector('[data-v]').focus(); }
+  const same = snap() === was; was = snap(); $('msg').textContent = same ? 'Nothing was changed' : 'Saved';
+};
+document.addEventListener('ui:state', () => {
+  const s = ui.state; list.replaceChildren();
+  add('STORE_NAME', 'Bellbird Trading'); add('CURRENCY', 'AUD'); add('SUPPORT_EMAIL', s === 'missing' ? '' : 'help@bellbird.example');
+  if (s !== 'only-needed') { add('LOW_STOCK_AT', '5'); add('GUEST_CHECKOUT', 'true'); }
+  if (s === 'own-name') add('SUMMER_BANNER_COLOUR', 'teal');
+  was = snap(); if (s === 'missing') { props().forEach(check); $('msg').textContent = '1 to fix'; }
+  if (s === 'adding') setTimeout(openList, 60);
+});
+</script>
+</body>
+</html>

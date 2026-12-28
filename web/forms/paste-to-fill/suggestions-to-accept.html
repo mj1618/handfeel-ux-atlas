@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested values to accept</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 760px; margin: 0 auto; padding: 40px 32px; }
+  .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; } .top h1 { margin: 0; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 48px; padding: 8px 8px 8px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .bar p { margin: 0; flex: 1 1 220px; font-size: var(--fs-13); line-height: 20px; }
+  .ui-form { max-width: none; } .ui-fields { align-items: start; }
+  .sug { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0; padding: 4px 4px 4px 12px; min-height: 40px; box-sizing: border-box; border: 1px dashed color-mix(in oklab, var(--accent) 60%, var(--surface)); border-radius: var(--r-md); background: var(--wash-accent); font-size: var(--fs-14); }
+  .sug > span:first-child { flex: 1 1 110px; min-width: 0; overflow-wrap: anywhere; }
+  .sug .act { display: flex; gap: 4px; margin-inline-start: auto; }
+  .was { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 0 6px; }
+  .was .ui-icon { color: var(--good); align-self: center; }
+  @media (max-width: 640px) { .stage { padding: 16px; } .top .ui-btn { flex: 1 1 100%; } .bar { padding: 12px; } .bar .ui-btn { flex: 1; } }
+  .ui-link { min-height: 24px; }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <form class="ui-form" id="form" novalidate aria-labelledby="h">
+    <div class="top"><h1 class="ui-title" id="h">Edit customer</h1><button class="ui-btn" id="paste" type="button"><i data-ui-icon="sparkle"></i>Suggest from pasted text</button></div>
+    <div class="bar" id="bar" hidden><p id="bar-t"></p><button class="ui-btn ui-btn--sm" id="none" type="button">Dismiss all</button><button class="ui-btn ui-btn--sm" id="all" type="button">Accept all</button></div>
+    <div class="ui-fields">
+      <div class="ui-field is-half" data-k="company"><label class="ui-label" for="company">Company</label><input class="ui-input" id="company" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field is-half" data-k="abn"><label class="ui-label" for="abn">ABN</label><input class="ui-input" id="abn" inputmode="numeric" autocomplete="off"></div>
+      <div class="ui-field is-half" data-k="contact"><label class="ui-label" for="contact">Contact</label><input class="ui-input" id="contact" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field is-half" data-k="phone"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" type="tel" autocomplete="off"></div>
+      <div class="ui-field" data-k="email"><label class="ui-label" for="email">Email for invoices</label><input class="ui-input" id="email" type="email" autocomplete="off"></div>
+      <div class="ui-field" data-k="address"><label class="ui-label" for="address">Delivery address</label><input class="ui-input" id="address" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field is-half" data-k="terms"><label class="ui-label" for="terms">Payment terms</label><span class="ui-select"><select id="terms"><option value="">Choose</option><option>On receipt</option><option>7 days</option><option>14 days</option><option>30 days</option><option>60 days</option></select></span></div>
+      <div class="ui-field is-half" data-k="note"><label class="ui-label" for="note">Delivery note</label><input class="ui-input" id="note" autocomplete="off"></div>
+    </div>
+    <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="save">Save changes</button><p class="ui-small ui-muted" id="done" role="status" style="margin:0"></p></div>
+  </form>
+  <dialog class="ui-dialog" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Paste the text</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="hand">Email, signature or note</label><textarea class="ui-textarea" id="hand" rows="8" autofocus></textarea><p class="ui-help">Nothing in the form changes until you accept it.</p></div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn is-start" id="example" type="button">Use an example</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="go">Find suggestions</button></div></dialog>
+  <dialog class="ui-dialog ui-dialog--sm" id="left"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="left-h"></h2></div><div class="ui-dialog__body"><p id="left-t"></p></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Look at them</button><button class="ui-btn ui-btn--primary" type="button" data-ui-close="save">Save without them</button></div></dialog>
+</main>
+<!-- handfeel:component:end -->
+<script>
+/* The text everybody pastes, and a small reader that finds the fields in it. A real product asks a language model or a service; the answer has the same shape:
+   for each field a value, where it stood in the text, and the other candidates. */
+const MAIL = `From: Priya Raman <priya@bellbirdtrading.example>
+Subject: New account
+
+Hi Tom,
+
+Thanks for the call. Please set us up as a customer. We are Bellbird Trading Pty Ltd, ABN 42 600 118 273.
+
+Deliveries go to Unit 4, 18 Foundry Lane, Marrickville NSW 2204. The loading dock closes at 3 pm.
+
+Could we have 30 day terms? Please send invoices to accounts@bellbirdtrading.example.
+
+Priya Raman
+Operations Manager
+0491 570 156
+Office 02 5550 0142`;
+const LABEL = { company: 'Company', abn: 'ABN', contact: 'Contact', phone: 'Phone', email: 'Email', address: 'Delivery address', terms: 'Payment terms', note: 'Delivery note' };
+const KEYS = Object.keys(LABEL);
+const DAY_TERMS = ['On receipt', '7 days', '14 days', '30 days', '60 days'];
+
+function readText(text) {
+  const all = (re, to = (m) => m[1] ?? m[0]) => [...text.matchAll(re)].map((m) => {
+    const raw = m[1] ?? m[0]; const start = m.index + m[0].indexOf(raw);
+    return { value: to(m).replace(/\s+/g, ' ').trim(), start, end: start + raw.length };
+  });
+  const out = {};
+  const put = (k, list, best = 0, why = '') => {
+    if (!list.length) return;
+    const seen = new Set([list[best].value]);
+    out[k] = { ...list[best], why, others: list.filter((x) => !seen.has(x.value) && seen.add(x.value)) };
+  };
+  const CAP = "[A-Z][\\w&'’-]*";
+  put('company', all(new RegExp(`(${CAP}(?: (?:${CAP}|&))* (?:Pty\\.? Ltd|Ltd|Inc|LLC|GmbH|Co))\\b`, 'g')));
+  put('abn', all(/\b(\d{2} ?\d{3} ?\d{3} ?\d{3})\b/g, (m) => m[1].replace(/\s/g, '').replace(/^(..)(...)(...)(...)$/, '$1 $2 $3 $4')));
+  const names = [...all(/^From: *"?([^<"\n]+?)"? *</gm), ...all(/(?:regards|thanks|cheers),?\s*\n+ *([A-Z][\w'-]+(?: [A-Z][\w'-]+){1,2}) *$/gim),
+    ...all(/^(?:[\w ]+: *)?([A-Z][a-z'-]+ [A-Z][a-z'-]+)(?=,? +(?:0|\+61)\d)/gm)];
+  if (!names.length) names.push(...all(/^([A-Z][a-z'-]+ [A-Z][a-z'-]+) *$/gm).filter((n) => !/account|order|manager|team|sales/i.test(n.value)));
+  put('contact', names);
+  const phones = all(/((?:\+61 ?|\b0)[2-478](?:[ -]?\d){8})\b/g);
+  put('phone', phones, 0, 'The first number under the name');
+  const mails = all(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g);
+  const forBills = mails.findIndex((m) => /invoices? (?:go )?to\s*$/i.test(text.slice(Math.max(0, m.start - 24), m.start)));
+  put('email', mails, Math.max(0, forBills), forBills >= 0 ? 'The text sends invoices here' : '');
+  put('address', all(/((?:(?:Unit|Suite|Level|Shop|Flat) ?\w+, *)?\d+[A-Za-z]? [A-Z][\w' ]+?(?:Street|St|Road|Rd|Lane|Avenue|Ave|Drive|Way|Parade)\b[^\n.]*?\b(?:NSW|VIC|QLD|SA|WA|TAS|ACT|NT) \d{4})/g));
+  put('terms', all(/\b((?:7|14|30|60)[ -]?days?)\b/gi, (m) => parseInt(m[1], 10) + ' days'));
+  if (!out.terms) put('terms', all(/\b(on receipt)\b/gi, () => 'On receipt'));
+  return out;
+}
+/* Sentences with something in them that found no field. Greetings and pleasantries are not worth a line. */
+function leftOver(text, found) {
+  const used = Object.values(found).flatMap((f) => [f, ...f.others]).map((f) => [f.start, f.end]); const rows = [];
+  for (const m of text.matchAll(/[^\n.?!]+(?:\.(?=\S)[^\n.?!]+)*[.?!]?/g)) {
+    const start = m.index + (m[0].length - m[0].trimStart().length); const s = m[0].trim();
+    if (s.split(/\s+/).length < 4 || /^(hi|hello|dear|from|subject|thanks|thank you|please set|could we|kind|best)\b/i.test(s)) continue;
+    if (used.some(([a, b]) => a < start + s.length && b > start)) continue;
+    rows.push({ value: s, start, end: start + s.length });
+  }
+  return rows;
+}
+
+const NOW = { company: 'Bellbird Trading Pty Ltd', abn: '', contact: 'Dana Whitlock', phone: '02 5550 0142', email: 'dana@bellbirdtrading.example', address: 'Unit 4, 18 Foundry Lane, Marrickville NSW 2204', terms: '14 days', note: '' };
+const $ = (id) => document.getElementById(id);
+const box = (k) => document.querySelector(`[data-k="${k}"]`);
+let sug = {}, same = 0;
+for (const k of KEYS) box(k).insertAdjacentHTML('beforeend', '<div data-slot></div>');
+const slot = (k) => box(k).querySelector('[data-slot]');
+const open = () => KEYS.filter((k) => sug[k] !== undefined);
+
+function btn(text, cls, fn, name) { const b = Object.assign(document.createElement('button'), { type: 'button', className: cls, onclick: fn }); b.innerHTML = text; if (name) b.setAttribute('aria-label', name); return b; }
+function drawOne(k) {
+  slot(k).replaceChildren(); $(k).removeAttribute('aria-describedby'); if (sug[k] === undefined) return;
+  const d = document.createElement('div'); d.className = 'sug'; d.id = 's-' + k; d.setAttribute('role', 'group'); d.setAttribute('aria-label', `Suggestion for ${LABEL[k]}`);
+  const act = document.createElement('span'); act.className = 'act';
+  act.append(btn('Accept', 'ui-btn ui-btn--sm', () => { accept(k); next(k); }, `Accept ${sug[k]} as ${LABEL[k]}`), btn(ui.icon('x', 'sm'), 'ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm', () => { drop(k); next(k); }, `Dismiss ${sug[k]}`));
+  d.append(Object.assign(document.createElement('span'), { textContent: sug[k], id: 'v-' + k }), act); slot(k).append(d); $(k).setAttribute('aria-describedby', 'v-' + k);
+}
+function drawBar(words) {
+  const n = open().length; $('bar').hidden = !n && !words; $('all').hidden = $('none').hidden = !n; $('all').textContent = n > 1 ? `Accept all ${n}` : 'Accept';
+  $('bar-t').textContent = words || (n ? `${n} ${n === 1 ? 'suggestion' : 'suggestions'} from the pasted text.` + (same ? ` ${same} ${same === 1 ? 'field already matches' : 'fields already match'}.` : '') : '');
+}
+const said = (k, was) => {
+  const p = document.createElement('p'); p.className = 'was'; p.innerHTML = ui.icon('check', 'sm'); p.append(was ? `Was ${was}.` : 'Added.', ' ');
+  p.append(btn('Undo', 'ui-link', () => { const v = $(k).value; $(k).value = was; sug[k] = v; drawOne(k); drawBar(); $(k).focus(); }, `Undo ${LABEL[k]}`)); slot(k).replaceChildren(p);
+};
+function accept(k) { const was = $(k).value; $(k).value = sug[k]; delete sug[k]; drawOne(k); said(k, was); drawBar(open().length ? '' : 'All suggestions looked at. Save to keep the changes.'); ui.say(`${LABEL[k]} changed`); }
+function drop(k) { delete sug[k]; drawOne(k); drawBar(open().length ? '' : 'All suggestions looked at. Save to keep the changes.'); }
+function next(k) { const o = open(); const n = o.find((x) => KEYS.indexOf(x) > KEYS.indexOf(k)) ?? o[0]; if (n) slot(n).querySelector('.act button').focus(); else $('save').focus(); }
+
+function suggest(text) {
+  const f = readText(text); sug = {}; same = 0; $('done').textContent = '';
+  const rest = leftOver(text, f); if (rest[0] && !f.note) f.note = { value: rest[0].value, others: [] };
+  for (const k of KEYS) { if (!f[k]) continue; if (f[k].value === $(k).value) same++; else sug[k] = f[k].value; }
+  KEYS.forEach(drawOne); const n = open().length;
+  drawBar(n ? '' : same ? 'Everything in that text is already in the form.' : 'No customer details in that text. The form has not changed.'); ui.say($('bar-t').textContent);
+}
+$('all').onclick = () => { const undo = KEYS.map((k) => $(k).value), s = { ...sug }; const n = open().length; open().forEach(accept); $('save').focus();
+  ui.toast(`${n} ${n === 1 ? 'suggestion' : 'suggestions'} accepted`, { action: 'Undo', onAction() { KEYS.forEach((k, i) => { $(k).value = undo[i]; }); sug = s; KEYS.forEach(drawOne); drawBar(); } }); };
+$('none').onclick = () => { const s = { ...sug }; sug = {}; KEYS.forEach((k) => { if (s[k] !== undefined) drawOne(k); }); drawBar(); $('paste').focus();
+  ui.toast('Suggestions dismissed', { action: 'Undo', onAction() { sug = s; KEYS.forEach(drawOne); drawBar(); } }); };
+for (const k of KEYS) {
+  $(k).addEventListener('keydown', (e) => { if (sug[k] === undefined) return;
+    if (e.key === 'Enter') { e.preventDefault(); accept(k); const n = open().find((x) => KEYS.indexOf(x) > KEYS.indexOf(k)) ?? open()[0]; if (n) $(n).focus(); } else if (e.key === 'Escape') { e.preventDefault(); drop(k); } });
+  $(k).addEventListener('input', () => { if (sug[k] !== undefined) drop(k); else slot(k).replaceChildren(); $('done').textContent = ''; });
+}
+$('paste').onclick = () => { $('hand').value = ''; ui.open('ask', $('paste')); };
+$('example').onclick = () => { $('hand').value = MAIL; $('go').focus(); };
+$('go').onclick = () => { if (!$('hand').value.trim()) return $('hand').focus(); const t = $('hand').value; ui.close('ask'); suggest(t); };
+addEventListener('paste', (e) => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const s = e.clipboardData?.getData('text/plain'); if (s) { e.preventDefault(); suggest(s); } });
+const save = () => { sug = {}; KEYS.forEach(drawOne); $('bar').hidden = true; $('done').textContent = `${$('company').value} is saved.`; };
+$('form').onsubmit = (e) => { e.preventDefault(); const n = open().length; if (!n) return save();
+  $('left-h').textContent = n === 1 ? '1 suggestion is still open' : `${n} suggestions are still open`; $('left-t').textContent = `${open().map((k) => LABEL[k]).join(', ')}. They are not saved unless you accept them.`; ui.open('left', $('save')); };
+$('left').addEventListener('close', () => { if ($('left').returnValue === 'save') save(); else { const k = open()[0]; if (k) setTimeout(() => slot(k).querySelector('button').focus()); } });
+
+document.addEventListener('ui:state', () => {
+  const st = ui.state; sug = {}; $('done').textContent = ''; for (const k of KEYS) { $(k).value = NOW[k]; drawOne(k); } $('bar').hidden = true;
+  if (st === 'before-pasting') return;
+  if (st === 'all-the-same') return suggest('Bellbird Trading Pty Ltd\n02 5550 0142');
+  if (st === 'nothing-found') return suggest('See you on Thursday, and thanks again for lunch.');
+  suggest(MAIL); if (st === 'some-accepted') { accept('abn'); accept('contact'); drop('email'); }
+});
+</script>
+</body>
+</html>

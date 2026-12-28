@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature flag with targeting rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.main { display: grid; gap: var(--sp-6); min-width: 0; }
+.power { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); } .power .ui-choice { align-items: center; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+.power .ui-choice > .ui-switch { order: 0; margin: 0; }
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.rule { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-lg); min-width: 0; }
+.rule.is-hit { outline: 2px solid var(--accent); outline-offset: -1px; background: var(--wash-accent); }
+.rule__n { font-weight: var(--fw-strong); line-height: 32px; text-align: center; border-radius: var(--r-sm); background: var(--wash-2); height: 32px; }
+.rule__body { display: grid; gap: var(--sp-3); min-width: 0; } .cond { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); } .cond > span:first-child { min-width: 28px; color: var(--text-muted); }
+.gives { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .gives .ui-control { width: 92px; } .gives .ui-small { margin-left: auto; text-align: right; }
+.rule__tools { display: flex; gap: 2px; align-items: start; }
+.try { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-5); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); } .try h2 { margin: 0; font-size: var(--fs-16); }
+.answer { display: grid; gap: var(--sp-2); } .answer b { font-size: var(--fs-20); line-height: var(--lh-20); display: flex; gap: var(--sp-2); align-items: center; } .answer p { margin: 0; }
+.reach { display: grid; gap: var(--sp-2); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .reach p { margin: 0; } .reach__bar { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; } .reach__bar i { display: block; height: 100%; background: var(--c1); transition: width var(--dur-2) var(--ease-out); }
+.chg { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); } .chg li { display: grid; grid-template-columns: 20px 1fr; gap: var(--sp-2); }
+@media (max-width: 860px) { .try { position: static; } }
+@media (max-width: 640px) { .rule { grid-template-columns: 28px minmax(0, 1fr); } .rule__body { grid-column: 1 / -1; } .rule__tools { grid-row: 1; grid-column: 2; justify-self: end; } .cond .ui-select { flex: 1 1 140px; } .cond > .ui-select:nth-child(2) { flex: 1 1 calc(100% - 44px); } .cond > .ui-select:nth-child(3) { flex: 0 0 92px; margin-left: 36px; } .cond > [data-do=cond] { margin-left: 30px; } .gives .ui-small { margin-left: 0; flex-basis: 100%; text-align: left; } }
+</style>
+</head>
+<body>
+<div class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Feature flags</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Checkout on one page</h1></div>
+    <p class="ui-pagehead__lead"><span class="ui-mono">checkout-one-page</span> decides who gets the new checkout. Everybody else gets the one in three steps.</p>
+  </header>
+  <div class="ui-with-aside">
+    <div class="main">
+      <div class="power"><label class="ui-choice"><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="on"><span id="on-t"></span></label>
+        <span class="ui-segment" role="group" aria-label="Where" id="env"><button type="button" aria-pressed="true" data-value="Production">Production</button><button type="button" aria-pressed="false" data-value="Staging">Staging</button></span></div>
+      <div class="ui-alert" id="off" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">Everybody gets the checkout in three steps</p><p>The rules below are kept and apply again when you switch it on.</p></div></div>
+      <div class="ui-alert" id="ro" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p class="ui-alert__title">You can look, not change</p><p>Priya Raghunathan and Malik Osei can change flags in Production.</p></div></div>
+      <section class="ui-stack" aria-labelledby="r-h"><div class="ui-heading"><h2 id="r-h">Who gets it</h2><button class="ui-btn ui-btn--sm" type="button" id="add"><i data-ui-icon="plus sm"></i>Add a rule</button></div>
+        <p class="ui-help" style="margin:0">Read from the top. The first rule that fits a shopper decides.</p>
+        <ol class="rules" id="rules"></ol></section>
+      <div class="ui-savebar" id="bar" hidden><p id="bar-t"></p><button class="ui-btn" type="button" id="discard">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save"></button></div>
+    </div>
+    <aside class="ui-aside" aria-label="Try it"><div class="try">
+      <h2>Try one person</h2>
+      <div class="ui-field"><label class="ui-label" for="who">Shopper</label><div class="ui-combo" data-ui-combo id="whobox"><div class="ui-control"><input class="ui-input" id="who" placeholder="Find a shopper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show shoppers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Shoppers" id="people"></div></div></div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+      <div class="reach"><p id="reach"></p><div class="reach__bar" aria-hidden="true"><i id="reach-b"></i></div><p class="ui-small ui-muted">Worked out from last week's 6,000 shoppers.</p></div>
+    </div></aside>
+  </div>
+</div>
+<dialog class="ui-dialog" id="review"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Make this live in Production?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><ul class="chg" id="chg"></ul><p id="chg-n" style="margin:0"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep editing</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save to Production</button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, nf = n => Math.round(n).toLocaleString('en-AU'), copy = o => JSON.parse(JSON.stringify(o));
+const ATT = { 'Customer type': ['Staff', 'Wholesale', 'Returning', 'New'], Country: ['Australia', 'New Zealand', 'Singapore', 'United Kingdom'], Device: ['Phone', 'Computer'] };
+const P = [['Aroha Tamihana', 'Returning', 'New Zealand', 'Phone', 31], ['Malik Osei', 'Staff', 'Australia', 'Computer', 77], ['Bellbird Primary School', 'Wholesale', 'Australia', 'Computer', 6], ['Hemi Walker-Fairbrother', 'New', 'New Zealand', 'Computer', 84], ['Rosa Delacourt', 'Returning', 'Australia', 'Phone', 8], ['Tobias Lindqvist', 'New', 'Australia', 'Phone', 62], ['Mei Lin Tan', 'Returning', 'Singapore', 'Phone', 45], ['Okafor and Daughters', 'Wholesale', 'United Kingdom', 'Computer', 3]].map(([name, t, c, d, n]) => ({ name, 'Customer type': t, Country: c, Device: d, n }));
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, pick = (vs, ws) => { let r = rnd(); for (let i = 0; i < vs.length; i++) if ((r -= ws[i]) < 0) return vs[i]; return vs[0]; };
+const POP = Array.from({ length: 3000 }, () => ({ 'Customer type': pick(ATT['Customer type'], [.02, .08, .46, .44]), Country: pick(ATT.Country, [.7, .18, .07, .05]), Device: pick(ATT.Device, [.62, .38]), n: 1 + Math.floor(rnd() * 100) }));
+const base = () => ({ on: true, rest: 10, rules: [{ c: [['Customer type', 'is', 'Staff']], p: 100 }, { c: [['Customer type', 'is', 'Wholesale']], p: 0 }, { c: [['Country', 'is', 'New Zealand']], p: 50 }] });
+let live = { Production: base(), Staging: { on: true, rest: 100, rules: [] } }, draft = copy(live), env = 'Production', who = P[0], locked = false;
+const D = () => draft[env], fits = (r, s) => r.c.every(([a, o, v]) => (s[a] === v) === (o === 'is'));
+function decide(f, s) { if (!f.on) return { i: -1, yes: false }; const i = f.rules.findIndex(r => fits(r, s)), p = i < 0 ? f.rest : f.rules[i].p; return { i: i < 0 ? f.rules.length : i, p, yes: s.n <= p }; }
+const total = f => POP.filter(s => decide(f, s).yes).length * 2;
+const ruleText = r => r.c.map(([a, o, v]) => `${a} ${o} ${v}`).join(' and ');
+const sel = (name, vals, v, i, j, k) => `<span class="ui-select"><select aria-label="${name}" data-i="${i}" data-j="${j}" data-k="${k}"${locked ? ' disabled' : ''}>${vals.map(x => `<option${x === v ? ' selected' : ''}>${x}</option>`).join('')}</select></span>`;
+const pct = (i, p) => `<div class="ui-control"><input class="ui-input ui-input--num" inputmode="numeric" value="${p}" data-p="${i}" aria-label="Share that gets it, ${i < D().rules.length ? 'rule ' + (i + 1) : 'everybody else'}"${locked ? ' readonly' : ''}><span class="ui-control__affix">%</span></div><span>get the new checkout</span><span class="ui-small ui-muted" data-r="${i}"></span>`;
+function drawRules() {
+  const f = D(), n = f.rules.length;
+  $('#rules').innerHTML = f.rules.map((r, i) => `<li class="rule" data-rule="${i}"><span class="rule__n">${i + 1}</span><div class="rule__body">${r.c.map(([a, o, v], j) => `<div class="cond"><span>${j ? 'and' : 'If'}</span>${sel('Property', Object.keys(ATT), a, i, j, 0)}${sel('Comparison', ['is', 'is not'], o, i, j, 1)}${sel('Value', ATT[a], v, i, j, 2)}${locked ? '' : r.c.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="uncond" data-i="${i}" data-j="${j}" aria-label="Remove this condition"><i data-ui-icon="x sm"></i></button>` : ''}${!locked && j === r.c.length - 1 && j < 2 ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-do="cond" data-i="${i}"><i data-ui-icon="plus sm"></i>And</button>` : ''}</div>`).join('')}<div class="gives">${pct(i, r.p)}</div></div>${locked ? '<span></span>' : `<div class="rule__tools"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="up" data-i="${i}" aria-label="Move rule ${i + 1} up"${i ? '' : ' disabled'}><i data-ui-icon="arrow-up sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="down" data-i="${i}" aria-label="Move rule ${i + 1} down"${i < n - 1 ? '' : ' disabled'}><i data-ui-icon="arrow-down sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" type="button" data-do="del" data-i="${i}" aria-label="Delete rule ${i + 1}"><i data-ui-icon="trash sm"></i></button></div>`}</li>`).join('') +
+    `<li class="rule" data-rule="${n}"><span class="rule__n" aria-hidden="true">${n + 1}</span><div class="rule__body"><b style="line-height:32px">${n ? 'Everybody else' : 'Everybody'}</b><div class="gives">${pct(n, f.rest)}</div></div></li>`;
+  draw();
+}
+function changes() {
+  const a = live[env], b = D(), out = [];
+  if (a.on !== b.on) out.push(['edit', b.on ? 'Switched on' : 'Switched off for everybody']);
+  const A = a.rules.map(ruleText), B = b.rules.map(ruleText);
+  B.forEach((t, i) => { const j = A.indexOf(t); if (j < 0) out.push(['plus', `New rule: ${t}, ${b.rules[i].p}%`]); else if (a.rules[j].p !== b.rules[i].p) out.push(['edit', `${t}: ${a.rules[j].p}% becomes ${b.rules[i].p}%`]); });
+  A.forEach(t => { if (!B.includes(t)) out.push(['minus', `Rule removed: ${t}`]); });
+  if (A.filter(t => B.includes(t)).join('|') !== B.filter(t => A.includes(t)).join('|')) out.push(['up-down', 'Rules in another order']);
+  if (a.rest !== b.rest) out.push(['edit', `Everybody else: ${a.rest}% becomes ${b.rest}%`]);
+  return out;
+}
+function draw() {
+  const f = D(), hits = Array(f.rules.length + 1).fill(0), got = [...hits]; POP.forEach(s => { const d = decide({ ...f, on: true }, s); hits[d.i]++; if (d.yes) got[d.i]++; });
+  hits.forEach((h, i) => { const e = $(`[data-r="${i}"]`), above = i < f.rules.length && !h && POP.some(s => fits(f.rules[i], s)); e.textContent = h ? `${nf(got[i] * 2)} of ${nf(h * 2)} a week` : above ? 'Nobody gets here: the rules above take them all' : 'Fits nobody last week'; e.style.color = h ? '' : 'var(--warn)'; });
+  $('#on').checked = f.on; $('#on').disabled = locked; $('#on-t').textContent = f.on ? 'On' : 'Off'; $('#off').hidden = f.on; $('#ro').hidden = !locked; $('#add').hidden = locked;
+  const d = decide(f, who), n = f.rules.length, facts = `${who['Customer type'].toLowerCase()}, ${who.Country}, ${who.Device.toLowerCase()}`;
+  document.querySelectorAll('.rule').forEach((r, i) => r.classList.toggle('is-hit', i === d.i));
+  const why = !f.on ? 'The flag is off, so nobody does.' : `${d.i < n ? `Rule ${d.i + 1} decides` : n ? 'No rule fits, so the last line decides' : 'There are no rules, so the one line decides'}. ${d.p === 100 ? 'Everybody there gets it.' : d.p === 0 ? 'Nobody there gets it.' : `${d.p}% there get it, and this shopper is ${d.yes ? 'one of them' : 'not one of them'}.`}`;
+  $('#answer').innerHTML = `<b>${ui.icon(d.yes ? 'check-circle' : 'minus')}${d.yes ? 'Gets one page' : 'Gets three steps'}</b><p>${why}</p><p class="ui-small ui-muted">${esc(who.name)}: ${facts}</p>`;
+  const t = total(f), c = changes(); $('#reach').innerHTML = `<b>${nf(t)}</b> of 6,000 shoppers a week get it`; $('#reach-b').style.width = t / 60 + '%';
+  $('#bar').hidden = !c.length || locked; $('#bar-t').textContent = `${c.length} ${c.length === 1 ? 'change' : 'changes'} not live yet`; $('#save').textContent = env === 'Production' ? 'Review and save' : 'Save to Staging';
+}
+$('#rules').addEventListener('change', e => { const { i, j, k } = e.target.dataset; if (k === undefined) return; const c = D().rules[i].c[j]; c[k] = e.target.value; if (k === '0') { c[2] = ATT[c[0]][0]; drawRules(); $(`select[data-i="${i}"][data-j="${j}"][data-k="0"]`).focus(); } else draw(); });
+$('#rules').addEventListener('input', e => { const i = e.target.dataset.p; if (i === undefined) return; const p = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0)); if (+i === D().rules.length) D().rest = p; else D().rules[i].p = p; draw(); });
+$('#rules').addEventListener('focusout', e => { const i = e.target.dataset?.p; if (i !== undefined) e.target.value = +i === D().rules.length ? D().rest : D().rules[i].p; });
+$('#rules').addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const i = +b.dataset.i, R = D().rules, c = b.dataset.do; let to;
+  if (c === 'up' || c === 'down') { const t = i + (c === 'up' ? -1 : 1); [R[i], R[t]] = [R[t], R[i]]; to = `[data-do="${c}"][data-i="${t}"]`; ui.say(`Now rule ${t + 1}`); }
+  if (c === 'del') { const [x] = R.splice(i, 1); const at = env; ui.toast('Rule deleted', { action: 'Undo', onAction() { draft[at].rules.splice(i, 0, x); drawRules(); } }); to = '#add'; }
+  if (c === 'cond') { const used = R[i].c.map(x => x[0]), a = Object.keys(ATT).find(x => !used.includes(x)); R[i].c.push([a, 'is', ATT[a][0]]); to = `select[data-i="${i}"][data-j="${R[i].c.length - 1}"]`; }
+  if (c === 'uncond') { R[i].c.splice(b.dataset.j, 1); to = `select[data-i="${i}"]`; }
+  drawRules(); let el = $(to); if (el?.disabled) el = $(`[data-do="${c === 'up' ? 'down' : 'up'}"][data-i="${el.dataset.i}"]`); el?.focus();
+});
+$('#add').onclick = () => { D().rules.push({ c: [['Device', 'is', 'Phone']], p: 10 }); drawRules(); const s = $(`select[data-i="${D().rules.length - 1}"]`); s.focus(); };
+$('#on').onchange = e => { D().on = e.target.checked; draw(); };
+$('#env').addEventListener('ui:change', e => { env = e.detail.value; drawRules(); });
+$('#whobox').addEventListener('ui:change', e => { const p = P.find(x => x.name === e.detail.value); if (p) { who = p; draw(); } });
+$('#discard').onclick = () => { draft[env] = copy(live[env]); drawRules(); $('#on').focus({ preventScroll: true }); };
+function save() { const old = copy(live[env]), at = env; live[env] = copy(D()); drawRules(); $('#on').focus({ preventScroll: true }); ui.toast(`Live in ${env}`, { kind: 'good', action: 'Undo', onAction() { live[at] = old; draft[at] = copy(old); drawRules(); } }); }
+$('#save').onclick = () => { if (env !== 'Production') return save(); const a = total(live[env]), b = total(D());
+  $('#chg').innerHTML = changes().map(([i, t]) => `<li>${ui.icon(i, 'sm')}<span>${esc(t)}</span></li>`).join('');
+  $('#chg-n').innerHTML = a === b ? `Still <b>${nf(a)}</b> shoppers a week.` : `From <b>${nf(a)}</b> to <b>${nf(b)}</b> shoppers a week, within a minute.`; ui.open('review', $('#save')); };
+$('#review').addEventListener('close', () => { if ($('#review').returnValue === 'save') save(); });
+$('#people').innerHTML = P.map((p, i) => `<div class="ui-option" role="option" data-value="${esc(p.name)}"${i ? '' : ' aria-selected="true"'}><span class="ui-two"><span>${esc(p.name)}</span><small>${p['Customer type']}, ${p.Country}</small></span></div>`).join('');
+document.addEventListener('ui:state', () => {
+  const s = ui.state; live = { Production: base(), Staging: { on: true, rest: 100, rules: [] } }; if (s === 'off') live.Production.on = false; draft = copy(live); locked = s === 'view-only';
+  if (s === 'not-live-yet') { D().rest = 25; D().rules.splice(2, 0, { c: [['Country', 'is', 'Singapore'], ['Device', 'is', 'Phone']], p: 100 }); }
+  if (s === 'unreachable-rule') D().rules = [{ c: [['Country', 'is', 'New Zealand']], p: 50 }, { c: [['Country', 'is', 'New Zealand'], ['Device', 'is', 'Phone']], p: 100 }];
+  drawRules();
+});
+</script>
+</body>
+</html>

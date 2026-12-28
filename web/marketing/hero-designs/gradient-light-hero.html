@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarterlight: a room to sit in the light</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The gradient is light with a source: one opening in a wall, soft at every edge, and everything else on the page is lit by it. */
+  @property --wall { syntax: "<color>"; inherits: true; initial-value: #f2b291; } @property --deep { syntax: "<color>"; inherits: true; initial-value: #e8937c; } @property --r1 { syntax: "<color>"; inherits: true; initial-value: #f6c09a; } @property --r2 { syntax: "<color>"; inherits: true; initial-value: #fad6a5; } @property --r3 { syntax: "<color>"; inherits: true; initial-value: #fdebc0; } @property --c1 { syntax: "<color>"; inherits: true; initial-value: #bfe0e6; } @property --c2 { syntax: "<color>"; inherits: true; initial-value: #fdf6dd; } @property --floor { syntax: "<color>"; inherits: true; initial-value: #d97f6c; } @property --ink { syntax: "<color>"; inherits: true; initial-value: #40121c; }
+  :root { color-scheme: light; --edge: clamp(20px, 4.7vw, 92px); --air: Avenir, "Segoe UI Light", "Segoe UI", Corbel, "Noto Sans", "Open Sans", "DejaVu Sans", sans-serif; }
+  html { background: #0c2342; } body { margin: 0; font: 400 19px/29px var(--air); overflow-x: clip; }
+  .page { --wall: #f3b596; --deep: #ea977f; --r1: #f7c39c; --r2: #fbd8a6; --r3: #fdecc2; --c1: #b5dbe4; --c2: #fdf5da; --floor: #dd8570; --ink: #40121c; --sil: #571a28; color: var(--ink); transition: --wall 1.4s, --deep 1.4s, --r1 1.4s, --r2 1.4s, --r3 1.4s, --c1 1.4s, --c2 1.4s, --floor 1.4s, --ink .7s; }
+  .page[data-light="noon"] { --wall: #b9dcd8; --deep: #97c9c9; --r1: #cbe6d9; --r2: #e3f1d3; --r3: #f6f8d2; --c1: #fffbe0; --c2: #ffffff; --floor: #84b9b9; --ink: #0c3338; --sil: #18474b; }
+  .page[data-light="last"] { --wall: #a92e39; --deep: #8c2036; --r1: #b43433; --r2: #e8713c; --r3: #f7a548; --c1: #ffd678; --c2: #fff0c0; --floor: #7a1930; --ink: #ffefd9; --sil: #3a0b1b; }
+  .page[data-light="blue"] { --wall: #143a60; --deep: #0e294a; --r1: #1b5179; --r2: #2b7597; --r3: #5aa5b4; --c1: #a5d8d4; --c2: #e4f3df; --floor: #0b213e; --ink: #e8f3ef; --sil: #071629; }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } ul, ol { list-style: none; } a { color: inherit; } button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; border-radius: 6px; } .skip { position: absolute; left: 12px; top: -80px; background: #fff; color: #40121c; padding: 12px 18px; z-index: 9; } .skip:focus { top: 12px; }
+
+  .hero { position: relative; min-height: max(760px, 100svh); overflow: clip; display: flex; flex-direction: column; background: radial-gradient(ellipse 62% 78% at 70% 40%, var(--r1) 0, color-mix(in srgb, var(--r1) 45%, var(--wall)) 48%, var(--wall) 74%, var(--deep) 130%); }
+  .room, .room > * { position: absolute; } .room { inset: 0; pointer-events: none; }
+  .floor { left: -10%; right: -10%; bottom: 0; height: 23%; background: radial-gradient(ellipse 34% 100% at 66.500% 0, var(--r2), color-mix(in srgb, var(--r1) 70%, var(--floor)) 45%, transparent 100%), linear-gradient(var(--deep), var(--floor)); } .floor::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, var(--floor)); } .floor::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 24px; background: var(--deep); filter: blur(12px); opacity: .5; }
+  .open { left: 70%; top: 41%; width: min(36vw, 640px); height: 45%; transform: translate(-50%, -50%); } .open i { position: absolute; display: block; }
+  .o1 { inset: -23% -20%; border-radius: 90px; background: var(--r1); filter: blur(26px); } .o2 { inset: -14% -12%; border-radius: 70px; background: linear-gradient(var(--r2), color-mix(in srgb, var(--r2) 70%, var(--r1))); filter: blur(9px); } .o3 { inset: -6.500% -5.500%; border-radius: 52px; background: linear-gradient(var(--r3), var(--r2)); filter: blur(4px); }
+  .o4 { inset: 0; border-radius: 38px; background: linear-gradient(var(--c1) 4%, color-mix(in srgb, var(--c1) 45%, var(--c2)) 42%, var(--c2) 72%, var(--r3)); filter: blur(1px); box-shadow: 0 0 70px var(--c2); }
+  .spill { left: 70%; bottom: 0; width: min(48vw, 860px); height: 22.500%; transform: translateX(-50%); background: linear-gradient(var(--c2), color-mix(in srgb, var(--r3) 55%, transparent) 45%, transparent 88%); clip-path: polygon(16% 0, 84% 0, 112% 100%, -12% 100%); filter: blur(16px); opacity: .8; }
+  .sitter { left: 73.500%; bottom: 11%; height: 25%; aspect-ratio: 420 / 230; transform: translateX(-50%); overflow: visible; }
+  .grain { inset: 0; opacity: .32; mix-blend-mode: soft-light; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1.6 0 0 0 -.3'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E"); }
+
+  header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--edge) 0; } .logo { font-size: 23px; line-height: 44px; text-decoration: none; letter-spacing: -.01em; display: flex; gap: 11px; align-items: center; } .logo i { width: 25px; height: 19px; border-radius: 6px; background: linear-gradient(var(--c1), var(--c2)); box-shadow: 0 0 0 3px var(--r3), 0 0 14px 4px var(--c2); } nav { display: flex; gap: 34px; font-size: 17px; } nav a { text-decoration: none; padding: 8px 0; } nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+  .left { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(28px, 4vw, 70px) var(--edge) 40px; width: min(540px, 45vw); }
+  h1 { font-size: clamp(56px, 7vw, 124px); line-height: .98; letter-spacing: -.045em; font-weight: 300; margin-left: -.04em; white-space: nowrap; } .lead { font-size: 21px; line-height: 32px; margin-top: 24px; max-width: 370px; }
+  .book { width: min(410px, 32vw); margin-top: 34px; } .lights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; } legend { padding: 0; margin-bottom: 12px; }
+  .lights label { position: relative; cursor: pointer; font-size: 16px; line-height: 21px; } .lights input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .lights i { display: block; height: 58px; border-radius: 13px; background: var(--g); margin-bottom: 9px; box-shadow: 0 4px 16px rgb(40 10 20 / .16); } .lights label:has(:checked) i { box-shadow: 0 0 0 3px var(--wall), 0 0 0 5px var(--ink); } .lights label:has(:focus-visible) i { outline: 2px solid var(--ink); outline-offset: 9px; }
+  .f { border-bottom: 1.500px solid var(--ink); display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; min-height: 52px; } .f:focus-within { box-shadow: 0 2px 0 var(--ink); } .f label { font-size: 17px; } .f input, .f select { width: 100%; box-sizing: border-box; min-height: 48px; border: 0; background: none; padding: 6px 0; font-size: 19px; border-radius: 0; outline: 0; appearance: none; -webkit-appearance: none; } .f select { cursor: pointer; background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 9px center / 7px 7px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 2px center / 7px 7px no-repeat; } .f option { color: #222; background: #fff; } .f input::placeholder { color: var(--ink); opacity: .82; }
+  .err { font-weight: 500; font-size: 17px; line-height: 24px; padding-top: 9px; } .err[hidden] { display: none; } .err::before { content: "! "; font-weight: 900; }
+  .go { margin-top: 20px; min-height: 58px; padding: 8px 30px; border: 0; border-radius: 18px; background: var(--ink); color: var(--btn, #fff4e2); font-size: 19px; font-weight: 500; cursor: pointer; transition: box-shadow .3s; } .page[data-light="last"] .go { --btn: #7a1930; } .page[data-light="blue"] .go { --btn: #0b213e; } .go:hover { box-shadow: 0 0 34px 6px var(--c2); }
+  .done h2 { font-weight: 300; font-size: 44px; line-height: 50px; letter-spacing: -.03em; } .done p { margin: 12px 0 8px; } .more { border: 0; background: none; padding: 10px 0; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; cursor: pointer; }
+
+  /* the next part is one day of light, dawn to night, read from left to right */
+  .next { position: relative; z-index: 1; padding: clamp(64px, 7vw, 120px) 0 0; background: linear-gradient(var(--floor), color-mix(in srgb, var(--floor) 45%, var(--wall)) 60%); } .nh { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px 60px; align-items: end; padding: 0 var(--edge); } .next h2 { font-size: clamp(42px, 5.4vw, 96px); line-height: 1; letter-spacing: -.04em; font-weight: 300; } .nh p { max-width: 400px; font-size: 20px; line-height: 31px; }
+  .day { position: relative; margin-top: clamp(40px, 4.4vw, 76px); display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 var(--edge); background: linear-gradient(90deg, #f3b596, #fbd9aa 12%, #eef3cf 25%, #cfe8dd 31%, #b9dcd8 36%, #f3d08f 41.500%, #e8803f 45.500%, #b5333a 50%, #a32a39 63%, #5a2a4d 69.500%, #16395e 75%, #0b213e); }
+  .day li { position: relative; z-index: 1; padding: 200px 26px 44px 0; } .day time { display: block; font-size: 34px; line-height: 40px; letter-spacing: -.03em; font-weight: 300; } .day b { font-weight: 500; font-size: 20px; display: block; margin-top: 4px; } .day p { font-size: 17px; line-height: 26px; margin-top: 6px; max-width: min(230px, 15.5vw); } .day li { color: #40121c; } .day li:nth-child(2) { color: #0c3338; } .day li:nth-child(n+3) { color: #fff3e2; }
+  .day::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--floor) 45%, var(--wall)), transparent 44%); pointer-events: none; }
+  @media (max-width: 1020px) {
+    .hero { min-height: 0; } nav a:not(:last-child) { display: none; } .left { width: auto; padding-top: 26px; } h1 { font-size: clamp(54px, 16.4vw, 130px); } .book { width: auto; max-width: 520px; margin-top: calc(min(92vw, 560px) + 74px); }
+    .room { bottom: auto; top: 0; height: 100%; } .open { left: 50%; top: calc(360px + min(35vw, 210px)); width: min(66vw, 460px); height: min(58vw, 380px); } .floor { height: auto; top: calc(360px + min(78vw, 470px)); } .spill { left: 50%; bottom: auto; top: calc(360px + min(78vw, 470px)); height: 130px; width: 90vw; } .sitter { left: 55%; bottom: auto; top: calc(360px + min(56vw, 330px)); height: min(35vw, 210px); }
+    .hero { background: radial-gradient(ellipse 100% 560px at 50% 500px, var(--r1) 0, var(--wall) 80%); } .lead { max-width: 440px; min-height: 64px; }
+    .nh { grid-template-columns: 1fr; } .day { grid-template-columns: 1fr; background: linear-gradient(#f3b596, #fbd9aa 13%, #eef3cf 27%, #cfe8dd 38%, #b9dcd8 45%, #e9824a 52.500%, #a92e39 60%, #a92e39 70%, #5a2a4d 76%, #16395e 83%, #0b213e); } .day li { padding: 54px 0 46px; } .day p { max-width: 330px; } .day::after { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .o4 { animation: breathe 9s ease-in-out infinite alternate; } @keyframes breathe { from { box-shadow: 0 0 50px var(--c2); } to { box-shadow: 0 0 110px 10px var(--c2); } } } @media (prefers-reduced-motion: reduce) { .page, .go { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#book">Go to booking</a>
+<div class="page" id="page" data-light="first">
+<section class="hero">
+  <div class="room" role="img" aria-label="A bare room with one soft-edged opening full of light. One person sits on a low bench in front of it, seen from behind.">
+    <div class="floor"></div><div class="open"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div><div class="spill"></div>
+    <svg class="sitter" viewBox="0 0 420 230">
+      <defs><linearGradient id="sh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--sil)" stop-opacity=".75"/><stop offset="1" stop-color="var(--sil)" stop-opacity="0"/></linearGradient><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+      <g filter="url(#b)" fill="url(#sh)"><path d="M34 212h352l70 130H-36z" opacity=".55"/><path d="M160 212h100l34 150H126z" opacity=".7"/></g>
+      <path fill="var(--sil)" d="M30 166h360c5 0 6 3 6 7v9c0 4-2 6-6 6h-16v28h-14v-28H60v28H46v-28H30c-4 0-6-2-6-6v-9c0-4 1-7 6-7z"/>
+      <path fill="var(--sil)" d="M210 26c15 0 25 11 25 27 0 13-6 22-12 28 1 8 4 11 14 14 20 5 30 14 34 34 3 14 4 30 6 42H143c2-12 3-28 6-42 4-20 14-29 34-34 10-3 13-6 14-14-6-6-12-15-12-28 0-16 10-27 25-27z"/><circle cx="222" cy="20" r="12" fill="var(--sil)"/>
+      <g fill="none" stroke="var(--c2)" stroke-width="2" stroke-linecap="round" opacity=".85"><path d="M233 41c3 13 0 27-9 38M237 95c20 5 30 14 34 34M187 41c-3 13 0 27 9 38M183 95c-20 5-30 14-34 34M34 166h106M280 166h106"/></g>
+    </svg>
+    <div class="grain"></div>
+  </div>
+  <header><a class="logo" href="#top"><i></i>Quarterlight</a><nav aria-label="Main"><a href="#next">The room</a><a href="#next">First visit</a><a href="#book">Book</a></nav></header>
+  <main class="left">
+    <div><h1 id="top">Sit in<br>the <span id="word">morning</span></h1><p class="lead">One bench, one opening in the wall, and forty minutes in which nobody needs you.</p></div>
+    <div class="book" id="book">
+      <form id="form" novalidate>
+        <fieldset><legend>Choose your light</legend><div class="lights">
+          <label><input type="radio" name="light" value="first" checked><i style="--g:linear-gradient(#b5dbe4,#fdf0cf 60%,#f3b596)"></i>First light</label><label><input type="radio" name="light" value="noon"><i style="--g:linear-gradient(#fffef4,#eef5cf 55%,#97c9c9)"></i>Noon</label><label><input type="radio" name="light" value="last"><i style="--g:linear-gradient(#ffe29a,#ee7c3d 55%,#a92e39)"></i>Last light</label><label><input type="radio" name="light" value="blue"><i style="--g:linear-gradient(#d3ecdc,#3f8da5 50%,#143a60)"></i>Blue hour</label></div></fieldset>
+        <div class="f"><label for="day">Day</label><select id="day" name="day"><option>Tuesday 29 December</option><option>Wednesday 30 December</option><option>Saturday 2 January</option></select></div>
+        <div class="f"><label for="mail">Email</label><input id="mail" name="mail" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="mail-e"></div><p class="err" id="mail-e" hidden></p>
+        <button class="go">Book the room, $38</button>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden><h2>The bench is yours.</h2><p id="doneText"></p><button class="more" type="button" id="again">Choose another light</button></div>
+    </div>
+  </main>
+</section>
+<section class="next" id="next" aria-labelledby="nh">
+  <div class="nh"><h2 id="nh">A whole day,<br>four times a day</h2><p>The opening moves so slowly that you never see it change. You only notice that it has.</p></div>
+  <ol class="day"><li><time>7.30</time><b>First light</b><p>Grey-blue, then peach. For people who start before the sun does.</p></li><li><time>12.15</time><b>Noon</b><p>Clear and even. Most come in their lunch break.</p></li><li><time>17.45</time><b>Last light</b><p>Gold going to red. It ends the working day for you.</p></li><li><time>20.30</time><b>Blue hour</b><p>The quietest one. You will want to go straight to bed.</p></li></ol>
+</section>
+</div>
+<script>
+  const $ = (s) => document.querySelector(s), page = $('#page'), form = $('#form'), L = { first: ['morning', 'First light', '7.30 am'], noon: ['midday', 'Noon', '12.15 pm'], last: ['evening', 'Last light', '5.45 pm'], blue: ['blue hour', 'Blue hour', '8.30 pm'] };
+  const light = (l) => { page.dataset.light = l; form.light.value = l; $('#word').textContent = L[l][0]; };
+  const err = (t) => { $('#mail-e').textContent = t; $('#mail-e').hidden = !t; $('#mail').setAttribute('aria-invalid', !!t); return !t; };
+  const check = () => err(/^\S+@\S+\.\S+$/.test(form.mail.value.trim()) ? '' : 'We need an email like you@example.com.');
+  const done = (focus) => { const l = L[form.light.value]; $('#doneText').textContent = `${l[1]}, ${form.day.value}, ${l[2]}. The door code goes to ${form.mail.value.trim()}. Come ten minutes early and leave your phone in the bowl.`; form.hidden = true; $('#done').hidden = false; if (focus) $('#done').focus(); };
+  form.addEventListener('change', (e) => { if (e.target.name === 'light') light(e.target.value); });
+  form.addEventListener('input', (e) => { if (e.target.id === 'mail' && !$('#mail-e').hidden) err(''); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); check() ? done(true) : $('#mail').focus(); });
+  $('#again').addEventListener('click', () => { form.hidden = false; $('#done').hidden = true; form.querySelector(':checked').focus(); });
+  document.addEventListener('ui:state', () => { const s = ui.state; form.hidden = false; $('#done').hidden = true; err(''); light(s === 'last-light' ? 'last' : s === 'done' ? 'blue' : 'first');
+    if (s === 'error') { form.mail.value = 'tomas@'; check(); } if (s === 'done') { form.mail.value = 'tomas@example.com'; done(); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Some fields locked, with the reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 640px; margin: 0 auto; padding: 32px 24px 40px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .ui-control:has(> [readonly]) > .ui-icon { color: var(--text-muted); }
+  .is-asked .ui-help { color: var(--text); font-weight: var(--fw-medium); }
+  .is-asked .ui-control { border-color: var(--line-field); }
+  .lead { margin: -4px 0 20px; color: var(--text-muted); }
+  .ui-alert { margin: 0 0 20px; }
+  .ui-form__actions { align-items: center; margin-top: 24px; }
+  .note { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="ui-heading" style="margin-bottom:12px"><h2>Customer details</h2></div>
+<p class="lead">You can change four of these. The locked ones say who or what sets them.</p>
+<div class="ui-alert ui-alert--warn" id="alert" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Phone and email are saved, the company name is not</p><p>It was locked at 2:41 pm, while you were typing: the ABN check now sets it. You typed "Bellbird Group".</p></div><button class="ui-btn ui-btn--sm" type="button" data-ui-copy="Bellbird Group">Copy it</button></div>
+<form id="form">
+  <div class="ui-fields">
+    <div class="ui-field  " data-f="company"><label class="ui-label" for="company">Company name</label><input class="ui-input" id="company" autocomplete="off" spellcheck="false" value="Bellbird Trading Pty Ltd"></div>
+    <div class="ui-field is-half" data-f="email"><label class="ui-label" for="email">Invoice email</label><input class="ui-input" id="email" type="email" autocomplete="off" spellcheck="false" value="accounts@bellbird.example"></div>
+    <div class="ui-field is-half" data-f="phone"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" type="tel" autocomplete="off" spellcheck="false" value="0491 570 006"></div>
+    <div class="ui-field is-half" data-f="abn"><label class="ui-label" for="abn">ABN</label><div class="ui-control"><input class="ui-input" id="abn" readonly aria-describedby="abn-m" autocomplete="off" spellcheck="false" value="51 824 753 556"><i data-ui-icon="lock sm"></i></div><p class="ui-help" id="abn-m">Checked with the business register. <a class="ui-link" href="#help">Report a mistake</a></p></div>
+    <div class="ui-field is-half" data-f="terms"><label class="ui-label" for="terms">Payment terms</label><div class="ui-control"><input class="ui-input" id="terms" readonly aria-describedby="terms-m" value="30 days"><i data-ui-icon="lock sm"></i></div><p class="ui-help" id="terms-m">Set by the price list. <a class="ui-link" href="#list">Open Trade prices</a></p></div>
+    <div class="ui-field is-half is-wide" data-f="limit"><label class="ui-label" for="limit">Credit limit</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="limit" readonly aria-describedby="limit-m" inputmode="decimal" spellcheck="false" value="5,000.00"><i data-ui-icon="lock sm"></i></div><p class="ui-help" id="limit-m">Only managers can change this. Ask Malik Osei.</p></div>
+    <div class="ui-field  " data-f="note"><label class="ui-label" for="note">Delivery note</label><textarea class="ui-textarea" id="note" rows="2">Use the side door on Harrow Street. Closed on Mondays.</textarea></div>
+  </div>
+  <div class="ui-form__actions"><button class="ui-btn ui-btn--primary">Save changes</button><p class="note" id="msg" role="status"></p></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = id => document.getElementById(id), form = $('form');
+const open = () => [...form.querySelectorAll('input:not([readonly]), textarea')];
+let was = open().map(x => x.value);
+const changed = () => open().filter((x, i) => x.value !== was[i]).length;
+form.addEventListener('input', () => { const n = changed(); $('msg').textContent = n ? n + (n === 1 ? ' change' : ' changes') + ' not saved' : ''; });
+form.onsubmit = e => { e.preventDefault(); const n = changed(); was = open().map(x => x.value); $('alert').hidden = true; $('msg').textContent = n ? 'Saved' : 'Nothing was changed'; };
+/* typing in a locked field answers with its reason instead of silence */
+form.addEventListener('keydown', e => {
+  if (!e.target.readOnly || e.metaKey || e.ctrlKey || e.altKey || !(e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete')) return;
+  const f = e.target.closest('.ui-field'); f.classList.add('is-asked'); ui.say('Locked. ' + f.querySelector('.ui-help').textContent);
+});
+form.addEventListener('focusout', e => { const f = e.target.closest('.ui-field'); if (f) f.classList.remove('is-asked'); });
+form.addEventListener('click', e => { if (e.target.closest('a')) { e.preventDefault(); ui.toast(e.target.textContent + ' opens here'); } });
+document.addEventListener('ui:state', () => {
+  if (ui.state !== 'locked-meanwhile') return;
+  $('alert').hidden = false; const c = $('company'); c.readOnly = true;
+  c.insertAdjacentHTML('afterend', '<p class="ui-help" id="company-m">Set by the ABN check since 2:41 pm.</p>'); c.setAttribute('aria-describedby', 'company-m');
+  document.querySelector('.lead').textContent = 'You can change three of these. The locked ones say who or what sets them.';
+  was = open().map(x => x.value);
+});
+</script>
+</body>
+</html>

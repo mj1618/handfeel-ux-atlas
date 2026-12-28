@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updated 4 minutes ago, with refresh</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  .wrap { max-width: 776px; margin-inline: auto; padding: 36px 32px 48px; }
+  .art h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } .art h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin: 28px 0 6px; scroll-margin-top: 90px; }
+  .art p { font-size: 15px; line-height: 24px; text-wrap: pretty; } .art p + p { margin-top: 10px; }
+  .pt { width: 100%; border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; } .pt :is(th, td) { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .pt thead th { color: var(--text-muted); font-size: var(--fs-13); } .pt :is(th, td) + :is(th, td) { padding-left: 16px; } .pt :is(th, td):last-child { text-align: right; white-space: nowrap; }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 40px; } }
+  .wrap { max-width: 840px; } .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 14px; } .head h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-right: auto; }
+  .fresh { display: flex; align-items: center; gap: 4px; color: var(--text-muted); min-height: 36px; } .fresh .ui-icon { flex: none; } #ago { display: inline-flex; align-items: center; gap: 6px; } #ago.late { color: var(--text); } #ago.late .ui-icon { color: var(--warn); } #ago.failed .ui-icon { color: var(--bad); } #ago.failed { color: var(--text); }
+  .box { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .rt { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; table-layout: fixed; } .rt :is(th, td) { height: 48px; padding: 4px 16px; border-bottom: 1px solid var(--line); text-align: right; font-weight: var(--fw-regular); } .rt tr:last-child > * { border-bottom: 0; } .rt :is(th, td):first-child { text-align: left; width: 34%; font-weight: var(--fw-medium); } .rt thead th { height: 38px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular) !important; }
+  .rt td span { display: inline-block; padding: 1px 6px; margin-right: -6px; border-radius: var(--r-sm); } .rt td.new span { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); } .rt td small { display: block; white-space: nowrap; margin-left: -8px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); }
+  .wait { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; padding: 7px 12px; background: var(--wash-accent); border-bottom: 1px solid var(--line); } .wait[hidden] { display: none; }
+  .foot { margin-top: 10px; color: var(--text-muted); font-size: var(--fs-13); }
+  @keyframes turn { to { transform: rotate(360deg); } } #go[aria-disabled="true"] .ui-icon { animation: turn .8s linear infinite; }
+  @media (max-width: 640px) { .rt :is(th, td) { padding-inline: 10px; } .head h1 { width: 100%; } .fresh { width: 100%; justify-content: space-between; } .rt :is(th, td):first-child { width: 31%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1>Carrier prices, 5 kg parcel</h1><div class="fresh"><span id="ago"></span><button class="ui-btn ui-btn--ghost" id="go"><i data-ui-icon="refresh"></i>Refresh</button></div></div>
+  <div class="box"><div class="wait" id="wait" hidden><span id="waitn"></span><button class="ui-btn ui-btn--sm" id="showit">Show new prices</button></div>
+    <table class="rt"><thead><tr><th scope="col">Carrier</th><th scope="col">Sydney</th><th scope="col">Perth</th><th scope="col">Auckland</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="foot">Carriers send new prices about every 15 minutes.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), CITY = ['Sydney', 'Perth', 'Auckland'];
+let prices = [['Greenline Couriers', 9.5, 14.2, 28.9], ['Kestrel Logistics', 10.1, 13.75, 31.4], ['Harbour Freight Post', 8.95, 16.3, 27.6], ['Overnight Direct', 17.4, 26.8, 0]], old = {};
+const NEXT = [{ '0-1': 9.8, '2-3': 26.95 }, { '1-2': 13.2 }, {}]; let turn = 0;
+// The demo's clock: it is 2:41 pm when the page opens, and real seconds are added
+const BASE = 14 * 3600 + 41 * 60, T0 = performance.now(), now = () => BASE + (performance.now() - T0) / 1000;
+const clock = (s) => { const h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60; return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm'); };
+let got = BASE - ({ late: 53 * 60, failed: 19 * 60, 'just-now': 5 }[ui.state] ?? 4 * 60), mode = ui.state === 'failed' ? 'failed' : 'ok', waiting = null, failNext = ui.state === 'failed';
+function rows() { $('rows').innerHTML = prices.map((r, i) => '<tr><th scope="row">' + r[0] + '</th>' + r.slice(1).map((v, j) => { const k = i + '-' + (j + 1), was = old[k]; return '<td' + (was ? ' class="new"' : '') + '><span>' + (v ? ui.money(v) : 'No service') + '</span>' + (was ? '<small>was ' + ui.money(was) + '</small>' : '') + '</td>'; }).join('') + '</tr>').join(''); }
+function age() {
+  const m = Math.floor((now() - got) / 60), el = $('ago'), late = m > 30;
+  const words = mode === 'busy' ? 'Getting new prices' : m < 1 ? 'Updated just now' : m < 60 ? 'Updated ' + m + ' min ago' : 'Updated at ' + clock(got);
+  const text = mode === 'failed' ? ui.icon('x-circle', 'sm') + '<span>Could not refresh. Prices from ' + clock(got) + '</span>' : late && mode === 'ok' ? ui.icon('alert', 'sm') + '<span>Prices from ' + clock(got) + ', ' + m + ' min old</span>' : '<span>' + words + '</span>';
+  if (el.dataset.t !== text) { el.innerHTML = text; el.dataset.t = text; el.className = mode === 'failed' ? 'failed' : late && mode === 'ok' ? 'late' : ''; el.title = 'Prices from ' + clock(got) + ', 28 December 2026'; }
+}
+function apply(change) { old = {}; for (const k in change) { const [i, j] = k.split('-').map(Number); old[k] = prices[i][j]; prices[i][j] = change[k]; } got = now(); mode = 'ok'; waiting = null; $('wait').hidden = true; rows(); age(); const n = Object.keys(change).length; ui.say(n ? n + (n === 1 ? ' price changed' : ' prices changed') : 'Checked. No price changed'); if (!n) ui.toast('Checked just now. No price changed.'); }
+$('go').addEventListener('click', () => { if (mode === 'busy') return; mode = 'busy'; $('go').setAttribute('aria-disabled', 'true'); age();
+  setTimeout(() => { $('go').removeAttribute('aria-disabled'); if (failNext) { failNext = false; mode = 'failed'; age(); ui.say('Could not refresh. The prices below are the old ones.'); return; } apply(waiting || NEXT[turn++ % NEXT.length]); }, 900); });
+function arrive() { waiting = NEXT[turn++ % NEXT.length]; const n = Object.keys(waiting).length; $('waitn').textContent = n + (n === 1 ? ' price has' : ' prices have') + ' changed since you opened this page'; $('wait').hidden = false; ui.say($('waitn').textContent); }
+$('showit').addEventListener('click', () => { apply(waiting); $('go').focus({ preventScroll: true }); });
+if (ui.state === 'failed') failNext = false;
+if (ui.state === 'just-changed') { const c = NEXT[turn++]; old = {}; for (const k in c) { const [i, j] = k.split('-').map(Number); old[k] = prices[i][j]; prices[i][j] = c[k]; } got = BASE; }
+rows(); age(); setInterval(age, 1000);
+if (ui.state === 'new-prices-waiting' || hf.preview) arrive(); else if (ui.state === 'default') setTimeout(() => { if (!waiting && mode === 'ok' && turn === 0) arrive(); }, 25000);
+</script>
+</body>
+</html>

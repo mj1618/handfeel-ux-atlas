@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipwise: the app that tells you when fruit is ripe</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* One phone on one flat colour. The colour is the ripeness of the fruit on the screen. Every section is one more fruit. */
+  :root {
+    color-scheme: light;
+    --ink: #2b0f2a; --lime: #cfe23c; --peach: #ff8d69; --fig: #3d1239; --berry: #9db4ff; --flesh: #faf5dd; --skin: #35152f; --leaf: #2f7d3b;
+    --fut: Futura, "Futura PT", Jost, "Century Gothic", "URW Gothic", "Avenir Next", "Trebuchet MS", "DejaVu Sans", sans-serif;
+    --edge: clamp(20px, 5vw, 96px);
+  }
+  html { background: var(--fig); overflow-x: clip; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fig); color: var(--ink); font: 500 20px/1.45 var(--fut); overflow-x: clip; overflow-wrap: break-word; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } ul, ol { list-style: none; }
+  h1, h2 { font-weight: 700; line-height: .88; letter-spacing: -.045em; text-wrap: balance; } h2 { font-size: clamp(44px, 7.700vw, 118px); }
+  h2:focus { outline: 0; } p { text-wrap: pretty; } a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+  button, input { font: inherit; color: inherit; } button { border: 0; background: none; padding: 0; cursor: pointer; text-align: inherit; }
+  :focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; } .fig :focus-visible, .foot :focus-visible { outline-color: var(--lime); }
+  .wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--edge); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: absolute; left: 16px; top: -90px; z-index: 9; padding: 12px 20px; background: var(--ink); color: #fff; } .skip:focus { top: 12px; }
+  .lead { font-size: clamp(21px, 1.75vw, 27px); line-height: 1.36; max-width: 23em; }
+  section { position: relative; }
+
+  /* The fruit sticker is the logo, the proof, the price and the receipt */
+  .logo { display: inline-grid; place-items: center; width: 132px; height: 62px; border-radius: 50%; background: var(--ink); color: var(--lime); font-weight: 700; font-size: 23px; letter-spacing: -.045em; text-decoration: none; rotate: -7deg; box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 5.500px var(--lime); transition: rotate .25s; }
+  .logo:hover { rotate: 4deg; }
+
+  /* Phone */
+  .ph { position: relative; width: var(--w); aspect-ratio: 300 / 625; border-radius: calc(var(--w) * .155); background: #1c0a1b; padding: calc(var(--w) * .032); box-sizing: border-box; font-size: calc(var(--w) / 20); line-height: 1.2;
+    box-shadow: inset 0 0 0 calc(var(--w) * .006) #6b4a69, calc(var(--w) * -.09) calc(var(--w) * .12) 0 rgb(43 15 42 / .2); }
+  .ph::before { content: ""; position: absolute; right: calc(var(--w) * -.012); top: 24%; width: calc(var(--w) * .016); height: 11%; background: #1c0a1b; border-radius: 0 3px 3px 0; }
+  .ph__s { position: relative; height: 100%; border-radius: calc(var(--w) * .125); background: var(--flesh); overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; padding: 1.100em 1.150em 1em; }
+  .ph__s::before { content: ""; position: absolute; left: 50%; top: .85em; width: 1.050em; height: 1.050em; margin-left: -.5em; border-radius: 50%; background: #1c0a1b; }
+  .ph__bar { display: flex; justify-content: space-between; font-size: .8em; padding-inline: .4em; }
+  .ph .fr { position: absolute; pointer-events: none; } .fr svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* Hero */
+  .hero { background: var(--field, var(--lime)); overflow: clip; isolation: isolate; }
+  .wipe { position: absolute; z-index: -1; left: 72%; top: 52%; width: 240vmax; aspect-ratio: 1; margin: -120vmax; border-radius: 50%; scale: 0; }
+  .top { display: flex; align-items: center; gap: 8px 38px; padding-top: 22px; position: relative; z-index: 3; }
+  .top nav { margin-left: auto; display: flex; gap: 6px 34px; } .top nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 19px; } .top nav a:hover { text-decoration: underline; }
+  .hero__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); gap: 20px; min-height: min(760px, calc(100svh - 84px)); }
+  .hero__t { align-self: center; padding-block: 26px 48px; position: relative; z-index: 2; }
+  h1 { font-size: clamp(66px, 11.7vw, 190px); line-height: .87; margin-left: -.05em; } h1 span { display: block; white-space: nowrap; } h1 .off { visibility: hidden; }
+  h1 .in { animation: drop .42s cubic-bezier(.2, 1.5, .4, 1); } @keyframes drop { from { translate: 0 -.22em; } }
+  .hero .lead { margin: 30px 0 24px; }
+  .hero__p { position: relative; } .hero__p .ph { --w: clamp(280px, 27.6vw, 430px); position: absolute; left: 50%; top: 4px; margin-left: calc(var(--w) * -.5); rotate: 7deg; }
+  .hero .fr { width: 116%; left: -8%; top: 34%; }
+  .verdict { font-size: 3.700em; line-height: .95; font-weight: 700; letter-spacing: -.05em; margin-top: .42em; white-space: nowrap; }
+  .days { position: relative; margin-top: .5em; } .days > p { font-size: 1em; line-height: 1.25; min-height: 2.500em; margin: 0 .2em .5em; }
+  .days__r { display: grid; grid-template-columns: repeat(5, 1fr); gap: .25em; } .days label { position: relative; display: grid; place-items: center; height: 2.900em; min-height: 44px; border-radius: 1em; font-size: .92em; cursor: pointer; background: #ebe4c3; }
+  .days input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .days label:hover { background: #dbd2a6; } .days label:has(:checked) { background: var(--ink); color: var(--lime); } .days label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .avo * { transition: fill .5s, opacity .5s; }
+
+  /* The form: number in, sticker out */
+  .get { max-width: 520px; } .get__os { display: flex; gap: 6px 24px; font-size: 18px; } .get__os label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  .get__os input { appearance: none; width: 24px; height: 24px; margin: 0; border: 3px solid var(--ink); border-radius: 50%; } .get__os input:checked { background: radial-gradient(var(--ink) 0 5.500px, transparent 6.500px); }
+  .get__l { display: block; font-size: 18px; margin-bottom: 6px; }
+  .get__r { display: flex; background: var(--ink); border-radius: 40px; padding: 5px; } .get__r:has(input:focus-visible) { outline: 4px solid var(--ink); outline-offset: 4px; }
+  .get__r input { flex: 1; min-width: 0; width: 100%; height: 58px; box-sizing: border-box; border: 0; border-radius: 34px; background: #fff; padding: 0 22px; font-size: 21px; outline: 0; } .get__r input::placeholder { color: #75616f; opacity: 1; }
+  .get__r button { flex: none; min-height: 58px; padding: 0 26px 0 22px; border-radius: 34px; color: var(--lime); font-weight: 700; font-size: 20px; letter-spacing: -.02em; } .get__r button:hover { text-decoration: underline; } .get__r button:focus-visible { outline: 3px solid var(--lime); outline-offset: -7px; }
+  .get__e { margin-top: 10px; padding: 10px 18px; border-radius: 18px; background: var(--ink); color: #fff; font-size: 18px; line-height: 1.35; }
+  .get__e[hidden], .slip[hidden], .get__f[hidden] { display: none; }
+  .slip { width: min(430px, 100%); box-sizing: border-box; min-height: 196px; padding: 24px 56px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 7px #fff, inset 0 0 0 9px var(--ink); display: grid; place-content: center; justify-items: center; text-align: center; font-size: 17px; line-height: 1.3; rotate: -4deg; animation: slap .4s cubic-bezier(.2, 1.4, .4, 1); }
+  .get__f + .slip { margin-top: 18px; }
+  .slip b { font-size: 25px; line-height: 1.1; letter-spacing: -.035em; } .slip p { max-width: 17em; margin-top: 4px; } .slip button { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; } @keyframes slap { from { scale: 1.6; rotate: 12deg; opacity: 0; } }
+
+  /* Peach: the camera, lying down */
+  .peach { background: var(--peach); overflow: clip; } .peach .wrap { padding-block: clamp(84px, 10vw, 160px) 0; }
+  .peach__t { display: grid; grid-template-columns: minmax(0, 1.900fr) minmax(0, 1fr); gap: 28px 60px; align-items: end; }
+  .cam { --w: clamp(300px, 33vw, 540px); position: relative; margin: clamp(90px, 9vw, 140px) 0 clamp(70px, 8vw, 130px); height: var(--w); } .cam .ph { position: absolute; right: calc(var(--edge) * -1 - var(--w) * .16); top: 0; width: auto; height: var(--w); aspect-ratio: 625 / 300; }
+  .cam .ph__s { background: #cfdcff; background-image: linear-gradient(#fff 0 3px, transparent 3px), linear-gradient(90deg, #fff 0 3px, transparent 3px); background-size: 5.600em 5.600em; background-position: 1em 2.200em; padding: 0; } .cam .ph__s::before { left: 1.400em; top: 50%; }
+  .cam .fr { width: 57%; left: 25%; top: -13%; } .cam__a, .cam__b { position: absolute; background: var(--ink); color: #fff; }
+  .cam__a { left: 5%; bottom: 10%; padding: .7em 1em .8em; border-radius: 1em; font-size: 1.050em; } .cam__a b { display: block; font-size: 2.300em; line-height: 1; letter-spacing: -.045em; color: var(--lime); }
+  .cam__b { right: 21%; top: 50%; width: 3.600em; height: 3.600em; margin-top: -1.800em; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .22em #cfdcff, 0 0 0 .5em #fff; }
+  .steps { position: absolute; left: 0; top: 4%; width: 21%; font-size: clamp(20px, 1.8vw, 28px); line-height: 1.25; } .steps li + li { margin-top: 1em; } .steps b { display: block; }
+
+  /* Fig: the bowl */
+  .fig { background: var(--fig); color: var(--flesh); overflow: clip; } .fig .wrap { display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 31vw, 460px); gap: 30px clamp(50px, 8vw, 130px); padding-block: clamp(84px, 10vw, 160px) 0; }
+  .fig h2 { color: var(--lime); } .fig .lead { margin-top: 26px; }
+  .bowl { margin: 44px 0 clamp(80px, 9vw, 140px); } .bowl button { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px; padding: 9px 0 13px; font-weight: 700; font-size: clamp(38px, 4.6vw, 74px); line-height: 1.05; letter-spacing: -.045em; } .bowl li + li { border-top: 3px solid #6b3a66; }
+  .bowl span { font-size: .5em; font-weight: 500; letter-spacing: -.02em; } .bowl [aria-pressed=true] { color: var(--lime); } .bowl button:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+  .fig__p { position: relative; min-height: 560px; } .fig__p .ph { --w: clamp(290px, 31vw, 460px); position: absolute; top: 6%; rotate: -5deg; box-shadow: inset 0 0 0 calc(var(--w) * .008) #a37b9f, calc(var(--w) * .09) calc(var(--w) * .1) 0 rgb(0 0 0 / .24); }
+  .fig .ph__s { color: var(--ink); transition: background .4s; } .fig .ph .fr { width: 116%; left: -8%; top: 30%; } .fig .pop { animation: pop .4s cubic-bezier(.2, 1.4, .4, 1); } @keyframes pop { from { scale: .8; rotate: -14deg; } }
+  .fig .note { margin-top: .5em; font-size: 1.150em; line-height: 1.3; }
+
+  /* Blueberry: what people stuck on it */
+  .berry { background: var(--berry); overflow: clip; } .berry .wrap { padding-block: clamp(84px, 10vw, 160px); }
+  .stick { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 14px; margin-top: 50px; align-items: center; }
+  .st { border-radius: 50%; display: grid; align-content: center; justify-items: center; text-align: center; box-sizing: border-box; padding: 9% 14%; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.3; } .st blockquote { font-weight: 700; font-size: clamp(25px, 2.7vw, 44px); line-height: 1.02; letter-spacing: -.04em; margin-bottom: 12px; text-wrap: balance; }
+  .st--1 { grid-column: 1 / 8; aspect-ratio: 1.550; background: var(--ink); color: #fff; rotate: -4deg; } .st--1 blockquote { font-size: clamp(32px, 4.3vw, 70px); color: var(--lime); }
+  .st--2 { grid-column: 8 / 13; aspect-ratio: 1.180; background: var(--flesh); rotate: 6deg; margin-top: -40px; } .st--3 { grid-column: 2 / 7; aspect-ratio: 1.350; background: var(--peach); rotate: 3deg; margin-top: -30px; } .st--4 { grid-column: 7 / 13; aspect-ratio: 1.750; background: var(--lime); rotate: -3deg; margin-top: -10px; }
+  .st--4 b { font-size: clamp(64px, 8.6vw, 140px); line-height: .9; letter-spacing: -.06em; }
+
+  /* Flesh: price and questions */
+  .flesh { background: var(--flesh); } .flesh .wrap { padding-block: clamp(84px, 10vw, 160px); }
+  .cost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.500fr); gap: 40px clamp(36px, 6vw, 100px); margin-top: 60px; align-items: end; }
+  .cost b { display: block; font-size: clamp(120px, 15vw, 240px); line-height: .8; letter-spacing: -.07em; margin-left: -.05em; } .cost div:last-child b { font-size: clamp(170px, 27vw, 440px); color: var(--leaf); }
+  .cost h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.03em; margin: 32px 0 8px; } .cost p { max-width: 24em; } .cost div:last-child h3 { margin-top: clamp(40px, 5vw, 78px); }
+  .flesh { overflow: clip; } .flesh .wrap { position: relative; } .flesh .fr { position: absolute; z-index: 0; right: -7%; top: 5%; width: clamp(150px, 31vw, 500px); rotate: 17deg; pointer-events: none; } .cost, .qs, .flesh h2 { position: relative; z-index: 1; }
+  .qs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.500fr); gap: 30px clamp(36px, 6vw, 100px); margin-top: clamp(90px, 10vw, 160px); } .qs h2 { font-size: clamp(44px, 5vw, 80px); }
+  .qs details { border-top: 4px solid var(--ink); } .qs details:last-child { border-bottom: 4px solid var(--ink); } .qs summary { text-wrap: balance; display: flex; justify-content: space-between; gap: 20px; padding: 17px 0; font-weight: 700; font-size: clamp(22px, 2vw, 30px); line-height: 1.2; letter-spacing: -.03em; cursor: pointer; list-style: none; } .qs summary::-webkit-details-marker { display: none; }
+  .qs summary::after { content: ""; flex: none; width: 26px; height: 26px; margin-top: 3px; border-radius: 50%; border: 4px solid var(--ink); box-sizing: border-box; } .qs [open] summary::after { background: var(--leaf); } .qs details p { padding: 0 60px 24px 0; max-width: 34em; }
+
+  /* Last: the phone turned over */
+  .last { background: var(--lime); overflow: clip; } .last .wrap { display: grid; grid-template-columns: clamp(270px, 32vw, 480px) minmax(0, 1fr); gap: 40px clamp(50px, 9vw, 150px); } .last__t { align-self: center; padding-block: clamp(84px, 10vw, 150px); } .last .lead { margin: 30px 0 26px; } .last h2 { font-size: clamp(44px, 7.200vw, 112px); }
+  .last__p { position: relative; } .back { --w: clamp(270px, 32vw, 480px); position: absolute; top: clamp(60px, 7vw, 110px); rotate: -9deg; background: #4b2147; box-shadow: inset 0 0 0 calc(var(--w) * .012) #6f3c69, calc(var(--w) * .1) calc(var(--w) * .1) 0 rgb(43 15 42 / .2); }
+  .back i { position: absolute; border-radius: 50%; } .back i:nth-child(1) { left: 9%; top: 4.500%; width: 24%; aspect-ratio: 1; background: #1c0a1b; box-shadow: inset 0 0 0 .5em #6f3c69, inset 0 0 0 1.100em #1c0a1b, inset 0 0 0 1.600em #35508c; } .back i:nth-child(2) { left: 38%; top: 8%; width: 6%; aspect-ratio: 1; background: var(--flesh); }
+  .big { position: absolute; left: 6%; top: 31%; width: 88%; aspect-ratio: 1.360; border-radius: 50%; background: var(--lime); box-shadow: inset 0 0 0 .6em var(--lime), inset 0 0 0 .78em var(--ink); display: grid; place-content: center; text-align: center; font-size: 1.150em; line-height: 1.2; rotate: 5deg; } .big b { font-size: 3.450em; line-height: 1; letter-spacing: -.055em; }
+
+  .foot { background: var(--fig); color: var(--flesh); font-size: 18px; } .foot .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 40px; padding-block: 44px; } .foot .logo { background: var(--lime); color: var(--ink); box-shadow: inset 0 0 0 4px var(--lime), inset 0 0 0 5.500px var(--ink); } .foot p { margin-right: auto; } .foot a:not(.logo) { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (max-width: 1100px) and (min-width: 861px) { .top nav { gap: 6px 22px; } .get__r button { padding: 0 20px 0 14px; } }
+  @media (max-width: 860px) {
+    .top nav a:not(:last-child) { display: none; }
+    h2, .last h2 { font-size: clamp(40px, 12.4vw, 104px); }
+    .hero__g, .peach__t, .fig .wrap, .cost, .qs, .last .wrap { grid-template-columns: minmax(0, 1fr); }
+    h1 { font-size: clamp(56px, 18.4vw, 150px); } .hero__t { padding-block: 34px 0; } .hero .lead { margin: 22px 0 16px; } .get { max-width: none; } .wipe { top: 70%; left: 50%; }
+    .hero__p { height: 560px; margin-top: 26px; } .hero__p .ph { --w: min(74vw, 320px); top: 20px; rotate: 5deg; }
+    .steps { position: static; width: auto; } .cam { --w: 330px; height: auto; margin: 44px 0 0; padding-bottom: 470px; } .cam .ph { top: auto; bottom: 60px; right: auto; left: -150px; } .cam__a { left: 26%; bottom: 7%; } .cam .fr { left: 27%; }
+    .fig__p { min-height: 500px; } .fig__p .ph { --w: min(76vw, 330px); left: 50%; margin-left: calc(var(--w) * -.5); top: 0; } .bowl { margin-bottom: 40px; }
+    .stick { display: block; margin-inline: -8px; } .st { margin-top: 0 !important; } .st + .st { margin-top: -12px !important; } .st--1, .st--2 { aspect-ratio: 1.200; } .st--2, .st--3 { width: 88%; } .st--3 { margin-left: auto; } .st--1 blockquote { font-size: clamp(31px, 8.6vw, 60px); }
+    .cost div:last-child { order: -1; } .flesh .fr { width: 36vw; top: 205px; right: -4%; }
+    .last__p { order: 2; height: 460px; } .last__t { padding-block: 84px 0; } .back { --w: min(78vw, 340px); left: 50%; margin-left: calc(var(--w) * -.5); top: 30px; }
+  }
+  @media (max-width: 480px) {
+    .get__r { flex-direction: column; border-radius: 34px; } .get__r button { text-align: center; } .get__r input { flex: none; } .slip { padding: 30px 40px; min-height: 240px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<main id="main">
+<section class="hero" id="hero">
+  <div class="wipe" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="top"><a class="logo" href="#hero" aria-label="Pipwise, top of the page">Pipwise</a>
+      <nav aria-label="Page"><a href="#look">How it looks</a><a href="#bowl">The bowl</a><a href="#price">Price</a><a href="#questions">Questions</a><a href="#get">Get the app</a></nav></header>
+    <div class="hero__g">
+      <div class="hero__t">
+        <h1 aria-label="Not yet. Not yet. Now."><span aria-hidden="true">Not yet.</span><span aria-hidden="true">Not yet.</span><span aria-hidden="true" id="third">Now.</span></h1>
+        <p class="lead">Show Pipwise a piece of fruit. It tells you the day to eat it, and says so again that morning.</p>
+        <div class="get" data-get="a"></div>
+      </div>
+      <div class="hero__p">
+        <div class="ph">
+          <div class="ph__s">
+            <div class="ph__bar" aria-hidden="true"><span>8:14</span><span>Avocado</span></div>
+            <p class="verdict" id="verdict" aria-live="polite">Now.</p>
+            <fieldset class="days"><legend class="sr">Day of the week for this avocado</legend><p id="why"></p>
+              <div class="days__r" id="days"></div></fieldset>
+          </div>
+          <div class="fr avo" data-fruit="avocado" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="peach" id="look">
+  <div class="wrap">
+    <div class="peach__t"><h2>One look. No&nbsp;thumbs.</h2><p class="lead">Colour, shine and the way the skin sits near the stem say more than a squeeze, and the next person still gets a peach without your thumb in it.</p></div>
+    <div class="cam">
+      <ol class="steps"><li><b>Lay it down.</b> Any bench, any light but candles.</li><li><b>Press once.</b> It takes half a second and works without signal.</li><li><b>Get a day.</b> One day, never a percentage.</li></ol>
+      <div class="ph" role="img" aria-label="The phone lying on its side, its camera on half a peach. The app says: eat Saturday.">
+        <div class="ph__s"><span class="cam__b"></span></div>
+        <div class="fr" data-fruit="peach"></div>
+        <div class="cam__a">Yellow peach<b>Saturday</b>Leave it on the bench</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fig" id="bowl">
+  <div class="wrap">
+    <div><h2>The bowl, in&nbsp;order.</h2><p class="lead">Everything you have shown it, soonest first. Pick one.</p><ul class="bowl" id="list"></ul></div>
+    <div class="fig__p"><div class="ph"><div class="ph__s" id="bs"><div class="ph__bar"><span>8:15</span><span>Your bowl</span></div><div aria-live="polite"><p class="verdict" id="bv"></p><p class="note" id="bn"></p></div></div><div class="fr" id="bf" aria-hidden="true"></div></div></div>
+  </div>
+</section>
+
+<section class="berry" id="proof">
+  <div class="wrap">
+    <h2>Stuck on&nbsp;it.</h2>
+    <div class="stick">
+      <figure class="st st--1"><blockquote>I have eaten nine good avocados in a row. Nine.</blockquote><figcaption>Priya, Footscray</figcaption></figure>
+      <figure class="st st--2"><blockquote>It told me to put the pear back.</blockquote><figcaption>Tom, in the fruit aisle</figcaption></figure>
+      <figure class="st st--3"><blockquote>Our compost is bored.</blockquote><figcaption>The Lindqvist house, Hobart</figcaption></figure>
+      <figure class="st st--4"><b>4.8</b><figcaption>from 2,140 ratings, both stores together</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="flesh" id="price">
+  <div class="wrap">
+    <div class="fr" data-fruit="pear" aria-hidden="true"></div>
+    <h2>Less than a bad&nbsp;mango.</h2>
+    <div class="cost">
+      <div><b>$0</b><h3>The five that fool everyone</h3><p>Avocado, pear, peach, kiwi and fig. For good, with no account.</p></div>
+      <div><b>$9</b><h3>All 62 fruits, for a year</h3><p>Melons too, which took us two summers. One price for everyone at your address, and it stops by itself unless you say otherwise.</p></div>
+    </div>
+    <div class="qs" id="questions"><h2>Before you&nbsp;ask</h2><div>
+      <details open><summary>How often is it right?</summary><p>Within a day, 9 times out of 10 for avocados and pears. Melons are 7 out of 10. The app says so when it is unsure and asks you to look again tomorrow.</p></details>
+      <details><summary>Do my photos leave the phone?</summary><p>No. The looking happens on the phone, which is also why it works in a shop basement. You can choose to send us a photo when it got one wrong.</p></details>
+      <details><summary>Which phones does it run on?</summary><p>iPhones from 2020 with iOS 17, and Android phones with version 12 or newer. It takes 48 MB.</p></details>
+      <details><summary>What if I missed the day?</summary><p>It tells you what the fruit is still good for: brown bananas for bread, soft peaches for the pan. Then it lets the matter rest.</p></details>
+    </div></div>
+  </div>
+</section>
+
+<section class="last" id="get">
+  <div class="wrap">
+    <div class="last__p" aria-hidden="true"><div class="ph back"><i></i><i></i><div class="big">Ripe on<b>Pipwise</b>62 fruits</div></div></div>
+    <div class="last__t"><h2>Stop squeez&shy;ing.</h2><p class="lead">We text you one link. It opens the right store, and we throw your number away the same day.</p><div class="get" data-get="b"></div></div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><a class="logo" href="#hero" aria-label="Pipwise, top of the page">Pipwise</a><p>Made by four people and a lot of fruit in Shepparton.</p><a href="#questions">Photos and privacy</a><a href="mailto:hello@pipwise.example">hello@pipwise.example</a></div></footer>
+
+<script>
+const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* Fruit, cut in half. Rings of one shape, scaled about its middle. */
+const ring = (d, cx, cy, list) => list.map(([k, fill, extra = '']) => `<path d="${d}" fill="${fill}" ${extra} transform="translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})"/>`).join('');
+const around = (n, fn) => Array.from({ length: n }, (_, i) => fn(i / n * 360, i)).join('');
+const rnd = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5; return x - Math.floor(x); };
+const AVO = 'M205 8C258 8 280 74 298 142C318 214 376 256 376 346C376 448 298 512 200 512C102 512 24 448 24 346C24 262 80 220 104 146C124 80 150 8 205 8Z';
+const PEAR = 'M206 40C254 40 270 92 282 158C296 226 364 262 364 354C364 446 292 508 200 508C108 508 36 446 36 354C36 262 104 226 118 158C130 92 158 40 206 40Z';
+const FIG = 'M204 20C228 20 230 62 250 98C286 160 372 208 372 330C372 438 296 508 200 508C104 508 28 438 28 330C28 208 114 160 150 98C170 62 180 20 204 20Z';
+const ROUND = 'M200 70C318 66 386 158 384 276C382 398 304 474 200 474C96 474 18 398 16 276C14 158 84 72 200 70Z';
+const OVAL = 'M200 96C322 92 392 178 390 286C388 392 310 462 200 462C90 462 12 392 10 286C8 178 80 98 200 96Z';
+const FRUIT = {
+  avocado: () => `<svg viewBox="0 0 400 520">${ring(AVO, 200, 300, [[1, 'var(--a1)'], [.955, 'var(--a2)'], [.915, 'var(--a3)'], [.8, 'var(--a4)'], [.6, 'var(--a5)']])}
+    <g fill="#7a5230" style="opacity:var(--a6)"><path d="M98 300C80 330 84 372 100 380C122 376 112 350 122 326C128 308 112 288 98 300Z"/><path d="M262 210C280 226 292 262 280 272C262 268 262 244 250 230C244 218 252 204 262 210Z"/><path d="M286 408C306 396 320 404 312 424C300 444 266 460 256 448C258 432 272 420 286 408Z"/><circle cx="184" cy="150" r="15"/><circle cx="214" cy="118" r="7"/><circle cx="128" cy="432" r="11"/></g>
+    <circle cx="200" cy="356" r="94" fill="var(--a7)"/><circle cx="203" cy="352" r="83" fill="#7a3f22"/><path d="M203 269A83 83 0 0 1 203 435A100 100 0 0 0 203 269Z" fill="#5a2a18"/><path d="M150 322C158 298 180 286 200 286C186 296 168 310 160 334C156 344 146 338 150 322Z" fill="#d79a63"/><circle cx="154" cy="356" r="7" fill="#d79a63"/></svg>`,
+  peach: () => `<svg viewBox="0 0 400 520">${ring(ROUND, 200, 276, [[1, '#c22f45'], [.965, '#ff6a4d'], [.93, '#ffb02e'], [.84, '#ffc64a'], [.66, '#ffd772']])}
+    <path d="M196 80C204 46 236 26 274 34C262 66 236 84 204 84Z" fill="#2f7d3b"/><path d="M204 82C218 62 240 46 268 38" stroke="#7cc653" stroke-width="5" fill="none"/>
+    <g fill="#d6304a">${around(34, (a, i) => `<path d="M-7 -70L0 ${-104 - rnd(i) * 40}L7 -70Z" transform="translate(200 280) rotate(${a})"/>`)}<ellipse cx="200" cy="280" rx="82" ry="92"/></g>
+    <path d="M200 194C250 204 268 246 264 286C260 334 232 362 200 370C168 362 140 334 136 286C132 246 150 204 200 194Z" fill="#7b351f"/><path d="M200 194C250 204 268 246 264 286C260 334 232 362 200 370C226 330 236 250 200 194Z" fill="#5a2415"/><g fill="none" stroke="#c97b4c" stroke-width="6" stroke-linecap="round"><path d="M176 222C158 246 156 268 160 288"/><path d="M194 214C182 236 184 252 178 270"/><path d="M174 304C176 324 184 336 192 344"/><path d="M204 250C196 276 206 296 202 316"/><path d="M226 230C236 252 232 268 236 284"/><path d="M226 306C224 322 218 332 212 340"/></g></svg>`,
+  fig: () => `<svg viewBox="0 0 400 520"><path d="M188 34L184 2L214 0L218 36Z" fill="#7a9a3a"/>${ring(FIG, 200, 320, [[1, '#4a1c52'], [.965, '#a35c9e'], [.93, '#f4e9c9'], [.85, '#f7c0a8'], [.75, '#e2486a'], [.5, '#b81f4d'], [.2, '#7c0f38']])}
+    <g fill="#ffd9a0">${around(110, (a, i) => { const r = 48 + rnd(i) * 78 + (Math.cos(a / 57.3 - Math.PI / 2) < -.7 ? 0 : 14); return `<ellipse rx="3.500" ry="7.500" transform="translate(200 334) rotate(${a}) translate(0 ${-r})"/>`; })}</g></svg>`,
+  kiwi: () => `<svg viewBox="0 0 400 520">${ring(OVAL, 200, 280, [[1, '#6b4422'], [.965, '#a77743'], [.945, '#4f9a2f'], [.88, '#79c138'], [.6, '#a6d94c']])}
+    <g fill="#d9f08d">${around(30, a => `<path d="M-3 -52L0 -146L3 -52Z" transform="translate(200 280) rotate(${a}) scale(1.080 1)"/>`)}</g><g fill="#241018">${around(52, (a, i) => `<ellipse rx="4.200" ry="8.500" transform="translate(200 280) scale(1.080 .98) rotate(${a}) translate(0 ${-82 - (i % 3) * 13})"/>`)}</g>${ring(OVAL, 200, 280, [[.3, '#f5f6d2'], [.2, '#fffff0']])}</svg>`,
+  pear: () => `<svg viewBox="0 0 400 520"><path d="M196 46C194 26 204 6 226 -10L238 0C222 14 214 28 214 48Z" fill="#6b4422"/>${ring(PEAR, 200, 310, [[1, '#8aa81d'], [.965, '#dccb3a'], [.93, '#fff3c6'], [.76, '#fffbe4']])}
+    <path d="M200 90C204 160 206 230 200 270" stroke="#e9d38e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M200 262C246 290 266 326 262 362C256 404 226 424 200 428C174 424 144 404 138 362C134 326 154 290 200 262Z" fill="#f3dfa0"/><path d="M190 300C166 316 160 352 172 378C188 366 194 330 190 300ZM210 300C234 316 240 352 228 378C212 366 206 330 210 300Z" fill="#4b2413"/><path d="M182 322C174 336 172 350 176 362" stroke="#b77a4c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M200 440L196 486M204 440L208 486" stroke="#e9d38e" stroke-width="5"/></svg>` };
+document.querySelectorAll('[data-fruit]').forEach(e => e.innerHTML = FRUIT[e.dataset.fruit]());
+
+/* One day is one colour, for the page and the fruit alike */
+const DAYS = [
+  { d: 'Mon', full: 'Monday', v: 'Not yet.', why: 'Hard as a cricket ball. Leave it by the bananas.', f: '#4bb56f', a: ['#2c6b35', '#8ccf5a', '#bfe38a', '#dcefae', '#e9f3c8', 0, '#c4dd92'] },
+  { d: 'Tue', full: 'Tuesday', v: 'Not yet.', why: 'Skin is turning. One more night.', f: '#8dcb4c', a: ['#2b4a2c', '#83c043', '#bfdf66', '#e2eb93', '#f0f0b4', 0, '#cddb78'] },
+  { d: 'Wed', full: 'Wednesday', v: 'Now.', why: 'Tonight, with lime and too much salt.', f: '#cfe23c', a: ['#35152f', '#6fae2e', '#b4d53f', '#e9e97c', '#f8f2a6', 0, '#d2d158'] },
+  { d: 'Thu', full: 'Thursday', v: 'Hurry.', why: 'Good until dinner. Mash it, do not slice it.', f: '#f0bd45', a: ['#2a1226', '#7e9a2c', '#c0bf46', '#e3d470', '#eee09a', .4, '#c4ab4c'] },
+  { d: 'Fri', full: 'Friday', v: 'Too late.', why: 'We did say Wednesday. The compost is happy.', f: '#c4966b', a: ['#1f0e1b', '#6b6a2c', '#a1883f', '#c0a25a', '#c9b273', 1, '#8d6a38'] }];
+const hero = $('#hero'), lines = [...document.querySelectorAll('h1 span')];
+$('#days').innerHTML = DAYS.map((x, i) => `<label><input type="radio" name="day" value="${i}" aria-label="${x.full}">${x.d}</label>`).join('');
+function day(i, animate = true) {
+  const x = DAYS[i], w = $('.wipe'), move = animate && !calm.matches; hero.dataset.day = i;
+  x.a.forEach((c, n) => $('.avo').style.setProperty('--a' + (n + 1), c));
+  $('#days').children[i].firstChild.checked = true; $('#verdict').textContent = x.v; $('#why').textContent = x.why;
+  $('#third').textContent = i > 2 ? x.v : 'Now.';
+  lines.forEach((l, n) => { const off = n > i; if (move && l.classList.contains('off') && !off || move && n === 2 && i > 1) { l.classList.remove('in'); l.offsetWidth; l.classList.add('in'); } l.classList.toggle('off', off); });
+  if (!move) return hero.style.setProperty('--field', x.f);
+  w.getAnimations().forEach(a => a.finish()); w.style.background = x.f;
+  w.animate({ scale: [0, 1] }, { duration: 620, easing: 'cubic-bezier(.4, 0, .6, 1)' }).onfinish = () => hero.dataset.day == i && hero.style.setProperty('--field', x.f);
+}
+let show = []; $('#days').addEventListener('change', e => { show.forEach(clearTimeout); day(+e.target.value); });
+
+/* The bowl */
+const BOWL = [['fig', 'Fig', 'today', 'Now.', 'Tear it, do not cut it.', '#f6c3d3'], ['avocado', 'Avocado', 'Wednesday', '2 days.', 'Out of the fridge, please.', '#cfe23c'], ['kiwi', 'Kiwi', 'Thursday', '3 days.', 'Sour until then, and honest about it.', '#d9efa0'], ['peach', 'Peach', 'Saturday', '5 days.', 'Stalk side down on the bench.', '#ffb79e'], ['pear', 'Pear', 'next Monday', '7 days.', 'Do not blink on Sunday night.', '#f3e58c']];
+$('#list').innerHTML = BOWL.map((b, i) => `<li><button type="button" aria-pressed="${!i}" data-i="${i}">${b[1]} <span>${b[2]}</span></button></li>`).join('');
+function bowl(i) { const b = BOWL[i], f = $('#bf'); [...$('#list').querySelectorAll('button')].forEach((x, n) => x.setAttribute('aria-pressed', n === i)); $('#bv').textContent = b[3]; $('#bn').textContent = b[4]; $('#bs').style.background = b[5]; f.innerHTML = FRUIT[b[0]](); DAYS[2].a.forEach((c, n) => f.style.setProperty('--a' + (n + 1), c)); f.classList.remove('pop'); f.offsetWidth; f.classList.add('pop'); }
+$('#list').addEventListener('click', e => { const b = e.target.closest('button'); if (b) bowl(+b.dataset.i); }); bowl(0);
+
+/* Text me the link: the same form twice, one answer for both */
+const gets = [...document.querySelectorAll('[data-get]')];
+gets.forEach(g => { const k = g.dataset.get; g.innerHTML = `<form class="get__f" novalidate><fieldset class="get__os"><legend class="sr">Your phone</legend><label><input type="radio" name="os-${k}" value="iPhone" checked>iPhone</label><label><input type="radio" name="os-${k}" value="Android">Android</label></fieldset>
+  <label class="sr" for="tel-${k}">Mobile number</label><div class="get__r"><input id="tel-${k}" type="tel" autocomplete="tel" inputmode="tel" placeholder="Your mobile number" aria-describedby="err-${k}"><button>Text me the link</button></div><p class="get__e" id="err-${k}" role="alert" hidden></p></form><div class="slip" tabindex="-1" hidden></div>`;
+  const f = g.querySelector('form'), t = g.querySelector('[type=tel]'), e = g.querySelector('.get__e'), s = g.querySelector('.slip');
+  const fail = m => { e.textContent = m; e.hidden = !m; t.toggleAttribute('aria-invalid', !!m); if (m) t.setAttribute('aria-invalid', 'true'); };
+  f.addEventListener('submit', ev => { ev.preventDefault(); const n = t.value.replace(/^\s*\+61/, '0').replace(/\D/g, '');
+    const m = !n ? 'We need a mobile number to text the link to.' : !n.startsWith('04') ? 'That is not a mobile number. Mobiles start with 04.' : n.length !== 10 ? `That number has ${n.length} digits. A mobile has 10, such as 0400\u00a0555\u00a0014.` : ''; fail(m); if (m) return t.focus();
+    f.hidden = true; s.hidden = false; s.innerHTML = `<b>Sent to ${n.replace(/(\d{4})(\d{3})(\d{3})/, '$1&nbsp;$2&nbsp;$3')}</b><p>Open it on your ${f.querySelector(':checked').value}. It takes about a minute.</p><button type="button">Use another number</button>`; s.focus({ preventScroll: true });
+    s.querySelector('button').onclick = () => { s.hidden = true; f.hidden = false; t.select(); t.focus(); }; });
+  t.addEventListener('input', () => e.hidden || fail(''));
+  g.demo = v => { t.value = v; f.requestSubmit(); }; });
+
+if (ui.state === 'default' && !calm.matches && !new URLSearchParams(location.search).has('preview')) { day(0, false); show = [setTimeout(() => day(1), 700), setTimeout(() => day(2), 1500)]; } else day(ui.state === 'too-late' ? 4 : 2, false);
+if (ui.state === 'wrong-number') gets[0].demo('0400 555'); if (ui.state === 'sent') gets[0].demo('0400 555 014');
+</script>
+</body>
+</html>

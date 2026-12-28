@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Density for the whole product</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .wrap { max-width: 1040px; margin-inline: auto; padding: 32px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 12px; }
+  .bar h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-right: auto; }
+  .bar h1 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .box { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg); max-height: 468px; container-type: inline-size; }
+  .box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .inv { table-layout: fixed; } .inv thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px var(--line); height: 36px; padding-block: 0; }
+  .inv td { height: var(--row); padding-block: 0; } .inv td > a { display: block; line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .inv a { color: inherit; font-weight: var(--fw-medium); } .c-id, .c-owner { color: var(--text-muted); }
+  .c-id { width: 100px; } .c-due { width: 90px; } .c-status { width: 118px; } .c-owner { width: 140px; } .c-amount { width: 128px; }
+  .inv[data-density="compact"] { --row: 32px; font-size: var(--fs-13); } .inv[data-density="standard"] { --row: 44px; } .inv[data-density="comfortable"] { --row: 60px; }
+  /* Under 640px a row is one, two or two airy lines: density decides how much of it is shown */
+  @container (max-width: 639px) {
+    .inv, .inv tbody { display: block; } .inv thead { display: none; }
+    .inv tr:not(.ui-table__group) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; min-height: 44px; padding: var(--pad) 14px; border-bottom: 1px solid var(--line); }
+    .inv tr:not(.ui-table__group):last-child { border-bottom: 0; }
+    .inv tr:not(.ui-table__group) td { height: auto; width: auto; padding: 0; border: 0; } .inv td.c-owner { display: none; }
+    .c-name { grid-area: 1 / 1 / 2 / 3; } .c-amount { grid-area: 1 / 3; } .c-id { grid-area: 2 / 1; font-size: var(--fs-13); } .c-due { display: none; } .c-status { grid-area: 2 / 2 / 3 / 4; justify-self: end; }
+    .inv a { min-height: 24px; line-height: 24px; }
+    .inv[data-density="compact"] { --pad: 4px; } .inv[data-density="standard"] { --pad: 9px; } .inv[data-density="comfortable"] { --pad: 17px; }
+    .inv[data-density="compact"] .c-id, .inv[data-density="compact"] tr:not(.late) .c-status { display: none; }
+    .inv[data-density="compact"] .c-name { grid-area: 1 / 1; } .inv[data-density="compact"] .c-status { grid-area: 1 / 2; }
+  }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; } .box { max-height: 440px; } }
+  html { height: 100%; } body { min-height: 100%; }
+  /* One attribute on the body changes the kit's control heights, spacing and rows everywhere */
+  .app { --h-sm: 28px; --h-md: 36px; --h-lg: 40px; --gap: 24px; --nav: 40px; --pad: 32px; --cell: 52px; display: grid; grid-template-columns: 216px minmax(0, 1fr); min-height: 100vh; }
+  .app[data-now="compact"] { --h-sm: 24px; --h-md: 28px; --h-lg: 30px; --gap: 12px; --nav: 28px; --pad: 16px; --cell: 32px; font-size: var(--fs-13); line-height: 18px; }
+  .side { border-right: 1px solid var(--line); padding: var(--gap) 10px; display: flex; flex-direction: column; gap: var(--gap); background: var(--bg); position: sticky; top: 0; height: 100vh; }
+  .side b { padding: 0 10px; font-weight: var(--fw-strong); } .side nav { display: grid; gap: 2px; }
+  .side nav a { display: flex; align-items: center; gap: 10px; min-height: var(--nav); padding: 0 10px; border-radius: var(--r-md); color: var(--text-muted); text-decoration: none; } .side nav a:hover { background: var(--wash-1); } .side nav a[aria-current] { background: var(--wash-2); color: var(--text); font-weight: var(--fw-medium); }
+  .main { padding: var(--gap) var(--pad); min-width: 0; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: var(--gap); } .top h1 { font-size: var(--fs-20); font-weight: var(--fw-strong); line-height: 28px; margin-right: auto; }
+  .find { max-width: 320px; flex: 1 1 200px; } .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: calc(var(--gap) / 2 + 2px); }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); margin-bottom: var(--gap); } .figs div { padding: calc(var(--gap) * .6) 16px; } .figs div + div { border-left: 1px solid var(--line); } .figs dt { color: var(--text-muted); font-size: var(--fs-13); } .figs dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .app[data-now="compact"] .figs dd { font-size: var(--fs-16); line-height: 22px; }
+  .figs { margin-top: 0; }
+  .box { max-height: none; } .inv { --row: var(--cell) !important; } .app[data-now="compact"] .inv { font-size: var(--fs-13); }
+  .me { flex: none; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; position: relative; } .me::after { content: ""; position: absolute; inset: -6px; } .me:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (min-width: 641px) { #acc { width: 324px; } } #acc { font-size: var(--fs-14); line-height: 20px; } #acc fieldset { border: 0; margin: 14px 0 0; padding: 14px 0 6px; border-top: 1px solid var(--line); } #acc legend { float: left; width: 100%; font-weight: var(--fw-strong); margin-bottom: 4px; } #acc fieldset > label { clear: both; }
+  .pick { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; padding: 8px; margin-inline: -8px; border-radius: var(--r-md); cursor: pointer; } .pick:hover { background: var(--wash-1); } .pick small { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .pick input { margin-top: 1px; }
+  #acc .links { border-top: 1px solid var(--line); padding-top: 8px; display: grid; margin-inline: -8px; } #acc .links a { padding: 8px; border-radius: var(--r-md); color: inherit; text-decoration: none; } #acc .links a:hover { background: var(--wash-1); }
+  @media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .main { padding: 16px; } .find { order: 5; flex: 1 1 100%; max-width: none; } .figs div { padding-inline: 10px; } .figs dd { font-size: var(--fs-16); } .app[data-now="comfortable"] { --gap: 18px; } }
+  @media (max-width: 640px), (pointer: coarse) { .app[data-now="compact"] { --h-md: 40px; --h-lg: 40px; } #acc .links a { padding-block: 12px; } }
+  @container (max-width: 639px) { .app[data-now="comfortable"] .inv { --pad: 14px; } .app[data-now="compact"] .inv { --pad: 4px; } }
+</style>
+</head>
+<body>
+<div class="app" id="app" data-now="comfortable">
+  <aside class="side"><b>Brightwater</b><nav aria-label="Main"><a href="#x"><i data-ui-icon="home"></i>Home</a><a href="#x" aria-current="page"><i data-ui-icon="receipt"></i>Invoices</a><a href="#x"><i data-ui-icon="card"></i>Bills</a><a href="#x"><i data-ui-icon="users"></i>Customers</a><a href="#x"><i data-ui-icon="bank"></i>Bank</a><a href="#x"><i data-ui-icon="chart"></i>Reports</a><a href="#x"><i data-ui-icon="settings"></i>Settings</a></nav></aside>
+  <main class="main">
+    <div class="top"><h1>Invoices</h1><div class="ui-control find"><i data-ui-icon="search"></i><input class="ui-input" type="search" aria-label="Find an invoice" placeholder="Find an invoice"></div><button class="ui-btn ui-btn--primary">New invoice</button>
+      <button class="me" id="open" data-ui-popover="acc" data-ui-align="end" aria-label="Your account, Priya Raman"><span class="ui-avatar ui-avatar--3">PR</span></button></div>
+    <dl class="figs"><div><dt>Overdue</dt><dd>$1,310</dd></div><div><dt>Waiting</dt><dd>$22,493</dd></div><div><dt>Paid in December</dt><dd>$43,870</dd></div></dl>
+    <div class="tools"><button class="ui-btn"><i data-ui-icon="filter"></i>Filter</button><button class="ui-btn"><i data-ui-icon="download"></i>Export</button></div>
+    <div class="box"><table class="ui-table inv" id="inv" data-density="standard"><thead><tr><th class="c-name">Customer</th><th class="c-id">Invoice</th><th class="c-due">Due</th><th class="c-status">Status</th><th class="c-owner">Owner</th><th class="c-amount is-num">Amount</th></tr></thead><tbody></tbody></table></div>
+  </main>
+</div>
+<div class="ui-popover ui-popover--sheet" id="acc" popover aria-label="Your account">
+  <span class="ui-person"><span class="ui-avatar ui-avatar--3">PR</span><span class="ui-two"><span>Priya Raman</span><small>priya@brightwater.example</small></span></span>
+  <fieldset id="f"><legend>Density</legend>
+    <label class="pick"><input class="ui-radio" type="radio" name="d" value="auto" checked><span>Automatic</span><small id="why">Comfortable on this screen</small></label>
+    <label class="pick"><input class="ui-radio" type="radio" name="d" value="comfortable"><span>Comfortable</span><small>More space, easier to press</small></label>
+    <label class="pick"><input class="ui-radio" type="radio" name="d" value="compact"><span>Compact</span><small>More on every page</small></label></fieldset>
+  <div class="links"><a href="#x">All display settings</a><a href="#x">Sign out</a></div>
+</div>
+<script>
+// The same invoices in every option of this type
+const ROWS = [
+  ['INV-2061', 'Harbour Bakery', '2026-12-14', 'Overdue', 'Priya Raman', 420], ['INV-2060', 'Northside Dental Group', '2027-01-04', 'Sent', 'Tom Becker', 3180],
+  ['INV-2059', 'Lindqvist and Daughters Commercial Refrigeration', '2027-01-06', 'Sent', 'Priya Raman', 12940.5], ['INV-2058', 'Mercer Street Books', '2027-01-08', 'Draft', 'Ana Duarte', 265],
+  ['INV-2057', 'Westgate Physiotherapy', '2026-12-21', 'Overdue', 'Tom Becker', 890], ['INV-2056', 'Copperfield Joinery', '2027-01-11', 'Sent', 'Ana Duarte', 4412.75],
+  ['INV-2055', 'Oakhill Primary School', '2027-01-12', 'Sent', 'Priya Raman', 1960], ['INV-2054', 'Bluegum Property Services', '2026-12-18', 'Paid', 'Tom Becker', 7325],
+  ['INV-2053', 'Station Road Vets', '2026-12-17', 'Paid', 'Ana Duarte', 640], ['INV-2052', 'Kestrel Logistics', '2026-12-16', 'Paid', 'Priya Raman', 15870],
+  ['INV-2051', 'Fern and Finch Interiors', '2026-12-15', 'Paid', 'Tom Becker', 2208.4], ['INV-2050', 'Riverside Swim Club', '2026-12-11', 'Paid', 'Ana Duarte', 375],
+  ['INV-2049', 'Paddock Lane Cafe', '2026-12-10', 'Paid', 'Priya Raman', 518.9], ['INV-2048', 'Tallis Accounting', '2026-12-09', 'Paid', 'Tom Becker', 1450],
+  ['INV-2047', 'Greenline Couriers', '2026-12-08', 'Paid', 'Ana Duarte', 3904], ['INV-2046', 'Sutton Print Works', '2026-12-07', 'Paid', 'Priya Raman', 1122.35],
+  ['INV-2045', 'Marlow Street Pharmacy', '2026-12-04', 'Paid', 'Tom Becker', 806], ['INV-2044', 'Eastern Beach Apartments', '2026-12-03', 'Paid', 'Ana Duarte', 9650]
+].map(([id, name, due, status, owner, amount]) => ({ id, name, due, status, owner, amount }));
+const day = (iso) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); };
+const mark = (s) => s === 'Overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : s === 'Sent' ? '<span class="ui-status ui-status--part">Sent</span>' : s === 'Draft' ? '<span class="ui-status">Draft</span>' : '<span class="ui-status ui-status--done">Paid</span>';
+const row = (r) => `<tr${r.status === 'Overdue' ? ' class="late"' : ''}><td class="c-name"><a class="ui-link--quiet" href="#x">${ui.escape(r.name)}</a></td><td class="c-id ui-num">${r.id}</td><td class="c-due ui-num">${day(r.due)}</td><td class="c-status">${mark(r.status)}</td><td class="c-owner">${r.owner}</td><td class="c-amount is-num">${ui.money(r.amount)}</td></tr>`;
+const $ = (id) => document.getElementById(id), app = $('app'), KEY = 'product-density';
+$('inv').tBodies[0].innerHTML = ROWS.map(row).join('');
+// Automatic: compact on a wide window with a mouse, comfortable with a finger or in a narrow window
+const wide = matchMedia('(min-width: 1440px) and (pointer: fine)');
+let pick = 'auto';
+function show() { const now = pick === 'auto' ? (wide.matches ? 'compact' : 'comfortable') : pick; app.dataset.now = now; $('inv').dataset.density = now === 'compact' ? 'compact' : 'standard'; $('why').textContent = (wide.matches ? 'Compact' : 'Comfortable') + ' on this screen'; $('f').querySelectorAll('input').forEach((i) => { i.checked = i.value === pick; }); }
+$('f').addEventListener('change', (e) => { pick = e.target.value; show(); try { localStorage.setItem(KEY, pick); } catch {} ui.say(e.target.value === 'auto' ? 'Density is automatic' : 'Everything is ' + pick); });
+wide.addEventListener('change', show);
+if (ui.state === 'default' && !hf.preview) try { pick = ['auto', 'comfortable', 'compact'].includes(localStorage.getItem(KEY)) ? localStorage.getItem(KEY) : pick; } catch {}
+if (ui.state === 'comfortable' || ui.state === 'compact') pick = ui.state;
+if (hf.preview) pick = 'compact';
+show();
+if (hf.preview || ui.state === 'open') addEventListener('load', () => setTimeout(() => $('open').click(), 60));
+</script>
+</body>
+</html>

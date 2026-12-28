@@ -78,15 +78,15 @@ Full width, 260 px high, every second month named. Touch or slide sideways to re
 - tv: Nobody points, so the latest and the highest value are always labelled. See [Wall display dashboard](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards/live-on-the-wall.md) in Dashboards: A few very large numbers that update by themselves, for a screen on the wall.
 - voice: Says the finding first: November was the best month, two hundred and twelve thousand dollars.
 - email: A picture of the line with the finding above it as text, and the last three values written out.
-- Equivalent to [Net worth overview](https://mj1618.github.io/handfeel-ui-library/index/types/bank-overview-pages/net-worth-overview.md) in Bank account overview pages: Everything you have less everything you owe, month by month, with each part below.
 
 ## Also consider
 
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
 - [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
+- Alternative to [Heat map by hour and weekday](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/hour-weekday-heatmap.md) in Heat maps, scatter plots and histograms: Seven rows of 24 hours, darker for more; press a cell for the orders behind it.
 - Alternative to [Annotated line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md): Notes above the line mark what happened; press one to compare before and after.
-- Alternative to [One measurement over time](https://mj1618.github.io/handfeel-ui-library/index/types/health-record-pages/single-value-over-time.md) in Health record and test result pages: A sentence and a line show where one value is heading, with what was done marked on it.
+- Alternative to [Calendar heat map](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/calendar-heatmap.md) in Heat maps, scatter plots and histograms: Every day of the year is a small square, in columns of weeks, darker for more.
 
 ## Tested by agents, not by people
 

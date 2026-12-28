@@ -83,6 +83,7 @@ Two across, lines 80 px high. The week being read sticks to the top while scroll
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
 - [Indexed line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/common-start.md): Every line starts at 0% and shows how much it grew since the day you pick.
 - [Stacked area chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/stacked-area.md): Coloured bands add up to the total; press a band to put it at the bottom.
+- Alternative to [Box plot by group](https://mj1618.github.io/handfeel-ui-library/index/types/pattern-charts/box-plot.md) in Heat maps, scatter plots and histograms: One bar per group from low to high, the middle marked, so ranges can be compared.
 
 ## Tested by agents, not by people
 

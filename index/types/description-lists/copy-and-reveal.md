@@ -86,8 +86,9 @@ Label above value. Copy is a 44 px icon button at the right edge, Show stands le
 - [Text fields](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md): Let someone type text, with help and clear errors.
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ui-library/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
 - [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md): Prove it is really you, with something besides a password.
-- Alternative to [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ui-library/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
-- Alternative to [Code block with copy button](https://mj1618.github.io/handfeel-ui-library/index/types/code-blocks/copyable-code-block.md) in Code blocks and snippets: A box with code and a Copy button that takes the code only, not the $ or line numbers.
+- Alternative to [Values as plain text](https://mj1618.github.io/handfeel-ui-library/index/types/read-only-forms/values-as-text.md) in Read-only and disabled forms: No boxes at all: each label with its value as text, and a copy button.
+- Alternative to [Card with an inset panel](https://mj1618.github.io/handfeel-ui-library/index/types/cards/inset-well.md) in Cards and containers: A quiet tinted area inside a card for details that support it.
+- Alternative to [Hidden values](https://mj1618.github.io/handfeel-ui-library/index/types/key-value-editors/hidden-values.md) in Key and value editors: Values are dots. Show one for 30 seconds, copy it, or replace it without seeing it.
 
 ## Tested by agents, not by people
 

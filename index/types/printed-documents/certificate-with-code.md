@@ -85,6 +85,7 @@ The page is shown whole, with the check below it and print at the bottom. For th
 - [Ticket wallet](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/ticket-wallet.md) in My bookings and trips pages: Each booking is a ticket with a large code, one per person, ready to scan.
 - [Invoice PDF](https://mj1618.github.io/handfeel-ui-library/index/types/printed-documents/invoice-pdf.md): Address and dates on top, lines in the middle, total and how to pay at the end, over as many pages as it takes.
 - [Guided contract signing](https://mj1618.github.io/handfeel-ui-library/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
+- Alternative to [Inspection report with problems first](https://mj1618.github.io/handfeel-ui-library/index/types/inspections/inspection-report.md) in Inspections and safety checklists: A page to send or print: the result and each problem with its photo first, then every check.
 
 ## Tested by agents, not by people
 

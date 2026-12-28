@@ -85,6 +85,7 @@ The two fields stay side by side when each has at least 160 px, and stand under 
 - tablet: The same fields, with two months and 44 px days.
 - terminal: Two options, --from and --to, that take the same words: 12 jan, 2 weeks.
 - voice: "Leave from 4 January for two weeks". It reads back both dates and the number of days.
+- Equivalent to [Date ranges and durations](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/date-range-text.md) in Dates and times as text: Two ends in one line: 4 – 8 Jan 2027, or 2:00 – 3:30 pm. What both share is said once.
 
 ## Also consider
 

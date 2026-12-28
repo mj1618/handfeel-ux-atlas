@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danger zone panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); width: 100%; max-width: 900px; margin: 0 auto; padding: var(--sp-8); }
+  /* One panel: what it is, one line about it, one control. The control goes under the words when the panel is narrow. */
+  .wrap { container-type: inline-size; min-width: 0; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4) var(--sp-8); padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .panel :is(h2, h3) { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .big h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .panel p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; max-width: 68ch; }
+  .words { min-width: 0; } .full { grid-column: 1 / -1; min-width: 0; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .note { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: var(--fs-13); line-height: 20px; } .note > .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .panel .note { max-width: none; margin: var(--sp-2) 0 0; }
+  .panel .note.is-bad { color: var(--bad); } .panel .note.is-good { color: var(--good); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-8); padding-top: var(--sp-8); border-top: 1px solid var(--line); align-items: start; }
+  .form { min-width: 0; margin: 0; } .form > figcaption { margin-bottom: var(--sp-2); color: var(--text-muted); font-size: var(--fs-12); line-height: var(--lh-12); }
+  .form .panel { padding: var(--sp-4); gap: var(--sp-3) var(--sp-4); } .form .panel :is(h2, h3) { font-size: var(--fs-14); line-height: 20px; } .form .panel p { font-size: var(--fs-13); line-height: var(--lh-13); }
+  @media (max-width: 640px) { .demo { gap: var(--sp-8); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .panel { padding: var(--sp-4); } }
+
+  .zone h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-20); line-height: var(--lh-20); }
+  .box { border: 1px solid var(--bad); border-radius: var(--r-lg); } .box > .panel { border: 0; border-radius: 0; background: none; } .box > .panel + .panel { border-top: 1px solid var(--line); }
+  .form .panel.is-danger { border-color: var(--bad); }
+  .lose { margin: var(--sp-3) 0 var(--sp-4); padding-left: 20px; display: grid; gap: 4px; }
+  @container (max-width: 480px) { .big .panel.is-stack { grid-template-columns: minmax(0, 1fr); } .big .panel.is-stack > .acts > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="demo"><!-- handfeel:component:start -->
+<section class="wrap big zone" aria-labelledby="h"><h2 id="h">Danger zone</h2><div class="box">
+  <div class="panel is-stack" id="p-move"><div class="words"><h3>Transfer ownership</h3><p id="t-move">Another person becomes the owner. You stay as an admin.</p></div><div class="acts"><button class="ui-btn ui-btn--danger-quiet" data-ui-dialog="move">Transfer</button></div></div>
+  <div class="panel is-stack" id="p-arch"><div class="words"><h3 id="h-arch">Archive this workspace</h3><p id="t-arch" role="status">Nobody can add or change anything. You can bring it back at any time.</p></div><div class="acts"><button class="ui-btn ui-btn--danger-quiet" id="arch">Archive</button></div></div>
+  <div class="panel is-stack" id="p-del"><div class="words"><h3 id="h-del">Delete this workspace</h3><p id="t-del" role="status">Removes 1,284 invoices, 48 customers and all files for all 8 people.</p></div><div class="acts" id="a-del"></div></div>
+</div></section>
+<dialog class="ui-dialog" id="del"><form method="dialog" id="delf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Delete Harrow Street Studio?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p>For 30 days any owner can stop it. After that nobody can bring it back:</p><ul class="lose"><li>1,284 invoices and 48 customers</li><li>All files and the bank connection</li><li>Access for 8 people</li></ul><div class="ui-field"><label class="ui-label" for="nm">Type the name, Harrow Street Studio</label><input class="ui-input" id="nm" autocomplete="off" autofocus aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>That is not the name of this workspace</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Keep it</button><button class="ui-btn ui-btn--danger" type="submit">Delete workspace</button></div></form></dialog>
+<dialog class="ui-dialog" id="move"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Transfer ownership</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><p style="margin-top:0">The new owner pays the bill and can remove you. They have to accept first.</p><div class="ui-field"><label class="ui-label" for="who">New owner</label><span class="ui-select"><select id="who"><option>Malik Osei</option><option>Priya Raghunathan</option><option>Ailsa McKinnon</option></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger" data-ui-close="move">Ask to take over</button></div></dialog>
+<div class="forms" role="group" aria-label="Other forms"><figure class="form wrap"><figcaption>One action alone</figcaption><div class="panel is-danger"><div class="words"><h3>Delete this customer</h3><p>Removes the contact details. 12 sent invoices stay in your books.</p></div><button class="ui-btn ui-btn--danger-quiet" data-say="The question opens here">Delete</button></div></figure><figure class="form wrap"><figcaption>Not possible yet, and what to do first</figcaption><div class="panel "><div class="words"><h3>Close this account</h3><p><span id="cw">There is still $420.00 to pay.</span> <a class="ui-link" href="#pay">Pay it</a></p></div><button class="ui-btn" disabled aria-describedby="cw">Close account</button></div></figure></div>
+<!-- handfeel:component:end --></main>
+<script>
+/* The same workspace settings in every option of this type: the invoicing side of a small design studio */
+const $ = (id) => document.getElementById(id), today = ui.date.today(), later = (n) => ui.date.addDays(today, n);
+const day = (d, y) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${y ? ` ${d.getFullYear()}` : ''}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+let going = false, archived = false;
+function del() {
+  $('h-del').textContent = going ? `Will be deleted on ${day(later(30), 1)}` : 'Delete this workspace';
+  $('t-del').textContent = going ? 'Everything still works until then. All 8 people have been told.' : 'Removes 1,284 invoices, 48 customers and all files for all 8 people.';
+  $('a-del').innerHTML = going ? '<button class="ui-btn" id="stop">Stop deletion</button>' : '<button class="ui-btn ui-btn--danger" data-ui-dialog="del">Delete workspace</button>';
+}
+function arch() { $('h-arch').textContent = archived ? 'This workspace is archived' : 'Archive this workspace'; $('t-arch').textContent = archived ? `Since ${day(today)}. Everybody can read, nobody can change.` : 'Nobody can add or change anything. You can bring it back at any time.'; $('arch').textContent = archived ? 'Bring back' : 'Archive'; $('arch').classList.toggle('ui-btn--danger-quiet', !archived); }
+$('arch').addEventListener('click', () => { archived = !archived; arch(); ui.settle($('arch').parentNode); });
+$('a-del').addEventListener('click', (e) => { if (e.target.closest('#stop')) { going = false; del(); $('a-del').firstElementChild.focus(); ui.toast('Deletion stopped. Nothing was removed.'); } });
+$('delf').addEventListener('submit', (e) => { e.preventDefault(); const ok = $('nm').value.trim().toLowerCase() === 'harrow street studio'; $('nm-e').hidden = ok; if (!ok) { $('nm').setAttribute('aria-invalid', 'true'); return $('nm').focus(); } ui.close('del', 'delete'); });
+$('nm').addEventListener('input', () => { $('nm-e').hidden = true; $('nm').removeAttribute('aria-invalid'); });
+$('del').addEventListener('close', () => { $('nm').value = ''; $('nm-e').hidden = true; $('nm').removeAttribute('aria-invalid'); if ($('del').returnValue === 'delete') { going = true; del(); $('stop').focus(); ui.settle($('a-del')); } });
+$('move').addEventListener('close', () => { if ($('move').returnValue === 'move') { $('t-move').textContent = `Waiting for ${$('who').value} to accept. You are still the owner.`; } });
+if (ui.state === 'scheduled') going = true; if (ui.state === 'archived') archived = true;
+del(); if (archived) arch();
+if (ui.state === 'blocked') { $('t-del').innerHTML = 'Pay the open bill of $96.00 first. <a class="ui-link" href="#bill">Open bill</a>'; $('a-del').firstElementChild.disabled = true; $('a-del').firstElementChild.setAttribute('aria-describedby', 't-del'); }
+if (ui.state === 'not-owner') document.querySelector('.box').innerHTML = `<div class="panel"><div class="words full"><h3>Only the owner can do this</h3><p>Transfer, archive and delete belong to Malik Osei. You can leave the workspace at any time.</p></div><div class="acts full"><button class="ui-btn ui-btn--danger-quiet" data-say="The question opens here">Leave workspace</button></div></div>`;
+</script>
+</body>
+</html>

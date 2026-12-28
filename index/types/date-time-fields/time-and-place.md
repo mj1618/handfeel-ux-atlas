@@ -88,6 +88,7 @@ The same two rows with the time at the right edge. The day takes the full width,
 - [Meeting time finder](https://mj1618.github.io/handfeel-ui-library/index/types/event-editors/find-a-time-for-all.md) in Event forms and repeats: Add people and a length. It offers the best times and shows everybody’s day side by side.
 - [Week availability grid](https://mj1618.github.io/handfeel-ui-library/index/types/slot-pickers/week-in-columns.md) in Booking pages and time slots: Seven days side by side with all free times, so the whole week is seen at once.
 - Alternative to [Time zone picker by city](https://mj1618.github.io/handfeel-ui-library/index/types/language-region-pickers/time-zone-picker.md) in Language and region pickers: Type a city and see the time there now, so you know it is the right one.
+- Alternative to [Time with time zone](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-text/time-with-zone.md) in Dates and times as text: Your time with the city beside it, and the same moment for everybody else in theirs.
 
 ## Tested by agents, not by people
 

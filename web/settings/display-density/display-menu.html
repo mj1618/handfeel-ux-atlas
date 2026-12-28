@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Display menu</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .wrap { max-width: 1040px; margin-inline: auto; padding: 32px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 12px; }
+  .bar h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-right: auto; }
+  .bar h1 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .box { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg); max-height: 468px; container-type: inline-size; }
+  .box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .inv { table-layout: fixed; } .inv thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px var(--line); height: 36px; padding-block: 0; }
+  .inv td { height: var(--row); padding-block: 0; } .inv td > a { display: block; line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .inv a { color: inherit; font-weight: var(--fw-medium); } .c-id, .c-owner { color: var(--text-muted); }
+  .c-id { width: 100px; } .c-due { width: 90px; } .c-status { width: 118px; } .c-owner { width: 140px; } .c-amount { width: 128px; }
+  .inv[data-density="compact"] { --row: 32px; font-size: var(--fs-13); } .inv[data-density="standard"] { --row: 44px; } .inv[data-density="comfortable"] { --row: 60px; }
+  /* Under 640px a row is one, two or two airy lines: density decides how much of it is shown */
+  @container (max-width: 639px) {
+    .inv, .inv tbody { display: block; } .inv thead { display: none; }
+    .inv tr:not(.ui-table__group) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; min-height: 44px; padding: var(--pad) 14px; border-bottom: 1px solid var(--line); }
+    .inv tr:not(.ui-table__group):last-child { border-bottom: 0; }
+    .inv tr:not(.ui-table__group) td { height: auto; width: auto; padding: 0; border: 0; } .inv td.c-owner { display: none; }
+    .c-name { grid-area: 1 / 1 / 2 / 3; } .c-amount { grid-area: 1 / 3; } .c-id { grid-area: 2 / 1; font-size: var(--fs-13); } .c-due { display: none; } .c-status { grid-area: 2 / 2 / 3 / 4; justify-self: end; }
+    .inv a { min-height: 24px; line-height: 24px; }
+    .inv[data-density="compact"] { --pad: 4px; } .inv[data-density="standard"] { --pad: 9px; } .inv[data-density="comfortable"] { --pad: 17px; }
+    .inv[data-density="compact"] .c-id, .inv[data-density="compact"] tr:not(.late) .c-status { display: none; }
+    .inv[data-density="compact"] .c-name { grid-area: 1 / 1; } .inv[data-density="compact"] .c-status { grid-area: 1 / 2; }
+  }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; } .box { max-height: 440px; } }
+  @media (min-width: 641px) { #menu { width: 340px; } } #menu { } .part { display: grid; gap: 8px; } .part + .part { margin-top: 16px; } .part > :is(h2, label) { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .part .ui-segment { display: flex; } .part .ui-segment button { flex: 1; padding-inline: 6px; } .two { display: flex; gap: 8px; } .two .ui-select { flex: 1; min-width: 0; }
+  .cols { display: flex; flex-wrap: wrap; gap: 6px; } .cols button { min-height: 28px; padding: 3px 10px; border: 1px solid var(--line-press); border-radius: 14px; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); cursor: pointer; }
+  .cols button:hover { background: var(--wash-1); } .cols button[aria-pressed="true"] { background: var(--wash-accent); border-color: var(--accent); color: var(--text); }
+  .cols button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); min-height: 45px; }
+  #dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); } #dot[hidden] { display: none; }
+  .grp td { height: 32px; background: var(--surface-2); font-size: var(--fs-13); color: var(--text-muted); } .grp b { color: var(--text); font-weight: var(--fw-strong); margin-right: 6px; }
+  .inv.no-id .c-id, .inv.no-due .c-due, .inv.no-status .c-status, .inv.no-owner .c-owner, .inv.no-amount .c-amount { display: none !important; }
+  .wrap { min-height: 600px; }
+  @container (max-width: 639px) { .inv .grp, .inv .grp td { display: block; } .inv .grp td { height: auto; padding: 6px 14px; } }
+  @media (max-width: 640px), (pointer: coarse) { .cols button { min-height: 40px; border-radius: 20px; padding-inline: 14px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar"><h1>Invoices <span>18</span></h1><button class="ui-btn" id="open" data-ui-popover="menu" data-ui-align="end" data-ui-key="shift+v"><i data-ui-icon="settings"></i>Display<span id="dot" hidden><span class="ui-sr">, changed</span></span></button></div>
+  <div class="box" id="box" tabindex="0" role="region" aria-label="Invoices"><table class="ui-table inv" id="inv" data-density="standard"><thead><tr><th class="c-name">Customer</th><th class="c-id">Invoice</th><th class="c-due">Due</th><th class="c-status">Status</th><th class="c-owner">Owner</th><th class="c-amount is-num">Amount</th></tr></thead><tbody></tbody></table></div>
+  <div class="ui-popover ui-popover--sheet" id="menu" popover aria-label="Display">
+    <div class="part"><h2 id="l1">Density</h2><span class="ui-segment" role="group" aria-labelledby="l1" id="dens"><button aria-pressed="false" data-value="compact">Compact</button><button aria-pressed="true" data-value="standard">Standard</button><button aria-pressed="false" data-value="comfortable">Comfortable</button></span></div>
+    <div class="part"><label for="group">Group by</label><span class="ui-select"><select id="group"><option value="">No grouping</option><option value="status">Status</option><option value="owner">Owner</option></select></span></div>
+    <div class="part"><label for="order">Order by</label><div class="two"><span class="ui-select"><select id="order"><option value="id">Invoice number</option><option value="due">Due date</option><option value="amount">Amount</option><option value="name">Customer</option></select></span><button class="ui-btn ui-btn--icon" id="dir" aria-label="Highest first"><i data-ui-icon="arrow-down"></i></button></div></div>
+    <div class="part"><h2 id="l2">Columns</h2><div class="cols" role="group" aria-labelledby="l2" id="cols"><button aria-pressed="true" data-c="id">Invoice</button><button aria-pressed="true" data-c="due">Due</button><button aria-pressed="true" data-c="status">Status</button><button aria-pressed="true" data-c="owner">Owner</button><button aria-pressed="true" data-c="amount">Amount</button></div></div>
+    <div class="foot"><span class="ui-small ui-muted">Only you see this</span><button class="ui-btn ui-btn--ghost" id="reset" aria-disabled="true">Reset</button></div>
+  </div>
+</main>
+<script>
+// The same invoices in every option of this type
+const ROWS = [
+  ['INV-2061', 'Harbour Bakery', '2026-12-14', 'Overdue', 'Priya Raman', 420], ['INV-2060', 'Northside Dental Group', '2027-01-04', 'Sent', 'Tom Becker', 3180],
+  ['INV-2059', 'Lindqvist and Daughters Commercial Refrigeration', '2027-01-06', 'Sent', 'Priya Raman', 12940.5], ['INV-2058', 'Mercer Street Books', '2027-01-08', 'Draft', 'Ana Duarte', 265],
+  ['INV-2057', 'Westgate Physiotherapy', '2026-12-21', 'Overdue', 'Tom Becker', 890], ['INV-2056', 'Copperfield Joinery', '2027-01-11', 'Sent', 'Ana Duarte', 4412.75],
+  ['INV-2055', 'Oakhill Primary School', '2027-01-12', 'Sent', 'Priya Raman', 1960], ['INV-2054', 'Bluegum Property Services', '2026-12-18', 'Paid', 'Tom Becker', 7325],
+  ['INV-2053', 'Station Road Vets', '2026-12-17', 'Paid', 'Ana Duarte', 640], ['INV-2052', 'Kestrel Logistics', '2026-12-16', 'Paid', 'Priya Raman', 15870],
+  ['INV-2051', 'Fern and Finch Interiors', '2026-12-15', 'Paid', 'Tom Becker', 2208.4], ['INV-2050', 'Riverside Swim Club', '2026-12-11', 'Paid', 'Ana Duarte', 375],
+  ['INV-2049', 'Paddock Lane Cafe', '2026-12-10', 'Paid', 'Priya Raman', 518.9], ['INV-2048', 'Tallis Accounting', '2026-12-09', 'Paid', 'Tom Becker', 1450],
+  ['INV-2047', 'Greenline Couriers', '2026-12-08', 'Paid', 'Ana Duarte', 3904], ['INV-2046', 'Sutton Print Works', '2026-12-07', 'Paid', 'Priya Raman', 1122.35],
+  ['INV-2045', 'Marlow Street Pharmacy', '2026-12-04', 'Paid', 'Tom Becker', 806], ['INV-2044', 'Eastern Beach Apartments', '2026-12-03', 'Paid', 'Ana Duarte', 9650]
+].map(([id, name, due, status, owner, amount]) => ({ id, name, due, status, owner, amount }));
+const day = (iso) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); };
+const mark = (s) => s === 'Overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : s === 'Sent' ? '<span class="ui-status ui-status--part">Sent</span>' : s === 'Draft' ? '<span class="ui-status">Draft</span>' : '<span class="ui-status ui-status--done">Paid</span>';
+const row = (r) => `<tr${r.status === 'Overdue' ? ' class="late"' : ''}><td class="c-name"><a class="ui-link--quiet" href="#x">${ui.escape(r.name)}</a></td><td class="c-id ui-num">${r.id}</td><td class="c-due ui-num">${day(r.due)}</td><td class="c-status">${mark(r.status)}</td><td class="c-owner">${r.owner}</td><td class="c-amount is-num">${ui.money(r.amount)}</td></tr>`;
+// The row at the top of the view stays at the top when the heights change
+function keepPlace(box, change) {
+  const rows = () => [...box.querySelectorAll('tbody tr')], top = box.scrollTop < 4;
+  const at = rows().findIndex((r) => r.offsetTop + r.offsetHeight > box.scrollTop + 40);
+  change();
+  const r = rows()[at]; if (!top && r) box.scrollTop = Math.max(0, r.offsetTop - 36);
+}
+const $ = (id) => document.getElementById(id), inv = $('inv'), box = $('box'), KEY = 'display-menu';
+const START = { density: 'standard', group: '', order: 'id', down: true, hidden: [] };
+let s = { ...START };
+const FIRST = { status: ['Overdue', 'Draft', 'Sent', 'Paid'] };
+const DIR = { id: ['Lowest first', 'Highest first'], due: ['Earliest first', 'Latest first'], amount: ['Smallest first', 'Largest first'], name: ['A to Z', 'Z to A'] };
+function draw() {
+  const rows = [...ROWS].sort((a, b) => (typeof a[s.order] === 'number' ? a[s.order] - b[s.order] : String(a[s.order]).localeCompare(b[s.order])) * (s.down ? -1 : 1));
+  let html = '';
+  if (s.group) for (const g of FIRST[s.group] || [...new Set(ROWS.map((r) => r[s.group]))].sort()) {
+    const part = rows.filter((r) => r[s.group] === g);
+    html += '<tr class="ui-table__group grp"><td colspan="6"><b>' + g + '</b>' + part.length + (part.length === 1 ? ' invoice, ' : ' invoices, ') + ui.money(part.reduce((n, r) => n + r.amount, 0)) + '</td></tr>' + part.map(row).join('');
+  } else html = rows.map(row).join('');
+  inv.tBodies[0].innerHTML = html;
+}
+function show() {
+  inv.dataset.density = s.density; inv.className = 'ui-table inv ' + s.hidden.map((c) => 'no-' + c).join(' ');
+  $('dens').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === s.density));
+  $('group').value = s.group; $('order').value = s.order;
+  $('dir').innerHTML = ui.icon(s.down ? 'arrow-down' : 'arrow-up'); $('dir').setAttribute('aria-label', DIR[s.order][+s.down]); $('dir').title = DIR[s.order][+s.down];
+  $('cols').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', !s.hidden.includes(b.dataset.c)));
+  const changed = JSON.stringify(s) !== JSON.stringify(START);
+  $('dot').hidden = !changed; $('reset').setAttribute('aria-disabled', !changed);
+}
+function change(part) { const sorts = 'group' in part || 'order' in part || 'down' in part; s = { ...s, ...part }; if (sorts) { draw(); show(); box.scrollTop = 0; } else keepPlace(box, show); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} }
+$('dens').addEventListener('ui:change', (e) => change({ density: e.detail.value }));
+$('group').addEventListener('change', (e) => change({ group: e.target.value }));
+$('order').addEventListener('change', (e) => change({ order: e.target.value, down: e.target.value !== 'name' && e.target.value !== 'due' }));
+$('dir').addEventListener('click', () => { change({ down: !s.down }); ui.say(DIR[s.order][+s.down]); });
+$('cols').addEventListener('click', (e) => { const c = e.target.closest('button')?.dataset.c; if (c) change({ hidden: s.hidden.includes(c) ? s.hidden.filter((x) => x !== c) : [...s.hidden, c].sort() }); });
+$('reset').addEventListener('click', () => { if ($('reset').getAttribute('aria-disabled') === 'true') return; const old = s; change({ ...START }); ui.toast('Display is back to standard', { action: 'Undo', onAction() { change(old); } }); });
+if (ui.state === 'default' && !hf.preview) try { s = { ...START, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
+if (ui.state === 'grouped') s = { ...START, group: 'status', order: 'due', down: false };
+if (ui.state === 'fewer-columns') s = { ...START, density: 'compact', hidden: ['id', 'owner'] };
+if (hf.preview) s = { ...START, density: 'compact', group: 'status' };
+draw(); show();
+if (hf.preview || ui.state === 'open') addEventListener('load', () => setTimeout(() => $('open').click(), 60));
+</script>
+</body>
+</html>

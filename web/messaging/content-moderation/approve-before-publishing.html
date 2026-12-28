@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve before publishing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 760px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; }
+  .wrap--wide { max-width: 1180px; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .post > .ui-avatar { margin-top: 2px; }
+  .post__body { min-width: 0; display: grid; gap: 6px; }
+  .post__head { display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .post__who span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  .hid { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 48px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); color: var(--text-muted); } .hid > span { flex: 1 1 200px; min-width: 0; } .hid > .ui-icon { flex: none; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--sp-10); align-items: start; } .side { display: grid; gap: var(--sp-3); align-content: start; min-width: 0; } .side + .side { border-left: 1px solid var(--line); padding-left: var(--sp-10); }
+  .side > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 36px; } .side h2 { font-size: var(--fs-16); }
+  .waits { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 19px; } .waits .ui-icon { flex: none; margin-top: 1px; } .waits--no { background: color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+  .held { list-style: none; padding: 0; } .held > li { padding: var(--sp-4) 0; border-top: 1px solid var(--line); display: grid; gap: 8px; } .held .post__text { font-size: var(--fs-14); line-height: 21px; } .held .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .held .why { color: var(--text-muted); font-size: var(--fs-13); } .held mark { padding: 0 2px; }
+  .held li.is-done { grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; color: var(--text-muted); } .is-done > .ui-icon { color: var(--good); }
+  .swap { display: none; } .fresh { animation: come var(--dur-3) var(--ease-out); } @keyframes come { from { background: var(--wash-accent); } }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .side + .side { border: 0; padding: 0; } .swap { display: flex; } .two[data-at="team"] .side--writer, .two[data-at="writer"] .side--team { display: none; } .swap button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap wrap--wide">
+  <header class="top"><h1 id="h" tabindex="-1">Posts waiting for approval</h1><p>New and doubtful posts are seen by nobody but the writer and the team until somebody approves them.</p></header>
+  <span class="ui-segment swap" role="group" aria-label="Whose view"><button aria-pressed="true" data-value="team">The team sees</button><button aria-pressed="false" data-value="writer">Nadia sees</button></span>
+  <div class="two" id="two" data-at="team">
+    <section class="side side--team" aria-labelledby="t1"><header><h2 id="t1">The team sees</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-popover="rules"><i data-ui-icon="settings sm"></i>What is held</button></header><ul class="held" id="held"></ul>
+      <div class="ui-empty" id="none" hidden><h3>Nothing is waiting</h3><p>Posts by members with an approved post appear at once.</p></div></section>
+    <section class="side side--writer" aria-labelledby="t2"><header><h2 id="t2">Nadia sees</h2><span class="ui-small ui-muted" id="others"></span></header><div id="view"></div></section>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="rules" popover aria-label="What is held" style="max-width:340px"><fieldset class="ui-choices" id="r"><legend>Hold a post when</legend>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span class="ui-choice__text"><span>It is somebody’s first post</span></span></label>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span class="ui-choice__text"><span>It has a link and the writer is new</span></span></label>
+  <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span class="ui-choice__text"><span>It looks like a card or account number</span></span></label>
+  <label class="ui-choice"><input class="ui-check" type="checkbox"><span class="ui-choice__text"><span>Every post</span><span class="ui-small ui-muted">About 40 a day. Somebody has to be there.</span></span></label></fieldset><p class="ui-small ui-muted" id="saved" role="status" style="margin-top:12px">Applies to posts written from now on.</p></div>
+<script>
+/* ---- The same in every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const PEOPLE = {
+  priya: ['Priya Raghunathan', 'PR', 5, 'Member since 2023'], marcus: ['Marcus Whitlam', 'MW', 3, 'Member since May 2025'],
+  dean: ['Dean Corrigan', 'DC', 2, 'Joined yesterday'], hyejin: ['Hye-jin Park', 'HP', 4, 'Member since 2024'],
+  tomasz: ['Tomasz Wierzbicki', 'TW', 6, 'Member since March'], nadia: ['Nadia Haddad', 'NH', 1, 'Joined today'],
+  owen: ['Owen Achterberg-Lindqvist', 'OA', 2, 'Joined today'], tess: ['Tess Vandermeer', 'TV', 3, 'Community team'] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`;
+const nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TOPIC = 'How do I record a deposit before the job is done?';
+const POSTS = {
+  ask: ['priya', 'Yesterday, 4:12 pm', 'A customer paid 30% up front for work in February. Do I put it on the final invoice, or does it need an invoice of its own?'],
+  good: ['tomasz', 'Yesterday, 5:03 pm', 'Make a deposit invoice for the 30%. When the job is done, the final invoice takes it off by itself.'],
+  rude: ['marcus', 'Yesterday, 6:40 pm', 'Are you really this stupid? It is on the first page of the manual. Stop wasting everybody’s time.'],
+  spam: ['dean', 'Today, 7:55 am', 'Why wait for customers to pay? We buy your unpaid invoices for cash, 3% fee. Go to quickcash-factoring.example or text me.'],
+  priv: ['hyejin', 'Today, 8:31 am', 'Mine looks like this and it works: Rosa Delgado, BSB 000-000, account 1234 5678, deposit $1,240 on 3 December.'],
+  off: ['tomasz', 'Today, 9:02 am', 'Different question: does anybody know a good plumber in Fitzroy?'],
+  fine: ['priya', 'Today, 9:20 am', 'I do not agree with the tutorial. It leaves out GST on deposits, and that cost me a day.'] };
+const post = (key, { end = '', under = '', text } = {}) => { const [who, at, words] = POSTS[key];
+  return `<article class="post" data-post="${key}">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b><span>${at}</span></div>${end}</div><p class="post__text">${text || esc(words)}</p>${under}</div></article>`; };
+
+/* ---- This option ---- */
+$$('.swap button').forEach((b) => b.addEventListener('ui:change', () => { $('#two').dataset.at = b.dataset.value; }));
+const HELD = [
+  { k: 'nadia', who: 'nadia', at: '10:06 am', why: 'First post', text: 'I send a deposit invoice from the quote: open the quote, choose Invoice part, type 30%. It took me a while to find.' },
+  { k: 'owen', who: 'owen', at: '9:41 am', why: 'New member, with a link', text: 'There is a good explanation here: <mark>depositguide.example/tax</mark>. It covers GST too.' },
+  { k: 'dean', who: 'dean', at: '7:55 am', why: 'New member, with a link', text: 'Why wait for customers to pay? We buy your unpaid invoices. <mark>quickcash-factoring.example</mark>' },
+  { k: 'hyejin', who: 'hyejin', at: '8:31 am', why: 'Looks like an account number', text: 'Mine looks like this: Rosa Delgado, <mark>account 1234 5678</mark>, deposit $1,240.' }];
+const got = {}; const NO = ['It advertises something', 'It shows private details', 'It has nothing to do with the topic'];
+if (ui.state === 'published') got.nadia = ['yes', true]; if (ui.state === 'declined') got.nadia = ['no', NO[2]]; if (ui.state === 'empty') HELD.length = 0;
+const li = (h) => { const g = got[h.k]; if (g) return `<li class="is-done" data-k="${h.k}">${icon(g[0] === 'yes' ? 'check-circle' : 'x-circle')}<span>${g[0] === 'yes' ? `<b>Published.</b> ${nameOf(h.who)} is told in 5 minutes.${g[1] ? ` Later posts by ${first(h.who)} appear at once.` : ''}` : `<b>Not published.</b> ${nameOf(h.who)} is told why in 5 minutes: ${g[1].toLowerCase()}.`}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${h.k}">Undo</button></li>`;
+  return `<li data-k="${h.k}"><div class="ui-row ui-row--wrap" style="gap:4px 8px">${face(h.who, 'sm')}<b>${nameOf(h.who)}</b><span class="why">${h.at}</span></div><p class="post__text">${h.text}</p><p class="why">Held: ${h.why.toLowerCase()}</p>
+  <div class="acts"><button class="ui-btn" data-yes="${h.k}">Publish</button><button class="ui-btn" data-ui-menu="no-${h.k}">Do not publish</button><button class="ui-btn ui-btn--ghost" data-always="${h.k}">Always publish ${first(h.who)}</button></div>
+  <div class="ui-menu ui-menu--sheet" id="no-${h.k}" popover aria-label="Reason ${nameOf(h.who)} will read"><div class="ui-menu__label">Reason ${first(h.who)} will read</div>${NO.map((n) => `<button class="ui-menu__item" data-no="${h.k}"><span>${n}</span></button>`).join('')}</div></li>`; };
+function writer(fresh) { const g = got.nadia, h = HELD.find((x) => x.k === 'nadia'); $('#others').textContent = !g ? 'Others do not see her post yet' : g[0] === 'yes' ? 'Everybody sees her post' : 'Others never saw her post'; POSTS.nadia = ['nadia', 'Today, 10:06 am', h ? h.text : 'I send a deposit invoice from the quote: open the quote, choose Invoice part, type 30%.'];
+  const under = !h || g?.[0] === 'yes' ? '' : !g ? `<div class="waits">${icon('clock', 'sm')}<span><b>Waiting for approval.</b> First posts are read by the team, usually within 2 hours. Only you see it until then.</span></div><div><button class="ui-btn ui-btn--sm" data-edit>Edit</button></div>` : `<div class="waits waits--no">${icon('x-circle', 'sm')}<span><b>Not published.</b> ${g[1]}. You can change it and send it again.</span></div><div><button class="ui-btn ui-btn--sm" data-edit>Edit and send again</button></div>`;
+  $('#view').innerHTML = post('ask') + post('good') + post('nadia', { under }); if (fresh) $('[data-post="nadia"]').classList.add('fresh'); }
+function draw() { $('#held').innerHTML = HELD.map(li).join(''); $('#none').hidden = !!HELD.length; writer(); }
+function set(k, v) { v ? got[k] = v : delete got[k]; const el = $(`li[data-k="${k}"]`), after = el.nextElementSibling; el.outerHTML = li(HELD.find((h) => h.k === k)); if (k === 'nadia') writer(true); ui.settle($('#held'));
+  (v ? (after && $('[data-yes]', after)) || $(`[data-undo="${k}"]`) : $(`[data-yes="${k}"]`)).focus(); if (v) ui.say(v[0] === 'yes' ? 'Published' : 'Not published'); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.yes) set(d.yes, ['yes', false]); if (d.always) set(d.always, ['yes', true]); if (d.no) { const w = b.textContent.trim(); ui.hide(b.closest('.ui-menu')); set(d.no, ['no', w]); } if (d.undo) set(d.undo, null);
+  if ('edit' in d) { const p = b.closest('.post'), t = $('.post__text', p); if (t.isContentEditable) return; const old = POSTS.nadia[2]; const box = document.createElement('div'); box.className = 'ui-stack ui-stack--sm'; box.innerHTML = '<textarea class="ui-textarea" rows="4" aria-label="Your post"></textarea><div class="ui-row"><button class="ui-btn ui-btn--sm" data-save>Send for approval</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-cancel>Cancel</button></div>'; t.replaceWith(box); b.hidden = true; const a = $('textarea', box); a.value = old; a.focus(); }
+  if ('save' in d) { const v = $('#view textarea').value.trim(); if (!v) { $('#view textarea').focus(); return; } HELD[0].text = esc(v); delete got.nadia; $('li[data-k="nadia"]').outerHTML = li(HELD[0]); writer(true); $('[data-edit]').focus(); } if ('cancel' in d) { writer(); $('[data-edit]').focus(); } });
+$('#r').addEventListener('change', () => { $('#saved').textContent = 'Saved. Applies to posts written from now on.'; });
+draw(); if (ui.state === 'published' || ui.state === 'declined') $('.swap [data-value="writer"]').click();
+</script>
+</body>
+</html>

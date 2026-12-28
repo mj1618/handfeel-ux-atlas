@@ -92,7 +92,6 @@ One column: pictures to swipe from edge to edge with "1 of 6", name, price, choi
 - kiosk: In a store: large picture, size and colour with stock on this shelf, and "Bring it to me".
 - voice: Says name, price and arrival day, asks for the size, reads all back and waits for a yes.
 - email: "Back in stock" with picture, version, price and one button to exactly that version.
-- Equivalent to [Sticky CTA bar](https://mj1618.github.io/handfeel-ui-library/index/types/calls-to-action/sticky-cta-bar.md) in Calls to action, newsletter and contact: A slim bar with the button stays at the bottom while you scroll, until the real button is in sight.
 
 ## Also consider
 
@@ -101,8 +100,9 @@ One column: pictures to swipe from edge to edge with "1 of 6", name, price, choi
 - [Property and rental listing pages](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages.md): Judge a home, room, vehicle or thing to hire from its page, then ask for it, book it or go and see it.
 - [Seller panel on the product page](https://mj1618.github.io/handfeel-ui-library/index/types/seller-shop-pages/seller-panel-on-product-page.md) in Seller pages in a marketplace: Press "Sold by" and the seller opens beside the product, not on a new page.
 - [Product detail page](https://mj1618.github.io/handfeel-ui-library/index/types/storefront-screen/product-detail-page.md) in Storefront: finding and buying: One product in full: pictures and choices first, then every question answered in order.
+- Alternative to [Delivery and returns beside the buy button](https://mj1618.github.io/handfeel-ui-library/index/types/shop-promises/promises-beside-buy-button.md) in Shop promises: delivery, returns, warranty: Under Add to cart: the arrival day for your postcode, the last return day, the warranty.
 - Alternative to [Image gallery with thumbnails](https://mj1618.github.io/handfeel-ui-library/index/types/file-viewers/image-gallery-with-thumbnails.md) in File viewers, galleries and players: One large picture in the page with small ones below it; press a small one to swap.
-- Alternative to [Quantity calculator](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/quantity-calculator.md): Type the size of your room. The page says how many boxes you need and what they cost.
+- Alternative to [Large pictures in a column](https://mj1618.github.io/handfeel-ui-library/index/types/product-zoom/large-picture-column.md) in Product image zoom and size views: All pictures stand large below each other, while price and button stay beside them.
 
 ## Tested by agents, not by people
 

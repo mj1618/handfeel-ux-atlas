@@ -91,6 +91,9 @@ At 390 px each picture is 740 to 800 px high and cropped to its subject. Text st
 - [Warm local business page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/warm-local-landing-page.md): Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
 - [Editorial landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/editorial-landing-page.md): Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
+- Alternative to [Soft light and colour hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/gradient-light-hero.md) in Hero designs: The colours are light from one opening in a wall, and the whole page is lit by it.
+- Alternative to [Screens that change while scrolling](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs/screens-that-scroll.md) in App download page designs: The phone stays in place while you scroll, and its screen changes with every part of the story.
+- Alternative to [Illustrated scene hero](https://mj1618.github.io/handfeel-ui-library/index/types/hero-designs/illustrated-scene-hero.md) in Hero designs: A drawn world fills the screen; headline and form stand inside it, and scrolling goes further into it.
 
 ## Tested by agents, not by people
 

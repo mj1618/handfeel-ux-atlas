@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversational builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+button.ui-link { min-height: 24px; padding-block: 2px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .top .btns { margin-left: auto; }
+.q { align-self: flex-end; max-width: 86%; padding: 9px 13px; border-radius: 14px 14px 4px 14px; background: var(--surface-2); line-height: 20px; overflow-wrap: anywhere; }
+.a { max-width: 94%; line-height: 21px; overflow-wrap: anywhere; } .a .fine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; margin-top: 4px; }
+/* ---- this option ---- */
+main { max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: grid; gap: 20px; }
+.start { max-width: 640px; margin: 6vh auto 0; width: 100%; display: grid; gap: 16px; } .start .ui-textarea { min-height: 120px; font-size: var(--fs-16); line-height: 24px; } .egs { display: grid; gap: 8px; justify-items: start; }
+.two { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.chat { position: sticky; top: 24px; height: min(660px, calc(100dvh - 110px)); display: grid; grid-template-rows: minmax(0, 1fr) auto; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.talk { display: flex; flex-direction: column; gap: 16px; padding: 16px; overflow-y: auto; } .send { display: grid; gap: 8px; padding: 12px; border-top: 1px solid var(--line); } .send div { display: flex; gap: 8px; } .send .ui-input { flex: 1; min-width: 0; } .hints { display: flex; flex-wrap: wrap; gap: 6px; }
+.parts { border: 1px solid var(--line); border-radius: var(--r-lg); } .part { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 4px 16px; padding: 14px 16px; align-items: start; line-height: 21px; } .part + .part { border-top: 1px solid var(--line); } .part h3 { padding-top: 1px; } .part .btns { grid-column: 3; grid-row: 1; margin-top: -4px; gap: 4px; flex-wrap: nowrap; } .part.is-new { background: var(--wash-accent); } .part.is-out .val { color: var(--text-muted); text-decoration: line-through; } .part .why { grid-column: 2; } .part del { display: block; color: var(--text-muted); } .part .ui-textarea { width: 100%; min-height: 76px; }
+.state { display: flex; align-items: center; gap: 4px; font-size: var(--fs-13); line-height: 28px; color: var(--text-muted); white-space: nowrap; }
+.end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 16px; } .end p { flex: 1 1 200px; }
+@media (max-width: 860px) { main { padding: 16px; } .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .chat { position: static; height: auto; order: 1; bottom: 0; background: var(--surface); position: sticky; z-index: 2; border-radius: var(--r-lg) var(--r-lg) 0 0; } .talk { max-height: 104px; } main { padding-bottom: 0; } }
+@media (max-width: 640px) { .part { grid-template-columns: minmax(0, 1fr) auto; } .part .val, .part .why { grid-column: 1 / -1; } .part .btns { grid-column: 1 / -1; grid-row: auto; margin: 6px 0 0; } .state { margin-right: 8px; } .hints { display: none; } .start { margin-top: 12px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="start" id="start" hidden><h1>What should your assistant do?</h1><form class="ui-stack" id="first"><textarea class="ui-textarea" id="want" aria-label="What should your assistant do?" placeholder="Answer customers about delivery, returns and invoices"></textarea><div class="btns"><button class="ui-btn ui-btn--primary ui-btn--lg">Draft my assistant</button><span class="fine">You check every part before it exists.</span></div></form>
+    <div class="egs"><p class="fine">Or start from one of these</p><button class="ui-btn ui-btn--wrap" data-eg>Answer customers about delivery, returns and invoices</button><button class="ui-btn ui-btn--wrap" data-eg>Help new team members find our policies</button><button class="ui-btn ui-btn--wrap" data-eg>Sort incoming support emails by topic and urgency</button></div></section>
+  <div class="two" id="work" hidden>
+    <section class="chat" aria-label="Describe and correct"><div class="talk" id="talk" role="log" tabindex="0" aria-label="Conversation"></div><form class="send" id="send"><div class="hints" id="hints"></div><div><input class="ui-input" id="say" aria-label="Say what to change" placeholder="Say what to change" autocomplete="off"><button class="ui-btn ui-btn--lg ui-btn--icon" aria-label="Send"><i data-ui-icon="arrow-up"></i></button></div></form></section>
+    <section aria-labelledby="dh"><div class="ui-spread" style="margin-bottom:12px"><div><h1 id="dh" tabindex="-1">Your draft</h1><p class="fine" id="left"></p></div><button class="ui-btn" id="all">Accept the rest</button></div><div class="parts" id="parts"></div><div class="end"><p class="fine" id="note"></p><button class="ui-btn ui-btn--primary" id="make">Create assistant</button></div></section>
+  </div>
+  <section class="ui-empty" id="made" hidden><h2 tabindex="-1">Brightwell help is ready to test</h2><p>Only your team can use it. Customers see it when you publish.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="back">Back to the draft</button></div></section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, { icon } = ui, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, calm ? Math.min(ms, 150) : ms));
+/* The business: Brightwell Supplies, an online office shop. Its help assistant answers customers. */
+const SOURCES = [
+  { id: 'returns', name: 'Returns and refunds', kind: 'Help article', date: '12 Nov 2026' },
+  { id: 'policy', name: 'Returns policy 2024.pdf', kind: 'File', date: '3 Feb 2024' },
+  { id: 'delivery', name: 'Delivery times and costs', kind: 'Help article', date: '1 Dec 2026' },
+  { id: 'invoices', name: 'Invoices and payment', kind: 'Help article', date: '20 Oct 2026' },
+  { id: 'trade', name: 'Trade prices 2027.xlsx', kind: 'File', date: '15 Dec 2026' }];
+/* A stand-in for the model: it looks for what the question is about and answers from the sources that are switched on. */
+const answer = (question, o) => {
+  const has = (re) => re.test(question.toLowerCase()), on = (id) => o.on.has(id), out = (text, more, from) => ({ text: o.tone === 'short' ? text : o.tone === 'warm' ? `Happy to help. ${text} ${more}`.trim() : `${text} ${more}`.trim(), from });
+  if (has(/person|human|agent|complain|manager|angry|speak to/)) return { ...out('I will pass you to a person in our support team.', 'They have this chat, so you do not need to repeat anything.'), hand: true };
+  if (has(/return|send .*back|refund|money back|changed my mind/)) {
+    if (o.refund && has(/refund|money back/)) return out('I can refund that now, to the card you paid with.', 'It takes 3 to 5 working days to arrive. Which order is it?', on('policy') ? 'policy' : 'returns');
+    if (on('policy')) return out('You can return items within 14 days of delivery.', 'They must be unopened and in the original box.', 'policy');
+    if (on('returns')) return out('You can return items within 30 days of delivery, also when you have opened them.', 'Return delivery is free. Open your order and choose Return an item.', 'returns');
+  }
+  if (has(/where|track|order \d|my order|arrive|late/) && o.orders) return out('Order 4182 left our warehouse this morning and should arrive on Wednesday 30 December.', 'You can follow it from Your orders.', 'orders');
+  if (has(/deliver|shipping|postage|how long|arrive/) && on('delivery')) return out('Standard delivery takes 2 to 4 working days and is free over $80.', 'Below that it costs $9.50. Express arrives the next working day for $14.', 'delivery');
+  if (has(/invoice|receipt|pay|tax/) && on('invoices')) return out('Open Your orders, choose the order and press Download invoice.', 'We also email it when the order leaves us.', 'invoices');
+  if (has(/trade|discount|bulk|wholesale/) && on('trade')) return out('Trade accounts get 12% off chairs and desks, and 8% off everything else.', 'You see your prices after you sign in.', 'trade');
+  return { ...out('I could not find that in what I may read.', 'Shall I pass you to a person?'), missing: true };
+};
+/* ---- this option ---- */
+/* Each part: what was drafted and why. st: open, ok or out. */
+const draft = (shop) => shop === 0 ? [
+  ['name', 'Name', 'Brightwell help', 'Short, and says what it is for.'],
+  ['job', 'Job', 'Answers questions about delivery, returns and invoices for customers of the shop.', 'From your description.'],
+  ['read', 'Reads', 'Your help centre, 48 articles', 'It covers all three topics. The newest article is from 1 December.'],
+  ['do', 'May do', 'Look up an order. Refund up to $50.', 'A third of the questions about returns end in a refund.'],
+  ['tone', 'Tone', 'Friendly, two or three sentences, says what to press.', 'As your team writes in the last 200 replies.'],
+  ['hand', 'Passes on', 'When a customer asks for a person, or after two answers that did not help.', 'The usual rule for shops.']] : shop === 1 ? [
+  ['name', 'Name', 'Team handbook', 'Short, and says what it is for.'], ['job', 'Job', 'Helps new team members find the right policy and who to ask.', 'From your description.'],
+  ['read', 'Reads', 'The team wiki, 112 pages', 'Your policies are there.'], ['do', 'May do', 'Nothing. It only answers.', 'You did not mention any action.'], ['tone', 'Tone', 'Short, with a link to the page.', 'People want the page more than a summary.'], ['hand', 'Passes on', 'To the people team when no page has the answer.', 'They own most of the policies.']] : [
+  ['name', 'Name', 'Inbox sorter', 'Short, and says what it is for.'], ['job', 'Job', 'Gives each new support email a topic and an urgency.', 'From your description.'],
+  ['read', 'Reads', 'New emails in Support, and your 14 topics', 'It needs both to sort.'], ['do', 'May do', 'Set topic and urgency. It never replies.', 'You asked for sorting only.'], ['tone', 'Tone', 'Not needed', 'It does not write to anybody.'], ['hand', 'Passes on', 'Leaves the topic empty when it is less than sure.', 'An empty topic is easier to find than a wrong one.']];
+let parts = [], busy = false; const talk = $('#talk'), part = (k) => parts.find((p) => p.k === k);
+const make = (n) => { parts = draft(n).map(([k, label, v, why]) => ({ k, label, v, why, st: 'open' })); };
+const say = (html, mine) => { talk.insertAdjacentHTML('beforeend', mine ? `<div class="q">${esc(html)}</div>` : `<div class="a">${html}</div>`); talk.scrollTop = talk.scrollHeight; };
+const row = (p) => `<h3>${p.label}</h3><div class="val">${p.edit ? `<textarea class="ui-textarea" aria-label="${p.label}">${esc(p.v)}</textarea>` : `${p.was ? `<del>${esc(p.was)}</del>` : ''}${esc(p.v)}`}</div>
+  <p class="fine why">${p.st === 'out' ? 'Your assistant starts without this.' : p.was ? 'Changed because you asked.' : p.why}</p>
+  <div class="btns">${p.edit || p.st === 'open' ? '' : `<span class="state">${p.st === 'ok' ? icon('check', 'sm') + 'Accepted' : 'Left out'}</span>`}${p.edit ? '<button class="ui-btn ui-btn--sm" data-do="save">Use this</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-do="stop">Cancel</button>' : p.st === 'open' ? `<button class="ui-btn ui-btn--sm" data-do="ok">Accept</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-do="edit">Edit</button>${p.was ? '<button class="ui-btn ui-btn--sm ui-btn--ghost" data-do="undo">Put back</button>' : ['name', 'job'].includes(p.k) ? '' : '<button class="ui-btn ui-btn--sm ui-btn--ghost" data-do="out">Leave out</button>'}` : '<button class="ui-btn ui-btn--sm ui-btn--ghost" data-do="open">Change</button>'}</div>`;
+const paint = (p) => { const el = $(`[data-k="${p.k}"]`); el.className = `part${p.was && p.st === 'open' ? ' is-new' : ''}${p.st === 'out' ? ' is-out' : ''}`; el.innerHTML = row(p); };
+const count = () => { const n = parts.filter((p) => p.st === 'open').length; $('#left').textContent = n ? `${n} of ${parts.length} parts to check` : 'Every part is checked'; $('#all').hidden = !n; $('#make').disabled = !!n; $('#note').textContent = n ? 'Accept, change or leave out each part first.' : 'It starts as a draft that only your team can use.'; };
+const drawAll = () => { $('#parts').innerHTML = parts.map((p) => `<div class="part" data-k="${p.k}" role="group" aria-label="${p.label}"></div>`).join(''); parts.forEach(paint); count(); };
+const HINTS = ['It should not give refunds', 'Make it shorter', 'Call it Desk helper']; const hints = () => { $('#hints').innerHTML = HINTS.map((h) => `<button class="ui-btn ui-btn--sm ui-btn--wrap" type="button" data-hint>${h}</button>`).join(''); };
+/* One sentence changes one part. What cannot be placed is asked about, never guessed. */
+const correct = (t) => { const s = t.toLowerCase(), set = (k, v, st = 'open') => { const p = part(k); p.was = p.v; p.v = v; p.st = st; p.edit = false; paint(p); $(`[data-k="${k}"]`).scrollIntoView({ block: 'nearest' }); return p; }; let m;
+  if (/refund/.test(s)) { if (/not|no |never|without|don.t/.test(s)) { set('do', 'Look up an order.'); return 'It no longer gives refunds. It passes those customers to a person. I marked the change under <b>May do</b>.'; } m = s.match(/\$?(\d+)/); set('do', `Look up an order. Refund up to $${m ? m[1] : 50}.`); return `It can refund up to $${m ? m[1] : 50}. See <b>May do</b>.`; }
+  if ((m = t.match(/(?:call it|name it|named?|rename it to)\s+["“]?([^"”.]+)/i))) { set('name', m[1].trim()); return 'Renamed. See <b>Name</b>.'; }
+  if (/short|brief|one sentence/.test(s)) { set('tone', 'Friendly, one or two short sentences.'); return 'Answers are now one or two sentences. See <b>Tone</b>.'; }
+  if (/formal|friendly|warm|polite|tone|emoji/.test(s)) { set('tone', /formal|polite/.test(s) ? 'Polite and formal, full sentences.' : 'Warm and friendly, two or three sentences.'); return 'I changed the <b>Tone</b>.'; }
+  if (/person|human|hand|pass|team/.test(s)) { set('hand', `${t.replace(/[.\s]+$/, '')}. Also when a customer asks for a person.`); return 'Added to <b>Passes on</b>.'; }
+  if (/read|website|wiki|pdf|file|article|source|document/.test(s)) { set('read', `${part('read').v}. Also: ${t.replace(/[.\s]+$/, '')}`); return 'Added to <b>Reads</b>. I need the file or address when you create it.'; }
+  if (/only|also|never|always|not|don.t|language|german|french|spanish/.test(s)) { set('job', `${part('job').v} ${t.replace(/[.\s]+$/, '')}.`); return 'I added that to its <b>Job</b>.'; }
+  return 'I am not sure which part you mean. Is it about its name, what it reads, what it may do, its tone, or when a person takes over?'; };
+const send = async (t) => { if (busy || !t) return; busy = true; say(t, true); $('#hints').hidden = true; await wait(600); say(correct(t)); count(); busy = false; };
+const begin = async (t, n) => { $('#start').hidden = true; $('#work').hidden = false; make(n); talk.innerHTML = ''; say(t, true); drawAll(); say('Here is a first draft. Each part says why I chose it. Accept what is right, or tell me what to change.'); hints(); $('#dh').focus({ preventScroll: true }); ui.settle($('#parts')); };
+$('#first').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#want').value.trim(); if (!t) return $('#want').focus(); begin(t, /policy|policies|team member|staff|wiki/i.test(t) ? 1 : /sort|inbox|triage|urgen/i.test(t) ? 2 : 0); });
+$('#start').addEventListener('click', (e) => { const b = e.target.closest('[data-eg]'); if (b) { ui.write($('#want'), b.textContent); $('#want').focus(); } });
+$('#send').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#say').value.trim(); if (!busy && t) { $('#say').value = ''; send(t); } }); $('#hints').addEventListener('click', (e) => { if (e.target.closest('[data-hint]')) send(e.target.textContent); });
+$('#parts').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const el = b.closest('.part'), p = part(el.dataset.k), d = b.dataset.do;
+  if (d === 'ok') p.st = 'ok'; if (d === 'out') p.st = 'out'; if (d === 'open') p.st = 'open'; if (d === 'edit') p.edit = true; if (d === 'stop') p.edit = false; if (d === 'undo') { p.v = p.was; p.was = ''; } if (d === 'save') { const v = $('textarea', el).value.trim(); if (!v) return; p.v = v; p.was = ''; p.edit = false; p.st = 'ok'; }
+  paint(p); count(); if (d === 'edit') { const i = $('textarea', el); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } else { const next = d === 'ok' || d === 'out' || d === 'save' ? $('.part [data-do="ok"]') || $('#make') : $('button', el); next.focus({ preventScroll: true }); } });
+$('#all').addEventListener('click', () => { parts.forEach((p) => { if (p.st === 'open') { p.st = 'ok'; p.edit = false; } }); drawAll(); $('#make').focus(); });
+$('#make').addEventListener('click', () => { $('#work').hidden = true; $('#made').hidden = false; $('#made h2').textContent = `${part('name').v} is ready to test`; $('#made h2').focus(); }); $('#back').addEventListener('click', () => { $('#made').hidden = true; $('#work').hidden = false; $('#dh').focus(); });
+if (innerWidth <= 860) document.documentElement.style.setProperty('--bar-bottom', '190px');
+const st = ui.state;
+if (st === 'start') $('#start').hidden = false;
+else { begin('Answer customers about delivery, returns and invoices', 0); part('name').st = 'ok'; part('job').st = 'ok'; say('It should not give refunds', true); say(correct('It should not give refunds')); drawAll(); $('#hints').hidden = true;
+  if (st === 'unclear') { say('Make it better', true); say(correct('Make it better')); } if (st === 'all-checked' || st === 'created') $('#all').click(); if (st === 'created') $('#make').click(); scrollTo(0, 0); }
+</script>
+</body>
+</html>

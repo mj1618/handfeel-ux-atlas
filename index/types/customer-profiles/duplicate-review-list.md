@@ -84,6 +84,7 @@ One card under the other, details stacked, and Two people and Merge side by side
 - [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - Alternative to [Merge duplicate tags](https://mj1618.github.io/handfeel-ui-library/index/types/shared-lists/merge-duplicate-tags.md) in Categories and tags: Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
+- Alternative to [Manual ID review](https://mj1618.github.io/handfeel-ui-library/index/types/identity-checks/manual-id-review.md) in Identity verification (ID and selfie): For your team: ID, selfie and typed details side by side, with differences marked.
 
 ## Tested by agents, not by people
 

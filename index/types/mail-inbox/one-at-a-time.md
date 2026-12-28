@@ -88,7 +88,7 @@ Its best form. Four buttons with icon and word along the bottom, under the thumb
 - [AI summary inbox](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox/summary-first.md): A page of things to do and to know, each linked to its message.
 - [Swipe actions list](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
 - Alternative to [One-at-a-time review](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
-- Alternative to [Full-screen one-at-a-time feed](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds/full-screen-one-at-a-time-feed.md) in Feed pages: One post or film fills the screen; swipe up for the next.
+- Alternative to [Review inbox](https://mj1618.github.io/handfeel-ui-library/index/types/review-management/review-inbox.md) in Answering the reviews you receive: Reviews in a list, low and unanswered first; open one, see the booking, answer.
 
 ## Tested by agents, not by people
 

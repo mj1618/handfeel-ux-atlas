@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report dialog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 760px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; }
+  .wrap--wide { max-width: 1180px; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  .post { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+  .post > .ui-avatar { margin-top: 2px; }
+  .post__body { min-width: 0; display: grid; gap: 6px; }
+  .post__head { display: flex; align-items: center; gap: 2px 8px; min-height: 28px; } .post__who { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .post__who span { color: var(--text-muted); font-size: var(--fs-13); }
+  .post__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 65ch; }
+  .hid { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; min-height: 48px; padding: var(--sp-3) 0; border-top: 1px solid var(--line); color: var(--text-muted); } .hid > span { flex: 1 1 200px; min-width: 0; } .hid > .ui-icon { flex: none; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+.asked { display: grid; gap: 2px; padding: 12px; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); } .asked p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .danger { margin-top: 0; }
+  .ui-dialog__body { display: grid; gap: var(--sp-4); }
+  .done { display: grid; gap: var(--sp-4); } .done__said { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .done__said .ui-icon { color: var(--good); margin-top: 1px; }
+  .also { display: grid; border-top: 1px solid var(--line); } .also > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); } .also .ui-two { flex: 1 1 200px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Community</a></li><li><a href="#x">Invoicing</a></li></ol></nav>
+    <h1 id="h" tabindex="-1"></h1></header>
+  <section id="thread" aria-label="Posts"></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="Post">
+  <button class="ui-menu__item" data-do="link"><i data-ui-icon="link"></i><span>Copy link</span></button>
+  <button class="ui-menu__item" data-do="hide"><i data-ui-icon="eye-off"></i><span>Hide this post for me</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-do="report"><i data-ui-icon="flag"></i><span>Report post</span></button>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="rep" aria-labelledby="rep-t">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rep-t" tabindex="-1">Report this post</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="form" style="display:contents">
+    <div class="ui-dialog__body" id="ask">
+      <div class="asked"><b id="who"></b><p id="what"></p></div>
+      <fieldset class="ui-choices" id="why"><legend>What is wrong with it?</legend></fieldset>
+      <p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Choose what is wrong with it</span></p>
+      <div class="ui-alert ui-alert--warn danger" id="danger" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>If somebody is in danger now, call the emergency number first. We may read this only in a few hours.</p></div></div>
+      <div class="ui-field"><label class="ui-label" for="line">Anything we should know? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="line" rows="2" maxlength="300"></textarea></div>
+    </div>
+    <div class="ui-dialog__foot" id="foot"><p class="ui-small ui-muted is-start">They are not told who reported them.</p><button class="ui-btn ui-btn--primary" id="send">Send report</button></div>
+  </form>
+  <div class="ui-dialog__body" id="after" hidden><div class="done"><div class="done__said"><i data-ui-icon="check-circle"></i><p id="told"></p></div>
+    <div class="also"><div><span class="ui-two ui-two--wrap"><span id="hid-t">The post is hidden for you</span><small>Others see it until we decide.</small></span><button class="ui-btn ui-btn--sm" type="button" id="unhide">Show it again</button></div>
+    <div><span class="ui-two ui-two--wrap"><span id="blk-t"></span><small>You no longer see each other’s posts or messages.</small></span><button class="ui-btn ui-btn--sm" type="button" id="block"></button></div></div></div></div>
+  <div class="ui-dialog__foot" id="foot2" hidden><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div>
+</dialog>
+<script>
+/* ---- The same in every option of this type ---- */
+/* A community where customers of an accounting app help each other. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const PEOPLE = {
+  priya: ['Priya Raghunathan', 'PR', 5, 'Member since 2023'], marcus: ['Marcus Whitlam', 'MW', 3, 'Member since May 2025'],
+  dean: ['Dean Corrigan', 'DC', 2, 'Joined yesterday'], hyejin: ['Hye-jin Park', 'HP', 4, 'Member since 2024'],
+  tomasz: ['Tomasz Wierzbicki', 'TW', 6, 'Member since March'], nadia: ['Nadia Haddad', 'NH', 1, 'Joined today'],
+  owen: ['Owen Achterberg-Lindqvist', 'OA', 2, 'Joined today'], tess: ['Tess Vandermeer', 'TV', 3, 'Community team'] };
+const face = (id, size = '') => `<span class="ui-avatar ${size && 'ui-avatar--' + size} ui-avatar--${PEOPLE[id][2]}" aria-hidden="true">${PEOPLE[id][1]}</span>`;
+const nameOf = (id) => PEOPLE[id][0], first = (id) => nameOf(id).split(' ')[0];
+const TOPIC = 'How do I record a deposit before the job is done?';
+const POSTS = {
+  ask: ['priya', 'Yesterday, 4:12 pm', 'A customer paid 30% up front for work in February. Do I put it on the final invoice, or does it need an invoice of its own?'],
+  good: ['tomasz', 'Yesterday, 5:03 pm', 'Make a deposit invoice for the 30%. When the job is done, the final invoice takes it off by itself.'],
+  rude: ['marcus', 'Yesterday, 6:40 pm', 'Are you really this stupid? It is on the first page of the manual. Stop wasting everybody’s time.'],
+  spam: ['dean', 'Today, 7:55 am', 'Why wait for customers to pay? We buy your unpaid invoices for cash, 3% fee. Go to quickcash-factoring.example or text me.'],
+  priv: ['hyejin', 'Today, 8:31 am', 'Mine looks like this and it works: Rosa Delgado, BSB 000-000, account 1234 5678, deposit $1,240 on 3 December.'],
+  off: ['tomasz', 'Today, 9:02 am', 'Different question: does anybody know a good plumber in Fitzroy?'],
+  fine: ['priya', 'Today, 9:20 am', 'I do not agree with the tutorial. It leaves out GST on deposits, and that cost me a day.'] };
+const post = (key, { end = '', under = '', text } = {}) => { const [who, at, words] = POSTS[key];
+  return `<article class="post" data-post="${key}">${face(who)}<div class="post__body"><div class="post__head"><div class="post__who"><b>${nameOf(who)}</b><span>${at}</span></div>${end}</div><p class="post__text">${text || esc(words)}</p>${under}</div></article>`; };
+
+/* ---- This option ---- */
+const WHY = [['spam', 'Spam or advertising', 'Sells something, or the same text everywhere'], ['rude', 'Rude or abusive', 'Attacks a person, not what they said'],
+  ['priv', 'Shows private details', 'A phone number, an address, bank details'], ['off', 'In the wrong place', 'Has nothing to do with this topic'], ['harm', 'Somebody could get hurt', 'A threat, or talk of self-harm'], ['other', 'Something else', 'Tell us below']];
+$('#h').textContent = TOPIC;
+const reported = {}, hidden = new Set(), blocked = new Set(); let now = 'rude';
+const SHOWN = ['ask', 'good', 'rude', 'spam', 'fine'];
+function draw() {
+  $('#thread').innerHTML = SHOWN.map((k) => { const who = POSTS[k][0];
+    if (blocked.has(who)) return `<div class="hid">${icon('lock')}<span>A post by ${nameOf(who)}, whom you blocked</span><button class="ui-btn ui-btn--sm" data-unblock="${who}">Unblock</button></div>`;
+    if (hidden.has(k)) return `<div class="hid">${icon(reported[k] ? 'flag' : 'eye-off')}<span>${reported[k] ? 'You reported this post by ' + nameOf(who) : 'You hid a post by ' + nameOf(who)}</span><button class="ui-btn ui-btn--sm" data-show="${k}">Show it</button></div>`;
+    return post(k, { end: who === 'priya' ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-key="${k}" aria-label="More for the post by ${nameOf(who)}">${icon('more')}</button>`,
+      under: reported[k] ? `<p class="ui-small ui-muted">You reported this as “${WHY.find((w) => w[0] === reported[k])[1].toLowerCase()}”. We will tell you what we decide.</p>` : '' }); }).join('');
+}
+$('#why').insertAdjacentHTML('beforeend', WHY.map(([v, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${v}"><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${s}</span></span></label>`).join(''));
+function step(sent) { $('#ask').hidden = $('#foot').hidden = sent; $('#after').hidden = $('#foot2').hidden = !sent; $('#rep-t').textContent = sent ? 'Report sent' : 'Report this post'; }
+function openReport(k, by) { now = k; $('#form').reset(); $('#why-e').hidden = $('#danger').hidden = true; $('#who').textContent = nameOf(POSTS[k][0]); $('#what').textContent = POSTS[k][2]; step(false); ui.open('rep', by); }
+function sent(why) { reported[now] = why; hidden.add(now); draw(); const who = POSTS[now][0];
+  $('#told').innerHTML = `Our team looks at it <b>by tomorrow, 10:25 am</b>. We will write to you when it is decided. ${first(who)} is not told who reported it.`;
+  $('#hid-t').textContent = 'The post is hidden for you'; $('#unhide').textContent = 'Show it again'; blockWords(who); step(true); ui.settle($('#after')); $('#rep-t').focus(); }
+function blockWords(who) { const b = blocked.has(who); $('#blk-t').textContent = b ? `${nameOf(who)} is blocked` : `Block ${nameOf(who)} too?`; $('#block').textContent = b ? 'Undo' : 'Block'; }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.uiMenu === 'more') { now = b.dataset.key; const r = $('[data-do="report"]'); r.lastElementChild.textContent = reported[now] ? 'Already reported' : 'Report post'; r.disabled = !!reported[now]; }
+  if (b.dataset.show) { hidden.delete(b.dataset.show); draw(); $(`[data-key="${b.dataset.show}"]`)?.focus(); }
+  if (b.dataset.unblock) { const k = SHOWN.find((x) => POSTS[x][0] === b.dataset.unblock); blocked.delete(b.dataset.unblock); hidden.delete(k); draw(); $(`[data-key="${k}"]`)?.focus(); }
+  if (b.dataset.do === 'link') ui.toast('Link copied');
+  if (b.dataset.do === 'hide') { const k = now; hidden.add(k); draw(); $(`[data-show="${k}"]`)?.focus(); }
+  if (b.dataset.do === 'report') { const by = $(`[data-key="${now}"]`); openReport(now, by); } });
+$('#why').addEventListener('change', (e) => { $('#why-e').hidden = true; $('#danger').hidden = e.target.value !== 'harm'; if (!$('#danger').hidden) $('#danger').scrollIntoView({ block: 'nearest' }); });
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const v = new FormData($('#form')).get('why') || $('input[name="why"]:checked')?.value; if (!v) { $('#why-e').hidden = false; $('input[name="why"]').focus(); return; }
+  if (v === 'other' && !$('#line').value.trim()) { $('#line').focus(); $('#why-e').hidden = false; $('#why-e span').textContent = 'Write in one line what is wrong'; return; }
+  const s = $('#send'); s.setAttribute('aria-busy', 'true'); setTimeout(() => { s.removeAttribute('aria-busy'); sent(v); }, 500); });
+$('#unhide').onclick = () => { const h = hidden.has(now); h ? hidden.delete(now) : hidden.add(now); $('#hid-t').textContent = h ? 'You still see the post' : 'The post is hidden for you'; $('#unhide').textContent = h ? 'Hide it' : 'Show it again'; draw(); };
+$('#block').onclick = () => { const w = POSTS[now][0]; blocked.has(w) ? blocked.delete(w) : blocked.add(w); blockWords(w); draw(); };
+if (ui.state === 'reported') { reported.rude = 'rude'; hidden.add('rude'); }
+draw();
+addEventListener('load', () => { const at = () => $('[data-key="rude"]');
+  if (ui.state === 'default') openReport('rude', at());
+  if (ui.state === 'sent') { openReport('rude', at()); sent('rude'); }
+  if (ui.state === 'danger') { openReport('rude', at()); $('input[value="harm"]').click(); } });
+</script>
+</body>
+</html>

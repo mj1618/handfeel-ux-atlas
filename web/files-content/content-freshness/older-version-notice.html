@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Older version notice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  .wrap { max-width: 776px; margin-inline: auto; padding: 36px 32px 48px; }
+  .art h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); text-wrap: balance; } .art h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin: 28px 0 6px; scroll-margin-top: 90px; }
+  .art p { font-size: 15px; line-height: 24px; text-wrap: pretty; } .art p + p { margin-top: 10px; }
+  .pt { width: 100%; border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; } .pt :is(th, td) { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); vertical-align: top; } .pt thead th { color: var(--text-muted); font-size: var(--fs-13); } .pt :is(th, td) + :is(th, td) { padding-left: 16px; } .pt :is(th, td):last-child { text-align: right; white-space: nowrap; }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 40px; } }
+  .vbar { position: sticky; top: 0; z-index: 3; background: color-mix(in oklab, var(--warn) 14%, var(--surface)); border-bottom: 1px solid color-mix(in oklab, var(--warn) 40%, var(--surface)); padding: 10px 32px; } .vbar[hidden] { display: none; } .vbar.next { background: var(--wash-accent); border-color: var(--line); } .vbar > div { max-width: 712px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .vbar p { flex: 1 1 300px; min-width: 0; text-wrap: pretty; } .vbar b { font-weight: var(--fw-strong); } .vbar .ui-btn { background: var(--surface); }
+  .ver { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--text-muted); } .gone { margin-top: 16px; } .art h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; } .art h2 { scroll-margin-top: 88px; } .tail { height: 60vh; }
+  @media (max-width: 640px) { .vbar { padding: 10px 16px; } .art h2 { scroll-margin-top: 130px; } }
+</style>
+</head>
+<body>
+<div class="vbar" id="vbar" role="region" aria-label="Version"><div><p id="vt"></p><button class="ui-btn" id="vgo"></button></div></div>
+<main class="wrap"><article class="art"><h1>Delivery prices and times</h1><div class="ver"><button class="ui-btn ui-btn--sm" data-ui-menu="vm"><span id="vn"></span><i data-ui-icon="chevron-down sm"></i></button><span id="valid"></span></div><div id="gone"></div><div id="body"></div><div class="tail"></div></article>
+<div class="ui-menu" id="vm" popover aria-label="Version"></div></main>
+<script>
+const $ = (id) => document.getElementById(id);
+const V = [
+  { n: 6, tag: 'From 1 January', valid: 'Starts 1 January 2027', p: ['$9.90', '$17.90', '$29.50'], late: 1 }, { n: 5, tag: 'Current', valid: 'Valid since 3 December 2026', p: ['$9.50', '$17.40', '$28.90'], late: 1 },
+  { n: 4, tag: 'Until 2 December 2026', valid: 'Valid 1 July to 2 December 2026', p: ['$8.90', '$16.80', '$27.50'], late: 1, until: '2 December 2026' }, { n: 3, tag: 'Until 30 June 2026', valid: 'Valid 1 January to 30 June 2026', p: ['$8.50', '$16.20', ''], late: 1, sat: 1, until: '30 June 2026' }
+];
+let cur = { current: 5, upcoming: 6, 'section-gone': 3 }[ui.state] ?? 4;
+const table = (p) => '<table class="pt"><thead><tr><th scope="col">Service</th><th scope="col">Arrives in</th><th scope="col">Price</th></tr></thead><tbody><tr><th scope="row">Standard</th><td>2 to 4 days</td><td>' + p[0] + '</td></tr><tr><th scope="row">Express</th><td>Next working day</td><td>' + p[1] + '</td></tr>' + (p[2] ? '<tr><th scope="row">New Zealand</th><td>6 to 9 days</td><td>' + p[2] + '</td></tr>' : '') + '</tbody></table>';
+const parts = (v) => [['leave', 'When orders leave', '<p>Orders placed before 2 pm leave the same working day. Later orders leave the next morning.</p>'], ['prices', 'Prices', table(v.p)], v.sat && ['sat', 'Saturday delivery', '<p>In Sydney and Melbourne, parcels can arrive on Saturday for $6.00 more.</p>'], ['late', 'When a parcel is late', '<p>Wait two working days after the last expected day, then open a case with the carrier. Tell the customer the case number.</p>']].filter(Boolean);
+const here = () => { const top = $('vbar').offsetHeight + 24, h = [...document.querySelectorAll('.art h2')]; if (scrollY < 40) return null; return h.filter((x) => x.getBoundingClientRect().top <= top + 40).pop() || null; };
+function show(n, o = {}) {
+  const was = here(), v = V.find((x) => x.n === n), bar = $('vbar'); cur = n;
+  $('vn').textContent = 'Version ' + n; $('valid').textContent = v.valid; $('body').innerHTML = parts(v).map(([id, t, b]) => '<h2 id="s-' + id + '" tabindex="-1">' + t + '</h2>' + b).join('');
+  bar.hidden = n === 5; bar.classList.toggle('next', n > 5);
+  $('vt').innerHTML = n > 5 ? '<b>These prices start on 1 January 2027.</b> Until then, version 5 counts.' : '<b>Old version.</b> These prices ended on ' + v.until + '.'; $('vgo').textContent = 'Go to the current version';
+  $('vm').innerHTML = V.map((x) => '<button class="ui-menu__item" role="menuitemradio" aria-checked="' + (x.n === n) + '" data-v="' + x.n + '">' + ui.icon('check') + '<span>Version ' + x.n + '</span><span class="ui-menu__end">' + x.tag + '</span></button>').join('');
+  $('gone').innerHTML = '';
+  if (o.go) {
+    const id = o.from || was?.id, same = id && $(id), name = o.name || was?.textContent;
+    if (id && !same) { $('gone').innerHTML = '<div class="ui-alert ui-alert--info gone">' + ui.icon('info') + '<div class="ui-alert__body"><p>The part “' + name + '” is not in version ' + n + '.</p></div></div>'; scrollTo(0, 0); }
+    else if (same) { same.scrollIntoView({ block: 'start' }); same.focus({ preventScroll: true }); } else scrollTo(0, 0);
+    ui.say('Version ' + n + '. ' + v.valid);
+  }
+}
+$('vgo').addEventListener('click', () => show(5, { go: true })); $('vm').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { ui.hide($('vm')); show(+b.dataset.v, { go: true }); } });
+show(cur);
+if (ui.state === 'section-gone') show(5, { go: true, from: 's-sat', name: 'Saturday delivery' });
+</script>
+</body>
+</html>

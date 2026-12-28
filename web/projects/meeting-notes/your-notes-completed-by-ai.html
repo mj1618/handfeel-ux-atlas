@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your notes, completed by AI</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+.plain { list-style: none; padding: 0; }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 32px; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-segment { justify-self: start; }
+@media (max-width: 639px) { .ui-pagehead__actions:has(.ui-btn + .ui-btn) { flex-basis: 100%; } .ui-pagehead__title { flex-basis: 60%; } }
+.sheet { display: grid; gap: 4px; }
+.own { padding: 14px 0 2px; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 600; overflow-wrap: anywhere; }
+.add { display: block; width: calc(100% + 16px); margin: 0 -8px; padding: 5px 8px 5px 28px; position: relative; border: 0; background: none; font: inherit; color: var(--text-muted); text-align: left; border-radius: var(--r-md); cursor: pointer; overflow-wrap: anywhere; }
+.add::before { content: ""; position: absolute; left: 13px; top: 14px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.add:hover { background: var(--wash-1); }
+.add[aria-expanded="true"] { background: var(--wash-accent); color: var(--text); }
+.add.is-mine { color: var(--text); }
+.src { margin: 4px 0 8px 20px; display: grid; gap: 8px; }
+.src blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--line-press); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); }
+.legend b { font-weight: 600; } .legend span { color: var(--text-muted); }
+#mine { min-height: 320px; font-size: var(--fs-16); line-height: 1.7; }
+.rec { display: flex; align-items: center; gap: 12px; }
+.live { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+.also { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line); }
+.foot { display: none; }
+@media (max-width: 639px) { .add { min-height: 44px; padding-top: 10px; padding-bottom: 10px; } .add::before { top: 19px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">My notes</a></li><li aria-current="page">28 December</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Customer portal, weekly</h1></div>
+    <div class="ui-pagehead__actions" id="acts"></div>
+    <div class="ui-pagehead__lead meta"><span>Mon 28 Dec, 10:00 am</span><span id="priv">Only you can see this</span></div>
+  </header>
+  <div id="view"></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Everybody in the meeting
+const PEOPLE = {
+  pr: { name: 'Priya Raghunathan', first: 'Priya', ini: 'PR', c: 5 },
+  mo: { name: 'Malik Osei', first: 'Malik', ini: 'MO', c: 2 },
+  am: { name: 'Ailsa McKinnon', first: 'Ailsa', ini: 'AM', c: 1 },
+  th: { name: 'Tomás Herrera-Villanueva', first: 'Tomás', ini: 'TH', c: 3 }
+};
+const avatar = (id, size = 'sm') => PEOPLE[id] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id].c}" aria-hidden="true">${PEOPLE[id].ini}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const day = (iso) => { const d = ui.date.fromIso(iso); return `${d.toLocaleDateString('en-AU', { weekday: 'short' })} ${d.getDate()} ${d.toLocaleDateString('en-AU', { month: 'short' }).slice(0, 3)}`; };
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// A date typed without a year is the next one, never one that is over
+const ahead = (text) => { const d = ui.date.parse(text); return d && d < ui.date.today() && !/\d{4}/.test(text) ? ui.date.addMonths(d, 12) : d; };
+// [seconds, who, words]
+const WORDS = [
+  [8, 'pr', 'Morning all. Four things today: the launch date, the price page, the invoice import and support hours.'],
+  [64, 'pr', 'Launch first. We said the twelfth. Malik, is that still possible?'],
+  [81, 'mo', 'Not safely. The invoice import still fails on big files, and I want one full week of testing after it is fixed.'],
+  [104, 'th', 'If it slips, I would rather it slips once. Customers forgive one new date, not three.'],
+  [121, 'pr', 'Then let us say Tuesday the nineteenth of January, and we hold that.'],
+  [133, 'am', 'Agreed. The nineteenth also gives legal time for the price page.'],
+  [146, 'pr', 'Good. I will write to the twelve pilot customers by Wednesday so they hear it from us.'],
+  [402, 'th', 'What happens to the old portal? People have bookmarks, and last year’s invoices are in there.'],
+  [431, 'mo', 'We can leave it readable. No new uploads, just reading. It costs us almost nothing.'],
+  [447, 'pr', 'Until the end of March, then. After that we close it.'],
+  [724, 'am', 'Price page. The new text is ready, but legal has not seen the line about cancelling at any time.'],
+  [751, 'am', 'I will send them the changed page by the fifth. They usually need three days.'],
+  [768, 'mo', 'Can we also show prices with tax? Half of the support emails ask about that.'],
+  [783, 'am', 'Yes, both. With tax large, without tax below it.'],
+  [1260, 'mo', 'The import. Files over five hundred rows stop halfway and nobody gets a message.'],
+  [1284, 'th', 'That hit two customers last week. One of them typed everything in by hand.'],
+  [1302, 'mo', 'I will fix it by the eighth, and it will say which row it stopped at.'],
+  [1711, 'th', 'Support. If we open the phones on launch day we need a second line. I can get a quote.'],
+  [1729, 'pr', 'Business hours only for the first month. Then we look at the numbers.'],
+  [1744, 'th', 'Fine. Nine to five, weekdays.'],
+  [2118, 'pr', 'Between us: the agency has asked for a higher day rate. Please do not mention it to them yet.'],
+  [2140, 'am', 'Understood. Is that in the budget?'],
+  [2152, 'pr', 'Not yet. I will bring numbers next time. Thanks, everyone.']
+];
+const LENGTH = 2536;
+// What the transcript adds to a typed line: found by the words in it
+const ADDS = [
+  [/launch|19/i, [['Moved from 12 January. The invoice import still fails on big files, and testing needs one full week after the fix.', [2]], ['Everybody agreed: one new date, no second change.', [3, 4, 5]], ['Priya writes to the 12 pilot customers by Wednesday 30 December.', [6]]]],
+  [/portal|read.?only/i, [['Customers keep reading old invoices there. No new uploads.', [7, 8]], ['It closes after 31 March.', [9]]]],
+  [/legal/i, [['Legal has not seen the line about cancelling at any time. They usually need three days.', [10, 11]], ['Ailsa sends the changed page by 5 January.', [11]]]],
+  [/tax/i, [['With tax large, without tax below it. Half of the support emails ask about this.', [12, 13]]]],
+  [/import|500|malik/i, [['Files over 500 rows stop halfway without a message. Two customers were hit last week.', [14, 15]], ['Malik fixes it by 8 January. It will say which row it stopped at.', [16]]]],
+  [/phone|hours|support/i, [['Nine to five on weekdays for the first month, then a look at the numbers.', [18, 19]], ['Tomás gets a quote for a second line. No date was said.', [17]]]],
+  [/budget|agency|rate/i, [['Priya brings the numbers to the next meeting.', [22]]]]
+];
+const TYPED = 'launch 19 jan, hold it\nold portal read only until end march\nprice page > legal\nprices with tax!\nimport 500 rows, malik 8th\nphones: bus. hours only';
+let mine = TYPED, rows = [], view = 'done', open = '', edit = '', also = [], busy, secs = 2536;
+function complete(keep = []) {
+  const used = new Set();
+  rows = mine.split('\n').map((x) => x.trim()).filter(Boolean).map((x, r) => { const i = ADDS.findIndex(([re], n) => !used.has(n) && re.test(x)); if (i >= 0) used.add(i); const old = keep.find((k) => k.x === x); return old ?? { x, adds: i < 0 ? [] : ADDS[i][1].map(([t, src], n) => ({ id: `${r}-${i}-${n}`, t, src })) }; });
+  also = ADDS.filter((_, n) => !used.has(n)).map(([, a]) => ({ t: a[0][0], src: a[0][1] }));
+}
+const who = (id) => PEOPLE[id].first;
+function draw() {
+  const listen = view === 'listening';
+  $('#acts').innerHTML = listen ? `<button class="ui-btn ui-btn--primary" id="stop">Stop and complete</button>` : view === 'busy' ? '' : view === 'mine' ? '<button class="ui-btn ui-btn--primary" id="again">Complete my notes</button>' : '<button class="ui-btn" id="share">Share notes</button>';
+  $('#priv').textContent = 'Only you can see this';
+  const seg = listen || view === 'busy' ? '' : `<div class="ui-spread"><div class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="${view === 'done'}" data-value="done">Completed</button><button aria-pressed="${view === 'mine'}" data-value="mine">Only mine</button></div>${view === 'done' ? '<p class="legend"><b>What you typed</b><span>Added from the transcript</span></p>' : ''}</div>`;
+  if (listen || view === 'mine') $('#view').innerHTML = `<div class="ui-stack">${seg}${listen ? `<div class="rec"><span class="live" aria-hidden="true"></span><span class="ui-num" id="rec">Listening, 28:14</span><span class="ui-small ui-muted">Everybody has been told</span></div>` : ''}<div class="ui-field"><label class="ui-label" for="mine">Your notes</label><textarea class="ui-textarea" id="mine" aria-describedby="mh"></textarea><p class="ui-help" id="mh">Key words are enough. One line for each thing you want to remember.</p></div></div>`, $('#mine').value = mine;
+  else if (view === 'busy') $('#view').innerHTML = `<p class="ui-row ui-muted" role="status"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>Looking up what was said about each line</p><div class="sheet">${mine.split('\n').filter((x) => x.trim()).map((x) => `<p class="own">${esc(x)}</p><span class="ui-skel" style="width:88%;margin:6px 0 4px 20px"></span><span class="ui-skel" style="width:61%;margin:4px 0 4px 20px"></span>`).join('')}</div>`;
+  else $('#view').innerHTML = `${seg}<div class="sheet" style="margin-top:8px">${rows.length ? rows.map((r) => `<div><p class="own">${esc(r.x)}</p>${r.adds.map(addHtml).join('') || '<p class="ui-small ui-muted" style="padding-left:20px">Nothing was said about this, so nothing was added.</p>'}</div>`).join('') : '<p class="ui-muted" style="padding:24px 0">You typed nothing in this meeting. Below is what was said; add what you want to keep.</p>'}</div>${also.length ? `<section class="part" style="margin-top:32px"><div class="ui-heading"><h2>Said, but not in your notes</h2></div><div>${also.map((a, i) => `<div class="also"><span class="grow">${esc(a.t)}</span><button class="ui-btn ui-btn--sm" data-also="${i}" aria-label="Add: ${esc(a.t)}">Add</button></div>`).join('')}</div></section>` : ''}`;
+}
+function addHtml(a) {
+  if (edit === a.id) return `<form data-form="${a.id}" class="ui-stack ui-stack--sm" style="padding:4px 0 8px 20px"><textarea class="ui-textarea" id="ed" rows="2" aria-label="Edit this line">${esc(a.t)}</textarea><span class="ui-row"><button class="ui-btn ui-btn--sm">Save as mine</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-cancel>Cancel</button></span></form>`;
+  const o = open === a.id;
+  return `<button class="add${a.mine ? ' is-mine' : ''}" data-add="${a.id}" aria-expanded="${o}">${esc(a.t)}</button>${o ? `<div class="src">${a.src.map((i) => `<blockquote><span class="ui-small ui-muted">${who(WORDS[i][1])}, ${clock(WORDS[i][0])}</span><br>${esc(WORDS[i][2])}</blockquote>`).join('')}<span class="ui-row"><button class="ui-btn ui-btn--sm" data-edit>${ui.icon('edit', 'sm')}Edit</button><button class="ui-btn ui-btn--sm" data-out>Take out</button></span></div>` : ''}`;
+}
+const all = () => rows.flatMap((r) => r.adds), row = (id) => rows.find((r) => r.adds.some((a) => a.id === id));
+function run(keep) { view = 'busy'; draw(); clearTimeout(busy); busy = setTimeout(() => { complete(keep); view = 'done'; draw(); $('#seg button')?.focus(); ui.say('Your notes are completed'); }, 1600); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.add) { open = open === d.add ? '' : d.add; draw(); $(`[data-add="${d.add}"]`).focus(); }
+  if ('edit' in d) { edit = open; draw(); $('#ed').focus(); }
+  if ('cancel' in d) { const id = edit; edit = ''; draw(); $(`[data-add="${id}"]`).focus(); }
+  if ('out' in d) { const r = row(open), old = r.adds, n = old.findIndex((a) => a.id === open); r.adds = old.filter((a) => a.id !== open); open = ''; draw(); $$('.add')[Math.max(0, n)]?.focus(); ui.toast('Taken out', { action: 'Undo', onAction() { r.adds = old; draw(); } }); }
+  if (d.also) { const [a] = also.splice(+d.also, 1); rows.push({ x: a.t, adds: [], own: true }); rows.at(-1).adds = [{ id: `x${Date.now()}`, t: `Said by ${who(WORDS[a.src[0]][1])} at ${clock(WORDS[a.src[0]][0])}.`, src: a.src }]; draw(); ui.say('Added at the end of your notes'); }
+  if (b.id === 'stop' || b.id === 'again') run(b.id === 'again' ? rows : []);
+  if (b.id === 'share') ui.toast('A copy was made to share. Your own notes stay private.');
+});
+document.addEventListener('submit', (e) => { e.preventDefault(); const a = all().find((x) => x.id === edit); a.t = $('#ed').value.trim() || a.t; a.mine = true; edit = ''; draw(); $(`[data-add="${a.id}"]`).focus(); });
+document.addEventListener('keydown', (e) => { if (e.target.id === 'ed') { if (e.key === 'Escape') $('[data-cancel]').click(); if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); } } });
+document.addEventListener('input', (e) => { if (e.target.id === 'mine') mine = e.target.value; });
+document.addEventListener('ui:change', (e) => { if (e.target.closest?.('#seg')) { view = e.detail.value; draw(); $('#seg [aria-pressed="true"]').focus(); } });
+let sec = 1694; setInterval(() => { const r = $('#rec'); if (r && !hf.paused) r.textContent = `Listening, ${clock(++sec)}`; }, 1000);
+document.addEventListener('ui:state', () => { mine = TYPED; open = edit = ''; view = 'done'; complete(); if (ui.state === 'during-the-meeting') { view = 'listening'; mine = TYPED.split('\n').slice(0, 4).join('\n'); } if (ui.state === 'only-mine') view = 'mine'; if (ui.state === 'where-it-was-said') open = rows[4].adds[1].id; if (ui.state === 'typed-nothing') { mine = ''; complete(); } draw(); });
+</script>
+</body>
+</html>

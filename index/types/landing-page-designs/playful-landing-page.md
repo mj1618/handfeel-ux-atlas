@@ -86,6 +86,8 @@ One column. Headline at about 23% of the width in two lines, the button full wid
 - [Long scrolling landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages/long-scrolling-landing-page.md) in Landing pages: Scroll through one page: promise, how it works, features, proof, price, questions.
 - [Editorial landing page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/editorial-landing-page.md): Set like a printed magazine or annual report: huge serif headline, columns, rules, footnotes.
 - Alternative to [Warm local business page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-page-designs/warm-local-landing-page.md): Warm paper colours, soft serifs and cut-paper pictures; hours, address and phone come first.
+- Alternative to [Friendly illustrated pricing](https://mj1618.github.io/handfeel-ui-library/index/types/pricing-page-designs/friendly-illustrated-pricing.md) in Pricing page designs: Drawn people at a table show what you pay for; press a chair and the price changes.
+- Alternative to [Phone on a colour field](https://mj1618.github.io/handfeel-ui-library/index/types/app-download-designs/phone-in-colour-field.md) in App download page designs: One big phone on one flat, loud colour, and the colour changes with what is on the screen.
 
 ## Tested by agents, not by people
 

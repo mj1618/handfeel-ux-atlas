@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odile Farrant, book covers: an index</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* One typeface, two sizes, one ink. The only colour on the page is lent by the book you are pointing at. */
+  @property --g { syntax: "<color>"; inherits: true; initial-value: #f4c4b6; }
+  :root {
+    color-scheme: light; --g: #f4c4b6; --ink: #15120f; --dim: color-mix(in oklab, var(--ink) 70%, var(--g));
+    --futura: Futura, "Futura PT", Jost, "Century Gothic", "URW Gothic", "Avant Garde", "Trebuchet MS", sans-serif;
+    --big: clamp(31px, 4.15vw, 68px); --edge: clamp(18px, 3vw, 48px); --mark: clamp(92px, 9.4vw, 150px);
+    transition: --g .55s cubic-bezier(.2,.7,.2,1);
+  }
+  html { background: var(--g); scroll-behavior: smooth; scroll-padding-top: 20px; }
+  body { margin: 0; background: var(--g); color: var(--ink); font: 500 17px/25px var(--futura); overflow-wrap: break-word; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; padding: 0; border: 0; font-weight: 500; }
+  ul, ol { list-style: none; } p { text-wrap: pretty; }
+  a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  a:hover { text-decoration-thickness: 3px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 0; } #bt { margin-top: 10px; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; border-radius: 0; }
+  .big { font: 500 var(--big)/1.09 var(--futura); letter-spacing: -.022em; }
+  .skip { position: absolute; left: 20px; top: -90px; z-index: 5; padding: 10px 16px; background: var(--ink); color: var(--g); } .skip:focus { top: 12px; }
+
+  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) clamp(250px, 27vw, 440px); column-gap: clamp(28px, 4vw, 72px); max-width: 1720px; margin: 0 auto; padding: 0 var(--edge); }
+  .row { display: grid; grid-template-columns: var(--mark) minmax(0, 1fr); }
+  .mark { padding-top: .42em; }
+  header.row { padding: 22px 0 clamp(36px, 5vw, 76px); }
+  header nav { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px 26px; margin-bottom: clamp(28px, 4.2vw, 64px); }
+  header nav a, .sorts button, .textbtn { display: inline-block; padding: 5px 0; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  header nav a:not(:hover) { text-decoration-color: transparent; }
+  h1 { max-width: 15em; }
+
+  /* The book: stays beside you all the way down */
+  aside { position: relative; }
+  .stand { position: sticky; top: 0; height: 100vh; min-height: 480px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; box-sizing: border-box; padding: 24px 0; }
+  .book { position: relative; display: block; width: min(100%, calc((100vh - 170px) / 1.5)); aspect-ratio: 2 / 3; box-shadow: 1px 1px 0 #0003, 3px 3px 0 #fffc, 4px 4px 0 #0004, 6px 6px 0 #fffc, 7px 7px 0 #0005, 22px 30px 44px -10px #0006; }
+  .book svg, .thumb svg { display: block; width: 100%; height: 100%; }
+  .book::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0004 0, #fff5 1.6%, #0000 3%, #0000 4.6%, #0003 5.6%, #0000 7.4%, #0000 70%, #ffffff1c); }
+  .stand .book { animation: put .5s cubic-bezier(.2,.8,.2,1); }
+  @keyframes put { from { transform: translate(14px, 10px) rotate(1.4deg); } }
+  .stand figcaption { width: min(100%, calc((100vh - 170px) / 1.5)); padding-top: 24px; min-height: 74px; }
+
+  /* The index */
+  .sorts { display: flex; flex-wrap: wrap; gap: 0 22px; padding-left: var(--mark); margin-bottom: 14px; }
+  .sorts button { text-decoration-color: transparent; } .sorts button[aria-pressed="true"] { text-decoration-color: currentColor; text-decoration-thickness: 3px; }
+  .sorts button:hover { text-decoration-color: currentColor; }
+  .index li { border-top: 1.5px solid transparent; } .index li.first { border-color: var(--ink); } .index li.first:not(:first-child) { margin-top: 12px; }
+  .index li.first > .row > .mark, .index li.first .go { padding-top: 10px; } .index li.first .mark { padding-top: calc(10px + .42em); }
+  .go { display: block; width: 100%; padding: 3px 0 5px; transition: color .25s; }
+  .go .t { font: 500 var(--big)/1.09 var(--futura); letter-spacing: -.022em; margin-right: .22em; }
+  .go small { font: 500 17px/22px var(--futura); white-space: normal; }
+  .index.has-now li:not(.now):not(.open) .go { color: var(--dim); }
+  .index li.now .t { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .13em; text-decoration-skip-ink: auto; }
+  .thumb { display: none; }
+  .open .in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; padding: 12px 0 34px; max-width: 47em; }
+  .in .book { display: none; } .in dt, .by { color: var(--dim); } .in dl { display: grid; gap: 10px; align-content: start; }
+  .in[hidden] { display: none; }
+
+  section { padding-top: clamp(84px, 10.5vw, 170px); }
+  section > .row > .mark { padding-top: .5em; }
+  .line { border-top: 1.5px solid var(--ink); padding: 11px 0 24px; } .line p { max-width: 36em; margin-top: 8px; }
+  .fee { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
+  .rounds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px clamp(14px, 2vw, 30px); margin-top: 34px; }
+  .rounds .thumb2 { display: block; aspect-ratio: 2/3; box-shadow: 1px 1px 0 #0002, 6px 9px 16px -5px #0005; margin-bottom: 14px; position: relative; } .rounds svg { display: block; width: 100%; height: 100%; }
+  .rounds .no::before, .rounds .no::after { content: ""; position: absolute; left: -7%; right: -7%; top: 50%; height: 3px; background: var(--ink); transform: rotate(56.3deg); width: 124%; left: -12%; } .rounds .no::after { transform: rotate(-56.3deg); }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; margin-top: 26px; max-width: 47em; }
+  .solo { display: none; }
+
+  /* The empty line */
+  #next label { display: block; }
+  #next .title { width: 100%; box-sizing: border-box; display: block; border: 0; border-bottom: .07em solid var(--ink); background: none; color: var(--ink); padding: 0 0 .08em; border-radius: 0; font: 500 var(--big)/1.15 var(--futura); letter-spacing: -.022em; caret-color: var(--ink); min-width: 0; min-height: 0; resize: none; overflow: hidden; }
+  #next ::placeholder { color: var(--dim); opacity: 1; }
+  #next .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin: 30px 0 32px; }
+  #next .f { width: 100%; box-sizing: border-box; height: 48px; border: 0; border-bottom: 2px solid var(--ink); background: none; color: var(--ink); font: 500 20px/28px var(--futura); padding: 6px 0; border-radius: 0; min-width: 0; }
+  #next select.f { appearance: none; background: linear-gradient(var(--ink),var(--ink)) right 6px center/12px 2px no-repeat; }
+  #next option { background: #fff; color: #111; }
+  .err { display: block; margin-top: 8px; padding: 7px 12px 8px; background: var(--ink); color: var(--g); } .err:empty { display: none; }
+  .send { background: var(--ink); color: var(--g); font: 500 var(--big)/1 var(--futura); letter-spacing: -.022em; padding: .3em .5em .36em; transition: transform .2s; } .send:hover { transform: translateX(10px); } .send:active { transform: none; }
+  .sent p { max-width: 34em; margin: 16px 0; }
+  footer { padding: clamp(84px, 10vw, 160px) 0 30px; } footer .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; border-top: 1.5px solid var(--ink); padding-top: 12px; }
+  footer .cols a { display: inline-block; padding: 2px 0; }
+
+  @media (max-width: 1080px) { .rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; } }
+  @media (max-width: 800px) {
+    :root { --mark: 0px; --big: clamp(31px, 8.8vw, 52px); }
+    .sheet { display: block; } aside { display: none; }
+    .row { display: block; } .mark { padding: 0 0 8px; } .index .mark:empty { display: none; }
+    .index li.first .mark { padding: 10px 0 0; } .index li.first .go { padding-top: 3px; }
+    .go { display: grid; grid-template-columns: minmax(0, 1fr) 50px; gap: 16px; align-items: center; padding: 7px 0 9px; min-height: 90px; } .go .t, .go small { display: block; margin: 0; } .go small { margin-top: 6px; }
+    .thumb { display: block; width: 50px; height: 75px; box-shadow: 1px 1px 0 #fff9, 3px 5px 9px -2px #0006; }
+    .index li + li:not(.first) { border-color: color-mix(in oklab, var(--ink) 28%, var(--g)); } .index.has-now li:not(.now):not(.open) .go { color: var(--ink); } .index li.now .t { text-decoration: none; }
+    .open .thumb { visibility: hidden; }
+    .open .in { grid-template-columns: minmax(0, 1fr); padding-bottom: 40px; } .in .book, .solo { display: block; width: min(74%, 300px); margin: 6px auto 26px; } .solo { margin: 26px 0 34px; }
+    .two, #next .pair, footer .cols { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :root, .go, .send { transition: none; } .stand .book { animation: none; } .send:hover { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#index">Skip to the index</a>
+<div class="sheet">
+  <div>
+    <header class="row" data-shows="">
+      <nav aria-label="Main"><a href="#index">Index</a><a href="#rounds">One cover, five tries</a><a href="#odile">Odile</a><a href="#fees">Fees</a><a href="#next">Ask for a cover</a></nav>
+      <div class="mark"></div>
+      <h1 class="big">Odile Farrant draws the front of books. 214 so far. Start with these twelve.</h1>
+    </header>
+    <main>
+      <div id="index" data-shows="">
+        <div class="sorts" role="group" aria-label="Order the index by"><span style="padding:5px 0">In order of</span><button data-sort="year" aria-pressed="true">year</button><button data-sort="title" aria-pressed="false">title</button><button data-sort="kind" aria-pressed="false">kind</button></div>
+        <h2 class="ui-sr">Index of covers</h2>
+        <ol class="index has-now"></ol>
+      </div>
+
+      <section id="rounds" data-shows="moth"><div class="row"><div class="mark">In full</div><div>
+        <h2 class="big">Moth Season took five tries. Four of them were about moths.</h2>
+        <div class="two"><p>The brief was one line: “A woman paints the lighthouse every summer until she can’t.” The moths arrive on page 212. For three weeks I drew them anyway, because the word was in the title.</p><p>Then I read it again with the lamp off. What stays with you is the light that things fly into. So the lamp became the size of the cover, and the moth is only there to be too close to it.</p></div>
+        <ol class="rounds"></ol>
+      </div></div></section>
+
+      <section id="odile" data-shows="me"><div class="row"><div class="mark">Odile</div><div>
+        <h2 class="big">I read the whole book first. It is the slow part and it is the job.</h2>
+        <figure class="book solo" data-cover="me"></figure>
+        <div class="two"><p>I trained as a sign painter in Ballarat, spent six years in the art department of Saltway Press, and have worked alone since 2017 from a room above a bicycle shop. I take about twenty books a year.</p><p>I draw and set everything myself, by hand first and then on screen. No stock pictures, no woman seen from behind, no birds unless there are birds.</p></div>
+        <div style="margin-top:clamp(48px,6vw,90px)">
+          <blockquote class="line"><p class="big" style="max-width:none;margin:0">“She sent back our brief with the ending corrected.”</p><p class="by">Petra Lindqvist, fiction, Saltway Press. 31 covers together</p></blockquote>
+          <blockquote class="line"><p class="big" style="max-width:none;margin:0">“Shops turned it face out without being asked.”</p><p class="by">Callum Adeyemi, sales, Fourth Finch. 12 covers together</p></blockquote>
+        </div>
+      </div></div></section>
+
+      <section id="fees" data-shows="bread"><div class="row"><div class="mark">Fees</div><div>
+        <h2 class="ui-sr">Fees</h2>
+        <div class="line"><h3 class="big fee"><span>Front only</span><span>$1,900</span></h3><p>Two ideas, one finished cover, files for shop pages and advance copies.</p></div>
+        <div class="line"><h3 class="big fee"><span>The whole jacket</span><span>$2,600</span></h3><p>Front, spine and back, checked on paper before it goes to the printer.</p></div>
+        <div class="line"><h3 class="big fee"><span>A series, per book</span><span>$2,100</span></h3><p>From three books. One idea that still works on the ninth.</p></div>
+        <div class="two" style="max-width:none"><p>Excluding GST. Half when I have read the manuscript, half when you have files. If neither idea is right you pay the first half and we part as friends.</p><p>A cover takes seven weeks from the day the manuscript arrives. February is full. The next free start is the second week of March.</p></div>
+      </div></div></section>
+
+      <section id="next" data-shows="yours"><div class="row"><div class="mark">215</div><div>
+        <h2 class="ui-sr">Ask for a cover</h2>
+        <form novalidate>
+          <label for="bt">The next line is empty. What is your book called?</label>
+          <textarea class="title" id="bt" rows="1" maxlength="60" placeholder="Your title" autocomplete="off" aria-describedby="bt-e"></textarea><span class="err" id="bt-e"></span>
+          <figure class="book solo" data-cover="yours"></figure>
+          <div class="pair">
+            <div><label for="em">Where do I write back?</label><input class="f" id="em" type="email" placeholder="you@example.com" autocomplete="email" aria-describedby="em-e"><span class="err" id="em-e"></span></div>
+            <div><label for="wh">When does it go to print?</label><select class="f" id="wh" aria-describedby="wh-e"><option value="">Choose a month</option><option value="1">February 2027</option><option value="2">March 2027</option><option value="3">April 2027</option><option value="4">May 2027</option><option value="5">June 2027</option><option value="6">July 2027 or later</option><option value="7">No date yet</option></select><span class="err" id="wh-e"></span></div>
+          </div>
+          <button class="send" type="submit">Ask for a cover</button>
+        </form>
+        <div class="sent" hidden></div>
+      </div></div></section>
+    </main>
+    <footer><div class="row"><div class="mark"></div><div class="cols"><p>Odile Farrant<br>Above the bicycle shop<br>9 Tarn Street, Ballarat</p><p><a href="mailto:odile@example.com">odile@example.com</a><br>(03) 5550 0164, after two.<br>Mornings are for reading.</p><p>One typeface, two sizes.<br>The colour is the book’s.<br><a href="#index">Back to the index</a></p></div></div></footer>
+  </div>
+  <aside aria-hidden="true"><figure class="stand"></figure></aside>
+</div>
+<script>
+(() => {
+const FUT = "Futura, Jost, 'Century Gothic', 'URW Gothic', sans-serif", DID = "Didot, 'Bodoni 72', 'Bodoni MT', 'Playfair Display', 'Liberation Serif', serif", SLAB = "Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', serif", BASK = "Baskerville, 'Libre Baskerville', 'Times New Roman', serif", COND = "'Avenir Next Condensed', 'Arial Narrow', 'Liberation Sans Narrow', sans-serif";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], N = n => +n.toFixed(1);
+// w = the width a line is held to, so covers look the same whatever font is found
+const T = (x, y, size, str, fill, font = FUT, o = {}) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-family="${font}" font-weight="${o.b || 500}" ${o.i ? 'font-style="italic"' : ''} text-anchor="${o.a || 'start'}" ${o.w ? `textLength="${o.w}" lengthAdjust="spacingAndGlyphs"` : ''} ${o.x || ''}>${ui.escape(str)}</text>`;
+const R = (x, y, w, h, f, x2 = '') => `<rect x="${N(x)}" y="${N(y)}" width="${N(w)}" height="${N(h)}" fill="${f}" ${x2}/>`, C = (x, y, r, f, x2 = '') => `<circle cx="${N(x)}" cy="${N(y)}" r="${N(r)}" fill="${f}" ${x2}/>`, P = (d, f, x2 = '') => `<path d="${d}" fill="${f}" ${x2}/>`;
+const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647, each = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const svg = inner => `<svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">${inner}</svg>`;
+
+const moth = (x, y, s, a, b, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">` + [1, -1].map(m => `<g transform="scale(${m} 1)">${P('M2 -14C16 -44 52 -46 60 -30C62 -14 40 4 4 4Z', a)}${P('M3 2C24 0 44 12 38 30C30 44 8 34 2 14Z', b)}${C(40, -24, 6.5, b)}${C(40, -24, 2.6, a)}${P('M4 -12C20 -28 40 -36 58 -31', 'none', `stroke="${b}" stroke-width="1.6"`)}${P('M2 -18C6 -30 12 -36 20 -38', 'none', `stroke="${a}" stroke-width="1.8"`)}</g>`).join('') + `<ellipse rx="4.6" ry="19" cy="0" fill="${a}"/></g>`;
+const art = {
+  boats() { let s = R(0, 0, 200, 300, '#f7ddd3'); for (let i = 0; i < 17; i++) { let d = ''; for (let x = 0; x <= 200; x += 5) { const k = Math.exp(-(((x - 126) / (19 + i * 4.2)) ** 2)) * 62 * Math.exp(-i / 6.5); d += (x ? 'L' : 'M') + x + ' ' + N(148 + i * 9.2 + k); } s += P(d, 'none', `stroke="#16244f" stroke-width="${N(1.1 + i * .33)}"`); }
+    return s + P('M108 197H144L137 209H115Z', '#d8321f') + P('M127 194V170L142 192Z', '#d8321f') + P('M124 194V176L113 192Z', '#16244f') + T(16, 40, 25, 'The Weight', '#16244f', DID, { w: 124 }) + T(16, 66, 25, 'of Small', '#16244f', DID, { w: 90 }) + T(16, 92, 25, 'Boats', '#d8321f', DID, { w: 64, i: 1 }) + T(16, 122, 9.5, 'Ruth Amadi', '#16244f', FUT, { w: 54 }); },
+  salt() { let s = R(0, 0, 200, 300, '#2443c4'); for (let r = 0; r < 17; r++) for (let c = 0; c < 12; c++) { const x = 17 + c * 15.1, y = 24 + r * 15.8, h = 270 - 190 * Math.exp(-(((x - 108) / 42) ** 2)), k = Math.max(0, Math.min(1, (y - h) / 74)); s += k ? R(x - 6.6 * k, y - 6.6 * k, 13.2 * k, 13.2 * k, '#fff', `transform="rotate(${N((1 - k) * 90)} ${N(x)} ${N(y)})"`) : R(x - .8, y - .8, 1.6, 1.6, '#fff'); }
+    return s + R(0, 0, 200, 64, '#2443c4') + T(16, 32, 21, 'Salt', '#fff', FUT, { w: 40 }) + T(16, 53, 21, 'Arithmetic', '#fff', FUT, { w: 100 }) + T(184, 32, 9.5, 'Poems', '#fff', FUT, { a: 'end' }) + R(10, 278, 180, 22, '#2443c4') + T(16, 292, 9.5, 'Jun Halloran', '#fff', FUT, { w: 60 }); },
+  north() { let s = R(0, 0, 200, 300, '#f5bd1f'); for (let i = 0; i < 15; i++) { const k = 1.34 - i * .088; s += `<g transform="translate(103 176) rotate(${i * 9.5}) scale(${N(k * 100) / 100})">${P('M-62 62V-22L0 -74L62 -22V62Z', i % 2 ? '#f5bd1f' : '#191512')}</g>`; }
+    return s + R(0, 0, 200, 74, '#f5bd1f') + C(103, 176, 4, '#e2371f') + T(14, 34, 24, 'A House with', '#191512', SLAB, { w: 146, b: 700 }) + T(14, 60, 24, 'No North', '#191512', SLAB, { w: 104, b: 700 }) + T(186, 60, 9, 'I. Marchetti', '#191512', FUT, { a: 'end', w: 48 }); },
+  map() { let s = R(0, 0, 200, 300, '#e9efe4'); const g = [['#7cc39a', '#4da37a'], ['#5cb08a', '#2f8a66'], ['#93d0aa', '#3e9871']]; for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const sk = v => (v % 2 ? 9 : -3), x = 10 + c * 36, y = 88 + r * 39; s += P(`M${x} ${y + sk(c)}L${x + 36} ${y + sk(c + 1)}V${y + 39 + sk(c + 1)}L${x} ${y + 39 + sk(c)}Z`, g[(r * 2 + c) % 3][c % 2]); }
+    s += P('M10 236C40 214 38 170 82 170S120 214 154 186S160 120 190 104', 'none', 'stroke="#e9efe4" stroke-width="7"') + P('M24 262L60 222L96 236L118 180L150 150L166 116', 'none', 'stroke="#e5341d" stroke-width="3" stroke-dasharray="7 5"') + C(24, 262, 5, '#e5341d') + P('M160 110L172 122M172 110L160 122', 'none', 'stroke="#e5341d" stroke-width="4"');
+    return s + T(10, 32, 22, 'Nine Ways to', '#143a2c', COND, { w: 118, b: 700 }) + T(10, 56, 22, 'Fold a Map', '#143a2c', COND, { w: 96, b: 700 }) + T(190, 32, 9, 'essays', '#143a2c', FUT, { a: 'end' }) + T(190, 56, 9, 'Dilys Okafor', '#143a2c', FUT, { a: 'end', w: 54 }); },
+  moth() { return R(0, 0, 200, 300, '#2a1430') + C(100, 178, 142, '#58233d') + C(100, 178, 118, '#a63a3a') + C(100, 178, 95, '#ee7b34') + C(100, 178, 72, '#ffc65a') + C(100, 178, 48, '#fff0c4') + moth(131, 142, .62, '#2a1430', '#7a3b46', 34) + T(100, 34, 23, 'Moth Season', '#fff0c4', BASK, { a: 'middle', w: 134, i: 1 }) + T(100, 286, 10, 'Carys Venn', '#fff0c4', FUT, { a: 'middle', w: 56 }); },
+  under() { let s = R(0, 0, 200, 300, '#1c1716') + R(0, 262, 200, 38, '#c99a5b') + each(5, i => R(0, 262 + i * 9, 200, .9, '#8f6431')); const sh = (x, y, k, f) => `<g transform="translate(${x} ${y}) scale(${k})">` + [0, 17].map(d => P(`M${d} 0H${d + 9}V16C${d + 14} 19 ${d + 13} 25 ${d + 4} 25S${d - 3} 20 ${d} 16Z`, f)).join('') + '</g>'; s += sh(44, 250, 1.25, '#1c1716') + sh(122, 254, .8, '#fff');
+    s += each(10, i => P(`M${i * 20} 0H${i * 20 + 20}V${250 + (i % 3) * 3}Q${i * 20 + 10} ${266 + (i % 3) * 3} ${i * 20} ${250 + (i % 3) * 3}Z`, i % 2 ? '#c4202c' : '#a51522') + P(`M${i * 20 + 13} 0H${i * 20 + 17}V${256}H${i * 20 + 13}Z`, i % 2 ? '#dc3a42' : '#bd2430'));
+    return s + T(100, 66, 21, 'The', '#ffe9d6', DID, { a: 'middle' }) + T(100, 94, 27, 'Understudy’s', '#ffe9d6', DID, { a: 'middle', w: 156 }) + T(100, 122, 27, 'Daughter', '#ffe9d6', DID, { a: 'middle', w: 116 }) + T(100, 148, 10, 'Bea Tornquist', '#ffe9d6', FUT, { a: 'middle', w: 70 }); },
+  bread() { let s = R(0, 0, 200, 300, '#f6e6c4'), q = rnd(91), cs = []; s += P('M22 236C14 190 14 150 30 132C10 104 40 74 76 84C96 66 142 70 154 92C192 92 196 128 176 142C186 172 186 206 178 236C176 250 26 250 22 236Z', '#9a4d1b') + P('M31 231C24 190 24 156 40 134C24 112 46 86 78 95C98 78 138 82 149 102C180 102 184 126 166 140C176 170 176 204 170 231C168 240 33 240 31 231Z', '#eab765');
+    for (let i = 0; i < 900 && cs.length < 95; i++) { const x = 38 + q() * 126, y = 98 + q() * 134, r = 2 + q() ** 2.4 * 13, ok = Math.hypot((x - 101) / 66, (y - 166) / 74) < 1 - r / 90; if (ok && cs.every(c => Math.hypot(c[0] - x, c[1] - y) > c[2] + r + 1.6)) cs.push([x, y, r]); } s += cs.map((c, i) => `<ellipse cx="${N(c[0])}" cy="${N(c[1])}" rx="${N(c[2])}" ry="${N(c[2] * .86)}" fill="${i % 9 == 4 ? '#e2491d' : '#f6e6c4'}"/>`).join('');
+    return s + T(100, 40, 26, 'How Bread Thinks', '#54240a', SLAB, { a: 'middle', w: 172, b: 700 }) + T(100, 277, 10, 'Teodor Bly', '#54240a', FUT, { a: 'middle', w: 54 }); },
+  evening() { let s = R(0, 0, 200, 300, '#0f3d42'), o = [0, 0, 7, -12, 20, -26, 9, 34, -14, 5, 0, -4]; s += '<defs><clipPath id="CID"><circle cx="0" cy="0" r="74"/></clipPath></defs>'; for (let i = 0; i < 12; i++) s += `<g transform="translate(${100 + o[i]} 128)"><rect x="-74" y="${N(-74 + i * 12.4)}" width="148" height="${N(11.2 - i * .45)}" fill="${['#ffd9a0', '#ffc98a', '#ffb673', '#ffa25e', '#ff8d4e', '#fb7843', '#f0643d', '#df533a', '#c94539', '#ad3b3a', '#8f343c', '#70303e'][i]}" clip-path="url(#CID)"/></g>`;
+    return s + T(16, 246, 23, 'Evening,', '#ffe3bd', BASK, { w: 82 }) + T(16, 270, 23, 'Interrupted', '#ffe3bd', BASK, { w: 114, i: 1 }) + T(16, 288, 9.5, 'Stories by Noor Castellane', '#ffe3bd', FUT, { w: 124 }); },
+  paddock() { let s = R(0, 0, 200, 300, '#f0ddb0') + R(0, 118, 200, 182, '#b8782a'); for (let i = -15; i <= 15; i++) s += P(`M${N(132 + i * 1.1)} 118L${N(132 + i * 1.1 + 1)} 118L${N(110 + i * 33 + 15)} 300L${N(110 + i * 33)} 300Z`, i % 2 ? '#7d4a17' : '#dba24a'); s += C(48, 90, 21, '#d8431f') + R(148, 88, 2.6, 32, '#33200c') + C(149, 84, 12, '#33200c') + C(158, 90, 8, '#33200c') + C(141, 91, 7, '#33200c') + R(0, 116.6, 200, 2.2, '#33200c');
+    return s + T(12, 34, 27, 'THE LONG', '#33200c', COND, { w: 120, b: 700 }) + T(12, 60, 27, 'PADDOCK', '#33200c', COND, { w: 112, b: 700 }) + T(188, 34, 9, 'Wes Ironmonger', '#33200c', FUT, { a: 'end', w: 48 }); },
+  rain() { let s = R(0, 0, 200, 300, '#9bd0ee'), q = rnd(5); for (let i = 0; i < 118; i++) { const x = q() * 236 - 4, y = 84 + q() * 204, l = 9 + q() * 13, under = Math.abs(x - 110) < 55 && y > 166 && y + l > 160; if (!under) s += P(`M${N(x)} ${N(y)}l${N(-l * .3)} ${N(l)}`, 'none', 'stroke="#1b3f8f" stroke-width="2.4" stroke-linecap="round"'); }
+    s += P('M52 186A58 56 0 0 1 168 186Q158 176 149 186Q139 176 129.500 186Q120 176 110 186Q100 176 90.500 186Q81 176 71 186Q62 176 52 186Z', '#e8391f') + P('M90.500 186Q92 146 110 130Q128 146 129.500 186Q120 176 110 186Q100 176 90.500 186Z', '#fff') + P('M110 130V262Q110 272 119 270', 'none', 'stroke="#1b3f8f" stroke-width="3" stroke-linecap="round"') + C(94, 214, 9.5, '#c9825a') + P('M83 213A11 11 0 0 1 105 211Z', '#1b3f8f') + P('M82 226H106L112 264H76Z', '#ffd021') + P('M82 264H92V282H78Q77 274 82 274ZM98 264H108V274Q112 276 111 282H98Z', '#1b3f8f') + P('M100 232L111 238', 'none', 'stroke="#ffd021" stroke-width="7" stroke-linecap="round"') + `<ellipse cx="96" cy="285" rx="34" ry="4" fill="#1b3f8f"/>`;
+    return s + T(100, 34, 24, 'Instructions', '#1b3f8f', SLAB, { a: 'middle', w: 146, b: 700 }) + T(100, 58, 24, 'for Rain', '#1b3f8f', SLAB, { a: 'middle', w: 92, b: 700 }) + T(100, 76, 9.5, 'Pim Aldous', '#1b3f8f', FUT, { a: 'middle', w: 50 }); },
+  fern() { let s = R(0, 0, 200, 300, '#ffb3c4'); const fr = (x0, y0, len, a0, bend, f, k) => { let x = x0, y = y0, a = a0, o = ''; for (let i = 0; i < 30; i++) { const t = i / 30, L = len * Math.sin(Math.PI * (.14 + t * .86)) * .42 + 3; for (const m of [1, -1]) o += `<ellipse cx="${N(L / 2)}" rx="${N(L / 2)}" ry="${N(3.7 - t * 2.4)}" transform="translate(${N(x)} ${N(y)}) rotate(${N(a + m * (62 - t * 22))})" fill="${f}"/>`; x += Math.cos(a * Math.PI / 180) * k; y += Math.sin(a * Math.PI / 180) * k; a += bend * (1 + t * 1.5); } return o; };
+    s += fr(128, 304, 100, -98, 1.0, '#e2563f', 7) + fr(40, 304, 96, -72, -.55, '#0c4f3b', 7.2) + fr(168, 310, 88, -104, -1.0, '#128a5c', 6.2);
+    return s + R(0, 0, 200, 0, '#fff') + `<g transform="translate(14 0)">` + T(0, 38, 34, 'LOUD', '#0c4f3b', COND, { w: 84, b: 800 }) + T(0, 68, 34, 'FERNS', '#0c4f3b', COND, { w: 102, b: 800 }) + '</g>' + T(188, 22, 9.5, 'Mina Osei', '#0c4f3b', FUT, { a: 'end', w: 44 }); },
+  board() { let s = R(0, 0, 200, 300, '#1d1b1a'); for (let r = 0; r < 12; r++) for (let c = 0; c < 9; c++) s += C(20 + c * 20, 84 + r * 16.4, 5, '#f1e7d2') + C(20 + c * 20, 84 + r * 16.4, 2.7, '#1d1b1a'); const p = (c, r) => [20 + c * 20, 84 + r * 16.4];
+    [[0, 1, 5, 4, '#ff5b35', 52], [2, 0, 8, 6, '#ffc43b', 70], [1, 5, 4, 9, '#4fc3d9', 40], [6, 2, 7, 9, '#f08fb6', 46], [3, 3, 0, 9, '#ffc43b', 60], [5, 7, 8, 10, '#ff5b35', 34]].forEach(([a, b, c, d, f, g]) => { const [x, y] = p(a, b), [u, v] = p(c, d); s += P(`M${x} ${y}C${x} ${y + g} ${u} ${v + g} ${u} ${v}`, 'none', `stroke="${f}" stroke-width="4" stroke-linecap="round"`) + C(x, y, 6, f) + C(u, v, 6, f); });
+    return s + T(14, 34, 24, 'The Last', '#f1e7d2', FUT, { w: 88 }) + T(14, 60, 24, 'Switchboard', '#f1e7d2', FUT, { w: 128 }) + T(186, 290, 9, 'Aldo Pritchett', '#f1e7d2', FUT, { a: 'end', w: 58 }); },
+  me() { return R(0, 0, 200, 300, '#e8432b') + P('M100 74C44 74 34 130 42 184C44 214 30 232 26 256H174C170 232 156 214 158 184C166 130 156 74 100 74Z', '#17120f') + P('M84 190H116V246H84Z', '#d9966f') + P('M28 300C30 254 66 240 84 236Q100 250 116 236C134 240 170 254 172 300Z', '#f2ead9') + P('M66 128C66 104 80 98 100 98S134 104 134 128V166C134 194 116 208 100 208S66 194 66 166Z', '#e9ad86') + P('M64 134C62 98 84 92 118 96C130 98 138 110 136 134C128 118 112 112 96 114C80 116 70 122 64 134Z', '#17120f') + [83, 117].map(x => C(x, 148, 13, '#f7f3ea') + C(x, 148, 13, 'none', 'stroke="#17120f" stroke-width="3.4"') + C(x + 2, 150, 3.6, '#17120f')).join('') + P('M96 147H104', 'none', 'stroke="#17120f" stroke-width="3"') + `<g transform="rotate(-5 100 220)">` + P('M50 184L99 190V252L50 246Z', '#2443c4') + P('M150 184L101 190V252L150 246Z', '#1b339c') + R(60, 202, 28, 3, '#fff') + R(60, 209, 20, 3, '#fff') + '</g>' + C(52, 226, 7, '#e9ad86') + C(53, 236, 6.6, '#e9ad86') + C(147, 217, 7, '#e9ad86') + C(147, 228, 6.6, '#e9ad86') + T(100, 36, 23, 'Odile Farrant', '#fff', FUT, { a: 'middle', w: 154 }) + T(100, 54, 10, 'reads the book first', '#fff', FUT, { a: 'middle', w: 94 }); },
+  yours() { const v = ($('#bt').value.trim() || 'Your Title'); let h = 7; for (const c of v) h = (h * 31 + c.charCodeAt(0)) % 99991; const q = rnd(h + 11), pal = [['#16244f', '#ffd021', '#f4efe2', '#e8432b'], ['#0c4f3b', '#ffb3c4', '#f4efe2', '#ffc43b'], ['#7a1c2b', '#f6a04d', '#f7ddd3', '#4fc3d9'], ['#1d1b1a', '#9bd0ee', '#f4efe2', '#ff5b35']][h % 4]; let s = R(0, 0, 200, 300, pal[2]);
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const x = c * 50, y = 100 + r * 50, k = Math.floor(q() * 4), f = pal[[0, 1, 3, 0, 1][Math.floor(q() * 5)]]; s += R(x, y, 50.4, 50.4, q() > .62 ? pal[0] : pal[2]) + `<g transform="translate(${x + 25} ${y + 25}) rotate(${k * 90})">` + [P('M-25 -25A50 50 0 0 1 25 25H-25Z', f), C(0, 0, 17, f), P('M-25 -25H25A25 25 0 0 1 -25 -25Z', f) + P('M-25 25H25A25 25 0 0 0 -25 25Z', f), P('M-25 -25L25 25H-25Z', f)][Math.floor(q() * 4)] + '</g>'; }
+    const words = v.split(/\s+/), lines = ['']; words.forEach(w => { const l = lines[lines.length - 1]; if (l && (l + ' ' + w).length > 13 && lines.length < 4) lines.push(w); else lines[lines.length - 1] = (l + ' ' + w).trim(); }); const m = Math.max(...lines.map(l => l.length)), z = Math.min(26, 172 / (m * .56), 78 / (lines.length * 1.08));
+    return s + lines.map((l, i) => T(14, N(16 + z * .84 + i * z * 1.08), N(z), l, pal[0], FUT, l.length * z * .56 > 160 ? { w: 172 } : {})).join(''); }
+};
+let uid = 0; const cover = id => svg(art[id]().replaceAll('CID', 'c' + ++uid));
+
+const books = [
+  ['boats', 'The Weight of Small Boats', 'Ruth Amadi', 'Saltway Press', 2026, 'Novel', '#f4c4b6', 'Three sisters inherit a ferry licence and no ferry. Everything big in the book is caused by something small.', 'The sea is ruled like a page and gives way under one little boat. Nothing else is drawn, so the dip does all the talking.', 'Didot. Two inks on uncoated board. 9,000 copies'],
+  ['fern', 'Loud Ferns', 'Mina Osei', 'Kettle & Reed', 2026, 'Poems', '#a9dcc0', 'Forty poems about a garden that will not be told. They are meant to be read aloud.', 'Three fronds in the wrong colours, growing over the edge. The type is as loud as the plants.', 'Condensed grotesque. Three inks. 1,200 copies'],
+  ['bread', 'How Bread Thinks', 'Teodor Bly', 'Fourth Finch', 2025, 'Science', '#f2cf83', 'A microbiologist explains yeast as a crowd that makes decisions.', 'A slice looks enough like a brain if you leave it alone. Ten bubbles are lit; those are the ones thinking.', 'Rockwell. Four inks, matt. 22,000 copies'],
+  ['moth', 'Moth Season', 'Carys Venn', 'Saltway Press', 2025, 'Novel', '#ffc489', 'A woman paints the lighthouse every summer until she can’t.', 'The lamp is as large as the cover, and the moth is too close. All five tries are further down this page.', 'Baskerville italic. Five inks. 14,000 copies'],
+  ['north', 'A House with No North', 'I. Marchetti', 'Fourth Finch', 2024, 'Novel', '#f7d873', 'A family moves into a house whose rooms do not stay where they are.', 'One house, fifteen times, each turned nine and a half degrees. Printers hated it until they saw it.', 'Rockwell bold. Black on yellow board. 6,500 copies'],
+  ['salt', 'Salt Arithmetic', 'Jun Halloran', 'Kettle & Reed', 2024, 'Poems', '#b9c8fb', 'Poems by a former bookkeeper at a salt works.', 'A heap of salt made from a table of squares. Count them and you get the number of pages.', 'Futura. White foil on blue cloth. 800 copies'],
+  ['rain', 'Instructions for Rain', 'Pim Aldous', 'Small Hours', 2023, 'Children’s', '#b4ddf2', 'Eleven things to do before it stops.', 'The rain leaves out exactly the space the umbrella keeps dry. Children find it before adults do.', 'Rockwell. Four inks, wipeable. 30,000 copies'],
+  ['evening', 'Evening, Interrupted', 'Noor Castellane', 'Saltway Press', 2022, 'Stories', '#ffb98f', 'Twelve stories, each broken off by a knock, a call or a power cut.', 'One sunset in twelve strips, one per story. The ones that go wrong are out of line.', 'Baskerville. Six inks. 5,000 copies'],
+  ['map', 'Nine Ways to Fold a Map', 'Dilys Okafor', 'Fourth Finch', 2021, 'Essays', '#c3e3c9', 'Essays on getting lost, by a woman who draws maps for a living.', 'The route ignores the road. The jacket really does unfold into a map of the walk in chapter four.', 'Condensed grotesque. Folded jacket. 4,000 copies'],
+  ['board', 'The Last Switchboard', 'Aldo Pritchett', 'Lampblack', 2020, 'History', '#e6dac1', 'The final eleven months of a hand-operated telephone exchange.', 'Six calls, still connected. The author told me which villages they join.', 'Futura. Black board, five inks. 3,500 copies'],
+  ['under', 'The Understudy’s Daughter', 'Bea Tornquist', 'Saltway Press', 2019, 'Novel', '#f5aaa3', 'She learned every part from under the stage.', 'Two pairs of shoes behind a curtain. It took one afternoon and I have never been as quick since.', 'Didot. Two reds and black. 11,000 copies'],
+  ['paddock', 'The Long Paddock', 'Wes Ironmonger', 'Lampblack', 2018, 'History', '#ecca86', 'Two hundred years of one stock route, told from the ground.', 'Every furrow leads to the only tree. The tree is real and has since been fenced.', 'Condensed grotesque. Four inks. 7,000 copies']
+].map(([id, title, author, press, year, kind, g, about, idea, made]) => ({ id, title, author, press, year, kind, g, about, idea, made }));
+const grounds = { me: '#ffb0a0', yours: '#d9dee6' }, list = $('.index'), stand = $('.stand');
+let now = 'boats', shown = '', sort = 'year', asked = null, open = new Set();
+
+function show(id) {
+  if (id !== 'yours' && id === shown) return; const same = shown === id; shown = id; const b = books.find(b => b.id === id);
+  document.documentElement.style.setProperty('--g', b ? b.g : grounds[id]);
+  if (same) { $('.book', stand).innerHTML = cover(id); return; }
+  stand.innerHTML = `<div class="book">${cover(id)}</div><figcaption>${b ? `${b.press}, ${b.year}<br>${b.kind}` : id === 'me' ? 'Self-portrait,<br>chapter one' : 'Set from what you type.<br>Yours will be drawn properly.'}</figcaption>`;
+}
+function point(id) { now = id; $$('li', list).forEach(li => li.classList.toggle('now', li.dataset.id === id)); show(id); }
+function draw() {
+  const key = { year: b => b.year, title: b => b.title.replace(/^(The|A) /, '')[0], kind: b => b.kind }[sort], strip = s => s.replace(/^(The|A) /, '');
+  const all = [...books].sort((a, b) => sort === 'year' ? b.year - a.year : sort === 'title' ? strip(a.title).localeCompare(strip(b.title)) : a.kind.localeCompare(b.kind) || b.year - a.year); let last;
+  list.innerHTML = (asked ? `<li class="first"><div class="row"><div class="mark">Asked today</div><div class="go"><span><span class="t">${ui.escape(asked)}</span> <small>215, waiting for Odile</small></span></div></div></li>` : '') + all.map(b => { const k = key(b), f = k !== last; last = k; return `<li data-id="${b.id}" class="${f ? 'first ' : ''}${open.has(b.id) ? 'open ' : ''}${b.id === now ? 'now' : ''}"><div class="row"><div class="mark">${f ? k : ''}</div><div><h3><button class="go" aria-expanded="${open.has(b.id)}" aria-controls="in-${b.id}"><span><span class="t">${b.title}</span> <small>${b.author}</small></span><span class="thumb">${cover(b.id)}</span></button></h3>
+    <div class="in" id="in-${b.id}" ${open.has(b.id) ? '' : 'hidden'}><div class="book">${cover(b.id)}</div><dl><div><dt>The book</dt><dd>${b.about}</dd></div></dl><dl><div><dt>The cover</dt><dd>${b.idea}</dd></div><div><dt>${b.press}, ${b.year}</dt><dd>${b.made}</dd></div></dl></div></div></div></li>`; }).join('');
+}
+function toggle(id, to) { const li = $(`[data-id="${id}"]`, list), o = to ?? !open.has(id); if (o) [...open].forEach(x => x !== id && toggle(x, false)); open[o ? 'add' : 'delete'](id); li.classList.toggle('open', o); $('.go', li).setAttribute('aria-expanded', o); $('.in', li).hidden = !o; }
+draw();
+list.addEventListener('pointerover', e => { const li = e.target.closest('li[data-id]'); if (li && e.pointerType === 'mouse') point(li.dataset.id); });
+list.addEventListener('focusin', e => { const li = e.target.closest('li[data-id]'); if (li) point(li.dataset.id); });
+list.addEventListener('click', e => { const b = e.target.closest('button.go'); if (!b) return; const id = b.closest('li').dataset.id, y = b.getBoundingClientRect().top; point(id); toggle(id); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' }); });
+$('.sorts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sort = b.dataset.sort; $$('.sorts button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); ui.say('Index in order of ' + sort); });
+
+const no = (x, c) => svg(x), rounds = [
+  [R(0, 0, 200, 300, '#e9e2cf') + each(20, i => moth(28 + (i % 4) * 48, 88 + Math.floor(i / 4) * 44, .32, '#4a3c2e', '#b79f74')) + T(100, 40, 20, 'Moth Season', '#4a3c2e', BASK, { a: 'middle', w: 120 }), 'Try 1. A museum drawer. Pretty, and about collecting. Nobody collects anything in this book.'],
+  [R(0, 0, 200, 300, '#26323c') + moth(100, 170, 1.45, '#dfe3dc', '#7f8d92') + T(100, 48, 23, 'Moth Season', '#dfe3dc', BASK, { a: 'middle', w: 134 }), 'Try 2. One moth, very large. It looked like a thriller. Sales liked it, which worried me.'],
+  [R(0, 0, 200, 300, '#d5e2e4') + P('M84 300L92 118H108L116 300Z', '#fff') + R(88, 160, 24, 26, '#c4413a') + R(86, 218, 29, 28, '#c4413a') + R(90, 98, 20, 20, '#ffc65a') + P('M86 98L100 82L114 98Z', '#c4413a') + moth(134, 98, .3, '#3b3540', '#8b7f86', 20) + moth(62, 116, .22, '#3b3540', '#8b7f86', -20) + T(100, 44, 22, 'Moth Season', '#3b3540', BASK, { a: 'middle', w: 130 }), 'Try 3. The lighthouse. Fair, and I have seen it on forty other books.'],
+  [R(0, 0, 200, 300, '#2a1430') + C(100, 178, 60, '#ffc65a') + each(9, i => moth(100 + Math.cos(i * .7) * 78, 178 + Math.sin(i * .7) * 78, .26, '#fff0c4', '#a63a3a', i * 40 + 90)) + T(100, 40, 23, 'Moth Season', '#fff0c4', BASK, { a: 'middle', w: 134, i: 1 }), 'Try 4. Closer. The lamp is right. Take away eight moths and come in until it burns.']];
+$('.rounds').innerHTML = rounds.map(([s, t]) => `<li><span class="thumb2 no">${svg(s)}</span>${t}</li>`).join('');
+
+// What stands beside the text follows the section you are reading
+const secs = $$('[data-shows]'); const narrow = matchMedia('(max-width: 800px)'); let tick = false;
+addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; let cur = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * .55) cur = s; const li = narrow.matches && cur.id === 'index' && $$('li[data-id]', list).find(l => l.getBoundingClientRect().bottom > innerHeight * .4); if (li && li.dataset.id !== now) point(li.dataset.id); else show(cur.dataset.shows || now); }); }, { passive: true });
+const inline = () => $$('[data-cover]').forEach(f => f.innerHTML = cover(f.dataset.cover)); inline(); show('boats');
+
+const form = $('#next form'), bt = $('#bt'), em = $('#em'), wh = $('#wh'), sent = $('.sent');
+const say = (f, t) => { $('#' + f.id + '-e').textContent = t; f.setAttribute('aria-invalid', !!t); return !t; };
+const check = { bt: () => say(bt, bt.value.trim() ? '' : 'The line is still empty. A working title is fine.'), em: () => say(em, /^\S+@\S+\.\S{2,}$/.test(em.value.trim()) ? '' : 'I need a whole address to answer, like you@example.com.'), wh: () => say(wh, !wh.value ? 'Choose a month, or “No date yet”.' : wh.value === '1' ? 'I start again in March and need seven weeks. If the printer can wait until May, choose May.' : '') };
+const fit = () => { bt.style.height = 'auto'; bt.style.height = bt.scrollHeight + 4 + 'px'; }; addEventListener('resize', fit);
+bt.addEventListener('input', () => { if (/\n/.test(bt.value)) bt.value = bt.value.replace(/\s*\n\s*/g, ' '); fit(); if (bt.value.trim()) say(bt, ''); show('yours'); $('[data-cover="yours"]').innerHTML = cover('yours'); });
+bt.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); form.requestSubmit(); } });
+bt.addEventListener('focus', () => show('yours')); em.addEventListener('input', () => em.getAttribute('aria-invalid') === 'true' && check.em()); wh.addEventListener('change', check.wh);
+form.addEventListener('submit', e => { e.preventDefault(); const bad = [[bt, check.bt()], [em, check.em()], [wh, check.wh()]].filter(x => !x[1]); if (bad.length) { bad[0][0].focus(); ui.say($('#' + bad[0][0].id + '-e').textContent); return; } done(); });
+function done(quiet) { asked = bt.value.trim(); draw(); form.hidden = true; sent.hidden = false; const m = wh.value === '7' ? 'You have no print date yet, so there is no rush.' : `It goes to print in ${wh.selectedOptions[0].text.replace(' or later', ' or later')}.`;
+  sent.innerHTML = `<h3 class="big" tabindex="-1">“${ui.escape(asked)}” is on the index.</h3><p>${m} I will write to ${ui.escape(em.value.trim())} by Thursday and ask for the manuscript. Nothing is agreed and nothing is owed until I have read it.</p><p><button class="textbtn" id="back">Take it off again</button> &nbsp; <a class="textbtn" href="#index">See it on the index</a></p>`;
+  $('#back').onclick = () => { asked = null; draw(); sent.hidden = true; form.hidden = false; bt.focus(); }; if (!quiet) $('h3', sent).focus(); }
+document.addEventListener('ui:state', () => {
+  if (ui.state === 'open') { toggle('bread', true); point('bread'); requestAnimationFrame(() => $('[data-id="bread"]').scrollIntoView({ block: 'start', behavior: 'instant' })); }
+  if (ui.state === 'too-soon' || ui.state === 'asked') { bt.value = 'The Ferryman’s Accounts'; em.value = 'robin@example.com'; wh.value = ui.state === 'asked' ? '4' : '1'; fit(); inline(); if (ui.state === 'asked') done(true); else check.wh(); requestAnimationFrame(() => { $('#next').scrollIntoView({ block: 'start', behavior: 'instant' }); show('yours'); }); }
+});
+})();
+</script>
+</body>
+</html>

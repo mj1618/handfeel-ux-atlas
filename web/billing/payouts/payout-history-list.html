@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payout history with bank reference</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ref { font-family: var(--font-mono); font-size: var(--fs-13); }
+tbody tr[data-i] { cursor: pointer; }
+td .ui-btn--link { text-align: left; font-weight: var(--fw-medium); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.tools .ui-control { flex: 1 1 280px; max-width: 420px; }
+.fact { display: grid; gap: 2px; }
+.line { background: var(--surface-2); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-4); }
+.line .ref { overflow-wrap: anywhere; }
+p { margin: 0; }
+.more { display: flex; justify-content: center; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1080px">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Payouts</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="exp"><i data-ui-icon="download"></i>Export</button></div></header>
+  <div class="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find by amount, date or bank reference" placeholder="Amount or bank reference" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="f" aria-label="Status"><option value="">All statuses</option><option>Planned</option><option>On the way</option><option>Arrived</option><option>Failed</option></select></span></div>
+  <div id="body"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="d" aria-label="Payout"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="db"></div></dialog>
+<script>
+const $ = id => document.getElementById(id), m = ui.money, D = ui.date;
+const day = d => D.DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + D.MONTHS[d.getMonth()].slice(0, 3);
+const base = D.today();
+const known = [4286.35, 6918.40, 5302.75, 3871.20, 7446.15];
+const rows = [{ sent: D.addDays(base, 7), bank: D.addDays(base, 9), st: 'Planned', amt: 1940.60, ref: '' }];
+let seed = 11; const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647;
+for (let i = 0; i < 26; i++) {
+  const sent = D.addDays(base, -7 * i);
+  rows.push({ sent, bank: D.addDays(sent, 2), st: i === 0 ? 'On the way' : i === 3 ? 'Failed' : 'Arrived', amt: known[i] || Math.round((2400 + rnd() * 4800) * 20) / 20, ref: 'HSH' + (7714052 - i * 137) });
+}
+rows.splice(4, 0, { sent: D.addDays(base, -18), bank: D.addDays(base, -14), st: 'Arrived', amt: 3871.20, ref: 'HSH7713702', again: true });
+let shown = 10;
+const S = ui.state;
+const mark = r => r.st === 'Planned' ? '<span class="ui-status">Planned</span>' : r.st === 'On the way' ? '<span class="ui-status ui-status--part ui-status--info">On the way</span>' : r.st === 'Failed' ? '<span class="ui-status ui-status--stopped ui-status--bad">Failed</span>' : '<span class="ui-status ui-status--done">Arrived</span>';
+const bankText = r => r.st === 'Arrived' ? day(r.bank) : r.st === 'Failed' ? 'Came back ' + day(r.bank) : 'Expected ' + day(r.bank);
+function draw() {
+  const b = $('body'), q = $('q').value.trim(), f = $('f').value;
+  if (S === 'loading') { b.innerHTML = '<div class="ui-stack" aria-busy="true" aria-label="Loading payouts">' + '<span class="ui-skel" style="height:28px"></span>'.repeat(8) + '</div>'; return; }
+  if (S === 'error') { b.innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">We could not load your payouts</p><p>Payouts already sent are not affected.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>`; $('again').onclick = () => location.search = ''; return; }
+  if (S === 'empty') { b.innerHTML = `<div class="ui-empty">${ui.art('money')}<h3>No payouts yet</h3><p>Your first payout leaves on Monday 4 January, once your first sales have cleared.</p></div>`; return; }
+  const clean = q.replace(/[$,\s]/g, '').toLowerCase();
+  const hit = rows.filter(r => (!f || r.st === f) && (!clean || r.amt.toFixed(2).startsWith(clean) || r.ref.toLowerCase().includes(clean) || (day(r.sent) + day(r.bank)).replace(/\s/g, '').toLowerCase().includes(clean)));
+  if (!hit.length) { b.innerHTML = `<div class="ui-empty"><h3>No payout matches</h3><p>${q ? `Nothing with “${ui.escape(q)}” in the amount, date or bank reference.` : 'Nothing with this status.'}${f ? ' You are only looking at: ' + f.toLowerCase() + '.' : ''}</p><div class="ui-empty__actions"><button class="ui-btn" id="clr">Show all payouts</button></div></div>`; $('clr').onclick = () => { ui.write($('q'), ''); $('f').value = ''; draw(); $('q').focus(); }; ui.say('No payout matches'); return; }
+  const part = hit.slice(0, shown);
+  b.innerHTML = `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Sent</th><th>In your bank</th><th>Status</th><th>Bank reference</th><th class="is-num">Amount</th></tr></thead><tbody>${part.map(r => `<tr data-i="${rows.indexOf(r)}"><td data-m="title"><button class="ui-btn ui-btn--link">${day(r.sent)}</button></td><td data-m="meta">${bankText(r)}</td><td data-m="status">${mark(r)}</td><td class="ref" data-m="meta-end">${r.ref || '<span class="ui-muted">Comes when sent</span>'}</td><td class="is-num" data-m="end">${m(r.amt)}</td></tr>`).join('')}</tbody></table></div>
+  ${hit.length > shown ? `<p class="more" style="margin-top:var(--sp-4)"><button class="ui-btn" id="more">Show 10 more of ${hit.length - shown}</button></p>` : ''}`;
+  if ($('more')) $('more').onclick = () => { const n = shown; shown += 10; draw(); b.querySelectorAll('tbody button')[n].focus(); };
+}
+function openRow(r, by) {
+  $('dt').textContent = m(r.amt);
+  const steps = [['Leaves us', day(r.sent) + ', 6:00 am', r.st !== 'Planned'], r.st === 'Failed' ? ['Came back: account number not found', day(r.bank), true] : ['In your bank', bankText(r), r.st === 'Arrived']];
+  if (r.st === 'Failed') steps.push(['Sent again', day(rows[4].sent) + ', arrived ' + day(rows[4].bank), true]);
+  $('db').innerHTML = `<div>${mark(r)}</div>
+  ${r.ref ? `<div class="fact"><p class="ui-small ui-muted">On your bank statement look for</p><div class="line"><span class="ref">HARROW ST PAYOUT ${r.ref}</span><b class="ui-num">${m(r.amt)}</b></div><div><button class="ui-btn ui-btn--sm" data-ui-copy="${r.ref}">Copy reference</button></div></div>` : '<p class="ui-muted">The amount can still change until Sunday night. The bank reference appears when the payout leaves.</p>'}
+  <ol class="ui-timeline">${steps.map(s => `<li class="${s[2] ? 'is-done' : 'is-next'}"><span>${s[0]}</span><time>${s[1]}</time></li>`).join('')}</ol>
+  <dl class="ui-dl"><dt>Account</dt><dd>Business account ending 4471</dd><dt>Payout number</dt><dd>PO-${1053 - rows.indexOf(r)}</dd></dl>
+  ${r.st === 'Arrived' ? '<p class="ui-small ui-muted">Not on your statement? Give your bank the reference above. With it they can trace the transfer.</p>' : ''}
+  <div><button class="ui-btn" id="sum">See the sales in it</button></div>`;
+  $('sum').onclick = () => ui.toast('This opens the breakdown of the payout');
+  ui.open('d', by);
+}
+$('body').addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (tr) openRow(rows[tr.dataset.i], tr.querySelector('button')); });
+$('q').addEventListener('input', () => { shown = 10; draw(); }); $('f').onchange = () => { shown = 10; draw(); };
+$('exp').onclick = () => ui.toast('Spreadsheet with 28 payouts is ready', { kind: 'good' });
+if (S === 'no-match') $('q').value = '4,999.00';
+if (S === 'failed-only') $('f').value = 'Failed';
+draw();
+if (S === 'payout-open') addEventListener('load', () => openRow(rows[2], $('body').querySelectorAll('tbody button')[2]));
+</script>
+</body>
+</html>

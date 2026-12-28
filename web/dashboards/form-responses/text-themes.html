@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey comments sorted into themes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1080px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-10); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+  .top h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; } .top p { margin: 0; color: var(--text-muted); }
+  .top__tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .fill { height: 100%; border-radius: 3px; background: var(--_f, var(--c1)); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+
+  /* this option */
+.panes { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--sp-8); align-items: start; border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+  .themes { display: grid; gap: 2px; } .theme { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-3); width: 100%; padding: var(--sp-2) var(--sp-3) 10px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .theme:hover { background: var(--wash-1); } .theme[aria-current=true] { background: var(--wash-accent); font-weight: var(--fw-strong); }
+  .theme b { font-variant-numeric: tabular-nums; } .theme .track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--surface-2); } .theme .fill { display: block; } .theme--todo { margin-top: var(--sp-3); border-top: 1px solid var(--line); border-radius: 0 0 var(--r-md) var(--r-md); padding-top: var(--sp-3); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .head h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .head p { margin: 0; color: var(--text-muted); }
+  .says { list-style: none; margin: var(--sp-4) 0 0; padding: 0; } .says li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-4); padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .says p { margin: 0; line-height: 22px; max-width: 64ch; overflow-wrap: anywhere; } .says small { display: block; margin-top: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .also { display: inline; } .back { display: none; } .foot { margin: var(--sp-4) var(--sp-3) 0; } .says li:focus { outline: none; }
+  @media (max-width: 760px) { .panes { grid-template-columns: minmax(0, 1fr); } .panes[data-show=list] .right, .panes[data-show=one] .left { display: none; } .back { display: inline-flex; margin: 0 0 var(--sp-3) -8px; } .theme { padding-block: 12px; } .says li { grid-template-columns: minmax(0, 1fr); } .says li > .ui-btn { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="top"><div><h1>What should we improve first?</h1><p id="sub"></p></div><div class="top__tools"><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New theme</button></div></header>
+  <div class="panes" id="panes" data-show="list"><nav class="left" aria-label="Themes"><div class="themes" id="themes"></div><p class="ui-small ui-muted foot">A comment can be in more than one theme. Themes were suggested by the wording and can be wrong: move what does not belong.</p></nav>
+    <section class="right" id="right" aria-live="off"></section></div>
+  <div id="off" hidden></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="move" popover aria-label="Move this comment"></div>
+<div class="ui-menu" id="also" popover aria-label="Add to"></div>
+<dialog class="ui-dialog ui-dialog--sm" id="name" aria-labelledby="nameT"><form method="dialog" id="nameF"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="nameT"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nameI">Name</label><input class="ui-input" id="nameI" autocomplete="off" autofocus aria-describedby="nameE"><p class="ui-error" id="nameE" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="nameOk"></button></div></form></dialog>
+
+<script>
+  /* A customer survey of an invented work-planning app: 148 answers, 1 to 27 December 2026. Made by rule, so every option of this type shows the same people and adds up to the same numbers. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+  const PLANS = ['Starter', 'Team', 'Business'], ROLES = ['Owner or director', 'Office manager', 'Project manager', 'Bookkeeper', 'Something else'];
+  const USES = ['Tasks', 'Calendar', 'Time sheets', 'Invoices', 'Reports', 'Phone app'];
+  const EASE = ['Very hard', 'Hard', 'Neither', 'Easy', 'Very easy'];
+  const Q = [
+    { id: 'rec', kind: 'score', text: 'How likely are you to recommend us to a colleague?', hint: '0 is not at all, 10 is very likely' },
+    { id: 'role', kind: 'one', text: 'What is your role?', options: ROLES },
+    { id: 'uses', kind: 'many', text: 'What do you use most weeks?', hint: 'Choose all that apply', options: USES },
+    { id: 'ease', kind: 'scale', text: 'How easy is it to find what you need?', options: EASE },
+    { id: 'text', kind: 'text', text: 'What should we improve first?', hint: 'Optional' },
+    { id: 'ok', kind: 'one', text: 'May we contact you about your answers?', options: ['Yes', 'No'] }];
+  const THEMES = ['Reports and export', 'Phone app', 'Invoices', 'Calendar sync', 'Help and support', 'Price', 'Speed'];
+  /* theme numbers | words. No theme: nobody has sorted it yet. */
+  const WORDS = `0|I need to send the monthly report to our accountant and there is no export to Excel. I copy the numbers by hand every month.
+1|The phone app logs me out most mornings, so the crew on site just stop using it.
+0|Reports can only be shown by week. We bill by calendar month, so the totals never match our invoices.
+2|Please let us put our purchase order number on the invoice. Two of our biggest customers will not pay without it.
+3|Meetings I move in Outlook stay at the old time in your calendar until the next day.
+0,6|The hours report takes nearly a minute to open since we passed 200 projects.
+4|I waited four days for an answer about a double charge. The answer was good when it came.
+1|On the phone I cannot see who else is on a job. On the computer I can.
+5|We are three people and pay for five. A price per person would suit us better.
+0|A saved report should remember my filters. I set the same six filters every Monday.
+2|When a customer pays part of an invoice it still says unpaid in the list.
+1,3|Calendar on the phone shows only my own jobs, not the team.
+4|The help pages still show the old menu. I could not find where approvals went.
+0|Would love a report of planned hours against actual hours, by person.
+6|Everything is slow between 8 and 9 in the morning, just when we plan the day.
+1|Time sheets on the phone need a big start and stop button. My team wear gloves.
+2|Copying last month's invoice should also copy the notes at the bottom.
+|Honestly nothing. It does what we need and my team learned it in a morning.
+0|Let me schedule the report as an email to our directors on the first of the month.
+3|Google Calendar events come in twice when somebody accepts an invitation.
+5|The step from Team to Business is large. We only need approvals, not the rest.
+1|Photos from the phone do not upload when the signal is weak, and there is no warning that they are missing.
+4|More short videos please. The one about time sheets was very good.
+2|Two tax rates on one invoice would save us a second invoice for every overseas customer.
+0|Totals per customer in the reports, not only per project.
+|The new menu is much better than the old one. Thank you.
+6,1|The phone app is slow to open on older phones. We have six of them in the vans.
+3|Public holidays should show in the calendar by themselves.
+2|I would like a reminder before an invoice is due, not only after.
+0|The PDF of a report cuts off the last two columns.
+4|It would help to talk to the same person each time. I explained our set-up three times.
+1|Please bring approvals to the phone. I am the only one who can approve and I am rarely at a desk.
+|asdf
+5|Our plan went up 18% and the email did not say why.
+0|Charts look nice but I cannot get to the numbers behind them.
+2|Invoice numbers should continue from our old system. We started again at 1.
+3|I would like to colour jobs by customer in the calendar.
+|Bring back the weekly summary email. I read it every Monday with my coffee.
+4|Chat answers fast, but it closes before I have finished typing.
+0,2|Show unpaid invoices next to the hours in one report, so I know which projects cost us money.
+1|Dark mode on the phone for early starts.
+6|Search takes several seconds when I type a customer name.
+|A way to hide projects we finished years ago.
+2|Let customers pay by card straight from the invoice.
+0|I need the raw data. Any format, even a plain file.
+1|Notifications on the phone arrive twice.`.split('\n').map((s) => { const [t, w] = s.split('|'); return { themes: t ? t.split(',').map(Number) : [], words: w }; });
+  const PEOPLE = (() => {
+    let seed = 1228; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const pick = (a, w) => { let r = rnd() * w.reduce((x, y) => x + y, 0); return a[w.findIndex((x) => (r -= x) < 0)] ?? a.at(-1); };
+    const FIRST = 'Imogen,Malik,Priya,Tobias,Ailsa,Kenji,Rosa,Declan,Farida,Hugo,Nadia,Callum,Mei,Oscar,Zara,Ethan,Leila,Marcus,Freya,Dimitri,Anika,Joel,Sunita,Patrick,Noor,Stella,Rafael,Bridget,Amir,Clara,Winston,Yuki,Gemma,Tariq,Elise,Samuel,Ingrid'.split(','),
+      LAST = 'Kowalczyk,Osei,Raghunathan,Lindqvist,McKinnon,Tanaka,Delgado,Byrne,Haidari,Fontaine,Petrova,Fraser,Wong,Hartley,Siddiqui,Novak,Farahani,Whitfield,Andersen,Papadakis,Sharma,Mercer,Iyer,Gallagher,Rahman,Moretti,Oliveira'.split(','),
+      FIRM = 'Harbour Bakery,Northside Plumbing,Bellbird Landscapes,Corner Print Studio,Pell & Rowe Architects,Eastgate Dental,Kettle Creek Farm Supplies,Mason Street Joinery,Alder Accounting,Quayside Events,Redgum Electrical,Lantern Physiotherapy,Westbrook Removals,Tilly & Sons Roofing,Fieldhouse Interiors,Blue Door Property Management and Maintenance,Summit Signs,Orchard Lane Childcare'.split(',');
+    const slot = new Map([0, 1, 3, 5].map((n, i) => [n, i])); let k = 4; while (slot.size < WORDS.length) { const n = Math.floor(rnd() * 148); if (!slot.has(n)) slot.set(n, k++); }
+    let at = Date.UTC(2026, 11, 27, 17, 42);
+    return Array.from({ length: 148 }, (_, i) => {
+      const w = slot.has(i) ? WORDS[slot.get(i)] : null, plan = i === 0 ? 'Business' : pick(PLANS, [46, 60, 42]), glad = w && !w.themes.length && w.words.length > 40, junk = w?.words === 'asdf';
+      const role = i === 0 ? ROLES[1] : pick(ROLES, plan === 'Starter' ? [60, 14, 8, 8, 10] : plan === 'Team' ? [26, 28, 26, 14, 6] : [10, 30, 34, 20, 6]);
+      const rec = junk ? 5 : glad ? 9 + Math.round(rnd()) : pick([10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0], w ? [4, 9, 20, 24, 18, 10, 7, 5, 2, 1, 1] : plan === 'Business' ? [14, 18, 24, 20, 10, 6, 4, 2, 1, 1, 0] : [32, 30, 20, 9, 4, 3, 1, 1, 0, 0, .5]);
+      const ease = junk ? 2 : Math.max(0, Math.min(4, Math.round(rec / 2.6 + rnd() * 1.6 - .5)));
+      const p = { Tasks: .93, Calendar: .68, 'Time sheets': plan === 'Starter' ? .24 : .62, Invoices: plan === 'Business' ? .44 : .55, Reports: plan === 'Business' ? .74 : plan === 'Team' ? .4 : .16, 'Phone app': .47 };
+      const uses = junk ? [...USES] : USES.filter((u) => rnd() < p[u] || (w && ((u === 'Reports' && w.themes.includes(0)) || (u === 'Phone app' && w.themes.includes(1)) || (u === 'Invoices' && w.themes.includes(2))))), skipRole = rnd() < .05, skipEase = rnd() < .07;
+      const first = FIRST[(i * 11 + 3) % 37], last = LAST[(i * 7 + 5) % 27], firm = FIRM[(i * 5 + (i / 18 | 0)) % 18];
+      const r = { id: 148 - i, i, name: `${first} ${last}`, mail: `${first}.${last}`.toLowerCase() + '@' + firm.toLowerCase().replace(/ and .*/, '').replace(/[^a-z]/g, '') + '.example', firm, plan, at: new Date(at), secs: junk ? 11 : Math.round(70 + rnd() * 130 + (w ? w.words.length * .8 : 0)),
+        rec, role: skipRole ? null : role, uses, ease: skipEase ? null : ease, text: w?.words ?? null, themes: w ? [...w.themes] : [], ok: rnd() < .04 ? null : (w && !junk ? rnd() < .72 : rnd() < .3) || i < 2 ? 'Yes' : 'No' };
+      at -= Math.round((60 + rnd() * 380) * 6e4 * (i < 20 ? .7 : .78)); const h = new Date(at).getUTCHours(); if (h < 7) at -= (h + 3) * 36e5; return r;
+    });
+  })();
+  const when = (d, short) => { const h = d.getUTCHours(), t = `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`, day = `${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}`; return short ? day : `${day}, ${t}`; };
+  const took = (s) => (s < 60 ? `${s} seconds` : `${Math.floor(s / 60)} min ${s % 60} s`);
+  const answer = (p, q) => (q.id === 'ease' ? (p.ease === null ? null : EASE[p.ease]) : q.id === 'uses' ? (p.uses.length ? p.uses : null) : p[q.id]);
+  const chose = (p, q, o) => { const a = answer(p, q); return Array.isArray(a) ? a.includes(o) : a === o; };
+  const percent = (n, of) => (of ? Math.round(n / of * 100) : 0), plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const initials = (p) => p.name.split(' ').map((x) => x[0]).join(''), avatar = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.name.length % 6 + 1}" aria-hidden="true">${initials(p)}</span>`;
+
+  /* this option */
+let themes, notes, open, forNote = null, editing = null;
+  const TODO = 'todo', of = (t) => notes.filter((n) => (t === TODO ? !n.themes.length : n.themes.includes(t))), nameOf = (t) => (t === TODO ? 'Not sorted yet' : themes.find((x) => x.id === t).name);
+  const start = () => { themes = THEMES.map((name, id) => ({ id, name })); notes = PEOPLE.filter((p) => p.text).map((p) => ({ p, text: p.text, themes: [...p.themes] })); open = 0; };
+  function list() {
+    const max = Math.max(1, ...themes.map((t) => of(t.id).length)), sorted = [...themes].sort((a, b) => of(b.id).length - of(a.id).length || a.id - b.id), todo = of(TODO).length;
+    $('#sub').textContent = `${notes.length} of 148 people wrote something`;
+    $('#themes').innerHTML = sorted.map((t) => { const n = of(t.id).length; return `<button class="theme" type="button" data-t="${t.id}" aria-current="${open === t.id}" aria-label="${esc(t.name)}, ${plural(n, 'comment')}"><span>${esc(t.name)}</span><b>${n}</b><span class="track"><span class="fill" style="width:${n / max * 100}%"></span></span></button>`; }).join('')
+      + `<button class="theme theme--todo" type="button" data-t="${TODO}" aria-current="${open === TODO}"><span>Not sorted yet</span><b>${todo}</b></button>`;
+  }
+  function right() {
+    const l = of(open), avg = l.length ? (l.reduce((t, n) => t + n.p.rec, 0) / l.length).toFixed(1) : null;
+    $('#right').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('chevron-left')}All themes</button><div class="head"><div><h2 tabindex="-1" id="h">${esc(nameOf(open))}</h2><p>${plural(l.length, 'comment')}${avg ? `. These people gave a score of ${avg} on average; everybody gave 7.9` : ''}</p></div>${open === TODO ? '' : `<button class="ui-btn ui-btn--sm" id="rename">Rename</button>`}</div>
+      ${l.length ? `<ul class="says">${l.map((n) => { const other = n.themes.filter((t) => t !== open).map(nameOf); return `<li><div><p>${esc(n.text)}</p><small>${esc(n.p.name)}, ${esc(n.p.firm)}. Score ${n.p.rec}. ${when(n.p.at, true)}${other.length ? `. Also in ${esc(other.join(', '))}` : ''}</small></div><button class="ui-btn ui-btn--sm" type="button" data-ui-menu="move" data-ui-align="end" data-n="${n.p.id}">${open === TODO ? 'Sort' : 'Move'}<span class="ui-sr"> the comment of ${esc(n.p.name)}</span>${ui.icon('chevron-down', 'sm')}</button></li>`; }).join('')}</ul>` : `<div class="ui-empty"><h3>${open === TODO ? 'Everything is sorted' : 'Nothing in this theme yet'}</h3><p>${open === TODO ? 'New comments that fit no theme show up here.' : 'Open another theme and move comments here.'}</p></div>`}`;
+  }
+  const draw = () => { list(); right(); };
+  const items = (n, how) => themes.filter((t) => !n.themes.includes(t.id)).map((t) => `<button class="ui-menu__item" data-${how}="${t.id}"><span>${esc(t.name)}</span></button>`).join('');
+  /* An open submenu is moved into its menu, so keep hold of it when the menu is filled again. */
+  const move = $('#move'), also = $('#also');
+  function menu() {
+    document.body.append(also);
+    const n = forNote, here = open === TODO ? '' : `<div class="ui-menu__sep"></div><button class="ui-menu__item" data-ui-menu="also">${ui.icon('plus')}<span>Keep here and add to</span></button><button class="ui-menu__item" data-out>${ui.icon('x')}<span>Take out of ${esc(nameOf(open))}</span></button>`;
+    $('#move').innerHTML = `<div class="ui-menu__label">Move to</div>${items(n, 'to')}<button class="ui-menu__item" data-new>${ui.icon('plus')}<span>New theme</span></button>${here}`; also.innerHTML = items(n, 'add');
+  }
+  /* The menu is shared, so it is filled just before it opens. */
+  const ready = (e) => { const b = e.target.closest?.('[data-n]'); if (b) { forNote = notes.find((n) => n.p.id === +b.dataset.n); menu(); } };
+  document.addEventListener('click', ready, true); document.addEventListener('keydown', (e) => { if (['ArrowDown', 'Enter', ' '].includes(e.key)) ready(e); }, true);
+  function change(e) {
+    const to = e.target.closest('[data-to]'), add = e.target.closest('[data-add]'), out = e.target.closest('[data-out]'), n = forNote, was = [...n.themes];
+    if (e.target.closest('[data-new]')) { ui.hide($('#move')); ask(null, n); return; } if (!to && !add && !out) return;
+    if (to) n.themes = [...was.filter((x) => x !== open), +to.dataset.to]; if (add) n.themes = [...was, +add.dataset.add]; if (out) n.themes = was.filter((x) => x !== open);
+    const i = $$('#right [data-n]').findIndex((b) => +b.dataset.n === n.p.id); ui.hide(also); ui.hide(move); draw();
+    const rest = $$('#right [data-n]'); (rest[Math.min(i, rest.length - 1)] ?? $('#h')).focus({ preventScroll: true }); ui.settle($('#right'));
+    ui.toast(to ? `Moved to ${nameOf(+to.dataset.to)}` : add ? `Also in ${nameOf(+add.dataset.add)}` : n.themes.length ? `Taken out of ${nameOf(open)}` : 'Moved to Not sorted yet', { action: 'Undo', onAction() { n.themes = was; draw(); } });
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('#move, #also')) change(e); });
+  $('#themes').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; open = b.dataset.t === TODO ? TODO : +b.dataset.t; $('#panes').dataset.show = 'one'; $$('.theme').forEach((x) => x.setAttribute('aria-current', x === b)); right(); if (matchMedia('(max-width: 760px)').matches) { scrollTo(0, 0); $('#h').focus({ preventScroll: true }); } });
+  $('#themes').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const all = $$('.theme'); all[all.indexOf(document.activeElement) + d]?.focus(); });
+  $('#right').addEventListener('click', (e) => { if (e.target.closest('#back')) { $('#panes').dataset.show = 'list'; list(); $('.theme[aria-current=true]')?.focus(); } if (e.target.closest('#rename')) ask(open); });
+  function ask(id, note) { editing = { id, note }; const edit = id !== null; $('#nameT').textContent = edit ? 'Rename theme' : 'New theme'; $('#nameOk').textContent = edit ? 'Save name' : 'Add theme'; $('#nameI').value = edit ? nameOf(id) : ''; $('#nameE').hidden = true; $('#nameI').removeAttribute('aria-invalid'); ui.open('name'); }
+  $('#new').onclick = () => ask(null);
+  $('#nameF').addEventListener('submit', (e) => {
+    const v = $('#nameI').value.trim(), twin = themes.find((t) => t.name.toLowerCase() === v.toLowerCase() && t.id !== editing.id);
+    if (!v || twin) { e.preventDefault(); $('#nameE').hidden = false; $('#nameE span').textContent = twin ? `There is already a theme called ${twin.name}` : 'Give the theme a name'; $('#nameI').setAttribute('aria-invalid', 'true'); $('#nameI').focus(); return; }
+    if (editing.id !== null) themes.find((t) => t.id === editing.id).name = v; else { const id = Math.max(...themes.map((t) => t.id)) + 1; themes.push({ id, name: v }); if (editing.note) editing.note.themes = [...editing.note.themes.filter((x) => x !== open), id]; open = id; $('#panes').dataset.show = 'one'; }
+    draw(); ui.say('Saved');
+  });
+  document.addEventListener('ui:state', () => {
+    start(); const s = ui.state; $('#panes').dataset.show = ['not-sorted', 'moved', 'theme-open'].includes(s) ? 'one' : 'list'; $('#panes').hidden = s === 'empty'; $('#off').hidden = s !== 'empty'; $('#new').hidden = s === 'empty';
+    if (s === 'empty') { $('#sub').textContent = '12 people answered, nobody wrote something'; $('#off').innerHTML = `<div class="ui-empty">${ui.art('chat')}<h3>No comments yet</h3><p>Themes are made as soon as five people have written something.</p></div>`; return; }
+    if (s === 'not-sorted') open = TODO; if (s === 'theme-open') open = 1;
+    if (s === 'moved') { notes[0].themes = [2]; } draw();
+    if (s === 'moved') ui.toast('Moved to Invoices', { action: 'Undo', ms: 0, onAction() { notes[0].themes = [0]; draw(); } });
+  });
+</script>
+</body>
+</html>

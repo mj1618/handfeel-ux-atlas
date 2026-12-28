@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drip schedule and prerequisites</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+.plain { list-style: none; padding: 0; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-segment { justify-self: start; }
+.grip { flex: none; width: 24px; height: 32px; display: grid; place-items: center; border: 0; background: none; color: var(--text-muted); cursor: grab; touch-action: none; border-radius: var(--r-sm); padding: 0; }
+.grip:hover { background: var(--wash-1); color: var(--text); }
+.is-drag { background: var(--wash-2); }
+.dropline { position: fixed; height: 3px; border-radius: 2px; background: var(--accent); pointer-events: none; z-index: 50; }
+.ghost { position: fixed; z-index: 51; pointer-events: none; padding: 8px 12px; max-width: 300px; border-radius: var(--r-md); background: var(--surface-float); box-shadow: var(--shadow); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 639px) { .grip { width: 32px; height: 44px; } }
+@media (max-width: 639px) { .ui-pagehead__actions:has(.ui-btn + .ui-btn) { flex-basis: 100%; } .ui-pagehead__title { flex-basis: 60%; } }
+.setup { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; }
+.gridwrap { border-top: 1px solid var(--line); }
+.rw { display: grid; grid-template-columns: minmax(150px, 1fr) 190px 150px minmax(280px, 1.5fr); gap: 8px 16px; align-items: center; min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.rw > * { min-width: 0; }
+.rw.is-head { min-height: 32px; padding: 4px 0; font-size: var(--fs-13); color: var(--text-muted); }
+.rw .msg { grid-column: 1 / -1; font-size: var(--fs-13); display: flex; gap: 6px; }
+.axis, .lane { position: relative; height: 24px; }
+.axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; } .axis span:first-child { transform: none; }
+.lane { background: var(--surface-2); border-radius: var(--r-sm); height: 20px; }
+.bar { position: absolute; top: 0; bottom: 0; right: 0; background: color-mix(in oklab, var(--accent) 45%, var(--surface)); border-radius: var(--r-sm); }
+.bar.is-guess { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--accent) 45%, var(--surface)) 0 6px, color-mix(in oklab, var(--accent) 20%, var(--surface)) 6px 12px); }
+.cut { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--text); margin-left: -1px; pointer-events: none; }
+.see { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 40px; margin-top: 12px; }
+.see li { display: flex; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); } .see li > .ui-icon { flex: none; }
+.see .is-shut { color: var(--text-muted); }
+.lk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .lk .ui-range { flex: 1 1 200px; }
+@media (max-width: 859px) { .rw { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 14px 0; } .rw .nm { grid-column: 1 / -1; } .rw .lanebox { grid-column: 1 / -1; padding: 4px 0; } .rw.is-head > :not(.lanebox) { display: none; } .rw.is-head { padding: 4px 0; } .see { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1120px">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Courses</a></li><li><a href="#x">Support team basics</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>When each section opens</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="save" disabled>Save schedule</button></div>
+  </header>
+  <div class="setup"><div class="ui-field"><span class="ui-label" id="ml">Learners start</span><div class="ui-segment" id="mode" role="group" aria-labelledby="ml"><button aria-pressed="true" data-value="own">Each on their own day</button><button aria-pressed="false" data-value="group">All on one date</button></div></div><div class="ui-field" id="sf" hidden><label class="ui-label" for="start">Start date</label><div class="ui-control" data-ui-date id="startbox"><input class="ui-input" id="start" data-value="2027-01-11" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div>
+  <div id="rows" class="gridwrap"></div>
+  <section aria-labelledby="lh"><div class="ui-heading"><h2 id="lh">What a learner sees on <span id="when"></span></h2></div><div class="lk"><input class="ui-range" type="range" id="day" min="1" max="42" value="15" aria-label="Day in the course"><span class="ui-small ui-muted" id="pace"></span></div><ul class="plain see" id="see"></ul></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const KIND = { video: ['Video', 'video'], text: ['Text', 'file'], quiz: ['Quiz', 'list-check'], task: ['Task', 'check-circle'] };
+const COURSE = () => [
+  { id: 's1', name: 'Welcome', lessons: [['l1', 'How our support team works', 'video', 4, 1], ['l2', 'Your tools and logins', 'text', 6, 1], ['l3', 'Who to ask for what', 'text', 3, 1]] },
+  { id: 's2', name: 'Answering customers', lessons: [['l4', 'Reading a message properly', 'video', 7, 1], ['l5', 'Writing a clear first answer', 'text', 8, 1], ['l6', 'When a customer is angry', 'video', 9, 0], ['l7', 'Quiz: tone and clarity', 'quiz', 10, 1]] },
+  { id: 's3', name: 'Refunds and returns', lessons: [['l8', 'The refund policy in plain words', 'text', 6, 1], ['l9', 'Making a refund, step by step', 'video', 11, 0], ['l10', 'Refunds over $500', 'text', 4, 0], ['l11', 'Quiz: refund or not?', 'quiz', 10, 0]] },
+  { id: 's4', name: 'Your first week', lessons: [['l12', 'Sit with a colleague for a morning', 'task', 180, 0], ['l13', 'Final check', 'quiz', 15, 0]] }
+].map((s) => ({ ...s, lessons: s.lessons.map(([id, name, kind, min, live]) => ({ id, name, kind, min, live: !!live })) }));
+const mins = (n) => n >= 60 ? `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ''}` : `${n} min`;
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const sum = (list) => list.reduce((n, l) => n + l.min, 0);
+const guess = (name) => /^(quiz|test|final|check)\b/i.test(name) ? 'quiz' : /^(video|watch)\b/i.test(name) ? 'video' : /^(task|assignment|practise|practice)\b/i.test(name) ? 'task' : 'text';
+// Put a lesson in another place. at = its new index in that section
+function moveLesson(course, id, to, at) { const from = course.find((s) => s.lessons.some((l) => l.id === id)), i = from.lessons.findIndex((l) => l.id === id), [l] = from.lessons.splice(i, 1), s = course.find((x) => x.id === to); if (from === s && at > i) at--; s.lessons.splice(Math.max(0, Math.min(at, s.lessons.length)), 0, l); return s; }
+// One step up or down, over the edge of a section
+function stepLesson(course, id, by) { const n = course.findIndex((s) => s.lessons.some((l) => l.id === id)), i = course[n].lessons.findIndex((l) => l.id === id), z = i + by; if (z >= 0 && z < course[n].lessons.length) return moveLesson(course, id, course[n].id, by > 0 ? z + 1 : z); const s = course[n + by]; return s ? moveLesson(course, id, s.id, by > 0 ? 0 : s.lessons.length) : null; }
+// Drag by the handle. Rows: [data-l]. Sections: [data-s] around them. done(id, section, index)
+function draggable(root, label, done) {
+  root.addEventListener('pointerdown', (e) => {
+    const grip = e.target.closest('.grip'); if (!grip || e.button) return; const row = grip.closest('[data-l]'); if (!row) return; e.preventDefault(); grip.focus();
+    const x0 = e.clientX, y0 = e.clientY; let live = false, line, ghost, to = null, raf = 0, y = y0, x = x0;
+    const start = () => { live = true; row.classList.add('is-drag'); line = Object.assign(document.createElement('div'), { className: 'dropline' }); ghost = Object.assign(document.createElement('div'), { className: 'ghost', textContent: label(row.dataset.l) }); document.body.append(line, ghost); document.body.style.userSelect = 'none'; loop(); };
+    const place = () => {
+      ghost.style.left = `${Math.min(x + 12, innerWidth - 200)}px`; ghost.style.top = `${y + 8}px`; let best = null;
+      for (const s of $$('[data-s]', root)) { const rows = $$('[data-l]', s).filter((r) => r.offsetParent), box = s.getBoundingClientRect();
+        if (!rows.length) { best = near(best, Math.abs(box.bottom - 8 - y), s.dataset.s, 0, box.bottom - 8, box); continue; }
+        rows.forEach((r, i) => { const b = r.getBoundingClientRect(); best = near(best, Math.abs(b.top - y), s.dataset.s, i, b.top, b); if (i === rows.length - 1) best = near(best, Math.abs(b.bottom - y), s.dataset.s, i + 1, b.bottom, b); }); }
+      to = best; if (to) Object.assign(line.style, { top: `${to.y - 1}px`, left: `${to.b.left}px`, width: `${to.b.width}px` });
+    };
+    const near = (best, d, s, i, yy, b) => !best || d < best.d ? { d, s, i, y: yy, b } : best;
+    const loop = () => { const by = y < 60 ? -8 : y > innerHeight - 60 ? 8 : 0; if (by) scrollBy(0, by); place(); raf = requestAnimationFrame(loop); };
+    const move = (ev) => { x = ev.clientX; y = ev.clientY; if (!live && Math.hypot(x - x0, y - y0) > 4) start(); };
+    const end = (ev) => { off(); if (live && ev.type === 'pointerup' && to) done(row.dataset.l, to.s, to.i); };
+    const esc_ = (ev) => { if (ev.key === 'Escape') { to = null; off(); } };
+    const off = () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', esc_, true); line?.remove(); ghost?.remove(); row.classList.remove('is-drag'); document.body.style.userSelect = ''; };
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', esc_, true);
+  });
+}
+const RULE = { now: 'At once', days: 'Days after start', date: 'On a date', after: 'After the one before' }, DAYS = 42, PACE = 6;
+let S, mode, start, at, dirty;
+const D = (iso) => ui.date.fromIso(iso), diff = (a, b) => Math.round((D(a) - D(b)) / 864e5);
+const dt = (iso) => { const d = D(iso); return `${d.toLocaleDateString('en-AU', { weekday: 'short' })} ${d.getDate()} ${d.toLocaleDateString('en-AU', { month: 'short' }).slice(0, 3)}`; };
+const plus = (iso, n) => ui.date.iso(ui.date.addDays(D(iso), n)), first = () => mode === 'group' ? start : '2026-12-28';
+// Day a section opens: 1 = the first day. guess = depends on how fast somebody is
+function days() { let end = 0; return S.map((s, i) => { let d = 1, guess = false; if (s.r === 'days') d = 1 + s.n; if (s.r === 'date') d = 1 + diff(s.d, first()); if (s.r === 'after') { d = end + 1; guess = true; } d = Math.max(1, d); end = Math.max(end, d - 1) + PACE; return { d, guess }; }); }
+function trouble(s, i, o) {
+  if (!i && s.r === 'after') return 'There is no section before this one.';
+  if (s.r === 'date' && mode === 'own') return 'Everybody gets this on the same date. Somebody who starts later finds it open on the first day.';
+  if (s.r === 'date' && diff(s.d, start) < 0) return 'This date is before the start, so it is open from the first day.';
+  if (i && o[i].d < o[i - 1].d) return `Opens before “${S[i - 1].name}”. Learners can skip ahead.`; return '';
+}
+const label = (n) => mode === 'group' ? dt(plus(start, n - 1)) : `day ${n}`;
+function rows() {
+  const ax = mode === 'group' ? [1, 15, 29].map((n) => [n, dt(plus(start, n - 1)).replace(/^\w+ /, '')]) : [1, 8, 15, 22, 29, 36].map((n) => [n, n === 1 ? 'Day 1' : n]);
+  $('#rows').innerHTML = `<div class="rw is-head"><span>Section</span><span>Opens</span><span></span><span class="lanebox"><span class="axis" style="display:block">${ax.map(([n, t]) => `<span style="left:${(n - 1) / DAYS * 100}%">${t}</span>`).join('')}</span></span></div>${S.map((s, i) => `<div class="rw" data-i="${i}"><div class="nm"><b>${esc(s.name)}</b><br><span class="ui-small ui-muted">${plural(s.lessons.length, 'lesson')}, ${mins(sum(s.lessons))}</span></div><span class="ui-select"><select data-r aria-label="When ${esc(s.name)} opens">${Object.entries(RULE).filter(([k]) => i || k !== 'after').map(([k, t]) => `<option value="${k}" ${k === s.r ? 'selected' : ''}>${t}</option>`).join('')}</select></span><div data-val>${val(s, i)}</div><div class="lanebox"><div class="lane" role="img"></div></div><p class="msg" hidden></p></div>`).join('')}`;
+  marks();
+}
+function val(s, i) { return s.r === 'days' ? `<div class="ui-control"><input class="ui-input ui-input--num" inputmode="numeric" data-n value="${s.n}" aria-label="Days after start for ${esc(s.name)}"><span class="ui-control__affix">days</span></div>` : s.r === 'date' ? `<div class="ui-control" data-ui-date data-dbox><input class="ui-input" data-value="${s.d}" data-min="2026-12-28" aria-label="Date for ${esc(s.name)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div>` : ''; }
+function marks() {
+  const o = days();
+  $$('.rw[data-i]').forEach((el, i) => { const { d, guess } = o[i], left = Math.min(100, (d - 1) / DAYS * 100), lane = el.querySelector('.lane'), m = trouble(S[i], i, o), p = el.querySelector('.msg'); lane.innerHTML = `<span class="bar${guess ? ' is-guess' : ''}" style="left:${left}%"></span><span class="cut" style="left:${(at - 1) / DAYS * 100}%"></span>`; lane.setAttribute('aria-label', d > DAYS ? `Opens after six weeks, ${label(d)}` : `Opens ${guess ? 'about ' : ''}${label(d)}`); p.hidden = !m; p.innerHTML = m ? `${ui.icon('alert', 'sm')}<span>${esc(m)}</span>` : ''; });
+  $('#when').textContent = mode === 'group' ? `${dt(plus(start, at - 1))}, day ${at}` : `day ${at}`; $('#day').setAttribute('aria-valuetext', label(at));
+  $('#pace').textContent = S.some((s) => s.r === 'after') ? `Striped: for somebody who needs ${PACE} days for a section` : '';
+  $('#see').innerHTML = S.map((s, i) => { const { d, guess } = o[i], open = d <= at, why = s.r === 'after' ? `Finish “${S[i - 1]?.name}” to open this` : s.r === 'date' ? `Opens on ${dt(s.d)}` : mode === 'group' ? `Opens on ${dt(plus(start, d - 1))}` : `Opens in ${plural(d - at, 'day')}`; return `<li class="${open ? '' : 'is-shut'}">${ui.icon(open ? 'check-circle' : 'lock', 'sm')}<span class="grow"><b>${esc(s.name)}</b><br><span class="ui-small">${open ? plural(s.lessons.length, 'lesson') + (guess ? `, if “${S[i - 1].name}” is finished` : '') : esc(why)}</span></span></li>`; }).join('');
+}
+const touch = () => { dirty = true; $('#save').disabled = false; $('#save').textContent = 'Save schedule'; };
+document.addEventListener('change', (e) => { if (!('r' in e.target.dataset)) return; const el = e.target.closest('.rw'), i = +el.dataset.i, s = S[i], o = days(); s.r = e.target.value; if (s.r === 'days') s.n = Math.max(0, o[i].d - 1); if (s.r === 'date') s.d = plus(first(), o[i].d - 1); const v = el.querySelector('[data-val]'); v.innerHTML = val(s, i); ui.enhance(v); touch(); marks(); });
+document.addEventListener('input', (e) => { if ('n' in e.target.dataset) { S[+e.target.closest('.rw').dataset.i].n = Math.max(0, parseInt(e.target.value) || 0); touch(); marks(); } if (e.target.id === 'day') { at = +e.target.value; marks(); } });
+document.addEventListener('ui:change', (e) => { if (e.target.closest?.('#mode')) { mode = e.detail.value; $('#sf').hidden = mode === 'own'; touch(); rows(); } if (e.target.id === 'startbox' && e.detail.value) { start = e.detail.value; touch(); rows(); } if (e.target.matches?.('[data-dbox]') && e.detail.value) { S[+e.target.closest('.rw').dataset.i].d = e.detail.value; touch(); marks(); } });
+$('#save').addEventListener('click', () => { const n = 14; $('#save').disabled = true; $('#save').textContent = 'Saved'; ui.toast(`Saved. ${n} learners have started; nothing they already opened closes again.`, { kind: 'good' }); });
+document.addEventListener('ui:state', () => { const R = { default: [['now'], ['days', 7], ['after'], ['days', 28]], 'one-start-date': [['now'], ['date', 0, '2027-01-18'], ['date', 0, '2027-01-25'], ['after']], 'dates-that-clash': [['now'], ['days', 14], ['days', 7], ['date', 0, '2027-02-01']], 'everything-open': [['now'], ['now'], ['now'], ['now']] }[ui.state] ?? [];
+  S = COURSE().map((s, i) => ({ ...s, r: R[i][0], n: R[i][1] ?? 7, d: R[i][2] ?? '2027-01-18' })); mode = ui.state === 'one-start-date' ? 'group' : 'own'; start = '2027-01-11'; at = 15; $('#sf').hidden = mode === 'own'; $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); rows(); });
+</script>
+</body>
+</html>

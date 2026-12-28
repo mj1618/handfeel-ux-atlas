@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key and value rows</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 680px; margin: 0 auto; padding: 32px 24px 40px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .kv { display: grid; gap: 8px; }
+  .kv__head, .kv__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) var(--h-lg); gap: 0 8px; align-items: start; }
+  .kv__head { font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .kv__row .ui-input { font-family: var(--font-mono); font-size: var(--fs-13); }
+  .kv__row .ui-error { margin: 4px 0 4px; grid-column: 1 / -1; }
+  .kv__row .ui-error[hidden] { display: none; }
+  .kv__del { width: var(--h-lg); height: var(--h-lg); }
+  .foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .nothing { margin: 0; padding: 32px 16px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); text-align: center; color: var(--text-muted); }
+  .nothing b { display: block; color: var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) {
+    .kv__head { display: none; }
+    .kv__row { grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .kv__row .ui-input { font-size: var(--fs-16); }
+    .kv__row > :nth-child(2) { grid-area: 2 / 1; } .kv__row > .kv__del { grid-area: 1 / 2; width: 44px; height: 44px; }
+  }
+  .find { margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="ui-heading" style="margin-bottom:12px"><h2>Website variables</h2></div>
+<form id="form" novalidate>
+  <div class="ui-control find" id="findbox" hidden><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find a name or value" aria-label="Find a name or value"></div>
+  <div class="kv" id="table"><div class="kv__head" aria-hidden="true"><span>Name</span><span>Value</span></div><div class="kv" id="list"></div></div>
+  <p class="nothing" id="none" hidden><b>No variables yet</b>Add one, or paste a whole list into the first name.</p>
+  <button class="ui-btn" type="button" id="add" style="margin-top:12px"><i data-ui-icon="plus"></i>Add variable</button>
+  <div class="foot"><button class="ui-btn ui-btn--primary">Save</button><p id="msg" role="status"></p></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const SAVED = [['STORE_NAME', 'Bellbird Trading'], ['SUPPORT_EMAIL', 'help@bellbird.example'], ['CURRENCY', 'AUD'], ['LOW_STOCK_AT', '5'], ['ORDER_PREFIX', 'BB-']];
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const $ = id => document.getElementById(id);
+let was = SAVED;
+/* each row is made once and never drawn again, so the cursor and undo survive */
+const list = $('list');
+function addRow(k = '', v = '', before = null) {
+  const r = document.createElement('div'); r.className = 'kv__row'; r.setAttribute('role', 'group');
+  r.innerHTML = '<input class="ui-input" data-k aria-label="Name" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="NAME"><input class="ui-input" data-v aria-label="Value" autocomplete="off" spellcheck="false" placeholder="Value"><button class="ui-btn ui-btn--ghost ui-btn--icon kv__del" type="button">' + ui.icon('x', 'sm') + '</button><p class="ui-error" hidden></p>';
+  r.children[0].value = k; r.children[1].value = v; list.insertBefore(r, before); label(r); return r;
+}
+const label = r => { const k = r.children[0].value.trim() || 'empty row'; r.children[2].setAttribute('aria-label', 'Remove ' + k); r.setAttribute('aria-label', k); };
+const rows = () => [...list.children];
+const read = () => rows().map(r => [r.children[0].value.trim(), r.children[1].value]).filter(([k, v]) => k || v);
+function problem(r) {
+  const k = r.children[0].value.trim(), v = r.children[1].value;
+  if (!k) return v ? 'Give this value a name' : '';
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(k)) return /^[0-9]/.test(k) ? 'Start the name with a letter' : 'Use only letters, numbers and _ in the name';
+  const twin = rows().findIndex(o => o !== r && o.children[0].value.trim() === k);
+  return twin > -1 && twin < rows().indexOf(r) ? k + ' is already in row ' + (twin + 1) : '';
+}
+function check(r) {
+  const text = problem(r), p = r.children[3], bad = text ? (r.children[0]) : null;
+  const flip = p.hidden === !!text; p.hidden = !text; p.innerHTML = text ? ui.icon('alert', 'sm') + '<span>' + ui.escape(text) + '</span>' : '';
+  r.children[0].toggleAttribute('aria-invalid', false); if (bad) bad.setAttribute('aria-invalid', 'true');
+  p.id = p.id || 'e' + Math.random().toString(36).slice(2); r.children[0].setAttribute('aria-describedby', p.id); if (flip) changed(); return !text;
+}
+function diff(now, was) {
+  const a = new Map(now), b = new Map(was); let add = 0, chg = 0, del = 0;
+  a.forEach((v, k) => { if (!b.has(k)) add++; else if (b.get(k) !== v) chg++; }); b.forEach((v, k) => { if (!a.has(k)) del++; });
+  return [add && add + ' added', chg && chg + ' changed', del && del + ' removed'].filter(Boolean).join(', ');
+}
+/* NAME=value, NAME: value, quotes and "export" are understood */
+function pair(line) { const m = line.match(/^\s*(?:export\s+)?([^=:\s]+)\s*[=:]\s*(.*)$/); return m && [m[1].replace(/^["']|["']$/g, ''), m[2].trim().replace(/^(["'])(.*)\1,?$/, '$2')]; }
+list.addEventListener('input', e => { const r = e.target.closest('.kv__row'); label(r); if (!r.children[3].hidden) check(r); changed(); });
+list.addEventListener('focusout', e => { const r = e.target.closest('.kv__row'); if (r && !r.contains(e.relatedTarget)) check(r); });
+list.addEventListener('keydown', e => {
+  const r = e.target.closest('.kv__row'), k = r.children[0], v = r.children[1];
+  if (e.key === 'Enter' && e.target.matches('input') && !e.isComposing) {
+    e.preventDefault();
+    if (e.target === k) return v.focus();
+    (r.nextElementSibling || addRow()).children[0].focus(); changed();
+  }
+  if (e.key === 'Backspace' && !k.value && !v.value) { e.preventDefault(); const to = r.previousElementSibling || r.nextElementSibling; r.remove(); changed(); (to ? to.children[1] : $('add')).focus(); }
+});
+list.addEventListener('paste', e => {
+  const r = e.target.closest('.kv__row'), text = e.clipboardData.getData('text'); if (!r || e.target !== r.children[0]) return;
+  const got = text.split(/\r?\n/).filter(l => l.trim() && !l.trim().startsWith('#')).map(pair).filter(Boolean); if (!got.length) return;
+  e.preventDefault(); const before = read(); let last = r, n = 0, up = 0;
+  got.forEach(([a, b]) => {
+    const old = rows().find(o => o !== r && o.children[0].value.trim() === a);
+    if (old) { old.children[1].value = b; up++; return; }
+    if (!last.children[0].value && !last.children[1].value) { last.children[0].value = a; last.children[1].value = b; label(last); } else last = addRow(a, b, last.nextElementSibling);
+    n++;
+  });
+  if (r.isConnected && !r.children[0].value && !r.children[1].value && rows().length > 1) r.remove();
+  changed(); (last.isConnected ? last : list.lastElementChild).children[1].focus();
+  ui.toast([n && plural(n, 'variable') + ' added', up && up + ' updated'].filter(Boolean).join(', '), { action: 'Undo', onAction() { load(before); } });
+});
+list.addEventListener('click', e => {
+  const b = e.target.closest('.kv__del'); if (!b) return;
+  const r = b.closest('.kv__row'), next = r.nextElementSibling, k = r.children[0].value.trim(), blank = !k && !r.children[1].value;
+  const to = next || r.previousElementSibling; r.remove(); changed(); (to ? to.children[2] : $('add')).focus();
+  if (!blank) ui.toast((k || 'Row') + ' removed', { action: 'Undo', onAction() { list.insertBefore(r, next && next.isConnected ? next : null); changed(); r.children[1].focus(); } });
+});
+const load = pairs => { list.replaceChildren(); pairs.forEach(([k, v]) => addRow(k, v)); changed(); };
+function changed() {
+  const n = rows().length; $('none').hidden = n > 0; $('table').hidden = !n; $('findbox').hidden = n < 12;
+  const bad = rows().filter(r => !r.children[3].hidden).length, d = diff(read(), was);
+  $('msg').textContent = bad ? plural(bad, 'row') + ' to fix' : d ? d + ', not saved' : '';
+}
+$('add').onclick = () => { $('find').value = ''; filter(); addRow().children[0].focus(); changed(); };
+$('form').onsubmit = e => {
+  e.preventDefault(); const bad = rows().filter(r => !check(r));
+  if (bad.length) { $('msg').textContent = plural(bad.length, 'row') + ' to fix'; $('find').value = ''; filter(); return bad[0].children[0].focus(); }
+  rows().forEach(r => { if (!r.children[0].value && !r.children[1].value) r.remove(); });
+  const d = diff(read(), was); was = read(); changed(); $('msg').textContent = d ? 'Saved: ' + d : 'Nothing was changed';
+};
+const filter = () => rows().forEach(r => { r.hidden = !ui.matches(r.children[0].value + ' ' + r.children[1].value, $('find').value); r.style.display = r.hidden ? 'none' : ''; });
+$('find').oninput = filter;
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  if (s === 'empty') { was = []; return load([]); }
+  if (s === 'many') { was = [...SAVED]; for (const p of ['CHECKOUT', 'EMAIL', 'SHIPPING', 'SEARCH', 'TAX', 'RETURNS']) for (const [a, b] of [['ENABLED', 'true'], ['TIMEOUT_SECONDS', '30'], ['OWNER', 'web-team'], ['PAGE_URL', 'https://bellbird.example/' + p.toLowerCase() + '/a-rather-long-address-that-does-not-fit-in-one-line']]) was.push([p + '_' + a, b]); return load(was); }
+  load(SAVED);
+  if (s === 'errors') { addRow('CURRENCY', 'NZD'); addRow('return days', '30'); addRow('', 'info@bellbird.example'); rows().forEach(check); changed(); }
+});
+</script>
+</body>
+</html>

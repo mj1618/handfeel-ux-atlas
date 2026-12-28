@@ -92,6 +92,7 @@ Figures become three rows: the figure at the left (34 px, 138 px wide), what it 
 - [Before and after comparison](https://mj1618.github.io/handfeel-ui-library/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
 - [Mission and impact page](https://mj1618.github.io/handfeel-ui-library/index/types/about-pages/mission-and-impact-page.md) in About pages: One aim on top, then yearly figures against goals, each with how it was counted.
 - [Featured customer story](https://mj1618.github.io/handfeel-ui-library/index/types/proof-sections/one-story.md) in Testimonials and social proof: One customer: the result, their quote, and what it looked like before and after.
+- Alternative to [Text with key figures beside it](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-figures.md) in Long text sections on marketing pages: Two or three large results stand beside the text that explains them.
 
 ## Tested by agents, not by people
 

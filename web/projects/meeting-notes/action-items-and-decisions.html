@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action items and decisions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+.plain { list-style: none; padding: 0; }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 32px; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-segment { justify-self: start; }
+@media (max-width: 639px) { .ui-pagehead__actions:has(.ui-btn + .ui-btn) { flex-basis: 100%; } .ui-pagehead__title { flex-basis: 60%; } }
+.dec { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 8px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.dec .ui-icon { margin-top: 1px; color: var(--text-muted); } .dec .ui-btn .ui-icon { margin: 0; }
+.dec .ui-btn { margin: -4px 0; }
+.ai { display: grid; grid-template-columns: 28px minmax(0, 1fr) 190px 132px 118px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); min-height: 56px; }
+.ai__x { border: 0; background: none; font: inherit; color: inherit; text-align: left; padding: 6px 8px; margin-left: -8px; border-radius: var(--r-md); cursor: text; overflow-wrap: anywhere; }
+.ai__x:hover { background: var(--wash-1); }
+.ai .ui-btn { justify-content: flex-start; min-width: 0; } .ai .ui-btn span { overflow: hidden; text-overflow: ellipsis; }
+.ai__s { font-size: var(--fs-13); color: var(--text-muted); text-align: right; }
+.ai.is-done .ai__x { text-decoration: line-through; color: var(--text-muted); }
+.addrow { display: flex; gap: 8px; padding-top: 12px; } .addrow .ui-input { flex: 1; min-width: 0; }
+@media (max-width: 719px) {
+  .ai { grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 12px 0; }
+  .ai__x { grid-column: 2 / -1; min-height: 40px; } .ai > .who { grid-column: 2; } .ai__s { grid-column: 2 / -1; text-align: left; }
+  .foot { position: sticky; bottom: 0; z-index: 3; background: var(--bg); margin-inline: -16px; padding: 12px 16px; border-top: 1px solid var(--line); margin-top: 24px; }
+}
+@media (min-width: 720px) { .foot { display: none; } }
+@media (max-width: 719px) { #acts { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:920px;margin-inline:auto">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Meetings</a></li><li aria-current="page">28 December</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Customer portal, weekly</h1></div>
+    <div class="ui-pagehead__actions" id="acts"><button class="ui-btn ui-btn--primary" data-send></button></div>
+    <div class="ui-pagehead__lead meta"><span>Mon 28 Dec, 42 minutes</span><span>Priya, Malik, Ailsa and Tomás</span></div>
+  </header>
+  <section class="part" aria-labelledby="h1"><div class="ui-heading"><h2 id="h1">Decided</h2></div><div id="decs"></div></section>
+  <section class="part" aria-labelledby="h2"><div class="ui-heading"><h2 id="h2">To do</h2><span class="ui-segment" role="group" aria-label="Whose" id="whose"><button aria-pressed="true" data-value="all">Everyone</button><button aria-pressed="false" data-value="mine">Mine</button></span></div><div id="todo"></div>
+  <form class="addrow" id="add"><input class="ui-input" id="new" autocomplete="off" aria-label="Add an action item" placeholder="Malik fix the export by fri"><button class="ui-btn">Add</button></form></section>
+  <div class="foot" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-send></button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="who" popover><div class="ui-menu__label">Who does it?</div><div id="wholist"></div></div>
+<div class="ui-popover ui-popover--sheet" id="when" popover aria-label="By when"><div class="ui-stack"><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" data-day="2026-12-31">Thursday</button><button class="ui-btn ui-btn--sm" data-day="2027-01-04">Next meeting, 4 Jan</button></div><div class="ui-cal" data-ui-calendar id="cal" data-min="2026-12-28"></div></div></div>
+<div class="ui-menu" id="decmenu" popover><button class="ui-menu__item" data-d="edit"><i data-ui-icon="edit"></i><span>Edit</span></button><button class="ui-menu__item" data-d="todo"><i data-ui-icon="user"></i><span>Make it an action item</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-d="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Everybody in the meeting
+const PEOPLE = {
+  pr: { name: 'Priya Raghunathan', first: 'Priya', ini: 'PR', c: 5 },
+  mo: { name: 'Malik Osei', first: 'Malik', ini: 'MO', c: 2 },
+  am: { name: 'Ailsa McKinnon', first: 'Ailsa', ini: 'AM', c: 1 },
+  th: { name: 'Tomás Herrera-Villanueva', first: 'Tomás', ini: 'TH', c: 3 }
+};
+const avatar = (id, size = 'sm') => PEOPLE[id] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id].c}" aria-hidden="true">${PEOPLE[id].ini}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const day = (iso) => { const d = ui.date.fromIso(iso); return `${d.toLocaleDateString('en-AU', { weekday: 'short' })} ${d.getDate()} ${d.toLocaleDateString('en-AU', { month: 'short' }).slice(0, 3)}`; };
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// A date typed without a year is the next one, never one that is over
+const ahead = (text) => { const d = ui.date.parse(text); return d && d < ui.date.today() && !/\d{4}/.test(text) ? ui.date.addMonths(d, 12) : d; };
+let decs, todo, whose = 'all', pick, tried = false, seq = 50;
+const ME = 'pr';
+const start = () => { decs = [[1, 'Launch on Tuesday 19 January. No second change.'], [2, 'The old portal stays open for reading until 31 March, then closes.'], [3, 'Phone support in business hours only for the first month.']].map(([id, x]) => ({ id, x })); todo = [[11, 'Tell the 12 pilot customers about the new date', 'pr', '2026-12-30'], [12, 'Send the changed price page to legal', 'am', '2027-01-05'], [13, 'Fix the invoice import for files over 500 rows, and name the row where it stops', 'mo', '2027-01-08'], [14, 'Get a quote for a second support phone line', 'th', '']].map(([id, x, who, due]) => ({ id, x, who, due })); };
+const ready = (t) => t.who && t.due && !t.sent;
+function draw() {
+  $('#decs').innerHTML = decs.length ? `<ul class="plain">${decs.map((d) => `<li class="dec">${ui.icon('check')}${d.edit ? field(d) : `<span class="grow">${esc(d.x)}</span>`}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="decmenu" data-ui-align="end" data-dec="${d.id}" aria-label="More for: ${esc(d.x.slice(0, 40))}">${ui.icon('more')}</button></li>`).join('')}</ul>` : '<p class="ui-muted">No decisions. That is worth knowing too, so it stays in what you send.</p>';
+  const list = todo.filter((t) => whose === 'all' || t.who === ME);
+  $('#todo').innerHTML = list.length ? `<ul class="plain">${list.map((t) => `<li class="ai${t.done ? ' is-done' : ''}" data-t="${t.id}"><input class="ui-check" type="checkbox" ${t.done ? 'checked' : ''} data-done aria-label="Done: ${esc(t.x)}">${t.edit ? field(t) : `<button class="ai__x" data-edit aria-label="Edit: ${esc(t.x)}">${esc(t.x)}</button>`}<button class="ui-btn ui-btn--ghost who" data-ui-menu="who" data-who aria-label="Who: ${PEOPLE[t.who]?.name ?? 'nobody yet'}">${avatar(t.who, 'xs')}<span>${PEOPLE[t.who]?.name ?? 'Choose who'}</span></button><button class="ui-btn ui-btn--ghost" data-ui-popover="when" data-when aria-label="By when: ${t.due ? day(t.due) : 'no date'}">${ui.icon('calendar', 'sm')}<span>${t.due ? day(t.due) : 'Set a date'}</span></button><span class="ai__s">${t.sent ? 'In task list' : tried && !ready(t) ? `<span class="ui-badge ui-badge--warn">${t.who ? 'Needs a date' : 'Needs a person'}</span>` : ''}</span></li>`).join('')}</ul>` : `<p class="ui-muted" style="padding:8px 0">${whose === 'mine' ? 'Nothing for you from this meeting.' : 'Nothing to do came out of this meeting.'}</p>`;
+  const n = todo.filter(ready).length, open = todo.filter((t) => !t.sent).length;
+  $$('[data-send]').forEach((b) => { b.textContent = n ? `Send ${n} to task list` : open ? 'Send to task list' : todo.length ? 'All in task list' : 'Send to task list'; b.disabled = !open; });
+}
+const field = (o) => `<input class="ui-input ui-input--sm" data-text="${o.id}" value="${esc(o.x)}" aria-label="Edit" style="min-width:0;${o.who !== undefined ? 'grid-column:auto/auto' : ''}">`;
+const find = (id) => [...decs, ...todo].find((x) => x.id === +id);
+function close(input, save) { const o = find(input.dataset.text); if (!o?.edit) return; o.edit = false; if (save && input.value.trim()) o.x = input.value.trim(); draw(); }
+function edit(o) { o.edit = true; draw(); const f = $(`[data-text="${o.id}"]`); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
+document.addEventListener('focusout', (e) => { if (e.target.dataset?.text) close(e.target, true); });
+document.addEventListener('keydown', (e) => { const id = e.target.dataset?.text; if (!id || !['Enter', 'Escape'].includes(e.key)) return; e.preventDefault(); close(e.target, e.key === 'Enter'); ($(`[data-t="${id}"] [data-edit]`) ?? $(`[data-dec="${id}"]`))?.focus(); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, t = todo.find((x) => x.id === +b.closest('[data-t]')?.dataset.t);
+  if ('edit' in d) return edit(t);
+  if ('who' in d) { pick = t; $('#wholist').innerHTML = Object.entries(PEOPLE).map(([k, p]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === t.who}" data-set="${k}">${avatar(k, 'xs')}<span>${esc(p.name)}</span></button>`).join(''); }
+  if (d.set) { pick.who = d.set; pick.sent = false; draw(); }
+  if ('when' in d) { pick = t; queueMicrotask(() => $('#cal').uiSet(t.due || '')); }
+  if (d.day) { pick.due = d.day; ui.hide($('#when')); draw(); $(`[data-t="${pick.id}"] [data-when]`)?.focus(); }
+  if (d.dec) pick = find(d.dec);
+  if (d.d === 'edit') setTimeout(() => edit(pick));
+  if (d.d === 'todo') { decs = decs.filter((x) => x !== pick); todo.push({ id: pick.id, x: pick.x.replace(/\.$/, ''), who: '', due: '' }); draw(); ui.toast('Moved to To do. It needs a person and a date.'); }
+  if (d.d === 'del') { const old = decs; decs = decs.filter((x) => x !== pick); draw(); ui.toast('Decision deleted', { action: 'Undo', onAction() { decs = old; draw(); } }); }
+  if ('send' in d) { const go = todo.filter(ready); tried = true; go.forEach((x) => x.sent = true); draw(); const rest = todo.filter((x) => !x.sent).length; if (go.length) ui.toast(`${go.length} sent to the task list${rest ? `. ${rest} still needs a person or a date` : ''}`, { kind: rest ? undefined : 'good', action: 'Undo', onAction() { go.forEach((x) => x.sent = false); tried = false; draw(); } }); else { const miss = todo.find((x) => !x.sent); $(`[data-t="${miss.id}"] [data-${miss.who ? 'when' : 'who'}]`)?.focus(); ui.say('Needs a person or a date first'); } }
+});
+document.addEventListener('ui:change', (e) => { if (e.target.closest?.('#whose')) { whose = e.detail.value; draw(); } if (e.target.id === 'cal') { pick.due = e.detail.value; ui.hide($('#when')); draw(); $(`[data-t="${pick.id}"] [data-when]`)?.focus(); } });
+document.addEventListener('change', (e) => { if ('done' in e.target.dataset) { const t = todo.find((x) => x.id === +e.target.closest('[data-t]').dataset.t); t.done = e.target.checked; e.target.closest('.ai').classList.toggle('is-done', t.done); } });
+$('#add').addEventListener('submit', (e) => { e.preventDefault(); let x = $('#new').value.trim(), who = '', due = ''; if (!x) return; const flat = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(), p = Object.entries(PEOPLE).find(([, q]) => flat(x).startsWith(`${flat(q.first)} `)); if (p) { who = p[0]; x = x.replace(/^\S+\s+(to |will )?/i, ''); } const m = x.match(/\s+by\s+([^,]+)$/i), d = m && ahead(m[1]); if (d) { due = ui.date.iso(d); x = x.slice(0, m.index); } if (whose === 'mine' && who !== ME) { whose = 'all'; $$('#whose button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'all')); } todo.push({ id: ++seq, x: x[0].toUpperCase() + x.slice(1), who, due }); $('#new').value = ''; draw(); ui.say('Added'); });
+document.addEventListener('ui:state', () => { start(); tried = false; if (ui.state === 'sent') { tried = true; todo.forEach((t) => { if (ready(t)) t.sent = true; }); } if (ui.state === 'nothing-decided') { decs = []; todo = []; } draw(); });
+</script>
+</body>
+</html>

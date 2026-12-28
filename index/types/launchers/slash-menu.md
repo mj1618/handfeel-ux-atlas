@@ -82,8 +82,8 @@ A bar at the bottom, "Insert", opens the same menu, because / is two taps away o
 - [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md) in Message composers: Type / to put in a ready answer, with the name, order and date already filled in.
 - [Searchable menu](https://mj1618.github.io/handfeel-ui-library/index/types/menus/with-search-inside.md) in Menus: A search field on top of the menu. Type a few letters, press Enter.
 - Alternative to [Prompt with attached context](https://mj1618.github.io/handfeel-ui-library/index/types/prompt-boxes/choose-what-it-reads.md) in Prompt boxes: Type @ to add customers, reports or files to the question, and see how much still fits.
+- Alternative to [Emoji autocomplete (:colon:)](https://mj1618.github.io/handfeel-ui-library/index/types/emoji-icon-pickers/emoji-autocomplete.md) in Emoji and icon pickers: Type a colon and a few letters. Pick from the list at the text cursor with Enter.
 - Alternative to [Inline autocomplete](https://mj1618.github.io/handfeel-ui-library/index/types/writing-help/it-goes-on-for-you.md) in Writing and filling-in help: Grey words finish your sentence; Tab takes them, typing on ignores them.
-- Alternative to [Document-style form builder](https://mj1618.github.io/handfeel-ui-library/index/types/form-builders/document-style-builder.md) in Form and field builders: Write the form like a page of text; type / to turn a line into a question.
 
 ## Tested by agents, not by people
 

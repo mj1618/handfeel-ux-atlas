@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basalt pricing: containers by the second</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  :root {
+    /* A week of load as basalt columns. Rock is what you pay for; the drawn box above it is air. Lichen marks the tall ones. */
+    --void: #0d1213; --slab: #141b1c; --hair: #2a3536; --air: #7f9698; --say: #e6ece8; --quiet: #9fb0af;
+    --lichen: #d3dc6c; --lichen-2: #eef3a4; --moss: #5b7d5a; --wrong: #ff8d73;
+    --din: "DIN Alternate", Bahnschrift, "D-DIN", Barlow, "Roboto Condensed", "Liberation Sans Narrow", "Noto Sans", sans-serif;
+    --sans: "PT Sans", "Segoe UI", "Noto Sans", "Liberation Sans", sans-serif;
+    --edge: 40px;
+  }
+  html { scroll-behavior: smooth; background: var(--void); color-scheme: dark; }
+  body { margin: 0; background: var(--void); color: var(--say); font: 400 17px/27px var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3, p, ul, ol, dl, dt, dd, figure, blockquote { margin: 0; padding: 0; } ul, ol { list-style: none; } a { color: inherit; } p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--lichen); outline-offset: 4px; }
+  .wrap { width: min(1360px, 100% - 2 * var(--edge)); margin-inline: auto; }
+  h1, h2, h3, .n { font-family: var(--din); font-weight: 700; font-stretch: semi-condensed; } h1, h2 { letter-spacing: -.025em; text-wrap: balance; }
+  h1 { font-size: clamp(42px, 5.05vw, 78px); line-height: 1; } h1 span { color: var(--air); }
+  h2 { font-size: clamp(36px, 4.7vw, 68px); line-height: .98; } h3 { font-size: 23px; line-height: 28px; letter-spacing: -.01em; }
+  .n { font-variant-numeric: tabular-nums; } .q { color: var(--quiet); }
+  .skip { position: absolute; left: 40px; top: -90px; z-index: 5; padding: 10px 16px; background: var(--lichen); color: var(--void); } .skip:focus { top: 10px; }
+
+  .top { display: flex; align-items: center; gap: 32px; min-height: 72px; font-size: 16px; }
+  .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--quiet); } .top a:hover, .foot a:hover { color: var(--say); }
+  .top .mark { gap: 12px; margin-right: auto; color: var(--say); font: 700 25px/1 var(--din); letter-spacing: -.01em; } .top nav { display: flex; gap: 32px; } .top nav a:last-child { color: var(--lichen); }
+
+  /* The rock */
+  .hero { position: relative; }
+  .say { padding-top: 14px; } .lead { color: var(--quiet); font-size: 17px; line-height: 25px; } .rock .lead { position: absolute; left: 14px; top: 35.5%; width: 27%; pointer-events: none; }
+  .rock { position: relative; margin-top: -2px; } .rock svg { display: block; width: 100%; overflow: visible; }
+  .rock text, .cut text { font: 400 13px/1 var(--sans); fill: var(--quiet); } .rock text.hi { fill: var(--say); paint-order: stroke; stroke: var(--void); stroke-width: 7px; } .full .lead { background: rgb(13 18 19 / .9); padding: 8px 12px; margin: -8px 0 0 -4px; }
+  .sky { fill: none; stroke: var(--air); stroke-width: 1.2; stroke-dasharray: 5 6; }
+  .col:hover path, .col.lit path { filter: brightness(1.45); }
+  .read { min-height: 28px; font-size: 15px; line-height: 22px; color: var(--quiet); margin-top: 2px; } .read b { color: var(--say); font-weight: 400; }
+  .desk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.9fr); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin-top: 6px; }
+  .dial { padding: 18px 28px 20px 0; } .dial + .dial { padding-left: 28px; border-left: 1px solid var(--hair); }
+  .dial label { display: block; font-size: 15px; line-height: 20px; color: var(--quiet); min-height: 20px; } .dial output { display: block; font: 700 30px/38px var(--din); font-variant-numeric: tabular-nums; } .dial output small { font: 400 15px/20px var(--sans); color: var(--quiet); margin-left: 5px; }
+  input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; height: 32px; margin: 4px 0 0; background: none; cursor: pointer; display: block; border-radius: 0; }
+  input[type=range]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--lichen) var(--p, 50%), #4b5b5c var(--p, 50%)); } input[type=range]::-moz-range-track { height: 2px; background: linear-gradient(90deg, var(--lichen) var(--p, 50%), #4b5b5c var(--p, 50%)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 26px; margin-top: -12px; border: 0; background: var(--lichen); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); } input[type=range]::-moz-range-thumb { width: 22px; height: 26px; border: 0; border-radius: 0; background: var(--lichen); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .bill { background: var(--slab); padding: 18px 28px 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; }
+  .bill .n { font-size: 54px; line-height: 54px; letter-spacing: -.03em; color: var(--lichen); } .bill .n small { font: 400 16px/20px var(--sans); color: var(--say); letter-spacing: 0; display: block; margin: 2px 0; } .bill p { font-size: 15px; line-height: 21px; color: var(--quiet); } .bill s { text-decoration-color: var(--air); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 6px 24px; border: 0; border-radius: 0; background: var(--lichen); color: #10150c; font: 700 18px/22px var(--din); letter-spacing: 0; cursor: pointer; text-decoration: none; } .btn:hover { background: var(--lichen-2); } .btn:active { background: #b6bf50; }
+
+  .part { padding-top: 144px; }
+  .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end; } .head p { color: var(--quiet); max-width: 46ch; }
+  table { width: 100%; border-collapse: collapse; margin-top: 52px; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 15px 0 15px 20px; border-bottom: 1px solid var(--hair); font-weight: 400; vertical-align: baseline; } th:first-child { text-align: left; padding-left: 0; }
+  thead th { font-size: 15px; line-height: 20px; color: var(--quiet); border-bottom-color: var(--air); } tbody th { font: 700 24px/30px var(--din); } tbody th span { font: 400 15px/22px var(--sans); color: var(--quiet); margin-left: 14px; } td { font: 700 20px/30px var(--din); } td.s { color: var(--lichen); } tbody tr:hover { background: var(--slab); }
+  .other { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; margin-top: 44px; } .other li { display: flex; gap: 20px; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--hair); } .other b { font: 700 18px/27px var(--din); white-space: nowrap; } .other .free { color: var(--lichen); }
+
+  .bills > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: end; padding: 48px 0 44px; border-bottom: 1px solid var(--hair); } .bills { margin-top: 16px; }
+  .bills svg { display: block; width: 100%; overflow: visible; } .bills h3 { font-size: 30px; line-height: 34px; } .bills p { color: var(--quiet); margin: 8px 0 20px; max-width: 42ch; }
+  .bills dl div { display: flex; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 28px; } .bills dl div:last-child { border-top: 1px solid var(--air); margin-top: 8px; padding-top: 10px; font: 700 28px/34px var(--din); } .bills dd { font-variant-numeric: tabular-nums; }
+
+  .cut { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: center; } .cut svg { display: block; width: 100%; overflow: visible; } .cut .t p { color: var(--quiet); margin-top: 20px; } .cut .dial { padding: 24px 0 0; margin-top: 28px; border-top: 1px solid var(--hair); } .cut .dial output { font-size: 54px; line-height: 60px; } .cut .t p.res { min-height: 54px; margin-top: 12px; color: var(--say); }
+
+  .proof { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 72px; align-items: end; } .proof blockquote { font: 700 clamp(30px, 3.7vw, 54px)/1.06 var(--din); letter-spacing: -.02em; text-wrap: balance; } .proof .by { margin-top: 24px; color: var(--quiet); } .proof .err3 { border-left: 1px solid var(--air); padding-left: 28px; color: var(--quiet); } .proof .err3 b { display: block; font: 700 44px/48px var(--din); color: var(--say); margin-bottom: 8px; }
+  .ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: start; }
+  details { border-top: 1px solid var(--hair); } details:last-child { border-bottom: 1px solid var(--hair); } summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 66px; padding: 8px 0; font: 700 21px/27px var(--din); cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; } summary::after { content: ""; flex: none; width: 14px; height: 16px; background: var(--moss); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); } details[open] summary::after { background: var(--lichen); } details p { color: var(--quiet); padding: 0 48px 22px 0; max-width: 60ch; }
+
+  .end { margin-top: 144px; background: var(--slab); border-top: 1px solid var(--hair); overflow: clip; } .end .g { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 88px; padding: 104px 0 88px; align-items: start; } .end h2 { font-size: clamp(42px, 6vw, 88px); } .end .g > div > p { margin-top: 22px; color: var(--quiet); max-width: 40ch; } .end .est { color: var(--say) !important; }
+  form label, .f label { display: block; font-size: 16px; line-height: 22px; margin-bottom: 6px; } .f { margin-bottom: 18px; } .f input { box-sizing: border-box; width: 100%; height: 54px; padding: 0 14px; border: 1px solid var(--air); border-radius: 0; background: var(--void); color: var(--say); font: 400 17px/24px var(--sans); } .f input:focus-visible { outline: 2px solid var(--lichen); outline-offset: 0; } .f input[aria-invalid=true] { border-color: var(--wrong); box-shadow: 0 0 0 1px var(--wrong); } .err { color: var(--wrong); font-size: 16px; line-height: 22px; margin-top: 7px; } .err:empty { display: none; } form .btn { width: 100%; min-height: 58px; } .fine { margin-top: 12px; color: var(--quiet); font-size: 15px; line-height: 22px; }
+  .ok { border: 1px solid var(--lichen); padding: 28px; } .ok:focus { outline: 0; } .ok h3 { font-size: 34px; line-height: 38px; color: var(--lichen); } .ok p { margin-top: 10px; overflow-wrap: anywhere; } .ok pre { margin: 18px 0 8px; padding: 14px 16px; background: var(--void); font: 400 14px/24px ui-monospace, Menlo, "Cascadia Mono", Consolas, "Liberation Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; } .link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--lichen); font: 400 16px/24px var(--sans); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+  .foot { display: flex; flex-wrap: wrap; gap: 4px 32px; align-items: center; padding: 20px 0 32px; font-size: 15px; color: var(--quiet); } .foot a { display: inline-flex; min-height: 44px; align-items: center; } .foot span:first-child { margin-right: auto; } .edge svg { display: block; width: 100%; height: 74px; }
+
+  @media (min-width: 900px) and (max-width: 1159px) {
+    .rock { margin-top: 12px; display: flex; flex-direction: column; } .rock .lead { position: static; width: auto; order: -1; margin: 0 0 26px; padding: 0; background: none; } .rock text { font-size: 16px; }
+    .bill { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-inline: 22px; }
+  }
+  @media (max-width: 899px) {
+    :root { --edge: 20px; } .top { min-height: 60px; } .top nav { gap: 20px; } .top nav a:nth-child(2), .top nav a:nth-child(3) { display: none; }
+    .rock { margin-top: 14px; display: flex; flex-direction: column; } .rock .lead { position: static; width: auto; order: -1; margin-bottom: 26px; } .rock text { font-size: 44px; } .rock .far { display: none; }
+    .desk { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; } .dial { padding: 14px 16px 12px 0; } .dial + .dial { padding-left: 16px; } .dial:nth-child(3) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--hair); padding: 14px 0 12px; } .bill { grid-column: 1 / -1; margin-inline: -20px; padding: 20px; grid-template-columns: minmax(0, 1fr); gap: 14px; }  input[type=range] { height: 44px; }
+    .part { padding-top: 88px; } .head, .bills > li, .cut, .proof, .ask, .end .g { grid-template-columns: minmax(0, 1fr); gap: 28px; } .bills > li { padding: 36px 0; } .bills svg, .cut > svg { order: -1; } .other { grid-template-columns: minmax(0, 1fr); margin-top: 24px; } details p { padding-right: 0; }
+    table, tbody, tr, th, td { display: block; } thead { display: none; } table { margin-top: 28px; } tbody tr { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--hair); } tbody th { grid-column: 1 / -1; border: 0; padding: 0; } td { border: 0; padding: 0; text-align: left; font-size: 18px; line-height: 24px; } td::before { content: attr(data-l); display: block; font: 400 14px/20px var(--sans); color: var(--quiet); }
+    .end { margin-top: 88px; } .end .g { padding: 64px 0 48px; } .foot span:first-child { width: 100%; } .btn { width: 100%; box-sizing: border-box; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .rise .col { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 6ms); } @keyframes rise { from { transform: translateY(26px); opacity: 0; } } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to the price calculator</a>
+<header class="hero wrap" id="hero">
+  <div class="top"><a class="mark" href="#hero"><svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M7 5l6-3.4L19 5v5l-6 3.4L7 10z" fill="#d3dc6c"/><path d="M0 12.500l6-3.400 6 3.400v12L6 28l-6-3.500z" fill="#5b7d5a"/><path d="M14 12.500l6-3.400 6 3.400v12L20 28l-6-3.500z" fill="#3a5350"/></svg>Basalt</a>
+    <nav aria-label="Page"><a href="#rates">Rates</a><a href="#bills">Real bills</a><a href="#limit">Spending limit</a><a href="#ask">Questions</a><a href="#start">Start</a></nav></div>
+  <div class="say"><div><h1>Pay for the rock. <span>Not for the air above it.</span></h1></div></div>
+  <figure class="rock"><svg id="rock" class="rise" role="img" aria-labelledby="rock-t"></svg><p class="lead">Basalt bills containers by the second. The columns are one week of your bill. The dotted box is a fixed server.</p><figcaption class="read" id="read"></figcaption></figure>
+  <div class="desk" id="desk">
+    <div class="dial"><label for="peak">Containers, busiest hour</label><output for="peak" id="peak-o"></output><input type="range" id="peak" min="2" max="60" value="24"></div>
+    <div class="dial"><label for="low">Containers, quietest hour</label><output for="low" id="low-o"></output><input type="range" id="low" min="0" max="20" value="2"></div>
+    <div class="dial"><label for="gb">Traffic out in a month</label><output for="gb" id="gb-o"></output><input type="range" id="gb" min="0" max="5000" step="100" value="600"></div>
+    <div class="bill"><div><span class="n" id="total"></span><p id="versus"></p></div><a class="btn" href="#start" data-start>Start with $20 free</a></div>
+  </div>
+</header>
+<div id="live" class="ui-sr" role="status"></div>
+
+<main>
+<section class="part wrap" id="rates">
+  <div class="head"><h2>Every rate, to the last decimal.</h2><p>No plans and no seats. A container that is off costs nothing. One that runs for 41 seconds costs 41 seconds.</p></div>
+  <table><thead><tr><th scope="col">Container</th><th scope="col">A second</th><th scope="col">An hour</th><th scope="col">Never off, a month</th></tr></thead><tbody id="sizes"></tbody></table>
+  <ul class="other"><li><span>Traffic out, first 100 GB</span><b class="free">Free</b></li><li><span>Traffic out after that</span><b>$0.04 a GB</b></li><li><span>Traffic in, and between your containers</span><b class="free">Free</b></li><li><span>Disk that stays</span><b>$0.12 a GB a month</b></li><li><span>Builds</span><b class="free">Free</b></li><li><span>Logs, kept 14 days</span><b class="free">Free</b></li><li><span>People in your team</span><b class="free">Free, all of them</b></li><li><span>Support from an engineer</span><b class="free">Free</b></li></ul>
+</section>
+
+<section class="part wrap" id="bills"><h2>Three real weeks.</h2><ul class="bills" id="bill-list"></ul></section>
+
+<section class="part wrap cut" id="limit">
+  <svg id="cut" role="img" aria-labelledby="cut-t"></svg>
+  <div class="t"><h2>Set a ceiling. We stop there.</h2><p>A spending limit is a flat plane. Whatever would rise through it does not start, and you get an email before it happens.</p>
+    <div class="dial"><label for="cap">Most you want to pay in a month</label><output for="cap" id="cap-o"></output><input type="range" id="cap" min="40" max="260" step="5" value="180"></div><p class="res" id="cap-r"></p></div>
+</section>
+
+<section class="part wrap proof"><div><blockquote>“Our sale lasts nine hours a year. We used to rent for it all twelve months.”</blockquote><p class="by">Ines Okafor, lead engineer at Harrow and Pine, 61 containers at the peak and 3 on a Tuesday</p></div>
+  <div class="err3"><b class="n">$318.40</b>is what we gave back in November, to 212 accounts, for 41 slow seconds on the ninth. Nobody had to ask.</div></section>
+
+<section class="part wrap ask" id="ask"><h2>Before you trust a meter</h2><div>
+  <details open><summary>What happens when the $20 is used up?</summary><p>Your containers stop and we write to you. Nothing is charged until you add a card yourself.</p></details>
+  <details><summary>Could a traffic spike cost me thousands?</summary><p>Not with a ceiling. Every new project starts with one at $50 a month. You raise it when you want to.</p></details>
+  <details><summary>When does the meter start and stop?</summary><p>It starts when your container answers its first health check and stops when you or our scaler turn it off. Starting up is free.</p></details>
+  <details><summary>Is there a discount for a fixed load?</summary><p>Yes. Whatever has run without a break for 30 days gets 25% cheaper on day 31, with no contract.</p></details>
+  <details><summary>Which currency and tax?</summary><p>US dollars, before tax. You can pay by card, or by invoice from $500 a month.</p></details></div></section>
+</main>
+
+<footer class="end" id="start"><div class="wrap">
+  <div class="g"><div><h2>Put something on it.</h2><p>Twenty dollars runs one small container for 25 days, or a hundred of them for six hours.</p><p class="est" id="est"></p></div>
+    <div><form id="join" novalidate><div class="f"><label for="mail">Work email</label><input id="mail" type="email" autocomplete="email" aria-describedby="mail-e"><p class="err" id="mail-e"></p></div><div class="f"><label for="proj">Project name</label><input id="proj" autocomplete="off" spellcheck="false" aria-describedby="proj-e"><p class="err" id="proj-e"></p></div><button class="btn">Start with $20 free</button><p class="fine">No card. The project starts with a $50 ceiling.</p></form><div class="ok" id="ok" tabindex="-1" hidden></div></div></div>
+  </div><div class="edge" aria-hidden="true"><svg id="edge" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1600 74"></svg></div>
+  <div class="wrap foot"><span>Basalt Compute, Melbourne and Tallinn</span><a href="#rates">Rates</a><a href="#ask">Questions</a><span>All systems running</span></div></footer>
+
+<script>
+const $ = (id) => document.getElementById(id), RATE = .000009, HOUR = RATE * 3600, MONTH = 52 / 12, DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const usd = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/* ---- Load: 7 days of 24 hours, 0 to 1 ---- */
+const bump = (h, c, w) => Math.exp(-((h - c) ** 2) / (2 * w * w)), noise = (h, d) => { const x = Math.sin(h * 12.9 + d * 78.2) * 43758.5; return x - Math.floor(x); };
+const shapes = {
+  web: (h, d) => (.78 * bump(h, 12.5, 2.9) + .72 * bump(h, 19.5, 1.9) + .05) * [.86, .9, .94, 1, .92, .62, .55][d] * (.86 + .2 * noise(h, d)),
+  night: (h, d) => (h >= 1 && h < 5 ? .82 + .18 * noise(h, d) : 0),
+  sale: (h, d) => .06 + .06 * bump(h, 14, 4) + (d === 4 ? .95 * bump(h, 14, 3.4) : 0) + (d === 5 ? .2 * bump(h, 13, 3) : 0),
+  steady: (h, d) => .5 + .5 * bump(h, 14, 5) * (d > 4 ? .3 : 1)
+};
+function week(kind, lo, hi) { const v = DAYS.map((_, d) => Array.from({ length: 24 }, (_, h) => shapes[kind](h, d))), f = v.flat(), a = Math.min(...f), b = Math.max(...f); return v.map((r) => r.map((x) => Math.round(lo + (hi - lo) * (x - a) / (b - a)))); }
+const run = (w) => w.flat().reduce((a, b) => a + b, 0);
+
+/* ---- Hexagonal columns, seen from above and in front ---- */
+const mix = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const top3 = (t) => t < .5 ? mix('#39504f', '#7c9a64', t * 2) : mix('#7c9a64', '#e2ea7c', t * 2 - 1);
+function rock(el, w, o) {
+  const W = o.width, K = o.k || .5, s = W / (Math.sqrt(3) * (24 + 3)), hw = s * Math.sqrt(3) / 2, H = o.height, max = o.max, X = (h, d) => hw + h * 2 * hw + (6 - d) * hw, depth = 6 * 1.5 * s * K, B = H - s * K - (o.foot || 6), Y = (d) => B - (6 - d) * 1.5 * s * K, up = (n) => n / max * o.rise, r = (n) => n.toFixed(1);
+  /* the far row is Monday; the near row is Sunday */
+  const cx = (h, d) => hw + h * 2 * hw + (6 - d) * hw * o.skew;
+  let out = '', i = 0;
+  const pt = (h, d, dx, dy, n) => `${r(cx(h, d) + dx)} ${r(Y(d) + dy - up(n))}`;
+  const P = o.peak, q = s * K, lx = -hw, rx = hw;
+  const A = [cx(0, 0) + lx, Y(0) - q / 2], C2 = [cx(23, 0) + rx, Y(0) - q / 2], D = [cx(23, 6) + rx, Y(6) + q / 2], F = [cx(0, 6) + lx, Y(6) + q / 2], u = up(P);
+  const L = (a, b) => `M${r(a[0])} ${r(a[1])}L${r(b[0])} ${r(b[1])}`, U = (p) => [p[0], p[1] - u];
+  if (P) out += `<path class="sky" d="${o.labels ? '' : L(A, U(A))}${L(C2, U(C2))}${L(U(A), U(C2))}${L(A, C2)}" opacity=".6"/>`;
+  for (let d = 0; d < 7; d++) for (let h = 0; h < 24; h++) {
+    const full = w[d][h], n = o.cap == null ? full : Math.min(full, o.cap), t = n / max, c = top3(t), left = mix('#0b1011', c, .2 + .22 * t), right = mix('#0b1011', c, .4 + .22 * t), v = up(n), x = cx(h, d), y = Y(d), G = `${x.toFixed(1)}`;
+    const topP = `M${r(x)} ${r(y - q - v)}L${r(x + hw)} ${r(y - q / 2 - v)}V${r(y + q / 2 - v)}L${r(x)} ${r(y + q - v)}L${r(x - hw)} ${r(y + q / 2 - v)}V${r(y - q / 2 - v)}Z`;
+    out += `<g class="col" data-h="${h}" data-d="${d}" style="--i:${h + d * 2}">` + (n ? `<path d="M${r(x - hw)} ${r(y + q / 2 - v)}L${r(x)} ${r(y + q - v)}V${r(y + q)}L${r(x - hw)} ${r(y + q / 2)}Z" fill="${left}"/><path d="M${r(x)} ${r(y + q - v)}L${r(x + hw)} ${r(y + q / 2 - v)}V${r(y + q / 2)}L${r(x)} ${r(y + q)}Z" fill="${right}"/>` : '') + `<path d="${topP}" fill="${n ? c : '#11191a'}" stroke="${n ? '#0b1011' : '#26393a'}" stroke-width=".8"/></g>`;
+    if (o.cap != null && full > o.cap) { const g = up(full - n); out += `<path d="M${r(x)} ${r(y - q - v - g)}L${r(x + hw)} ${r(y - q / 2 - v - g)}V${r(y + q / 2 - v)}M${r(x - hw)} ${r(y + q / 2 - v)}V${r(y - q / 2 - v - g)}L${r(x)} ${r(y - q - v - g)}" fill="none" stroke="#ff8d73" stroke-width="1" stroke-dasharray="3 3" opacity=".75"/>`; }
+  }
+  if (P) out += `<path class="sky" d="${L(F, U(F))}${L(D, U(D))}${L(U(F), U(D))}${L(U(A), U(F))}${L(U(C2), U(D))}"/>`;
+  if (o.plane != null) { const k = up(o.plane), Z = [A, C2, D, F].map((p) => `${r(p[0])} ${r(p[1] - k)}`); out += `<path d="M${Z.join('L')}Z" fill="#d3dc6c" fill-opacity=".09" stroke="#d3dc6c" stroke-width="1.6"/>`; }
+  if (o.labels) { for (const h of [0, 6, 12, 18]) out += `<text x="${r(cx(h, 6) - hw)}" y="${H + (o.big ? 46 : 22)}">${['Midnight', '6 am', 'Noon', '6 pm'][h / 6]}</text>`;
+    out += `<text class="far" x="${r(cx(23, 0) + hw + 10)}" y="${r(Y(0) + 4)}">Mon</text><text class="far" x="${r(cx(23, 6) + hw + 10)}" y="${r(Y(6) + 6)}">Sun</text>`;
+    if (P) out += `<text class="hi" x="${r(A[0] + (o.big ? 0 : 44))}" y="${r(U(A)[1] - (o.big ? 22 : 12))}">Fixed server, sized for the peak</text>`; }
+  el.setAttribute('viewBox', `0 ${o.labels && o.big ? -24 : 0} ${W} ${H + (o.labels ? o.big ? 86 : 34 : 4)}`); el.innerHTML = `<title id="${el.id}-t">${o.title}</title>` + out;
+}
+
+/* ---- The calculator ---- */
+let W0, bill = 0; const big = matchMedia('(max-width: 899px)'); big.addEventListener('change', () => calc());
+function calc(say) {
+  const peak = +$('peak').value; let low = +$('low').value; if (low > peak) { low = peak; $('low').value = low; }
+  const gb = +$('gb').value; W0 = week('web', low, peak); const c = run(W0) * HOUR * MONTH, t = Math.max(0, gb - 100) * .04, fixed = peak * 168 * HOUR * MONTH + t; bill = c + t;
+  $('peak-o').innerHTML = peak; $('low-o').innerHTML = low; $('gb-o').innerHTML = gb.toLocaleString('en-US') + '<small>GB</small>';
+  for (const i of ['peak', 'low', 'gb']) { const e = $(i); e.style.setProperty('--p', (e.value - e.min) / (e.max - e.min) * 100 + '%'); }
+  $('total').innerHTML = usd(bill) + '<small>a month</small>'; const air = Math.round((1 - bill / fixed) * 100);
+  $('versus').innerHTML = air > 0 ? `<s>${usd(fixed)}</s> for the full box. ${air}% of it is air.` : 'Your load is flat, so there is no air. A fixed server costs the same.';
+  $('est').textContent = `With the load you set above, your month would be about ${usd(bill)}.`;
+  rock($('rock'), W0, { width: 1200, height: big.matches ? 640 : 400, rise: big.matches ? 470 : 250, k: .42, big: big.matches, max: peak, peak, skew: .62, labels: true, title: `A week of load as columns, ${low} to ${peak} containers. About ${usd(bill)} a month.` });
+  $('rock').parentNode.classList.toggle('full', !big.matches && low / peak > .28); if (say) $('live').textContent = `${usd(bill)} a month`; point(3, 12);
+}
+function point(d, h) { document.querySelectorAll('#rock .lit').forEach((e) => e.classList.remove('lit')); const g = document.querySelector(`#rock .col[data-d="${d}"][data-h="${h}"]`); if (g) g.classList.add('lit'); const n = W0[d][h]; $('read').innerHTML = `<b>${DAYS[d]}, ${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}:</b> ${n} container${n === 1 ? '' : 's'} running, ${usd(n * HOUR)} for the hour`; }
+for (const i of ['peak', 'low', 'gb']) { $(i).addEventListener('input', () => { $('rock').classList.remove('rise'); calc(); }); $(i).addEventListener('change', () => calc(true)); }
+$('rock').addEventListener('pointermove', (e) => { const g = e.target.closest('.col'); if (g) point(+g.dataset.d, +g.dataset.h); }); $('rock').addEventListener('click', (e) => { const g = e.target.closest('.col'); if (g) point(+g.dataset.d, +g.dataset.h); });
+calc();
+
+$('sizes').innerHTML = [['Pebble', 'half a CPU, 512 MB', .0000045], ['Small', '1 CPU, 2 GB', RATE], ['Medium', '2 CPU, 4 GB', RATE * 2], ['Large', '4 CPU, 8 GB', RATE * 4], ['Slab', '16 CPU, 32 GB', RATE * 16]].map(([n, t, r]) => `<tr><th scope="row">${n}<span>${t}</span></th><td class="s" data-l="A second">$${r.toFixed(7)}</td><td data-l="An hour">$${(r * 3600).toFixed(4)}</td><td data-l="Never off, a month">${usd(r * 3600 * 168 * MONTH)}</td></tr>`).join('');
+
+const cases = [['A nightly report', 'A freight company adds up its day while everybody sleeps. Four hours, then nothing.', 'night', 0, 14, 0], ['A shop on sale day', 'Three containers all week, and sixty-one on Friday when the emails go out.', 'sale', 3, 61, 900], ['A clinic booking system', 'Busy in office hours, never quite off. This one gets the steady discount.', 'steady', 4, 9, 80]];
+$('bill-list').innerHTML = cases.map(([n, t, k, a, b, g], i) => { const w = week(k, a, b), c = run(w) * HOUR * MONTH, tr = Math.max(0, g - 100) * .04, st = i === 2 ? 4 * 168 * HOUR * MONTH * .25 : 0; return `<li><div><h3>${n}</h3><p>${t}</p><dl><div><dt>${Math.round(run(w) * MONTH).toLocaleString('en-US')} container hours</dt><dd>${usd(c)}</dd></div><div><dt>Traffic, ${g} GB</dt><dd>${tr ? usd(tr) : 'Free'}</dd></div>${st ? `<div><dt>Steady discount</dt><dd>−${usd(st)}</dd></div>` : ''}<div><dt>A month</dt><dd>${usd(c + tr - st)}</dd></div></dl></div><svg id="c${i}" role="img" aria-labelledby="c${i}-t"></svg></li>`; }).join('');
+cases.forEach(([n, , k, a, b], i) => rock($('c' + i), week(k, a, b), { width: 720, height: 300, rise: [130, 200, 170][i], max: b, peak: b, skew: .62, title: `${n}: ${a} to ${b} containers through the week` }));
+
+const CW = week('web', 3, 26);
+function cap(say) { const v = +$('cap').value, e = $('cap'), cost = (l) => CW.flat().reduce((a, n) => a + Math.min(n, l), 0) * HOUR * MONTH; let l = 0; while (l < 26 && cost(l + 1) <= v) l++; const cut = CW.flat().filter((n) => n > l).length;
+  $('cap-o').innerHTML = `$${v}`; e.style.setProperty('--p', (v - e.min) / (e.max - e.min) * 100 + '%'); $('cap-r').textContent = cut ? `The ceiling sits at ${l} containers. You would touch it in ${cut} of 168 hours a week.` : `This load costs ${usd(cost(26))}, so it never reaches the ceiling.`;
+  rock($('cut'), CW, { width: 760, height: 380, rise: 250, max: 26, cap: l, plane: l, skew: .62, title: 'Columns cut off flat at the spending limit' }); if (say) $('live').textContent = $('cap-r').textContent; }
+$('cap').addEventListener('input', () => cap()); $('cap').addEventListener('change', () => cap(true)); cap();
+$('edge').innerHTML = Array.from({ length: 64 }, (_, i) => { const h = 14 + 46 * Math.abs(Math.sin(i * .37) * .6 + noise(i, 3) * .4); return `<path d="M${i * 25} ${74 - h}l12.500-7 12.500 7v${h}h-25z" fill="${mix('#141b1c', '#5b7d5a', h / 74 * .55)}" stroke="#141b1c"/>`; }).join('');
+
+/* ---- Start ---- */
+const fail = (i, t) => { $(i + '-e').textContent = t; $(i).setAttribute('aria-invalid', !!t); return !t; };
+for (const i of ['mail', 'proj']) $(i).addEventListener('input', () => fail(i, ''));
+function check() { const m = $('mail').value.trim(), p = $('proj').value.trim();
+  const a = fail('mail', /^\S+@\S+\.\S{2,}$/.test(m) ? '' : m ? 'That address is not complete. It should look like name@company.com.' : 'Enter your work email. We send the key there.'), b = fail('proj', /^[a-z0-9-]{3,30}$/.test(p) ? '' : p ? 'Use 3 to 30 small letters, numbers and dashes, such as shop-api.' : 'Name the project, for example shop-api.'); return a ? b ? null : 'proj' : 'mail'; }
+function done(focus) { $('join').hidden = true; $('ok').hidden = false; $('ok').innerHTML = `<h3>${ui.escape($('proj').value.trim())} is ready.</h3><p>The key went to ${ui.escape($('mail').value.trim())}. You have $20.00 and a ceiling of $50 a month.</p><pre>basalt login\nbasalt up ${ui.escape($('proj').value.trim())}</pre><button class="link" type="button" id="undo">Change the details</button>`; $('undo').onclick = () => { $('ok').hidden = true; $('join').hidden = false; $('mail').focus(); }; if (focus) { $('ok').focus(); $('live').textContent = 'Your project is ready.'; } }
+$('join').addEventListener('submit', (e) => { e.preventDefault(); const bad = check(); bad ? $(bad).focus() : done(true); });
+document.querySelectorAll('[data-start]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); $('start').scrollIntoView(); ($('join').hidden ? $('ok') : $('mail')).focus({ preventScroll: true }); }));
+const go = (id) => requestAnimationFrame(() => $(id).scrollIntoView({ behavior: 'instant' }));
+if (ui.state === 'error') { $('mail').value = 'ines@harrow'; $('proj').value = 'Shop API'; check(); go('start'); }
+if (ui.state === 'started') { $('mail').value = 'ines@example.com'; $('proj').value = 'shop-api'; done(false); go('start'); }
+if (ui.state === 'flat-load') { $('peak').value = 12; $('low').value = 12; calc(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic review requests</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every option of this type */
+h1, h2, h3, p, ul, blockquote { margin: 0; } h1:focus, h2:focus, h3:focus { outline: 0; }
+  .wrap { width: 100%; max-width: 1120px; margin-inline: auto; padding: var(--sp-6) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-5); align-content: start; } .wrap > * { min-width: 0; }
+  .top { display: grid; gap: 4px; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.01em; text-wrap: balance; } .top p { color: var(--text-muted); text-wrap: pretty; }
+  h2 { font-size: var(--fs-16); }
+  .stars { display: inline-flex; gap: 1px; vertical-align: -3px; } .stars svg { width: 16px; height: 16px; fill: color-mix(in oklab, var(--text) 18%, transparent); } .stars svg.on { fill: var(--text); } .stars--lg svg { width: 20px; height: 20px; }
+  .rv { display: grid; gap: 8px; min-width: 0; } .rv__head { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; } .rv__head span.at { color: var(--text-muted); font-size: var(--fs-13); } .rv__text { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; overflow-wrap: anywhere; max-width: 66ch; }
+  .ans { display: grid; gap: 4px; padding: 12px var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .ans p { text-wrap: pretty; overflow-wrap: anywhere; } .ans small { color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-4) var(--sp-4) 88px; } .top h1 { font-size: 22px; line-height: 28px; } .ui-btn:not(.ui-control *) { min-height: 44px; } }
+
+/* This option */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-10); align-items: start; } .cols > * { min-width: 0; } .set { display: grid; gap: var(--sp-6); } .set section { display: grid; gap: 12px; } .set section + section { border-top: 1px solid var(--line); padding-top: var(--sp-5); }
+  .sent { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .sent .ui-stepper { width: 128px; } .sent .ui-select { width: auto; } .side { display: grid; gap: var(--sp-5); position: sticky; top: var(--sp-5); } .mail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .mail__h { padding: 12px var(--sp-4); border-bottom: 1px solid var(--line); display: grid; gap: 2px; font-size: var(--fs-13); } .mail__b { padding: var(--sp-5) var(--sp-4); display: grid; gap: 12px; } .mail__b .stars svg { width: 32px; height: 32px; } .out { list-style: none; padding: 0; } .out li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 0; border-top: 1px solid var(--line); } .out small { color: var(--text-muted); font-size: var(--fs-13); text-align: right; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .side { position: static; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1 id="h" tabindex="-1">Review requests</h1><p>After a stay, every guest gets one message that asks for a review.</p></header>
+  <div class="cols"><form class="set" id="f" data-ui-dirty="bar">
+    <section><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>Ask guests for a review</span></label></section>
+    <section id="s1"><h2>When</h2><div class="sent"><span>Send</span><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One day fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="days" type="number" min="0" max="30" value="2" aria-label="Days after check-out"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One day more"><i data-ui-icon="plus sm"></i></button></div><span>days after check-out, at</span><span class="ui-select"><select id="at" aria-label="Time"><option>10:00 am</option><option>1:00 pm</option><option>6:00 pm</option></select></span></div>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="again" checked><span>Remind once after 5 days, if there is no review</span></label><p class="ui-small ui-muted" id="ex"></p></section>
+    <section id="s2"><h2>Wait or leave out</h2><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" checked data-r="open"><span class="ui-choice__text"><span>Wait while a problem is open</span><span class="ui-small ui-muted">Asked 2 days after it is solved</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" checked data-r="again"><span class="ui-choice__text"><span>Leave out guests asked in the last 90 days</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" checked data-r="cancel"><span class="ui-choice__text"><span>Leave out cancelled stays</span></span></label></div><p class="ui-small ui-muted">You cannot choose to ask only happy guests. Review sites forbid it.</p></section>
+    <section id="s3"><h2>Message</h2><div class="ui-field"><label class="ui-label" for="sub">Subject</label><input class="ui-input" id="sub" value="How was your stay, {name}?"></div><div class="ui-field"><label class="ui-label" for="txt">Text</label><textarea class="ui-textarea" id="txt" rows="3">Thank you for staying in {apartment}. Would you tell others how it was? It takes a minute.</textarea><p class="ui-help">{name} and {apartment} are filled in for each guest.</p></div></section>
+    <div class="ui-savebar" id="bar" hidden><p>Not saved yet</p><button class="ui-btn" type="reset">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div></form>
+    <div class="side"><section class="ui-stack ui-stack--sm" aria-labelledby="p1"><h2 id="p1">What Hye-jin gets</h2><div class="mail"><div class="mail__h"><b id="msub"></b><span class="ui-muted">Harbour Lane Apartments, <span id="mat"></span></span></div><div class="mail__b"><p id="mtxt"></p><p id="mst"></p><p class="ui-small ui-muted">Do not want these? One press and we stop asking.</p></div></div><div><button class="ui-btn ui-btn--sm" type="button" id="test">Send me a test</button></div></section>
+      <section class="ui-stack ui-stack--sm" aria-labelledby="p2" aria-live="polite"><h2 id="p2"></h2><ul class="out" id="out"></ul></section></div></div>
+</main>
+<script>
+/* ---- The same in every option of this type ---- */
+/* Harbour Lane Apartments, four holiday apartments. Guests review a stay. Monday 28 December, 10:25 am. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const { icon, escape: esc } = ui;
+const stars = (n, size = '') => `<span class="stars ${size && 'stars--' + size}" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map((i) => `<svg viewBox="0 0 20 20" class="${i <= n ? 'on' : ''}" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>`).join('')}</span>`;
+/* guest, stars, apartment, stayed, written, text, what the booking says */
+const REVIEWS = {
+  grant: ['Grant Bellamy', 2, 'Apartment 3', '19 to 21 December', 'Yesterday', 'The heating did not work on the first night and nobody answered the phone until 9 am. The bed was good and the view is lovely, but we were cold.', [['19 Dec, 9:40 pm', 'Two missed calls from Grant'], ['20 Dec, 9:05 am', 'Heating repaired: a valve was stuck'], ['20 Dec, 11:30 am', 'One night refunded, $185.00']], '#5521', '$370.00'],
+  chidi: ['Chidinma Okonkwo-Hargreaves', 1, 'Apartment 1', '12 to 14 December', 'Saturday', 'Mould in the bathroom and the owner shouted at us. Do not book. Stay at Bayview Suites instead.', [['All of 2026', 'No booking under this name or email'], ['12 to 14 Dec', 'Apartment 1 was empty, being painted']], 'None', 'None'],
+  aroha: ['Aroha Tamihana', 3, 'Apartment 2', '16 to 20 December', 'Friday', 'Clean and quiet. The parking space is much too narrow for our car, so we paid for the street.', [['15 Dec, 4:10 pm', 'Asked if a van fits. We said “it should”']], '#5508', '$740.00'],
+  tom: ['Tomasz Wierzbicki', 4, 'Apartment 4', '18 to 22 December', 'Thursday', 'Great kitchen. The Wi-Fi dropped a few times in the evening.', [['19 Dec, 8:15 pm', 'Router restarted from here']], '#5517', '$796.00'],
+  hyejin: ['Hye-jin Park', 5, 'Apartment 2', '20 to 23 December', 'Thursday', 'The best stay of our trip. Imogen even lent us a pram.', [['20 Dec', 'Pram lent for three days']], '#5519', '$555.00'],
+  nadia: ['Nadia Haddad', 5, 'Apartment 1', '21 to 24 December', 'Friday', '', [], '#5523', '$555.00'] };
+const G = (k) => { const [name, n, apt, stay, at, text, facts, no, paid] = REVIEWS[k]; return { k, name, first: name.split(' ')[0], n, apt, stay, at, text, facts, no, paid }; };
+
+/* ---- This option ---- */
+const LAST = [['Grant Bellamy', 'open', 'Heating refund still open'], ['Aroha Tamihana', 'again', 'Asked on 4 November'], ['Malik Osei', 'again', 'Asked on 12 October'], ['Bea Stanhope', 'cancel', 'Cancelled']];
+const day = (n) => { const d = new Date(Date.UTC(2026, 11, 23 + n)); return new Intl.DateTimeFormat('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d); };
+const fill = (t) => t.replaceAll('{name}', 'Hye-jin').replaceAll('{apartment}', 'Apartment 2'); $('#mst').innerHTML = stars(0);
+function show() { const on = $('#on').checked, n = Math.min(30, Math.max(0, +$('#days').value || 0)), at = $('#at').value; ['s1', 's2', 's3'].forEach((s) => { $('#' + s).inert = !on; $('#' + s).style.color = on ? '' : 'var(--text-muted)'; });
+  $('#ex').textContent = `Hye-jin left on Wednesday 23 December. She is asked on ${day(n)}${$('#again').checked ? `, and reminded on ${day(n + 5)}` : ''}.`; $('#mat').textContent = `${day(n)}, ${at}`; $('#msub').textContent = fill($('#sub').value) || 'No subject'; $('#mtxt').textContent = fill($('#txt').value);
+  const out = LAST.filter(([, r]) => $(`[data-r="${r}"]`).checked); $('#p2').textContent = on ? `December: ${28 - out.length} of 28 guests asked` : 'Nobody is asked at the moment'; $('#out').innerHTML = on ? out.map(([w, r, y]) => `<li><span>${w}</span><small>${r === 'open' ? 'Waits: ' + y.toLowerCase() : y}</small></li>`).join('') : ''; }
+$('#f').addEventListener('input', show); $('#f').addEventListener('change', show); $('#f').addEventListener('click', () => queueMicrotask(show)); $('#f').addEventListener('reset', () => setTimeout(show));
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); if (!$('#sub').value.trim()) { $('#sub').focus(); ui.toast('Write a subject first', { kind: 'warn' }); return; } $$('input,textarea', $('#f')).forEach((i) => { i.defaultValue = i.value; if (i.type === 'checkbox') i.defaultChecked = i.checked; }); $$('option', $('#f')).forEach((o) => { o.defaultSelected = o.selected; }); ui.toast('Saved. Applies to guests who leave from today.'); });
+$('#test').onclick = () => ui.toast('Test sent to imogen@harbourlane.example');
+if (ui.state === 'off') { $('#on').checked = false; $('#on').defaultChecked = false; } if (ui.state === 'later') { $('#days').value = 7; $('#days').defaultValue = 7; $('#again').checked = $('#again').defaultChecked = false; } show();
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trestle prices: the first three chairs are free</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* One table runs through the page. Ink line, flat colour printed a little off the line. */
+  :root {
+    color-scheme: light;
+    --ink: #17352d; --wall: #cfe4ee; --floor: #f8c8b3; --paper: #fffefa; --wood: #f2b544; --red: #c23a22; --leaf: #2f8062; --rose: #ef8f7c; --night: #17352d;
+    --slab: "American Typewriter", "Rockwell Nova", Rockwell, "Bookman Old Style", "URW Bookman", "Roboto Slab", "DejaVu Serif", Georgia, serif;
+    --sans: "Gill Sans", "Gill Sans Nova", "Gill Sans MT", Lato, Carlito, Candara, "Noto Sans", sans-serif;
+    --edge: clamp(20px, 5vw, 84px);
+  }
+  html { scroll-behavior: smooth; background: var(--night); overflow-x: clip; }
+  body { margin: 0; background: var(--wall); color: var(--ink); font: 400 20px/30px var(--sans); word-spacing: .05em; overflow-x: clip; overflow-wrap: break-word; }
+  h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; } ul { list-style: none; }
+  h1, h2, h3, .price { font-family: var(--slab); font-weight: 700; letter-spacing: -.045em; text-wrap: balance; } p { text-wrap: pretty; }
+  h2 { font-size: clamp(38px, 5.2vw, 76px); line-height: 1; } h2:focus, h3:focus { outline: 0; }
+  a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+  .hide { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .skip { position: absolute; left: 12px; top: -80px; background: var(--ink); color: #fff; padding: 12px 18px; z-index: 9; } .skip:focus { top: 12px; }
+  svg { display: block; overflow: visible; } svg .l { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } svg .o { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; } svg .c { fill: none; stroke-linecap: round; stroke-linejoin: round; } svg .k { fill: currentColor; }
+  svg text { font-family: var(--slab); font-weight: 700; fill: #17352d; text-anchor: middle; letter-spacing: -.03em; }
+  .go { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 26px; border: 0; border-radius: 9px 12px 8px 13px; background: var(--red); color: #fff; font: 700 21px/26px var(--slab); letter-spacing: -.03em; text-decoration: none; cursor: pointer; transition: transform .16s, background .16s; }
+  .go:hover { background: #a42d18; transform: rotate(-1deg) translateY(-2px); } .go:active { transform: translateY(1px); }
+
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 34px; padding: 18px var(--edge) 0; } header .name { margin-right: auto; display: flex; align-items: center; gap: 11px; font: 700 27px/1 var(--slab); letter-spacing: -.05em; text-decoration: none; padding: 8px 0; }
+  header .name svg { width: 46px; } nav { display: flex; flex-wrap: wrap; gap: 0 26px; } nav a { padding: 9px 0; text-decoration: none; } nav a:hover { text-decoration: underline; }
+
+  .open { position: relative; } .open .words { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: 20px 56px; padding: clamp(22px, 2.8vw, 44px) var(--edge) 0; position: relative; z-index: 2; }
+  h1 { font-size: clamp(47px, 7.1vw, 116px); line-height: .93; margin-bottom: 20px; } .lede { max-width: 33em; }
+  .bill { align-self: start; padding-top: 6px; } .bill .price { font-size: clamp(62px, 7.6vw, 122px); line-height: .85; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; } .bill .price small { font: 400 20px/26px var(--sans); letter-spacing: 0; }
+  .bill i { font-style: normal; margin-right: -.07em; }
+  .bill p { margin: 14px 0 18px; }
+  .hall { display: grid; grid-template-columns: 1fr 1fr; position: relative; margin-top: clamp(8px, 1.4vw, 26px); background: linear-gradient(var(--floor), var(--floor)) 0 100% / 100% 20% no-repeat; }
+  .bench { position: relative; } .bench svg { width: 100%; }
+  .seats { position: absolute; inset: 14% 0 0; display: grid; grid-template-columns: repeat(4, 1fr); } .seats button { border: 0; background: none; padding: 0; cursor: pointer; border-radius: 16px; min-width: 0; -webkit-tap-highlight-color: transparent; } .seats button:focus-visible { outline-offset: -5px; }
+  .who { transition: opacity .12s; } .off { opacity: 0; } .plus { transition: opacity .15s; } .plus.no { opacity: 0; } .seats button:hover { background: rgb(255 255 255 / .22); }
+  @keyframes sit { 0% { transform: translateY(-46px); opacity: 0; } 45% { transform: translateY(7px); opacity: 1; } 72% { transform: translateY(-4px); } 100% { transform: none; } } .sit { animation: sit .5s cubic-bezier(.3, .7, .4, 1); }
+  @keyframes tail { 50% { transform: rotate(16deg); } } .tail { transform-box: fill-box; transform-origin: 0 100%; animation: tail 2.6s ease-in-out infinite; }
+  .tell { background: var(--floor); padding: 12px var(--edge) 30px; display: flex; flex-wrap: wrap; gap: 6px 40px; justify-content: space-between; border-bottom: 3px solid var(--ink); } .tell p { max-width: 46em; }
+
+  .plans { background: var(--paper); padding: clamp(60px, 8vw, 118px) 0 0; } .plans h2 { padding: 0 var(--edge); max-width: 15em; } .plans > p { padding: 18px var(--edge) 0; max-width: 40em; }
+  .three { display: grid; grid-template-columns: 24fr 58fr 36fr; grid-template-rows: auto 1fr; margin-top: 54px; } .three > div { display: grid; grid-template-rows: subgrid; grid-row: span 2; min-width: 0; }
+  .pic { display: flex; align-items: flex-end; padding: 0 clamp(10px, 1.6vw, 28px); border-bottom: 3px solid var(--ink); } .three > div:first-child .pic { padding-left: var(--edge); } .three > div:last-child .pic { padding-right: var(--edge); } .pic svg { width: 100%; }
+  .say { display: flex; flex-direction: column; align-items: flex-start; padding: 26px clamp(10px, 1.6vw, 28px) clamp(56px, 6vw, 88px); } .three > div:first-child .say { padding-left: var(--edge); } .three > div:last-child .say { padding-right: var(--edge); } .say h3 { font-size: 27px; line-height: 1.1; } .say .price { font-size: clamp(50px, 5.2vw, 82px); line-height: 1; margin: 10px 0 2px; } .say p { margin-top: 10px; max-width: 27em; } .say .pick { margin-top: auto; padding-top: 22px; } .pick a { font: 700 20px/28px var(--slab); letter-spacing: -.03em; color: var(--red); display: inline-block; padding: 8px 0; }
+
+  .same { background: var(--wall); padding: clamp(60px, 8vw, 116px) var(--edge); display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 104px); align-items: end; border-top: 3px solid var(--ink); } .same h2 { grid-column: 1 / -1; max-width: 12em; }
+  table { width: 100%; border-collapse: collapse; } th, td { text-align: left; vertical-align: top; padding: 13px 14px 13px 0; border-bottom: 1.5px solid var(--ink); font-weight: 400; } thead th { font: 700 20px/24px var(--slab); letter-spacing: -.03em; border-bottom-width: 3px; } tbody th { width: 31%; } td b { font-weight: 600; }
+  .extra { background: var(--paper); border: 3px solid var(--ink); padding: 24px 26px 26px; transform: rotate(1.4deg); box-shadow: 7px 7px 0 var(--rose); } .extra h3 { font-size: 27px; line-height: 1.12; margin-bottom: 14px; } .extra dl div { display: flex; justify-content: space-between; gap: 18px; padding: 8px 0; } .extra dd { font: 700 21px/30px var(--slab); letter-spacing: -.03em; white-space: nowrap; }
+
+  .talk { background: var(--paper); padding: clamp(60px, 8vw, 116px) 0 0; border-top: 3px solid var(--ink); display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 70px); align-items: end; overflow: clip; }
+  .talk .said { padding: 0 0 clamp(40px, 5vw, 72px) var(--edge); } .talk h2 { font: 400 20px/30px var(--sans); letter-spacing: 0; margin-bottom: 22px; } .talk blockquote { font: 700 clamp(33px, 4.4vw, 68px)/1.03 var(--slab); letter-spacing: -.05em; } .talk figure + figure { margin-top: 44px; } .talk figure + figure blockquote { font-size: clamp(23px, 2vw, 31px); line-height: 1.2; letter-spacing: -.035em; max-width: 21em; } .talk figcaption { margin-top: 14px; } .talk .face svg { width: 100%; overflow: hidden; }
+  .facts { grid-column: 1 / -1; padding: 24px var(--edge) 28px; background: var(--floor); border-top: 3px solid var(--ink); display: flex; flex-wrap: wrap; gap: 8px 56px; } .facts b { font: 700 24px/30px var(--slab); letter-spacing: -.03em; }
+
+  .ask { background: var(--wall); border-top: 3px solid var(--ink); padding: clamp(60px, 8vw, 116px) var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px clamp(30px, 6vw, 110px); } .ask svg { width: min(100%, 300px); margin-top: 40px; }
+  details { border-bottom: 1.5px solid var(--ink); } details:first-child { border-top: 3px solid var(--ink); } summary { list-style: none; display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; cursor: pointer; font: 700 22px/29px var(--slab); letter-spacing: -.035em; } summary::-webkit-details-marker { display: none; } summary::after { content: ""; flex: none; width: 15px; height: 15px; margin: 5px 5px 0 0; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform .2s; } details[open] summary::after { transform: translateY(8px) rotate(225deg); } details p { padding: 0 48px 22px 0; max-width: 38em; }
+
+  .start { background: linear-gradient(var(--floor), var(--floor)) 0 100% / 100% 88px no-repeat, var(--paper); border-top: 3px solid var(--ink); padding: clamp(60px, 7vw, 104px) var(--edge) 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 30px clamp(34px, 6vw, 100px); align-items: end; }
+  .start form, .start .done { padding-bottom: 128px; } .start h2 { margin-bottom: 26px; } .f { margin-bottom: 20px; } .f label { display: block; font: 700 20px/26px var(--slab); letter-spacing: -.03em; margin-bottom: 7px; } .f input { box-sizing: border-box; width: 100%; height: 58px; border: 2.5px solid var(--ink); border-radius: 8px 11px 7px 12px; background: #fff; color: var(--ink); font: 400 21px/1 var(--sans); padding: 0 16px; } .f input:focus { outline: 3px solid var(--red); outline-offset: 2px; } .f input[aria-invalid=true] { border-color: var(--red); background: #fff1ec; } .err { color: #a42d18; font-weight: 600; margin-top: 7px; } .err:empty { display: none; }
+  .count { display: grid; grid-template-columns: 58px 96px 58px minmax(0, 1fr); gap: 8px; align-items: center; } .count input { text-align: center; padding: 0 4px; font: 700 25px/1 var(--slab); appearance: textfield; -moz-appearance: textfield; } .count input::-webkit-inner-spin-button { display: none; } .count button { height: 58px; border: 2.5px solid var(--ink); border-radius: 10px; background: var(--wall); color: var(--ink); font: 700 28px/1 var(--slab); cursor: pointer; } .count button:hover { background: var(--wood); } .count output { padding-left: 12px; line-height: 25px; }
+  .start figure svg { width: 100%; margin-bottom: 22px; } .done p { margin-bottom: 18px; } .plain { border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: .22em; padding: 10px 0; cursor: pointer; }
+  .shake { animation: shake .4s; } @keyframes shake { 25% { transform: rotate(-2deg); } 60% { transform: rotate(1.5deg); } }
+
+  footer { background: var(--night); color: #dcebe4; padding: 20px 0 34px; overflow: clip; } footer .stack { width: 100%; min-width: 760px; } footer .last { display: flex; flex-wrap: wrap; gap: 10px 40px; justify-content: space-between; padding: 26px var(--edge) 0; } footer .last b { font: 700 25px/30px var(--slab); letter-spacing: -.04em; color: #fff; } footer :focus-visible { outline-color: #fff; }
+
+  @media (max-width: 900px) {
+    body { font-size: 19px; line-height: 28px; } nav { gap: 0 20px; } #hall .card text { font-size: 23px; } .open .words, .same, .ask, .start, .talk { grid-template-columns: minmax(0, 1fr); } .bill .price { font-size: 76px; } .bill .go { width: 100%; box-sizing: border-box; }
+    .hall { grid-template-columns: minmax(0, 1fr); background: none; } .bench { background: linear-gradient(var(--floor), var(--floor)) 0 100% / 100% 20% no-repeat; } .bench + .bench { border-top: 3px solid var(--ink); padding-top: 10px; }
+    .three { grid-template-columns: minmax(0, 1fr); margin-top: 34px; } .three > div:nth-child(n) .pic, .three > div:nth-child(n) .say { padding-left: var(--edge); padding-right: var(--edge); } .three .say { padding-bottom: 54px; } .three > div:nth-child(1) svg { width: 54%; } .three > div:nth-child(3) svg { width: 74%; }
+    .same table, .same tbody, .same tr, .same td, .same tbody th { display: block; width: auto; } .same thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } .same tr { padding: 14px 0; border-bottom: 1.5px solid var(--ink); } .same tr th { font-weight: 700; padding: 0 0 4px; border: 0; } .same td { border: 0; padding: 2px 0; display: grid; grid-template-columns: 128px minmax(0, 1fr); } .same td::before { content: attr(data-p); } .same .all td + td { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } .same .all td::before { content: "All three"; } .extra { padding: 20px; margin-right: 8px; }
+    .talk .said { padding: 0 var(--edge) 26px; } .ask svg { width: 210px; margin-top: 24px; } .start form, .start .done { padding-bottom: 10px; } .count { grid-template-columns: 58px 84px 58px; } .count output { grid-column: 1 / -1; padding: 0; } footer .stack { margin-left: -40px; }
+  }
+  @media (max-width: 560px) { header nav { width: 100%; justify-content: space-between; gap: 0 8px; } header nav a { font-size: clamp(16px, 4.7vw, 19px); } h1 { margin-bottom: 16px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#plans">Skip to the prices</a>
+<header>
+  <a class="name" href="#top"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M2 5h42v6H2z" fill="#f2b544" transform="translate(1 1)"/><path class="l" d="M2 5h42v6H2zM12 11 6 28M12 11l6 17M34 11l-6 17M34 11l6 17"/></svg>Trestle</a>
+  <nav aria-label="Main"><a href="#plans">Prices</a><a href="#same">What you get</a><a href="#ask">Questions</a><a href="#start">Start free</a></nav>
+</header>
+<main id="top">
+  <section class="open" aria-labelledby="h">
+    <div class="words">
+      <div><h1 id="h">The first three chairs are free.</h1><p class="lede">Trestle is one shared week for a small team: who is on what, who is away, what is due. After three people it is $6 a month for each chair. An empty chair costs nothing.</p></div>
+      <div class="bill"><p class="price" style="margin:0"><span><i>$</i><span id="sum">12</span></span> <small>a month</small></p><p id="why">5 at the table. 3 are free, 2 are $6.</p><a class="go" href="#start">Start with three, free</a></div>
+    </div>
+    <div class="hall" id="hall"></div>
+    <div class="tell"><p><b>Press a chair.</b> Someone sits down or gets up, and the price follows.</p><p>The cat is always free.</p></div>
+  </section>
+
+  <section class="plans" id="plans" aria-labelledby="p">
+    <h2 id="p">Three tables. Pick the one you fit around.</h2>
+    <p>You never have to choose in advance. Pull up the fourth chair and the kitchen table becomes the long one, from that day.</p>
+    <div class="three">
+      <div><div class="pic" id="pic1"></div><div class="say"><h3>Kitchen table</h3><p class="price">$0</p><p>Up to three people, for as long as you like. No card, no trial that runs out.</p><p class="pick"><a href="#start" data-n="3">Lay for three</a></p></div></div>
+      <div><div class="pic" id="pic2"></div><div class="say"><h3>Long table</h3><p class="price">$6 a chair</p><p>Each month, from the fourth person on. Eight people pay $30. Somebody leaves on the 10th, you stop paying for them on the 10th.</p><p class="pick"><a href="#start" data-n="8">Lay for eight</a></p></div></div>
+      <div><div class="pic" id="pic3"></div><div class="say"><h3>Village hall</h3><p class="price">$390</p><p>A month, however many come. It takes over by itself at 69 people, so a bill is never higher than this.</p><p class="pick"><a href="#start" data-n="80">Open the hall</a></p></div></div>
+    </div>
+  </section>
+
+  <section class="same" id="same" aria-labelledby="s">
+    <h2 id="s">Everybody eats the same dinner.</h2>
+    <table><caption class="hide">What each table includes</caption><thead><tr><th scope="col">On the table</th><th scope="col">Kitchen</th><th scope="col">Long</th><th scope="col">Hall</th></tr></thead><tbody>
+      <tr class="all"><th scope="row">The shared week</th><td data-p="Kitchen">Yes</td><td data-p="Long">Yes</td><td data-p="Hall">Yes</td></tr>
+      <tr class="all"><th scope="row">Leave and days off</th><td data-p="Kitchen">Yes</td><td data-p="Long">Yes</td><td data-p="Hall">Yes</td></tr>
+      <tr class="all"><th scope="row">Calendars it can read</th><td data-p="Kitchen">All of them</td><td data-p="Long">All of them</td><td data-p="Hall">All of them</td></tr>
+      <tr><th scope="row">Looking back</th><td data-p="Kitchen">3 months</td><td data-p="Long">Everything</td><td data-p="Hall">Everything</td></tr>
+      <tr><th scope="row">Separate teams</th><td data-p="Kitchen">1</td><td data-p="Long">Up to 6</td><td data-p="Hall">No limit</td></tr>
+      <tr><th scope="row">When you write to us</th><td data-p="Kitchen">Within 2 days</td><td data-p="Long">Same day</td><td data-p="Hall">Same day, or ring Ines</td></tr>
+    </tbody></table>
+    <div class="extra"><h3>Anything else on the bill?</h3><dl><div><dt>Guests who only look</dt><dd>$0</dd></div><div><dt>Setting up, with a person</dt><dd>$0</dd></div><div><dt>Text message reminders</dt><dd>4c each</dd></div><div><dt>Paying for a whole year</dt><dd>2 months off</dd></div><div><dt>Leaving, with all your data</dt><dd>$0</dd></div></dl></div>
+  </section>
+
+  <section class="talk" aria-labelledby="t">
+    <div class="said"><h2 id="t">Heard at the table</h2>
+      <figure><blockquote>“We are three in winter and nine at harvest. So is the bill.”</blockquote><figcaption>Oona Farrant, Low Orchard Cider. Pays $36 in March and nothing in July.</figcaption></figure>
+      <figure><blockquote>“I kept waiting for the free one to stop. That was four years ago.”</blockquote><figcaption>Bert Calloway, two-man joinery. Has paid $0.</figcaption></figure></div>
+    <div class="face" id="face"></div>
+    <div class="facts"><p><b>2,140 teams</b> use Trestle</p><p><b>1,302</b> of them pay nothing</p><p><b>$6</b> since we opened in 2021</p></div>
+  </section>
+
+  <section class="ask" id="ask" aria-labelledby="q">
+    <div><h2 id="q">Before you sit down</h2><div id="catbox"></div></div>
+    <div>
+      <details open><summary>Who counts as a chair?</summary><p>Anyone who can change the week. People who only look at it are guests, and guests are free at every table.</p></details>
+      <details><summary>What happens when the fourth person joins?</summary><p>We ask for a card, and tell you the new price before they get in. If you say no, they wait at the door and nothing changes for the rest of you.</p></details>
+      <details><summary>Can we go back to three?</summary><p>Yes, on any day. You keep everything you made. You can look back three months, and the older weeks return if you ever grow again.</p></details>
+      <details><summary>Do you give a lower price to charities and schools?</summary><p>Half. Write from your work address and say who you are; that is the whole form.</p></details>
+      <details><summary>Is tax included?</summary><p>In Australia, yes. The price you see is the price you pay. Elsewhere your own sales tax is shown before you put in a card.</p></details>
+    </div>
+  </section>
+
+  <section class="start" id="start" aria-labelledby="g">
+    <div>
+      <form id="form" novalidate><h2 id="g">Lay the table.</h2>
+        <div class="f"><label for="team">What is your team called?</label><input id="team" autocomplete="organization" maxlength="40" aria-describedby="teamE"><p class="err" id="teamE"></p></div>
+        <div class="f"><label for="mail">Your work email</label><input id="mail" type="email" autocomplete="email" aria-describedby="mailE"><p class="err" id="mailE"></p></div>
+        <div class="f"><label for="n">How many of you?</label><div class="count"><button type="button" id="less" aria-label="One fewer">&minus;</button><input id="n" type="number" inputmode="numeric" min="1" max="500" value="5"><button type="button" id="more" aria-label="One more">+</button><output id="cost" for="n"></output></div></div>
+        <button class="go">Set it up</button>
+      </form>
+      <div class="done" id="done" hidden><h2 tabindex="-1" id="doneH"></h2><p id="doneP"></p><p>The first week is already drawn. Move something, and the others will see it move.</p><button class="plain" type="button" id="again">Lay another table</button></div>
+    </div>
+    <figure id="stage" aria-hidden="true"></figure>
+  </section>
+</main>
+<footer>
+  <div id="stack" aria-hidden="true"></div>
+  <div class="last"><p><b>Trestle</b><br>Chairs up, lights off. Open again at 8.</p><p><a href="#plans">Prices</a><br><a href="#ask">Questions</a></p><p>hello@trestle.example<br>(03) 5550 0119</p></div>
+</footer>
+<script>
+const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Drawing: f = flat colour a little off its line, m = a limb with an outline. */
+const f = (d, c) => `<path d="${d}" fill="${c}" transform="translate(3 3)"/><path class="l" d="${d}"/>`, l = (d, w = 3) => `<path class="l" d="${d}" stroke-width="${w}"/>`;
+const m = (d, c, w = 20) => `<path class="o" d="${d}" stroke-width="${w + 5.5}"/><path class="c" d="${d}" stroke="${c}" stroke-width="${w}"/>`;
+const ring = (x, y, r, c) => f(`M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`, c);
+const RED = '#dd4d33', WOOD = '#f2b544', LEAF = '#2f8062', ROSE = '#f3a596', BLUE = '#6fa6c6', INK = '#24443b', WHITE = '#fffefa', SAND = '#ecd9b4';
+const puff = (cx, cy, rx, ry, n) => { let d = ''; for (let i = 0; i <= n; i++) { const a = i / n * 6.283, x = (cx + rx * Math.cos(a)).toFixed(1), y = (cy + ry * Math.sin(a)).toFixed(1); d += i ? `A${(rx * 3.7 / n).toFixed(1)} ${(rx * 3.7 / n).toFixed(1)} 0 0 1 ${x} ${y}` : `M${x} ${y}`; } return d + 'Z'; };
+/* Hair: [behind the head, on the head]. The head sits at 0,0 and looks right. */
+const HAIR = {
+  bob: h => ['', f('M-31 27C-42-16-32-45 0-45 25-45 34-27 31-11 15-12 4-19-3-27-5-11-13-6-12 27-18 31-26 31-31 27Z', h)],
+  puff: h => [f(puff(-5, -17, 40, 36, 12), h), `<path d="M-29 4C-32-32 4-42 29-14 12-16-6-24-14-8-17-2-18 4-20 8Z" fill="${h}"/>` + l('M29-14C12-16-6-24-14-8-17-2-18 4-20 8')],
+  beard: h => ['', f('M-28-4C-30 46 6 52 21 39 28 32 29 23 28 16 20 13 12 14 6 17-4 22-13 12-15-6-20-10-26-10-28-4Z', h)],
+  bun: h => [ring(-15, -47, 14, h), f('M-29 12C-42-36 10-56 31-13 12-14-4-21-13-9-17-3-18 6-20 13Z', h)],
+  cap: h => [f('M-30-4C-35 10-34 22-28 28L-14 24-16-6Z', '#6b3a22'), f('M-31-7C-32-47 27-49 29-13L46-9C49-3 44-1 38-2 14-5-10-8-31-7Z', h)],
+  scarf: h => ['', f('M-3-47C-46-47-46 8-37 40-28 64 34 66 34 42 34 36 30 32 26 32 4 40-10 24-13 4-15-22 4-31 29-12 32-36 18-47-3-47Z', h)],
+  long: h => [f('M-30-14C-48 14-44 62-37 84L2 84C6 60 0 40-6 20Z', h), f('M-31 20C-44-30-18-46 2-45 27-44 33-26 31-9 8-6-2-20-8-28-12-10-18 0-17 22Z', h)],
+  old: h => ['', f('M-29 14C-37-2-37-24-24-29-27-14-19-8-18 9ZM-24-29C-10-48 24-43 29-16 10-18-8-25-24-29Z', h)]
+};
+const P = [
+  { n: 'Nell', skin: '#f7cbab', hair: ['bob', '#8c2f1d'], top: LEAF, leg: INK, sock: ROSE, shoe: RED, d: 1, arm: 'rest', it: 'mug' },
+  { n: 'Sol', skin: '#8f5638', hair: ['puff', '#2b1d1a'], top: WOOD, leg: BLUE, sock: WHITE, shoe: INK, d: -1, arm: 'chin', it: 'pot', x: 'stripe' },
+  { n: 'Bert', skin: '#f3b896', hair: ['beard', '#c9732f'], top: BLUE, leg: '#7b4a35', sock: RED, shoe: INK, d: 1, arm: 'rest', it: 'cake', x: 'collar' },
+  { n: 'Ines', skin: '#cf9468', hair: ['bun', '#3a2420'], top: RED, leg: INK, sock: WOOD, shoe: LEAF, d: -1, arm: 'type', it: 'lap', x: 'glasses' },
+  { n: 'Farah', skin: '#d9a077', hair: ['scarf', '#2f8062'], top: ROSE, leg: LEAF, sock: WHITE, shoe: RED, d: 1, arm: 'wave', it: 'week' },
+  { n: 'Dov', skin: '#f7cbab', hair: ['old', '#e8e6de'], top: INK, leg: SAND, sock: RED, shoe: '#7b4a35', d: -1, arm: 'rest', it: 'bowl', x: 'tash' },
+  { n: 'Tam', skin: '#5f3a28', hair: ['cap', RED], top: WHITE, leg: BLUE, sock: WOOD, shoe: RED, d: 1, arm: 'chin', it: 'mug', x: 'stripe' },
+  { n: 'Wen', skin: '#f3c39e', hair: ['long', '#2b2a2e'], top: WOOD, leg: RED, sock: BLUE, shoe: INK, d: -1, arm: 'type', it: 'lap' }
+];
+const head = p => { const [b, t] = HAIR[p.hair[0]](p.hair[1]); return b + f('M-28-6C-30-36 26-42 28-10 28-5 28-1 30 3 38 9 37 15 28 15 28 30 14 37 2 36-16 35-27 18-28-6Z', p.skin) + `<ellipse cx="3" cy="14" rx="7" ry="5" fill="${RED}" opacity=".34"/>` + (p.hair[0] === 'beard' || p.hair[0] === 'old' ? l('M-14-3C-23-9-26 8-15 7', 2.5) : '') + t + (p.x === 'tash' ? f('M7 18C12 11 27 10 32 18 25 22 13 23 7 18Z', '#e8e6de') : '') + `<ellipse class="k blink" cx="7" cy="-1" rx="2.7" ry="3.7"/><ellipse class="k blink" cx="21" cy="-1" rx="2.7" ry="3.7"/>` + (p.x === 'tash' ? '' : l(p.arm === 'wave' ? 'M9 19Q16 32 24 19Z' : 'M9 21Q16 27 23 20', 2.6)) + l('M3-10Q7-14 11-11M18-12Q22-14 25-11', 2.4) + (p.x === 'glasses' ? l('M-3-1a9 9 0 1 0 18 0a9 9 0 1 0-18 0M15-1a8 8 0 1 0 16 0a8 8 0 1 0-16 0M-3-2-16-4', 2.4) : ''); };
+const CH = [
+  c => [f('M38 128C50 116 110 116 122 128L118 146C104 138 56 138 42 146Z', c) + l('M46 144 50 316M114 144 110 316M66 141 68 316M94 141 92 316'), 0],
+  c => [m('M48 316C40 90 120 90 112 316', c, 7) + m('M64 316C60 146 100 146 96 316', c, 5), 1],
+  c => [f('M42 132H118V184H42Z', c) + l('M48 184V316M112 184V316'), 2],
+  c => [l('M46 124V316M114 124V316') + f('M42 136H118V150H42ZM42 168H118V182H42Z', c), 3]
+];
+const chair = (i, back = true) => { const c = [RED, WOOD, LEAF, BLUE][(i * 3 + 1) % 4]; return (back ? CH[i % 4](c)[0] : '') + m('M50 330 42 414M110 330 118 414', c, 6) + f('M34 316C40 310 120 310 126 316L124 332H36Z', c); };
+const legs = (p, i) => { const x = i % 3 === 1, a = x ? 'M64 322C62 356 86 366 92 388' : 'M64 322 60 390', b = x ? 'M98 322C100 356 76 366 70 388' : i % 3 ? 'M98 322C104 350 112 366 116 386' : 'M98 322 102 390'; const e = d => d.match(/(\d+) (\d+)$/).slice(1).map(Number), shoe = ([X, Y]) => m(`M${X} ${Y - 10}V${Y}`, p.sock, 14) + f(`M${X - 12} ${Y + 4}C${X - 10} ${Y - 5} ${X + 10} ${Y - 5} ${X + 12} ${Y + 4}C${X + 19} ${Y + 24} ${X - 19} ${Y + 24} ${X - 12} ${Y + 4}Z`, p.shoe); return m(a, p.leg, 21) + shoe(e(a)) + m(b, p.leg, 21) + shoe(e(b)); };
+const body = (p, i) => m('M80 134V164', p.skin, 15) + f('M46 330C38 252 36 200 50 180 58 168 70 165 80 172 90 165 102 168 110 180 124 200 122 252 114 330Z', p.top) + (p.x === 'stripe' ? l('M43 200Q80 210 117 200M42 214Q80 224 118 214M42 229Q80 239 118 229', 3) : p.x === 'collar' ? f('M80 174 62 166 60 182 76 190ZM80 174 98 166 100 182 84 190Z', WHITE) : p.hair[0] === 'scarf' ? '' : l('M66 169Q80 186 94 169', 2.6)) + `<g transform="translate(80 104) scale(${p.d} 1)">${head(p)}</g>`;
+const hand = (x, y, s) => ring(x, y, 7.5, s);
+const arms = p => { const L = 'M53 188C32 208 34 227 60 228', R = 'M107 188C128 208 126 227 100 228'; const cheek = p.d > 0 ? ['M53 188C26 214 34 228 40 226L62 150', 63, 142] : ['M107 188C134 214 126 228 120 226L98 150', 97, 142];
+  if (p.arm === 'rest') return m(L, p.top, 17) + hand(66, 228, p.skin) + m(R, p.top, 17) + hand(94, 228, p.skin);
+  if (p.arm === 'chin') return (p.d > 0 ? m(R, p.top, 17) + hand(94, 228, p.skin) : m(L, p.top, 17) + hand(66, 228, p.skin)) + m(cheek[0], p.top, 17) + hand(cheek[1], cheek[2], p.skin);
+  if (p.arm === 'wave') return m(L, p.top, 17) + hand(66, 228, p.skin) + m('M107 190C132 196 144 176 140 142', p.top, 17) + m('M140 132V124M133 131 129 124M147 131 151 124', p.skin, 5) + hand(140, 134, p.skin);
+  return m('M53 188C36 210 38 224 50 230M107 188C124 210 122 224 110 230', p.top, 17); };
+const IT = {
+  mug: f('M126 212H146V236H128Z', WHITE) + l('M146 217C158 215 156 230 145 230') + l('M132 204q-4-5 0-10t0-9M141 204q-4-5 0-10t0-9', 2.2),
+  pot: f('M-14 236C-26 212 20 204 24 224L22 236Z', BLUE) + l('M24 220C36 212 34 210 40 206M-16 216C-32 214-28 232-16 230M-2 210C0 204 8 204 9 209', 3.4),
+  cake: f('M118 230H158L152 236H124Z', WHITE) + f('M124 230V216L150 210V230Z', ROSE) + l('M124 223 150 218') + ring(140, 206, 4, RED),
+  lap: f('M48 200C48 197 50 196 53 196H107C110 196 112 197 112 200V236H48Z', SAND) + ring(80, 216, 5, WHITE),
+  week: f('M112 222 156 218 162 236 108 236Z', WHITE) + l('M118 227 154 224M116 232 157 230', 2),
+  bowl: ring(134, 214, 8, RED) + ring(147, 215, 8, WOOD) + ring(140, 207, 8, LEAF) + f('M120 218H162C160 232 152 236 141 236S122 232 120 218Z', WHITE)
+};
+const plank = w => f(`M-4 236H${w + 4}V252H-4Z`, WOOD) + l(`M14 244H${w * .3}M${w * .42} 246H${w * .7}M${w * .8} 243H${w - 16}`, 1.8);
+const legsT = x => m(`M${x} 254 ${x - 22} 414M${x} 254 ${x + 22} 414`, WOOD, 7) + m(`M${x - 13} 344H${x + 13}`, WOOD, 6);
+const card = (x, t, k = '', w = 28) => `<g transform="translate(${x} 262) rotate(${x % 3 - 1})" class="${k}">${f(`M${-w}-14H${w}V15H${-w}Z`, WHITE)}<text y="7" font-size="19">${t}</text></g>`;
+const cat = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><g class="tail">${m('M34-12C64-8 60-46 50-52', WOOD, 8)}</g>${f('M-30 0C-34-34-18-54 2-52 26-50 42-24 38 0Z', WOOD)}${f('M-34-46-38-72-24-64C-18-67-10-67-4-64L10-72 8-46C6-28-32-28-34-46Z', WOOD)}<ellipse class="k blink" cx="-22" cy="-48" rx="2.4" ry="3.4"/><ellipse class="k blink" cx="-4" cy="-48" rx="2.4" ry="3.4"/>${l('M-16-41h6l-3 3zM-20-35q4 3 7-2q3 5 7 2M-37-42l-12-2M-36-37l-11 3M10-42l12-2M9-37l11 3', 2)}${l('M-10 0V-14M6 0V-14M12-44Q18-42 22-38M20-34Q26-30 28-24', 2.4)}</g>`;
+/* A stretch of table. who = people by number, null for an empty chair. */
+const scene = (who, o = {}) => { const w = who.length * 160; let a = '', c = '', b = ''; who.forEach((p, k) => { const x = k * 160, i = p ?? k, id = o.live ? ` data-who="${o.live + k}"` : '', off = o.live ? ' who off' : ''; const P1 = P[i % 8]; a += `<g transform="translate(${x})">${chair(i)}${p == null && !o.live ? '' : `<g class="${off}"${id}>${body(P1, i)}${legs(P1, i)}</g>`}</g>`; c += p == null && !o.live ? '' : `<g transform="translate(${x})"><g class="${off}"${id}>${arms(P1)}${IT[P1.it]}</g></g>`; if (o.cards) c += card(x + 80, o.cards[k] ?? '', 'card'); if (o.live) c += `<g transform="translate(${x + 80} 214)" class="plus" data-plus="${o.live + k}">${ring(0, 0, 15, WHITE)}${l('M-7 0H7M0-7V7')}</g>`; });
+  for (let x = 160; x < w; x += o.gap || 320) b += legsT(x); if (w === 160) b = '';
+  return `<svg viewBox="0 ${o.top ?? 34} ${w} ${430 - (o.top ?? 34)}" aria-hidden="true">${o.behind || ''}${a}${b}${plank(w)}${c}${o.front || ''}</svg>`; };
+
+/* The table that sets the price */
+const seated = [1, 1, 1, 0, 1, 1, 0, 0].map(Boolean), bill = n => Math.min(390, Math.max(0, n - 3) * 6);
+$('hall').innerHTML = [0, 4].map(z => `<div class="bench">${scene([z, z + 1, z + 2, z + 3], { live: z + 1, cards: [], front: z ? cat(500, 418) : '' })}<div class="seats">${[0, 1, 2, 3].map(k => `<button type="button" data-seat="${z + k}"></button>`).join('')}</div></div>`).join('');
+const cards = [...document.querySelectorAll('#hall .card')];
+const table = moved => { let c = 0; seated.forEach((s, i) => { const tag = s ? (++c <= 3 ? 'Free' : '$6') : ''; document.querySelectorAll(`[data-who="${i + 1}"]`).forEach(g => { g.classList.toggle('off', !s); if (moved === i && s && !calm) { g.classList.remove('sit'); g.getBoundingClientRect(); g.classList.add('sit'); } }); document.querySelector(`[data-plus="${i + 1}"]`).classList.toggle('no', s); cards[i].style.visibility = s ? '' : 'hidden'; cards[i].querySelector('text').textContent = tag; const b = document.querySelector(`[data-seat="${i}"]`); b.setAttribute('aria-pressed', s); b.setAttribute('aria-label', `Chair ${i + 1}, ${P[i].n}`); });
+  const pay = Math.max(0, c - 3); $('sum').textContent = bill(c); $('why').textContent = c === 0 ? 'Nobody at the table yet.' : `${c} at the table. ` + (pay ? `3 are free, ${pay} ${pay > 1 ? 'are' : 'is'} $6.` : c === 1 ? 'You are free.' : 'All free.'); if (moved != null) { ui.say(`$${bill(c)} a month. ${$('why').textContent}`); $('n').value = Math.max(1, c); form(); } };
+$('hall').onclick = e => { const b = e.target.closest('[data-seat]'); if (!b) return; const i = +b.dataset.seat; seated[i] = !seated[i]; table(i); };
+
+/* The three tables */
+$('pic1').innerHTML = scene([5, 0, 3], { gap: 160 }); $('pic2').innerHTML = scene([1, 2, 4, 6, 7, 0, 5, 3], {});
+$('pic3').innerHTML = (() => { let r = ''; const row = (y, n, s, k) => { for (let i = 0; i < n; i++) { const p = P[(i * 3 + k) % 8]; r += `<g transform="translate(${180 + (i - (n - 1) / 2) * 46 - 80 * s} ${y}) scale(${s})">${body(p)}</g>`; } }; row(222, 4, .5, 1); row(258, 5, .5, 2); row(296, 4, .52, 5); row(330, 5, .54, 0);
+  return `<svg viewBox="0 34 360 396" aria-hidden="true"><defs><clipPath id="door"><path d="M58 418V254C58 176 302 176 302 254V418Z"/></clipPath></defs>${f('M24 172H336V418H24Z', WHITE)}${f('M8 172 180 78 352 172Z', RED)}${ring(180, 138, 19, WHITE)}${l('M180 138V127M180 138H188')}${m('M180 76V44', WOOD, 5)}${f('M182 44 222 52 182 64Z', LEAF)}<path d="M58 418V254C58 176 302 176 302 254V418Z" fill="#24443b"/><g clip-path="url(#door)">${r}</g>${l('M58 418V254C58 176 302 176 302 254V418')}${[70, 110, 150, 190, 230, 270].map((x, i) => f(`M${x} ${200 - 14 * Math.sin((i + .5) / 6 * 3.14) + 8}h22l-11 20Z`, [WOOD, ROSE, BLUE][i % 3])).join('')}</svg>`; })();
+$('face').innerHTML = scene([0, 2], { gap: 999 }).replace(/viewBox="[^"]+"/, 'viewBox="2 34 322 221"');
+$('catbox').innerHTML = `<svg viewBox="-66 -84 150 90" aria-hidden="true">${l('M-66 2H84')}${cat(0, 0)}</svg>`;
+$('stack').innerHTML = `<svg class="stack" viewBox="0 100 1280 336" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6, 7].filter(i => i !== 5).map(i => `<g transform="translate(${i * 160 + 14} 236) scale(.82 -.82) rotate(${[0, -3, 2, 0, 4, 0, -2, 1][i]} 80 0) translate(0 -318)">${chair(i)}</g>`).join('')}${legsT(160)}${legsT(640)}${legsT(1120)}${plank(1280)}<g transform="translate(884 236)">${f('M-46 0C-56-34 40-46 50 0Z', WOOD)}${f('M-62 0C-66-20-58-30-56-34L-44-26-32-34C-24-24-24-10-28 0Z', WOOD)}${l('M-54-12q3 3 6 0M-42-12q3 3 6 0M-14-22q6 4 6 10M2-26q7 4 7 11M18-24q6 4 6 10', 2.4)}<text x="72" y="-34" font-size="17" style="fill:#dcebe4">z</text><text x="86" y="-52" font-size="24" style="fill:#dcebe4">z</text></g></svg>`;
+
+/* The start form */
+const words = n => { const p = bill(n); return n < 4 ? '$0. All of you are free.' : p < 390 ? `$${p} a month: ${n - 3} at $6.` : '$390 a month, the village hall.'; };
+const count = () => Math.min(500, Math.max(1, Math.round(+$('n').value) || 1));
+let laid = '';
+const form = () => { const n = count(), who = [4, 1, 2].map((p, i) => n > [1, 0, 2][i] ? p : null), name = $('team').value.trim(); $('cost').textContent = words(n); const key = who + name; if (key === laid) return; laid = key; const s = name.length > 24 ? 13 : name.length > 15 ? 17 : 25; $('stage').innerHTML = scene(who, { gap: 160, front: `<g transform="translate(240 268) rotate(-2)">${f('M-122-24H122V30H-122Z', WHITE)}<text y="12" font-size="${s}" id="cardT"></text></g>` }); $('cardT').textContent = name || 'Your team'; };
+$('less').onclick = () => { $('n').value = Math.max(1, count() - 1); form(); }; $('more').onclick = () => { $('n').value = Math.min(500, count() + 1); form(); };
+$('n').oninput = $('team').oninput = form; $('n').onblur = () => { $('n').value = count(); form(); };
+document.querySelectorAll('[data-n]').forEach(a => a.onclick = () => { $('n').value = a.dataset.n; form(); setTimeout(() => $('team').focus({ preventScroll: true }), 50); });
+const fault = (id, t) => { $(id + 'E').textContent = t; $(id).setAttribute('aria-invalid', !!t); return !!t; };
+const send = focus => { const t = $('team').value.trim(), e = $('mail').value.trim(), a = fault('team', t ? '' : 'The card needs a name. You can change it later.'), b = fault('mail', !e ? 'We need an address to send the key to.' : /^\S+@\S+\.\S+$/.test(e) ? '' : 'That address is missing something. It should look like name@company.com.');
+  if (a || b) { if (focus) (a ? $('team') : $('mail')).focus(); const g = $('stage'); g.classList.remove('shake'); g.getBoundingClientRect(); g.classList.add('shake'); return; }
+  const n = count(); $('form').hidden = true; $('done').hidden = false; $('doneH').textContent = `${t}, come and sit down.`; $('doneP').textContent = `The key is on its way to ${e}. ${n < 4 ? 'You pay nothing.' : `You start free with three. When all ${n} have joined it is $${bill(n)} a month, and we ask before we charge.`}`; if (focus) $('doneH').focus({ preventScroll: true }); };
+$('form').onsubmit = e => { e.preventDefault(); send(true); };
+$('team').addEventListener('input', () => $('teamE').textContent && fault('team', '')); $('mail').addEventListener('input', () => $('mailE').textContent && fault('mail', ''));
+$('again').onclick = () => { $('done').hidden = true; $('form').hidden = false; $('team').value = ''; form(); $('team').focus(); };
+table(); form();
+document.addEventListener('ui:state', () => { if (ui.state === 'default') return; if (ui.state === 'ready') { $('team').value = 'Low Orchard Cider'; $('mail').value = 'oona@loworchard.example'; form(); } else $('mail').value = 'oona@loworchard'; send(false); requestAnimationFrame(() => $('start').scrollIntoView({ behavior: 'instant' })); });
+</script>
+</body>
+</html>

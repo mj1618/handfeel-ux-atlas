@@ -81,6 +81,7 @@ One column. The icon stands left of the title and the line, 24 px between items,
 - [Bento feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/bento-feature-grid.md): Tiles of different sizes, each with a cropped picture; the biggest matters most.
 - [Grouped feature list](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/grouped-feature-list.md): Every feature by name and one line, in groups, with a search box.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
+- Alternative to [Two columns of text](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/two-column-text.md) in Long text sections on marketing pages: The text runs in two columns side by side, like a page in a magazine.
 
 ## Tested by agents, not by people
 

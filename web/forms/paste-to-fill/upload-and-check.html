@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload a document and check it beside the form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1160px; margin: 0 auto; padding: 32px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .ui-form { gap: 0; } .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 36px; margin-bottom: 12px; }
+  .head h1, .head h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  .desk { position: sticky; top: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; overflow: auto; max-height: 640px; }
+  .sheet { display: block; width: 100%; height: auto; background: var(--surface); box-shadow: 0 1px 3px color-mix(in oklab, var(--text) 25%, transparent); }
+  .desk.is-near .sheet { width: 170%; }
+  .ink text { fill: var(--text); font-family: var(--font-ui); } .ink .q { fill: var(--text-muted); font-size: 11px; } .ink .w { font-family: var(--font-mono); font-size: 14px; } .ink line { stroke: var(--line-field); stroke-width: .7; }
+  .spot > rect:first-child { fill: transparent; stroke: none; } .spot { cursor: pointer; } .spot:hover > rect:first-child { fill: var(--wash-accent); } .spot text { pointer-events: none; }
+  .spot.is-doubt > rect:first-child { fill: color-mix(in oklab, var(--warn) 20%, transparent); }
+  .spot.is-on > rect:first-child { fill: color-mix(in oklab, var(--accent) 20%, transparent); stroke: var(--accent); stroke-width: 2; }
+  .ui-form { max-width: none; } .ui-fields { align-items: start; }
+  .chk { display: grid; gap: 8px; padding: 8px 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 10%, var(--surface)); font-size: var(--fs-13); line-height: 20px; }
+  .chk p { margin: 0; } .chk svg { display: block; width: 100%; height: auto; background: var(--surface); border-radius: var(--r-sm); } .chk span { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ok { margin: 0; display: flex; gap: 4px; align-items: center; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .ok .ui-icon { color: var(--good); }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 24px; } .foot p { margin: 0; }
+  .start { max-width: 560px; margin: 40px auto; display: grid; gap: 16px; } .start h1 { margin: 0; } .start .ui-btn { justify-self: center; }
+  .read { display: grid; gap: 8px; } .read p { margin: 0; }
+  @media (max-width: 860px) { .stage { padding: 16px; } .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .desk { position: static; max-height: 250px; padding: 8px; } .desk .sheet { width: 150%; } .start { margin: 8px auto; } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="stage">
+  <section class="start" id="start" hidden>
+    <h1 class="ui-title">New customer</h1>
+    <label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop a form, letter or business card</b><span>or choose a file. PDF, JPG or PNG, up to 20 MB</span><input type="file" id="file" accept=".pdf,.jpg,.jpeg,.png" aria-label="Choose a document"></label>
+    <p class="ui-error" id="bad" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div class="read" id="reading" hidden role="status"><p><b id="r-name"></b></p><progress class="ui-progress" id="r-bar" max="100" value="0" aria-label="Reading the document"></progress><p class="ui-small ui-muted" id="r-text">Reading the words</p></div>
+    <button class="ui-btn" id="sample" type="button">Use the example document</button>
+    <button class="ui-btn ui-btn--link" id="by-hand" type="button">Fill in by hand</button>
+  </section>
+  <div class="two" id="two" hidden>
+    <section aria-labelledby="doc-h" id="doc">
+      <div class="head"><h2 id="doc-h">customer-form.pdf</h2><span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="near" type="button" aria-pressed="false">Zoom in</button><button class="ui-btn ui-btn--ghost ui-btn--sm" id="other" type="button">Replace</button></span></div>
+      <div class="desk" id="desk"></div>
+      <p class="ui-help" id="tip">Press words on the page to put them in the field you are in.</p>
+    </section>
+    <form class="ui-form" id="form" novalidate aria-labelledby="h">
+      <div class="head"><h1 id="h">New customer</h1><button class="ui-btn ui-btn--sm" id="jump" type="button"></button></div>
+      <div class="ui-fields">
+      <div class="ui-field is-half" data-k="company"><label class="ui-label" for="company">Company</label><input class="ui-input" id="company" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field is-half" data-k="abn"><label class="ui-label" for="abn">ABN</label><input class="ui-input" id="abn" inputmode="numeric" autocomplete="off"></div>
+      <div class="ui-field is-half" data-k="contact"><label class="ui-label" for="contact">Contact</label><input class="ui-input" id="contact" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field is-half" data-k="phone"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" type="tel" autocomplete="off"></div>
+      <div class="ui-field" data-k="email"><label class="ui-label" for="email">Email for invoices</label><input class="ui-input" id="email" type="email" autocomplete="off"></div>
+      <div class="ui-field" data-k="address"><label class="ui-label" for="address">Delivery address</label><input class="ui-input" id="address" autocomplete="off" spellcheck="false"></div>
+      <div class="ui-field is-half" data-k="terms"><label class="ui-label" for="terms">Payment terms</label><span class="ui-select"><select id="terms"><option value="">Choose</option><option>On receipt</option><option>7 days</option><option>14 days</option><option>30 days</option><option>60 days</option></select></span></div>
+      <div class="ui-field is-half" data-k="note"><label class="ui-label" for="note">Delivery note</label><input class="ui-input" id="note" autocomplete="off"></div>
+      </div>
+      <div class="foot"><button class="ui-btn ui-btn--primary" id="save">Save customer</button><p class="ui-small ui-muted" id="done" role="status"></p></div>
+    </form>
+  </div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+const LABEL = { company: 'Company', abn: 'ABN', contact: 'Contact', phone: 'Phone', email: 'Email for invoices', address: 'Delivery address', terms: 'Payment terms', note: 'Delivery note' };
+const KEYS = Object.keys(LABEL);
+/* What the reader gives back for each field: the value, the place on the page (x, y, width, height), and why it is in doubt. */
+const READ = {
+  company: { v: 'Bellbird Trading Pty Ltd', at: [48, 122, 250, 26] }, abn: { v: '42 600 118 273', at: [318, 122, 194, 26], doubt: 'The 8 could be a 3.' },
+  contact: { v: 'Priya Raman', at: [48, 182, 250, 26] }, phone: { v: '0491 570 156', at: [318, 182, 194, 26] },
+  email: { v: 'accounts@bellbirdtrading.example', at: [48, 242, 464, 26] },
+  address: { v: 'Unit 4, 18 Foundry Lane, Marrickville NSW 2204', at: [48, 302, 464, 26] },
+  terms: { v: '30 days', at: [48, 362, 250, 26], doubt: 'Two boxes are ticked: 14 and 30 days.' },
+  note: { v: '', at: [48, 422, 464, 26] } };
+const EXTRA = [{ v: 'Loading dock closes at 3 pm', at: [48, 422, 464, 26] }, { v: 'Dana Whitlock', at: [48, 512, 250, 26] }];
+const $ = (id) => document.getElementById(id);
+const box = (k) => document.querySelector(`[data-k="${k}"]`);
+let doubt = new Set(), cur = '', timer = 0;
+
+function page() {
+  const q = (x, y, t) => `<text class="q" x="${x}" y="${y}">${t}</text>`; const ln = (x, y, w) => `<line x1="${x}" x2="${x + w}" y1="${y}" y2="${y}"/>`;
+  const spot = (k, v, [x, y, w, h], shown = v) => `<g class="spot" data-spot="${k}" data-words="${v}"><rect x="${x - 6}" y="${y}" width="${w + 6}" height="${h}" rx="4"/><text class="w" x="${x}" y="${y + 18}">${shown}</text></g>`;
+  const tick = (x, on, t) => `<rect x="${x}" y="369" width="11" height="11" fill="none" stroke="var(--line-field)"/>${on ? `<path d="M${x + 2} 375l3 4 7-11" fill="none" stroke="var(--text)" stroke-width="1.6"/>` : ''}<text x="${x + 17}" y="379" style="font-size:12px">${t}</text>`;
+  return `<svg class="sheet" id="sheet" viewBox="0 0 560 620" role="img" aria-label="Page 1 of 1: customer application form"><g id="ink" class="ink">
+    <text x="48" y="56" style="font-size:20px;font-weight:600">Customer application</text>${q(48, 78, 'Please fill in every part and send it back to us.')}
+    ${q(48, 116, 'Registered company name')}${ln(48, 148, 250)}${q(318, 116, 'ABN')}${ln(318, 148, 194)}
+    ${q(48, 176, 'Contact person')}${ln(48, 208, 250)}${q(318, 176, 'Telephone')}${ln(318, 208, 194)}
+    ${q(48, 236, 'Send invoices to')}${ln(48, 268, 464)}${q(48, 296, 'Deliver to')}${ln(48, 328, 464)}
+    ${q(48, 356, 'Terms asked for')}${q(48, 416, 'Anything our driver should know')}${ln(48, 448, 464)}
+    ${q(48, 506, 'Signed by')}${ln(48, 538, 250)}${q(318, 506, 'Date')}${ln(318, 538, 194)}<text class="w" x="318" y="530">21/12/2026</text>
+    ${KEYS.filter((k) => READ[k].v && k !== 'terms').map((k) => spot(k, READ[k].v, READ[k].at, READ[k].v)).join('')}
+    <g class="spot" data-spot="terms" data-words="30 days"><rect x="42" y="362" width="256" height="26" rx="4"/>${tick(48, false, '7 days')}${tick(122, true, '14 days')}${tick(202, true, '30 days')}</g>
+    <path d="M394 131c3-2 7 1 6 4s-5 4-7 2M392 140l11-8" fill="none" stroke="var(--text-muted)" stroke-width="1.4" pointer-events="none"/>
+    ${EXTRA.map((e) => spot('', e.v, e.at)).join('')}</g></svg>`;
+}
+function light(k) {
+  cur = k; for (const g of document.querySelectorAll('#desk .spot')) g.classList.toggle('is-on', !!k && g.dataset.spot === k);
+  const g = k && document.querySelector(`#desk .spot[data-spot="${k}"]`); if (!g) return;
+  const d = $('desk'), a = g.getBoundingClientRect(), b = d.getBoundingClientRect(); d.scrollTo({ top: d.scrollTop + a.top - b.top - b.height / 3, left: d.scrollLeft + a.left - b.left - 24, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+function drawChecks() {
+  for (const k of KEYS) {
+    const s = box(k).querySelector('[data-slot]'); s.querySelector('.chk')?.remove(); document.querySelector(`#desk .spot[data-spot="${k}"]`)?.classList.toggle('is-doubt', doubt.has(k)); if (!doubt.has(k)) continue;
+    const [x, y, w, h] = READ[k].at; const d = document.createElement('div'); d.className = 'chk';           /* the same words, cut out of the page */
+    d.innerHTML = `<svg viewBox="${x - 8} ${y - 3} ${w + 12} ${h + 4}" aria-hidden="true"><use href="#ink"/></svg><p id="d-${k}">${READ[k].doubt}</p><span></span>`;
+    const put = (t, fn) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--sm', textContent: t, onclick: fn }); d.lastChild.append(b); };
+    if (k === 'abn') { put('It is right', () => settle(k)); put('Use 42 600 113 273', () => { $(k).value = '42 600 113 273'; settle(k); }); }
+    if (k === 'terms') { put('30 days', () => settle(k)); put('14 days', () => { $(k).value = '14 days'; settle(k); }); }
+    s.append(d); $(k).setAttribute('aria-describedby', 'd-' + k);
+  }
+  const n = doubt.size; $('jump').hidden = !n; $('jump').textContent = `${n} to check`; 
+}
+function settle(k, move = true) {
+  doubt.delete(k); drawChecks(); $(k).removeAttribute('aria-describedby'); box(k).querySelector('[data-slot]').innerHTML = `<p class="ok">${ui.icon('check', 'sm')}Checked</p>`;
+  const n = [...doubt][0]; if (move) (n ? $(n) : $('save')).focus(); ui.say(n ? `${LABEL[k]} checked. Next: ${LABEL[n]}` : 'Everything is checked');
+}
+for (const k of KEYS) { box(k).insertAdjacentHTML('beforeend', '<div data-slot></div>');
+  $(k).addEventListener('focus', () => light(k)); $(k).addEventListener('input', () => { if (doubt.has(k)) settle(k, false); $(k).removeAttribute('aria-invalid'); $('done').textContent = ''; }); }
+
+function openDoc(filled) {
+  clearInterval(timer); $('start').hidden = true; $('two').hidden = false; $('desk').innerHTML = page(); $('done').textContent = ''; $('desk').classList.remove('is-near'); $('near').textContent = 'Zoom in'; $('near').setAttribute('aria-pressed', 'false');
+  for (const k of KEYS) { $(k).value = filled ? READ[k].v : ''; box(k).querySelector('[data-slot]').replaceChildren(); }
+  doubt = new Set(filled ? ['abn', 'terms'] : []); drawChecks(); if (filled) box('note').querySelector('[data-slot]').innerHTML = '<p class="ui-help">Not sure what this part says. Press the field, then the words on the page.</p>'; $('doc').hidden = !filled; $('two').style.gridTemplateColumns = filled ? '' : 'minmax(0, 560px)';
+  for (const g of $('desk').querySelectorAll('.spot')) { g.addEventListener('mousedown', (e) => e.preventDefault());
+    g.addEventListener('click', () => { const k = cur; const own = g.dataset.spot;
+      if (k && own !== k && $(k) === document.activeElement) { if (k === 'terms') return; const was = $(k).value; $(k).value = g.dataset.words; if (doubt.has(k)) settle(k, false); else box(k).querySelector('[data-slot]').replaceChildren(); $('done').textContent = ''; ui.toast(`Put in ${LABEL[k]}`, { action: 'Undo', onAction() { $(k).value = was; } }); return; }
+      if (own) $(own).focus(); else { $('tip').textContent = 'First press the field these words belong in, then the words.'; } }); }
+}
+function start() { clearInterval(timer); $('two').hidden = true; $('start').hidden = false; $('drop').hidden = $('sample').hidden = $('by-hand').hidden = false; $('reading').hidden = $('bad').hidden = true; $('drop').classList.remove('is-bad'); }
+function reading(name, stay) {
+  $('start').hidden = false; $('two').hidden = true; $('drop').hidden = $('sample').hidden = $('bad').hidden = true; $('by-hand').hidden = false; $('reading').hidden = false; $('r-name').textContent = name; let v = 0; clearInterval(timer);
+  const step = () => { v = Math.min(100, v + 9); $('r-bar').value = stay ? Math.min(v, 63) : v; $('r-text').textContent = v < 45 ? 'Reading the words' : 'Finding the fields'; if (v >= 100) { clearInterval(timer); if (!stay) { $('doc-h').textContent = name; openDoc(true); $('jump').focus(); } } }; step(); timer = setInterval(step, 130);
+}
+function fail(t) { start(); $('bad').hidden = false; $('bad').lastElementChild.textContent = t; $('drop').classList.add('is-bad'); ui.say(t); }
+$('drop').addEventListener('ui:files', (e) => { const f = e.detail.files[0]; if (!f) return; if (!/\.(pdf|jpe?g|png)$/i.test(f.name)) return fail(`${f.name} is not a PDF, JPG or PNG. Save it as one of these and try again.`); if (f.size > 2e7) return fail(`${f.name} is over 20 MB. Send a smaller scan.`); reading(f.name); });
+$('sample').onclick = () => reading('customer-form.pdf'); $('other').onclick = start; $('by-hand').onclick = () => { openDoc(false); $('company').focus(); };
+$('near').onclick = () => { const o = $('desk').classList.toggle('is-near'); $('near').textContent = o ? 'Fit page' : 'Zoom in'; $('near').setAttribute('aria-pressed', o); if (cur) light(cur); };
+$('jump').onclick = () => { const k = [...doubt][0]; if (k) $(k).focus(); };
+$('form').onsubmit = (e) => { e.preventDefault();
+  if (doubt.size) { const k = [...doubt][0]; $(k).focus(); $('done').textContent = `Check ${[...doubt].map((x) => LABEL[x]).join(' and ')} first.`; return; }
+  if (!$('company').value.trim()) { $('company').setAttribute('aria-invalid', 'true'); $('company').focus(); $('done').textContent = 'Enter the company before you save.'; return; }
+  $('done').textContent = `${$('company').value} is saved, with the document attached.`; };
+document.addEventListener('ui:state', () => {
+  const st = ui.state; if (st === 'drop') start(); else if (st === 'reading') reading('customer-form.pdf', true); else if (st === 'cannot-read') fail('IMG_2214.jpg is too blurred to read. Take the photo again in better light, or fill in by hand.');
+  else { openDoc(true); if (st === 'all-checked') { settle('abn', false); settle('terms', false); } }
+});
+</script>
+</body>
+</html>

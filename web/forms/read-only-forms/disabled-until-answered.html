@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disabled until another answer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 560px; margin: 0 auto; padding: 32px 24px 40px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .group { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .group > .ui-fields { margin-top: 12px; }
+  .why { display: flex; gap: 8px; align-items: center; margin: 0; min-height: 24px; color: var(--text-muted); font-size: var(--fs-13); }
+  .why .ui-icon { flex: none; } .why.is-on .ui-icon { display: none; }
+  form { display: grid; gap: 24px; }
+  .ui-form__actions { margin: 0; }
+  legend { padding: 0; font-weight: var(--fw-strong); font-size: var(--fs-16); }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="ui-heading" style="margin-bottom:12px"><h2>Customer details</h2></div>
+<form id="form" novalidate>
+  <div class="ui-fields"><div class="ui-field  " data-f="company"><label class="ui-label" for="company">Company name</label><input class="ui-input" id="company" autocomplete="off" spellcheck="false" value="Bellbird Trading Pty Ltd"></div></div>
+  <fieldset class="ui-choices" role="radiogroup"><legend class="ui-label">How they pay</legend>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="now" checked><span class="ui-choice__text"><span>Before we send</span><span class="ui-small ui-muted">By card or transfer</span></span></label>
+    <label class="ui-choice"><input class="ui-radio" type="radio" name="pay" value="later"><span class="ui-choice__text"><span>On account</span><span class="ui-small ui-muted">We send an invoice and they pay later</span></span></label></fieldset>
+  <fieldset class="group" id="group" disabled aria-describedby="why"><legend>Account terms</legend>
+    <p class="why" id="why"><i data-ui-icon="lock sm"></i><span>Choose "On account" to set these.</span></p>
+    <div class="ui-fields">
+      <div class="ui-field is-half" data-f="terms"><label class="ui-label" for="terms">Payment terms</label><span class="ui-select"><select id="terms"><option>On receipt</option><option>14 days</option><option selected>30 days</option><option>45 days</option><option>60 days</option></select></span></div>
+      <div class="ui-field is-half" data-f="limit"><label class="ui-label" for="limit">Credit limit</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="limit" aria-describedby="limit-m" inputmode="decimal" spellcheck="false" value="5,000.00"></div><p class="ui-help" id="limit-m">We warn you before an order goes over it.</p></div>
+      <div class="ui-field is-half" data-f="po"><label class="ui-label" for="po">Purchase orders</label><span class="ui-select"><select id="po"><option>Not needed</option><option selected>Needed on every invoice</option><option>Needed over $1,000</option></select></span></div>
+    </div></fieldset>
+  <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="save">Save customer</button><span class="why" id="done" role="status"></span></div>
+</form>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = id => document.getElementById(id), form = $('form'), group = $('group');
+const pays = () => form.elements.pay.value;
+function draw(speak) {
+  const on = pays() === 'later';
+  group.disabled = !on;
+  $('why').lastElementChild.textContent = on ? 'Printed on every invoice.' : 'Choose "On account" to set these.';
+  $('why').classList.toggle('is-on', on);
+  if (speak) ui.say(on ? 'Account terms can be filled in now' : 'Account terms are switched off');
+}
+form.addEventListener('change', e => { $('done').textContent = ''; if (e.target.name === 'pay') draw(true); });
+let busy;
+function save() {
+  if (busy) return; busy = true;
+  const off = [...form.querySelectorAll('input, select')].filter(x => !x.disabled), had = document.activeElement;
+  off.forEach(x => { x.disabled = true; }); $('save').setAttribute('aria-busy', 'true'); $('done').textContent = 'Saving. The form is held until it is done.';
+  if (ui.state === 'saving') return;
+  setTimeout(() => { off.forEach(x => { x.disabled = false; }); $('save').removeAttribute('aria-busy'); $('done').textContent = 'Saved'; busy = false; if (had && had !== document.body) had.focus(); }, 1400);
+}
+form.onsubmit = e => { e.preventDefault(); save(); };
+document.addEventListener('ui:state', () => {
+  if (ui.state !== 'default') form.elements.pay.value = 'later';
+  draw(); if (ui.state === 'saving') save();
+});
+</script>
+</body>
+</html>

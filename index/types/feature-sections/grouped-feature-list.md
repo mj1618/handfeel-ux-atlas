@@ -84,6 +84,7 @@ The left list goes away and the groups fold up: name, number and an arrow, with 
 - [Feature grid](https://mj1618.github.io/handfeel-ui-library/index/types/feature-sections/feature-grid.md): Three to six short features in equal columns: an icon, a title and one line.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
 - [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
+- Alternative to [Text with headings at the side](https://mj1618.github.io/handfeel-ui-library/index/types/content-sections/text-with-side-headings.md) in Long text sections on marketing pages: Headings stand in a column at the left, each with its text at the right.
 
 ## Tested by agents, not by people
 

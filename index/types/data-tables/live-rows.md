@@ -86,6 +86,7 @@ Strip with Pause, 'Live', '3 out of order' and 'Sort again'. While paused it say
 - [Alerts and monitoring](https://mj1618.github.io/handfeel-ui-library/index/types/alert-watch.md): Hear about real problems early, and about nothing else.
 - [Logs, errors and traces](https://mj1618.github.io/handfeel-ui-library/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [Queue with reasons](https://mj1618.github.io/handfeel-ui-library/index/types/triage-queues/why-its-here.md) in Work queues and triage: One list of everything waiting. Each row says why it is here and when it is due.
+- Alternative to [Updated 4 minutes ago, with refresh](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/updated-ago-with-refresh.md) in Last updated and content freshness: The age of the figures counts up beside a Refresh button.
 
 ## Tested by agents, not by people
 

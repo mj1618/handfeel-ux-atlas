@@ -84,9 +84,9 @@ History becomes a second tab beside Details, using the full width. The filter sp
 - [Searchable audit log](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/log-for-everyone.md): One list of everything everybody did, narrowed by name, kind of change and date.
 - [Timeline with type tabs](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/several-kinds-in-tabs.md) in Activity and timelines: Tabs show only messages, orders, money or files, and keep your place in time.
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
+- Alternative to [Last updated date](https://mj1618.github.io/handfeel-ui-library/index/types/content-freshness/last-updated-date.md) in Last updated and content freshness: A quiet line under the title says when the page was changed and last checked.
 - Alternative to [Restore previous version](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
 - Alternative to [What I changed today](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/what-i-changed-today.md): A list of your own changes today on every record, with "Put back" in each row.
-- Alternative to [Changes since your last visit](https://mj1618.github.io/handfeel-ui-library/index/types/change-history/changes-since-last-visit.md): Fields that changed since you last opened the record are highlighted, with the old value.
 
 ## Tested by agents, not by people
 

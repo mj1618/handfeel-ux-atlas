@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel with the current value and Change</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .demo { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); width: 100%; max-width: 900px; margin: 0 auto; padding: var(--sp-8); }
+  /* One panel: what it is, one line about it, one control. The control goes under the words when the panel is narrow. */
+  .wrap { container-type: inline-size; min-width: 0; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4) var(--sp-8); padding: var(--sp-5) var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+  .panel :is(h2, h3) { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .big h2 { font-size: var(--fs-20); line-height: var(--lh-20); }
+  .panel p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; overflow-wrap: anywhere; max-width: 68ch; }
+  .words { min-width: 0; } .full { grid-column: 1 / -1; min-width: 0; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .note { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: var(--fs-13); line-height: 20px; } .note > .ui-icon { flex: none; width: 16px; height: 16px; margin-top: 2px; } .panel .note { max-width: none; margin: var(--sp-2) 0 0; }
+  .panel .note.is-bad { color: var(--bad); } .panel .note.is-good { color: var(--good); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-8); padding-top: var(--sp-8); border-top: 1px solid var(--line); align-items: start; }
+  .form { min-width: 0; margin: 0; } .form > figcaption { margin-bottom: var(--sp-2); color: var(--text-muted); font-size: var(--fs-12); line-height: var(--lh-12); }
+  .form .panel { padding: var(--sp-4); gap: var(--sp-3) var(--sp-4); } .form .panel :is(h2, h3) { font-size: var(--fs-14); line-height: 20px; } .form .panel p { font-size: var(--fs-13); line-height: var(--lh-13); }
+  @media (max-width: 640px) { .demo { gap: var(--sp-8); padding: var(--sp-5) var(--sp-4) var(--sp-8); } .panel { padding: var(--sp-4); } }
+  @container (max-width: 480px) { .big .panel.is-stack { grid-template-columns: minmax(0, 1fr); } .big .panel.is-stack > .acts > .ui-btn { flex: 1; } }
+
+  .value { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-2); margin-top: var(--sp-2); font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; } .value > span:first-child { min-width: 0; } .form .value { margin-top: 4px; font-size: var(--fs-14); line-height: 20px; }
+  .big h2 { color: var(--text-muted); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .big .value { margin-top: 2px; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } .big .value .ui-badge { font-weight: var(--fw-medium); }
+  .form .panel :is(h2, h3) { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .edit { display: grid; gap: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .edit .ui-field { max-width: 420px; }
+  a.panel { color: inherit; text-decoration: none; } a.panel:hover { background: var(--wash-1); } a.panel > .ui-icon { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<main class="demo"><!-- handfeel:component:start -->
+<div class="wrap big"><section class="panel is-stack" aria-labelledby="h"><div class="words"><h2 id="h">Invoices are sent from</h2><div class="value" id="value"></div><div id="line" role="status"></div></div><div class="acts" id="acts"></div>
+  <form class="edit full" id="edit" novalidate hidden><div class="ui-field"><label class="ui-label" for="addr">New address</label><input class="ui-input" id="addr" type="email" autocomplete="off" aria-describedby="addr-h"><p class="ui-help" id="addr-h">We send it a link to confirm. Until then invoices keep going out from the old one.</p><p class="ui-error" id="addr-e" hidden><i data-ui-icon="alert sm"></i><span>Write a full address, such as billing@harrowstreet.example</span></p></div><div class="acts"><button class="ui-btn ui-btn--primary">Send link</button><button class="ui-btn" type="button" id="no">Cancel</button></div></form></section></div>
+<div class="forms" role="group" aria-label="Other forms"><figure class="form wrap"><figcaption>A plan, with how much is used</figcaption><div class="panel "><div class="words"><h3>Plan</h3><div class="value"><span>Team, 8 of 10 seats</span></div><p>$96.00 a month. Renews 1 February.</p></div><button class="ui-btn" data-say="The plans open here">Change plan</button></div></figure><figure class="form wrap"><figcaption>Needs attention soon</figcaption><div class="panel "><div class="words"><h3>Payment card</h3><div class="value"><span>Card ending 4471</span><span class="ui-badge ui-badge--warn">Expires 31 Jan</span></div><p>The next payment is on 1 February.</p></div><button class="ui-btn" data-say="The card form opens here">Update card</button></div></figure><figure class="form wrap"><figcaption>Nothing set yet</figcaption><div class="panel "><div class="words"><h3>Tax number</h3><div class="value"><span>Not set</span></div><p>Invoices over $1,000 must show one.</p></div><button class="ui-btn" data-say="The field opens here">Add tax number</button></div></figure><figure class="form wrap"><figcaption>Connected to another service</figcaption><div class="panel "><div class="words"><h3>Bank feed</h3><div class="value"><span>Harbour Bank, ending 0318</span></div><p>Last lines today at 9:02 am.</p></div><button class="ui-btn" data-say="The bank settings open here">Manage</button></div></figure><figure class="form wrap"><figcaption>The whole panel is the link</figcaption><a class="panel" href="#sign-in"><div class="words"><h3>Two-step sign-in</h3><div class="value"><span>On, with an authenticator app</span></div></div><i data-ui-icon="chevron-right"></i></a></figure></div>
+<!-- handfeel:component:end --></main>
+<script>
+/* The same workspace settings in every option of this type: the invoicing side of a small design studio */
+const $ = (id) => document.getElementById(id), today = ui.date.today(), later = (n) => ui.date.addDays(today, n);
+const day = (d, y) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}${y ? ` ${d.getFullYear()}` : ''}`;
+document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) e.preventDefault(); const s = e.target.closest('[data-say]'); if (s) ui.toast(s.dataset.say); });
+
+let now = 'accounts@harrowstreet.example', waits = '', kind = 'ok';
+function draw() {
+  $('value').innerHTML = kind === 'none' ? '<span>No address yet</span>' : `<span>${ui.escape(now)}</span>${kind === 'broken' ? '<span class="ui-badge ui-badge--bad">Not working</span>' : ''}`;
+  $('line').innerHTML = kind === 'none' ? '<p>Until you add one, invoices come from no-reply@harrow.example.</p>'
+    : kind === 'broken' ? '<p>3 invoices came back since 26 December. The mailbox may be full or gone.</p>'
+    : waits ? `<p class="note">${ui.icon('clock')}<span>Waiting for ${ui.escape(waits)} to be confirmed. The link works until ${day(later(3))}.</span></p>` : '<p>Confirmed 3 March 2026. 212 invoices sent.</p>';
+  $('acts').innerHTML = waits ? '<button class="ui-btn" id="again">Send link again</button><button class="ui-btn" id="keep">Keep the old one</button>' : `<button class="ui-btn ${kind === 'broken' || kind === 'none' ? 'ui-btn--primary' : ''}" id="change" aria-expanded="false" aria-controls="edit">${kind === 'none' ? 'Add address' : 'Change'}</button>`;
+}
+const wrong = (on) => { $('addr-e').hidden = !on; $('addr-h').hidden = on; on ? $('addr').setAttribute('aria-invalid', 'true') : $('addr').removeAttribute('aria-invalid'); $('addr').setAttribute('aria-describedby', on ? 'addr-e' : 'addr-h'); };
+function edit(on, focus = true) { $('edit').hidden = !on; $('acts').hidden = on; wrong(false); $('addr').value = ''; $('change')?.setAttribute('aria-expanded', on); if (focus) (on ? $('addr') : $('acts').querySelector('button')).focus(); }
+$('acts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'change') edit(true);
+  if (b.id === 'again') ui.toast(`Sent again to ${waits}`);
+  if (b.id === 'keep') { waits = ''; draw(); $('change').focus(); ui.toast(`Still sending from ${now}`); } });
+$('no').addEventListener('click', () => edit(false)); $('edit').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); edit(false); } });
+$('addr').addEventListener('input', () => wrong(false));
+$('edit').addEventListener('submit', (e) => { e.preventDefault(); const v = $('addr').value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { wrong(true); return $('addr').focus(); } waits = v; if (kind === 'none') { now = 'no-reply@harrow.example'; kind = 'ok'; } draw(); edit(false); ui.settle($('acts')); });
+if (ui.state === 'not-set') kind = 'none'; if (ui.state === 'broken') kind = 'broken'; if (ui.state === 'waiting') waits = 'billing@harrowstreet.example';
+draw(); if (ui.state === 'editing') edit(true, false);
+if (ui.state === 'no-permission') { $('acts').hidden = true; $('line').insertAdjacentHTML('beforeend', `<p class="note">${ui.icon('lock')}<span>Only owners can change this. Ask Malik Osei.</span></p>`); }
+</script>
+</body>
+</html>

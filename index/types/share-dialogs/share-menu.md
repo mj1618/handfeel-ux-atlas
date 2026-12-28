@@ -89,6 +89,7 @@ The share sheet of the system comes first, because it knows the apps and people.
 - tablet: The share sheet of the system as a popover, or this panel.
 - tv: Only the QR code, large, to go on with a phone.
 - watch: Send to one of the last people, or show the QR code.
+- Equivalent to [Refer a friend with a status list](https://mj1618.github.io/handfeel-ui-library/index/types/rewards-referrals/refer-a-friend.md) in Loyalty points and referrals: Your link to copy, a field to invite by email, and one row per friend with where it stands.
 
 ## Also consider
 

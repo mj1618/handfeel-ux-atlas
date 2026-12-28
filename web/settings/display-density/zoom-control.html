@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom control</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  h1, h2, p { margin: 0; }
+  .wrap { max-width: 1040px; margin-inline: auto; padding: 32px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 12px; }
+  .bar h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); margin-right: auto; }
+  .bar h1 span { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .box { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg); max-height: 468px; container-type: inline-size; }
+  .box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .inv { table-layout: fixed; } .inv thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px var(--line); height: 36px; padding-block: 0; }
+  .inv td { height: var(--row); padding-block: 0; } .inv td > a { display: block; line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .inv a { color: inherit; font-weight: var(--fw-medium); } .c-id, .c-owner { color: var(--text-muted); }
+  .c-id { width: 100px; } .c-due { width: 90px; } .c-status { width: 118px; } .c-owner { width: 140px; } .c-amount { width: 128px; }
+  .inv[data-density="compact"] { --row: 32px; font-size: var(--fs-13); } .inv[data-density="standard"] { --row: 44px; } .inv[data-density="comfortable"] { --row: 60px; }
+  /* Under 640px a row is one, two or two airy lines: density decides how much of it is shown */
+  @container (max-width: 639px) {
+    .inv, .inv tbody { display: block; } .inv thead { display: none; }
+    .inv tr:not(.ui-table__group) { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; min-height: 44px; padding: var(--pad) 14px; border-bottom: 1px solid var(--line); }
+    .inv tr:not(.ui-table__group):last-child { border-bottom: 0; }
+    .inv tr:not(.ui-table__group) td { height: auto; width: auto; padding: 0; border: 0; } .inv td.c-owner { display: none; }
+    .c-name { grid-area: 1 / 1 / 2 / 3; } .c-amount { grid-area: 1 / 3; } .c-id { grid-area: 2 / 1; font-size: var(--fs-13); } .c-due { display: none; } .c-status { grid-area: 2 / 2 / 3 / 4; justify-self: end; }
+    .inv a { min-height: 24px; line-height: 24px; }
+    .inv[data-density="compact"] { --pad: 4px; } .inv[data-density="standard"] { --pad: 9px; } .inv[data-density="comfortable"] { --pad: 17px; }
+    .inv[data-density="compact"] .c-id, .inv[data-density="compact"] tr:not(.late) .c-status { display: none; }
+    .inv[data-density="compact"] .c-name { grid-area: 1 / 1; } .inv[data-density="compact"] .c-status { grid-area: 1 / 2; }
+  }
+  @media (max-width: 640px) { .wrap { padding: 20px 16px 32px; } .box { max-height: 440px; } }
+  .frame { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .box { border: 0; border-radius: 0; height: 440px; max-height: none; container-type: normal; }
+  .sheet { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; width: max-content; font-size: 14px; } .sheet :is(th, td) { height: 34px; padding: 0 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: right; font-weight: var(--fw-regular); white-space: nowrap; min-width: 92px; }
+  .sheet thead th { position: sticky; top: 0; z-index: 1; background: var(--surface-2); color: var(--text-muted); } .sheet :is(th:first-child) { position: sticky; left: 0; background: var(--surface); text-align: left; width: 230px; max-width: 230px; overflow: hidden; text-overflow: ellipsis; z-index: 1; } .sheet thead th:first-child { z-index: 2; background: var(--surface-2); }
+  .sheet .sum > * { font-weight: var(--fw-strong); } .sheet td.nil { color: var(--text-muted); }
+  .zoom { display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 6px 8px; border-top: 1px solid var(--line); } .zoom p { margin-right: auto; padding-left: 6px; font-size: var(--fs-13); color: var(--text-muted); } .zoom .ui-range { width: 180px; } #pc { min-width: 68px; justify-content: center; font-variant-numeric: tabular-nums; }
+  .tick { position: relative; display: inline-flex; align-items: center; } 
+  @media (max-width: 640px) { .zoom .tick { display: none; } .zoom p { display: none; } .zoom { justify-content: center; gap: 12px; } .box { height: 420px; } .sheet :is(th:first-child) { width: 150px; max-width: 150px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar"><h1>Invoiced by month, 2026</h1></div>
+  <div class="frame"><div class="box" id="box" tabindex="0" role="region" aria-label="Invoiced by month"><table class="sheet" id="sheet"></table></div>
+    <div class="zoom" role="group" aria-label="Zoom"><p>18 customers, 12 months</p><button class="ui-btn ui-btn--ghost ui-btn--icon" id="out" data-ui-tip="Zoom out"><i data-ui-icon="minus"></i></button><span class="tick"><input class="ui-range" type="range" id="z" min="50" max="200" step="5" value="100" aria-label="Zoom" aria-valuetext="100 percent"></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="in" data-ui-tip="Zoom in"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--ghost" id="pc" data-ui-menu="zm" data-ui-align="end" aria-label="Zoom, 100%">100%</button></div></div>
+  <div class="ui-menu" id="zm" popover aria-label="Zoom"><button class="ui-menu__item" data-z="fit"><span>Fit all columns</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-z="50"><i data-ui-icon="check"></i><span>50%</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-z="75"><i data-ui-icon="check"></i><span>75%</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-z="100"><i data-ui-icon="check"></i><span>100%</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-z="125"><i data-ui-icon="check"></i><span>125%</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-z="150"><i data-ui-icon="check"></i><span>150%</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-z="200"><i data-ui-icon="check"></i><span>200%</span></button></div>
+</main>
+<script>
+// The same invoices in every option of this type
+const ROWS = [
+  ['INV-2061', 'Harbour Bakery', '2026-12-14', 'Overdue', 'Priya Raman', 420], ['INV-2060', 'Northside Dental Group', '2027-01-04', 'Sent', 'Tom Becker', 3180],
+  ['INV-2059', 'Lindqvist and Daughters Commercial Refrigeration', '2027-01-06', 'Sent', 'Priya Raman', 12940.5], ['INV-2058', 'Mercer Street Books', '2027-01-08', 'Draft', 'Ana Duarte', 265],
+  ['INV-2057', 'Westgate Physiotherapy', '2026-12-21', 'Overdue', 'Tom Becker', 890], ['INV-2056', 'Copperfield Joinery', '2027-01-11', 'Sent', 'Ana Duarte', 4412.75],
+  ['INV-2055', 'Oakhill Primary School', '2027-01-12', 'Sent', 'Priya Raman', 1960], ['INV-2054', 'Bluegum Property Services', '2026-12-18', 'Paid', 'Tom Becker', 7325],
+  ['INV-2053', 'Station Road Vets', '2026-12-17', 'Paid', 'Ana Duarte', 640], ['INV-2052', 'Kestrel Logistics', '2026-12-16', 'Paid', 'Priya Raman', 15870],
+  ['INV-2051', 'Fern and Finch Interiors', '2026-12-15', 'Paid', 'Tom Becker', 2208.4], ['INV-2050', 'Riverside Swim Club', '2026-12-11', 'Paid', 'Ana Duarte', 375],
+  ['INV-2049', 'Paddock Lane Cafe', '2026-12-10', 'Paid', 'Priya Raman', 518.9], ['INV-2048', 'Tallis Accounting', '2026-12-09', 'Paid', 'Tom Becker', 1450],
+  ['INV-2047', 'Greenline Couriers', '2026-12-08', 'Paid', 'Ana Duarte', 3904], ['INV-2046', 'Sutton Print Works', '2026-12-07', 'Paid', 'Priya Raman', 1122.35],
+  ['INV-2045', 'Marlow Street Pharmacy', '2026-12-04', 'Paid', 'Tom Becker', 806], ['INV-2044', 'Eastern Beach Apartments', '2026-12-03', 'Paid', 'Ana Duarte', 9650]
+].map(([id, name, due, status, owner, amount]) => ({ id, name, due, status, owner, amount }));
+const day = (iso) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3); };
+const mark = (s) => s === 'Overdue' ? '<span class="ui-badge ui-badge--bad">Overdue</span>' : s === 'Sent' ? '<span class="ui-status ui-status--part">Sent</span>' : s === 'Draft' ? '<span class="ui-status">Draft</span>' : '<span class="ui-status ui-status--done">Paid</span>';
+const $ = (id) => document.getElementById(id), box = $('box'), sheet = $('sheet'), KEY = 'sheet-zoom';
+const M = ui.date.MONTHS.map((m) => m.slice(0, 3)), plain = (n) => Math.round(n).toLocaleString('en-AU');
+const table = ROWS.map((r, i) => [r.name, M.map((_, m) => (i * 7 + m * 5) % 11 < 2 ? 0 : r.amount * (0.55 + ((i * 13 + m * 29) % 17) / 18))]);
+sheet.innerHTML = '<thead><tr><th scope="col">Customer</th>' + M.map((m) => '<th scope="col">' + m + '</th>').join('') + '<th scope="col">Total</th></tr></thead><tbody>' + table.map(([n, v]) => '<tr><th scope="row">' + ui.escape(n) + '</th>' + v.map((x) => x ? '<td>' + plain(x) + '</td>' : '<td class="nil">0</td>').join('') + '<td><b>' + plain(v.reduce((a, b) => a + Math.round(b), 0)) + '</b></td></tr>').join('') + '<tr class="sum"><th scope="row">Total</th>' + M.map((_, m) => '<td>' + plain(table.reduce((a, r) => a + Math.round(r[1][m]), 0)) + '</td>').join('') + '<td>' + plain(table.reduce((a, r) => a + r[1].reduce((x, y) => x + Math.round(y), 0), 0)) + '</td></tr></tbody>';
+let z = 100, fit = false;
+const need = () => sheet.getBoundingClientRect().width / (z / 100);
+function set(v, o = {}) {
+  v = Math.round(Math.min(200, Math.max(o.fit ? 25 : 50, v))); fit = !!o.fit;
+  const k = v / z, px = o.x ?? 0, py = o.y ?? 0, x = (box.scrollLeft + px) * k - px, y = (box.scrollTop + py) * k - py;
+  z = v; sheet.style.zoom = v / 100; box.scrollLeft = fit ? 0 : x; box.scrollTop = y;
+  $('z').value = Math.max(50, v); $('z').setAttribute('aria-valuetext', v + ' percent'); $('pc').textContent = v + '%'; $('pc').setAttribute('aria-label', 'Zoom, ' + v + '%');
+  $('out').setAttribute('aria-disabled', v <= 50); $('in').setAttribute('aria-disabled', v >= 200);
+  $('zm').querySelectorAll('[role=menuitemradio]').forEach((b) => b.setAttribute('aria-checked', !fit && +b.dataset.z === v));
+  if (o.told) { try { localStorage.setItem(KEY, fit ? 'fit' : v); } catch {} ui.say(v + '%'); }
+}
+const toFit = (told) => { const w = need(); set(Math.floor((box.clientWidth / w) * 100), { fit: true, told }); };
+const STEPS = [50, 75, 90, 100, 110, 125, 150, 175, 200];
+$('in').addEventListener('click', () => set(STEPS.find((n) => n > z) ?? 200, { told: true })); $('out').addEventListener('click', () => set([...STEPS].reverse().find((n) => n < z) ?? 50, { told: true }));
+$('z').addEventListener('input', (e) => { const v = +e.target.value; set(Math.abs(v - 100) <= 5 && e.target.matches(':active') ? 100 : v); }); $('z').addEventListener('change', () => set(z, { told: true }));
+$('z').addEventListener('dblclick', () => set(100, { told: true }));
+$('zm').addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (b) b.dataset.z === 'fit' ? toFit(true) : set(+b.dataset.z, { told: true }); });
+// Ctrl or Cmd with the wheel, and a pinch on a trackpad, zoom only the sheet, around the pointer
+box.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r = box.getBoundingClientRect(); set(z * Math.exp(-e.deltaY / 200), { x: e.clientX - r.left, y: e.clientY - r.top }); }, { passive: false });
+// Two fingers on a phone
+let start = null; const gap = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+box.addEventListener('touchstart', (e) => { if (e.touches.length === 2) start = { d: gap(e.touches), z }; }, { passive: true });
+box.addEventListener('touchmove', (e) => { if (!start || e.touches.length !== 2) return; e.preventDefault(); const r = box.getBoundingClientRect(), t = e.touches; set(start.z * gap(t) / start.d, { x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top }); }, { passive: false });
+box.addEventListener('touchend', () => { start = null; });
+box.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (e.key === '+' || e.key === '=') $('in').click(); else if (e.key === '-') $('out').click(); else if (e.key === '0') set(100, { told: true }); });
+addEventListener('resize', () => { if (fit) toFit(); });
+let first = { small: 60, large: 150, fit: 'fit' }[ui.state] ?? 100;
+if (ui.state === 'default' && !hf.preview) try { first = localStorage.getItem(KEY) || first; } catch {}
+if (hf.preview) first = 75;
+first === 'fit' ? toFit() : set(+first);
+</script>
+</body>
+</html>

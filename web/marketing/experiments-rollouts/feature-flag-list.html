@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature flag list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.aud { display: grid; gap: 4px; min-width: 150px; } .aud__bar { height: 6px; border-radius: 3px; background: var(--wash-3); overflow: hidden; } .aud__bar i { display: block; height: 100%; background: var(--c1); }
+.old { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); } .old li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: 12px var(--sp-4); } .old li + li { border-top: 1px solid var(--line); } .old li > div:first-child { flex: 1 1 260px; min-width: 0; display: grid; } .old .ui-row { flex-wrap: wrap; }
+td .ui-mono { overflow-wrap: anywhere; } .sec { display: grid; gap: var(--sp-3); } .ui-table td { vertical-align: middle; }
+.fl { display: grid; min-width: 0; } .fl a { padding: 3px 0; } @media (max-width: 1000px) { #rows .ui-avatar { display: none; } .aud { min-width: 0; } } .fl small { color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .old .ui-row, .old .ui-btn { flex: 1; } #rows [data-m=end], #rows [data-m=status-end] { justify-self: end; text-align: right; } .aud { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="ui-page ui-page--wide">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Feature flags</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" type="button" id="new">New flag</button></div>
+    <p class="ui-pagehead__lead">What is switched on in the shop, and for whom.</p>
+  </header>
+  <section class="sec" id="clean" aria-labelledby="c-h"><div class="ui-heading"><h2 id="c-h"></h2></div><ul class="old" id="old"></ul></section>
+  <div class="ui-stack" id="all">
+    <div class="ui-figs" role="tablist" aria-label="Flags" id="figs"></div>
+    <div class="ui-toolbar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a flag" placeholder="Name, key or person" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+    <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr><th>Flag</th><th>Who gets it</th><th>Kind</th><th>Owner</th><th>Changed</th><th>On</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><div class="ui-empty__actions"><button class="ui-btn" type="button" id="clear">Show all flags</button></div></div>
+    <button class="ui-btn" type="button" id="more" hidden style="justify-self:start"></button>
+  </div>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="box"></i><h3>No flags yet</h3><p>A flag lets you switch a new feature on for a few people first, and off again at once.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="new2">New flag</button></div></div>
+</div>
+<dialog class="ui-dialog" id="offd"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="off-h"></h2></div><div class="ui-dialog__body"><p id="off-t"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Leave it on</button><button class="ui-btn ui-btn--danger" data-ui-close="off">Switch off now</button></div></dialog>
+<dialog class="ui-dialog" id="newd"><div class="ui-dialog__head"><h2 class="ui-dialog__title">New flag</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="newf"><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nn">Name</label><input class="ui-input" id="nn" autofocus autocomplete="off" aria-describedby="nn-h nn-e"><p class="ui-help" id="nn-h">Key: <span class="ui-mono" id="nk">none yet</span></p><p class="ui-error" id="nn-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="nr">Look at it again on</label><div class="ui-control" data-ui-date><input class="ui-input" id="nr" data-value="2027-03-28" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help">It then turns up under "Ready to clean up".</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Create, switched off</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape, nf = n => n.toLocaleString('en-AU');
+const PR = 'Priya Raghunathan', MO = 'Malik Osei', IK = 'Imogen Kaur', TL = 'Tobias Lindqvist', AV = { [PR]: 5, [MO]: 2, [IK]: 1, [TL]: 3 };
+// name, share that gets it, who in words, kind, owner, changed (ISO), on, why it can go
+const SEED = [
+  ['Checkout on one page', 17, 'Staff, half of New Zealand, 10% of the rest', 'Release', PR, '2026-12-26', 1],
+  ['Summer sale subject lines', 20, '4,800 customers, half and half', 'A/B test', IK, '2026-12-28', 1],
+  ['Express delivery in Sydney and Melbourne metropolitan areas', 38, 'Two cities', 'Release', MO, '2026-12-19', 1],
+  ['Wholesale price lists', 8, 'Wholesale customers', 'For good', PR, '2026-11-30', 1],
+  ['Gift wrapping', 50, 'Every second shopper', 'A/B test', IK, '2026-12-14', 1],
+  ['Pay in instalments', 100, 'Everybody', 'For good', MO, '2026-10-02', 1],
+  ['Card payments', 100, 'Everybody', 'Emergency switch', MO, '2025-11-18', 1],
+  ['Reviews on product pages', 100, 'Everybody', 'Release', PR, '2026-12-02', 1],
+  ['Chat on the contact page', 0, 'Nobody', 'Release', TL, '2026-12-11', 0],
+  ['New product photos', 100, 'Everybody', 'Release', PR, '2026-05-04', 1, 'On for everybody since 4 May. The old version is not used any more.'],
+  ['Free delivery from $60', 100, 'Everybody', 'A/B test', IK, '2026-08-17', 1, 'The test was decided on 17 August and everybody gets the winner.'],
+  ['Loyalty points', 0, 'Nobody', 'Release', TL, '2026-06-22', 0, 'Off since 22 June. Nobody has worked on it since then.']];
+const key = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').filter(w => !/^(and|in|on|the|for|of|from)$/.test(w)).slice(0, 5).join('-');
+let F = [], tab = 'all', shown = 25, target, by;
+const TABS = { all: ['All', () => 1], some: ['On for some', f => f.on && f.pct < 100], every: ['On for everybody', f => f.on && f.pct === 100], off: ['Off', f => !f.on] };
+const make = a => ({ name: a[0], key: key(a[0]), pct: a[1], who: a[2], kind: a[3], owner: a[4], at: a[5], on: !!a[6], old: a[7] });
+const dt = s => { const d = ui.date.fromIso(s), t = ui.date.iso(ui.date.today()); return s === t ? 'Today' : `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${s.slice(0, 4) === '2026' ? '' : ' ' + s.slice(0, 4)}`; };
+function figs() { $('#figs').innerHTML = Object.entries(TABS).map(([k, [t, fn]]) => `<button class="ui-fig" role="tab" data-value="${k}" aria-selected="${k === tab}" tabindex="${k === tab ? 0 : -1}"><b>${F.filter(fn).length}</b><span>${t}</span></button>`).join(''); }
+function rows() {
+  const q = $('#q').value, L = F.filter(TABS[tab][1]).filter(f => ui.matches(`${f.name} ${f.key} ${f.owner} ${f.kind}`, q)).sort((a, b) => b.at.localeCompare(a.at));
+  $('#rows').innerHTML = L.slice(0, shown).map(f => `<tr><td data-m="title"><span class="fl"><a class="ui-link ui-link--quiet" href="#x">${ui.mark(f.name, q)}</a><small class="ui-mono">${ui.mark(f.key, q)}</small></span></td>
+    <td data-m="meta"><span class="aud"><span>${f.on ? esc(f.who) : 'Nobody'}</span><span class="aud__bar" role="img" aria-label="${f.on ? f.pct : 0}% of people"><i style="width:${f.on ? f.pct : 0}%"></i></span></span></td>
+    <td data-m="status"><span class="ui-badge">${f.kind}</span></td><td><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--${AV[f.owner]}">${f.owner.split(' ').map(x => x[0]).join('')}</span><span>${ui.mark(f.owner, q)}</span></span></td><td data-m="status-end"><span class="ui-num ui-muted">${dt(f.at)}</span></td>
+    <td data-m="end"><input class="ui-switch" type="checkbox" role="switch" data-key="${f.key}" aria-label="${esc(f.name)}"${f.on ? ' checked' : ''}></td></tr>`).join('');
+  $('#wrap').hidden = !L.length; $('#none').hidden = !!L.length; $('#none-t').textContent = q ? `No flag called “${q}”` : 'No flags here'; $('#more').hidden = L.length <= shown; $('#more').textContent = `Show ${Math.min(25, L.length - shown)} more of ${L.length}`;
+}
+function draw() {
+  const old = F.filter(f => f.old); $('#empty').hidden = !!F.length; $('#all').hidden = !F.length; $('#clean').hidden = !old.length; $('#new').hidden = !F.length;
+  $('#c-h').textContent = `${old.length} ready to clean up`;
+  $('#old').innerHTML = old.map(f => `<li><div><b>${esc(f.name)}</b><span class="ui-small ui-muted">${f.old} ${f.owner} owns it.</span></div><div class="ui-row"><button class="ui-btn" type="button" data-rm="${f.key}">Remove</button><button class="ui-btn ui-btn--ghost" type="button" data-keep="${f.key}">Keep</button></div></li>`).join('');
+  figs(); rows();
+}
+$('#old').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = F.find(x => x.key === (b.dataset.rm || b.dataset.keep)), i = F.indexOf(f), why = f.old, k = f.kind;
+  if (b.dataset.rm) { F.splice(i, 1); ui.toast(`${f.name} removed. ${f.on ? 'Everybody keeps what they have' : 'Nobody had it'}`, { action: 'Undo', ms: 10000, onAction() { F.splice(i, 0, f); draw(); } }); }
+  else { f.old = ''; f.kind = 'For good'; ui.toast(`${f.name} is kept for good`, { action: 'Undo', onAction() { f.old = why; f.kind = k; draw(); } }); }
+  draw(); ui.settle($('#old')); ($('#old button') || $('#q')).focus(); });
+$('#figs').addEventListener('ui:change', e => { tab = e.detail.value; shown = 25; rows(); });
+$('#q').addEventListener('input', () => { shown = 25; rows(); });
+$('#more').onclick = () => { const n = shown; shown += 25; rows(); $('#rows').children[n]?.querySelector('a').focus(); };
+$('#clear').onclick = () => { $('#q').value = ''; $('#q').dispatchEvent(new Event('input', { bubbles: true })); tab = 'all'; figs(); rows(); $('#q').focus(); };
+const flip = (f, on, back) => { f.on = on; const was = f.at, p = [f.pct, f.who]; f.at = '2026-12-28'; if (on && !f.pct) { f.pct = 2; f.who = 'Staff'; } figs(); rows(); $(`[data-key="${f.key}"]`)?.focus(); ui.toast(`${f.name} is ${on ? 'on for: ' + f.who.toLowerCase() : 'off for everybody'}`, { action: 'Undo', ms: 10000, onAction() { f.on = !on; f.at = was; [f.pct, f.who] = p; figs(); rows(); } }); };
+$('#rows').addEventListener('click', e => { const s = e.target.closest('[data-key]'); if (!s) return; const f = F.find(x => x.key === s.dataset.key);
+  if (f.on) { e.preventDefault(); target = f; $('#off-h').textContent = `Switch off ${f.name}?`; $('#off-t').innerHTML = `Now on for: <b>${esc(f.who.toLowerCase())}</b>, about ${nf(Math.round(f.pct * 60))} shoppers a week. They lose it within a minute. The rules are kept.`; ui.open('offd', s); } else flip(f, true); });
+$('#offd').addEventListener('close', () => { if ($('#offd').returnValue === 'off') flip(target, false); });
+$('#new').onclick = $('#new2').onclick = e => { $('#newf').reset(); $('#nn-e').hidden = true; $('#nn').removeAttribute('aria-invalid'); $('#nk').textContent = 'none yet'; ui.open('newd', e.currentTarget); };
+$('#nn').addEventListener('input', () => { $('#nk').textContent = key($('#nn').value) || 'none yet'; $('#nn-e').hidden = true; $('#nn').removeAttribute('aria-invalid'); });
+$('#newf').addEventListener('submit', e => { e.preventDefault(); const n = $('#nn').value.trim(), err = !key(n) ? 'Give the flag a name' : F.some(f => f.key === key(n)) ? 'There is already a flag with this key' : ''; if (err) { $('#nn-e').hidden = false; $('#nn-e span').textContent = err; $('#nn').setAttribute('aria-invalid', 'true'); $('#nn').focus(); return; }
+  F.unshift(make([n, 0, 'Nobody', 'Release', PR, '2026-12-28', 0])); tab = 'all'; $('#q').value = ''; draw(); ui.close('newd'); ui.toast(`${n} created, switched off`, { kind: 'good' }); });
+document.addEventListener('ui:state', () => { const s = ui.state; F = s === 'empty' ? [] : SEED.map(make); $('#q').value = ''; tab = 'all'; shown = 25;
+  if (s === 'many') { const W = ['Search', 'Basket', 'Stock levels', 'Order emails', 'Returns', 'Store pickup', 'Product filters', 'Invoices', 'Discount codes', 'Size guide'], K = ['new layout', 'faster loading', 'for wholesale', 'in the app', 'with photos', 'second try'], O = Object.keys(AV); W.forEach((w, i) => K.forEach((k, j) => { const p = [0, 5, 20, 50, 100, 100][(i + j) % 6]; F.push(make([`${w}, ${k}`, p, p === 100 ? 'Everybody' : p ? `${p}% of shoppers` : 'Nobody', 'Release', O[(i + j) % 4], `2026-${String(6 + (i + j) % 6).padStart(2, '0')}-${String(1 + (i * 3 + j * 5) % 27).padStart(2, '0')}`, p])); })); }
+  if (s === 'nothing-found') $('#q').value = 'giftcard'; draw(); });
+</script>
+</body>
+</html>

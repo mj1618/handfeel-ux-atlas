@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box plot: delivery time of each carrier</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .demo { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); } .head > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .head p { margin: 2px 0 0; color: var(--text-muted); }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); } .tools .ui-segment button { white-space: nowrap; }
+  .plot { position: relative; min-width: 0; } .ui-chart__tip { min-width: 150px; z-index: 4; pointer-events: none; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
+  .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .detail { border-top: 1px solid var(--line-press); padding-top: var(--sp-4); display: grid; gap: var(--sp-3); } .detail__h { display: flex; align-items: start; justify-content: space-between; gap: var(--sp-3); } .detail h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .detail p { margin: 0; color: var(--text-muted); }
+  .orders { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 var(--sp-8); } .orders li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+  .off { border: 1px solid var(--line); border-radius: var(--r-lg); min-height: 300px; display: grid; place-items: center; padding: var(--sp-6) var(--sp-4); }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .orders { grid-template-columns: minmax(0, 1fr); } }
+
+  /* this option */
+.rows { position: relative; display: grid; } .row { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr) 116px; gap: var(--sp-4); align-items: center; width: 100%; min-height: 60px; padding: 6px var(--sp-2); border: 0; border-top: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .row:hover { background: var(--wash-1); } .row[aria-expanded=true] { background: var(--wash-accent); } .row b { font-weight: var(--fw-strong); display: block; } .row small { color: var(--text-muted); font-size: var(--fs-13); }
+  .band { position: relative; height: 40px; } .band > * { position: absolute; } .line { top: 19px; height: 2px; background: var(--c1); } .cap { top: 13px; width: 2px; height: 14px; margin-left: -1px; background: var(--c1); } .box { top: 7px; height: 26px; border-radius: 4px; background: color-mix(in oklab, var(--c1) 32%, var(--surface)); border: 1.5px solid var(--c1); } .med { top: 3px; height: 34px; width: 3px; margin-left: -1.5px; background: var(--text); border-radius: 2px; } .med em { position: absolute; font-style: normal; } .avg { top: 15px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text); }
+  .pt { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: color-mix(in oklab, var(--c1) 65%, transparent); } .late { text-align: right; } .late b { font-variant-numeric: tabular-nums; }
+  .grid { position: absolute; inset: 0; display: grid; grid-template-columns: 150px minmax(0, 1fr) 116px; gap: var(--sp-4); padding: 0 var(--sp-2); pointer-events: none; } .grid > div { grid-column: 2; position: relative; } .grid i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); } .grid .goal { border-left: 2px dashed var(--text-muted); }
+  .axis { display: grid; grid-template-columns: 150px minmax(0, 1fr) 116px; gap: var(--sp-4); padding: 6px var(--sp-2) 0; border-top: 1px solid var(--line-press); color: var(--text-muted); font-size: var(--fs-12); } .axis > div { grid-column: 2; position: relative; height: 34px; } .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .axis .u { right: 0; top: 18px; transform: none; font-size: var(--fs-13); }
+  .key { display: flex; flex-wrap: wrap; gap: 6px var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; align-items: center; gap: 6px; } .key svg { flex: none; } .top5 { display: inline-flex; align-items: center; gap: var(--sp-2); } .top5 .ui-control { width: 104px; } .few { top: 11px; color: var(--text-muted); font-size: var(--fs-13); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: var(--sp-3) var(--sp-6); margin: 0; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { margin: 0; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .row { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: 10px 0 4px; } .row .band { grid-column: 1 / -1; grid-row: 2; } .grid { grid-template-columns: minmax(0, 1fr); padding: 0; } .grid > div, .axis > div { grid-column: 1; } .axis { grid-template-columns: minmax(0, 1fr); padding-inline: 0; } .row > span > small { display: inline; margin-left: 6px; } .row b { display: inline; } .row > span:not(.band) { position: relative; z-index: 1; background: var(--surface); padding-right: 6px; } .row[aria-expanded=true] > span:not(.band) { background: none; } }
+</style>
+</head>
+<body>
+<main class="demo">
+  <header class="head"><div><h1 id="t"></h1><p id="sub"></p></div><div class="tools"><label class="top5"><span>Promised</span><span class="ui-control"><input class="ui-input ui-input--num" id="goal" inputmode="decimal" value="5" aria-label="Promised days"><span class="ui-control__affix">days</span></span></label><span class="ui-segment" id="how" role="group" aria-label="Draw"><button type="button" data-value="box" aria-pressed="true">Ranges</button><button type="button" data-value="dots" aria-pressed="false">Every order</button></span></div></header>
+  <div class="key" id="key"></div>
+  <div class="plot"><div class="rows" id="rows"></div><div class="axis" id="axis" aria-hidden="true"></div></div>
+  <section class="detail" id="detail" hidden aria-live="polite"></section>
+</main>
+
+<script>
+  /* An invented online homewares shop. Orders from 1 January to 27 December 2026, made by rule, so every option of this type counts the same orders. No orders were recorded on 9 to 11 June: the counter was off. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, MON = ui.date.MONTHS;
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT'], KINDS = ['Bedding', 'Kitchen', 'Lighting', 'Rugs', 'Throws and blankets', 'Outdoor dining', 'Fans', 'Bathroom', 'Storage', 'Candles'];
+  const CARRIERS = ['Local van', 'Parcel lockers', 'Parcel post', 'Road express', 'Bulky freight'];
+  const LAST = 360, dateOf = (i) => ui.date.addDays(ui.date.fromIso('2026-01-01'), i), wd = (i) => (i + 3) % 7, OFF = [159, 160, 161];
+  const ORDERS = (() => {
+    let seed = 20261228; const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const norm = () => Math.sqrt(-2 * Math.log(rnd() || .5)) * Math.cos(6.2832 * rnd()), cum = (w) => { let t = 0; const c = w.map((x) => (t += x)); return () => { const r = rnd() * t; return c.findIndex((x) => r < x); }; };
+    const WORK = [2, 1, .5, .4, .4, 1, 3, 7, 11, 13, 15, 18, 27, 22, 15, 14, 14, 16, 18, 24, 33, 29, 15, 6], REST = [3, 2, 1, .5, .4, .5, 2, 5, 12, 22, 29, 28, 24, 20, 18, 17, 16, 15, 15, 18, 22, 18, 10, 5];
+    const hours = DAYS.map((_, d) => cum((d > 4 ? REST : WORK).map((x, h) => x * (d === 6 && h > 17 ? 1.75 : d === 4 && h > 17 ? .55 : 1)))), WEEK = [1.02, 1.05, .98, .95, .84, .93, 1.22], SEASON = [.86, .8, .88, .92, 1.02, .9, .88, .9, .96, 1.06, 1.38, 1.3];
+    const kind = STATES.map((s) => cum([16, 15, 11, s === 'TAS' || s === 'ACT' ? 14 : 8, { TAS: 26, ACT: 20, VIC: 15, QLD: 4, NT: 1, WA: 6 }[s] ?? 10, { QLD: 17, NT: 15, WA: 16, TAS: 3 }[s] ?? 9, { NT: 24, QLD: 15, WA: 10, TAS: 1, VIC: 4 }[s] ?? 5, 9, 9, 8])), state = cum([31, 27, 19, 10, 7, 2.6, 2.2, 1.2]);
+    const FIRST = 'Margaux,Teodor,Aroha,Lachlan,Simone,Vikram,Petra,Gus,Halina,Omar,Bronte,Keiko,Ruben,Sadie,Winnie,Ilya,Noemi'.split(','), NAMES = 'Oyelaran,Brandt,Ngata,Fairweather,Castellanos,Menon,Hruska,Pemberton,Zielinska,Haddad,Ashworth,Mori,van der Westhuizen'.split(',');
+    const out = []; let no = 3204;
+    for (let i = 0; i <= LAST; i++) {
+      const d = dateOf(i), m = d.getMonth(), dd = d.getDate(), w = wd(i); if (OFF.includes(i)) continue;
+      let n = 30 * SEASON[m] * WEEK[w] * (1 + (rnd() - .5) * .34); if (m === 10 && dd > 25 && dd < 31) n *= dd === 27 ? 3.1 : 1.7; if (m === 11) n *= dd === 25 ? .05 : dd === 24 ? .5 : dd > 25 ? .7 : dd > 18 ? .85 : 1.15; if (m === 6 && dd > 19 && dd < 27) n *= 1.6; if (m === 0 && dd < 3) n *= .35;
+      const day = Array.from({ length: Math.round(n) }, () => ({ h: hours[w](), min: Math.floor(rnd() * 60) })).sort((a, b) => a.h - b.h || a.min - b.min);
+      for (const o of day) {
+        const trade = rnd() < .035, st = state(), k = kind[st](), r = rnd(), c = k === 5 && r < .5 || k === 3 && r < .4 ? 4 : st === 1 && r > .78 ? 0 : r > .62 ? 1 : r > .22 ? 2 : 3;
+        const days = Math.max(.3, [() => 1.1 + norm() * .3, () => 3.6 + norm() * .55, () => 1.3 + Math.exp(.55 + norm() * .62), () => 2.3 + norm() * .55 + (rnd() < .04 ? 3 : 0), () => 6.4 + norm() * 1.7 + (rnd() < .05 ? 5 : 0)][c]() * (st > 2 && c > 1 ? 1.12 : 1));
+        out.push({ no: no++, i, w, h: o.h, min: o.min, st, k, c, days: Math.round(days * 10) / 10, v: Math.round((trade ? 380 + Math.exp(5.4 + norm() * .8) : Math.max(9, Math.exp(4.36 + norm() * .56))) * 100) / 100, who: `${FIRST[Math.floor(rnd() * 17)]} ${NAMES[Math.floor(rnd() * 13)]}` });
+      }
+    }
+    return out;
+  })();
+  const num = (n) => n.toLocaleString('en-AU'), dollars = (n) => `$${num(Math.round(n))}`, plural = (n, one, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`, sum = (a) => a.reduce((t, x) => t + x, 0), clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+  const day = (i, long) => { const d = dateOf(i); return `${long ? `${DAYS[wd(i)]} ` : ''}${d.getDate()} ${long ? MON[d.getMonth()] : MON[d.getMonth()].slice(0, 3)}`; }, hour = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'am' : 'pm'}`, span = (h) => `${h % 12 || 12}${(h < 12) === ((h + 1) % 24 < 12) ? '' : h < 12 ? ' am' : ' pm'} to ${hour(h + 1)}`;
+  const quant = (sorted, p) => { const x = (sorted.length - 1) * p, a = Math.floor(x); return sorted[a] + (sorted[Math.min(a + 1, sorted.length - 1)] - sorted[a]) * (x - a); };
+  const nice = (raw) => { const m = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 5, 10].find((k) => k * m >= raw * .98) * m; };
+  const narrow = matchMedia('(max-width: 640px)');
+  const orderRows = (list, n = 6) => `<ul class="orders">${list.slice(-n).reverse().map((o) => `<li><span class="ui-two"><span>${esc(o.who)}</span><small>#${o.no}, ${day(o.i)}, ${o.h % 12 || 12}:${String(o.min).padStart(2, '0')} ${o.h < 12 ? 'am' : 'pm'}</small></span><span class="ui-num">${ui.money(o.v)}</span></li>`).join('')}</ul>`;
+  /* What was pressed, below the chart: a figure and the newest orders behind it. */
+  function detail(el, title, text, list, close) { let n = 6; const draw = () => { el.innerHTML = `<div class="detail__h"><div><h2>${title}</h2><p>${text}</p></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-shut aria-label="Close">${ui.icon('x')}</button></div>${list?.length ? orderRows(list, n) : ''}${list && list.length > n ? `<div><button class="ui-btn ui-btn--sm" type="button" data-more>Show ${Math.min(24, list.length - n)} more of ${num(list.length)}</button></div>` : ''}`; }; draw(); el.hidden = false; el.onclick = (e) => { if (e.target.closest('[data-shut]')) { el.hidden = true; close(); } if (e.target.closest('[data-more]')) { n += 24; draw(); $('[data-more]', el)?.focus({ preventScroll: true }); } }; }
+  function tipAt(plot, target, html) { const t = $(':scope > .ui-chart__tip', plot); if (!html) { t.hidden = true; return; } t.innerHTML = html; t.hidden = false; const p = plot.getBoundingClientRect(), r = target.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight; let y = r.top - p.top - h - 8; if (r.top - h - 8 < 4) y = r.bottom - p.top + 8; t.style.transform = 'none'; t.style.left = `${clamp(r.left - p.left + r.width / 2 - w / 2, 0, Math.max(0, p.width - w))}px`; t.style.top = `${y}px`; }
+
+  /* this option */
+let how = 'box', goal = 5, open = null, set; const MAX = 14, X = (v) => clamp(v / MAX * 100, 0, 100), d1 = (v) => `${v.toFixed(1)} days`;
+  const load = (few) => { set = CARRIERS.map((name, c) => { let list = ORDERS.filter((o) => o.c === c && o.i > 268); if (few && c === 0) list = list.slice(0, 6); const v = list.map((o) => o.days).sort((a, b) => a - b); return { name, list, v, few: v.length < 10, avg: sum(v) / v.length, q: [.05, .25, .5, .75, .95].map((p) => quant(v, p)) }; }).sort((a, b) => a.q[2] - b.q[2]); };
+  const late = (s) => s.v.filter((x) => x > goal).length, inTime = (s) => { const p = (1 - late(s) / s.v.length) * 100; return p < 100 && p > 99 ? 99 : Math.round(p); };
+  function band(s) {
+    const [a, b, m, c, e] = s.q, jit = (i) => 7 + (i * 7919 % 27);
+    if (how === 'dots' || s.few) return s.v.map((v, i) => `<i class="pt" style="left:${X(v)}%;top:${jit(i)}px"></i>`).join('') + (s.few ? `<span class="few" style="left:${X(Math.max(...s.v)) + 3}%">${s.v.length} orders: too few for a range</span>` : `<i class="med" style="left:${X(m)}%"></i>`);
+    return `<i class="line" style="left:${X(a)}%;width:${X(e) - X(a)}%"></i><i class="cap" style="left:${X(a)}%"></i><i class="cap" style="left:${X(e)}%"></i><i class="box" style="left:${X(b)}%;width:${X(c) - X(b)}%"></i><i class="med" style="left:${X(m)}%"></i><i class="avg" style="left:${X(s.avg)}%"></i>${s.v.filter((v) => v > e || v < a).map((v, i) => `<i class="pt" style="left:${X(v)}%;top:${17 + i % 3 * 3}px"></i>`).join('')}`;
+  }
+  function draw() {
+    const post = set.find((s) => s.name === 'Parcel post'), lock = set.find((s) => s.name === 'Parcel lockers');
+    $('#t').textContent = `Post and lockers both take ${lock.avg.toFixed(1)} days on average, but post is a gamble`; $('#sub').textContent = `Days from order to door, ${plural(sum(set.map((s) => s.v.length)), 'order')}, 27 September to 27 December`;
+    $('#rows').innerHTML = `<div class="grid" aria-hidden="true"><div>${[0, 2, 4, 6, 8, 10, 12, 14].map((v) => `<i style="left:${X(v)}%"></i>`).join('')}<i class="goal" style="left:${X(goal)}%"></i></div></div>` + set.map((s, i) => `<button class="row" type="button" data-s="${s.name}" aria-expanded="${open === s.name}" aria-label="${s.name}: usually ${s.q[1].toFixed(1)} to ${s.q[3].toFixed(1)} days, middle ${s.q[2].toFixed(1)}. ${inTime(s)}% within ${goal} days"><span><b>${s.name}</b><small>${s.few ? '' : `middle ${s.q[2].toFixed(1)}`}</small></span><span class="band">${band(s)}</span><span class="late"><b>${inTime(s)}%</b><small>within ${goal} days</small></span></button>`).join('');
+    $('#axis').innerHTML = `<div>${[0, 2, 4, 6, 8, 10, 12].map((v) => `<span style="left:${X(v)}%">${v}</span>`).join('')}<span style="left:auto;right:0;transform:none">${MAX}+</span><span class="u">Days →</span></div>`;
+    const S = (b, w = 30) => `<svg width="${w}" height="18" aria-hidden="true">${b}</svg>`;
+    $('#key').innerHTML = (how === 'box' ? `<span>${S('<rect x="1" y="2" width="28" height="14" rx="3" fill="color-mix(in oklab, var(--c1) 32%, var(--surface))" stroke="var(--c1)" stroke-width="1.5"/>')}Half of all orders</span><span>${S('<path d="M1 9H29M1 4V14M29 4V14" stroke="var(--c1)" stroke-width="2"/>')}9 in 10 orders</span>` : `<span>${S('<circle cx="7" cy="9" r="2.5" fill="var(--c1)"/>', 14)}One order</span>`) + `<span>${S('<path d="M5 1V17" stroke="var(--text)" stroke-width="3"/>', 10)}Middle order</span>${how === 'box' ? `<span>${S('<circle cx="7" cy="9" r="4" fill="var(--surface)" stroke="var(--text)" stroke-width="2"/>', 14)}Average</span>` : ''}<span>${S('<path d="M5 0V18" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="4 3"/>', 10)}Promised</span>`;
+  }
+  function show(name) {
+    const was = open === name; open = was ? null : name; $$('.row').forEach((r) => r.setAttribute('aria-expanded', r.dataset.s === open)); const el = $('#detail'); if (was) { el.hidden = true; return; }
+    const s = set.find((x) => x.name === name), slow = [...s.list].sort((a, b) => a.days - b.days), n = late(s);
+    detail(el, name, `${plural(s.v.length, 'order')}, ${n ? `${num(n)} took longer than ${goal} days` : `none took longer than ${goal} days`}. The slowest:`, null, () => { open = null; $$('.row').forEach((r) => r.setAttribute('aria-expanded', 'false')); $(`.row[data-s="${name}"]`).focus(); });
+    el.insertAdjacentHTML('beforeend', `<ul class="orders">${slow.slice(-6).reverse().map((o) => `<li><span class="ui-two"><span>${esc(o.who)}</span><small>#${o.no}, ${day(o.i)}, ${STATES[o.st]}</small></span><span class="ui-num">${d1(o.days)}</span></li>`).join('')}</ul>`);
+    $('.detail__h', el).insertAdjacentHTML('afterend', `<dl class="facts">${[['Fastest', s.v[0]], ['Half take', null], ['Middle', s.q[2]], ['Average', s.avg], ['9 in 10 within', quant(s.v, .9)], ['Slowest', s.v.at(-1)]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v === null ? `${s.q[1].toFixed(1)} to ${s.q[3].toFixed(1)}` : v.toFixed(1)}</dd></div>`).join('')}</dl>`);
+  }
+  $('#rows').addEventListener('click', (e) => { const b = e.target.closest('.row'); if (b) show(b.dataset.s); });
+  $('#rows').addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], l = $$('.row'), n = l[l.indexOf(document.activeElement) + d]; if (d && n) { e.preventDefault(); n.focus(); } });
+  $('#how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });
+  $('#goal').addEventListener('input', (e) => { const v = parseFloat(e.target.value.replace(',', '.')), ok = v > 0 && v <= 60; e.target.toggleAttribute('aria-invalid', !ok && e.target.value !== ''); if (ok) { goal = v; draw(); if (open) { const o = open; open = null; show(o); } } }); $('#goal').addEventListener('blur', (e) => { e.target.value = goal; e.target.removeAttribute('aria-invalid'); });
+  document.addEventListener('ui:state', () => { const s = ui.state; how = s === 'every-order' ? 'dots' : 'box'; goal = 5; $('#goal').value = 5; open = null; $('#detail').hidden = true; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how)); load(s === 'too-few'); draw(); if (s === 'carrier-open') show('Parcel post'); });
+</script>
+</body>
+</html>

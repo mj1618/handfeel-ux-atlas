@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared agenda with live notes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol { margin: 0; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--text-muted); font-size: var(--fs-13); }
+.plain { list-style: none; padding: 0; }
+.part { display: grid; gap: 8px; }
+.part + .part { margin-top: 32px; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-segment { justify-self: start; }
+@media (max-width: 639px) { .ui-pagehead__actions:has(.ui-btn + .ui-btn) { flex-basis: 100%; } .ui-pagehead__title { flex-basis: 60%; } }
+.ag { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+.ag__n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-press); font-size: var(--fs-13); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ag.is-now .ag__n { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.ag__h { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.ag__h h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.ag__b { display: grid; gap: 12px; margin-top: 4px; }
+.nt { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; }
+.nt__k { flex: none; width: 74px; padding-top: 1px; font-size: var(--fs-13); font-weight: 600; }
+.nt .ui-btn { margin: -4px 0; }
+.comp { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); }
+.comp__in { display: flex; gap: 8px; }
+.comp__in .ui-input { flex: 1; min-width: 0; }
+.bar { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 12px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; border-bottom: 1px solid var(--line); }
+.bar .ui-progress { flex: 1 1 120px; min-width: 80px; }
+.plan { display: grid; grid-template-columns: 36px minmax(0, 1fr) 170px 96px 76px; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.plan .ui-control { min-width: 0; }
+@media (max-width: 639px) {
+  .ag { grid-template-columns: minmax(0, 1fr); } .ag__n { display: none; }
+  .nt { flex-wrap: wrap; gap: 0 8px; } .nt__k { width: auto; flex-basis: 100%; } .nt .ui-btn { margin: -10px 0; }
+  .nt[data-k="note"] .nt__k { display: none; }
+  .plan { grid-template-columns: minmax(0, 1fr) 92px 88px; } .plan .ag__n { display: none; } .plan > .ui-input:first-of-type, .plan > .pt1 { grid-column: 1 / -1; }
+  .comp { position: sticky; bottom: 8px; box-shadow: var(--shadow); }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Meetings</a></li><li aria-current="page">28 December</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Customer portal, weekly</h1></div>
+    <div class="ui-pagehead__actions" id="acts"></div>
+    <div class="ui-pagehead__lead meta"><span>Mon 28 Dec, 10:00 to 10:45 am</span><span class="ui-avatars" role="img" aria-label="Priya, Malik, Ailsa and Tomás can all write here"><span class="ui-avatar ui-avatar--sm ui-avatar--5">PR</span><span class="ui-avatar ui-avatar--sm ui-avatar--2">MO</span><span class="ui-avatar ui-avatar--sm ui-avatar--1">AM</span><span class="ui-avatar ui-avatar--sm ui-avatar--3">TH</span></span><span>Everyone here can write</span></div>
+  </header>
+  <div id="view"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="topicmenu" popover><button class="ui-menu__item" data-a="start"><i data-ui-icon="play"></i><span>Talk about this now</span></button><button class="ui-menu__item" data-a="up"><i data-ui-icon="arrow-up"></i><span>Move up</span></button><button class="ui-menu__item" data-a="down"><i data-ui-icon="arrow-down"></i><span>Move down</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item" data-a="later"><i data-ui-icon="calendar"></i><span>Move to next meeting</span></button></div>
+<div class="ui-menu ui-menu--sheet" id="notemenu" popover><button class="ui-menu__item" data-k="note"><i data-ui-icon="list"></i><span>Make it a note</span></button><button class="ui-menu__item" data-k="decision"><i data-ui-icon="check-circle"></i><span>Make it a decision</span></button><button class="ui-menu__item" data-k="task"><i data-ui-icon="user"></i><span>Make it an action item</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-k="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Everybody in the meeting
+const PEOPLE = {
+  pr: { name: 'Priya Raghunathan', first: 'Priya', ini: 'PR', c: 5 },
+  mo: { name: 'Malik Osei', first: 'Malik', ini: 'MO', c: 2 },
+  am: { name: 'Ailsa McKinnon', first: 'Ailsa', ini: 'AM', c: 1 },
+  th: { name: 'Tomás Herrera-Villanueva', first: 'Tomás', ini: 'TH', c: 3 }
+};
+const avatar = (id, size = 'sm') => PEOPLE[id] ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[id].c}" aria-hidden="true">${PEOPLE[id].ini}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" aria-hidden="true">${ui.icon('user', 'sm')}</span>`;
+const day = (iso) => { const d = ui.date.fromIso(iso); return `${d.toLocaleDateString('en-AU', { weekday: 'short' })} ${d.getDate()} ${d.toLocaleDateString('en-AU', { month: 'short' }).slice(0, 3)}`; };
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// A date typed without a year is the next one, never one that is over
+const ahead = (text) => { const d = ui.date.parse(text); return d && d < ui.date.today() && !/\d{4}/.test(text) ? ui.date.addMonths(d, 12) : d; };
+const KIND = { note: 'Note', decision: 'Decision', task: 'Action' };
+const full = () => [
+  { id: 1, t: 'Launch date', who: 'pr', min: 10, used: 664, notes: [['note', 'Import still fails on big files, so 12 January is not safe'], ['decision', 'Launch on Tuesday 19 January. No second change'], ['task', 'Tell the 12 pilot customers', 'pr', '2026-12-30']] },
+  { id: 2, t: 'Price page', who: 'am', min: 10, used: 372, notes: [['note', 'Text is ready. Legal has not seen the line about cancelling'], ['task', 'Send the changed page to legal', 'am', '2027-01-05']] },
+  { id: 3, t: 'Invoice import', who: 'mo', min: 15, used: 0, notes: [] },
+  { id: 4, t: 'Support hours after launch', who: 'th', min: 10, used: 0, notes: [] }
+].map((t) => ({ ...t, notes: t.notes.map(([k, x, who, due], i) => ({ id: t.id * 100 + i, k, x, who, due })) }));
+let topics, now, phase, kind = 'note', later = [], pick = null, seq = 900, wait;
+const left = () => { const t = topics.find((x) => x.id === now); return t ? t.min * 60 - t.used : 0; };
+const timeText = (t) => { const l = t.min * 60 - t.used; return l >= 0 ? `${clock(l)} left of ${t.min} min` : `${clock(-l)} over ${t.min} min`; };
+const total = () => topics.reduce((n, t) => n + t.min, 0);
+
+function noteRow(n, end) { return `<li class="nt" data-k="${n.k}">${end === 'plain' ? '' : `<span class="nt__k${n.k === 'note' ? ' ui-muted' : ''}" ${n.k === 'note' ? 'style="font-weight:400"' : ''}>${KIND[n.k]}</span>`}<span class="grow">${esc(n.x)}${n.k === 'task' ? `<span class="ui-small ui-muted" style="display:block">${PEOPLE[n.who]?.name ?? 'Nobody yet'}, ${n.due ? `by ${day(n.due)}` : 'no date'}</span>` : ''}</span>${end ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="notemenu" data-ui-align="end" data-n="${n.id}" aria-label="Change: ${esc(n.x.slice(0, 40))}">${ui.icon('more')}</button>`}</li>`; }
+function topicHtml(t, i) {
+  const live = phase === 'live', cur = t.id === now && live, was = topics.findIndex((x) => x.id === now) > i;
+  return `<section class="ag${cur ? ' is-now' : ''}" data-t="${t.id}" aria-label="${esc(t.t)}"><span class="ag__n" aria-hidden="true">${i + 1}</span><div><div class="ag__h"><h2 class="grow">${esc(t.t)}</h2>${cur ? `<span class="ui-small ui-num" id="tick"></span>` : `<span class="ui-small ui-muted ui-num">${t.used ? `${Math.round(t.used / 60)} of ${t.min} min` : `${t.min} min`}</span>`}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="topicmenu" data-ui-align="end" data-topic="${t.id}" aria-label="More for ${esc(t.t)}">${ui.icon('more')}</button></div><p class="ui-small ui-muted">${PEOPLE[t.who].name}</p>
+  <div class="ag__b">${t.notes.length ? `<ul class="plain" data-notes>${t.notes.map((n) => noteRow(n)).join('')}</ul>` : was ? '<p class="ui-small ui-muted">Nothing written.</p>' : '<ul class="plain" data-notes hidden></ul>'}${cur ? composer() + `<div><button class="ui-btn" id="next">${i < topics.length - 1 ? `Next: ${esc(topics[i + 1].t)}` : 'Finish the meeting'}</button></div>` : ''}</div></div></section>`;
+}
+const composer = () => `<form class="comp" id="comp"><div class="ui-segment" role="group" aria-label="Kind of line" id="kind">${Object.entries({ note: 'Note', decision: 'Decision', task: 'Action item' }).map(([k, l]) => `<button type="button" data-value="${k}" aria-pressed="${kind === k}">${l}</button>`).join('')}</div><div class="comp__in"><input class="ui-input" id="line" autocomplete="off" aria-label="Write a line" aria-describedby="hint"><button class="ui-btn">Add</button></div><p class="ui-help" id="hint"></p></form>`;
+const hints = { note: 'Enter adds the line. Start with ! for a decision or [] for an action item.', decision: 'Write what is settled, as one sentence.', task: 'For example: Malik fix the import by 8 jan' };
+function setKind(k) { kind = k; $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); if ($('#hint')) $('#hint').textContent = hints[k]; }
+function draw() {
+  $('#acts').innerHTML = phase === 'plan' ? '<button class="ui-btn ui-btn--primary" id="begin">Start meeting</button>' : phase === 'live' ? '<button class="ui-btn" id="end">End meeting</button>' : '<button class="ui-btn ui-btn--primary" id="send">Send to 4 people</button>';
+  if (phase === 'plan') $('#view').innerHTML = topics.length ? `<div class="ui-heading"><h2>Agenda</h2><span class="ui-small ${total() > 45 ? '' : 'ui-muted'}" id="sum"></span></div><div id="plan">${topics.map((t, i) => `<div class="plan" data-t="${t.id}"><span class="ag__n" aria-hidden="true">${i + 1}</span><input class="ui-input pt1" value="${esc(t.t)}" data-f="t" aria-label="Topic ${i + 1}"><span class="ui-select"><select data-f="who" aria-label="Who leads topic ${i + 1}">${Object.entries(PEOPLE).map(([k, p]) => `<option value="${k}" ${k === t.who ? 'selected' : ''}>${esc(p.first)}</option>`).join('')}</select></span><div class="ui-control"><input class="ui-input ui-input--num" inputmode="numeric" value="${t.min}" data-f="min" aria-label="Minutes for topic ${i + 1}"><span class="ui-control__affix">min</span></div><span class="ui-row" style="gap:0"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-mv="-1" ${i ? '' : 'disabled'} aria-label="Move topic ${i + 1} up">${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-mv="1" ${i < topics.length - 1 ? '' : 'disabled'} aria-label="Move topic ${i + 1} down">${ui.icon('arrow-down', 'sm')}</button></span></div>`).join('')}</div><p style="padding-top:12px"><button class="ui-btn" id="add">${ui.icon('plus', 'sm')}Add topic</button></p>` : '';
+  if (phase === 'live') $('#view').innerHTML = `<div class="bar"><b class="ui-num" id="all"></b><progress class="ui-progress" id="prog" max="${45 * 60}" aria-label="Meeting time used"></progress><span class="ui-small ui-muted" id="typing">Malik is writing</span></div>${topics.map(topicHtml).join('')}${later.length ? `<p class="ui-small ui-muted" style="padding:12px 0;border-top:1px solid var(--line)">Moved to Mon 4 Jan: ${later.map((t) => esc(t.t)).join(', ')}</p>` : ''}`;
+  if (phase === 'done') {
+    const all = topics.flatMap((t) => t.notes.map((n) => ({ ...n, topic: t.t }))), of = (k) => all.filter((n) => n.k === k), open = [...later, ...topics.filter((t) => !t.used)];
+    $('#view').innerHTML = `<section class="part"><div class="ui-heading"><h2>Decisions</h2></div>${of('decision').length ? `<ul class="plain">${of('decision').map((n) => noteRow(n, 'plain')).join('')}</ul>` : '<p class="ui-muted">None.</p>'}</section><section class="part"><div class="ui-heading"><h2>Action items</h2></div><ul class="plain">${of('task').map((n) => noteRow(n, 'plain')).join('') || '<li class="ui-muted">None.</li>'}</ul></section>${open.length ? `<section class="part"><div class="ui-heading"><h2>Not reached</h2></div><p>${open.map((t) => esc(t.t)).join(', ')}. Already on the agenda for Mon 4 Jan.</p></section>` : ''}<section class="part"><details><summary>All notes by topic</summary><div style="padding-top:8px">${topics.map((t) => `<h3 style="margin-top:16px">${esc(t.t)}</h3><ul class="plain">${t.notes.map((n) => noteRow(n, true)).join('') || '<li class="ui-muted ui-small">Nothing written.</li>'}</ul>`).join('')}</div></details></section><p style="margin-top:24px"><button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left', 'sm')}Back to the meeting</button></p>`;
+  }
+  if (phase === 'live') { setKind(kind); tick(); } if (phase === 'plan') sum();
+}
+function sum() { const n = total(); $('#sum').innerHTML = n > 45 ? `<span class="ui-badge ui-badge--warn">${n - 45} min too long</span>` : `${n} of 45 min planned`; }
+function tick() { const t = topics.find((x) => x.id === now); if (!t || !$('#tick')) return; const over = left() < 0, used = topics.reduce((n, x) => n + x.used, 0); $('#tick').innerHTML = over ? `<span class="ui-badge ui-badge--warn">${timeText(t)}</span>` : timeText(t); $('#all').textContent = `${Math.round(used / 60)} of 45 min`; $('#prog').value = used; }
+setInterval(() => { if (phase !== 'live') return; const t = topics.find((x) => x.id === now); if (t) { t.used++; tick(); } }, 1000);
+function read(text) {
+  let k = kind, x = text.trim(), who, due;
+  if (/^!/.test(x)) { k = 'decision'; x = x.slice(1).trim(); } else if (/^\[ ?\]/.test(x)) { k = 'task'; x = x.replace(/^\[ ?\]/, '').trim(); }
+  if (k === 'task') {
+    const p = Object.entries(PEOPLE).find(([, p]) => new RegExp(`^@?${p.first.normalize('NFD').replace(/[̀-ͯ]/g, '')}\\b`, 'i').test(x.normalize('NFD').replace(/[̀-ͯ]/g, '')));
+    if (p) { who = p[0]; x = x.replace(/^@?\S+\s*(to|will|:)?\s*/i, ''); }
+    const m = x.match(/\s+by\s+([^,]+)$/i), d = m && ahead(m[1]); if (d) { due = ui.date.iso(d); x = x.slice(0, m.index); }
+  }
+  return { id: ++seq, k, x: x.charAt(0).toUpperCase() + x.slice(1), who, due };
+}
+function go(id) { now = id; phase = 'live'; kind = 'note'; draw(); $('.ag.is-now').scrollIntoView({ block: 'nearest' }); $('#line').focus({ preventScroll: false }); }
+document.addEventListener('submit', (e) => { e.preventDefault(); const v = $('#line').value; if (!v.trim()) return; const t = topics.find((x) => x.id === now), n = read(v); if (!n.x) return; t.notes.push(n); const ul = $('.is-now [data-notes]'); ul.hidden = false; ul.insertAdjacentHTML('beforeend', noteRow(n)); $('#line').value = ''; setKind('note'); $('#typing').textContent = 'Saved for everyone'; ui.say(`${KIND[n.k]} added`); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, i = topics.findIndex((t) => t.id === pick);
+  if (d.topic) { pick = +d.topic; const n = topics.findIndex((t) => t.id === pick); $('[data-a="up"]').disabled = !n; $('[data-a="down"]').disabled = n === topics.length - 1; }
+  if (d.n) pick = +d.n;
+  if (b.id === 'begin') go(topics[0].id);
+  if (b.id === 'next') { const n = topics.findIndex((t) => t.id === now) + 1; if (topics[n]) go(topics[n].id); else { phase = 'done'; draw(); ui.settle($('#acts')); } }
+  if (b.id === 'end') { phase = 'done'; draw(); ui.settle($('#acts')); $('#send').focus(); }
+  if (b.id === 'back') go(now);
+  if (b.id === 'send') { b.classList.replace('ui-btn--primary', 'ui-btn--done'); b.textContent = 'Sent'; b.setAttribute('aria-disabled', 'true'); ui.toast('Sent. The action items are in everyone’s task list.', { kind: 'good' }); }
+  if (b.id === 'add') { topics.push({ id: ++seq, t: '', who: 'pr', min: 5, used: 0, notes: [] }); draw(); $$('#plan .pt1').at(-1).focus(); }
+  if (d.mv) { const row = b.closest('.plan'), a = topics.findIndex((t) => t.id === +row.dataset.t), z = a + +d.mv; [topics[a], topics[z]] = [topics[z], topics[a]]; draw(); const again = $$(`.plan[data-t="${row.dataset.t}"] [data-mv]`); (again.find((x) => x.dataset.mv === d.mv && !x.disabled) ?? again.find((x) => !x.disabled)).focus(); }
+  if (d.a === 'start') setTimeout(() => go(pick));
+  if (d.a === 'up' || d.a === 'down') { const z = i + (d.a === 'up' ? -1 : 1); [topics[i], topics[z]] = [topics[z], topics[i]]; keep(draw); }
+  if (d.a === 'later') { const old = [topics, later, now]; const [t] = topics.slice(i, i + 1); later = [...later, t]; topics = topics.filter((x) => x !== t); if (now === t.id) now = (topics[i] ?? topics.at(-1))?.id; if (!topics.length) phase = 'done'; keep(draw); ui.toast(`${t.t} moved to Mon 4 Jan`, { action: 'Undo', onAction() { [topics, later, now] = old; phase = 'live'; draw(); } }); }
+  if (d.k) { const t = topics.find((x) => x.notes.some((n) => n.id === pick)), n = t.notes.find((x) => x.id === pick); if (d.k === 'del') { const old = t.notes; t.notes = t.notes.filter((x) => x !== n); ui.toast('Line deleted', { action: 'Undo', onAction() { t.notes = old; keep(draw); } }); } else n.k = d.k; keep(draw); }
+});
+function keep(fn) { const v = $('#line')?.value, k = kind; fn(); if (v && $('#line')) { $('#line').value = v; setKind(k); } }
+document.addEventListener('ui:change', (e) => { if (e.target.closest?.('#kind')) { setKind(e.detail.value); $('#line').focus(); } });
+document.addEventListener('input', (e) => { const f = e.target.dataset.f; if (f) { const t = topics.find((x) => x.id === +e.target.closest('.plan').dataset.t); t[f] = f === 'min' ? Math.max(0, parseInt(e.target.value) || 0) : e.target.value; sum(); } if (e.target.id === 'line') { const v = e.target.value; if (/^!/.test(v)) setKind('decision'); else if (/^\[ ?\]/.test(v)) setKind('task'); } });
+document.addEventListener('ui:state', () => { topics = full(); later = []; now = 2; phase = 'live'; kind = 'note'; if (ui.state === 'planning') { phase = 'plan'; topics.forEach((t) => { t.used = 0; t.notes = []; }); topics[2].min = 25; } if (ui.state === 'over-time') topics[1].used = 760; if (ui.state === 'finished') phase = 'done'; draw(); });
+</script>
+</body>
+</html>

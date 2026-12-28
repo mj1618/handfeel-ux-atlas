@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order page: receipt layout</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ==== Shared by all options of this type: shop header, rows, pictures, small dialogs ==== */
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; }
+.shop { display: flex; align-items: center; gap: 28px; height: 60px; padding: 0 32px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.shop__brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-strong); letter-spacing: -.01em; text-decoration: none; white-space: nowrap; } .shop__brand svg { width: 26px; height: 26px; }
+.shop nav { display: flex; gap: 20px; } .shop nav a { padding: 8px 0; color: var(--text-muted); text-decoration: none; } .shop nav a:hover { color: var(--text); }
+.shop__end { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.wrap { max-width: 1088px; margin-inline: auto; padding: 24px 32px 72px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; } .head h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } .head p { color: var(--text-muted); } .head > div { min-width: 0; } h1:focus, h2:focus { outline: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sub { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+.goods li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); } .goods li:last-child { border-bottom: 0; }
+.goods small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
+.facts { display: grid; gap: 20px; } .facts h3 { margin-bottom: 4px; font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); color: var(--text-muted); } .facts p { overflow-wrap: anywhere; }
+.bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .bar li { display: grid; align-content: start; gap: 2px; padding-top: 10px; border-top: 4px solid var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); } .bar b { font-weight: var(--fw-regular); }
+.bar .is-done { border-color: color-mix(in oklab, var(--text) 45%, var(--surface)); } .bar .is-now { border-color: var(--text); color: var(--text); } .bar .is-now b { font-weight: var(--fw-strong); } .bar .is-warn { border-color: var(--warn); }
+.notes { display: grid; gap: 12px; } .notes:empty { display: none; }
+.code { font: var(--fw-strong) var(--fs-20)/var(--lh-20) var(--font-mono); letter-spacing: .04em; }
+.linkish { padding: 2px 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.pickrow { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; } .pickrow small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .pickrow .ui-select { width: 72px; }
+.sum { display: flex; justify-content: space-between; gap: 16px; font-weight: var(--fw-strong); }
+.stars { display: flex; gap: 4px; } .stars label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--text-muted); cursor: pointer; } .stars input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .stars .ui-icon { width: 26px; height: 26px; } .stars label.is-on { color: var(--accent); } .stars label.is-on .ui-icon { fill: currentColor; } .stars label:has(:focus-visible) { outline: 2px solid var(--accent); border-radius: var(--r-md); }
+.inv { display: grid; gap: 20px; } .inv table { width: 100%; border-collapse: collapse; } .inv :is(td, th) { padding: 8px 0 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); } .inv :is(td, th):first-child { padding-left: 0; } .inv thead th { color: var(--text-muted); font-size: var(--fs-13); } .inv .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.inv__two { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; } .inv__two > * { min-width: 0; }
+@media (max-width: 860px) { .shop { gap: 8px; height: 56px; padding: 0 8px 0 16px; } .shop nav, .shop__who span { display: none; } .wrap { padding: 16px 16px 48px; gap: 20px; } .linkish { min-height: 44px; } }
+@media (max-width: 480px) { .bar small { font-size: var(--fs-12); } .inv .hide { display: none; } }
+@media print { .shop, .ui-crumbs, .ui-dialog__head, .ui-dialog__foot { display: none !important; } }
+/* pictures of the goods */
+/* light-dark() follows the theme: drawings keep a dark ink and a light paper in both */
+:root { --ink: light-dark(var(--text), var(--bg)); --paper: light-dark(var(--surface), color-mix(in oklab, var(--text) 88%, var(--bg))); --tile: light-dark(var(--bg), color-mix(in oklab, var(--text) 78%, var(--bg))); }
+.pic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--r-md); background: var(--tile); }
+.pic svg { width: 78%; height: 78%; display: block; } .pic--s { width: 40px; height: 40px; } .pic--l { width: 88px; height: 88px; border-radius: var(--r-lg); }
+.pic svg { --c: var(--c1); } .pic .c { fill: color-mix(in oklab, var(--c) 82%, var(--paper)); } .pic .cd { fill: color-mix(in oklab, var(--c) 76%, var(--ink)); } .pic .cl { fill: color-mix(in oklab, var(--c) 42%, var(--paper)); }
+.pic .k { fill: color-mix(in oklab, var(--ink) 78%, var(--paper)); } .pic .m { fill: color-mix(in oklab, var(--ink) 46%, var(--paper)); } .pic .l { fill: color-mix(in oklab, var(--ink) 22%, var(--paper)); } .pic .w { fill: color-mix(in oklab, var(--ink) 4%, var(--paper)); stroke: color-mix(in oklab, var(--ink) 24%, var(--paper)); stroke-width: 1; }
+.pic .b { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 48%, var(--paper)); } .pic .bd { fill: color-mix(in oklab, color-mix(in oklab, var(--c4) 55%, var(--c2)) 62%, color-mix(in oklab, var(--ink) 40%, var(--paper))); }
+.pic .s { fill: none; stroke: color-mix(in oklab, var(--ink) 70%, var(--paper)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .pic .t { fill: none; stroke: color-mix(in oklab, var(--ink) 38%, var(--paper)); stroke-width: 1.5; stroke-linecap: round; }
+
+/* ==== This option ==== */
+body { background: var(--bg); } .wrap { max-width: 860px; }
+.rc { padding: 40px 44px; } .rc .inv__two h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } .rc h2 { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); color: var(--text-muted); margin-bottom: 4px; }
+.rc .inv__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; padding-block: 20px; border-block: 1px solid var(--line); overflow-wrap: anywhere; } .rc .ui-totals { margin-left: auto; width: min(100%, 320px); }
+.state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; } .state ul { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.money { width: 100%; }
+@media (max-width: 720px) { .rc { margin-inline: -16px; padding: 24px 16px; border-radius: 0; } .rc .inv__cols { grid-template-columns: minmax(0, 1fr); gap: 12px; } .head .acts { width: 100%; } .head .acts .ui-btn:not(.ui-btn--icon) { flex: 1 1 auto; } }
+@media print { .state, .notes, .acts { display: none; } .rc { padding: 0; } }
+</style>
+</head>
+<body>
+<header class="shop">
+  <a class="shop__brand" href="#shop" data-do="shop"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="var(--strong)"/><path d="M7 9h12M13 9v10M9.5 19h7" fill="none" stroke="var(--on-strong)" stroke-width="2.4" stroke-linecap="round"/></svg>Tillbrook Supplies</a>
+  <nav aria-label="Shop"><a href="#shop" data-do="shop">Products</a><a href="#shop" data-do="shop">Offers</a><a href="#shop" data-do="shop">Help</a></nav>
+  <div class="shop__end">
+    <button class="ui-btn ui-btn--ghost shop__who" data-do="shop" aria-label="My account, Dana Whitlock"><i data-ui-icon="user"></i><span>Dana Whitlock</span></button>
+    <button class="ui-btn ui-btn--ghost" data-do="cart" id="cart" aria-label="Cart, empty"><i data-ui-icon="cart"></i><span class="ui-num" id="cartn"></span></button>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#shop" data-do="shop">Your orders</a></li><li aria-current="page">Order 47896</li></ol></nav>
+  <header class="head"><div class="state" id="state"></div><div class="acts ui-noprint" id="top"></div></header>
+  <div class="notes ui-noprint" id="notes"></div>
+  <article class="ui-paper inv rc" id="paper"></article>
+</main>
+<script>
+/* ==== Shared by all options of this type: one order, its rules, its small dialogs ==== */
+const $ = (q, el) => (el || document).querySelector(q), $$ = (q, el) => [...(el || document).querySelectorAll(q)], esc = ui.escape, money = (n) => ui.money(n), byId = (id) => document.getElementById(id);
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const NOW = ui.date.today(), TODAY = ui.date.iso(NOW), D = (s) => ui.date.fromIso(s), ago = (s) => Math.round((NOW - D(s)) / 864e5), plus = (s, n) => ui.date.iso(ui.date.addDays(D(s), n));
+const day = (s) => `${D(s).getDate()} ${MON[D(s).getMonth()]}${D(s).getFullYear() === NOW.getFullYear() || ago(s) < 0 ? '' : ' ' + D(s).getFullYear()}`, short = (s) => `${D(s).getDate()} ${MON[D(s).getMonth()].slice(0, 3)}`, wday = (s) => DAY[D(s).getDay()] + ' ' + day(s);
+const long = (s) => ({ 0: 'today, ', '-1': 'tomorrow, ' }[ago(s)] || '') + wday(s), many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`, round = (n) => Math.round(n * 100) / 100;
+const icon = (n) => `<i data-ui-icon="${n}"></i>`;
+/* ---- pictures of the goods ---- */
+const R = (c, x, y, w, h, r = 0) => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`, F = (c, d) => `<path class="${c}" d="${d}"/>`, C = (c, x, y, r) => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const PICS = {
+  paper: R('w', 10, 16, 44, 36, 2) + R('c', 10, 26, 44, 16) + R('w', 18, 30, 22, 8, 1) + F('t', 'M14 20h36M14 48h36'),
+  toner: R('k', 6, 24, 52, 20, 4) + R('m', 6, 38, 52, 6, 3) + R('c', 14, 28, 18, 7, 1) + R('k', 50, 18, 6, 10, 2) + R('k', 8, 18, 6, 10, 2),
+  pens: R('cl', 14, 28, 36, 28, 3) + R('c', 14, 36, 36, 20, 3) + [18, 25, 32, 39].map((x, i) => R('cd', x, 10 + (i % 2) * 4, 5, 20, 2)).join('') + R('cl', 14, 28, 36, 5, 2) + R('w', 22, 42, 20, 7, 1),
+  notes: R('cd', 12, 16, 34, 34, 2) + R('c', 15, 14, 34, 34, 2) + F('cl', 'M18 12h34v24L42 46H18z') + F('c', 'M52 36H42v10z') + F('t', 'M24 21h20M24 28h14'),
+  files: R('bd', 8, 18, 48, 10, 2) + R('b', 10, 28, 44, 26, 2) + R('bd', 25, 34, 14, 5, 2.5) + R('w', 18, 43, 28, 7, 1),
+  books: R('cd', 18, 10, 32, 42, 3) + R('w', 17, 13, 30, 40, 2) + R('c', 13, 13, 32, 42, 3) + R('cd', 13, 13, 6, 42, 2) + R('w', 24, 21, 15, 9, 1),
+  markers: ['', '', '', ''].map((_, i) => `<g style="--c:var(--c${[1, 2, 6, 3][i]})">` + R('w', 11 + i * 11, 24, 8, 30, 2) + R('c', 11 + i * 11, 12, 8, 18, 3) + R('c', 11 + i * 11, 50, 8, 5, 1) + '</g>').join(''),
+  coffee: F('k', 'M18 12h28l3 40a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z') + R('m', 17, 9, 30, 7, 2) + R('c', 21, 26, 22, 18, 2) + '<ellipse class="w" cx="32" cy="35" rx="5" ry="6.500"/>'.replace('6.500', '6.5') + F('t', 'M33 29.500c-3 3 1 7-2 11'.replace('.500', '.5')),
+  oat: [0, 1].map((i) => F('w', `M${12 + i * 20} 22l4-8h12l4 8v32h-20z`) + R('c', 12 + i * 20, 30, 20, 16) + R('cd', 19 + i * 20, 9, 7, 6, 2)).join(''),
+  tea: R('cd', 12, 14, 40, 8, 2) + R('c', 12, 20, 40, 34, 2) + R('w', 19, 27, 26, 14, 1) + F('t', 'M24 32h16M24 36h10') + F('cl', 'M27 54c0-6 10-6 10 0z'),
+  tabs: F('c', 'M14 22h36l3 30a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4z') + F('cd', 'M14 22l4-10h28l4 10z') + R('w', 22, 32, 20, 14, 3) + R('c', 27, 36, 10, 6, 2),
+  towels: [[12, 30], [32, 30], [22, 10]].map(([x, y]) => R('w', x, y, 20, 26, 4) + `<ellipse class="l" cx="${x + 10}" cy="${y + 5}" rx="4" ry="2"/>` + F('t', `M${x + 3} ${y + 14}h14`)).join(''),
+  soap: R('cl', 14, 20, 36, 36, 6) + R('k', 26, 8, 12, 9, 2) + R('cl', 23, 15, 18, 8, 2) + R('c', 14, 32, 36, 16) + F('w', 'M32 34c3 4 4 5.500 4 7.500a4 4 0 0 1-8 0c0-2 1-3.500 4-7.500z'.replace(/\.500/g, '.5')),
+  spray: F('cl', 'M22 30c0-5 4-6 4-10h12c0 4 6 5 6 12v20a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z') + F('k', 'M24 20v-9h18l5 5h-9v4z') + R('c', 22, 35, 22, 13) + F('s', 'M24 18l-5 6'),
+  chair: R('k', 20, 6, 24, 26, 6) + F('t', 'M25 12h14M25 17h14M25 22h14') + R('k', 16, 35, 32, 7, 3.5) + F('s', 'M32 42v9M20 56l12-5 12 5M12 33v-6M52 33v-6') + C('k', 19, 57, 2.5) + C('k', 32, 57, 2.5) + C('k', 45, 57, 2.5),
+  lamp: F('s', 'M22 54L18 32 34 18') + F('c', 'M30 12l14 13a12 12 0 0 1-20-3z'.replace('24-3', '24 3')) + R('k', 10, 52, 26, 5, 2.5) + C('cl', 41, 28, 4),
+  arm: R('k', 28, 8, 30, 21, 3) + R('l', 31, 11, 24, 15, 1) + F('s', 'M42 30v4L24 44v8') + R('k', 14, 50, 22, 5, 2) + C('k', 24, 43, 3.5) + C('k', 42, 34, 3),
+  keys: R('m', 5, 21, 54, 24, 4) + [0, 1].map((r) => [0, 1, 2, 3, 4, 5, 6].map((i) => R('w', 9 + i * 6.7, 25 + r * 6, 4.5, 4, 1)).join('')).join('') + R('w', 20, 37, 24, 4, 1),
+};
+const G = { chair: ['Office chair, mesh back, adjustable arms', 'chair', 1], paper: ['Copy paper, A4, box of 5 reams', 'paper', 1], pens: ['Ballpoint pens, blue, box of 50', 'pens', 1], coffee: ['Coffee beans, house blend, 1 kg', 'coffee', 2], arm: ['Monitor arm, single, clamp or grommet mount, for screens from 17 to 32 inches', 'arm', 1] };
+const pic = (id, size) => `<span class="pic${size ? ' pic--' + size : ''}"><svg viewBox="0 0 64 64" aria-hidden="true" style="--c:var(--c${G[id][2]})">${PICS[G[id][1]]}</svg></span>`;
+const name = (i) => G[i.id][0], brief = (i) => name(i).split(',')[0], low = (t) => t[0].toLowerCase() + t.slice(1);
+/* ---- the order ---- */
+const O = { n: 47896, ref: 'PO-2291', placed: '2026-12-21', disc: 20, card: '4471', who: 'Dana Whitlock', firm: 'Field Lane Dental', street: '18 Field Lane', suburb: 'Carlton', post: '3053', mail: 'dana@fieldlane.example', msgs: [], refunds: [], ret: null, stopped: '', cart: 0,
+  items: [['chair', 2, 289, 1], ['paper', 2, 34.5, 0], ['pens', 1, 16.9, 0], ['coffee', 3, 32, 0], ['arm', 1, 129, 2]].map(([id, q, p, par]) => ({ id, q, p, par, back: 0, asked: 0, cut: 0, stars: 0 })),
+  parcels: [
+    { st: 'done', num: 'NC 4471 0093 18', left: '2026-12-22', got: '2026-12-23', at: '10:42 am', ev: [['2026-12-23', '10:42 am', 'Delivered to reception', 'Signed for by T. Iyer'], ['2026-12-23', '7:55 am', 'With the driver', 'Carlton'], ['2026-12-22', '6:20 pm', 'Sorted', 'Melbourne depot'], ['2026-12-22', '2:05 pm', 'Handed to the courier', '']] },
+    { st: 'sent', num: 'NC 4471 0127 55', left: '2026-12-24', due: '2026-12-29', ev: [['2026-12-28', '8:10 am', 'Sorted, next stop is you', 'Melbourne depot'], ['2026-12-24', '4:30 pm', 'On the truck from Sydney', ''], ['2026-12-24', '1:15 pm', 'Handed to the courier', '']] },
+    { st: 'wait', leaves: '2027-01-04', due: '2027-01-07', ev: [] }] };
+const COURIER = 'Northline Couriers', STATE = ui.state, P = (i) => O.parcels[i.par], val = (i, q) => round(i.p * q * (1 - O.disc / goods));
+let goods = O.items.reduce((a, i) => a + i.q * i.p, 0), total = round(goods - O.disc);
+const allDone = () => { O.parcels.length = 1; O.items.forEach((i) => { i.par = 0; }); };
+({
+  'just-placed': () => { O.parcels = [{ st: 'pack', due: '2026-12-31', ev: [] }]; O.items.forEach((i) => { i.par = 0; }); O.placed = TODAY; },
+  late: () => Object.assign(O.parcels[1], { st: 'late', was: '2026-12-24', due: '2026-12-30', ev: [['2026-12-28', '8:10 am', 'Missed the truck, goes out tomorrow', 'Sydney depot'], ['2026-12-23', '1:15 pm', 'Handed to the courier', '']], left: '2026-12-23' }),
+  'all-delivered': allDone,
+  returned: () => { allDone(); const c = O.items[0]; c.back = 1; O.refunds.push({ sum: val(c, 1), on: TODAY, why: 'One office chair returned', by: '2026-12-31' }); },
+  cancelled: () => { O.parcels = [{ st: 'pack', due: '', ev: [] }]; O.items.forEach((i) => { i.par = 0; i.cut = i.q; }); O.stopped = '2026-12-22'; O.refunds.push({ sum: total, on: '2026-12-22', why: 'Order cancelled by you', by: '2026-12-24' }); },
+  'no-tracking': () => { O.parcels[1].dark = true; },
+}[STATE] || (() => {}))();
+const refunded = () => round(O.refunds.reduce((a, r) => a + r.sum, 0)), open = (i) => i.q - i.back - i.asked - i.cut, until = (i) => plus(P(i).got, 30);
+const canReturn = (i) => P(i).st === 'done' && i.id !== 'coffee' && open(i) > 0 && ago(until(i)) <= 0, canCut = (i) => ['wait', 'pack'].includes(P(i).st) && open(i) > 0, inside = (p) => O.items.filter((i) => O.parcels[i.par] === p);
+const pstate = (p) => ({ done: ['done', 'Delivered'], sent: ['part', 'On its way'], late: ['part ui-status--warn', 'Late'], wait: ['', 'Waiting for stock'], pack: ['', 'Being packed'] }[p.st]);
+const badge = ([look, words]) => `<span class="ui-status${look ? ' ui-status--' + look : ''}">${words}</span>`;
+const istate = (i) => (i.cut ? ['stopped', 'Cancelled'] : i.asked ? ['part', 'Return requested'] : i.back ? ['done', i.back < i.q ? `${i.back} of ${i.q} returned` : 'Returned'] : pstate(P(i)));
+/* The one sentence about a parcel, and the line under it */
+const says = (p) => ({ done: () => ['Delivered ' + wday(p.got), `At ${p.at}, left with reception. Signed for by T. Iyer.`], sent: () => ['Arrives ' + long(p.due), p.dark ? 'We cannot reach the courier for live details right now. This was the date at 8:10 am today.' : 'Between 9 am and 1 pm. Somebody has to sign for it.'], late: () => ['Late, now expected ' + wday(p.due), `It was due ${wday(p.was)}, but missed the truck in Sydney. You do not have to do anything.`], wait: () => ['Arrives about ' + wday(p.due), `The next delivery reaches us on ${wday(p.leaves)}, and yours leaves the same day.`], pack: () => ['Arrives ' + wday(p.due), 'We are packing it. You can change or cancel it until 4 pm today.'] }[p.st]());
+const names = (list) => { const a = list.map((i) => (i.q > 1 ? i.q + ' x ' : '') + (i.q > 1 ? low(brief(i)) : brief(i))); return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + low(a[a.length - 1]); };
+function bar(p) { const at = { wait: 0, pack: 1, sent: 2, late: 2, done: 3 }[p.st], when = [short(O.placed), p.left ? short(p.left) : p.leaves ? short(p.leaves) : 'Today', p.left ? short(p.left) : '', p.got ? short(p.got) : 'Due ' + short(p.due)]; return `<ol class="bar">${['Placed', 'Packed', 'On its way', 'Delivered'].map((w, n) => `<li class="${n < at || p.st === 'done' ? 'is-done' : n === at ? 'is-now' + (p.st === 'late' ? ' is-warn' : '') : ''}"${n === at ? ' aria-current="step"' : ''}><b>${w}</b><small>${when[n]}</small></li>`).join('')}</ol>`; }
+const btn = (what, words, o = {}) => `<button class="ui-btn ${o.kind || ''}" data-do="${what}"${o.i === undefined ? '' : ` data-i="${o.i}"`}${o.p === undefined ? '' : ` data-p="${o.p}"`}${o.say ? ` aria-label="${esc(o.say)}"` : ''}>${words}</button>`;
+const line = (i, end = '') => `<li>${pic(i.id)}<div><span>${esc(name(i))}</span><small>${i.q} x ${money(i.p)}</small>${end}</div><span class="ui-num">${money(i.q * i.p)}</span></li>`;
+const place = () => `${esc(O.who)}, ${esc(O.firm)}<br>${esc(O.street)}, ${esc(O.suburb)} ${esc(O.post)}`;
+const sums = () => `<dl class="ui-totals"><dt>Goods</dt><dd>${money(goods)}</dd><dt>Code DESK20</dt><dd>${money(-O.disc)}</dd><dt>Delivery</dt><dd>Free</dd><div class="ui-totals__sum"><dt>Total, with GST</dt><dd>${money(total)}</dd></div>${O.refunds.map((r) => `<dt>${esc(r.why)}</dt><dd>${money(-r.sum)}</dd>`).join('')}${O.refunds.length ? `<div class="ui-totals__sum"><dt>You paid</dt><dd>${money(round(total - refunded()))}</dd></div>` : ''}</dl>`;
+const notices = () => [O.ret && `<div class="ui-alert"><i data-ui-icon="undo"></i><div class="ui-alert__body"><p class="ui-alert__title">Return requested: ${esc(O.ret.what)}</p><p>Show this code at any parcel counter by ${wday(plus(TODAY, 7))}. No printing. ${money(O.ret.sum)} goes back to the card ending ${O.card} once we have it.</p><p class="code">${O.ret.code}</p></div></div>`,
+  ...O.msgs.filter((m) => m.help).map((m) => `<div class="ui-alert"><i data-ui-icon="chat"></i><div class="ui-alert__body"><p class="ui-alert__title">You told us: ${esc(low(m.help))}</p><p>We answer by email before 5 pm tomorrow. Nothing else to do.</p></div></div>`),
+  ...O.refunds.map((r) => `<div class="ui-alert"><i data-ui-icon="cash"></i><div class="ui-alert__body"><p class="ui-alert__title">${money(r.sum)} ${ago(r.by) > 0 ? 'went' : 'is going'} back to the card ending ${O.card}</p><p>${esc(r.why)}. Sent ${day(r.on)}, ${ago(r.by) > 0 ? 'arrived' : 'arrives'} by ${wday(r.by)}.</p></div></div>`)].filter(Boolean).join('');
+const invoice = () => `<article class="ui-paper inv"><div class="inv__two"><div><h2 class="ui-title">Tax invoice ${O.n}</h2><p class="sub">Placed ${day(O.placed)} 2026, reference ${esc(O.ref)}</p></div><div><b>Tillbrook Supplies</b><p class="sub">ABN 00 111 222 333</p></div></div><p>${place()}</p>${table()}</article>`;
+const table = () => `<table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n hide">Price</th><th class="n">Amount</th></tr></thead><tbody>${O.items.map((i) => `<tr><td>${esc(name(i))}</td><td class="n">${i.q}</td><td class="n hide">${money(i.p)}</td><td class="n">${money(i.q * i.p)}</td></tr>`).join('')}</tbody></table>${sums()}<p class="sub">Includes GST of ${money(round(total / 11))}. Paid ${day(O.placed)} by card ending ${O.card}.</p>`;
+/* ---- one dialog, filled for each question ---- */
+document.body.insertAdjacentHTML('beforeend', '<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dlgt"><form method="dialog" id="dlgf" novalidate></form></dialog>');
+const dlg = byId('dlg'); let onOk = null;
+function ask(by, title, body, foot, ok, size) { dlg.className = 'ui-dialog ui-dialog--sheet' + (size ? ' ui-dialog--' + size : ''); byId('dlgf').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlgt">${title}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-stack">${body}</div></div>${foot ? `<div class="ui-dialog__foot">${foot}</div>` : ''}`; onOk = ok; byId('dlgf').oninput = null; ui.open('dlg', by); }
+byId('dlgf').onsubmit = (e) => { e.preventDefault(); if (onOk && onOk(byId('dlgf')) !== false) ui.close('dlg'); };
+const fail = (el, text) => { let p = byId('err'); if (!p) { p = document.createElement('p'); p.id = 'err'; p.className = 'ui-error'; p.setAttribute('role', 'alert'); el.closest('.ui-field, fieldset, .group').append(p); } p.textContent = text; el.focus(); return false; };
+/* Every change can be taken back: the order before it is kept */
+function change(text, fn) { const before = JSON.stringify(O); fn(); draw(); ui.toast(text, { action: 'Undo', ms: 10000, onAction() { const o = JSON.parse(before); Object.keys(O).forEach((k) => delete O[k]); Object.assign(O, o); draw(); } }); }
+const cancelRow = '<button class="ui-btn" type="button" data-ui-close>';
+const DO = {
+  shop: () => ui.toast('This opens another page of the shop'),
+  cart: () => ui.toast(O.cart ? `${many(O.cart, 'item')} in your cart` : 'Your cart is empty'),
+  again: (b, i) => { const list = i ? [i] : O.items.filter((x) => x.cut < x.q || O.stopped), n = list.reduce((a, x) => a + x.q, 0); change(i ? `${i.q} x ${low(brief(i))} added to your cart at today's price` : `${n} items added to your cart at today's prices`, () => { O.cart += n; }); },
+  track: (b, i, p) => ask(b, says(p)[0], `<p>${says(p)[1]}</p><p class="sub">${COURIER}, <button class="linkish ui-link" type="button" data-ui-copy="${p.num}">${p.num}</button></p>${p.dark ? '<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Live tracking is not answering</p><p>Below is the last we heard. Try again in a few minutes.</p></div></div>' : ''}<ol class="ui-timeline">${p.ev.map((e, n) => `<li class="${n ? 'is-done' : 'is-now'}">${n ? `<span>${e[2]}</span>` : `<b>${e[2]}</b>`}<time>${short(e[0])}, ${e[1]}${e[3] ? '. ' + e[3] : ''}</time></li>`).join('')}</ol>`, cancelRow.replace('ui-btn"', 'ui-btn" autofocus') + 'Close</button>'),
+  invoice: (b) => ask(b, 'Tax invoice', invoice(), `<button class="ui-btn ui-btn--primary" type="button" data-do="print">${icon('printer')}Print or save as PDF</button>`, null, 'lg'),
+  print: () => window.print(),
+  return: (b, i) => {
+    const list = O.items.filter(canReturn);
+    ask(b, 'What are you sending back?', `<div class="group">${list.map((x) => `<label class="pickrow"><input class="ui-check" type="checkbox" name="r" value="${O.items.indexOf(x)}"${x === i || list.length === 1 ? ' checked' : ''}>${pic(x.id, 's')}<span>${esc(name(x))}<small>${money(val(x, 1))} each after your discount</small></span>${open(x) > 1 ? `<span class="ui-select"><select aria-label="How many: ${esc(brief(x))}" name="q${O.items.indexOf(x)}">${Array.from({ length: open(x) }, (_, n) => `<option>${n + 1}</option>`).join('')}</select></span>` : '<span class="ui-num">1</span>'}</label>`).join('')}</div>
+      <div class="ui-field"><label class="ui-label" for="why">Why?</label><span class="ui-select"><select id="why"><option value="">Choose a reason</option><option>It does not fit</option><option>Not as described</option><option>Damaged</option><option>Changed our mind</option></select></span></div><p class="sum"><span>Back to card ending ${O.card}</span><span class="ui-num" id="rsum"></span></p>`,
+      cancelRow + 'Not now</button><button class="ui-btn ui-btn--primary" type="submit">Request return</button>', (f) => {
+        const got = picked(f); if (!got.length) return fail($('input[name=r]', f), 'Tick at least one item'); if (!byId('why').value) return fail(byId('why'), 'Choose a reason, so we know what to fix');
+        const what = got.map(([x, q]) => `${q} x ${low(brief(x))}`).join(', '), sum = round(got.reduce((a, [x, q]) => a + val(x, q), 0)); change('Return requested', () => { got.forEach(([x, q]) => { x.asked += q; }); O.ret = { code: 'R7K-20418', what: [O.ret && O.ret.what, what].filter(Boolean).join(', '), sum: round(sum + (O.ret ? O.ret.sum : 0)) }; });
+      });
+    const up = () => { byId('rsum').textContent = money(round(picked(byId('dlgf')).reduce((a, [x, q]) => a + val(x, q), 0))); }; byId('dlgf').oninput = () => { up(); const e = byId('err'); if (e) e.remove(); }; up();
+  },
+  cancel: (b, i) => { const list = i ? [i] : O.items.filter(canCut), sum = round(list.reduce((a, x) => a + val(x, open(x)), 0)); ask(b, i ? `Cancel the ${low(brief(i))}?` : 'Cancel this order?', `<p>${i ? 'Everything else in the order stays as it is.' : 'Nothing has left us yet.'} ${money(sum)} goes back to the card ending ${O.card} by ${wday(plus(TODAY, 3))}.</p>`, '<button class="ui-btn" type="button" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" type="submit">Cancel and refund</button>', () => { change(i ? 'Item cancelled' : 'Order cancelled', () => { const all = list.length === O.items.length; list.forEach((x) => { x.cut = open(x); }); if (all) O.stopped = TODAY; O.refunds.push({ sum, on: TODAY, why: all ? 'Order cancelled by you' : list.length === 1 ? brief(list[0]) + ' cancelled' : 'Items cancelled', by: plus(TODAY, 3) }); }); }, 'sm'); },
+  address: (b) => ask(b, 'Change the delivery address', `<p class="sub">For what has not left us yet: ${esc(names(O.items.filter(canCut)))}.</p><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="st">Street</label><input class="ui-input" id="st" autocomplete="street-address" value="${esc(O.street)}"></div><div class="ui-field is-half"><label class="ui-label" for="su">Suburb</label><input class="ui-input" id="su" value="${esc(O.suburb)}"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="pc">Postcode</label><input class="ui-input" id="pc" inputmode="numeric" value="${esc(O.post)}"></div></div>`, cancelRow + 'Not now</button><button class="ui-btn ui-btn--primary" type="submit">Save address</button>', () => { if (!byId('st').value.trim()) return fail(byId('st'), 'Write the street and number'); if (!/^\d{4}$/.test(byId('pc').value.trim())) return fail(byId('pc'), 'A postcode has 4 digits'); const v = [byId('st').value.trim(), byId('su').value.trim(), byId('pc').value.trim()]; change('Address changed', () => { [O.street, O.suburb, O.post] = v; }); }),
+  help: (b, i) => { const about = i ? low(brief(i)) : 'this order', sent = i ? ['sent', 'late'].includes(P(i).st) : O.parcels.some((p) => ['sent', 'late'].includes(p.st)); ask(b, i ? `What is wrong with the ${about}?` : 'What is wrong?', `<fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">Problem</legend>${['It is damaged or does not work', 'It is the wrong item', 'Something is missing', sent ? 'It has not arrived' : '', 'Something else'].filter(Boolean).map((t) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${t}"><span>${t}</span></label>`).join('')}</fieldset><div class="ui-field"><label class="ui-label" for="saytext">What happened? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="saytext" rows="3"></textarea></div>`, cancelRow + 'Not now</button><button class="ui-btn ui-btn--primary" type="submit">Send</button>', (f) => { const w = $('input[name=w]:checked', f); if (!w) return fail($('input[name=w]', f), 'Choose what is wrong'); const text = byId('saytext').value.trim(); change('Sent. We answer before 5 pm tomorrow', () => { O.msgs.push({ help: w.value + (i ? ` (${about})` : ''), text, on: TODAY }); }); }); },
+  review: (b, i) => { ask(b, `How is the ${low(brief(i))}?`, `<fieldset><legend class="ui-sr">Stars</legend><div class="stars">${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="s" value="${n}" aria-label="${many(n, 'star')}">${icon('star')}</label>`).join('')}</div></fieldset><div class="ui-field"><label class="ui-label" for="rv">What should others know? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="rv" rows="3"></textarea></div>`, cancelRow + 'Not now</button><button class="ui-btn ui-btn--primary" type="submit">Post review</button>', (f) => { const s = $('input[name=s]:checked', f); if (!s) return fail($('input[name=s]', f), 'Choose from one to five stars'); change('Review posted', () => { i.stars = +s.value; }); }, 'sm'); byId('dlgf').oninput = () => { const s = $('input[name=s]:checked'); $$('.stars label').forEach((l, n) => l.classList.toggle('is-on', s && n < +s.value)); }; },
+};
+const picked = (f) => $$('input[name=r]:checked', f).map((c) => [O.items[c.value], +(f.elements['q' + c.value] || { value: 1 }).value]);
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b || !DO[b.dataset.do]) return; if (b.tagName === 'A') e.preventDefault(); DO[b.dataset.do](b, b.dataset.i === undefined ? undefined : O.items[b.dataset.i], b.dataset.p === undefined ? undefined : O.parcels[b.dataset.p]); });
+const cartCount = () => { byId('cartn').textContent = O.cart || ''; byId('cart').setAttribute('aria-label', 'Cart, ' + (O.cart ? many(O.cart, 'item') : 'empty')); };
+
+/* ==== This option ==== */
+Object.assign(O, { bill: 'Field Lane Dental', abn: '', sent: '' });
+DO.mail = (b) => ask(b, 'Email this receipt', `<div class="ui-field"><label class="ui-label" for="to">Send to</label><input class="ui-input" id="to" type="email" autocomplete="email" placeholder="accounts@company.example"></div><p class="sub">They get the receipt as a PDF. They cannot open or change the order.</p>`, cancelRow + 'Not now</button><button class="ui-btn ui-btn--primary" type="submit">Send receipt</button>', () => { const v = byId('to').value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return fail(byId('to'), 'Write the whole address, such as accounts@company.example'); setTimeout(() => ui.toast('Receipt sent to ' + v)); }, 'sm');
+DO.edit = (b) => ask(b, 'Change what is printed', `<div class="ui-field"><label class="ui-label" for="bn">Billed to</label><input class="ui-input" id="bn" value="${esc(O.bill)}"></div><div class="ui-field"><label class="ui-label" for="ab">ABN <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="ab" inputmode="numeric" value="${esc(O.abn)}"></div><div class="ui-field"><label class="ui-label" for="rf">Your reference <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="rf" value="${esc(O.ref)}"></div><p class="sub">Items, prices and dates stay as they were paid.</p>`, cancelRow + 'Not now</button><button class="ui-btn ui-btn--primary" type="submit">Save</button>', () => { const n = byId('bn').value.trim(), a = byId('ab').value.replace(/\s/g, ''), r = byId('rf').value.trim(); if (!n) return fail(byId('bn'), 'Write the name to print'); if (a && !/^\d{11}$/.test(a)) return fail(byId('ab'), 'An ABN has 11 digits'); change('Receipt changed', () => { O.bill = n; O.ref = r; O.abn = a.replace(/^(..)(...)(...)(...)$/, '$1 $2 $3 $4'); }); });
+function draw() {
+  const groups = {}; O.items.forEach((i) => { const s = i.cut ? 'Cancelled' : pstate(P(i))[1]; (groups[s] = groups[s] || [i.cut ? ['stopped', 'Cancelled'] : pstate(P(i)), 0, P(i)])[1] += i.q; });
+  byId('state').innerHTML = `<ul aria-label="Where the items are">${Object.values(groups).map(([st, n, p]) => `<li>${badge([st[0], `${n} ${low(st[1])}${st[0] === 'stopped' || st[0] === 'done' ? '' : ', due ' + short(p.due)}`])}</li>`).join('')}</ul>`;
+  byId('top').innerHTML = `<button class="ui-btn ui-btn--primary" data-do="print">${icon('printer')}Print or save</button>${btn('mail', icon('mail') + 'Email')}<button class="ui-btn ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More">${icon('more')}</button>`;
+  byId('notes').innerHTML = notices();
+  byId('paper').innerHTML = `<div class="inv__two"><div><h1 tabindex="-1">Receipt ${O.n}</h1><p class="sub">Tax invoice, ${day(O.placed)} 2026</p></div><div><b>Tillbrook Supplies</b><p class="sub">41 Mill Road, Sydney 2000<br>ABN 00 111 222 333</p></div></div>
+    <div class="inv__cols"><div><h2>Billed to</h2><p>${esc(O.bill)}${O.abn ? '<br>ABN ' + O.abn : ''}</p></div><div><h2>Delivered to</h2><p>${place()}</p></div><div><h2>Your reference</h2><p>${esc(O.ref) || 'None'}</p></div></div>${table()}`;
+  $('[data-do=return]', byId('more')).hidden = !O.items.some(canReturn); cartCount();
+}
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="more" popover>${[['edit', 'edit', 'Change what is printed'], ['return', 'undo', 'Return items'], ['again', 'refresh', 'Buy all again'], ['help', 'help', 'Something is wrong']].map(([d, ic, w]) => `<button class="ui-menu__item" data-do="${d}">${icon(ic)}<span>${w}</span></button>`).join('')}</div>`);
+draw();
+</script>
+</body>
+</html>

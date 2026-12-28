@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggest a change</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 640px; margin: 0 auto; padding: 32px 24px 40px; }
+  @media (max-width: 640px) { .stage { padding: 20px 16px 32px; } }
+  .ui-textarea[readonly] { background: var(--bg); border-color: var(--line); resize: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 24px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .bar > .ui-icon { flex: none; }
+  .bar__text { flex: 1 1 220px; min-width: 0; }
+  .bar__text p { margin: 0; }
+  .bar__text b { font-weight: var(--fw-strong); }
+  @media (max-width: 640px) { .bar > .ui-btn { flex: 1 1 auto; } }
+  .was { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow-wrap: anywhere; }
+  .was .ui-link { min-height: 24px; padding: 0 4px; }
+  .is-changed .ui-input, .is-changed .ui-textarea, .is-changed select, .is-changed .ui-control { background: var(--wash-accent); }
+  .is-changed .ui-control .ui-input { background: none; }
+  .foot { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 16px; }
+  .foot .ui-form__actions { margin: 0; }
+  .rev { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--line); }
+  .rev li { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .rev__what { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+  .rev__what p { margin: 0; }
+  .rev del { color: var(--text-muted); } .rev ins { text-decoration: none; font-weight: var(--fw-strong); }
+  .rev__do { display: flex; gap: 8px; }
+  @media (max-width: 640px) { .was .ui-link { min-height: 44px; } .rev__do { flex: 1 1 100%; } .rev__do .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div data-ui-when="default untouched waiting answered">
+<div class="ui-heading" style="margin-bottom:12px"><h2>Customer details</h2></div>
+<form id="form">
+  <div class="bar" id="bar"><span id="ic"><i data-ui-icon="edit"></i></span><div class="bar__text"><p><b id="t1"></b></p><p class="ui-small ui-muted" id="t2"></p></div><button class="ui-btn" type="button" id="back" hidden>Take back</button></div>
+  <div class="ui-fields"><div class="ui-field  " data-f="company"><label class="ui-label" for="company">Company name</label><input class="ui-input" id="company" readonly autocomplete="off" spellcheck="false" value="Bellbird Trading Pty Ltd"></div>
+<div class="ui-field is-half" data-f="email"><label class="ui-label" for="email">Invoice email</label><input class="ui-input" id="email" readonly type="email" autocomplete="off" spellcheck="false" value="accounts@bellbird.example"></div>
+<div class="ui-field is-half" data-f="phone"><label class="ui-label" for="phone">Phone</label><input class="ui-input" id="phone" readonly type="tel" autocomplete="off" spellcheck="false" value="0491 570 006"></div>
+<div class="ui-field is-half" data-f="terms"><label class="ui-label" for="terms">Payment terms</label><input class="ui-input" id="terms" readonly value="30 days"><span class="ui-select" hidden><select id="terms-e" aria-label="Payment terms"><option>On receipt</option><option>14 days</option><option selected>30 days</option><option>45 days</option><option>60 days</option></select></span></div>
+<div class="ui-field is-half" data-f="limit"><label class="ui-label" for="limit">Credit limit</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="limit" readonly inputmode="decimal" spellcheck="false" value="5,000.00"></div></div>
+<div class="ui-field  " data-f="note"><label class="ui-label" for="note">Delivery note</label><textarea class="ui-textarea" id="note" rows="2" readonly>Use the side door on Harrow Street. Closed on Mondays.</textarea></div></div>
+  <div class="foot" id="foot" hidden><div class="ui-field"><label class="ui-label" for="why">Why <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="why" placeholder="They told me on the phone today" autocomplete="off"></div>
+    <div class="ui-form__actions"><button class="ui-btn ui-btn--primary" id="send">Suggest</button><button class="ui-btn" type="button" id="undo">Discard</button></div></div>
+</form></div>
+<div data-ui-when="reviewer" hidden>
+  <div class="ui-heading"><h2 id="rh">2 suggested changes to Bellbird Trading</h2></div>
+  <p class="ui-muted">From Priya Nair, today at 2:41 pm: "They told me on the phone today."</p>
+  <ul class="rev" id="rev">
+    <li data-n="Invoice email"><div class="rev__what"><p class="ui-small ui-muted">Invoice email</p><p><del>accounts@bellbird.example</del> to <ins>pay@bellbird.example</ins></p></div><div class="rev__do"><button class="ui-btn" type="button" data-yes>Accept</button><button class="ui-btn ui-btn--ghost" type="button" data-no>Decline</button></div></li>
+    <li data-n="Payment terms"><div class="rev__what"><p class="ui-small ui-muted">Payment terms</p><p><del>30 days</del> to <ins>45 days</ins></p></div><div class="rev__do"><button class="ui-btn" type="button" data-yes>Accept</button><button class="ui-btn ui-btn--ghost" type="button" data-no>Decline</button></div></li></ul>
+  <button class="ui-btn ui-btn--primary" type="button" id="all">Accept both</button>
+</div>
+<!-- handfeel:component:end -->
+</main>
+<script>
+/* one form, two modes. A menu has no read-only state in HTML, so it is swapped for a read-only text box with the same value. */
+function setEditable(form, on) {
+  form.querySelectorAll('[data-f]').forEach(f => {
+    const box = f.querySelector('.ui-input, .ui-textarea'), sel = f.querySelector('select');
+    if (sel) {
+      const had = f.contains(document.activeElement);
+      box.value = sel.value; box.hidden = on; sel.parentElement.hidden = !on;
+      f.querySelector('label').htmlFor = on ? sel.id : box.id;
+      if (had) (on ? sel : box).focus();
+    } else box.readOnly = !on;
+  });
+}
+const control = f => f.querySelector('select') || f.querySelector('.ui-input, .ui-textarea');
+const values = form => Object.fromEntries([...form.querySelectorAll('[data-f]')].map(f => [f.dataset.f, control(f).value]));
+const fill = (form, v) => form.querySelectorAll('[data-f]').forEach(f => { control(f).value = v[f.dataset.f]; });
+const $ = id => document.getElementById(id), form = $('form'), was = values(form), fields = [...form.querySelectorAll('[data-f]')];
+const plural = n => n + (n === 1 ? ' change' : ' changes');
+let phase = 'edit';
+const changed = () => fields.filter(f => control(f).value !== was[f.dataset.f]);
+function line(f, html) {
+  let p = f.querySelector('.was');
+  if (!html) { if (p) p.remove(); return; }
+  if (!p) { p = document.createElement('p'); p.className = 'was'; p.id = f.dataset.f + '-was'; f.append(p); f.querySelectorAll('input, select, textarea').forEach(c => c.setAttribute('aria-describedby', p.id)); }
+  if (p.dataset.html !== html) { p.innerHTML = html; p.dataset.html = html; }
+}
+function draw() {
+  const list = changed(), n = list.length;
+  if (phase === 'edit') {
+    fields.forEach(f => { const on = list.includes(f); f.classList.toggle('is-changed', on); line(f, on ? '<span>Now: ' + ui.escape(was[f.dataset.f] || 'empty') + '</span><button class="ui-link" type="button" data-revert>Put back</button>' : ''); });
+    $('foot').hidden = !n; $('send').textContent = 'Suggest ' + plural(n);
+    head('edit', 'You can suggest changes', 'Nothing changes until Imogen Kerr accepts it.');
+  }
+  $('back').hidden = phase !== 'waiting';
+}
+const head = (icon, a, b) => { $('ic').innerHTML = ui.icon(icon); $('t1').textContent = a; $('t2').textContent = b; };
+const lockAll = on => setEditable(form, !on);
+setEditable(form, true);
+let sent = {};
+function send() {
+  const list = changed(); sent = values(form); const n = list.length; phase = 'waiting';
+  list.forEach(f => { const v = sent[f.dataset.f]; control(f).value = was[f.dataset.f]; line(f, '<span>Suggested: <b>' + ui.escape(v || 'empty') + '</b>, waiting</span>'); f.classList.add('is-changed'); });
+  lockAll(true); $('foot').hidden = true; head('clock', plural(n) + ' sent to Imogen Kerr at 2:41 pm', 'The customer keeps the old values until she accepts.'); draw();
+}
+form.addEventListener('input', e => { if (e.target.closest('[data-f]')) draw(); });
+form.addEventListener('click', e => { const b = e.target.closest('[data-revert]'); if (!b) return; const f = b.closest('[data-f]'); ui.write(control(f), was[f.dataset.f]); control(f).value = was[f.dataset.f]; draw(); control(f).focus(); });
+form.onsubmit = e => { e.preventDefault(); if (phase !== 'edit' || !changed().length) return; send(); $('back').focus(); ui.settle($('bar')); ui.say('Suggestion sent to Imogen Kerr'); };
+$('undo').onclick = () => { fill(form, was); draw(); $('company').focus(); ui.say('Changes discarded'); };
+$('back').onclick = () => { phase = 'edit'; lockAll(false); fill(form, sent); draw(); $('send').focus(); ui.say('Taken back. You can change it and send it again.'); };
+/* the person who decides */
+let left = 2, yes = 0;
+function answer(li, ok) {
+  if (li.dataset.done) return; li.dataset.done = 1; left--; yes += ok ? 1 : 0;
+  const box = li.querySelector('.rev__do'); box.innerHTML = '<span class="ui-status ui-status--' + (ok ? 'done' : 'stopped') + '">' + (ok ? 'Accepted' : 'Declined') + '</span>';
+  ui.say(li.dataset.n + (ok ? ' accepted' : ' declined'));
+  $('all').textContent = 'Accept the other one'; $('all').hidden = !left;
+  if (!left) { $('rh').textContent = yes === 2 ? 'Both changes are made' : yes ? '1 change made, 1 declined' : 'Both changes declined'; $('rh').tabIndex = -1; $('rh').focus(); ui.toast('Priya has been told'); }
+  else $('all').focus();
+}
+$('rev').onclick = e => { const b = e.target.closest('button'); if (b) answer(b.closest('li'), b.hasAttribute('data-yes')); };
+$('all').onclick = () => [...$('rev').children].forEach(li => answer(li, true));
+document.addEventListener('ui:state', () => {
+  const s = ui.state; draw(); if (s === 'untouched' || s === 'reviewer') return;
+  const put = (k, v) => { control(fields.find(f => f.dataset.f === k)).value = v; };
+  put('email', 'pay@bellbird.example'); put('terms', '45 days'); draw();
+  if (s === 'waiting') send();
+  if (s === 'answered') {
+    was.email = 'pay@bellbird.example'; put('terms', was.terms); draw();
+    line(fields.find(f => f.dataset.f === 'email'), '<span>Accepted at 2:58 pm</span>');
+    line(fields.find(f => f.dataset.f === 'terms'), '<span>45 days was declined: "They agreed to 30 in the contract."</span>');
+    head('info', 'Imogen accepted 1 change and declined 1', 'Today at 2:58 pm. You can suggest something else.');
+  }
+});
+</script>
+</body>
+</html>

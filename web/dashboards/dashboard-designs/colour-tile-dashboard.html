@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltbush Baths, front desk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  :root {
+    /* One colour, one figure, edge to edge. The picture in a tile can be counted. */
+    --navy: #12265a; --aqua: #42c3cd; --coral: #c8371f; --sun: #ffc42e; --leaf: #17684a; --pink: #f8b6bd; --pale: #b9e6e4; --cream: #fcf2dd;
+    --face: Futura, "Futura PT", Jost, "Century Gothic", "URW Gothic", "Twentieth Century", "Avenir Next", "Segoe UI", sans-serif;
+    --pad: 24px;
+  }
+  html { background: var(--navy); }
+  body { background: var(--cream); color: var(--navy); font: 500 16px/22px var(--face); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, p, ul, ol, dl, dt, dd, fieldset, legend { margin: 0; padding: 0; border: 0; font-weight: 500; } ul, ol { list-style: none; }
+  :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .on-dark { color: var(--cream); } .on-dark :focus-visible { outline-color: var(--sun); }
+  .skip { position: absolute; left: 24px; top: -80px; z-index: 9; padding: 10px 16px; background: var(--navy); color: var(--cream); } .skip:focus { top: 8px; }
+
+  .top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); min-height: 64px; }
+  .top > * { display: flex; align-items: center; padding: 8px var(--pad); } .mark { grid-column: span 4; gap: 12px; font-size: 22px; line-height: 26px; } .mark svg { width: 34px; height: 34px; flex: none; }
+  .top nav { grid-column: span 4; gap: 24px; } .top a { color: inherit; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; } .top a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .top .day { grid-column: span 4; background: var(--navy); color: var(--cream); justify-content: space-between; gap: 16px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .t { position: relative; padding: 20px var(--pad) 22px; min-width: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .t h2, .t dt { font-size: 18px; line-height: 24px; } .big { font-size: clamp(54px, 5.3vw, 84px); line-height: .98; letter-spacing: -.02em; white-space: nowrap; } .t small { font-size: 16px; line-height: 22px; }
+  .t > .art { margin-top: auto; } .art svg { display: block; width: 100%; height: auto; }
+  .pool { grid-column: span 8; min-height: 500px; background: var(--aqua); padding: 0; } .pool > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pool .words { position: relative; padding: 18px var(--pad); width: max-content; max-width: 100%; } .pool h1 { font-size: clamp(120px, 15.5vw, 250px); line-height: .8; letter-spacing: -.055em; margin-left: -.045em; padding-top: 14px; } .pool p { font-size: 22px; line-height: 28px; margin-top: 20px; }
+  .door { grid-column: span 4; background: var(--coral); }
+  .heat { grid-column: span 2; grid-row: span 2; background: var(--sun); } .lock { grid-column: span 4; background: var(--leaf); } .cash { grid-column: span 2; background: var(--pink); } .ice { grid-column: span 4; background: var(--navy); }
+  .visits { grid-column: span 6; background: var(--cream); } .less { grid-column: span 4; background: var(--pale); }
+  .cash .big { font-size: clamp(40px, 3.700vw, 60px); line-height: 1.25; } .heat .big { font-size: clamp(50px, 4.900vw, 78px); }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; }
+
+  .door h2 { font-size: 40px; line-height: 42px; letter-spacing: -.02em; margin-bottom: 6px; }
+  .num { display: grid; grid-template-columns: minmax(0, 1fr) 52px 68px 52px; align-items: center; margin-top: 14px; } .num label { font-size: 20px; line-height: 24px; } .num small { display: block; }
+  .num button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--navy); color: var(--cream); font: 500 28px/1 var(--face); cursor: pointer; } .num button:hover { background: #24408c; } .num button[aria-disabled=true] { background: none; box-shadow: inset 0 0 0 2px #f3c3b4; color: var(--cream); cursor: default; }
+  .num input { width: 100%; min-width: 0; height: 52px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--cream); font: 500 36px/1 var(--face); text-align: center; appearance: textfield; } .num input:focus-visible { outline: 0; border-color: var(--sun); } .num input:hover { border-color: #f3c3b4; } .num input::-webkit-inner-spin-button { appearance: none; }
+  .go { width: 100%; min-height: 64px; margin-top: 22px; padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; border: 0; background: var(--sun); color: var(--navy); font: 500 24px/28px var(--face); cursor: pointer; } .go:hover { background: #ffd569; }
+  .line { padding-top: 26px; margin-bottom: -22px; } .line svg { height: 190px; }
+  .err { margin-top: 14px; padding: 10px 14px; background: var(--cream); color: var(--navy); } .link { background: none; border: 0; padding: 0; min-height: 32px; color: inherit; font: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
+  .ok:focus { outline: 0; } .ok svg { display: block; width: calc(100% + 2 * var(--pad)); margin: 14px calc(-1 * var(--pad)) 16px; } .ok .link { min-height: 44px; margin-right: 20px; }
+  [hidden] { display: none !important; }
+
+  .bars { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 0 5px; align-items: end; margin-top: auto; padding-top: 16px; } .bars li { text-align: center; font-size: 14px; line-height: 18px; min-width: 0; } .bars i { display: block; height: calc(var(--n) * 2.700px); margin: 3px 0 6px; background: repeating-linear-gradient(0deg, transparent 0 11.500px, var(--cream) 11.500px 13.500px), var(--c); }
+  .bars em { font-style: normal; } .bars div { position: relative; } .bars div i + i { position: absolute; inset: auto 0 0; margin: 0; }
+  .bars .due i:first-of-type { background: repeating-linear-gradient(0deg, transparent 0 11.500px, var(--cream) 11.500px 13.500px), repeating-linear-gradient(90deg, var(--navy) 0 1.500px, transparent 1.500px 4px); opacity: .42; } .bars .now span { background: var(--navy); color: var(--cream); display: block; }
+
+  .less ul { margin-top: 10px; display: grid; flex: 1; align-content: space-between; } .less li { display: grid; grid-template-columns: 54px minmax(0, 1fr); padding: 9px 0; border-top: 2px solid var(--navy); } .less li > b { font-size: 20px; line-height: 24px; font-weight: 500; } .less h3 { margin: 0; font: 500 18px/24px var(--face); } .less p { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: center; font-size: 15px; line-height: 20px; }
+  .dots { display: inline-flex; gap: 3px; } .dots i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--navy); } .dots .x { background: var(--navy); }
+
+  .foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); } .foot > * { min-height: 92px; padding: 18px var(--pad); } .foot .a { grid-column: span 2; background: var(--aqua); padding: 0; } .foot .b { grid-column: span 6; background: var(--navy); color: var(--cream); } .foot .c { grid-column: span 4; background: var(--sun); }
+  .foot .a { background: radial-gradient(circle at 50% 100%, transparent 11px, var(--navy) 11.500px 14px, transparent 14.500px) 0 0 / 30px 23px, var(--aqua); }
+
+  .new { animation: jump .7s cubic-bezier(.2, 1.4, .4, 1) backwards; transform-box: fill-box; transform-origin: center; } @keyframes jump { from { transform: scale(3.500); opacity: 0; } }
+  .bob { animation: bob 3.400s ease-in-out infinite alternate; } @keyframes bob { from { translate: -3px 0; } to { translate: 3px 0; } }
+
+  @media (max-width: 1100px) {
+    .top nav { grid-column: span 3; } .top .day { grid-column: span 5; } .top { white-space: nowrap; }
+    .pool, .door { grid-column: span 12; } .pool { min-height: 460px; } .heat { grid-column: span 3; } .lock { grid-column: span 6; } .cash { grid-column: span 3; } .ice { grid-column: span 9; } .visits, .less { grid-column: span 12; }
+    .heat .big { font-size: 50px; } .cash .big { font-size: 38px; }
+  }
+  @media (max-width: 700px) {
+    :root { --pad: 18px; } .top .mark, .top .day, .top nav { grid-column: span 12; } .top nav { order: 3; padding-block: 0; } .top .day { padding-block: 10px; }
+    .pool { min-height: 600px; } .pool h1 { font-size: 148px; } .t h2, .t dt { font-size: 17px; }
+    .heat, .cash { grid-column: span 6; } .heat { grid-row: auto; order: 4; } .lock { grid-column: span 12; order: 2; } .cash { order: 5; } .ice { grid-column: span 12; order: 3; } .visits { order: 6; } .less { order: 7; }
+    .bars { gap: 0 3px; } .bars li { font-size: 13px; } .bars em { display: none; } .door h2 { font-size: 34px; line-height: 38px; } #thermo svg { max-height: 250px !important; } .foot > * { grid-column: span 12 !important; } .foot .a { min-height: 46px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .new, .bob { animation: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#door">Go to letting people in</a>
+<header class="top">
+  <span class="mark"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#42c3cd" d="M0 0h17v17H0z"/><path fill="#c8371f" d="M17 0h17v17H17z"/><path fill="#ffc42e" d="M0 17h17v17H0z"/><path fill="#12265a" d="M17 17h17v17H17z"/><path fill="#fcf2dd" d="M0 17a8.500 8.500 0 0 1 17 0zM17 34a8.500 8.500 0 0 1 17 0zM17 17a8.500 8.500 0 0 0 17 0z"/></svg>Saltbush Baths</span>
+  <nav aria-label="On this screen"><a href="#door">Let in</a><a href="#visits">Visits</a><a href="#less">Lessons</a></nav>
+  <p class="day on-dark"><span>Monday 28 December</span><span>3:00 pm</span></p>
+</header>
+<main class="tiles">
+  <section class="t pool" aria-label="In the water"><svg id="water" role="img" aria-label="The pool from above, one swimmer drawn for each person in the water"></svg>
+    <div class="words"><h1 id="in">142</h1><p>in the water,<br><span id="room">78 more can come in</span></p></div></section>
+  <section class="t door on-dark" id="door">
+    <form id="form" novalidate><h2>Let people in</h2>
+      <div class="num"><label for="ad">Adults<small>$8.50</small></label><button type="button" data-s="ad,-1" aria-label="One adult fewer">−</button><input id="ad" type="number" inputmode="numeric" min="0" value="1"><button type="button" data-s="ad,1" aria-label="One adult more">+</button></div>
+      <div class="num"><label for="ch">Children<small>$5.00, under 16</small></label><button type="button" data-s="ch,-1" aria-label="One child fewer">−</button><input id="ch" type="number" inputmode="numeric" min="0" value="2"><button type="button" data-s="ch,1" aria-label="One child more">+</button></div>
+      <div class="err" id="err" role="alert" hidden></div>
+      <button class="go"><span id="g1"></span><span id="g2"></span></button></form>
+    <div class="ok" id="ok" tabindex="-1" hidden></div>
+    <div class="art line" id="line"></div>
+  </section>
+  <section class="t heat"><h2>Water</h2><p class="big">26.4°</p><small>Keep it between 26 and 28</small><div class="art" id="thermo" style="flex:1;margin-top:18px;min-height:170px"></div></section>
+  <section class="t lock on-dark"><div class="row"><h2>Lockers free</h2><small>of 96, open doors are free</small></div><p class="big">37</p><div class="art" id="lockers" style="padding-top:14px"></div></section>
+  <section class="t cash"><h2>Taken today</h2><p class="big" id="cash"></p><div class="art" id="coins"></div></section>
+  <section class="t ice on-dark"><div class="row"><h2>Ice creams sold</h2><small>one cone each</small></div><p class="big">97</p><div class="art" id="cones" style="padding-top:14px"></div></section>
+  <section class="t visits" id="visits"><div class="row"><h2>Visits today, by the hour</h2><small>one tile is 5 people, striped is expected</small></div><p class="big" id="vis"></p><ol class="bars" id="bars"></ol></section>
+  <section class="t less" id="less"><h2>Lessons this afternoon</h2><ul id="ll"></ul></section>
+</main>
+<footer class="foot"><div class="a" aria-hidden="true"></div><p class="b">Saltbush Baths<br>Open to 8 pm, last entry 7:15 pm</p><p class="c">Next break: 3:45 pm<br>Everybody out for ten minutes</p></footer>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s), money = n => '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 ? 2 : 0 }), C = { navy: '#12265a', coral: '#c8371f', sun: '#ffc42e', cream: '#fcf2dd', pink: '#f8b6bd', leaf: '#17684a' };
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const MAX = 220, S = { in: 142, cash: 3184, v: [22, 34, 41, 52, 61, 72, 68, 74, 62], now: 0 }; let last = null;
+
+  // Pool: 220 places, one drawn swimmer per person, an empty place for each one still free.
+  const who = Array.from({ length: MAX }, () => ({ k: rnd(), cap: [C.coral, C.sun, C.navy, C.cream, C.pink, C.coral, C.navy][rnd() * 7 | 0], skin: ['#f3c9a5', '#c98d5e', '#8a5636', '#e5ac80'][rnd() * 4 | 0], j: rnd() - .5, o: rnd(), d: rnd() }));
+  const order = who.map((w, i) => i).sort((a, b) => who[a].o - who[b].o), rank = []; order.forEach((i, r) => rank[i] = r);
+  let fresh = 0;
+  function pool() {
+    const el = $('#water'), W = el.clientWidth, H = el.clientHeight, w = $('.words').getBoundingClientRect(), bw = Math.min(W, w.width + 14), bh = w.height + 4;
+    let cell = 60, slots; const fill = c => { const rows = Math.floor(H / c), rh = H / rows, a = []; for (let r = 0; r < rows; r++) { const y = (r + .5) * rh, x0 = y - rh * .3 < bh ? bw : 8, n = Math.floor((W - 8 - x0) / (c * 1.06)); for (let i = 0; i < n; i++) a.push([x0 + (i + .5) * (W - 8 - x0) / n, y, r, rh]); } return a; };
+    do slots = fill(cell -= .5); while (slots.length < MAX);
+    const k = cell / 47, step = slots.length / MAX; let s = '';
+    for (let x = 0; x < W; x += 46) s += ''; const rows = Math.round(H / slots[0][3]);
+    for (let r = 2; r < rows; r += 2) { const y = r * H / rows, x0 = y < bh + 6 ? bw : 0; let a = '', b = ''; for (let x = x0 + 5, i = 0; x < W; x += 9, i++) (i % 6 < 3 ? a += `M${x} ${y}h.1` : b += `M${x} ${y}h.1`); s += `<path d="${a}" stroke="${C.coral}" stroke-width="5.500" stroke-linecap="round"/><path d="${b}" stroke="${C.cream}" stroke-width="5.500" stroke-linecap="round"/>`; }
+    for (let i = 0; i < MAX; i++) { if (rank[i] >= S.in) continue; const [x, y, r] = slots[Math.floor(i * step)], p = who[i], f = r % 2 ? -1 : 1, isNew = rank[i] >= S.in - fresh, st = isNew ? ` class="new" style="animation-delay:${Math.min(1.2, (rank[i] - S.in + fresh) * .12)}s"` : '';
+      const g = p.k > .86 ? `<circle r="12" fill="none" stroke="${p.cap == C.cream ? C.coral : p.cap}" stroke-width="7"/><path d="M-8.500 -8.500l4 4M8.500 8.500l-4 -4M8.500 -8.500l-4 4M-8.500 8.500l4 -4" stroke="${C.cream}" stroke-width="3.500"/><circle r="5.500" fill="${p.skin}"/>`
+        : `<path d="M-25 ${-3}q-4 3 -8 0M-25 4q-4 3 -8 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-20 -2.500L-6 -2M-20 3L-6 2" stroke="${p.skin}" stroke-width="3.600" stroke-linecap="round"/><path d="${p.j > 0 ? 'M3 -4L12 -11L19 -10M1 4L-6 11' : 'M3 4L12 11L19 10M1 -4L-6 -11'}" fill="none" stroke="${p.skin}" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/><rect x="-9" y="-5" width="15" height="10" rx="5" fill="${p.d > .5 ? C.navy : C.leaf}"/><circle cx="9.500" r="5.600" fill="${p.cap}"/>`;
+      s += `<g transform="translate(${(x + p.j * cell * .22).toFixed(1)} ${(y + (p.d - .5) * cell * .14).toFixed(1)}) scale(${(k * f).toFixed(3)} ${k.toFixed(3)})"><g${st}><g class="bob" style="animation-delay:${(-p.o * 6).toFixed(1)}s">${g}</g></g></g>`; }
+    el.setAttribute('viewBox', `0 0 ${W} ${H}`); el.innerHTML = s;
+  }
+
+  // Lockers: 59 shut, 37 open
+  { let s = ''; const free = new Set([...Array(96).keys()].sort((a, b) => (a * 37 % 97) - (b * 37 % 97)).slice(0, 37)); for (let i = 0; i < 96; i++) { const x = i % 24 * 17, y = (i / 24 | 0) * 26; s += free.has(i) ? `<path d="M${x + 1} ${y + 1}h13v21h-13z" fill="#0c3d2b"/><path d="M${x + 1} ${y + 1}l-0 21 5 3V-0z" fill="#ffc42e" transform="translate(0 0)"/>`.replace('V-0z', `V${y + 4}z`) : `<path d="M${x} ${y}h15v23h-15z" fill="#fcf2dd"/><path d="M${x + 4} ${y + 5}h7M${x + 4} ${y + 8}h7" stroke="#17684a" stroke-width="1.400"/><circle cx="${x + 11.500}" cy="${y + 14}" r="1.300" fill="#17684a"/>`; } $('#lockers').innerHTML = `<svg viewBox="0 0 406 102" role="img" aria-label="96 locker doors, 37 of them open">${s}</svg>`; }
+  // Cones: 97
+  { let s = ''; const cl = [C.pink, C.cream, '#42c3cd', C.sun, C.pink, C.coral, C.cream]; for (let i = 0; i < 97; i++) { const r = i / 25 | 0, x = 8 + i % 25 * 16.200 + (r % 2 ? 0 : 0), y = r * 27; s += `<path d="M${x - 5} ${y + 11}h10l-5 13z" fill="#e2a04a"/><path d="M${x - 6} ${y + 11.500}a6 6.500 0 0 1 12 0z" fill="${cl[rnd() * 7 | 0]}"/>`; } $('#cones').innerHTML = `<svg viewBox="0 0 406 106" role="img" aria-label="97 ice creams">${s}</svg>`; }
+  // Thermometer grows with its tile
+  $('#thermo').innerHTML = `<svg viewBox="0 0 160 420" preserveAspectRatio="xMidYMax meet" style="height:100%;max-height:520px" role="img" aria-label="Thermometer at 26.4 degrees, between the marks for 26 and 28"><rect x="30" y="4" width="44" height="380" rx="22" fill="#fcf2dd"/><circle cx="52" cy="372" r="46" fill="#fcf2dd"/><circle cx="52" cy="372" r="33" fill="#c8371f"/><path d="M40 152h24v215H40z" fill="#c8371f"/><path d="M84 28h26M84 68h16M84 108h26M84 148h16M84 188h26M84 228h16M84 268h26M84 308h16" stroke="#12265a" stroke-width="4"/><path d="M84 84h34v80H84" fill="none" stroke="#17684a" stroke-width="0"/><rect x="122" y="88" width="10" height="80" fill="#17684a"/><g font-size="19" font-family="Futura, 'Century Gothic', 'URW Gothic', sans-serif" font-weight="500" fill="#12265a"><text x="138" y="96" font-size="17">28</text><text x="138" y="174" font-size="17">26</text></g></svg>`;
+
+  const L = [['3:30', 'Tadpoles', 'Priya', 6, 8], ['4:00', 'Backstroke for beginners', 'Owen', 8, 8], ['4:30', 'Deep end, first jump', 'Priya', 5, 6], ['5:15', 'Grown-ups who never learned', 'Marguerite', 7, 10]];
+  $('#ll').innerHTML = L.map(([t, n, w, a, b]) => `<li><b>${t}</b><div><h3>${n}</h3><p><span class="dots" aria-hidden="true">${'<i class="x"></i>'.repeat(a)}${'<i></i>'.repeat(b - a)}</span>${a == b ? 'full' : b - a + (b - a == 1 ? ' place' : ' places')}, with ${w}</p></div></li>`).join('');
+
+  const due = [70, 78, 52, 36, 20], cols = [C.coral, '#1b8f99', C.leaf, C.navy];
+  function draw() {
+    $('#in').textContent = S.in; const left = MAX - S.in; $('#room').textContent = left ? `${left} more can come in` : 'and that is everybody'; $('#cash').textContent = money(Math.floor(S.cash)); const all = S.v.reduce((a, b) => a + b, 0) + S.now; $('#vis').textContent = all;
+    const h = [...S.v.map(n => [n]), [due[0], 1], ...due.slice(1).map(n => [n, 2])];
+    $('#bars').innerHTML = h.map(([n, k], i) => { const t = i + 6, late = k, m = n; return `<li class="${late ? 'due' : ''} ${k == 1 ? 'now' : ''}"><b style="font-weight:500">${m}</b><div><i style="--n:${m};--c:${cols[i % 4]}"></i>${k == 1 && S.now ? `<i style="--n:${S.now};--c:${cols[i % 4]}"></i>` : ''}</div><span>${t > 12 ? t - 12 : t}${t == 6 ? '<em> am</em>' : t == 13 ? '<em> pm</em>' : ''}</span></li>`; }).join('');
+    const c = Math.round(S.cash / 100), W = 4; let s = ''; for (let i = 0; i < c; i++) { const x = i % W * 36 + 16, y = 122 - (i / W | 0) * 9 - (i % W == 3 ? 0 : 0); s += `<path d="M${x - 15} ${y}v7a15 6 0 0 0 30 0v-7z" fill="#c8371f"/><ellipse cx="${x}" cy="${y}" rx="15" ry="6" fill="#ffc42e"/>`; }
+    $('#coins').innerHTML = `<svg viewBox="0 0 142 140" style="max-width:220px" role="img" aria-label="${c} coins, one for each hundred dollars">${s}</svg>`; pool(); fresh = 0;
+  }
+  const val = id => Math.max(0, Math.floor(+$('#' + id).value || 0)), err = $('#err');
+  function sum() { const a = val('ad'), c = val('ch'), n = a + c; $('#g1').textContent = n ? `Let ${n} in` : 'Let in'; $('#g2').textContent = n ? '$' + (a * 8.5 + c * 5).toFixed(2) : ''; for (const b of document.querySelectorAll('[data-s$="-1"]')) b.setAttribute('aria-disabled', !val(b.dataset.s.split(',')[0])); people(a, c); }
+  // The people at the door, one drawn for each one typed in
+  function people(a, c) { const n = Math.min(a + c, 60), rows = n > 24 ? 3 : n > 9 ? 2 : 1, per = Math.ceil(n / rows), gap = Math.min(66, 330 / Math.max(per, 1)), k = Math.min(1, gap / 52), p = [C.sun, '#42c3cd', C.pink, C.navy, C.cream]; let s = '';
+    for (let i = 0; i < n; i++) { const kid = i >= Math.min(a, n), r = i / per | 0, x = (i % per + .5) * gap + (r % 2 ? gap * .3 : 0), y = 190 - (rows - 1 - r) * 44 * k, q = k * (kid ? .68 : 1), w = who[(i * 7 + 3) % MAX], col = p[(i * 3 + (kid ? 1 : 0)) % 5], c2 = p[(i * 3 + 2) % 5];
+      s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${q.toFixed(3)})"><path d="M-16 0v-52h13v52zM3 0v-52h13v52z" fill="${w.skin}"/><path d="M-20 -96a20 20 0 0 1 40 0v40h-40z" fill="${kid ? w.skin : col}"/><path d="M-20 -74h40v26h-17l-3 -7 -3 7h-17z" fill="${kid ? col : c2}"/><path d="M-26 -98v44M26 -98v44" stroke="${w.skin}" stroke-width="10" stroke-linecap="round"/><circle cy="-134" r="17" fill="${w.skin}"/><path d="M-17 -134a17 17 0 0 1 34 0z" fill="${kid ? c2 : i % 2 ? C.navy : '#5a2a1c'}"/>${kid ? `<ellipse cy="-66" rx="35" ry="13" fill="none" stroke="${c2 == col ? C.cream : c2}" stroke-width="13"/>` : `<path d="M10 -112h18v62h-18z" fill="${C.cream}"/><path d="M10 -62h18M10 -70h18" stroke="${C.navy}" stroke-width="4"/>`}</g>`; }
+    $('#line').innerHTML = n ? `<svg viewBox="0 0 332 190" preserveAspectRatio="xMinYMax meet" role="img" aria-label="${a + c} people at the door">${s}</svg>` : ''; }
+  function fail(t, label, fn) { err.hidden = false; err.innerHTML = `<p>${t}</p>` + (label ? `<button type="button" class="link">${label}</button>` : ''); if (label) $('button', err).onclick = () => { fn(); err.hidden = true; sum(); $('.go').focus(); }; }
+  $('#form').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; const [id, d] = b.dataset.s.split(','); $('#' + id).value = Math.max(0, val(id) + +d); err.hidden = true; sum(); });
+  $('#form').addEventListener('input', () => { err.hidden = true; sum(); });
+  $('#form').addEventListener('submit', e => { e.preventDefault(); const a = val('ad'), c = val('ch'), n = a + c, left = MAX - S.in;
+    if (!n) { fail('How many are coming in? Add at least one person.'); $('#ad').focus(); return; }
+    if (c && !a) { fail('Children come in with an adult.', 'Add one adult', () => { $('#ad').value = 1; }); $('#ad').focus(); return; }
+    if (n > left) { fail(left ? `That is ${n} people, and there is room for ${left}.` : 'The pool is full. Wait until somebody leaves.', left && a <= left ? `Let ${left} in, the rest wait` : '', () => { $('#ch').value = left - Math.min(a, left); }); $('#ad').focus(); return; }
+    last = { n, m: a * 8.5 + c * 5 }; S.in += n; S.cash += last.m; S.now += n; fresh = n; draw();
+    $('#form').hidden = true; people(0, 0); const ok = $('#ok'); ok.hidden = false;
+    ok.innerHTML = `<h2>${n} in. Give them yellow bands</h2><svg viewBox="0 0 400 150" aria-hidden="true"><path d="M-10 96C90 20 300 18 410 84v40C300 60 90 62 -10 136z" fill="#ffc42e"/><path d="M-10 96C90 20 300 18 410 84" fill="none" stroke="#fcf2dd" stroke-width="3"/><g fill="#c8371f"><circle cx="318" cy="71" r="6"/><circle cx="340" cy="78" r="6"/><circle cx="362" cy="86" r="6"/></g><path id="bp" d="M28 100C110 52 220 46 330 66" fill="none"/><text font-family="Futura, 'Century Gothic', 'URW Gothic', sans-serif" font-size="25" font-weight="500" fill="#12265a"><textPath href="#bp">Until 5:00 pm</textPath></text></svg><p>$${last.m.toFixed(2)} taken. Yellow is good until 5 pm.</p><button class="link" type="button" id="more">Let more people in</button><button class="link" type="button" id="undo">Undo this one</button>`;
+    ok.focus({ preventScroll: true }); const back = () => { ok.hidden = true; $('#form').hidden = false; $('#ad').value = 1; $('#ch').value = 0; sum(); $('#ad').focus({ preventScroll: true }); };
+    $('#more').onclick = back; $('#undo').onclick = () => { S.in -= last.n; S.cash -= last.m; S.now -= last.n; draw(); back(); }; });
+  const st = new URLSearchParams(location.search).get('state');
+  if (st == 'full') { S.in = MAX; } if (st == 'error') $('#ad').value = 0;
+  sum(); draw(); let tw = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width + e.contentRect.height); if (w != tw) { tw = w; pool(); } }).observe($('.pool'));
+  if (st) $('.go').click(); document.activeElement.blur();
+}
+</script>
+</body>
+</html>
