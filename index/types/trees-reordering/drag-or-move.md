@@ -50,7 +50,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Lifted
 - Picked up by keyboard: ring around the row
 - Moved: tinted, Saved, message with Undo
-- Not saved: "The new order is not saved. Shoppers still see the old order." with Try again. The new order stays on the screen
+- Not saved: "The new order is not saved. Shoppers still see the old order." with Try again and Put the old order back. The new order stays on the screen, and no message says that it worked
 - Sorted by a rule: moving is off, with the reason
 
 ## Keyboard

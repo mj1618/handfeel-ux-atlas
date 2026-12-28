@@ -16,9 +16,9 @@ Rebuild it with the product's own components.
 
 ## Anatomy
 
-1. Title "Your bill so far", or "Bill for 9 November to 8 December"
+1. Title "Your bill so far", or "Final bill" for a finished month. The month is only in the list beside it, so the arrows stay in place from month to month
 2. Billing month with arrows for the one before and after
-3. Three figures: so far, about how much by the end, and when it is paid with which card
+3. Three figures: so far, about how much by the end, and the day of the next payment with its card
 4. Only when something jumped: a notice that names the cause, with a button that stops it
 5. Table: item with what is included and its price, used, the same days last month, amount. The total at the foot
 6. Bars by month, the fixed plan and the use on top of it
@@ -66,6 +66,7 @@ Each item is a block: name and amount, then what is included, used and what it w
 - Open and close buttons say what they show and whether it is open
 - The bars have a table for screen readers
 - The jump is told in words, not only by colour
+- A new month is read out with its dates: "Final bill, 9 October to 8 November"
 
 ## Wording
 
@@ -88,6 +89,6 @@ Each item is a block: name and amount, then what is included, used and what it w
 
 - Feel: Like reading a good receipt. The three figures on top are enough on most days, the lines below explain the rest.
 - Reached 4 of 10 goals, 0.6 presses on average, ease 2.8 of 7
-- Easy: Where the month will end, and what is behind each amount; A jump names its cause and can be stopped from the notice
-- Hard: Months that run from the 9th to the 8th; On a phone each item is a block of five facts
+- Easy: Where the month will end, and what is behind each amount; A jump names its cause and can be stopped from the notice; Stepping through the months with the pointer in one place
+- Hard: Months that run from the 9th to the 8th; On a phone each item is a block of up to five facts
 - Verdict: ship

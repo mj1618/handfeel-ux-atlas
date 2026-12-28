@@ -91,9 +91,9 @@ Two screens. The quote comes first with its lines, totals and “Add from the pr
 
 ## Tested by agents, not by people
 
-- Feel: The most forgiving way to add: you see the item, its price and whether it is on the quote already.
-- Reached 10 of 10 goals, 5.1 presses on average, ease 5.8 of 7
-- Easy: “3 whiteboard” and Enter added three in 2 presses; An unknown code says so before anything is added; A repeated item raises the quantity instead of making a second line
-- Hard: Discount and tax are in a dialog, one press away; On a phone the picker is a second screen, and the hint about “12 chair” is not shown there
+- Feel: The most forgiving way to add things you sell; clumsy when the prices come from somebody else’s paper.
+- Reached 6 of 10 goals, 5.6 presses on average, ease 3.8 of 7
+- Easy: A word and Enter adds an item, and the box is ready for the next word; The screen always shows what is on the quote already; “Next line” in the dialog goes through the prices in a row
+- Hard: Four prices that differ from the list took 14 presses, 16 on a phone; On a phone the picker is a second screen
 - Still open: No way to paste a list.
 - Verdict: ship

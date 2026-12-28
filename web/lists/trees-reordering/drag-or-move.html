@@ -170,7 +170,7 @@ list.innerHTML = items.map((p) => { const name = ui.escape(p.name); return `<li 
   <span class="what"><b>${name}</b><small>${p.stock ? `${p.stock} in stock` : 'Sold out'}</small></span><span class="price">${ui.money(p.price)}</span>
   <span class="moves"><button class="ui-btn ui-btn--ghost ui-btn--icon up" type="button" aria-label="Move ${name} up">${ui.icon('chevron-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon down" type="button" aria-label="Move ${name} down">${ui.icon('chevron-down')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon dots" type="button" data-ui-menu="move" data-ui-align="end" aria-label="More ways to move ${name}">${ui.icon('more')}</button></span></li>`; }).join('');
 const rows = () => [...list.children].filter((x) => x.matches('li')), lamp = (li) => LAMPS.find((p) => p.id === li.dataset.id);
-let sorted = false, fails = state === 'not-saved';
+let sorted = false, safe = null, fails = state === 'not-saved';
 
 function number() {
   rows().forEach((li, i, all) => {
@@ -185,16 +185,20 @@ let fade;
 function glow(li) { rows().forEach((x) => x.classList.toggle('is-moved', x === li)); clearTimeout(fade); fade = setTimeout(() => li.classList.remove('is-moved'), 2500); }
 function save() {
   $('note').innerHTML = '';
-  if (!fails) { $('saved').innerHTML = `${ui.icon('check', 'sm')}Saved`; return; }
+  if (!fails) { safe = rows(); $('saved').innerHTML = `${ui.icon('check', 'sm')}Saved`; return; }
   $('saved').textContent = 'Not saved';
-  $('note').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The new order is not saved</p><p>Shoppers still see the old order. Your order stays here until it is saved.</p></div><button class="ui-btn ui-btn--sm" type="button">Try again</button></div>`;
-  $('note').querySelector('button').onclick = () => { fails = false; save(); rows()[0].querySelector('.grab').focus(); };
+  $('note').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The new order is not saved</p><p>Shoppers still see the old order. Your order stays here until it is saved.</p></div><button class="ui-btn ui-btn--sm" type="button">Try again</button><button class="ui-btn ui-btn--sm" type="button">Put the old order back</button></div>`;
+  const [again, back] = $('note').querySelectorAll('button'), li = list.querySelector('.is-moved') || rows()[0];
+  again.onclick = () => { fails = false; save(); li.querySelector('.grab').focus(); };
+  back.onclick = () => { slide(list, () => list.append(...safe)); number(); $('note').innerHTML = ''; $('saved').textContent = ''; li.querySelector('.grab').focus(); };
 }
 /* before: the list as it was, for Undo */
 function told(li, from, to, before) {
   number(); if (from === to) return;
-  save(); glow(li);
+  if (!safe) safe = before;
+  glow(li); save();
   const p = lamp(li);
+  if (fails) return;
   ui.toast(`${p.name} moved from ${from + 1} to ${to + 1}`, { action: 'Undo', onAction() { slide(list, () => list.append(...before)); number(); save(); glow(li); } });
 }
 function shift(li, to, focus) {

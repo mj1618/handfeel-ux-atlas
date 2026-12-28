@@ -4,7 +4,7 @@
 All pages in a folding tree at the left, the open page beside it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams of 5 to 100 people who write the pages themselves and open them every week
 - Avoid when: Most people read a page twice a year: a tree somebody else made tells them little
@@ -47,7 +47,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Leaving while writing keeps a draft and says so. The page offers "Go on writing"
 - Checked means: not older than the interval of the page. From 14 days before the date it counts as due
 - New page looks for a page with that name while you type and links to it
-- Search needs every word somewhere in the page. Title first, then synonyms, then text, then how often it is read. Pages without an owner go down
+- Search drops small words such as "how" and "can". Pages with every word come first: title, then synonyms, one line, text, then how often it is read. With fewer than three of those, the list is filled up to four with pages that have some of the words, under their own heading. It also finds the owner and "no owner"
 
 ## States
 
@@ -56,19 +56,19 @@ Rebuild it with the product's own components. Not tested yet.
 - Out of date: notice with the date it was due and "Ask Tomasz to check"
 - No owner: who left and when, the last check, a newer page on the same thing if there is one, and "Take it over"
 - No access: the title, who it is for, who can let you in, one button to ask. Afterwards: "You asked Sofia just now"
-- No result: "Nothing written about ..." and a button that starts the page with those words
+- No page has all the words: "No page has all these words. Closest:" and up to four pages. No word found at all: "Nothing written about ..." and a button that starts the page with those words
 
 ## Keyboard
 
 - /: search. Arrow keys move, Enter opens
-- Up and Down in the tree: row by row. Right opens a branch, Left shuts it or goes to the one above. Home, End
+- Up and Down in the tree: row by row, also from the chevron. Right opens a branch, Left shuts it or goes to the one above. Home, End
 - Enter on a title: opens it, and the focus goes to the heading of the page
 - E: edit. Ctrl or Cmd Enter: save. Escape: leave, with Undo when something was written
 - Moving without a mouse: menu of the row, then Move to, Move up or Move down
 
 ## On a phone
 
-One column with the page. The tree is behind the menu button at the top left and opens as a drawer from the left, with rows of 44 px and the menu button always visible. Choosing a page shuts it. No dragging: Move to asks for the topic and the page to put it in. The trail above the title leads back up.
+One column with the page. The tree is behind the menu button at the top left and opens as a drawer from the left, with rows of 44 px and the menu button always visible. Choosing a page shuts it. No dragging: Move to asks for the topic and the page to put it in. The trail above the title leads back up and leaves out the open page.
 
 ## Accessibility
 
@@ -99,3 +99,12 @@ One column with the page. The tree is behind the menu button at the top left and
 - [Three-column docs](https://mj1618.github.io/handfeel-ui-library/index/types/docs-pages/three-column-docs.md) in Documentation pages: All pages on the left, the text in the middle, this page's contents on the right.
 - [Expandable tree sidebar](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars/folding-tree.md) in Sidebars: Sections open in place to show the pages inside them, up to three levels deep.
 - [File managers](https://mj1618.github.io/handfeel-ui-library/index/types/file-managers.md): Let people find, look at, sort out and get back the files of a team.
+
+## Tested by agents, not by people
+
+- Feel: Familiar at once. You always see where you are and what stands beside it.
+- Reached 8 of 10 goals, 1.5 presses on average, ease 5.1 of 7
+- Easy: One press to any page in an open branch; Editing happens in the same place, and Undo works; A mark in the tree shows pages without an owner
+- Hard: Pages in shut branches stay unseen, also their warnings; On a phone every change of page starts with the menu; Nothing says what changed
+- Still open: The page has no version history, so "what is different" stays open
+- Verdict: ship

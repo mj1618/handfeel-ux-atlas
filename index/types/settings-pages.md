@@ -4,7 +4,7 @@
 Let someone find a setting, change it, and see that it was saved.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-5 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings, settings modal, settings search, inherited settings.
+6 options, most useful first. Usefulness 91 of 100, which is how likely a normal product needs this. Also called: preferences, account settings, configuration page, options page, admin settings, control panel, workspace settings, settings modal, settings search, inherited settings, visual settings editor, live preview settings, invoice template settings.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -12,6 +12,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you have 15 or more settings, set up by an admin: **Settings with side menu** (`menu-and-page`). Related settings are on one page and one Save covers them.
 - If people change one thing now and then, or mostly on a phone: **Settings list with current values** (`rows-that-show-the-value`). They see the current value first and answer one question at a time.
 - If you have more than about 40 settings: **Searchable settings** (`find-the-setting`). Nobody has to guess the topic. Add it on top of the side menu or the list.
+- If the settings decide how one invoice, email or page looks and what it says: **Click-to-edit settings preview** (`click-the-preview`). People click the thing they saw, not a label they must guess. Keep a list for the rest.
 - If the settings are personal, such as theme and shortcuts: **Settings dialog** (`in-a-window`). The page stays behind the dialog and shows each change at once.
 - If branches or teams share most settings and differ in a few: **Inherited settings with overrides** (`set-for-everyone-or-here`). It shows where each value comes from and what a shared change affects.
 
@@ -19,9 +20,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Current value | Changing several at once | Finding a setting | When it saves | On a phone |
 |---|---|---|---|---|---|
-| Settings with side menu | In the fields | Best: one page, one Save | Pick the topic | On Save, whole page | Topic list, then a page |
+| Settings with side menu | In the fields | Good: one Save per topic | Pick the topic | On Save, whole page | Topic list, then a page |
 | Settings list with current values | On every row, before opening | Slow: one row at a time | Pick the topic, summaries help | On Save, one row | Best: rows and a sheet |
 | Searchable settings | In every search result | Fine within one topic | Best: type any word | Automatically, with Undo | Search on top, topics below |
+| Click-to-edit settings preview | In the invoice itself | Best: one Save for all | Click it, or use the list | On Save, all parts | Invoice on top, sheet below |
 | Settings dialog | In the controls | Fine: each shows its effect | Four topics, nothing to search | Automatically, with Reset | Full screen, effect is hidden |
 | Inherited settings with overrides | On every row, with its origin | Slow: one row at a time | One page per store | On Save, one row | Tabs, three lines per row |
 
@@ -42,12 +44,17 @@ Each row shows what a setting is set to now. Press it to change that one thing. 
 Type a word, see matching settings with their values, and jump to the right row. Best for: More than about 40 settings, and people who know what they want but not where it is. Avoid when: All settings fit on one or two pages, where looking is quicker than typing. In the test: The quickest way when your words are in its list. When they are not, it offers its closest guesses or the topics.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/find-the-setting.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/find-the-setting-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/find-the-setting.html)
 
-### 4. Settings dialog (`in-a-window`)
+### 4. Click-to-edit settings preview (`click-the-preview`)
+
+See the real invoice or email, and click any part of it to change its settings. Best for: Settings with a visible result: invoices, receipts, emails, a checkout, a booking page. Avoid when: Most of the settings cannot be seen, such as permissions, integrations and billing. In the test: Like correcting the invoice itself. You press what is wrong, type, and see what else moves.
+[Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/click-the-preview.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/click-the-preview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/click-the-preview.html)
+
+### 5. Settings dialog (`in-a-window`)
 
 Settings open in a dialog, and the page behind shows each change at once. Best for: Personal preferences (theme, tables, sounds, shortcuts) in tools that are open all day. Avoid when: Company settings, long forms, or anything that needs checking before it counts. In the test: Light and quick on a computer, because the page itself is the proof. On a phone that proof is hidden.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/in-a-window.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/in-a-window-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/in-a-window.html)
 
-### 5. Inherited settings with overrides (`set-for-everyone-or-here`)
+### 6. Inherited settings with overrides (`set-for-everyone-or-here`)
 
 Each store follows the shared settings, and every row says what was changed there. Best for: Several branches, teams or projects that share most settings and differ in a few. Avoid when: There is only one place, or the places have nothing in common. In the test: Clear about how far a change reaches. There is more to read in every row.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/set-for-everyone-or-here.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/set-for-everyone-or-here.html)
@@ -62,14 +69,16 @@ Each store follows the shared settings, and every row says what was changed ther
 - Close account next to everyday settings. Put it last, in its own section.
 - A “Settings saved” message that does not say what was saved.
 - Personal preferences and company settings in one list. People cannot tell who else is affected.
+- A live preview with one tidy sample. The late fee, the long name and the free shipping never show, so people think those settings are missing.
 
 ## Test results
 
-agent-driven browser session, same goals on every option, second round with a fresh tester. Typing is not counted as a press. For the dialog of personal preferences the same goals were done with its own settings, 2026-12-28. Tests were done by agents, not by people.
+agent-driven browser session, same goals on every option, second round with a fresh tester. Typing is not counted as a press. For the dialog of personal preferences the same goals were done with its own settings. The click-to-edit preview was added later: a third tester did the same goals on it and went through the side menu and the dialog again. One extra task was done on the side menu, the search and the preview: correct three wrong lines of a bill, the phone number, the delivery price and the days to return things, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for A normal product with many settings, set up by an admin on a computer: **Settings with side menu**. All goals reached without a wrong turn. It is the only one where several related fields are changed and saved together, and it asks before anything is lost.
 - Best for Phones, and people who mostly want to check a setting: **Settings list with current values**. The current value was visible with no press at both widths. The price: 3 presses for one change and 7 for two in different topics.
 - Best for More than about 40 settings: **Searchable settings**. From everyday words to a saved change in 2 presses at 1280 px and 3 at 390. Put it on top of a menu or list, not in place of it, because it depends on its synonyms.
+- Best for Settings that decide what one invoice, email or page says: **Click-to-edit settings preview**. Three wrong lines on a bill took 4 presses at 1280 px, against 8 with the side menu and 8 with search. At 390 px it was 7, against 11 and 8. It covers only what is printed, so keep a list for the rest.
 - Best for Personal preferences in a tool that is open all day: **Settings dialog**. Fewest presses for two changes (4 at 1280 px), one press to take one back, and on a computer the page behind showed it at once. On a phone that advantage is gone.
 - Best for Several stores, branches or teams with mostly the same settings: **Inherited settings with overrides**. It is the only one that said which places a change reaches before saving and which keep their own value after it.
 
@@ -85,6 +94,7 @@ Goals:
 | Settings with side menu | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 3 | 5/5 | 5.6 | 0 |
 | Settings list with current values | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 2.8 | 5/5 | 6.2 | 0 |
 | Searchable settings | 5/5 | 2.4 | 5/5 | 6.6 | 5/5 | 2.8 | 5/5 | 6.2 | 0 |
+| Click-to-edit settings preview | 5/5 | 1.8 | 5/5 | 6.6 | 5/5 | 2.4 | 5/5 | 6 | 0 |
 | Settings dialog | 5/5 | 2.2 | 5/5 | 6.4 | 4/4 | 2.3 | 4/4 | 5.8 | 0 |
 | Inherited settings with overrides | 5/5 | 2.8 | 5/5 | 6.2 | 5/5 | 2.8 | 5/5 | 6 | 0 |
 

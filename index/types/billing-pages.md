@@ -31,12 +31,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Billing overview (`next-charge-on-top`)
 
-Your next payment in large type, who pays and how beside it, and all invoices below. Best for: Every product with a subscription. It is the page behind "Billing" in settings. Avoid when: People buy once and never again. Then an order page with a receipt is enough. In the test: Calm. Sum, day and card are read before the hand reaches the mouse, and every row has its own Change.
+Your next payment in large type, who pays and how beside it, and all invoices below. Best for: Every product with a subscription. It is the page behind "Billing" in settings. Avoid when: People buy once and never again. Then an order page with a receipt is enough. In the test: Calm. Sum, day and card are read before the hand reaches the mouse, and each row has its own way to change it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/next-charge-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/next-charge-on-top-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/next-charge-on-top.html)
 
 ### 2. Payment method manager (`cards-on-file`)
 
-A list of saved cards that says which one is charged next and which one is the backup. Best for: Products that charge again and again, and customers with more than one card or a bank account. Avoid when: Customers pay each invoice by transfer. One card only: the Change menu in the overview is enough. In the test: Tidy and safe. One sentence tells which card pays and what happens if it fails, and nothing leaves the page.
+A list of saved cards that says which one is charged next and which one is the backup. Best for: Products that charge again and again, and customers with more than one card or a bank account. Avoid when: Customers pay each invoice by transfer. One card only: the Change menu in the overview is enough. In the test: Tidy and safe. Removing the card in use sounds dangerous and is not: the backup steps in and it can be undone.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/cards-on-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/cards-on-file-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/cards-on-file.html)
 
 ### 3. Failed payment recovery (`payment-failed`)
@@ -72,33 +72,35 @@ All open invoices to tick and pay together, and a running balance of everything 
 - Invoices locked away after the plan ends. The tax office asks years later
 - Half a month compared with a whole one, so every bill looks as if it went down
 - Billing problems shown to members who can do nothing about them
+- Ticks and amounts that can still be changed while the payment runs, so another sum is taken than the button said
+- A second card typed after a refusal that silently keeps the old expiry date and code
 
 ## Test results
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for The one billing page to build first: **Billing overview**. Four of five goals were done here, more than on any other page: the next payment without a press, an invoice in one.
-- Best for A payment was refused: **Failed payment recovery**. One press against two on the overview and three on the statement, and the only page that says day by day what happens if nobody pays.
-- Best for Customers with several cards or a bank account: **Payment method manager**. The only page that says which card is tried if the first one fails, and that warns before a card expires. It does not settle a payment that already failed.
+- Best for The one billing page to build first: **Billing overview**. Three of five goals were finished here: the next payment without a press, October's invoice in one, a refused payment in two. The other two start here and end one page further.
+- Best for A payment was refused: **Failed payment recovery**. One press with a card that works already chosen, against two on the overview, and the only page that says day by day what happens if nobody pays.
+- Best for Customers with several cards or a bank account: **Payment method manager**. The only page where a stolen card could be deleted: two presses, and the backup took over the next charge by itself. It does not settle a payment that already failed.
 - Best for Letting people go: **Cancel subscription flow**. The only page where leaving was finished: one press, with the end date and what is kept read before it.
 - Best for Prices that depend on use: **Itemised usage bill**. The only page that shows where the month will end and which project caused the amount. For a fixed price the overview is quicker: one press to an old invoice instead of three.
-- Best for Businesses that pay several invoices at once: **Account statement**. Three invoices less a credit were paid in one press, and part payments show where the money goes. For one monthly charge it is the longer way.
+- Best for Businesses that pay several invoices at once: **Account statement**. Three invoices less a credit were paid in one press, and part payments show where the money goes. It does not say that a card was refused or when access stops.
 
 Goals:
-1. How much will leave our bank soon, and on which day?
-2. The charge bounced. Settle it with the other one we have.
-3. The accountant wants the paperwork for October as a file.
-4. We are done with this product. Get us out, and find out what happens to what we made in it.
-5. Switch to a brand new piece of plastic. One digit is mistyped at first, and its issuer wants proof. (hard case)
+1. My manager asks how much leaves our account next, and which day.
+2. We were turned down when the last charge ran. Settle it so nobody gets locked out.
+3. Our bookkeeper wants October's paperwork as a file.
+4. Get us out of this subscription for good.
+5. The one we normally pay with was stolen. Have the next charge go elsewhere and get rid of the stolen one. (hard case)
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Billing overview | 4/5 | 1.6 | 5/5 | 5.8 | 4/5 | 1.6 | 5/5 | 5.4 | 0 |
-| Payment method manager | 2/5 | 0.8 | 2/5 | 3.2 | 2/5 | 0.8 | 2/5 | 3.2 | 0 |
-| Failed payment recovery | 3/5 | 0.8 | 3/5 | 4.2 | 3/5 | 0.8 | 3/5 | 4 | 0 |
+| Billing overview | 3/5 | 1.6 | 5/5 | 5.6 | 3/5 | 1.6 | 5/5 | 5.2 | 0 |
+| Payment method manager | 2/5 | 0.4 | 2/5 | 3.4 | 2/5 | 0.4 | 2/5 | 3.4 | 0 |
+| Failed payment recovery | 2/5 | 0.2 | 2/5 | 3 | 2/5 | 0.2 | 2/5 | 3 | 0 |
 | Cancel subscription flow | 2/5 | 0.2 | 2/5 | 2.8 | 2/5 | 0.2 | 2/5 | 2.6 | 0 |
 | Itemised usage bill | 2/5 | 0.6 | 2/5 | 2.8 | 2/5 | 0.6 | 2/5 | 2.8 | 0 |
-| Account statement | 3/5 | 1 | 3/5 | 3.4 | 3/5 | 1 | 3/5 | 3.2 | 0 |
+| Account statement | 3/5 | 0.6 | 3/5 | 3.4 | 3/5 | 0.6 | 3/5 | 3.2 | 0 |
 
 ## Often used with it
 

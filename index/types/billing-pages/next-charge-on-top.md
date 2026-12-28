@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Every product with a subscription. It is the page behind "Billing" in settings.
 - Avoid when: People buy once and never again. Then an order page with a receipt is enough.
 - Gains: The three usual questions are answered without a press; Bookkeepers get invoices without asking anybody; Change and cancel are equally easy to find
-- Costs: Too much on one page once there are several plans or many cards; An amount that depends on use needs its own page; Problems are only a notice on top. The dates of what happens next need the failed payment page
+- Costs: Too much on one page once there are several plans or many cards; An amount that depends on use needs its own page; Problems are only a notice on top. The dates of what happens next need the failed payment page; Removing a card and the cancelling itself are one page further
 - Seen in: Stripe customer portal, Tremor billing blocks
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/next-charge-on-top.html (add `?state=trial`, `?state=paused`, `?state=ended`, `?state=failed`, `?state=member`, `?state=all-invoices`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/next-charge-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/next-charge-on-top-phone.jpg)
@@ -27,12 +27,13 @@ Rebuild it with the product's own components.
 ## Flow
 
 1. Open Billing. Read amount, date and card
-2. Change on the card row opens a menu of saved cards with expiry dates. Picking one counts at once, with Undo
+2. Change on the card row opens a menu of saved cards with expiry dates. Picking one counts at once, closes the menu and offers Undo
 3. "Add a card" in that menu opens a dialog with one joined card field. If the bank wants proof, the dialog turns into "Your bank wants to be sure it is you" and waits
-4. Press an invoice number: the invoice opens as a sheet with Send and Download PDF
-5. "Send all 14" asks only for an email address, already filled with the invoice address
-6. "Made out to" has a tick for also correcting the last invoice
-7. After a failed payment: "Pay $48.00" lists the other saved card first, the refused one with its reason, then "Another card". The card that pays is used from then on, and the message says so
+4. "Manage or remove cards", last in the same menu, leads to the payment methods page. A card cannot be removed here
+5. Press an invoice number: the invoice opens as a sheet with Send and Download PDF
+6. "Send all 14" asks only for an email address, already filled with the invoice address
+7. "Made out to" has a tick for also correcting the last invoice
+8. After a failed payment: "Pay $48.00" opens "Pay $48.00 now, and from now on, with": the other saved card first, the refused one with its reason, then "Another card". The card that pays is used from then on
 
 ## Behaviour
 
@@ -43,6 +44,7 @@ Rebuild it with the product's own components.
 - New company details count from the next invoice. Old ones stay as sent, except the last one when that is ticked: it is replaced and sent again
 - Changes to email and company wait for Save. Changing the card does not
 - The year is written only when a date is more than half a year away; invoices always have it
+- Closing the card dialog while it is still waiting for the bank stops it: no card is added and nothing is paid
 
 ## States
 
@@ -93,9 +95,9 @@ One column: payment, the three rows, invoices as cards with number and amount on
 
 ## Tested by agents, not by people
 
-- Feel: Calm. Sum, day and card are read before the hand reaches the mouse, and every row has its own Change.
-- Reached 8 of 10 goals, 1.6 presses on average, ease 5.6 of 7
-- Easy: Amount and day need no press at any width; Any invoice as a PDF in one press; The wrong digit is told as soon as the number is complete
-- Hard: After a failed payment it says until when all works, not what happens after that; What happens to the work after leaving is only on the next page
-- Still open: "Change plan" and "Cancel plan" only name the page they would open
+- Feel: Calm. Sum, day and card are read before the hand reaches the mouse, and each row has its own way to change it.
+- Reached 6 of 10 goals, 1.6 presses on average, ease 5.4 of 7
+- Easy: Amount and day need no press at any width; October's invoice as a PDF in one press; Moving the next charge to another card, with Undo
+- Hard: Leaving and deleting a card both end on another page; After a failed payment it says until when all works, not what happens after that
+- Still open: "Change plan", "Cancel plan" and "Manage or remove cards" only name the page they would open
 - Verdict: ship

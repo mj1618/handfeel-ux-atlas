@@ -157,7 +157,7 @@ Test it: look only at the preview pictures and the names for five seconds. If yo
 
 ## 5. Testing: side by side
 
-A fresh agent, never the builder, does **the same 3 to 5 goals on every option of the type**, from screenshots and presses, at 1280 and 390 px, and
+A fresh agent, never the builder, does **the same 3 to 5 goals on every option of the type** (an option added later may bring goals of its own, up to 9 in all, tried on it and its nearest neighbours), from screenshots and presses, at 1280 and 390 px, and
 records per option: reached or not, presses, wrong turns, first press right, ease out of 7, one honest sentence on how it feels, easy, hard.
 Then it fixes what is broken, re-tests what it fixed, and corrects `decide`, `compare` and `tradeoffs` to match what it saw: opinions give way to evidence.
 Agents test in real browser engines; never say or imply that people did.

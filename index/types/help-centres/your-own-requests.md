@@ -87,3 +87,4 @@ Lines put the status under the subject. In a request the needed thing is on the 
 - [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md): Let a client see how their work is going, answer what is asked and find their papers.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
 - [Help from your order](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/start-from-your-order.md): Pick the order it is about, then what is wrong. The answer has your dates and amounts.
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.

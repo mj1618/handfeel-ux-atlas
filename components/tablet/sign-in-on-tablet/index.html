@@ -47,6 +47,8 @@
   .is-open .sit-side { padding: 24px; }
   .sit-bill { flex: 1; margin: 12px 0; padding: 0; list-style: none; overflow-y: auto; } .sit-bill li { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
   .sit-sum { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 24px; line-height: 32px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .sit-main[aria-disabled="true"] { background: var(--surface-2) !important; color: var(--text-muted) !important; cursor: default; } .sit-bar [tabindex]:focus { outline: 0; }
+  @media (max-width: 900px) { .sit { grid-template-columns: 1fr 400px; } .sit.is-left { grid-template-columns: 400px 1fr; } .sit.is-open { grid-template-columns: 1fr 300px; } .sit-room { padding: 40px 28px; } .sit-side { padding: 36px 32px 24px; } .sit-on li { flex-wrap: wrap; row-gap: 6px; } .sit-on li > span:nth-child(2) { width: calc(100% - 62px); } .sit-on em { margin-left: 62px; } }
   @media (prefers-reduced-motion: reduce) { .sit * { animation: none !important; transition: none !important; } }
 </style>
 
@@ -104,17 +106,18 @@
     paint();
   }
   function clockIn() {
-    root.querySelector('.sit-side').innerHTML = `<div class="sit-ask">${face(who)}<h1 tabindex="-1">Good morning, ${who.name.split(' ')[0]}</h1><p>You are not clocked in yet.</p><button type="button" class="sit-main" data-go="clock" style="margin-top:20px">Clock in at 10:42 and start</button><button type="button" class="sit-second" data-go="sell">Only open the till</button><button type="button" class="sit-second" style="background:none!important" data-go="lock">Not ${who.name.split(' ')[0]}</button></div>`;
+    root.querySelector('.sit-side').innerHTML = `<div class="sit-ask">${face(who)}<h1 tabindex="-1">Good morning, ${who.name.split(' ')[0]}</h1><p>You are not clocked in yet.${who.bill.length ? `<br>Your open sale, ${who.bill.length} ${who.bill.length === 1 ? 'item' : 'items'}, is waiting.` : ''}</p><button type="button" class="sit-main" data-go="clock" style="margin-top:20px">Clock in at 10:42 and start</button><button type="button" class="sit-second" data-go="sell">Only open the till</button><button type="button" class="sit-second" style="background:none!important" data-go="lock">Not ${who.name.split(' ')[0]}</button></div>`;
     root.querySelector('h1').focus({ preventScroll: true });
   }
   function sell() {
     const p = who;
     root.className = 'sit is-open';
-    root.innerHTML = `<section style="min-width:0"><header class="sit-bar">${face(p)}<span><b>${p.name}</b><small>${p.in ? 'On shift since ' + p.in : 'Not clocked in'}</small></span><button type="button" class="sit-lock" data-go="lock">${LOCK}Lock</button></header>
+    root.innerHTML = `<section style="min-width:0"><header class="sit-bar">${face(p)}<span id="sit-me" tabindex="-1"><b>${p.name}</b><small>${p.in ? 'On shift since ' + p.in : 'Not clocked in'}</small></span><button type="button" class="sit-lock" data-go="lock">${LOCK}Lock</button></header>
       <div class="sit-goods">${GOODS.map((g, i) => `<button type="button" data-add="${i}">${g[0]}<span>${eur(g[1])}</span></button>`).join('')}</div></section>
       <section class="sit-side"><h1 tabindex="-1" style="font-size:20px;line-height:26px">${p.bill.length ? `Sale by ${p.name.split(' ')[0]}` : 'New sale'}</h1><ul class="sit-bill">${p.bill.map((r) => `<li><span>${r[0]}</span><span>${eur(r[1])}</span></li>`).join('') || '<li style="border:0"><span style="color:var(--text-muted)">Tap an item to add it.</span></li>'}</ul>
-      <div class="sit-sum"><span>Total</span><span>${eur(total(p))}</span></div><button type="button" class="sit-main" data-go="pay">Take payment</button></section>`;
+      <div class="sit-sum"><span>Total</span><span>${eur(total(p))}</span></div><button type="button" class="sit-main" data-go="pay" ${p.bill.length ? '' : 'aria-disabled="true"'}>Take payment</button></section>`;
     const l = root.querySelector('.sit-bill'); l.scrollTop = l.scrollHeight;
+    if (!hf.preview) document.getElementById('sit-me').focus({ preventScroll: true });
   }
   root.addEventListener('click', (e) => {
     const n = e.target.closest('[data-n]'); if (n) return digit(n.dataset.n);

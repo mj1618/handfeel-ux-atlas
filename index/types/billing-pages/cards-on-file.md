@@ -37,12 +37,14 @@ Rebuild it with the product's own components.
 - The number is checked as soon as it is complete. A typing mistake is told at once, a short number when leaving the field
 - Date: "8" becomes "08/", a pasted 08/2029 becomes 08/29. A date in the past is refused with the month in words
 - Backspace in an empty part goes back to the part before, but not into the dots of a saved number
+- Date and code are selected when the focus arrives, so a second card is typed over the first one
 - A card is "expiring" when it ends before the next payment but one
 - If the card in use ends before the next payment, the sentence on top says so and names the card that is tried instead
 - Removing is instant with Undo. If the card in use goes, the backup takes over and the message says so
 - The only usable method cannot be removed: the menu says to add another one first
 - A bank account shows the day it can be used and cannot be chosen before
 - Only brand, last four digits and expiry are ever shown
+- While a card is being checked the whole list is locked
 
 ## States
 
@@ -93,8 +95,8 @@ Update goes under the text of its row and "Use for payments" lives in the menu, 
 
 ## Tested by agents, not by people
 
-- Feel: Tidy and safe. One sentence tells which card pays and what happens if it fails, and nothing leaves the page.
-- Reached 4 of 10 goals, 0.8 presses on average, ease 3.2 of 7
-- Easy: Which card pays, and which one is tried next; A new card, a wrong digit and the bank check all happen in one place in the list; A switch or a removal can be undone
-- Hard: "Use for payments" of an expiring card is only in its menu, because Update takes the place; It does not settle an invoice that already failed
+- Feel: Tidy and safe. Removing the card in use sounds dangerous and is not: the backup steps in and it can be undone.
+- Reached 4 of 10 goals, 0.4 presses on average, ease 3.4 of 7
+- Easy: Which card pays, and which one is tried next; Deleting the card in use, in two presses; A refused card keeps its form, and the next number is typed over it
+- Hard: Remove is only in the More menu; It does not settle a payment that already failed
 - Verdict: ship

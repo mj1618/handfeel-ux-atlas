@@ -105,9 +105,9 @@ Each line takes two rows: purpose and Remove, then amount, share and “Put the 
 
 ## Tested by agents, not by people
 
-- Feel: Calm and exact when the total is on paper: the big figure always says what is still to do. No use for building up a quote.
-- Reached 2 of 10 goals, 2.4 presses on average, ease 2.4 of 7
-- Easy: Four lines of a 1,240.00 bill took 9 presses and no sums; the last amount was offered in grey and Tab took it; 100.00 over three teams took 4 presses, and the screen named the line that got the extra cent; A figure 14.00 too high turned the remainder red at once, and posting was refused
-- Hard: No quantity, unit price, discount or tax per line, so four of the five quote goals could not be done; It says how much is wrong, but not on which line; On a phone the figure and the buttons take a fifth of the screen, so four lines need scrolling
-- Still open: A pasted list becomes one long name.; The figure that rides on top of the phone keyboard was not seen, because the test browser shows no keyboard.; An amount as wide as 999,999,999.00 is cut off in its box.
+- Feel: Calm and exact when the total is on paper: one big figure says what is still to do. No use for building up a quote.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 6.5 of 7
+- Easy: Four lines of a 1,240.00 bill took 9 presses and no sums; the last amount was offered in grey and Enter took it; A figure 14.00 too high turned the remainder red at once, and posting was refused; Forty pasted rows were checked against the total in the same moment
+- Hard: No quantity, unit price or tax per line; It says how much is wrong, but not on which line; After a correction the worked-out line stays as it was, so it takes one more press to settle
+- Still open: The figure that rides on top of the phone keyboard was not seen, because the test browser shows no keyboard.; An amount as wide as 999,999,999.00 is cut off in its box.; Two slow presses of Enter on the last amount post the bill; only a quick double press is held back. Back to draft undoes it.
 - Verdict: ship

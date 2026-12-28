@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked incident tickets: Fernbank Home</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  body { min-width: 0; }
+  .app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--surface); }
+  .app > main { flex: 1; min-height: 0; min-width: 0; }
+  .ui-navbar, .ui-topbar { flex: none; }
+  h1, h2, h3, p { margin: 0; }
+  :is(h1, h2)[tabindex="-1"]:focus { outline: 0; } /* focus is put here for screen readers, there is nothing to press */
+  .grow { flex: 1; min-width: 0; }
+  .nowrap { white-space: nowrap; }
+  .tone-bad { color: var(--bad); font-weight: var(--fw-medium); } .tone-warn { color: var(--warn); font-weight: var(--fw-medium); }
+  .left { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* messages */
+  .thread { display: grid; gap: var(--sp-5); max-width: 720px; align-content: start; }
+  .msg { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 2px 12px; }
+  .msg > .ui-avatar { grid-row: span 2; }
+  .msg header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 22px; } .msg header b { font-weight: var(--fw-strong); } .msg header time, .msg header span { color: var(--text-muted); font-size: var(--fs-13); }
+  .msg__text { display: grid; gap: 8px; overflow-wrap: anywhere; text-wrap: pretty; }
+  .msg--ours .msg__text { padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); margin-top: 4px; }
+  .msg--note .msg__text { padding: 10px 14px; border: 1px dashed color-mix(in oklab, var(--warn) 50%, var(--surface)); border-radius: var(--r-lg); background: color-mix(in oklab, var(--warn) 10%, var(--surface)); margin-top: 4px; }
+  .msg--note header .notetag { color: var(--text); font-weight: var(--fw-medium); display: inline-flex; gap: 4px; align-items: center; }
+  .earlier { justify-self: start; margin-left: 44px; }
+  .event { margin-left: 44px; color: var(--text-muted); font-size: var(--fs-13); }
+
+  /* the box to answer in: a reply is white, a note is yellow with a dashed edge */
+  .cmp { display: grid; border: 1px solid var(--line-field); border-radius: var(--r-lg); background: var(--surface); max-width: 720px; min-width: 0; }
+  .cmp:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cmp__top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 10px 0; min-width: 0; } .cmp__top small { color: var(--text-muted); font-size: var(--fs-13); min-width: 0; }
+  .cmp textarea { width: 100%; min-height: 76px; max-height: 260px; field-sizing: content; padding: 10px 14px; border: 0; background: none; color: var(--text); font: inherit; resize: none; outline: 0; display: block; }
+  .cmp textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  .cmp__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 10px 10px; } .cmp__foot .ui-btn-group { margin-left: auto; }
+  .cmp[data-mode="note"] { background: color-mix(in oklab, var(--warn) 10%, var(--surface)); border-style: dashed; border-color: var(--warn); }
+  .cmp[data-mode="note"]:focus-within { border-style: solid; box-shadow: 0 0 0 1px var(--warn); }
+  .cmp[data-mode="note"] .only-reply, .cmp[data-mode="reply"] .only-note { display: none; } .cmp .only-note { margin-left: auto; }
+  .cmp__stop { margin: 10px 10px 0; }
+
+  /* customer facts */
+  .facts { display: grid; gap: var(--sp-5); align-content: start; }
+  .facts section { display: grid; gap: 10px; } .facts h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); }
+  .facts .ui-dl { gap: 6px 12px; }
+  .facts .ui-dl dd { overflow-wrap: anywhere; }
+  .goods { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .goods li { display: flex; justify-content: space-between; gap: 12px; }
+  .goods .sum { padding-top: 6px; border-top: 1px solid var(--line); font-weight: var(--fw-strong); }
+  .past { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .past small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .only-phone { display: none !important; }
+  @media (max-width: 860px) {
+    .only-phone { display: inline-flex !important; } .only-desk { display: none !important; }
+    .msg { grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; } .msg > .ui-avatar { width: 28px; height: 28px; } .earlier, .event { margin-left: 38px; }
+    .cmp textarea { min-height: 60px; max-height: 32dvh; font-size: 16px; }
+  }
+
+  /* after an answer: what happened, a way back, and where to go next */
+  .after { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 14px 0 6px; border-top: 1px solid var(--line); max-width: 720px; } .after > .ui-icon { color: var(--good); } .after > .ui-btn--primary { margin-left: auto; min-width: 0; max-width: 100%; }
+
+  /* ---- Linked incident tickets ---- */
+  #main { display: grid; } #main > * { min-width: 0; min-height: 0; }
+  .inc { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 352px; }
+  .inchead { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: var(--sp-4) var(--sp-8); border-bottom: 1px solid var(--line); } .inchead h1, .find h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .incmain { overflow-y: auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-6); align-content: start; } .incmain > * { min-width: 0; }
+  .linked { border-left: 1px solid var(--line); background: var(--bg); overflow-y: auto; padding-bottom: var(--sp-8); } .linked h2 { padding: var(--sp-4) var(--sp-4) var(--sp-2); font-size: var(--fs-13); font-weight: var(--fw-strong); }
+  .lrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; width: 100%; padding: 9px var(--sp-4) 10px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .lrow:hover { background: var(--wash-1); } .lrow:focus-visible { outline-offset: -2px; } .lrow b { font-weight: var(--fw-medium); } .lrow small { color: var(--text-muted); font-size: var(--fs-13); } .lrow :is(.st, .ui-num) { justify-self: end; } .lrow .more { grid-column: 1 / -1; color: var(--text); }
+  .maybe { padding: 0 var(--sp-4) var(--sp-2); border-bottom: 1px solid var(--line); background: var(--surface); } .maybe h2 { padding-inline: 0; } .maybe article { padding: 10px 0 12px; border-top: 1px solid var(--line); display: grid; gap: 2px; } .maybe article b { font-weight: var(--fw-medium); } .maybe article p { font-size: var(--fs-13); color: var(--text-muted); } .maybe .ui-row { margin-top: 6px; }
+  .write { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line-field); border-radius: var(--r-lg); overflow: hidden; } .write:focus-within { border-color: var(--accent); }
+  .write > div { min-width: 0; display: flex; flex-direction: column; } .write h2 { font-size: var(--fs-14); font-weight: var(--fw-strong); line-height: 28px; }
+  .write .ed { padding: 10px 0 0; } .write .ed > :is(h2, .ins, .ui-error) { padding-inline: 14px; } .write textarea { flex: 1; min-height: 236px; width: 100%; padding: 8px 14px 12px; border: 0; outline: 0; background: none; color: var(--text); font: inherit; resize: none; field-sizing: content; }
+  .ins { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-block: 4px 6px; color: var(--text-muted); font-size: var(--fs-13); }
+  .write .pv { padding: 10px 14px 14px; background: var(--bg); border-left: 1px solid var(--line); } .pvhead { display: flex; align-items: center; gap: 2px; } .pvhead h2 { flex: 1; min-width: 0; } .pvhead span { color: var(--text-muted); font-size: var(--fs-13); }
+  .mailtext { padding-top: 8px; white-space: pre-line; overflow-wrap: anywhere; } .mailtext mark { background: var(--wash-accent); color: inherit; border-radius: 3px; padding: 0 2px; } .mailtext mark.no { background: color-mix(in oklab, var(--bad) 14%, var(--surface)); }
+  .write footer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 14px; border-top: 1px solid var(--line); } .write footer p { flex: 1 1 220px; font-size: var(--fs-13); color: var(--text-muted); } .write footer .ui-btn-group { margin-left: auto; }
+  .sentbox { display: grid; gap: 12px; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); max-width: 720px; } .sentbox > header { display: flex; gap: 10px; align-items: flex-start; } .sentbox > header .ui-icon { color: var(--good); } .sentbox h2 { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .find { overflow-y: auto; } .findin { max-width: 860px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-10); display: grid; gap: var(--sp-6); } .findin > * { min-width: 0; }
+  .same { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .same li { display: flex; gap: 10px; align-items: flex-start; } .same .ui-icon { color: var(--text-muted); flex: none; }
+  .find .ui-table { table-layout: fixed; } .find .c-check { width: 40px; } .find .c-ord { width: 178px; } .find .c-sum { width: 110px; } .odd { color: var(--warn); font-weight: var(--fw-medium); }
+  .findfoot { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; } .findfoot .ui-field { flex: 1 1 260px; }
+  .swap { padding: 10px 16px; }
+  @media (max-width: 1080px) { .write { grid-template-columns: minmax(0, 1fr); } .write .pv { border-left: 0; border-top: 1px solid var(--line); } .write textarea { min-height: 150px; } .inc { grid-template-columns: minmax(0, 1fr) 300px; } .inchead, .incmain { padding-inline: var(--sp-5); } }
+  @media (max-width: 860px) {
+    .inc { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr); } .inc[data-show="answer"] .linked, .inc[data-show="tickets"] .incmain { display: none; } .linked { border: 0; background: var(--surface); }
+    .inchead { padding: 12px 16px; flex-wrap: wrap; } .incmain { padding: var(--sp-2) var(--sp-4) var(--sp-8); } .swap .ui-segment { width: 100%; } .swap .ui-segment button { flex: 1; } .findin { padding: var(--sp-5) var(--sp-4) var(--sp-8); }
+    .write textarea { font-size: 16px; } .write footer .ui-btn-group { width: 100%; } .write footer .ui-btn-group > :first-child { flex: 1; } .findfoot .ui-btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="ui-navbar">
+  <a class="ui-navbar__brand" href="#home"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark" aria-hidden="true">F</span>Fernbank Home</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#tickets" aria-current="page">Tickets</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#orders">Orders</a><a class="ui-tab" href="#answers">Help articles</a></nav>
+  <div class="ui-navbar__end"><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Priya Nair, you">PN</span></div>
+</header>
+<main id="main">
+  <section class="find" id="findpage" hidden aria-labelledby="find-t"></section>
+  <section class="inc" id="inc" data-show="answer" aria-labelledby="inc-t">
+    <header class="inchead"><div class="grow"><p class="ui-small ui-muted">Incident</p><h1 id="inc-t" tabindex="-1">Charged twice at checkout</h1><p class="ui-small ui-muted" id="incmeta"></p></div><button class="ui-btn" type="button" data-ui-menu="m-state" data-ui-align="end"><span data-ui-label>Cause found</span><i data-ui-icon="chevron-down sm"></i></button></header>
+    <div class="only-phone swap"><span class="ui-segment" role="group" aria-label="Show"><button type="button" data-value="answer" aria-pressed="true">Answer</button><button type="button" data-value="tickets" aria-pressed="false" id="swapn">Tickets</button></span></div>
+    <div class="incmain" id="incmain">
+      <div class="thread" id="notes"></div>
+      <div id="write"></div>
+    </div>
+    <aside class="linked" id="linked" aria-label="Tickets of this incident"></aside>
+  </section>
+</main>
+</div>
+<div class="ui-menu" id="m-state" popover aria-label="How far it is"><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Looking into it</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Cause found</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Fixed</span></button></div>
+<div class="ui-menu" id="m-send" popover aria-label="Other ways to send"><button class="ui-menu__item" type="button" id="sendopen"><span class="ui-two"><span id="sendopen-l">Send and keep open</span><small>For news before it is fixed</small></span></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"></dialog>
+<script>
+  /* The same 37 tickets in every support inbox. It is Monday 28 December 2026, 10:20 am, at Fernbank Home, an online shop for homewares. You are Priya Nair. */
+  const NOW = new Date(2026, 11, 28, 10, 20);
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui;
+  const TEAM = {
+    pn: { name: 'Priya Nair', short: 'Priya', in: 'PN', c: 3 },
+    er: { name: 'Elena Rossi', short: 'Elena', in: 'ER', c: 2 },
+    mo: { name: 'Malik Osei', short: 'Malik', in: 'MO', c: 4 },
+    tb: { name: 'Tom Becker', short: 'Tom', in: 'TB', c: 5, away: 'Away until Wednesday' },
+  };
+  const ME = 'pn';
+  /* no, name, email, topic, channel, owner, minutes left to answer, minutes since the last message, subject, messages, more */
+  const RAW = [
+    [4812, 'Daniel Okafor', 'daniel.okafor@post.example', 'Delivery', 'Email', 'pn', -35, 275, 'Where is my order? It was due on 23 December', [
+      ['c', 3050, 'Hi, my order was meant to arrive by Wednesday 23 December. It is a present for my mother. Can you tell me where it is?'],
+      ['pn', 2980, 'Hello Daniel, thank you for asking. The courier says it left Sydney on Monday and is on the way to you. I will keep an eye on it.'],
+      ['note:mo', 1420, 'Rang the courier. The parcel sits in their Newcastle depot with a torn label. They print a new one today.'],
+      ['c', 275, 'It is now the 28th and there is still no sign of it. My mother has gone home. The tracking page has said “in transit” for five days.', 'Please tell me today when it arrives, or give me my money back.']],
+      { city: 'Newcastle', since: 2023, orders: 4, spent: 612, order: ['#20391', 'Mon 14 Dec', [['Wool throw, oatmeal', 129], ['Stoneware mug, set of 4', 56]], 'With the courier'], past: [['Lamp shade in the wrong size', 'Solved, 3 March']] }],
+    [4824, 'Aisha Rahman', 'aisha.rahman@post.example', 'Delivery', 'Chat', 'pn', 6, 3, 'Can the delivery come on Thursday instead?', [
+      ['c', 9, 'hi, can i move my delivery to thursday'],
+      ['bot', 9, 'Your order #20433 is booked for Tuesday 29 December. I can change the day until 6 pm the day before. Which day suits you?'],
+      ['c', 7, 'thursday but only after 2, i am at work before that'],
+      ['bot', 6, 'I cannot promise a time of day. I am passing you to a colleague who can ask the courier.'],
+      ['c', 3, 'ok thank you. thursday 31st after 2 pm if possible']],
+      { city: 'Melbourne', since: 2026, orders: 1, spent: 349, order: ['#20433', 'Sat 26 Dec', [['Bar stool, black oak, set of 2', 349]], 'Booked for Tue 29 Dec'], handed: 'Handed over from the chat assistant' }],
+    [4821, 'Hannah Whitfield', 'hannah.whitfield@post.example', 'Damaged', 'Email', 'pn', 18, 222, 'Dining table arrived with a cracked leg', [
+      ['c', 222, 'The table came this morning and one leg has a crack from the top down to the middle. We have eight people coming for dinner on New Year’s Eve.', 'I have attached two photos. Can you send a new leg before Thursday, or should I return the whole table?']],
+      { city: 'Geelong', since: 2021, orders: 9, spent: 2847, files: ['leg-crack-1.jpg', 'leg-crack-2.jpg'], order: ['#20418', 'Fri 18 Dec', [['Dining table, oak, 200 cm', 1190], ['Delivery to the room', 60]], 'Delivered today'], past: [['Second set of chairs, same oak?', 'Solved, 9 November'], ['Refund for a cushion', 'Solved, 2 May']] }],
+    [4826, 'Sofia Marchetti', 'sofia.marchetti@post.example', 'Order change', 'Email', 'pn', 130, 110, 'A few questions about my order', [
+      ['c', 110, 'Hi there, a few things about order #20440.', 'I have moved. Can you send it to 14 Wattle Grove, Unit 3, Brunswick instead?', 'I also need an invoice with my company name on it, Marchetti Interiors Pty Ltd.', 'Can I swap the grey lamp shade for the linen one?', 'And I found an old gift card from 2024. Is it still good?', 'Thanks, Sofia']],
+      { city: 'Melbourne', since: 2024, orders: 6, spent: 1430, order: ['#20440', 'Sun 27 Dec', [['Floor lamp, brass', 245], ['Lamp shade, grey, 40 cm', 65], ['Side table, ash', 180]], 'Not packed yet'], past: [['Invoice for order #19872', 'Solved, 14 October']] }],
+    [4779, 'Greta Lindholm', 'greta.lindholm@post.example', 'Missing part', 'Email', 'pn', 185, 60, 'Bed frame: the bolts are missing', [
+      ['c', 14300, 'The bed frame arrived but the bag with the bolts is not in the box.'],
+      ['mo', 14220, 'Hello Greta, sorry about that. Which size is the bed, and is there a number printed on the box?'],
+      ['c', 14100, 'Queen size. The box says BF-160-2.'],
+      ['mo', 14040, 'Thank you. A new bag left today and should reach you on Monday.'],
+      ['c', 9900, 'The bag came, but these bolts are 60 mm and the holes need 80 mm.'],
+      ['note:mo', 9870, 'The warehouse had the wrong bags in the BF-160 bin. Told them to check the rest.'],
+      ['mo', 9850, 'You are right, that was our mistake. The 80 mm bolts go out today by express.'],
+      ['c', 7100, 'Nothing here yet. We are sleeping on the floor.'],
+      ['mo', 7050, 'I am sorry. The courier shows it at the post office in Ballarat since this morning. You need the card from your letterbox to pick it up.'],
+      ['c', 5700, 'Picked it up. There are 6 bolts and I need 8.'],
+      ['mo', 5660, 'I will have two more sent today, and I have asked for them to be counted twice.'],
+      ['note:er', 1500, 'Passing this to Priya while Malik looks after deliveries. She has had three wrong parcels. Please offer something.'],
+      ['c', 60, 'The two bolts came and the bed stands. Thank you. After ten days of this I would like part of my money back.']],
+      { city: 'Ballarat', since: 2025, orders: 2, spent: 820, order: ['#20102', 'Wed 2 Dec', [['Bed frame, queen, walnut', 740]], 'Delivered 14 Dec'] }],
+    [4829, 'Julia Brennan', 'julia.brennan@post.example', 'Delivery', 'Form', '', -12, 252, 'Marked as delivered, but nothing is here', [
+      ['c', 252, 'Order #20377 says “delivered” since Thursday. I was home all day and nothing came. I asked the neighbours on both sides as well.', 'What happens now?']],
+      { city: 'Hobart', since: 2022, orders: 5, spent: 706, order: ['#20377', 'Thu 10 Dec', [['Bath towel, white, set of 6', 114]], 'Delivered 24 Dec'], writing: 'er' }],
+    [4831, 'Lucy Tran', 'lucy.tran@post.example', 'Order change', 'Email', '', 50, 190, 'Wrong house number in my address', [
+      ['c', 190, 'I typed 12 instead of 21 in my address for order #20437. Can you still change it before it leaves?']],
+      { city: 'Perth', since: 2026, orders: 1, spent: 98, order: ['#20437', 'Sun 27 Dec', [['Picture frame, oak, 50 × 70', 49], ['Picture frame, oak, 30 × 40', 49]], 'Packing today'] }],
+    [4828, 'Samuel Adeyemi', 's.adeyemi@post.example', 'Gift card', 'Email', '', 175, 65, 'Gift card code does not work', [
+      ['c', 65, 'I got a gift card for Christmas and the checkout says the code is not valid. It starts with FBH-7 and I have tried it three times.']],
+      { city: 'Canberra', since: 2026, orders: 0, spent: 0 }],
+    [4830, 'Emil Sørensen', 'emil.sorensen@post.example', 'Damaged', 'Email', '', 205, 35, 'One chair wobbles', [
+      ['c', 35, 'One of the four dining chairs wobbles, even after tightening everything twice. The other three are fine.']],
+      { city: 'Adelaide', since: 2025, orders: 3, spent: 1120, order: ['#20290', 'Mon 7 Dec', [['Dining chair, ash, set of 4', 560]], 'Delivered 16 Dec'] }],
+    [4832, 'Rank Boosters', 'team@rankboosters.example', 'Other', 'Form', '', 230, 10, 'Get 10,000 visitors to your shop this week', [
+      ['c', 10, 'Dear shop owner, we checked your website and found 37 errors. For only $99 we bring you 10,000 visitors in 7 days. Reply YES to start.']], {}],
+    [4815, 'Alexandra Papadopoulos-Whitmore', 'a.papadopoulos-whitmore@bellweatherhousing.example', 'Business order', 'Email', 'er', -20, 260, 'Bellweather Community Housing Association: 14 bedside tables for units 2, 5, 11 and 14, one invoice', [
+      ['c', 260, 'We would like 14 bedside tables, delivered to four units in the same building, with one invoice to the association. Is there a price for this number?']],
+      { city: 'Sydney', since: 2023, orders: 11, spent: 9460, order: ['#19940', 'Tue 17 Nov', [['Bookcase, white, 80 cm × 6', 1140]], 'Delivered 25 Nov'] }],
+    [4817, 'Victor Huang', 'victor.huang@post.example', 'Damaged', 'Email', 'er', -10, 250, 'Mirror arrived broken', [['c', 250, 'The round mirror is in about a hundred pieces. The box had no “fragile” label on it.']], { city: 'Sydney', since: 2024, orders: 2, spent: 310, order: ['#20402', 'Wed 16 Dec', [['Wall mirror, round, 80 cm', 189]], 'Delivered today'] }],
+    [4818, 'Ingrid Solberg', 'ingrid.solberg@post.example', 'Delivery', 'Email', 'er', -4, 244, 'When does the sofa come?', [['c', 244, 'The sofa was promised for December. Is there a date yet?']], { city: 'Brisbane', since: 2020, orders: 7, spent: 4210, order: ['#19801', 'Mon 2 Nov', [['Sofa, 3 seats, moss', 1890]], 'Being made'] }],
+    [4822, 'Thomas Keller', 'thomas.keller@post.example', 'Gift card', 'Email', 'er', 30, 210, 'WELCOME10 was not taken off', [['c', 210, 'I typed the code WELCOME10 but paid the full price. Can you give the 10% back?']], { city: 'Melbourne', since: 2026, orders: 1, spent: 220, order: ['#20428', 'Sat 26 Dec', [['Rug, wool, 160 × 230', 220]], 'Packed'] }],
+    [4827, 'Fatima Zahra', 'fatima.zahra@post.example', 'Return', 'Email', 'er', 150, 90, 'I need a return label', [['c', 90, 'The curtains are too short. Please send me a label so I can return them.']], { city: 'Sydney', since: 2025, orders: 3, spent: 402, order: ['#20333', 'Fri 11 Dec', [['Curtain, linen, 140 × 220, pair', 158]], 'Delivered 18 Dec'] }],
+    [4801, 'Peter Novak', 'peter.novak@post.example', 'Damaged', 'Email', 'er', 300, 180, 'Is a loose drawer runner covered?', [['c', 180, 'My chest of drawers is 18 months old and one runner came loose. Is that covered?']], { city: 'Darwin', since: 2025, orders: 2, spent: 690, order: ['#14420', 'Tue 10 Jun 2025', [['Chest of drawers, ash', 540]], 'Delivered 19 Jun 2025'] }],
+    [4819, 'Ben Achterberg', 'ben.achterberg@post.example', 'Damaged', 'Chat', 'mo', 55, 30, 'Lamp flickers on the lowest setting', [['c', 30, 'The desk lamp flickers when it is dimmed all the way down. New bulb, same thing.']], { city: 'Perth', since: 2024, orders: 4, spent: 377, order: ['#20244', 'Thu 3 Dec', [['Desk lamp, black', 119]], 'Delivered 9 Dec'] }],
+    [4825, 'Kenji Watanabe', 'kenji.watanabe@post.example', 'Missing part', 'Email', 'mo', 240, 120, 'Step 7 of the bookcase does not fit', [['c', 120, 'In step 7 the short panel is 2 cm too long. Is there another version of the instructions?']], { city: 'Cairns', since: 2026, orders: 1, spent: 190, order: ['#20361', 'Wed 9 Dec', [['Bookcase, white, 80 cm', 190]], 'Delivered 22 Dec'] }],
+    [4823, 'Rosa Delgado', 'rosa.delgado@post.example', 'Product question', 'Email', 'mo', 320, 100, 'Is the blue rug coming back?', [['c', 100, 'The blue rug in 200 × 300 has been sold out since October. Will it come back?']], { city: 'Sydney', since: 2022, orders: 6, spent: 1033 }],
+    [4808, 'Nadia Haddad', 'nadia.haddad@post.example', 'Refund', 'Email', 'tb', -65, 305, 'My refund has not arrived', [['c', 305, 'You wrote on 11 December that my $178 would be back in 5 days. It is not here.']], { city: 'Melbourne', since: 2023, orders: 5, spent: 890, order: ['#20011', 'Mon 23 Nov', [['Coat stand, oak', 178]], 'Returned 10 Dec'] }],
+    [4820, 'Chloe Martin', 'chloe.martin@post.example', 'Order change', 'Email', 'tb', 45, 195, 'Please cancel order #20435', [['c', 195, 'I ordered twice by accident. Please cancel #20435 and keep the other one.']], { city: 'Hobart', since: 2025, orders: 3, spent: 264, order: ['#20435', 'Sun 27 Dec', [['Bed linen, sage, queen', 132]], 'Not packed yet'] }],
+    [4816, 'Liam Byrne', 'liam.byrne@post.example', 'Return', 'Email', 'tb', 120, 120, 'Green on the photo, grey in real life', [['c', 120, 'The cushions look green on your site but they are grey. I would like to send all four back.']], { city: 'Adelaide', since: 2026, orders: 1, spent: 116, order: ['#20350', 'Sat 12 Dec', [['Cushion, sage, set of 4', 116]], 'Delivered 21 Dec'] }],
+    /* everybody who was charged twice on Sunday evening */
+    [4833, 'Owen Fletcher', 'owen.fletcher@post.example', 'Payment', 'Email', 'pn', 100, 140, 'Charged twice for the same order', [['c', 140, 'My card shows $212.00 two times for order #20451. I only ordered once.']], { twice: 212, order: ['#20451', 'Sun 27 Dec, 8:02 pm', [['Kitchen trolley, white', 212]], 'Not packed yet'] }],
+    [4834, 'Mina Park', 'mina.park@post.example', 'Payment', 'Email', 'er', 72, 168, 'Two payments of $89.00', [['c', 168, 'There are two payments of $89.00 in my bank app from last night. Please return one.']], { twice: 89, order: ['#20446', 'Sun 27 Dec, 7:31 pm', [['Table lamp, clay', 89]], 'Not packed yet'] }],
+    [4835, 'Caleb Turner', 'caleb.turner@post.example', 'Payment', 'Form', 'er', 80, 160, 'You took the money twice', [['c', 160, 'You took $340.00 twice. That was my rent money. When do I get it back?']], { twice: 340, order: ['#20449', 'Sun 27 Dec, 7:48 pm', [['Armchair, rust', 340]], 'Not packed yet'] }],
+    [4836, 'Zara Hussein', 'zara.hussein@post.example', 'Payment', 'Email', 'er', 88, 152, 'Double payment, order #20450', [['c', 152, 'Hello, order #20450 was charged double, $64.50 each time.']], { twice: 64.5, order: ['#20450', 'Sun 27 Dec, 7:55 pm', [['Water jug, glass', 64.5]], 'Not packed yet'] }],
+    [4837, 'Lars Eriksen', 'lars.eriksen@post.example', 'Payment', 'Email', 'er', 95, 145, 'Payment went through twice', [['c', 145, 'The page froze after I pressed Pay, so I pressed it again. Now I have paid $156.00 twice.']], { twice: 156, order: ['#20453', 'Sun 27 Dec, 8:11 pm', [['Shelf, oak, 120 cm', 156]], 'Not packed yet'] }],
+    [4838, 'Amara Nwosu', 'amara.nwosu@post.example', 'Payment', 'Chat', 'er', 96, 144, 'Charged two times', [['c', 144, 'charged two times for my order last night, 78 dollars each. can you fix this']], { twice: 78, order: ['#20454', 'Sun 27 Dec, 8:14 pm', [['Serving bowl, large', 78]], 'Not packed yet'] }],
+    [4839, 'Joel Simmons', 'joel.simmons@post.example', 'Payment', 'Email', 'er', 104, 136, 'Refund for the second payment', [['c', 136, 'Please refund the second payment of $499.00.', 'And another thing: can the desk be delivered on Saturday?']], { twice: 499, also: 'Also asks for delivery on Saturday', order: ['#20455', 'Sun 27 Dec, 8:16 pm', [['Desk, walnut, 140 cm', 499]], 'Not packed yet'] }],
+    [4840, 'Noor Aziz', 'noor.aziz@post.example', 'Payment', 'Email', 'er', 110, 130, 'My card was charged twice', [['c', 130, 'My card was charged twice, $45.00 and $45.00. The order is on my account only once.']], { twice: 45, order: ['#20457', 'Sun 27 Dec, 8:22 pm', [['Candle holder, brass', 45]], 'Not packed yet'] }],
+    [4841, 'Beatrix van der Merwe', 'beatrix.vandermerwe@post.example', 'Payment', 'Email', 'er', 115, 125, 'Double charge on Sunday night', [['c', 125, 'I see a double charge of $128.90 from Sunday night. Is this a mistake?']], { twice: 128.9, order: ['#20458', 'Sun 27 Dec, 8:27 pm', [['Bath mat, moss, set of 2', 58.9], ['Laundry basket', 70]], 'Not packed yet'] }],
+    [4842, 'Isabel Costa', 'isabel.costa@post.example', 'Payment', 'Email', 'tb', 180, 60, 'Paid twice, one order', [['c', 60, 'I paid $267.00 twice for one order. The bank says I have to ask you.']], { twice: 267, order: ['#20447', 'Sun 27 Dec, 7:36 pm', [['Rug, jute, 200 × 300', 267]], 'Not packed yet'] }],
+    [4843, 'Theo Papas', 'theo.papas@post.example', 'Payment', 'Email', '', 222, 18, 'Charged twice last night', [['c', 18, 'I was charged $94.00 twice last night. Order #20452.']], { twice: 94, order: ['#20452', 'Sun 27 Dec, 8:06 pm', [['Wall hook rail, oak, set of 2', 94]], 'Not packed yet'] }],
+    [4844, 'Wendy Clarke', 'wendy.clarke@post.example', 'Payment', 'Email', '', 228, 12, 'Charged twice in December', [['c', 12, 'I was charged twice this month, $59.00 on 4 December and $59.00 on 19 December. I only wanted one parcel.']], { twice: 59, odd: 'Two orders on different days', order: ['#20425', 'Sat 19 Dec', [['Tea towel, set of 5', 59]], 'Delivered 23 Dec'] }],
+    /* answered, now it is their turn */
+    [4790, 'Grace Moore', 'grace.moore@post.example', 'Return', 'Email', 'pn', null, 1330, 'Return without the box?', [['c', 1500, 'I threw the box away. Can I still return the vase?'], ['pn', 1330, 'Hello Grace, yes. Any strong box is fine. Shall I send you a label?']], { waiting: 1, order: ['#20198', 'Fri 27 Nov', [['Vase, smoke glass', 72]], 'Delivered 3 Dec'] }],
+    [4795, 'Oliver Stone', 'oliver.stone@post.example', 'Missing part', 'Email', 'mo', null, 1210, 'No key for the cabinet', [['c', 1400, 'The cabinet has a lock but no key came with it.'], ['mo', 1210, 'Hello Oliver, could you read me the number on the lock?']], { waiting: 1, order: ['#20266', 'Fri 4 Dec', [['Cabinet, black steel', 280]], 'Delivered 15 Dec'] }],
+    [4798, 'Mei Lin', 'mei.lin@post.example', 'Product question', 'Email', 'er', null, 1120, 'Is the paint safe for a cot?', [['c', 1300, 'Can the shelf stand next to a cot? What paint is on it?'], ['er', 1120, 'Hello Mei, it is water based. I have asked the maker for the certificate. Which shelf is it, the 80 or the 120?']], { waiting: 1 }],
+  ];
+  let hue = 0;
+  const tickets = RAW.map(([no, name, email, topic, channel, owner, due, ago, subject, msgs, x]) => ({
+    no, name, first: name.split(' ')[0], email, topic, channel, owner, due, ago, subject, x, c: (hue++ % 6) + 1,
+    status: x.waiting ? 'waiting' : 'open', writing: x.writing, draft: { reply: '', note: '' }, mode: 'reply',
+    msgs: msgs.map(([who, at, ...text]) => { const note = who.startsWith('note:'); return { who: note ? who.slice(5) : who, note, at, text }; }),
+  }));
+  const get = (no) => tickets.find((t) => t.no === +no);
+  const needsUs = (t) => t.status === 'open' && !t.gone;
+  const initials = (n) => { const w = n.split(/[\s-]+/); return (w[0][0] + w.at(-1)[0]).toUpperCase(); };
+  const STATUS = { open: ['Needs a reply', ''], waiting: ['Waiting for customer', 'ui-status--part'], solved: ['Solved', 'ui-status--done'] };
+  const statusHtml = (t) => `<span class="ui-status ${STATUS[t.status][1]}">${STATUS[t.status][0]}</span>`;
+
+  /* ---- time ---- */
+  let passed = 0; // minutes since the page opened: the clock runs
+  const span = (m) => { m = Math.abs(Math.round(m)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+  const leftOf = (t) => t.due === null ? null : t.due - passed;
+  const byTime = (a, b) => (leftOf(a) ?? 1e6) - (leftOf(b) ?? 1e6) || a.no - b.no;
+  function leftHtml(t, long) {
+    const n = leftOf(t);
+    if (t.status === 'solved') return '<span class="left ui-muted">Solved</span>';
+    if (n === null || t.status === 'waiting') return `<span class="left ui-muted">${long ? 'Waiting for them' : 'Waiting'}</span>`;
+    if (n < 0) return `<span class="left tone-bad" data-left="${t.no}">${span(n)} late</span>`;
+    return `<span class="left ${n < 60 ? 'tone-warn' : 'ui-muted'}" data-left="${t.no}">${span(n)}${long ? ' left' : ''}</span>`;
+  }
+  const clock = (d) => { const h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+  function when(ago) {
+    const d = new Date(NOW.getTime() - ago * 6e4), days = Math.round((new Date(2026, 11, 28) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+    return `${days === 0 ? 'Today' : days === 1 ? 'Yesterday' : `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`}, ${clock(d)}`;
+  }
+  setInterval(() => { passed += 1; $$('[data-left]').forEach((el) => { const box = document.createElement('div'); box.innerHTML = leftHtml(get(el.dataset.left), /left$/.test(el.textContent)); el.replaceWith(box.firstChild); }); }, 6e4);
+
+  /* ---- people ---- */
+  const avatar = (t, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${t.c}" aria-hidden="true">${esc(initials(t.name))}</span>`;
+  const who = (k, size = 'xs') => k ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${TEAM[k].c}" role="img" aria-label="${TEAM[k].name}" title="${TEAM[k].name}">${TEAM[k].in}</span>` : '';
+  const load = (k) => tickets.filter((t) => needsUs(t) && t.owner === k).length;
+  /* the menu to pass a ticket on: shows how much everybody has */
+  function assignMenu(menu, current, { me = true } = {}) {
+    menu.innerHTML = `<div class="ui-menu__label">Who answers this?</div>${Object.entries(TEAM).filter(([k]) => me || k !== ME).map(([k, p]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === current}" data-who="${k}" ${p.away ? 'aria-disabled="true" disabled' : ''}>${icon('check')}<span class="ui-two"><span>${p.name}${k === ME ? ' (you)' : ''}</span><small>${p.away ?? `${load(k)} to answer`}</small></span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitemradio" aria-checked="${current === ''}" data-who="">${icon('check')}<span>Nobody yet</span></button>`;
+  }
+
+  /* ---- a conversation ---- */
+  function msgHtml(m, t) {
+    const p = TEAM[m.who], name = m.who === 'c' ? t.name : m.who === 'bot' ? 'Chat assistant' : p.name;
+    const face = m.who === 'c' ? avatar(t, 'md') : m.who === 'bot' ? `<span class="ui-avatar" aria-hidden="true">${icon('bolt', 'sm')}</span>` : `<span class="ui-avatar ui-avatar--${p.c}" aria-hidden="true">${p.in}</span>`;
+    return `<article class="msg ${m.note ? 'msg--note' : m.who === 'c' ? '' : 'msg--ours'}">${face}<header><b>${esc(name)}</b>${m.note ? `<span class="notetag">${icon('lock', 'sm')}Note, only the team sees it</span>` : ''}<time>${m.at === 0 ? 'Just now' : when(m.at)}</time></header><div class="msg__text">${m.text.map((p) => `<p>${esc(p)}</p>`).join('')}${m.who === 'c' && m === t.msgs[0] && t.x.files ? `<span class="ui-row ui-row--wrap">${t.x.files.map((f) => `<span class="ui-badge ui-badge--outline">${icon('image', 'sm')}${esc(f)}</span>`).join('')}</span>` : ''}</div></article>`;
+  }
+  function threadHtml(t) {
+    const n = t.msgs.length, hide = n > 8 && !t.all ? n - 4 : 0;
+    const list = hide ? [msgHtml(t.msgs[0], t), `<button class="ui-btn ui-btn--sm earlier" type="button" data-all>${icon('chevron-down', 'sm')}Show ${hide} messages in between</button>`, ...t.msgs.slice(-3).map((m) => msgHtml(m, t))] : t.msgs.map((m) => msgHtml(m, t));
+    return `${t.x.handed ? `<p class="event">${esc(t.x.handed)}. You see everything it wrote.</p>` : ''}${list.join('')}${t.status === 'solved' ? `<p class="event">Solved by ${TEAM[t.owner]?.short ?? 'the team'}. A new message from ${esc(t.first)} opens it again.</p>` : ''}`;
+  }
+  function factsHtml(t) {
+    const o = t.x.order;
+    return `<section><h3>Customer</h3><div class="ui-person">${avatar(t, 'md')}<span class="ui-two ui-two--wrap"><span>${esc(t.name)}</span><small>${esc(t.email)}</small></span></div>
+      ${t.x.city ? `<dl class="ui-dl"><dt>Lives in</dt><dd>${t.x.city}</dd><dt>Customer since</dt><dd class="ui-num">${t.x.since}</dd><dt>Orders</dt><dd class="ui-num">${t.x.orders}${t.x.spent ? `, ${ui.money(t.x.spent)}` : ''}</dd></dl>` : ''}</section>
+      ${o ? `<section><h3>Order <span class="ui-num">${o[0]}</span></h3><p class="ui-small ui-muted">${o[1]}. ${o[3]}</p><ul class="goods">${o[2].map(([n, p]) => `<li><span>${esc(n)}</span><span class="ui-num">${ui.money(p)}</span></li>`).join('')}<li class="sum"><span>Total</span><span class="ui-num">${ui.money(o[2].reduce((s, [, p]) => s + p, 0))}</span></li></ul>${t.x.twice && !t.x.odd ? `<p class="ui-small tone-bad">Paid 2 times, ${ui.money(t.x.twice)} each</p>` : ''}</section>` : `<section><h3>Orders</h3><p class="ui-small ui-muted">No orders with this address.</p></section>`}
+      ${t.x.past ? `<section><h3>Earlier tickets</h3><ul class="past">${t.x.past.map(([a, b]) => `<li>${esc(a)}<small>${b}</small></li>`).join('')}</ul></section>` : ''}`;
+  }
+
+  /* ---- the box to answer in. It is built once per ticket and never drawn again while you type ---- */
+  const SAVED = [
+    ['Ask for a photo', (t) => `Hello ${t.first},\n\nI am sorry about this. Could you send me a photo, so I can choose the right part?\n\nPriya`],
+    ['Send it again', (t) => `Hello ${t.first},\n\nI am sorry for the wait. I am sending a new parcel today by express. It arrives by Wednesday 30 December, and the delivery is free.\n\nPriya`],
+    ['Refund in 3 to 5 days', (t) => `Hello ${t.first},\n\nI have refunded ${t.x.order ? ui.money(t.x.order[2].reduce((s, [, p]) => s + p, 0)) : 'the amount'} to your card. It takes 3 to 5 working days to show up.\n\nPriya`],
+    ['Address changed', (t) => `Hello ${t.first},\n\nI have changed the address on your order ${t.x.order?.[0] ?? ''}. The new one is on the label.\n\nPriya`],
+  ];
+  const DO = { waiting: 'Send and wait for reply', solved: 'Send and solve', open: 'Send and keep open' };
+  let boxes = 0;
+  /** host: where it goes. on.send(text, status), on.note(text). before(): return false to stop the sending. labels: other words for the three ways to send. */
+  function answerBox(host, t, { send, note, before = () => true, labels = DO }) {
+    const id = `box${++boxes}`;
+    host.innerHTML = `<form class="cmp" data-mode="${t.mode}" aria-label="Answer ${esc(t.name)}">
+      <div class="cmp__top"><span class="ui-segment" role="group" aria-label="Who reads this"><button type="button" data-value="reply" aria-pressed="${t.mode === 'reply'}">Reply</button><button type="button" data-value="note" aria-pressed="${t.mode === 'note'}">${icon('lock', 'sm')}Note</button></span><small class="only-reply ui-truncate">To ${esc(t.name)}${t.channel === 'Chat' ? ', in the chat' : ''}</small><small class="only-note grow">Only the team sees this. ${esc(t.first)} does not.</small></div>
+      <div class="cmp__stop" data-stop hidden></div>
+      <textarea aria-label="${t.mode === 'note' ? 'Note for the team' : `Reply to ${esc(t.name)}`}" placeholder="${t.mode === 'note' ? 'Write a note for the team' : `Write to ${esc(t.first)}`}" rows="3"></textarea>
+      <p class="ui-error" data-error hidden style="padding: 0 14px 8px">${icon('alert', 'sm')}<span></span></p>
+      <div class="cmp__foot"><button class="ui-btn ui-btn--ghost only-reply" type="button" data-ui-menu="${id}s">${icon('bookmark', 'sm')}Saved replies</button>
+        <button class="ui-btn only-note" type="submit">Add note</button>
+        <span class="ui-btn-group only-reply" id="${id}g"><button class="ui-btn ui-btn--primary" type="submit" data-go="waiting">${labels.waiting}</button><button class="ui-btn ui-btn--primary ui-btn--icon" type="button" data-ui-menu="${id}w" data-ui-align="end" data-ui-anchor="${id}g" aria-label="Other ways to send">${icon('chevron-down', 'sm')}</button></span></div>
+      <div class="ui-menu" id="${id}s" popover aria-label="Saved replies"><div class="ui-menu__label">Saved replies</div>${SAVED.map(([n], i) => `<button class="ui-menu__item" type="button" data-saved="${i}"><span>${n}</span></button>`).join('')}</div>
+      <div class="ui-menu" id="${id}w" popover aria-label="Other ways to send">${Object.entries(labels).filter(([k]) => k !== 'waiting').map(([k, l]) => `<button class="ui-menu__item" type="button" data-go="${k}"><span class="ui-two"><span>${l}</span><small>${k === 'solved' ? 'A new message opens it again' : 'You still owe an answer'}</small></span></button>`).join('')}</div></form>`;
+    const form = $('form', host), area = $('textarea', form), err = $('[data-error]', form);
+    area.value = t.draft[t.mode];
+    const wrong = (text) => { err.hidden = !text; $('span', err).textContent = text; area.toggleAttribute('aria-invalid', !!text); if (text) area.focus(); };
+    area.addEventListener('input', () => { t.draft[t.mode] = area.value; if (!err.hidden) wrong(''); ui.emit(form, 'draft'); });
+    const mode = (m) => { t.mode = m; form.dataset.mode = m; area.value = t.draft[m]; wrong(''); area.placeholder = m === 'note' ? 'Write a note for the team' : `Write to ${t.first}`; area.setAttribute('aria-label', m === 'note' ? 'Note for the team' : `Reply to ${t.name}`); $$('.ui-segment button', form).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === m)); };
+    $('.ui-segment', form).addEventListener('ui:change', (e) => { mode(e.detail.value); area.focus(); });
+    const go = (status) => {
+      const text = area.value.trim();
+      if (!text) return wrong(t.mode === 'note' ? 'Write the note first.' : 'Write a reply first.');
+      if (t.mode === 'note') { t.draft.note = ''; note(text); return; }
+      if (!before(status)) return;
+      t.draft.reply = ''; send(text, status);
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); go('waiting'); });
+    form.addEventListener('click', (e) => {
+      const s = e.target.closest('[data-saved]'), g = e.target.closest('button[data-go][type="button"]');
+      if (s) { const text = SAVED[s.dataset.saved][1](t); area.focus(); area.setSelectionRange(area.value.length, area.value.length); if (!document.execCommand('insertText', false, (area.value ? '\n\n' : '') + text)) { area.value += text; area.dispatchEvent(new Event('input', { bubbles: true })); } }
+      if (g) go(g.dataset.go);
+    });
+    area.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); go('waiting'); } if (e.key === 'Escape') area.blur(); });
+    return { form, area, mode, go, stop(html) { const s = $('[data-stop]', form); s.hidden = !html; s.innerHTML = html || ''; } };
+  }
+  /* what a sent reply or a note does to a ticket. Gives back the way to undo it */
+  function answer(t, text, status) {
+    const old = { status: t.status, owner: t.owner, msgs: [...t.msgs], due: t.due };
+    t.msgs.push({ who: ME, at: 0, text: text.split(/\n{2,}|\n/).filter(Boolean) }); t.status = status; t.owner ||= ME;
+    if (status === 'open') t.due = 480 + passed;
+    return () => { Object.assign(t, old); t.draft.reply = text; t.mode = 'reply'; };
+  }
+  const addNote = (t, text) => { t.msgs.push({ who: ME, note: true, at: 0, text: text.split(/\n+/).filter(Boolean) }); };
+  const typing = (e) => e.target.closest?.('input, textarea, select, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey || $('dialog[open], .ui-menu:popover-open, .ui-popover:popover-open');
+  /* scroll an element inside its own box only */
+  const showRow = (box, row) => { if (!row) return; const a = box.getBoundingClientRect(), b = row.getBoundingClientRect(); if (b.top < a.top + 40) box.scrollTop -= a.top + 40 - b.top; else if (b.bottom > a.bottom - 8) box.scrollTop += b.bottom - a.bottom + 8; };
+  /* the answer box grew: whoever was at the newest message still sees it */
+  { const box = document.getElementById('body'); let was = box?.clientHeight;
+    if (box) new ResizeObserver(() => { const h = box.clientHeight; if (h < was && box.scrollHeight - box.scrollTop - was < 40) box.scrollTop = box.scrollHeight; was = h; }).observe(box); }
+
+  /* ---- Linked incident tickets ---- */
+  const twice = tickets.filter((t) => t.x.twice);
+  let linked = twice.filter((t) => ![4843, 4844].includes(t.no)), maybe = [get(4843), get(4844)], at = 0, sent = null;
+  const NOTES = [{ who: 'er', note: true, at: 95, text: ['All of these orders are from Sunday, between 7:31 and 8:27 pm. Each order is there once, the money was taken twice.'] }, { who: 'mo', note: true, at: 15, text: ['Found it. When the page was slow, the checkout sent the payment a second time. Stopped since 9:40 am. All second payments went back to the cards at 10:05 am.'] }];
+  let draft = 'Hello {first name},\n\nyou are right, your card was charged twice for order {order}. That was a mistake in our checkout on Sunday evening.\n\nWe sent {amount} back to your card this morning. It takes 3 to 5 working days to arrive. Your order is safe, and you do not have to do anything.\n\nPriya, Fernbank Home';
+  const FIELDS = { 'first name': (t) => t.first, order: (t) => t.x.order[0], amount: (t) => ui.money(t.x.twice) };
+  const LABEL = { 'first name': 'First name', order: 'Order', amount: 'Amount' };
+  const fill = (text, t) => text.replace(/\{([^{}]*)\}/g, (all, k) => FIELDS[k.trim().toLowerCase()]?.(t) ?? all);
+  const fillHtml = (text, t) => esc(text).replace(/\{([^{}]*)\}/g, (all, k) => { const f = FIELDS[k.trim().toLowerCase()]; return f ? `<mark>${esc(f(t))}</mark>` : `<mark class="no">${all}</mark>`; });
+  const unknown = (text) => [...text.matchAll(/\{([^{}]*)\}/g)].find((m) => !FIELDS[m[1].trim().toLowerCase()]);
+  const orderDay = (t) => t.x.order[1];
+
+  function drawLinked() {
+    const n = linked.length, y = $('#linked').scrollTop, focus = document.activeElement?.closest?.('#linked') ? document.activeElement.dataset : null;
+    $('#incmeta').textContent = `${n} customers wrote since 7:52 am. Orders from Sunday 27 December.`;
+    $('#swapn').textContent = `Tickets ${n}${maybe.length ? `, ${maybe.length} to check` : ''}`;
+    $('#linked').innerHTML = `${maybe.length ? `<div class="maybe"><h2>${maybe.length} more ${maybe.length === 1 ? 'looks' : 'look'} the same</h2>${maybe.map((t) => `<article><b>${esc(t.name)}</b><p>${t.x.odd ? `<span class="odd">Check this one.</span> ${t.x.odd}: 4 and 19 December.` : `Paid ${ui.money(t.x.twice)} twice, ${orderDay(t).replace('Sun 27 Dec', 'Sunday')}.`}</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" type="button" data-link="${t.no}">${sent ? 'Link and send' : 'Link'}</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-not="${t.no}" aria-label="${esc(t.name)} is not the same">Not the same</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-read="${t.no}" aria-label="Read ${esc(t.name)}">Read</button></div></article>`).join('')}</div>` : ''}
+      <h2>${n} linked tickets</h2>${linked.map((t) => `<button class="lrow" type="button" data-read="${t.no}"><b class="ui-truncate">${esc(t.name)}</b><span class="ui-num">${ui.money(t.x.twice)}</span><small>${t.x.order[0]}</small><small class="st">${t.got && sending ? 'Going out' : t.got ? t.status === 'solved' ? 'Answered, solved' : 'Answered, open' : 'Needs a reply'}</small>${t.x.also ? `<small class="more">${t.x.also}</small>` : ''}</button>`).join('')}`;
+    $('#linked').scrollTop = y;
+    if (focus?.read) $(`#linked .lrow[data-read="${focus.read}"]`)?.focus({ preventScroll: true });
+  }
+  function drawPreview() {
+    at = Math.min(at, linked.length - 1); const t = linked[at];
+    $('#pv-t').textContent = `As ${t.name} reads it`; $('#pv-n').textContent = `${at + 1} of ${linked.length}`;
+    $('#pv').innerHTML = fillHtml(draft, t);
+  }
+  function counts() {
+    const n = linked.length, extra = linked.filter((t) => t.x.also);
+    $('#w-t').textContent = `One answer for all ${n}`; $('#sendall').textContent = `Send to ${n} and solve`; $('#sendopen-l').textContent = `Send to ${n} and keep open`;
+    $('#stays').textContent = extra.length ? `${extra.map((t) => t.name).join(', ')} stays open: ${extra[0].x.also.replace(/^./, (c) => c.toLowerCase())}.` : 'Each customer gets their own email.';
+  }
+  function drawWrite(again) {
+    if (sending) {
+      $('#write').innerHTML = `<div class="sentbox"><header><span class="ui-spinner" aria-hidden="true"></span><div class="grow"><h2 tabindex="-1" id="sent-t">Sending to ${linked.length} customers</h2><p class="ui-small ui-muted">You have 10 seconds to stop it.</p></div><button class="ui-btn" type="button" id="stop">Stop</button></header></div>`;
+      return;
+    }
+    if (sent) {
+      const solved = linked.filter((t) => t.got && t.status === 'solved').length, open = linked.filter((t) => t.got && t.status !== 'solved');
+      $('#write').innerHTML = `<div class="sentbox"><header>${icon('check-circle')}<div class="grow"><h2 tabindex="-1" id="sent-t">Sent to ${linked.filter((t) => t.got).length} customers</h2><p class="ui-small ui-muted">${solved ? `${solved} ${solved === 1 ? 'ticket is' : 'tickets are'} solved.` : 'The tickets stay open.'}${solved && open.length ? ` Still open: ${open.map((t) => esc(t.name)).join(', ')}.` : ''} A new message opens a ticket again.</p></div><button class="ui-btn ui-btn--sm" type="button" id="again">Write again</button></header><details><summary class="ui-link">Read what was sent</summary><div class="mailtext" style="margin-top: 8px">${fillHtml(sent, linked[0])}</div></details></div>`;
+      return;
+    }
+    $('#write').innerHTML = `<form class="write" id="form"><div class="ed"><h2 id="w-t"></h2><div class="ins"><span>Insert</span>${Object.keys(FIELDS).map((k) => `<button class="ui-btn ui-btn--sm" type="button" data-field="${k}">${LABEL[k]}</button>`).join('')}</div><textarea id="text" aria-labelledby="w-t" aria-describedby="w-e" spellcheck="false"></textarea><p class="ui-error" id="w-e" hidden style="padding-bottom: 10px">${icon('alert', 'sm')}<span></span></p></div>
+      <div class="pv" aria-label="Preview" role="region"><div class="pvhead"><h2 class="ui-truncate" id="pv-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-step="-1" aria-label="Customer before">${icon('chevron-left', 'sm')}</button><span class="ui-num" id="pv-n"></span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" type="button" data-step="1" aria-label="Next customer">${icon('chevron-right', 'sm')}</button></div><div class="mailtext" id="pv"></div></div>
+      <footer data-ui-foot><p id="stays"></p><span class="ui-btn-group" id="sg"><button class="ui-btn ui-btn--primary" type="submit" id="sendall"></button><button class="ui-btn ui-btn--primary ui-btn--icon" type="button" data-ui-menu="m-send" data-ui-align="end" data-ui-anchor="sg" aria-label="Other ways to send">${icon('chevron-down', 'sm')}</button></span></footer></form>`;
+    const area = $('#text'); area.value = draft;
+    area.addEventListener('input', () => { draft = area.value; $('#w-e').hidden = true; drawPreview(); });
+    $('#form').addEventListener('submit', (e) => { e.preventDefault(); send(true); });
+    counts(); drawPreview();
+    if (again) area.focus();
+  }
+  const give = (t, text, solve) => { const old = { status: t.status, msgs: [...t.msgs], got: t.got }; t.msgs.push({ who: ME, at: 0, text: fill(text, t).split(/\n+/) }); t.got = true; t.status = solve && !t.x.also ? 'solved' : solve ? 'open' : 'waiting'; return () => Object.assign(t, old); };
+  let solveAll = true, sending = null; // sending: how to stop it, for 10 seconds
+  function send(solve) {
+    const no = unknown(draft), err = (w) => { $('#w-e').hidden = false; $('#w-e span').textContent = w; $('#text').focus(); };
+    if (!draft.trim()) return err('Write the answer first.');
+    if (no) return err(`Nothing to fill in for ${no[0]}. Use First name, Order or Amount.`);
+    const text = draft, back = linked.map((t) => give(t, text, solve)); solveAll = solve; sent = text; draft = '';
+    const end = () => { clearTimeout(clock10); sending = null; };
+    sending = () => { end(); back.forEach((f) => f()); draft = text; sent = null; drawLinked(); drawWrite(true); };
+    const clock10 = setTimeout(() => { end(); drawLinked(); drawWrite(); ui.say($('#sent-t').textContent); }, 10000);
+    drawLinked(); drawWrite(); $('#stop').focus({ preventScroll: true });
+  }
+  function link(no) {
+    if (sending) return ui.toast('Wait until the answer is out');
+    const t = get(no); maybe = maybe.filter((o) => o !== t); linked.push(t); const back = sent ? give(t, sent, solveAll) : () => {};
+    drawLinked(); if (sent) drawWrite(); else { counts(); drawPreview(); }
+    ($('#linked .maybe button') ?? $('#linked .lrow:last-child'))?.focus({ preventScroll: true });
+    ui.toast(sent ? `${t.name} linked and answered` : `${t.name} linked`, { action: 'Undo', onAction() { back(); linked = linked.filter((o) => o !== t); maybe.push(t); drawLinked(); if (sent) drawWrite(); else { counts(); drawPreview(); } } });
+  }
+  function drop(no) {
+    if (sending) return ui.toast('Wait until the answer is out');
+    const t = get(no), was = linked.includes(t), i = linked.indexOf(t); if (was && linked.length === 1) return ui.toast('An incident needs at least one ticket');
+    linked = linked.filter((o) => o !== t); maybe = maybe.filter((o) => o !== t);
+    drawLinked(); if (!sent) { counts(); drawPreview(); }
+    ui.toast(was ? `${t.name} is a ticket of its own again` : `${t.name} is not part of this`, { action: 'Undo', onAction() { if (was) linked.splice(i, 0, t); else maybe.push(t); drawLinked(); if (!sent) { counts(); drawPreview(); } } });
+  }
+  function read(no) {
+    const t = get(no), is = linked.includes(t);
+    $('#one').innerHTML = `<div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t">${esc(t.subject)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="ui-dialog__body" style="display: grid; gap: 24px; align-content: start"><div class="thread" id="one-m">${threadHtml(t)}</div><div class="facts">${factsHtml(t)}</div></div><div class="ui-dialog__foot" style="display: block"><div id="one-b"></div><p style="margin-top: 10px">${is ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-out="${t.no}">Take out of the incident</button>` : `<button class="ui-btn ui-btn--sm" type="button" data-in="${t.no}">Link to the incident</button>`}</p></div>`;
+    answerBox($('#one-b'), t, { send(words, status) { const back = answer(t, words, status); t.got = true; t.x.also = status === 'solved' ? undefined : t.x.also; ui.close('one'); drawLinked(); if (sent) drawWrite(); ui.toast(`Sent to ${t.name} only`, { action: 'Undo', onAction() { back(); drawLinked(); } }); }, note(words) { addNote(t, words); ui.close('one'); ui.toast('Note added. Only the team sees it.'); } });
+    $('#one-b textarea').placeholder = `Write to ${t.first} only`;
+    ui.open('one');
+  }
+  /* before: tickets that look like one problem, to tick and link */
+  function drawFind() {
+    const all = twice, on = new Set(all.filter((t) => !t.x.odd).map((t) => t.no));
+    $('#findpage').innerHTML = `<div class="findin"><div class="ui-stack ui-stack--sm"><h1 id="find-t">${on.size} tickets look like the same problem</h1><p class="ui-muted">Link them, and one answer goes to everybody.</p></div>
+      <ul class="same" aria-label="What they have in common"><li>${icon('cash')}<span>Each customer says they paid <b>twice for one order</b></span></li><li>${icon('clock')}<span>All orders are from <b>Sunday 27 December, 7:31 to 8:27 pm</b></span></li><li>${icon('trend-up')}<span>${on.size} tickets in 3 hours. Usually there is one a week</span></li></ul>
+      <form class="ui-stack ui-stack--lg" id="linkform"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check c-check"><span class="ui-sr">Link</span></th><th>Ticket</th><th class="c-ord">Ordered</th><th class="is-num c-sum">Paid twice</th></tr></thead><tbody>${all.map((t) => `<tr><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" value="${t.no}" ${on.has(t.no) ? 'checked' : ''} aria-label="Link ${esc(t.name)}"></td><td data-m="title"><span class="ui-truncate" style="display: block">${esc(t.name)}</span><small class="ui-two__sub ${t.x.odd ? 'odd' : 'ui-muted ui-truncate'}" style="display: block">${t.x.odd ? 'Different: ordered on 4 and on 19 December' : esc(t.subject)}</small></td><td data-m="meta" class="ui-num">${orderDay(t)}</td><td data-m="end" class="is-num">${ui.money(t.x.twice, '$')}</td></tr>`).join('')}</tbody></table></div>
+      <div class="findfoot"><div class="ui-field"><label class="ui-label" for="title">Name of the incident</label><input class="ui-input" id="title" value="Charged twice at checkout" autocomplete="off"></div><button class="ui-btn ui-btn--lg" type="button" id="notsame">Not the same problem</button><button class="ui-btn ui-btn--lg ui-btn--primary" type="submit" id="golink">Link ${on.size} tickets</button></div></form></div>`;
+    $('#linkform').addEventListener('change', (e) => { if (!e.target.matches('.ui-check')) return; const n = $$('#linkform :checked').length; $('#golink').textContent = n ? `Link ${n} ${n === 1 ? 'ticket' : 'tickets'}` : 'Link tickets'; $('#golink').disabled = !n; });
+    $('#linkform').addEventListener('submit', (e) => { e.preventDefault(); const nos = $$('#linkform :checked').map((i) => +i.value); linked = nos.map(get); maybe = twice.filter((t) => !nos.includes(t.no)); $('#inc-t').textContent = $('#title').value.trim() || 'Incident without a name'; at = 0; page('inc'); $('#inc-t').focus({ preventScroll: true }); ui.toast(`${nos.length} tickets linked. Nobody was told yet.`, { action: 'Undo', onAction() { page('find'); } }); });
+    $('#notsame').onclick = () => { $('#findpage').innerHTML = `<div class="ui-empty">${icon('check-circle')}<h3>Left as single tickets</h3><p>They will not be suggested together again.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="suggest">Undo</button></div></div>`; $('#suggest').onclick = drawFind; $('#suggest').focus(); };
+  }
+  function page(p) { $('#inc').hidden = p !== 'inc'; $('#findpage').hidden = p === 'inc'; if (p === 'inc') { drawLinked(); drawWrite(); } else drawFind(); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.link) link(d.link); if (d.not) drop(d.not); if (d.read) read(d.read);
+    if (d.out) { ui.close('one'); drop(d.out); } if (d.in) { ui.close('one'); link(d.in); }
+    if (d.step) { at = (at + +d.step + linked.length) % linked.length; drawPreview(); ui.say($('#pv-t').textContent); }
+    if (d.field) { const a = $('#text'), w = `{${d.field}}`; a.focus(); if (!document.execCommand('insertText', false, w)) { a.setRangeText(w, a.selectionStart, a.selectionEnd, 'end'); a.dispatchEvent(new Event('input')); } }
+    if (b.id === 'sendopen') send(false);
+    if (b.id === 'stop') sending();
+    if (b.id === 'again') { sent = null; drawWrite(true); }
+  });
+  $('.swap .ui-segment').addEventListener('ui:change', (e) => { $('#inc').dataset.show = e.detail.value; });
+  $('#notes').innerHTML = NOTES.map((m) => msgHtml(m, linked[0])).join('');
+  document.addEventListener('ui:state', () => {
+    const s = ui.state;
+    if (s === 'suspected') return page('find');
+    if (s === 'answered') { sent = draft; linked.forEach((t) => give(t, sent, true)); draft = ''; $('#inc').dataset.show = 'answer'; }
+    if (s === 'cannot-fill') draft = draft.replace('{amount}', '{sum}');
+    page('inc');
+    if (s === 'cannot-fill') send(true);
+  });
+</script>
+</body>
+</html>

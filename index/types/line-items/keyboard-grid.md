@@ -102,9 +102,9 @@ Under 800 px the grid is replaced by a list: name, “12 × 285.00, 10% off”, 
 
 ## Tested by agents, not by people
 
-- Feel: Quick and calm once the hands are on the keys; on a phone it turns into a list with a sheet and loses its speed.
-- Reached 10 of 10 goals, 4 presses on average, ease 5.6 of 7
-- Easy: Item, Enter, number, Enter, and the next line is ready; Ten pasted codes became ten lines, and the mistyped one said which code is unknown; Escape puts back what a cell held
-- Hard: On a phone nothing says that rows can be pasted, and the Item box takes them only through a paste; An item pasted twice stays as two lines; With a known total, the remainder and even shares were worked out outside the screen, and a sum 14 too high was saved without a word
-- Still open: A price as wide as 999,999,999.00 is cut off in its cell.; The phone form does not announce pasting.
+- Feel: Quick and calm once the hands are on the keys; on a phone it becomes a list with a sheet and still takes a pasted table.
+- Reached 8 of 10 goals, 4.7 presses on average, ease 5 of 7
+- Easy: Item, Enter, number, Enter, and the next line is ready; Forty rows with name, quantity and price became forty lines in 2 presses; Change a price in 2 presses, with the sum answering at once
+- Hard: On a phone nothing says that rows can be pasted; An item pasted twice stays as two lines; A sum 14 too high was saved without a word
+- Still open: A price as wide as 999,999,999.00 is cut off in its cell.; The phone form does not announce pasting.; The message with Undo covers the total for a few seconds after a long paste.
 - Verdict: ship

@@ -4,12 +4,12 @@
 Ask a question. The answer is on the left, the page it comes from is marked on the right.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Hundreds of pages, people in a hurry, and questions whose answer is spread over two or three pages
 - Avoid when: Pages are old or contradict each other, or a wrong answer would be dangerous and nobody reads the source
 - Gains: Nobody has to know where something is written; Joins lines from several pages into one answer; The source stands beside it, with the line marked; Questions without an answer show what is missing in the wiki
-- Costs: Only as good as the pages behind it; People stop reading the page, and miss the exception below it; A wait of a second or more, and a cost for each question; You learn nothing about what else is there
+- Costs: Only as good as the pages behind it; People stop reading the page, and miss the exception below it; A wait of a second or more, and a cost for each question; You learn nothing about what else is there, and questions about owners or changes get no answer
 - Seen in: Notion, Guru
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/ask-the-wiki-page.html (add `?state=two-pages-disagree`, `?state=nothing-written`, `?state=start`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/ask-the-wiki-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/ask-the-wiki-page-phone.jpg)
@@ -43,6 +43,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A question that was passed on goes to the owner of the first source, or to the keeper of the closest topic. The answer is added to the wiki
 - When a source is edited, its row says "Changed after this answer"
 - Every question has its own address, so it can be sent to somebody and Back works. A new question replaces the old one, it is not a chat
+- Closest pages also match the owner and "no owner", so a question about somebody who left leads to their pages
 
 ## States
 
@@ -63,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Only the answer. A number or a source row opens the page over the full width at the marked line, with "Answer" at the top left to go back to the same place. The field is at the top and grows with the text. The two boxes of a disagreement stay side by side.
+Only the answer. A number or a source row opens the page over the full width at the marked line, with "Answer" at the top left to go back to the same place. The Back button of the phone does the same. The field is at the top and grows with the text. The two boxes of a disagreement stay side by side.
 
 ## Accessibility
 
@@ -93,3 +94,12 @@ Only the answer. A number or a source row opens the page over the full width at 
 - [Search-first help centre](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/ask-first.md) in Help centres, articles and portals: One large search field on top; the best answer appears in full while you type.
 - [AI answer above results](https://mj1618.github.io/handfeel-ui-library/index/types/search-results-pages/answer-above-results.md) in Search results pages: Ask a question: a short written answer with its sources stands above the list.
 - [Wiki home by topic](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md): A front page with one search field and eight topics, each with its most-read pages.
+
+## Tested by agents, not by people
+
+- Feel: The shortest way from a question to a rule, and the marked line makes it believable.
+- Reached 8 of 10 goals, 2.6 presses on average, ease 4.9 of 7
+- Easy: No need to know where it is written; The page stands beside the answer and can be corrected there; Two pages that disagree are shown side by side
+- Hard: Questions about owners and changes have no answer; After a correction the old answer stays until you ask again, with a note at the source; On a phone the source is a step further
+- Still open: The demo answers twelve prepared questions and finds the closest pages for the rest. How good real answers are was not tested; After an edit the answer still gives the old figure. Ask again by itself in a real product
+- Verdict: ship-with-caveats

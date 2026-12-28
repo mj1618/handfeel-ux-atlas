@@ -54,7 +54,7 @@
   ];
   const HUE = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6'], face = (m) => `<span class="ci-face" style="--h:var(${HUE[m.who.length % 6]})" aria-hidden="true">${m.who.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>`;
   const first = (m) => m.who.split(' ')[0], people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
-  let view = 'home', at = 0, all = false, heard = '', last = null, t = 0, checks = 0;
+  let view = 'home', at = 0, all = false, heard = '', last = null, t = 0, checks = 0, calm = 0;
 
   /* the voice of the car: a host strip shows it for the eyes of whoever tries the demo */
   const spoken = { text: '', sound: false };
@@ -66,7 +66,7 @@
   }
   const hush = () => { clearInterval(speak.t); clearTimeout(t); window.speechSynthesis?.cancel(); };
   const wave = () => `<div class="ci-wave live" aria-hidden="true">${Array.from({ length: 44 }, (_, i) => `<i style="height:${20 + Math.abs(Math.sin(i * 1.7) * 58 + Math.sin(i * .6) * 22)}%;animation-delay:${-i * 130}ms"></i>`).join('')}</div>`;
-  const page = (top, mid, acts) => `<section class="ci-play"><header class="ci-top"><button class="ci-back" data-do="home">${ic('chevron-left')}Messages</button><span>${top}</span></header><div class="ci-mid">${mid}</div><div class="ci-acts">${acts}</div></section>`;
+  const page = (top, mid, acts) => `<section class="ci-play"><header class="ci-top">${view === 'home' ? '<span></span>' : `<button class="ci-back" data-do="home">${ic('chevron-left')}Messages</button>`}<span>${top}</span></header><div class="ci-mid">${mid}</div><div class="ci-acts">${acts}</div></section>`;
   const A = (d, i, l, c = '') => `<button class="ci-act ${c}" data-do="${d}">${i ? ic(i) : ''}${l}</button>`;
 
   function show(v, focus) {
@@ -78,7 +78,7 @@
       ask: () => page('', `<span class="ci-ear">${ic('mic')}</span><div><h1>Listening</h1><p>Say “read my messages” or “read Priya”.</p></div>`, A('all', 'play', 'Read all', 'go') + A('home', 'x', 'Cancel')),
       reply: () => page(`To ${esc(first(m))}`, `<span class="ci-ear">${ic('mic')}</span><div><h1>Say your answer</h1><p>Or tap one of these.</p></div>`, [...m.say, 'I will call when I stop'].slice(0, 3).map((s) => `<button class="ci-act say" data-say="${esc(s)}">${esc(s)}</button>`).join('')),
       check: () => page(`To ${esc(first(m))}`, `<div><p class="q">“${esc(heard.length > 90 ? heard.slice(0, 88) + '…' : heard)}”</p></div>`, A('send', 'send', 'Send', 'go') + A('reply', 'mic', 'Say it again') + A('home', 'x', 'Cancel')),
-      sent: () => page('', `<span class="ci-ear quiet">${ic(last.kind === 'sent' ? 'send' : 'check')}</span><div><h1>${last.kind === 'sent' ? `Sent to ${esc(first(last.m))}` : `${esc(first(last.m))} is done`}</h1><p>${all && list.length ? 'The next message follows.' : ''}</p></div>`, A('undo', 'undo', 'Undo') + A(all && list.length ? 'go' : 'home', 'chevron-right', all && list.length ? 'Next' : 'Messages')),
+      sent: () => page('', `<span class="ci-ear quiet">${ic(last.kind === 'sent' ? 'send' : 'check')}</span><div><h1>${last.kind === 'sent' ? `Sent to ${esc(first(last.m))}` : 'Marked done'}</h1><p>${last.kind === 'sent' ? '' : `${esc(last.m.who)}. `}${all && list.length ? 'The next message follows.' : ''}</p></div>`, A('undo', 'undo', 'Undo') + A(all && list.length ? 'go' : 'home', 'chevron-right', all && list.length ? 'Next' : 'Messages')),
       loading: () => page('', `<span class="ci-ear quiet">${ic('refresh')}</span><div role="status"><h1>Checking</h1></div>`, ''),
       error: () => page('', `<span class="ci-ear bad">${ic('offline')}</span><div role="alert"><h1>No signal</h1><p>New messages come when there is signal again.</p></div>`, A('check', 'refresh', 'Try again', 'go') + A('home', '', 'Not now')),
     }[v]();
@@ -94,25 +94,30 @@
     home: () => { all = false; show('home'); }, all: () => { if (!list.length) return show('home'); all = true; at = 0; show('read'); }, go: () => show('read'), ask: () => show('ask'),
     reply: () => show('reply'), repeat: () => show('read'), done: () => finish('done'), send: () => finish('sent'),
     next: () => { if (at + 1 < list.length) { at++; show('read'); } else { act.home(); speak('That was the last one.'); } },
-    undo: () => { if (!last) return; list.splice(last.at, 0, last.m); at = last.at; const k = last.kind; last = null; if (k === 'sent') show('check'); else show('read'); },
+    undo: () => { if (!last) return speak('There is nothing to undo.'); if (last.kind === 'sent' && view !== 'sent') return speak('That one is already sent.'); list.splice(last.at, 0, last.m); at = last.at; const k = last.kind; last = null; if (k === 'sent') show('check'); else show('read'); },
     check: () => { show('loading', false); const n = ++checks; t = setTimeout(() => { if (n === 1) return show('error'); if (n === 2) list.push({ who: 'Hana Mori', when: 'Now', n: 1, text: 'The client likes both handles. Which one holds up better, brass or black?', say: ['Black', 'I will call you'] }); act.home(); }, 1300); },
     back: () => ({ reply: act.go, check: act.reply }[view] || act.home)(),
   };
-  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.at) { at = +b.dataset.at; all = false; show('read'); } else if (b.dataset.say) { heard = b.dataset.say; show('check'); } else act[b.dataset.do]?.(); });
+  root.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || e.timeStamp < calm) return; calm = e.timeStamp + 500; /* on a rough road one press can arrive twice: the second must not hit the button that has just appeared */ if (b.dataset.at) { at = +b.dataset.at; all = false; show('read'); } else if (b.dataset.say) { heard = b.dataset.say; show('check'); } else act[b.dataset.do]?.(); });
   // The knob walks from button to button; pressing it is Enter.
   function turn(d) { const all = [...root.querySelectorAll('button')], i = all.indexOf(document.activeElement), n = all[Math.max(0, Math.min(all.length - 1, i + d))]; n?.focus(); n?.scrollIntoView({ block: 'nearest' }); }
   let acc = 0; addEventListener('wheel', (e) => { e.preventDefault(); if (e.target.closest?.('.ci-list') && e.isTrusted && Math.abs(e.deltaY) < 30) { $('.ci-list').scrollTop += e.deltaY; return; } acc += e.deltaY; if (Math.abs(acc) >= 40) { turn(Math.sign(acc)); acc = 0; } }, { passive: false });
   addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); turn(d); } else if (e.key === 'Escape') act.back(); });
   hf.on('voice', (s) => {
     const w = s.toLowerCase().replace(/[.!?]/g, '').trim();
-    if (view === 'reply') { heard = s; return show('check'); }
+    // Whatever a button on this screen says can also be said
+    if (view === 'reply') { if (/^(cancel|stop|never mind|go back)$/.test(w)) return act.back(); heard = s; return show('check'); }
+    if (view === 'check' && /again|repeat/.test(w)) return act.reply();
+    if (view === 'sent' && /^(next|skip)/.test(w)) return all && list.length ? act.go() : act.home();
+    if ((view === 'error' || !list.length) && /again|check|^yes/.test(w)) return act.check();
+    if (view === 'error' && /^not now/.test(w)) return act.home();
     const who = list.findIndex((m) => w.includes(first(m).toLowerCase())), cmd = Object.entries({ undo: /undo/, home: /^(stop|cancel|close|messages)/, repeat: /repeat|again/, next: /^(next|skip)/, done: /^(done|archive)/, reply: /reply|answer/, send: /^(send|yes)/, all: /read|messages/, check: /check/ }).find(([, r]) => r.test(w))?.[0];
     if (who >= 0 && (view === 'home' || view === 'ask')) { at = who; all = false; return show(/reply|answer/.test(w) ? 'reply' : 'read'); }
     if (cmd === 'send' ? view === 'check' : cmd === 'repeat' ? view === 'read' : ['next', 'done'].includes(cmd) ? view === 'read' : cmd === 'reply' ? view === 'read' || view === 'check' : cmd) act[cmd](); else speak('Sorry, I did not get that.');
   });
   document.addEventListener('ci-sound', (e) => { spoken.sound = e.detail; if (!e.detail) window.speechSynthesis?.cancel(); });
   show('home', false);
-  if (hf.preview) { let i = 0, loop; const steps = [() => { at = 0; all = true; show('read'); }, () => show('reply'), () => { heard = list[0].say[0]; show('check'); }], run = () => { clearInterval(loop); steps[i](); loop = setInterval(() => steps[i = (i + 1) % 3](), i ? 4200 : 8600); }; hf.on('pause', () => { clearInterval(loop); hush(); }); hf.on('resume', run); if (!hf.paused) run(); else steps[0](); }
+  if (hf.preview) { let i = 0, loop; const steps = [() => { at = 0; all = true; show('read'); }, () => show('reply'), () => { heard = list[0].say[0]; show('check'); }], run = () => { clearInterval(loop); steps[i](); loop = setInterval(() => steps[i = (i + 1) % 3](), i ? 4200 : 8600); }; hf.on('pause', () => { clearInterval(loop); hush(); }); hf.on('resume', run); setTimeout(() => (hf.paused ? steps[0]() : run())); }
 })();
 </script>
 <!-- handfeel:component:end -->

@@ -4,7 +4,7 @@
 One trip, day by day and hour by hour, with the ways between and the free time.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Travel, events and site visits with several bookings that depend on each other
 - Avoid when: Bookings have nothing to do with each other, or most people have just one
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A stay appears as Arrive and Leave, with "Staying at" on the days between. A hired car as Pick up and Bring back, with "You have the car".
 - Arrival at a stay is the later of check-in and the hour you can be there after the journey.
 - Leaving moves before the train if the train goes earlier than check-out.
+- The way between two things is kept when their order changes: "On foot to the marina, 8 min".
 - Free time is written from 90 minutes up, the way taken off, rounded down to 15 minutes. A day that starts after noon begins with "Free until 5:00 pm".
 - A day without anything stays in the list: "Nothing booked. The day is free."
 - Moved by them: old time, new time, reason, and what happens without an answer and when. Buttons: Keep 10:30 am, Other times. Cancelling is free until that hour.
@@ -47,6 +48,7 @@ Rebuild it with the product's own components. Not tested yet.
 - On the day a line with the present time runs through the hours, and what is over turns grey.
 - Times are those of the place. Where the zone changes both are written.
 - A booking that is moved outside the trip adds its day to the trip.
+- After a move the hour to be there and the second time zone are worked out again from the new time.
 
 ## States
 
@@ -65,7 +67,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The days become a row that stays at the top, with number, weekday and warning sign. Hours keep their column of 62 px. Buttons stand under the text.
+The trips are a row to swipe, and the open one is brought into view. The days become a row that stays at the top, with number, weekday and warning sign. Hours keep their column of 62 px. Buttons stand under the text.
 
 ## Accessibility
 
@@ -93,3 +95,12 @@ The days become a row that stays at the top, with number, weekday and warning si
 - [Bookings on a calendar](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md): Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
 - [Agenda list](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/plain-agenda.md) in Calendars: Only days with something on them, one under the other, starting today.
 - [Timeline with upcoming events](https://mj1618.github.io/handfeel-ui-library/index/types/timelines/next-above-past.md) in Activity and timelines: Planned events stand above a Now line and move below it when done.
+
+## Tested by agents, not by people
+
+- Feel: Reads like a plan somebody made for you, and is the only one that shows whether a new time really works.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 6 of 7
+- Easy: The day with a problem is marked in the day list; Ways and free time adjust after a change
+- Hard: Long: 1,784 px on a desktop, 2,705 px on a phone; On a phone the later trips are off the edge
+- Still open: Durations of ways are fixed text in the demo; a product needs a source for them
+- Verdict: ship

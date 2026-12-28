@@ -4,12 +4,12 @@
 Tabs for coming up, past and cancelled. One row per booking, grouped by date.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Any product where people have several bookings: travel, clinics, studios, rentals, classes
 - Avoid when: Nearly everybody has one booking at a time. Then tabs and search surround a single row
 - Gains: Complete: every booking, its state and its action in one place; Past ones can be found, paid and booked again; Search across all three tabs; Everybody knows how it works
-- Costs: The next booking looks like all the others; Details such as what to bring need a press; A trip with many parts is a stack of rows, without the ways between
+- Costs: The next booking looks like all the others; Details such as what to bring need a press; A trip with many parts is a stack of rows, without the ways between; Long on a phone: nine bookings are almost three screens
 - Seen in: Airbnb (past trips and cancelled reservations apart), Zipper (active and past bookings in tabs), VIA Rail (My bookings)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/upcoming-and-past-list.html (add `?state=past`, `?state=cancelled`, `?state=none`, `?state=could-not-load`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/upcoming-and-past-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/upcoming-and-past-list-phone.jpg)
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Cancel opens a small dialog with three figures: You paid, We keep, You get back. The red button repeats the sum: "Cancel and get $238.50 back". The other button says "Keep it" and is reached first. Undo stays for 6 seconds.
 - After cancelling the row leaves Coming up, and both counts follow.
 - A bill after the end, such as road tolls, stays in Past with "Pay $14.80" in place of Book again.
+- After a move the hour to be there and the second time zone are worked out again from the new time.
 
 ## States
 
@@ -90,3 +91,11 @@ Search above the tabs. The day stays in a narrow column at the left; title, hour
 - [Bookings on a calendar](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md): Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
 - [Open orders first, then past orders](https://mj1618.github.io/handfeel-ui-library/index/types/order-history-pages/open-orders-then-past.md) in Order history pages: Orders on the way are big with their steps; finished ones are short rows below.
 - [Sections by status](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/sections-by-status.md) in List pages (index pages): Rows grouped under their status, each with a button for the next step.
+
+## Tested by agents, not by people
+
+- Feel: Plain and dependable: every question has an obvious first press, none has a spectacular answer.
+- Reached 10 of 10 goals, 2.8 presses on average, ease 5.8 of 7
+- Easy: Every goal took 2 to 4 presses; Overlaps and moved times are answered in the row; Search found somebody else's booking by first name
+- Hard: The next booking looks like the others; 2,432 px long on a phone with nine bookings
+- Verdict: ship

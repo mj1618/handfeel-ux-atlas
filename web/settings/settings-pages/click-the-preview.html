@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click-to-edit settings preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 360px; height: 100dvh; overflow: hidden; background: var(--surface); }
+
+  /* top: where you are, what is waiting, Save */
+  .top { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 0 var(--sp-6) 0 var(--sp-3); border-bottom: 1px solid var(--line); }
+  .top h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .msg { display: flex; align-items: center; gap: 6px; min-width: 0; margin: 0; } .msg .ui-icon { flex: none; } .msg .is-good { color: var(--good); } .msg .is-bad { color: var(--bad); } .msg > span { min-width: 0; }
+  .top__do { display: flex; gap: var(--sp-2); flex: none; } .top__do:has(> :not([hidden])) { margin-left: var(--sp-1); } .top__do:not(:has(> :not([hidden]))) { display: none; }
+
+  /* middle: the invoice */
+  .stage { overflow: auto; overscroll-behavior: contain; padding: var(--sp-5) var(--sp-8) var(--sp-10); background: var(--bg); }
+  .stage__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); max-width: 700px; margin: 0 auto var(--sp-4); }
+  .stage__bar > div { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; } .stage__bar .lab { color: var(--text-muted); font-size: var(--fs-13); }
+  .fit { container-type: inline-size; max-width: 700px; margin-inline: auto; } .fit.is-phone { max-width: 375px; }
+  .inv { max-width: none; padding: 40px 48px 44px; line-height: 20px; --mark: color-mix(in oklab, var(--primary) 45%, var(--text)); }
+  .inv p, .inv h2, .inv h3 { margin: 0; } .inv h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.014em; } .inv h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .inv .sub { color: var(--text-muted); } .inv p { overflow-wrap: anywhere; }
+  .two > .part { align-self: start; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 32px; margin-bottom: 32px; }
+  .rows { width: 100%; border-collapse: collapse; } .rows th { padding: 0 0 6px 12px; border-bottom: 1px solid var(--line-field); color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); text-align: right; } .rows td { padding: 9px 0 9px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; white-space: nowrap; } .rows :is(th, td):first-child { padding-left: 0; text-align: left; white-space: normal; }
+  .sum { display: grid; gap: 14px; width: 100%; max-width: 300px; margin: 18px 0 32px auto; } .line { display: flex; justify-content: space-between; gap: 16px; } .line > :last-child { font-variant-numeric: tabular-nums; white-space: nowrap; } .line--total { font-size: var(--fs-16); font-weight: var(--fw-strong); line-height: 24px; }
+  .late { color: var(--text); font-weight: var(--fw-medium); }
+  .foot { display: grid; gap: 24px; }
+
+  /* a part of the invoice that can be pressed. The button lies over the text, so the text stays text. */
+  .part { position: relative; }
+  .hit { position: absolute; inset: -6px -10px; padding: 0; border: 1px dashed color-mix(in srgb, var(--text) 30%, transparent); border-radius: 5px; background: none; cursor: pointer; }
+  .hit:is(:hover, .is-near, :focus-visible) { border: 1px solid var(--mark); background: color-mix(in srgb, var(--mark) 7%, transparent); } .hit:focus-visible { outline: 2px solid var(--mark); outline-offset: 1px; }
+  .hit[aria-current] { border: 2px solid var(--mark); background: none; }
+  .hit--data { border-color: transparent; } .hit--data:is(:hover, .is-near) { border: 1px dotted var(--text-muted); background: none; } .hit--data[aria-current] { border: 2px dotted var(--text-muted); }
+  .hit > .tag { position: absolute; right: 10px; top: -11px; z-index: 3; display: none; padding: 0 7px; border-radius: 4px; background: var(--mark); color: var(--surface); font-size: var(--fs-12); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; } .hit--data > .tag { background: var(--text-muted); }
+  .hit:is(:hover, .is-near, :focus-visible, [aria-current]) { z-index: 2; } .hit:is(:hover, .is-near, :focus-visible, [aria-current]) > .tag { display: block; }
+  .hit--side > .tag { right: calc(100% + 6px); top: calc(50% - 10px); }
+  .pen { display: none; position: absolute; right: -9px; top: -11px; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); color: var(--mark); box-shadow: 0 0 0 1px var(--mark); } .pen .ui-icon { width: 12px; height: 12px; } .hit[aria-current] > .pen { background: var(--mark); color: var(--surface); }
+  .is-new { border-radius: 3px; animation: fresh 1.8s ease-out; } @keyframes fresh { 0%, 45% { background: color-mix(in srgb, var(--mark) 24%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark) 24%, transparent); } }
+
+  /* right: the list of parts, or the settings behind one part */
+  .panel { --mark: color-mix(in oklab, var(--primary) 45%, var(--text)); display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); }
+  .panel__head { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 8px 12px 4px 20px; } .panel__head h2 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: 24px; letter-spacing: -.006em; outline: 0; } .panel__head:has(#back:not([hidden])) { padding-left: 10px; }
+  .panel__body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 4px 20px 24px; } .panel__body > .ui-stack { gap: var(--sp-5); }
+  .panel .lead { margin: 0 0 var(--sp-3); color: var(--text-muted); }
+  .panel h3 { margin: var(--sp-5) 0 4px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .list { margin: 0 -10px; padding: 0; list-style: none; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 16px; width: 100%; min-height: 36px; padding: 8px 10px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .row:is(:hover, .is-near) { background: var(--wash-1); }
+  .row > span:first-child { flex: none; max-width: 68%; } .row small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .row small.new { color: var(--accent); } .row > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+  .note { display: flex; gap: 8px; margin: 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .note .ui-icon { flex: none; margin-top: 2px; }
+  .lockline { display: flex; gap: 6px; margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .lockline .ui-icon { flex: none; margin-top: 1px; }
+  .num > .ui-input.ui-input.ui-input { text-align: left; }
+  .ui-field { min-width: 0; grid-template-columns: minmax(0, 1fr); } .ui-field .ui-btn--link, .where .ui-btn--link { height: auto; min-height: 20px; font-size: inherit; line-height: inherit; }
+  .where { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .where .ui-btn--link { display: inline-flex; min-height: 24px; padding: 0; margin: 0; white-space: normal; text-align: left; }
+  .tog { padding: 2px 0; } .tog .ui-choice__text > :first-child { font-weight: var(--fw-medium); } .tog .ui-switch { margin-top: 1px; }
+  .diff { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); } .diff li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding: 10px 0; } .diff li + li { border-top: 1px solid var(--line); } .diff li > span { display: flex; flex-wrap: wrap; gap: 0 8px; color: var(--text-muted); } .diff b { color: var(--text); font-weight: var(--fw-medium); } .diff s { text-decoration-color: var(--line-field); }
+  #what { width: min(380px, calc(100vw - 32px)); } #what .diff { border: 0; }
+  .open-list { display: none; } #shut { display: none; } .small { display: none; }
+
+  @container (max-width: 520px) {
+    .inv { padding: 28px 24px 32px; } .two { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-bottom: 24px; }
+    .rows :is(th, td):nth-child(2), .rows :is(th, td):nth-child(3) { display: none; } .rows .qty { display: block; }
+    .sum { max-width: none; } .hit--side > .tag { right: 22px; top: -11px; }
+  }
+  .qty { display: none; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (pointer: coarse), (max-width: 860px) { .pen { display: grid; } .hit:not(.hit--side) > .tag { right: 22px; } .line { min-height: 32px; align-items: center; } .row { min-height: 44px; padding-block: 11px; } }
+  @media (max-width: 1080px) { body { grid-template-columns: minmax(0, 1fr) 320px; } .stage { padding-inline: var(--sp-5); } }
+  @media (max-width: 860px) {
+    body { display: flex; flex-direction: column; height: var(--seen, 100dvh); }
+    .top { flex-wrap: wrap; gap: 0 var(--sp-2); padding: 4px 12px 4px 4px; } .top h1 { flex: 1 1 0; } .top .msg { order: 3; flex: 1 0 100%; padding: 0 0 6px 12px; font-size: var(--fs-13); } .top .msg:empty { display: none; } .back span { display: none; }
+    .stage { flex: 1; min-height: 0; padding: var(--sp-3) var(--sp-4) var(--sp-6); } .stage__bar > .size, .stage__bar .lab { display: none; } .stage__bar > div, .stage__bar .ui-segment { width: 100%; } .stage__bar .ui-segment > button { flex: 1 1 auto; min-width: 0; padding: 0 6px; } .wide { display: none; }
+    .panel { flex: none; max-height: 56%; border: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface-float); box-shadow: 0 -1px 0 var(--line-press), var(--shadow); } .panel[data-shut] > :not(.open-list) { display: none; } .panel__head { min-height: 52px; padding: 4px 8px 0 16px; } .panel__body { padding: 4px 16px 20px; }
+    .panel[data-shut] { border-radius: 0; box-shadow: 0 -1px 0 var(--line); } .panel[data-shut] > .open-list { display: flex; width: auto; margin: 8px 16px calc(8px + env(safe-area-inset-bottom)); } #shut { display: inline-flex; }
+    .panel__body { scroll-padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="ui-btn ui-btn--ghost back" href="#settings" id="out" aria-label="Back to Settings"><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>Settings</span></a>
+  <h1>Invoice settings</h1>
+  <p class="msg" id="msg"></p>
+  <div class="top__do"><button class="ui-btn ui-btn--ghost" type="button" id="undo" hidden>Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save" data-ui-key="mod+s" hidden><span>Save</span></button></div>
+</header>
+<main class="stage" id="stage" aria-label="Preview of an invoice" tabindex="-1">
+  <div class="stage__bar">
+    <div><span class="lab" id="lab-s">Sample</span><span class="ui-segment" role="group" aria-labelledby="lab-s" id="sample"><button type="button" value="unpaid" aria-pressed="true">Not paid</button><button type="button" value="overdue" aria-pressed="false">Overdue</button><button type="button" value="paid" aria-pressed="false">Paid</button><button type="button" value="large" aria-pressed="false"><span>Large<span class="wide"> order</span></span></button></span></div>
+    <div class="size"><span class="ui-segment" role="group" aria-label="Screen" id="size"><button type="button" value="wide" aria-pressed="true" aria-label="Computer"><svg class="ui-icon" aria-hidden="true"><use href="#i-laptop"/></svg></button><button type="button" value="phone" aria-pressed="false" aria-label="Phone"><svg class="ui-icon" aria-hidden="true"><use href="#i-mobile"/></svg></button></span></div>
+  </div>
+  <div class="fit" id="fit"><article class="ui-paper inv" id="inv"></article></div>
+</main>
+<aside class="panel" id="panel" aria-labelledby="panel-title">
+  <button class="ui-btn ui-btn--block open-list" type="button" id="open-list">All parts and settings</button>
+  <div class="panel__head"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="back" aria-label="All parts"><svg class="ui-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><h2 id="panel-title" tabindex="-1"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="shut" aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="panel__body" id="body"></div>
+</aside>
+<div class="ui-popover" id="what" popover aria-label="Unsaved changes"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="leave">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Save changes to invoices?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Stay on this page"><svg class="ui-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="ui-dialog__body" id="leave-what"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" id="drop">Discard changes</button><button class="ui-btn ui-btn--primary" type="button" id="keep" autofocus>Save changes</button></div>
+</dialog>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+/* The same settings of the same online shop as in the other options of this type: the ones an invoice shows, and three that it does not. */
+const text = (id, name, value, more) => ({ id, name, kind: 'text', value, ...more });
+const pick = (id, name, value, options, more) => ({ id, name, kind: 'pick', value, options, ...more });
+const num = (id, name, value, unit, min, max, more) => ({ id, name, kind: 'num', value, unit, min, max, ...more });
+const yes = (id, name, value, more) => ({ id, name, kind: 'switch', value, ...more });
+const SETTINGS = [
+  text('store-name', 'Store name', 'Northfield Supply Co.', { must: 1 }),
+  text('address', 'Address', 'Level 2, 118 Harbour Street, Sydney NSW 2000'),
+  text('email', 'Contact email', 'support@northfield.example', { must: 1, email: 1 }),
+  text('phone', 'Phone', '02 5550 0142'),
+  text('tax-number', 'Tax number', '51 824 753 556'),
+  text('order-prefix', 'Order number starts with', 'NF-', { help: 'An invoice has the number of its order.' }),
+  pick('terms', 'Invoice payment terms', '14', [['0', 'Due on receipt'], ['7', '7 days'], ['14', '14 days'], ['30', '30 days']]),
+  num('late-fee', 'Late payment fee', '0', '$', 0, 500, { needs: 'overdue', where: 'Only on overdue invoices.', show: 'Show an overdue one' }),
+  num('flat-rate', 'Standard shipping', '9', '$', 0, 200, { needs: 'small', where: 'This order ships free.', show: 'Show a small one' }),
+  num('free-over', 'Free shipping over', '150', '$', 0, 9999, { needs: 'large', where: 'Only on orders above this amount.', show: 'Show a large one' }),
+  num('tax-rate', 'Tax rate', '10', '%', 0, 40),
+  yes('tax-included', 'Prices include tax', true, { help: 'Customers see $110, not $100 plus tax.' }),
+  yes('tax-shipping', 'Charge tax on shipping', true),
+  { id: 'currency', name: 'Currency', kind: 'lock', value: 'Australian dollar (AUD)' },
+  yes('card', 'Credit and debit cards', true),
+  yes('wallet', 'Digital wallets', true, { help: 'Pay with a phone or a watch.' }),
+  yes('bank', 'Bank transfer', false, { help: 'You mark the order as paid yourself.' }),
+  num('return-days', 'Return window', '30', 'days', 0, 365),
+  pick('return-postage', 'Return shipping paid by', 'customer', [['customer', 'The customer'], ['store', 'The store']]),
+  num('restock-fee', 'Restocking fee', '0', '%', 0, 50),
+  pick('capture', 'Charge the card', 'checkout', [['checkout', 'At checkout'], ['shipped', 'When the order ships']], { hidden: 'Decides when card payments are taken. Nothing about it is printed on an invoice.' }),
+  text('statement', 'Name on card statements', 'NORTHFIELD SUPPLY', { must: 1, hidden: 'Customers see this name on their card statement, not on an invoice.' }),
+  pick('timezone', 'Time zone', 'syd', [['syd', 'Sydney (GMT+11)'], ['bne', 'Brisbane (GMT+10)'], ['adl', 'Adelaide (GMT+10:30)'], ['per', 'Perth (GMT+8)']], { hidden: 'Decides which day an invoice is dated when an order comes in around midnight.' }),
+];
+const S = Object.fromEntries(SETTINGS.map((s) => [s.id, s]));
+/* The parts of the invoice, in reading order. Each says which settings are behind it and how far they reach. */
+const PARTS = [
+  { id: 'your-details', name: 'Your details', set: ['store-name', 'address', 'email', 'phone', 'tax-number'], says: (v) => v['store-name'], reach: 'Also used on receipts and in emails.', all: 'general' },
+  { id: 'number', name: 'Invoice number', set: ['order-prefix'], says: (v) => (v['order-prefix'] ? `Starts with ${v['order-prefix']}` : 'Order number'), reach: 'Also changes order numbers, from the next order.', all: 'general' },
+  { id: 'due-date', name: 'Due date', set: ['terms', 'late-fee'], says: (v) => say(S.terms, v.terms), reach: 'For new invoices. Invoices already sent do not change.', all: 'payment', not: 'paid' },
+  { id: 'shipping', name: 'Shipping', set: ['flat-rate', 'free-over'], says: (v) => (+v['flat-rate'] ? dollars(v['flat-rate']) : 'Free'), reach: 'Also changes what customers pay at checkout.', all: 'shipping' },
+  { id: 'tax', name: 'Tax', set: ['tax-rate', 'tax-included', 'tax-shipping'], says: (v) => `${v['tax-rate']}%, ${v['tax-included'] ? 'included' : 'added'}`, reach: 'Also changes prices at checkout. Existing orders do not change.', all: 'tax' },
+  { id: 'total', name: 'Total', set: ['currency'], says: () => 'AUD', all: 'general' },
+  { id: 'how-to-pay', name: 'How to pay', set: ['card', 'wallet', 'bank'], says: (v) => [v.card && 'Card', v.wallet && 'wallet', v.bank && 'bank'].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) || 'None', reach: 'Also changes what customers can choose at checkout.', all: 'payment', not: 'paid' },
+  { id: 'returns', name: 'Returns', set: ['return-days', 'return-postage', 'restock-fee'], says: (v) => (+v['return-days'] ? say(S['return-days'], v['return-days']) : 'No returns'), reach: 'Also shown to customers before they buy. For orders from now on.', all: 'return' },
+];
+const FROM = { customer: ['Customer', 'The name and address come from each order, so there is no setting for them. To correct one, open the customer.', 'Open customer'], items: ['Items', 'Products, quantities and prices come from each order, so there is no setting for them. To correct one, open the order.', 'Open order'] };
+const P = (id) => PARTS.find((p) => p.id === id);
+const START = Object.fromEntries(SETTINGS.map((s) => [s.id, s.value]));
+let saved = { ...START }, draft = { ...START }, shown = { ...START }, sample = 'unpaid', at = null, spot = null, before = null, failNext = false, busy = false;
+const phone = matchMedia('(max-width: 860px)'), finger = matchMedia('(pointer: coarse)');
+
+const dollars = (v) => (+v % 1 ? ui.money(+v) : `$${+v}`);
+function say(s, v) {
+  if (s.kind === 'switch') return v ? 'On' : 'Off';
+  if (s.kind === 'pick') return s.options.find((o) => o[0] === v)[1];
+  if (s.kind === 'num') return s.unit === '$' ? (+v ? dollars(v) : 'None') : s.unit === '%' ? (+v ? `${v}%` : 'None') : `${v} ${+v === 1 ? 'day' : 'days'}`;
+  return v || 'Not set';
+}
+function wrong(s, v) {
+  if (s.kind === 'num' && s.unit === '$') { if (!/^\d+(\.\d{1,2})?$/.test(v) || +v < s.min || +v > s.max) return `Enter an amount from ${s.min} to ${s.max}, such as 12.50.`; }
+  else if (s.kind === 'num' && (!/^\d+$/.test(v) || +v < s.min || +v > s.max)) return `Enter a whole number from ${s.min} to ${s.max}.`;
+  if (s.must && !v) return `${s.name} is required.`;
+  if (s.email && !/^\S+@\S+\.\S+$/.test(v)) return 'Enter a full address, such as name@company.com.';
+}
+const noPay = () => !draft.card && !draft.wallet && !draft.bank;
+const changes = () => SETTINGS.filter((s) => draft[s.id] !== saved[s.id]);
+
+/* ---- the invoice, from the settings and a sample order ---- */
+const SMALL = { no: 1048, who: ['Bennett Interiors', 'Olivia Bennett', '14 Collins Street, Melbourne VIC 3000'], items: [['Storage box with lid, 52 L', 3, 24.5], ['Label printer rolls, pack of 4', 1, 46]] };
+const LARGE = { no: 1047, who: ['Whitfield, Fraser and Ramanathan Property Management Pty Ltd', 'Accounts payable, third floor', 'Suite 1204, 350 Queen Street, Brisbane City QLD 4000'], items: [['Heavy-duty steel shelving unit, five shelves, 180 × 90 × 40 cm, galvanised', 4, 149], ['Storage box with lid, 52 L', 12, 24.5], ['Label printer', 1, 139], ['Label printer rolls, pack of 4', 2, 46], ['Packing tape, clear, pack of 6', 3, 18], ['Document wallets, A4, pack of 50', 5, 13]] };
+const money = (n) => ui.money(n);
+function invoice() {
+  const v = shown, o = sample === 'large' ? LARGE : SMALL, t = D.today(), days = +v.terms;
+  const items = o.items.reduce((n, i) => n + i[1] * i[2], 0), free = +v['free-over'] && items >= +v['free-over'], ship = free ? 0 : +v['flat-rate'];
+  const rate = +v['tax-rate'] / 100, base = items + (v['tax-shipping'] ? ship : 0), tax = Math.round((v['tax-included'] ? base - base / (1 + rate) : base * rate) * 100) / 100;
+  const fee = sample === 'overdue' ? +v['late-fee'] : 0, total = items + ship + (v['tax-included'] ? 0 : tax) + fee;
+  const due = sample === 'overdue' ? D.addDays(t, -9) : D.addDays(t, days), made = sample === 'overdue' ? D.addDays(due, -days) : sample === 'paid' ? D.addDays(t, -10) : t;
+  return { v, o, items, free, ship, tax, fee, total, due, made, days, paid: sample === 'paid', late: sample === 'overdue' };
+}
+/** Is this setting to be seen on the sample that is open? */
+function seen(s) {
+  const f = invoice(); if (s.hidden) return false;
+  return { 'late-fee': f.late && f.fee > 0, 'free-over': f.free, 'flat-rate': !f.free, bank: f.v.bank && !f.paid, card: f.v.card && !f.paid, wallet: f.v.wallet && !f.paid, terms: !f.paid, 'restock-fee': +f.v['restock-fee'] > 0 }[s.id] ?? true;
+}
+const live = (k, t) => `<span data-v="${k}">${esc(t)}</span>`;
+function part(id, html, { data, side, name } = {}) {
+  const label = data ? 'From the order' : name ?? P(id).name;
+  return `<div class="part">${html}<button class="hit${data ? ' hit--data' : ''}${side ? ' hit--side' : ''}" type="button" data-part="${id}" aria-label="${data ? `${FROM[id][0]}, comes from the order` : `Change ${label.toLowerCase()}`}"><span class="tag" aria-hidden="true">${label}</span>${data ? '' : `<span class="pen" aria-hidden="true">${ui.icon('edit', 'sm')}</span>`}</button></div>`;
+}
+function paper() {
+  const f = invoice(), v = f.v, no = `${v['order-prefix']}${f.o.no}`;
+  const ways = [v.card && 'a card', v.wallet && 'a digital wallet'].filter(Boolean).join(' or ');
+  const send = !+v['return-days'] ? 'Items cannot be returned, except when they are faulty.' : `You can return items within ${say(S['return-days'], v['return-days'])}. ${v['return-postage'] === 'store' ? 'We pay for return shipping.' : 'You pay for return shipping.'}${+v['restock-fee'] ? ` We keep ${v['restock-fee']}% of the price as a restocking fee.` : ''}`;
+  return `<div class="two">
+    ${part('your-details', `<h2>${live('name', v['store-name'])}</h2>${v.address ? `<p>${live('address', v.address)}</p>` : ''}<p>${live('email', v.email)}</p>${v.phone ? `<p>${live('phone', v.phone)}</p>` : ''}${v['tax-number'] ? `<p class="sub">Tax number ${live('taxno', v['tax-number'])}</p>` : ''}`)}
+    ${part('number', `<h3>Invoice</h3><p style="font-size:var(--fs-16);line-height:24px;font-weight:600">${live('no', no)}</p>`)}
+  </div>
+  <div class="two">
+    ${part('customer', `<h3>For</h3><p><b style="font-weight:600">${esc(f.o.who[0])}</b></p><p>${esc(f.o.who[1])}</p><p>${esc(f.o.who[2])}</p>`, { data: 1 })}
+    <div style="display:grid;gap:14px;align-content:start"><div><h3>Date</h3><p>${D.text(f.made)}</p></div>
+    ${f.paid ? `<div><h3>Paid</h3><p>${D.text(D.addDays(D.today(), -4))}, by card</p></div>` : part('due-date', `<h3>Due</h3><p style="font-weight:600">${live('due', f.days || f.late ? D.text(f.due) : 'On receipt')}</p><p class="${f.late ? 'late' : 'sub'}">${f.late ? '9 days overdue' : live('in', f.days ? `In ${f.days} days` : 'Pay when you get this')}</p>`)}</div>
+  </div>
+  ${part('items', `<table class="rows"><thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">${live('head', v['tax-included'] ? 'Price with tax' : 'Price before tax')}</th><th scope="col">Amount</th></tr></thead><tbody>${f.o.items.map((i) => `<tr><td>${esc(i[0])}<span class="qty">${i[1]} × ${money(i[2])}</span></td><td>${i[1]}</td><td>${money(i[2])}</td><td>${money(i[1] * i[2])}</td></tr>`).join('')}</tbody></table>`, { data: 1 })}
+  <div class="sum">
+    ${part('shipping', `<div class="line"><span>Shipping</span><span>${live('ship', f.ship ? money(f.ship) : 'Free')}</span></div>`, { side: 1 })}
+    ${part('tax', `<div class="line"><span>${live('taxname', `Tax ${v['tax-rate']}%${v['tax-included'] ? ', included' : ''}`)}</span><span>${live('tax', money(f.tax))}</span></div>`, { side: 1 })}
+    ${f.fee ? part('due-date/late-fee', `<div class="line"><span>Late payment fee</span><span>${live('fee', money(f.fee))}</span></div>`, { side: 1, name: 'Late payment fee' }) : ''}
+    ${part('total', `<div class="line line--total"><span>${f.paid ? 'Total paid' : 'Total to pay'}</span><span>${live('total', `${money(f.total)} AUD`)}</span></div>`, { side: 1 })}
+  </div>
+  <div class="foot">
+    ${f.paid ? '<div><h3>Payment</h3><p>Paid in full. Thank you.</p></div>' : part('how-to-pay', `<h3>How to pay</h3>${ways ? `<p>${live('ways', `Pay online with ${ways}. The link is in your email.`)}</p>` : ''}${v.bank ? `<p>${live('bank', `Bank transfer to ${v['store-name']}, BSB 999-001, account 1200 3400. Reference ${no}.`)}</p>` : ''}${ways || v.bank ? '' : `<p>${live('ways', 'There is no way to pay this invoice.')}</p>`}`)}
+    ${part('returns', `<h3>Returns</h3><p>${live('returns', send)}</p>`)}
+  </div>`;
+}
+/** Draw the invoice again and tint what is different now. The fields are in the panel, so nobody loses their place. */
+function draw({ quiet } = {}) {
+  const old = Object.fromEntries($$('#inv [data-v]').map((e) => [e.dataset.v, e.textContent])), had = Object.keys(old).length, held = document.activeElement?.closest('#inv .hit')?.dataset.part;
+  $('#inv').innerHTML = paper(); current();
+  if (held) $(`#inv [data-part="${held}"]`)?.focus({ preventScroll: true });
+  if (!quiet && had) { const fresh = $$('#inv [data-v]').filter((e) => old[e.dataset.v] !== e.textContent); fresh.forEach((e) => e.classList.add('is-new')); return fresh.map((e) => (e.parentElement.closest('.line') ? e.closest('.line').innerText.replace(/\s*\n\s*/g, ' ') : e.textContent)); }
+  return [];
+}
+const current = () => { if (!$(`#inv [data-part="${spot}"]`)) spot = at; $$('#inv [data-part]').forEach((b) => (b.dataset.part === spot ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); };
+let later; const tell = (list) => { clearTimeout(later); if (list.length) later = setTimeout(() => ui.say(`The invoice now says: ${[...new Set(list)].slice(0, 4).join('. ')}`), 800); };
+function setSample(to) { if (to === sample) return; sample = to; $$('#sample button').forEach((b) => b.setAttribute('aria-pressed', b.value === to)); draw({ quiet: true }); if (at === null) list(); else where(); }
+
+/* ---- the panel ---- */
+function control(s, by) {
+  const v = draft[s.id], a = `id="s-${s.id}" data-set="${s.id}"${by ? ` aria-describedby="${by}"` : ''}`;
+  if (s.kind === 'switch') return `<input class="ui-switch" type="checkbox" role="switch" ${a}${v ? ' checked' : ''}>`;
+  if (s.kind === 'pick') return `<span class="ui-select"><select ${a}>${s.options.map((o) => `<option value="${o[0]}"${o[0] === v ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select></span>`;
+  if (s.kind === 'num') return `<div class="ui-control num">${s.unit === '$' ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input" inputmode="${s.unit === '$' ? 'decimal' : 'numeric'}" autocomplete="off" ${a} value="${esc(v)}">${s.unit === '$' ? '' : `<span class="ui-control__affix">${s.unit}</span>`}</div>`;
+  return `<input class="ui-input" autocomplete="off" ${a} value="${esc(v)}">`;
+}
+function field(s) {
+  const was = `<span class="ui-label__hint" data-was="${s.id}"></span>`;
+  if (s.kind === 'lock') return `<div><p style="margin:0;font-weight:500">${s.name}</p><p style="margin:2px 0 0">${s.value}</p><p class="lockline">${ui.icon('lock', 'sm')}<span>Cannot be changed after the first sale.</span></p></div>`;
+  if (s.kind === 'switch') return `<label class="ui-choice tog">${control(s, s.help && `h-${s.id}`)}<span class="ui-choice__text"><span>${s.name} ${was}</span>${s.help ? `<span class="ui-small ui-muted" id="h-${s.id}">${s.help}</span>` : ''}</span></label>`;
+  return `<div class="ui-field"><label class="ui-label" for="s-${s.id}">${s.name} ${was}</label>${control(s, s.help && `h-${s.id}`)}${s.help ? `<p class="ui-help" id="h-${s.id}">${s.help}</p>` : ''}${s.needs ? `<p class="where" data-where="${s.id}" hidden>${s.where} <button class="ui-btn ui-btn--link" type="button" data-show="${s.needs === 'small' ? 'unpaid' : s.needs}">${s.show}</button></p>` : ''}</div>`;
+}
+const partOf = (id) => PARTS.find((p) => p.set.includes(id));
+function list() {
+  const row = (id, name, value, small, changed) => `<li><button class="row" type="button" data-go="${id}"><span>${name}${small ? `<small>${small}</small>` : ''}${changed ? '<small class="new">Not saved yet</small>' : ''}</span><span>${esc(value)}</span></button></li>`;
+  const diff = new Set(changes().map((s) => s.id)), away = ['late-fee', 'free-over', 'bank', 'restock-fee'].filter((id) => !seen(S[id])), why = { 'late-fee': 'On overdue invoices', 'free-over': 'On large orders', bank: draft.bank ? 'On invoices not paid yet' : 'Under How to pay, once it is on', 'restock-fee': 'Under Returns, once there is one' };
+  $('#panel-title').textContent = 'All parts'; $('#back').hidden = true;
+  $('#body').innerHTML = `<p class="lead">${finger.matches || phone.matches ? 'Tap' : 'Click'} any part of the invoice to change it, or choose it here.</p><ul class="list">${PARTS.map((p) => row(p.id, p.name, p.says(draft), '', p.set.some((x) => diff.has(x)))).join('')}</ul>${away.length ? `<h3>Not on this sample</h3><ul class="list">${away.map((id) => row(`${partOf(id).id}/${id}`, S[id].name, say(S[id], draft[id]), why[id], diff.has(id))).join('')}</ul>` : ''}<h3>Never on an invoice</h3><ul class="list">${SETTINGS.filter((s) => s.hidden).map((s) => row(s.id, s.name, say(s, draft[s.id]), '', diff.has(s.id))).join('')}</ul><p class="where" style="margin-top:16px">The customer, items and amounts come from each order. Everything else is in <a class="ui-link" href="#settings">all settings</a>.</p>`;
+}
+function open(to, { focus, from } = {}) {
+  let [id, one] = (to ?? '').split('/'); const p = P(id), hidden = S[id]?.hidden && S[id], data = FROM[id];
+  $('#panel').toggleAttribute('data-shut', !to); if (!p && !hidden && !data) { at = spot = null; list(); current(); mark(); if (focus) $('#panel-title').focus({ preventScroll: true, focusVisible: false }); return; }
+  /* a part that this sample does not have: show one that has it */
+  if (one && S[one].needs && !seen(S[one])) setSample(S[one].needs); else if (p?.not === sample) setSample('unpaid');
+  at = id; spot = to; $('#back').hidden = false; $('#panel-title').textContent = p?.name ?? (hidden ? 'Not on an invoice' : data[0]);
+  $('#body').innerHTML = data ? `<div class="ui-stack"><p style="margin:0">${data[1]}</p><div><button class="ui-btn" type="button" data-far="The ${data[0] === 'Items' ? 'order' : 'customer'}">${data[2]}</button></div></div>`
+    : `<form class="ui-stack" novalidate>${(p ? p.set.map((x) => S[x]) : [hidden]).map(field).join('')}${id === 'how-to-pay' ? '<div id="no-pay" role="alert"></div>' : ''}${hidden ? `<p class="note">${ui.icon('eye-off', 'sm')}<span>${hidden.hidden}</span></p>` : `<p class="note">${ui.icon('info', 'sm')}<span>${p.reach ?? 'Used in the whole store.'} <a class="ui-link" href="#${p.all}">All ${p.all} settings</a></span></p>`}</form>`;
+  $('#body').scrollTop = 0; $$('#body [data-set]').forEach((el) => { const s = S[el.dataset.set]; if (s.kind !== 'switch' && wrong(s, draft[s.id])) complain(s); });
+  current(); where(); mark(); bring();
+  if (focus) { const el = $(one ? `#s-${one}` : '#body [data-set]'); if (el && !finger.matches && !phone.matches) { el.focus({ preventScroll: false }); el.select?.(); } else { $('#panel-title').focus({ preventScroll: true, focusVisible: false }); if (one && el) point(el); } }
+}
+/** On a phone the field is not focused, because the keyboard would cover the invoice: bring it into the sheet and tint it. */
+function point(el) {
+  const box = $('#body'), f = el.closest('.ui-field, .tog') ?? el, a = f.getBoundingClientRect(), b = box.getBoundingClientRect();
+  if (a.bottom > b.bottom - 12) box.scrollTop += a.bottom - b.bottom + 12; f.classList.add('is-new');
+}
+/** Bring the open part into the visible piece of the invoice. */
+function bring() {
+  const el = $('#inv [aria-current]'), box = $('#stage'); if (!el) return;
+  const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.top < b.top + 28 || a.bottom > b.bottom - 16) box.scrollTop += a.top - b.top - Math.max(36, (b.height - a.height) / 3);
+}
+function where() { $$('[data-where]').forEach((p) => { const s = S[p.dataset.where], f = invoice(); p.hidden = s.id === 'late-fee' ? f.late : s.id === 'free-over' ? f.free || sample === 'large' : !f.free; }); }
+function complain(s) {
+  const el = $(`#s-${s.id}`), box = el?.closest('.ui-field'), why = wrong(s, draft[s.id]); if (!box) return; $('.ui-error', box)?.remove(); $('.ui-help', box)?.toggleAttribute('hidden', !!why);
+  if (!why) { el.removeAttribute('aria-invalid'); s.help ? el.setAttribute('aria-describedby', `h-${s.id}`) : el.removeAttribute('aria-describedby'); return; }
+  el.setAttribute('aria-invalid', true); el.setAttribute('aria-describedby', `e-${s.id}`);
+  (el.closest('.ui-control') ?? el).insertAdjacentHTML('afterend', `<p class="ui-error" id="e-${s.id}">${ui.icon('alert', 'sm')}<span>${why}${s.hidden ? '' : ' Until then the invoice shows the old value.'}</span></p>`);
+}
+const payAlert = () => { const b = $('#no-pay'); if (b && !!b.innerHTML !== noPay()) b.innerHTML = noPay() ? `<p class="ui-error">${ui.icon('alert', 'sm')}<span>Keep at least one way to pay switched on.</span></p>` : ''; };
+
+/* ---- what is waiting ---- */
+const diffs = () => `<ul class="diff">${changes().map((s) => `<li>${s.name}<span><span class="ui-sr">from </span><s>${esc(say(s, saved[s.id]))}</s><span class="ui-sr"> to</span> <b>${esc(say(s, draft[s.id]))}</b></span></li>`).join('')}</ul>`;
+const line = (html) => { $('#msg').innerHTML = html; };
+function mark() {
+  const n = changes().length; $$('[data-was]').forEach((el) => { const s = S[el.dataset.was]; el.textContent = draft[s.id] !== saved[s.id] ? `was ${low(say(s, saved[s.id]))}` : ''; });
+  $('#save').hidden = !n; $('#undo').hidden = !n && !before; $('#undo').textContent = n ? 'Discard' : 'Undo'; $('#save span').textContent = 'Save';
+  if (n) line(`<button class="ui-btn ui-btn--link" type="button" data-ui-popover="what" data-ui-align="end">${n === 1 ? '1 unsaved change' : `${n} unsaved changes`}</button>`); else if (!before) line('');
+}
+const low = (t) => (/^(None|On|Off|Due|At|When|The|Not)\b/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+$('#what').addEventListener('ui:open', () => { $('#what').innerHTML = diffs(); }); $('#what').addEventListener('beforetoggle', () => { $('#what').innerHTML = diffs(); });
+$('#body').addEventListener('input', (e) => {
+  const s = S[e.target.dataset.set]; if (!s) return; before = null; draft[s.id] = s.kind === 'switch' ? e.target.checked : e.target.value.trim();
+  if (e.target.getAttribute('aria-invalid') && !wrong(s, draft[s.id])) complain(s);
+  shown[s.id] = wrong(s, draft[s.id]) ? saved[s.id] : draft[s.id]; tell(draw()); follow(s.id); payAlert(); where(); mark();
+});
+/* the late fee has a line of its own on an overdue invoice: the outline goes where the setting shows */
+const follow = (id) => { if (!id) return; const k = `${at}/${id}`, next = $(`#inv [data-part="${k}"]`) ? k : at; if (next !== spot) { spot = next; current(); bring(); } };
+$('#body').addEventListener('focusin', (e) => follow(e.target.dataset.set));
+/* a first press in a number selects it, so the new one replaces it */
+$('#body').addEventListener('pointerdown', (e) => { const el = e.target; if (S[el.dataset.set]?.kind === 'num' && el !== document.activeElement) el.addEventListener('click', () => el.select(), { once: true }); });
+$('#body').addEventListener('change', (e) => { const s = S[e.target.dataset.set]; if (s && s.kind !== 'switch') { complain(s); const why = wrong(s, draft[s.id]); if (why) ui.say(why); } });
+$('#body').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+/* a form without a button of its own does not send itself on Enter when it has several fields */
+$('#body').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.ui-input')) { e.preventDefault(); save(); } });
+
+async function save({ quick } = {}) {
+  const n = changes(); if (!n.length || busy) return false;
+  const bad = n.find((s) => wrong(s, draft[s.id])) ?? (noPay() ? S.card : null);
+  if (bad) { open(bad.hidden ? bad.id : partOf(bad.id).id, {}); payAlert(); const el = $(`#s-${bad.id}`); el.focus(); el.select?.(); line(`<span class="is-bad" style="display:flex">${ui.icon('alert')}</span><span>Not saved. Check “${noPay() && bad === S.card ? 'How to pay' : bad.name}”.</span>`); ui.say(`Not saved. ${wrong(bad, draft[bad.id]) ?? 'Keep at least one way to pay switched on.'}`); return false; }
+  busy = true; $('#save').setAttribute('aria-busy', true); await new Promise((r) => setTimeout(r, quick ? 0 : 600)); busy = false; $('#save').removeAttribute('aria-busy');
+  if (failNext) { failNext = false; line(`<span class="is-bad" style="display:flex">${ui.icon('x-circle')}</span><span>Not saved: no connection. Your changes are still here.</span>`); $('#save span').textContent = 'Try again'; ui.say('Not saved: no connection. Your changes are still here.'); return false; }
+  const now = document.activeElement === $('#save') || document.activeElement === document.body; before = { ...saved }; saved = { ...draft }; mark(); if (at === null) list();
+  const t = n.length === 1 ? `${n[0].name}: ${low(say(n[0], saved[n[0].id]))}` : `${n.length} changes`; line(`<span class="is-good" style="display:flex">${ui.icon('check')}</span><span>Saved. ${esc(t)}</span>`); ui.say(`Saved. ${t}`);
+  if (now) $('#panel-title').focus({ preventScroll: true, focusVisible: false }); return true;
+}
+$('#save').onclick = () => save();
+$('#undo').onclick = () => {
+  const back = !!before; if (back) saved = { ...before }; draft = { ...saved }; shown = { ...saved }; before = null; draw(); open(at, {}); if (!at && phone.matches) $('#panel').setAttribute('data-shut', '');
+  if (back) line(`<span>Undone. The old values are back.</span>`); ui.say(back ? 'Undone. The old values are back.' : 'Changes discarded'); (phone.matches && $('#panel').hasAttribute('data-shut') ? $('#open-list') : $('#panel-title')).focus({ preventScroll: true, focusVisible: false });
+};
+
+/* ---- going from part to part. The address follows, so a part can be linked to and Back closes it. ---- */
+function go(to, opts = {}) {
+  const was = location.hash.slice(1), id = to.split('/')[0]; if (was !== id) history[was && at ? 'replaceState' : 'pushState'](null, '', `#${id}`); open(to, { focus: true, ...opts });
+}
+/* a part with several lines: the line that was pressed decides which field is ready to type in */
+const LINES = { name: 'store-name', address: 'address', email: 'email', phone: 'phone', taxno: 'tax-number', bank: 'bank' };
+function aim(hit, e) {
+  const id = hit.dataset.part; if (!e.detail) return id;
+  const on = $$('[data-v]', hit.parentElement).find((el) => { const r = el.closest('p, h2')?.getBoundingClientRect(); return r && LINES[el.dataset.v] && e.clientY >= r.top && e.clientY < r.bottom; });
+  return on ? `${id}/${LINES[on.dataset.v]}` : id;
+}
+function home() {
+  const was = spot ?? at; history.replaceState(null, '', location.pathname + location.search); open(phone.matches ? '' : 'list', {});
+  const el = $(`#inv [data-part="${was}"]`) ?? $(`[data-go="${was}"]`); (phone.matches && !el ? $('#open-list') : el ?? $('#panel-title')).focus({ preventScroll: true });
+}
+document.addEventListener('click', (e) => {
+  const hit = e.target.closest('[data-part]'), row = e.target.closest('[data-go]'), show = e.target.closest('[data-show]'), far = e.target.closest('[data-far]'), a = e.target.closest('a[href^="#"]');
+  if (hit) go(aim(hit, e));
+  else if (row) go(row.dataset.go);
+  else if (show) { const s = show.closest('.ui-field').querySelector('[data-set]'); setSample(show.dataset.show); s.focus({ preventScroll: true }); s.select?.(); bring(); ui.say('The sample invoice changed'); }
+  else if (far) ui.toast(`${far.dataset.far} would open here.`, { kind: 'info', ms: 3000 });
+  else if (a) { e.preventDefault(); const name = a.hash === '#settings' ? 'The list of all settings' : `The ${a.hash.slice(1)} settings`; if (changes().length) { $('#leave-what').innerHTML = diffs(); $('#leave').dataset.to = name; ui.open('leave', a); } else ui.toast(`${name} would open here.`, { kind: 'info', ms: 3000 }); }
+});
+const far = () => ui.toast(`${$('#leave').dataset.to} would open here.`, { kind: 'info', ms: 3000 });
+$('#drop').onclick = () => { draft = { ...saved }; shown = { ...saved }; draw({ quiet: true }); open(at ?? 'list', {}); ui.close('leave'); far(); };
+$('#keep').onclick = async () => { ui.close('leave'); if (await save({ quick: true })) far(); };
+$('#back').onclick = () => { const was = at; history.replaceState(null, '', location.pathname + location.search); open('list', {}); ($(`[data-go="${was}"]`) ?? $('#panel-title')).focus(); };
+$('#shut').onclick = home; $('#open-list').onclick = () => open('list', { focus: true });
+$('#panel').addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && (at || phone.matches)) { e.preventDefault(); home(); } });
+addEventListener('popstate', () => { const to = location.hash.slice(1); if (P(to) || FROM[to] || S[to]?.hidden) open(to, {}); else open(phone.matches ? '' : 'list', {}); });
+$('#sample').addEventListener('ui:change', (e) => { const to = e.detail.value; if (to !== sample) { setSample(to); ui.say(`Sample: ${$(`#sample [value="${to}"]`).textContent}`); } });
+$('#size').addEventListener('ui:change', (e) => { $('#fit').classList.toggle('is-phone', e.detail.value === 'phone'); bring(); });
+/* pointing at a row shows its place on the invoice */
+$('#body').addEventListener('pointerover', (e) => { const r = e.target.closest('[data-go]')?.dataset.go.split('/')[0]; $$('#inv .hit').forEach((h) => h.classList.toggle('is-near', h.dataset.part === r)); });
+$('#body').addEventListener('pointerleave', () => $$('#inv .is-near').forEach((h) => h.classList.remove('is-near')));
+/* with the keyboard of a phone open, the page is only as high as what is left */
+visualViewport?.addEventListener('resize', () => { document.body.style.setProperty('--seen', `${Math.round(visualViewport.height)}px`); bring(); });
+
+/* ---- demo states ---- */
+const put = (k, v) => { draft[k] = v; shown[k] = wrong(S[k], v) ? saved[k] : v; };
+const st = ui.state, first = location.hash.slice(1);
+$('#inv').innerHTML = paper();
+if (st === 'changed') { put('terms', '30'); put('flat-rate', '12'); }
+if (st === 'overdue' || st === 'wrong-value') { put('late-fee', '15'); }
+if (st === 'save-failed') put('terms', '7');
+if (st !== 'default') draw({ quiet: true });
+open(P(first) || FROM[first] || S[first]?.hidden ? first : { 'all-parts': 'list', overdue: 'due-date/late-fee', 'wrong-value': 'due-date/late-fee', 'from-the-order': 'customer', 'never-shown': 'statement', locked: 'total' }[st] ?? 'due-date', {});
+if (st === 'overdue') setSample('overdue');
+if (st === 'wrong-value') { setSample('overdue'); put('late-fee', '900'); draw({ quiet: true }); $('#s-late-fee').value = '900'; setTimeout(save); }
+if (st === 'phone-size') $('#size [value="phone"]').click();
+if (st === 'save-failed') { failNext = true; save({ quick: true }); }
+})();
+</script>
+</body>
+</html>

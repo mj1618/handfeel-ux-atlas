@@ -145,7 +145,9 @@
     "Invoices that carry the wrong company name, with no way to correct the last one",
     "Invoices locked away after the plan ends. The tax office asks years later",
     "Half a month compared with a whole one, so every bill looks as if it went down",
-    "Billing problems shown to members who can do nothing about them"
+    "Billing problems shown to members who can do nothing about them",
+    "Ticks and amounts that can still be changed while the payment runs, so another sum is taken than the button said",
+    "A second card typed after a refusal that silently keeps the old expiry date and code"
   ],
   "usedIn": [
     "settings-pages",
@@ -275,7 +277,8 @@
         "costs": [
           "Too much on one page once there are several plans or many cards",
           "An amount that depends on use needs its own page",
-          "Problems are only a notice on top. The dates of what happens next need the failed payment page"
+          "Problems are only a notice on top. The dates of what happens next need the failed payment page",
+          "Removing a card and the cancelling itself are one page further"
         ]
       },
       "seenIn": [
@@ -294,12 +297,13 @@
         ],
         "flow": [
           "Open Billing. Read amount, date and card",
-          "Change on the card row opens a menu of saved cards with expiry dates. Picking one counts at once, with Undo",
+          "Change on the card row opens a menu of saved cards with expiry dates. Picking one counts at once, closes the menu and offers Undo",
           "\"Add a card\" in that menu opens a dialog with one joined card field. If the bank wants proof, the dialog turns into \"Your bank wants to be sure it is you\" and waits",
+          "\"Manage or remove cards\", last in the same menu, leads to the payment methods page. A card cannot be removed here",
           "Press an invoice number: the invoice opens as a sheet with Send and Download PDF",
           "\"Send all 14\" asks only for an email address, already filled with the invoice address",
           "\"Made out to\" has a tick for also correcting the last invoice",
-          "After a failed payment: \"Pay $48.00\" lists the other saved card first, the refused one with its reason, then \"Another card\". The card that pays is used from then on, and the message says so"
+          "After a failed payment: \"Pay $48.00\" opens \"Pay $48.00 now, and from now on, with\": the other saved card first, the refused one with its reason, then \"Another card\". The card that pays is used from then on"
         ],
         "behaviour": [
           "Newest invoice first. Six rows, then \"Show all 14\"",
@@ -308,7 +312,8 @@
           "Amounts keep the currency they were billed in: \"US$16.00\" beside \"$48.00\"",
           "New company details count from the next invoice. Old ones stay as sent, except the last one when that is ticked: it is replaced and sent again",
           "Changes to email and company wait for Save. Changing the card does not",
-          "The year is written only when a date is more than half a year away; invoices always have it"
+          "The year is written only when a date is more than half a year away; invoices always have it",
+          "Closing the card dialog while it is still waiting for the bank stops it: no card is added and nothing is paid"
         ],
         "states": [
           "Active: next payment",
@@ -421,12 +426,14 @@
           "The number is checked as soon as it is complete. A typing mistake is told at once, a short number when leaving the field",
           "Date: \"8\" becomes \"08/\", a pasted 08/2029 becomes 08/29. A date in the past is refused with the month in words",
           "Backspace in an empty part goes back to the part before, but not into the dots of a saved number",
+          "Date and code are selected when the focus arrives, so a second card is typed over the first one",
           "A card is \"expiring\" when it ends before the next payment but one",
           "If the card in use ends before the next payment, the sentence on top says so and names the card that is tried instead",
           "Removing is instant with Undo. If the card in use goes, the backup takes over and the message says so",
           "The only usable method cannot be removed: the menu says to add another one first",
           "A bank account shows the day it can be used and cannot be chosen before",
-          "Only brand, last four digits and expiry are ever shown"
+          "Only brand, last four digits and expiry are ever shown",
+          "While a card is being checked the whole list is locked"
         ],
         "states": [
           "Several: one in use, one backup, one bank account being checked",
@@ -543,7 +550,7 @@
           "Not enough money: tried again after 3, 10 and 21 days. Expired, lost or closed: not tried again, and the page says so",
           "Access: full until the end of the paid period, then read only and export, then deletion after three more months with two emails",
           "The tick for future payments is on by default and can be seen before paying",
-          "Double presses are ignored while a payment runs, and the choices are locked",
+          "While a payment runs the whole box is locked: no second press, no other choice",
           "The date of the next payment does not move"
         ],
         "states": [
@@ -564,6 +571,7 @@
         "phone": "Title and reason, then the pay box, then the dates. The button is on the first screen.",
         "a11y": [
           "The refusal is an alert",
+          "After a refusal the focus is on the chosen card, one arrow key from another",
           "After paying, focus goes to the new title",
           "The dates are an ordered list with words, not only coloured dots",
           "The bar is a status region, not an alert: it is not urgent this second"
@@ -639,7 +647,7 @@
         "anatomy": [
           "Title \"Cancel your Pro plan\", then what is paid and until when",
           "Two equal choices: cancel on the last paid day, or pause for 1, 2 or 3 months",
-          "\"What changes on 9 January\": four lines with this account’s own numbers, members, projects, automations, invoices",
+          "\"What changes on 9 January\": four lines with this account’s own numbers, members, projects, automations, invoices. The last one links to the billing page",
           "\"Take your work with you\" with one export button",
           "Right: amounts by date, one button that names the act and the date, and \"Keep Pro\""
         ],
@@ -659,7 +667,9 @@
           "After the end, projects can be read and exported for three months. Invoices stay for good",
           "Changing the choice changes the list, the amounts and the button at once. Nothing happens before the button",
           "At most one other offer, on the same page. No second page, no typing \"CANCEL\"",
-          "One email confirms it, with the date"
+          "One email confirms it, with the date",
+          "Another reason can be picked without losing the sentence already typed",
+          "Taken back, the page names the next payment of that plan: $48.00 on 9 January, or $480.00 on 9 September 2027 for a yearly one"
         ],
         "states": [
           "Choose",
@@ -748,9 +758,9 @@
       ],
       "spec": {
         "anatomy": [
-          "Title \"Your bill so far\", or \"Bill for 9 November to 8 December\"",
+          "Title \"Your bill so far\", or \"Final bill\" for a finished month. The month is only in the list beside it, so the arrows stay in place from month to month",
           "Billing month with arrows for the one before and after",
-          "Three figures: so far, about how much by the end, and when it is paid with which card",
+          "Three figures: so far, about how much by the end, and the day of the next payment with its card",
           "Only when something jumped: a notice that names the cause, with a button that stops it",
           "Table: item with what is included and its price, used, the same days last month, amount. The total at the foot",
           "Bars by month, the fixed plan and the use on top of it"
@@ -789,7 +799,8 @@
         "a11y": [
           "Open and close buttons say what they show and whether it is open",
           "The bars have a table for screen readers",
-          "The jump is told in words, not only by colour"
+          "The jump is told in words, not only by colour",
+          "A new month is read out with its dates: \"Final bill, 9 October to 8 November\""
         ],
         "copy": [
           "\"About $106\", never \"$105.92 projected\"",
@@ -852,7 +863,7 @@
           "Credits, part payments and transfers must be matched on your side",
           "Words such as balance and credit need care for people outside accounting",
           "A long table on a phone",
-          "It does not say that a card was refused, only that an invoice is late"
+          "It does not say that a card was refused or when access stops, only that an invoice is late"
         ]
       },
       "seenIn": [
@@ -883,7 +894,8 @@
           "The balance on each line is the one after it. The last line is the balance before the period",
           "90 days at first, then 30 days or everything",
           "Changing the ticks clears a typed amount",
-          "A bank transfer changes nothing until the money is there. The page does not claim it was paid"
+          "A bank transfer changes nothing until the money is there. The page does not claim it was paid",
+          "Ticks and amounts are locked while a payment runs, so what is paid is what the button said"
         ],
         "states": [
           "Open, two overdue",
@@ -897,7 +909,7 @@
         "keyboard": [
           "Tab: select all, then ticks and numbers",
           "Space: tick",
-          "Enter in the pay box button: pay",
+          "Enter in the amount field, or on the button: pay",
           "After paying, focus goes to the result"
         ],
         "phone": "Invoices as cards with ticks, then the pay box, then the statement as cards: amount on the first line, balance under it.",

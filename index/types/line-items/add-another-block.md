@@ -86,9 +86,9 @@ One column. Quantity and Price stay side by side. The add button runs over the f
 
 ## Tested by agents, not by people
 
-- Feel: Needs no explaining, but by the tenth item the page is very long and the start is out of sight.
-- Reached 10 of 10 goals, 6.9 presses on average, ease 5.4 of 7
-- Easy: Every field has its label in view; Remove and Undo stand in the same place, 2 presses together
-- Hard: Ten codes took 22 to 24 presses and a lot of scrolling; At 1280 the mistake was found only through Save, and the first try to correct it went into Price instead of Item; With a known total, the remainder and even shares were worked out outside the screen, and a sum 14 too high was saved without a word
+- Feel: Needs no explaining, but with four items the page is already several screens long.
+- Reached 6 of 10 goals, 4.2 presses on average, ease 4.1 of 7
+- Easy: Every field has its label in view; Remove and Undo stand in the same place, 2 presses together, and Undo does not run out; A price was corrected with 2 presses
+- Hard: Finding an earlier item means scrolling; No pasting: forty rows became one name
 - Still open: A pasted list becomes one long item name.; The demo starts with 3 items and the others with 7, so totals differ between options.
 - Verdict: ship

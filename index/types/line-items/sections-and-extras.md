@@ -95,8 +95,8 @@ Section heads keep their name, number of lines and subtotal. Lines are two-line 
 ## Tested by agents, not by people
 
 - Feel: Clear to read as a proposal; entering lines is an ordinary grid with more to look at.
-- Reached 10 of 10 goals, 7.2 presses on average, ease 5.1 of 7
-- Easy: Subtotals and folding make the sum easy to follow; A line dragged to another section can be undone; “Not counted” keeps extras out of the total without doubt
-- Hard: Taking the tax off a line is hidden in its menu at 1280, 7 presses for the one-off job; Ten codes took 21 presses, because lists cannot be pasted
+- Reached 6 of 10 goals, 4.9 presses on average, ease 3.7 of 7
+- Easy: Name a section, Enter, and the first line is ready; The subtotal of the section answers a question the grand total cannot; “Not counted” keeps extras out of the total without doubt
+- Hard: The menu of a line is long, and Remove stands last in it; No pasting, although it looks like a grid
 - Still open: A pasted list is not split into lines.; No tax column at 1280; only “no GST” beside the item.
 - Verdict: ship

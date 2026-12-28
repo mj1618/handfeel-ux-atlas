@@ -37,7 +37,8 @@
   .must b { font-weight: var(--fw-strong); } .must p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); text-wrap: pretty; } .must.is-done b { font-weight: var(--fw-regular); color: var(--text-muted); }
   .must.is-problem p { color: var(--bad); }
   .later { margin: 0; color: var(--text-muted); }
-  .soon { list-style: none; margin: 0; padding: var(--sp-2) 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-6); color: var(--text-muted); } .soon li { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+  .soon { list-style: none; margin: 0; padding: var(--sp-2) 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-6); color: var(--text-muted); } .soon li { display: flex; align-items: center; gap: 10px; min-height: 44px; } .soon small { font-size: var(--fs-13); } .soon .ui-two { min-width: 0; line-height: 18px; }
+  .early { display: flex; align-items: center; gap: 10px; min-height: 36px; margin: 0 0 0 -8px; padding: 4px 12px 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .early:hover { background: var(--wash-1); } .early .ui-icon { color: var(--text-muted); }
   .extra { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 var(--sp-2); min-height: 64px; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
   .extras { border-top: 1px solid var(--line); } .extra p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); text-wrap: pretty; } .extra b { font-weight: var(--fw-medium); }
   .extra .on { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); padding-right: 8px; }
@@ -46,7 +47,7 @@
     .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-6); }
     .answer { grid-template-columns: minmax(0, 1fr); } .answer h1 { font-size: 22px; line-height: 28px; } .answer .ui-btn { justify-self: start; margin: 0 0 -8px -12px; min-height: 44px; } .slim { flex-wrap: wrap; padding: var(--sp-4); } .slim p { flex: 1 1 100%; } .slim .ui-btn { width: 100%; min-height: 44px; } .else { font-size: 22px; line-height: 28px; }
     .ready { grid-template-columns: auto minmax(0, 1fr); padding: var(--sp-4); } .ready > .ui-btn { grid-column: 1 / -1; min-height: 44px; }
-    .soon { grid-template-columns: minmax(0, 1fr); }
+    .soon { grid-template-columns: minmax(0, 1fr); } .early { min-height: 44px; }
     .must { padding: var(--sp-4); } .must > .ui-btn { grid-column: 2; justify-self: start; margin-top: 10px; min-height: 44px; } .must > .mark { align-self: start; } .must.is-done > .ui-btn { grid-column: 3; margin: 0 -8px 0 0; }
     .extra { grid-template-columns: max-content minmax(0, 1fr); padding: var(--sp-3) 0; } .extra > div { grid-column: 1 / -1; } .extra > .ui-btn { margin-top: 8px; justify-self: start; min-height: 44px; } .extra > .on { grid-column: 1 / -1; margin-top: 4px; }
   }
@@ -79,7 +80,7 @@
     bank: { title: 'Connect your bank account', go: 'Connect account', body: () => `<div class="ui-fields">${pick('bankname', 'Bank', [['', 'Choose your bank'], 'Harbour Bank', 'Southern Mutual', 'Union Street Credit'], 'Choose your bank')}${text('holder', 'Account holder', 'Brightwater Electrical', 'data-check="holder" aria-describedby="holder-e"', 'Enter the name on the account')}</div><p class="ui-help" style="margin:16px 0 0">Your bank confirms the account, usually within 1 business day.</p>` },
     cards: { title: 'Turn on card payments', go: 'Turn on', body: () => `<p style="margin:0 0 16px">Customers get a Pay now button on every invoice. Each payment costs 1.7% plus 30 cents.</p>${radios('fee', 'Who pays the fee?', [['us', 'We pay it', 'The customer pays the invoice total'], ['them', 'The customer pays it', 'Added to the total when they pay by card']])}` },
     invoice: { title: 'Send your first invoice', go: 'Send invoice', body: () => `<div class="ui-fields">${pick('icust', 'Customer', customers)}${text('ifor', 'What is it for?', '', 'autofocus data-check="filled" placeholder="Switchboard repair" aria-describedby="ifor-e"', 'Say what the invoice is for')}<div class="ui-field"><label class="ui-label" for="iamt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="iamt" name="iamt" inputmode="decimal" placeholder="0.00" data-check="amount" aria-describedby="iamt-e"></div><p class="ui-error" id="iamt-e" hidden>${I('alert', 'sm')}<span>Enter an amount above 0</span></p></div></div>` },
-    team: { title: 'Invite a colleague', go: 'Send invitation', body: () => `<div class="ui-fields">${text('tmail', 'Email', '', 'type="email" autofocus data-check="mail" aria-describedby="tmail-e"', 'Enter an email address, such as sam@brightwater.example')}${pick('role', 'Can', ['Create and send invoices', 'Do everything', 'Only look'])}</div>` },
+    team: { title: 'Invite a colleague', go: 'Send invitation', body: () => `<div class="ui-fields">${text('tmail', 'Email', '', 'type="email" autofocus data-check="mail" aria-describedby="tmail-e"', 'Enter an email address, such as sam@brightwater.example')}${pick('role', 'What they can do', ['Create and send invoices', 'Do everything', 'Only look'])}</div>` },
     remind: { title: 'Turn on payment reminders', go: 'Turn on', body: () => `<fieldset class="ui-choices" style="margin:0"><legend>Email the customer</legend>${[['3 days before it is due', 1], ['1 day after', 1], ['7 days after', 1]].map(([t, on]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" ${on ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset><p class="ui-help" style="margin:16px 0 0">Nothing is sent once an invoice is paid.</p>` },
     look: { title: 'Choose an invoice design', go: 'Use this design', body: () => radios('look', 'Design', [['Simple', 'Simple', 'Name, lines and total'], ['Detailed', 'Detailed', 'Adds hours, rates and a column for tax'], ['Letter', 'Letter', 'Starts with a short message to the customer']]) },
   };
@@ -111,7 +112,7 @@
     { id: 'bank', name: 'Connect your bank account', why: 'Printed on the invoice, so customers know where to pay. Takes 2 minutes.', min: 2, go: 'Connect account' },
   ];
   const EXTRAS = [
-    { id: 'cards', name: 'Turn on card payments', why: 'Customers pay straight from the invoice.', go: 'Turn on', on: 'On' },
+    { id: 'cards', name: 'Turn on card payments', why: 'Customers pay straight from the invoice.', go: 'Turn on', on: 'On', needs: 'bank', lock: 'After your bank account' },
     { id: 'remind', name: 'Turn on payment reminders', why: 'We email customers who are late, so you do not have to.', go: 'Turn on', on: 'On' },
     { id: 'look', name: 'Choose an invoice design', why: 'Three designs. Yours is Simple now.', go: 'Choose', on: 'Chosen' },
     { id: 'team', name: 'Invite your team', why: 'Colleagues can send invoices under their own name.', go: 'Invite', on: 'Invited' },
@@ -132,11 +133,13 @@
       if (focus) document.getElementById(focus)?.focus({ focusVisible: false }); return;
     }
     const show = EXTRAS.filter((s) => !off.includes(s.id)), open = show.filter((s) => !at[s.id]);
-    const extra = (s) => `<li class="extra${just === s.id ? ' is-new' : ''}"><div><b id="n-${s.id}" tabindex="-1" style="outline:0">${s.name}</b><p>${E(at[s.id]?.text ?? s.why)}</p></div>${at[s.id] ? `<span class="on">${I('check', 'sm')}${s.on}</span>` : `<button class="ui-btn" data-do="${s.id}" aria-label="${s.go}: ${s.name}">${s.go}</button><button class="ui-btn ui-btn--ghost" data-off="${s.id}" aria-label="Not now: ${s.name}">Not now</button>`}</li>`;
+    const extra = (s) => `<li class="extra${just === s.id ? ' is-new' : ''}"><div><b id="n-${s.id}" tabindex="-1" style="outline:0">${s.name}</b><p>${E(at[s.id]?.text ?? s.why)}</p></div>${at[s.id] ? `<span class="on">${at[s.id].wait ? `${I('clock', 'sm')}Waiting for your bank` : `${I('check', 'sm')}${s.on}`}</span>` : `<button class="ui-btn" data-do="${s.id}" aria-label="${s.go}: ${s.name}">${s.go}</button><button class="ui-btn ui-btn--ghost" data-off="${s.id}" aria-label="Not now: ${s.name}">Not now</button>`}</li>`;
+    /* Before the end the optional steps are only names. What does not depend on a required step can be done early */
+    const early = (s) => at[s.id] ? `<li>${I(at[s.id].wait ? 'clock' : 'check', 'sm')}<span class="ui-two ui-two--wrap"><span id="n-${s.id}" tabindex="-1" style="outline:0">${s.name}</span><small>${at[s.id].wait ? 'Starts when your bank has confirmed' : E(at[s.id].text)}</small></span></li>` : s.needs && !ok(s.needs) ? `<li>${I('lock', 'sm')}<span class="ui-two"><span>${s.name}</span><small>${s.lock}</small></span></li>` : `<li><button class="early" data-do="${s.id}">${I('plus', 'sm')}${s.name}</button></li>`;
     $('#page').innerHTML = !ready ? `
       <header class="answer"><div><h1 id="top" tabindex="-1">${left.length === 3 ? '3 steps' : left.length === 2 ? '2 more steps' : '1 more step'} before you can send invoices</h1><p>About ${mins} ${mins === 1 ? 'minute' : 'minutes'}. Everything else can wait.</p></div><button class="ui-btn ui-btn--ghost" id="later">Finish later</button></header>
       <section aria-labelledby="p1"><div class="part__head"><h2 id="p1">Required</h2><span class="ui-num">${3 - left.length} of 3 done</span></div>${list}</section>
-      <section aria-labelledby="p2"><div class="part__head"><h2 id="p2">Optional</h2><span>Opens when you can send invoices</span></div><ul class="soon">${EXTRAS.map((s) => `<li>${I('lock', 'sm')}${s.name}</li>`).join('')}</ul></section>`
+      <section aria-labelledby="p2"><div class="part__head"><h2 id="p2">Optional</h2><span>These can wait</span></div><ul class="soon">${EXTRAS.map(early).join('')}</ul></section>`
       : `<section class="ui-card ready${fresh ? ' is-new' : ''}" aria-labelledby="top"><span class="mark">${I('check')}</span><div><h1 id="top" tabindex="-1">You can send invoices now</h1><p>${sent.length ? `${sent.length} sent, the last one to ${E(sent.at(-1))}.` : E(at.bank.wait ? 'Money reaches you once your bank has confirmed the account, usually in 1 business day.' : 'All 3 required steps are done.')}</p></div><button class="ui-btn ui-btn--primary" data-do="invoice">New invoice</button></section>
       ${show.length ? `<section aria-labelledby="p2"><div class="part__head"><h2 id="p2" tabindex="-1">Optional</h2><span>${open.length ? 'In any order, whenever you like' : 'All done'}</span></div><ul class="rows extras">${show.map(extra).join('')}</ul></section>` : `<p class="later">Nothing else to set up. The optional steps are in Settings.</p>`}
       <section class="fold"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="fold" aria-expanded="${!folded}" aria-controls="musts">${I(folded ? 'chevron-right' : 'chevron-down', 'sm')}3 required steps, done</button><div ${folded ? 'hidden' : ''} style="margin-top:8px">${list}</div></section>`;
@@ -145,10 +148,11 @@
   function finished(id, d) {
     const was = missing().length;
     if (id === 'invoice') { sent.push(d.icust); draw('top'); return note(`Invoice sent to ${d.icust}`); }
-    at[id] = { state: 'done', wait: id === 'bank', bank: d.bankname, holder: d.holder, text: { business: d.bname, customers: `${customers.at(-1)} added`, bank: `${d.bankname}, ${d.holder}. Your bank confirms it, usually in 1 business day.`, cards: 'Customers see a Pay now button.', remind: 'Reminders go out by themselves.', look: `${d.look} design`, team: `Invitation sent to ${d.tmail}` }[id] };
+    const wait = id === 'bank' || (id === 'cards' && at.bank.wait);
+    at[id] = { state: 'done', wait, bank: d.bankname, holder: d.holder, text: { business: d.bname, customers: `${customers.at(-1)} added`, bank: `${d.bankname}, ${d.holder}. Your bank confirms it, usually in 1 business day.`, cards: wait ? 'Customers see a Pay now button once your bank has confirmed.' : 'Customers see a Pay now button.', remind: 'Reminders go out by themselves.', look: `${d.look} design`, team: `Invitation sent to ${d.tmail}` }[id] };
     just = id; const now = missing().length, isMust = MUSTS.some((s) => s.id === id);
-    if (was && !now) { fresh = folded = true; draw('top'); ui.say('You can send invoices now. 4 optional steps are listed below.'); }
-    else { draw('n-' + id); ui.say(isMust && now ? `Done. ${words[now]} left before you can send invoices.` : 'Done.'); }
+    if (was && !now) { fresh = folded = true; draw('top'); const n = EXTRAS.filter((s) => !at[s.id]).length; ui.say(`You can send invoices now.${n ? ` ${n} optional ${n === 1 ? 'step is' : 'steps are'} listed below.` : ''}`); }
+    else { draw('n-' + id); ui.say(isMust && now ? `Done. ${words[now]} left before you can send invoices.` : `${EXTRAS.find((s) => s.id === id)?.name ?? 'Saved'}: done.`); }
   }
   $('#page').onclick = (e) => {
     const b = e.target.closest('button'); if (!b) return;

@@ -4,7 +4,7 @@
 A bar on each page says who checked it and when. Old pages go back to their owner.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Support answers, prices, policies, health and safety: anything people act on without asking again
 - Avoid when: The wiki holds notes, plans and minutes. Nobody checks those, and everything turns red
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. Left column, 372 px: three tabs with numbers: All, For you to check, Out of date
 3. Rows with a mark, the title, and one line: "Checked 18 December by Priya", "Check by 2 January 2027", "No owner, checked 6 May"
 4. Page: title, one line, Edit and Something wrong?
-5. Trust bar under the title: mark, one bold line with date and name, one line with the next date, and the button that fits
+5. Trust bar under the title: mark, one bold line with date and name, one line with the next date, and the button that fits. It is gone while you edit
 6. The text, short
 7. "Earlier checks": the last three, with name and date
 
@@ -93,3 +93,12 @@ First the list with its three tabs, then the page over the full width with a way
 - [Wiki page with page tree](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md): All pages in a folding tree at the left, the open page beside it.
 - [What changed since you last read](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/changes-since-last-read.md): Only the lines that changed in pages you know, old crossed out and new marked.
 - [Approvals](https://mj1618.github.io/handfeel-ui-library/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
+
+## Tested by agents, not by people
+
+- Feel: You trust the page before you read it, and clearing your own queue has a good rhythm.
+- Reached 8 of 10 goals, 1.5 presses on average, ease 5.6 of 7
+- Easy: Name and date above the text; Still right opens the next page, and a double press checks only one; Pages without an owner are in one tab
+- Hard: A flat list of 37 is long already, there is no way to browse by topic; Still right can be pressed without reading; Nothing says what changed
+- Still open: With hundreds of pages the first tab needs a filter or topics
+- Verdict: ship

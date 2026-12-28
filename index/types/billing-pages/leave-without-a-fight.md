@@ -18,7 +18,7 @@ Rebuild it with the product's own components.
 
 1. Title "Cancel your Pro plan", then what is paid and until when
 2. Two equal choices: cancel on the last paid day, or pause for 1, 2 or 3 months
-3. "What changes on 9 January": four lines with this account’s own numbers, members, projects, automations, invoices
+3. "What changes on 9 January": four lines with this account’s own numbers, members, projects, automations, invoices. The last one links to the billing page
 4. "Take your work with you" with one export button
 5. Right: amounts by date, one button that names the act and the date, and "Keep Pro"
 
@@ -41,6 +41,8 @@ Rebuild it with the product's own components.
 - Changing the choice changes the list, the amounts and the button at once. Nothing happens before the button
 - At most one other offer, on the same page. No second page, no typing "CANCEL"
 - One email confirms it, with the date
+- Another reason can be picked without losing the sentence already typed
+- Taken back, the page names the next payment of that plan: $48.00 on 9 January, or $480.00 on 9 September 2027 for a yearly one
 
 ## States
 
@@ -93,5 +95,4 @@ One column: choices, what changes, amounts with both buttons, export last.
 - Reached 4 of 10 goals, 0.2 presses on average, ease 2.7 of 7
 - Easy: One press, no survey before it; End date and the fate of projects, automations and invoices in one short list; It can be taken back from the result page
 - Hard: On a phone the amounts and the button are on the second screen
-- Still open: The line about invoices does not link to them
 - Verdict: ship

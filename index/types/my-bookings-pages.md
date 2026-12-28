@@ -3,60 +3,60 @@
 
 See what I have booked, get there, and change it if I must.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 57 of 100, which is how likely a normal product needs this. Also called: my appointments, reservations page, my reservations, my trips, itinerary page, trip planner, my tickets, manage booking, manage my booking, upcoming appointments, my schedule, boarding pass page.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If people have several bookings, and you build only one page: **Upcoming and past list** (`upcoming-and-past-list`). It answers every question acceptably: what is next, what was, what was cancelled, and it holds two or two hundred.
-- If most have one or two ahead and open the page to check a time or address: **Next booking first** (`next-booking-first`). Hour, place, what to bring and the cost of changing are readable without a press. On the day the ticket is there too.
-- If people book as guests, without an account: **Find one booking by its number** (`find-by-reference`). Number and last name are in the mail they already have. Offer it on the sign-in page even if you have accounts.
+- If people have several bookings, and you build only one page: **Upcoming and past list** (`upcoming-and-past-list`). Next, past and cancelled in one place, with search. No goal took more than 4 presses, and it stays the same with two hundred bookings.
+- If most have one or two ahead and open the page to check a time or address: **Next booking first** (`next-booking-first`). Time, place, what to bring and the cost of changing are readable without a press. What needs an answer comes right after it.
+- If people book as guests, without an account: **Find one booking by its number** (`find-by-reference`). Number and last name are in the mail they already have. Without the number it is slow, so also offer to mail the list.
 - If several bookings make one journey and depend on each other: **Trip itinerary by day** (`trip-itinerary-by-day`). It alone shows the way between two things, the free hours, and what a delay does to the rest.
 - If something is scanned or shown at a door: **Ticket wallet** (`ticket-wallet`). The code is up at once, person after person, without a signal. Add it to one of the pages above, it does not replace them.
-- If people come several times a week: classes, lessons, courts: **Bookings on a calendar** (`bookings-calendar`). Rhythm, free days and overlaps are seen, not read. Keep a list as the second view.
+- If people come several times a week: classes, lessons, courts: **Bookings on a calendar** (`bookings-calendar`). Free days and overlaps are seen, not read. Far-off bookings are slow to reach, so keep a list as the second view.
 
 ## Compare
 
 | Option | First thing you see | Ready at the door | Change or cancel | Seeing overlaps and gaps | Finding an old booking | Best number of bookings |
 |---|---|---|---|---|---|---|
-| Upcoming and past list | Rows, soonest on top | One press | More menu, then cost | Overlaps named, gaps not | Best: tab and search | 3 to 200 |
-| Next booking first | Next hour and place, large | One press, none that day | Best: on the page, with cost | Overlaps named, gaps not | Fair: open the past list | 1 to 10 |
-| Find one booking by its number | A form, then one booking | One press | Best: on the page, with cost | None: one booking only | Only with its number | 1 |
+| Upcoming and past list | Rows, soonest on top | One press | Good: row or More, then cost | Overlaps named, gaps not | Best: tab and search | 3 to 200 |
+| Next booking first | Next hour and place, large | One press, none that day | Best for the next, with cost | Overlaps named, gaps not | Fair: open the past list | 1 to 10 |
+| Find one booking by its number | A form, then one booking | One press | Best once found, with cost | Not without the other booking | Only with its number | 1 |
 | Trip itinerary by day | The first day by hour | One press | Open the booking first | Best: ways, free time, delays | Weak: plain list | 4 to 20 in one trip |
-| Ticket wallet | The code | Best: no press | Open the booking first | Only on that ticket | Weak: folded away | 1 to 10 |
-| Bookings on a calendar | Five weeks, one day open | One press after the day | Open the booking first | Good: free days, no hours | Fair: go back by weeks | Several a week |
+| Ticket wallet | The code | Best: no press | Slower: details come first | Only on that ticket | Weak: folded away | 1 to 10 |
+| Bookings on a calendar | Five weeks, one day open | One press after the day | Slower: day, then booking | Good: free days, no hours | Fair: go back by weeks | Several a week |
 
 ## Options
 
 ### 1. Upcoming and past list (`upcoming-and-past-list`)
 
-Tabs for coming up, past and cancelled. One row per booking, grouped by date. Best for: Any product where people have several bookings: travel, clinics, studios, rentals, classes. Avoid when: Nearly everybody has one booking at a time. Then tabs and search surround a single row.
+Tabs for coming up, past and cancelled. One row per booking, grouped by date. Best for: Any product where people have several bookings: travel, clinics, studios, rentals, classes. Avoid when: Nearly everybody has one booking at a time. Then tabs and search surround a single row. In the test: Plain and dependable: every question has an obvious first press, none has a spectacular answer.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/upcoming-and-past-list.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/upcoming-and-past-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/upcoming-and-past-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/upcoming-and-past-list.html)
 
 ### 2. Next booking first (`next-booking-first`)
 
-The next booking fills the top with time, place and buttons. Later ones are short rows. Best for: Clinics, salons, lessons, home services and trips: people open the page to check one time or address. Avoid when: People have ten bookings a week, or come mostly to look for old ones.
+The next booking fills the top with time, place and buttons. Later ones are short rows. Best for: Clinics, salons, lessons, home services and trips: people open the page to check one time or address. Avoid when: People have ten bookings a week, or come mostly to look for old ones. In the test: The answer is there before you look for it; everything after the first booking is a scroll away.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/next-booking-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/next-booking-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/next-booking-first.html)
 
 ### 3. Find one booking by its number (`find-by-reference`)
 
-No account: type the booking number and last name, and that one booking opens. Best for: Trains, hotels, restaurants, parcels of travel and events that people book as guests. Avoid when: Customers come every week and sign in anyway, or a booking shows health details.
+No account: type the booking number and last name, and that one booking opens. Best for: Trains, hotels, restaurants, parcels of travel and events that people book as guests. Avoid when: Customers come every week and sign in anyway, or a booking shows health details. In the test: Excellent with the number in hand, tedious without it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/find-by-reference.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/find-by-reference.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/find-by-reference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/find-by-reference.html)
 
 ### 4. Trip itinerary by day (`trip-itinerary-by-day`)
 
-One trip, day by day and hour by hour, with the ways between and the free time. Best for: Travel, events and site visits with several bookings that depend on each other. Avoid when: Bookings have nothing to do with each other, or most people have just one.
+One trip, day by day and hour by hour, with the ways between and the free time. Best for: Travel, events and site visits with several bookings that depend on each other. Avoid when: Bookings have nothing to do with each other, or most people have just one. In the test: Reads like a plan somebody made for you, and is the only one that shows whether a new time really works.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/trip-itinerary-by-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/trip-itinerary-by-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/trip-itinerary-by-day.html)
 
 ### 5. Ticket wallet (`ticket-wallet`)
 
-Each booking is a ticket with a large code, one per person, ready to scan. Best for: Trains, events, museums, cinemas and gyms: anything that is scanned at a door. Avoid when: Nothing is checked at the door, such as salons, clinics and home visits.
+Each booking is a ticket with a large code, one per person, ready to scan. Best for: Trains, events, museums, cinemas and gyms: anything that is scanned at a door. Avoid when: Nothing is checked at the door, such as salons, clinics and home visits. In the test: At the gate nothing is faster. For anything else you go through the ticket to get to the booking.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/ticket-wallet.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/ticket-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/ticket-wallet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/ticket-wallet.html)
 
 ### 6. Bookings on a calendar (`bookings-calendar`)
 
-Five weeks as a calendar with your bookings in it. Press a day to see them beside it. Best for: Classes, lessons, courts, desks and care visits: several bookings a week, many of them alike. Avoid when: People have two or three bookings a year. The grid is then almost empty.
+Five weeks as a calendar with your bookings in it. Press a day to see them beside it. Best for: Classes, lessons, courts, desks and care visits: several bookings a week, many of them alike. Avoid when: People have two or three bookings a year. The grid is then almost empty. In the test: You see the shape of the weeks at once, then press a day for every detail.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/bookings-calendar.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/bookings-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/bookings-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/bookings-calendar.html)
 
 ## Pitfalls
@@ -72,6 +72,35 @@ Five weeks as a calendar with your bookings in it. Press a day to see them besid
 - A cancelled booking that vanishes. People want to see that the money is on its way.
 - A bill that arrives later, such as tolls or damage, hidden among finished bookings.
 - A booking for somebody else that looks like your own.
+- Offering a new time that no longer leaves room to walk from the booking before. Compare the hour to be there, not only the start.
+- A moved booking that loses its "be there by" hour. Work it out again from the new time.
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One page for people with several bookings: **Upcoming and past list**. No goal took more than 4 presses, and it is the only one with search over past and cancelled ones.
+- Best for People who open the page to check the next time and place: **Next booking first**. Place, hour to be there and what to bring took 0 presses, the way there 1. Fewest presses over all five goals: 13, against 14 for the list.
+- Best for Showing a code at a gate or door: **Ticket wallet**. Ivy's code took 1 press; every other page needed 2. Changing a booking took 5, against 4 in the list.
+- Best for Journeys whose parts depend on each other: **Trip itinerary by day**. After the boat was moved, only this page showed the walk from lunch and the hour to be there next to each other.
+- Best for Guests without an account: **Find one booking by its number**. With the number, the way there took 1 press and changing is on the page. Without it, other bookings took 5 or 6 presses and an email.
+- Best for Several bookings every week: **Bookings on a calendar**. The clash was marked before any press and solved in 4. A stay two months off took 5, so it needs a list beside it.
+
+Goals:
+1. Where do I have to be first, by when, and what is the way there?
+2. We are at the gate: get Ivy's pass up so it can be scanned.
+3. The science visit on Wednesday is too early for us. Put it later the same day.
+4. We are not going to stay in Sydney in February after all. Drop it and tell me what I get refunded.
+5. Hard: two things collide on New Year's Eve. Sort it out so that we can do both.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Upcoming and past list | 5/5 | 2.8 | 5/5 | 6 | 5/5 | 2.8 | 5/5 | 5.6 | 0 |
+| Next booking first | 5/5 | 2.6 | 5/5 | 6 | 5/5 | 2.6 | 5/5 | 5.6 | 0 |
+| Find one booking by its number | 5/5 | 4 | 5/5 | 4.4 | 5/5 | 4 | 5/5 | 4.2 | 0 |
+| Trip itinerary by day | 5/5 | 3.2 | 5/5 | 6.2 | 5/5 | 3.2 | 5/5 | 5.8 | 0 |
+| Ticket wallet | 5/5 | 3.2 | 5/5 | 5.2 | 5/5 | 3.2 | 5/5 | 5 | 0 |
+| Bookings on a calendar | 5/5 | 3.6 | 5/5 | 5.2 | 5/5 | 3.6 | 5/5 | 5 | 0 |
 
 ## Often used with it
 

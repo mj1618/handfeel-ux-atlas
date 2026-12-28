@@ -4,7 +4,7 @@
 Only the lines that changed in pages you know, old crossed out and new marked.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 A new idea of this library, not seen in a product yet. People read a rule once, then work from memory. When it changes they hear "Priya edited a page", or nothing. Here the changed lines are the front page, across every page you have read, measured from your own last visit. Closest: MediaWiki watchlists list changed pages, Smartsheet marks changes in one sheet since your last view, Confluence compares two versions you pick. It could fail when pages are rewritten whole, when small edits drown the real one, or when people press Got it unread.
 
@@ -47,6 +47,7 @@ A new idea of this library, not seen in a product yet. People read a rule once, 
 - Got it is private. It is not a signature. Where the law wants one, ask for it separately
 - Pages you marked stay on the screen, in grey, until your next visit
 - Opening a changed page does not mark it as read. Only Got it does
+- While you edit the page the bar and the marks are gone. Your own save counts as reading it, so the page leaves the list
 
 ## States
 
@@ -96,3 +97,12 @@ The same column over the full width: it is the best of all the layouts on a phon
 - [While you were away summary](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres/since-you-were-here.md) in Notification centres: After days away, a few sentences say what changed and what needs you.
 - [Change history and audit logs](https://mj1618.github.io/handfeel-ui-library/index/types/change-history.md): Find out who changed what and when, see the old value, and put it back if needed.
 - [Verified pages with owners](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md): A bar on each page says who checked it and when. Old pages go back to their owner.
+
+## Tested by agents, not by people
+
+- Feel: A minute of reading and you are up to date. Old and new beside each other correct the habit.
+- Reached 10 of 10 goals, 1.4 presses on average, ease 6 of 7
+- Easy: The change is on the screen before any press; Got it moves nothing and can be undone, a double press marks only one; The same column works on a phone
+- Hard: A page that did not change is only in search or a folded topic; Of no use to somebody who has read nothing yet
+- Still open: Works as an addition: it needs one of the other layouts, or good search, for finding pages
+- Verdict: ship-with-caveats

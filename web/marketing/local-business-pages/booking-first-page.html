@@ -150,7 +150,7 @@
   /* a range of times in the room of one: 45 to 75 min, 2½ to 3½ h */
   const hrs = (m) => (Math.floor(m / 60) || '') + ['', '¼', '½', '¾'][m % 60 / 15], minsShort = (s) => { const [a, b] = [s.mins[0], s.mins.at(-1)]; return s.quote ? '' : a === b ? long(a) : b < 90 ? `${a} to ${b} min` : `${hrs(a)} to ${hrs(b)} h`; };
   const WAIT = { n: 25, t: 10 }, LAST = 45; /* minutes for a walk-in now; minutes before closing after which nobody new can join */
-  const walkIn = () => { const l = ['t', 'n'].filter((i) => { const h = !SHOPS[i].shut && hoursOn(SHOPS[i], Clock.day); return h && Clock.mins >= h[0] && Clock.mins < h[1] - LAST; }); return l.length && ui.state !== 'not-live' ? ` Right now the wait is about ${l.map((i) => `${WAIT[i]} minutes in ${SHOPS[i].name}`).join(' and ')}.` : ''; };
+  const walkIn = (shop) => { const h = !shop.shut && hoursOn(shop, Clock.day); return h && Clock.mins >= h[0] && Clock.mins < h[1] - LAST && ui.state !== 'not-live' ? `Walk-in for a cut: about ${WAIT[shop.id]} minutes’ wait` : ''; };
 
   /* ---- Open or closed, worked out from the week and the days that differ ---- */
   const hoursOn = (shop, d) => iso(d) in shop.differ ? shop.differ[iso(d)] : shop.week[d.getDay()];
@@ -270,9 +270,9 @@
   const workHtml = (n = 4) => sec('work', 'Our work', `<div class="works is-strip" ${n > 1 ? 'tabindex="0" role="group" aria-label="Pictures of our work"' : ''}>${WORK.slice(0, n).map(workFig).join('')}</div>`);
   const teamHtml = () => sec('team', 'Who cuts your hair', `<div class="crew">${TEAM.map((p) => `<figure><div class="shot">${p.pic()}</div><figcaption><b>${p.name}</b><span>${p.role}</span></figcaption></figure>`).join('')}</div>`);
   const saidHtml = () => sec('said', '4.8 out of 5, from 212 reviews', `<div class="said">${SAID.map(([q, w]) => `<figure><blockquote>“${q}”</blockquote><figcaption>${w}</figcaption></figure>`).join('')}</div>`);
-  const KNOW = [['First colour with us', 'Come in for a free 5-minute skin test at least 2 days before.'], ['Changing or cancelling', 'Free until 24 hours before. After that we charge half.'], ['Paying', 'By card, phone or cash, after the visit. No deposit, except for weddings.'], ['Without an appointment', 'Walk in for a cut at both salons.NOW Colour needs a booking.']];
-  const knowHtml = () => sec('know', 'Good to know', `<div class="know">${KNOW.map(([h, t]) => `<div><h3>${h}</h3><p>${t.replace('NOW', walkIn())}</p></div>`).join('')}</div>`);
-  const placeHtml = (s) => `<div class="place"><div><h3>${s.name}</h3><p>${nowHtml(s)}</p></div><p>${s.street}, ${s.town}<br><span class="ui-muted">${s.find}. ${s.travel} ${s.access}</span></p>${weekTable(s)}<div class="acts">${goBtn(s)}${callLink(s)}</div></div>`;
+  const KNOW = [['First colour with us', 'Come in for a free 5-minute skin test at least 2 days before.'], ['Changing or cancelling', 'Free until 24 hours before. After that we charge half.'], ['Paying', 'By card, phone or cash, after the visit. No deposit, except for weddings.'], ['Without an appointment', 'Walk in for a cut at both salons. Colour needs a booking.']];
+  const knowHtml = () => sec('know', 'Good to know', `<div class="know">${KNOW.map(([h, t]) => `<div><h3>${h}</h3><p>${t}</p></div>`).join('')}</div>`);
+  const placeHtml = (s) => `<div class="place"><div><h3>${s.name}</h3><p>${nowHtml(s)}</p></div><p>${s.street}, ${s.town}<br><span class="ui-muted">${s.find}. ${s.travel} ${s.access}</span></p>${walkIn(s) ? `<p>${walkIn(s)}</p>` : ''}${weekTable(s)}<div class="acts">${goBtn(s)}${callLink(s)}</div></div>`;
   const visitHtml = () => sec('visit', 'Visit us', `<div class="places">${Object.values(SHOPS).map(placeHtml).join('')}</div>`);
   const footHtml = () => `<footer class="foot"><div class="wrap"><a class="brand" href="#main">${MARK}Fernleigh Hair</a><span>Cuts and colour in Northcote and Thornbury</span><a href="mailto:hello@fernleighhair.example">hello@fernleighhair.example</a></div></footer>`;
   const thumbBar = (html) => { document.body.classList.add('has-thumb'); return `<div class="thumb">${html}</div>`; };
@@ -413,7 +413,7 @@
     const list = days().map((d) => [d, free(d)]), none = c.who && from === 0 && !Array.from({ length: 7 }, (_, i) => free(D.addDays(Clock.day, i))).some((f) => f.times.length), cap = all ? 99 : 6;
     $('#cal-h').textContent = none ? 'Free times' : `Free times with ${c.who ? whoName(c.who) : 'anyone'}`;
     $('#cols').innerHTML = none ? noneHtml() : list.map(([d, f]) => `<div class="col"><h3>${apart(d) === 0 ? 'Today' : apart(d) === 1 ? 'Tomorrow' : DAY[d.getDay()]}<small>${d.getDate()} ${MON[d.getMonth()]}</small></h3>${f.times.length ? `<ul>${f.times.slice(0, cap).map((x) => `<li>${btn(d, x)}</li>`).join('')}</ul>` : `<p>${why(f)}</p>`}</div>`).join('');
-    const more = none ? 0 : list.reduce((n, [, f]) => n + Math.max(0, f.times.length - 6), 0); $('#more').hidden = !more; $('#more').textContent = all ? 'Show fewer times' : `Show ${more} later times`;
+    const more = none ? 0 : list.reduce((n, [, f]) => n + Math.max(0, f.times.length - 6), 0); $('#more').hidden = !more; $('#more').textContent = all ? 'Show fewer times' : `Show ${more} later time${more > 1 ? 's' : ''}`;
     $('[data-turn="-1"]').disabled = !from; $$('.cal__head [data-turn]').forEach((b) => b.hidden = !!none);
     /* phone: seven days in a row, and the times of one */
     if (!shown || !free(shown).times.length) { const k = Array.from({ length: 7 }, (_, i) => D.addDays(Clock.day, Math.floor(from / 7) * 7 + i)).find((d) => free(d).times.length); shown = k || null; }

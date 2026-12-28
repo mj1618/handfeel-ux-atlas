@@ -84,6 +84,7 @@ The switch takes the full width with two equal halves, the address line goes und
 
 ## Also consider
 
+- [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 - [Inbox pages](https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.md): See what is new, read it, and answer or put away each message without losing your place.
 - [Auto-growing chat input](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/line-that-grows.md): One line that grows as you type. Enter sends, Shift+Enter starts a new line.
 - [Saved replies](https://mj1618.github.io/handfeel-ui-library/index/types/message-composers/ready-texts.md): Type / to put in a ready answer, with the name, order and date already filled in.

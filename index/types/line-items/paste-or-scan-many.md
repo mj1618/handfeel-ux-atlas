@@ -94,9 +94,9 @@ The box is short and the result stands under it. In a real product put scanning 
 
 ## Tested by agents, not by people
 
-- Feel: Impressive for a list you already have, and slightly in the way for a single line.
-- Reached 10 of 10 goals, 3.8 presses on average, ease 5.8 of 7
-- Easy: Ten codes with one mistake took 4 presses at both widths; Each doubtful row shows its text, the reason and the likely item; Undo takes the whole batch back and returns the list to the box
-- Hard: Adding a single line needs a scroll past the panel; Useless when the customer writes descriptions instead of codes
-- Still open: Scanning was tested by typing codes, not with a scanner or a camera.
+- Feel: Impressive for a list with codes or exact names, and slightly in the way for a single line.
+- Reached 8 of 10 goals, 5.2 presses on average, ease 4.8 of 7
+- Easy: Forty rows took 3 presses at both widths; It says how many rows raise a line that is there already, before anything is added; Changed lines carry “was 12” or “new”
+- Hard: Prices in the list are not used; Rows with spaces between name, quantity and price are misread and come back one by one; Adding a single line needs a scroll past the panel
+- Still open: Scanning was tested by typing codes, not with a scanner or a camera.; After the dialog is closed on a long quote, the focus can stand behind the bottom bar.
 - Verdict: ship

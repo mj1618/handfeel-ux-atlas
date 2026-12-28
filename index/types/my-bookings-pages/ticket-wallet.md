@@ -4,12 +4,12 @@
 Each booking is a ticket with a large code, one per person, ready to scan.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Trains, events, museums, cinemas and gyms: anything that is scanned at a door
 - Avoid when: Nothing is checked at the door, such as salons, clinics and home visits
 - Gains: The code is on the screen as soon as the page opens; Next person with one press or swipe; Works without a signal; Door codes and names for tables sit in the same place
-- Costs: Built for five minutes at the door, poor for planning; Changing and cancelling are one step further away; Overlaps show only on the ticket concerned; On a desktop computer the code is of little use
+- Costs: Built for five minutes at the door, poor for planning; Changing and cancelling are one press further away than in a list; Overlaps show only on the ticket concerned; On a desktop computer the code is of little use
 - Seen in: Google Wallet, Apple Wallet
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/ticket-wallet.html (add `?state=used`, `?state=no-signal`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/ticket-wallet.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/ticket-wallet-phone.jpg)
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Without a signal the tickets stay. Changing, cancelling and paying step aside, and one sentence says why.
 - A change makes new codes. The old ones stop working, and the dialog says so before.
 - A cancelled or used ticket keeps its place but has no code.
+- After a move the hour to be there and the second time zone are worked out again from the new time.
 
 ## States
 
@@ -87,3 +88,12 @@ The open ticket is the page, the others follow under it. A press on one brings i
 - [Next booking first](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/next-booking-first.md): The next booking fills the top with time, place and buttons. Later ones are short rows.
 - [Confirmation with ticket or download](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/confirmation-with-ticket.md) in Order confirmation and thank-you pages: Your tickets with their codes, or your download, are right on the page.
 - [Event details with ticket box](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/event-details-with-ticket-box.md) in Event pages: Read about the event on the left; date, price and button stay in a box on the right.
+
+## Tested by agents, not by people
+
+- Feel: At the gate nothing is faster. For anything else you go through the ticket to get to the booking.
+- Reached 10 of 10 goals, 3.2 presses on average, ease 5.1 of 7
+- Easy: The code is up when the page opens; Full screen, arrows, names and Escape all worked by keyboard; Works in the state without a signal
+- Hard: Changing took 5 presses against 4 in the list; No overview of a day
+- Still open: Brightness and staying awake are described but cannot be seen in a demo
+- Verdict: ship

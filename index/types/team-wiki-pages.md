@@ -3,18 +3,18 @@
 
 Find how we do things here, see whether it is still right, and correct it when it is not.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 6 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: knowledge base, internal docs, intranet, handbook, company wiki, internal wiki, employee handbook, knowledge management, SOP library, standard operating procedures, team documentation, wiki layout.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If a team writes and reorganises the pages together, or you are not sure: **Wiki page with page tree** (`wiki-page-with-page-tree`). Everybody knows it, a new page gets a place at once, and the other layouts can be added to it later.
-- If most people only read, and come a few times a month or are new: **Wiki home by topic** (`handbook-home-by-topic`). They do not know the tree. Eight topics and a search field ask nothing of them.
-- If acting on an old page costs money or hurts somebody: prices, rules, health, support answers: **Verified pages with owners** (`verified-knowledge-pages`). It shows who checked the page and when, before the first line is read, and it brings old pages back to their owner.
-- If people come with a question and the pages are in good order: **Ask the wiki, with sources** (`ask-the-wiki-page`). It joins lines from several pages and shows them. With untidy pages it repeats the mistakes, so tidy first.
-- If you have many pages of the same kind, or somebody must manage them all: **Wiki pages as a database table** (`pages-as-a-database`). Only here can you filter by owner and state and change twenty pages in one go.
-- If the same people follow the same rules every day, and the rules change: **What changed since you last read** (`changes-since-last-read`). Nobody reads a page again that they already know. This shows the two lines that are different.
+- If a team writes and reorganises the pages together, or you are not sure: **Wiki page with page tree** (`wiki-page-with-page-tree`). Everybody knows it, a new page gets a place at once, and a mark in the tree shows pages nobody looks after.
+- If most people only read, and come a few times a month or are new: **Wiki home by topic** (`handbook-home-by-topic`). The most-read pages were one press away, and nobody has to know a tree first. Keep the search forgiving.
+- If acting on an old page costs money or hurts somebody: prices, rules, health, support answers: **Verified pages with owners** (`verified-knowledge-pages`). The name and date stand above the first line, and pages of somebody who left were found and taken over in two presses.
+- If people come with a question and the pages are in good order: **Ask the wiki, with sources** (`ask-the-wiki-page`). A question in your own words opened the page at the right line. It cannot say what changed or who owns what.
+- If you have many pages of the same kind, or somebody must manage them all: **Wiki pages as a database table** (`pages-as-a-database`). Only here did one pass hand over all pages of somebody who left, in five presses.
+- If the same people follow the same rules every day, and the rules change: **What changed since you last read** (`changes-since-last-read`). The only one that showed what is different since the last visit, without a press. Add it to one of the others.
 
 ## Compare
 
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Wiki page with page tree (`wiki-page-with-page-tree`)
 
-All pages in a folding tree at the left, the open page beside it. Best for: Teams of 5 to 100 people who write the pages themselves and open them every week. Avoid when: Most people read a page twice a year: a tree somebody else made tells them little.
+All pages in a folding tree at the left, the open page beside it. Best for: Teams of 5 to 100 people who write the pages themselves and open them every week. Avoid when: Most people read a page twice a year: a tree somebody else made tells them little. In the test: Familiar at once. You always see where you are and what stands beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/wiki-page-with-page-tree.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/wiki-page-with-page-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/wiki-page-with-page-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/wiki-page-with-page-tree.html)
 
 ### 2. Wiki home by topic (`handbook-home-by-topic`)
 
-A front page with one search field and eight topics, each with its most-read pages. Best for: Companies of 50 people and more, where most only read, and everybody's first weeks. Avoid when: There are fewer than about 25 pages, or a team works in the wiki all day and wants its tree.
+A front page with one search field and eight topics, each with its most-read pages. Best for: Companies of 50 people and more, where most only read, and everybody's first weeks. Avoid when: There are fewer than about 25 pages, or a team works in the wiki all day and wants its tree. In the test: Calm and obvious. It answers "where do I start" better than any other option here.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/handbook-home-by-topic.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/handbook-home-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/handbook-home-by-topic-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/handbook-home-by-topic.html)
 
 ### 3. Verified pages with owners (`verified-knowledge-pages`)
 
-A bar on each page says who checked it and when. Old pages go back to their owner. Best for: Support answers, prices, policies, health and safety: anything people act on without asking again. Avoid when: The wiki holds notes, plans and minutes. Nobody checks those, and everything turns red.
+A bar on each page says who checked it and when. Old pages go back to their owner. Best for: Support answers, prices, policies, health and safety: anything people act on without asking again. Avoid when: The wiki holds notes, plans and minutes. Nobody checks those, and everything turns red. In the test: You trust the page before you read it, and clearing your own queue has a good rhythm.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/verified-knowledge-pages.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/verified-knowledge-pages.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/verified-knowledge-pages-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/verified-knowledge-pages.html)
 
 ### 4. Ask the wiki, with sources (`ask-the-wiki-page`)
 
-Ask a question. The answer is on the left, the page it comes from is marked on the right. Best for: Hundreds of pages, people in a hurry, and questions whose answer is spread over two or three pages. Avoid when: Pages are old or contradict each other, or a wrong answer would be dangerous and nobody reads the source.
+Ask a question. The answer is on the left, the page it comes from is marked on the right. Best for: Hundreds of pages, people in a hurry, and questions whose answer is spread over two or three pages. Avoid when: Pages are old or contradict each other, or a wrong answer would be dangerous and nobody reads the source. In the test: The shortest way from a question to a rule, and the marked line makes it believable.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/ask-the-wiki-page.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/ask-the-wiki-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/ask-the-wiki-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/ask-the-wiki-page.html)
 
 ### 5. Wiki pages as a database table (`pages-as-a-database`)
 
-Every page is a row with kind, topic, owner and state. Show them as a table or a board. Best for: Many pages of the same kind, such as procedures or policies, and the person who keeps them in order. Avoid when: People come to read. A table with 300 rows is the least friendly front door there is.
+Every page is a row with kind, topic, owner and state. Show them as a table or a board. Best for: Many pages of the same kind, such as procedures or policies, and the person who keeps them in order. Avoid when: People come to read. A table with 300 rows is the least friendly front door there is. In the test: A good workbench for the person who looks after the wiki, a cold welcome for a reader.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/pages-as-a-database.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/pages-as-a-database.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/pages-as-a-database-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/pages-as-a-database.html)
 
 ### 6. What changed since you last read (`changes-since-last-read`)
 
-New idea, not seen in a product yet. Only the lines that changed in pages you know, old crossed out and new marked. Best for: Staff who follow the same rules every day: support, shops, warehouses, clinics, branches. Avoid when: People read a page once and never again, or pages are rewritten every week and everything is marked.
+New idea, not seen in a product yet. Only the lines that changed in pages you know, old crossed out and new marked. Best for: Staff who follow the same rules every day: support, shops, warehouses, clinics, branches. Avoid when: People read a page once and never again, or pages are rewritten every week and everything is marked. In the test: A minute of reading and you are up to date. Old and new beside each other correct the habit.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages/changes-since-last-read.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/changes-since-last-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/previews/changes-since-last-read-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/files-content/team-wiki-pages/changes-since-last-read.html)
 
 ## Pitfalls
@@ -64,12 +64,39 @@ New idea, not seen in a product yet. Only the lines that changed in pages you kn
 - The same thing on two pages. While somebody types the title of a new page, show the page that already exists.
 - Pages whose owner left. Give the pages of a topic to its keeper on the day somebody leaves, and show "No owner" until a person takes them.
 - "Last edited" taken for "still right". A typo fixed yesterday says nothing about the rule. Keep a separate date for the last check.
-- Search that looks at titles only. People remember a word from the text, or a word the page does not use: add synonyms such as holiday for leave.
+- Search that looks at titles only, or needs every word. People type a question or a word the page does not use: drop the small words, add synonyms such as holiday for leave, and show the closest pages instead of nothing.
 - Editing behind a request or a second screen. People who spot a mistake have ten seconds: let them change it in place and tell the owner afterwards.
 - Hiding that a page is private. A dead link looks like a bug. Say who can open it and offer to ask.
 - Moving a page and breaking its links. Links go to the page, not to its place.
 - Five spaces, ten levels and three pages in each. Start flat. Add a level when a list passes about twelve.
 - A front page full of news, birthdays and pictures. People came for one page, and have to look past everything else.
+
+## Test results
+
+agent-driven browser session (Chromium), same goals on every option, mouse at 1280 px and touch at 390 px, starting from the screen the option opens with. Presses count clicks, taps and Enter; typing and scrolling do not count. 0 presses means the answer was already on the screen. The numbers are for the final version., 2026-12-28. Tests were done by agents, not by people.
+
+- Best for A team that writes together, or when in doubt: **Wiki page with page tree**. Every goal but the last was reached in at most 3 presses, and correcting the open page took 3.
+- Best for Many readers who come seldom, and newcomers: **Wiki home by topic**. A common question was one press away at both widths (ease 7), without knowing any structure.
+- Best for Rules that must be right: prices, health, support answers: **Verified pages with owners**. Seeing whether it still holds scored 7 at both widths, and a page left behind was taken over in 2 presses, the fewest.
+- Best for People in a hurry with a question, and well-kept pages: **Ask the wiki, with sources**. A question in other words than the page got the right line at once (ease 7). It could not say who owned what or what had changed.
+- Best for The person who keeps the wiki in order: **Wiki pages as a database table**. All three pages of somebody who left got a new owner in 5 presses. The others do it page by page.
+- Best for Staff who follow the same rules every day: **What changed since you last read**. The only option that showed what is different since the last visit, with no press at all. The idea held up, as an addition to another layout.
+
+Goals:
+1. How late can a box still go out today?
+2. Is that still true, and who vouches for it?
+3. Purchases up to 90 days old count now, not 60. Put it straight.
+4. Hard: Daniel is gone. Find what was his and make one of them yours.
+5. I knew the rules for giving money back by heart in the autumn. What is different now?
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Wiki page with page tree | 4/5 | 1.4 | 4/5 | 5.2 | 4/5 | 1.6 | 4/5 | 5 | 0 |
+| Wiki home by topic | 4/5 | 1.8 | 4/5 | 5.2 | 4/5 | 1.8 | 4/5 | 5 | 0 |
+| Verified pages with owners | 4/5 | 1.2 | 4/5 | 5.8 | 4/5 | 1.8 | 4/5 | 5.4 | 0 |
+| Ask the wiki, with sources | 4/5 | 2.6 | 4/5 | 5 | 4/5 | 2.6 | 4/5 | 4.8 | 2 |
+| Wiki pages as a database table | 4/5 | 2.2 | 4/5 | 5 | 4/5 | 2 | 4/5 | 4.4 | 0 |
+| What changed since you last read | 5/5 | 1.4 | 5/5 | 6 | 5/5 | 1.4 | 5/5 | 6 | 0 |
 
 ## Often used with it
 

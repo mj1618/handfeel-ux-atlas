@@ -115,6 +115,6 @@ Goals:
 
 ## Often used with it
 
-[Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md)
+[Notification centres](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md), [Bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [Empty states](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [Lists and feeds](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [Sidebars](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ui-library/index/types/support-inboxes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=mail-inbox. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/mail-inbox.json

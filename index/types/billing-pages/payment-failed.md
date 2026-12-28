@@ -40,7 +40,7 @@ Rebuild it with the product's own components.
 - Not enough money: tried again after 3, 10 and 21 days. Expired, lost or closed: not tried again, and the page says so
 - Access: full until the end of the paid period, then read only and export, then deletion after three more months with two emails
 - The tick for future payments is on by default and can be seen before paying
-- Double presses are ignored while a payment runs, and the choices are locked
+- While a payment runs the whole box is locked: no second press, no other choice
 - The date of the next payment does not move
 
 ## States
@@ -67,6 +67,7 @@ Title and reason, then the pay box, then the dates. The button is on the first s
 ## Accessibility
 
 - The refusal is an alert
+- After a refusal the focus is on the chosen card, one arrow key from another
 - After paying, focus goes to the new title
 - The dates are an ordered list with words, not only coloured dots
 - The bar is a status region, not an alert: it is not urgent this second
@@ -92,7 +93,7 @@ Title and reason, then the pay box, then the dates. The button is on the first s
 ## Tested by agents, not by people
 
 - Feel: Takes the fright away. The date until which all works is in bold, and the fix is one press beside it.
-- Reached 6 of 10 goals, 0.8 presses on average, ease 4.1 of 7
-- Easy: One press settles it with the other card; What happens on which day if nothing is done; A refused card says that nothing was charged and keeps what was typed
+- Reached 4 of 10 goals, 0.2 presses on average, ease 3 of 7
+- Easy: One press settles it with the other card; What happens on which day if nothing is done; A refused card says that nothing was charged
 - Hard: Six situations need their own words: refused, expired, read only, bank check, paid, member
 - Verdict: ship

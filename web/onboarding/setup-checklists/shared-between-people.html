@@ -22,10 +22,10 @@
   body { background: var(--surface); }
   .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4) var(--sp-6); align-items: start; }
   .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; } .top h1:focus { outline: 0; } .top p { margin: 4px 0 0; color: var(--text-muted); text-wrap: pretty; }
-  .sides { display: flex; gap: var(--sp-6); } .side { display: grid; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); }
+  .sides { display: flex; align-items: end; gap: var(--sp-6); } .side .ui-avatars > * + * { margin-left: 4px; } .side { display: grid; gap: 6px; font-size: var(--fs-13); color: var(--text-muted); }
   .grp { min-width: 0; } .grp__head { display: flex; align-items: baseline; gap: var(--sp-2); margin: 0 0 var(--sp-1); font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .grp__head:focus { outline: 0; } .grp__head span { font-weight: var(--fw-regular); font-size: var(--fs-14); color: var(--text-muted); }
   .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .row { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) 176px 112px 132px; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 8px; border-bottom: 1px solid var(--line); }
+  .row { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) 176px 104px 148px; align-items: center; gap: 0 var(--sp-3); min-height: 60px; padding: 8px; border-bottom: 1px solid var(--line); }
   .row:hover { background: var(--wash-1); }
   .row__open { padding: 0; border: 0; background: none; color: var(--text); font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .row__open::after { content: ""; position: absolute; inset: 0; } .row__open:focus-visible { outline: 0; } .row__open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); }
   .row small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .row.is-done .row__open, .row.is-locked .row__open { font-weight: var(--fw-regular); color: var(--text-muted); }
@@ -41,7 +41,7 @@
   @media (max-width: 760px) {
     .page { padding: var(--sp-5) var(--sp-4) var(--sp-10); } .top { grid-template-columns: minmax(0, 1fr); } .top h1 { font-size: 22px; line-height: 28px; }
     .row { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px var(--sp-3); min-height: 70px; padding: var(--sp-3) 0; align-items: start; align-content: start; } .row:hover { background: none; } .row > .mark { grid-row: 1 / 3; }
-    .row .ui-person { grid-column: 2; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); } .row__due { grid-column: 3; grid-row: 1; font-size: var(--fs-13); line-height: 20px; } .row__act { grid-column: 2 / -1; justify-self: start; margin-top: 8px; } .row__act.ui-btn { min-height: 44px; } .row small { display: none; } .row__act.ui-small { margin-top: 2px; } .row__act.ui-btn--ghost { margin: 0 0 -8px -12px; } .facts .ui-drop--sm { grid-auto-flow: row; justify-items: center; gap: 2px; }
+    .row .ui-person { grid-column: 2; grid-row: 2; font-size: var(--fs-13); color: var(--text-muted); } .row__due { grid-column: 3; grid-row: 1; font-size: var(--fs-13); line-height: 20px; } .row__act { grid-column: 2 / -1; justify-self: start; margin-top: 8px; } .row__act.ui-btn { min-height: 44px; } .row:is(.is-todo) small { display: none; } #invite { margin-left: auto; } .row__act.ui-small { margin-top: 2px; } .row__act.ui-btn--ghost { margin: 0 0 -8px -12px; } .facts .ui-drop--sm { grid-auto-flow: row; justify-items: center; gap: 2px; }
   }
 </style>
 </head>
@@ -51,6 +51,17 @@
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="t-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body facts" id="t-b"></div>
   <div class="ui-dialog__foot" id="t-f"></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="inv" data-ui-strict aria-labelledby="i-t">
+  <button class="ui-sheet__grip" type="button"></button>
+  <form id="iform" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="i-t">Invite a colleague</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body"><p style="margin:0 0 16px">They see this plan, and you can give them tasks.</p><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="i-name">Name</label><input class="ui-input" id="i-name" autocomplete="off" autofocus aria-describedby="i-name-e"><p class="ui-error" id="i-name-e" hidden><i data-ui-icon="alert sm"></i><span>Enter a name</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="i-mail">Email</label><input class="ui-input" id="i-mail" type="email" autocomplete="off" aria-describedby="i-mail-e"><p class="ui-error" id="i-mail-e" hidden><i data-ui-icon="alert sm"></i><span>Enter an email address, such as sam@brightwater.example</span></p></div>
+    </div></div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Send invitation</button></div>
+  </form>
 </dialog>
 <script>
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], E = ui.escape, I = ui.icon, D = ui.date;
@@ -67,7 +78,8 @@
     { id: 'accounts', name: 'Create accounts for the team', who: 'priya', due: '2026-12-18', done: '2026-12-18', about: 'Dana and Marcus can sign in.' },
     { id: 'list', name: 'Send the customer list', who: 'dana', due: '2026-12-30', act: 'Upload list', upload: true, about: 'A spreadsheet with one row for each customer: name, email and phone. Tomas imports it for you.', blocks: 'Import the customers', talk: [['priya', 'Mon 21 Dec', 'An export from your old system is fine. Do not tidy it up first, Tomas does that.']] },
     { id: 'design', name: 'Approve the invoice design', who: 'marcus', due: '2026-12-31', act: 'Approve design', row: 'See design', pic: true, about: 'Tomas has made a design with your logo. Say yes, or write what should change.', talk: [] },
-    { id: 'bank', name: 'Connect the bank account', who: 'dana', due: '2027-01-04', act: 'Mark as done', about: 'Your bank confirms it, usually in 1 business day. Do it before customers get their first invoice.', talk: [] },
+    { id: 'bank', name: 'Connect the bank account', who: 'dana', due: '2027-01-04', act: 'Connect account', connect: true, about: 'This is where your money arrives. Your bank confirms it, usually in 1 business day.', blocks: 'Turn on card payments', talk: [] },
+    { id: 'cards', name: 'Turn on card payments', who: 'dana', due: '2027-01-06', act: 'Turn on', needs: 'bank', about: 'Customers get a Pay now button on every invoice. Each payment costs 1.7% plus 30 cents.', talk: [] },
     { id: 'tax', name: 'Set up invoice numbers and tax', who: 'tomas', due: '2026-12-29', act: 'Mark as done', about: 'Numbers carry on from INV-2046 in your old system. 10% GST on every line.', talk: [] },
     { id: 'import', name: 'Import the customers', who: 'tomas', due: '2027-01-05', act: 'Mark as done', needs: 'list', about: 'Takes one day once the list is here.', talk: [] },
     { id: 'check', name: 'Check the imported customers', who: 'marcus', due: '2027-01-07', act: 'Mark as done', needs: 'import', about: 'Look at ten customers you know well.', talk: [] },
@@ -76,7 +88,7 @@
   const BASE = '2027-01-11';
   let me = 'dana', tasks = [], file = null, folded = true, reminded = new Set(), openId = null;
   const T = (id) => tasks.find((t) => t.id === id), side = (t) => WHO[t.who][3], mine = () => WHO[me][3];
-  const locked = (t) => !t.done && t.needs && !T(t.needs).done, late = (t) => !t.done && !locked(t) && !pushed(t) && day(t.due) < NOW;
+  const locked = (t) => !t.done && t.needs && !T(t.needs).done, asked = (t) => !t.done && !!t.sent, late = (t) => !t.done && !t.sent && !locked(t) && !pushed(t) && day(t.due) < NOW;
   const work = (d) => { while ([0, 6].includes(d.getDay())) d = D.addDays(d, 1); return d; };
   /* Going live moves by as many days as the slowest open task has slipped from the first plan */
   const slip = (list = tasks) => Math.max(0, ...list.filter((t) => !t.done).map((t) => Math.max(between(day(t.plan), day(t.due)), between(day(t.plan), NOW))), ...list.map((t) => t.slipped ?? 0));
@@ -85,23 +97,24 @@
   const due = (t) => t.done || !pushed(t) ? day(t.due) : work(D.addDays(day(t.due), pushed(t)));
   const live = (list) => work(D.addDays(day(BASE), slip(list)));
   const name = (w) => w === me ? 'You' : WHO[w][0], face = (w, s = 'sm') => `<span class="ui-avatar ui-avatar--${s} ui-avatar--${WHO[w][2]}" aria-hidden="true">${WHO[w][1]}</span>`;
+  const crew = (s) => Object.keys(WHO).filter((w) => WHO[w][3] === s).map((w) => `<span class="ui-avatar ui-avatar--sm ui-avatar--${WHO[w][2]}" role="img" aria-label="${WHO[w][0]}" title="${WHO[w][0]}">${WHO[w][1]}</span>`).join('');
   const dueText = (t) => t.done ? short(day(t.done)) : late(t) ? `${between(day(t.due), NOW)} ${between(day(t.due), NOW) === 1 ? 'day' : 'days'} late` : due(t) - NOW === 0 ? 'Today' : short(due(t));
 
   function row(t, first) {
-    const st = t.done ? 'done' : locked(t) ? 'locked' : 'todo', yours = side(t) === mine();
-    const act = t.done || locked(t) ? '' : t.who === me ? `<button class="ui-btn ${first ? 'ui-btn--primary' : ''} row__act" ${t.act === 'Mark as done' ? 'data-done' : 'data-open'}="${t.id}" aria-label="${t.row ?? t.act}: ${t.name}">${t.row ?? t.act}</button>` : reminded.has(t.id) ? '<span class="row__act ui-small">Reminded today</span>' : late(t) || yours ? `<button class="ui-btn ui-btn--ghost row__act" data-remind="${t.id}" aria-label="Remind ${WHO[t.who][0]}: ${t.name}">Remind</button>` : '';
-    const sub = t.done ? '' : locked(t) ? `After “${T(t.needs).name.toLowerCase()}”` : t.blocks ? `Needed for “${t.blocks.toLowerCase()}”` : '';
-    return `<li class="row is-${st}${late(t) ? ' is-late' : ''}"><span class="mark mark--${st}">${st === 'done' ? I('check', 'sm') : st === 'locked' ? I('lock', 'sm') : ''}</span><span class="ui-sr">${{ done: 'Done', locked: 'Cannot start yet', todo: 'Open' }[st]}</span><div><button class="row__open" id="r-${t.id}" data-open="${t.id}">${t.name}</button>${sub ? `<small>${sub}</small>` : ''}</div><span class="ui-person">${face(t.who, 'xs')}<span>${name(t.who)}</span></span><span class="row__due">${dueText(t)}</span>${act}</li>`;
+    const st = t.done ? 'done' : asked(t) ? 'waiting' : locked(t) ? 'locked' : 'todo', yours = side(t) === mine();
+    const act = t.done || asked(t) || locked(t) ? '' : t.who === me ? `<button class="ui-btn ${first ? 'ui-btn--primary' : ''} row__act" ${t.act === 'Mark as done' ? 'data-done' : 'data-open'}="${t.id}" aria-label="${t.row ?? t.act}: ${t.name}">${t.row ?? t.act}</button>` : reminded.has(t.id) ? '<span class="row__act ui-small">Reminded today</span>' : late(t) || yours ? `<button class="ui-btn ui-btn--ghost row__act" data-remind="${t.id}" aria-label="Remind ${WHO[t.who][0]}: ${t.name}">Remind</button>` : '';
+    const sub = t.done ? '' : asked(t) ? `${t.sent} is checking the account` : locked(t) ? `After “${T(t.needs).name.toLowerCase()}”` : t.blocks ? `Needed for “${t.blocks.toLowerCase()}”` : '';
+    return `<li class="row is-${st}${late(t) ? ' is-late' : ''}"><span class="mark mark--${st}">${st === 'done' ? I('check', 'sm') : st === 'locked' ? I('lock', 'sm') : st === 'waiting' ? I('clock', 'sm') : ''}</span><span class="ui-sr">${{ done: 'Done', waiting: 'Waiting for the bank', locked: 'Cannot start yet', todo: 'Open' }[st]}</span><div><button class="row__open" id="r-${t.id}" data-open="${t.id}">${t.name}</button>${sub ? `<small>${sub}</small>` : ''}</div><span class="ui-person">${face(t.who, 'xs')}<span>${name(t.who)}</span></span><span class="row__due">${dueText(t)}</span>${act}</li>`;
   }
   function draw(focus) {
-    const open = tasks.filter((t) => !t.done && !locked(t)), wait = tasks.filter(locked), done = tasks.filter((t) => t.done), other = mine() === 'us' ? 'them' : 'us';
+    const open = tasks.filter((t) => !t.done && !asked(t) && !locked(t)), wait = tasks.filter((t) => asked(t) || locked(t)).sort((a, b) => due(a) - due(b)), done = tasks.filter((t) => t.done), other = mine() === 'us' ? 'them' : 'us';
     const my = open.filter((t) => t.who === me).sort((a, b) => a.due.localeCompare(b.due)), by = (s) => open.filter((t) => side(t) === s).sort((a, b) => a.due.localeCompare(b.due)), moved = slip(), l = live(), worst = tasks.filter(late).sort((a, b) => a.due.localeCompare(b.due))[0];
     const grp = (id, title, list, empty) => list.length || empty ? `<section class="grp" aria-labelledby="${id}"><h2 class="grp__head" id="${id}" tabindex="-1">${title} <span>${list.length || ''}</span></h2>${list.length ? `<ul class="list">${list.map((t) => row(t, t === my[0])).join('')}</ul>` : `<p class="ui-muted" style="margin:0">${empty}</p>`}</section>` : '';
     const all = done.length === tasks.length;
     /* Nothing is late now, yet the date has moved: name the task that moved it */
     const last = tasks.map((t) => [t, t.done ? t.slipped ?? 0 : between(day(t.plan), day(t.due))]).sort((a, b) => b[1] - a[1])[0][0], why = last.done ? `“${last.name}” came late.` : `“${last.name}” is now due ${short(day(last.due))}.`;
-    $('#page').innerHTML = `<header class="top"><div><h1 id="h" tabindex="-1">${all ? `Everything is ready for ${long(l)}` : `Going live on ${long(l)}`}</h1><p>${all ? 'All 10 tasks are done. Priya stays your contact until the end of January.' : `${done.length} of ${tasks.length} tasks done. ${my.length ? `${my.length === 1 ? '1 task is' : `${my.length} tasks are`} yours, the next one ${late(my[0]) ? 'is late' : 'is due ' + (day(my[0].due) - NOW === 0 ? 'today' : long(day(my[0].due)))}.` : 'Nothing is waiting for you.'}`}</p></div>
-      <div class="sides"><div class="side"><span>Brightwater Electrical</span><span class="ui-avatars">${face('dana')}${face('marcus')}</span></div><div class="side"><span>Setup team</span><span class="ui-avatars">${face('priya')}${face('tomas')}</span></div></div></header>
+    $('#page').innerHTML = `<header class="top"><div><h1 id="h" tabindex="-1">${all ? `Everything is ready for ${long(l)}` : `Going live on ${long(l)}`}</h1><p>${all ? `All ${tasks.length} tasks are done. Priya stays your contact until the end of January.` : `${done.length} of ${tasks.length} tasks done. ${my.length ? `${my.length === 1 ? '1 task is' : `${my.length} tasks are`} yours, the next one ${late(my[0]) ? 'is late' : 'is due ' + (day(my[0].due) - NOW === 0 ? 'today' : long(day(my[0].due)))}.` : 'Nothing is waiting for you.'}`}</p></div>
+      <div class="sides"><div class="side"><span>Brightwater Electrical</span><span class="ui-avatars">${crew('us')}</span></div><div class="side"><span>Setup team</span><span class="ui-avatars">${crew('them')}</span></div>${all ? '' : '<button class="ui-btn ui-btn--sm" id="invite">Invite</button>'}</div></header>
       ${moved && !all ? `<div class="ui-alert ui-alert--${worst ? 'bad' : 'warn'}">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Going live has moved from ${short(day(BASE))} to ${short(l)}</p><p>${worst ? `“${worst.name}” was due ${short(day(worst.due))}. Every day it waits costs another day.` : `${why} The dates below are the new ones.`}</p></div></div>` : ''}
       ${all ? '' : grp('g-me', `Waiting for ${SIDE[mine()]}`, by(mine()), `Nothing. It is ${other === 'us' ? SIDE.us : 'the setup team'}’s turn, and you get an email when that changes.`) + grp('g-them', `Waiting for ${SIDE[other]}`, by(other)) + grp('g-later', 'Later', wait)}
       <section class="fold">${all ? '<h2 class="ui-sr">Done</h2>' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" id="fold" aria-expanded="${!folded}" aria-controls="g-done">${I(folded ? 'chevron-right' : 'chevron-down', 'sm')}Done <span class="ui-muted">${done.length}</span></button>`}<ul class="list" id="g-done" style="margin-top:8px" ${folded && !all ? 'hidden' : ''}>${done.map((t) => row(t)).join('')}</ul></section>`;
@@ -113,29 +126,49 @@
     const t = T(openId), own = side(t) === mine(), team = Object.keys(WHO).filter((w) => WHO[w][3] === side(t));
     $('#t-t').textContent = t.name;
     $('#t-b').innerHTML = `<p>${t.about}</p>
-      ${t.done ? `<dl class="ui-dl ui-dl--start"><dt>Done by</dt><dd>${name(t.who)}</dd><dt>On</dt><dd>${long(day(t.done))}</dd></dl>` : own ? `<div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="t-who">Who does it</label><span class="ui-select"><select id="t-who">${team.map((w) => `<option value="${w}" ${w === t.who ? 'selected' : ''}>${WHO[w][0]}${w === me ? ' (you)' : ''}</option>`).join('')}</select></span></div>
+      ${t.done ? `<dl class="ui-dl ui-dl--start"><dt>Done by</dt><dd>${name(t.who)}</dd><dt>On</dt><dd>${long(day(t.done))}</dd></dl>` : asked(t) ? `<p class="ui-muted">Sent to ${t.sent} today. Nothing for you to do: you get an email when it is confirmed.</p>` : own ? `<div class="ui-fields"><div class="ui-field is-half is-keep"><label class="ui-label" for="t-who">Who does it</label><span class="ui-select"><select id="t-who">${team.map((w) => `<option value="${w}" ${w === t.who ? 'selected' : ''}>${WHO[w][0]}${w === me ? ' (you)' : ''}</option>`).join('')}<option value="+">Invite somebody new</option></select></span></div>
         <div class="ui-field is-half is-keep"><label class="ui-label" for="t-due">Due</label><div class="ui-control" data-ui-date id="t-date"><input class="ui-input" id="t-due" data-value="${D.iso(due(t))}" data-min="${D.iso(NOW)}" aria-describedby="t-move"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${I('calendar')}</button></div></div></div><p class="ui-help" id="t-move" role="status" style="margin-top:-12px">${effect(t, t.due)}</p>`
         : `<dl class="ui-dl ui-dl--start"><dt>Who</dt><dd>${WHO[t.who][0]}</dd><dt>Due</dt><dd>${late(t) ? `<span style="color:var(--bad)">${dueText(t)}</span>` : long(due(t))}</dd></dl>`}
       ${t.upload && !t.done && own ? `<div id="up">${file ? `<div class="filed">${I('file')}<span class="ui-two"><span>${E(file)}</span><small>Ready to send</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="unfile" aria-label="Remove the file">${I('x', 'sm')}</button></div>` : `<label class="ui-drop ui-drop--sm">${I('upload')}<b>Drop your list here</b><span>.xlsx or .csv, up to 10 MB</span><input type="file" id="f" accept=".xlsx,.xls,.csv" aria-label="Choose your customer list"></label><p style="margin:8px 0 0">No file ready? <button class="ui-btn ui-btn--link" type="button" id="sample">Use a sample list</button></p>`}<p class="ui-error" id="f-e" style="margin-top:8px" hidden>${I('alert', 'sm')}<span></span></p></div>` : ''}
+      ${t.connect && own && !t.done && !asked(t) ? `<div class="ui-fields"><div class="ui-field"><label class="ui-label" for="b-bank">Bank</label><span class="ui-select"><select id="b-bank" aria-describedby="b-bank-e"><option value="">Choose your bank</option><option>Harbour Bank</option><option>Southern Mutual</option><option>Union Street Credit</option></select></span><p class="ui-error" id="b-bank-e" hidden>${I('alert', 'sm')}<span>Choose your bank</span></p></div><div class="ui-field"><label class="ui-label" for="b-name">Account holder</label><input class="ui-input" id="b-name" value="Brightwater Electrical" autocomplete="off" aria-describedby="b-name-e"><p class="ui-error" id="b-name-e" hidden>${I('alert', 'sm')}<span>Enter the name on the account</span></p></div></div>` : ''}
       ${t.pic ? `<svg class="design" viewBox="0 0 300 210" role="img" aria-label="Invoice design: logo and name on the left, total on the right, two lines and the bank details below"><rect x="20" y="18" width="20" height="20" rx="4"/><text x="48" y="32" class="b" style="font-size:11px">Brightwater Electrical</text><text x="280" y="28" text-anchor="end" class="b" style="font-size:12px">$480.00</text><text x="280" y="41" text-anchor="end" class="q">Due 11 January</text><text x="20" y="66" class="q">Invoice INV-2047 for Bellbird Primary School</text><path d="M20 78h260M20 102h260M20 126h260"/><text x="20" y="93">Switchboard repair</text><text x="280" y="93" text-anchor="end">$400.00</text><text x="20" y="117">Call-out</text><text x="280" y="117" text-anchor="end">$80.00</text><text x="20" y="146" class="b">Total, with GST</text><text x="280" y="146" text-anchor="end" class="b">$480.00</text><text x="20" y="178" class="q">Pay by bank transfer to Harbour Bank</text><text x="20" y="192" class="q">18 Foundry Lane, Preston 3072</text></svg>` : ''}
       ${t.done && t.file ? `<div class="filed">${I('file')}<span class="ui-two"><span>${E(t.file)}</span><small>Sent ${long(day(t.done))}</small></span></div>` : ''}
       <section class="talk"><h3>Messages</h3>${(t.talk ?? []).map(([w, when, what]) => `<div class="ui-comment"><span class="ui-avatar ui-avatar--${WHO[w][2]}">${WHO[w][1]}</span><div class="ui-comment__head"><b>${name(w)}</b><time>${when}</time></div><p class="ui-comment__body">${E(what)}</p></div>`).join('') || '<p class="ui-muted">None yet. Both sides can read and write here.</p>'}
         <form class="say" id="say"><input class="ui-input" id="msg" aria-label="Message" placeholder="Ask or answer" autocomplete="off"><button class="ui-btn">Send</button></form></section>`;
-    $('#t-f').innerHTML = t.done ? `<button class="ui-btn" id="undo">Not done after all</button>` : locked(t) ? `<p class="ui-muted" style="margin:0 auto 0 0">Can start after “${T(t.needs).name.toLowerCase()}”</p>` : own ? `<button class="ui-btn ui-btn--primary" id="fin">${t.upload ? `Send to Tomas` : t.act}</button>` : `<button class="ui-btn" id="nudge" ${reminded.has(t.id) ? 'disabled' : ''}>${reminded.has(t.id) ? 'Reminded today' : `Remind ${WHO[t.who][0].split(' ')[0]}`}</button>`;
+    $('#t-f').innerHTML = t.done ? `<button class="ui-btn" id="undo">Not done after all</button>` : asked(t) ? '<p class="ui-muted" style="margin:0 auto 0 0">Waiting for your bank, usually 1 business day</p>' : locked(t) ? `<p class="ui-muted" style="margin:0 auto 0 0">Can start after “${T(t.needs).name.toLowerCase()}”</p>` : own ? `<button class="ui-btn ui-btn--primary" id="fin">${t.upload ? `Send to Tomas` : t.act}</button>` : `<button class="ui-btn" id="nudge" ${reminded.has(t.id) ? 'disabled' : ''}>${reminded.has(t.id) ? 'Reminded today' : `Remind ${WHO[t.who][0].split(' ')[0]}`}</button>`;
   }
   function effect(t, due) { const l = live(tasks.map((x) => x === t ? { ...x, due } : x)), base = live(tasks.map((x) => x === t ? { ...x, due: x.plan } : x)); return l > base ? `Moves going live to ${long(l)}.` : `Going live stays on ${long(l)}.`; }
   function openTask(id, by) { openId = id; fill(); ui.open('task', by); }
   function finish() {
     const t = T(openId), was = JSON.stringify(tasks), oldFile = file;
     if (t.upload && !file) { const e = $('#f-e'); e.hidden = false; $('span', e).textContent = 'Add the list first'; $('#f').focus(); return; }
+    if (t.connect) {
+      const empty = ['b-bank', 'b-name'].map((x) => document.getElementById(x)).filter((el) => flag(el, !el.value.trim())); if (empty.length) return empty[0].focus();
+      t.sent = $('#b-bank').value; setTimeout(confirmed, 9000, run); ui.close('task'); draw('g-me'); return note(`Sent to ${t.sent}. It usually answers within 1 business day`);
+    }
     t.slipped = Math.max(0, between(day(t.plan), NOW)); t.done = D.iso(NOW); if (t.upload) { t.file = file; file = null; }
     const freed = tasks.filter((x) => x.needs === t.id); if ($('#task').open) ui.close('task'); draw('g-me');
     note(freed.length ? `Done. ${WHO[freed[0].who][0].split(' ')[0]} can start: ${freed[0].name.toLowerCase()}` : `Done: ${t.name.toLowerCase()}`, { action: 'Undo', onAction() { tasks = JSON.parse(was); file = oldFile; draw('r-' + t.id); } });
   }
+  const flag = (el, wrong) => { el.setAttribute('aria-invalid', wrong); document.getElementById(el.id + '-e').hidden = !wrong; return wrong; };
+  /* The bank answers later. In the demo that takes 9 seconds */
+  let run = 0;
+  function confirmed(of) { const t = T('bank'); if (of !== run || !asked(t)) return; t.sent = null; t.done = D.iso(NOW); const f = document.activeElement?.id, up = $('#task').open; draw(up ? undefined : f); if (up && openId === 'bank') { fill(); $('#task [data-ui-close]').focus(); }
+    note('Your bank account is confirmed', up ? {} : { action: 'Turn on cards', onAction() { openTask('cards', document.getElementById('r-cards')); } }); }
+  /* A new colleague: from the top of the page, or from "Who does it", and then the task is theirs */
+  let forTask = false;
+  function invite(by, task) { forTask = task; $('#iform').reset(); for (const x of ['i-name', 'i-mail']) flag(document.getElementById(x), false); ui.open('inv', by); $('#i-name').focus(); }
+  $('#iform').oninput = (e) => { if (e.target.getAttribute('aria-invalid') === 'true') flag(e.target, !okay(e.target)); };
+  const okay = (el) => el.id === 'i-mail' ? /^\S+@\S+\.\S+$/.test(el.value) : el.value.trim() !== '';
+  $('#iform').onsubmit = (e) => { e.preventDefault(); if (!$('#inv').open) return; const wrong = [$('#i-name'), $('#i-mail')].filter((el) => flag(el, !okay(el))); if (wrong.length) return wrong[0].focus();
+    const n = $('#i-name').value.trim().replace(/[<>&"]/g, ''), id = 'new' + Object.keys(WHO).length; WHO[id] = [n, n.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(), Object.keys(WHO).length % 6 + 1, mine()];
+    ui.close('inv'); if (forTask) { T(openId).who = id; draw(); fill(); $('#t-who').focus(); } else draw('invite');
+    note(`Invitation sent to ${$('#i-mail').value.trim()}${forTask ? `. ${n} does this now` : ''}`); };
   function remind(id) { reminded.add(id); const t = T(id); note(`Email sent to ${WHO[t.who][0]} about “${t.name.toLowerCase()}”`); }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'fold') { folded = !folded; draw('fold'); }
+    if (b.id === 'invite') invite(b, false);
+    else if (b.id === 'fold') { folded = !folded; draw('fold'); }
     else if (b.dataset.done) { openId = b.dataset.done; finish(); }
     else if (b.dataset.open) openTask(b.dataset.open, document.getElementById('r-' + b.dataset.open));
     else if (b.dataset.remind) { remind(b.dataset.remind); draw('r-' + b.dataset.remind); }
@@ -147,6 +180,8 @@
   });
   $('#task').addEventListener('change', (e) => {
     const t = T(openId);
+    if (e.target.id === 't-who' && e.target.value === '+') { e.target.value = t.who; return invite(e.target, true); }
+    if (e.target.id?.startsWith('b-') && e.target.getAttribute('aria-invalid') === 'true') flag(e.target, !e.target.value.trim());
     if (e.target.id === 't-who') { t.who = e.target.value; draw(); note(`${WHO[t.who][0]} does this now${t.who === me ? '' : ' and gets an email'}`); fill(); $('#t-who').focus(); }
     if (e.target.id === 'f') { const f = e.target.files[0]; if (!f) return; if (!/\.(xlsx?|csv)$/i.test(f.name)) { const x = $('#f-e'); x.hidden = false; $('span', x).textContent = `${f.name} is not a spreadsheet. Choose an .xlsx or .csv file`; e.target.value = ''; return; } file = f.name; fill(); $('#fin').focus(); }
   });
@@ -157,10 +192,10 @@
   $('#task').addEventListener('close', () => { if (!$('#page').contains(document.activeElement)) document.getElementById('r-' + openId)?.focus({ focusVisible: false }); });
 
   function start(name) {
-    tasks = START().map((t) => ({ ...t, plan: t.due })); me = 'dana'; file = null; folded = true; reminded = new Set();
+    tasks = START().map((t) => ({ ...t, plan: t.due })); run++; for (const w in WHO) if (w.startsWith('new')) delete WHO[w]; me = 'dana'; file = null; folded = true; reminded = new Set();
     if (name === 'theirs') me = 'tomas';
     if (name === 'late') { const t = T('list'); t.due = t.plan = '2026-12-23'; t.talk.push(['tomas', 'Thu 24 Dec', 'Hi Dana, I can start as soon as the list is here.']); }
-    if (name === 'nothing') for (const id of ['list', 'design', 'bank']) T(id).done = '2026-12-28';
+    if (name === 'nothing') for (const id of ['list', 'design', 'bank', 'cards']) T(id).done = '2026-12-28';
     if (name === 'done') tasks.forEach((t) => { t.done ??= t.id === 'train' ? '2026-12-28' : '2026-12-23'; });
     draw();
   }

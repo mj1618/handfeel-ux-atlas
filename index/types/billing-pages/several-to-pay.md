@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Business customers who pay by invoice: wholesale, agencies, schools, property.
 - Avoid when: A card is charged by itself each month. There is never anything open, and the overview is shorter.
 - Gains: Several invoices in one payment, less the credit; Part payments work, and show where the money goes; The running balance can be checked against the customer’s own books
-- Costs: Credits, part payments and transfers must be matched on your side; Words such as balance and credit need care for people outside accounting; A long table on a phone; It does not say that a card was refused, only that an invoice is late
+- Costs: Credits, part payments and transfers must be matched on your side; Words such as balance and credit need care for people outside accounting; A long table on a phone; It does not say that a card was refused or when access stops, only that an invoice is late
 - Seen in: AWS Payments, Google payments center, Kaseya billing portal
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/several-to-pay.html (add `?state=choose`, `?state=part-payment`, `?state=nothing-open`, `?state=credit`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/several-to-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/several-to-pay-phone.jpg)
@@ -40,6 +40,7 @@ Rebuild it with the product's own components.
 - 90 days at first, then 30 days or everything
 - Changing the ticks clears a typed amount
 - A bank transfer changes nothing until the money is there. The page does not claim it was paid
+- Ticks and amounts are locked while a payment runs, so what is paid is what the button said
 
 ## States
 
@@ -55,7 +56,7 @@ Rebuild it with the product's own components.
 
 - Tab: select all, then ticks and numbers
 - Space: tick
-- Enter in the pay box button: pay
+- Enter in the amount field, or on the button: pay
 - After paying, focus goes to the result
 
 ## On a phone
@@ -89,7 +90,7 @@ Invoices as cards with ticks, then the pay box, then the statement as cards: amo
 ## Tested by agents, not by people
 
 - Feel: A tidy ledger. The title is the answer, and the pay box recounts with every tick.
-- Reached 6 of 10 goals, 1 presses on average, ease 3.3 of 7
+- Reached 6 of 10 goals, 0.6 presses on average, ease 3.3 of 7
 - Easy: Paying three invoices less a credit in one press; Paying a part shows which invoice gets how much; The running balance adds up line by line
 - Hard: A new card has to be added on another page first; A long page on a phone
 - Still open: "Pay with" has no way to add a new card

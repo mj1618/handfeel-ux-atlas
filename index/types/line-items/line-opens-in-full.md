@@ -86,9 +86,9 @@ The same. Fields stand two by two, the row runs from edge to edge, and “Done, 
 
 ## Tested by agents, not by people
 
-- Feel: Reads like the finished quote and changing one line is the easiest of all six, but a long list goes in one form at a time.
-- Reached 10 of 10 goals, 7.3 presses on average, ease 5.5 of 7
-- Easy: A changed quantity and discount took 2 presses; All details of a line in one place, with room for a note; The same form at 1280 and 390 px
-- Hard: Ten codes took 24 presses; “Done, add another” is refused on an unknown code, so that line has to be put right before going on
+- Feel: Reads like the finished document, and changing one line is easy; a long list goes in one form at a time.
+- Reached 6 of 10 goals, 4.8 presses on average, ease 4 of 7
+- Easy: Finished lines fold into one short row, so four lines still fit on a phone; “Done, add another” closes a line and opens the next in one press; The same form at 1280 and 390 px
+- Hard: Every change needs the line opened first; No pasting: forty rows became one name
 - Still open: A pasted list becomes one long item name.
 - Verdict: ship

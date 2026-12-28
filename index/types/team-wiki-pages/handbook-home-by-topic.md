@@ -4,7 +4,7 @@
 A front page with one search field and eight topics, each with its most-read pages.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Companies of 50 people and more, where most only read, and everybody's first weeks
 - Avoid when: There are fewer than about 25 pages, or a team works in the wiki all day and wants its tree
@@ -39,16 +39,17 @@ Rebuild it with the product's own components. Not tested yet.
 - The three pages under a topic are the most read in 30 days. Private pages and pages without an owner are never shown there
 - The number behind a topic counts every page in it, also those inside other pages
 - On the topic page the most read stand first, and pages inside another page stand under it, further in
-- Results show title, the line where the word was found and the topic. The last row opens all of them
+- Results show title, the line where the word was found and the topic. A question in whole sentences works too: small words are dropped, and pages with only some of the words stand under their own heading. With more than five results the last row opens all of them
 - One notice at a time. Hide hides it for you only, with Undo
 - Editing, asking for a check, taking over and new pages work in the page, as in a wiki with a tree
+- Between 860 and 1,280 px the number of pages stands without the word "pages", so that long topic names stay on one line
 
 ## States
 
 - Normal: no notice
 - Notice: a line above everything
 - Searching: results under the field, the topics stay behind them
-- Nothing found: "Nothing written about ...", with the advice to try another word or look in a topic
+- No page has all the words: "No page has all these words. Closest:" and up to four pages. No word found at all: "Nothing written about ...", with the advice to try another word or look in a topic
 - Topic page: marks only on pages that are out of date, without an owner or private
 - Topic with one page: "1 page", and the name still opens the topic page
 
@@ -91,3 +92,12 @@ One column, everything left-aligned. Heading, field and the most-read links fit 
 - [Help topics grid](https://mj1618.github.io/handfeel-ui-library/index/types/help-centres/help-topics-grid.md) in Help centres, articles and portals: Eight topics as cards, each with the three articles people read most.
 - [Blog with category sections](https://mj1618.github.io/handfeel-ui-library/index/types/blog-index-pages/sections-by-topic.md) in Blog and news front pages: Each category has its own row with three chosen posts and a link to all.
 - [Category directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
+
+## Tested by agents, not by people
+
+- Feel: Calm and obvious. It answers "where do I start" better than any other option here.
+- Reached 8 of 10 goals, 1.8 presses on average, ease 5.1 of 7
+- Easy: The common pages are one press away; The search field is the first thing you see; Topics read like a list of contents, also on a phone
+- Hard: Rare pages take a topic page first; Warnings do not show on the front page; A question in whole sentences depends on how good the search is
+- Still open: Search is by words: "how late can I send a parcel" puts the page on late parcels first
+- Verdict: ship

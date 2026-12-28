@@ -4,7 +4,7 @@
 Every page is a row with kind, topic, owner and state. Show them as a table or a board.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-wiki-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Many pages of the same kind, such as procedures or policies, and the person who keeps them in order
 - Avoid when: People come to read. A table with 300 rows is the least friendly front door there is
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Pages without an owner cannot be marked as checked. The message says to give them an owner first
 - Everything that changes a page has Undo, also for twenty pages at once
 - Under 1,240 px the table drops Reads, then Kind and Next check. The title is cut off with dots, never the state
+- While the text is edited the fields are hidden, so that the text starts at the top of the panel
 
 ## States
 
@@ -91,3 +92,11 @@ Each row becomes two lines: title and state, the owner under it. Filters stand i
 - [Table with side preview](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-with-side-preview.md) in List pages (index pages): Click a row to see the record beside the table; arrow keys go to the next one.
 - [Table, board and calendar switcher](https://mj1618.github.io/handfeel-ui-library/index/types/index-pages/table-board-and-calendar-switcher.md) in List pages (index pages): Show the same filtered records as a table, a board or a calendar.
 - [Table with row selection and bulk actions](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables/tick-and-act.md) in Data tables: Tick rows, and the header turns into a bar of actions for everything you selected.
+
+## Tested by agents, not by people
+
+- Feel: A good workbench for the person who looks after the wiki, a cold welcome for a reader.
+- Reached 8 of 10 goals, 2.1 presses on average, ease 4.7 of 7
+- Easy: Every page of one person in two presses; Change many pages at once, with one Undo; State sorts by what is urgent
+- Hard: 37 rows by letter say little to a reader; Half the width is left for the text; On a phone it is a long list
+- Verdict: ship

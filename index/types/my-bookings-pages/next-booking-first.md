@@ -4,12 +4,12 @@
 The next booking fills the top with time, place and buttons. Later ones are short rows.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Clinics, salons, lessons, home services and trips: people open the page to check one time or address
 - Avoid when: People have ten bookings a week, or come mostly to look for old ones
 - Gains: When, where, and what to bring are readable without a press; The cost of changing and cancelling is on the page before anybody presses; On the day it turns into a countdown with the ticket beside it; Works the same with one booking or nine
-- Costs: Later bookings start below the first screen; No tabs or search: old bookings are a list to open; With two things on one day only the first is large
+- Costs: Later bookings start below the first screen, and more than four need "Show all"; No tabs or search: old bookings are a list to open; With two things on one day only the first is large
 - Seen in: Amtrak app (the trip with its barcode on the home screen), Google Wallet (upcoming event passes on the home screen)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/next-booking-first.html (add `?state=today`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/next-booking-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/next-booking-first-phone.jpg)
@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Buttons: the thing to show (filled), Change, Cancel, All details.
 5. Under a line: until when changing and cancelling is possible, and what each costs.
 6. Right third: a map with the place, the address and Directions.
-7. "Needs an answer": what was moved, overlaps or is unpaid, with its buttons. Missing when there is nothing.
+7. "Needs an answer": what was moved, overlaps or is unpaid. The title opens the booking, the buttons answer it. Missing when there is nothing.
 8. "After that": four rows with day, title and hours, place, one button. "Show all 8".
 9. "Past and cancelled": the last two. "Show all 10".
 
@@ -46,6 +46,7 @@ Rebuild it with the product's own components. Not tested yet.
 - In "Needs an answer" an overlap shows once, at the booking that can still be answered, and is not repeated at the other.
 - Times are those of the place. If the zone changes on the way, both are written: "6:15 pm in Adelaide is 6:45 pm in Melbourne".
 - Cancelling the next one puts the following one on top at once, with Undo.
+- After a move the hour to be there and the second time zone are worked out again from the new time.
 
 ## States
 
@@ -91,3 +92,12 @@ Large line in 26 px, facts, then the filled button in full width with Change and
 - [Ticket wallet](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/ticket-wallet.md): Each booking is a ticket with a large code, one per person, ready to scan.
 - [Latest order first](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/latest-order-first.md) in My account pages: Opens on the current order: delivery date, tracking and items. The rest is below.
 - [Next step first](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
+
+## Tested by agents, not by people
+
+- Feel: The answer is there before you look for it; everything after the first booking is a scroll away.
+- Reached 10 of 10 goals, 2.6 presses on average, ease 5.8 of 7
+- Easy: Time, place, hour to be there and what to bring without a press; A moved, overlapping or unpaid booking is answered right under the first
+- Hard: Old and far-off bookings are behind Show all; 2,321 px long on a phone
+- Still open: No search; with more than about ten bookings use the list
+- Verdict: ship

@@ -3,7 +3,7 @@
 
 Settings open in a dialog, and the page behind shows each change at once.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Personal preferences (theme, tables, sounds, shortcuts) in tools that are open all day.
@@ -84,6 +84,7 @@ It fills the screen. First the topics as rows with the line “Only for you. Cha
 - [Settings with side menu](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/menu-and-page.md): Topics at the side, one page of fields each, and a save bar when something changed.
 - [Floating window (non-modal)](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs/floats-beside-the-work.md) in Dialogs: A small window you can move and minimise while you keep using the page.
 - [Appearance settings with previews](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security/look-by-eye.md) in Profile and account security: Choose theme, text size and row height from small pictures of the product.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,148 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "freelancer at a cafe table, phone standing half folded, coffee in one hand",
+      "tasks": [
+        {
+          "task": "Read a message with the phone open flat, then fold it halfway and answer",
+          "completed": true,
+          "steps": 3,
+          "note": "The message stayed open and readable above the controls. Answered with a ready answer."
+        },
+        {
+          "task": "Archive two messages in the half-folded posture",
+          "completed": true,
+          "steps": 2,
+          "note": "Large buttons, note with Undo above the fold."
+        },
+        {
+          "task": "Start a reply, change the posture, and check that the text is still there",
+          "completed": true,
+          "steps": 4,
+          "note": "The open reply and the focus were kept. With text in it this was checked after the fixes: it stayed in both directions."
+        }
+      ],
+      "findings": [
+        {
+          "severity": "blocker",
+          "what": "A double press on Archive put two messages away and Undo brought back only the second.",
+          "fixed": true,
+          "fix": "A second press within 0.4 seconds is ignored."
+        },
+        {
+          "severity": "major",
+          "what": "One tap on a ready answer sent it at once, although it is described as going into the reply. A second tap sent another.",
+          "fixed": true,
+          "fix": "It opens in the reply and waits for Send."
+        },
+        {
+          "severity": "major",
+          "what": "When new messages failed to load, the error replaced all 24 messages, and folding the phone made the error vanish unread.",
+          "fixed": true,
+          "fix": "The list stays, the failure is a strip above it and survives a change of posture."
+        },
+        {
+          "severity": "major",
+          "what": "After the note about sending had gone, nothing showed that a message was answered.",
+          "fixed": true,
+          "fix": "The reply stays under the message, and Undo removes it."
+        },
+        {
+          "severity": "major",
+          "what": "With the keyboard, Archive and Reply came after a Tab through all 24 messages.",
+          "fixed": true,
+          "fix": "The list is one Tab stop."
+        },
+        {
+          "severity": "major",
+          "what": "Undo restored an old copy of the list, so a message that arrived in the meantime would be lost (seen in the code, same cause as on the tablet).",
+          "fixed": true,
+          "fix": "Undo puts back only what was moved. Tested with a message arriving in between."
+        },
+        {
+          "severity": "minor",
+          "what": "In the code, a ready answer above the keyboard replaced what was already typed.",
+          "fixed": true,
+          "fix": "It is added after it."
+        },
+        {
+          "severity": "minor",
+          "what": "In the code, checking for new mail in an empty, half-folded inbox switched the screen to the flat layout.",
+          "fixed": true,
+          "fix": "Checking, failure and Try again now show in the half-folded form."
+        },
+        {
+          "severity": "minor",
+          "what": "Send looked active with an empty reply and did nothing.",
+          "fixed": true,
+          "fix": "It is off until there is text."
+        },
+        {
+          "severity": "minor",
+          "what": "Focus was lost after Undo, and the open message had a contrast of 4.43 in the nightwatch theme.",
+          "fixed": true,
+          "fix": "Focus goes to the message or the reply button, and the tint is lighter."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "freelancer at a cafe table, phone standing half folded",
+    "feel": "Folding turned the same message into a small desk: text above, big keys below, and my half-typed reply came along both ways.",
+    "easy": [
+      "The open message, the draft and the cursor survive a change of posture in both directions.",
+      "Archive stays under the thumb and the next message comes up, so clearing two took two taps.",
+      "A ready answer waits in the reply for Send, and Undo returns it as a draft."
+    ],
+    "hard": [
+      "The three ready answers beside Write a reply were the same for every message. The one written for this message appears only above the keyboard, and it is cut off there.",
+      "Half folded there is no list and no sender preview, only Newer and Older, so finding a certain message means opening flat.",
+      "After a second archive only the last one can be undone."
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 4,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 4
+    },
+    "tasks": [
+      {
+        "task": "Read a message with the phone open flat, then fold it halfway and answer",
+        "completed": true,
+        "steps": 4,
+        "note": "Open the message, fold, ready answer, Send. Also written and sent with the keyboard only, half folded."
+      },
+      {
+        "task": "Archive two messages in the half-folded posture",
+        "completed": true,
+        "steps": 2,
+        "note": "Two taps in the same place. A fast double press archived only one."
+      },
+      {
+        "task": "Start a reply, change the posture, and check that the text is still there",
+        "completed": true,
+        "steps": 4,
+        "note": "Write a reply, two letters, Open flat. The text was there, also after folding back."
+      }
+    ],
+    "measured": {
+      "minTargetPx": 44,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 4.63
+    },
+    "openIssues": [
+      "A failed check for new messages is not shown half folded. The notice is there again after opening flat.",
+      "Changing posture with [ or ] drops keyboard focus to the page, so Tab starts from the top.",
+      "No blind first-use test. The piece is marked specialist.",
+      "Whether the device stands firm while the lower half is tapped cannot be judged in a browser."
+    ],
+    "verdict": "ship"
+  }
+}

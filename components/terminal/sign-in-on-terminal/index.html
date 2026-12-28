@@ -22,8 +22,9 @@
 (() => {
   const root = document.getElementById('sil');
   const WAYS = [['browser', 'Browser on this computer', 'opens a page, you say yes there'], ['device', 'Code for another device', 'for servers and remote sessions'], ['token', 'Access token', 'paste one you made earlier']];
-  const FRAMES = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏', INV = ['1042  Northfield Dental             €1,240.00  paid', '1041  Harbour Craft                    €680.00  due Friday', '1040  Riverside Property Management €2,150.00  sent'];
-  let me = false, after = '', stop = null, history = [], back = 0;
+  const FRAMES = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏', INV = [['1042', 'Northfield Dental', '€1,240.00', 'paid'], ['1041', 'Harbour Craft', '€680.00', 'due Friday'], ['1040', 'Riverside Property Management', '€2,150.00', 'sent']].map((r) => `${r[0]}  ${r[1].padEnd(30)}${r[2].padStart(9)}  ${r[3]}`);
+  const CODES = ['BDWP-HQPK', 'KMTR-VXLZ', 'GHNS-WDRT'];
+  let me = false, after = '', stop = null, history = [], back = 0, asked = 0;
   const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   function out(html = '', attr = '') { const d = document.createElement('div'); if (attr) d.setAttribute('data-' + attr, ''); d.innerHTML = html; root.append(d); root.scrollTop = root.scrollHeight; return d; }
 
@@ -56,8 +57,8 @@
   }
   /* One line that turns while it waits, and becomes the result. */
   function wait(text, ms, done) {
-    const d = out(); let f = 0; d.setAttribute('role', 'status');
-    const put = () => { d.innerHTML = `<span data-key>${hf.reducedMotion ? '…' : FRAMES[f++ % 10]}</span> ${text}  <span data-dim>Ctrl+C stops</span>`; };
+    const d = out(`<span data-key aria-hidden="true">…</span> <span role="status">${text}  <span data-dim>Ctrl+C stops</span></span>`); let f = 0; /* only the words are announced, once, not every turn */
+    const put = () => { if (!hf.reducedMotion) d.firstChild.textContent = FRAMES[f++ % 10]; };
     put(); const t = hf.reducedMotion ? 0 : setInterval(put, 90), end = setTimeout(() => { clear(); d.remove(); done(); }, ms);
     const clear = () => { clearInterval(t); clearTimeout(end); stop = null; };
     stop = () => { clear(); d.remove(); out('Stopped. Nobody is signed in.', 'dim'); after = ''; shell(); };
@@ -69,9 +70,10 @@
   }
   function browser() { out('Opened <b>plainbook.example/cli</b> in your browser.'); wait('Waiting for your yes there', 3200, () => signedIn('until 28 March')); }
   function device() {
-    out('Open <b>plainbook.example/go</b> on any device and enter'); const d = out('<button type="button" class="sil-code" aria-label="B D W P, H Q P K">BDWP-HQPK</button>');
-    const cancel = wait('Waiting. The code works for 15 minutes', 20000, () => { d.firstChild.replaceWith('BDWP-HQPK'); out('The code ran out before anybody used it.', 'bad'); line('New code? (Y/n)', (v) => /^n/i.test(v) ? (after = '', shell()) : device(), { name: 'New code, yes or no' }); });
-    d.firstChild.addEventListener('click', () => { cancel(); d.innerHTML = '<b>BDWP-HQPK</b>'; signedIn('until 28 March'); });
+    const code = CODES[asked++ % CODES.length], spell = code.split('-').map((p) => [...p].join(' ')).join(', ');
+    out('Open <b>plainbook.example/go</b> on any device and enter'); const d = out(`<button type="button" class="sil-code" aria-label="${spell}">${code}</button>`);
+    const cancel = wait('Waiting. The code works for 15 minutes', 20000, () => { d.firstChild.replaceWith(code); out('The code ran out before anybody used it.', 'bad'); line('New code? (Y/n)', (v) => /^n/i.test(v) ? (after = '', shell()) : device(), { name: 'New code, yes or no' }); });
+    d.firstChild.addEventListener('click', () => { cancel(); d.innerHTML = `<b>${code}</b>`; signedIn('until 28 March'); });
     if (!hf.preview) d.firstChild.focus({ preventScroll: true });
   }
   function token() {

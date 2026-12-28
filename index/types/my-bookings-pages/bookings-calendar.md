@@ -4,12 +4,12 @@
 Five weeks as a calendar with your bookings in it. Press a day to see them beside it.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Classes, lessons, courts, desks and care visits: several bookings a week, many of them alike
 - Avoid when: People have two or three bookings a year. The grid is then almost empty
 - Gains: Free days and full days are visible at once; Stays and hired cars show how long they last; Two at once stands out; Moving through past and coming weeks works the same way
-- Costs: Titles are cut off in the cells; Hours, place and actions need a press on the day; Mostly empty for occasional customers; On a phone only bars are left in the grid
+- Costs: Titles are cut off in the cells; Hours, place and actions need a press on the day; A booking two months away takes paging, then the day, then its title; Mostly empty for occasional customers; On a phone only bars are left in the grid
 - Seen in: ABC Fitness (My Schedule by week and month), Zipper (My calendar by month, week or list)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/bookings-calendar.html (add `?state=two-at-once`, `?state=free-day`, `?state=later`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/bookings-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/calendar-booking/my-bookings-pages/previews/bookings-calendar-phone.jpg)
@@ -44,6 +44,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A chosen day outside the period moves the period.
 - Change opens a dialog with the other times, each with its full price difference ("+$24.00", "$18.00 back", "No extra cost") and a warning if it overlaps with another booking. The button is disabled until one is chosen, then says what it does: "Move it and pay $24.00".
 - Cancel opens a small dialog with three figures: You paid, We keep, You get back. The red button repeats the sum: "Cancel and get $238.50 back". The other button says "Keep it" and is reached first. Undo stays for 6 seconds.
+- After a move the hour to be there and the second time zone are worked out again from the new time.
 
 ## States
 
@@ -87,3 +88,11 @@ Cells 60 px high with bars of 5 px in place of names, amber for what needs a loo
 - [Month with day agenda](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-with-day-agenda.md) in Calendars: A small month with dots; choose a day and its events are listed beside it.
 - [Month view](https://mj1618.github.io/handfeel-ui-library/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
 - [Trip itinerary by day](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages/trip-itinerary-by-day.md): One trip, day by day and hour by hour, with the ways between and the free time.
+
+## Tested by agents, not by people
+
+- Feel: You see the shape of the weeks at once, then press a day for every detail.
+- Reached 10 of 10 goals, 3.6 presses on average, ease 5.1 of 7
+- Easy: The day with the clash stands out before anything is pressed; Arrow keys and Page Up and Down move through days and weeks
+- Hard: The February booking took 5 presses, the most among pages that show all bookings; Names are cut in the cells, and gone on a phone
+- Verdict: ship

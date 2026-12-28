@@ -156,7 +156,7 @@ function sortable(list, { held, dropped }) {
 }
 const $ = (id) => document.getElementById(id), state = ui.state, MOST = 12;
 let pins = state === 'nothing-pinned' ? [] : ['p1', 'p10', 'p20', state === 'pin-sold-out' ? 'p6' : 'p7'].map((id) => LAMPS.find((p) => p.id === id)), limit = 8, glow = null, fade;
-if (state === 'new-product') { const p = LAMPS[14]; p.fresh = true; p.added = -1; p.sold = 70; p.name = 'Vela paper pendant light'; }
+if (state === 'new-product') { const p = LAMPS[14]; p.fresh = true; p.added = -1; p.sold = 70; p.name = 'Vela paper pendant light'; p.kind = 'Pendant lights'; p.pic = 'pendant'; }
 if (state === 'full') pins = LAMPS.slice(0, MOST);
 if (state === 'sorted-by-price') $('by').value = 'low';
 if (state === 'new-product') $('by').value = 'new';
@@ -190,9 +190,8 @@ function draw(focus) {
 }
 function shine(p) { glow = p; clearTimeout(fade); fade = setTimeout(() => { glow = null; lis.get(p)?.classList.remove('is-moved'); }, 2500); }
 function change(next, said, p, part) {
-  const before = pins, spot = lis.get(p)?.getBoundingClientRect().top; pins = next; shine(p); draw(part && [p, part]);
+  const before = pins; pins = next; shine(p); draw(part && [p, part]);
   ui.toast(said, { action: 'Undo', onAction() { pins = before; shine(p); draw(); } });
-  return spot;
 }
 function pin(p, li) {
   const on = pins.includes(p), list = [...li.parentElement.children], next = list[list.indexOf(li) + 1] || list[list.indexOf(li) - 1], y = next?.getBoundingClientRect().top - li.offsetHeight, other = LAMPS.find((x) => x.id === next?.dataset.id);
@@ -200,7 +199,7 @@ function pin(p, li) {
   if (on) { change(pins.filter((x) => x !== p), `${p.name} is back in its sorted place, ${rest().length ? [...rest(), p].sort(RULES[$('by').value].by).indexOf(p) + pins.length : 1}`, p); if (other) lis.get(other).querySelector('.pin').focus({ preventScroll: true }); return; }
   /* The list below stays where it was on the screen, so the next pin can be pressed */
   change([...pins, p], `${p.name} is pinned at ${pins.length + 1}`, p);
-  if (other && lis.get(other).isConnected) { scrollBy(0, lis.get(other).getBoundingClientRect().top - y - (lis.get(other).offsetTop > lis.get(p).offsetTop ? 0 : 0)); lis.get(other).querySelector('.pin').focus({ preventScroll: true }); }
+  if (other && lis.get(other).isConnected) { scrollBy(0, lis.get(other).getBoundingClientRect().top - y); lis.get(other).querySelector('.pin').focus({ preventScroll: true }); }
 }
 document.addEventListener('click', (e) => {
   const li = e.target.closest('.rows > li'), b = e.target.closest('button'); if (!li || !b) return; const p = LAMPS.find((x) => x.id === li.dataset.id), i = pins.indexOf(p);

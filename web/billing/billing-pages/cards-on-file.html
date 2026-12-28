@@ -84,6 +84,8 @@ function cardField(host, { last4 = '', name = 'Card details' } = {}) {
   };
   const put = (el, text) => { const at = el.value.slice(0, el.selectionStart).replace(/\D/g, '').length, end = el.selectionStart === el.value.length; el.value = text; if (!end) { let i = 0, n = 0; while (n < at && i < text.length) if (/\d/.test(text[i++])) n++; el.setSelectionRange(i, i); } };
   num.addEventListener('focus', () => { if (kept()) num.select(); });
+  // A second card is typed over the date and code of the first one.
+  [exp, code].forEach((x) => x.addEventListener('focus', () => x.select()));
   num.addEventListener('beforeinput', () => { if (kept()) num.value = ''; });
   num.addEventListener('input', (e) => {
     const d = digits(num).slice(0, long()); put(num, brand() === 'Amex' ? d.replace(/^(\d{4})(\d{0,6})(\d*)$/, (_, a, b, c) => [a, b, c].filter(Boolean).join(' ')) : d.replace(/(\d{4})(?=\d)/g, '$1 '));

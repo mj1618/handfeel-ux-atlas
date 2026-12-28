@@ -3,7 +3,7 @@
 
 Type a word, see matching settings with their values, and jump to the right row.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: More than about 40 settings, and people who know what they want but not where it is.
@@ -88,12 +88,13 @@ The box stays under the top bar and does not open the keyboard by itself. The li
 - [Settings list with current values](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/rows-that-show-the-value.md): Each row shows what a setting is set to now. Press it to change that one thing.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ui-library/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - [Search with autosuggest](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes/suggests-as-you-type.md) in Search and results: A panel under the field suggests searches and shows top products as you type.
+- [Click-to-edit settings preview](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages/click-the-preview.md): See the real invoice or email, and click any part of it to change its settings.
 
 ## Tested by agents, not by people
 
 - Feel: The quickest way when your words are in its list. When they are not, it offers its closest guesses or the topics.
 - Reached 10 of 10 goals, 2.6 presses on average, ease 6.4 of 7
 - Easy: “send back”, “running low” and “2fa” all led to the right row first; It lands on the exact row with the old value selected; A refused value says what is still set; A typo (“shiping”) is forgiven and labelled as not exact
-- Hard: It is only as good as its synonyms; A field saves on Enter or when you leave it, which is not obvious on a phone
+- Hard: It is only as good as its synonyms; A field saves on Enter or when you leave it, which is not obvious on a phone; Extra task, three wrong lines of a bill: 8 presses at both widths, and “our number” put the order number first instead of the phone
 - Still open: A refused value stays in the box until you type a new one
 - Verdict: ship
