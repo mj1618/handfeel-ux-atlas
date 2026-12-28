@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic banner, every kind</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A banner: one row across the window, above everything else */
+  .note { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; min-height: 52px; padding: 8px 32px; }
+  .note > .ui-icon { grid-column: 1; } .note__text { grid-column: 2; margin: 0; text-wrap: pretty; } .note__text b { font-weight: var(--fw-strong); }
+  .note__acts { grid-column: 3; display: flex; align-items: center; gap: 8px; } .note .note__x { grid-column: 4; margin: 0 -8px 0 0; }
+  @media (min-width: 641px) { .note__acts:last-child { grid-column: 3 / -1; } }
+  .note.ui-alert--info { background: color-mix(in oklab, var(--info) 7%, var(--surface)); border-color: color-mix(in oklab, var(--info) 28%, var(--surface)); }
+  .note.ui-alert--good { background: color-mix(in oklab, var(--good) 7%, var(--surface)); border-color: color-mix(in oklab, var(--good) 28%, var(--surface)); }
+  .note:focus { outline: 0; } .note:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  @media (max-width: 640px) {
+    .note { align-items: start; gap: 10px; padding: 12px 16px; } .note__text { padding-top: 0; }
+    .note__acts { grid-column: 2 / -1; grid-row: 2; } .note .note__x { grid-row: 1; margin: -10px -10px -10px 0; min-width: 44px; min-height: 44px; }
+  }
+  body { background: var(--surface); } #slot.is-stuck { position: sticky; top: 0; z-index: 5; } html { scroll-padding-top: 72px; overflow-anchor: none; }
+  .kinds { display: grid; gap: 18px; margin: 0; padding: 24px 32px 56px; list-style: none; } .kind__name { display: flex; align-items: center; justify-content: space-between; min-height: 28px; margin-bottom: 4px; } .kind__name h2 { margin: 0; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .kind .note { padding-inline: 16px; border-width: 1px; } .kind .note .note__x { margin-right: -6px; }
+  .note--mode { --_c: var(--strong); background: var(--strong); color: var(--on-strong); border-color: var(--strong); } .note.note--mode > .ui-icon { color: inherit; }
+  @media (max-width: 640px) { .kind__name { min-height: 44px; margin: 0; } .kind__name .ui-btn { min-height: 44px; margin-right: -10px; } .kinds { gap: 12px; } .kinds { padding: 12px 16px 48px; } .kind .note { padding-inline: 12px; } }
+</style>
+</head>
+<body>
+<section id="slot" aria-label="Message"></section>
+<main><h1 class="ui-sr">Kinds of banner</h1><ul class="kinds" id="kinds"></ul></main>
+<dialog class="ui-dialog" id="info" aria-labelledby="info-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="info-t">New prices from 1 February</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p>The Team plan is $54.00 a month for new accounts. Yours stays at $49.00 until 28 June, and we write to you a month before.</p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Done</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const ICON = { info: 'info', good: 'check-circle', warn: 'alert', bad: 'x-circle' };
+const btn = (a) => `<button type="button" class="ui-btn ui-btn--sm${a.main ? ' ui-btn--primary' : ''}" data-act="${a.act}"${a.more || ''}><span>${a.label}</span></button>`;
+/** One banner. Title and text are ours, never typed by a person. */
+const note = (n) => `<div class="ui-alert ui-alert--banner ui-alert--${n.kind} note" data-note="${n.id || ''}" tabindex="-1">${n.lead || ui.icon(n.icon || ICON[n.kind] || 'info')}
+  <p class="note__text"><b>${n.title}</b> ${n.text || ''}</p>${n.actions?.length ? `<div class="note__acts">${n.actions.map(btn).join('')}</div>` : ''}${n.close ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm note__x" data-act="close" aria-label="${n.close}">${ui.icon('x', 'sm')}</button>` : ''}</div>`;
+/* ---------- This option: the ordinary banner, every kind ---------- */
+const KINDS = [
+  ['Information', { kind: 'info', title: 'New prices from 1 February.', text: 'Your plan stays at $49.00 until June.', actions: [{ label: 'Details', act: 'details' }] }],
+  ['Success', { kind: 'good', title: 'Your account is approved.', text: 'You can now take card payments.', close: 'Close' }],
+  ['Warning', { kind: 'warn', title: 'Your trial ends in 3 days.', text: 'Choose a plan to keep your invoices.', actions: [{ label: 'Choose a plan', act: 'plan' }] }],
+  ['Error', { kind: 'bad', title: 'Email is not going out.', text: 'We are working on it. 4 invoices are waiting and will be sent by themselves.', actions: [{ label: 'Check again', act: 'retry' }] }],
+  ['Mode', { kind: 'mode', icon: 'eye', title: 'You are viewing the shop as Harbour Bakery.', text: '', actions: [{ label: 'Stop viewing', act: 'leave' }] }],
+  ['Offline', { kind: 'warn', icon: 'offline', title: 'You are offline.', text: 'Changes are kept on this computer and saved when you are back.' }],
+  ['Long text', { kind: 'info', title: 'Our office is closed from Thursday 24 December to Sunday 3 January.', text: 'Invoicing works as usual. We answer questions about payments every day between 10 am and 2 pm, and everything else from Monday 4 January.', close: 'Close' }]];
+const OFFLINE = 5, after = {}; // what an example turned into
+const AFTER = { back: { kind: 'good', title: 'You are back online.', text: 'Everything is saved.', close: 'Close' }, plan: { kind: 'good', title: 'Team plan chosen.', text: 'The first payment is on 31 December.', close: 'Close' }, retry: { kind: 'good', title: 'Email works again.', text: 'All 4 invoices were sent.', close: 'Close' } };
+const paint = (n) => note(n).replace('ui-alert--mode', 'note--mode');
+function draw() { $('#kinds').innerHTML = KINDS.map(([name, n], i) => `<li class="kind" data-i="${i}"><div class="kind__name"><h2>${name}</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-top="${i}" aria-label="Show at the top: ${name}">Show at the top</button></div>${paint(after[i] || n)}</li>`).join(''); }
+let live = null;
+/* The page moves down once at its top. Further down, what you are reading stays where it is. */
+function top_(n) {
+  const slot = $('#slot'), before = slot.offsetHeight, y = scrollY; live = n; slot.innerHTML = n ? paint(n) : '';
+  slot.classList.toggle('is-stuck', !!n && (['warn', 'bad', 'mode'].includes(n.kind) || (y > 0 && slot.classList.contains('is-stuck')))); if (y > before) scrollTo(0, y + slot.offsetHeight - before);
+  if (n) ui.say(`${n.title} ${n.text}`);
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-top]'), b = e.target.closest('[data-act]'); if (t) { top_(KINDS[t.dataset.top][1]); return; } if (!b) return;
+  const i = b.closest('.kind')?.dataset.i, act = b.dataset.act, put = (n) => { if (i === undefined) { top_(n); if (n) $('#slot .note').focus(); else $('#kinds button').focus({ preventScroll: true }); } else { after[i] = n; draw(); $(`.kind[data-i="${i}"] .note`).focus({ preventScroll: true }); } };
+  if (act === 'details') ui.open('info', b);
+  if (act === 'plan') put(AFTER.plan);
+  if (act === 'retry') { b.setAttribute('aria-busy', 'true'); setTimeout(() => put(AFTER.retry), 1100); }
+  if (act === 'leave' || act === 'close') { if (i === undefined) put(null); else { const li = b.closest('.kind'); $('.note', li).outerHTML = '<p class="ui-small ui-muted" style="margin:0">Closed. <button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-again>Show again</button></p>'; $('[data-again]', li).focus(); $('[data-again]', li).onclick = () => { delete after[i]; draw(); $(`.kind[data-i="${i}"] .note`).focus({ preventScroll: true }); }; } }
+});
+/* The real thing: pull the plug and it comes, plug in and it says so */
+addEventListener('offline', () => top_(KINDS[OFFLINE][1])); addEventListener('online', () => { if (live === KINDS[OFFLINE][1]) top_(AFTER.back); });
+const start = () => { draw(); top_(ui.state === 'at-the-top' ? KINDS[3][1] : null); };
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

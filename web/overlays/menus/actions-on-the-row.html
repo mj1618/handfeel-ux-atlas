@@ -33,6 +33,7 @@
   }
   @media (max-width: 640px) { main { padding: 8px 16px 88px; } } @media (max-width: 480px) { .ui-toasts { inset: auto 16px 16px; } }
   @media (min-width: 640.02px) { #more { width: 216px; } }
+  .for { display: none; } @media (max-width: 640px) { .for { display: block; padding-block: 8px 6px; } } /* the sheet is far from its row: say what it is about */
 </style>
 </head>
 <body>
@@ -85,7 +86,7 @@
     if (kind === 'pdf') ui.toast(many ? `${list.length} PDFs are downloading` : `${one.no}.pdf is downloading`);
     if (kind === 'send') change(list, set({ status: 'sent' }), many ? `${name} sent` : `${name} sent to ${one.who}`);
     if (kind === 'paid') change(list, set({ status: 'paid' }), `${name} marked as paid`);
-    if (kind === 'copy') change(list, () => { let n = Math.max(...INVOICES.map((i) => +i.no.slice(4))); list.forEach((i) => INVOICES.push({ ...i, no: `INV-${++n}`, status: 'draft', due: '2027-01-27' })); }, many ? `${name} copied as drafts` : `Copied to a new draft, INV-${Math.max(...INVOICES.map((i) => +i.no.slice(4))) + 1}`);
+    if (kind === 'copy') change(list, () => { let n = Math.max(...INVOICES.map((i) => +i.no.slice(4))); list.forEach((i) => INVOICES.push({ ...i, no: `INV-${++n}`, status: 'draft', due: '2027-01-27' })); }, many ? `${name} copied as drafts` : `Copied to INV-${Math.max(...INVOICES.map((i) => +i.no.slice(4))) + 1}`);
     if (kind === 'remove') change(list, () => { INVOICES = INVOICES.filter((i) => !list.includes(i)); }, many ? `${name} deleted` : `Draft ${name} deleted`);
     if (kind === 'edit') {
       const a = await ask({ title: `Edit ${name}`, ok: 'Save', body: `<div class="ui-field"><label class="ui-label" for="f-due">Due date</label><span class="ui-select"><select id="f-due" name="due">${[one.due, '2027-01-04', '2027-01-11', '2027-01-27', '2027-02-26'].map((d) => `<option value="${d}">${day(d)}</option>`).join('')}</select></span></div>` });
@@ -134,7 +135,7 @@
   // One menu for the whole table, filled just before the kit opens it, by a press or by an arrow key.
   for (const type of ['click', 'keydown']) document.addEventListener(type, (e) => {
     const tr = e.target.closest?.('.more')?.closest('tr'), m = $('#more'); if (!tr || m.matches(':popover-open')) return;
-    const i = get(tr.dataset.no); at = INVOICES.indexOf(i); m.dataset.no = i.no; m.setAttribute('aria-label', `More for ${i.no}`); m.innerHTML = rowsFor(i).filter((r) => !r || r[0] !== USUAL[i.status][0]).map(drawRow).join('');
+    const i = get(tr.dataset.no); at = INVOICES.indexOf(i); m.dataset.no = i.no; m.setAttribute('aria-label', `More for ${i.no}`); m.innerHTML = `<div class="ui-menu__label for" role="presentation">${i.no}, ${ui.escape(i.who)}</div>` + rowsFor(i).filter((r) => !r || r[0] !== USUAL[i.status][0]).map(drawRow).join('');
   }, true);
   document.addEventListener('click', (e) => {
     const item = e.target.closest('[data-do]'), b = e.target.closest('.main');

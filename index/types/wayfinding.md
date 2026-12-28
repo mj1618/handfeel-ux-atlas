@@ -570,7 +570,7 @@ Not separate options. Vary these yourself.
 - Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - help-centres (not in the index yet)
 - file-managers (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - product-pages (not in the index yet)
 - content-screen (not in the index yet)
 - property-screen (not in the index yet)

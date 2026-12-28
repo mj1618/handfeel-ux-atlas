@@ -116,7 +116,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg)
 - Inline confirmation (`toasts/inline-confirmation`): No toast: the row or button you pressed says it worked, with Undo beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg)
 - Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
-- banners (not in the index yet)
+- Banners and site-wide notices (`banners`): Tell everyone about something that concerns the whole product or account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md)
 
 ### 2. Toast with undo (`toasts/toast-with-undo`)
 
@@ -206,7 +206,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 - Basic toast (`toasts/basic-toast`): A small card slides in at the bottom, says one thing and leaves by itself. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/basic-toast.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast.jpg)
 - Inline confirmation (`toasts/inline-confirmation`): No toast: the row or button you pressed says it worked, with Undo beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg)
 - Stacked toasts (`toasts/stacked-toasts`): Several toasts pile up; open the pile to undo any one of them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/stacked-toasts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts.jpg)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 
 ### 3. Inline confirmation (`toasts/inline-confirmation`)
 
@@ -239,7 +239,7 @@ No toast: the row or button you pressed says it worked, with Undo beside it.
 **Behaviour**
 
 - There is no clock. Rows leave only when the person leaves the list or presses "Hide them".
-- Undo stands to the left of the place that was pressed. The second press of a double-click lands on the tick, which does nothing.
+- Undo stands to the left of the place that was pressed. The second press of a double-click lands on the tick, which does nothing. On a phone, where the tick is narrower, Undo ignores presses for the first 0.6 seconds.
 - A save that fails (here 1.6 seconds later) turns the row back: "Not saved. The connection dropped." in red, with "Try again" where the button was.
 - "Copied" turns back into "Copy link" after 2.5 seconds; pressed again it starts anew.
 - "Mark unpaid" in the Paid tab moves the row at once; the counts are the answer.
@@ -290,7 +290,7 @@ The same rows. "Paid" shrinks to the tick alone, and Undo keeps a 44 px target. 
 - Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg)
 - Stacked toasts (`toasts/stacked-toasts`): Several toasts pile up; open the pile to undo any one of them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/stacked-toasts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/stacked-toasts.jpg)
 - Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 
 ### 4. Progress toast (`toasts/progress-toast`)
 
@@ -466,7 +466,7 @@ The full width of the screen less 10 px each side, at the bottom, above a tab ba
 
 - Progress toast (`toasts/progress-toast`): One toast counts up while the job runs, then shows the result. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/progress-toast.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/progress-toast.jpg)
 - Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md)
-- banners (not in the index yet)
+- Banners and site-wide notices (`banners`): Tell everyone about something that concerns the whole product or account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md)
 - Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - sync-presence (not in the index yet)
 
@@ -587,12 +587,12 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - long-jobs (not in the index yet)
 - Notification centres (`notification-centres`): Show people what is new, and take them to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/notification-centres.md)
-- banners (not in the index yet)
+- Banners and site-wide notices (`banners`): Tell everyone about something that concerns the whole product or account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md)
 - Buttons (`buttons`): Let someone press to do something, and see that it worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 
 ## Sources

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offboard a member</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1072px; width: 100%; margin-inline: auto; padding-bottom: 0; }
+.head { display: flex; align-items: center; gap: 14px; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; outline: 0; } .head p { margin: 0; color: var(--text-muted); }
+.ui-with-aside { gap: 56px; grid-template-columns: minmax(0, 1fr) 300px; padding-bottom: 32px; }
+.main { display: grid; gap: 36px; }
+.main .lead { margin: 2px 0 12px; color: var(--text-muted); }
+.give { border-top: 1px solid var(--line-press); }
+.give > div { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 4px 24px; align-items: center; min-height: 58px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.give label { display: grid; line-height: 20px; } .give small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; } .give .all label { font-weight: var(--fw-strong); }
+.give .warn { color: var(--warn); }
+.when .ui-choice { align-items: flex-start; } #pick { display: flex; gap: 8px; margin: 2px 0 4px 26px; max-width: 320px; } #pick .ui-control { flex: 1; }
+.side { position: sticky; top: 24px; padding-left: 28px; border-left: 1px solid var(--line); gap: 20px; }
+.side h2 { margin: 0 0 8px; font-size: var(--fs-14); line-height: 20px; }
+.ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .ticks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; line-height: 20px; } .ticks .ui-icon { margin-top: 2px; color: var(--text-muted); }
+.bar { position: sticky; bottom: 0; z-index: 3; margin-inline: -32px; padding: 0 32px; background: var(--surface); border-top: 1px solid var(--line-press); }
+.bar > div { display: flex; align-items: center; gap: 8px; min-height: 64px; } .bar p { flex: 1; margin: 0; }
+.after { max-width: 704px; padding-bottom: 32px; } .steps { border-top: 1px solid var(--line-press); margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); } .steps .next { color: var(--text-muted); } .steps .ok { color: var(--good); } .steps .wait { color: var(--warn); } .steps .bad { color: var(--bad); } .steps .ui-two > * { white-space: normal; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 860px) { .ui-with-aside { grid-template-columns: minmax(0, 1fr); gap: 32px; } .side { position: static; padding: 20px 0 0; border: 0; border-top: 1px solid var(--line-press); } .bar { margin-inline: -16px; padding: 0 16px; } }
+@media (max-width: 640px) { .give > div { grid-template-columns: minmax(0, 1fr); padding: 12px 0; gap: 8px; } .bar > div { flex-wrap: wrap; padding: 10px 0 12px; } .bar p { flex-basis: 100%; } .bar p:empty { display: none; } .bar .ui-btn { flex: 1; } .steps li:has(.ui-btn) { align-items: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="edit">
+  <header class="head" id="head"></header>
+  <div class="ui-with-aside">
+    <div class="main">
+      <section id="hand"><div class="ui-heading"><h2 id="hand-t"></h2></div><p class="lead">Choose one person for everything, then change single rows if you need to.</p><div class="give" id="give"></div></section>
+      <section class="when"><div class="ui-heading"><h2>When access ends</h2></div>
+        <div class="ui-choices" role="radiogroup" aria-label="When access ends" style="margin-top:10px">
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="now"><span>Now</span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="today"><span>Today at 6:00 pm</span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="when" value="date"><span>On the last day of work</span></label>
+          <div id="pick" hidden><div class="ui-control" data-ui-date><input class="ui-input" id="last" aria-label="Last day of work" data-value="2027-01-08" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+        </div></section>
+    </div>
+    <aside class="ui-aside side" aria-label="What will happen"><div><h2 id="then-t"></h2><ul class="ticks" id="then"></ul></div><div><h2>What stays</h2><ul class="ticks" id="stays"></ul></div></aside>
+  </div>
+  <div class="bar"><div><p id="left" role="status"></p><button class="ui-btn" id="cancel">Cancel</button><button class="ui-btn ui-btn--danger" id="go"><span></span></button></div></div>
+</main>
+<main class="ui-page page after" id="after" hidden></main>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people. */
+const DOMAIN = 'larkfield.example', SEATS = 25, SEAT_PRICE = 14;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const ROLES = {
+  owner: { name: 'Owner', does: 'Everything, including billing' },
+  admin: { name: 'Admin', does: 'Everything except billing' },
+  member: { name: 'Member', does: 'Works with orders, customers and stock' },
+  viewer: { name: 'Viewer', does: 'Looks, but changes nothing. Free' },
+};
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager', 'Active now'], ['Marcus Webb', 'owner', 'Director', '2 hours ago'],
+  ['Priya Raghunathan', 'admin', 'Sales lead', '12 minutes ago'], ['Dylan Foster', 'admin', 'Warehouse manager', '40 minutes ago'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'member', 'Customer service', '1 hour ago'], ['Amira Haddad', 'member', 'Accounts', '3 hours ago'],
+  ['Ben Carter', 'member', 'Warehouse', 'Yesterday'], ['Chloe Nguyen', 'member', 'Marketing', '25 minutes ago'], ['Daniel Kim', 'member', 'Marketing', 'Yesterday'],
+  ['Elena Petrova', 'member', 'Purchasing', '5 hours ago'], ['Fatima Siddiqui', 'member', 'Customer service', '8 minutes ago'], ['Grace Whitlock', 'member', 'Sales', '1 hour ago'],
+  ['Hannah Brooks', 'member', 'Customer service', '19 Dec'], ['Jack Sullivan', 'member', 'Warehouse', '3 hours ago'], ['Luca Moretti', 'member', 'Sales', '24 Dec'],
+  ['Mei Nakamura', 'member', 'Purchasing', '2 hours ago'], ['Noah Lindqvist', 'member', 'Warehouse', 'Yesterday'], ['Oscar Reyes', 'member', 'Sales', '14 Oct'],
+  ['Suresh', 'member', 'Warehouse', '6 hours ago'], ['Tom Abara', 'member', 'Sales', '35 minutes ago'],
+  ['Henry Doyle', 'viewer', 'Board', '2 Dec'], ['Ruth Okonkwo', 'viewer', 'Board', '18 Dec'], ['Sam Whitaker', 'viewer', 'Accountant', '21 Dec', 'sam@whitaker-accounts.example'], ['Zoe Campbell', 'viewer', 'Trainee', 'Yesterday'],
+].map(([name, role, job, seen, email], i) => ({ id: i + 1, name, role, job, seen, email: email ?? `${name.toLowerCase().replaceAll(' ', '.')}@${DOMAIN}`, guest: !!email, twoStep: !['Oscar Reyes', 'Hannah Brooks'].includes(name) }));
+const esc = ui.escape;
+const byName = (n) => PEOPLE.find((p) => p.name === n);
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const initials = (n) => n.split(/[\s.@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const $ = (id) => document.getElementById(id);
+</script>
+<script>
+const WORK = [
+  { id: 'orders', what: '12 open orders', more: 'Worth $8,420.00', nobody: 'Leave without an owner' },
+  { id: 'customers', what: '31 customers', more: 'Whom they call and who gets their email', nobody: 'Leave without an owner' },
+  { id: 'quotes', what: '4 draft quotes', more: 'Oldest from 3 Dec', nobody: 'Delete the drafts' },
+  { id: 'mail', what: 'Order emails', more: 'Sent through Tom’s mailbox. They stop until somebody else connects theirs.', ask: true },
+];
+let p, to, when, date, mode, work;
+const first = () => p.name.split(' ')[0];
+const lastDay = () => ui.date.fromIso(date);
+const whenText = () => when === 'now' ? 'now' : when === 'today' ? 'today at 6:00 pm' : `on ${lastDay().getDate()} ${ui.date.MONTHS[lastDay().getMonth()].slice(0, 3)} at 6:00 pm`;
+const cap = (t) => t[0].toUpperCase() + t.slice(1);
+const missing = () => work.filter((w) => !to[w.id]);
+const others = () => PEOPLE.filter((x) => x.id !== p.id && x.role !== 'viewer');
+const options = (value, w) => { const near = others().filter((x) => x.job.split(' ')[0] === p.job.split(' ')[0]).sort((a, b) => (b.role === 'admin') - (a.role === 'admin')), rest = others().filter((x) => !near.includes(x)).sort((a, b) => a.name.localeCompare(b.name)); const o = (x) => `<option value="${x.id}"${String(x.id) === String(value) ? ' selected' : ''}>${esc(x.name)}</option>`; return `<optgroup label="${p.job}">${near.map(o).join('')}</optgroup><optgroup label="Everybody else">${rest.map(o).join('')}</optgroup>${w?.nobody ? `<option value="none"${value === 'none' ? ' selected' : ''}>${w.nobody}</option>` : ''}`; };
+const nameOf = (id) => PEOPLE.find((x) => String(x.id) === String(id))?.name;
+
+function draw(focus) {
+  const f = first(), miss = missing(), usual = work.filter((w) => !w.ask).map((w) => to[w.id]), one = usual.every((v) => v && v === usual[0]) ? usual[0] : '';
+  $('head').innerHTML = `${avatar(p.name, 'xl')}<div><h1 tabindex="-1">Remove ${esc(p.name)}</h1><p>${p.job}, ${ROLES[p.role].name.toLowerCase()}, last active ${p.seen.replace(/^[AY]/, (c) => c.toLowerCase())}</p></div>`;
+  $('hand').hidden = !work.length; $('hand-t').textContent = `Who takes over from ${f}`;
+  $('give').innerHTML = `<div class="all"><label for="w-all">All work</label><span class="ui-select"><select id="w-all">${one && one !== 'none' ? '' : `<option value="" selected>${usual.some(Boolean) ? 'Several people' : 'Choose a person'}</option>`}${options(one)}</select></span></div>` + work.map((w) => `<div><label for="w-${w.id}">${w.what}<small${w.ask && !to[w.id] ? ' class="warn"' : ''}>${w.more}</small></label><span class="ui-select"><select id="w-${w.id}" data-work="${w.id}">${to[w.id] ? '' : `<option value="" selected>${w.ask ? 'Who connects theirs?' : 'Choose a person'}</option>`}${options(to[w.id], w)}</select></span></div>`).join('');
+  document.querySelectorAll('[name=when]').forEach((r) => { r.checked = r.value === when; }); $('pick').hidden = when !== 'date';
+  $('then-t').textContent = cap(whenText().replace(/^now$/, 'when you remove ' + f));
+  const li = (icon, t) => `<li>${ui.icon(icon, 'sm')}<span>${t}</span></li>`;
+  const who = [...new Set(work.map((w) => to[w.id]).filter((v) => v && v !== 'none'))];
+  $('then').innerHTML = li('logout', `${f} is signed out on 2 devices and cannot sign in`) + (work.length ? li('users', who.length ? `${who.length > 2 ? `${who.length} people` : who.map((v) => esc(nameOf(v))).join(' and ')} ${who.length === 1 ? 'takes' : 'take'} over and get${who.length === 1 ? 's' : ''} an email with the list` : 'The work moves to the people you choose') : '') + li('cash', p.role === 'viewer' ? 'Nothing changes on your bill. Viewers are free' : 'One seat is free for somebody else');
+  $('stays').innerHTML = li('file', `${f}’s name on past orders, notes and messages`) + li('undo', 'For 30 days you can bring the account back');
+  $('left').innerHTML = miss.length ? `<span class="ui-muted">${miss.length === 1 ? `One thing left: ${miss[0].ask ? 'who connects the order emails' : miss[0].what}` : `${miss.length} things have no new owner yet`}</span>` : '';
+  $('go').querySelector('span').textContent = when === 'now' ? `Remove ${f} now` : `Remove ${f} ${whenText()}`;
+  if (focus) $(focus)?.focus();
+}
+$('give').addEventListener('change', (e) => { const v = e.target.value; if (!v) return; if (e.target.id === 'w-all') work.forEach((w) => { if (!w.ask) to[w.id] = v; }); else to[e.target.dataset.work] = v; draw(e.target.id); });
+document.querySelector('.when').addEventListener('change', (e) => { if (e.target.name !== 'when') return; when = e.target.value; draw(); document.querySelector(`[value=${when}]`).focus(); });
+document.querySelector('.when').addEventListener('ui:change', (e) => { if (e.detail.value) { date = e.detail.value; draw(); } });
+$('go').onclick = () => {
+  const m = missing()[0]; if (m) { const s = $(`w-${m.id}`); s.setAttribute('aria-invalid', 'true'); s.focus(); $('left').innerHTML = `<span class="ui-error">${ui.icon('alert', 'sm')}<span>First choose ${m.ask ? 'who connects the order emails' : `who takes the ${m.what}`}</span></span>`; return; }
+  if ($('go').getAttribute('aria-busy')) return; $('go').setAttribute('aria-busy', 'true');
+  setTimeout(() => { $('go').removeAttribute('aria-busy'); mode = when === 'now' ? 'done' : 'later'; after(true); }, 600);
+};
+$('cancel').onclick = () => ui.toast('Nothing changed. The member list would open here.');
+
+/* Afterwards: a plan that can still be stopped, or a receipt that says what is done and what is not */
+function after(focus) {
+  const f = first(), at = mode === 'later', bad = mode === 'stopped';
+  const li = (state, t, small, end = '') => `<li>${ui.icon({ ok: 'check-circle', next: 'clock', wait: 'clock', bad: 'x-circle' }[state]).replace('ui-icon', `ui-icon ${state}`)}<span class="ui-two"><span>${t}</span><small>${small}</small></span>${end}</li>`;
+  const moves = work.map((w) => to[w.id] === 'none' ? li(at ? 'next' : 'ok', w.what, w.id === 'quotes' ? (at ? 'Will be deleted' : 'Deleted, kept in the bin for 30 days') : 'Without an owner') : w.ask ? li(at ? 'next' : 'wait', w.what, at ? `${esc(nameOf(to[w.id]))} has an email with a link to connect a mailbox` : `On hold. ${esc(nameOf(to[w.id]))} has not connected a mailbox yet`, at ? '' : `<button class="ui-btn ui-btn--sm" data-do="remind">Remind ${nameOf(to[w.id]).split(' ')[0]}</button>`)
+    : bad && w.id === 'customers' ? li('bad', '9 of 31 customers were not moved', `The connection broke off. They still show ${f}’s name.`, '<button class="ui-btn ui-btn--sm" data-do="retry">Try again</button>') : li(at ? 'next' : 'ok', w.what, `${at ? 'Go' : 'Now'} ${at ? 'to' : 'with'} ${esc(nameOf(to[w.id]))}`));
+  $('after').innerHTML = `<header class="head">${avatar(p.name, 'xl')}<div><h1 tabindex="-1">${at ? `${f}’s access ends ${whenText()}` : `${f} no longer has access`}</h1><p>${at ? `Until then ${f} can work as usual. You can change your mind.` : bad ? 'Access ended on time. One part of the hand-over did not finish.' : `Ended today at 2:41 pm by you. ${f} was signed out on 2 devices.`}</p></div></header>
+  <ul class="steps">${li(at ? 'next' : 'ok', 'Sign-in', at ? 'Closes on every device at the same moment' : 'Closed. Password and app keys no longer work')}${moves.join('')}${p.role === 'viewer' ? '' : li(at ? 'next' : 'ok', 'Seat', at ? 'Will be free: 21 of 25 used' : 'Free: 21 of 25 used')}</ul>
+  <div class="acts">${at ? `<button class="ui-btn" data-do="now">End access now</button><button class="ui-btn" data-do="edit">Change the plan</button><button class="ui-btn ui-btn--ghost" data-do="stop">Keep ${f}</button>` : `<button class="ui-btn" data-do="list">Back to members</button><button class="ui-btn ui-btn--ghost" data-do="stop">Bring ${f} back</button>`}</div>${at ? '' : `<p class="ui-small ui-muted" style="margin:0">You can bring ${f} back until ${day(30)}. After that the account is deleted, and past orders keep the name.</p>`}`;
+  $('edit').hidden = true; $('after').hidden = false; scrollTo(0, 0); if (focus) $('after').querySelector('h1').focus({ preventScroll: true });
+}
+$('after').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]')?.dataset.do, f = first(); if (!d) return;
+  if (d === 'now') { mode = 'done'; after(true); } if (d === 'edit') { show(); $('head').querySelector('h1').focus(); }
+  if (d === 'retry') { mode = 'done'; after(true); ui.toast('The other 9 customers were moved'); }
+  if (d === 'remind') { e.target.closest('button').remove(); $('after').querySelector('h1').focus(); ui.toast('Reminder sent'); }
+  if (d === 'list') ui.toast('The member list would open here');
+  if (d === 'stop') { const was = mode; show(); $('head').querySelector('h1').focus(); ui.toast(was === 'later' ? `${f} keeps access. Nothing was moved.` : `${f} can sign in again. Work that was handed over stays with its new owners.`); }
+});
+function show() { $('edit').hidden = false; $('after').hidden = true; draw(); }
+function start() {
+  const s = ui.state; p = byName(s === 'nothing-to-move' ? 'Sam Whitaker' : 'Tom Abara'); work = s === 'nothing-to-move' ? [] : WORK; when = 'today'; date = '2027-01-08';
+  const priya = byName('Priya Raghunathan').id, grace = byName('Grace Whitlock').id; to = { orders: priya, customers: priya, quotes: priya, mail: '' };
+  if (['scheduled', 'done', 'stopped'].includes(s)) { to.customers = grace; to.mail = byName('Fatima Siddiqui').id; mode = s === 'scheduled' ? 'later' : s; after(); } else show();
+}
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

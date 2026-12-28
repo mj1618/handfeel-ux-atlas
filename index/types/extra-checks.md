@@ -527,10 +527,10 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - Sign-in (`sign-in`): Let someone get back into their account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - profile-security (not in the index yet)
-- team-members (not in the index yet)
+- Team members and invitations (`team-members`): See who has access, let people in, and take access away cleanly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md)
 
 ## Goes with
 
@@ -538,7 +538,7 @@ Not separate options. Vary these yourself.
 - Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - profile-security (not in the index yet)
 - Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 
 ## Sources
 

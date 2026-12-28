@@ -596,15 +596,15 @@ In a sheet from the bottom with the button fixed under it. Handles are 24 px in 
 
 **The same job elsewhere**
 
-- phone: The same bars in a sheet, with the count on the button that closes it. See table-filters/sheet-with-a-count (not in the index yet)
+- phone: The same bars in a sheet, with the count on the button that closes it. See Filter sheet with result count (`table-filters/sheet-with-a-count`): One button opens all filters in a sheet; "Show 34 companies" applies them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/sheet-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/sheet-with-a-count.jpg)
 - desktop: Several charts for analysts: a range on one redraws the others. See Linked Brush Histograms (`linked-brush-histograms`): Drag a window across any histogram and every other chart instantly redraws for just those records. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/linked-brush-histograms/preview.jpg)
 - voice: "There are 155 between 20 and 80 dollars. Shall I read the cheapest?".
 
 **Also consider**
 
 - Slider with number input (`number-fields/slider-with-number`): Drag for a rough number or type the exact one; the result updates as you go. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/slider-with-number.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/number-fields/previews/slider-with-number.jpg)
-- table-filters/panel-at-the-side (not in the index yet)
-- table-filters/one-press-chips (not in the index yet)
+- Faceted filter sidebar (`table-filters/panel-at-the-side`): All values are listed beside the results with counts; tick to narrow. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/panel-at-the-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side.jpg)
+- Quick filter chips (`table-filters/one-press-chips`): Ready filters as chips, like "Owned by me"; press to turn on, press again to turn off. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/one-press-chips.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/one-press-chips.jpg)
 
 ### 8. Calculator field (`number-fields/sums-in-the-field`)
 
@@ -728,7 +728,7 @@ Not separate options. Vary these yourself.
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 - Date and time fields (`date-time-fields`): Let someone enter a date, a time or a length, and see what was understood. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/date-time-fields.md)
 - Repeating rows and line items (`line-items`): Let someone add several lines to a quote, invoice or order, with correct totals. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md)
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md)
 - Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md)
 

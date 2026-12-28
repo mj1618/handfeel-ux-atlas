@@ -383,7 +383,7 @@ The last bills come above the form. The box is as wide as the field and its two 
 - Partial submit with held rows (`form-validation/hold-only-the-doubtful`): Good rows are sent; the few that look wrong wait in a list for your answer. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/hold-only-the-doubtful.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/hold-only-the-doubtful.jpg)
 - Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
 - Cross-field validation (`form-validation/rules-between-fields`): When two fields clash, one message joins them and offers a fix on either side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/rules-between-fields.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/rules-between-fields.jpg)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 
 ### 5. Cross-field validation (`form-validation/rules-between-fields`)
 
@@ -591,7 +591,7 @@ Not separate options. Vary these yourself.
 - checkouts (not in the index yet)
 - invoice-editors (not in the index yet)
 - bills-expenses (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - pay-runs (not in the index yet)
 
 ## Goes with
@@ -601,7 +601,7 @@ Not separate options. Vary these yourself.
 - date-ranges (not in the index yet)
 - Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 - saving-changes (not in the index yet)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - long-jobs (not in the index yet)
 
 ## Sources

@@ -195,7 +195,7 @@ Stays a small window in the middle with 16 px on each side. Two buttons share th
 
 **Also consider**
 
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
+- Confirm dialog with consequences (`confirmations/say-what-it-does`): A dialog lists what will be lost and who is affected before you confirm. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
 - Alert box (`inline-messages/note-in-the-section`): A box above the content with an icon, a title, one line of text and an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 
 ### 3. Picker dialog (`dialogs/choose-from-a-list`)
@@ -563,7 +563,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - Drawers and sheets (`drawers`): View or edit one record without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 - Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)

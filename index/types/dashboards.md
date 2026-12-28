@@ -428,13 +428,13 @@ Charts under each other, rows 44 px high. The line with the figure and chips sta
 
 - tablet: Two charts beside each other. A finger held on a bar shows only that until it is lifted.
 - terminal: Bars over time in the terminal. Choosing one shows only the lines of that moment. See Log Histogram Time Hop (`log-histogram-time-hop`): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/preview.jpg)
-- phone: When there are more than four ways to split, a filter sheet with a live count is easier. See table-filters/sheet-with-a-count (not in the index yet)
+- phone: When there are more than four ways to split, a filter sheet with a live count is easier. See Filter sheet with result count (`table-filters/sheet-with-a-count`): One button opens all filters in a sheet; "Show 34 companies" applies them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/sheet-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/sheet-with-a-count.jpg)
 - voice: Ask in steps: "How many did not come?" then "Only before eight." The answer always repeats what is chosen.
 
 **Also consider**
 
 - KPI overview dashboard (`dashboards/figures-then-detail`): Four key figures on top, one chart under them, one table at the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/figures-then-detail.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/figures-then-detail.jpg)
-- table-filters/panel-at-the-side (not in the index yet)
+- Faceted filter sidebar (`table-filters/panel-at-the-side`): All values are listed beside the results with counts; tick to narrow. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/panel-at-the-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side.jpg)
 - analytics-screen/one-question (not in the index yet)
 - Stat tiles as filters (`stat-tiles/press-to-filter`): Tiles above a list count its rows. Press one to show only those rows. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/press-to-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/stat-tiles/previews/press-to-filter.jpg)
 

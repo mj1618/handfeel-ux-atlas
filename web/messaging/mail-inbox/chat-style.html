@@ -81,6 +81,8 @@
   .side button { display: grid; width: calc(100% + 16px); margin: 0 -8px; padding: 6px 8px; border: 0; border-radius: var(--r-md); background: none; text-align: left; cursor: pointer; font-size: var(--fs-13); line-height: 18px; overflow-wrap: anywhere; } .side button:hover { background: var(--wash-2); } .side small { font-size: inherit; color: var(--text-muted); } .side .files { margin: 0; } .side .files li { border: 0; padding: 0; min-height: 28px; }
   @media (max-width: 1180px) { .chat { grid-template-columns: 320px minmax(0, 1fr); } .side { display: none; } }
   @media (max-width: 860px) { .chat { grid-template-columns: minmax(0, 1fr); } .who-list { border: 0; } .chat[data-show="list"] .talk, .chat[data-show="msg"] .who-list, .talk__head { display: none; } .stream { padding: var(--sp-3) var(--sp-4); } .stream .ui-bubble { max-width: 88%; } .foot { padding: 8px var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); } .row { min-height: 72px; } .row[aria-current="true"] { background: none; box-shadow: none; } body:has(.chat[data-show="msg"]) .ui-toasts { bottom: calc(116px + env(safe-area-inset-bottom)); } .about select { height: 36px; } .about > span > .ui-icon { top: 10px; } .topname { display: grid; line-height: 18px; } .topname small { font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); } }
+  .rows { scroll-padding-bottom: 96px; }
+  @media (max-width: 860px) { body:has(.chat[data-show="msg"]) .ui-toasts { inset: 64px 16px auto; } } /* never over the answer just sent */
 </style>
 </head>
 <body>
@@ -277,9 +279,13 @@
     folder(f) { hooks.folder?.(f); },
     retry() { state = 'loading'; render(); setTimeout(() => { state = 'default'; render(); ui.say('Messages loaded'); }, 900); },
   };
+  /* The next message lands under the pointer, so for 400 ms another press to put away is ignored: a double click never takes two. */
+  let still = 0;
   document.addEventListener('click', (e) => {
     if (e.target.closest('.ui-navbar a')) e.preventDefault();
-    const b = e.target.closest('[data-act]'); if (b && H[b.dataset.act] && !b.disabled) H[b.dataset.act](b.dataset.id, b, e);
+    const b = e.target.closest('[data-act]'); if (!b || !H[b.dataset.act] || b.disabled) return;
+    const away = ['archive', 'bin', 'done'].includes(b.dataset.act); if (away && performance.now() < still) return;
+    H[b.dataset.act](b.dataset.id, b, e); if (away) still = performance.now() + 400;
   });
 
   /* ---- reply box ---- */
@@ -302,6 +308,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
     const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
     const k = e.key.toLowerCase();
+    if (e.repeat && !/^(arrow|j$|k$)/.test(k)) return e.preventDefault(); // holding E down archives one, not all
     if (k === 'z') { e.preventDefault(); return undo(); }
     if (k === '?') { e.preventDefault(); return ui.open('keys'); }
     if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }
@@ -393,7 +400,9 @@
   document.addEventListener('change', (e) => { if (e.target.id !== 'about') return; const from = get($('.say').dataset.id), to = get(e.target.value), t = $('#say').value; from.draft = undefined; if (t.trim()) to.draft = t; about[cur] = to.id; render(); $('#say').focus(); });
   // With a mouse and keyboard Enter sends, as in any chat. On a phone Enter makes a new line and the button sends.
   document.addEventListener('keydown', (e) => { if (e.target.id === 'say' && e.key === 'Enter' && !e.shiftKey && !e.isComposing && !phone.matches && !(e.metaKey || e.ctrlKey)) { e.preventDefault(); e.target.form.requestSubmit(); } });
-  $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); render(); });
+  /* Searching is a side trip: clearing the box brings back the place in the list and the person who was open. */
+  let spot = null;
+  $('#q').addEventListener('input', (e) => { const was = q; q = e.target.value.trim(); if (q && !was) spot = { cur, top: $('#rows').scrollTop }; const home = !q && was && spot; if (home && spot.cur && cur !== spot.cur) { cur = spot.cur; newFrom = null; drawn = null; } if (!home) $('#rows').scrollTop = 0; render(); if (home) $('#rows').scrollTop = spot.top; });
   $('.who-head .ui-segment').addEventListener('ui:change', (e) => { tab = e.detail.value; q = $('#q').value = ''; cur = null; $('#rows').scrollTop = 0; render(); });
   const step = (n) => { const to = shown[shown.findIndex((p) => p.addr === cur) + n]; if (to) { pick(to.addr); rowOf(to.addr)?.focus(); } }, inList = () => $('#rows').contains(document.activeElement);
   setKeys([['j', 'Next person', () => step(1)], ['k', 'Person before', () => step(-1)], ['arrowdown', 'Next person, when the list has the focus', () => (inList() ? step(1) : false)], ['arrowup', 'Person before, when the list has the focus', () => (inList() ? step(-1) : false)], ['r', 'Write', () => $('#say')?.focus()], ['e', 'Done with this person for now', () => cur && H.done()], ['h', 'Later', () => $(phone.matches ? '#top [data-later]' : '#head [data-later]')?.click()], ['/', 'Search', () => $('#q').focus()]]);

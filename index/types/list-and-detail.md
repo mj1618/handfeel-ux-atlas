@@ -517,7 +517,7 @@ Not separate options. Vary these yourself.
 - Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)
 - Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 - Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)

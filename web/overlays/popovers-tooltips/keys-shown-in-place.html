@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key tips on the controls</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .top { display: flex; align-items: center; gap: 24px; min-height: 56px; padding: 0 32px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top .ui-tabs { flex: 1; border: 0; background: none; min-width: 0; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 32px 40px; display: grid; gap: 16px; }
+  .head { display: flex; align-items: center; gap: 8px; } .head h1 { flex: 1; margin: 0; font-size: var(--fs-24); line-height: 32px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li + li { border-top: 1px solid var(--line); }
+  .row { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) 104px 112px; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 8px 20px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .row:hover { background: var(--wash-1); } .row > .ui-num { text-align: right; } .row .due { color: var(--text-muted); } .row .late { color: var(--bad); }
+  .foot { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .top { padding: 0 8px; gap: 4px; } main { padding: 20px 16px 32px; } .head { flex-wrap: wrap; } .head h1 { flex: 1 0 100%; } .row { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 14px; min-height: 64px; } .row .due { grid-column: 3; grid-row: 2; font-size: var(--fs-13); text-align: right; } .row .mark, .row .ui-two { grid-row: 1 / span 2; } .row .left { grid-column: 3; grid-row: 1; } }
+  .row { grid-template-columns: 24px minmax(0, 1fr) 104px 112px; }
+  .top .ui-control { width: 220px; }
+  /* The letter sits on the control, half over its lower edge. Nothing moves when it comes and goes. */
+  [data-k] { position: relative; }
+  .key { position: absolute; z-index: 4; left: 50%; bottom: -16px; translate: -50%; display: none; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font: 600 13px/1 var(--font-ui); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+  .show-keys .key { display: inline-flex; } .show-keys.in-menu .key { display: none; } .show-keys.in-menu .ui-menu .key { display: inline-flex; }
+  .row .key { position: static; translate: none; box-shadow: none; } .row .slot { width: 22px; height: 22px; } .ui-tab .key { bottom: -13px; }
+  .ui-menu__item .key { position: static; translate: none; margin-left: auto; box-shadow: none; } .ui-menu__item > span { flex: 1; }
+  .top .ui-tabs { overflow: visible; } .head { margin-bottom: 8px; }
+  @media (max-width: 640px) { .top { flex-wrap: wrap; padding: 0 8px 12px; } .top .ui-tabs { flex: 1 0 100%; } .top .ui-control { width: auto; flex: 1; margin: 0 8px; } .head { row-gap: 12px; } .row { grid-template-columns: 24px minmax(0, 1fr) auto; } }
+</style>
+</head>
+<body>
+<header class="top"><nav class="ui-tabs" aria-label="Main" id="nav"></nav><div class="ui-control" data-k="s"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Search" aria-label="Search invoices" aria-keyshortcuts="Alt+S"></div></header>
+<main><div class="head"><h1 id="title">Invoices</h1>
+    <button type="button" class="ui-btn" data-k="f" id="filter" data-ui-menu="ways" aria-keyshortcuts="Alt+F"><span data-ui-label>All</span><i data-ui-icon="chevron-down sm"></i></button>
+    <button type="button" class="ui-btn" data-k="e" aria-keyshortcuts="Alt+E"><i data-ui-icon="download"></i>Export</button>
+    <button type="button" class="ui-btn ui-btn--primary" data-k="n" aria-keyshortcuts="Alt+N">New invoice</button></div>
+  <div class="box"><ul class="rows" id="rows"></ul></div>
+  <div class="foot"><span id="hint"></span></div></main>
+<div class="ui-menu" id="ways" popover></div>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="one"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="one-b"></div></dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ROWS = [
+    { no: 'INV-2046', who: 'Harbour Bakery', due: '22 Dec', state: 'overdue', left: 1240 }, { no: 'INV-2049', who: 'Kowalczyk, Brennan and Partners Architects', due: '30 Dec', state: 'open', left: 6480 },
+    { no: 'INV-2051', who: 'Fennimore & Daughters', due: '4 Jan', state: 'open', left: 486.5 }, { no: 'INV-2052', who: 'Northside Dental Group', due: '8 Jan', state: 'open', left: 3905 },
+    { no: 'INV-2053', who: 'Lowe Street Gym', due: '11 Jan', state: 'open', left: 720 }, { no: 'INV-2044', who: 'Pell & Rowe Interiors', due: '18 Dec', state: 'paid', left: 0 },
+  ];
+  const PLACES = [['h', 'Home'], ['i', 'Invoices'], ['c', 'Customers'], ['r', 'Reports']], WAYS = [['a', 'All', () => true], ['o', 'Overdue', (r) => r.state === 'overdue'], ['p', 'Paid', (r) => r.state === 'paid']];
+  const root = document.documentElement, ALT = ui.keyText('alt'), HOLD = 300;
+  const key = (k) => `<span class="key" aria-hidden="true">${k.toUpperCase()}</span>`;
+  let place = 'Invoices', way = 'All', next = 2054;
+  function draw() {
+    $('#nav').innerHTML = PLACES.map(([k, p]) => `<a class="ui-tab" href="#${p}" data-k="${k}" aria-keyshortcuts="Alt+${k.toUpperCase()}"${p === place ? ' aria-current="page"' : ''}>${p}${key(k)}</a>`).join(''); $('#title').textContent = place;
+    const q = $('#find').value, rows = ROWS.filter((r) => WAYS.find((w) => w[1] === way)[2](r) && ui.matches(`${r.no} ${r.who}`, q));
+    $('#rows').innerHTML = rows.map((r, i) => `<li><button type="button" class="row"${i < 9 ? ` data-k="${i + 1}" aria-keyshortcuts="Alt+${i + 1}"` : ''} data-no="${r.no}"><span class="slot mark">${i < 9 ? key(String(i + 1)) : ''}</span><span class="ui-two"><span>${ui.escape(r.who)}</span><small>${r.no}</small></span><span class="due ui-num${r.state === 'overdue' ? ' late' : ''}">${r.state === 'paid' ? 'Paid' : r.due}</span><span class="left ui-num">${ui.money(r.left)}</span></button></li>`).join('') || '<li class="row" style="cursor:default">No invoices match</li>';
+  }
+  $('#ways').innerHTML = WAYS.map(([k, w], i) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${!i}" data-k="${k}">${ui.icon('check')}<span>${w}</span>${key(k)}</button>`).join('');
+  $$('[data-k]').forEach((c) => { if (!$('.key', c)) c.insertAdjacentHTML('beforeend', key(c.dataset.k)); });
+  $('#hint').innerHTML = `Hold <kbd class="ui-kbd">${ALT}</kbd> to see the keys, or press it once to keep them.`;
+  draw();
+
+  let on = false, kept = false, timer = 0, used = false, downAt = 0;
+  const menuOpen = () => $('#ways').matches(':popover-open');
+  const sync = () => { root.classList.toggle('show-keys', on); root.classList.toggle('in-menu', menuOpen()); };
+  const show = (v, keep = false) => { clearTimeout(timer); on = v; kept = v && keep; sync(); };
+  function press(k) {
+    const within = $('#one').open ? null : menuOpen() ? $('#ways') : document, c = within && $$('[data-k]', within).find((x) => x.dataset.k === k && (within !== document || !x.closest('#ways'))); if (!c) return false;
+    if (c.matches('.ui-control')) { show(false); $('input', c).focus(); $('input', c).select(); return true; }
+    const opens = c.id === 'filter'; if (!c.matches('.ui-menu__item')) c.focus({ focusVisible: false, preventScroll: true }); c.click(); if (opens) show(true, true); else show(false); return true;
+  }
+  /* The key is read from its place on the keyboard: on a Mac, Option and a letter types a special character. */
+  const letter = (e) => /^(Key|Digit)(.)$/.exec(e.code)?.[2].toLowerCase() ?? e.key.toLowerCase();
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Alt') { e.preventDefault(); if (e.repeat) return; used = false; downAt = performance.now(); if (kept) { show(false); used = true; } else { clearTimeout(timer); timer = setTimeout(() => show(true), HOLD); } return; }
+    if (e.key === 'Escape' && on) { if (menuOpen()) { e.preventDefault(); e.stopPropagation(); ui.hide($('#ways')); $('#filter').focus({ focusVisible: false }); show(true, true); } else { e.preventDefault(); show(false); } used = true; return; }
+    if (e.ctrlKey || e.metaKey || !(e.altKey || kept)) return;
+    if (!e.altKey && e.target.matches('input')) { show(false); return; }
+    const k = letter(e); if (!/^[a-z0-9]$/.test(k)) return; used = true; clearTimeout(timer);
+    e.preventDefault(); e.stopPropagation(); if (!press(k)) { const t = `Nothing on ${ALT} ${k.toUpperCase()}`; ui.say(t); }
+  }, true);
+  document.addEventListener('keyup', (e) => { if (e.key !== 'Alt') return; e.preventDefault(); clearTimeout(timer); if (used) { if (!kept) show(false); return; } if (performance.now() - downAt < HOLD) show(true, true); else show(false); }, true);
+  addEventListener('blur', () => show(false)); document.addEventListener('pointerdown', () => { if (on) show(false); }); $('#ways').addEventListener('toggle', sync);
+  const change = (text, back) => ui.toast(text, back && { action: 'Undo', onAction: back });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('#nav a'), r = e.target.closest('.row[data-no]'), w = e.target.closest('#ways .ui-menu__item'), b = e.target.closest('.head > .ui-btn');
+    if (a) { e.preventDefault(); place = a.textContent.slice(0, -1); const k = a.dataset.k; draw(); $(`#nav [data-k="${k}"]`).focus({ focusVisible: false }); }
+    if (r) { const x = ROWS.find((y) => y.no === r.dataset.no); $('#one-t').textContent = x.no; $('#one-b').innerHTML = `<p>${ui.escape(x.who)}</p><dl class="ui-dl"><dt>Due</dt><dd>${x.due}</dd><dt>Left to pay</dt><dd class="ui-num">${ui.money(x.left)}</dd></dl>`; ui.open('one', r); }
+    if (w) { way = $('span', w).textContent; draw(); }
+    if (b?.dataset.k === 'e') change('invoices.csv is downloading');
+    if (b?.dataset.k === 'n') { const no = `INV-${next++}`; ROWS.unshift({ no, who: 'New customer', due: '27 Jan', state: 'open', left: 0 }); draw(); change(`${no} started`, () => { ROWS.splice(ROWS.findIndex((x) => x.no === no), 1); draw(); }); }
+  });
+  $('#find').addEventListener('input', draw);
+  document.addEventListener('ui:state', () => setTimeout(() => { if (ui.state === 'hidden') { show(false); return; } if (ui.state === 'second-level') press('f'); show(true, true); }));
+})();
+</script>
+</body>
+</html>

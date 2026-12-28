@@ -556,7 +556,7 @@ Not separate options. Vary these yourself.
 
 - Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - Dashboards (`dashboards`): See how things are going and where to look next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - order-handling (not in the index yet)
 - people-directories (not in the index yet)
 - shop-orders-screen (not in the index yet)
@@ -570,7 +570,7 @@ Not separate options. Vary these yourself.
 - Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
 - Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
 - toolbars (not in the index yet)
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - saved-views (not in the index yet)
 - Buttons (`buttons`): Let someone press to do something, and see that it worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
 

@@ -365,13 +365,13 @@ A press opens the card as a sheet at the bottom with a cross and the two buttons
 
 - phone: Pressing the name opens a sheet with the same facts and buttons. See Bottom sheet with snap points (`drawers/half-open-sheet`): Drag it to one of three heights, so a list and a map share the screen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/half-open-sheet.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/half-open-sheet.jpg)
 - car: Press the name: call, or read out where they are. No card to read while driving.
-- desktop: The same behaviour for links to orders, files and pages. See popovers-tooltips/preview-the-link (not in the index yet)
+- desktop: The same behaviour for links to orders, files and pages. See Link preview hover card (`popovers-tooltips/preview-the-link`): Rest on a link to a record and a small card shows its main facts. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/preview-the-link.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/preview-the-link.jpg)
 - voice: "Who is Ambrose Quill?" Role, local time, then "Shall I send a message?".
 
 **Also consider**
 
 - Avatar with name and detail (`avatars/person-line`): A picture or initials, the name beside it, and one detail under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/avatars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/person-line.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/avatars/previews/person-line.jpg)
-- popovers-tooltips/preview-the-link (not in the index yet)
+- Link preview hover card (`popovers-tooltips/preview-the-link`): Rest on a link to a record and a small card shows its main facts. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/preview-the-link.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/popovers-tooltips/previews/preview-the-link.jpg)
 - Modal drawer (`drawers/over-the-page`): Slides over the dimmed page. Finish or close it to go back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/over-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/over-the-page.jpg)
 - customer-profiles/panel-beside-the-work (not in the index yet)
 
@@ -445,15 +445,15 @@ The faces are one strip from edge to edge that slides sideways, cut in the middl
 
 **The same job elsewhere**
 
-- phone: With other filters beside it, people become the first group in the filter sheet. See table-filters/sheet-with-a-count (not in the index yet)
+- phone: With other filters beside it, people become the first group in the filter sheet. See Filter sheet with result count (`table-filters/sheet-with-a-count`): One button opens all filters in a sheet; "Show 34 companies" applies them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/sheet-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/sheet-with-a-count.jpg)
 - wall: On a shared screen the row takes turns: ten seconds per person during the daily round. See Wall display dashboard (`dashboards/live-on-the-wall`): A few very large numbers that update by themselves, for a screen on the wall. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dashboards.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/live-on-the-wall.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/dashboards/dashboards/previews/live-on-the-wall.jpg)
 - desktop: The board this row usually sits on. See WIP-Limit Kanban with Split Columns (`wip-limit-kanban`): Pull cards across a board whose columns have soft limits and separate Doing from Done, so bottlenecks show themselves. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/wip-limit-kanban/preview.jpg)
 
 **Also consider**
 
 - kanban/rows-by-person (not in the index yet)
-- table-filters/row-of-dropdowns (not in the index yet)
-- table-filters/add-a-filter (not in the index yet)
+- Filter dropdown bar (`table-filters/row-of-dropdowns`): The usual filters sit in a row above the list; each button shows what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/row-of-dropdowns.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/row-of-dropdowns.jpg)
+- Add-filter chips (`table-filters/add-a-filter`): One Add filter button offers every field; each condition becomes a chip you can edit. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/add-a-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/add-a-filter.jpg)
 - saved-views/views-as-tabs (not in the index yet)
 
 ### 6. Live presence avatars (`avatars/who-is-here-now`)
@@ -576,15 +576,15 @@ Not separate options. Vary these yourself.
 - comments (not in the index yet)
 - task-lists (not in the index yet)
 - people-directories (not in the index yet)
-- team-members (not in the index yet)
+- Team members and invitations (`team-members`): See who has access, let people in, and take access away cleanly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md)
 - projects-screen (not in the index yet)
 
 ## Goes with
 
 - Status labels and badges (`status-labels`): Tell at a glance what state something is in and whether it needs you. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/status-labels.md)
 - Search and pick fields (`comboboxes`): Find one record or person in a long list by typing a little, and pick it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md)
-- table-filters (not in the index yet)
-- popovers-tooltips (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
+- Tooltips and popovers (`popovers-tooltips`): Explain something, show a preview or take a small change, right where the person is. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md)
 - sync-presence (not in the index yet)
 - share-dialogs (not in the index yet)
 

@@ -66,6 +66,13 @@
     return { on, flush };
   })();
 
+  /** The first press in a field selects the number, so typing replaces it. The next press puts the cursor where it lands. */
+  const pickAll = (el) => {
+    let fresh = false;
+    el.addEventListener('pointerdown', () => { fresh = document.activeElement !== el; });
+    el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; });
+  };
+
   /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
   function put(id, kind, text, acts = []) {
     const box = $(id + '-m'), p = document.createElement('p'), had = [...box.querySelectorAll('button')];
@@ -74,7 +81,7 @@
     // A button that stays the same stays the same element, so a press on it still counts when leaving the field redraws this line.
     const buttons = acts.map(([label, fn]) => {
       const b = had.find((x) => x.textContent === label) ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label });
-      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); } }; return b;
+      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); $(id).select(); } }; return b;
     });
     box.firstElementChild?.tagName === 'P' ? box.firstElementChild.replaceWith(p) : box.prepend(p);
     had.filter((b) => !buttons.includes(b)).forEach((b) => b.remove()); buttons.forEach((b, i) => { if (box.children[i + 1] !== b) box.insertBefore(b, box.children[i + 1] ?? null); });
@@ -95,18 +102,18 @@
   function typed(done) {
     const text = el.value.replace(/[\s,]/g, ''), v = Number(text);
     const wrong = !text ? 'Enter the number of people.' : !/^-?(\d+\.?\d*|\.\d+)$/.test(text) ? 'Enter a number.' : v % 1 ? 'Whole people only.' : v < LO ? 'You need at least 1 person.' : v > ROOF ? 'Over 1,000 people? Call us for a price.' : '';
-    if (!wrong) { if (done) setTo(v); else { n = v; el.removeAttribute('aria-invalid'); slide(); answer(); } return; }
-    answer(false); if (done) { n = kept; slide(); put('team', 'bad', wrong, [[`Go back to ${plain(kept)}`, () => setTo(kept)]]); }
+    if (!wrong) { if (done) setTo(v); else { n = v; el.removeAttribute('aria-invalid'); slide(); answer(); past(); } return; }
+    answer(false); if (!done) put('team', 'help', 'Drag, or type the exact number'); if (done) { n = kept; slide(); put('team', 'bad', wrong, [[`Go back to ${plain(kept)}`, () => setTo(kept)]]); }
   }
   let quiet; const tell = () => { clearTimeout(quiet); quiet = setTimeout(() => hf.announce($('price').textContent), 700); };
   let start = ''; el.addEventListener('focus', () => { start = el.value; });
   r.addEventListener('input', () => setTo(Number(r.value)));
   el.addEventListener('input', () => { typed(false); tell(); });
-  leaving.on(el, () => typed(true));
+  leaving.on(el, () => typed(true)); pickAll(el);
   el.addEventListener('keydown', (e) => {
     const by = { ArrowUp: 1, ArrowDown: -1 }[e.key];
     if (by) { e.preventDefault(); setTo(Math.min(ROOF, Math.max(LO, n + by * (e.shiftKey ? 10 : 1)))); el.select(); tell(); }
-    else if (e.key === 'Enter') typed(true); else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; typed(true); el.select(); }
+    else if (e.key === 'Enter') { typed(true); el.select(); } else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; typed(true); el.select(); }
   });
   addEventListener('DOMContentLoaded', () => {
     setTo(24); const type = (t) => { el.value = t; typed(true); };

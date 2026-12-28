@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uniform card grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .is-bad { color: var(--bad); font-weight: var(--fw-medium); } .is-warn { color: var(--warn); font-weight: var(--fw-medium); }
+  .nopic { display: grid; place-content: center; justify-items: center; gap: 4px; background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-12); }
+  /* The product that opened */
+  .one { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .one > :first-child { width: 100%; aspect-ratio: 1; border-radius: var(--r-lg); object-fit: cover; }
+  .one h1 { margin: 0 0 var(--sp-2); font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; outline: 0; text-wrap: balance; } .one .price { margin: 0 0 var(--sp-5); font-size: var(--fs-20); } .back { justify-self: start; margin-left: -10px; }
+  @media (max-width: 640px) { .one { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .one > :first-child { aspect-ratio: 5 / 4; } }
+  /* As many columns as fit; one card never stretches. Name, price and stock share lines across a row, however long a name is */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(228px, 100%), 1fr)); column-gap: var(--sp-5); margin: 0; padding: 0; list-style: none; }
+  .card { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; transition: border-color var(--dur-1); }
+  .card:hover { border-color: var(--line-field); } .card:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+  .card:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pic { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; background: var(--surface-2); }
+  .name { padding: var(--sp-3) var(--sp-4) 0; color: inherit; font-weight: var(--fw-medium); text-decoration: none; outline: 0; overflow-wrap: anywhere; }
+  .name::after { content: ""; position: absolute; inset: 0; } .name > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .facts { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-3); margin: 0; padding: 4px var(--sp-4) var(--sp-4); font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .facts > b { color: var(--text); font-size: var(--fs-14); font-weight: var(--fw-regular); }
+  .more { display: grid; justify-items: center; gap: var(--sp-2); } .more p { margin: 0; }
+  .card .ui-skel { margin: 14px var(--sp-4) 0; } .card .ui-skel + .ui-skel { margin: 10px var(--sp-4) 18px; } .card .ui-skel.pic { margin: 0; height: auto; border-radius: 0; }
+  /* The usual kinds of card */
+  .kinds { display: grid; gap: var(--sp-6); } .kinds h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .kinds h2 span { margin-left: 8px; color: var(--text-muted); font-weight: var(--fw-regular); } .kinds .card { margin: 0; }
+  .kinds .grid { row-gap: var(--sp-3); } .kinds .grid:not(.grid--wide) .pic { aspect-ratio: 16 / 9; } .beside, .plain, .tile { grid-row: auto; } .grid--wide { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); } .grid--tiles { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .beside { grid-template: "pic name" 1fr "pic facts" 1fr / 96px minmax(0, 1fr); } .beside .pic { grid-area: pic; height: 100%; aspect-ratio: 1; } .beside .name { align-self: end; padding-top: 0; } .beside .facts { align-content: start; padding-bottom: 0; }
+  .plain { grid-template-rows: auto; padding: 14px var(--sp-4) var(--sp-4); } .plain .name { padding: 0; } .plain .where { margin: 0 0 var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); } .plain dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; margin: 0; } .plain dl > div { display: grid; } .plain dt { order: 2; color: var(--text-muted); font-size: var(--fs-12); } .plain dd { margin: 0; font-size: var(--fs-16); font-variant-numeric: tabular-nums; }
+  .tile { display: flex; align-items: center; gap: 0; min-height: 64px; padding-left: var(--sp-4); } .tile > .ui-icon { flex: none; color: var(--text-muted); } .tile .name { padding: 0 var(--sp-3); flex: 1; } .tile small { padding-right: var(--sp-4); color: var(--text-muted); font-size: var(--fs-13); }
+  .ui-select { width: 190px; }
+  @media (max-width: 640px) { .grid:not(.grid--wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sp-3); } .card { margin-bottom: var(--sp-3); } .pic { aspect-ratio: 1; } .name { padding: 10px var(--sp-3) 0; } .facts { display: grid; padding: 2px var(--sp-3) var(--sp-3); } .ui-pagehead { gap: var(--sp-3); } .ui-select { width: 176px; } .tile { padding-left: var(--sp-3); } .tile small { display: none; } .plain { padding: 14px var(--sp-4); } .plain .name { padding: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="all">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Products</h1><span class="ui-muted ui-num" id="count"></span></div>
+    <div class="ui-pagehead__actions" id="tools"><span class="ui-select"><select id="sort" aria-label="Order"><option value="id">Newest first</option><option value="sold">Best selling first</option><option value="stock">Lowest stock first</option><option value="price">Lowest price first</option><option value="name">Name, A to Z</option></select></span></div></header>
+  <div id="body"></div>
+</main>
+<main class="ui-page ui-page--wide" id="one" hidden></main>
+
+<script>
+  /* ---- pictures: this shop has no photographer, so its products are drawn here. A colour is hue, saturation, lightness ---- */
+  const TONE = { sand: [34, 36, 72], clay: [16, 44, 52], sage: [105, 15, 56], night: [215, 30, 27], cream: [42, 38, 87], sky: [209, 36, 60], mustard: [41, 62, 54], rose: [9, 42, 72], oak: [31, 42, 60], walnut: [23, 34, 35], coal: [220, 8, 27], chalk: [40, 14, 92], leaf: [128, 24, 36], brass: [42, 45, 52] };
+  const tint = ([h, s, l], by = 0) => `hsl(${h} ${s}% ${Math.max(3, Math.min(98, l + by))}%)`;
+  function artist() {
+    let n = 0; const defs = [];
+    const def = (make) => { const id = 'g' + ++n; defs.push(make(id)); return `url(#${id})`; };
+    const stops = (list) => list.map(([at, c, o = 1]) => `<stop offset="${at}" stop-color="${c}" stop-opacity="${o}"/>`).join('');
+    const side = (c) => def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -3)], [.28, tint(c, 7)], [.62, tint(c, -4)], [1, tint(c, -17)]])}</linearGradient>`);
+    const down = (c, a = 5, b = -9) => def((id) => `<linearGradient id="${id}" x2="0" y2="1">${stops([[0, tint(c, a)], [1, tint(c, b)]])}</linearGradient>`);
+    const ball = (c) => def((id) => `<radialGradient id="${id}" cx=".36" cy=".3" r=".8">${stops([[0, tint(c, 11)], [.5, tint(c)], [1, tint(c, -19)]])}</radialGradient>`);
+    const glow = (c, o) => def((id) => `<radialGradient id="${id}">${stops([[0, tint(c), o], [1, tint(c), 0]])}</radialGradient>`);
+    const el = (x, y, rx, ry, f) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+    const p = (d, f) => `<path d="${d}" fill="${f}"/>`;
+    const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const box = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+    const shade = (w, x = 6) => el(x, -1, w, w * .13, glow([28, 30, 14], .5));
+    const sprig = (x, y, to, lean, c) => { let s = line(`M${x} ${y} Q${x + lean * .2} ${(y + to) / 2} ${x + lean} ${to}`, tint(c, -8), 1.6); for (let i = 1; i < 7; i++) { const t = i / 6, px = x + lean * t * t * .8 + lean * .2 * t, py = y + (to - y) * t, a = (i % 2 ? -1 : 1) * 48 + lean * .6; s += `<ellipse cx="0" cy="-8" rx="3.4" ry="8.5" fill="${tint(c, i % 2 ? 4 : -3)}" transform="translate(${px} ${py}) rotate(${a})"/>`; } return s; };
+    /* Each stands with its foot at 0,0 and is about 120 wide */
+    const things = {
+      mug: (c) => shade(62) + line('M38 -70 h12 q20 0 20 22 t-22 24 h-12', side(c), 10) + p('M-44 -86 V-20 Q-44 0 -24 0 H24 Q44 0 44 -20 V-86Z', side(c)) + el(0, -86, 44, 9.5, tint(c, 8)) + el(0, -85.5, 39, 7, tint([24, 40, 22])) ,
+      bowl: (c) => shade(66) + p('M-20 -6 H20 L23 0 H-23Z', tint(c, -16)) + p('M-68 -56 C-64 -18 -36 -4 -18 -4 H18 C36 -4 64 -18 68 -56Z', side(c)) + el(0, -56, 68, 13, tint(c, 9)) + el(0, -55, 62, 10, down(c, -18, -2)),
+      vase: (c, dry) => shade(50) + (dry ? sprig(-2, -120, -205, -26, dry) + sprig(0, -120, -222, 4, dry) + sprig(2, -120, -200, 30, dry) : '') + p('M-13 -132 C-13 -112 -48 -98 -48 -56 C-48 -16 -30 0 -20 0 H20 C30 0 48 -16 48 -56 C48 -98 13 -112 13 -132Z', side(c)) + el(0, -132, 13, 3.6, tint(c, -22)),
+      bottle: (c, dry) => shade(34) + (dry ? sprig(0, -150, -226, 14, dry) + sprig(-1, -150, -212, -20, dry) : '') + p('M-8 -156 V-112 C-8 -98 -32 -96 -32 -74 V-12 Q-32 0 -20 0 H20 Q32 0 32 -12 V-74 C32 -96 8 -98 8 -112 V-156Z', side(c)) + el(0, -156, 8, 2.4, tint(c, -22)),
+      lamp: (c, shadeTone = TONE.cream) => shade(48) + el(0, -118, 92, 74, glow([44, 90, 82], .75)) + p('M-26 0 C-44 -14 -38 -58 -8 -68 H8 C38 -58 44 -14 26 0Z', side(c)) + box(-3, -86, 6, 20, 1, tint(TONE.brass)) + p('M-34 -166 H34 L58 -84 H-58Z', side(shadeTone)) + el(0, -166, 34, 4, tint(shadeTone, 7)) + el(0, -84, 58, 5, tint([44, 70, 90])),
+      pendant: (c) => line('M0 -230 V-150', tint(TONE.coal), 2) + el(0, -76, 80, 34, glow([44, 90, 80], .8)) + box(-7, -156, 14, 14, 3, tint(TONE.brass)) + p('M-66 -88 C-64 -128 -30 -144 0 -144 C30 -144 64 -128 66 -88Z', side(c)) + el(0, -88, 66, 9, tint(c, -16)) + el(0, -87, 20, 6, tint([46, 95, 90])),
+      chair: (c) => shade(64) + line('M-32 -76 L-38 -2 M34 -76 L42 -4', tint(c, -20), 7) + line('M-36 -74 L-40 -168 M36 -74 L40 -168', side(c), 7) + p('M-46 -176 Q0 -164 46 -176 L44 -140 Q0 -128 -44 -140Z', down(c, 6, -5)) + line('M-14 -134 L-13 -84 M14 -134 L13 -84', tint(c, -8), 5) + p('M-48 -84 Q0 -94 48 -84 L56 -66 Q0 -56 -56 -66Z', down(c, 11, 0)) + p('M-56 -66 Q0 -56 56 -66 V-59 Q0 -49 -56 -59Z', tint(c, -14)) + line('M-48 -58 L-54 0 M48 -58 L54 0', side(c), 8),
+      stool: (c) => shade(54) + line('M0 -88 L4 -6', tint(c, -20), 8) + line('M-32 -34 Q0 -22 33 -34', tint(c, -12), 5) + line('M-30 -92 L-44 0 M30 -92 L46 0', side(c), 9) + p('M-54 -108 V-98 A54 12 0 0 0 54 -98 V-108Z', side([c[0], c[1], c[2] - 8])) + el(0, -108, 54, 12, down(c, 6, 10)),
+      cushion: (c, trim) => shade(66) + p('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128Z', ball(c)) + (trim ? [-34, -20, 20, 34].map((x) => line(`M${x} ${-121} Q${x * .92} -64 ${x} -9`, tint(trim), 4)).join('') : line('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128', tint(c, -12), 2.5)),
+      candle: (c) => shade(42) + el(0, -112, 40, 40, glow([42, 95, 78], .85)) + p('M-36 -84 V-8 Q-36 0 -28 0 H28 Q36 0 36 -8 V-84Z', side(c)) + el(0, -84, 36, 8, tint(c, 7)) + el(0, -83, 31, 6, tint([44, 50, 90])) + line('M0 -84 V-94', tint(TONE.coal), 2) + p('M0 -122 C10 -108 8 -94 0 -94 C-8 -94 -10 -108 0 -122Z', tint([38, 98, 62])) + p('M0 -110 C5 -103 4 -96 0 -96 C-4 -96 -5 -103 0 -110Z', tint([50, 100, 86])) + box(-20, -56, 40, 32, 2, tint(TONE.chalk, 2)) + line('M-11 -45 H11 M-7 -37 H7', tint(TONE.coal, 34), 2),
+      basket: (c) => { const weave = def((id) => `<pattern id="${id}" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 3 h8 M8 9 h8" stroke="${tint(c, -15)}" stroke-width="4" stroke-linecap="round"/><path d="M8 3 h8 M0 9 h8" stroke="${tint(c, 9)}" stroke-width="4" stroke-linecap="round"/></pattern>`); const d = 'M-62 -92 H62 L50 -6 Q49 0 42 0 H-42 Q-49 0 -50 -6Z'; return shade(64) + line('M-30 -96 C-28 -136 28 -136 30 -96', tint(c, -16), 7) + p(d, side(c)) + `<g opacity=".7">${p(d, weave)}</g>` + p('M20 -92 H62 L50 -6 Q49 0 42 0 H14Z', def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -30), 0], [1, tint(c, -30), .45]])}</linearGradient>`)) + el(0, -92, 62, 11, tint(c, -20)) + `<ellipse cx="0" cy="-92" rx="62" ry="11" fill="none" stroke="${tint(c, 2)}" stroke-width="6"/>`; },
+      clock: (c) => el(7, -84, 74, 74, glow([28, 30, 14], .45)) + el(0, -92, 66, 66, side(c)) + el(0, -92, 56, 56, down(TONE.chalk, 4, -2)) + Array.from({ length: 12 }, (_, i) => `<rect x="-1.5" y="-50" width="3" height="${i % 3 ? 6 : 11}" rx="1" fill="${tint(TONE.coal, i % 3 ? 30 : 0)}" transform="translate(0 -92) rotate(${i * 30})"/>`).join('') + line('M0 -92 L-22 -108', tint(TONE.coal), 5) + line('M0 -92 L26 -126', tint(TONE.coal), 3.5) + el(0, -92, 4.5, 4.5, tint(TONE.clay)),
+      teapot: (c) => shade(70) + line('M46 -76 C92 -88 92 -22 44 -26', side(c), 9) + p('M-48 -62 C-66 -62 -70 -84 -84 -88 L-74 -98 C-54 -92 -48 -84 -36 -80Z', side(c)) + p('M-54 -48 C-54 -82 -30 -96 0 -96 C30 -96 54 -82 54 -48 C54 -16 34 0 20 0 H-20 C-34 0 -54 -16 -54 -48Z', ball(c)) + p('M-28 -92 C-20 -106 20 -106 28 -92Z', tint(c, 4)) + el(0, -108, 7, 7, ball(c)),
+      jug: (c) => shade(48) + line('M34 -112 C78 -118 74 -42 40 -40', side(c), 9) + p('M-42 -134 L-28 -126 H34 C30 -100 46 -78 46 -48 C46 -14 32 0 22 0 H-22 C-32 0 -46 -14 -46 -48 C-46 -78 -30 -96 -28 -118Z', side(c)) + p('M-42 -134 L-28 -126 H34 Q2 -116 -28 -120Z', tint(c, -22)),
+      blanket: (c) => shade(74) + [0, 1, 2].map((i) => { const y = -4 - i * 26, w = 68 - i * 3; return Array.from({ length: 12 }, (_, k) => line(`M${-w + 3} ${y - 21 + k * 1.7} h-9`, tint(c, -8), 1.4)).join('') + box(-w, y - 25, w * 2, 27, 12, down([c[0], c[1], c[2] + i * 2], 7, -9)) + line(`M${-w + 16} ${y - 11} H${w - 12}`, tint(c, -14), 1.6); }).join('') + box(-14, -84, 20, 84, 2, tint(TONE.chalk)) + line('M-9 -46 H1 M-9 -40 H1', tint(TONE.coal, 34), 1.6),
+      mirror: (c) => el(6, -84, 62, 92, glow([28, 30, 14], .4)) + p('M-54 0 V-116 A54 54 0 0 1 54 -116 V0Z', side(c)) + p('M-46 -8 V-116 A46 46 0 0 1 46 -116 V-8Z', def((id) => `<linearGradient id="${id}" x2="1" y2="1">${stops([[0, tint([205, 24, 90])], [.45, tint([205, 18, 80])], [.46, tint([205, 24, 88])], [.62, tint([205, 22, 86])], [.63, tint([205, 16, 76])], [1, tint([205, 16, 70])]])}</linearGradient>`)),
+      plant: (c) => { const leaf = (r, l, k) => `<path d="M0 0 C${-13 * k} ${-l * .4} ${-10 * k} ${-l * .8} 0 ${-l} C${10 * k} ${-l * .8} ${13 * k} ${-l * .4} 0 0Z" fill="${tint(TONE.leaf, k * 9 - 7)}" transform="translate(0 -72) rotate(${r})"/>`; return shade(48) + leaf(-58, 76, 1) + leaf(56, 82, .8) + leaf(-34, 104, .7) + leaf(32, 112, 1.1) + leaf(-12, 126, 1.2) + leaf(12, 100, .9) + p('M-42 -78 H42 L33 -6 Q32 0 26 0 H-26 Q-32 0 -33 -6Z', side(c)) + box(-46, -84, 92, 15, 3, side([c[0], c[1], c[2] + 4])); },
+      board: (c) => shade(44) + p('M-46 -8 V-112 Q-46 -122 -36 -124 C-14 -128 -13 -134 -13 -156 A13 13 0 0 1 13 -156 C13 -134 14 -128 36 -124 Q46 -122 46 -112 V-8 Q46 0 38 0 H-38 Q-46 0 -46 -8Z', side(c)) + [-32, -18, 2, 22, 34].map((x, i) => line(`M${x} -6 C${x + 5} -40 ${x - 6} -76 ${x + (i % 2 ? 4 : -2)} -114`, tint(c, -8), 1.3)).join('') + el(0, -156, 5, 5, tint([30, 14, 78])),
+      glasses: (c) => [[-26, 0], [24, 4]].map(([x, y]) => `<g transform="translate(${x} ${y})">${shade(28, 4)}<path d="M-25 -80 L-21 -6 Q-20 0 -14 0 H14 Q20 0 21 -6 L25 -80Z" fill="${tint(c)}" fill-opacity=".45"/><path d="M-23 -50 L-21 -6 Q-20 0 -14 0 H14 Q20 0 21 -6 L23 -50Z" fill="${tint(c, -8)}" fill-opacity=".5"/><ellipse cx="0" cy="-80" rx="25" ry="5.5" fill="${tint(c, 14)}" fill-opacity=".7" stroke="${tint(c, -8)}" stroke-width="1.5"/><ellipse cx="0" cy="-50" rx="23" ry="4.5" fill="${tint(c, 6)}" fill-opacity=".7"/><path d="M-17 -70 L-14 -14" stroke="${tint(TONE.chalk, 6)}" stroke-width="4" stroke-linecap="round" stroke-opacity=".75"/></g>`).join(''),
+      plates: (c) => shade(78) + [0, 1, 2, 3].map((i) => p(`M-72 ${-8 - i * 10} C-50 ${i * -10 + 2} 50 ${i * -10 + 2} 72 ${-8 - i * 10}Z`, side([c[0], c[1], c[2] - i]))+ el(0, -8 - i * 10, 72, 11, tint(c, 6 - (3 - i) * 5))).join('') + el(0, -38, 50, 6.5, tint(c, -5)) + el(0, -37.4, 47, 5.6, tint(c, 4)),
+    };
+    return { things, defs, def, stops, el, p, line, box, down, glow };
+  }
+  /* One product on a plain backdrop, or a scene: a wall, a table, and things standing on it */
+  const asImage = (w, h, body, defs) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${defs.join('')}</defs>${body}</svg>`);
+  const TALL = { mug: 1.35, bowl: 1.28, vase: 1.16, bottle: 1, lamp: 1, pendant: 1.02, chair: .98, stool: 1.22, cushion: 1.16, candle: 1.22, basket: 1.16, clock: 1.05, teapot: 1.12, jug: 1.16, blanket: 1.24, mirror: .98, plant: .92, board: .98, glasses: 1.35, plates: 1.2 };
+  const LIFT = { mug: 66, bowl: 78, pendant: 32, clock: 28, plates: 82, blanket: 72, glasses: 68, mirror: 38, vase: 42, bottle: 34, candle: 54, basket: 52, plant: 30, lamp: 36, board: 38, chair: 30, stool: 56, cushion: 50, teapot: 64, jug: 46 };
+  const drawn = {};
+  function photo(kind, tone, extra) {
+    const key = [kind, tone, extra].join(); if (drawn[key]) return drawn[key];
+    const a = artist(), s = TALL[kind] * .87 * (extra && /vase|bottle/.test(kind) ? .74 : 1);
+    const wall = a.def((id) => `<radialGradient id="${id}" cx=".45" cy=".35" r=".9">${a.stops([[0, tint([38, 22, 97])], [1, tint([36, 16, 87])]])}</radialGradient>`);
+    return drawn[key] = asImage(240, 240, `<rect width="240" height="240" fill="${wall}"/><g transform="translate(${kind === 'mug' || kind === 'teapot' ? 112 : kind === 'jug' ? 112 : 120} ${230 - LIFT[kind]}) scale(${s})">${a.things[kind](TONE[tone], TONE[extra])}</g>`, a.defs);
+  }
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  /* The products of an online homewares shop, newest first: name, picture, category, price, in stock, sold in 30 days */
+  const P = [
+    ['Stoneware mug, sand', 'mug sand', 'Kitchen', 28, 124, 214], ['Table lamp, sage base', 'lamp sage', 'Lighting', 145, 18, 22], ['Oak dining chair', 'chair oak', 'Furniture', 320, 40, 31], ['Linen cushion, mustard', 'cushion mustard', 'Textiles', 62, 3, 48],
+    ['Handmade serving bowl, terracotta, 28 cm, dishwasher safe', 'bowl clay', 'Kitchen', 74, 36, 40], ['Dome pendant light, navy', 'pendant night', 'Lighting', 210, 12, 9], ['Wicker basket with handle', 'basket oak', 'Decor', 58, 0, 37], ['Scented candle, rose', 'candle rose', 'Decor', 34, 86, 120],
+    ['Water jug, blue', 'jug sky', 'Kitchen', 49, 27, 19], ['Arched mirror, brass', 'mirror brass', 'Decor', 260, 8, 6], ['Three-legged stool', 'stool oak', 'Furniture', 135, 22, 14], ['Striped cushion, cream and navy', 'cushion cream night', 'Textiles', 64, 51, 33],
+    ['Stoneware teapot, navy', 'teapot night', 'Kitchen', 89, 15, 17], ['Round vase, cream', 'vase cream sage', 'Decor', 55, 42, 28], ['Wall clock, oak frame', 'clock oak', 'Decor', 98, 19, 11], ['Wool throw, terracotta', 'blanket clay', 'Textiles', 139, 30, 26],
+    ['Aloe in a clay pot', 'plant clay', 'Decor', 39, 64, 58], ['Chopping board, walnut', 'board walnut', 'Kitchen', 72, 5, 35], ['Glass tumblers, set of 2', 'glasses sky', 'Kitchen', 32, 73, 44], ['Dinner plates, set of 4', 'plates cream', 'Kitchen', 96, 58, 39],
+    ['Stoneware mug, navy', 'mug night', 'Kitchen', 28, 97, 156], ['Bottle vase, sage', 'bottle sage mustard', 'Decor', 44, 33, 21], ['Walnut dining chair', 'chair walnut', 'Furniture', 345, 16, 12], ['Salad bowl, sage', 'bowl sage', 'Kitchen', 68, 41, 23],
+    ['Table lamp, terracotta base', 'lamp clay', 'Lighting', 145, 0, 18], ['Wool throw, sage', 'blanket sage', 'Textiles', 139, 24, 20], ['Stoneware mug, white', 'mug chalk', 'Kitchen', 26, 140, 171], ['Linen cushion, sage', 'cushion sage', 'Textiles', 62, 38, 30],
+    ['Dome pendant light, mustard', 'pendant mustard', 'Lighting', 210, 9, 7], ['Scented candle, sage', 'candle sage', 'Decor', 34, 92, 88], ['Water jug, cream', 'jug cream', 'Kitchen', 49, 31, 16], ['Three-legged stool, walnut', 'stool walnut', 'Furniture', 149, 11, 8],
+    ['Round vase, terracotta', 'vase clay cream', 'Decor', 55, 4, 25], ['Chopping board, oak', 'board oak', 'Kitchen', 66, 47, 29], ['Stoneware teapot, cream', 'teapot cream', 'Kitchen', 89, 20, 13], ['Wall clock, brass frame', 'clock brass', 'Decor', 112, 13, 5],
+    ['Dinner plates, blue, set of 4', 'plates sky', 'Kitchen', 96, 26, 22], ['Aloe in a blue pot', 'plant sky', 'Decor', 39, 55, 41], ['Linen cushion, rose', 'cushion rose', 'Textiles', 62, 44, 24], ['Bottle vase, navy', 'bottle night sage', 'Decor', 44, 29, 18],
+    ['Arched mirror, black', 'mirror coal', 'Decor', 240, 7, 9], ['Wool throw, navy', 'blanket night', 'Textiles', 139, 35, 15], ['Glass tumblers, rose, set of 2', 'glasses rose', 'Kitchen', 32, 61, 27], ['Table lamp, navy base', 'lamp night', 'Lighting', 145, 14, 16],
+    ['Serving bowl, cream', 'bowl cream', 'Kitchen', 70, 39, 21], ['Scented candle, sand', 'candle sand', 'Decor', 34, 78, 64], ['Dark wicker basket', 'basket walnut', 'Decor', 62, 17, 19], ['Stoneware mug, clay', 'mug clay', 'Kitchen', 28, 88, 93],
+  ].map(([name, pic, category, price, stock, sold], i) => ({ id: i + 1, name, pic, category, price, stock, sold }));
+  const picture = (p, cls = '') => p.pic ? `<img class="${cls}" src="${photo(...p.pic.split(' '))}" alt="" decoding="async">` : `<span class="nopic ${cls}">${ui.icon('image')}<span>No picture</span></span>`;
+  const money = (n) => ui.money(n).replace(/\.00$/, '');
+  /* Only the exception has colour */
+  const stockOf = (p) => p.stock === 0 ? '<span class="is-bad">Out of stock</span>' : p.stock < 6 ? `<span class="is-warn">Only ${p.stock} left</span>` : `<span>${p.stock} in stock</span>`;
+  /* ---- the case ---- */
+  const LONG = { 2: 'Ceramic table lamp with a sage glazed base, linen shade, dimmer in the cord and a warm white bulb included', 3: 'Solid oak dining chair with a curved back, made to order, delivered in 4 to 6 weeks', 8: 'Rose, cedar and black pepper scented soy candle in a reusable glass jar, burns for 45 hours' };
+  const NAKED = [2, 5, 6, 8, 11];
+  let items = P, shown = 24, state = ui.state;
+  if (state === 'long-names') { items = P.map((p) => ({ ...p, name: LONG[p.id] || p.name })); P.forEach((p) => { p.name = LONG[p.id] || p.name; }); }
+  if (state === 'no-pictures') P.forEach((p) => { if (NAKED.includes(p.id % 12)) p.pic = ''; });
+  if (state === 'one') items = P.slice(0, 1);
+  if (state === 'many') { const more = Array.from({ length: 512 }, (_, i) => { const p = P[(i * 7) % 48]; return i < 48 ? P[i] : { ...p, id: i + 1, stock: (p.stock + i * 13) % 140 }; }); P.splice(0, 48, ...more); items = P; shown = 96; }
+
+  /* ---- cards ---- */
+  const card = (p) => `<li class="card">${picture(p, 'pic')}<a class="name" href="#product-${p.id}"><span>${ui.escape(p.name)}</span></a><p class="facts"><b>${money(p.price)}</b>${stockOf(p)}</p></li>`;
+  const UP = { price: 1, stock: 1 };
+  const inOrder = () => { const k = $('#sort').value; return [...items].sort((a, b) => k === 'name' ? a.name.localeCompare(b.name) : k === 'id' ? a.id - b.id : (a[k] - b[k]) * (UP[k] || -1) || a.id - b.id); };
+  function draw() {
+    const n = items.length;
+    $('#count').textContent = n; $('#count').hidden = n < 2; $('#tools').hidden = n < 2;
+    $('#body').innerHTML = `<ul class="grid" role="list" aria-label="Products">${inOrder().slice(0, shown).map(card).join('')}</ul>${n > 24 ? `<div class="more">${shown < n ? `<button class="ui-btn" id="more">Show ${Math.min(24, n - shown)} more</button>` : ''}<p class="ui-small ui-muted ui-num">${Math.min(shown, n)} of ${n} products</p></div>` : ''}`;
+  }
+  $('#body').addEventListener('click', (e) => {
+    if (e.target.closest('#more')) { const at = shown, y = scrollY; shown += 24; draw(); scrollTo(0, y); $$('.name')[at].focus({ preventScroll: true }); ui.say(`${Math.min(shown, items.length)} of ${items.length} products shown`); }
+    if (e.target.closest('#again')) { $('#body').innerHTML = waiting; setTimeout(() => { draw(); $('.name').focus(); }, 900); }
+    if (e.target.closest('#add')) ui.toast('In a real shop this opens an empty product');
+  });
+  $('#sort').onchange = () => { shown = Math.min(shown, 96); draw(); ui.say('Order: ' + $('#sort').selectedOptions[0].text); };
+
+  const waiting = `<ul class="grid" role="list" aria-label="Products" aria-busy="true">${'<li class="card"><span class="ui-skel pic"></span><span class="ui-skel" style="width:70%"></span><span class="ui-skel" style="width:40%"></span></li>'.repeat(8)}</ul>`;
+  const bare = (html) => { $('#count').hidden = $('#tools').hidden = true; $('#body').innerHTML = html; };
+  if (state === 'loading') bare(waiting);
+  else if (state === 'empty') bare(`<div class="ui-empty">${ui.art('box')}<h3>No products yet</h3><p>Add your first product. It appears here with its picture, price and stock.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="add">Add a product</button></div></div>`);
+  else if (state === 'error') bare(`<div class="ui-empty">${ui.icon('alert')}<h3>Your products did not load</h3><p>Nothing has been changed or removed. Check the connection and try again.</p><div class="ui-empty__actions"><button class="ui-btn" id="again">Try again</button></div></div>`);
+  else if (state === 'card-types') {
+    $('h1').textContent = 'Card types';
+    const beside = (p) => `<li class="card beside">${picture(p, 'pic')}<a class="name" href="#product-${p.id}"><span>${ui.escape(p.name)}</span></a><p class="facts"><b>${money(p.price)}</b></p></li>`;
+    const shop = ([name, where, a, b, c]) => `<li class="card plain"><a class="name" href="#shops">${name}</a><p class="where">${where}</p><dl><div><dt>Products</dt><dd>${a}</dd></div><div><dt>Orders today</dt><dd>${b}</dd></div><div><dt>Staff</dt><dd>${c}</dd></div></dl></li>`;
+    const tile = ([name, icon, n]) => `<li class="card tile">${ui.icon(icon)}<a class="name" href="#category">${name}</a><small class="ui-num">${n}</small></li>`;
+    const kind = (title, use, cls, cards) => `<section><h2>${title}<span>${use}</span></h2><ul class="grid ${cls}" role="list">${cards.join('')}</ul></section>`;
+    bare(`<div class="kinds">${kind('Picture on top', 'Products, articles, templates', '', P.slice(0, 4).map(card))}${kind('Picture beside', 'People, files, longer text', 'grid--wide', P.slice(4, 7).map(beside))}${kind('Facts only', 'Projects, shops, accounts', 'grid--wide', [['Fitzroy', 'Open until 6 pm', 214, 38, 5], ['Northcote', 'Open until 5 pm', 186, 21, 3], ['Online', 'Always open', 260, 74, 4]].map(shop))}${kind('Icon and name', 'Categories, apps, shortcuts', 'grid--tiles', [['Kitchen', 'cart', 16], ['Lighting', 'bulb', 6], ['Furniture', 'home', 5], ['Decor', 'image', 14], ['Textiles', 'layers', 7]].map(tile))}</div>`);
+  } else draw();
+
+  /* ---- a product has its own address; going back lands on the same card at the same place ---- */
+  const listPage = $('#all'), onePage = $('#one'); let place = 0, openId = null;
+  history.scrollRestoration = 'manual';
+  function route() {
+    const m = /^#product-(\d+)$/.exec(location.hash), p = m && P.find((x) => x.id === +m[1]);
+    if (p) {
+      if (openId === null) place = scrollY; openId = p.id;
+      onePage.innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}Products</button><article class="one">${picture(p)}<div><h1 tabindex="-1">${ui.escape(p.name)}</h1><p class="price ui-num">${money(p.price)}</p><dl class="ui-dl ui-dl--rows"><div><dt>Category</dt><dd>${p.category}</dd></div><div><dt>Stock</dt><dd>${stockOf(p)}</dd></div><div><dt>Sold in 30 days</dt><dd class="ui-num">${p.sold}</dd></div></dl></div></article>`;
+      listPage.hidden = true; onePage.hidden = false; scrollTo(0, 0); $('h1', onePage).focus({ preventScroll: true });
+      $('#back').onclick = () => { if (history.length > 1) history.back(); else location.hash = ''; };
+    } else if (openId !== null) {
+      const id = openId; openId = null; onePage.hidden = true; listPage.hidden = false; scrollTo(0, place);
+      window.onReturn?.(id); $(`[href="#product-${id}"]`)?.focus({ preventScroll: true });
+    }
+  }
+  addEventListener('hashchange', route); if (location.hash) route();
+</script>
+</body>
+</html>

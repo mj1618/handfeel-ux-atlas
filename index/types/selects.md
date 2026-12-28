@@ -304,7 +304,7 @@ Arrow and dotted line are always shown. The value stands under its label, and th
 
 **The same job elsewhere**
 
-- phone: A row with the value at its end; pressing the row opens the list. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- phone: A row with the value at its end; pressing the row opens the list. See Settings list with current values (`settings-pages/rows-that-show-the-value`): Each row shows what a setting is set to now. Press it to change that one thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - tablet: As on a computer, with arrow and dotted line always visible, and the list at the value.
 - watch: The value is a button of full width under its name. Turning the crown changes it, pressing saves.
 - tv: No text to press: a row with the value at its end, and left and right step through it.
@@ -318,7 +318,7 @@ Arrow and dotted line are always shown. The value stands under its label, and th
 - Click-to-edit values (`description-lists/press-a-value`): Click a value to edit it in place. It saves by itself, with Undo in the row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/press-a-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value.jpg)
 - Reads as text, edits in place (`text-fields/edits-in-place`): The value is plain text until you press it; then the same words become a box in the same spot, and leaving saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/edits-in-place.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/text-fields/previews/edits-in-place.jpg)
 - saving-changes/saves-itself (not in the index yet)
-- table-filters/a-sentence (not in the index yet)
+- Sentence filter (`table-filters/a-sentence`): The filter is a readable sentence, and its underlined words are menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/a-sentence.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/a-sentence.jpg)
 
 ### 4. Cascading select (`selects/column-by-column`)
 
@@ -547,8 +547,8 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - form-layouts (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
-- table-filters (not in the index yet)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - product-editors (not in the index yet)
 - booking-screen (not in the index yet)

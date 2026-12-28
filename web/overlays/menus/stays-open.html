@@ -27,10 +27,10 @@
   #view .box .ui-icon { width: 14px; height: 14px; stroke-width: 2.25; visibility: hidden; }
   #view [aria-checked="true"] > .box { background: var(--primary); border-color: var(--primary); } #view [aria-checked="true"] > .box .ui-icon { visibility: visible; }
   #view .ui-menu__item > em { font-style: normal; color: var(--text-muted); font-size: var(--fs-13); }
-  .head { display: none; }
+  .head, .own { display: none; } .own { color: var(--text-muted); font-size: var(--fs-13); }
   @media (max-width: 760px) { main { padding: 16px; } #by { position: static; } }
   @media (max-width: 640px) {
-    .ui-table :is(th, td) { padding-inline: 0 10px; } .ui-table :is(th, td):last-child { padding-right: 0; } td.who > div { white-space: normal; } .ui-table [data-c="no"], .ui-table [data-c="owner"] { display: none; }
+    .ui-table :is(th, td) { padding-inline: 0 10px; } .ui-table :is(th, td):last-child { padding-right: 0; } td.who > div { white-space: normal; } .ui-table [data-c="no"], .ui-table [data-c="owner"] { display: none; } .ui-table td { padding-block: 8px; } .own { display: block; }
     /* From below, half the screen, and the page above is not dimmed: seeing it change is the point */
     #view[popover] { left: 0 !important; top: auto !important; bottom: 0; width: 100vw; max-width: none; max-height: 52dvh; padding: 0 8px 12px; border-radius: 16px 16px 0 0; }
     #view .ui-menu__item { min-height: 44px; }
@@ -76,17 +76,18 @@
   $('#rows').innerHTML = MENU.map(([title, key, rows], g) => `${g ? '<div class="ui-menu__sep" role="separator"></div>' : ''}<div role="group" aria-labelledby="g${g}"><div class="ui-menu__label" id="g${g}" role="presentation">${title}</div>${rows.map(([v, text]) => (key
     ? `<button type="button" class="ui-menu__item" role="menuitemradio" data-key="${key}" data-value="${v}">${ui.icon('check')}<span>${text}</span></button>`
     : `<button type="button" class="ui-menu__item" role="menuitemcheckbox" data-key="${v}"><span class="box" aria-hidden="true">${ui.icon('check')}</span><span>${text}</span>${v === 'late' ? `<em class="ui-num">${INVOICES.filter((i) => i.status === 'overdue').length}</em>` : ''}</button>`)).join('')}</div>`).join('')
-    + `<div class="ui-menu__sep" role="separator"></div><button type="button" class="ui-menu__item" role="menuitem" data-reset>${ui.icon('undo')}<span>Reset view</span></button>`;
+    + `<div class="ui-menu__sep" role="separator"></div><button type="button" class="ui-menu__item" role="menuitem" data-reset>${ui.icon('undo')}<span class="ui-two ui-two--wrap"><span>Reset view</span><small></small></span></button>`;
 
   function render() {
     const rows = INVOICES.filter((i) => !view.late || i.status === 'overdue').sort((a, b) => (view.sort === 'total' ? b.total - a.total : a[view.sort].localeCompare(b[view.sort])));
-    const cols = [['no', 'Invoice', (i) => `<span class="ui-num ui-muted">${i.no}</span>`], ['who', 'Customer', (i) => `<div title="${ui.escape(i.who)}">${ui.escape(i.who)}</div>`], view.due && ['due', 'Due', (i) => `<span class="ui-num">${day(i.due)}</span>`], view.owner && ['owner', 'Owner', (i) => i.owner], view.total && ['total', 'Amount', (i) => ui.money(i.total)], view.status && ['status', 'Status', badge]].filter(Boolean);
+    const cols = [['no', 'Invoice', (i) => `<span class="ui-num ui-muted">${i.no}</span>`], ['who', 'Customer', (i) => `<div title="${ui.escape(i.who)}">${ui.escape(i.who)}${view.owner ? `<small class="own">${i.owner}</small>` : ''}</div>`], view.due && ['due', 'Due', (i) => `<span class="ui-num">${day(i.due)}</span>`], view.owner && ['owner', 'Owner', (i) => i.owner], view.total && ['total', 'Amount', (i) => ui.money(i.total)], view.status && ['status', 'Status', badge]].filter(Boolean);
     const cls = (c) => ` data-c="${c}"${c === 'who' ? ' class="who"' : c === 'total' ? ' class="is-num"' : ''}`;
     $('#list').innerHTML = `<thead><tr>${cols.map((c) => `<th${cls(c[0])}>${c[1]}</th>`).join('')}</tr></thead><tbody>${rows.map((i) => `<tr>${cols.map((c) => `<td${cls(c[0])}>${c[2](i)}</td>`).join('')}</tr>`).join('')}</tbody>`;
     $('#count').textContent = view.late ? `${rows.length} of ${INVOICES.length}` : INVOICES.length;
     for (const it of $$('#rows [data-key]')) it.setAttribute('aria-checked', it.dataset.value ? view[it.dataset.key] === it.dataset.value : view[it.dataset.key]);
     const n = Object.keys(USUAL).filter((k) => view[k] !== USUAL[k]).length, back = $('[data-reset]');
     $('#n').hidden = !n; $('#n').textContent = n; n ? $('#by').setAttribute('aria-label', `View, ${n} changed`) : $('#by').removeAttribute('aria-label');
+    $('small', back).textContent = n ? 'Back to the standard view' : 'This is the standard view';
     n ? back.removeAttribute('aria-disabled') : back.setAttribute('aria-disabled', 'true');
     return rows.length;
   }
@@ -100,7 +101,12 @@
   });
   document.addEventListener('pointermove', (e) => { const i = e.pointerType === 'mouse' && e.target.closest?.('#view .ui-menu__item'); if (i && i !== document.activeElement) i.focus({ preventScroll: true, focusVisible: false }); });
   $('#done').onclick = () => ui.hide($('#view'));
-  $('#view').addEventListener('toggle', (e) => $('#page').classList.toggle('is-half', e.newState === 'open'));
+  $('#view').addEventListener('toggle', (e) => {
+    const open = e.newState === 'open', v = $('#view'); $('#page').classList.toggle('is-half', open); v.style.maxHeight = ''; if (!open) return;
+    if (document.activeElement?.matches('#view [role="menuitemradio"]')) $('#view .ui-menu__item').focus({ preventScroll: true, focusVisible: false }); // start at the top, not at the sort order
+    // More rows than fit: end on half a row, so it is plain that there are more.
+    v.scrollTop = 0; if (v.scrollHeight > v.clientHeight + 4) { const top = v.getBoundingClientRect().top, mid = $$('.ui-menu__item', v).map((b) => { const r = b.getBoundingClientRect(); return r.top - top + r.height / 2; }).filter((y) => y <= v.clientHeight).at(-1); if (mid) v.style.maxHeight = `${mid}px`; }
+  });
   document.addEventListener('DOMContentLoaded', () => $('#by').setAttribute('aria-haspopup', 'dialog'));
   render();
   document.addEventListener('ui:state', () => setTimeout(() => {

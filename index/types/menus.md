@@ -286,8 +286,8 @@ A sheet of half the screen from the bottom, with Done at the top. The table abov
 **Also consider**
 
 - Checkbox dropdown (`multi-selects/ticks-with-a-count`): Closed, it says "6 people selected". Open, it is a searchable list of checkboxes. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/ticks-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/ticks-with-a-count.jpg)
-- table-filters/row-of-dropdowns (not in the index yet)
-- table-filters/panel-at-the-side (not in the index yet)
+- Filter dropdown bar (`table-filters/row-of-dropdowns`): The usual filters sit in a row above the list; each button shows what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/row-of-dropdowns.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/row-of-dropdowns.jpg)
+- Faceted filter sidebar (`table-filters/panel-at-the-side`): All values are listed beside the results with counts; tick to narrow. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/panel-at-the-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side.jpg)
 
 ### 4. Bottom action sheet (`menus/sheet-from-below`)
 
@@ -667,7 +667,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Buttons (`buttons`): Let someone press to do something, and see that it worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)
 - Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)

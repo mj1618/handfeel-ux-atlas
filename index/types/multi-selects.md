@@ -122,9 +122,9 @@ The panel is a sheet from the bottom, 88% high, with a title, rows of 48 px and 
 **Also consider**
 
 - Multi-select with chips (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip inside the text field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
-- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
-- table-filters/row-of-dropdowns (not in the index yet)
-- table-filters/panel-at-the-side (not in the index yet)
+- Checkbox group with select all (`checkboxes-switches/ticks-with-select-all`): A box on top ticks the whole group, and shows a dash when only some are ticked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
+- Filter dropdown bar (`table-filters/row-of-dropdowns`): The usual filters sit in a row above the list; each button shows what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/row-of-dropdowns.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/row-of-dropdowns.jpg)
+- Faceted filter sidebar (`table-filters/panel-at-the-side`): All values are listed beside the results with counts; tick to narrow. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/panel-at-the-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side.jpg)
 
 ### 2. Multi-select with chips (`multi-selects/chips-in-the-field`)
 
@@ -464,7 +464,7 @@ One column. Paste a list is the main way in, because pasting by long press is fi
 
 **Also consider**
 
-- team-members/invite-many (not in the index yet)
+- Bulk invite from a pasted list (`team-members/invite-many`): Paste a list of addresses, check who it found, and send all invitations at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/invite-many.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/invite-many.jpg)
 - Multi-select with chips (`multi-selects/chips-in-the-field`): Every pick becomes a removable chip inside the text field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/chips-in-the-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/multi-selects/previews/chips-in-the-field.jpg)
 - Bulk add line items (`line-items/paste-or-scan-many`): Paste or scan many codes at once, then fix only the rows it could not match. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/line-items.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/paste-or-scan-many.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/line-items/previews/paste-or-scan-many.jpg)
 - share-dialogs/people-and-roles (not in the index yet)
@@ -577,16 +577,16 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- table-filters/row-of-dropdowns (not in the index yet)
+- Filter dropdown bar (`table-filters/row-of-dropdowns`): The usual filters sit in a row above the list; each button shows what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/row-of-dropdowns.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/row-of-dropdowns.jpg)
 - share-dialogs/people-and-roles (not in the index yet)
-- team-members/invite-many (not in the index yet)
+- Bulk invite from a pasted list (`team-members/invite-many`): Paste a list of addresses, check who it found, and send all invitations at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/invite-many.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/invite-many.jpg)
 - campaigns/who-what-when (not in the index yet)
 - support-inboxes (not in the index yet)
 - saved-views/pick-and-order-columns (not in the index yet)
 
 ## Goes with
 
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - shared-lists (not in the index yet)
 - share-dialogs (not in the index yet)

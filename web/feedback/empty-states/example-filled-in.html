@@ -29,6 +29,7 @@
   @container ui-table (max-width: 640px) { .panel .ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: var(--sp-4); } .ui-table--reflow tbody :is([data-m="end"], [data-m="meta-end"]) { padding-left: 14px; } }
   @media (max-width: 640px) { .stage { align-content: start; padding: 12px 12px 96px; } .panel > .ui-card__head { padding-left: var(--sp-4); } }
   /* The edge says "not real" on every side, so a cropped picture of it says so too */
+  .ui-toast { overflow-wrap: anywhere; }
   .told p { flex: 1; margin: 0; min-width: 200px; text-wrap: pretty; } .told b { font-weight: var(--fw-strong); }
   .pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--sp-8); }
   .sheet h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); }
@@ -67,7 +68,7 @@
 <script>
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   /* One message at a time: an old Undo must not undo something newer */
-  const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text, options); };
+  const note = (text, options) => { $$('.ui-toasts').forEach((t) => t.replaceChildren()); ui.toast(text.length > 70 ? text.replace(/^(.{40}).*( \w+)$/s, '$1…$2') : text, options); };
   const EXAMPLE = {
     stats: [['Orders in December', '38', '31 in November'], ['Sales', '$3,420', '$2,790 in November'], ['Average order', '$90', '$90 in November'], ['Returning', '9', 'of 38 customers']],
     weeks: ['5 Oct', '12 Oct', '19 Oct', '26 Oct', '2 Nov', '9 Nov', '16 Nov', '23 Nov', '30 Nov', '7 Dec', '14 Dec', '21 Dec'], counts: [4, 6, 5, 7, 8, 6, 9, 8, 10, 12, 11, 5],

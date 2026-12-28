@@ -21,5 +21,7 @@ Repo: `{{REPO}}`. Types: {{TYPES}}. Read `docs/webkit-spec.md` sections 0, 3 and
 6. Write `review.json` (spec section 5), usability notes in plain words. `best` is the most read part: for which situation is which option best, and the result that shows it.
 7. `node scripts/check.mjs <type>` until there is no FAIL, then `node scripts/shots.mjs <type>`, and look at the pictures.
 
+**Original options** (`"origin": "original"`) get no bonus and no penalty: same goals, same measure. Say in the results whether the idea in `newIdea` held up. If the option wins at nothing that matters, remove it and report that.
+
 **Rules.** Report only what you observed; never invent a number; never imply that a person tested it. Write only in these type folders. No git, no sub-agents, no `npm run index`. Do not edit kit, scripts, schema or docs: report problems.
 Temporary files in `{{SCRATCH}}`. Keep each command under about a minute, run independent checks together, at most 2 browsers open.

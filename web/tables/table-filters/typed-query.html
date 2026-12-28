@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filters: query language</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the page around the filters: the same in every option of this type */
+  .ui-main { min-height: 100dvh; }
+  .count { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 32px; }
+  .count h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  :is(#count, #title):focus { outline: 0; }
+  .count h2 span { color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-14); margin-left: 2px; }
+  .count .sort { display: none; margin-left: auto; width: 150px; }
+  .results { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; }
+  .bar { height: 2px; margin-bottom: -10px; } .bar > .ui-progress { height: 2px; }
+  .ui-tablewrap[aria-busy="true"] tbody :is(th, td, span) { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .list th[scope="row"] { font-weight: var(--fw-medium); max-width: 0; width: 26%; }
+  .list th[scope="row"] > span { display: block; }
+  .list .no { color: var(--text-muted); }
+  .list .narrow { display: none; }
+  .list td { white-space: nowrap; } .list .city { max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+  .list .ui-status--done { color: inherit; } .list .ui-status--stopped { color: var(--text-muted); }
+  .late { margin-left: 4px; color: var(--bad-text, var(--text)); font-size: var(--fs-12); }
+  .none-yet { color: var(--text-muted); }
+  .more { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 0; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  @container ui-table (max-width: 1000px) { .list .is-extra { display: none; } }
+  @container ui-table (max-width: 800px) { .list .is-mid { display: none; } }
+  @container ui-table (max-width: 640px) {
+    .list .wide { display: none; } .list .narrow { display: inline; }
+    .list tbody tr { padding-inline: 0; } .list th[scope="row"] { width: auto; max-width: none; } .list .city { max-width: none; }
+    .list [data-m="status"] { color: var(--text-muted); margin-top: 2px !important; } .list [data-m="status-end"] { margin-top: 2px !important; }
+    .list tbody tr { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; } .list tbody tr > :is([data-m="end"], [data-m="meta-end"], [data-m="status-end"]) { padding-left: 12px; }
+  }
+  .none { padding-block: 40px; border-top: 1px solid var(--line-press); } .none .ui-empty__actions { flex-wrap: wrap; justify-content: center; } .none .ui-btn .ui-num { color: var(--text-muted); font-weight: var(--fw-regular); }
+
+  /* a list of values, a range or a date: opens under its button, and from the bottom on a phone */
+  .pop { width: 288px; } .pop:popover-open { display: flex; flex-direction: column; max-height: min(440px, calc(100dvh - 16px)); overflow: hidden; }
+  .pop__head { display: none; align-items: center; gap: 8px; padding: 8px 8px 4px 16px; } .pop__head h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .pop__body { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+  .pop__foot { display: flex; justify-content: space-between; gap: 8px; padding: 6px; border-top: 1px solid var(--line); }
+  .find { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); flex: none; }
+  .find > input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); appearance: none; } .find > input::placeholder { color: var(--text-muted); opacity: 1; }
+  .vals { flex: 1; min-height: 0; } .vals:focus-visible { outline: 0; } .vals .ui-option { scroll-margin-block: 4px; }
+  .ui-option[aria-selected="true"] > .ui-check { background: var(--primary); border-color: var(--primary); } .ui-option[aria-selected="true"] > .ui-check::before { scale: 1; opacity: 1; }
+  .ui-option.is-zero { color: var(--text-muted); } .ui-option__text { overflow-wrap: anywhere; }
+  .ends { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--line); flex: none; } .ends .ui-label { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); } .ends .ui-field { gap: 4px; }
+  .ends .ui-control { gap: 4px; }
+  @media (max-width: 640px) {
+    .count .sort { display: block; width: 156px; }
+    .pop[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+    .pop:popover-open { max-height: 80dvh; animation: ui-sheet var(--dur-3) var(--ease-out); } .pop[popover]::backdrop { background: color-mix(in srgb, var(--bg) 20%, transparent); backdrop-filter: brightness(.6); }
+    .pop__head { display: flex; } .pop .ui-option { min-height: 48px; padding-inline: 12px; } .pop__foot { padding: 8px 12px; } .find { height: 48px; padding-inline: 16px; } .find > input { font-size: 16px; } .ends { padding-inline: 16px; }
+  }
+
+  /* what is applied */
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .ui-chip { max-width: 100%; min-width: 0; } .ui-chip > button { position: relative; min-width: 0; } .ui-chip > button:last-child { flex: none; } .ui-chip > button:focus-visible { outline-offset: -2px; }
+  .ui-chip .f { color: var(--text-muted); } .ui-chip b { overflow: hidden; text-overflow: ellipsis; } .ui-chip > .lead { display: inline-flex; gap: 5px; padding: 0 2px 0 10px; min-width: 0; }
+  @media (max-width: 640px) { .ui-chip > button:last-child { width: 44px; padding: 0; justify-content: center; } .ui-chip > button::before { content: ""; position: absolute; inset: -3px 0; } }
+
+  /* this option */
+  .q { display: grid; gap: 10px; min-width: 0; grid-template-columns: minmax(0, 1fr); } .q > .line { display: flex; gap: 8px; min-width: 0; } .q .ui-control { flex: 1; height: 40px; padding-right: 8px; }
+  .type { position: relative; flex: 1; min-width: 0; height: 100%; } .type > :is(input, .under) { position: absolute; inset: 0; width: 100%; padding: 0; margin: 0; border: 0; background: none; font: 14px/38px var(--font-mono); letter-spacing: 0; white-space: pre; } .type > input { outline: 0; } .type > input::placeholder { color: var(--text-muted); opacity: 1; }
+  .under { overflow: hidden; color: transparent; pointer-events: none; } .under > i { font-style: normal; border-radius: 4px; padding: 3px 0; background: var(--wash-2); } .under > i.bad { background: none; text-decoration: underline wavy var(--bad) 1.5px; text-underline-offset: 4px; }
+  .wrong { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; color: var(--bad); min-height: 28px; } .wrong .ui-btn { color: var(--text); } .wrong:not([hidden]) + .chips .ui-chip { border-style: dashed; background: none; }
+  .ui-option .ui-mono { color: var(--text); } .sug { width: 340px; max-width: calc(100vw - 32px); }
+  .help table { border-collapse: collapse; } .help td { padding: 4px 16px 4px 0; vertical-align: top; } .help td:last-child { padding-right: 0; color: var(--text-muted); }
+  .as { color: var(--text-muted); } @media (max-width: 640px) { .type > :is(input, .under) { font-size: 16px; } .q .ui-control { height: 44px; } .type > :is(input, .under) { line-height: 42px; } .q > .line { flex-wrap: wrap; } .q .ui-control { flex-basis: 100%; } .q > .line > .ui-btn { flex: none; } }
+</style>
+</head>
+<body>
+<main class="ui-main">
+  <div class="ui-page ui-page--wide">
+    <div class="ui-pagehead"><div class="ui-pagehead__title"><h1>Companies</h1></div></div>
+    <div class="q">
+      <div class="line">
+        <div class="ui-control" id="box"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-search"/></svg><div class="type"><div class="under" id="under" aria-hidden="true"></div><input id="q" type="text" aria-label="Filter the companies" placeholder="industry:software value&gt;5000" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-ui-key="/"></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="wipe" aria-label="Clear the filter"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <button class="ui-btn ui-btn--ghost" style="height:40px" data-ui-popover="how" data-ui-align="end">How to write it</button>
+        <button class="ui-btn" style="height:40px" id="copy"><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-link"/></svg><span>Copy link</span></button>
+      </div>
+      <div id="sug" class="ui-listbox sug" role="listbox" aria-label="Suggestions" popover="manual"></div>
+      <div id="wrong" class="wrong" role="alert" hidden></div>
+      <div class="chips" id="chips" role="group" aria-label="The same filter as chips"></div>
+    </div>
+    <div class="ui-popover help" id="how"><table><tbody><tr><td><code>industry:software</code></td><td>is software</td></tr><tr><td><code>industry:software,retail</code></td><td>either one</td></tr><tr><td><code>-status:lost</code></td><td>is not lost</td></tr><tr><td><code>employees&gt;10 employees&lt;=50</code></td><td>over 10, up to 50</td></tr><tr><td><code>founded:2000..2014</code></td><td>from, to</td></tr><tr><td><code>call:week</code></td><td>in the next 7 days</td></tr><tr><td><code>call&gt;2027-01-31</code></td><td>after that day</td></tr><tr><td><code>near:leeds</code></td><td>within 40 km</td></tr><tr><td><code>industry:"food and drink"</code></td><td>quotes around spaces</td></tr><tr><td><code>northfield</code></td><td>in the name or number</td></tr></tbody></table></div>
+    <section class="results" id="results" aria-label="Results"></section>
+  </div>
+</main>
+<script>
+(() => {
+  /* ================================================================ the companies: made up from one seed, so every option has the same 1,900 */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, escape: esc } = ui, D = ui.date;
+  let seed = 20261228;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = (list) => list[Math.floor(rnd() * list.length)], between = (a, b) => a + rnd() * (b - a);
+  const weighted = (pairs) => { let r = rnd() * pairs.reduce((s, p) => s + p[1], 0); for (const [v, w] of pairs) if ((r -= w) < 0) return v; return pairs[0][0]; };
+  // industry: share, usual share of large companies, name endings
+  const KINDS = {
+    'Software': [16, 1.1, 'Software Systems Digital Labs'], 'Retail': [14, .9, 'Stores Supplies Outlet'], 'Construction': [12, 1, 'Builders Construction Roofing'], 'Food and drink': [11, .8, 'Foods Bakery Kitchens'],
+    'Health': [10, 1.2, 'Clinic Dental Care'], 'Logistics': [8, 1.3, 'Freight Couriers Transport'], 'Education': [7, 1.3, 'College Training Tutors'], 'Finance': [6, 1, 'Finance Accountants Insurance'], 'Hospitality': [5, .9, 'Hotels Catering Events'],
+    'Media': [4, .6, 'Media Studio Films'], 'Legal': [3, .7, 'Law Solicitors'], 'Charity': [3, .7, 'Trust Foundation'], 'Energy': [1, 1.5, 'Energy Power'],
+  };
+  const TOWNS = `London 51.51 -0.13|Birmingham 52.48 -1.90|Manchester 53.48 -2.24|Leeds 53.80 -1.55|Glasgow 55.86 -4.25|Bristol 51.45 -2.59|Liverpool 53.41 -2.98|Sheffield 53.38 -1.47|Edinburgh 55.95 -3.19|Cardiff 51.48 -3.18|Nottingham 52.95 -1.15|Leicester 52.64 -1.13|Newcastle 54.98 -1.61|Belfast 54.60 -5.93|York 53.96 -1.08|Brighton 50.82 -0.14|Reading 51.45 -0.97|Cambridge 52.21 0.12|Oxford 51.75 -1.26|Bradford 53.80 -1.75|Milton Keynes 52.04 -0.76|Norwich 52.63 1.30|Southampton 50.91 -1.40|Portsmouth 50.82 -1.09|Plymouth 50.38 -4.14|Exeter 50.72 -3.53|Derby 52.92 -1.48|Coventry 52.41 -1.51|Hull 53.74 -0.33|Stoke-on-Trent 53.00 -2.18|Wolverhampton 52.59 -2.13|Swansea 51.62 -3.94|Aberdeen 57.15 -2.09|Dundee 56.46 -2.97|Sunderland 54.91 -1.38|Preston 53.76 -2.70|Swindon 51.56 -1.78|Luton 51.88 -0.42|Bath 51.38 -2.36|Harrogate 53.99 -1.54|Wakefield 53.68 -1.50|Huddersfield 53.65 -1.78|Halifax 53.72 -1.86|Doncaster 53.52 -1.13|Rotherham 53.43 -1.36|Barnsley 53.55 -1.48|Chesterfield 53.24 -1.42|Lincoln 53.23 -0.54|Bolton 53.58 -2.43|Stockport 53.41 -2.16|Oldham 53.54 -2.12|Rochdale 53.61 -2.16|Warrington 53.39 -2.60|Wigan 53.54 -2.63|Chester 53.19 -2.89|Blackpool 53.82 -3.05|Blackburn 53.75 -2.48|Burnley 53.79 -2.24|Lancaster 54.05 -2.80|Carlisle 54.89 -2.94|Durham 54.78 -1.58|Middlesbrough 54.57 -1.24|Darlington 54.53 -1.55|Gateshead 54.96 -1.60|Northampton 52.24 -0.90|Bedford 52.14 -0.47|Peterborough 52.57 -0.24|Ipswich 52.06 1.16|Colchester 51.90 0.90|Chelmsford 51.74 0.47|Southend 51.54 0.71|Basildon 51.58 0.49|Watford 51.66 -0.40|St Albans 51.75 -0.34|Stevenage 51.90 -0.20|Harlow 51.77 0.10|Slough 51.51 -0.60|Windsor 51.48 -0.61|Guildford 51.24 -0.57|Woking 51.32 -0.56|Crawley 51.11 -0.19|Croydon 51.37 -0.10|Maidstone 51.27 0.52|Canterbury 51.28 1.08|Dover 51.13 1.31|Ashford 51.15 0.87|Hastings 50.85 0.57|Eastbourne 50.77 0.28|Worthing 50.81 -0.37|Chichester 50.84 -0.78|Basingstoke 51.27 -1.09|Winchester 51.06 -1.31|Salisbury 51.07 -1.79|Bournemouth 50.72 -1.88|Poole 50.72 -1.98|Weymouth 50.61 -2.45|Taunton 51.02 -3.10|Torquay 50.46 -3.53|Truro 50.26 -5.05|Falmouth 50.15 -5.07|Gloucester 51.86 -2.24|Cheltenham 51.90 -2.07|Worcester 52.19 -2.22|Hereford 52.06 -2.72|Shrewsbury 52.71 -2.75|Telford 52.68 -2.45|Stafford 52.81 -2.12|Walsall 52.59 -1.98|Dudley 52.51 -2.09|Solihull 52.41 -1.78|Warwick 52.28 -1.58|Rugby 52.37 -1.26|Banbury 52.06 -1.34|Loughborough 52.77 -1.21|Mansfield 53.14 -1.20|Newark 53.08 -0.81|Grantham 52.91 -0.64|Boston 52.98 -0.02|Scunthorpe 53.59 -0.65|Grimsby 53.57 -0.08|Scarborough 54.28 -0.40|Whitby 54.49 -0.61|Beverley 53.84 -0.43|Selby 53.78 -1.07|Ripon 54.14 -1.52|Skipton 53.96 -2.02|Keighley 53.87 -1.91|Kendal 54.33 -2.75|Penrith 54.66 -2.75|Barrow 54.11 -3.23|Whitehaven 54.55 -3.59|Hexham 54.97 -2.10|Berwick 55.77 -2.00|Hartlepool 54.69 -1.21|Newport 51.58 -3.00|Wrexham 53.05 -3.00|Bangor 53.23 -4.13|Aberystwyth 52.42 -4.08|Carmarthen 51.86 -4.31|Llandudno 53.32 -3.83|Barry 51.40 -3.28|Merthyr Tydfil 51.75 -3.38|Bridgend 51.50 -3.58|Llanelli 51.68 -4.16|Paisley 55.85 -4.42|Hamilton 55.78 -4.04|Kilmarnock 55.61 -4.50|Ayr 55.46 -4.63|Stirling 56.12 -3.94|Falkirk 56.00 -3.78|Livingston 55.88 -3.52|Dunfermline 56.07 -3.45|Perth 56.40 -3.43|Inverness 57.48 -4.22|Elgin 57.65 -3.32|Fort William 56.82 -5.11|Oban 56.41 -5.47|Dumfries 55.07 -3.61|Lisburn 54.51 -6.04|Derry 54.99 -7.32|Newry 54.18 -6.34|Armagh 54.35 -6.65|Omagh 54.60 -7.30|Ballymena 54.86 -6.28|Kettering 52.40 -0.73|Corby 52.49 -0.70|Wellingborough 52.30 -0.69|King's Lynn 52.75 0.40|Great Yarmouth 52.61 1.73|Lowestoft 52.48 1.75|Bury St Edmunds 52.25 0.71|Newmarket 52.24 0.41|Ely 52.40 0.26|Huntingdon 52.33 -0.18|Aylesbury 51.82 -0.81|High Wycombe 51.63 -0.75|Maidenhead 51.52 -0.72|Newbury 51.40 -1.32|Andover 51.21 -1.48|Farnborough 51.29 -0.76|Horsham 51.06 -0.33|Redhill 51.24 -0.17|Tunbridge Wells 51.13 0.26|Sevenoaks 51.27 0.19|Gillingham 51.39 0.55|Margate 51.39 1.39|Yeovil 50.94 -2.63|Barnstaple 51.08 -4.06|Bude 50.83 -4.54|Penzance 50.12 -5.54|Stroud 51.75 -2.22|Cirencester 51.72 -1.97|Weston-super-Mare 51.35 -2.98|Kidderminster 52.39 -2.25|Redditch 52.31 -1.94|Burton upon Trent 52.81 -1.64|Crewe 53.10 -2.44|Macclesfield 53.26 -2.13|Buxton 53.26 -1.91|Southport 53.65 -3.01`.split('|').map((x) => x.match(/^(.+) (\S+) (\S+)$/).slice(1)), CITIES = TOWNS.map((t) => t[0]);
+  const WHERE = Object.fromEntries(TOWNS.map(([n, lat, long]) => [n, [long * 65.6, lat * 111.2]])); // kilometres, flat enough for this
+  const near = (a, b) => Math.hypot(WHERE[a][0] - WHERE[b][0], WHERE[a][1] - WHERE[b][1]) <= 40;
+  const N1 = 'Northfield Brightwater Oakley Harper Kingsway Ashdown Greenway Summit Parkside Riverside Whitehall Beacon Meadow Fairview Hillside Redwood Lakeside Bluebell Station Orchard Westgate Highfield Millbrook Silver Bridge Garden Corner Anchor Castle Elm'.split(' ');
+  const COMPANIES = Array.from({ length: 1900 }, (_, i) => {
+    const industry = weighted(Object.entries(KINDS).map(([k, v]) => [k, v[0]])), [, size, ends] = KINDS[industry];
+    const employees = Math.max(1, Math.round(Math.exp(between(.4, 6.3) * (.82 + .1 * size) + between(-.5, .3)))), status = weighted([['Customer', 44], ['Lead', 28], ['Trial', 12], ['Lost', 16]]);
+    const plan = status === 'Trial' ? 'Team' : employees > 240 && rnd() < .6 ? 'Enterprise' : employees > 60 && rnd() < .7 ? 'Business' : weighted([['Free', 3], ['Basic', 4], ['Team', 4], ['Business', 1]]);
+    const raw = employees ** .86 * 150 * between(.6, 1.7), step = raw < 2000 ? 50 : raw < 20000 ? 250 : 1000, late = rnd();
+    const call = status === 'Lost' || late > (status === 'Customer' ? .55 : .85) ? '' : D.iso(D.addDays(D.today(), late < .09 ? -1 - Math.floor(rnd() * 12) : Math.floor(rnd() ** 1.7 * 60)));
+    return { no: 1101 + i, name: `${pick(N1)} ${pick(ends.split(' '))}`, industry, employees, founded: Math.round(2025 - rnd() ** 1.8 * 75), value: Math.max(150, Math.round(raw / step) * step), city: CITIES[Math.floor(rnd() ** 2.6 * CITIES.length * .999)], status, call, plan,
+      source: weighted([['Website', 5], ['Referral', 4], ['Event', 2], ['Advert', 2], ['Partner', 1]]), payment: status === 'Customer' ? pick(['Card', 'Direct debit', 'Invoice']) : 'None', seats: Math.max(1, Math.round(employees * between(.2, .9))), contract: status === 'Customer' ? weighted([['Signed', 9], ['Missing', 1]]) : status === 'Trial' ? 'Sent' : 'Missing', owner: pick(['Anna', 'Ben', 'Chloe', 'Daniel']) };
+  });
+  COMPANIES[1893].name = 'Northfield and District Community Health and Care Partnership'; COMPANIES[1893].industry = 'Health';
+
+  /* ================================================================ fields, conditions, counting */
+  const pounds = (n) => `£${n.toLocaleString('en-GB')}`, whole = (n) => n.toLocaleString('en-GB');
+  const FIELDS = {
+    industry: { name: 'Industry', kind: 'list', values: Object.keys(KINDS), gone: { Telecoms: 'no longer used' } },
+    status: { name: 'Status', kind: 'list', values: ['Lead', 'Trial', 'Customer', 'Lost'] },
+    city: { name: 'City', kind: 'list', values: [...CITIES].sort(), many: 'cities' },
+    value: { name: 'Yearly value', kind: 'number', show: pounds, sign: '£', bands: [[null, 1000], [1000, 5000], [5000, 20000], [20000, null]] },
+    employees: { name: 'Employees', kind: 'number', show: whole, bands: [[null, 10], [11, 50], [51, 250], [251, null]] },
+    founded: { name: 'Founded', kind: 'number', show: (n) => `${n}`, words: ['or later', 'or earlier'], bands: [[null, 1979], [1980, 1999], [2000, 2014], [2015, null]] },
+    call: { name: 'Next call', kind: 'date' },
+    plan: { name: 'Plan', kind: 'list', values: ['Free', 'Basic', 'Team', 'Business', 'Enterprise'] },
+    source: { name: 'Source', kind: 'list', values: ['Website', 'Referral', 'Event', 'Advert', 'Partner'] },
+    payment: { name: 'Payment', kind: 'list', values: ['Card', 'Direct debit', 'Invoice', 'None'] },
+    seats: { name: 'Seats', kind: 'number', show: whole, bands: [[null, 5], [6, 20], [21, 100], [101, null]] },
+    contract: { name: 'Contract', kind: 'list', values: ['Signed', 'Sent', 'Missing'] },
+    owner: { name: 'Owner', kind: 'list', values: ['Anna', 'Ben', 'Chloe', 'Daniel'] },
+    q: { name: 'Name', kind: 'text' },
+  };
+  const now = D.iso(D.today()), soon = (n) => D.iso(D.addDays(D.today(), n));
+  const DATES = { overdue: ['Overdue', [null, soon(-1)]], today: ['Today', [now, now]], week: ['Next 7 days', [now, soon(7)]], month: ['Next 30 days', [now, soon(30)]], none: ['No call planned', null] };
+  const dateSpan = (v) => (v in DATES ? DATES[v][1] : v.split('..').map((x) => x || null));
+  /* A condition is { f: field, op: 'is' | 'not' | 'near', v }. v is a list of values, [least, most], a date word or 'from..to', or text. One condition per field. */
+  const blank = (c) => !c || (c.v == null || c.v.length === 0 || (FIELDS[c.f].kind === 'number' && c.v[0] == null && c.v[1] == null) || c.v === '..');
+  const within = (x, [a, b]) => (a == null || x >= a) && (b == null || x <= b);
+  function test(b, c) {
+    if (blank(c)) return true; const x = b[c.f], kind = FIELDS[c.f].kind; let yes;
+    if (kind === 'list') yes = c.op === 'near' ? near(x, c.v[0]) : c.v.includes(x);
+    else if (kind === 'number') yes = within(x, c.v);
+    else if (kind === 'date') { const s = dateSpan(c.v); yes = s ? !!x && within(x, s) : !x; }
+    else yes = `${b.name} ${b.no}`.toLowerCase().includes(c.v.toLowerCase());
+    return c.op === 'not' ? !yes : yes;
+  }
+  let F = [], any = false, order = ['no', -1];
+  const live = (list = F) => list.filter((c) => !blank(c));
+  const pass = (b, list) => (any && list.length ? list.some((c) => test(b, c)) : list.every((c) => test(b, c)));
+  const found = (list = F) => { const l = live(list); return COMPANIES.filter((b) => pass(b, l)); };
+  const get = (f, list = F) => list.find((c) => c.f === f);
+  /** How many companies each value would show, with every other filter still on. */
+  function facet(f, list = F) { const n = {}, rest = any ? [] : live(list).filter((c) => c.f !== f); for (const b of COMPANIES) if (pass(b, rest)) n[b[f]] = (n[b[f]] ?? 0) + 1; return n; }
+  const rangeText = (f, [a, b]) => { const { show, unit = '', words = ['or more', 'or less'] } = FIELDS[f]; return a != null && b != null ? (a === b ? show(a) + unit : `${show(a)} to ${show(b)}${unit}`) : a != null ? `${show(a)}${unit} ${words[0]}` : `${show(b)}${unit} ${words[1]}`; };
+  function dateText(v) { if (v in DATES) return DATES[v][0]; const [a, b] = dateSpan(v).map((x) => x && D.text(D.fromIso(x))); return a && b ? (a === b ? a : `${a} to ${b}`) : a ? `from ${a}` : `until ${b}`; }
+  /** The choice in words: "Retail", "Retail, Legal", "Retail +2", "11 to 50". */
+  function valueText(c, max = 2) { if (blank(c)) return 'any'; const k = FIELDS[c.f].kind; return k === 'list' ? (c.v.length <= max ? c.v.join(', ') : `${c.v[0]} +${c.v.length - 1}`) : k === 'number' ? rangeText(c.f, c.v) : k === 'date' ? dateText(c.v) : `“${c.v}”`; }
+  const opText = (c) => (c.op === 'near' ? 'within 40 km of ' : c.op === 'not' ? 'not ' : '');
+  const whatText = (c, max) => `${FIELDS[c.f].name}: ${opText(c)}${valueText(c, max)}`;
+  const many = (n) => `${n ? whole(n) : 'No'} ${n === 1 ? 'company' : 'companies'}`;
+
+  /* The filter lives in the address: #industry=Software,Retail&employees=11..50&status=!Lost */
+  const toHash = (list = F) => live(list).map((c) => { const k = FIELDS[c.f].kind, v = k === 'list' ? c.v.map(encodeURIComponent).join(',') : k === 'number' ? c.v.map((x) => x ?? '').join('..') : encodeURIComponent(c.v); return `${c.f}=${{ not: '!', near: '~' }[c.op] ?? ''}${v}`; }).concat(any && live(list).length > 1 ? 'match=any' : []).join('&');
+  function fromHash(text) {
+    any = /(^|&)match=any/.test(text);
+    return text.replace(/^#/, '').split('&').filter(Boolean).flatMap((p) => { const [f, raw = ''] = p.split('='), k = FIELDS[f]?.kind; if (!k) return []; const op = { '!': 'not', '~': 'near' }[raw[0]] ?? 'is', v = op === 'is' ? raw : raw.slice(1);
+      return [{ f, op, v: k === 'list' ? v.split(',').map(decodeURIComponent) : k === 'number' ? v.split('..').map((x) => (x === '' ? null : +x)) : decodeURIComponent(v) }]; });
+  }
+
+  /* ================================================================ the list, and applying */
+  const COLS = [['no', 'No.', 'is-tight no is-extra'], ['name', 'Company', ''], ['industry', 'Industry', ''], ['status', 'Status', ''], ['city', 'City', 'is-mid'], ['employees', 'Employees', 'is-num'], ['founded', 'Founded', 'is-num is-extra'], ['value', 'Yearly value', 'is-num'], ['call', 'Next call', '']];
+  const MARK = { Lead: '', Trial: 'ui-status--part', Customer: 'ui-status--done', Lost: 'ui-status--stopped' };
+  const sorted = (list) => { const [k, dir] = order, key = k === 'call' ? (b) => b.call || (dir > 0 ? '9' : '0') : (b) => b[k]; return [...list].sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * dir || a.no - b.no; }); };
+  const row = (b) => `<tr><td class="is-tight no is-extra">${b.no}</td><th scope="row" data-m="title"><span class="ui-truncate" title="${esc(b.name)}">${esc(b.name)}</span></th><td data-m="meta"><span class="wide">${b.industry}</span><span class="narrow">${b.industry}, ${esc(b.city)}</span></td><td data-m="status"><span class="ui-status ${MARK[b.status]}">${b.status}</span></td><td class="city is-mid">${esc(b.city)}</td><td class="is-num">${whole(b.employees)}</td><td class="is-num is-extra">${b.founded}</td><td class="is-num" data-m="end">${pounds(b.value)}</td><td data-m="status-end">${b.call ? `<span class="narrow">Call </span>${D.text(D.fromIso(b.call), false)}${b.call < now ? ' <span class="late">overdue</span>' : ''}` : '<span class="none-yet">No call</span>'}</td></tr>`;
+  const ariaSort = (k) => (order[0] === k ? (order[1] > 0 ? 'ascending' : 'descending') : 'none');
+  let headHtml = ([k, name, cls]) => `<th scope="col" class="${cls}" aria-sort="${ariaSort(k)}"><button class="ui-sort" data-sort="${k}">${name}${icon('arrow-down')}</button></th>`;
+  let shown = 40, list = [], speed = 0, failNext = false, timer, sayTimer, onApply = () => {};
+  const results = $('#results');
+  results.innerHTML = `<div class="count"><h2 id="count" tabindex="-1"></h2><span id="note"></span><label class="ui-select ui-select--sm sort"><span class="ui-sr">Sort by</span><select id="sort"><option value="no -1">Newest first</option><option value="name 1">Name</option><option value="call 1">Next call</option><option value="value -1">Highest value</option><option value="value 1">Lowest value</option><option value="employees -1">Most employees</option></select></label></div><div id="trouble" hidden></div><div class="bar" id="bar" hidden><progress class="ui-progress" aria-label="Filtering"></progress></div><div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow list"><caption class="ui-sr">Companies</caption><thead><tr></tr></thead><tbody></tbody></table></div><div class="more" id="more"></div><div class="ui-empty none" id="none" hidden></div>`;
+  let drawHead = () => { $('thead tr', results).innerHTML = COLS.map(headHtml).join(''); };
+  function drawList() {
+    list = sorted(found()); const n = list.length;
+    $('#count').innerHTML = `${many(n)}${n && n < COMPANIES.length ? ` <span>of ${whole(COMPANIES.length)}</span>` : ''}`;
+    $('tbody', results).innerHTML = list.slice(0, shown).map(row).join(''); $('#wrap').hidden = !n; $('#none').hidden = !!n;
+    $('#more').hidden = n <= shown; $('#more').innerHTML = `<span>${Math.min(shown, n)} of ${whole(n)}</span><button class="ui-btn">Show 40 more</button>`;
+    $('#more button').onclick = () => { shown += 40; drawList(); $$('tbody tr', results)[shown - 40]?.scrollIntoView({ block: 'nearest' }); };
+    if (!n) drawNone();
+  }
+  /** Nothing left: say which filter is to blame, and what taking it out would bring back. */
+  function drawNone() {
+    const l = live(), help = l.map((c) => [c, found(l.filter((x) => x !== c)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    $('#none').innerHTML = `${icon('filter')}<h3>${l.length > 1 ? `No company matches ${l.length > 2 ? `all ${l.length}` : 'both'} filters` : 'No company matches this filter'}</h3><p>${help.length ? 'Take one out and you will see:' : 'No single filter is to blame. Start again with all of them off.'}</p><div class="ui-empty__actions">${help.map(([c, n], i) => `<button class="ui-btn" data-out="${i}"><span>Without ${esc(whatText(c, 1))}</span><span class="ui-num">${many(n)}</span></button>`).join('')}${help.length > 1 || !help.length ? '<button class="ui-btn ui-btn--ghost" data-clear>Clear all</button>' : ''}</div>`;
+    $$('[data-out]', $('#none')).forEach((b) => { b.onclick = () => { drop(help[b.dataset.out][0].f); $('#count').focus({ focusVisible: false }); }; });
+    $('[data-clear]', $('#none'))?.addEventListener('click', () => { clearAll(); $('#count').focus({ focusVisible: false }); });
+  }
+  /** After every change: the controls answer at once, the list follows, the new count is read out when the changes stop. */
+  function apply({ quiet } = {}) {
+    shown = 40; onApply(); history.replaceState(null, '', toHash() ? `#${toHash()}` : location.pathname + location.search); clearTimeout(timer); clearTimeout(sayTimer);
+    const finish = () => { $('#bar').hidden = true; $('#wrap').removeAttribute('aria-busy');
+      if (failNext && !quiet) { failNext = false; $('#trouble').hidden = false; $('#trouble').innerHTML = `<div class="ui-alert ui-alert--bad" role="alert">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The list could not be filtered</p><p>These are the companies from before your last change.</p></div><button class="ui-btn ui-btn--sm">Try again</button></div>`; $('#trouble button').onclick = () => { $('#trouble').hidden = true; apply(); }; return; }
+      $('#trouble').hidden = true; drawList(); if (!quiet) sayTimer = setTimeout(() => ui.say(many(list.length)), 500); };
+    if (speed && !quiet) { $('#bar').hidden = false; $('#wrap').setAttribute('aria-busy', true); timer = setTimeout(finish, speed); } else finish();
+  }
+  /** Set, change or (with nothing in it) take out one condition. While its box is open an empty one stays, so it does not vanish under the pointer. */
+  function put(f, v, op, keep) { const c = get(f); if (c) { c.v = v; if (op) c.op = op; if (blank(c) && !keep) F = F.filter((x) => x !== c); } else if (!blank({ f, v })) F.push({ f, op: op ?? 'is', v }); apply(); }
+  const drop = (f) => { F = F.filter((c) => c.f !== f); apply(); }, clearAll = () => { F = []; any = false; apply(); };
+  results.addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (!b) return; const k = b.dataset.sort; sortBy(k, order[0] === k ? -order[1] : 1); $(`[data-sort="${k}"]`)?.focus(); });
+  function sortBy(k, dir) { order = [k, dir]; drawHead(); drawList(); const o = `${k} ${dir}`; if ([...$('#sort').options].some((x) => x.value === o)) $('#sort').value = o; ui.say(`Sorted by ${COLS.find((c) => c[0] === k)[1]}, ${dir > 0 ? 'ascending' : 'descending'}`); }
+  $('#sort').onchange = (e) => { const [k, d] = e.target.value.split(' '); sortBy(k, +d); };
+  addEventListener('hashchange', () => { F = fromHash(location.hash); apply({ quiet: true }); });
+  let state;
+  function begin(presets) { state = ui.state in presets ? ui.state : Object.keys(presets)[0]; F = fromHash(location.hash || presets[state]); drawHead();
+    /* "slow" and "failed" open in the middle of a change: the filter is new, the rows are still the old ones. */
+    if (/^(slow|failed)$/.test(ui.state) && !location.hash && F.length && speed) { const next = F, usual = speed; F = []; apply({ quiet: true }); F = next; speed = ui.state === 'slow' ? 6000 : 1; apply(); speed = usual; } else apply({ quiet: true }); }
+
+  /* ================================================================ choosing values: a list to tick, bands with two ends, dates */
+  const phone = () => matchMedia('(max-width: 640px)').matches;
+  /** Ticks. Chosen values come first when it opens and then nothing moves. Long lists get a search line. */
+  function ticks(host, f, { read = () => get(f)?.v ?? [], write = (v) => put(f, v, undefined, true), from = () => F } = {}) {
+    const field = FIELDS[f], before = [...read()], n = facet(f, from()), all = [...before, ...field.values.filter((v) => !before.includes(v))], long = all.length > 8;
+    if (f === 'city') all.splice(before.length, Infinity, ...field.values.filter((v) => !before.includes(v)).sort((a, b) => (n[b] ?? 0) - (n[a] ?? 0) || (a < b ? -1 : 1)));
+    host.innerHTML = `${long ? `<label class="find">${icon('search', 'sm')}<span class="ui-sr">Search ${field.name.toLowerCase()}</span><input type="text" placeholder="Search ${field.many ? `${field.values.length} ${field.many}` : field.name.toLowerCase()}" autocomplete="off"${phone() ? '' : ' autofocus'}></label>` : ''}<div class="ui-listbox vals" role="listbox" aria-multiselectable="true" aria-label="${field.name}" tabindex="${long ? -1 : 0}"${long && !phone() ? '' : ' autofocus'}>${all.map((v) => `<div class="ui-option${n[v] ? '' : ' is-zero'}" role="option" aria-selected="${before.includes(v)}" data-v="${esc(v)}"><span class="ui-check" aria-hidden="true"></span><span class="ui-option__text">${esc(v)}${field.gone?.[v] ? ` <span class="ui-muted">(${field.gone[v]})</span>` : ''}</span><span class="ui-option__end ui-num">${whole(n[v] ?? 0)}</span></div>`).join('')}<p class="ui-listbox__none" hidden></p></div>`;
+    const box = $('.vals', host), input = $('input', host), opts = $$('.ui-option', box);
+    const nav = arrows(input ?? box, box, (o) => { const v = o.dataset.v, cur = read(), next = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]; o.setAttribute('aria-selected', next.includes(v)); write(next); });
+    input?.addEventListener('input', () => { let any = 0; for (const o of opts) { const t = $('.ui-option__text', o); o.hidden = !ui.matches(o.dataset.v, input.value); any += !o.hidden; t.innerHTML = ui.mark(o.dataset.v, input.value); } const none = $('.ui-listbox__none', box); none.hidden = any > 0; none.textContent = `No ${field.name.toLowerCase()} called “${input.value}”`; nav.refresh(); });
+  }
+  /** Bands you press, and two boxes for anything else. */
+  function range(host, f, { read = () => get(f)?.v ?? [null, null], write = (v) => put(f, v, undefined, true), from = () => F } = {}) {
+    const field = FIELDS[f], base = live(from()).filter((c) => c.f !== f), pool = COMPANIES.filter((b) => any || base.every((c) => test(b, c))), num = (v) => (v == null ? '' : v);
+    host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="${field.name}" tabindex="0"${phone() ? '' : ' autofocus'}>${field.bands.map((b, i) => `<div class="ui-option${pool.some((x) => within(x[f], b)) ? '' : ' is-zero'}" role="option" data-i="${i}"><span class="ui-option__text">${rangeText(f, b)}</span><span class="ui-option__end ui-num">${whole(pool.filter((x) => within(x[f], b)).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<label class="ui-field"><span class="ui-label">${w}</span><span class="ui-control ui-control--sm">${field.sign ? `<span class="ui-control__affix">${field.sign}</span>` : ''}<input class="ui-input" inputmode="decimal" autocomplete="off" value="${num(read()[i])}">${field.unit ? `<span class="ui-control__affix">${field.unit.trim()}</span>` : ''}</span></label>`).join('')}</div>`;
+    const box = $('.vals', host), ins = $$('input', host), paint = () => $$('.ui-option', box).forEach((o) => o.setAttribute('aria-selected', JSON.stringify(field.bands[o.dataset.i]) === JSON.stringify(read())));
+    const value = (i) => { const t = i.value.replace(/[^\d.]/g, ''); return t === '' || isNaN(+t) ? null : +t; };
+    arrows(box, box, (o) => { const b = field.bands[o.dataset.i], off = o.getAttribute('aria-selected') === 'true', v = off ? [null, null] : [...b]; write(v); ins.forEach((x, i) => { x.value = num(v[i]); }); paint(); });
+    let wait; ins.forEach((x) => { x.oninput = () => { clearTimeout(wait); wait = setTimeout(() => { write(ins.map(value)); paint(); }, 250); }; x.onchange = () => { clearTimeout(wait); let v = ins.map(value); if (v[0] != null && v[1] != null && v[0] > v[1]) { v = [v[1], v[0]]; ins.forEach((y, i) => { y.value = v[i]; }); } write(v); paint(); }; });
+    paint();
+  }
+  function dates(host, f = 'call', { read = () => get(f)?.v ?? '', write = (v) => put(f, v, undefined, true) } = {}) {
+    const rest = live().filter((c) => c.f !== f), pool = COMPANIES.filter((b) => any || rest.every((c) => test(b, c))), own = read() && !(read() in DATES) ? read().split('..') : ['', ''];
+    host.innerHTML = `<div class="ui-listbox vals" role="listbox" aria-label="Next call" tabindex="0"${phone() ? '' : ' autofocus'}>${Object.entries(DATES).map(([k, [t]]) => `<div class="ui-option" role="option" data-k="${k}"><span class="ui-option__text">${t}</span><span class="ui-option__end ui-num">${whole(pool.filter((b) => test(b, { f, op: 'is', v: k })).length)}</span>${icon('check', 'sm').replace('ui-icon ', 'ui-icon ui-option__check ')}</div>`).join('')}</div><div class="ends">${['From', 'To'].map((w, i) => `<div class="ui-field"><label class="ui-label" for="day-${i}">${w}</label><div class="ui-control ui-control--sm" data-ui-date><input class="ui-input" id="day-${i}" placeholder="${i ? '31 Jan' : '28 Dec'}" autocomplete="off"${own[i] ? ` data-value="${own[i]}"` : ''}><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" aria-label="${w}: open calendar">${icon('calendar', 'sm')}</button></div></div>`).join('')}</div>`;
+    const box = $('.vals', host), ds = $$('[data-ui-date]', host), paint = () => $$('.ui-option', box).forEach((o) => o.setAttribute('aria-selected', o.dataset.k === read()));
+    arrows(box, box, (o) => { write(o.getAttribute('aria-selected') === 'true' ? '' : o.dataset.k); ds.forEach((d) => d.uiSet?.('')); paint(); });
+    ds.forEach((d) => d.addEventListener('ui:change', () => { let v = ds.map((x) => x.uiValue ?? ''); if (v[0] && v[1] && v[0] > v[1]) { v = [v[1], v[0]]; ds.forEach((x, i) => x.uiSet(v[i])); } write(v.join('') ? v.join('..') : ''); paint(); }));
+    paint();
+  }
+  /** Arrow keys and Enter from ui.listbox. Space too, when the list itself has the focus. */
+  function arrows(input, box, pick) {
+    const nav = ui.listbox(input, box, { pick, first: true });
+    if (input === box) { box.addEventListener('focus', () => { if (!nav.active) nav.set(nav.all().find((o) => o.getAttribute('aria-selected') === 'true') ?? nav.all()[0]); }); box.addEventListener('keydown', (e) => { if (e.key === ' ' && nav.active) { e.preventDefault(); pick(nav.active, e); } }); }
+    return nav;
+  }
+  const editor = (host, f, o) => ({ list: ticks, number: range, date: dates })[FIELDS[f].kind](host, f, o);
+  /** A floating box for one field. Put data-ui-popover="p-<field>" on the button that opens it. */
+  function box(f, build = (body) => editor(body, f), { title = FIELDS[f].name, id = `p-${f}`, clear = 'Clear' } = {}) {
+    if ($(`#${id}`)) return; const el = document.createElement('div'); el.className = 'ui-popover ui-popover--flush pop'; el.id = id; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', title); el.setAttribute('popover', 'auto');
+    el.innerHTML = `<div class="pop__head"><h2>${title}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${icon('x')}</button></div><div class="pop__body"></div><div class="pop__foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-empty>${clear}</button><button class="ui-btn ui-btn--sm" data-ui-close>Done</button></div>`;
+    el.addEventListener('beforetoggle', (e) => { if (e.target === el && e.newState === 'open') build($('.pop__body', el)); });
+    el.addEventListener('toggle', (e) => { if (e.target === el && e.newState === 'closed' && F.some(blank)) { F = live(); apply({ quiet: true }); } });
+    $('[data-empty]', el).onclick = () => { drop(f); ui.hide(el); };
+    document.body.append(el); return el;
+  }
+  /** Keeps one element per condition, so a box that hangs under it does not lose its button. */
+  function keep(holder, make, paint, conds = F, end = null) {
+    for (const el of $$(':scope > [data-f]', holder)) if (!conds.some((c) => c.f === el.dataset.f)) el.remove();
+    for (const c of conds) { let el = $(`:scope > [data-f="${c.f}"]`, holder); if (!el) { el = make(c); el.dataset.f = c.f; holder.insertBefore(el, end); } paint(el, c); }
+  }
+  const html = (s) => { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content.firstChild; };
+  /** A chip: field and value (press to change), and a cross. Focus goes to the neighbour when it is removed. */
+  const chip = (c) => { box(c.f); const el = html(`<span class="ui-chip"><button data-ui-popover="p-${c.f}"><span class="f"></span><b></b></button><button data-x>${icon('x', 'sm')}</button></span>`);
+    $('[data-x]', el).onclick = () => { const next = el.nextElementSibling?.matches('[data-f]') ? el.nextElementSibling : el.previousElementSibling?.matches('[data-f]') ? el.previousElementSibling : null; drop(el.dataset.f); (next ? $('button', next) : $('[data-home]') ?? $('#count')).focus({ focusVisible: false }); }; return el; };
+  const paintChip = (el, c) => { $('.f', el).textContent = FIELDS[c.f].name; $('b', el).textContent = opText(c) + valueText(c); $('[data-x]', el).setAttribute('aria-label', `Remove ${whatText(c)}`); };
+
+  /* ================================================================ this option */
+  const q = $('#q'), under = $('#under'), sug = $('#sug'), KEYS = { industry: 'industry', status: 'status', city: 'city', near: 'city', value: 'value', employees: 'employees', call: 'call', owner: 'owner', plan: 'plan', source: 'source', founded: 'founded', seats: 'seats', payment: 'payment', contract: 'contract' };
+  const WHAT = { industry: 'software, retail', status: 'lead, customer, lost', city: 'where they are', near: 'within 40 km of', value: 'pounds a year', employees: 'how many', call: 'today, week, overdue', owner: 'who looks after it', plan: 'free, team', source: 'website, event', founded: 'year', seats: 'how many', payment: 'card, invoice', contract: 'signed, missing' };
+  const far = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1]), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : 99); return d[a.length][b.length]; };
+  const nearest = (w, words) => words.map((x) => [far(w.toLowerCase(), x.toLowerCase()), x]).sort((a, b) => a[0] - b[0]).find(([n, x]) => n <= Math.max(1, Math.floor(x.length / 3)))?.[1];
+  const quote = (v) => (/[\s,]/.test(v) ? `"${v.toLowerCase()}"` : v.toLowerCase()), stepOf = { value: 1, employees: 1, founded: 1, seats: 1 };
+  /** Splits the line into words with their places, and says what is wrong at the exact word. */
+  function parse(text) {
+    const tokens = [], conds = [], free = []; const add = (f, op, v) => { const had = conds.find((c) => c.f === f); if (!had) conds.push({ f, op, v }); else if (FIELDS[f].kind === 'number') had.v = had.v.map((x, i) => v[i] ?? x); else if (FIELDS[f].kind === 'date') { const a = dateSpan(had.v) ?? [], b = dateSpan(v) ?? []; had.v = `${b[0] ?? a[0] ?? ''}..${b[1] ?? a[1] ?? ''}`; } else { had.v = [...new Set([...had.v, ...v])]; had.op = op; } };
+    for (const m of text.matchAll(/-?[^\s"]*(?:"[^"]*"?[^\s"]*)*/g)) {
+      if (!m[0]) continue; const t = { raw: m[0], at: m.index, end: m.index + m[0].length }; tokens.push(t); const p = /^(-?)([a-z]+)(:|>=|<=|>|<|=)(.*)$/is.exec(t.raw);
+      if (!p) { if (/^-/.test(t.raw) && t.raw.length > 1) Object.assign(t, { error: `Write what to leave out as field and value, such as -status:lost`, from: 0, to: t.raw.length }); else free.push(t.raw.replaceAll('"', '')); continue; }
+      const [, minus, key, sign, rest] = p, k = key.toLowerCase(), f = KEYS[k], from = minus.length; Object.assign(t, { key: k, keyEnd: from + key.length, sign, f });
+      const bad = (error, a, b, fix) => Object.assign(t, { error, from: a, to: b, fix }), vAt = from + key.length + sign.length;
+      if (!f) { const g = nearest(k, Object.keys(KEYS)); bad(`“${key}” is not a field.`, from, from + key.length, g && [g, `${minus}${g}${sign}${rest}`]); continue; }
+      if (!rest) { t.open = true; continue; } const kind = FIELDS[f].kind;
+      if (kind === 'list') {
+        if (sign !== ':' && sign !== '=') { bad(`${FIELDS[f].name} is a word, so use a colon.`, from + key.length, vAt, [`${k}:`, `${minus}${k}:${rest}`]); continue; }
+        const vals = rest.match(/"[^"]*"?|[^,"]+/g) ?? [], good = []; let pos = vAt;
+        for (const w of vals) { const at = t.raw.indexOf(w, pos), clean = w.replaceAll('"', ''), hit = FIELDS[f].values.find((x) => x.toLowerCase() === clean.toLowerCase()); pos = at + w.length; if (hit) good.push(hit); else if (clean) { const g = nearest(clean, FIELDS[f].values); bad(`There is no ${FIELDS[f].name.toLowerCase()} called “${clean}”.`, at, at + w.length, g && [quote(g), t.raw.slice(0, at) + quote(g) + t.raw.slice(at + w.length)]); break; } }
+        if (!t.error && good.length) add(f, minus ? 'not' : k === 'near' ? 'near' : 'is', k === 'near' ? good.slice(-1) : good); if (!t.error && rest.endsWith(',')) t.open = true;
+      } else if (minus) bad(`Leave the minus out and turn the sign round, such as ${k}<${rest}`, 0, 1);
+      else if (kind === 'number') {
+        const span = /^£?([\d.]*?)\.\.£?([\d.]*)$/.exec(rest), n = +rest.replace(/^£/, ''); const s = stepOf[f];
+        if (span) add(f, 'is', [span[1] === '' ? null : +span[1], span[2] === '' ? null : +span[2]]); else if (isNaN(n)) bad(`${FIELDS[f].name} needs a number, not “${rest}”.`, vAt, t.raw.length); else add(f, 'is', { '>': [+(n + s).toFixed(1), null], '>=': [n, null], '<': [null, +(n - s).toFixed(1)], '<=': [null, n] }[sign] ?? [n, n]);
+      } else {
+        const w = DATES[rest.toLowerCase()] && rest.toLowerCase(), span = rest.split('..'), day = (x) => D.fromIso(x) ?? D.parse(x);
+        if (w) { add(f, 'is', w); continue; } if (span.some((x) => x && !day(x))) { bad(`Write a day like 2027-01-09, or today, week, month, overdue or none.`, vAt, t.raw.length); continue; }
+        const d = day(span[0]), i = (n) => D.iso(D.addDays(d, n)); add(f, 'is', span.length > 1 ? span.map((x) => (x ? D.iso(day(x)) : '')).join('..') : { '>': `${i(1)}..`, '>=': `${i(0)}..`, '<': `..${i(-1)}`, '<=': `..${i(0)}` }[sign] ?? `${i(0)}..${i(0)}`);
+      }
+    }
+    if (free.length) conds.push({ f: 'q', op: 'is', v: free.join(' ') }); return { tokens, conds, bad: tokens.find((t) => t.error) };
+  }
+  /** The other way round: a filter written the shortest correct way. */
+  const write = (l) => live(l).map((c) => { const k = FIELDS[c.f].kind; if (c.f === 'q') return c.v; if (k === 'list') return `${c.op === 'not' ? '-' : ''}${c.op === 'near' ? 'near' : c.f}:${c.v.map(quote).join(',')}`; if (k === 'date') return `call:${c.v}`; const [a, b] = c.v; return a != null && b != null ? `${c.f}:${a}..${b}` : a != null ? `${c.f}>=${a}` : `${c.f}<=${b}`; }).join(' ');
+  function look() {
+    const p = parse(q.value); let at = 0, out = '';
+    for (const t of p.tokens) { out += esc(q.value.slice(at, t.at)); const r = t.raw; out += t.error ? `${esc(r.slice(0, t.from))}<i class="bad">${esc(r.slice(t.from, t.to))}</i>${esc(r.slice(t.to))}` : t.f ? `<i>${esc(r)}</i>` : esc(r); at = t.end; } under.innerHTML = `${out}${esc(q.value.slice(at))} `; under.scrollLeft = q.scrollLeft; $('#wipe').hidden = !q.value; return p;
+  }
+  let calm, own = false;
+  /* The list follows what you type. A mistake keeps the last list that worked, and is only pointed at once you pause or leave the word. */
+  function run(now) {
+    const p = look(), here = !now && document.activeElement === q && p.tokens.find((t) => q.selectionStart > t.at && q.selectionStart === t.end);
+    /* A loose word that is still being typed may be the start of a field, so it counts after a pause or a space. */
+    if (here && !here.sign && !here.error) { clearTimeout(calm); if (!Object.keys(KEYS).some((k) => k.startsWith(here.raw.toLowerCase().replace(/^-/, '')))) calm = setTimeout(() => run(true), 600); return; }
+    const caret = q.selectionStart, typing = !now && p.bad && caret > p.bad.at && caret <= p.bad.end && document.activeElement === q; clearTimeout(calm);
+    if (!p.bad) { $('#wrong').hidden = true; q.removeAttribute('aria-invalid'); if (toHash(p.conds) !== toHash()) { F = p.conds; own = true; apply({ quiet: false }); own = false; } return; }
+    if (typing) { under.querySelector('.bad')?.classList.remove('bad'); calm = setTimeout(() => sug.matches(':popover-open') || run(true), 900); return; }
+    q.setAttribute('aria-invalid', true); $('#wrong').hidden = false; $('#wrong').innerHTML = `${icon('alert', 'sm')}<span>${esc(p.bad.error)}</span>${p.bad.fix ? `<button class="ui-btn ui-btn--sm">Use <span class="ui-mono">${esc(p.bad.fix[0])}</span></button>` : ''}<span class="as">The list still shows the last filter that worked.</span>`;
+    if (p.bad.fix) $('#wrong button').onclick = () => { q.value = q.value.slice(0, p.bad.at) + p.bad.fix[1] + q.value.slice(p.bad.end); q.focus(); run(true); };
+  }
+  $('#wrong').addEventListener('mousedown', (e) => e.preventDefault());
+  const word = () => parse(q.value.slice(0, q.selectionStart)).tokens.at(-1), nav = ui.listbox(q, sug, { pick: take, first: false });
+  function suggest() {
+    const end = q.selectionStart, open = !q.value.slice(0, end) || /\s$/.test(q.value.slice(0, end)), t = open ? null : word(); let rows = [], label = 'Fields';
+    if (!t || (!t.sign && !/"/.test(t.raw))) { const typed = (t?.raw ?? '').replace(/^-/, '').toLowerCase(), used = new Set(parse(q.value).conds.map((c) => c.f)); rows = Object.keys(KEYS).filter((k) => k.startsWith(typed) && (typed || !used.has(KEYS[k]))).slice(0, 8).map((k) => { const list = FIELDS[KEYS[k]].kind === 'list'; return { put: `${t?.raw[0] === '-' ? '-' : ''}${k}${list ? ':' : FIELDS[KEYS[k]].kind === 'date' ? ':' : '>'}`, text: `${k}${list || k === 'call' ? ':' : ''}`, end: WHAT[k], more: true }; }); }
+    else if (t.f && FIELDS[t.f].kind === 'list') { const cut = Math.max(t.raw.lastIndexOf(','), t.keyEnd + t.sign.length - 1) + 1, typed = t.raw.slice(cut).replaceAll('"', '').toLowerCase(), n = facet(t.f), have = t.raw.slice(0, cut).toLowerCase(); label = FIELDS[t.f].name; rows = FIELDS[t.f].values.filter((v) => ui.matches(v, typed) && !have.includes(quote(v))).sort((a, b) => b.toLowerCase().startsWith(typed) - a.toLowerCase().startsWith(typed) || (n[b] ?? 0) - (n[a] ?? 0)).slice(0, 8).map((v) => ({ put: t.raw.slice(0, cut) + quote(v), text: v.toLowerCase(), end: whole(n[v] ?? 0) })); if (rows.length === 1 && rows[0].text === typed) rows = []; }
+    else if (t.f === 'call' && !/\d/.test(t.raw)) { label = 'Next call'; rows = [['today', '28 December'], ['week', 'the next 7 days'], ['month', 'the next 30 days'], ['overdue', 'before today'], ['none', 'no call planned']].filter(([k]) => k.startsWith(t.raw.slice(t.keyEnd + t.sign.length))).map(([k, e]) => ({ put: `call:${k}`, text: k, end: e })); if (rows.length === 1 && t.raw === rows[0].put) rows = []; }
+    if (!rows.length) return shut(); sug.innerHTML = `<div class="ui-listbox__label">${label}</div>${rows.map((r) => `<div class="ui-option" role="option" data-put="${esc(r.put)}"${r.more ? ' data-more' : ''}><span class="ui-option__text ui-mono">${esc(r.text)}</span><span class="ui-option__end ui-num">${esc(r.end)}</span></div>`).join('')}`; nav.set(null);
+    ui.show(sug, $('#box'), { manual: true }); const b = $('#box').getBoundingClientRect(), i = q.getBoundingClientRect(), ch = i.width && under.scrollWidth ? (phone() ? 9.6 : 8.43) : 8; sug.style.left = `${Math.min(Math.max(b.left, i.left + (t ? t.at : end) * ch - q.scrollLeft - 12), innerWidth - sug.offsetWidth - 8)}px`; sug.style.top = `${b.bottom + 4}px`; q.setAttribute('aria-expanded', true);
+  }
+  const shut = () => { ui.hide(sug); q.setAttribute('aria-expanded', false); nav.set(null); };
+  function take(o) { const end = q.selectionStart, open = !q.value.slice(0, end) || /\s$/.test(q.value.slice(0, end)), at = open ? end : word().at, tail = q.value.slice(end).replace(/^\S+/, ''), put = o.dataset.put + ('more' in o.dataset ? '' : ' '); q.value = q.value.slice(0, at) + put + tail.replace(/^\s/, ''); q.setSelectionRange(at + put.length, at + put.length); q.scrollLeft = 9999; run(); suggest(); }
+  for (const [k, v] of Object.entries({ role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': 'sug' })) q.setAttribute(k, v);
+  q.addEventListener('input', () => { run(); suggest(); }); q.addEventListener('click', suggest); q.addEventListener('scroll', () => { under.scrollLeft = q.scrollLeft; }); q.addEventListener('blur', () => { shut(); run(true); });
+  q.addEventListener('keydown', (e) => { const on = ui && sug.matches(':popover-open'); if (e.key === 'Tab' && !e.shiftKey && on) { e.preventDefault(); take(nav.active ?? nav.all()[0]); } else if (e.key === 'Escape' && on) { e.preventDefault(); shut(); } else if (e.key === 'ArrowDown' && !on) { e.preventDefault(); suggest(); } else if (e.key === 'Enter' && !nav.active) { shut(); run(true); } });
+  $('#wipe').onclick = () => { q.value = ''; q.focus(); run(true); suggest(); };
+  $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(location.href); } catch { /* not every frame may use the clipboard */ } $('#copy span').textContent = 'Copied'; ui.say('Link copied'); setTimeout(() => { $('#copy span').textContent = 'Copy link'; }, 1600); };
+  onApply = () => { keep($('#chips'), chip, paintChip, F); if (!own) { q.value = write(F); look(); $('#wrong').hidden = true; q.removeAttribute('aria-invalid'); } };
+  begin({ suggest: 'industry=Software', typed: 'industry=Software&value=10000..&status=!Lost', none: '', invalid: 'industry=Software', 'no-match': 'industry=Energy&employees=..10&value=20000..' });
+  if (state === 'suggest' && !phone()) addEventListener('load', () => setTimeout(() => { q.value = 'industry:software plan:'; q.focus(); run(); suggest(); }, 60)); if (ui.state === 'invalid') { q.value = 'industry:software employes>50 -status:lost'; run(true); }
+})();
+</script>
+</body>
+</html>

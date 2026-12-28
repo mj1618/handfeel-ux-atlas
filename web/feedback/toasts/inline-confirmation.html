@@ -25,7 +25,7 @@
   .row.is-back { animation: back 2.4s var(--ease-out); } @keyframes back { 0%, 50% { background: var(--wash-accent); box-shadow: -8px 0 var(--wash-accent), 8px 0 var(--wash-accent); } }
   .row small.is-bad { color: var(--bad); white-space: normal; } .row__sum { display: none; }
   @media (max-width: 640px) { .row { gap: var(--sp-3); } .row > .ui-num { display: none; } .row__sum { display: inline; } }
-  /* The tick stands where "Mark paid" was, Undo beside it: a double-click can never undo. */
+  /* The tick stands where "Mark paid" was, Undo beside it, so a double-click does not undo. */
   .tidy[hidden] { display: none; } .tidy { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 var(--sp-2) 0 var(--sp-4); border-top: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
   .scroll { padding-bottom: var(--sp-4); } .stage { --tall: 331px; } #copy { width: 104px; padding: 0; }
   @media (max-width: 480px) { .row .is-said.slot { width: 28px; font-size: 0; gap: 0; } .bar .ui-badge { display: none; } }
@@ -114,7 +114,7 @@ $('.stage').insertAdjacentHTML('beforeend', '<div class="tidy" hidden></div>'); 
 extra = () => { const n = invoices.filter((o) => o.hold).length; foot.hidden = n < 3 || !$('#paid').hidden; foot.innerHTML = `<span>${n} just marked as paid</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-hide data-key="hide">Hide them</button>`; return ''; };
 const badge = () => { const n = invoices.filter((o) => o.bad).length, tab = $('#tab-todo'); $('.ui-badge', tab)?.remove(); if (n) tab.insertAdjacentHTML('beforeend', `<span class="ui-badge ui-badge--bad">${n} not saved</span>`); };
 answer = (a, silent) => {
-  badge(); const lost = a.ns.filter((n) => fails.has(n)); if (!lost.length || silent) return;
+  if (!silent) a.at = performance.now(); badge(); const lost = a.ns.filter((n) => fails.has(n)); if (!lost.length || silent) return;
   setTimeout(() => { lost.forEach((n) => { fails.delete(n); if (inv(n).paid) Object.assign(inv(n), { paid: false, hold: false, bad: 'The connection dropped.' }); }); a.ns = a.ns.filter((n) => !lost.includes(n)); draw(); badge(); ui.say(`${lost.map(code).join(', ')} was not saved. The connection dropped. Try again is in the row.`); }, 1600);
 };
 takeBack = (a) => { a.undone = true; putBack(a.ns); ui.say(`${backText(a)}.`); $(`[data-key="c${a.ns[0]}"]`)?.focus({ preventScroll: true }); };
@@ -122,7 +122,7 @@ wentBack = (n) => ui.say(`${code(n)} is unpaid again.`);
 const tidy = () => { invoices.forEach((o) => { o.hold = false; }); draw(); };
 document.addEventListener('click', (e) => {
   const u = e.target.closest('[data-undo]'), h = e.target.closest('[data-hide]');
-  if (u) { const a = past.findLast((x) => x.ns.includes(+u.dataset.undo) && !x.undone); if (a) takeBack(a); }
+  if (u) { const a = past.findLast((x) => x.ns.includes(+u.dataset.undo) && !x.undone); if (a && !(e.detail && performance.now() - a.at < 600)) takeBack(a); } // on a phone Undo is partly where the button was: the second press of a double-click is not an undo
   if (h) { tidy(); ($('#todo [data-do="pay"]') ?? onTab()).focus({ preventScroll: true }); }
 });
 /* The finished rows leave when the person leaves the list, never by a clock. */

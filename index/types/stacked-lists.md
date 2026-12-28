@@ -123,7 +123,7 @@ The card runs from edge to edge and loses its corners. Search goes above the cou
 
 - Simple table with clickable rows (`data-tables/read-and-open`): A plain table with few columns. Click anywhere in a row to open that record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/read-and-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/read-and-open.jpg)
 - Under headings (`stacked-lists/under-headings`): Rows gather under days or letters. The heading stays while its rows pass, and an index at the side jumps to it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/under-headings.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/under-headings.jpg)
-- card-grids/even-grid (not in the index yet)
+- Uniform card grid (`card-grids/even-grid`): Cards of one size, with picture, name and facts always in the same place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/even-grid.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/card-grids/previews/even-grid.jpg)
 - Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
 
 ### 2. Under headings (`stacked-lists/under-headings`)
@@ -398,7 +398,7 @@ This is the phone form. From 641 px up the round tick becomes two buttons with w
 - triage-queues/one-at-a-time (not in the index yet)
 - Row action with overflow menu (`menus/actions-on-the-row`): Each row shows its main action as a button, with the rest behind three dots. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/actions-on-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/menus/previews/actions-on-the-row.jpg)
 - Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
+- Undo instead of confirm (`confirmations/do-it-and-offer-undo`): It is deleted at once, and the row offers Undo. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
 
 ## Pitfalls
 
@@ -439,11 +439,11 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 - Loading states (`loading`): Show that content is on its way, and what to do when it is slow or fails. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
-- card-grids (not in the index yet)
+- Card grids (`card-grids`): Let people find and choose things they recognise by a picture or a few facts. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md)
 
 ## Sources
 

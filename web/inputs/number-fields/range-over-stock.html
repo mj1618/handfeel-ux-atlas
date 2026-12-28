@@ -76,6 +76,13 @@
     return { on, flush };
   })();
 
+  /** The first press in a field selects the number, so typing replaces it. The next press puts the cursor where it lands. */
+  const pickAll = (el) => {
+    let fresh = false;
+    el.addEventListener('pointerdown', () => { fresh = document.activeElement !== el; });
+    el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; });
+  };
+
   /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
   function put(id, kind, text, acts = []) {
     const box = $(id + '-m'), p = document.createElement('p'), had = [...box.querySelectorAll('button')];
@@ -84,7 +91,7 @@
     // A button that stays the same stays the same element, so a press on it still counts when leaving the field redraws this line.
     const buttons = acts.map(([label, fn]) => {
       const b = had.find((x) => x.textContent === label) ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label });
-      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); } }; return b;
+      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); $(id).select(); } }; return b;
     });
     box.firstElementChild?.tagName === 'P' ? box.firstElementChild.replaceWith(p) : box.prepend(p);
     had.filter((b) => !buttons.includes(b)).forEach((b) => b.remove()); buttons.forEach((b, i) => { if (box.children[i + 1] !== b) box.insertBefore(b, box.children[i + 1] ?? null); });
@@ -99,7 +106,7 @@
     return { price: Math.min(199, Math.max(4, Math.round(38 * Math.exp(bell * 0.62)))) - 0.05 };
   }).filter((p) => p.price < 142 || p.price > 158).sort((a, b) => a.price - b.price);
   const inside = (lo, hi) => products.filter((s) => s.price >= lo && s.price <= hi);
-  const cash = (n) => `$${n % 1 ? fmt(n) : n}`, many = (n) => `${n} ${n === 1 ? 'product' : 'products'}`;
+  const cash = (n) => `$${n % 1 ? fmt(n) : n.toLocaleString('en-AU')}`, many = (n) => `${n} ${n === 1 ? 'product' : 'products'}`;
 
   let now = { lo: 20, hi: 80 }, shown = { lo: MIN, hi: MAX }, wrong = false;
   const all = (r) => r.lo <= MIN && r.hi >= MAX;
@@ -149,11 +156,12 @@
     if (!Number.isFinite(id === 'from' ? a : b)) return bad(`“${$(id).value.trim()}” is not a price.`, [[`Go back to ${cash(id === 'from' ? now.lo : now.hi)}`, () => { calm(); draw(); }]]);
     if (!Number.isFinite(id === 'from' ? b : a)) return bad(`“${$(other).value.trim()}” is not a price.`);
     if (a < 0 || b < 0) return bad('A price cannot be below zero.', [['Any price', () => { calm(); now = { lo: MIN, hi: MAX }; draw(); }]]);
+    if (id === 'from' && a > MAX) return bad(`Nothing costs ${cash(a)}. The highest price is ${cash(products.at(-1).price)}.`, [[`Go back to ${cash(now.lo)}`, () => { calm(); draw(); }]]);
     if (a > b) return bad(`From (${cash(a)}) is higher than To (${cash(b)}).`, [['Swap them', () => { calm(); now = { lo: b, hi: a }; draw(); tell(); }]]);
     now = { lo: a, hi: b }; draw(); tell();
   }
   for (const id of ['from', 'to']) {
-    leaving.on($(id), () => settle(id));
+    leaving.on($(id), () => settle(id)); pickAll($(id));
     $(id).addEventListener('keydown', (e) => {
       const by = { ArrowUp: 1, ArrowDown: -1 }[e.key], key = id === 'from' ? 'lo' : 'hi';
       if (by && !wrong) { e.preventDefault(); const v = now[key] + by; now[key] = id === 'from' ? Math.min(now.hi, Math.max(MIN, v)) : Math.max(now.lo, Math.min(MAX, v)); draw(); tell(); $(id).select(); }
@@ -162,10 +170,10 @@
   }
   $('reset').onclick = () => { calm(); now = { lo: MIN, hi: MAX }; draw(); tell(); $('lo').focus(); };
   $('form').addEventListener('submit', (e) => {
-    e.preventDefault(); const el = document.activeElement; if (el === $('from') || el === $('to')) settle(el.id); else leaving.flush();
+    e.preventDefault(); const el = document.activeElement; if (el === $('from') || el === $('to')) { settle(el.id); el.select(); } else leaving.flush();
     if (wrong) return $($('to').hasAttribute('aria-invalid') ? 'to' : 'from').focus();
     if ($('go').getAttribute('aria-disabled')) return;
-    shown = { ...now }; draw(); hf.announce($('go').textContent);
+    shown = { ...now }; draw(); if (el === $('from') || el === $('to')) el.select(); hf.announce($('go').textContent);
   });
 
   addEventListener('DOMContentLoaded', () => {

@@ -33,7 +33,7 @@
   #found mark { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--accent); }
   .none { margin: 0; padding: 16px 12px; color: var(--text-muted); text-wrap: pretty; } .none b { color: var(--text); font-weight: var(--fw-medium); }
   @media (max-width: 640px) {
-    main { padding: 24px 16px; }
+    main { width: auto; padding: 24px 16px; }
     /* Held to the top, where the on-screen keyboard cannot cover it */
     #projects[popover] { left: 8px !important; right: 8px; top: 8px !important; width: auto; max-width: none; max-height: 52dvh !important; }
     #projects::backdrop { background: rgb(10 15 17 / .44); }
@@ -67,7 +67,7 @@
   const badge = (i) => `<span class="ui-badge${i.status === 'overdue' ? ' ui-badge--bad' : ''}">${STATUS[i.status]}</span>`;
   /* 28 customers with 5 kinds of work: 140 projects. A few are closed. */
   const WHO = ['Harbour Bakery', 'Bellbird School', 'Juniper Hotels', 'Cooper & Lane', 'Meridian Health', 'Tilley Plumbing', 'Northside Dental', 'Oakfield Council', 'Pacific Freight', 'Redgum Winery', 'Silverline Gym', 'Summit Insurance', 'Tandem Cycles', 'Union Books', 'Valley Foods', 'Westgate Motors', 'Yarra Legal', 'Zenith Travel', 'Acorn Childcare', 'Birch & Co', 'Clearwater Pools', 'Dalton Homes', 'Eastern Timber', 'Fernhill Farm', 'Granite Works', 'Hillview Vets', 'Ironbark Coffee', 'Kestrel Media'];
-  const PROJECTS = WHO.flatMap((w, a) => ['Website redesign', 'Annual report', 'Spring campaign', 'Office move', 'Photo shoot'].map((t, b) => ({ code: `${w}: ${t}`, name: t, who: w, full: (a * 5 + b) % 23 === 7 })));
+  const PROJECTS = WHO.sort().flatMap((w, a) => ['Website redesign', 'Annual report', 'Spring campaign', 'Office move', 'Photo shoot'].map((t, b) => ({ code: `${w}: ${t}`, name: t, who: w, full: (a * 5 + b) % 23 === 7 })));
   let recent = ['Harbour Bakery: Website redesign', 'Juniper Hotels: Annual report', 'Yarra Legal: Office move'];
   let chosen = null;
 
@@ -87,15 +87,15 @@
   function look() {
     const query = q.value.trim(), w = words(query);
     if (!w.length) {
-      found.innerHTML = `<div class="ui-listbox__label" role="presentation">Recent</div>${recent.map((c) => PROJECTS.find((s) => s.code === c)).filter(Boolean).map((s) => option(s)).join('')}<div class="ui-listbox__label" role="presentation">All projects</div>${PROJECTS.map((s) => option(s)).join('')}`;
+      found.innerHTML = `<div class="ui-listbox__label" role="presentation">Recent</div>${recent.map((c) => PROJECTS.find((s) => s.code === c)).filter(Boolean).map((s) => option(s)).join('')}<div class="ui-listbox__label" role="presentation">All projects, by customer</div>${PROJECTS.map((s) => option(s)).join('')}`;
       list.refresh(); return;
     }
     // Every typed word has to start some word of the row. Recent ones come first.
     const at = (s) => (recent.indexOf(s.code) + 1 || 9), hit = PROJECTS.filter((s) => { const t = words(s.code); return w.every((x) => t.some((y) => y.startsWith(x))); }).sort((a, b) => at(a) - at(b));
     const can = query.length > 2;
     found.innerHTML = hit.map((s) => option(s, query)).join('') || `<p class="none">No project matches <b>${ui.escape(query)}</b></p>${can ? `<div class="ui-option" role="option" aria-selected="false" data-create data-code="${ui.escape(query)}">${ui.icon('plus')}<span class="code">Create “${ui.escape(query)}”</span></div>` : ''}`;
-    list.refresh(); list.set(list.all()[0], false); // from the first letter on, Enter takes the first one that can be used
-    ui.say(hit.length ? `${hit.length} ${hit.length === 1 ? 'project' : 'projects'}` : can ? 'No match. You can create it.' : 'No match');
+    list.refresh(); if (hit.length) list.set(list.all()[0], false); // from the first letter on, Enter takes the first match. Creating takes a press, or Down first: a typing slip must not make a project
+    ui.say(hit.length ? `${hit.length} ${hit.length === 1 ? 'project' : 'projects'}` : can ? 'No match. Press Down to create it.' : 'No match');
   }
   function choose(code) {
     const was = { chosen, recent }, made = !PROJECTS.some((s) => s.code === code);

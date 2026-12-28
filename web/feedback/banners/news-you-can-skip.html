@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dismissible announcement bar, invoices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A small, quiet app around it */
+  body { margin: 0; background: var(--surface); }
+  .app { display: flex; align-items: center; gap: 20px; height: 52px; padding: 0 32px; border-bottom: 1px solid var(--line); }
+  .app__name { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; } .app .ui-tabs { align-self: stretch; margin: 0 0 -1px; box-shadow: none; border: 0; } .app .ui-tab { height: 100%; } .app__end { margin-left: auto; }
+  main { padding: 24px 32px 48px; } main h1:focus { outline: 0; } main h1 { margin: 0 0 8px; font-size: var(--fs-24); line-height: var(--lh-24); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 110px 84px; align-items: center; gap: 16px; min-height: 52px; border-bottom: 1px solid var(--line); }
+  .rows__n { text-align: right; } .rows__b { text-align: right; }
+  @media (max-width: 640px) {
+    .app { gap: 12px; padding: 0 16px; } .app__name span:last-child { display: none; } main { padding: 20px 16px 48px; } main h1 { font-size: 22px; }
+    .rows li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; } .rows__s { grid-column: 1; grid-row: 2; font-size: var(--fs-13); } .rows__n { grid-column: 2; grid-row: 1; } .rows__b { grid-column: 2; grid-row: 2; } .rows__b:empty { display: none; }
+  }
+  .bar { position: relative; min-height: 44px; padding: 8px 56px; } .bar p { text-wrap: pretty; } .bar .ui-link { font-weight: var(--fw-medium); white-space: nowrap; } button.ui-link { padding: 4px 0; border: 0; background: none; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .bar .ui-btn--icon { position: absolute; right: 16px; top: 50%; translate: 0 -50%; color: inherit; } .bar .ui-btn--icon:hover { background: color-mix(in oklab, currentColor 16%, transparent); }
+  .dot { position: relative; } .dot.is-new::after { content: ""; position: absolute; right: 2px; top: 2px; width: 8px; height: 8px; box-shadow: 0 0 0 2px var(--surface); border-radius: 50%; background: var(--accent); }
+  #whats { width: 360px; } #whats ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; } #whats h2 { margin: 0 0 8px; font-size: var(--fs-16); }
+  #whats li button { display: grid; gap: 2px; width: 100%; min-height: 44px; margin: 0; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } #whats li button:hover { background: var(--wash-1); } #whats li small { color: var(--text-muted); font-size: var(--fs-13); }
+  .feature { display: grid; justify-items: center; gap: 12px; text-align: center; } .feature p { margin: 0; }
+  @media (max-width: 640px) { .bar { justify-content: flex-start; padding: 10px 60px 10px 16px; text-align: left; } .bar .ui-btn--icon { right: 8px; } button.ui-link { min-height: 44px; margin: -10px 0; } .bar .ui-btn--icon, .dot { min-width: 44px; } .bar__long { display: none; } }
+</style>
+</head>
+<body>
+<section id="slot" aria-label="Announcement"></section>
+<header class="app"><span class="app__name"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northlight Supplies</span></span>
+  <nav class="ui-tabs" aria-label="Main"><a class="ui-tab" href="#invoices">Invoices</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#products">Products</a></nav><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon app__end dot is-new" data-ui-popover="whats" data-ui-align="end" aria-label="What is new"><i data-ui-icon="gift"></i></button></header>
+<main><h1 id="title" tabindex="-1">Invoices</h1><ul class="rows" id="rows"></ul></main>
+<div class="ui-popover" id="whats" popover><h2>What is new</h2><ul>
+  <li><button type="button" data-read="repeat"><span>Invoices that repeat</span><small>28 December</small></button></li><li><button type="button" data-read="remind"><span>Reminders before the due date</span><small>9 December</small></button></li><li><button type="button" data-read="photo"><span>Photos on products</span><small>21 November</small></button></li></ul></div>
+<dialog class="ui-dialog" id="info" aria-labelledby="info-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="info-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body feature"><i data-ui-art="calendar"></i><p id="info-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Done</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const ICON = { info: 'info', good: 'check-circle', warn: 'alert', bad: 'x-circle' };
+const btn = (a) => `<button type="button" class="ui-btn ui-btn--sm${a.main ? ' ui-btn--primary' : ''}" data-act="${a.act}"${a.more || ''}><span>${a.label}</span></button>`;
+/** One banner. Title and text are ours, never typed by a person. */
+const note = (n) => `<div class="ui-alert ui-alert--banner ui-alert--${n.kind} note" data-note="${n.id || ''}" tabindex="-1">${n.lead || ui.icon(n.icon || ICON[n.kind] || 'info')}
+  <p class="note__text"><b>${n.title}</b> ${n.text || ''}</p>${n.actions?.length ? `<div class="note__acts">${n.actions.map(btn).join('')}</div>` : ''}${n.close ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm note__x" data-act="close" aria-label="${n.close}">${ui.icon('x', 'sm')}</button>` : ''}</div>`;
+/* ---------- The app around it ---------- */
+const st = (t, c = '') => `<span class="ui-status ${c}">${t}</span>`;
+const PAGES = {
+  invoices: [['Harbour Bakery', 'INV-2046, due 27 January', st('Draft'), 1377.6, 'INV-2046'], ['Lakeside Property Management and Maintenance Services', 'INV-2045, due 25 January', st('Draft'), 4290, 'INV-2045'], ['Okafor and Daughters', 'INV-2044, due 20 January', st('Sent', 'ui-status--part'), 318.4], ['Bellbird Primary School', 'INV-2043, due 18 January', st('Sent', 'ui-status--part'), 2850], ['Priya Raghunathan', 'INV-2042, paid 21 December', st('Paid', 'ui-status--done'), 412.5], ['Westgate Dental', 'INV-2041, paid 18 December', st('Paid', 'ui-status--done'), 966], ['Malik Osei', 'INV-2040, paid 17 December', st('Paid', 'ui-status--done'), 142], ['Corner Street Physiotherapy', 'INV-2039, paid 15 December', st('Paid', 'ui-status--done'), 738.2], ['Harbour Bakery', 'INV-2038, paid 11 December', st('Paid', 'ui-status--done'), 1240], ['Bellbird Primary School', 'INV-2037, paid 9 December', st('Paid', 'ui-status--done'), 3105.5]],
+  customers: [['Bellbird Primary School', 'office@bellbird.example', '1 open invoice', 2850], ['Harbour Bakery', 'accounts@harbourbakery.example', '1 draft', 1377.6], ['Lakeside Property Management and Maintenance Services', 'payables@lakeside.example', '1 draft', 4290], ['Okafor and Daughters', 'hello@okafor.example', '1 open invoice', 318.4]],
+  products: [['Copy paper, A4, box of 5', 'PAP-05', '214 in stock', 42], ['Desk lamp', 'LMP-11', '38 in stock', 89], ['Monitor arm', 'ARM-02', '12 in stock', 164], ['Whiteboard, 120 by 90 cm', 'BRD-90', '6 in stock', 138]] };
+const sent = {}; let page = 'invoices';
+function drawPage() {
+  $$('.app .ui-tab').forEach((a) => a.hash === `#${page}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#title').textContent = page[0].toUpperCase() + page.slice(1);
+  $('#rows').innerHTML = PAGES[page].map(([name, sub, state, n, draft]) => `<li><span class="ui-two"><span title="${name}">${name}</span><small>${sub}</small></span><span class="rows__s">${draft && sent[draft] || state}</span><span class="rows__n ui-num">${ui.money(n)}</span><span class="rows__b">${draft && !sent[draft] ? `<button type="button" class="ui-btn ui-btn--sm" data-send="${draft}" aria-label="Send ${draft}"${sendOff() ? ' aria-disabled="true"' : ''}>Send</button>` : ''}</span></li>`).join('');
+}
+let sendOff = () => false, onSend = (id) => { sent[id] = st('Sent', 'ui-status--part'); drawPage(); ui.toast(`${id} sent`, { kind: 'good' }); }, onPage = () => {};
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.app .ui-tab'), s = e.target.closest('[data-send]');
+  if (a) { e.preventDefault(); if (a.hash === `#${page}`) return; page = a.hash.slice(1); drawPage(); onPage(); scrollTo(0, 0); }
+  if (s) { const id = s.dataset.send; onSend(id); $('#title').focus({ preventScroll: true }); }
+});
+/* ---------- This option: seen, used or closed, it never comes back ---------- */
+const NEWS = {
+  repeat: ['Invoices that repeat', 'Open an invoice, choose Repeat and pick a day of the month. It goes out by itself, and you get a copy each time.'],
+  remind: ['Reminders before the due date', 'Customers get a short email three days before an invoice is due. Turn it on under Settings, Reminders.'],
+  photo: ['Photos on products', 'Add a photo to a product, and it appears on quotes and invoices.'],
+  year: ['Yearly plans, 20% off', 'Team costs $470.40 for a year instead of $588.00, if you change before the end of Thursday 31 December. It starts when this month ends.'] };
+const BAR = { default: { read: 'repeat', html: '<b>New: invoices that repeat.</b> <span class="bar__long">Send the same invoice every month by itself.</span>', link: 'See how' }, offer: { read: 'year', html: '<b>20% off yearly plans</b> until 31 December.', link: 'See prices' } };
+let on = true, reading = '';
+const bar = () => BAR[ui.state] || BAR.default;
+function draw() {
+  on = on && ui.state !== 'closed'; const b = bar();
+  $('#slot').innerHTML = on ? `<div class="ui-banner bar"><p>${b.html}</p><button type="button" class="ui-link" data-act="read">${b.link}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="close" aria-label="Close this announcement">${ui.icon('x', 'sm')}</button></div>` : ''; drawPage();
+}
+function leave() { if (!on) return; on = false; draw(); }
+function read(id, by) { reading = id; [$('#info-t').textContent, $('#info-p').textContent] = NEWS[id]; ui.open('info', by); if (id === 'repeat') $('.dot').classList.remove('is-new'); }
+let closedAt = 0;
+for (const ev of ['mousedown', 'click']) document.addEventListener(ev, (e) => { if (performance.now() - closedAt < 500 && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true); // the page moved up: a second press was meant for the cross
+document.addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act, r = e.target.closest('[data-read]');
+  if (act === 'read') read(bar().read, e.target.closest('button')); if (r) { ui.hide($('#whats')); read(r.dataset.read, $('.dot')); }
+  if (act === 'close') { closedAt = performance.now(); leave(); $('#title').focus({ preventScroll: true }); ui.say('Closed. You find it under What is new.'); }
+});
+$('#info').addEventListener('close', () => { if (on && reading === bar().read) { leave(); setTimeout(() => $('#title').focus({ preventScroll: true })); } }); // used, so it goes
+document.addEventListener('ui:state', () => { on = true; draw(); });
+draw();
+</script>
+</body>
+</html>

@@ -203,7 +203,7 @@ The field stays at the top while the list scrolls. The filters share the line be
 
 **Also consider**
 
-- table-filters/row-of-dropdowns (not in the index yet)
+- Filter dropdown bar (`table-filters/row-of-dropdowns`): The usual filters sit in a row above the list; each button shows what is chosen. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/row-of-dropdowns.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/row-of-dropdowns.jpg)
 - Search with filter tokens (`search-boxes/words-become-filters`): Type status:unpaid and it turns into a filter chip inside the search field. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/words-become-filters.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/words-become-filters.jpg)
 - Filter as you type (`comboboxes/filter-as-you-type`): One text field: a few letters in any order leave a handful of records, and Enter takes the highlighted one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/comboboxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/filter-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/comboboxes/previews/filter-as-you-type.jpg)
 
@@ -284,7 +284,7 @@ The heading comes first, then Filters and sorting side by side. Filters open ful
 
 **The same job elsewhere**
 
-- phone: Filters in a full-screen sheet with the count on its button. See table-filters/sheet-with-a-count (not in the index yet)
+- phone: Filters in a full-screen sheet with the count on its button. See Filter sheet with result count (`table-filters/sheet-with-a-count`): One button opens all filters in a sheet; "Show 34 companies" applies them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/sheet-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/sheet-with-a-count.jpg)
 - tv: A grid of large covers, with the letters at the left and no filters.
 - tablet: Filters in a side panel that opens over the list in portrait.
 - voice: The number, the top three, then "narrow it by price or maker?".
@@ -292,7 +292,7 @@ The heading comes first, then Filters and sorting side by side. Filters open ful
 **Also consider**
 
 - product-listings/grid-with-filters (not in the index yet)
-- table-filters/panel-at-the-side (not in the index yet)
+- Faceted filter sidebar (`table-filters/panel-at-the-side`): All values are listed beside the results with counts; tick to narrow. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/panel-at-the-side.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/panel-at-the-side.jpg)
 - Search with autosuggest (`search-boxes/suggests-as-you-type`): A panel under the field suggests searches and shows top products as you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/suggests-as-you-type.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/suggests-as-you-type.jpg)
 
 ### 4. Search with autosuggest (`search-boxes/suggests-as-you-type`)
@@ -545,15 +545,15 @@ The same field, two or three lines high. Suggestions are 44 px rows as wide as t
 
 **The same job elsewhere**
 
-- phone: Pick a filter from a list, then its value; no syntax. See table-filters/add-a-filter (not in the index yet)
+- phone: Pick a filter from a list, then its value; no syntax. See Add-filter chips (`table-filters/add-a-filter`): One Add filter button offers every field; each condition becomes a chip you can edit. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/add-a-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/add-a-filter.jpg)
 - terminal: Queries over logs, with time as one more condition. See Log Histogram Time Hop (`log-histogram-time-hop`): Flip between raw log lines and a histogram of the same moment, then hop straight from error to error. [Demo](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/), [notes](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/terminal/log-histogram-time-hop/preview.jpg)
-- voice: "Unpaid orders over 200 dollars since the first", read back as conditions. See table-filters/ask-in-words (not in the index yet)
+- voice: "Unpaid orders over 200 dollars since the first", read back as conditions. See Natural-language filter (`table-filters/ask-in-words`): Type what you want in plain words; it becomes filters you can see and correct. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/ask-in-words.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/ask-in-words.jpg)
 
 **Also consider**
 
-- table-filters/typed-query (not in the index yet)
-- table-filters/add-a-filter (not in the index yet)
-- table-filters/ask-in-words (not in the index yet)
+- Query language filter (`table-filters/typed-query`): Type field:value in one line, with suggestions and errors at the exact word. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/typed-query.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/typed-query.jpg)
+- Add-filter chips (`table-filters/add-a-filter`): One Add filter button offers every field; each condition becomes a chip you can edit. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/add-a-filter.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/add-a-filter.jpg)
+- Natural-language filter (`table-filters/ask-in-words`): Type what you want in plain words; it becomes filters you can see and correct. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/ask-in-words.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/ask-in-words.jpg)
 - Live list filter (`search-boxes/narrows-the-list`): The list below gets shorter with every letter you type. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/narrows-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/search-boxes/previews/narrows-the-list.jpg)
 
 ### 7. Find in page (`search-boxes/finds-in-place`)
@@ -674,7 +674,7 @@ Not separate options. Vary these yourself.
 
 ## Goes with
 
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 - Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
 - Launchers and command menus (`launchers`): Let someone open or do anything quickly, without going through menus. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md)

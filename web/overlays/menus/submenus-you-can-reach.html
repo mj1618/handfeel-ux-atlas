@@ -92,7 +92,7 @@
     if (kind === 'pdf') ui.toast(many ? `${list.length} PDFs are downloading` : `${one.no}.pdf is downloading`);
     if (kind === 'send') change(list, set({ status: 'sent' }), many ? `${name} sent` : `${name} sent to ${one.who}`);
     if (kind === 'paid') change(list, set({ status: 'paid' }), `${name} marked as paid`);
-    if (kind === 'copy') change(list, () => { let n = Math.max(...INVOICES.map((i) => +i.no.slice(4))); list.forEach((i) => INVOICES.push({ ...i, no: `INV-${++n}`, status: 'draft', due: '2027-01-27' })); }, many ? `${name} copied as drafts` : `Copied to a new draft, INV-${Math.max(...INVOICES.map((i) => +i.no.slice(4))) + 1}`);
+    if (kind === 'copy') change(list, () => { let n = Math.max(...INVOICES.map((i) => +i.no.slice(4))); list.forEach((i) => INVOICES.push({ ...i, no: `INV-${++n}`, status: 'draft', due: '2027-01-27' })); }, many ? `${name} copied as drafts` : `Copied to INV-${Math.max(...INVOICES.map((i) => +i.no.slice(4))) + 1}`);
     if (kind === 'remove') change(list, () => { INVOICES = INVOICES.filter((i) => !list.includes(i)); }, many ? `${name} deleted` : `Draft ${name} deleted`);
     if (kind === 'edit') {
       const a = await ask({ title: `Edit ${name}`, ok: 'Save', body: `<div class="ui-field"><label class="ui-label" for="f-due">Due date</label><span class="ui-select"><select id="f-due" name="due">${[one.due, '2027-01-04', '2027-01-11', '2027-01-27', '2027-02-26'].map((d) => `<option value="${d}">${day(d)}</option>`).join('')}</select></span></div>` });
@@ -119,16 +119,22 @@
   const item = (attrs, text, end = '') => `<button type="button" class="ui-menu__item" ${attrs}>${text}${end}</button>`;
   function render() {
     const o = inv();
-    $('#now').innerHTML = `INV-2046 ${badge(o)}`;
+    $('#now').innerHTML = `<span class="ui-num">INV-2046</span> ${badge(o)}${project ? `<span>${project}</span>` : ''}`;
+    // What the status rules out is off, with the reason under it
+    const why = { paid: { edit: 'Paid invoices are locked', void: 'Refund the payment first' }, void: { edit: 'It is void', void: 'It is void already' } }[o.status] ?? {};
+    for (const [act, text] of [['edit', 'Edit…'], ['void', 'Void…']]) {
+      const b = $(`[data-act="${act}"]`, menu), off = why[act]; b.lastElementChild.outerHTML = off ? `<span class="ui-two ui-two--wrap"><span>${text}</span><small>${off}</small></span>` : `<span>${text}</span>`;
+      off ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); if (act === 'void') b.classList.toggle('ui-menu__item--danger', !off);
+    }
     $('#s-move').innerHTML = back('Move to') + ['Website redesign', 'Spring campaign', 'Office move', 'Annual report'].map((s) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${project === s}" data-project="${s}">${ui.icon('check')}<span>${s}</span></button>`).join('');
     $('#s-mark').innerHTML = back('Mark as') + ['draft', 'sent', 'overdue', 'paid'].map((s) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${o.status === s}" data-status="${s}">${ui.icon('check')}<span>${STATUS[s]}</span></button>`).join('');
     $('#s-export').innerHTML = back('Export as') + ['PDF', 'Excel', 'CSV'].map((f) => item(`data-file="${f}"`, `<span>${f}</span>`)).join('');
   }
   document.addEventListener('click', (e) => {
-    const it = e.target.closest('#object .ui-menu__item'); if (!it || it.dataset.uiMenu) return;
+    const it = e.target.closest('#object .ui-menu__item'); if (!it || it.dataset.uiMenu || it.getAttribute('aria-disabled') === 'true') return;
     const d = it.dataset;
     if (d.act) act(d.act, [inv()]);
-    else if (d.project) { project = d.project; render(); ui.toast(`Moved to ${project}`); }
+    else if (d.project) { const was = project; if (d.project === was) return; project = d.project; render(); $$('.ui-toast').forEach((t) => t.remove()); ui.toast(`Moved to ${project}`, { action: 'Undo', onAction: () => { project = was; render(); ui.say('Undone'); starter().focus({ focusVisible: false }); } }); }
     else if (d.status) d.status !== inv().status && change([inv()], set({ status: d.status }), `Marked as ${STATUS[d.status].toLowerCase()}`);
     else if (d.file) ui.toast(`${d.file} is downloading`);
   });

@@ -371,7 +371,7 @@ This is the phone form. On a wide screen the list stays at the side and the chos
 **The same job elsewhere**
 
 - tablet: The list stays at the left and the place opens at the right. See Master-detail (`list-and-detail/two-panes`): List on the left, the chosen item on the right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/two-panes.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/app-shells/list-and-detail/previews/two-panes.jpg)
-- desktop: The same list as a column beside the page. See Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- desktop: The same list as a column beside the page. See Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - phone: In a native app, swiping back shows the list before you let go. See Predictive Back Peek (`predictive-back-peek`): Swipe in from either screen edge to see where Back will take you, then let go to go there or slide back to stay. [Demo](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/), [notes](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/phone/predictive-back-peek/preview.jpg)
 - watch: The same thing: one list, crown to scroll, press to go in.
 - kiosk: The rows become large buttons on the first screen.

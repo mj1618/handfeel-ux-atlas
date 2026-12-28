@@ -438,7 +438,7 @@ The same button with a 44 px touch area. There is no hover, so no Unfollow word:
 
 **Also consider**
 
-- Instant toggle switch (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
+- Toggle switch (`checkboxes-switches/switch-saves-itself`): Slide it on or off; it saves by itself, so there is no Save button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
 - Multi-select toggle group (`segmented-controls/many-on-at-once`): Each button turns on or off by itself, so several can be on together. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
 
 ### 6. Two-press confirm button (`buttons/press-again-to-confirm`)
@@ -516,8 +516,8 @@ The same. The button gets a 44 px touch area, and both presses land under the sa
 
 **Also consider**
 
-- Ask beside the button (`confirmations/ask-beside-the-button`): The question opens right at the button, small and near, and the page stays in view and in use. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/ask-beside-the-button.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button.jpg)
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
+- Popover confirm (`confirmations/ask-beside-the-button`): A small question opens right at the delete button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/ask-beside-the-button.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/ask-beside-the-button.jpg)
+- Undo instead of confirm (`confirmations/do-it-and-offer-undo`): It is deleted at once, and the row offers Undo. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
 - Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 
 ## Pitfalls
@@ -561,7 +561,7 @@ Not separate options. Vary these yourself.
 
 - Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
 - Dialogs (`dialogs`): Let someone finish one short job without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 - Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md)

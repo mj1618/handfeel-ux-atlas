@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combined banner with count, invoices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A banner: one row across the window, above everything else */
+  .note { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; min-height: 52px; padding: 8px 32px; }
+  .note > .ui-icon { grid-column: 1; } .note__text { grid-column: 2; margin: 0; text-wrap: pretty; } .note__text b { font-weight: var(--fw-strong); }
+  .note__acts { grid-column: 3; display: flex; align-items: center; gap: 8px; } .note .note__x { grid-column: 4; margin: 0 -8px 0 0; }
+  @media (min-width: 641px) { .note__acts:last-child { grid-column: 3 / -1; } }
+  .note.ui-alert--info { background: color-mix(in oklab, var(--info) 7%, var(--surface)); border-color: color-mix(in oklab, var(--info) 28%, var(--surface)); }
+  .note.ui-alert--good { background: color-mix(in oklab, var(--good) 7%, var(--surface)); border-color: color-mix(in oklab, var(--good) 28%, var(--surface)); }
+  .note:focus { outline: 0; } .note:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  @media (max-width: 640px) {
+    .note { align-items: start; gap: 10px; padding: 12px 16px; } .note__text { padding-top: 0; }
+    .note__acts { grid-column: 2 / -1; grid-row: 2; } .note .note__x { grid-row: 1; margin: -10px -10px -10px 0; min-width: 44px; min-height: 44px; }
+  }
+  /* A small, quiet app around it */
+  body { margin: 0; background: var(--surface); }
+  .app { display: flex; align-items: center; gap: 20px; height: 52px; padding: 0 32px; border-bottom: 1px solid var(--line); }
+  .app__name { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; } .app .ui-tabs { align-self: stretch; margin: 0 0 -1px; box-shadow: none; border: 0; } .app .ui-tab { height: 100%; } .app__end { margin-left: auto; }
+  main { padding: 24px 32px 48px; } main h1:focus { outline: 0; } main h1 { margin: 0 0 8px; font-size: var(--fs-24); line-height: var(--lh-24); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 110px 84px; align-items: center; gap: 16px; min-height: 52px; border-bottom: 1px solid var(--line); }
+  .rows__n { text-align: right; } .rows__b { text-align: right; }
+  @media (max-width: 640px) {
+    .app { gap: 12px; padding: 0 16px; } .app__name span:last-child { display: none; } main { padding: 20px 16px 48px; } main h1 { font-size: 22px; }
+    .rows li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; } .rows__s { grid-column: 1; grid-row: 2; font-size: var(--fs-13); } .rows__n { grid-column: 2; grid-row: 1; } .rows__b { grid-column: 2; grid-row: 2; } .rows__b:empty { display: none; }
+  }
+  /* The others look out from under the first */
+  #slot { position: relative; z-index: 5; } #slot[data-n]:not(.is-open) { margin-bottom: 12px; } #slot[data-n]:not(.is-open)::before, #slot[data-n]:not(.is-open)::after { content: ""; position: absolute; z-index: -1; inset: auto 10px -6px; height: 10px; border: 1px solid var(--line-press); border-top: 0; border-radius: 0 0 var(--r-md) var(--r-md); background: var(--surface); } #slot[data-n]:not(.is-open)::after { z-index: -2; inset: auto 20px -12px; } #slot[data-n="1"]:not(.is-open)::after { display: none; } #slot[data-n="1"]:not(.is-open) { margin-bottom: 6px; }
+  .rest { position: absolute; inset: 100% 0 auto; max-height: min(60dvh, 420px); overflow: auto; margin: 0; padding: 0; list-style: none; background: var(--surface); box-shadow: var(--shadow); } .rest[hidden] { display: none; }
+  .note__acts .count .ui-icon { transition: rotate var(--dur-2) var(--ease-out); } .is-open .count .ui-icon { rotate: 180deg; }
+  @media (min-width: 641px) { .note { grid-template-columns: auto minmax(0, 1fr) auto 28px; } }
+  @media (max-width: 640px) { .note__acts .count { margin-left: auto; } }
+  .was { color: var(--text-muted); }
+</style>
+</head>
+<body>
+<section id="slot" aria-label="Notices"></section>
+<header class="app"><span class="app__name"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northlight Supplies</span></span>
+  <nav class="ui-tabs" aria-label="Main"><a class="ui-tab" href="#invoices">Invoices</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#products">Products</a></nav></header>
+<main><h1 id="title" tabindex="-1">Invoices</h1><ul class="rows" id="rows"></ul></main>
+<dialog class="ui-dialog" id="pay"><form method="dialog" id="payform">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Pay for the Team plan</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p>$49.00 for 28 December to 27 January. Later payments use the card you choose here.</p>
+    <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Card">
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="card" value="4471"><span class="ui-choice__text"><span>Card ending 4471</span><span class="ui-small ui-muted">Declined on 28 December</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="card" value="8820" checked autofocus><span class="ui-choice__text"><span>Card ending 8820</span><span class="ui-small ui-muted">Expires September 2028</span></span></label></div>
+    <div class="ui-error" id="payerr" role="alert" hidden></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="paybtn"><span>Pay $49.00</span></button></div></form></dialog>
+<dialog class="ui-dialog" id="info" aria-labelledby="info-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="info-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="info-p"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Done</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const ICON = { info: 'info', good: 'check-circle', warn: 'alert', bad: 'x-circle' };
+const btn = (a) => `<button type="button" class="ui-btn ui-btn--sm${a.main ? ' ui-btn--primary' : ''}" data-act="${a.act}"${a.more || ''}><span>${a.label}</span></button>`;
+/** One banner. Title and text are ours, never typed by a person. */
+const note = (n) => `<div class="ui-alert ui-alert--banner ui-alert--${n.kind} note" data-note="${n.id || ''}" tabindex="-1">${n.lead || ui.icon(n.icon || ICON[n.kind] || 'info')}
+  <p class="note__text"><b>${n.title}</b> ${n.text || ''}</p>${n.actions?.length ? `<div class="note__acts">${n.actions.map(btn).join('')}</div>` : ''}${n.close ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm note__x" data-act="close" aria-label="${n.close}">${ui.icon('x', 'sm')}</button>` : ''}</div>`;
+/* ---------- The app around it ---------- */
+const st = (t, c = '') => `<span class="ui-status ${c}">${t}</span>`;
+const PAGES = {
+  invoices: [['Harbour Bakery', 'INV-2046, due 27 January', st('Draft'), 1377.6, 'INV-2046'], ['Lakeside Property Management and Maintenance Services', 'INV-2045, due 25 January', st('Draft'), 4290, 'INV-2045'], ['Okafor and Daughters', 'INV-2044, due 20 January', st('Sent', 'ui-status--part'), 318.4], ['Bellbird Primary School', 'INV-2043, due 18 January', st('Sent', 'ui-status--part'), 2850], ['Priya Raghunathan', 'INV-2042, paid 21 December', st('Paid', 'ui-status--done'), 412.5], ['Westgate Dental', 'INV-2041, paid 18 December', st('Paid', 'ui-status--done'), 966], ['Malik Osei', 'INV-2040, paid 17 December', st('Paid', 'ui-status--done'), 142], ['Corner Street Physiotherapy', 'INV-2039, paid 15 December', st('Paid', 'ui-status--done'), 738.2], ['Harbour Bakery', 'INV-2038, paid 11 December', st('Paid', 'ui-status--done'), 1240], ['Bellbird Primary School', 'INV-2037, paid 9 December', st('Paid', 'ui-status--done'), 3105.5]],
+  customers: [['Bellbird Primary School', 'office@bellbird.example', '1 open invoice', 2850], ['Harbour Bakery', 'accounts@harbourbakery.example', '1 draft', 1377.6], ['Lakeside Property Management and Maintenance Services', 'payables@lakeside.example', '1 draft', 4290], ['Okafor and Daughters', 'hello@okafor.example', '1 open invoice', 318.4]],
+  products: [['Copy paper, A4, box of 5', 'PAP-05', '214 in stock', 42], ['Desk lamp', 'LMP-11', '38 in stock', 89], ['Monitor arm', 'ARM-02', '12 in stock', 164], ['Whiteboard, 120 by 90 cm', 'BRD-90', '6 in stock', 138]] };
+const sent = {}; let page = 'invoices';
+function drawPage() {
+  $$('.app .ui-tab').forEach((a) => a.hash === `#${page}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#title').textContent = page[0].toUpperCase() + page.slice(1);
+  $('#rows').innerHTML = PAGES[page].map(([name, sub, state, n, draft]) => `<li><span class="ui-two"><span title="${name}">${name}</span><small>${sub}</small></span><span class="rows__s">${draft && sent[draft] || state}</span><span class="rows__n ui-num">${ui.money(n)}</span><span class="rows__b">${draft && !sent[draft] ? `<button type="button" class="ui-btn ui-btn--sm" data-send="${draft}" aria-label="Send ${draft}"${sendOff() ? ' aria-disabled="true"' : ''}>Send</button>` : ''}</span></li>`).join('');
+}
+let sendOff = () => false, onSend = (id) => { sent[id] = st('Sent', 'ui-status--part'); drawPage(); ui.toast(`${id} sent`, { kind: 'good' }); }, onPage = () => {};
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.app .ui-tab'), s = e.target.closest('[data-send]');
+  if (a) { e.preventDefault(); if (a.hash === `#${page}`) return; page = a.hash.slice(1); drawPage(); onPage(); scrollTo(0, 0); }
+  if (s) { const id = s.dataset.send; onSend(id); $('#title').focus({ preventScroll: true }); }
+});
+/* ---------- Paying ---------- */
+let paying = false;
+$('#pay').addEventListener('ui:open', () => { $('#payerr').hidden = true; });
+$('#payform').addEventListener('submit', (e) => {
+  e.preventDefault(); if (paying) return; paying = true; $('#paybtn').setAttribute('aria-busy', 'true'); $('#payerr').hidden = true;
+  setTimeout(() => {
+    paying = false; $('#paybtn').removeAttribute('aria-busy'); if (!$('#pay').open) return;
+    if ($('[name=card]:checked').value === '4471') { $('#payerr').innerHTML = `${ui.icon('alert', 'sm')}<span>The bank declined card 4471 again. Nothing was charged. Choose the other card, or call your bank.</span>`; $('#payerr').hidden = false; return; }
+    ui.close('pay', 'paid'); onPaid();
+  }, 900);
+});
+/* ---------- This option: the most urgent in front, the rest behind a count ---------- */
+/* rank: what it costs to ignore it. 1 work stops, 2 work stops later, 3 good to know, 4 news */
+const ALL = {
+  bank: { rank: 1, kind: 'bad', title: 'The bank feed has stopped.', text: 'No payments have come in since Saturday. Sign in to your bank again.', actions: [{ label: 'Sign in again', act: 'do' }], done: 'The bank feed works again.', about: 'Your bank asks you to sign in again every 90 days. Payments since Saturday come in within a few minutes.' },
+  card: { rank: 1.5, kind: 'warn', title: 'Your card was declined.', text: 'Choose another card by Monday 4 January to keep sending invoices.', actions: [{ label: 'Choose a card', act: 'pay', main: 1 }], done: '$49.00 paid. Thank you.' },
+  storage: { rank: 2, kind: 'warn', title: 'Storage is 94% full.', text: 'At 100% you cannot attach receipts.', actions: [{ label: 'Free some space', act: 'do' }], done: 'You have seen what takes the space.', about: '61 GB of 65 GB is used. Scanned receipts from before 2020 take 38 GB, and you can download and remove them under Files.' },
+  work: { rank: 2.5, kind: 'info', icon: 'clock', title: 'No invoicing on Sunday 3 January, 2:00 to 5:00 am.', text: 'Everything you have saved is kept.', actions: [{ label: 'Details', act: 'read' }], close: 1, about: 'We are moving to faster servers. You can read and print during that time. Invoices set to go out at 3:00 am leave at about 5:00 am instead.' },
+  safe: { rank: 3, kind: 'info', title: '2 people sign in without a second step.', text: 'Malik Osei and Priya Raghunathan.', actions: [{ label: 'Ask them', act: 'do' }], close: 1, done: 'Malik and Priya were asked.', about: 'Malik and Priya get an email that shows them how to turn it on. It takes about two minutes.' },
+  price: { rank: 3.5, kind: 'info', title: 'New prices from 1 February.', text: 'Your Team plan stays at $49.00 until your next renewal.', actions: [{ label: 'Details', act: 'read' }], close: 1, about: 'The Team plan is $54.00 a month for new accounts from 1 February. Yours changes on 28 June, and we write to you a month before.' },
+  news: { rank: 4, kind: 'info', icon: 'refresh', title: 'New: invoices that repeat.', text: 'Send the same invoice every month by itself.', actions: [{ label: 'See how', act: 'read' }], close: 1, about: 'Open an invoice, choose Repeat, and pick a day of the month. You get a copy each time one is sent.' } };
+const SETS = { default: ['news', 'work', 'card'], open: ['news', 'work', 'card'], one: ['work'], many: Object.keys(ALL), none: [] };
+let list = [], open = false;
+function load() { list = (SETS[ui.state] || SETS.default).map((id) => ({ id, ...ALL[id], gone: '' })).sort((a, b) => a.rank - b.rank); open = ui.state === 'open'; draw(); }
+const row = (n, tail) => n.gone ? note({ id: n.id, kind: n.gone === 'done' ? 'good' : 'quiet', icon: n.gone === 'done' ? '' : 'eye-off', title: n.gone === 'done' ? n.done : 'Hidden.', text: n.gone === 'done' ? '' : n.title, actions: [...(n.gone === 'hid' ? [{ label: 'Show again', act: 'back' }] : []), ...(tail || [])] }) : note({ ...n, close: n.close && `Hide: ${n.title}`, actions: [...n.actions, ...(tail || [])] });
+function draw(focus) {
+  const slot = $('#slot'), [first, ...rest] = list; slot.classList.toggle('is-open', open && !!rest.length); rest.length ? slot.dataset.n = Math.min(rest.length, 2) : slot.removeAttribute('data-n');
+  if (!rest.length) open = false; const at = $('.rest')?.scrollTop;
+  slot.innerHTML = first ? row(first, rest.length ? [{ label: `${rest.length} more`, act: 'count', more: ` aria-expanded="${open}" aria-controls="rest"` }] : []) + (rest.length ? `<ul class="rest" id="rest" aria-label="Other notices, most urgent first" tabindex="-1"${open ? '' : ' hidden'}>${rest.map((n) => `<li>${row(n)}</li>`).join('')}</ul>` : '') : '';
+  const c = $('[data-act=count]'); if (c) { c.classList.add('count'); c.insertAdjacentHTML('beforeend', ui.icon('chevron-down', 'sm')); }
+  if (at) $('.rest').scrollTop = at; drawPage(); if (focus) ($(focus) || $('#title')).focus({ preventScroll: true });
+}
+/* What is dealt with leaves with the next page, so nothing moves under the pointer. */
+onPage = () => { list = list.filter((n) => !n.gone); open = false; draw(); };
+const get = (e) => list.find((n) => n.id === e.target.closest('[data-note]')?.dataset.note);
+const finish = (n, how) => { n.gone = how; draw(`[data-note="${n.id}"]`); ui.say(how === 'done' ? n.done : `Hidden: ${n.title}`); };
+function onPaid() { finish(list.find((n) => n.id === 'card'), 'done'); }
+let reading = null;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'), act = b?.dataset.act; if (open && !b && !e.target.closest('#slot, dialog')) { open = false; draw(); return; } if (!act) return; const n = get(e);
+  if (act === 'count') { open = !open; draw('[data-act=count]'); }
+  if (act === 'pay') ui.open('pay', b);
+  if (act === 'read' || act === 'do') { reading = act === 'do' ? n : null; $('#info-t').textContent = n.title.replace(/\.$/, ''); $('#info-p').textContent = n.about; ui.open('info', b); }
+  if (act === 'close') finish(n, 'hid'); if (act === 'back') { n.gone = ''; draw(`[data-note="${n.id}"]`); }
+});
+$('#info').addEventListener('close', () => { if (reading) { const n = reading; reading = null; finish(n, 'done'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open && !$('dialog[open]')) { open = false; draw('[data-act=count]'); } });
+document.addEventListener('ui:state', load); load();
+</script>
+</body>
+</html>

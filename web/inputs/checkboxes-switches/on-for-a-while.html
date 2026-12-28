@@ -3,70 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For now</title>
+<title>Timed switch</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .now { max-width: 520px; margin-inline: auto; width: 100%; }
-  .temp { padding: 14px var(--sp-4); border-bottom: 1px solid var(--line); }
-  .temp:last-child { border-bottom: 0; }
-  .temp__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; margin: -14px calc(var(--sp-4) * -1); padding: 14px var(--sp-4); cursor: pointer; }
-  @media (hover: hover) { .temp:has(> .temp__main:hover) { background: var(--wash-1); } }
-  .now .ui-card { overflow: clip; }
-  .temp__text { display: grid; gap: 1px; min-width: 0; }
-  .temp__name { font-weight: var(--fw-medium); }
-  .temp__until { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
-  .temp.is-on .temp__until { color: var(--text); }
-  .temp__more { display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--sp-3); margin-top: 4px; font-size: var(--fs-13); color: var(--text-muted); }
-  .temp__more > span { flex: 1; }
-  .temp__note { flex-basis: 100%; margin: 6px 0 0; display: flex; gap: 6px; color: var(--text); line-height: 18px; text-wrap: pretty; } .temp__note .ui-icon { color: var(--warn); margin-top: 1px; }
-  .until { width: 320px; }
-  .until .ui-menu__item > .ui-two { flex: 1; }
-  .until__end { flex: none !important; color: var(--text-muted); font-size: var(--fs-13); }
-  .until__end.is-some { color: var(--text); font-weight: var(--fw-medium); }
+  /* The control is the picture: a step larger than the kit's working size */
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-16); line-height: 24px; }
+  @media (max-width: 640px) { .stage { padding: var(--sp-5) var(--sp-4); } }
+  .stage .ui-help { font-size: var(--fs-14); line-height: 20px; }
+  .stage .ui-error { font-size: var(--fs-14); line-height: 20px; } .stage .ui-error .ui-icon { margin-top: 2px; }
+  .stage .ui-switch { width: 44px; height: 26px; border-radius: 13px; }
+  .stage .ui-switch::before { width: 18px; height: 18px; } .stage .ui-switch:checked::before { translate: 18px 0; }
+  .stage { max-width: 600px; }
+  .temp { border-bottom: 1px solid var(--line); } .temp:last-child { border-bottom: 0; }
+  .stage .ui-card { overflow: clip; }
+  .temp__main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: 16px var(--sp-5); cursor: pointer; }
+  @media (hover: hover) { .temp__main:hover { background: var(--wash-1); } }
+  .temp__text { display: grid; min-width: 0; } .temp__name { font-weight: var(--fw-medium); }
+  .temp.is-on .temp__until { color: var(--text); font-size: var(--fs-16); line-height: 24px; }
+  .temp__more { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: 0 var(--sp-5) 14px; font-size: var(--fs-14); color: var(--text-muted); }
+  .temp__more > span { display: inline-flex; align-items: center; gap: 6px; }
+  .until { width: 300px; } .until .ui-menu__item > span:not(.until__end) { flex: 1; } .until .ui-menu__item > .until__end { flex: none; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .temp__main { padding-inline: var(--sp-4); } .temp__more { padding-inline: var(--sp-4); } .until { width: auto; } }
 </style>
 </head>
 <body>
-<main class="ui-page now">
-  <header class="ui-pagehead">
-    <h1>For now</h1>
-    <p class="ui-pagehead__lead">These go back to normal by themselves.</p>
-  </header>
-  <div class="ui-card" id="list"></div>
-</main>
+<main class="stage"><h1 class="ui-sr">Out of office and notifications</h1><div class="ui-card" id="list"></div></main>
 <div id="floats"></div>
 <script>
   const { addDays, today, text, fromIso, iso, DAYS } = ui.date, HOUR = 36e5;
   const START = new Date(2026, 11, 28, 15, 20).getTime(), now = () => START + performance.now();
   const at = (days, h, m = 0) => { const d = addDays(today(), days); d.setHours(h, m); return d.getTime(); };
   const clock = (t) => { const d = new Date(t), h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
-  const dayOf = (t) => { const n = Math.round((fromIso(iso(new Date(t))) - today()) / 864e5), d = new Date(t); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : `${DAYS[d.getDay()]} ${text(d, false)}`; };
-  const when = (t) => `${dayOf(t)}, ${clock(t)}`;
-  const left = (t) => { const m = Math.max(1, Math.round((t - now()) / 6e4)), h = Math.floor(m / 60); return m >= 2880 ? `${Math.round(m / 1440)} days left` : h ? `${h} h${m % 60 ? ` ${m % 60} min` : ""} left` : `${m} min left`; };
-  /* What the closing would touch */
-  const BOOKINGS = [[at(2, 10), 'Toddler group on Wednesday'], [at(4, 18), 'New Year ceilidh on Friday'], [at(5, 9), 'Yoga on Saturday'], [at(9, 19, 30), 'Parish council on 6 January'], [at(12, 14), 'Seed swap on 9 January']];
-  const hit = (t) => BOOKINGS.filter(([b]) => b < (t ?? Infinity));
+  const far = (t) => Math.round((fromIso(iso(new Date(t))) - today()) / 864e5);
+  const when = (t) => { const n = far(t), d = new Date(t); return `${n === 0 ? 'today' : n === 1 ? 'tomorrow' : `${DAYS[d.getDay()]} ${text(d, false)}`}, ${clock(t)}`; };
+  const left = (t) => { const m = Math.max(1, Math.round((t - now()) / 6e4)), h = Math.floor(m / 60); return m >= 2880 ? `${Math.round(m / 1440)} days left` : h ? `${h} h${m % 60 ? ` ${m % 60} min` : ''} left` : `${m} min left`; };
 
   const ROWS = [
-    { id: 'closed', name: 'Hall closed', off: 'Open for bookings as usual.', on: 'Closed until', forever: 'Closed until you open it. We ask every Monday.', ask: 'Close the hall until', undone: 'Open for bookings again.', ended: 'Opened by itself', counts: true,
-      choices: () => [['Tonight', at(0, 23)], ['Tomorrow morning', at(1, 8)], ['Next Monday', at(7, 8)]], date: 'Pick the day it opens', hour: 8, last: 'Until I open it' },
-    { id: 'heat', name: 'Extra heating', off: 'Following the timetable.', on: 'Warm until', ask: 'Keep it warm until', undone: 'Back on the timetable.', ended: 'Went back to the timetable by itself',
-      choices: () => [['1 hour', now() + HOUR], ['2 hours', now() + 2 * HOUR], ['Tonight', at(0, 22)]] },
-    { id: 'code', name: 'Door code for the cleaner', off: 'The code does not open the door.', on: 'Works until', ask: 'Let the code work until', undone: 'The code no longer opens the door.', ended: 'Stopped working by itself', until: at(0, 18), choice: 'Tonight',
-      choices: () => [['1 hour', now() + HOUR], ['Tonight', at(0, 18)], ['End of the week', at(6, 18)]], date: 'Pick the last day', hour: 18 }];
+    { id: 'away', name: 'Out of office reply', off: 'Off', on: 'On until', ask: 'Reply automatically', undone: 'Off', ended: 'Turned itself off', choice: 'Until Monday', until: at(7, 8),
+      choices: () => [['Until tomorrow', at(1, 8)], ['Until Monday', at(7, 8)]] },
+    { id: 'pause', name: 'Pause notifications', off: 'Off', on: 'Paused until', forever: 'Paused until you turn it off', ask: 'Pause notifications', undone: 'Off', ended: 'Turned itself off', last: 'Until I turn it off',
+      choices: () => [['For 1 hour', now() + HOUR], ['Until tomorrow', at(1, 8)], ['Until Monday', at(7, 8)]] }];
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('list').innerHTML = ROWS.map((r) => `<section class="temp" id="r-${r.id}"><label class="temp__main"><span class="temp__text"><span class="temp__name" id="n-${r.id}">${r.name}</span><span class="temp__until" id="t-${r.id}"></span></span>
+    document.getElementById('list').innerHTML = ROWS.map((r) => `<section class="temp" id="r-${r.id}"><label class="temp__main"><span class="temp__text"><span class="temp__name" id="n-${r.id}">${r.name}</span><span class="temp__until ui-help" id="t-${r.id}"></span></span>
       <input class="ui-switch" type="checkbox" role="switch" aria-labelledby="n-${r.id}" aria-describedby="t-${r.id}"></label><div id="x-${r.id}"></div></section>`).join('');
-    document.getElementById('floats').innerHTML = ROWS.map((r) => `<div class="ui-menu ui-menu--sheet until" id="m-${r.id}" popover role="menu" aria-label="${r.ask}"></div><div class="ui-popover" id="c-${r.id}" popover role="dialog" aria-label="${r.date ?? ''}"></div>`).join('');
+    document.getElementById('floats').innerHTML = ROWS.map((r) => `<div class="ui-menu ui-menu--sheet until" id="m-${r.id}" popover role="menu" aria-label="${r.ask}"></div><div class="ui-popover" id="c-${r.id}" popover role="dialog" aria-label="Pick the day it turns off"></div>`).join('');
     ROWS.forEach(wire); setInterval(() => ROWS.forEach((r) => { if (r.until && r.until !== 'open' && r.until <= now()) end(r); else if (r.until) draw(r); }), 20000);
-    const hall = ROWS[0];
-    if (ui.state === 'choosing') requestAnimationFrame(() => requestAnimationFrame(() => choose(hall, hall.input)));
-    if (ui.state === 'on-until') start(hall, 'Next Monday', at(7, 8), true);
-    if (ui.state === 'ended') { ROWS[2].until = null; ROWS[2].note = 'ended'; ROWS[2].endedAt = at(0, 14); draw(ROWS[2]); }
+    const [away, pause] = ROWS;
+    if (ui.state === 'choosing' || hf.preview && ui.state === 'default') requestAnimationFrame(() => requestAnimationFrame(() => choose(pause, pause.input))); // the picture shows the question
+    if (ui.state === 'paused') start(pause, 'Until tomorrow', at(1, 8), true);
+    if (ui.state === 'ended') { away.until = null; away.note = 'ended'; away.endedAt = at(0, 8); draw(away); }
   });
 
   function wire(r) {
@@ -80,32 +71,28 @@
     draw(r);
   }
   function choose(r, by) {
-    const count = (t) => { if (!r.counts) return ''; const n = hit(t).length; return `<span class="until__end${n ? ' is-some' : ''}">${n ? `${n} booking${n === 1 ? '' : 's'}` : 'No bookings'}</span>`; };
-    const item = (n, name, sub, end, on) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${on}" data-n="${n}">${r.until ? ui.icon('check', 'sm') : ''}<span class="ui-two"><span>${name}</span>${sub ? `<small>${sub}</small>` : ''}</span>${end}</button>`;
+    const item = (n, name, end, on) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${on}" data-n="${n}">${r.until ? ui.icon('check', 'sm') : ''}<span>${name}</span>${end ? `<span class="until__end">${end}</span>` : ''}</button>`;
     r.list = r.choices().filter(([, t]) => t > now()); r.by = by; r.shown = performance.now();
-    r.menu.innerHTML = `<div class="ui-menu__label">${r.ask}</div>${r.list.map(([name, t], n) => item(n, name, fromIso(iso(new Date(t))) - today() > 9e7 ? `${text(new Date(t), false)}, ${clock(t)}` : clock(t), count(t), r.choice === name && !!r.until)).join('')}${r.date ? item('date', 'Pick a date', r.choice === 'day' && r.until ? when(r.until) : '', '', r.choice === 'day' && !!r.until) : ''}${r.last ? `<div class="ui-menu__sep" role="separator"></div>${item('open', r.last, '', count(), r.until === 'open')}` : ''}`;
+    r.menu.innerHTML = `<div class="ui-menu__label">${r.ask}</div>${r.list.map(([name, t], n) => item(n, name, far(t) > 1 ? `${text(new Date(t), false)}, ${clock(t)}` : clock(t), r.choice === name && !!r.until)).join('')}${item('date', 'Pick a date', r.choice === 'day' && r.until ? text(new Date(r.until), false) : '', r.choice === 'day' && !!r.until)}${r.last ? `<div class="ui-menu__sep" role="separator"></div>${item('open', r.last, '', r.until === 'open')}` : ''}`;
     ui.show(r.menu, by, { align: 'end' }); (r.menu.querySelector('[aria-checked="true"]') ?? r.menu.querySelector('.ui-menu__item')).focus({ focusVisible: false });
   }
   function pickDay(r) {
     const picked = r.choice === 'day' && r.until ? iso(new Date(r.until)) : '';
-    r.cal.innerHTML = `<div class="ui-stack ui-stack--sm"><div class="ui-cal" data-ui-calendar data-min="${iso(addDays(today(), 1))}" data-value="${picked}"></div><p class="ui-help">${r.on} ${clock(at(0, r.hour))} on that day.</p></div>`;
+    r.cal.innerHTML = `<div class="ui-stack ui-stack--sm"><div class="ui-cal" data-ui-calendar data-min="${iso(addDays(today(), 1))}" data-value="${picked}"></div><p class="ui-help">Turns itself off at 8:00 am on that day.</p></div>`;
     ui.enhance(r.cal); ui.show(r.cal, r.by.isConnected ? r.by : r.input, { align: 'end' });
-    r.cal.querySelector('.ui-cal').addEventListener('ui:change', (e) => { const d = fromIso(e.detail.from); d.setHours(r.hour); ui.hide(r.cal); start(r, 'day', d.getTime()); });
+    r.cal.querySelector('.ui-cal').addEventListener('ui:change', (e) => { const d = fromIso(e.detail.from); d.setHours(8); ui.hide(r.cal); start(r, 'day', d.getTime()); });
     /* Today cannot be picked: step on to the first day that can, so focus lands in the calendar */
     const day = r.cal.querySelector('.ui-cal__day[tabindex="0"]');
     if (day.disabled) day.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })); else day.focus({ focusVisible: false });
   }
-  function start(r, choice, until, quiet) { Object.assign(r, { choice, until, note: '' }); draw(r); if (!quiet) { r.input.focus({ focusVisible: false }); hf.announce(`${r.name}. ${r.line.textContent.replace(/\.?$/, '.')} ${r.more.querySelector('.temp__note')?.textContent ?? ''}`); } }
-  function stop(r) { r.old = { choice: r.choice, until: r.until }; r.until = null; r.note = 'undo'; draw(r); hf.announce(r.line.textContent); }
+  function start(r, choice, until, quiet) { Object.assign(r, { choice, until, note: '' }); draw(r); if (!quiet) { r.input.focus({ focusVisible: false }); hf.announce(`${r.name}. ${r.line.textContent}.`); } }
+  function stop(r) { r.old = { choice: r.choice, until: r.until }; r.until = null; r.note = 'undo'; draw(r); hf.announce(`${r.name}: off`); }
   function end(r) { r.until = null; r.note = 'ended'; r.endedAt = now(); draw(r); hf.announce(`${r.name}: ${r.line.textContent}`); }
   function draw(r) {
     const on = !!r.until, open = r.until === 'open'; r.input.checked = on; r.el.classList.toggle('is-on', on);
-    r.line.textContent = open ? r.forever : on ? `${r.on} ${when(r.until)}` : r.note === 'ended' ? `${r.ended} ${when(r.endedAt)}.` : r.note === 'undo' ? r.undone : r.off;
-    const touched = on && r.counts ? hit(open ? null : r.until) : [];
-    const names = touched.slice(0, 3).map(([, n]) => n), more = touched.length - names.length;
-    const html = on ? `<div class="temp__more"><span>${open ? 'No end date' : left(r.until)}</span><button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-do="change" aria-haspopup="menu" aria-label="Change when ${r.name.toLowerCase()} ends">Change</button>
-      ${touched.length ? `<p class="temp__note">${ui.icon('alert', 'sm')}<span>Still going ahead until you cancel: ${more ? `${names.join(', ')} and ${more} more` : names.join(', ').replace(/, ([^,]*)$/, ' and $1')}.</span></p>` : ''}</div>`
-      : r.note === 'undo' ? '<div class="temp__more"><span></span><button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-do="undo">Undo</button></div>' : '';
+    r.line.textContent = open ? r.forever : on ? `${r.on} ${when(r.until)}` : r.note === 'ended' ? `${r.ended} ${when(r.endedAt)}` : r.off;
+    const html = on ? `<div class="temp__more"><span>${open ? 'No end date' : `${ui.icon('clock', 'sm')}${left(r.until)}`}</span><button type="button" class="ui-btn ui-btn--link" data-do="change" aria-haspopup="menu" aria-label="Change when ${r.name.toLowerCase()} ends">Change</button></div>`
+      : r.note === 'undo' ? `<div class="temp__more"><span>Turned off</span><button type="button" class="ui-btn ui-btn--link" data-do="undo" aria-label="Undo, turn ${r.name.toLowerCase()} on again">Undo</button></div>` : '';
     if (r.html !== html) r.more.innerHTML = r.html = html;
   }
 </script>

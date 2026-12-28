@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popover form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 860px; min-height: 472px; margin: 0 auto; padding: 32px 24px; }
+  .act { width: 216px; white-space: nowrap; } td.act { text-align: right; }
+  .done { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); } .done > .ui-icon { color: var(--good); }
+  .ui-btn[aria-expanded="true"] { background: var(--wash-2); }
+  .late { color: var(--bad); }
+  .pay { width: 320px; padding: 16px; } .pay form { display: grid; gap: 16px; } .pay h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); } .pay header p { margin: 2px 0 0; }
+  .pay__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pay .ui-alert { padding: 10px 12px; }
+  @media (max-width: 640px) {
+    main { padding: 16px; min-height: 780px; }
+    .pay[popover] { inset: auto 0 0 !important; width: 100vw; max-width: none; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
+    .pay::backdrop { background: color-mix(in srgb, var(--strong) 44%, transparent); }
+    .pay__foot { flex-direction: column; align-items: stretch; } .act { width: auto; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Invoices to be paid</h1>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Due</th><th class="is-num">Left to pay</th><th class="act"><span class="ui-sr">Action</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<div class="ui-popover pay" id="pay" popover role="dialog" aria-labelledby="pay-t"><form novalidate autocomplete="off">
+  <header><h2 id="pay-t">Record payment</h2><p class="ui-small ui-muted" id="pay-for"></p></header>
+  <div class="ui-alert ui-alert--bad" id="pay-fail" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p>Not saved. Check your connection and save again.</p></div></div>
+  <div class="ui-field"><label class="ui-label" for="amount">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amount" inputmode="decimal" aria-describedby="amount-h" autofocus></div>
+    <p class="ui-help" id="amount-h"></p><p class="ui-error" id="amount-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  <div class="ui-field"><label class="ui-label" for="on">Paid on</label><div class="ui-control" data-ui-date><input class="ui-input" id="on" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div class="pay__foot"><button class="ui-btn ui-btn--primary" id="save"><span>Save payment</span></button><button class="ui-btn ui-btn--ghost" type="button" id="more">More options</button></div>
+</form></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="full" data-ui-strict><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Record payment</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="full-form" novalidate autocomplete="off"><div class="ui-dialog__body"><p id="full-for"></p><div class="ui-fields">
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="f-amount">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-amount" inputmode="decimal"></div><p class="ui-error" id="f-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="f-on">Paid on</label><div class="ui-control" data-ui-date><input class="ui-input" id="f-on" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><label class="ui-label" for="f-to">Paid into</label><span class="ui-select"><select id="f-to"><option>Business account</option><option>Savings account</option><option>Cash</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="f-ref">Reference <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="f-ref"></div></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox"><span>Email a receipt to the customer</span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save payment</button></div></form></dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const ROWS = [
+    { no: 'INV-2046', who: 'Harbour Bakery', due: '22 Dec', late: '6 days late', left: 1240 },
+    { no: 'INV-2049', who: 'Kowalczyk, Brennan and Partners Architects', due: '30 Dec', left: 6480 },
+    { no: 'INV-2051', who: 'Fennimore & Daughters', due: '4 Jan', left: 486.5 },
+    { no: 'INV-2052', who: 'Northside Dental Group', due: '8 Jan', left: 3905 },
+    { no: 'INV-2053', who: 'Lowe Street Gym', due: '11 Jan', left: 720 },
+  ];
+  const pay = $('#pay'), amount = $('#amount'), on = $('#on'), save = $('#save'), full = $('#full'), drafts = new Map();
+  const dateBox = (i) => i.closest('[data-ui-date]');
+  let row = null;
+  const draw = () => { $('#rows').innerHTML = ROWS.map((r) => `<tr data-no="${r.no}"><td data-m="title"><span class="ui-two"><span>${ui.escape(r.who)}</span><small>${r.no}</small></span></td>
+    <td data-m="meta"><span class="ui-num">${r.due}</span>${r.late && r.left ? ` <span class="late ui-small">${r.late}</span>` : ''}</td><td class="is-num" data-m="end">${ui.money(r.left)}</td>
+    <td class="act" data-m="status-end">${r.said ? `<span class="done">${ui.icon('check-circle', 'sm')}${r.said}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-undo aria-label="Undo the payment on ${r.no}">Undo</button></span>` : `<button type="button" class="ui-btn ui-btn--sm" data-pay aria-haspopup="dialog" aria-expanded="false" aria-label="Record payment for ${r.no}">Record payment</button>`}</td></tr>`).join(''); };
+  draw();
+  const button = (r) => $(`[data-no="${r.no}"] [data-pay]`);
+  const read = (s) => { const t = s.replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(t) ? +t : NaN; };
+  const wrong = (v, r) => (!(v > 0) ? 'Enter the amount that was paid, such as 500.00' : v > r.left ? `Only ${ui.money(r.left)} is left to pay` : '');
+  function tell(text, input = amount, err = $('#amount-e')) { err.hidden = !text; $('span', err).textContent = text; if (input === amount) $('#amount-h').hidden = !!text; text ? input.setAttribute('aria-invalid', true) : input.removeAttribute('aria-invalid'); if (input === amount) input.setAttribute('aria-describedby', text ? 'amount-e' : 'amount-h'); }
+  function open(r) {
+    row = r; const d = drafts.get(r.no); amount.value = d?.amount ?? ui.money(r.left, ''); dateBox(on).uiSet(d?.on ?? '2026-12-28');
+    $('#pay-for').textContent = `${r.no}, ${r.who}`; $('#amount-h').textContent = `${ui.money(r.left)} left to pay`; tell(''); $('#pay-fail').hidden = true;
+    ui.show(pay, button(r), { align: 'end' }); button(r).setAttribute('aria-expanded', true); amount.focus({ focusVisible: false, preventScroll: true }); if (matchMedia('(hover: hover)').matches) amount.select();
+  }
+  /* Closing never throws away what was typed: it is there again when the same row is opened. */
+  const keep = () => { if (row) drafts.set(row.no, { amount: amount.value, on: dateBox(on).uiValue || '2026-12-28' }); };
+  pay.addEventListener('toggle', (e) => { if (e.target !== pay || e.newState !== 'closed') return; const b = row && button(row); b?.setAttribute('aria-expanded', false); if (b && (document.activeElement === document.body || pay.contains(document.activeElement))) b.focus({ preventScroll: true }); });
+  pay.addEventListener('input', () => { tell(''); keep(); }); pay.addEventListener('ui:change', () => { if (row) keep(); });
+  function record(v) {
+    const r = row; r.before = r.left; r.left = Math.round((r.left - v) * 100) / 100; r.said = r.left ? `${ui.money(v)} recorded` : 'Paid in full'; drafts.delete(r.no); row = null;
+    ui.hide(pay); if (full.open) ui.close('full'); draw(); $(`[data-no="${r.no}"] [data-undo]`).focus({ preventScroll: true, focusVisible: false });
+    ui.say(r.left ? `${ui.money(v)} recorded. ${ui.money(r.left)} left to pay.` : `${r.no} is paid in full.`);
+  }
+  $('form', pay).addEventListener('submit', (e) => {
+    e.preventDefault(); if (save.getAttribute('aria-busy')) return; const v = read(amount.value), t = wrong(v, row);
+    if (t) { tell(t); amount.focus(); return; }
+    save.setAttribute('aria-busy', true); $('#pay-fail').hidden = true; const r = row;
+    setTimeout(() => { save.removeAttribute('aria-busy'); if (row !== r) return; record(v); }, 450);
+  });
+  $('#more').addEventListener('click', () => { const r = row; keep(); ui.hide(pay); row = r; $('#full-for').textContent = `${r.no}, ${r.who}. ${ui.money(r.left)} left to pay.`; $('#f-amount').value = amount.value; dateBox($('#f-on')).uiSet(dateBox(on).uiValue || '2026-12-28'); tell('', $('#f-amount'), $('#f-e')); ui.open('full', button(r)); $('#f-to').focus(); });
+  $('#full-form').addEventListener('submit', (e) => { e.preventDefault(); const f = $('#f-amount'), v = read(f.value), t = wrong(v, row); tell(t, f, $('#f-e')); if (t) f.focus(); else record(v); });
+  document.addEventListener('click', (e) => {
+    const p = e.target.closest('[data-pay]'), u = e.target.closest('[data-undo]'), r = ROWS.find((x) => x.no === e.target.closest('tr')?.dataset.no); if (!r) return;
+    if (p) { if (wasOpen === r) return; open(r); }
+    if (u) { r.left = r.before; r.said = ''; draw(); button(r).focus({ preventScroll: true }); ui.say('Payment removed'); }
+  });
+  let wasOpen = null; document.addEventListener('pointerdown', () => { wasOpen = pay.matches(':popover-open') ? row : null; }, true); document.addEventListener('keydown', () => { wasOpen = null; }, true);
+  document.addEventListener('ui:state', () => setTimeout(() => {
+    if (ui.state === 'closed') return ui.hide(pay);
+    if (ui.state === 'saved') { row = ROWS[0]; ui.hide(pay); record(1240); return; }
+    open(ROWS[0]);
+    if (ui.state === 'error') { amount.value = '1,420.00'; tell(wrong(1420, row)); }
+    if (ui.state === 'save-failed') { $('#pay-fail').hidden = false; ui.place(pay, button(row), { align: 'end' }); }
+    if (ui.state === 'full-form') $('#more').click();
+  }));
+})();
+</script>
+</body>
+</html>

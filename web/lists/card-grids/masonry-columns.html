@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masonry grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* Every picture keeps its own shape. Each goes to the shortest column; the script sets the places, the page keeps the order */
+  .wall { position: relative; margin: 0; padding: 0; list-style: none; } .wall > li { position: absolute; left: 0; top: 0; }
+  .shot { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--r-lg); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; outline-offset: 3px; } .shot:focus-visible { outline: 2px solid var(--accent); }
+  .frame { display: block; width: 100%; aspect-ratio: var(--shape); border-radius: var(--r-lg); overflow: clip; background: var(--surface-2); } .frame img { display: block; width: 100%; height: 100%; }
+  .name { display: block; padding: 8px 2px 0; font-size: var(--fs-13); line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .shot:hover .name { text-decoration: underline; text-underline-offset: 3px; }
+  .frame.is-lost { display: grid; place-content: center; justify-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); } .frame .ui-skel { height: 100%; border-radius: 0; }
+  .more { display: grid; justify-items: center; gap: var(--sp-2); } .more p { margin: 0; }
+  /* The picture in full */
+  .full { width: min(1080px, calc(100vw - 48px)); max-width: none; } .full .ui-dialog__title small { margin-left: 10px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .see { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; justify-items: center; padding: 0 0 var(--sp-5); } .see img { display: block; max-width: 100%; height: min(68dvh, 620px); object-fit: contain; border-radius: var(--r-md); }
+  @media (max-width: 640px) { .full { width: 100vw; } .see { grid-template-columns: 1fr 1fr; gap: var(--sp-3); padding: 0 0 var(--sp-4); } .see > .stand { grid-column: 1 / -1; grid-row: 1; padding: 0 var(--sp-4); } .see img { height: auto; max-height: 64dvh; } .see > button:first-of-type { justify-self: end; } .see > button:last-of-type { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" id="all">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Photos</h1><span class="ui-muted ui-num" id="count"></span></div></header>
+  <div id="body"><ul class="wall" id="wall" role="list" aria-label="Photos, newest first"></ul></div>
+  <div class="more" id="more" hidden><button class="ui-btn" id="next-lot"></button><p class="ui-small ui-muted ui-num" id="of" role="status"></p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--full full" id="full" aria-labelledby="full-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="full-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="see"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" id="prev" aria-label="Photo before"><i data-ui-icon="chevron-left"></i></button><div class="stand" id="stand"></div><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg" id="next" aria-label="Next photo"><i data-ui-icon="chevron-right"></i></button></div></dialog>
+
+<script>
+  /* ---- pictures: this shop has no photographer, so its products are drawn here. A colour is hue, saturation, lightness ---- */
+  const TONE = { sand: [34, 36, 72], clay: [16, 44, 52], sage: [105, 15, 56], night: [215, 30, 27], cream: [42, 38, 87], sky: [209, 36, 60], mustard: [41, 62, 54], rose: [9, 42, 72], oak: [31, 42, 60], walnut: [23, 34, 35], coal: [220, 8, 27], chalk: [40, 14, 92], leaf: [128, 24, 36], brass: [42, 45, 52] };
+  const tint = ([h, s, l], by = 0) => `hsl(${h} ${s}% ${Math.max(3, Math.min(98, l + by))}%)`;
+  function artist() {
+    let n = 0; const defs = [];
+    const def = (make) => { const id = 'g' + ++n; defs.push(make(id)); return `url(#${id})`; };
+    const stops = (list) => list.map(([at, c, o = 1]) => `<stop offset="${at}" stop-color="${c}" stop-opacity="${o}"/>`).join('');
+    const side = (c) => def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -3)], [.28, tint(c, 7)], [.62, tint(c, -4)], [1, tint(c, -17)]])}</linearGradient>`);
+    const down = (c, a = 5, b = -9) => def((id) => `<linearGradient id="${id}" x2="0" y2="1">${stops([[0, tint(c, a)], [1, tint(c, b)]])}</linearGradient>`);
+    const ball = (c) => def((id) => `<radialGradient id="${id}" cx=".36" cy=".3" r=".8">${stops([[0, tint(c, 11)], [.5, tint(c)], [1, tint(c, -19)]])}</radialGradient>`);
+    const glow = (c, o) => def((id) => `<radialGradient id="${id}">${stops([[0, tint(c), o], [1, tint(c), 0]])}</radialGradient>`);
+    const el = (x, y, rx, ry, f) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+    const p = (d, f) => `<path d="${d}" fill="${f}"/>`;
+    const line = (d, c, w) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const box = (x, y, w, h, r, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
+    const shade = (w, x = 6) => el(x, -1, w, w * .13, glow([28, 30, 14], .5));
+    const sprig = (x, y, to, lean, c) => { let s = line(`M${x} ${y} Q${x + lean * .2} ${(y + to) / 2} ${x + lean} ${to}`, tint(c, -8), 1.6); for (let i = 1; i < 7; i++) { const t = i / 6, px = x + lean * t * t * .8 + lean * .2 * t, py = y + (to - y) * t, a = (i % 2 ? -1 : 1) * 48 + lean * .6; s += `<ellipse cx="0" cy="-8" rx="3.4" ry="8.5" fill="${tint(c, i % 2 ? 4 : -3)}" transform="translate(${px} ${py}) rotate(${a})"/>`; } return s; };
+    /* Each stands with its foot at 0,0 and is about 120 wide */
+    const things = {
+      mug: (c) => shade(62) + line('M38 -70 h12 q20 0 20 22 t-22 24 h-12', side(c), 10) + p('M-44 -86 V-20 Q-44 0 -24 0 H24 Q44 0 44 -20 V-86Z', side(c)) + el(0, -86, 44, 9.5, tint(c, 8)) + el(0, -85.5, 39, 7, tint([24, 40, 22])) ,
+      bowl: (c) => shade(66) + p('M-20 -6 H20 L23 0 H-23Z', tint(c, -16)) + p('M-68 -56 C-64 -18 -36 -4 -18 -4 H18 C36 -4 64 -18 68 -56Z', side(c)) + el(0, -56, 68, 13, tint(c, 9)) + el(0, -55, 62, 10, down(c, -18, -2)),
+      vase: (c, dry) => shade(50) + (dry ? sprig(-2, -120, -205, -26, dry) + sprig(0, -120, -222, 4, dry) + sprig(2, -120, -200, 30, dry) : '') + p('M-13 -132 C-13 -112 -48 -98 -48 -56 C-48 -16 -30 0 -20 0 H20 C30 0 48 -16 48 -56 C48 -98 13 -112 13 -132Z', side(c)) + el(0, -132, 13, 3.6, tint(c, -22)),
+      bottle: (c, dry) => shade(34) + (dry ? sprig(0, -150, -226, 14, dry) + sprig(-1, -150, -212, -20, dry) : '') + p('M-8 -156 V-112 C-8 -98 -32 -96 -32 -74 V-12 Q-32 0 -20 0 H20 Q32 0 32 -12 V-74 C32 -96 8 -98 8 -112 V-156Z', side(c)) + el(0, -156, 8, 2.4, tint(c, -22)),
+      lamp: (c, shadeTone = TONE.cream) => shade(48) + el(0, -118, 92, 74, glow([44, 90, 82], .75)) + p('M-26 0 C-44 -14 -38 -58 -8 -68 H8 C38 -58 44 -14 26 0Z', side(c)) + box(-3, -86, 6, 20, 1, tint(TONE.brass)) + p('M-34 -166 H34 L58 -84 H-58Z', side(shadeTone)) + el(0, -166, 34, 4, tint(shadeTone, 7)) + el(0, -84, 58, 5, tint([44, 70, 90])),
+      pendant: (c) => line('M0 -230 V-150', tint(TONE.coal), 2) + el(0, -76, 80, 34, glow([44, 90, 80], .8)) + box(-7, -156, 14, 14, 3, tint(TONE.brass)) + p('M-66 -88 C-64 -128 -30 -144 0 -144 C30 -144 64 -128 66 -88Z', side(c)) + el(0, -88, 66, 9, tint(c, -16)) + el(0, -87, 20, 6, tint([46, 95, 90])),
+      chair: (c) => shade(64) + line('M-32 -76 L-38 -2 M34 -76 L42 -4', tint(c, -20), 7) + line('M-36 -74 L-40 -168 M36 -74 L40 -168', side(c), 7) + p('M-46 -176 Q0 -164 46 -176 L44 -140 Q0 -128 -44 -140Z', down(c, 6, -5)) + line('M-14 -134 L-13 -84 M14 -134 L13 -84', tint(c, -8), 5) + p('M-48 -84 Q0 -94 48 -84 L56 -66 Q0 -56 -56 -66Z', down(c, 11, 0)) + p('M-56 -66 Q0 -56 56 -66 V-59 Q0 -49 -56 -59Z', tint(c, -14)) + line('M-48 -58 L-54 0 M48 -58 L54 0', side(c), 8),
+      stool: (c) => shade(54) + line('M0 -88 L4 -6', tint(c, -20), 8) + line('M-32 -34 Q0 -22 33 -34', tint(c, -12), 5) + line('M-30 -92 L-44 0 M30 -92 L46 0', side(c), 9) + p('M-54 -108 V-98 A54 12 0 0 0 54 -98 V-108Z', side([c[0], c[1], c[2] - 8])) + el(0, -108, 54, 12, down(c, 6, 10)),
+      cushion: (c, trim) => shade(66) + p('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128Z', ball(c)) + (trim ? [-34, -20, 20, 34].map((x) => line(`M${x} ${-121} Q${x * .92} -64 ${x} -9`, tint(trim), 4)).join('') : line('M-68 -128 Q0 -114 68 -128 Q56 -64 66 -4 Q0 -14 -66 -4 Q-56 -64 -68 -128', tint(c, -12), 2.5)),
+      candle: (c) => shade(42) + el(0, -112, 40, 40, glow([42, 95, 78], .85)) + p('M-36 -84 V-8 Q-36 0 -28 0 H28 Q36 0 36 -8 V-84Z', side(c)) + el(0, -84, 36, 8, tint(c, 7)) + el(0, -83, 31, 6, tint([44, 50, 90])) + line('M0 -84 V-94', tint(TONE.coal), 2) + p('M0 -122 C10 -108 8 -94 0 -94 C-8 -94 -10 -108 0 -122Z', tint([38, 98, 62])) + p('M0 -110 C5 -103 4 -96 0 -96 C-4 -96 -5 -103 0 -110Z', tint([50, 100, 86])) + box(-20, -56, 40, 32, 2, tint(TONE.chalk, 2)) + line('M-11 -45 H11 M-7 -37 H7', tint(TONE.coal, 34), 2),
+      basket: (c) => { const weave = def((id) => `<pattern id="${id}" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 3 h8 M8 9 h8" stroke="${tint(c, -15)}" stroke-width="4" stroke-linecap="round"/><path d="M8 3 h8 M0 9 h8" stroke="${tint(c, 9)}" stroke-width="4" stroke-linecap="round"/></pattern>`); const d = 'M-62 -92 H62 L50 -6 Q49 0 42 0 H-42 Q-49 0 -50 -6Z'; return shade(64) + line('M-30 -96 C-28 -136 28 -136 30 -96', tint(c, -16), 7) + p(d, side(c)) + `<g opacity=".7">${p(d, weave)}</g>` + p('M20 -92 H62 L50 -6 Q49 0 42 0 H14Z', def((id) => `<linearGradient id="${id}">${stops([[0, tint(c, -30), 0], [1, tint(c, -30), .45]])}</linearGradient>`)) + el(0, -92, 62, 11, tint(c, -20)) + `<ellipse cx="0" cy="-92" rx="62" ry="11" fill="none" stroke="${tint(c, 2)}" stroke-width="6"/>`; },
+      clock: (c) => el(7, -84, 74, 74, glow([28, 30, 14], .45)) + el(0, -92, 66, 66, side(c)) + el(0, -92, 56, 56, down(TONE.chalk, 4, -2)) + Array.from({ length: 12 }, (_, i) => `<rect x="-1.5" y="-50" width="3" height="${i % 3 ? 6 : 11}" rx="1" fill="${tint(TONE.coal, i % 3 ? 30 : 0)}" transform="translate(0 -92) rotate(${i * 30})"/>`).join('') + line('M0 -92 L-22 -108', tint(TONE.coal), 5) + line('M0 -92 L26 -126', tint(TONE.coal), 3.5) + el(0, -92, 4.5, 4.5, tint(TONE.clay)),
+      teapot: (c) => shade(70) + line('M46 -76 C92 -88 92 -22 44 -26', side(c), 9) + p('M-48 -62 C-66 -62 -70 -84 -84 -88 L-74 -98 C-54 -92 -48 -84 -36 -80Z', side(c)) + p('M-54 -48 C-54 -82 -30 -96 0 -96 C30 -96 54 -82 54 -48 C54 -16 34 0 20 0 H-20 C-34 0 -54 -16 -54 -48Z', ball(c)) + p('M-28 -92 C-20 -106 20 -106 28 -92Z', tint(c, 4)) + el(0, -108, 7, 7, ball(c)),
+      jug: (c) => shade(48) + line('M34 -112 C78 -118 74 -42 40 -40', side(c), 9) + p('M-42 -134 L-28 -126 H34 C30 -100 46 -78 46 -48 C46 -14 32 0 22 0 H-22 C-32 0 -46 -14 -46 -48 C-46 -78 -30 -96 -28 -118Z', side(c)) + p('M-42 -134 L-28 -126 H34 Q2 -116 -28 -120Z', tint(c, -22)),
+      blanket: (c) => shade(74) + [0, 1, 2].map((i) => { const y = -4 - i * 26, w = 68 - i * 3; return Array.from({ length: 12 }, (_, k) => line(`M${-w + 3} ${y - 21 + k * 1.7} h-9`, tint(c, -8), 1.4)).join('') + box(-w, y - 25, w * 2, 27, 12, down([c[0], c[1], c[2] + i * 2], 7, -9)) + line(`M${-w + 16} ${y - 11} H${w - 12}`, tint(c, -14), 1.6); }).join('') + box(-14, -84, 20, 84, 2, tint(TONE.chalk)) + line('M-9 -46 H1 M-9 -40 H1', tint(TONE.coal, 34), 1.6),
+      mirror: (c) => el(6, -84, 62, 92, glow([28, 30, 14], .4)) + p('M-54 0 V-116 A54 54 0 0 1 54 -116 V0Z', side(c)) + p('M-46 -8 V-116 A46 46 0 0 1 46 -116 V-8Z', def((id) => `<linearGradient id="${id}" x2="1" y2="1">${stops([[0, tint([205, 24, 90])], [.45, tint([205, 18, 80])], [.46, tint([205, 24, 88])], [.62, tint([205, 22, 86])], [.63, tint([205, 16, 76])], [1, tint([205, 16, 70])]])}</linearGradient>`)),
+      plant: (c) => { const leaf = (r, l, k) => `<path d="M0 0 C${-13 * k} ${-l * .4} ${-10 * k} ${-l * .8} 0 ${-l} C${10 * k} ${-l * .8} ${13 * k} ${-l * .4} 0 0Z" fill="${tint(TONE.leaf, k * 9 - 7)}" transform="translate(0 -72) rotate(${r})"/>`; return shade(48) + leaf(-58, 76, 1) + leaf(56, 82, .8) + leaf(-34, 104, .7) + leaf(32, 112, 1.1) + leaf(-12, 126, 1.2) + leaf(12, 100, .9) + p('M-42 -78 H42 L33 -6 Q32 0 26 0 H-26 Q-32 0 -33 -6Z', side(c)) + box(-46, -84, 92, 15, 3, side([c[0], c[1], c[2] + 4])); },
+      board: (c) => shade(44) + p('M-46 -8 V-112 Q-46 -122 -36 -124 C-14 -128 -13 -134 -13 -156 A13 13 0 0 1 13 -156 C13 -134 14 -128 36 -124 Q46 -122 46 -112 V-8 Q46 0 38 0 H-38 Q-46 0 -46 -8Z', side(c)) + [-32, -18, 2, 22, 34].map((x, i) => line(`M${x} -6 C${x + 5} -40 ${x - 6} -76 ${x + (i % 2 ? 4 : -2)} -114`, tint(c, -8), 1.3)).join('') + el(0, -156, 5, 5, tint([30, 14, 78])),
+      glasses: (c) => [[-26, 0], [24, 4]].map(([x, y]) => `<g transform="translate(${x} ${y})">${shade(28, 4)}<path d="M-25 -80 L-21 -6 Q-20 0 -14 0 H14 Q20 0 21 -6 L25 -80Z" fill="${tint(c)}" fill-opacity=".45"/><path d="M-23 -50 L-21 -6 Q-20 0 -14 0 H14 Q20 0 21 -6 L23 -50Z" fill="${tint(c, -8)}" fill-opacity=".5"/><ellipse cx="0" cy="-80" rx="25" ry="5.5" fill="${tint(c, 14)}" fill-opacity=".7" stroke="${tint(c, -8)}" stroke-width="1.5"/><ellipse cx="0" cy="-50" rx="23" ry="4.5" fill="${tint(c, 6)}" fill-opacity=".7"/><path d="M-17 -70 L-14 -14" stroke="${tint(TONE.chalk, 6)}" stroke-width="4" stroke-linecap="round" stroke-opacity=".75"/></g>`).join(''),
+      plates: (c) => shade(78) + [0, 1, 2, 3].map((i) => p(`M-72 ${-8 - i * 10} C-50 ${i * -10 + 2} 50 ${i * -10 + 2} 72 ${-8 - i * 10}Z`, side([c[0], c[1], c[2] - i]))+ el(0, -8 - i * 10, 72, 11, tint(c, 6 - (3 - i) * 5))).join('') + el(0, -38, 50, 6.5, tint(c, -5)) + el(0, -37.4, 47, 5.6, tint(c, 4)),
+    };
+    return { things, defs, def, stops, el, p, line, box, down, glow };
+  }
+  /* One product on a plain backdrop, or a scene: a wall, a table, and things standing on it */
+  const asImage = (w, h, body, defs) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><defs>${defs.join('')}</defs>${body}</svg>`);
+  const TALL = { mug: 1.35, bowl: 1.28, vase: 1.16, bottle: 1, lamp: 1, pendant: 1.02, chair: .98, stool: 1.22, cushion: 1.16, candle: 1.22, basket: 1.16, clock: 1.05, teapot: 1.12, jug: 1.16, blanket: 1.24, mirror: .98, plant: .92, board: .98, glasses: 1.35, plates: 1.2 };
+  const LIFT = { mug: 66, bowl: 78, pendant: 32, clock: 28, plates: 82, blanket: 72, glasses: 68, mirror: 38, vase: 42, bottle: 34, candle: 54, basket: 52, plant: 30, lamp: 36, board: 38, chair: 30, stool: 56, cushion: 50, teapot: 64, jug: 46 };
+  const drawn = {};
+  function photo(kind, tone, extra) {
+    const key = [kind, tone, extra].join(); if (drawn[key]) return drawn[key];
+    const a = artist(), s = TALL[kind] * .87 * (extra && /vase|bottle/.test(kind) ? .74 : 1);
+    const wall = a.def((id) => `<radialGradient id="${id}" cx=".45" cy=".35" r=".9">${a.stops([[0, tint([38, 22, 97])], [1, tint([36, 16, 87])]])}</radialGradient>`);
+    return drawn[key] = asImage(240, 240, `<rect width="240" height="240" fill="${wall}"/><g transform="translate(${kind === 'mug' || kind === 'teapot' ? 112 : kind === 'jug' ? 112 : 120} ${230 - LIFT[kind]}) scale(${s})">${a.things[kind](TONE[tone], TONE[extra])}</g>`, a.defs);
+  }
+  /* A photo of any shape: [width, height, wall, table, height of the table, things as "kind tone x scale extra"] */
+  function scene(w, h, wall, table, edge, list) {
+    const a = artist(), y = h - edge;
+    const light = a.def((id) => `<linearGradient id="${id}" x2="1" y2="1">${a.stops([[0, tint(wall, 5)], [.6, tint(wall, -2)], [1, tint(wall, -11)]])}</linearGradient>`);
+    const top = a.def((id) => `<linearGradient id="${id}" x2="0" y2="1">${a.stops([[0, tint(table, 6)], [1, tint(table, -7)]])}</linearGradient>`);
+    const sun = `<path d="M${w * .1} 0 L${w * .5} 0 L${w * .86} ${y} L${w * .36} ${y}Z" fill="${tint(wall, 14)}" fill-opacity=".28"/>`;
+    const put = list.map((t) => { const [kind, tone, x, s, extra, up] = t.split(' '); return `<g transform="translate(${x} ${up !== undefined ? up : y + edge * .34}) scale(${s})">${a.things[kind](TONE[tone], TONE[extra])}</g>`; }).join('');
+    return asImage(w, h, `<rect width="${w}" height="${h}" fill="${light}"/>${sun}<rect y="${y}" width="${w}" height="${edge}" fill="${top}"/><rect y="${y}" width="${w}" height="1.5" fill="${tint(table, -14)}" fill-opacity=".5"/>${put}`, a.defs);
+  }
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const WALL = { green: [152, 12, 72], warm: [32, 26, 84], pink: [12, 36, 82], blue: [210, 24, 76], night: [214, 24, 30], stone: [36, 8, 78], straw: [44, 46, 78] }, TABLE = { oak: [31, 36, 64], white: [38, 14, 92], walnut: [23, 30, 34], linen: [38, 22, 84] };
+  /* The photos of an online homewares shop, newest first: name, width, height, wall, table, table height, what stands there */
+  let S = [
+    ['Mugs on the oak table', 480, 320, 'green', 'oak', 84, ['mug sand 130 1', 'mug night 262 1.1', 'mug clay 390 .95']],
+    ['Lamp by the bed', 360, 520, 'pink', 'walnut', 110, ['lamp sage 180 1.75']],
+    ['Vase with olive branches', 360, 460, 'warm', 'white', 100, ['vase cream 180 1.55 leaf']],
+    ['Kitchen shelf, morning', 520, 340, 'warm', 'oak', 76, ['jug sky 100 1.1', 'plates cream 260 1', 'glasses sky 420 1.1']],
+    ['Oak chair', 400, 520, 'stone', 'linen', 150, ['chair oak 200 2.1']],
+    ['Two cushions', 480, 380, 'blue', 'linen', 120, ['cushion mustard 180 1.6', 'cushion cream 330 1.4 night']],
+    ['Tea for two', 520, 320, 'night', 'walnut', 86, ['teapot cream 170 1.3', 'mug chalk 325 .9', 'mug chalk 430 .84']],
+    ['Aloe on the windowsill', 380, 440, 'straw', 'white', 90, ['plant clay 190 1.6']],
+    ['Terracotta bowl', 440, 300, 'warm', 'linen', 96, ['bowl clay 220 1.75']],
+    ['Pendant over the table', 400, 560, 'green', 'oak', 120, ['pendant night 200 1.7 - 390', 'bowl cream 200 1.2']],
+    ['Candles, three scents', 480, 340, 'pink', 'white', 92, ['candle rose 120 1.2', 'candle sage 245 1.35', 'candle sand 370 1.15']],
+    ['Wool throws', 420, 360, 'stone', 'oak', 100, ['blanket clay 210 1.7']],
+    ['Brass mirror in the hall', 380, 540, 'blue', 'oak', 110, ['mirror brass 190 1.9', 'bottle sage 320 .9 leaf']],
+    ['Stool and basket', 500, 420, 'warm', 'oak', 130, ['stool walnut 170 1.6', 'basket oak 350 1.4']],
+    ['Chopping boards', 360, 420, 'green', 'white', 92, ['board walnut 140 1.4', 'board oak 230 1.2']],
+    ['Wall clock', 400, 400, 'straw', 'white', 70, ['clock oak 200 1.6 - 350']],
+    ['Navy vase, detail', 360, 480, 'stone', 'walnut', 96, ['bottle night 180 1.7 sage']],
+    ['Laid table', 560, 320, 'blue', 'linen', 110, ['plates sky 130 1.1', 'jug cream 300 1.1', 'glasses rose 440 1']],
+    ['Reading corner', 440, 560, 'night', 'walnut', 130, ['chair walnut 160 1.8', 'lamp clay 330 1.5']],
+    ['Sage bowl', 420, 320, 'pink', 'oak', 92, ['bowl sage 210 1.6']],
+    ['Plants in a row', 540, 340, 'warm', 'white', 90, ['plant clay 120 1', 'plant sky 270 1.25', 'plant sand 420 1.05']],
+    ['Mustard cushion', 380, 380, 'green', 'linen', 110, ['cushion mustard 190 1.7']],
+    ['Three vases', 480, 400, 'blue', 'white', 100, ['vase clay 110 1.2', 'bottle sage 240 1.4 mustard', 'vase cream 370 1.1']],
+    ['Mug on walnut', 400, 480, 'straw', 'walnut', 120, ['mug sand 190 2']],
+  ];
+  if (ui.state === 'odd-shapes') { S = S.slice(0, 12); S.splice(1, 0, ['All mugs, panorama', 1200, 260, 'warm', 'oak', 70, ['mug sand 130 1', 'mug night 320 1', 'mug chalk 510 1', 'mug clay 700 1', 'mug sky 890 1', 'mug sage 1070 1']]); S.splice(4, 0, ['Lamp cord, close up', 200, 720, 'pink', 'white', 90, ['lamp clay 100 1']]); }
+  if (ui.state === 'one') S = S.slice(0, 1);
+  if (ui.state === 'empty') S = [];
+  S = S.map(([name, w, h, wall, table, edge, list], id) => ({ id, name, w, h, src: () => scene(w, h, WALL[wall], TABLE[table], edge, list) }));
+  const lost = ui.state === 'lost' ? new Set([1, 6]) : new Set();
+  let shown = 18, now = 0;
+
+  const inside = (p) => ui.state === 'loading' ? '<span class="ui-skel"></span>' : lost.has(p.id) ? `${ui.icon('image')}<span>Did not load</span>` : `<img src="${p.src()}" alt="" decoding="async">`;
+  const item = (p) => `<li data-id="${p.id}"><button class="shot" type="button"><span class="frame${lost.has(p.id) ? ' is-lost' : ''}" style="--shape:${Math.max(.5, Math.min(2.4, p.w / p.h)) === p.w / p.h ? `${p.w}/${p.h}` : p.w > p.h ? '2.4' : '.5'}">${inside(p)}</span><span class="name">${p.name}</span></button></li>`;
+  /* The shortest column wins, but among columns that differ by less than 48 px the leftmost does: so it still reads from left to right */
+  function place(keep) {
+    const wall = $('#wall'), W = wall.clientWidth; if (!W) return; const gap = innerWidth < 640 ? 12 : 20, n = Math.max(2, Math.min(5, Math.round((W + gap) / 300))), w = (W - gap * (n - 1)) / n, ends = Array(n).fill(0);
+    const seen = keep && scrollY > 8 && $$('li', wall).find((x) => x.getBoundingClientRect().top >= 0), was = seen && seen.getBoundingClientRect().top;
+    for (const li of $$('li', wall)) { li.style.width = w + 'px'; const low = Math.min(...ends), c = ends.findIndex((e) => e - low < 48); li.style.transform = `translate(${c * (w + gap)}px, ${ends[c]}px)`; ends[c] += li.offsetHeight + gap; }
+    wall.style.height = Math.max(0, ...ends) - gap + 'px'; if (seen) scrollBy(0, seen.getBoundingClientRect().top - was);
+  }
+  function foot() { const n = S.length; $('#count').textContent = n; $('#count').hidden = n < 2; $('#more').hidden = n <= 18 || ui.state === 'loading'; $('#next-lot').hidden = shown >= n; $('#next-lot').textContent = `Show ${n - shown} more`; $('#of').textContent = `${Math.min(shown, n)} of ${n} photos`; }
+  $('#wall').innerHTML = S.slice(0, shown).map(item).join(''); if (ui.state === 'loading') $('#wall').setAttribute('aria-busy', 'true');
+  if (!S.length) $('#body').innerHTML = `<div class="ui-empty">${ui.art('files')}<h3>No photos yet</h3><p>Photos you add to products or pages are collected here, newest first.</p></div>`;
+  foot(); if (S.length) { place(); let old = innerWidth; new ResizeObserver(() => { if (old !== innerWidth) { old = innerWidth; place(true); } }).observe(document.documentElement); }
+  /* New ones only go on at the ends of the columns: nothing that is there moves */
+  $('#next-lot').onclick = () => { const at = shown; $('#wall').insertAdjacentHTML('beforeend', S.slice(at, at + 18).map(item).join('')); shown = Math.min(S.length, at + 18); place(); foot(); $$('.shot')[at].focus({ preventScroll: true }); };
+
+  /* ---- in full ---- */
+  function show(i) {
+    now = (i + S.length) % S.length; const p = S[now]; $('#full-t').innerHTML = `${p.name}<small class="ui-num">${now + 1} of ${S.length}</small>`;
+    $('#stand').innerHTML = `<img src="${p.src()}" width="${p.w}" height="${p.h}" alt="${p.name}">`; $('#prev').hidden = $('#next').hidden = S.length < 2; ui.say(`${p.name}, ${now + 1} of ${S.length}`);
+  }
+  const cardOf = (id) => $(`[data-id="${id}"] .shot`);
+  $('#wall')?.addEventListener('click', (e) => {
+    const li = e.target.closest('li'); if (!li || ui.state === 'loading') return; const id = +li.dataset.id;
+    if (lost.has(id)) { lost.delete(id); li.outerHTML = item(S[id]); place(); cardOf(id).focus({ preventScroll: true }); ui.say('Loaded'); return; }
+    show(id); ui.open('full', cardOf(id));
+  });
+  $('#prev').onclick = () => show(now - 1); $('#next').onclick = () => show(now + 1);
+  $('#full').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(now - 1); if (e.key === 'ArrowRight') show(now + 1); });
+  /* Closing lands on the photo that was last seen, wherever it is on the wall */
+  $('#full').addEventListener('close', () => { if (now >= shown) $('#next-lot').click(); setTimeout(() => { const c = cardOf(now); if (!c) return; c.focus({ preventScroll: true, focusVisible: true }); const r = c.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollBy(0, r.top - 80); }); });
+</script>
+</body>
+</html>

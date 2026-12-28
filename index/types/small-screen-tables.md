@@ -298,7 +298,7 @@ This is the phone form, with 12 px at the edges and between cards. From about 56
 
 **The same job elsewhere**
 
-- tablet: The same cards two or three abreast, all of one height. See card-grids (not in the index yet)
+- tablet: The same cards two or three abreast, all of one height. See Card grids (`card-grids`): Let people find and choose things they recognise by a picture or a few facts. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md)
 - desktop: The labels go back into the column heads and the button becomes the last column. See Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - watch: One card per screen, turned with the crown; four fields at most, the button last.
 - print: Two cards abreast that never break over a page, for a driver’s clipboard.
@@ -523,7 +523,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)

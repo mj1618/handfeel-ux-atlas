@@ -73,7 +73,7 @@
   .coltabs { display: none; } .notes { margin: 0; padding: 0; list-style: none; }
   .only { grid-column: 1 / -1; }
   @media (max-width: 860px) {
-    .btop { display: none; } .coltabs { display: flex; flex: none; padding: 0 16px; border-bottom: 1px solid var(--line); } .coltabs .ui-tabs { background: none; } .coltabs .ui-tabs { width: 100%; justify-content: space-between; gap: 12px; } .cols { display: block; padding: 0; overflow-y: auto; } .col { border: 0; border-radius: 0; min-height: 100%; } .col:not(.is-shown) { display: none; } .col__head { padding-left: 16px; } .cards { padding: 4px 12px 24px; overflow: visible; } .col__head :is(h2, .ui-num) { display: none; } .col__head { justify-content: flex-end; min-height: 0; padding-top: 12px; } .col__head:not(:has(.ui-btn)) { padding: 6px 0 0; }
+    .btop { min-height: 0; padding: 12px 16px 0; } .btop > :is(h1, .ui-btn) { display: none; } #find, .btop .ui-control { width: 100%; } .coltabs { display: flex; flex: none; padding: 0 16px; border-bottom: 1px solid var(--line); } .coltabs .ui-tabs { background: none; } .coltabs .ui-tabs { width: 100%; justify-content: space-between; gap: 12px; } .cols { display: block; padding: 0; overflow-y: auto; } .col { border: 0; border-radius: 0; min-height: 100%; } .col:not(.is-shown) { display: none; } .col__head { padding-left: 16px; } .cards { padding: 4px 12px 24px; overflow: visible; } .col__head :is(h2, .ui-num) { display: none; } .col__head { justify-content: flex-end; min-height: 0; padding-top: 12px; } .col__head:not(:has(.ui-btn)) { padding: 6px 0 0; }
   }
 </style>
 </head>
@@ -269,9 +269,13 @@
     folder(f) { hooks.folder?.(f); },
     retry() { state = 'loading'; render(); setTimeout(() => { state = 'default'; render(); ui.say('Messages loaded'); }, 900); },
   };
+  /* The next message lands under the pointer, so for 400 ms another press to put away is ignored: a double click never takes two. */
+  let still = 0;
   document.addEventListener('click', (e) => {
     if (e.target.closest('.ui-navbar a')) e.preventDefault();
-    const b = e.target.closest('[data-act]'); if (b && H[b.dataset.act] && !b.disabled) H[b.dataset.act](b.dataset.id, b, e);
+    const b = e.target.closest('[data-act]'); if (!b || !H[b.dataset.act] || b.disabled) return;
+    const away = ['archive', 'bin', 'done'].includes(b.dataset.act); if (away && performance.now() < still) return;
+    H[b.dataset.act](b.dataset.id, b, e); if (away) still = performance.now() + 400;
   });
 
   /* ---- reply box ---- */
@@ -294,6 +298,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
     const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
     const k = e.key.toLowerCase();
+    if (e.repeat && !/^(arrow|j$|k$)/.test(k)) return e.preventDefault(); // holding E down archives one, not all
     if (k === 'z') { e.preventDefault(); return undo(); }
     if (k === '?') { e.preventDefault(); return ui.open('keys'); }
     if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }

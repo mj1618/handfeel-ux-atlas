@@ -61,6 +61,7 @@ export function checkType(t, { types, componentIds, refs, fail, warn, broken }) 
   if (m.section !== t.section) fail(`type.json section "${m.section}" does not match folder "${t.section}"`);
   const listed = arr(m.variants).map((v) => v?.id), twice = listed.filter((id, i) => listed.indexOf(id) !== i);
   if (twice.length) fail(`variant id used twice: ${some([...new Set(twice)])}`);
+  for (const v of arr(m.variants)) if (v?.origin === 'original' && !v.newIdea) fail(`option "${v.id}" is original, so it needs newIdea`);
   const unverified = arr(m.sources).filter((s) => s?.verified === false).length;
   if (unverified) warn(`${unverified} source(s) not verified`);
 

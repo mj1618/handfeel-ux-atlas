@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard shortcut list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--bg); }
+  .top { display: flex; align-items: center; gap: 24px; min-height: 56px; padding: 0 32px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top .ui-tabs { flex: 1; border: 0; background: none; min-width: 0; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 32px 40px; display: grid; gap: 16px; }
+  .head { display: flex; align-items: center; gap: 8px; } .head h1 { flex: 1; margin: 0; font-size: var(--fs-24); line-height: 32px; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: clip; }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li + li { border-top: 1px solid var(--line); }
+  .row { position: relative; display: grid; grid-template-columns: 20px minmax(0, 1fr) 104px 112px; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 8px 20px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .row:hover { background: var(--wash-1); } .row > .ui-num { text-align: right; } .row .due { color: var(--text-muted); } .row .late { color: var(--bad); }
+  .foot { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { .top { padding: 0 8px; gap: 4px; } main { padding: 20px 16px 32px; } .head { flex-wrap: wrap; } .head h1 { flex: 1 0 100%; } .row { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 14px; min-height: 64px; } .row .due { grid-column: 3; grid-row: 2; font-size: var(--fs-13); text-align: right; } .row .mark, .row .ui-two { grid-row: 1 / span 2; } .row .left { grid-column: 3; grid-row: 1; } }
+  .row.is-on { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: 2px; } .tick { display: grid; place-items: center; width: 44px; height: 44px; margin: -12px; cursor: pointer; } .row a { color: inherit; text-decoration: none; }
+  .card-row { display: flex; justify-content: space-between; padding: 14px 20px; }
+  #keys { width: min(760px, calc(100vw - 32px)); height: min(600px, calc(100dvh - 48px)); overflow: hidden; } #keys[open] { display: flex; flex-direction: column; }
+  #keys .ui-dialog__head { align-items: center; padding: 16px 16px 12px 24px; } #keys .find { padding: 0 24px 16px; border-bottom: 1px solid var(--line); }
+  .list { flex: 1; min-height: 0; overflow: auto; padding: 20px 24px 24px; } .cols { columns: 2; column-gap: 48px; } .list:focus-visible { outline-offset: -2px; }
+  .list section { break-inside: avoid; margin-bottom: 24px; } .list h3 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 24px; font-weight: var(--fw-strong); }
+  .list dl { margin: 0; } .list dl > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; } .list dt { min-width: 0; } .list dd { display: flex; align-items: center; gap: 4px; flex: none; margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+  .list .ui-kbd { min-width: 24px; height: 24px; color: var(--text); } .list.is-off .single dt { color: var(--text-muted); } .list.is-off .single .ui-kbd { color: var(--text-muted); text-decoration: line-through; }
+  .is-found .cols { columns: 1; } .none { margin: 0; padding: 40px 0; text-align: center; } .none p { margin: 0 0 4px; }
+  .foot2 .ui-choice { width: 100%; justify-content: space-between; }
+  .foot2 { padding: 12px 24px; border-top: 1px solid var(--line); }
+  .wait { position: fixed; left: 50%; bottom: 24px; translate: -50%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); } .wait[hidden] { display: none; }
+  .wait .ui-kbd { background: none; color: inherit; border-color: currentColor; margin-right: 4px; }
+  @media (max-width: 640px) { #keys { width: 100vw; height: 100dvh; max-height: none; margin: 0; border-radius: 0; } #keys .ui-dialog__head { padding: 8px 8px 8px 16px; } #keys .find { padding: 0 16px 12px; } .list { padding: 16px; } .cols { columns: 1; } .list dl > div { min-height: 40px; } .foot2 { padding: 12px 16px; } .foot .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<header class="top"><nav class="ui-tabs" aria-label="Main" id="nav"></nav></header>
+<main id="page"></main>
+<div class="wait" id="wait" role="status" hidden></div>
+<dialog class="ui-dialog" id="keys" aria-labelledby="keys-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="keys-t">Keyboard shortcuts</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" placeholder="Find an action, such as send" aria-label="Find a shortcut" autocomplete="off" autofocus></div></div>
+  <div class="list" id="list" tabindex="0" role="region" aria-label="Shortcuts"></div>
+  <div class="foot2"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="single" checked><span class="ui-choice__text"><span>Single-letter shortcuts</span><span class="ui-small ui-muted">Turn off if letters set things off by accident</span></span></label></div>
+</dialog>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const ROWS = [
+    { no: 'INV-2046', who: 'Harbour Bakery', due: '22 Dec', state: 'overdue', left: 1240 }, { no: 'INV-2049', who: 'Kowalczyk, Brennan and Partners Architects', due: '30 Dec', state: 'open', left: 6480 },
+    { no: 'INV-2051', who: 'Fennimore & Daughters', due: '4 Jan', state: 'open', left: 486.5 }, { no: 'INV-2052', who: 'Northside Dental Group', due: '8 Jan', state: 'open', left: 3905 },
+    { no: 'INV-2053', who: 'Lowe Street Gym', due: '11 Jan', state: 'open', left: 720 }, { no: 'INV-2044', who: 'Pell & Rowe Interiors', due: '18 Dec', state: 'paid', left: 0 },
+  ];
+  /* [what it does, keys, other words people search for]. "g h" is one key after the other, "j|down" means either. */
+  const PLACES = { h: 'Home', i: 'Invoices', c: 'Customers', r: 'Reports' };
+  const KEYS = [
+    ['Invoices', 'Invoices, this page', [['Next invoice', 'j|down', 'move'], ['Previous invoice', 'k|up', 'move'], ['Open invoice', 'enter', 'show'], ['Select invoice', 'x', 'tick'], ['Send reminder', 's', 'email chase'], ['Record payment', 'r', 'paid money'], ['New invoice', 'n', 'create add']]],
+    ['', 'Go to', Object.entries(PLACES).map(([k, p]) => [p, `g ${k}`, 'open go'])],
+    ['', 'Anywhere', [['Search', '/', 'find'], ['Undo', 'mod+z', 'back'], ['Show this list', '?', 'help keyboard'], ['Close or cancel', 'escape', 'exit']]],
+    ['', 'While writing', [['Bold', 'mod+b', 'format'], ['Italic', 'mod+i', 'format'], ['Send', 'mod+enter', 'email submit']]],
+  ];
+  const keys = $('#keys'), find = $('#find'), list = $('#list'), single = $('#single');
+  let place = 'Invoices', on = 0, ticked = new Set(), undo = null, going = 0;
+  const kbd = (k) => k.split('|').map((o) => o.split(' ').map((x) => `<kbd class="ui-kbd">${ui.escape(ui.keyText(x))}</kbd>`).join('<span>then</span>')).join('<span>or</span>');
+  const letters = (k) => !/mod|enter|escape/.test(k);
+  function draw() {
+    $('#nav').innerHTML = Object.values(PLACES).map((p) => `<a class="ui-tab" href="#${p}"${p === place ? ' aria-current="page"' : ''}>${p}</a>`).join('');
+    const owed = ROWS.reduce((t, r) => t + r.left, 0), foot = `<div class="foot"><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="show">${ui.icon('command', 'sm')}Keyboard shortcuts <kbd class="ui-kbd">?</kbd></button></div>`;
+    $('#page').innerHTML = place === 'Invoices' ? `<div class="head"><h1>Invoices</h1><button type="button" class="ui-btn" data-do="s">Send reminder</button><button type="button" class="ui-btn ui-btn--primary" data-do="n">New invoice</button></div>
+      <div class="box"><ul class="rows">${ROWS.map((r, i) => `<li class="row${i === on ? ' is-on' : ''}" data-i="${i}" aria-current="${i === on}"><label class="tick mark"><input class="ui-check" type="checkbox" aria-label="Select ${r.no}"${ticked.has(r.no) ? ' checked' : ''}></label><span class="ui-two"><a href="#${r.no}">${ui.escape(r.who)}</a><small>${r.no}${r.note ? `, ${r.note}` : ''}</small></span><span class="due ui-num${r.state === 'overdue' && r.left ? ' late' : ''}">${r.left ? r.due : 'Paid'}</span><span class="left ui-num">${ui.money(r.left)}</span></li>`).join('')}</ul></div>${foot}`
+      : `<div class="head"><h1>${place}</h1></div><div class="box">${place === 'Customers' ? ROWS.map((r) => `<div class="card-row"><span>${ui.escape(r.who)}</span><span class="ui-num">${ui.money(r.left)}</span></div>`).join('') : `<div class="card-row"><span>Owed by customers</span><b class="ui-num">${ui.money(owed)}</b></div><div class="card-row"><span>Overdue</span><b class="ui-num">${ui.money(ROWS.filter((r) => r.state === 'overdue').reduce((t, r) => t + r.left, 0))}</b></div>`}</div>${foot}`;
+  }
+  function drawList() {
+    const q = find.value.trim(), hit = ([what, k, more]) => !q || ui.matches(`${what} ${more} ${q.length < 3 ? k.replace(/[|+]/g, ' ') : ''}`, q);
+    const groups = KEYS.map(([page, name, rows]) => [page && page !== place ? page : name, rows.filter(hit), page === place]).filter((g) => g[1].length).sort((a, b) => b[2] - a[2]);
+    list.classList.toggle('is-found', !!q); list.classList.toggle('is-off', !single.checked); list.scrollTop = 0;
+    list.innerHTML = groups.length ? `<div class="cols">${groups.map(([name, rows]) => `<section><h3>${name}</h3><dl>${rows.map(([what, k]) => `<div${letters(k) ? ' class="single"' : ''}><dt>${ui.mark(what, q)}</dt><dd>${kbd(k)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`
+      : `<div class="none"><p><b>No shortcut for “${ui.escape(q)}”</b></p><p class="ui-muted">It may still be a button on the page.</p><button type="button" class="ui-btn ui-btn--sm" id="all" style="margin-top:12px">Show all shortcuts</button></div>`;
+  }
+  const open = () => { find.value = ''; drawList(); ui.open('keys'); };
+  const stopGoing = () => { clearTimeout(going); going = 0; $('#wait').hidden = true; };
+  const row = () => ROWS[on];
+  const see = () => $('.row.is-on')?.scrollIntoView({ block: 'nearest' });
+  function act(k) {
+    const r = row();
+    if (k === 'j') on = Math.min(on + 1, ROWS.length - 1); if (k === 'k') on = Math.max(on - 1, 0);
+    if (k === 'x') ticked.has(r.no) ? ticked.delete(r.no) : ticked.add(r.no);
+    if (k === 'o') { ui.toast(`${r.no} opens here`); return; }
+    if (k === 's') { if (!r.left) { ui.toast(`${r.no} is already paid`); return; } const old = r.note; r.note = 'reminder sent today'; undo = () => { r.note = old; }; ui.toast(`Reminder sent to ${r.who}`); }
+    if (k === 'r') { if (!r.left) { ui.toast(`${r.no} is already paid`); return; } const old = r.left; r.left = 0; undo = () => { r.left = old; }; ui.toast(`${ui.money(old)} recorded for ${r.no}`, { action: 'Undo', onAction: () => { undo?.(); undo = null; draw(); } }); }
+    if (k === 'n') { ROWS.unshift({ no: `INV-${2048 + ROWS.length}`, who: 'New customer', due: '27 Jan', state: 'open', left: 0.01 }); ROWS[0].left = 100; on = 0; undo = () => ROWS.shift(); ui.toast(`${ROWS[0].no} started`); }
+    if (k === 'z') { if (!undo) return; undo(); undo = null; ui.toast('Undone'); }
+    draw(); see();
+  }
+  document.addEventListener('keydown', (e) => {
+    const typing = e.target.matches('input:not([type=checkbox]), textarea, select');
+    if (keys.open) { if (e.key === 'Escape' && find.value) { e.preventDefault(); find.value = ''; drawList(); find.focus(); } else if (e.key === '?' && single.checked && !find.value) { e.preventDefault(); ui.close('keys'); } return; }
+    if (ui.isKey(e, 'mod+z')) { e.preventDefault(); act('z'); return; }
+    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (going) { stopGoing(); const p = PLACES[e.key.toLowerCase()]; if (p) { e.preventDefault(); place = p; draw(); ui.say(p); } return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (place === 'Invoices') { e.preventDefault(); act(e.key === 'ArrowDown' ? 'j' : 'k'); } return; }
+    if (e.key === 'Enter' && place === 'Invoices' && (e.target === document.body || e.target.matches('.row a'))) { e.preventDefault(); act('o'); return; }
+    if (!single.checked || e.key.length > 1) return;
+    if (e.key === '?') { e.preventDefault(); open(); return; }
+    if (e.key === '/') { e.preventDefault(); ui.toast('The search opens here'); return; }
+    if (e.key === 'g') { $('#wait').innerHTML = `<span>Go to</span>${Object.entries(PLACES).map(([k, p]) => `<span><kbd class="ui-kbd">${k.toUpperCase()}</kbd>${p}</span>`).join('')}`; $('#wait').hidden = false; going = setTimeout(stopGoing, 3000); return; }
+    if (place === 'Invoices' && 'jkxsrn'.includes(e.key)) { e.preventDefault(); act(e.key); }
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('#nav a'), r = e.target.closest('.row'), d = e.target.closest('[data-do]');
+    if (t) { e.preventDefault(); place = t.textContent; draw(); } if (r) { on = +r.dataset.i; if (e.target.matches('.ui-check')) { act('x'); $('.is-on .ui-check').focus({ focusVisible: false }); } else if (!e.target.closest('.tick')) { draw(); if (e.target.matches('a')) { e.preventDefault(); act('o'); } $('.row.is-on a').focus({ focusVisible: false }); } } if (d) act(d.dataset.do);
+    if (e.target.closest('#show')) open(); if (e.target.closest('#all')) { find.value = ''; drawList(); find.focus(); }
+  });
+  find.addEventListener('input', drawList); single.addEventListener('change', drawList); keys.addEventListener('close', () => { const a = document.activeElement; if (!a || a === document.body) $('#show')?.focus({ focusVisible: false, preventScroll: true }); });
+  draw(); drawList();
+  document.addEventListener('ui:state', () => setTimeout(() => {
+    if (ui.state === 'closed') { ui.close('keys'); return; }
+    open(); if (ui.state === 'searched') { find.value = 'send'; drawList(); } if (ui.state === 'none') { find.value = 'export'; drawList(); } if (ui.state === 'turned-off') { single.checked = false; drawList(); }
+  }));
+})();
+</script>
+</body>
+</html>

@@ -71,7 +71,7 @@
   .ui-toasts { bottom: 128px; } body:has(.verbs .reply) .ui-toasts { bottom: 176px; }
   .left { margin: 0; padding: 0; list-style: none; } .left button { width: 100%; }
   @media (max-width: 860px) {
-    .prog { padding: 12px 16px 4px; } .stage > * { padding: var(--sp-3) 16px var(--sp-6); } .stage .msg > h2 { font-size: var(--fs-20); line-height: 28px; } .verbs > div { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); } .four .ui-btn { flex-direction: column; height: 60px; gap: 4px; padding: 0; justify-content: center; font-size: var(--fs-13); } .four .ui-btn > span { flex: none; } .four .ui-kbd { display: none; } .four .ui-btn > .ui-icon { margin: 0 !important; } .next { text-align: center; margin-top: 6px; } .next > span { display: none; }
+    .prog { padding: 12px 16px 4px; } .stage > * { padding: var(--sp-3) 16px var(--sp-6); } .stage .msg > h2 { font-size: var(--fs-20); line-height: 28px; } .verbs > div { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); } .four .ui-btn { flex-direction: column; height: 60px; gap: 4px; padding: 0; justify-content: center; font-size: var(--fs-13); } .four .ui-btn > span { flex: none; } .four .ui-kbd { display: none; } .four .ui-btn > .ui-icon { margin: 0 !important; } .next { text-align: center; margin-top: 6px; }
     body:has(.verbs .reply) .ui-toasts { bottom: 164px; } .ui-toasts { bottom: calc(124px + env(safe-area-inset-bottom)); } .end li { grid-template-columns: 76px minmax(0, 1fr) auto; }
   }
 </style>
@@ -83,9 +83,10 @@
   <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#jobs">Jobs</a><a class="ui-tab" href="#quotes">Quotes</a><a class="ui-tab" href="#inbox" aria-current="page">Inbox</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#calendar">Calendar</a></nav>
   <div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-dialog="keys" type="button">Shortcuts <kbd class="ui-kbd">?</kbd></button><span class="ui-avatar ui-avatar--sm ui-avatar--3" role="img" aria-label="Nell Arden, you">NA</span></div>
 </header>
-<div class="ui-topbar" id="top"><h1 class="grow" style="padding-left:8px">Inbox</h1><button type="button" class="ui-btn ui-btn--ghost" data-act="left">See what is left</button></div>
+<div class="ui-topbar" id="top"><h1 class="grow" style="padding-left:8px">Inbox</h1><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="search" aria-label="Search all messages"><i data-ui-icon="search"></i></button><button type="button" class="ui-btn ui-btn--ghost" data-act="left">See what is left</button></div>
 <main class="one"><div class="prog" id="prog"></div><div class="stage" id="stage" tabindex="0" aria-label="Message"></div><div class="verbs" id="verbs"></div></main>
 <dialog class="ui-dialog ui-dialog--drawer" id="left"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What is left</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="leftlist"></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="look"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Search</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div id="find"></div><div id="hits" role="status"></div></div></dialog>
 </div>
 <div class="ui-menu" id="m-later" popover aria-label="Bring it back">
   <div class="ui-menu__label" id="later-l">Bring it back</div>
@@ -267,9 +268,13 @@
     folder(f) { hooks.folder?.(f); },
     retry() { state = 'loading'; render(); setTimeout(() => { state = 'default'; render(); ui.say('Messages loaded'); }, 900); },
   };
+  /* The next message lands under the pointer, so for 400 ms another press to put away is ignored: a double click never takes two. */
+  let still = 0;
   document.addEventListener('click', (e) => {
     if (e.target.closest('.ui-navbar a')) e.preventDefault();
-    const b = e.target.closest('[data-act]'); if (b && H[b.dataset.act] && !b.disabled) H[b.dataset.act](b.dataset.id, b, e);
+    const b = e.target.closest('[data-act]'); if (!b || !H[b.dataset.act] || b.disabled) return;
+    const away = ['archive', 'bin', 'done'].includes(b.dataset.act); if (away && performance.now() < still) return;
+    H[b.dataset.act](b.dataset.id, b, e); if (away) still = performance.now() + 400;
   });
 
   /* ---- reply box ---- */
@@ -292,6 +297,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
     const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
     const k = e.key.toLowerCase();
+    if (e.repeat && !/^(arrow|j$|k$)/.test(k)) return e.preventDefault(); // holding E down archives one, not all
     if (k === 'z') { e.preventDefault(); return undo(); }
     if (k === '?') { e.preventDefault(); return ui.open('keys'); }
     if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }
@@ -344,7 +350,7 @@
   render = () => {
     const s = queue[at], busy = state === 'loading' || state === 'error', left = queue.length - at;
     const older_ = inFolder('inbox').filter((i) => !queue.some((q) => q.ids.includes(i.id)));
-    $('#prog').hidden = busy || !queue.length; paint($('#prog'), `<b class="ui-num">${s ? `${at + 1} of ${queue.length}` : 'All done'}</b><progress class="ui-progress" max="${queue.length || 1}" value="${at}" aria-label="${at} of ${queue.length} done"></progress><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm only-desk" data-act="left" data-f="left" ${s ? '' : 'hidden'}>See what is left</button>`);
+    $('#prog').hidden = busy || !queue.length; paint($('#prog'), `<b class="ui-num">${s ? `${at + 1} of ${queue.length}` : 'All done'}</b><progress class="ui-progress" max="${queue.length || 1}" value="${at}" aria-label="${at} of ${queue.length} done"></progress>${iconBtn('search', 'Search all messages', '/', 'data-act="search"', 'ui-btn--ghost ui-btn--sm only-desk')}<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm only-desk" data-act="left" data-f="left" ${s ? '' : 'hidden'}>See what is left</button>`);
     $('#top [data-act="left"]').hidden = busy || !s;
     const goOn = older_.length ? `<button type="button" class="ui-btn ui-btn--primary" data-act="fromolder" data-f="older">Go through ${older_.length} older ones</button>` : '';
     if (busy) { $('#stage').innerHTML = `<div>${state === 'loading' ? skeleton(3) : oops()}</div>`; }
@@ -369,16 +375,21 @@
   H.reply = () => { if (!ready()) return; replying = true; render(); const t = $('#say'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); };
   H.cancel = () => { replying = false; render(); $('[data-f="v-r"]').focus(); };
   H.left = () => { $('#leftlist').innerHTML = `<ul class="left">${queue.map((s, n) => (n >= at ? `<li><button type="button" class="ui-list__row" data-act="jump" data-id="${n}" ${n === at ? 'aria-current="true"' : ''}><span class="ui-two"><span>${esc(s.title ?? get(s.ids[0]).name)}</span><small>${esc(s.pile ? 'Automatic mail, together' : get(s.ids[0]).sub)}</small></span><span class="ui-small ui-muted">${s.pile ? '' : shortTime(when(get(s.ids[0])))}</span></button></li>` : '')).join('')}</ul>`; ui.open('left'); };
+  /* Looking something up is a side trip: the message opens at the side, and closing it leaves the queue where it was. */
+  $('#find').innerHTML = searchBox('q');
+  $('#q').addEventListener('input', (e) => { const q = e.target.value.trim(), l = q ? find(q) : []; $('#hits').innerHTML = !q ? '' : l.length ? `<ul class="left" style="margin-top:12px">${l.map((i) => `<li><button type="button" class="ui-list__row" data-act="peek" data-id="${i.id}"><span class="ui-two"><span>${ui.mark(i.name, q)}</span><small>${ui.mark(i.sub, q)}</small></span><span class="ui-small ui-muted">${shortTime(when(i))}</span></button></li>`).join('')}</ul>` : noHits(q); });
+  H.search = () => { $('#q').value = ''; $('#hits').innerHTML = ''; ui.open('look'); $('#q').focus(); };
+  H.peek = (id) => { ui.close('look'); openReader(id); };
   /* Taking one out of turn puts it in front of the others. Nothing is skipped. */
   H.jump = (n) => { const [s] = queue.splice(+n, 1); queue.splice(at, 0, s); ui.close('left'); show('is-in'); };
   H.again = (k) => { const [s] = queue.splice(+k, 1); log.splice(+k, 1); queue.push(s); at = queue.length - 1; s.ids.forEach((id) => { get(id).folder = 'inbox'; }); show('is-back'); };
   H.fromolder = () => { const l = inFolder('inbox').filter((i) => !queue.some((q) => q.ids.includes(i.id))); queue = queueOf(l); at = 0; log = []; show('is-in'); };
-  hooks.gone = (ids, what) => { if (queue[at]) next(what === 'later' ? 'Later' : 'Answered'); };
-  hooks.afterSend = () => { replying = false; };
-  hooks.undone = (ids) => { const n = queue.findIndex((s) => s.ids.includes(ids[0])); if (n >= 0) { at = n; log.length = n; const again = !!get(ids[0]).draft; way = 'is-back'; setTimeout(() => { show('is-back'); if (again) { quiet = 0; H.reply(); } }); } };
+  hooks.gone = (ids, what) => { if ($('#reader').open) return ui.close('reader'); if (queue[at]) next(what === 'later' ? 'Later' : 'Answered'); };
+  hooks.afterSend = () => { replying = false; }; hooks.unread = () => ui.close('reader'); hooks.fallbackFocus = () => $('#stage [tabindex="-1"]');
+  hooks.undone = (ids) => { const n = queue.findIndex((s) => s.ids.includes(ids[0])); if (n >= 0 && n < at) { at = n; log.length = n; const again = !!get(ids[0]).draft; way = 'is-back'; setTimeout(() => { show('is-back'); if (again) { quiet = 0; H.reply(); } }); } };
   hooks.escape = () => { if (replying) H.cancel(); };
   const press = (sel) => () => { const b = $(sel); if (b && ready() && !replying) b.click(); };
-  setKeys([['r', 'Reply', press('[data-f="v-r"]')], ['e', 'Archive', press('[data-f="v-e"]')], ['h', 'Later', press('[data-f="v-h"]')], ['s', 'Keep in the inbox', press('[data-f="v-s"]')], ['l', 'See what is left', () => queue[at] && H.left()], ['escape', 'Close the reply box, the draft stays', () => replying && H.cancel()]]);
+  setKeys([['r', 'Reply', press('[data-f="v-r"]')], ['e', 'Archive', press('[data-f="v-e"]')], ['h', 'Later', press('[data-f="v-h"]')], ['s', 'Keep in the inbox', press('[data-f="v-s"]')], ['l', 'See what is left', () => queue[at] && H.left()], ['/', 'Search all messages', () => H.search()], ['escape', 'Close the reply box, the draft stays', () => replying && H.cancel()]]);
   render();
 </script>
 </body>

@@ -117,7 +117,7 @@ The same list. Rows grow from 36 to at least 44 px and the mark from 16 to 20 px
 - Radio with conditional fields (`choice-lists/opens-its-own-questions`): Selecting an option opens the extra fields it needs, right under it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/opens-its-own-questions.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/opens-its-own-questions.jpg)
 - Native select (`selects/system-list`): A styled field that opens the device's own list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/system-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/selects/previews/system-list.jpg)
 - Single-select segmented control (`segmented-controls/choose-one-view`): All choices sit in one row; click one and the view changes at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/choose-one-view.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/foundations-elements/segmented-controls/previews/choose-one-view.jpg)
-- Checkboxes with None of these (`checkboxes-switches/none-of-these`): A last option set apart says no on purpose, so an empty answer is never mistaken for one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/none-of-these.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these.jpg)
+- Checkbox group with None of these (`checkboxes-switches/none-of-these`): A separate last box says no to all of them, and unticks the rest. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/none-of-these.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/none-of-these.jpg)
 
 ### 2. Radio cards (`choice-lists/cards-with-facts`)
 
@@ -292,7 +292,7 @@ The same list. Fields take the full width that is left after the indent, 44 px h
 
 - Radio button list (`choice-lists/plain-list`): Labels under a question, one line each. Click a line to select it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/plain-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/plain-list.jpg)
 - Auto-advance choices (`choice-lists/answer-moves-on`): Click an answer and the next question appears. No Continue button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/answer-moves-on.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/answer-moves-on.jpg)
-- Switch that reveals its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
+- Switch that reveals settings (`checkboxes-switches/switch-opens-its-settings`): Turn it on and its settings open underneath; turn it off and they fold away. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
 - Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
 
 ### 4. Auto-advance choices (`choice-lists/answer-moves-on`)
@@ -467,7 +467,7 @@ The preview becomes a low strip with the picture at the left, and sticks to the 
 **Also consider**
 
 - Radio cards (`choice-lists/cards-with-facts`): Each option is a card with its price and details, side by side. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/cards-with-facts.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/inputs/choice-lists/previews/cards-with-facts.jpg)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - profile-security/look-by-eye (not in the index yet)
 
 ## Pitfalls
@@ -501,14 +501,14 @@ Not separate options. Vary these yourself.
 - form-layouts (not in the index yet)
 - Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md)
 - Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - first-run (not in the index yet)
 
 ## Goes with
 
 - Text fields (`text-fields`): Type a short or long piece of text and know at once whether it is what was wanted. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/text-fields.md)
 - Selects (`selects`): Let someone pick one thing from a list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/selects.md)
-- Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md)
+- Checkboxes and switches (`checkboxes-switches`): Let someone turn things on or off, or tick any number of choices. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md)
 - Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/segmented-controls.md)
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 

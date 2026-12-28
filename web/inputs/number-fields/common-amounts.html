@@ -66,6 +66,13 @@
     return { on, flush };
   })();
 
+  /** The first press in a field selects the number, so typing replaces it. The next press puts the cursor where it lands. */
+  const pickAll = (el) => {
+    let fresh = false;
+    el.addEventListener('pointerdown', () => { fresh = document.activeElement !== el; });
+    el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; });
+  };
+
   /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
   function put(id, kind, text, acts = []) {
     const box = $(id + '-m'), p = document.createElement('p'), had = [...box.querySelectorAll('button')];
@@ -74,7 +81,7 @@
     // A button that stays the same stays the same element, so a press on it still counts when leaving the field redraws this line.
     const buttons = acts.map(([label, fn]) => {
       const b = had.find((x) => x.textContent === label) ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label });
-      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); } }; return b;
+      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); $(id).select(); } }; return b;
     });
     box.firstElementChild?.tagName === 'P' ? box.firstElementChild.replaceWith(p) : box.prepend(p);
     had.filter((b) => !buttons.includes(b)).forEach((b) => b.remove()); buttons.forEach((b, i) => { if (box.children[i + 1] !== b) box.insertBefore(b, box.children[i + 1] ?? null); });
@@ -102,8 +109,9 @@
   addEventListener('pointerdown', () => { pressed = true; }, true); addEventListener('keydown', () => { pressed = false; }, true);
   $('grid').addEventListener('change', (e) => { pick = e.target.value === 'own' ? 'own' : Number(e.target.value); draw(); if (pick === 'own' && pressed) $('amt').focus(); });
   $('amt').addEventListener('input', () => read(false));
-  leaving.on($('amt'), () => { if (pick === 'own' && $('amt').value.trim()) read(true); });
-  $('form').addEventListener('submit', (e) => { e.preventDefault(); leaving.flush(); if (pick === 'own') { read(true); if (wrong) return $('amt').focus(); } ui.toast(`${cash(pick === 'own' ? own : pick)} added`); });
+  pickAll($('amt')); leaving.on($('amt'), () => { if (pick === 'own' && $('amt').value.trim()) read(true); });
+  let last = -1e4; // A double press adds the money once
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); leaving.flush(); if (performance.now() - last < 1000) return; if (pick === 'own') { read(true); $('amt').select(); if (wrong) return $('amt').focus(); } last = performance.now(); ui.toast(`${cash(pick === 'own' ? own : pick)} added`); });
   addEventListener('DOMContentLoaded', () => {
     help(); draw(); const type = (t) => { pick = 'own'; $('amt').value = t; read(true); };
     ({ other: () => type('75'), 'too-much': () => type('2500'), blank: () => { pick = 'own'; draw(); } })[ui.state]?.();

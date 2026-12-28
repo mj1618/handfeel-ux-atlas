@@ -115,7 +115,7 @@ Fills the screen. Head and footer stay fixed. Status and delivery still share a 
 - Push side panel (`drawers/beside-the-page`): Pushes the page aside. The list stays usable and the panel follows your clicks. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/beside-the-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/drawers/previews/beside-the-page.jpg)
 - Scrollable dialog with sticky footer (`dialogs/long-with-fixed-ends`): Long text scrolls in the middle while the title and buttons stay in place. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/long-with-fixed-ends.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/long-with-fixed-ends.jpg)
 - Table with expandable rows (`data-tables/opens-in-the-row`): Click a row to unfold its details underneath, without leaving the table. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/opens-in-the-row.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/data-tables/previews/opens-in-the-row.jpg)
-- table-filters/sheet-with-a-count (not in the index yet)
+- Filter sheet with result count (`table-filters/sheet-with-a-count`): One button opens all filters in a sheet; "Show 34 companies" applies them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/sheet-with-a-count.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/table-filters/previews/sheet-with-a-count.jpg)
 - baskets/drawer-after-adding (not in the index yet)
 
 ### 2. Push side panel (`drawers/beside-the-page`)
@@ -503,10 +503,10 @@ Not separate options. Vary these yourself.
 
 - Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - form-layouts (not in the index yet)
 - saving-changes (not in the index yet)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - maps (not in the index yet)
 - Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
 

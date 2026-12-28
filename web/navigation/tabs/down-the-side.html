@@ -18,7 +18,9 @@
   .ui-table :is(th, td):first-child { padding-left: 0; } .ui-table :is(th, td):last-child { padding-right: 0; } .ui-table tbody tr:hover { background: none; }
   .ui-table--reflow :is([data-m="title"], [data-m="meta"], [data-m="status"]) { grid-column: 1 / span 2 !important; }
   @container ui-table (max-width: 640px) { .ui-tablewrap .ui-table--reflow tbody tr:not(:has([data-m="check"])) { padding-inline: 0; } }
-  .facts { max-width: 640px; } .facts .ui-input { max-width: 280px; height: 32px; }
+  .facts { max-width: 640px; } .facts .ui-input { max-width: 280px; height: 32px; } .facts dd { grid-column: 2 / -1; } .facts dt:has(+ dd > .ui-input) { padding-top: 6px; } .facts .ui-error { margin-top: 6px; }
+  @media (max-width: 480px) { .facts dd { grid-column: 1 / -1; } .facts dt:has(+ dd > .ui-input) { padding-top: 0; } }
+  .ad { display: none; } @container ui-table (max-width: 640px) { .ad { display: inline; } }
   .note { display: grid; gap: var(--sp-2); margin-bottom: var(--sp-5); max-width: 640px; } .note > div { display: flex; align-items: center; gap: var(--sp-3); }
   .was { max-width: 640px; }
   .cap { margin: 0 0 var(--sp-2); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
@@ -43,7 +45,7 @@
   .name:focus-visible { outline: 0; } .name:focus-visible::before { content: ""; position: absolute; inset: 2px 8px 2px -6px; border: 2px solid var(--accent); border-radius: var(--r-sm); }
   .page { min-width: 0; padding-left: var(--sp-10); } .page [role="tabpanel"] { outline-offset: 6px; }
   .page__h { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; margin-bottom: var(--sp-2); } .page__h h2 { flex: 1; outline: 0; }
-  .page__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-6); } .page__foot p { margin: 0; color: var(--bad); font-size: var(--fs-13); } .page__foot .ok { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); } .page__foot .ok .ui-icon { color: var(--good); }
+  .page__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin-top: var(--sp-6); } .page__foot p { margin: 0; color: var(--bad); font-size: var(--fs-13); } .page__foot #act { display: contents; } .page__foot .ok { user-select: none; display: inline-flex; align-items: center; gap: 6px; font-weight: var(--fw-medium); } .page__foot .ok .ui-icon { color: var(--good); }
   #back, #next { display: none; }
   @media (max-width: 760px) {
     .split { display: block; } .names { position: static; max-height: none; overflow: visible; margin: 0; padding: 0; }
@@ -65,7 +67,7 @@
       <button type="button" class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="arrow-left"></i>All sections</button>
       <div class="page__h"><h2 class="ui-title" id="page-h" tabindex="-1"></h2></div>
       <div id="bodies"></div>
-      <div class="page__foot" id="foot"></div>
+      <div class="page__foot" id="foot"><span id="act"></span><p id="no" role="alert"></p></div>
       <button type="button" id="next"></button>
     </section>
   </div>
@@ -79,14 +81,14 @@
   let email = '';
   const orders = [['#1048', '22 December', PART, 'Packing', 1284.5], ['#1015', '20 November', DONE, 'Delivered', 640], ['#1007', '4 November', DONE, 'Delivered', 2115.75], ['#0986', '30 October', DONE, 'Delivered', 498.2]];
   const invoices = [['INV-2046', '22 December', '', 'Due 21 January', 1284.5], ['INV-2019', '20 November', 'ui-status--bad', 'Overdue since 20 December', 640], ['INV-1987', '4 November', DONE, 'Paid', 2115.75]];
-  const files = [['Trade account form.pdf', 'Added 4 March 2024', '212 KB'], ['Price agreement 2026.pdf', 'Added 12 January', '96 KB'], ['Delivery instructions for the rear entrance.docx', 'Added 3 June', '41 KB']];
+  const files = [['Trade account form.pdf', '4 March 2024', '212 KB'], ['Price agreement 2026.pdf', '12 January', '96 KB'], ['Delivery instructions for the rear entrance.docx', '3 June', '41 KB']];
   let visits = [['22 December', 'Order #1048 placed'], ['1 December', 'Anna Reid asked for a new price list'], ['20 November', 'Invoice INV-2019 sent'], ['4 November', 'Order #1007 placed']];
   const missing = () => !email;
   const facts = (rows) => `<dl class="ui-dl ui-dl--rows facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
   const sum = (text, button = '') => `<div class="sum"><p>${text}</p>${button}</div>`;
   const table = (cols, rows, attr = '') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr>${cols.map((c, i) => `<th${i === cols.length - 1 ? ' class="is-num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody ${attr}>${rows}</tbody></table></div>`;
   const row = ([a, b, s, t, n]) => `<tr><td data-m="title" class="ui-num">${a}</td><td data-m="meta">${b}</td><td data-m="status"><span class="ui-status ${s}">${t}</span></td><td class="is-num" data-m="end">${money(n)}</td></tr>`;
-  const mail = () => `<input class="ui-input" type="email" data-email aria-label="Billing email" placeholder="name@company.example" autocomplete="off" value="${ui.escape(email)}">`;
+  const mail = () => `<input class="ui-input" type="email" data-email aria-label="Billing email" placeholder="name@company.example" autocomplete="off" value="${ui.escape(email)}"><p class="ui-error" data-mail-why role="status" hidden>This address is not complete</p>`;
 
   /* What each part says in one line, and what it holds */
   const LINE = {
@@ -100,7 +102,7 @@
     details: () => facts([['Company', 'Greenway Landscaping'], ['Contact', 'Anna Reid'], ['Phone', '<span class="ui-num">02 5550 0142</span>'], ['Billing email', mail()], ['Payment terms', '30 days']]),
     orders: () => table(['Order', 'Date', 'State', 'Total'], orders.map(row).join('')),
     invoices: () => `${sum(LINE.invoices(), '<button type="button" class="ui-btn ui-btn--sm" data-remind>Send reminder</button>')}<div data-blocked></div>${table(['Invoice', 'Date', 'State', 'Total'], invoices.map(row).join(''))}`,
-    files: () => table(['Name', 'Added', 'Size'], files.map(([n, d, s]) => `<tr><td data-m="title">${n}</td><td data-m="meta">${d}</td><td class="is-num" data-m="end">${s}</td></tr>`).join('')),
+    files: () => table(['Name', 'Added', 'Size'], files.map(([n, d, s]) => `<tr><td data-m="title">${n}</td><td data-m="meta"><span class="ad">Added </span>${d}</td><td class="is-num" data-m="end">${s}</td></tr>`).join('')),
     activity: () => `<form class="note" data-note><label class="ui-label" style="display:block">Add a note<textarea class="ui-textarea" data-text rows="2" placeholder="For example: prefers delivery before 9 am" style="margin-top:6px"></textarea></label><div><button class="ui-btn">Add note</button><span class="ui-small ui-muted" role="status" data-draft></span></div></form><ol class="ui-timeline was" data-visits>${visitRows()}</ol>`,
     quotes: () => table(['Quote', 'Date', 'State', 'Total'], [['Q-318', '15 December', PART, 'Waiting for an answer', 860], ['Q-297', '2 November', DONE, 'Accepted', 2115.75]].map(row).join('')),
     payments: () => table(['Payment', 'Date', 'State', 'Amount'], [['PAY-771', '2 December', DONE, 'Received', 2115.75], ['PAY-742', '6 November', DONE, 'Received', 498.2]].map(row).join('')),
@@ -110,7 +112,7 @@
     settings: () => facts([['Language', 'English'], ['Currency', 'Australian dollar'], ['Statements', 'Sent on the first of the month']]),
     company: () => facts([['Company', 'Greenway Landscaping'], ['Company number', '<span class="ui-num">41 555 010 142</span>'], ['Industry', 'Gardens and landscaping'], ['Website', 'greenway.example']]),
     billing: () => facts([['Invoices go to', 'Priya Nair, accounts'], ['Billing email', mail()], ['Send invoices', 'When the order ships']]),
-    terms: () => facts([['Pay within', '30 days'], ['Credit limit', money(5000)], ['Late fee', 'None']]),
+    terms: () => facts([['Pay within', '30 days'], ['Credit limit', money(5000)], ['Owed now', '$1,924.50, of which $640.00 is overdue']]),
     tax: () => facts([['Tax', '10% on all products'], ['Tax number', '<span class="ui-num">41 555 010 142</span>']]),
     prices: () => facts([['Price list', 'Trade'], ['Discount', '5% on orders over $1,000.00'], ['Valid until', '31 December 2027']]),
     users: () => facts([['Anna Reid', 'Can order and pay'], ['Tom Becker', 'Can order'], ['Priya Nair', 'Can see invoices']]),
@@ -120,15 +122,21 @@
 
   /* Things that can be done inside the parts. `changed` tells the tabs. */
   const changed = (what) => document.dispatchEvent(new CustomEvent('record', { detail: what }));
-  document.addEventListener('change', (e) => {
-    if (!e.target.matches('[data-email]')) return;
-    const v = e.target.value.trim(), ok = /^\S+@\S+\.\S+$/.test(v); email = ok ? v : '';
-    $$('[data-email]').forEach((i) => { if (ok) { i.value = v; i.removeAttribute('aria-invalid'); } });
-    if (!ok && v) e.target.setAttribute('aria-invalid', 'true');
-    if (ok) $$('[data-blocked]').forEach((b) => { b.innerHTML = ''; });
-    changed('email');
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-email]')) e.target.blur(); });
+  /* A press on a tab also leaves the field. So nothing may be rebuilt or moved between press and release:
+     a good address counts while it is typed, and the words under a bad one wait until the press is over. */
+  const whole = (v) => /^\S+@\S+\.\S+$/.test(v), set = (el, html) => { if (el._html !== html) { el._html = html; el.innerHTML = html; } };
+  let held = false; addEventListener('pointerdown', () => { held = true; }, true); ['pointerup', 'pointercancel'].forEach((t) => addEventListener(t, () => { held = false; }, true));
+  const later = (fn) => (held ? addEventListener('pointerup', () => setTimeout(fn), { once: true }) : setTimeout(fn));
+  const why = () => $$('[data-mail-why]').forEach((p) => { const i = $('[data-email]', p.parentElement); p.hidden = !i.hasAttribute('aria-invalid') || !i.value.trim(); });
+  function mailed(e, left) {
+    const v = e.target.value.trim(), ok = whole(v), was = email; $$('[data-email]').forEach((i) => { if (i !== e.target) i.value = e.target.value; });
+    if (ok) { email = v; $$('[data-email]').forEach((i) => i.removeAttribute('aria-invalid')); why(); $$('[data-blocked]').forEach((b) => { b.innerHTML = ''; }); }
+    else if (left) { email = ''; $$('[data-email]').forEach((i) => (v ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'))); later(why); }
+    if (email !== was) changed('email');
+  }
+  document.addEventListener('input', (e) => { if (e.target.matches('[data-email]')) mailed(e); });
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-email]')) mailed(e, true); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('[data-email]')) mailed(e, true); });
   const blocked = (root = document) => $$('[data-blocked]', root).forEach((b) => { b.innerHTML = '<div class="ui-alert ui-alert--bad" role="alert" style="margin-bottom:12px"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">This customer has no billing email</p><p>Add one in Details, then send the reminder.</p></div><button type="button" class="ui-btn ui-btn--sm" data-fix>Add email</button></div>'; });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-remind]'); if (!b) return;
@@ -156,16 +164,17 @@
   let now = 'billing', refused = null;
   const tried = new Set(state === 'one-problem' ? ['billing'] : []);
   /* What stands in the way of calling a part complete: short for the list, whole for the button */
-  const block = (id) => (id === 'billing' && missing() ? ['Billing email is missing', 'Add the billing email first.'] : null);
+  const block = (id) => (id === 'billing' && missing() ? ($('[data-email]')?.value.trim() ? ['Billing email is not complete', 'Finish the billing email first.'] : ['Billing email is missing', 'Add the billing email first.']) : null);
 
   $('#bodies').innerHTML = IDS.map((id) => `<div id="part-${id}" hidden>${PANEL[id]()}</div>`).join('');
   names.innerHTML = `<p class="names__count" id="count" role="presentation"></p>${GROUPS.map(([g, t], i) => `<p class="names__group" id="g${i}" role="presentation">${g}</p>${t.map(([id]) => `<button type="button" class="name" id="tab-${id}" data-go="${id}" aria-describedby="g${i}"></button>`).join('')}`).join('')}`;
 
   function marks() {
     $('#count').textContent = done.size === IDS.length ? 'All complete' : `${done.size} of ${IDS.length} complete`;
-    TABS.forEach(([id, name]) => { const b = tried.has(id) && block(id); $(`#tab-${id}`).innerHTML = `<span>${name}${b ? `<small>${b[0]}</small>` : ''}</span>${b ? ui.icon('alert', 'sm').replace('class="', 'class="bad ') : done.has(id) ? `${ui.icon('check', 'sm')}<span class="ui-sr">, complete</span>` : ''}${ui.icon('chevron-right', 'sm').replace('class="', 'class="go ')}`; });
+    TABS.forEach(([id, name]) => { const b = tried.has(id) && block(id); set($(`#tab-${id}`), `<span>${name}${b ? `<small>${b[0]}</small>` : ''}</span>${b ? ui.icon('alert', 'sm').replace('class="', 'class="bad ') : done.has(id) ? `${ui.icon('check', 'sm')}<span class="ui-sr">, complete</span>` : ''}${ui.icon('chevron-right', 'sm').replace('class="', 'class="go ')}`); });
     const is = done.has(now);
-    $('#foot').innerHTML = is ? `<span class="ok">${ui.icon('check', 'sm')}Complete</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="mark">Reopen</button>` : `<button type="button" class="ui-btn" id="mark">Mark as complete</button>${refused === now && block(now) ? `<p role="alert">${block(now)[1]}</p>` : ''}`;
+    set($('#act'), is ? `<span class="ok">${ui.icon('check', 'sm')}Complete</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" id="mark">Reopen</button>` : `<button type="button" class="ui-btn" id="mark">Mark as complete</button>`);
+    const no = refused === now && block(now); $('#no').textContent = no ? no[1] : '';
     const n = IDS[IDS.indexOf(now) + 1]; $('#next').hidden = !n; if (n) $('#next').innerHTML = `<span class="ui-two"><small>Next</small><span>${nameOf(n)}</span></span>${ui.icon('chevron-right', 'sm')}`;
   }
   /* Wide: names are tabs beside their panel. On a phone: a list, and each part is a screen of its own. */
@@ -179,7 +188,8 @@
   function show(id, { quiet, step } = {}) {
     read[now] = scrollY; now = id; refused = null;
     IDS.forEach((t) => { $(`#part-${t}`).hidden = t !== id; }); $('#page-h').textContent = nameOf(id); marks(); form();
-    if (!quiet) { try { history.replaceState(null, '', `#${id}`); } catch { /* opened from disk */ } }
+    /* On a phone each part is a screen, so opening one from the list is a step that Back undoes. Beside the list it is not. */
+    if (!quiet) { try { if (step && phone.matches && root.classList.contains('at-list')) history.pushState({ list: 1 }, '', `#${id}`); else history.replaceState(history.state, '', `#${id}`); } catch { /* opened from disk */ } }
     if (step && phone.matches) { root.classList.replace('at-list', 'at-page'); scrollTo({ top: 0, behavior: 'instant' }); $('#page-h').focus({ focusVisible: false, preventScroll: true }); }
     else if (!quiet) { const top = page.getBoundingClientRect().top + scrollY - 24; if (scrollY > top) scrollTo({ top: Math.max(top, read[id] || 0), behavior: 'instant' }); }
   }
@@ -190,7 +200,9 @@
     const i = IDS.indexOf(e.target.dataset.go), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: IDS.length - 1 }[e.key]; if (to === undefined || i < 0) return;
     e.preventDefault(); const id = IDS[(to + IDS.length) % IDS.length]; show(id); $(`#tab-${id}`).focus();
   });
-  $('#back').addEventListener('click', () => { root.classList.replace('at-page', 'at-list'); scrollTo({ top: from, behavior: 'instant' }); $(`#tab-${now}`).focus({ focusVisible: false }); });
+  $('#back').addEventListener('click', () => { if (history.state?.list) return history.back(); try { history.replaceState(null, '', location.pathname + location.search); } catch { /* opened from disk */ } toList(); });
+  addEventListener('popstate', () => { const id = location.hash.slice(1); if (IDS.includes(id)) { show(id, { quiet: true }); root.classList.replace('at-list', 'at-page'); } else if (phone.matches) toList(); });
+  function toList() { root.classList.replace('at-page', 'at-list'); scrollTo({ top: from, behavior: 'instant' }); $(`#tab-${now}`).focus({ focusVisible: false }); }
   $('#next').addEventListener('click', () => show(IDS[IDS.indexOf(now) + 1], { step: true }));
   $('#foot').addEventListener('click', (e) => {
     if (!e.target.closest('#mark')) return;

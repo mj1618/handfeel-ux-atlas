@@ -537,7 +537,7 @@ The same order in one column. The two buttons share the width, days are listed o
 
 - prompt-boxes/start-from-examples (not in the index yet)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
+- Confirm dialog with consequences (`confirmations/say-what-it-does`): A dialog lists what will be lost and who is affected before you confirm. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
 
 ### 7. Multi-step command (`launchers/step-by-step-command`)
 

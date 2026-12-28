@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* The control is the picture: a step larger than the kit's working size */
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-16); line-height: 24px; }
+  @media (max-width: 640px) { .stage { padding: var(--sp-5) var(--sp-4); } }
+  .stage .ui-help { font-size: var(--fs-14); line-height: 20px; }
+  .stage .ui-error { font-size: var(--fs-14); line-height: 20px; } .stage .ui-error .ui-icon { margin-top: 2px; }
+  .stage .ui-check { width: 20px; height: 20px; margin-top: 2px; }
+  .stage { max-width: 840px; }
+  .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-8); }
+  .kind > h2 { margin: 0 0 var(--sp-3); padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .kind .ui-choices { gap: 2px; } .kind .ui-choices > legend { margin-bottom: 4px; }
+  .kind .ui-choice:not(.ui-choice--card) { padding-block: 4px; }
+  .kind .ui-cards { display: grid; gap: var(--sp-2); }
+  .kind .is-under { margin-left: 30px; }
+  .kind__end { display: flex; align-items: center; gap: var(--sp-3); margin-top: 10px; min-height: 32px; font-size: var(--fs-14); }
+  .kind__end > span { display: inline-flex; align-items: center; gap: 6px; } .kind__end .ui-icon { color: var(--good); }
+  .kind .ui-error { min-height: 20px; margin: 2px 0 0 30px; }
+  .kind .is-off { visibility: hidden; }
+  @media (max-width: 860px) { .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); } }
+  @media (max-width: 640px) { .kinds { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .kind .ui-choice:not(.ui-choice--card) { padding-block: 10px; } .kind .ui-choices { gap: 0; } .kind .ui-error { margin-top: -4px; } .kind .ui-btn { min-width: 120px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1 class="ui-sr">Checkbox</h1>
+  <div class="kinds">
+    <section class="kind"><h2>Single</h2>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span data-long="Keep me signed in on this computer until I sign out myself, or for 30 days">Keep me signed in</span></label></section>
+
+    <form class="kind" id="list"><h2>List</h2>
+      <fieldset class="ui-choices"><legend>Email me about</legend>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span data-long="New orders from the online shop, the phone and the counter">New orders</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Payments</span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox"><span data-long="Refunds, returns and orders that the customer has cancelled">Refunds</span></label></fieldset>
+      <div class="kind__end"><button class="ui-btn">Save</button><span id="saved" hidden></span></div></form>
+
+    <section class="kind"><h2>Cards</h2>
+      <div class="ui-cards" role="group" aria-label="Add to your plan">
+        <label class="ui-choice ui-choice--card"><input class="ui-check" type="checkbox" checked aria-labelledby="c1" aria-describedby="c1h"><span class="ui-choice__text"><b id="c1">Extra users</b><span class="ui-help" id="c1h">$12 a month each</span></span></label>
+        <label class="ui-choice ui-choice--card"><input class="ui-check" type="checkbox" aria-labelledby="c2" aria-describedby="c2h"><span class="ui-choice__text"><b id="c2">Priority support</b><span class="ui-help" id="c2h">$30 a month</span></span></label></div></section>
+
+    <section class="kind"><h2>Some ticked (indeterminate)</h2>
+      <div class="ui-choices" role="group" aria-label="Invoices" id="some">
+        <label class="ui-choice"><input class="ui-check" type="checkbox" data-ui-some><span>All invoices</span></label>
+        <label class="ui-choice is-under"><input class="ui-check" type="checkbox" checked><span>INV-1042</span></label>
+        <label class="ui-choice is-under"><input class="ui-check" type="checkbox"><span>INV-1043</span></label></div></section>
+
+    <section class="kind"><h2>Disabled</h2>
+      <div class="ui-choices">
+        <label class="ui-choice"><input class="ui-check" type="checkbox" checked disabled aria-describedby="d1"><span class="ui-choice__text"><span>Security alerts</span><span class="ui-help" id="d1">Always sent</span></span></label>
+        <label class="ui-choice"><input class="ui-check" type="checkbox" disabled aria-describedby="d2"><span class="ui-choice__text"><span>Text messages</span><span class="ui-help" id="d2">Part of the Pro plan</span></span></label></div></section>
+
+    <form class="kind" id="must" novalidate><h2>Error</h2>
+      <label class="ui-choice"><input class="ui-check" type="checkbox" id="agree" required><span data-long="I agree to the terms of service, the privacy policy and the rules for sellers">I agree to the terms</span></label>
+      <p class="ui-error" id="agree-e"><i data-ui-icon="alert sm"></i><span>Tick the box to continue</span></p>
+      <div class="kind__end"><button class="ui-btn">Create account</button><span id="made" hidden></span></div></form>
+  </div>
+</main>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const $ = (s) => document.querySelector(s), done = (el, text) => { el.innerHTML = text ? `${ui.icon('check', 'sm')}${text}` : ''; el.hidden = !text; };
+    if (ui.state === 'long-labels') document.querySelectorAll('[data-long]').forEach((s) => { s.textContent = s.dataset.long; });
+
+    /* List: ticks wait for Save. "Saved" goes as soon as it is no longer true */
+    const list = $('#list'), save = () => { done($('#saved'), 'Saved'); };
+    list.addEventListener('submit', (e) => { e.preventDefault(); save(); hf.announce('Saved'); });
+    list.addEventListener('change', () => done($('#saved')));
+
+    /* Parent and children */
+    const [all, ...kids] = $('#some').querySelectorAll('input');
+    const draw = () => { const n = kids.filter((k) => k.checked).length; all.checked = n === kids.length; all.indeterminate = n > 0 && !all.checked; };
+    all.addEventListener('change', () => { kids.forEach((k) => { k.checked = all.checked; }); draw(); });
+    kids.forEach((k) => k.addEventListener('change', draw)); draw();
+
+    /* Required: the error appears when the form is sent, and goes when the box is ticked */
+    const agree = $('#agree');
+    const wrong = (on) => { $('#agree-e').classList.toggle('is-off', !on); if (on) { agree.setAttribute('aria-invalid', true); agree.setAttribute('aria-describedby', 'agree-e'); } else { agree.removeAttribute('aria-invalid'); agree.removeAttribute('aria-describedby'); } };
+    agree.addEventListener('change', () => { wrong(false); done($('#made')); });
+    $('#must').addEventListener('submit', (e) => { e.preventDefault(); wrong(!agree.checked); done($('#made'), agree.checked ? 'Created' : ''); if (!agree.checked) agree.focus(); hf.announce(agree.checked ? 'Account created' : 'Tick the box to continue'); });
+    wrong(true);
+    if (ui.state === 'saved') { save(); agree.checked = true; wrong(false); done($('#made'), 'Created'); }
+  });
+</script>
+</body>
+</html>

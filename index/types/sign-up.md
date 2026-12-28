@@ -208,8 +208,8 @@ The halves stack, the letter first. Keep it to one screen: who, what, note, role
 **Also consider**
 
 - Sign-up with team discovery (`sign-up/finds-your-team`): After you confirm your work email, it lists the teams you can join. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/finds-your-team.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/finds-your-team.jpg)
-- team-members/invite-many (not in the index yet)
-- team-members/link-or-domain (not in the index yet)
+- Bulk invite from a pasted list (`team-members/invite-many`): Paste a list of addresses, check who it found, and send all invitations at once. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/invite-many.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/invite-many.jpg)
+- Invite link and domain join (`team-members/link-or-domain`): Share one link, or let anybody with your company email join, within limits you set. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/link-or-domain.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain.jpg)
 
 ### 3. Try first, sign up later (`sign-up/after-the-first-use`)
 
@@ -380,7 +380,7 @@ One column. Buttons go under the text of their team, 44 px high. The code field 
 
 - Invitation sign-up (`sign-up/by-invitation`): Shows who invited you and to what. You only choose a password. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/by-invitation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-up/previews/by-invitation.jpg)
 - Single sign-on (SSO) (`sign-in/company-sign-in`): Type your work email and sign in on your company’s own page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/company-sign-in.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/company-sign-in.jpg)
-- team-members/link-or-domain (not in the index yet)
+- Invite link and domain join (`team-members/link-or-domain`): Share one link, or let anybody with your company email join, within limits you set. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/link-or-domain.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain.jpg)
 
 ### 5. Application with approval (`sign-up/steps-with-approval`)
 
@@ -498,7 +498,7 @@ Not separate options. Vary these yourself.
 
 - heroes (not in the index yet)
 - baskets (not in the index yet)
-- team-members (not in the index yet)
+- Team members and invitations (`team-members`): See who has access, let people in, and take access away cleanly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md)
 - first-run (not in the index yet)
 
 ## Goes with
@@ -507,7 +507,7 @@ Not separate options. Vary these yourself.
 - Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - Second factor and extra checks (`extra-checks`): Prove it is really you, with something besides a password. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md)
 - first-run (not in the index yet)
-- team-members (not in the index yet)
+- Team members and invitations (`team-members`): See who has access, let people in, and take access away cleanly. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md)
 - Multi-step forms (`multi-step-forms`): Get someone through a long form in parts, without losing answers or giving up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md)
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
 

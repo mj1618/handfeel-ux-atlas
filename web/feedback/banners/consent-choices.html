@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookie consent banner, office shop</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); } .app { display: flex; align-items: center; gap: 20px; height: 52px; padding: 0 32px; border-bottom: 1px solid var(--line); } .app .ui-tabs { align-self: stretch; margin: 0 0 -1px; box-shadow: none; border: 0; } .app .ui-tab { height: 100%; } .app__end { margin-left: auto; white-space: nowrap; }
+  main { padding: 20px 32px 32px; } main h1:focus { outline: 0; } main h1 { margin: 0 0 16px; font-size: var(--fs-24); line-height: var(--lh-24); }
+  .goods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; } .goods li { display: grid; gap: 2px; } .goods__pic { display: grid; place-items: center; height: 120px; margin-bottom: 8px; border-radius: var(--r-lg); background: var(--surface-2); color: var(--text-muted); } .goods__pic svg { width: 88px; height: 72px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .goods__pic .f { fill: var(--surface); } .goods .ui-btn { justify-self: start; margin-top: 8px; }
+  .foot :is(a, button) { display: inline-flex; align-items: center; min-height: 24px; line-height: inherit; } .foot { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 24px 32px; border-top: 1px solid var(--line); } .foot button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+  /* The notice. The page keeps room for it below, so it never covers the last lines or the focus */
+  body { padding-bottom: var(--room, 0); } html { scroll-padding-bottom: calc(var(--room, 0px) + 16px); }
+  .cookies { position: fixed; inset: auto 0 0; z-index: 10; max-height: min(86dvh, 640px); display: flex; flex-direction: column; border-top: 1px solid var(--line-press); background: var(--surface-float); box-shadow: var(--shadow); } .cookies[hidden] { display: none; }
+  .cookies__in { display: flex; flex-direction: column; width: 100%; max-width: 1040px; min-height: 0; margin: 0 auto; padding: 20px 32px; gap: 16px; } .cookies h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: var(--lh-16); } .cookies p { margin: 0; text-wrap: pretty; } .cookies :focus-visible { outline-offset: 2px; } .cookies h2:focus { outline: 0; }
+  .cookies__ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 40px; } .cookies__acts { display: flex; align-items: center; gap: 8px; } .cookies__acts .is-same { width: 152px; }
+  .cookies__list { min-height: 0; overflow: auto; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .cookies__list li { border-bottom: 1px solid var(--line); } .cookies__list .ui-choice, .cookies__fixed { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 10px 4px; } .cookies__list .ui-switch { order: 2; }
+  .cookies__said { display: flex; align-items: center; gap: 12px; } .cookies__said p { flex: 1; } .cookies__said > .ui-icon { color: var(--good); }
+  @media (max-width: 860px) { .cookies__ask { grid-template-columns: minmax(0, 1fr); } .goods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; } }
+  @media (max-width: 640px) { .app { gap: 12px; padding: 0 16px; } .app b { display: none; } .app .ui-tab { min-width: 44px; } main { padding: 16px; } .foot { padding: 20px 16px; } .foot :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; } .cookies__in { padding: 16px; gap: 12px; } .cookies__acts { flex-wrap: wrap; } .cookies__acts .is-same { flex: 1 1 40%; width: auto; } .cookies__acts > :last-child:not(.is-same) { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<section class="cookies" id="cookies" aria-label="Cookies on this shop" hidden></section>
+<header class="app"><b>Northlight Supplies</b><nav class="ui-tabs" aria-label="Shop"><a class="ui-tab" href="#desks">Desks</a><a class="ui-tab" href="#light">Lighting</a></nav><span class="app__end">Basket <span class="ui-count" id="basket">0</span></span></header>
+<main><h1 id="title" tabindex="-1">Desks</h1><ul class="goods" id="goods"></ul></main>
+<footer class="foot"><a class="ui-link--quiet" href="#delivery" data-foot>Delivery and returns</a><a class="ui-link--quiet" href="#privacy" data-foot>Privacy</a><button type="button" class="ui-link--quiet" id="again">Cookie settings</button></footer>
+<dialog class="ui-dialog ui-dialog--sm" id="info" aria-labelledby="info-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="info-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="info-p"></p></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+/* ---------- A small shop ---------- */
+const GOODS = {
+  desks: ['Desks', [['Standing desk, 140 cm', 649, '<path class="f" d="M8 22h72v5H8z"/><path d="M20 27v35M68 27v35M12 64h16M60 64h16M20 34h48"/>'], ['Monitor arm', 164, '<path class="f" d="M34 8h46v28H34z"/><path d="M57 36v6L40 50 22 40v22M12 62h20v5H12z"/>'], ['Drawer unit', 219, '<path class="f" d="M24 10h40v50H24z"/><path d="M24 26h40M24 42h40M40 18h8M40 34h8M40 51h8M29 60v5M59 60v5"/>'], ['Whiteboard, 120 by 90 cm', 138, '<path class="f" d="M14 8h60v42H14z"/><path d="M26 50 20 66M62 50l6 16M24 20h24M24 28h32M24 36h16"/>']]],
+  light: ['Lighting', [['Desk lamp', 89, '<path class="f" d="m44 10 22 12-8 12-22-12z"/><path d="M40 18 24 38l16 22M28 62h24v4H28z"/>'], ['Floor lamp', 175, '<path class="f" d="M32 6h24l6 18H26z"/><path d="M44 24v42M32 66h24"/>'], ['Pendant lamp', 129, '<path d="M44 4v22"/><path class="f" d="M20 48a24 22 0 0 1 48 0z"/><path d="M38 48a6 6 0 0 0 12 0"/>'], ['Strip light, 120 cm', 74, '<path d="M24 8v22M64 8v22"/><path class="f" d="M8 30h72v10H8z"/><path d="M20 50v8M36 50v8M52 50v8M68 50v8"/>']]] };
+let shop = 'desks', basket = 0;
+function drawShop() { const [name, list] = GOODS[shop]; $('#title').textContent = name; $$('.app .ui-tab').forEach((a) => a.hash === `#${shop}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); $('#goods').innerHTML = list.map(([n, p, i]) => `<li><span class="goods__pic"><svg viewBox="0 0 88 72" aria-hidden="true">${i}</svg></span><span>${n}</span><span class="ui-num">${ui.money(p)}</span><button type="button" class="ui-btn ui-btn--sm" data-add aria-label="Add ${n}">Add</button></li>`).join(''); }
+/* ---------- This option: yes and no weigh the same, and the choice stays open ---------- */
+const KINDS = [['stats', 'Counting visits', 'Which pages are used, without your name. Kept for 13 months.'], ['tips', 'Products picked for you', 'Remembers what you looked at in this shop. Kept for 6 months.'], ['ads', 'Advertising on other sites', 'Shared with 4 advertising companies. Kept for 3 months.']];
+let choice = null, view = 'ask', from = null; // choice: null until somebody answered
+const box = $('#cookies'), all = (v) => Object.fromEntries(KINDS.map(([k]) => [k, v]));
+const said = () => { const on = KINDS.filter(([k]) => choice[k]).map(([, n]) => n.toLowerCase()); return !on.length ? 'Only necessary cookies are used.' : on.length === KINDS.length ? 'All cookies are allowed.' : `Necessary cookies are used, and the ones for ${on.join(' and ')}.`; };
+const cross = (l) => `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-c="close" aria-label="${l}">${ui.icon('x')}</button>`;
+function draw(focus) {
+  const pick = view === 'pick', now = choice || all(false); box.hidden = !view;
+  const two = `<button type="button" class="ui-btn is-same" data-c="no">Only necessary</button><button type="button" class="ui-btn is-same" data-c="yes">Accept all</button>`;
+  box.innerHTML = !view ? '' : `<div class="cookies__in">${view === 'said' ? `<div class="cookies__said">${ui.icon('check-circle')}<p tabindex="-1" id="ck"><b>Saved.</b> ${said()} You can change this at any time under Cookie settings, at the bottom of every page.</p>${cross('Close')}</div>`
+    : pick ? `<div class="cookies__said"><div style="flex:1"><h2 tabindex="-1" id="ck">${choice ? 'Your cookie settings' : 'Choose which cookies we may use'}</h2><p class="ui-muted">${choice ? 'Change what you like. It counts from now on.' : 'Nothing is on unless you turn it on.'}</p></div>${choice ? cross('Close without changes') : ''}</div>
+      <ul class="cookies__list"><li><div class="cookies__fixed"><span class="ui-choice__text"><span>Necessary</span><span class="ui-small ui-muted">Keeps your basket and your sign-in. The shop does not work without them.</span></span><span class="ui-small ui-muted">Always on</span></div></li>${KINDS.map(([k, n, t]) => `<li><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" name="${k}"${now[k] ? ' checked' : ''}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${t}</span></span></label></li>`).join('')}</ul>
+      <div class="cookies__acts">${two}<button type="button" class="ui-btn ui-btn--primary" data-c="save">Save my choices</button></div>`
+    : `<div class="cookies__ask"><div><h2 tabindex="-1" id="ck">May we use cookies?</h2><p>The basket and sign-in need a few. We would also like to count visits, suggest products and advertise on other sites. The shop works either way.</p></div><div class="cookies__acts">${two}<button type="button" class="ui-btn ui-btn--ghost" data-c="pick">Choose</button></div></div>`}</div>`;
+  room(); if (focus) $('#ck')?.focus({ preventScroll: true });
+}
+const room = () => document.body.style.setProperty('--room', view ? `${box.offsetHeight}px` : '0px');
+new ResizeObserver(room).observe(box);
+function answer(v) { choice = v; view = 'said'; draw(true); ui.say(`Saved. ${said()}`); }
+function leave() { const back = from; view = ''; from = null; draw(); (back || $('#title')).focus({ preventScroll: true }); }
+document.addEventListener('click', (e) => {
+  const c = e.target.closest('[data-c]')?.dataset.c, a = e.target.closest('.app .ui-tab'), f = e.target.closest('[data-foot]');
+  if (c === 'no') answer(all(false)); if (c === 'yes') answer(all(true)); if (c === 'pick') { view = 'pick'; draw(true); } if (c === 'save') answer(Object.fromEntries(KINDS.map(([k]) => [k, $(`[name=${k}]`).checked]))); if (c === 'close') leave();
+  if (e.target.closest('#again')) { from = $('#again'); view = 'pick'; draw(true); }
+  if (e.target.closest('[data-add]')) { $('#basket').textContent = ++basket; ui.say(`Added. ${basket} in the basket.`); }
+  if (a) { e.preventDefault(); shop = a.hash.slice(1); if (view === 'said') { view = ''; draw(); } drawShop(); scrollTo(0, 0); }
+  if (f) { e.preventDefault(); $('#info-t').textContent = f.textContent; $('#info-p').textContent = f.hash === '#privacy' ? 'We keep your orders for seven years because tax law asks for it. Cookies have their own settings, at the bottom of every page.' : 'Orders before 2 pm leave the same day. You can send anything back within 30 days.'; ui.open('info', f); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && choice && view && !$('dialog[open]')) leave(); });
+function start() { choice = null; from = null; view = 'ask'; if (ui.state === 'choices') view = 'pick'; if (ui.state === 'saved') { choice = all(false); view = 'said'; } if (ui.state === 'reopen') { choice = { stats: true, tips: false, ads: false }; from = $('#again'); view = 'pick'; } draw(); }
+drawShop(); start(); document.addEventListener('ui:state', start);
+</script>
+</body>
+</html>

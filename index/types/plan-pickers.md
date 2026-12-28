@@ -212,7 +212,7 @@ One column: list, projects, panel. A bar at the bottom always shows the amount t
 - billing-pages/leave-without-a-fight (not in the index yet)
 - Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/three-cards.jpg)
 - Base plan plus add-ons (`plan-pickers/base-plus-add-ons`): Tick the features you want and watch the total add up. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/base-plus-add-ons.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/plan-pickers/previews/base-plus-add-ons.jpg)
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
+- Confirm dialog with consequences (`confirmations/say-what-it-does`): A dialog lists what will be lost and who is affected before you confirm. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
 - usage-limits/locked-but-visible (not in the index yet)
 
 ### 3. Feature comparison table (`plan-pickers/everything-compared`)
@@ -580,7 +580,7 @@ Not separate options. Vary these yourself.
 ## Used in
 
 - billing-pages (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - first-run (not in the index yet)
 
 ## Goes with
@@ -590,7 +590,7 @@ Not separate options. Vary these yourself.
 - checkouts (not in the index yet)
 - comparisons (not in the index yet)
 - Number, money and slider fields (`number-fields`): Let someone enter a number, an amount of money or a range. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/number-fields.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - proof-sections (not in the index yet)
 
 ## Sources

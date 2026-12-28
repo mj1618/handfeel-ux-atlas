@@ -167,7 +167,7 @@ Every answer is open on one page, with a list of links to jump from on top.
 
 - Start: the list, then the first answers
 - Jumped: question on a light background
-- Printed: one column of 13 px text, topic names with a line, about five pages
+- Printed: one column of 13 px text, topic names with a line
 - Fewer than six questions: no list on top and no topics
 - Link to a question that no longer exists: a note at the top says so and points to the list and to contact. Never an empty page
 - After sending a message: the contact block itself says "Message sent. We will answer name@mail.example by tomorrow evening."
@@ -510,7 +510,7 @@ Not separate options. Vary these yourself.
 
 - storefront-screen (not in the index yet)
 - Landing pages (`landing-pages`): Tell a visitor what this is, who it is for and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/landing-pages.md)
-- customer-account-pages (not in the index yet)
+- My account pages (`customer-account-pages`): Let customers track orders, change their details and manage a subscription. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md)
 - help-desk-screen (not in the index yet)
 - Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md)
 

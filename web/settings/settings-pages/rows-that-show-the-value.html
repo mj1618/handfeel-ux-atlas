@@ -94,7 +94,7 @@ const SETTINGS = [
   ...P('inventory', 'Stock', 'Applies to all products.', [
     yes('oversell', 'Keep selling when out of stock', false, { help: 'Customers see “Ships later”.', words: 'backorder preorder zero sold out' }),
     yes('show-stock', 'Show stock on product pages', true, { help: 'For example “6 left”.', words: 'quantity count availability' }),
-    num('low-stock', 'Low stock alert', '10', 'items left', 0, 999, { half: 1, words: 'reorder running out warning level' }),
+    num('low-stock', 'Low stock alert', '10', 'items', 0, 999, { half: 1, words: 'reorder running out warning level' }),
     num('cart-hold', 'Reserve items in the cart', '15', 'minutes', 0, 120, { half: 1, words: 'hold keep basket' }),
   ]),
   ...P('checkout', 'Checkout form', 'Fewer fields mean fewer abandoned carts.', [
@@ -207,7 +207,7 @@ const narrow = matchMedia('(max-width: 640px)');
 const SUM = {
   general: () => `${now['store-name']}, ${V('timezone')}`,
   taxes: () => `${now['tax-rate']}% tax, ${now['tax-included'] ? 'included in prices' : 'added at checkout'}`,
-  inventory: () => `Alert at ${V('low-stock')}, ${now.oversell ? 'keeps selling at zero' : 'stops selling at zero'}`,
+  inventory: () => `Alert at ${V('low-stock')} left, ${now.oversell ? 'keeps selling at zero' : 'stops selling at zero'}`,
   checkout: () => ({ optional: 'Customer accounts are optional', required: 'Customers need an account', off: 'Guest checkout only' })[now.accounts],
   payments: () => { const l = [now.card && 'cards', now.wallet && 'digital wallets', now.bank && 'bank transfer'].filter(Boolean).join(', '); return l ? l[0].toUpperCase() + l.slice(1) : 'No payment method is on'; },
   shipping: () => `${+now['flat-rate'] ? `${V('flat-rate')} standard` : 'Free standard shipping'}${+now['flat-rate'] ? `, free over $${now['free-over']}` : ''}`,
@@ -288,7 +288,7 @@ addEventListener('hashchange', () => { const to = location.hash.slice(1), was = 
 const st = ui.state, h = location.hash.slice(1); topic = st === 'locked' ? 'team' : st !== 'default' && st !== 'root' ? 'returns' : TOPICS.some((t) => t.id === h) ? h : null;
 if (st === 'changed') { now['refund-to'] = 'credit'; note = { id: 'refund-to', was: 'original' }; }
 draw();
-if (st === 'open' || st === 'save-failed') setTimeout(() => { start(byKey['refund-to']); if (st === 'save-failed') { $('[value="credit"]', root()).checked = true; failNext = true; save(); } }, 40);
+if (st === 'open' || st === 'save-failed') setTimeout(() => { start(byKey['refund-to']); if (st === 'save-failed') { const c = $('[value="credit"]', root()); c.checked = true; c.focus(); failNext = true; save(); } }, 40);
 if (st === 'locked') setTimeout(() => start(byKey['two-step']), 40);
 })();
 </script>

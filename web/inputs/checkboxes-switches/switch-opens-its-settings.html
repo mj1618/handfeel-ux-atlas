@@ -3,81 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Booking settings</title>
+<title>Switch that reveals settings</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .book { max-width: 680px; margin-inline: auto; width: 100%; }
-  .feat { border-bottom: 1px solid var(--line); }
-  .feat:last-child { border-bottom: 0; }
-  .feat__head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-3); align-items: center; padding: 14px var(--sp-4); cursor: pointer; }
-  @media (hover: hover) { .feat:not(.is-on) > .feat__head:hover { background: var(--wash-1); } }
-  .book .ui-card { overflow: clip; }
-  .feat__text { display: grid; gap: 1px; min-width: 0; }
-  .feat__name { font-weight: var(--fw-medium); }
-  .feat__said { display: flex; align-items: center; justify-content: end; gap: 6px; width: 64px; color: var(--text-muted); font-size: var(--fs-13); }
-  .feat__said .ui-icon { color: var(--good); }
+  /* The control is the picture: a step larger than the kit's working size */
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-16); line-height: 24px; }
+  @media (max-width: 640px) { .stage { padding: var(--sp-5) var(--sp-4); } }
+  .stage .ui-help { font-size: var(--fs-14); line-height: 20px; }
+  .stage .ui-error { font-size: var(--fs-14); line-height: 20px; } .stage .ui-error .ui-icon { margin-top: 2px; }
+  .stage .ui-switch { width: 44px; height: 26px; border-radius: 13px; }
+  .stage .ui-switch::before { width: 18px; height: 18px; } .stage .ui-switch:checked::before { translate: 18px 0; }
+  .stage { max-width: 640px; }
+  .stage .ui-card { overflow: clip; }
+  .feat { border-bottom: 1px solid var(--line); } .feat:last-child { border-bottom: 0; }
+  .feat__head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-3); align-items: center; padding: 16px var(--sp-5); cursor: pointer; }
+  @media (hover: hover) { .feat__head:hover { background: var(--wash-1); } }
+  .feat__text { display: grid; min-width: 0; } .feat__name { font-weight: var(--fw-medium); }
+  .feat__said { display: flex; align-items: center; justify-content: end; gap: 6px; width: 64px; color: var(--text-muted); font-size: var(--fs-14); } .feat__said .ui-icon { color: var(--good); }
   .feat__fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--dur-2) var(--ease-out), visibility var(--dur-2); }
   .feat.is-on > .feat__fold { grid-template-rows: 1fr; visibility: visible; }
   .feat__fold > div { overflow: hidden; min-height: 0; }
-  .feat__body { margin: 2px var(--sp-4) var(--sp-4); padding: var(--sp-4); border-radius: var(--r-md); background: var(--bg); display: grid; gap: var(--sp-4); }
-  .feat__fields { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
-  .feat__sum { margin: 0; min-height: 2lh; text-wrap: pretty; } /* a shorter example never pulls the next row up */
+  .feat__body { margin: 0 var(--sp-5) var(--sp-5); padding: var(--sp-5); border-radius: var(--r-md); background: var(--bg); display: grid; gap: var(--sp-4); }
+  .feat__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
+  .feat__sum { margin: 0; font-size: var(--fs-14); line-height: 20px; }
   .feat .ui-error { grid-column: 1 / -1; }
   @media (max-width: 640px) {
-    .feat__fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .feat__fields > .is-wide { grid-column: 1 / -1; }
-    .feat__sum { min-height: 3lh; } .feat__said { width: 18px; } .feat__said > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .feat__body { margin-inline: var(--sp-3); padding: 14px; }
+    .feat__head { padding-inline: var(--sp-4); } .feat__body { margin-inline: var(--sp-3); padding: 14px; }
+    .feat__fields { gap: var(--sp-3); }
+    .feat__said { width: 18px; } .feat__said > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
 </style>
 </head>
 <body>
-<main class="ui-page book">
-  <header class="ui-pagehead">
-    <h1>Booking settings</h1>
-    <p class="ui-pagehead__lead">Each change is saved as you make it.</p>
-  </header>
-  <div class="ui-card" id="list"></div>
-</main>
+<main class="stage"><h1 class="ui-sr">Automatic emails</h1><div class="ui-card" id="list"></div></main>
 <script>
-  const hours = ['7:00 am', '8:00 am', '9:00 am', '10:00 am', '6:00 pm', '8:00 pm', '10:00 pm', '11:00 pm', '11:30 pm'];
-  const mins = (t) => { const m = /(\d+):(\d+) (\w)/.exec(t); return (m[1] % 12 + (m[3] === 'p' ? 12 : 0)) * 60 + +m[2]; };
-  const NOTICE = { '2 hours': 0, '1 day': 1, '2 days': 2, '1 week': 7, '4 weeks': 28 };
+  const LEFT = [2, 3, 4, 7, 8, 12, 14, 18, 23, 31, 40]; // how many are left of each product
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], b = (t) => `<b class="ui-strong">${t}</b>`;
   const FEATURES = [
-    { id: 'online', name: 'Let hirers book online', off: 'Hirers ring or email, and you add the booking.', on: 'Hirers pick a free time on the website.', n: 3,
-      fields: [{ id: 'notice', label: 'Shortest notice', value: '2 days', options: Object.keys(NOTICE), wide: true }, { id: 'from', label: 'Earliest start', value: '8:00 am', options: hours.slice(0, 5) }, { id: 'to', label: 'Latest finish', value: '10:00 pm', options: hours.slice(4) }],
-      check: (v) => mins(v.to) <= mins(v.from) && ['to', `Pick a finish after ${v.from}.`],
-      kept: (v) => `${v.notice}${v.notice.endsWith('s') ? '’' : '’s'} notice, ${v.from} to ${v.to}`,
-      sum: (v) => { const d = ui.date.addDays(ui.date.today(), NOTICE[v.notice]); return `Somebody booking now could start from <b class="ui-strong">${NOTICE[v.notice] ? `${ui.date.DAYS[d.getDay()]} ${ui.date.text(d, false)}` : '5:20 pm today'}</b>, any day between ${v.from} and ${v.to}.`; } },
-    { id: 'deposit', name: 'Take a deposit', off: 'Hirers pay the whole amount after the event.', on: 'Hirers pay part when they book.', n: 2, start: true,
-      fields: [{ id: 'amount', label: 'Deposit', value: '50', money: true }, { id: 'back', label: 'Full refund until', value: '7 days before', options: ['1 day before', '7 days before', '4 weeks before', 'No refund'] }],
-      check: (v) => !(/^\d+(\.\d\d?)?$/.test(v.amount) && +v.amount >= 5 && +v.amount <= 500) && ['amount', 'Enter an amount from $5 to $500.'],
-      kept: (v) => `$${v.amount}, ${v.back === 'No refund' ? 'no refund' : `full refund until ${v.back}`}`,
-      sum: (v) => { const rest = Math.max(0, 180 - v.amount); return `An evening in the Main Hall costs $180.00: <b class="ui-strong">${ui.money(Math.min(180, +v.amount))} when they book</b>${rest ? ` and ${ui.money(rest)} after the event` : ''}.`; } },
-    { id: 'wait', name: 'Waiting list', off: 'When a time is taken, hirers have to look for another.', on: 'Hirers can queue for a time that is taken.', n: 2, used: true,
-      fields: [{ id: 'hold', label: 'Hold a freed time for', value: '24 hours', options: ['4 hours', '24 hours', '3 days'] }, { id: 'max', label: 'People in the queue', value: 'Up to 5', options: ['Up to 3', 'Up to 5', 'Up to 10', 'No limit'] }],
-      check: () => false, kept: (v) => `a freed time is held for ${v.hold}, ${v.max === 'No limit' ? 'no limit to the queue' : `${v.max.toLowerCase()} people`}`,
-      sum: (v) => `The first person in the queue gets a text and has <b class="ui-strong">${v.hold}</b> to say yes. Then it goes to the next.` }];
+    { id: 'stock', name: 'Low stock alerts', text: 'Email me when a product is nearly sold out', start: true,
+      fields: [{ id: 'below', label: 'Warn me below', value: '10', unit: 'items' }, { id: 'to', label: 'Send to', value: 'Only me', options: ['Only me', 'Everyone in the team', 'Purchasing'] }],
+      check: (v) => !(/^\d+$/.test(v.below) && +v.below >= 1 && +v.below <= 500) && ['below', 'Enter a number from 1 to 500.', (o) => `Until then we warn you below ${o.below}.`],
+      kept: (v) => `below ${v.below}, ${v.to.toLowerCase()}`,
+      sum: (v) => { const n = LEFT.filter((x) => x < v.below).length; return n ? `${b(`${n} product${n === 1 ? '' : 's'}`)} ${n === 1 ? 'is' : 'are'} below ${v.below} now.` : `No product is below ${v.below} now.`; } },
+    { id: 'report', name: 'Weekly sales report', text: 'Email me the sales of the last 7 days',
+      fields: [{ id: 'day', label: 'Day', value: 'Monday', options: DAYS }, { id: 'time', label: 'Time', value: '8:00 am', options: ['7:00 am', '8:00 am', '9:00 am', '5:00 pm'] }],
+      check: () => false, kept: (v) => `${v.day}, ${v.time}`,
+      sum: (v) => { const t = ui.date.today(), n = (DAYS.indexOf(v.day) + 1 - t.getDay() + 7) % 7 || 7; return `Next report: ${b(`${v.day} ${ui.date.text(ui.date.addDays(t, n), false)}, ${v.time}`)}.`; } },
+    { id: 'remind', name: 'Invoice reminders', text: 'Remind customers who have not paid',
+      fields: [{ id: 'first', label: 'First reminder', value: '3 days late', options: ['On the due date', '3 days late', '7 days late'] }, { id: 'then', label: 'Then', value: 'Every 7 days', options: ['Never again', 'Every 7 days', 'Every 14 days'] }],
+      check: () => false, kept: (v) => `${v.first.toLowerCase()}, then ${v.then.toLowerCase()}`,
+      sum: (v) => `An invoice due on 31 December gets its first reminder on ${b(ui.date.text(ui.date.addDays(ui.date.today(), 3 + (parseInt(v.first) || 0)), false))}.` }];
 
   document.addEventListener('DOMContentLoaded', () => {
-    const list = document.getElementById('list');
-    list.innerHTML = FEATURES.map((f) => `<section class="feat" id="f-${f.id}">
+    document.getElementById('list').innerHTML = FEATURES.map((f) => `<section class="feat" id="f-${f.id}">
       <label class="feat__head"><span class="feat__text"><span class="feat__name" id="n-${f.id}">${f.name}</span><span class="ui-help" id="t-${f.id}"></span></span><span class="feat__said" aria-hidden="true"></span>
         <input class="ui-switch" type="checkbox" role="switch" aria-labelledby="n-${f.id}" aria-describedby="t-${f.id}" aria-expanded="false" aria-controls="b-${f.id}"></label>
-      <div class="feat__fold"><div><div class="feat__body" id="b-${f.id}" role="group" aria-labelledby="n-${f.id}"><div class="feat__fields" style="--n:${f.n}">${f.fields.map((x) => `<div class="ui-field${x.wide ? ' is-wide' : ''}"><label class="ui-label" for="i-${x.id}">${x.label}</label>${x.money
-        ? `<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="i-${x.id}" inputmode="decimal" autocomplete="off" value="${x.value}"></div>`
+      <div class="feat__fold"><div><div class="feat__body" id="b-${f.id}" role="group" aria-labelledby="n-${f.id}"><div class="feat__fields">${f.fields.map((x) => `<div class="ui-field"><label class="ui-label" for="i-${x.id}">${x.label}</label>${x.unit
+        ? `<div class="ui-control"><input class="ui-input" id="i-${x.id}" inputmode="numeric" autocomplete="off" value="${x.value}"><span class="ui-control__affix">${x.unit}</span></div>`
         : `<div class="ui-select"><select id="i-${x.id}">${x.options.map((o) => `<option${o === x.value ? ' selected' : ''}>${o}</option>`).join('')}</select></div>`}</div>`).join('')}</div><p class="feat__sum" id="s-${f.id}"></p></div></div></div></section>`).join('');
     FEATURES.forEach(wire);
-    const [online, deposit] = FEATURES;
-    if (ui.state === 'on') turn(online, true, true);
-    if (ui.state === 'off-again') { online.v = { notice: '1 week', from: '9:00 am', to: '11:00 pm' }; write(online); turn(online, true, true); turn(online, false, true); }
-    if (ui.state === 'error') { const i = document.getElementById('i-amount'); i.value = '5000'; i.dispatchEvent(new Event('change')); }
+    const [stock, report] = FEATURES;
+    if (ui.state === 'off') turn(stock, false, true, true);
+    if (ui.state === 'off-again') { stock.v = { below: '25', to: 'Purchasing' }; write(stock); turn(stock, false, true); }
+    if (ui.state === 'all-on') FEATURES.forEach((f) => turn(f, true, true));
+    if (ui.state === 'error') { const i = document.getElementById('i-below'); i.value = '0'; change(stock); }
   });
 
-  const read = (f) => Object.fromEntries(f.fields.map((x) => [x.id, document.getElementById(`i-${x.id}`).value.trim().replace(/^\$/, '')]));
+  const read = (f) => Object.fromEntries(f.fields.map((x) => [x.id, document.getElementById(`i-${x.id}`).value.trim()]));
   const write = (f) => f.fields.forEach((x) => { document.getElementById(`i-${x.id}`).value = f.v[x.id]; });
 
   function wire(f) {
@@ -86,24 +83,23 @@
     f.fields.forEach((x) => document.getElementById(`i-${x.id}`).addEventListener('change', () => change(f)));
     turn(f, !!f.start, true);
   }
-  function turn(f, on, quiet) {
+  function turn(f, on, quiet, fresh) {
     f.input.checked = on; f.el.classList.toggle('is-on', on); f.input.setAttribute('aria-expanded', on);
-    if (on) f.used = true; else { complain(f); write(f); }
-    document.getElementById(`t-${f.id}`).textContent = on ? f.on : f.used ? `Off. Kept for next time: ${f.kept(f.v)}.` : f.off;
+    if (on) f.used = true; else { complain(f); write(f); } if (fresh) f.used = false;
+    document.getElementById(`t-${f.id}`).textContent = !on && f.used ? `Off. Kept: ${f.kept(f.v)}` : f.text;
     sum(f); if (!quiet) { said(f); hf.announce(on ? `${f.name} is on. ${document.getElementById(`s-${f.id}`).textContent}` : `${f.name} is off. Your settings are kept.`); }
   }
   /* A good value is saved at once. A bad one stays in the box, and the last good one keeps working. */
   function change(f) {
     const v = read(f), bad = f.check(v); complain(f, bad); if (bad) return;
     if (JSON.stringify(v) === JSON.stringify(f.v)) return;
-    f.v = v; write(f); sum(f); said(f); hf.announce(`Saved. ${document.getElementById(`s-${f.id}`).textContent}`);
+    f.v = v; sum(f); said(f); hf.announce(`Saved. ${document.getElementById(`s-${f.id}`).textContent}`);
   }
   function complain(f, bad) {
     f.el.querySelector('.ui-error')?.remove(); f.el.querySelectorAll('[aria-invalid]').forEach((i) => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); });
     if (!bad) return;
-    const i = document.getElementById(`i-${bad[0]}`); i.setAttribute('aria-invalid', true); i.setAttribute('aria-describedby', `e-${f.id}`);
-    const still = f.id === 'deposit' ? `Until then hirers are still asked for $${f.v.amount}.` : `Until then the hours stay ${f.v.from} to ${f.v.to}.`;
-    f.el.querySelector('.feat__fields').insertAdjacentHTML('beforeend', `<p class="ui-error" id="e-${f.id}">${ui.icon('alert', 'sm')}<span>${bad[1]} ${still}</span></p>`); hf.announce(`${bad[1]} ${still}`);
+    const i = document.getElementById(`i-${bad[0]}`), words = `${bad[1]} ${bad[2](f.v)}`; i.setAttribute('aria-invalid', true); i.setAttribute('aria-describedby', `e-${f.id}`);
+    f.el.querySelector('.feat__fields').insertAdjacentHTML('beforeend', `<p class="ui-error" id="e-${f.id}">${ui.icon('alert', 'sm')}<span>${words}</span></p>`); hf.announce(words);
   }
   const sum = (f) => { document.getElementById(`s-${f.id}`).innerHTML = f.sum(f.v).replace(/ (am|pm)\b/g, '&nbsp;$1'); };
   function said(f) {

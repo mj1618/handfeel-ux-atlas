@@ -78,7 +78,9 @@
   let byKeys = false, object = null, opener = null, step = 'top', pushed = false;
 
   function render() {
-    if (!$('#objs').children.length) $('#objs').innerHTML = INVOICES.map((o) => `<li data-id="${o.no}"><span class="ui-two"><b>${ui.escape(o.who)}</b><small></small></span><span class="st"></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-haspopup="dialog" aria-label="Actions for ${o.no}">${ui.icon('more')}</button></li>`).join('');
+    const at = [...$('#objs').children].map((li) => li.dataset.id);
+    $$('#objs > li').forEach((li) => get(li.dataset.id) || li.remove());
+    $('#objs').insertAdjacentHTML('beforeend', INVOICES.filter((o) => !at.includes(o.no)).map((o) => `<li data-id="${o.no}"><span class="ui-two"><b>${ui.escape(o.who)}</b><small></small></span><span class="st"></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-haspopup="dialog" aria-label="Actions for ${o.no}">${ui.icon('more')}</button></li>`).join(''));
     for (const li of $('#objs').children) { const o = get(li.dataset.id); $('small', li).textContent = `${o.no}, ${ui.money(o.total)}`; $('.st', li).innerHTML = badge(o); }
   }
 
@@ -86,9 +88,9 @@
   const USUAL = { draft: ['send', 'send', 'Send'], sent: ['paid', 'check-circle', 'Mark as paid'], overdue: ['remind', 'mail', 'Send reminder'], paid: ['receipt', 'receipt', 'Send receipt'] };
   function top(o) {
     const paid = o.status === 'paid', gone = o.status === 'void';
-    const list = [USUAL[o.status], ['due', 'calendar', 'Change due date', paid ? 'Paid invoices are locked' : gone && 'It is void'], ['copy', 'copy', 'Duplicate'], ['pdf', 'download', 'Download PDF']].filter(Boolean);
+    const list = [USUAL[o.status], ['due', 'calendar', 'Change due date…', paid ? 'Paid invoices are locked' : gone && 'It is void'], ['copy', 'copy', 'Duplicate'], ['pdf', 'download', 'Download PDF']].filter(Boolean);
     if (o.no === 'INV-2048') list.push(['say', 'printer', 'Print', 0, 'Sent to the printer'], ['say', 'link', 'Copy link', 0, 'Link copied'], ['say', 'user-plus', 'Assign to me', 0, 'Assigned to you'], ['say', 'folder', 'Add to project', 0, 'Added to Office move'], ['say', 'star', 'Add to favourites', 0, 'Added to favourites'], ['say', 'history', 'Email me the history', 0, 'History emailed to you']);
-    return [...list, 0, ['void', 'x-circle', 'Void', paid ? 'Refund the payment first' : gone && 'It is void already']];
+    return [...list, 0, ['void', 'x-circle', 'Void…', paid ? 'Refund the payment first' : gone && 'It is void already']];
   }
   const STEPS = {
     top: (o) => ({ list: top(o) }),
@@ -122,18 +124,19 @@
   $('#shade').onclick = () => close(); $('#cancel').onclick = () => close(); $('#yes').onclick = () => choose($('#yes').dataset.do);
 
   function said(text, before) {
-    $('.ui-toast', phone)?.remove(); const o = object, t = document.createElement('div'); t.className = 'ui-toast ui-toast--good'; t.setAttribute('role', 'status');
+    $('.ui-toast', phone)?.remove(); const t = document.createElement('div'); t.className = 'ui-toast ui-toast--good'; t.setAttribute('role', 'status');
     t.innerHTML = `${ui.icon('check-circle')}<p>${ui.escape(text)}</p>${before ? '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm">Undo</button>' : ''}`;
-    if (before) $('button', t).onclick = () => { Object.assign(o, before); render(); t.remove(); opener?.focus({ preventScroll: true }); };
+    if (before) $('button', t).onclick = () => { INVOICES = before; render(); t.remove(); opener?.focus({ preventScroll: true }); };
     page.append(t); setTimeout(() => t.remove(), 6000);
   }
   function choose(kind, extra) {
-    const o = object, before = { ...o };
+    const o = object, before = INVOICES.map((i) => ({ ...i })), copy = kind === 'copy' && `INV-${Math.max(...INVOICES.map((i) => +i.no.slice(4))) + 1}`;
     if (STEPS[kind]) return draw(kind, true);
     const what = { send: [{ status: 'sent' }, `Sent to ${o.who}`], paid: [{ status: 'paid' }, `${o.no} marked as paid`], setdue: [{ due: extra, status: o.status === 'overdue' ? 'sent' : o.status }, `Now due ${day(extra ?? TODAY)}`], voided: [{ status: 'void' }, `${o.no} voided`] }[kind];
-    const say = { remind: `Reminder emailed to ${o.who}`, receipt: `Receipt emailed to ${o.who}`, copy: 'Copied to a new draft, INV-2052', pdf: `${o.no}.pdf is downloading` }[kind] ?? extra;
-    if (what) { Object.assign(o, what[0]); render(); }
-    close(); said(what ? what[1] : say, what && before);
+    const say = { remind: `Reminder emailed to ${o.who}`, receipt: `Receipt emailed to ${o.who}`, copy: `Copied to ${copy}`, pdf: `${o.no}.pdf is downloading` }[kind] ?? extra;
+    if (what) Object.assign(o, what[0]); if (copy) INVOICES.push({ ...o, no: copy, status: 'draft', due: '2027-01-27' });
+    if (what || copy) render();
+    close(); said(what ? what[1] : say, (what || copy) && before);
   }
   let dragged = false;
   sheet.addEventListener('click', (e) => {

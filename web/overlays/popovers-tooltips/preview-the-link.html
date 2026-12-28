@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link preview hover card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { max-width: 720px; min-height: 480px; margin: 0 auto; padding: 32px 24px; }
+  .notes { display: grid; margin: 0; padding: 0; list-style: none; }
+  .notes li { padding: 16px 0; border-bottom: 1px solid var(--line); } .notes li:first-child { padding-top: 0; }
+  .notes p { margin: 4px 0 0; font-size: var(--fs-16); line-height: 26px; text-wrap: pretty; }
+  .notes a { text-decoration-thickness: 1px; border-radius: 3px; } .notes a.is-shown { background: var(--wash-accent); }
+  .card { width: 344px; padding: 0; } .card:focus { outline: 0; } .card[popover]:popover-open { animation-duration: var(--dur-1); }
+  .card__in { display: grid; gap: 12px; padding: 16px; } .card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; } .card h2 { margin: 0; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .card p { margin: 0; }
+  .card .ui-badge { flex: none; margin-top: 1px; } .card .ui-dl { margin: 0; }
+  .card__no { display: flex; gap: 12px; } .card__no > .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+  .skels { display: grid; gap: 14px; min-height: 134px; align-content: start; } .skels .ui-skel { height: 14px; } 
+  .only-touch { display: none; }
+  .record { display: grid; gap: 20px; max-width: 440px; } .record h1 { margin: 0; } .record header { display: flex; align-items: center; gap: 12px; } .record .ui-btn { justify-self: start; }
+  .card.is-sheet { inset: auto 0 0 !important; width: 100vw; max-width: none; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; } .card.is-sheet .card__in { padding: 20px 16px calc(20px + env(safe-area-inset-bottom)); gap: 16px; }
+  .card.is-sheet::backdrop { background: color-mix(in srgb, var(--strong) 44%, transparent); } .card.is-sheet .only-touch { display: flex; gap: 8px; } .only-touch > .ui-btn { flex: 1; }
+  @media (max-width: 640px) { main { padding: 20px 16px; min-height: 720px; } .notes p { line-height: 30px; } .notes a { padding-block: 4px; } }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<div class="ui-popover card" id="card" popover="manual"></div>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const REC = {
+    'INV-2046': { open: 'Open invoice', badge: ['6 days late', 'bad'], sub: 'Harbour Bakery', facts: [['Left to pay', '$1,240.00'], ['Due', '22 December'], ['Last reminder', '23 December, opened']] },
+    'INV-2049': { open: 'Open invoice', badge: ['Part paid', ''], sub: 'Kowalczyk, Brennan and Partners Architects', facts: [['Left to pay', '$6,480.00'], ['Due', '30 December'], ['Paid so far', '$6,000.00']] },
+    'QU-318': { open: 'Open quote', badge: ['Not answered', ''], sub: 'Harbour Bakery', facts: [['Total', '$3,480.00'], ['Sent', '18 December'], ['Valid until', '17 January']] },
+    'Fennimore & Daughters': { open: 'Open customer', sub: 'Customer since March 2023', facts: [['Owes', '$486.50'], ['Usually pays', 'In 12 days'], ['Contact', 'Tilda Marsh']] },
+    'December pay run': { no: 'lock', title: 'You cannot see this pay run', text: 'Ask Colette Aubert in Finance for access.' },
+    'INV-1987': { no: 'trash', title: 'INV-1987 was deleted', text: 'Deleted on 3 November by Colette Aubert.' },
+  };
+  const link = (id) => `<a class="ui-link" href="#${encodeURIComponent(id)}" data-ref="${ui.escape(id)}">${ui.escape(id)}</a>`;
+  const NOTES = [
+    ['Colette Aubert', 'Today, 9:12 am', `Harbour Bakery will pay ${link('INV-2046')} on Friday. No late fee this time, please.`],
+    ['Kwame Adjei', '23 December', `They asked about the delivery price in ${link('QU-318')}. It is the same as for ${link('Fennimore & Daughters')}.`],
+    ['Ingrid Solheim', '18 December', `The refund went out with the ${link('December pay run')}, not as a credit on ${link('INV-1987')}. Same as we did for ${link('INV-2049')}.`],
+  ];
+  const card = $('#card'), main = $('#main'), known = new Set();
+  const OPEN = 500, NEXT = 100, CLOSE = 300, LOAD = 600;
+  let at = null, timer = 0, bye = 0, load = 0, mode = '';
+  const list = () => { main.innerHTML = `<h1 class="ui-sr">Notes on Harbour Bakery</h1><ul class="notes">${NOTES.map(([who, when, text]) => `<li><b>${who}</b> <span class="ui-small ui-muted">${when}</span><p>${text}</p></li>`).join('')}</ul>`; };
+  const facts = (r) => `<dl class="ui-dl">${r.facts.map(([a, b]) => `<dt>${a}</dt><dd class="ui-num">${b}</dd>`).join('')}</dl>`;
+  const badge = (r) => (r.badge ? `<span class="ui-badge${r.badge[1] ? ` ui-badge--${r.badge[1]}` : ''}">${r.badge[0]}</span>` : '');
+  const buttons = (r) => `<div class="only-touch"><button type="button" class="ui-btn" data-shut>Close</button>${r && !r.no ? `<button type="button" class="ui-btn ui-btn--primary" data-open>${r.open}</button>` : ''}</div>`;
+  function fill(id, waiting) {
+    const r = REC[id];
+    card.innerHTML = `<div class="card__in">${waiting ? `<div class="skels" role="status" aria-label="Loading"><span class="ui-skel" style="width:45%;height:20px"></span><span class="ui-skel" style="width:70%"></span><span class="ui-skel"></span><span class="ui-skel" style="width:88%"></span><span class="ui-skel" style="width:76%"></span></div>`
+      : r.no ? `<div class="card__no">${ui.icon(r.no)}<div><h2>${r.title}</h2><p class="ui-muted">${r.text}</p></div></div>`
+        : `<div><div class="card__top"><h2>${ui.escape(id)}</h2>${badge(r)}</div><p class="ui-muted">${ui.escape(r.sub)}</p></div>${facts(r)}`}${buttons(waiting ? null : r)}</div>`;
+  }
+  /* Under the line of text that is pointed at, or above it when there is no room below. The words of the link stay in view. */
+  function put(a, y) {
+    if (card.classList.contains('is-sheet')) return;
+    const all = [...a.getClientRects()], b = all.find((r) => y >= r.top && y <= r.bottom) ?? all[0], w = card.offsetWidth, h = card.offsetHeight, room = innerHeight - b.bottom;
+    card.style.left = `${Math.max(8, Math.min(b.left, innerWidth - w - 8))}px`; card.style.top = `${room < h + 16 && b.top > room ? b.top - h - 6 : b.bottom + 6}px`;
+  }
+  function show(a, { sheet, wait, y } = {}) {
+    clearTimeout(timer); clearTimeout(bye); clearTimeout(load); at?.classList.remove('is-shown'); at = a; mode = sheet ? 'sheet' : 'hover'; a.classList.add('is-shown');
+    const id = a.dataset.ref; card.classList.toggle('is-sheet', !!sheet);
+    if (sheet) { card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', id); card.tabIndex = -1; card.removeAttribute('aria-hidden'); } else { card.removeAttribute('role'); card.removeAttribute('aria-label'); card.removeAttribute('tabindex'); card.setAttribute('aria-hidden', true); }
+    const slow = wait ?? !known.has(id); fill(id, slow); if (!card.matches(':popover-open')) card.showPopover(); put(a, y);
+    if (sheet) card.focus({ focusVisible: false });
+    if (slow && wait !== 'stay') load = setTimeout(() => { known.add(id); const had = card.contains(document.activeElement); fill(id); put(a, y); if (had && mode === 'sheet') card.focus({ focusVisible: false }); }, LOAD);
+  }
+  function hide(back) { clearTimeout(timer); clearTimeout(bye); clearTimeout(load); if (!at) return; const a = at; a.classList.remove('is-shown'); at = null; if (card.matches(':popover-open')) card.hidePopover(); if (back) a.focus({ preventScroll: true, focusVisible: false }); }
+  function go(id) {
+    const r = REC[id]; hide(); if (r.no) { ui.toast(`${r.title}. ${r.text}`); return; }
+    main.innerHTML = `<article class="record"><button type="button" class="ui-btn ui-btn--sm" data-back>${ui.icon('arrow-left', 'sm')}Back to the notes</button><header><h1 class="ui-title" tabindex="-1">${ui.escape(id)}</h1>${badge(r)}</header><p class="ui-muted" style="margin:-16px 0 0">${ui.escape(r.sub)}</p>${facts(r)}</article>`; main.dataset.from = id; $('h1', main).focus({ focusVisible: false });
+  }
+  const small = matchMedia('(max-width: 640px)');
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch' || small.matches || mode === 'sheet' && at) return;
+    const a = e.target.closest('a[data-ref]');
+    if (a === at && a || card.contains(e.target)) { clearTimeout(bye); return; }
+    clearTimeout(timer); if (a) { const y = e.clientY; clearTimeout(bye); if (at) bye = setTimeout(hide, CLOSE); timer = setTimeout(() => show(a, { y }), at ? NEXT : OPEN); } else if (at && !posed) { clearTimeout(bye); bye = setTimeout(hide, CLOSE); }
+    if (a) posed = false;
+  });
+  let posed = false, finger = false;
+  document.addEventListener('focusin', (e) => { const a = e.target.closest('a[data-ref]'); if (a && a.matches(':focus-visible') && !small.matches) { posed = false; clearTimeout(timer); if (at && at !== a) hide(); timer = setTimeout(() => show(a), OPEN); } });
+  document.addEventListener('focusout', (e) => { if (e.target.closest('a[data-ref]') && mode === 'hover') { clearTimeout(timer); hide(); } });
+  document.addEventListener('pointerdown', (e) => { finger = e.pointerType === 'touch'; if (at && !card.contains(e.target) && !e.target.closest('a[data-ref]')) { if (mode === 'sheet') shut = true; hide(); } }); let shut = false;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { clearTimeout(timer); if (at) { e.preventDefault(); hide(mode === 'sheet'); } } });
+  document.addEventListener('click', (e) => {
+    if (shut) { shut = false; e.preventDefault(); return; } // the press that closes the sheet does nothing else
+    const a = e.target.closest('a[data-ref]');
+    if (a) { e.preventDefault(); if ((finger || small.matches) && e.detail) show(a, { sheet: true }); else go(a.dataset.ref); }
+    if (e.target.closest('[data-shut]')) hide(true); if (e.target.closest('[data-open]')) go(at.dataset.ref);
+    if (e.target.closest('[data-back]')) { const id = main.dataset.from; list(); $(`a[data-ref="${CSS.escape(id)}"]`).focus({ focusVisible: false }); }
+  });
+  const again = () => at && put(at); addEventListener('scroll', () => mode === 'hover' && !posed ? hide() : again(), true); addEventListener('resize', again);
+  list();
+  const find = (id) => $(`a[data-ref="${id}"]`);
+  document.addEventListener('ui:state', () => { hide(); if (!$('.notes')) list(); if (ui.state === 'rest') return;
+    const id = { restricted: 'December pay run', deleted: 'INV-1987' }[ui.state] ?? 'INV-2046'; known.add(id); posed = true; show(find(id), { sheet: small.matches, wait: ui.state === 'loading' ? 'stay' : false }); });
+})();
+</script>
+</body>
+</html>

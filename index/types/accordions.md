@@ -196,7 +196,7 @@ Unchanged, at the same spot. The link is 44 px high, so leave no other link righ
 **The same job elsewhere**
 
 - phone: The same link. For more than a screenful, open a sheet from the bottom instead. See Drawers and sheets (`drawers`): View or edit one record without leaving the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/drawers.md)
-- desktop: For a definition of one line, a popover beside an information icon keeps the page still. See popovers-tooltips (not in the index yet)
+- desktop: For a definition of one line, a popover beside an information icon keeps the page still. See Tooltips and popovers (`popovers-tooltips`): Explain something, show a preview or take a small change, right where the person is. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md)
 - watch: Leave it out, or put it on the next screen down.
 - kiosk: Show the help beside the field at once. People there do not explore.
 - voice: Wait for “where do I find that?” and then answer.
@@ -205,7 +205,7 @@ Unchanged, at the same spot. The link is 44 px high, so leave no other link righ
 
 - Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg)
 - Show more text (`accordions/show-the-rest`): The first lines are there to read; Show more opens the rest below them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/show-the-rest.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/show-the-rest.jpg)
-- popovers-tooltips (not in the index yet)
+- Tooltips and popovers (`popovers-tooltips`): Explain something, show a preview or take a small change, right where the person is. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md)
 - form-layouts/quick-then-more (not in the index yet)
 
 ### 3. Show more text (`accordions/show-the-rest`)
@@ -372,7 +372,7 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 
 **The same job elsewhere**
 
-- phone: The same rows, or rows that open a page of their own when a part has many fields. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- phone: The same rows, or rows that open a page of their own when a part has many fields. See Settings list with current values (`settings-pages/rows-that-show-the-value`): Each row shows what a setting is set to now. Press it to change that one thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - tablet: Rows at the left with their values, and the fields of the chosen one at the right. See List with detail and split views (`list-and-detail`): Go through many items and look closely at one, without going back and forth. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail.md)
 - watch: A list with name and value; pressing one opens its own screen, and a number is set with the crown. See Crown Value Scrubber (`crown-value-scrubber`): Set a number on your wrist by turning the crown: slow turns click one step, a hard spin glides to a round one. [Demo](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/), [notes](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/watch/crown-value-scrubber/preview.jpg)
 - tv: A row shows its value, and left and right change it on the spot.
@@ -382,7 +382,7 @@ Name on top, value below it in the quieter colour, mark and arrow at the right. 
 **Also consider**
 
 - Accordion (`accordions/questions-that-open`): A stack of headings. Press one to open its text below it; several can be open. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/accordions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/questions-that-open.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/accordions/previews/questions-that-open.jpg)
-- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- Settings list with current values (`settings-pages/rows-that-show-the-value`): Each row shows what a setting is set to now. Press it to change that one thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - Section edit mode (`description-lists/edit-the-group`): Edit turns one section into a form, with Save and Cancel for that section. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/edit-the-group.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/edit-the-group.jpg)
 - Accordion form (`multi-step-forms/folds-as-you-go`): All steps on one page; a finished one folds to a summary and the next one opens. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/multi-step-forms.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/folds-as-you-go.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/multi-step-forms/previews/folds-as-you-go.jpg)
 - Tabs that become an accordion (`tabs/becomes-a-list-on-phone`): Tabs on a wide screen, an accordion of the same sections on a narrow one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/becomes-a-list-on-phone.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/tabs/previews/becomes-a-list-on-phone.jpg)
@@ -418,8 +418,8 @@ Not separate options. Vary these yourself.
 - help-centres (not in the index yet)
 - product-pages (not in the index yet)
 - checkouts (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
-- customer-account-pages (not in the index yet)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- My account pages (`customer-account-pages`): Let customers track orders, change their details and manage a subscription. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md)
 - Pricing and plan pickers (`plan-pickers`): Let someone compare plans, see the full price and choose or change one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers.md)
 
 ## Goes with
@@ -427,7 +427,7 @@ Not separate options. Vary these yourself.
 - Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
 - Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
 - Details and inline editing (`description-lists`): Show the details of one record, and let people correct them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - form-layouts (not in the index yet)
 - Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
 

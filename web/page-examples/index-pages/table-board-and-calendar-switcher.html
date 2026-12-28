@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders: table, board and calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .ui-navbar__brand { white-space: nowrap; }
+  .page { max-width: 1504px; width: 100%; gap: var(--sp-4); } .ui-navbar { padding-inline: var(--sp-8); }
+  #body { display: grid; gap: var(--sp-4); min-width: 0; } #body > * { min-width: 0; }
+  .ui-tablewrap { min-width: 0; }
+  .barlink { display: inline-flex; }
+  #more { display: grid; gap: var(--sp-4); }
+  /* the line that says what you are looking at */
+  .say { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-height: 32px; }
+  .say__n { margin-right: var(--sp-1); } .say__n b { font-weight: var(--fw-strong); }
+  .say:not(:has(.ui-chip)) .say__clear { display: none; }
+  .hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px; color: var(--text-muted); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); color: var(--text-muted); font-size: var(--fs-13); }
+  /* rows */
+  tr[data-row] { cursor: pointer; }
+  .ui-chip { max-width: 100%; min-width: 0; } .ui-chip > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .rowlink { padding-block: 3px; margin-block: -3px; color: inherit; text-decoration: none; font-weight: var(--fw-medium); border-radius: 2px; }
+  tr[data-row]:hover .rowlink { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; }
+  .ui-two .rowlink { overflow: hidden; text-overflow: ellipsis; }
+  .ui-two:has(> .rowlink:focus-visible) { overflow: visible; } .rowlink:focus-visible { outline-offset: 1px; }
+  .state { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 28px; margin-left: -8px; padding: 0 6px 0 8px; border: 0; border-radius: var(--r-md); background: none; cursor: pointer; white-space: nowrap; }
+  .state > .ui-icon { color: var(--text-muted); opacity: 0; } :is(tr:hover, .state:hover, .state:focus-visible, .state[aria-expanded="true"], .state--on) > .ui-icon, tr:hover .state > .ui-icon { opacity: 1; }
+  .state:hover, .state[aria-expanded="true"] { background: var(--wash-2); }
+  .state--on { margin-left: 0; box-shadow: inset 0 0 0 1px var(--line-press); height: var(--h-md); padding-inline: 10px 8px; }
+  .late { color: var(--bad); font-weight: var(--fw-medium); } .owes { color: var(--warn); }
+  .ui-table .ui-two { font-weight: inherit; } td.is-num .ui-two { justify-items: end; }
+  .is-gone-by > td { background: var(--wash-1); }
+  .ui-table td { max-width: 0; } .ui-table td:is(.is-check, .is-tight) { max-width: none; }
+  .cut { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* the filter panel: beside its button, or from below on a phone */
+  .fpanel { width: 520px; }
+  .fpanel__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5) var(--sp-8); }
+  .fpanel fieldset { gap: 0; align-content: start; } .fpanel legend { margin-bottom: 6px; }
+  .fpanel .ui-choice { align-items: center; min-height: 32px; } .fpanel .ui-choice > input { margin: 0; } .fpanel .ui-choice > .ui-num { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); }
+  .fpanel__quick { display: flex; gap: 12px; margin-bottom: 4px; font-size: var(--fs-13); } .fpanel__quick button { min-height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .fpanel__foot { display: flex; justify-content: space-between; gap: 8px; margin: var(--sp-4) calc(var(--sp-4) * -1) calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface-float); position: sticky; bottom: calc(var(--sp-4) * -1); }
+  .fpanel[popover] { max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow-y: auto; }
+  /* one order as a page */
+  .rec__top { display: flex; align-items: center; gap: 4px; } .rec__top > .ui-small { margin-left: auto; margin-right: 4px; }
+  .rec__grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8) var(--sp-12); align-items: start; }
+  .rec__part { display: grid; gap: var(--sp-2); } .rec__part > h2, .rec__part > h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .rec__part > p { margin: 0; max-width: 68ch; text-wrap: pretty; }
+  .bill { width: 100%; border-collapse: collapse; } .bill td { padding: 9px 0; border-bottom: 1px solid var(--line); } .bill td:last-child { text-align: right; } .bill tr:last-child td { border: 0; font-weight: var(--fw-strong); }
+  .facts dd { overflow-wrap: anywhere; } .facts.ui-dl--rows > div { grid-template-columns: 92px minmax(0, 1fr); }
+  .none { margin: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .rec__grid { grid-template-columns: minmax(0, 1fr); } .ui-topbar .ui-truncate { padding-left: 4px; } }
+  @media (max-width: 640px) {
+    #body { gap: var(--sp-3); } .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .ui-toolbar .ui-btn:has(> .lbl) { width: var(--_h); padding: 0; } .ui-toolbar .ui-btn:has(> .lbl) > .ui-icon { margin: 0; } .ui-toolbar .ui-btn:has(> .lbl) > .ui-icon ~ .ui-icon { display: none; }
+    .page { gap: var(--sp-3); }
+    .ui-pagehead__actions { flex: none; } .ui-pagehead__title { flex: 1; } #order .ui-pagehead > * { flex: 0 0 100%; } #order .ui-pagehead__lead { order: 1; } #order .ui-pagehead__actions { order: 2; } #order .ui-pagehead__actions > * { flex: 1; justify-content: center; }
+    .state { height: 44px; margin-block: -9px; } .state > .ui-icon { opacity: 1; } .state--on { margin-block: 0; }
+    .ui-table--reflow tbody tr:not(:has([data-m="check"])) { grid-template-columns: 0 minmax(0, 1fr) auto; column-gap: 0; padding-inline: 2px; } tr:not(:has([data-m="check"])) > :is([data-m="title"], [data-m="meta"]) { padding-right: 14px !important; } .ui-table--reflow tbody tr { padding-inline: 2px; }
+    .ui-table td { max-width: none; } .ui-table--reflow [data-m] { min-width: 0; } .ui-table--reflow [data-m="meta-end"], .ui-table--reflow [data-m="end"] { justify-self: end; }
+    .ui-table--reflow [data-m="meta-end"] small { display: none; }
+    .ui-toolbar { flex-wrap: nowrap; } .ui-toolbar .ui-control { flex: 1; width: auto; }
+    .fpanel[popover] { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100vw; max-width: none; max-height: 88dvh; border-radius: calc(var(--r-lg) + 8px) calc(var(--r-lg) + 8px) 0 0; }
+    .fpanel[popover]::backdrop { background: rgb(10 15 17 / .44); } .fpanel .ui-choice, .fpanel__quick button { min-height: 44px; } .fpanel__foot .ui-btn { flex: 1; } .fpanel__grid { gap: var(--sp-5); }
+    .ui-chip > button { min-width: 36px; justify-content: center; } .ui-chip { height: 40px; }
+    .ui-check { flex: none; } .hint { padding-inline: 2px; }
+    .barlink { padding-block: 12px; }
+  }
+  @media (max-width: 480px) { .fpanel__grid { grid-template-columns: minmax(0, 1fr); } }
+  .slash { display: none; } @media (min-width: 861px) { .ui-control:has(input:placeholder-shown):not(:focus-within) > .slash { display: inline-flex; margin-right: -5px; } }
+  /* column widths, so nothing jumps between pages */
+  .orders { table-layout: fixed; } .w-id { width: 64px; } .w-state { width: 184px; } .w-due { width: 128px; } .w-who { width: 144px; } .w-price { width: 128px; } .w-contact { width: 19%; }
+  @media (max-width: 1100px) { .orders .w-who { width: 116px; } .orders .w-state { width: 176px; } .orders .w-due { width: 112px; } .orders .w-price { width: 112px; } .orders .w-id { width: 52px; } }
+  .hidden-note { margin: 0; }
+  /* ---- this layout ---- */
+  .ui-toolbar > .say { margin-left: var(--sp-2); } .page { max-width: 1760px; }
+  @media (min-width: 861px) { body:has(.fits) { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; } body:has(.fits) .ui-navbar { flex: none; } body:has(.fits) #list:not([hidden]) { flex: 1; min-height: 0; grid-template-rows: auto minmax(0, 1fr); padding-bottom: 0; } body:has(.fits) #body { min-height: 0; grid-template-rows: auto minmax(0, 1fr); } body:has(.fits) #rows { min-height: 0; } body:has(.fits) #order:not([hidden]) { flex: 1; overflow-y: auto; } body:has(.fits) .hidden-note { position: absolute; right: 32px; top: 132px; } }
+  /* board */
+  .board { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(216px, 1fr); gap: var(--sp-3); height: 100%; overflow-x: auto; }
+  .col { display: flex; flex-direction: column; min-height: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--bg); } .col.is-over { box-shadow: inset 0 0 0 2px var(--accent); }
+  .col__head { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; } .col__head h2 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-strong); } .col__head .ui-small { margin-left: auto; }
+  .col__list { flex: 1; min-height: 80px; overflow-y: auto; display: grid; gap: 8px; align-content: start; margin: 0; padding: 2px 8px 24px; list-style: none; }
+  .card { position: relative; display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); cursor: pointer; } .card:hover { border-color: var(--text-muted); } .card:hover .rowlink { text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; }
+  .card__top { display: flex; align-items: flex-start; gap: 4px; } .card__top > .rowlink { flex: 1; min-width: 0; overflow-wrap: anywhere; } .card__top > .state { margin: -4px -8px 0 0; padding: 0; width: 28px; justify-content: center; } .card__top > .state > .ui-icon { opacity: 1; } .card p { margin: -4px 0 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .card__foot { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-13); } .card__foot + .card__foot { margin-top: -4px; } .is-lifted { visibility: hidden; } .lift { position: fixed; z-index: 60; margin: 0; pointer-events: none; box-shadow: var(--shadow); rotate: 1.5deg; list-style: none; } .can-drag { touch-action: pan-x pan-y; user-select: none; }
+  .col__more { padding: 4px; color: var(--text-muted); font-size: var(--fs-13); }
+  .steps { display: none; }
+  /* calendar */
+  .cal { display: grid; grid-template-columns: minmax(0, 1fr) 216px; gap: var(--sp-6); height: 100%; min-height: 0; } .cal__main { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .cal__bar { display: flex; align-items: center; gap: 4px; min-height: 40px; } .cal__bar h2 { margin: 0 auto 0 0; font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .cal__days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, .6fr); } .cal__days > span { padding: 6px 8px; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  .cal__grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, .6fr); grid-auto-rows: minmax(112px, 1fr); border-top: 1px solid var(--line-press); padding-bottom: 16px; }
+  .day { min-width: 0; padding: 4px; border: solid var(--line); border-width: 0 1px 1px 0; } .day:nth-child(7n) { border-right: 0; } .day.is-past { background: var(--bg); } .day.is-over { box-shadow: inset 0 0 0 2px var(--accent); }
+  .day__n { display: flex; align-items: center; height: 24px; padding: 0 4px; color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .day.is-today .day__n b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
+  .pill { display: flex; align-items: center; gap: 6px; width: 100%; height: 24px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: none; text-align: left; font-size: var(--fs-13); cursor: pointer; } .pill:hover, .pill[aria-expanded="true"] { background: var(--wash-2); } .pill > .ui-status { gap: 6px; min-width: 0; } .pill > .ui-status::before { width: 9px; height: 9px; } .pill .cut { min-width: 0; } .pill.is-late { color: var(--bad); font-weight: var(--fw-medium); } .pill--more { color: var(--text-muted); }
+  .tray { display: flex; flex-direction: column; min-height: 0; } .tray h2 { margin: 0; min-height: 40px; display: flex; align-items: center; gap: 8px; font-size: var(--fs-14); font-weight: var(--fw-strong); } .tray p { margin: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); } .tray__list { display: grid; gap: 8px; align-content: start; overflow-y: auto; margin: 0; padding: 0 0 16px; list-style: none; } .tray.is-over .tray__list { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-md); }
+  .peek { width: 304px; } .peek h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .peek p { margin: 0; } .peek .facts > div { padding: 6px 0; } .peek__foot { display: flex; gap: 8px; } .peek .ui-cal { margin: 0 -8px; }
+  @media (max-width: 1160px) and (min-width: 861px) { .ui-toolbar .ui-control { width: 200px; } .cal { grid-template-columns: minmax(0, 1fr) 176px; gap: var(--sp-4); } }
+  @media (max-width: 1020px) { .ui-toolbar { flex-wrap: wrap; } .ui-toolbar > .say { order: 5; flex-basis: 100%; margin: 0; } }
+  @media (max-width: 860px) {
+    .ui-toolbar__end { flex-basis: 100%; margin: 0; } #as { flex: 1; } #as > button { flex: 1; }
+    .steps { display: block; position: sticky; top: 56px; z-index: 3; background: var(--surface); margin-bottom: 12px; } .board { display: block; height: auto; overflow: visible; } .col { background: none; } .col__head { display: none; } .col__list { padding: 0; overflow: visible; gap: 10px; } .card { padding: 14px; } .card__top > .state { width: 44px; margin: -12px -14px -12px 0; }
+    .cal { display: block; height: auto; } .cal__days, .cal__grid { grid-template-columns: repeat(7, minmax(0, 1fr)); } .cal__days > span { text-align: center; padding: 4px 0; } .cal__grid { grid-auto-rows: 52px; overflow: visible; padding: 0; } .day { padding: 0; border: 0; } .day.is-past { background: none; }
+    .dayb { display: grid; justify-items: center; align-content: center; gap: 1px; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--r-md); background: none; cursor: pointer; font-variant-numeric: tabular-nums; } .dayb small { min-height: 16px; font-size: 12px; line-height: 16px; color: var(--text-muted); } .dayb small.late { color: var(--bad); } .dayb.is-today > span { font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; } .dayb[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); } .dayb[aria-pressed="true"] small { color: inherit; }
+    .agenda { border-top: 1px solid var(--line-press); margin-top: 8px; padding-top: 12px; } .agenda h3 { margin: 0 0 10px; font-size: var(--fs-16); line-height: 24px; } .agenda ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; } .tray { margin-top: 24px; } .tray__list { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#orders" data-list><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--mark">A</span>Alder Office Supply</a>
+  <nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#orders" data-list aria-current="page">Orders</a><a class="ui-tab" href="#x" data-away>Products</a><a class="ui-tab" href="#x" data-away>Customers</a><a class="ui-tab" href="#x" data-away>Stock</a><a class="ui-tab" href="#x" data-away>Invoices</a></nav>
+  <div class="ui-navbar__end"><span class="ui-person"><span class="ui-avatar ui-avatar--sm ui-avatar--2">NP</span><span>Ngaire</span></span></div></header>
+<div class="ui-topbar"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-dialog="nav" aria-label="Menu"><i data-ui-icon="menu"></i></button><span class="ui-truncate">Alder Office Supply</span></div>
+<dialog class="ui-dialog ui-dialog--drawer ui-dialog--left" id="nav" aria-label="Menu"><div class="ui-dialog__body" style="padding-top:16px"><ul class="ui-nav">
+  <li><a class="ui-nav__item" href="#orders" data-list data-ui-close aria-current="page"><i data-ui-icon="list-check"></i><span>Orders</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="layers"></i><span>Products</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="users"></i><span>Customers</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="box"></i><span>Stock</span></a></li><li><a class="ui-nav__item" href="#x" data-away data-ui-close><i data-ui-icon="receipt"></i><span>Invoices</span></a></li></ul></div></dialog>
+<main class="ui-page page" id="list"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div><div class="ui-pagehead__actions"><button type="button" class="ui-btn ui-btn--primary" id="newBtn" data-ui-dialog="new">New order</button></div></header>
+  <div id="body"><div class="ui-toolbar"><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Search orders" placeholder="Customer or number" data-ui-key="/" autocomplete="off"><kbd class="ui-kbd slash" aria-hidden="true">/</kbd></div><button type="button" class="ui-btn" id="filterBtn" data-ui-popover="filters"><i data-ui-icon="filter"></i><span class="lbl">Filter</span></button><div class="say" id="say"></div><div class="ui-toolbar__end"><span class="ui-segment" role="group" aria-label="Show as" id="as"><button type="button" aria-pressed="false" data-as="table"><i data-ui-icon="table sm"></i>Table</button><button type="button" aria-pressed="false" data-as="board"><i data-ui-icon="board sm"></i>Board</button><button type="button" aria-pressed="false" data-as="calendar"><i data-ui-icon="calendar sm"></i>Calendar</button></span></div></div>
+    <p class="hidden-note ui-small ui-muted" id="hidden" hidden>Totals are hidden for your role. Rosa Quill can change that.</p>
+    <div id="rows"></div></div>
+  <div id="gate" hidden></div></main>
+<div class="ui-popover peek" id="peek" popover role="dialog" aria-label="Order"></div>
+<main class="ui-page page" id="order" hidden></main>
+<div class="ui-popover fpanel" id="filters" popover aria-label="Filters"><div class="fpanel__grid">
+  <fieldset class="ui-choices" data-group="state"><legend>State</legend><div class="fpanel__quick"><button type="button" class="ui-link" data-pick="open">Open orders</button><button type="button" class="ui-link" data-pick="any">Any state</button></div></fieldset>
+  <div class="ui-stack"><fieldset class="ui-choices" data-group="who"><legend>Assigned to</legend></fieldset></div>
+  <fieldset class="ui-choices" data-group="due"><legend>Ship by</legend></fieldset>
+  <fieldset class="ui-choices" data-group="pay"><legend>Payment</legend></fieldset></div>
+  <div class="fpanel__foot"><button class="ui-btn ui-btn--ghost" type="button" data-pick="clear">Clear</button><button class="ui-btn" type="button" data-ui-close id="fdone">Show orders</button></div></div>
+<div class="ui-menu ui-menu--sheet" id="stateMenu" popover aria-label="Change state"></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="new"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">New order</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="newForm" novalidate><div class="ui-dialog__body ui-form">
+    <div class="ui-field"><label class="ui-label" for="nCustomer">Customer</label><input class="ui-input" id="nCustomer" autocomplete="off" autofocus><p class="ui-error" id="nCustomerE" hidden><i data-ui-icon="alert sm"></i><span>Write the customer's name</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="nItems">Items</label><input class="ui-input" id="nItems" autocomplete="off"><p class="ui-error" id="nItemsE" hidden><i data-ui-icon="alert sm"></i><span>A few words are enough</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="nContact">Contact <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="nContact" autocomplete="off"></div>
+    <div class="ui-field"><label class="ui-label" for="nDue">Ship by <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="nDueBox"><input class="ui-input" id="nDue" data-min="2026-12-28" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add order</button></div></form></dialog>
+<script>
+/* ---------- The scenario: every list page in this family shows the same 1,240 orders ---------- */
+const TODAY = ui.date.today(), DAY = (n) => ui.date.iso(ui.date.addDays(TODAY, n));
+const STATES = {
+  new: { name: 'New', fill: 0, next: 'packing', does: 'Start packing', toast: 'is new again' },
+  hold: { name: 'Waiting for customer', fill: 25, next: 'packing', does: 'Customer said yes', toast: 'waits for the customer' },
+  stock: { name: 'Waiting for stock', fill: 45, next: 'packing', does: 'Stock is here', toast: 'waits for stock' },
+  packing: { name: 'Packing', fill: 70, next: 'ready', does: 'Mark packed', toast: 'is being packed' },
+  ready: { name: 'Ready to ship', fill: 100, next: 'gone', does: 'Mark shipped', toast: 'is ready to ship' },
+  gone: { name: 'Shipped', fill: 100, toast: 'was shipped' }
+};
+const OPEN = ['new', 'hold', 'stock', 'packing', 'ready'], ALL = [...OPEN, 'gone'];
+const PEOPLE = ['Tomasz Wilk', 'Ngaire Paki', 'Dele Adeyemi', 'Rosa Quill'];
+/* number | state | ship by, in days, or - | customer | city | contact | items | assigned to | total, or - | missing item | arrives in days | note | paid */
+const OPEN_ORDERS = `
+1158|stock|-14|Marigold Cafe Group|Geelong|Owen Tranter|12 cafe tables, oak|0|3420|Table bases, 12|8|Table bases are on back order. Owen knows, and would like them for the long weekend.
+1171|packing|-11|Bexley, Thornbury and Partners Architects|Melbourne|Harriet Bexley-Thornbury|4 height-adjustable desks, 2 plan cabinets|2|2760|||One cabinet arrived scratched. A new one is here on Tuesday.
+1176|hold|-10|Kestrel Dental|Hobart|Linus Obuya|Reception desk and 8 waiting room chairs|3|6840|||Quote sent. Called twice, no answer yet.
+1180|stock|-7|Second Street Bakery|Ballarat|Petra Lindqvist|6 steel shelving units|0|1985|Shelf brackets, set of 24|1
+1183|packing|-6|Tern Travel|Newcastle|Joan Sefton|3 desk lamps, 3 monitor arms|1|780
+1185|stock|-5|Bluebell Early Learning|Geelong|Marcus Achterberg|10 children's chairs, 2 low tables|2|1140|Low tables, 2|3
+1189|packing|-5|Saltbush Accounting|Adelaide|Danika Moroz|5 filing cabinets with locks|3|2290|||All five need the same key.
+1191|new|-4|Curlew Media|Canberra|Ines Varga|Office fit-out, 9 people|-|-|||Freight not quoted yet. They move in on 9 January.
+1162|ready|-3|North Quay Hotel|Fremantle|Joel Ferreira|4 lobby armchairs|0|1480
+1168|ready|-4|Pelican Print|Cairns|Beatrix Omondi|3 packing tables|1|1260||||paid
+1173|ready|0|Sula Yoga|Byron Bay|Wen Castellane|1 storage bench|2|245|||Courier comes after lunch.
+1174|ready|0|Oddfellows Books|Launceston|Fergus Adair|2 book trolleys|1|185
+1178|ready|-2|Halcyon Physiotherapy|Perth|Yusra Demirci|6 stools, 1 reception counter|0|2310
+1181|ready|0|Merganser Films|Sydney|Teague Rowntree|2 editing desks|3|640||||paid
+1187|ready|1|Little Oak Preschool|Bendigo|Sunniva Hale|1 bookcase, replacement|2|0|||Our mistake from October. No charge.|paid
+1192|packing|0|Petrel Insurance|Brisbane|Amadou Sy|5 office chairs|0|1370
+1193|packing|1|Sandpiper Real Estate|Gold Coast|Colm Whitlock|2 display cabinets|3|1095
+1195|packing|2|City Library Service|Wollongong|Rhona Mills|12 reading chairs|1|3180|||Six are packed. The other six on Tuesday.
+1197|packing|2|Fairlane Motors|Toowoomba|Mireille Obasi|4 desks|0|1720
+1199|packing|3|Kittiwake Coffee|Hobart|Dov Marchetti|14 bar stools|2|2450
+1201|packing|5|Wren and Daughter Tailors|Ballarat|Astrid Penhallow|1 cutting table|1|960
+1203|packing|7|Regional Institute for Adult Education and Training|Darwin|Imogen Sato|140 training chairs, 35 folding tables|0|28400|||Second pallet opened on 22 December. Chairs are fine, two tables are not.
+1206|packing|8|Moonlight Cinema|Sydney|Tobias Nkemelu|3 ticket counters, small|3|890
+1208|packing|10|Plover Legal|Adelaide|Leonie Strand|2 bookcases|1|430
+1190|stock|1|Cormorant Logistics|Fremantle|Isaura Beck|5 meeting chairs|2|1265|Chair bases, 5|0|Bases are at the depot. Ngaire picks them up at noon.
+1194|stock|3|Dunlin Design Studio|Melbourne|Rafferty Coombe|2 drawing tables|3|1540|Table tops, 2|2
+1196|stock|7|Zephyr Cycles|Canberra|Noor Abernethy|4 workbenches|0|1180|Vice clamps, 4|4
+1200|stock|9|Little Oak Preschool|Bendigo|Sunniva Hale|2 coat racks, 1 shoe bench|2|520|Coat hooks, 40|7
+1205|stock|14|Blue Heron Hotels|Cairns|Aldo Reyes|6 bedside tables, 3 luggage racks|1|2875|Luggage racks, 3|10
+1209|stock|-|Driftwood Restaurant|Byron Bay|Emil Sorrentino|18 dining chairs|3|3960|Seat fabric, green|-|Supplier has no date yet.
+1188|hold|2|Shearwater Clinic|Perth|Constance Adjei|3 examination stools, 2 desks|0|2140|||Quote opened on 23 December.
+1198|hold|5|Pipit Kindergarten|Newcastle|Hamish Oyelowo|8 stacking stools, 2 tables|2|1310
+1202|hold|8|Albion Street School|Brisbane|Vesna Maddox|60 classroom chairs, 30 desks|1|14900|||Two colours quoted: grey, or oak.
+1207|hold|11|Bittern Brewing|Hobart|Kofi Lindgren|4 bar tables|3|610
+1210|hold|-|Skyline Fitness|Gold Coast|Rosalind Ekberg|24 lockers|2|5250|||Waiting for the landlord as well.
+1211|new|1|Teal and Co Florists|Launceston|Bram Osterhout|1 packing table|0|380
+1212|new|2|Avocet Theatre|Geelong|Clementine Raj|Custom ticket desk|1|-
+1214|new|3|Second Street Bakery|Ballarat|Petra Lindqvist|2 display shelves|3|1420|||Send it with the shelving units if they are ready.
+1216|new|7|Snipe Security|Darwin|Anselm Dube|1 key cabinet|2|295
+1218|new|7|Heron Lane Veterinary|Bendigo|Marguerite Falk|5 waiting room chairs|0|1150
+1220|new|8|Guillemot Gallery|Sydney|Percy Holloway|2 plinths|0|380
+1223|new|9|Barnaby Farm Supplies|Toowoomba|Lena Brandt|8 warehouse racks|1|4300
+1225|new|10|Swift Couriers|Brisbane|Junia Karlsson|3 sorting shelves|-|720
+1228|new|11|Lapwing Software|Melbourne|Desmond Achebe|8 height-adjustable desks|3|5600
+1231|new|14|Volunteer Rescue Service, North Region|Cairns|Pia Lockhart|40 lockers, 10 benches|2|11800
+1235|new|16|Eider Bedding|Adelaide|Philippa Roux|4 counter units|1|2050
+1238|new|-|Turnstone Museum|Canberra|Gil Navarro|Display cases, made to size|-|-
+1240|new|21|Mallard Tax Advisers|Perth|Tamsin Okoro|2 office chairs|0|465|||Ordered by phone this morning.`;
+const OWING = `
+1121|-3|Grebe Optics|Sydney|Lachlan Bui|2 display stands|0|420
+1134|-6|Fulmar Freight|Fremantle|Edda Mansour|5 warehouse stools, 2 desks|3|1150
+1139|-7|Wagtail Pet Care|Bendigo|Rupert Salonga|1 grooming table|0|310
+1142|-10|Whimbrel Publishing|Melbourne|Oona Petrakis|3 bookcases|2|540
+1146|-12|Razorback Tyres|Darwin|Silas Moncrieff|3 tool cabinets|2|720
+1149|-14|Dabble Craft Shop|Ballarat|Thea Vandermeer|1 step ladder|1|95
+1128|-18|Goshawk Recruitment|Brisbane|Ambrose Kiely|2 meeting tables|0|890
+1112|-24|Knot Hairdressing|Hobart|Farida Holm|1 trolley|1|165
+1097|-31|Stint Coworking|Perth|Barnaby Oduya|4 desk screens|3|380
+1064|-52|Phalarope Press|Adelaide|Corinne Matsuda|2 paper cabinets|0|430`;
+const lines = (t) => t.trim().split('\n').map((l) => l.split('|').map((x) => x.trim()));
+const num = (x) => (x === '-' || x === undefined || x === '' ? null : +x);
+const ORDERS = [];
+for (const [id, state, due, customer, city, contact, items, who, price, missing, eta, note, paid] of lines(OPEN_ORDERS))
+  ORDERS.push({ id: +id, state, due: num(due) === null ? '' : DAY(+due), customer, city, contact, items, who: PEOPLE[num(who)] ?? '', price: num(price), missing, eta: num(eta) === null ? '' : DAY(+eta), note: note ?? '', paid: paid === 'paid', end: '' });
+for (const [id, ago, customer, city, contact, items, who, price] of lines(OWING))
+  ORDERS.push({ id: +id, state: 'gone', due: DAY(+ago), end: DAY(+ago), customer, city, contact, items, who: PEOPLE[+who], price: +price, missing: '', eta: '', note: 'Invoice sent. Not paid yet.', paid: false });
+/* The older ones are made from the same customers and a price list, always the same way */
+{ const taken = new Set(ORDERS.map((j) => j.id)), known = ORDERS.map(({ customer, city, contact }) => ({ customer, city, contact }));
+  const more = 'Nautilus Swim School|Gold Coast|Priyanka Sorel;Dotterel Studio|Newcastle|Magnus Eze;Urchin Seafood|Fremantle|Lorna Baptiste;Redwood Joinery|Launceston|Cyrus Lindholm;Puffin Preschool|Hobart|Nerida Fontaine;Friends of the Winifred Street Library|Geelong|Elsie Grant;Jabiru Tours|Darwin|Otis Kamara;Mudlark Pottery|Ballarat|Greta Ivanov;Peregrine Capital|Sydney|Solomon Whitby;Tidewater Hotels|Cairns|Aldo Reyes;Brolga Nursery|Toowoomba|Imelda Croft;Sprite Games|Brisbane|Hugo Lam'.split(';').map((x) => { const [customer, city, contact] = x.split('|'); return { customer, city, contact }; });
+  const goods = '1 grooming table|380;5 waiting room chairs|1260;1 storage bench|245;4 lobby armchairs|1480;1 key cabinet|295;3 bookcases|540;1 monitor arm|210;2 book trolleys|185;3 tool cabinets|720;4 desk screens|460;2 counter stools, 1 desk|890;2 display stands|430;6 office chairs|1650;2 coat racks|440;4 bar tables|610;1 filing cabinet|320;2 editing desks|780;1 cutting table|930'.split(';').map((x) => x.split('|'));
+  let seed = 7; const rnd = (n) => { seed = (seed * 16807) % 2147483647; return seed % n; };
+  const buyers = [...known, ...more]; let ago = -900;
+  for (let id = 1; ORDERS.length < 1240; id++) { if (taken.has(id)) continue; ago = Math.round(-900 + (id / 1240) * 896); const b = buyers[rnd(buyers.length)], w = goods[rnd(goods.length)], d = ui.date.addDays(TODAY, ago - (rnd(5))); while (d.getDay() === 0) d.setDate(d.getDate() - 1);
+    ORDERS.push({ id, state: 'gone', due: ui.date.iso(d), end: ui.date.iso(d), ...b, items: w[0], who: PEOPLE[rnd(4)], price: +w[1] + rnd(9) * 15, missing: '', eta: '', note: '', paid: true }); } }
+const byId = new Map(ORDERS.map((j) => [j.id, j]));
+</script>
+<script>
+/* ---------- What every layout shares: words, filters, the address, changing a order, the order's own page ---------- */
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)], esc = ui.escape, I = (n, sm = 'sm') => ui.icon(n, sm);
+const today = DAY(0), plural = (n, one = 'order', many = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`;
+const isLate = (j) => !!j.due && j.due < today && !['ready', 'gone'].includes(j.state);
+const owes = (j) => (['ready', 'gone'].includes(j.state) && !j.paid ? j.price ?? 0 : 0);
+const daysTo = (iso) => Math.round((ui.date.fromIso(iso) - TODAY) / 864e5);
+const dayText = (iso) => { const d = ui.date.fromIso(iso), n = daysTo(iso); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : Math.abs(n) < 60 ? `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${ui.date.text(d, false)}` : ui.date.text(d); };
+const dueText = (j) => (j.state === 'gone' ? dayText(j.end || j.due) : j.due ? dayText(j.due) : 'No date');
+const dueHtml = (j) => (j.state === 'gone' ? `<span class="ui-muted">${dueText(j)}</span>` : !j.due ? '<span class="ui-muted">No date</span>' : isLate(j) ? `<span class="ui-two"><span class="late">${plural(-daysTo(j.due), 'day')} late</span><small>${dayText(j.due)}</small></span>` : dayText(j.due));
+const priceHtml = (j) => (j.price === null ? '<span class="ui-muted">No total yet</span>' : owes(j) ? `<span class="ui-two"><span>${ui.money(j.price)}</span><small class="owes">Not paid</small></span>` : ui.money(j.price));
+const mark = (s, text = STATES[s].name) => `<span class="ui-status${s === 'gone' ? ' ui-status--done' : ''}" style="--_p:${STATES[s].fill}%">${text}</span>`;
+const stateBtn = (j, on = '') => `<button type="button" class="state ${on}" data-ui-menu="stateMenu" data-state-of="${j.id}" data-k="s${j.id}" aria-label="${STATES[j.state].name}. Change the state of ${esc(j.customer)}">${mark(j.state)}${I('chevron-down')}</button>`;
+const found = (t) => (S.q ? ui.mark(t, S.q) : esc(t));
+
+/* What is asked for. It also lives in the address, so Back, a reload and a sent link all show the same list. */
+const NONE = { q: '', state: [], who: [], due: '', pay: '', sort: 'due', dir: 1, page: 1 };
+let DEF = { ...NONE, state: [...OPEN] }, S = structuredClone(DEF), order = [], held = new Set(), openId = null, listY = 0, noPrices = false, SIZE = 25;
+const DUES = { late: ['Late', isLate], week: ['This week', (j) => j.state !== 'gone' && j.due >= today && j.due <= DAY(6)], later: ['After this week', (j) => j.state !== 'gone' && j.due > DAY(6)], none: ['No date', (j) => !j.due] };
+const fits = (j, f = S, skip = '') => (skip === 'q' || !f.q || ui.matches(`${j.customer} ${j.contact} ${j.id} ${j.items}`, f.q)) && (skip === 'state' || !f.state.length || f.state.includes(j.state)) && (skip === 'who' || !f.who.length || f.who.includes(j.who)) && (skip === 'due' || !f.due || DUES[f.due][1](j)) && (skip === 'pay' || !f.pay || owes(j) > 0);
+const KEYS = { id: (j) => j.id, customer: (j) => j.customer.toLowerCase(), contact: (j) => j.contact.toLowerCase(), state: (j) => ALL.indexOf(j.state), due: (j) => (j.state === 'gone' ? j.end : j.due) || null, who: (j) => j.who.toLowerCase() || null, price: (j) => j.price, owing: (j) => owes(j), eta: (j) => j.eta || null };
+/* Nothing (no date, no price) always sorts last. By date, open orders come first and shipped ones follow, latest first */
+const sorted = (list, by = S.sort, dir = S.dir) => { const k = KEYS[by]; return [...list].sort((a, b) => { if (by === 'due') { const x = a.state === 'gone', y = b.state === 'gone'; if (x !== y) return x ? 1 : -1; if (x) return b.end < a.end ? -1 : b.end > a.end ? 1 : b.id - a.id; } const x = k(a), y = k(b); return x === y ? b.id - a.id : x === null ? 1 : y === null ? -1 : (x < y ? -1 : 1) * dir; }); };
+const isOpenOnly = (s) => s.length === OPEN.length && OPEN.every((x) => s.includes(x));
+const shownOrders = () => order.map((id) => byId.get(id)).filter(Boolean);
+const fitting = () => shownOrders().filter((j) => fits(j));
+
+const App = { extra: {}, draw() {}, states: {} };
+function address(rec = openId) { const p = new URLSearchParams(), all = { ...DEF, ...App.extra }; for (const k in all) if (String(S[k]) !== String(all[k])) p.set(k, String(S[k])); if (rec) p.set('order', rec); return `#${p}`; }
+function readAddress() {
+  const p = new URLSearchParams(location.hash.slice(1)), all = { ...DEF, ...App.extra };
+  for (const k in all) { const v = p.get(k); S[k] = v === null ? structuredClone(all[k]) : Array.isArray(all[k]) ? (v ? v.split(',') : []) : typeof all[k] === 'number' ? +v : v; }
+  return +p.get('order') || null;
+}
+const remember = () => history.replaceState(history.state, '', address());
+/* Ask again: new order, first page. draw() alone keeps every row where it is. */
+let ask = function (patch = {}, keepPage) { Object.assign(S, patch); if (!keepPage && !('page' in patch)) S.page = 1; held.clear(); order = sorted(ORDERS.filter((j) => fits(j))).map((j) => j.id); remember(); draw(); };
+function draw() {
+  const key = document.activeElement?.closest?.('[data-k]')?.dataset.k;
+  if (gate()) return;
+  chips(); App.draw(); panel();
+  if (key && !document.activeElement?.closest?.('[data-k]')) $(`[data-k="${key}"]`)?.focus({ preventScroll: true });
+}
+
+/* ---- the filter panel, the chips and the count ---- */
+const GROUPS = { state: ALL.map((s) => [s, STATES[s].name]), who: [...PEOPLE.map((p) => [p, p]), ['', 'Nobody yet']], due: [['', 'Any date'], ...Object.entries(DUES).map(([k, [n]]) => [k, n])], pay: [['owing', 'Not paid yet']] };
+for (const g in GROUPS) $(`#filters [data-group="${g}"]`).insertAdjacentHTML('beforeend', GROUPS[g].map(([v, n]) => `<label class="ui-choice"><input class="${g === 'due' ? 'ui-radio' : 'ui-check'}" type="${g === 'due' ? 'radio' : 'checkbox'}" name="f-${g}" value="${v}"><span>${n}</span><span class="ui-num" data-n></span></label>`).join(''));
+function panel() {
+  for (const g in GROUPS) { const base = ORDERS.filter((j) => fits(j, S, g)); $$(`#filters [data-group="${g}"] input`).forEach((i) => {
+    i.checked = Array.isArray(S[g]) ? S[g].includes(i.value) : S[g] === i.value;
+    const n = base.filter((j) => (g === 'state' ? j.state === i.value : g === 'who' ? j.who === i.value : g === 'due' ? !i.value || DUES[i.value][1](j) : owes(j) > 0)).length; i.parentElement.querySelector('[data-n]').textContent = n.toLocaleString('en-AU'); }); }
+  $('#fdone').textContent = `Show ${plural(fitting().length)}`;
+}
+$('#filters').addEventListener('change', (e) => { const g = e.target.closest('[data-group]').dataset.group, on = $$(`[data-group="${g}"] input:checked`, $('#filters')).map((i) => i.value); ask({ [g]: Array.isArray(NONE[g]) ? on : on[0] ?? '' }); });
+const chipText = { state: (v) => (isOpenOnly(v) ? 'Open' : v.length > 2 ? `${v.length} of 6` : v.map((s) => STATES[s].name).join(' or ')), who: (v) => v.map((p) => (p ? p.split(' ')[0] : 'Nobody yet')).join(' or '), due: (v) => DUES[v][0], pay: () => 'Not paid' };
+const chipName = { state: 'State', who: 'Assigned to', due: 'Ship by', pay: 'Payment' };
+const activeGroups = () => Object.keys(chipName).filter((g) => S[g].length);
+const isNarrow = () => S.q || activeGroups().length > 0;
+function countLine() { if (App.count && !isNarrow()) return App.count(); const n = fitting().length, out = shownOrders().length - n; return `<span class="say__n" role="status"><b>${n.toLocaleString('en-AU')}</b> ${isNarrow() ? `of ${plural(ORDERS.length)}` : n === 1 ? 'order' : 'orders'}</span>${out ? `<span class="ui-small ui-muted">${out === 1 ? '1 row does not fit this list' : `${out} rows do not fit this list`} <button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-tidy data-k="tidy">Tidy up</button></span>` : ''}`; }
+function chips() { const at = $('#say'); if (!at) return;
+  at.innerHTML = countLine() + activeGroups().map((g) => `<span class="ui-chip"><button type="button" data-ui-popover="filters" data-k="chip-${g}">${chipName[g]} <b>${chipText[g](S[g])}</b></button><button type="button" data-drop-filter="${g}" aria-label="Remove filter ${chipName[g].toLowerCase()}">${I('x')}</button></span>`).join('') + (activeGroups().length > 1 ? '<button type="button" class="ui-btn ui-btn--ghost ui-btn--sm say__clear" data-pick="clear">Clear all</button>' : ''); }
+/* A search never dies quietly: what the filters hide is counted and offered */
+function elsewhere() { if (!S.q || !activeGroups().length) return ''; const all = ORDERS.filter((j) => fits(j, { ...NONE, q: S.q })).length, here = fitting().length; return all > here ? `<div class="hint"><span>${plural(all - here, here ? 'more order' : 'order', here ? 'more orders' : 'orders')} with “${esc(S.q)}” outside these filters</span><button type="button" class="ui-btn ui-btn--sm" data-pick="everywhere">Search all orders</button></div>` : ''; }
+const nothing = () => `<div class="ui-empty"><h3>${S.q ? `No order matches “${esc(S.q)}”${activeGroups().length ? ' here' : ''}` : 'No order fits these filters'}</h3><p>${S.q ? 'Customer, contact, order number and items are searched.' : 'Take one off, or start again from the open orders.'}</p>${elsewhere() || `<div class="ui-empty__actions"><button type="button" class="ui-btn" data-pick="reset">${S.q ? 'Clear the search' : 'Show open orders'}</button></div>`}</div>`;
+
+/* ---- a table, as wide as its columns allow; on a phone each row is a small card ---- */
+const COLS = {
+  id: { name: 'No.', cls: 'w-id', cell: (j) => `<td class="ui-muted">${found(String(j.id))}</td>` },
+  customer: { name: 'Customer and items', cls: 'w-customer', cell: (j) => `<td data-m="title"><span class="ui-two"><a class="rowlink" href="${address(j.id)}" data-open="${j.id}" data-k="r${j.id}">${found(j.customer)}</a><small>${found(j.items)}</small></span></td>` },
+  contact: { name: 'Contact', cls: 'w-contact', cell: (j) => `<td data-m="meta"><span class="cut">${found(j.contact)}</span></td>` },
+  state: { name: 'State', cls: 'w-state', cell: (j) => `<td data-m="status">${stateBtn(j)}</td>` },
+  due: { name: 'Ship by', cls: 'w-due', cell: (j) => `<td data-m="meta-end">${dueHtml(j)}</td>` },
+  who: { name: 'Assigned to', cls: 'w-who', cell: (j) => `<td data-m="status-end">${j.who ? `<span class="cut">${j.who}</span>` : '<span class="ui-muted">Nobody yet</span>'}</td>` },
+  price: { name: 'Total', num: true, cls: 'w-price', cell: (j) => `<td class="is-num" data-m="end">${priceHtml(j)}</td>` },
+  owing: { name: 'Owing', num: true, cls: 'w-price', cell: (j) => `<td class="is-num">${owes(j) ? ui.money(owes(j)) : '<span class="ui-muted">–</span>'}</td>` },
+  missing: { name: 'Missing item', cls: 'w-contact', cell: (j) => `<td data-m="status-end"><span class="cut">${j.missing || '<span class="ui-muted">None</span>'}</span></td>`, plain: true },
+  eta: { name: 'Arrives', cls: 'w-due', cell: (j) => `<td>${j.eta ? dayText(j.eta) : `<span class="ui-muted">${j.missing ? 'Not known' : ''}</span>`}</td>` }
+};
+/* Between a phone and a desk the least needed columns go first, so that the name never gets cut to nothing */
+const tight = matchMedia('(min-width: 641px) and (max-width: 1000px)'), visible = (cols) => cols.filter((c) => !(noPrices && ['price', 'owing'].includes(c)) && !(tight.matches && ['id', 'who', cols.includes('owing') ? 'contact' : ''].includes(c)));
+tight.addEventListener('change', () => { if (!$('#list').hidden) draw(); });
+const pageOrders = () => shownOrders().slice((S.page - 1) * SIZE, S.page * SIZE);
+function table(list, cols, { picked, current, group } = {}) {
+  cols = visible(cols);
+  const sort = (c) => (COLS[c].plain ? `<th scope="col"${COLS[c].cls ? ` class="${COLS[c].cls}"` : ''}>${COLS[c].name}</th>` : `<th scope="col" class="${COLS[c].num ? 'is-num ' : ''}${COLS[c].cls}" aria-sort="${S.sort === c ? (S.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="ui-sort" data-sort="${c}" data-k="h-${c}">${COLS[c].name}${ui.icon('arrow-down')}</button></th>`);
+  const all = picked && list.length && list.every((j) => picked.has(j.id));
+  return `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow ui-table--sticky orders"><caption class="ui-sr">Orders</caption><thead><tr>${picked ? `<th class="is-check"><input class="ui-check" type="checkbox" data-all data-k="all" aria-label="Select this page"${all ? ' checked' : ''}></th>` : ''}${cols.map(sort).join('')}</tr></thead><tbody>${list.map((j) => `<tr data-row="${j.id}"${picked?.has(j.id) || current === j.id ? ' aria-selected="true"' : ''}>${picked ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-check="${j.id}" data-k="c${j.id}" aria-label="Select ${esc(j.customer)}, ${j.id}"${picked.has(j.id) ? ' checked' : ''}></td>` : ''}${cols.map((c) => COLS[c].cell(j)).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function pager() { const n = order.length, last = Math.ceil(n / SIZE); if (n <= SIZE) return ''; const near = [...new Set([1, S.page - 1, S.page, S.page + 1, last])].filter((p) => p > 0 && p <= last), a = (S.page - 1) * SIZE + 1;
+  return `<div class="foot"><span class="ui-num">${a.toLocaleString('en-AU')} to ${Math.min(n, a + SIZE - 1).toLocaleString('en-AU')} of ${n.toLocaleString('en-AU')}</span><nav class="ui-pages" aria-label="Pages"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-page="${S.page - 1}" data-k="p-back" aria-label="Page before"${S.page === 1 ? ' disabled' : ''}>${ui.icon('chevron-left')}</button><ul class="ui-pages__list">${near.map((p, i) => `${i && p - near[i - 1] > 1 ? '<li class="ui-pages__gap">…</li>' : ''}<li><button type="button" class="ui-btn ui-btn--ghost" data-page="${p}" data-k="p${p}" aria-label="Page ${p}"${p === S.page ? ' aria-current="page"' : ''}>${p}</button></li>`).join('')}</ul><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-page="${S.page + 1}" data-k="p-next" aria-label="Next page"${S.page === last ? ' disabled' : ''}>${ui.icon('chevron-right')}</button></nav></div>`; }
+
+/* ---- changing orders: at once, with a way back. The row stays where it is until the list is asked again. ---- */
+const wait = (fn) => setTimeout(fn, 30);
+function change(ids, patch, text) {
+  const was = ids.map((id) => ({ id, ...structuredClone(byId.get(id)) })); ids.forEach((id) => { const p = typeof patch === 'function' ? patch(byId.get(id)) : patch; Object.assign(byId.get(id), p); held.add(id); });
+  App.changed?.(ids, was); draw();
+  const undo = () => { was.forEach((w) => Object.assign(byId.get(w.id), w)); App.undone?.(ids); draw(); ui.say('Put back'); };
+  if (!App.answer?.(ids, was, text, undo)) ui.toast(text, { action: 'Undo', onAction: undo });
+}
+const moveTo = (id, s) => { const j = byId.get(id); if (j.state === s) return; change([id], { state: s, end: s === 'gone' ? today : '' }, `${j.customer} ${STATES[s].toast}`); };
+let menuFor = null;
+for (const type of ['click', 'keydown']) document.addEventListener(type, (e) => { const b = e.target.closest?.('[data-state-of]'); if (!b) return; menuFor = +b.dataset.stateOf; $('#stateMenu').innerHTML = `<div class="ui-menu__label">${esc(byId.get(menuFor).customer)}</div>${ALL.map((s) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${byId.get(menuFor).state === s}" data-to="${s}">${ui.icon('check')}<span>${STATES[s].name}</span></button>`).join('')}`; }, true);
+
+/* ---- one order, as the page it opens and as the pane beside the list ---- */
+function history_(j) {
+  const gone = j.state === 'gone', at = ALL.indexOf(j.state), out = [], first = gone ? daysTo(j.end) - 12 : -Math.max(0, Math.round((1240 - j.id) / 82 * 26));
+  const d = (n) => { const x = ui.date.addDays(TODAY, Math.min(first + n, gone ? daysTo(j.end) : 0)); if (x.getDay() === 0) x.setDate(x.getDate() - 1); return dayText(ui.date.iso(x)); };
+  out.push(['is-done', 'Order placed', d(0)]); if (j.price > 1000 && at > 0) out.push([j.state === 'hold' ? 'is-now' : 'is-done', 'Quote sent to the customer', d(2)]);
+  if (j.missing) out.push([j.state === 'stock' ? 'is-now' : 'is-done', `Ordered from the supplier: ${j.missing}`, d(4)]);
+  if (at >= 3) out.push([j.state === 'packing' ? 'is-now' : 'is-done', `${j.who || 'Nobody yet'} started packing`, d(6)]); if (at >= 4) out.push([j.state === 'ready' ? 'is-now' : 'is-done', 'Packed, customer told by email', gone ? d(10) : dayText(DAY(-2))]); if (gone) out.push(['is-done', 'Shipped', dayText(j.end)]);
+  return `<ol class="ui-timeline">${out.reverse().map(([c, t, w]) => `<li class="${c}"><span>${esc(t)}</span><time>${w}</time></li>`).join('')}</ol>`;
+}
+function bill(j) { if (noPrices) return '<p class="none">Totals are hidden for your role.</p>'; if (j.price === null) return '<p class="none">No total yet. The freight has to be quoted first.</p>'; const freight = Math.min(j.price, Math.max(15, Math.round(j.price * .05 / 5) * 5));
+  return `<table class="bill"><tbody>${j.price ? `<tr><td>Items</td><td class="ui-num">${ui.money(j.price - freight)}</td></tr><tr><td>Freight</td><td class="ui-num">${ui.money(freight)}</td></tr>` : ''}<tr><td>Total${owes(j) ? ', <span class="owes">not paid</span>' : j.paid ? ', paid' : ''}</td><td class="ui-num">${ui.money(j.price)}</td></tr></tbody></table>`; }
+const facts = (j) => `<dl class="ui-dl ui-dl--rows facts"><div><dt>Ship by</dt><dd>${j.state !== 'gone' && isLate(j) ? `<span class="late">${plural(-daysTo(j.due), 'day')} late</span>, ${dayText(j.due)}` : dueText(j)}</dd></div><div><dt>Contact</dt><dd>${esc(j.contact) || '<span class="ui-muted">Not given</span>'}</dd></div><div><dt>Ships to</dt><dd>${esc(j.city) || '<span class="ui-muted">Not given</span>'}</dd></div><div><dt>Assigned to</dt><dd>${j.who || '<span class="ui-muted">Nobody yet</span>'}</dd></div>${j.missing && j.state === 'stock' ? `<div><dt>Missing item</dt><dd>${esc(j.missing)}, ${j.eta ? `arrives ${dayText(j.eta).replace('To', 'to')}` : 'no date yet'}</dd></div>` : ''}</dl>`;
+const noteHtml = (j) => (j.note ? `<p>${esc(j.note)}</p>` : '<p class="none">Nothing written down.</p>');
+const nextStep = (j) => ({ new: 'Start packing', hold: 'Customer said yes', stock: 'Stock is here', packing: 'Mark packed', ready: 'Mark shipped' }[j.state]);
+function orderPage(id) {
+  const j = byId.get(id), at = $('#order'), i = order.indexOf(id);
+  if (!j) { at.innerHTML = `<div class="rec__top"><a class="ui-btn ui-btn--ghost" href="#orders" data-back>${ui.icon('arrow-left')}Orders</a></div><div class="ui-empty"><h3>${App.gone?.(id) ? `${esc(App.gone(id).customer)} was deleted` : `There is no order ${id}`}</h3><p>${App.gone?.(id) ? `${App.gone(id).who} deleted order ${id} ${App.gone(id).when}.` : 'It may have been deleted, or the number has a slip in it.'}</p></div>`; return; }
+  at.innerHTML = `<div class="rec__top"><a class="ui-btn ui-btn--ghost" href="#orders" data-back data-k="back" style="margin-left:-12px">${ui.icon('arrow-left')}Orders</a>${i >= 0 ? `<span class="ui-small ui-muted ui-num">${i + 1} of ${order.length}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-step="-1" data-k="up" aria-label="Order before"${i ? '' : ' disabled'}>${ui.icon('chevron-up')}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-step="1" data-k="down" aria-label="Next order"${i < order.length - 1 ? '' : ' disabled'}>${ui.icon('chevron-down')}</button>` : ''}</div>
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" style="outline:0">${esc(j.customer)}</h1></div><div class="ui-pagehead__actions">${stateBtn(j, 'state--on')}${nextStep(j) ? `<button type="button" class="ui-btn ui-btn--primary" data-next="${j.id}" data-k="next">${nextStep(j)}</button>` : ''}</div><p class="ui-pagehead__lead">Order ${j.id}. ${esc(j.items)}</p></header>
+  <div class="rec__grid"><div class="ui-stack ui-stack--lg"><section class="rec__part"><h2>Note</h2>${noteHtml(j)}</section><section class="rec__part"><h2>What it costs</h2>${bill(j)}</section><section class="rec__part"><h2>So far</h2>${history_(j)}</section></div><section class="rec__part"><h2>Facts</h2>${facts(j)}</section></div>`;
+}
+function showOrder(id, focus = true) { openId = id; $('#list').hidden = true; $('#order').hidden = false; orderPage(id); scrollTo(0, 0); if (focus) $('#order h1')?.focus({ preventScroll: true }); }
+const scroller = () => App.scroller?.() ?? document.scrollingElement;
+function openOrder(id) { if (App.open?.(id)) return; fullOrder(id); }
+function fullOrder(id) { listY = scroller().scrollTop; history.pushState({ from: 'list', y: listY }, '', address(id)); showOrder(id); }
+function showList(y = listY) { const last = openId; openId = null; $('#order').hidden = true; $('#list').hidden = false; draw(); scroller().scrollTop = y; if (last) $(`[data-k="r${last}"]`)?.focus({ preventScroll: true }); }
+const goBack = () => { if (history.state?.from === 'list') history.back(); else { openId = null; history.replaceState(null, '', address(null)); showList(0); } };
+addEventListener('popstate', () => { App.before?.(); const rec = readAddress(); if (rec) return showOrder(rec); if ($('#order').hidden) return ask({}, true); showList(); });
+
+/* ---- nothing yet, nothing you may see, nothing came ---- */
+let load = '';
+function gate() {
+  const at = $('#gate'), first = ORDERS.length === 0, on = load || (first ? 'first' : ''); $('#body').hidden = !!on; at.hidden = !on; $('#newBtn').hidden = !!on; if (!on) return false;
+  const html = { first: `<div class="ui-empty">${ui.art('box')}<h3>No orders yet</h3><p>Every order gets a line here, from the first phone call to the day it leaves.</p><div class="ui-empty__actions"><button type="button" class="ui-btn ui-btn--primary" data-ui-dialog="new">Add the first order</button></div></div>`,
+    access: `<div class="ui-empty">${ui.icon('lock')}<h3>You cannot see orders yet</h3><p>Rosa Quill looks after this account and can let you in.</p><div class="ui-empty__actions"><button type="button" class="ui-btn" data-ask-access>Ask Rosa for access</button></div></div>`,
+    failed: `<div class="ui-alert ui-alert--bad" role="alert">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The orders did not load</p><p>The connection dropped. Nothing has been lost.</p></div><button type="button" class="ui-btn ui-btn--sm" data-retry>Try again</button></div>`,
+    loading: `<div aria-busy="true" aria-label="Loading orders">${Array.from({ length: 8 }, (_, i) => `<div class="ui-row" style="height:52px;gap:24px;border-bottom:1px solid var(--line)"><span class="ui-skel" style="flex:3;max-width:${240 - (i % 3) * 40}px"></span><span class="ui-skel" style="flex:2;max-width:160px"></span><span class="ui-skel" style="flex:1;max-width:80px;margin-left:auto"></span></div>`).join('')}</div>` }[on];
+  if (at.dataset.on !== on) { at.dataset.on = on; at.innerHTML = html; } return true;
+}
+
+/* ---- one listener for everything pressed ---- */
+document.addEventListener('click', (e) => {
+  const t = (s) => e.target.closest(s); let b;
+  if ((b = t('[data-open]'))) { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); return openOrder(+b.dataset.open); }
+  if ((b = t('[data-back]'))) { e.preventDefault(); return goBack(); }
+  if ((b = t('[data-list]'))) { e.preventDefault(); if (openId) goBack(); return; }
+  if ((b = t('[data-away]'))) { e.preventDefault(); return void ui.toast(`${b.textContent.trim()} is another page. This demo has Orders only.`, { kind: 'info' }); }
+  if ((b = t('[data-to]'))) return wait(() => { const id = menuFor; moveTo(id, b.dataset.to); if (openId === id) orderPage(id); if (!document.activeElement?.closest('[data-k]')) ($(`#list:not([hidden]) [data-k="s${id}"], #order:not([hidden]) [data-k="s${id}"]`))?.focus({ preventScroll: true }); });
+  if ((b = t('[data-next]'))) { const j = byId.get(+b.dataset.next); moveTo(j.id, STATES[j.state].next); if (openId === j.id) { orderPage(j.id); ($('#order [data-k="next"]') ?? $('#order h1')).focus(); } return; }
+  if ((b = t('[data-step]'))) { const id = order[order.indexOf(openId) + +b.dataset.step]; if (id) { history.replaceState(history.state, '', address(id)); showOrder(id, false); const again = $(`#order [data-step="${b.dataset.step}"]`); (again.disabled ? $('#order h1') : again).focus({ preventScroll: true }); ui.say(byId.get(id).customer); } return; }
+  if ((b = t('[data-sort]'))) { const s = b.dataset.sort; return ask({ sort: s, dir: S.sort === s ? -S.dir : ['price', 'owing', 'id'].includes(s) ? -1 : 1 }); }
+  if ((b = t('[data-page]'))) { ask({ page: +b.dataset.page }, true); ($('#say') ?? $('#rows')).scrollIntoView({ block: 'nearest' }); return; }
+  if ((b = t('[data-drop-filter]'))) { ask({ [b.dataset.dropFilter]: Array.isArray(NONE[b.dataset.dropFilter]) ? [] : '' }); return $('#filterBtn')?.focus(); }
+  if (t('[data-tidy]')) { ask({}, true); return ui.say('Rows that no longer fit are gone'); }
+  if (t('[data-retry]')) { load = 'loading'; draw(); return setTimeout(() => { load = ''; draw(); ui.say('Orders loaded'); }, 900); }
+  if ((b = t('[data-ask-access]'))) { b.disabled = true; b.textContent = 'Asked just now'; return ui.say('Rosa has been asked'); }
+  if ((b = t('[data-pick]'))) { const p = b.dataset.pick, q = $('#q'); if (p === 'open') return ask({ state: [...OPEN] }); if (p === 'any') return ask({ state: [] }); if (p === 'reset') { q.value = ''; const had = S.q; ask(had ? { q: '' } : { ...structuredClone(DEF) }); return q.focus(); } ask({ state: [], who: [], due: '', pay: '' }); if (!b.isConnected) q?.focus({ preventScroll: true }); return; }
+  if ((b = t('tr[data-row]')) && !t('button, a, input, label') && !String(getSelection())) return openOrder(+b.dataset.row);
+});
+{ let timer; const q = $('#q'); q?.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => ask({ q: q.value.trim() }), 120); });
+  q?.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { e.preventDefault(); q.value = ''; ask({ q: '' }); } }); }
+/* New order: goes on top of what is on screen, wherever the filters would put it */
+$('#newForm').addEventListener('submit', (e) => {
+  e.preventDefault(); const v = (id) => $(id).value.trim(); let bad = null;
+  for (const id of ['#nItems', '#nCustomer']) { const miss = !v(id); $(id).setAttribute('aria-invalid', miss); $(id).setAttribute('aria-describedby', `${id.slice(1)}E`); $(`${id}E`).hidden = !miss; if (miss) bad = $(id); }
+  if (bad) return bad.focus();
+  const id = Math.max(1240, ...ORDERS.map((j) => j.id)) + 1, j = { id, state: 'new', due: $('#nDueBox').uiValue || '', customer: v('#nCustomer'), city: '', contact: v('#nContact'), items: v('#nItems'), who: '', price: null, missing: '', eta: '', note: '', paid: false, end: '' };
+  ORDERS.unshift(j); byId.set(id, j); order.unshift(id); if (fits(j)) held.add(id); ui.close('new'); e.target.reset(); S.page = 1; App.added?.(j); draw(); scroller().scrollTop = 0; ui.toast(`Order ${id} added for ${j.customer}`, { action: 'Open it', onAction: () => openOrder(id) });
+  wait(() => $(`[data-k="r${id}"]`)?.focus({ preventScroll: true }));
+});
+/* Start: from the address, or from a demo state */
+function start() {
+  const st = ui.state, fresh = !location.hash; App.before?.(); const rec = readAddress();
+  if (st === 'first-use') { ORDERS.length = 0; byId.clear(); } if (st === 'no-access') load = 'access'; if (st === 'load-failed') load = 'failed'; if (st === 'no-prices') { noPrices = true; $('#hidden')?.removeAttribute('hidden'); }
+  if (st === 'no-match' && fresh) S.q = 'wanderlust'; if (fresh) App.states[st]?.();
+  if ($('#q')) $('#q').value = S.q; ask({}, true); if (rec) showOrder(rec, false); App.started?.(rec);
+}
+document.addEventListener('DOMContentLoaded', start);
+</script>
+<script>
+/* ---------- This layout ---------- */
+/* One question, three shapes. Search, filters and the count belong to the page; only the body changes. */
+App.extra = { as: 'board', week: -2, step: 'new', day: today }; Object.assign(S, structuredClone(App.extra));
+const small = matchMedia('(max-width: 860px)'), FULL = ['id', 'customer', 'contact', 'state', 'due', 'who', 'price'], BATCH = 20;
+const dueShort = (j) => (j.state === 'gone' ? `<span class="ui-muted">${dueText(j)}</span>` : isLate(j) ? `<span class="late">${plural(-daysTo(j.due), 'day')} late</span>` : j.due ? dayText(j.due) : '<span class="ui-muted">No date</span>');
+const card = (j, tag = 'li') => `<${tag} class="card${small.matches ? '' : ' can-drag'}" data-card="${j.id}"><div class="card__top"><a class="rowlink" href="${address(j.id)}" data-open="${j.id}" data-k="r${j.id}" draggable="false">${found(j.customer)}</a><button type="button" class="state" data-ui-menu="stateMenu" data-ui-align="end" data-state-of="${j.id}" data-k="s${j.id}" aria-label="Move ${esc(j.customer)}. Now ${STATES[j.state].name.toLowerCase()}">${I('more')}</button></div><p>${found(j.items)}</p><div class="card__foot"><span class="ui-muted cut">${j.who ? j.who : 'Nobody yet'}</span>${owes(j) && !noPrices ? '<span class="owes">Not paid</span>' : ''}</div><div class="card__foot"><span>${dueShort(j)}</span>${noPrices ? '' : `<span class="ui-num">${j.price === null ? '<span class="ui-muted">No total yet</span>' : ui.money(j.price)}</span>`}</div></${tag}>`;
+function board(list) {
+  const cols = (S.state.length ? ALL.filter((s) => S.state.includes(s) || list.some((j) => j.state === s)) : ALL); if (!cols.includes(S.step)) S.step = cols[0];
+  const by = (s) => { const l = list.filter((j) => j.state === s); return s === 'gone' ? sorted(l, 'due', -1) : sorted(l, 'due', 1); }, use = small.matches ? [S.step] : cols;
+  return `<div class="steps"><div class="ui-tabs" role="tablist" aria-label="State">${cols.map((s) => `<button type="button" class="ui-tab" role="tab" data-value="${s}" data-k="t-${s}" aria-selected="${s === S.step}">${STATES[s].name} <span class="ui-tab__n">${by(s).length.toLocaleString('en-AU')}</span></button>`).join('')}</div></div><div class="board fits">${use.map((s) => { const l = by(s), late = l.filter(isLate).length, shown = l.slice(0, s === 'gone' ? 10 : BATCH); return `<section class="col" data-drop="${s}" aria-label="${STATES[s].name}"><div class="col__head"><h2>${STATES[s].name}</h2><span class="ui-muted ui-num">${l.length.toLocaleString('en-AU')}</span>${late ? `<span class="ui-small late">${late} late</span>` : ''}</div><ul class="col__list">${shown.map((j) => card(j)).join('')}${!l.length ? `<li class="col__more">None</li>` : ''}${l.length > shown.length ? `<li class="col__more">${(l.length - shown.length).toLocaleString('en-AU')} more. <button type="button" class="ui-btn ui-btn--link ui-btn--sm" data-as-state="${s}">See them in the table</button></li>` : ''}</ul></section>`; }).join('')}</div>`;
+}
+const monday = () => { const d = ui.date.addDays(TODAY, -((TODAY.getDay() + 6) % 7)); return ui.date.addDays(d, S.week * 7); };
+const WEEKS = 5, when = (j) => (j.state === 'gone' ? j.end : j.due);
+const pill = (j) => `<button type="button" class="pill can-drag${isLate(j) ? ' is-late' : ''}" data-card="${j.id}" data-peek="${j.id}" data-k="r${j.id}" aria-haspopup="dialog" aria-label="${esc(j.customer)}, ${STATES[j.state].name.toLowerCase()}${isLate(j) ? ', late' : ''}">${mark(j.state, `<span class="cut">${found(j.customer)}</span>`)}</button>`;
+function calendar(list) {
+  const from = monday(), days = Array.from({ length: WEEKS * 7 }, (_, i) => ui.date.addDays(from, i)), a = ui.date.iso(days[0]), z = ui.date.iso(days.at(-1)), on = (iso) => sorted(list.filter((j) => when(j) === iso), 'customer', 1);
+  const none = list.filter((j) => !when(j)), before = list.filter((j) => when(j) && when(j) < a).length, after = list.filter((j) => when(j) > z).length, y = (d) => (days[0].getFullYear() !== days.at(-1).getFullYear() || d.getFullYear() !== TODAY.getFullYear() ? ui.date.text(d) : ui.date.text(d, false));
+  const bar = `<div class="cal__bar"><h2>${y(days[0])} to ${y(days.at(-1))}</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-weeks="0" data-k="w0"${S.week === -2 ? ' disabled' : ''}>Today</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-weeks="-4" data-k="w-" aria-label="Four weeks earlier${before ? `, ${plural(before)} there` : ''}">${ui.icon('chevron-left')}${before ? `<span class="ui-num ui-muted">${before.toLocaleString('en-AU')}</span>` : ''}</button><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-weeks="4" data-k="w+" aria-label="Four weeks later${after ? `, ${plural(after)} there` : ''}">${after ? `<span class="ui-num ui-muted">${after.toLocaleString('en-AU')}</span>` : ''}${ui.icon('chevron-right')}</button></div>`;
+  const label = (d, i) => (i === 0 || d.getDate() === 1 ? ui.date.text(d, false) : d.getDate()), names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  if (small.matches && (S.day < a || S.day > z)) S.day = a;
+  const cells = days.map((d, i) => { const iso = ui.date.iso(d), l = on(iso), late = l.some(isLate), cls = `day${iso < today ? ' is-past' : ''}${iso === today ? ' is-today' : ''}`;
+    if (small.matches) return `<div class="${cls}"><button type="button" class="dayb${iso === today ? ' is-today' : ''}" data-day="${iso}" data-k="d${iso}" aria-pressed="${iso === S.day}" aria-label="${names[i % 7]} ${ui.date.text(d, false)}, ${plural(l.length)}${late ? ', late' : ''}"><span>${d.getDate()}</span><small class="${late ? 'late' : ''}">${l.length || ''}</small></button></div>`;
+    const cap = l.length > 3 ? 2 : 3; return `<section class="${cls}" data-drop="${iso}" aria-label="${names[i % 7]} ${ui.date.text(d, false)}"><div class="day__n"><b style="font-weight:inherit">${label(d, i)}</b></div>${l.slice(0, cap).map(pill).join('')}${l.length > cap ? `<button type="button" class="pill pill--more" data-more-day="${iso}" data-k="m${iso}" aria-haspopup="dialog">${l.length - cap} more</button>` : ''}</section>`; }).join('');
+  const tray = `<section class="tray" data-drop="none" aria-label="No date"><h2>No date <span class="ui-muted ui-num" style="font-weight:400">${none.length}</span></h2>${none.length ? `<p>${small.matches ? 'Open one to give it a day.' : 'Drag one to a day.'}</p>` : '<p>Every order here has a day.</p>'}<ul class="tray__list">${none.slice(0, 30).map((j) => (small.matches ? card(j) : `<li>${pill(j).replace('class="pill', 'style="height:36px;border:1px solid var(--line-press);border-radius:var(--r-md);background:var(--surface);padding-inline:10px" class="pill')}</li>`)).join('')}</ul></section>`;
+  const picked = on(S.day), agenda = small.matches ? `<section class="agenda"><h3>${dayText(S.day)}</h3>${picked.length ? `<ul>${picked.map((j) => card(j)).join('')}</ul>` : '<p class="none">Nothing is due this day.</p>'}</section>` : '';
+  return `<div class="cal fits"><div class="cal__main">${bar}<div class="cal__days" aria-hidden="true">${names.map((n) => `<span>${small.matches ? n[0] : n}</span>`).join('')}</div><div class="cal__grid">${cells}</div>${agenda}</div>${tray}</div>`;
+}
+App.draw = () => {
+  $$('#as [data-as]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.as === S.as)); const list = shownOrders(), keep = $$('.col__list').map((c) => c.scrollTop), kx = $('.board')?.scrollLeft, tx = $('.steps .ui-tabs')?.scrollLeft;
+  $('#rows').innerHTML = !list.length ? nothing() : S.as === 'table' ? `${table(pageOrders(), FULL)}<div style="margin-top:12px">${pager()}</div>${elsewhere()}` : (S.as === 'board' ? board(list) : calendar(list)) + (small.matches ? elsewhere() : '');
+  if (list.length && S.as !== 'table' && !small.matches && elsewhere()) $('#rows').insertAdjacentHTML('afterbegin', elsewhere());
+  $$('.col__list').forEach((c, i) => { c.scrollTop = keep[i] ?? 0; }); if (kx) $('.board') && ($('.board').scrollLeft = kx); const t = $('.steps .ui-tabs'); if (t) { t.scrollLeft = tx ?? 0; }
+};
+small.addEventListener('change', () => draw());
+$('#as').addEventListener('click', (e) => { const b = e.target.closest('[data-as]'); if (b && S.as !== b.dataset.as) { S.as = b.dataset.as; ask({}); scrollTo(0, 0); ui.say(`Shown as ${S.as}`); } });
+$('#rows').addEventListener('ui:change', (e) => { if (e.target.closest('.steps')) { S.step = e.detail.value; remember(); setTimeout(() => { draw(); const t = $(`[data-k="t-${S.step}"]`); t?.scrollIntoView({ block: 'nearest', inline: 'center' }); if (document.activeElement === document.body) t?.focus({ preventScroll: true }); }); } });
+/* A pill opens a small card first: who, how much, and another day */
+function peek(id, by) {
+  const j = byId.get(id), el = $('#peek'); el.setAttribute('aria-label', j.customer);
+  el.innerHTML = `<div class="ui-stack ui-stack--sm"><div><h3>${esc(j.customer)}</h3><p class="ui-muted">${esc(j.items)}</p></div><dl class="ui-dl ui-dl--rows facts"><div><dt>State</dt><dd>${mark(j.state)}</dd></div><div><dt>${j.state === 'gone' ? 'Shipped' : 'Ship by'}</dt><dd>${dueShort(j)}</dd></div><div><dt>Contact</dt><dd>${esc(j.contact)}</dd></div><div><dt>Assigned to</dt><dd>${j.who || 'Nobody yet'}</dd></div></dl><div id="peekCal" hidden></div><div class="peek__foot"><button type="button" class="ui-btn" data-open="${id}" autofocus>Open order</button>${j.state === 'gone' ? '' : `<button type="button" class="ui-btn" data-new-day="${id}">${j.due ? 'Change date' : 'Give it a date'}</button>`}</div></div>`;
+  ui.show(el, by); by.setAttribute('aria-expanded', true); $('[autofocus]', el).focus({ focusVisible: false });
+  el.addEventListener('toggle', (e) => { if (e.newState === 'closed') { by.setAttribute('aria-expanded', false); if (document.activeElement === document.body) ($(`#rows [data-k="r${id}"]`) ?? by).focus({ preventScroll: true }); } }, { once: false });
+}
+const setDay = (id, iso) => { const j = byId.get(id); if (j.due === iso) return; change([id], { due: iso }, iso ? `${j.customer} ships by ${dayText(iso).replace(/^To/, 'to')}` : `${j.customer} has no date now`); };
+document.addEventListener('click', (e) => { let b; if (justDragged) return;
+  if ((b = e.target.closest('[data-peek]'))) return peek(+b.dataset.peek, b);
+  if ((b = e.target.closest('[data-more-day]'))) { const el = $('#peek'), iso = b.dataset.moreDay; el.setAttribute('aria-label', dayText(iso)); el.innerHTML = `<div class="ui-stack ui-stack--sm"><h3>${dayText(iso)}</h3><div>${sorted(shownOrders().filter((j) => when(j) === iso), 'customer', 1).map((j) => `<button type="button" class="pill${isLate(j) ? ' is-late' : ''}" style="height:32px" data-open="${j.id}">${mark(j.state, `<span class="cut">${esc(j.customer)}</span>`)}</button>`).join('')}</div></div>`; ui.show(el, b); $('button', el).focus(); return; }
+  if ((b = e.target.closest('[data-new-day]'))) { const id = +b.dataset.newDay, c = $('#peekCal'); if (!c.hidden) return; c.hidden = false; c.innerHTML = `<div class="ui-cal" data-ui-calendar data-value="${byId.get(id).due}" data-min="${today}"></div>`; b.hidden = true; c.addEventListener('ui:change', (x) => { ui.hide($('#peek')); setDay(id, x.detail.value); $(`#rows [data-k="r${id}"]`)?.focus({ preventScroll: true }); }); setTimeout(() => { ui.place($('#peek'), $(`#rows [data-k="r${id}"]`)); $('.ui-cal__day[tabindex="0"]', c)?.focus(); }); return; }
+  if ((b = e.target.closest('[data-weeks]'))) { const n = +b.dataset.weeks; S.week = n ? S.week + n : -2; if (!n) S.day = today; remember(); return draw(); }
+  if ((b = e.target.closest('[data-day]')) && b.classList.contains('dayb')) { S.day = b.dataset.day; remember(); draw(); return ui.say(b.getAttribute('aria-label')); }
+  if ((b = e.target.closest('[data-as-state]'))) { S.as = 'table'; return ask({ state: [b.dataset.asState], sort: 'due', dir: b.dataset.asState === 'gone' ? -1 : 1 }); }
+  if ((b = e.target.closest('.card')) && !e.target.closest('a, button')) return openOrder(+b.dataset.card);
+  if (e.target.closest('#peek [data-open]')) ui.hide($('#peek'));
+});
+/* Dragging with a mouse. The menu on the card and the date in the small card do the same without one. */
+let justDragged = false;
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('.can-drag'); if (!el || e.button || e.pointerType === 'touch' || e.target.closest('.state')) return;
+  const id = +el.dataset.card, box = el.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY; let ghost = null, over = null;
+  const aim = (x, y) => { const t = document.elementFromPoint(x, y)?.closest('[data-drop]') ?? null; if (t !== over) { over?.classList.remove('is-over'); over = t; over?.classList.add('is-over'); } };
+  const move = (m) => { if (!ghost) { if (Math.hypot(m.clientX - x0, m.clientY - y0) < 6) return; ui.hide($('#peek')); ghost = el.cloneNode(true); ghost.classList.add('lift'); ghost.removeAttribute('data-k'); ghost.style.width = `${box.width}px`; ghost.style.background = 'var(--surface-float)'; document.body.append(ghost); el.classList.add('is-lifted'); document.body.style.cursor = 'grabbing'; }
+    ghost.style.left = `${box.left + m.clientX - x0}px`; ghost.style.top = `${box.top + m.clientY - y0}px`; aim(m.clientX, m.clientY); const l = over?.querySelector('.col__list'); if (l) { const r = l.getBoundingClientRect(); if (m.clientY > r.bottom - 32) l.scrollTop += 12; if (m.clientY < r.top + 32) l.scrollTop -= 12; } };
+  const end = (m) => { removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', esc_, true); if (!ghost) return; ghost.remove(); el.classList.remove('is-lifted'); over?.classList.remove('is-over'); document.body.style.cursor = ''; justDragged = true; setTimeout(() => { justDragged = false; }, 0);
+    if (m.type === 'pointerup' && over) { const to = over.dataset.drop; if (STATES[to]) moveTo(id, to); else if (byId.get(id).state !== 'gone') setDay(id, to === 'none' ? '' : to); } };
+  const esc_ = (k) => { if (k.key === 'Escape') { k.preventDefault(); end({ type: 'cancel' }); } };
+  addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', esc_, true);
+});
+document.addEventListener('click', (e) => { if (justDragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+App.states.table = () => { S.as = 'table'; }; App.states.calendar = () => { S.as = 'calendar'; }; App.states['no-date'] = () => { S.as = 'calendar'; S.due = 'none'; };
+</script>
+</body>
+</html>

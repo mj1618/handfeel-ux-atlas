@@ -469,13 +469,13 @@ One column, the status box directly under the text with its button at full width
 **The same job elsewhere**
 
 - phone: The app stays open with the last copy, a line on top says until when, and new entries wait to be sent. See sync-presence/waiting-to-send (not in the index yet)
-- web: The notice some days before, with the same time and the same words. See banners/ahead-of-time (not in the index yet)
+- web: The notice some days before, with the same time and the same words. See Planned maintenance banner (`banners/ahead-of-time`): Announces a date and time, then changes its words before, during and after the event. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/ahead-of-time.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/ahead-of-time.jpg)
 - kiosk: Full screen in large type: what is closed, until when, and the nearest machine that works.
 - tv: "Back at about 2:30 pm" over a still picture; it returns to the programme by itself.
 
 **Also consider**
 
-- banners/ahead-of-time (not in the index yet)
+- Planned maintenance banner (`banners/ahead-of-time`): Announces a date and time, then changes its words before, during and after the event. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/ahead-of-time.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/ahead-of-time.jpg)
 - 500 page with retry and saved work (`error-pages/broken-try-again`): It admits the fault, shows that the work is kept, and goes on trying by itself, so the person can stay or leave. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/broken-try-again.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/broken-try-again.jpg)
 
 ## Pitfalls
@@ -518,7 +518,7 @@ Not separate options. Vary these yourself.
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)
 - Loading states (`loading`): Show that content is on its way, and what to do when it is slow or fails. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
 - Alerts and inline messages (`inline-messages`): Tell someone what happened or what needs attention, inside the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md)
-- banners (not in the index yet)
+- Banners and site-wide notices (`banners`): Tell everyone about something that concerns the whole product or account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md)
 - share-dialogs (not in the index yet)
 - Password reset and session timeout (`account-recovery`): Get back in after forgetting your password or being signed out. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md)
 - saving-changes (not in the index yet)

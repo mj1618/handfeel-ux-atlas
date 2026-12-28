@@ -566,7 +566,7 @@ Not separate options. Vary these yourself.
 - Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)
 - status-trackers (not in the index yet)
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - Menus (`menus`): Let people see what they can do with something, and do it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/menus.md)
 
 ## Sources

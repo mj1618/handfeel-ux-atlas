@@ -367,7 +367,7 @@ Label above value, Change at the right edge, 44 px high. The dialog is a bottom 
 
 **The same job elsewhere**
 
-- phone: A settings list: the row shows its value and opens a page for it. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- phone: A settings list: the row shows its value and opens a page for it. See Settings list with current values (`settings-pages/rows-that-show-the-value`): Each row shows what a setting is set to now. Press it to change that one thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - tablet: The dialog as a card in the middle.
 - tv: Each row opens a full-screen list of choices.
 - voice: Says the effect, then asks: "That is $140 more a month. Shall I change it?".
@@ -376,9 +376,9 @@ Label above value, Change at the right edge, 44 px high. The dialog is a bottom 
 **Also consider**
 
 - Click-to-edit values (`description-lists/press-a-value`): Click a value to edit it in place. It saves by itself, with Undo in the row. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/press-a-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/data-display/description-lists/previews/press-a-value.jpg)
-- Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- Settings list with current values (`settings-pages/rows-that-show-the-value`): Each row shows what a setting is set to now. Press it to change that one thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - Small form dialog (`dialogs/one-short-job`): A small window with a few fields and one button that saves. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/dialogs.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/one-short-job.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/dialogs/previews/one-short-job.jpg)
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
+- Confirm dialog with consequences (`confirmations/say-what-it-does`): A dialog lists what will be lost and who is affected before you confirm. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
 
 ### 5. Copy and reveal fields (`description-lists/copy-and-reveal`)
 
@@ -580,7 +580,7 @@ Not separate options. Vary these yourself.
 - Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - customer-profiles (not in the index yet)
 - profile-security (not in the index yet)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - order-handling (not in the index yet)
 - people-directories (not in the index yet)
 - getting-paid (not in the index yet)

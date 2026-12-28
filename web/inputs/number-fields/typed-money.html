@@ -64,6 +64,13 @@
     return { on, flush };
   })();
 
+  /** The first press in a field selects the number, so typing replaces it. The next press puts the cursor where it lands. */
+  const pickAll = (el) => {
+    let fresh = false;
+    el.addEventListener('pointerdown', () => { fresh = document.activeElement !== el; });
+    el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; });
+  };
+
   /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
   function put(id, kind, text, acts = []) {
     const box = $(id + '-m'), p = document.createElement('p'), had = [...box.querySelectorAll('button')];
@@ -72,7 +79,7 @@
     // A button that stays the same stays the same element, so a press on it still counts when leaving the field redraws this line.
     const buttons = acts.map(([label, fn]) => {
       const b = had.find((x) => x.textContent === label) ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label });
-      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); } }; return b;
+      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); $(id).select(); } }; return b;
     });
     box.firstElementChild?.tagName === 'P' ? box.firstElementChild.replaceWith(p) : box.prepend(p);
     had.filter((b) => !buttons.includes(b)).forEach((b) => b.remove()); buttons.forEach((b, i) => { if (box.children[i + 1] !== b) box.insertBefore(b, box.children[i + 1] ?? null); });
@@ -113,9 +120,13 @@
   function say() {
     if (v.error) return put('amount', 'bad', v.error, v.acts);
     if (v.doubt) return put('amount', 'note', v.doubt, v.acts);
-    if (v.n === null) return put('amount', 'help', 'No amount yet.');
-    if (currency !== 'AUD') return put('amount', 'help', `About $${fmt(round(v.n * CUR[currency][2]))} AUD. 1 ${currency} = ${CUR[currency][2]} AUD on 28 Dec.`);
-    put('amount', 'help', v.n === 0 ? 'Nothing to pay.' : `Includes $${fmt(round(v.n / 11))} GST.`);
+    put('amount', 'help', meaning(v.n));
+  }
+  const meaning = (n) => (n === null ? 'No amount yet.' : currency !== 'AUD' ? `About $${fmt(round(n * CUR[currency][2]))} AUD. 1 ${currency} = ${CUR[currency][2]} AUD on 28 Dec.` : n === 0 ? 'Nothing to pay.' : `Includes $${fmt(round(n / 11))} GST.`);
+  /** While typing the line follows every amount that can be read, and is empty for the rest: it never belongs to the number before. */
+  function typing() {
+    const r = read(el.value, places()), fine = r.n >= 0 && !r.long && (!r.cur || r.cur === currency); seen = null;
+    put('amount', 'help', r.empty ? meaning(null) : fine ? meaning(r.n) : '');
   }
   /** On leaving: read it, write it neatly, and ask when it can mean two things. Text that cannot be read is left alone. */
   function settle() {
@@ -134,7 +145,7 @@
     seen = el.value; say();
   }
   let start = ''; el.addEventListener('focus', () => { start = el.value; });
-  leaving.on(el, settle);
+  leaving.on(el, settle); pickAll(el); el.addEventListener('input', typing);
   el.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { settle(); if (!v.error) el.select(); }
     else if (e.key === 'Escape' && el.value !== start) { e.preventDefault(); el.value = start; settle(); el.select(); }

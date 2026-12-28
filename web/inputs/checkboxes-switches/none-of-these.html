@@ -3,83 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book the Main Hall</title>
+<title>Checkbox group with None of these</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .ask { max-width: 600px; margin-inline: auto; width: 100%; }
+  /* The control is the picture: a step larger than the kit's working size */
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-16); line-height: 24px; }
+  @media (max-width: 640px) { .stage { padding: var(--sp-5) var(--sp-4); } }
+  .stage .ui-help { font-size: var(--fs-14); line-height: 20px; }
+  .stage .ui-error { font-size: var(--fs-14); line-height: 20px; } .stage .ui-error .ui-icon { margin-top: 2px; }
+  .stage .ui-check { width: 20px; height: 20px; margin-top: 2px; }
+  .stage { max-width: 560px; }
   .ask__q { margin: 0; padding: 0; border: 0; min-width: 0; }
-  .ask__q legend { padding: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); letter-spacing: -.006em; }
+  .ask__q legend { padding: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; }
   /* The hint and the error share one place, so the boxes never move under a press */
-  .ask__say { display: grid; margin: 2px 0 var(--sp-4); }
-  .ask__say > * { grid-area: 1 / 1; margin: 0; }
-  .ask__hint { color: var(--text-muted); }
-  .ask__say:has(> .ui-error:not([hidden])) > .ask__hint { visibility: hidden; }
+  .ask__say { display: grid; margin: 2px 0 var(--sp-4); } .ask__say > * { grid-area: 1 / 1; margin: 0; }
+  .ask__say:has(> .ui-error:not([hidden])) > .ui-help { visibility: hidden; }
   .ask__list { border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: clip; }
-  .ask__list > .ui-choice { padding: 11px 12px; }
+  .ask__list > .ui-choice { padding: 12px 14px; }
   .ask__list > .ui-choice + .ui-choice { border-top: 1px solid var(--line); }
   @media (hover: hover) { .ask__list > .ui-choice:hover:not(:has(:checked)) { background: var(--wash-1); } }
   .ask__list > .ui-choice:has(:checked) { background: var(--wash-accent); }
-  .ask__list :focus-visible { outline-offset: 2px; }
   .ask__or { margin: var(--sp-3) 0; }
-  .ask__foot > p { flex: 1; margin: 0; min-width: 0; }
-  .ask__foot { min-height: 60px; gap: var(--sp-3); }
-  .ask__sum { padding-block: 4px; }
-  @media (max-width: 640px) { .ask__foot { flex-wrap: wrap; } .ask__foot > p { flex-basis: 100%; min-height: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); } .ask__foot > .ui-btn { flex: 1; } }
+  .ask__foot { display: flex; align-items: center; gap: var(--sp-4); margin-top: var(--sp-5); min-height: 44px; font-size: var(--fs-14); } .ask__foot > p { margin: 0; }
+  .ask__foot .ui-btn--link { font-size: inherit; }
+  @media (max-width: 640px) { .ask__foot { flex-direction: column-reverse; align-items: stretch; gap: var(--sp-2); } .ask__foot > p { min-height: 44px; display: flex; align-items: center; gap: var(--sp-2); } }
 </style>
 </head>
 <body>
-<main class="ui-page ask">
-  <header class="ui-pagehead">
-    <h1>Book the Main Hall</h1>
-    <p class="ui-pagehead__lead">New Year ceilidh, Friday 1 January, 6:00&nbsp;pm to 11:30&nbsp;pm</p>
-  </header>
-  <form class="ui-card" id="ask" novalidate>
-    <div class="ui-card__body">
-      <fieldset class="ask__q" aria-describedby="hint">
-        <legend>Will any of these be at your event?</legend>
-        <div class="ask__say"><p class="ask__hint" id="hint">Tick all that apply. The fire officer needs an answer, even if it is no.</p>
-        <p class="ui-error" id="error" hidden><svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#i-alert"></use></svg><span>Tick what applies, or tick None of these.</span></p></div>
-        <div class="ask__list" id="some"></div>
-        <div class="ui-divider--label ask__or">or</div>
-        <div class="ask__list" id="none"><label class="ui-choice"><input class="ui-check" type="checkbox" value="none"><span class="ui-choice__text"><span>None of these</span></span></label></div>
-      </fieldset>
-    </div>
-    <div class="ui-card__foot ask__foot"><p id="line"></p><button class="ui-btn ui-btn--primary">Continue</button></div>
+<main class="stage">
+  <h1 class="ui-sr">Parcel contents</h1>
+  <form id="ask" novalidate>
+    <fieldset class="ask__q" aria-describedby="hint">
+      <legend>Does this parcel contain any of these?</legend>
+      <div class="ask__say"><p class="ui-help" id="hint">Tick all that apply.</p>
+      <p class="ui-error" id="error" hidden><i data-ui-icon="alert sm"></i><span>Tick what applies, or tick None of these.</span></p></div>
+      <div class="ask__list" id="some"></div>
+      <div class="ui-divider--label ask__or">or</div>
+      <div class="ask__list" id="none"><label class="ui-choice"><input class="ui-check" type="checkbox" value="none"><span>None of these</span></label></div>
+    </fieldset>
+    <div class="ask__foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button><p id="line"></p></div>
   </form>
-  <section class="ui-card" id="check" hidden aria-labelledby="ck">
-    <div class="ui-card__head"><h2 class="ui-card__title" id="ck" tabindex="-1">Check your answers</h2></div>
-    <div class="ui-card__body ask__sum"><dl class="ui-dl ui-dl--rows">
-      <div><dt>Event</dt><dd>New Year ceilidh, about 80 people</dd></div>
-      <div><dt>Fire and licences</dt><dd id="answer"></dd><button class="ui-btn ui-btn--link ui-btn--sm" type="button" id="change" aria-label="Change fire and licences">Change</button></div>
-      <div><dt>Insurance</dt><dd><span class="ui-status ui-status--warn">Not answered yet</span></dd></div>
-    </dl></div>
+  <section id="check" hidden aria-labelledby="ck">
+    <h2 class="ui-title" id="ck" tabindex="-1">Check your answers</h2>
+    <dl class="ui-dl ui-dl--rows">
+      <div><dt>Order</dt><dd>#1042, 2 items</dd></div>
+      <div><dt>Restricted items</dt><dd id="answer"></dd><button class="ui-btn ui-btn--link" type="button" id="change" aria-label="Change restricted items">Change</button></div>
+    </dl>
   </section>
 </main>
 <script>
-  const THINGS = [['Candles or other open flames', 'Sparklers and gas heaters count too', 'Candles'], ['Alcohol, sold or given away', '', 'Alcohol'], ['Animals', 'Leave out assistance dogs', 'Animals'], ['Hot food cooked in the hall', 'Warming up food made elsewhere does not count', 'Hot food'], ['Smoke, haze or dry ice', 'It sets off the alarm unless we change a setting first', 'Smoke']];
+  const THINGS = [['Batteries', 'Also inside phones and toys'], ['Liquids', ''], ['Sprays or aerosols', ''], ['Food', '']];
   document.addEventListener('DOMContentLoaded', () => {
     const $ = (s) => document.querySelector(s);
-    $('#some').innerHTML = THINGS.map(([name, help, short], i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${short}" aria-labelledby="n${i}"${help ? ` aria-describedby="h${i}"` : ''}><span class="ui-choice__text"><span id="n${i}">${name}</span>${help ? `<span class="ui-help" id="h${i}">${help}</span>` : ''}</span></label>`).join('');
+    $('#some').innerHTML = THINGS.map(([name, help], i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${name}" aria-labelledby="n${i}"${help ? ` aria-describedby="h${i}"` : ''}><span class="ui-choice__text"><span id="n${i}">${name}</span>${help ? `<span class="ui-help" id="h${i}">${help}</span>` : ''}</span></label>`).join('');
     const some = [...document.querySelectorAll('#some input')], none = $('#none input');
-    let gone = [], swapped = false;
+    let gone = [];
     const names = (list) => list.map((i) => i.value).join(', ').replace(/, ([^,]*)$/, ' and $1');
     const picks = () => some.filter((i) => i.checked);
 
-    function draw(speak) {
-      const n = picks().length;
-      if (n || none.checked) wrong(false);
-      $('#line').innerHTML = none.checked ? gone.length ? `${gone.length > 2 ? gone.length : names(gone)} unticked. <button type="button" class="ui-btn ui-btn--link ui-btn--sm" id="back">Put ${gone.length === 1 ? 'it' : 'them'} back</button>` : 'Your answer is no to all five.'
-        : n ? swapped ? `${n} ticked, None of these unticked.` : `${n} ticked. We ask about ${n === 1 ? 'it' : 'each one'} next.` : '<span class="ui-muted">Not answered yet</span>';
-      if (speak && (none.checked && gone.length || swapped)) hf.announce(none.checked ? `${names(gone)} unticked.` : 'None of these was unticked.');
+    function draw() {
+      if (picks().length || none.checked) wrong(false);
+      $('#line').innerHTML = none.checked && gone.length ? `${gone.length > 2 ? gone.length : names(gone)} unticked. <button type="button" class="ui-btn ui-btn--link" id="back">Undo</button>` : '';
     }
     function wrong(on) { $('#error').hidden = !on; $('.ask__q').setAttribute('aria-describedby', on ? 'error' : 'hint'); [...some, none].forEach((i) => { if (on) i.setAttribute('aria-invalid', true); else i.removeAttribute('aria-invalid'); }); }
 
-    none.addEventListener('change', () => { swapped = false; gone = none.checked ? picks() : []; if (none.checked) some.forEach((i) => { i.checked = false; }); draw(true); });
-    some.forEach((i) => i.addEventListener('change', () => { swapped = i.checked && none.checked; if (i.checked) none.checked = false; gone = []; draw(true); }));
+    none.addEventListener('change', () => { gone = none.checked ? picks() : []; if (none.checked) some.forEach((i) => { i.checked = false; }); draw(); if (gone.length) hf.announce(`${names(gone)} unticked.`); });
+    some.forEach((i) => i.addEventListener('change', () => { const swapped = i.checked && none.checked; if (i.checked) none.checked = false; gone = []; draw(); if (swapped) hf.announce('None of these was unticked.'); }));
     $('#line').addEventListener('click', (e) => { if (!e.target.closest('#back')) return; const list = gone; gone = []; none.checked = false; list.forEach((i) => { i.checked = true; }); draw(); list[0].focus({ focusVisible: false }); hf.announce(`${names(list)} ticked again.`); });
     $('#ask').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -87,9 +81,9 @@
       done(); $('#ck').focus({ focusVisible: false });
     });
     function done() { $('#answer').textContent = none.checked ? 'None of these' : names(picks()); $('#ask').hidden = true; $('#check').hidden = false; }
-    $('#change').addEventListener('click', () => { $('#check').hidden = true; $('#ask').hidden = false; (picks()[0] ?? none).focus({ focusVisible: false }); });
+    $('#change').addEventListener('click', () => { $('#check').hidden = true; $('#ask').hidden = false; gone = []; draw(); (picks()[0] ?? none).focus({ focusVisible: false }); });
 
-    const s = ui.state;
+    const s = hf.preview && ui.state === 'default' ? 'none' : ui.state; // the picture shows None ticked
     if (['some', 'none', 'answered'].includes(s)) some[0].checked = some[1].checked = true;
     if (s === 'none' || s === 'answered') { gone = picks(); some.forEach((i) => { i.checked = false; }); none.checked = true; }
     if (s === 'answered') done();

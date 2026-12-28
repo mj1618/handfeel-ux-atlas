@@ -523,11 +523,11 @@ Not separate options. Vary these yourself.
 
 - notification-preferences (not in the index yet)
 - Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
-- banners (not in the index yet)
+- Banners and site-wide notices (`banners`): Tell everyone about something that concerns the whole product or account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md)
 - Navbars (`navbars`): See where you are and get to the main pages, search and your account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/navbars.md)
 - triage-queues (not in the index yet)
 - approvals (not in the index yet)
-- popovers-tooltips (not in the index yet)
+- Tooltips and popovers (`popovers-tooltips`): Explain something, show a preview or take a small change, right where the person is. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/popovers-tooltips.md)
 
 ## Sources
 

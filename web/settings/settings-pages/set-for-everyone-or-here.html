@@ -90,7 +90,7 @@ const SETTINGS = [
   ...P('inventory', 'Stock', 'Applies to all products.', [
     yes('oversell', 'Keep selling when out of stock', false, { help: 'Customers see “Ships later”.', words: 'backorder preorder zero sold out' }),
     yes('show-stock', 'Show stock on product pages', true, { help: 'For example “6 left”.', words: 'quantity count availability' }),
-    num('low-stock', 'Low stock alert', '10', 'items left', 0, 999, { half: 1, words: 'reorder running out warning level' }),
+    num('low-stock', 'Low stock alert', '10', 'items', 0, 999, { half: 1, words: 'reorder running out warning level' }),
     num('cart-hold', 'Reserve items in the cart', '15', 'minutes', 0, 120, { half: 1, words: 'hold keep basket' }),
   ]),
   ...P('checkout', 'Checkout form', 'Fewer fields mean fewer abandoned carts.', [
@@ -220,7 +220,7 @@ function row(s) {
 }
 function editor(s) {
   const r = room(), k = s.id, v = value(k, r), mine = r && mineOf(r, k), ctl = `<div class="ctl">${s.kind === 'switch' ? `<label class="ui-choice" style="width:fit-content;gap:12px">${control(s, v)}<span data-onoff>${v ? 'On' : 'Off'}</span></label>` : control(s, v).replace('data-set', `aria-labelledby="n-${k}" data-set`)}</div>`;
-  if (r) return `<form class="e" novalidate>${ctl}<p>Applies to ${r.name} only. All other stores keep ${esc(low(say(s, school[k])))}.</p><div class="foot"><button class="ui-btn ui-btn--primary" type="submit">Save for ${r.name}</button>${mine ? `<button class="ui-btn" type="button" data-back>Reset to ${esc(low(say(s, school[k])))}</button>` : ''}<button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
+  if (r) return `<form class="e" novalidate>${ctl}<p>Applies to ${r.name} only. All stores: ${esc(low(say(s, school[k])))}.</p><div class="foot"><button class="ui-btn ui-btn--primary" type="submit">Save for ${r.name}</button>${mine ? `<button class="ui-btn" type="button" data-back>Reset to ${esc(low(say(s, school[k])))}</button>` : ''}<button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
   return `<form class="e" novalidate>${ctl}<label class="ui-choice"><input class="ui-check" type="checkbox" data-same${same.has(k) ? ' checked' : ''}><span class="ui-choice__text"><span>Lock for all stores</span><span class="ui-small ui-muted">Stores cannot change it.</span></span></label><p class="reach" data-reach></p><div class="foot"><button class="ui-btn ui-btn--primary" type="submit">Save</button><button class="ui-btn ui-btn--ghost" type="button" data-cancel>Cancel</button></div></form>`;
 }
 function reach() { // who a change for the whole school will touch
@@ -236,7 +236,7 @@ function tabs() {
 function draw() {
   tabs(); const r = room(), n = r && Object.keys(own[r.id]).length; $('#panel').setAttribute('aria-labelledby', `t-${at}`); if (!n) only = false;
   const seen = (k) => !only || mineOf(r, k) || open === k || said?.id === k;
-  $('#panel').innerHTML = `<div class="top"><p>${r ? (n ? `${r.name} uses the settings of all stores, except ${n === 1 ? 'one' : n}.` : `${r.name} uses the settings of all stores.`) : 'Used by every store, unless a store has its own value.'}</p>${n ? `<label><input class="ui-check" type="checkbox" id="only"${only ? ' checked' : ''}>Show only changed</label>` : ''}</div>${SHOWN.map(([g, ids]) => { const l = ids.filter(seen); return l.length ? `<h2 class="part">${g}</h2>${l.map((k) => row(byKey[k])).join('')}` : ''; }).join('')}`;
+  $('#panel').innerHTML = `<div class="top"><p>${r ? (n ? `${r.name} uses the settings for all stores, with ${n === 1 ? '1 change' : `${n} changes`}.` : `${r.name} uses the settings for all stores.`) : 'Used by every store, unless a store has its own value.'}</p>${n ? `<label><input class="ui-check" type="checkbox" id="only"${only ? ' checked' : ''}>Show only changed</label>` : ''}</div>${SHOWN.map(([g, ids]) => { const l = ids.filter(seen); return l.length ? `<h2 class="part">${g}</h2>${l.map((k) => row(byKey[k])).join('')}` : ''; }).join('')}`;
   reach();
 }
 const focusRow = (k) => ($(`[data-r="${k}"] [data-open]`) ?? $(`#n-${k}`))?.focus({ preventScroll: true });

@@ -277,9 +277,13 @@
     folder(f) { hooks.folder?.(f); },
     retry() { state = 'loading'; render(); setTimeout(() => { state = 'default'; render(); ui.say('Messages loaded'); }, 900); },
   };
+  /* The next message lands under the pointer, so for 400 ms another press to put away is ignored: a double click never takes two. */
+  let still = 0;
   document.addEventListener('click', (e) => {
     if (e.target.closest('.ui-navbar a')) e.preventDefault();
-    const b = e.target.closest('[data-act]'); if (b && H[b.dataset.act] && !b.disabled) H[b.dataset.act](b.dataset.id, b, e);
+    const b = e.target.closest('[data-act]'); if (!b || !H[b.dataset.act] || b.disabled) return;
+    const away = ['archive', 'bin', 'done'].includes(b.dataset.act); if (away && performance.now() < still) return;
+    H[b.dataset.act](b.dataset.id, b, e); if (away) still = performance.now() + 400;
   });
 
   /* ---- reply box ---- */
@@ -302,6 +306,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
     const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
     const k = e.key.toLowerCase();
+    if (e.repeat && !/^(arrow|j$|k$)/.test(k)) return e.preventDefault(); // holding E down archives one, not all
     if (k === 'z') { e.preventDefault(); return undo(); }
     if (k === '?') { e.preventDefault(); return ui.open('keys'); }
     if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }
@@ -382,7 +387,8 @@
   H.all = (list) => { const ids = list.split(' '); DO.archive(ids); render(); (firstRow() ?? $('[data-f="next"]') ?? $(`#tab-${tab}`)).focus({ focusVisible: false }); };
   H.folder = (f) => { folder = f; go(tab); };
   H.search = () => { const box = $('.psearch'); if (box) { box.remove(); q = ''; render(); return; } $('#top').insertAdjacentHTML('afterend', `<div class="psearch">${searchBox('q2')}</div>`); $('#q2').focus(); };
-  document.addEventListener('input', (e) => { if (e.target.matches('[data-search]')) { q = e.target.value.trim(); render(); } });
+  let spot = 0; // clearing the search brings back the place in the tab
+  document.addEventListener('input', (e) => { if (!e.target.matches('[data-search]')) return; const was = q; q = e.target.value.trim(); if (q && !was) spot = $('#body').scrollTop; if (q) $('#body').scrollTop = 0; render(); if (!q && was) $('#body').scrollTop = spot; });
   const rowsNow = () => $$('#body [data-f^="row-"]'), firstRow = () => rowsNow()[0];
   hooks.readerActions = (i) => actions(i) + moveBtn(i);
   hooks.composer = { also: 'Send and archive' };

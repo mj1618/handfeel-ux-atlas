@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members table with roles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1072px; margin-inline: auto; width: 100%; }
+.tb { table-layout: fixed; }
+.tb .c-role { width: 156px; } .tb .c-seen { width: 190px; } .tb .c-two { width: 136px; } .tb .c-more { width: 52px; }
+.tb td.c-role { padding-left: 2px; } .tb td.c-role .plain { padding-left: 10px; } .tb td.c-more { padding-inline: 0 6px; text-align: right; }
+.tb .ui-two .ui-badge { margin-left: 6px; }
+.who { display: flex; align-items: center; min-width: 0; } .who > b { overflow: hidden; text-overflow: ellipsis; font-weight: var(--fw-medium); } .who > .ui-badge { flex: none; }
+.role.ui-btn { color: var(--text); padding-inline: 10px 6px; }
+.mailbox { display: grid; place-items: center; background: var(--surface-2); color: var(--text-muted); }
+.why { margin: 0; padding: 8px 10px 10px; max-width: 280px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; border-bottom: 1px solid var(--line); margin-bottom: 4px; text-wrap: pretty; }
+#m-role { width: 300px; }
+.foot { display: flex; align-items: center; gap: 8px; padding-top: 12px; color: var(--text-muted); font-size: var(--fs-13); } .foot span { flex: 1; }
+.cost { margin: 0; }
+.off { color: var(--text-muted); }
+.gone { min-height: 70dvh; align-content: center; }
+@container ui-table (max-width: 640px) {
+  .tb .ui-table__group td { display: block !important; grid-column: 1 / -1; padding-left: 14px; }
+  .tb tbody tr.ui-table__group { padding: 8px 0; }
+  .tb tbody td { width: auto !important; } .tb tbody tr:not(.ui-table__group) { padding: 10px 0 !important; row-gap: 0; }
+  .tb [data-m="title"] { grid-column: 1 / 3; } .tb tbody tr .c-seen[data-m] { grid-column: 1 / 3; padding-left: 42px; align-self: center; }
+  .tb td.c-more[data-m] { padding: 0; } .tb td.c-role[data-m] { padding: 0; } .tb td.c-two[data-m] { grid-column: 1 / 4; padding-left: 42px; margin: 0 0 6px; }
+}
+@media (max-width: 640px) { .ui-toolbar .ui-control { width: 100%; } .ui-toolbar .ui-select { flex: 1; } .ui-pagehead__actions { justify-content: flex-end; } #m-role[popover] { width: 100vw; } .why { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page page" id="page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Members</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="invite" data-ui-dialog="d-invite"><i data-ui-icon="user-plus"></i>Invite people</button></div>
+    <p class="ui-pagehead__lead" id="seats"></p>
+  </header>
+  <div class="ui-alert ui-alert--info" id="locked" hidden><i data-ui-icon="lock"></i><div class="ui-alert__body"><p>Only owners and admins can invite people or change roles. Ask Isobel Tan or Marcus Webb.</p></div></div>
+  <div class="ui-toolbar" id="tools">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Find a member" placeholder="Name or email" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+    <span class="ui-select"><select id="role" aria-label="Role"><option value="">Any role</option></select></span>
+  </div>
+  <div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow tb">
+      <caption class="ui-sr">Members and open invitations</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col" class="c-role">Role</th><th scope="col" class="c-seen">Last active</th><th scope="col" class="c-two">Two-step sign-in</th><th class="c-more"><span class="ui-sr">Actions</span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="ui-empty" id="alone" hidden><h3>Only you so far</h3><p>Invite the people you work with. They get an email with a link that works for 7 days.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="d-invite">Invite people</button></div></div>
+    <div class="ui-empty" id="none" hidden><h3 id="none-t"></h3><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show everybody</button></div></div>
+    <div class="foot" id="foot" hidden><span id="range"></span><button class="ui-btn ui-btn--sm" id="prev">Previous</button><button class="ui-btn ui-btn--sm" id="next">Next</button></div>
+  </div>
+</main>
+
+<div class="ui-menu ui-menu--sheet" id="m-role" popover aria-label="Role"></div>
+<div class="ui-menu ui-menu--sheet" id="m-more" popover aria-label="Actions"></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="d-invite" data-ui-strict>
+  <button class="ui-sheet__grip" type="button"></button>
+  <form id="f-invite" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title">Invite people</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body ui-stack">
+      <div class="ui-field"><label class="ui-label" for="inv-mail">Email</label><input class="ui-input" id="inv-mail" autocomplete="off" inputmode="email" aria-describedby="inv-help inv-err" autofocus><p class="ui-help" id="inv-help">For several people, put a comma between the addresses.</p><p class="ui-error" id="inv-err" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><label class="ui-label" for="inv-role">Role</label><span class="ui-select"><select id="inv-role" aria-describedby="inv-does"></select></span><p class="ui-help" id="inv-does"></p></div>
+      <p class="ui-small cost" id="inv-cost" role="status"></p>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="inv-go">Send invitation</button></div>
+  </form>
+</dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="d-ask">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="a-title"></h2></div>
+  <div class="ui-dialog__body"><p id="a-text"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn" data-ui-close="yes" id="a-yes"></button></div>
+</dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people. */
+const DOMAIN = 'larkfield.example', SEATS = 25, SEAT_PRICE = 14;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const ROLES = {
+  owner: { name: 'Owner', does: 'Everything, including billing' },
+  admin: { name: 'Admin', does: 'Everything except billing' },
+  member: { name: 'Member', does: 'Works with orders, customers and stock' },
+  viewer: { name: 'Viewer', does: 'Looks, but changes nothing. Free' },
+};
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager', 'Active now'], ['Marcus Webb', 'owner', 'Director', '2 hours ago'],
+  ['Priya Raghunathan', 'admin', 'Sales lead', '12 minutes ago'], ['Dylan Foster', 'admin', 'Warehouse manager', '40 minutes ago'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'member', 'Customer service', '1 hour ago'], ['Amira Haddad', 'member', 'Accounts', '3 hours ago'],
+  ['Ben Carter', 'member', 'Warehouse', 'Yesterday'], ['Chloe Nguyen', 'member', 'Marketing', '25 minutes ago'], ['Daniel Kim', 'member', 'Marketing', 'Yesterday'],
+  ['Elena Petrova', 'member', 'Purchasing', '5 hours ago'], ['Fatima Siddiqui', 'member', 'Customer service', '8 minutes ago'], ['Grace Whitlock', 'member', 'Sales', '1 hour ago'],
+  ['Hannah Brooks', 'member', 'Customer service', '19 Dec'], ['Jack Sullivan', 'member', 'Warehouse', '3 hours ago'], ['Luca Moretti', 'member', 'Sales', '24 Dec'],
+  ['Mei Nakamura', 'member', 'Purchasing', '2 hours ago'], ['Noah Lindqvist', 'member', 'Warehouse', 'Yesterday'], ['Oscar Reyes', 'member', 'Sales', '14 Oct'],
+  ['Suresh', 'member', 'Warehouse', '6 hours ago'], ['Tom Abara', 'member', 'Sales', '35 minutes ago'],
+  ['Henry Doyle', 'viewer', 'Board', '2 Dec'], ['Ruth Okonkwo', 'viewer', 'Board', '18 Dec'], ['Sam Whitaker', 'viewer', 'Accountant', '21 Dec', 'sam@whitaker-accounts.example'], ['Zoe Campbell', 'viewer', 'Trainee', 'Yesterday'],
+].map(([name, role, job, seen, email], i) => ({ id: i + 1, name, role, job, seen, email: email ?? `${name.toLowerCase().replaceAll(' ', '.')}@${DOMAIN}`, guest: !!email, twoStep: !['Oscar Reyes', 'Hannah Brooks'].includes(name) }));
+const esc = ui.escape;
+const byName = (n) => PEOPLE.find((p) => p.name === n);
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const initials = (n) => n.split(/[\s.@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const $ = (id) => document.getElementById(id);
+</script>
+<script>
+const PER_PAGE = 25;
+let people, invites, me, page = 0, limit = SEATS, canEdit = true, onYes = null, target = null, opening;
+
+function start(state) {
+  people = PEOPLE.map((p) => ({ ...p })); canEdit = true; me = 1; limit = SEATS; page = 0; $('q').value = ''; $('role').value = '';
+  invites = [
+    { id: 101, email: `kiera.walsh@${DOMAIN}`, role: 'member', sent: -2, by: 'you' },
+    { id: 102, email: 'olivia.grant@larkfeild.example', role: 'member', sent: -1, by: 'Priya Raghunathan', bounced: true },
+    { id: 103, email: `jonas.weber@${DOMAIN}`, role: 'viewer', sent: -11, by: 'Marcus Webb' },
+  ];
+  if (state === 'last-owner') people.find((p) => p.name === 'Marcus Webb').role = 'admin';
+  if (state === 'just-you') { people = people.slice(0, 1); invites = []; }
+  if (state === 'no-permission') { canEdit = false; me = 12; invites = []; }
+  if (state === 'many') {
+    const a = ['Aaron', 'Bella', 'Carlos', 'Dina', 'Ethan', 'Farah', 'George', 'Holly', 'Ivan', 'Jasmine', 'Kofi', 'Lena', 'Miguel', 'Nora', 'Owen', 'Paula', 'Quentin', 'Rania', 'Stefan', 'Tara', 'Umar', 'Vera', 'Will', 'Yara'], b = ['Adams', 'Bianchi', 'Costa', 'Dutta', 'Evans', 'Fischer', 'Gupta', 'Hughes', 'Ibrahim', 'Jensen', 'Khan', 'Larsen', 'Murphy', 'Novak', 'Oliveira', 'Park', 'Quinn', 'Rossi', 'Sato', 'Turner', 'Usman', 'Vogel', 'Wright', 'Young', 'Zhang'];
+    for (let i = 0; i < 588; i++) { const name = `${a[i % 24]} ${b[(i * 7 + Math.floor(i / 24)) % 25]}`; people.push({ id: 200 + i, name, role: i % 6 === 5 ? 'viewer' : i % 97 === 3 ? 'admin' : 'member', job: '', seen: ['1 hour ago', 'Yesterday', '3 hours ago', '22 Dec', '20 minutes ago'][i % 5], email: `${name.toLowerCase().replace(' ', '.')}@${DOMAIN}`, twoStep: i % 41 !== 0 }); }
+    limit = 550;
+  }
+  draw();
+  if (state === 'last-owner') { const open = () => { clearTimeout(opening); opening = setTimeout(() => ui.state === 'last-owner' && document.querySelector('[data-role="1"]')?.click(), 60); }; document.readyState === 'complete' ? open() : addEventListener('load', open); }
+}
+
+const paid = (r) => r !== 'viewer';
+const used = () => people.filter((p) => paid(p.role) && !p.suspended).length + invites.filter((i) => paid(i.role)).length;
+const owners = () => people.filter((p) => p.role === 'owner' && !p.suspended);
+const rank = { owner: 0, admin: 1, member: 2, viewer: 3 };
+
+function draw() {
+  const q = $('q').value.trim(), role = $('role').value;
+  const n = (r) => people.filter((p) => p.role === r).length;
+  $('role').innerHTML = `<option value="">Any role</option>${Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === role ? ' selected' : ''}>${r.name}s (${n(k)})</option>`).join('')}${invites.length ? `<option value="invited"${role === 'invited' ? ' selected' : ''}>Invited (${invites.length})</option>` : ''}`;
+  $('seats').textContent = `${used().toLocaleString('en-AU')} of ${limit} seats used. An open invitation holds a seat. Viewers are free.`;
+  const inv = invites.filter((i) => (!role || role === 'invited' || i.role === role) && ui.matches(i.email, q));
+  const all = role === 'invited' ? [] : people.filter((p) => (!role || p.role === role) && ui.matches(`${p.name} ${p.email} ${p.job}`, q)).sort((a, b) => (a.id === me ? -1 : b.id === me ? 1 : rank[a.role] - rank[b.role] || a.name.localeCompare(b.name)));
+  const pages = Math.max(1, Math.ceil(all.length / PER_PAGE)); page = Math.min(page, pages - 1);
+  const part = all.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
+  $('rows').innerHTML = (inv.length && page === 0 ? `<tr class="ui-table__group"><td colspan="5"><b>Invited</b> ${inv.length}</td></tr>${inv.map(inviteRow).join('')}` : '') + (part.length ? `<tr class="ui-table__group"><td colspan="5"><b>Members</b> ${all.length.toLocaleString('en-AU')}</td></tr>${part.map((p) => memberRow(p, q)).join('')}` : '');
+  $('alone').hidden = people.length > 1 || invites.length > 0; $('invite').hidden = !canEdit || !$('alone').hidden; $('locked').hidden = canEdit; $('tools').hidden = !$('alone').hidden;
+  $('none').hidden = inv.length + all.length > 0; $('none-t').textContent = q ? `Nobody called “${q}”${role ? ' with this role' : ''}` : 'Nobody with this role';
+  $('foot').hidden = pages < 2; $('range').textContent = `${page * PER_PAGE + 1} to ${page * PER_PAGE + part.length} of ${all.length.toLocaleString('en-AU')}`; $('prev').disabled = !page; $('next').disabled = page >= pages - 1;
+}
+const roleCell = (id, role, who) => `<td class="c-role" data-m="meta-end">${canEdit ? `<button class="ui-btn ui-btn--ghost ui-btn--sm role" data-role="${id}" data-ui-menu="m-role" aria-label="Role of ${esc(who)}: ${ROLES[role].name}">${ROLES[role].name}<i data-ui-icon="chevron-down sm"></i></button>` : `<span class="plain">${ROLES[role].name}</span>`}</td>`;
+const moreCell = (id, who) => `<td class="c-more" data-m="end">${canEdit ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-more="${id}" data-ui-menu="m-more" data-ui-align="end" aria-label="More for ${esc(who)}"><i data-ui-icon="more"></i></button>` : ''}</td>`;
+const memberRow = (p, q) => `<tr data-id="${p.id}"><td data-m="title"><span class="ui-person">${avatar(p.name)}<span class="ui-two"><span class="who"><b title="${esc(p.name)}">${ui.mark(p.name, q)}</b>${p.id === me ? '<span class="ui-badge">You</span>' : p.guest ? '<span class="ui-badge">Guest</span>' : ''}</span><small>${ui.mark(p.email, q)}</small></span></span></td>
+  ${roleCell(p.id, p.role, p.name)}<td class="c-seen" data-m="meta">${p.suspended ? '<span class="ui-status ui-status--stopped">Suspended</span>' : p.seen}</td><td class="c-two">${p.twoStep ? '<span class="off">On</span>' : '<span class="ui-status ui-status--stopped ui-status--warn">Off</span>'}</td>${moreCell(p.id, p.name)}</tr>`;
+function inviteRow(i) {
+  const ends = i.sent + 7, late = ends < 0;
+  const state = i.bounced ? '<span class="ui-status ui-status--stopped ui-status--bad">Not delivered</span>' : late ? `<span class="ui-status ui-status--stopped">Expired ${day(ends)}</span>` : i.again ? `Sent again, ends ${day(ends)}` : `Ends ${day(ends)}`;
+  return `<tr data-id="${i.id}"><td data-m="title"><span class="ui-person"><span class="ui-avatar mailbox"><i data-ui-icon="mail sm"></i></span><span class="ui-two"><span>${esc(i.email)}</span><small>Invited by ${i.by} on ${day(i.sent)}</small></span></span></td>${roleCell(i.id, i.role, i.email)}<td class="c-seen" data-m="meta">${state}</td><td class="c-two" data-m="status">${i.bounced ? `<button class="ui-btn ui-btn--sm" data-fix="${i.id}">Fix address</button>` : i.again ? '' : `<button class="ui-btn ui-btn--sm" data-again="${i.id}">Send again</button>`}</td>${moreCell(i.id, i.email)}</tr>`;
+}
+const find = (id) => people.find((p) => p.id === +id) ?? invites.find((i) => i.id === +id);
+const label = (x) => x.name ?? x.email;
+const first = (x) => (x.id === me ? 'You' : x.name ? x.name.split(' ')[0] : x.email);
+const back = (id, kind) => document.querySelector(`[data-${kind}="${id}"]`)?.focus();
+
+/* Menus are filled just before the kit opens them */
+$('rows').addEventListener('click', (e) => {
+  const r = e.target.closest('[data-role]'), m = e.target.closest('[data-more]'), again = e.target.closest('[data-again]'), fix = e.target.closest('[data-fix]');
+  if (r) {
+    const x = target = find(r.dataset.role), only = x.role === 'owner' && owners().length === 1;
+    $('m-role').innerHTML = (only ? `<p class="why">${x.id === me ? 'You are' : `${esc(x.name)} is`} the only owner. Make somebody else an owner first.</p>` : `<div class="ui-menu__label">${esc(label(x))}</div>`) +
+      Object.entries(ROLES).map(([k, v]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x.role === k}" data-to="${k}"${only && k !== 'owner' ? ' disabled' : ''}><i data-ui-icon="check"></i><span class="ui-two ui-two--wrap"><span>${v.name}</span><small>${v.does}</small></span></button>`).join('');
+  }
+  if (m) {
+    const x = target = find(m.dataset.more), only = x.role === 'owner' && owners().length === 1;
+    const item = (act, icon, text, more = '') => `<button class="ui-menu__item${more}" data-act="${act}"><i data-ui-icon="${icon}"></i><span>${text}</span></button>`;
+    $('m-more').innerHTML = !x.name ? item('copy', 'link', 'Copy invitation link') + item('again', 'send', 'Send again') + '<div class="ui-menu__sep"></div>' + item('cancel', 'x', 'Cancel invitation', ' ui-menu__item--danger')
+      : x.id === me ? (only ? '<p class="why">You are the only owner. Make somebody else an owner before you leave.</p>' : '') + `<button class="ui-menu__item ui-menu__item--danger" data-act="leave"${only ? ' disabled' : ''}><i data-ui-icon="logout"></i><span>Leave Larkfield Supplies</span></button>`
+        : item('reset', 'key', 'Send password reset') + item('suspend', x.suspended ? 'play' : 'pause', x.suspended ? 'Let back in' : 'Suspend') + '<div class="ui-menu__sep"></div>' + item('remove', 'trash', 'Remove from team', ' ui-menu__item--danger');
+  }
+  if (again) resend(find(again.dataset.again));
+  if (fix) { const x = find(fix.dataset.fix); openInvite(x.email.replace('larkfeild', 'larkfield'), x); }
+});
+function resend(i) { i.sent = 0; i.again = true; draw(); ui.toast(`Invitation sent again to ${i.email}`); back(i.id, 'more'); }
+
+$('m-role').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-to]'); if (!b) return; const x = target, to = b.dataset.to, was = x.role; if (to === was) return;
+  const go = () => {
+    x.role = to; if (x.id === me) canEdit = to === 'owner' || to === 'admin'; draw(); if (canEdit) back(x.id, 'role'); else $('q').focus();
+    const seat = paid(was) === paid(to) ? '' : paid(to) ? ' Uses a seat.' : ' A seat is free again.';
+    ui.toast(`${x.id === me ? 'You are' : `${first(x)} is`} now ${to === 'owner' || to === 'admin' ? 'an' : 'a'} ${to}.${seat}`, x.id === me ? {} : { action: 'Undo', onAction() { x.role = was; draw(); back(x.id, 'role'); } });
+  };
+  if (to === 'owner') ask(`Make ${label(x)} an owner?`, `${first(x)} will be able to change billing, remove any member, including you, and close the account.`, 'Make owner', go);
+  else if (x.id === me) ask(`Stop being an owner?`, `You lose billing${to === 'admin' ? '' : ' and this page'}. Only another owner can give it back.`, `Become ${to === 'admin' ? 'an' : 'a'} ${to}`, go);
+  else go();
+});
+$('m-more').addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act, x = target; if (!act) return;
+  if (act === 'again') resend(x);
+  if (act === 'copy') { navigator.clipboard?.writeText(`https://larkfield.example/join/${x.id}`).catch(() => {}); ui.toast(`Link copied. It works only for ${x.email}.`); }
+  if (act === 'reset') ui.toast(`Password reset sent to ${x.email}`);
+  if (act === 'cancel') { const at = invites.indexOf(x); invites.splice(at, 1); draw(); $('q').focus(); ui.toast(`Invitation to ${x.email} cancelled. The link no longer works.`, { action: 'Undo', onAction() { invites.splice(at, 0, x); draw(); } }); }
+  if (act === 'suspend') { x.suspended = !x.suspended; draw(); back(x.id, 'more'); ui.toast(x.suspended ? `${first(x)} is suspended and signed out everywhere. Nothing was deleted.` : `${first(x)} can sign in again`, { action: 'Undo', onAction() { x.suspended = !x.suspended; draw(); } }); }
+  if (act === 'remove') ask(`Remove ${x.name}?`, `${first(x)} is signed out everywhere at once. What ${first(x)} made stays. You can bring ${first(x)} back for 30 days.`, 'Remove from team', () => { people = people.filter((p) => p !== x); draw(); $('q').focus(); ui.toast(`${x.name} was removed`, { action: 'Undo', onAction() { people.push(x); draw(); back(x.id, 'more'); } }); }, true);
+  if (act === 'leave') ask('Leave Larkfield Supplies?', 'You are signed out at once. To come back you need a new invitation from Marcus Webb.', 'Leave', () => { $('page').innerHTML = '<div class="ui-empty gone"><h3 tabindex="-1">You left Larkfield Supplies</h3><p>Marcus Webb has been told. To come back, ask for a new invitation.</p></div>'; $('page').querySelector('h3').focus(); }, true);
+});
+function ask(title, text, yes, fn, bad) { $('a-title').textContent = title; $('a-text').textContent = text; $('a-yes').textContent = yes; $('a-yes').className = `ui-btn ui-btn--${bad ? 'danger' : 'primary'}`; onYes = fn; ui.open('d-ask', document.querySelector(`[data-more="${target.id}"]`)); }
+$('d-ask').addEventListener('close', (e) => { const fn = onYes; onYes = null; if (e.target.returnValue === 'yes') fn?.(); e.target.returnValue = ''; });
+
+/* Invite one or a few */
+let fixing = null;
+const addresses = () => $('inv-mail').value.split(/[\s,;]+/).filter(Boolean);
+function openInvite(mail, old) { fixing = old ?? null; if (mail) $('inv-mail').value = mail; ui.open('d-invite'); price(); $('inv-mail').focus(); $('inv-mail').select(); }
+$('inv-role').innerHTML = Object.entries(ROLES).map(([k, r]) => `<option value="${k}"${k === 'member' ? ' selected' : ''}>${r.name}</option>`).join('');
+function price() {
+  const n = Math.max(1, addresses().length), r = $('inv-role').value, free = Math.max(0, limit - used() + (fixing && paid(fixing.role) ? 1 : 0)), more = Math.max(0, n - free);
+  $('inv-does').textContent = `${ROLES[r].does.replace('. Free', '')}.`;
+  $('inv-cost').textContent = !paid(r) ? 'Viewers are free.' : more ? `${more === 1 ? '1 more seat' : `${more} more seats`}: $${more * SEAT_PRICE} a month from the day they join.` : `Included in your plan. ${many(free - n, 'seat')} left after this.`;
+  $('inv-go').textContent = n > 1 ? `Send ${n} invitations` : 'Send invitation';
+}
+const wrong = (text) => { $('inv-err').hidden = !text; $('inv-err').querySelector('span').textContent = text ?? ''; $('inv-mail').setAttribute('aria-invalid', !!text); if (text) $('inv-mail').focus(); };
+$('inv-mail').addEventListener('input', () => { wrong(); price(); }); $('inv-role').addEventListener('change', price);
+$('d-invite').addEventListener('ui:open', price); $('d-invite').addEventListener('close', () => { $('inv-mail').value = ''; $('inv-role').value = 'member'; fixing = null; wrong(); });
+$('f-invite').addEventListener('submit', (e) => {
+  e.preventDefault(); const list = addresses(), r = $('inv-role').value;
+  if (!list.length) return wrong('Type an email address');
+  for (const a of list) {
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(a)) return wrong(`${a} is not complete. It should look like name@${DOMAIN}`);
+    const p = people.find((x) => x.email === a.toLowerCase()); if (p) return wrong(`${p.name} is already a member`);
+    if (invites.some((x) => x !== fixing && x.email === a.toLowerCase())) return wrong(`${a} already has an invitation. Use Send again in the list.`);
+  }
+  if (new Set(list.map((a) => a.toLowerCase())).size < list.length) return wrong('The same address is in there twice');
+  if (fixing) invites = invites.filter((i) => i !== fixing);
+  list.forEach((a, n) => invites.unshift({ id: Date.now() % 1e6 + n + 1000, email: a.toLowerCase(), role: r, sent: 0, by: 'you' }));
+  $('q').value = ''; $('role').value = ''; page = 0; ui.close('d-invite'); draw(); ui.toast(list.length > 1 ? `${list.length} invitations sent` : `Invitation sent to ${list[0]}`);
+});
+
+$('q').addEventListener('input', () => { page = 0; draw(); }); $('role').addEventListener('change', () => { page = 0; draw(); });
+$('clear').onclick = () => { $('q').value = ''; $('role').value = ''; draw(); $('q').focus(); };
+$('prev').onclick = () => { page--; draw(); scrollTo(0, 0); }; $('next').onclick = () => { page++; draw(); scrollTo(0, 0); };
+document.addEventListener('ui:state', (e) => start(ui.state)); start(ui.state);
+</script>
+</body>
+</html>

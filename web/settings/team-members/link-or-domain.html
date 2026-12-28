@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite link and domain join</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 824px; width: 100%; margin-inline: auto; gap: 0; }
+.page > .ui-pagehead { margin-bottom: 28px; }
+.way { padding: 24px 0; border-top: 1px solid var(--line-press); }
+.way > .ui-choice { align-items: center; } .way > .ui-choice b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; }
+.way > .ui-choice .ui-small { font-weight: var(--fw-regular); }
+.set { display: grid; gap: 16px; padding-top: 18px; }
+.copy { display: flex; gap: 8px; } .copy .ui-input { flex: 1; min-width: 0; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .trio.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.used { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin: 0; min-height: 32px; }
+.used p { margin: 0; color: var(--text-muted); } .used b { color: var(--text); font-weight: var(--fw-strong); }
+.doms .ui-token:not(:has(button)) { padding-right: 8px; } .doms { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.add { display: flex; gap: 8px; align-items: flex-start; } .add > .ui-field { flex: 0 1 300px; }
+.came { padding: 24px 0 0; border-top: 1px solid var(--line-press); } .came .ui-list__row { min-height: 56px; } .came .ui-list { border-top: 1px solid var(--line); margin-top: 8px; }
+.came .ui-list__row b { font-weight: var(--fw-medium); }
+.ask { margin-bottom: 28px; }
+@media (max-width: 640px) { .trio, .trio.duo { grid-template-columns: 1fr 1fr; } .trio > :first-child { grid-column: 1 / -1; } .copy { flex-wrap: wrap; } .copy .ui-input { flex-basis: 100%; } .copy .ui-btn { flex: 1; } .came .hide { display: none; }
+  .ask .ui-list__row { flex-wrap: wrap; } .ask .ui-list__end { flex-basis: 100%; padding-left: 44px; padding-bottom: 4px; } .add > .ui-field { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Invite link and company email</h1></div><p class="ui-pagehead__lead">Let people join by themselves, without an invitation for each one.</p></header>
+
+  <section class="came ask" id="asking" hidden><div class="ui-heading"><h2 id="ask-t" tabindex="-1"></h2><button class="ui-btn ui-btn--sm" id="ask-all">Let everybody in</button></div><ul class="ui-list ui-list--flush" id="ask-list"></ul></section>
+
+  <section class="way" aria-label="Invite link">
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="link-on"><span class="ui-choice__text"><b>Invite link</b><span class="ui-small ui-muted">Anybody who has the link can join, so share it only with your team.</span></span></label>
+    <div class="set" id="link-set">
+      <div class="ui-alert ui-alert--warn" id="full" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="full-t"></p><p>The next person sees that the link has ended and whom to ask.</p></div><button class="ui-btn ui-btn--sm" id="more">Allow 20 more</button></div>
+      <div class="copy"><input class="ui-input" id="url" readonly aria-label="Invite link"><button class="ui-btn ui-btn--primary ui-btn--lg" id="copy"><i data-ui-icon="copy"></i>Copy link</button><button class="ui-btn ui-btn--lg" data-ui-popover="p-new" data-ui-align="end">New link</button></div>
+      <div class="trio">
+        <div class="ui-field"><label class="ui-label" for="l-role">They join as</label><span class="ui-select"><select id="l-role"><option value="viewer">Viewer, free</option><option value="member">Member, uses a seat</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="l-end">Link ends</label><span class="ui-select"><select id="l-end"></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="l-max">Or after</label><span class="ui-select"><select id="l-max"><option value="10">10 people</option><option value="20">20 people</option><option value="40">40 people</option><option value="60">60 people</option><option value="100">100 people</option></select></span></div>
+      </div>
+      <div class="used"><p id="used"></p></div>
+    </div>
+  </section>
+
+  <section class="way" aria-label="Company email">
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="dom-on"><span class="ui-choice__text"><b>Company email</b><span class="ui-small ui-muted">People find your team when they sign up with an address at your domain.</span></span></label>
+    <div class="set" id="dom-set">
+      <div class="ui-field"><span class="ui-label">Domains</span><div class="doms" id="doms"></div></div>
+      <form class="add" id="add" hidden novalidate><div class="ui-field"><input class="ui-input" id="add-in" aria-label="Domain" placeholder="company.example" autocomplete="off" autocapitalize="off" aria-describedby="add-e"><p class="ui-error" id="add-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--lg">Add</button><button class="ui-btn ui-btn--ghost ui-btn--lg" type="button" id="add-no">Cancel</button></form>
+      <div class="trio duo">
+        <div class="ui-field"><label class="ui-label" for="d-how">When somebody signs up</label><span class="ui-select"><select id="d-how"><option value="in">They join at once</option><option value="ask">They ask, you decide</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="d-role">They join as</label><span class="ui-select"><select id="d-role"><option value="viewer">Viewer, free</option><option value="member">Member, uses a seat</option></select></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="came" id="came"><div class="ui-heading"><h2>Joined this way</h2><span class="ui-small ui-muted" id="came-n"></span></div><ul class="ui-list ui-list--flush" id="came-list"></ul></section>
+</main>
+<div class="ui-popover" id="p-new" popover role="dialog" aria-label="Make a new link"><div class="ui-stack" style="max-width:280px"><p style="margin:0"><b>Make a new link?</b><br>The old one stops at once, also in emails and chats where you shared it. People who joined stay.</p><button class="ui-btn ui-btn--primary" id="renew" data-ui-close>Make a new link</button></div></div>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people. */
+const DOMAIN = 'larkfield.example', SEATS = 25, SEAT_PRICE = 14;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const ROLES = {
+  owner: { name: 'Owner', does: 'Everything, including billing' },
+  admin: { name: 'Admin', does: 'Everything except billing' },
+  member: { name: 'Member', does: 'Works with orders, customers and stock' },
+  viewer: { name: 'Viewer', does: 'Looks, but changes nothing. Free' },
+};
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager', 'Active now'], ['Marcus Webb', 'owner', 'Director', '2 hours ago'],
+  ['Priya Raghunathan', 'admin', 'Sales lead', '12 minutes ago'], ['Dylan Foster', 'admin', 'Warehouse manager', '40 minutes ago'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'member', 'Customer service', '1 hour ago'], ['Amira Haddad', 'member', 'Accounts', '3 hours ago'],
+  ['Ben Carter', 'member', 'Warehouse', 'Yesterday'], ['Chloe Nguyen', 'member', 'Marketing', '25 minutes ago'], ['Daniel Kim', 'member', 'Marketing', 'Yesterday'],
+  ['Elena Petrova', 'member', 'Purchasing', '5 hours ago'], ['Fatima Siddiqui', 'member', 'Customer service', '8 minutes ago'], ['Grace Whitlock', 'member', 'Sales', '1 hour ago'],
+  ['Hannah Brooks', 'member', 'Customer service', '19 Dec'], ['Jack Sullivan', 'member', 'Warehouse', '3 hours ago'], ['Luca Moretti', 'member', 'Sales', '24 Dec'],
+  ['Mei Nakamura', 'member', 'Purchasing', '2 hours ago'], ['Noah Lindqvist', 'member', 'Warehouse', 'Yesterday'], ['Oscar Reyes', 'member', 'Sales', '14 Oct'],
+  ['Suresh', 'member', 'Warehouse', '6 hours ago'], ['Tom Abara', 'member', 'Sales', '35 minutes ago'],
+  ['Henry Doyle', 'viewer', 'Board', '2 Dec'], ['Ruth Okonkwo', 'viewer', 'Board', '18 Dec'], ['Sam Whitaker', 'viewer', 'Accountant', '21 Dec', 'sam@whitaker-accounts.example'], ['Zoe Campbell', 'viewer', 'Trainee', 'Yesterday'],
+].map(([name, role, job, seen, email], i) => ({ id: i + 1, name, role, job, seen, email: email ?? `${name.toLowerCase().replaceAll(' ', '.')}@${DOMAIN}`, guest: !!email, twoStep: !['Oscar Reyes', 'Hannah Brooks'].includes(name) }));
+const esc = ui.escape;
+const byName = (n) => PEOPLE.find((p) => p.name === n);
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const initials = (n) => n.split(/[\s.@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const $ = (id) => document.getElementById(id);
+</script>
+<script>
+let s;
+const JOINED = [['Holly Marsh', 'link', 'Today, 9:14 am'], ['Rafael Ortega', 'link', 'Today, 8:52 am'], ['Bianca Schultz', 'domain', 'Yesterday'], ['Yusuf Demir', 'link', '24 Dec'], ['Clara Jennings', 'domain', '23 Dec']];
+const OPEN_TO_ALL = ['gmail.com', 'outlook.com', 'hotmail.com', 'yahoo.com', 'icloud.com'];
+function start() {
+  const st = ui.state;
+  s = { link: st !== 'off', dom: st !== 'off', code: 'k7Rm-42xq', role: 'viewer', dRole: 'viewer', end: 7, max: 40, used: st === 'link-full' ? 40 : st === 'off' ? 0 : 12, how: st === 'requests' ? 'ask' : 'in', doms: [DOMAIN],
+    ask: st === 'requests' ? [['Emma Larkin', 'emma.larkin', '20 minutes ago'], ['Theo Vandermeer', 'theo.vandermeer', '1 hour ago'], ['Nina Kowalski', 'nina.kowalski', 'Yesterday']].map(([name, m, when]) => ({ name, mail: `${m}@${DOMAIN}`, when, role: 'viewer' })) : [],
+    came: st === 'off' ? [] : JOINED.map(([name, way, when]) => ({ name, way, when, role: 'viewer' })) };
+  draw();
+}
+function draw() {
+  $('link-on').checked = s.link; $('dom-on').checked = s.dom; $('link-set').hidden = !s.link; $('dom-set').hidden = !s.dom;
+  $('url').value = `https://app.larkfield.example/join/${s.code}`; $('l-role').value = s.role; $('l-max').value = s.max; $('d-role').value = s.dRole; $('d-how').value = s.how;
+  $('l-end').innerHTML = [[1, 'Tomorrow'], [7, `In 7 days, ${day(7)}`], [30, `In 30 days, ${day(30)}`]].map(([n, t]) => `<option value="${n}"${n === s.end ? ' selected' : ''}>${t}</option>`).join('');
+  const full = s.used >= s.max; $('full').hidden = !full; $('full-t').textContent = `The link has ended: ${s.used} of ${s.max} people joined`; $('copy').disabled = full; 
+  $('used').parentElement.hidden = full; $('used').innerHTML = `<b>${s.used} of ${s.max}</b> people joined. ${s.role === 'member' ? `Members use a seat: 3 are free, then $${SEAT_PRICE} a month each.` : 'Viewers look, but change nothing.'}`;
+  $('doms').innerHTML = s.doms.map((d) => `<span class="ui-token">${esc(d)}${s.doms.length > 1 ? `<button type="button" data-off="${esc(d)}" aria-label="Remove ${esc(d)}"><i data-ui-icon="x sm"></i></button>` : ''}</span>`).join('') + '<button class="ui-btn ui-btn--sm" id="add-go"><i data-ui-icon="plus sm"></i>Add domain</button>'; $('add-go').hidden = !$('add').hidden;
+  $('asking').hidden = !s.ask.length; $('ask-t').textContent = `${many(s.ask.length, 'person asks', 'people ask')} to join`; $('ask-all').hidden = s.ask.length < 2;
+  $('ask-list').innerHTML = s.ask.map((x, i) => `<li><div class="ui-list__row">${avatar(x.name)}<span class="ui-two"><b>${esc(x.name)}</b><small>${esc(x.mail)}, ${x.when.toLowerCase()}</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--sm" data-yes="${i}" aria-label="Let ${esc(x.name)} in">Let in</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-no="${i}" aria-label="Decline ${esc(x.name)}">Decline</button></span></div></li>`).join('');
+  const total = s.used + s.came.filter((x) => x.way === 'domain').length; $('came-n').textContent = !s.came.length ? '' : total > s.came.length ? `Latest ${s.came.length} of ${total}` : 'Newest first';
+  $('came-list').innerHTML = s.came.map((x, i) => `<li><div class="ui-list__row">${avatar(x.name)}<span class="ui-two"><b>${esc(x.name)}</b><small>${x.way === 'link' ? 'Invite link' : 'Company email'}, ${x.when.replace(/^[TY]/, (c) => c.toLowerCase())}</small></span><span class="ui-list__end"><span class="ui-muted hide">${ROLES[x.role].name}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-kick="${i}" aria-label="Remove ${esc(x.name)}">Remove</button></span></div></li>`).join('') || `<li class="ui-empty"><h3>Nobody yet</h3><p>${s.link || s.dom ? 'People who join by themselves are listed here, so you always see who came.' : 'Both ways are off. Only people you invite by email can join.'}</p></li>`;
+}
+const done = (text, undo) => ui.toast(text, undo ? { action: 'Undo', onAction: undo } : {});
+$('link-on').onchange = (e) => { s.link = e.target.checked; draw(); done(s.link ? 'The invite link works again' : 'The link is off. Nobody can join with it.'); };
+$('dom-on').onchange = (e) => { s.dom = e.target.checked; draw(); done(s.dom ? `Anybody at ${s.doms.join(' or ')} can find the team` : 'Company email no longer opens the team'); };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('url').value); } catch { $('url').select(); } done(`Link copied. It works until ${day(s.end)}.`); };
+$('url').onfocus = (e) => e.target.select();
+$('renew').onclick = () => { s.code = [...'xxxx-xxxx'].map((c) => c === '-' ? c : 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join(''); s.used = 0; draw(); done('New link ready. The old one no longer works.'); };
+$('more').onclick = () => { s.max = s.max + 20 > 60 ? 100 : s.max + 20; draw(); $('copy').focus(); done(`The same link works again, for up to ${s.max} people`); };
+$('l-role').onchange = (e) => { s.role = e.target.value; draw(); done('Saved. Applies to whoever joins from now on.'); };
+$('l-end').onchange = (e) => { s.end = +e.target.value; draw(); done(`Saved. The link works until ${day(s.end)}.`); };
+$('l-max').onchange = (e) => { s.max = +e.target.value; draw(); done(`Saved. The link stops after ${s.max} people.`); };
+$('d-role').onchange = (e) => { s.dRole = e.target.value; draw(); done('Saved. Applies to whoever joins from now on.'); };
+$('d-how').onchange = (e) => { s.how = e.target.value; draw(); done(s.how === 'ask' ? 'Saved. You and the other admins get an email when somebody asks.' : 'Saved. New people join without asking.'); };
+$('doms').onclick = (e) => { if (e.target.closest('#add-go')) { $('add').hidden = false; draw(); $('add-in').focus(); } const off = e.target.closest('[data-off]'); if (off) { const d = off.dataset.off, was = [...s.doms]; s.doms = s.doms.filter((x) => x !== d); draw(); $('add-go').focus(); done(`${d} removed. People who joined stay.`, () => { s.doms = was; draw(); }); } };
+const err = (t) => { $('add-e').hidden = !t; $('add-e').querySelector('span').textContent = t || ''; $('add-in').setAttribute('aria-invalid', !!t); if (t) $('add-in').focus(); };
+const shut = () => { $('add').hidden = true; $('add-in').value = ''; err(); draw(); $('add-go').focus(); };
+$('add-no').onclick = shut; $('add').onkeydown = (e) => { if (e.key === 'Escape') shut(); }; $('add-in').oninput = () => err();
+$('add').onsubmit = (e) => { e.preventDefault(); const d = $('add-in').value.trim().toLowerCase().replace(/^.*@/, ''); if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d)) return err('Type it like company.example'); if (OPEN_TO_ALL.includes(d)) return err(`Anybody can have an address at ${d}`); if (s.doms.includes(d)) return err(`${d} is in the list already`); s.doms.push(d); shut(); done(`${d} added. We sent a link to admin@${d} to prove it is yours.`); };
+$('ask-list').onclick = (e) => { const y = e.target.closest('[data-yes]'), n = e.target.closest('[data-no]'); if (!y && !n) return; const i = +(y ?? n).dataset[y ? 'yes' : 'no'], [x] = s.ask.splice(i, 1); let c; if (y) s.came.unshift(c = { name: x.name, way: 'domain', when: 'Just now', role: s.dRole }); draw(); (s.ask.length ? $('ask-t') : $('came').querySelector('button'))?.focus(); done(y ? `${x.name} is in, as a ${s.dRole}` : `${x.name} was declined and gets no email`, () => { if (c) s.came.splice(s.came.indexOf(c), 1); s.ask.splice(i, 0, x); draw(); }); };
+$('ask-all').onclick = () => { const all = s.ask, before = s.came; s.ask = []; s.came = [...all.map((x) => ({ name: x.name, way: 'domain', when: 'Just now', role: s.dRole })), ...s.came]; draw(); $('came').querySelector('button').focus(); done(`${all.length} people are in, as ${s.dRole}s`, () => { s.ask = all; s.came = before; draw(); }); };
+$('came-list').onclick = (e) => { const b = e.target.closest('[data-kick]'); if (!b) return; const i = +b.dataset.kick, [x] = s.came.splice(i, 1); draw(); ($('came').querySelector('button') ?? $('copy')).focus(); done(`${x.name} was removed${x.way === 'link' ? '. The link still works: make a new one if they should not come back' : ''}`, () => { s.came.splice(i, 0, x); draw(); }); };
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

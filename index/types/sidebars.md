@@ -452,7 +452,7 @@ The menu is a drawer without the three dots: there is no hover, and a wrong pres
 
 - Contextual sidebar items (`sidebars/there-when-needed`): An item appears in the menu only while something is waiting in it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/there-when-needed.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/there-when-needed.jpg)
 - Global search in the top bar (`launchers/jump-box`): A search field that is always visible and finds every kind of record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/launchers.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/jump-box.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/launchers/previews/jump-box.jpg)
-- Set for all, changed here (`settings-pages/set-for-everyone-or-here`): Each value says whether it comes from the whole company or was changed here, and can be handed back to the shared one. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/set-for-everyone-or-here.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg)
+- Inherited settings with overrides (`settings-pages/set-for-everyone-or-here`): Each store follows the shared settings, and every row says what was changed there. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/set-for-everyone-or-here.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/set-for-everyone-or-here.jpg)
 - trees-reordering/drag-or-move (not in the index yet)
 
 ### 6. Drill-down sidebar (`sidebars/drill-in`)
@@ -536,7 +536,7 @@ The best of the options for a phone: the same thing in a drawer. Going in and ba
 
 - Expandable tree sidebar (`sidebars/folding-tree`): Sections open in place to show the pages inside them, up to three levels deep. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/folding-tree.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/folding-tree.jpg)
 - Icon rail with second panel (`sidebars/rail-and-panel`): A narrow strip picks the area, and a second column lists its pages. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/sidebars.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/rail-and-panel.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/sidebars/previews/rail-and-panel.jpg)
-- Menu beside the page (`settings-pages/menu-and-page`): Topics stay at the side, each opens one readable page, and a single bar saves everything changed on that page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
+- Settings with side menu (`settings-pages/menu-and-page`): Topics at the side, one page of fields each, and a save bar when something changed. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/menu-and-page.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/menu-and-page.jpg)
 
 ### 7. Contextual sidebar items (`sidebars/there-when-needed`)
 
@@ -668,7 +668,7 @@ Not separate options. Vary these yourself.
 - Page headers (`page-headers`): Know which page this is, what it has to say, and what can be done here, without reading the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/page-headers.md)
 - Tabs (`tabs`): Switch between sections of the same page or record. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/tabs.md)
 - Breadcrumbs and page contents (`wayfinding`): Show people where they are, and let them go up a level or jump to a part of the page. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/wayfinding.md)
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 
 ## Sources
 

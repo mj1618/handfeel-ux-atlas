@@ -93,6 +93,8 @@ projects, files-content, people-hr, ai, marketing, page-examples.
     "bestFor": "", "avoidWhen": "",
     "tradeoffs": { "gains": [""], "costs": [""] },
     "seenIn": ["Products that use this approach (facts, from sources)"],
+    "origin": "sourced|original",      // original = our own new idea; then "newIdea" is required (3.2)
+    "newIdea": "What the existing ways do not give, the closest thing that exists, and how it could fail",
     "spec": {                          // enough to rebuild the UX exactly without seeing our code
       "anatomy": ["parts, in order, and what each holds"],
       "flow": ["step by step, what the person does and what answers"],
@@ -118,6 +120,14 @@ make sense, to its real alternatives, and to the screens it belongs in. Links go
 ### 3.1 Every type gets its device versions
 
 When a page or component is built for the web, its equivalents for all other devices where the job makes sense are built too: `components/<device>/<type>-on-<device>/`, with `equivalentOf` set to the type id. Instructions: [prompts/web-devices.md](../prompts/web-devices.md). The type page and its agent page list them under "On other devices". A device is left out only when nobody would do the job there.
+
+### 3.2 Look at real products, and add our own ideas
+
+Every type needs both kinds of thinking.
+
+- **Research.** Look at how at least three good products do this job today, and open the pages that show it: product help, changelogs, design systems, pattern collections. Look in the leading products of the field and in one from another field with the same problem.
+- **New concepts.** Then ask what still goes wrong in all of them: what people forget, retype, fear or have to look up. If a new way would solve that, add it as an option with `"origin": "original"` and `newIdea`. It must be a better way to do an ordinary job, obvious within seconds, and buildable in a normal web app. Search for it first: if a product already does it, it is sourced.
+- **No quota.** Most types will have no original option, some one, very few two. An original is tested against the usual ways with the same goals. If it does not win at something that matters, it goes.
 
 ## 4. Demos
 

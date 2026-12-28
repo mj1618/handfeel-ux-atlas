@@ -115,7 +115,7 @@ Full width, 16 px from the screen edges (12 px inside a section). Actions stay b
 
 **Also consider**
 
-- banners/basic-banner (not in the index yet)
+- Basic banner (`banners/basic-banner`): One line across the top of every page, with a colour, a message and at most one button. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/basic-banner.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/banners/previews/basic-banner.jpg)
 - Basic toast (`toasts/basic-toast`): A small card slides in at the bottom, says one thing and leaves by itself. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/basic-toast.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/basic-toast.jpg)
 - Error inside one section (`error-pages/one-part-failed`): Only the block that failed says so, at its normal size, with its own retry, and the rest of the page goes on working. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/one-part-failed.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/error-pages/previews/one-part-failed.jpg)
 - Message beside the button (`inline-messages/at-the-control`): The result appears next to the button you pressed, with Undo or a fix. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/at-the-control.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/at-the-control.jpg)
@@ -204,7 +204,7 @@ The message moves below its button, 8 px under it, and what is below moves down.
 - Toast with undo (`toasts/toast-with-undo`): Says what happened and gives you a few seconds to take it back. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/toast-with-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/toast-with-undo.jpg)
 - Inline confirmation (`toasts/inline-confirmation`): No toast: the row or button you pressed says it worked, with Undo beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/inline-confirmation.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/toasts/previews/inline-confirmation.jpg)
 - Inline validation on blur (`form-validation/beside-each-field`): The message appears under a field when you leave it, and goes once it is right. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/beside-each-field.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/forms/form-validation/previews/beside-each-field.jpg)
-- Do it, offer undo (`confirmations/do-it-and-offer-undo`): Nothing is asked. It happens at once, the row says so in its place with Undo beside it, and a list keeps it for 30 days. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
+- Undo instead of confirm (`confirmations/do-it-and-offer-undo`): It is deleted at once, and the row offers Undo. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/do-it-and-offer-undo.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/do-it-and-offer-undo.jpg)
 - Alert box (`inline-messages/note-in-the-section`): A box above the content with an icon, a title, one line of text and an action. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/note-in-the-section.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/feedback/inline-messages/previews/note-in-the-section.jpg)
 
 ### 3. Alert on the row (`inline-messages/on-the-thing-itself`)
@@ -410,7 +410,7 @@ Not separate options. Vary these yourself.
 
 ## Used in
 
-- Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
+- Settings pages (`settings-pages`): Let someone find a setting, change it, and see that it was saved. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md)
 - Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 - form-layouts (not in the index yet)
 - stock-control (not in the index yet)
@@ -422,9 +422,9 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
-- banners (not in the index yet)
+- Banners and site-wide notices (`banners`): Tell everyone about something that concerns the whole product or account. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/banners.md)
 - Validation and errors (`form-validation`): Show people what is wrong in a form and how to fix it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/form-validation.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
 - long-jobs (not in the index yet)
 - Error and no-access pages (`error-pages`): Understand why this page did not come, and get on with what I was doing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/error-pages.md)
 - Buttons (`buttons`): Let someone press to do something, and see that it worked. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/buttons.md)

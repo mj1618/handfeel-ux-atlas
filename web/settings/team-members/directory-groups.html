@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directory groups mapped to roles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1136px; width: 100%; margin-inline: auto; padding-bottom: 0; min-height: 100dvh; display: flex; flex-direction: column; }
+.sync { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .sync p { margin: 0; color: var(--text-muted); }
+.ui-with-aside { grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; padding-bottom: 24px; }
+.tb { table-layout: fixed; } .tb .c-n { width: 90px; } .tb .c-r { width: 190px; padding-right: 0; } .tb td:first-child, .tb th:first-child { padding-left: 0; }
+.tb b { font-weight: var(--fw-medium); } .tb .was { color: var(--accent); } .tb .gone { color: var(--bad); }
+.tb .word { display: none; } .tb .ui-two > small { text-overflow: ellipsis; }
+.note { margin: 12px 0 0; color: var(--text-muted); font-size: var(--fs-13); }
+.side { padding-left: 28px; border-left: 1px solid var(--line); gap: 32px; } .side h2 { margin: 0 0 12px; font-size: var(--fs-14); line-height: 20px; }
+.why { margin-top: 14px; display: grid; gap: 10px; } .why ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .why li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .why li span:last-child { color: var(--text-muted); } .why li.win span:last-child { color: var(--text); font-weight: var(--fw-medium); }
+.why p { margin: 0; }
+.bar { margin-top: auto; position: sticky; bottom: 0; z-index: 3; margin-inline: -32px; padding: 0 32px; background: var(--surface); border-top: 1px solid var(--line-press); }
+.bar > div { display: flex; align-items: center; gap: 8px; min-height: 68px; } .bar p { flex: 1; margin: 0; } .bar p b { display: block; } .bar p span { color: var(--text-muted); font-size: var(--fs-13); } .bar p .bad { color: var(--bad); }
+.names { margin: 0; padding: 0; list-style: none; } .names li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); } .names li > span:last-child { color: var(--text-muted); white-space: nowrap; }
+.names .more { color: var(--text-muted); } .sub { margin: 20px 0 0; font-size: var(--fs-14); } .sub:first-child { margin-top: 0; }
+@container ui-table (max-width: 640px) { .tb tbody tr { grid-template-columns: minmax(0, 1fr) 138px !important; padding: 10px 0 !important; } .tb tbody [data-m="title"] { grid-column: 1; } .tb tbody [data-m="meta"] { grid-column: 1; text-align: left; } .tb .word { display: inline; } .tb tbody [data-m="end"] { grid-column: 2; grid-row: 1 / span 2; width: auto; } .tb tbody td { width: auto !important; } }
+@media (max-width: 860px) { .ui-with-aside { grid-template-columns: minmax(0, 1fr); gap: 32px; } .side { padding: 24px 0 0; border: 0; border-top: 1px solid var(--line-press); } .bar { margin-inline: -16px; padding: 0 16px; } }
+@media (max-width: 640px) { .sync { flex-basis: 100%; order: 3; justify-content: space-between; } .bar > div { flex-wrap: wrap; padding: 10px 0 12px; } .bar p { flex-basis: 100%; } .bar .ui-btn { flex: 1; } #held .ui-alert { flex-wrap: wrap; } #held .ui-alert__body { flex-basis: calc(100% - 40px); } #held .ui-row { padding-left: 30px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Access by directory group</h1></div><div class="ui-pagehead__actions sync"><p id="sync" role="status"></p><button class="ui-btn" id="check"><span>Check now</span></button></div><p class="ui-pagehead__lead">People get in, change role and leave with their groups in your company directory.</p></header>
+  <div id="held"></div>
+  <div class="ui-with-aside">
+    <section aria-label="Groups"><div class="ui-tablewrap"><table class="ui-table ui-table--reflow tb"><thead><tr><th scope="col">Directory group</th><th scope="col" class="c-n is-num">People</th><th scope="col" class="c-r">Role here</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">Somebody in several groups gets the highest role.</p></section>
+    <aside class="ui-aside side">
+      <section><h2>Why does somebody have this role?</h2><div class="ui-field"><div class="ui-combo" data-ui-combo id="ask"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="ask-in" aria-label="Check one person" placeholder="Name of a person"></div><div class="ui-listbox" role="listbox" aria-label="People" id="ask-list"></div></div></div><div class="why" id="why" aria-live="polite"></div></section>
+      <section><h2>Not from the directory</h2><span class="ui-person"><i></i><span class="ui-two"><span>Sam Whitaker</span><small>Viewer, invited by email</small></span></span></section>
+    </aside>
+  </div>
+  <div class="bar" id="bar" hidden><div><p id="effect" role="status"></p><button class="ui-btn ui-btn--link" id="see" data-ui-dialog="d-who">See who</button><button class="ui-btn" id="drop">Discard</button><button class="ui-btn ui-btn--primary" id="apply"><span>Apply</span></button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="d-who"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="who-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="who-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button></div></dialog>
+
+<script>
+/* The same company in every option: Larkfield Supplies, an invented office supplier with 24 people. */
+const DOMAIN = 'larkfield.example', SEATS = 25, SEAT_PRICE = 14;
+const day = (n) => { const d = ui.date.addDays(ui.date.today(), n); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const ROLES = {
+  owner: { name: 'Owner', does: 'Everything, including billing' },
+  admin: { name: 'Admin', does: 'Everything except billing' },
+  member: { name: 'Member', does: 'Works with orders, customers and stock' },
+  viewer: { name: 'Viewer', does: 'Looks, but changes nothing. Free' },
+};
+const PEOPLE = [
+  ['Isobel Tan', 'owner', 'General manager', 'Active now'], ['Marcus Webb', 'owner', 'Director', '2 hours ago'],
+  ['Priya Raghunathan', 'admin', 'Sales lead', '12 minutes ago'], ['Dylan Foster', 'admin', 'Warehouse manager', '40 minutes ago'],
+  ['Alexandra Konstantinopoulos-Whitfield', 'member', 'Customer service', '1 hour ago'], ['Amira Haddad', 'member', 'Accounts', '3 hours ago'],
+  ['Ben Carter', 'member', 'Warehouse', 'Yesterday'], ['Chloe Nguyen', 'member', 'Marketing', '25 minutes ago'], ['Daniel Kim', 'member', 'Marketing', 'Yesterday'],
+  ['Elena Petrova', 'member', 'Purchasing', '5 hours ago'], ['Fatima Siddiqui', 'member', 'Customer service', '8 minutes ago'], ['Grace Whitlock', 'member', 'Sales', '1 hour ago'],
+  ['Hannah Brooks', 'member', 'Customer service', '19 Dec'], ['Jack Sullivan', 'member', 'Warehouse', '3 hours ago'], ['Luca Moretti', 'member', 'Sales', '24 Dec'],
+  ['Mei Nakamura', 'member', 'Purchasing', '2 hours ago'], ['Noah Lindqvist', 'member', 'Warehouse', 'Yesterday'], ['Oscar Reyes', 'member', 'Sales', '14 Oct'],
+  ['Suresh', 'member', 'Warehouse', '6 hours ago'], ['Tom Abara', 'member', 'Sales', '35 minutes ago'],
+  ['Henry Doyle', 'viewer', 'Board', '2 Dec'], ['Ruth Okonkwo', 'viewer', 'Board', '18 Dec'], ['Sam Whitaker', 'viewer', 'Accountant', '21 Dec', 'sam@whitaker-accounts.example'], ['Zoe Campbell', 'viewer', 'Trainee', 'Yesterday'],
+].map(([name, role, job, seen, email], i) => ({ id: i + 1, name, role, job, seen, email: email ?? `${name.toLowerCase().replaceAll(' ', '.')}@${DOMAIN}`, guest: !!email, twoStep: !['Oscar Reyes', 'Hannah Brooks'].includes(name) }));
+const esc = ui.escape;
+const byName = (n) => PEOPLE.find((p) => p.name === n);
+const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+const initials = (n) => n.split(/[\s.@-]+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const tint = (n) => ([...n].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % 6) + 1;
+const avatar = (n, size = '') => `<span class="ui-avatar${size ? ` ui-avatar--${size}` : ''} ui-avatar--${tint(n)}" aria-hidden="true">${esc(initials(n))}</span>`;
+const $ = (id) => document.getElementById(id);
+</script>
+<script>
+document.querySelector('.side .ui-person').firstChild.replaceWith(document.createRange().createContextualFragment(avatar('Sam Whitaker')));
+const staff = PEOPLE.filter((p) => !p.guest);
+const EXTRA = 38; // others in All staff who have never been here
+const inJob = (...j) => staff.filter((p) => j.includes(p.job)).map((p) => p.name);
+const GROUPS = [
+  { id: 'lead', name: 'Leadership', about: 'Directors and general manager', role: 'owner', in: ['Isobel Tan', 'Marcus Webb'] },
+  { id: 'team', name: 'Team leads', about: 'Heads of sales and warehouse', role: 'admin', in: ['Priya Raghunathan', 'Dylan Foster'] },
+  { id: 'sales', name: 'Sales', about: 'Fitzroy store and wholesale', role: 'member', in: [...inJob('Sales'), 'Priya Raghunathan'] },
+  { id: 'ware', name: 'Warehouse', about: 'Geelong', role: 'member', in: [...inJob('Warehouse'), 'Dylan Foster'] },
+  { id: 'care', name: 'Customer service', about: 'Phone, email and returns', role: 'member', in: inJob('Customer service') },
+  { id: 'office', name: 'Office', about: 'Accounts, marketing and purchasing', role: 'member', in: inJob('Accounts', 'Marketing', 'Purchasing') },
+  { id: 'board', name: 'Board and trainees', about: 'Read only', role: 'viewer', in: inJob('Board', 'Trainee') },
+  { id: 'all', name: 'All staff', about: 'Everybody at Larkfield, also those without a computer', role: 'none', in: staff.map((p) => p.name), extra: EXTRA },
+];
+const RANK = { none: 0, viewer: 1, member: 2, admin: 3, owner: 4 }, NAME = { none: 'No access', viewer: 'Viewer', member: 'Member', admin: 'Admin', owner: 'Owner' };
+let map, saved, base, members, held, failed, asked;
+/* Everybody's role from the groups: the highest one counts */
+function roles(m, g = members) { const r = {}; staff.forEach((p) => { r[p.name] = GROUPS.reduce((a, x) => g[x.id].includes(p.name) && RANK[m[x.id]] > RANK[a] ? m[x.id] : a, 'none'); }); r['*'] = m.all; return r; }
+function compare(a, b) { const out = { in: [], out: [], change: [] }; for (const n in a) { if (a[n] === b[n]) continue; const x = { name: n, n: n === '*' ? EXTRA : 1, from: a[n], to: b[n] }; (a[n] === 'none' ? out.in : b[n] === 'none' ? out.out : out.change).push(x); } return out; }
+const count = (l) => l.reduce((t, x) => t + x.n, 0);
+
+function draw(focus) {
+  const dirty = GROUPS.some((g) => map[g.id] !== saved[g.id]);
+  $('sync').textContent = failed ? 'Last checked today at 9:02 am' : 'Connected. Checked today at 2:40 pm';
+  $('rows').innerHTML = GROUPS.map((g) => { const n = members[g.id].length + (g.extra ?? 0), was = g.in.length + (g.extra ?? 0); return `<tr><td data-m="title"><span class="ui-two"><b>${g.name}</b><small>${map[g.id] !== saved[g.id] ? `<span class="was">Was ${NAME[saved[g.id]].toLowerCase()}</span>` : n < was ? `<span class="gone">${n ? '' : 'Empty, '}${n ? 'Had' : 'had'} ${was} people</span>` : g.about}</small></span></td><td class="c-n is-num" data-m="meta"><span class="ui-num">${n}</span><span class="word"> people</span></td><td class="c-r" data-m="end"><span class="ui-select ui-select--sm"><select id="g-${g.id}" data-g="${g.id}" aria-label="Role for ${g.name}"${held || failed ? ' disabled' : ''}>${Object.keys(NAME).reverse().map((k) => `<option value="${k}"${map[g.id] === k ? ' selected' : ''}>${NAME[k]}</option>`).join('')}</select></span></td></tr>`; }).join('');
+  if (held) { const c = compare(roles(saved, base), roles(saved)), n = count(c.out);
+    $('held').innerHTML = `<div class="ui-alert ui-alert--bad"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${n} people would lose access, so nothing was removed yet</p><p>Sales and Warehouse came back empty at 2:40 pm. That is more than 5 people at once. Until you decide, everybody can still sign in.</p></div><span class="ui-row"><button class="ui-btn ui-btn--sm ui-btn--link" data-ui-dialog="d-who">See who</button><button class="ui-btn ui-btn--sm" id="keep">Keep them</button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" id="cut">Remove ${n}</button></span></div>`; fillWho(c);
+  } else $('held').innerHTML = failed ? '<div class="ui-alert ui-alert--warn"><i data-ui-icon="cloud"></i><div class="ui-alert__body"><p class="ui-alert__title">The directory has not answered since 9:02 am</p><p>Everybody keeps the access they have. Somebody who left the company today can still sign in here.</p></div><button class="ui-btn ui-btn--sm" id="again">Connect again</button></div>' : '';
+  $('held').hidden = !held && !failed; $('bar').hidden = !dirty;
+  if (dirty) {
+    const now = roles(map), c = compare(roles(saved), now), none = !Object.values(now).includes('owner'), parts = [count(c.in) && `${many(count(c.in), 'person gets', 'people get')} in`, count(c.change) && `${count(c.change)} change role`, count(c.out) && `${count(c.out)} lose access`].filter(Boolean);
+    const paidOf = (r) => Object.entries(r).reduce((t, [n, v]) => t + (RANK[v] > 1 ? (n === '*' ? EXTRA : 1) : 0), 0), more = Math.max(0, paidOf(now) + 2 - SEATS);
+    $('effect').innerHTML = none ? '<b class="bad">Nobody would be an owner.</b> <span>Give one group with people in it the role of owner.</span>' : `<b>${parts.length ? parts.join(', ') : 'Nobody’s role changes'}.</b> <span>${more ? `${many(more, 'more seat')}, $${more * SEAT_PRICE} a month. ` : ''}${parts.length ? 'Nothing happens until you apply it.' : 'They have the same or a higher role from another group.'}</span>`;
+    $('apply').disabled = none; $('see').hidden = !parts.length || none; $('apply').className = `ui-btn ui-btn--${count(c.out) ? 'danger' : 'primary'}`; $('apply').firstChild.textContent = count(c.out) ? `Apply and remove ${count(c.out)}` : 'Apply'; fillWho(c);
+  }
+  explain(); if (focus) $(focus)?.focus();
+}
+function fillWho(c) {
+  $('who-t').textContent = 'What changes for whom';
+  const list = (t, l, f) => l.length ? `<h3 class="sub">${t} <span class="ui-muted" style="font-weight:400">${count(l)}</span></h3><ul class="names">${l.map((x) => x.name === '*' ? `<li class="more"><span>${x.n} other staff who have never signed in</span><span>${f(x)}</span></li>` : `<li><span>${esc(x.name)}</span><span>${f(x)}</span></li>`).join('')}</ul>` : '';
+  $('who-b').innerHTML = list('Lose access', c.out, (x) => `${NAME[x.from]} until now`) + list('Change role', c.change, (x) => `${NAME[x.from]} to ${NAME[x.to].toLowerCase()}`) + list('Get in', c.in, (x) => `As ${NAME[x.to].toLowerCase()}`);
+}
+function explain() {
+  if (!asked) { $('why').innerHTML = '<p class="ui-small ui-muted">Shows the groups a person is in, and which one decides.</p>'; return; }
+  const g = held ? base : members, r = roles(map, g)[asked], mine = GROUPS.filter((x) => g[x.id].includes(asked)).sort((a, b) => RANK[map[b.id]] - RANK[map[a.id]]);
+  $('why').innerHTML = `<p><b>${esc(asked)} ${r === 'none' ? 'has no access' : `is ${r === 'owner' || r === 'admin' ? 'an' : 'a'} ${r}`}${roles(saved, g)[asked] !== r ? ' after this change' : ''}</b></p><ul>${mine.map((x, i) => `<li${i === 0 ? ' class="win"' : ''}><span>${x.name}</span><span>${NAME[map[x.id]]}</span></li>`).join('')}</ul>`;
+}
+$('ask-list').innerHTML = [...staff].sort((a, b) => a.name.localeCompare(b.name)).map((p) => `<div class="ui-option" role="option" data-value="${esc(p.name)}"><span class="ui-option__text">${esc(p.name)}</span></div>`).join('');
+$('ask').addEventListener('ui:change', (e) => { asked = e.detail.value || null; explain(); });
+$('ask-in').addEventListener('focus', (e) => e.target.select());
+$('rows').addEventListener('change', (e) => { const g = e.target.dataset.g; if (!g) return; map[g] = e.target.value; draw(`g-${g}`); });
+$('drop').onclick = () => { map = { ...saved }; draw('check'); };
+$('apply').onclick = () => { const was = saved, c = compare(roles(saved), roles(map)), n = count(c.in) + count(c.out) + count(c.change); saved = { ...map }; draw('check'); ui.toast(n ? `Applied to ${many(n, 'person', 'people')}` : 'Saved', { action: 'Undo', onAction() { saved = was; map = { ...was }; draw(); } }); };
+$('check').onclick = () => { const b = $('check'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); if (failed) return ui.toast('The directory still does not answer', { kind: 'bad' }); $('sync').textContent = 'Connected. Checked just now'; ui.toast(held ? 'Still the same. Sales and Warehouse are empty.' : 'Checked. Nothing has changed.'); }, 900); };
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#keep')) { held = false; members = { ...base }; draw('check'); ui.toast('Everybody keeps access. We ask again when the directory changes.'); }
+  if (e.target.closest('#cut')) { held = false; draw('check'); ui.toast('8 people were removed. You can bring them back for 30 days.', { action: 'Undo', onAction() { members = { ...base }; draw(); } }); }
+  if (e.target.closest('#again')) { failed = false; draw('check'); ui.toast('Connected again. Nothing has changed since 9:02 am.'); }
+});
+function start() {
+  const s = ui.state; saved = Object.fromEntries(GROUPS.map((g) => [g.id, g.role])); map = { ...saved }; base = Object.fromEntries(GROUPS.map((g) => [g.id, g.in])); members = { ...base }; held = s === 'held'; failed = s === 'no-answer'; asked = 'Priya Raghunathan';
+  if (held) { members.sales = []; members.ware = []; members.all = base.all.filter((n) => !base.sales.includes(n) && !base.ware.includes(n)); }
+  if (s === 'changed') { map.office = 'viewer'; map.board = 'none'; }
+  draw(); requestAnimationFrame(() => { $('ask').uiSet?.(asked); });
+}
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

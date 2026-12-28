@@ -34,7 +34,8 @@
   .line > .ui-switch { justify-self: end; } .line > .ui-error { grid-column: 2; } .line--wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } .line__v { text-align: right; }
   .saved { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; } .saved > .ui-icon { color: var(--good); } .saved .ui-btn { height: 20px; font-size: var(--fs-13); }
   .fold { display: none; }
-  @media (max-width: 860px) { .map { columns: 2; } }
+  @media (max-width: 860px) {
+    .ui-option__end.go { display: none; } .map { columns: 2; } }
   @media (max-width: 640px) {
     .page { padding: 12px 16px 48px; } .find { margin: 0 -16px; padding: 8px 16px 12px; top: 56px; } .find.is-away h1 { display: none; } .find .ui-kbd { display: none; } .find h1 { font-size: 22px; line-height: 28px; }
     .map { columns: 1; margin: 4px -16px 0; } .map section { padding: 0; } .map ul { display: none; } .map h2 a { min-height: 64px; padding: 10px 16px; gap: 14px; border-bottom: 1px solid var(--line); text-decoration: none !important; } .map h2 span { flex: 1; min-width: 0; font-weight: var(--fw-medium); } .fold { display: block; color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .map h2 .ui-icon:last-child { display: block; }
@@ -102,7 +103,7 @@ const SETTINGS = [
   ...P('inventory', 'Stock', 'Applies to all products.', [
     yes('oversell', 'Keep selling when out of stock', false, { help: 'Customers see “Ships later”.', words: 'backorder preorder zero sold out' }),
     yes('show-stock', 'Show stock on product pages', true, { help: 'For example “6 left”.', words: 'quantity count availability' }),
-    num('low-stock', 'Low stock alert', '10', 'items left', 0, 999, { half: 1, words: 'reorder running out warning level' }),
+    num('low-stock', 'Low stock alert', '10', 'items', 0, 999, { half: 1, words: 'reorder running out warning level' }),
     num('cart-hold', 'Reserve items in the cart', '15', 'minutes', 0, 120, { half: 1, words: 'hold keep basket' }),
   ]),
   ...P('checkout', 'Checkout form', 'Fewer fields mean fewer abandoned carts.', [
@@ -207,7 +208,7 @@ const read = (el) => { const s = byKey[el.dataset.set]; return s.kind === 'switc
 const sections = (topic) => { const out = []; for (const s of SETTINGS) if (s.topic === topic) { if (out.at(-1)?.group !== s.group) out.push({ group: s.group, intro: s.intro, list: [] }); out.at(-1).list.push(s); } return out; };
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const now = { ...START }, q = $('#q'); let was = {}, here = null, timer, failNext = false;
+const now = { ...START }, q = $('#q'); let was = {}, here = null, timer, tint, failNext = false;
 const T = (id) => TOPICS.find((t) => t.id === id);
 const lower = low;
 
@@ -237,7 +238,9 @@ function search(text) {
   let loose = false; const rank = (list, bags) => list.map((s, i) => ({ s, i, n: score(bags(s), words, loose) })).filter((x) => x.n).sort((a, b) => b.n - a.n || a.i - b.i).map((x) => x.s);
   const look = () => ({ words, list: rank(SETTINGS, bag), other: rank(ELSEWHERE, (e) => [[12, split(e.name)], [7, split(e.words)]]) });
   const exact = look(); if (exact.list.length || exact.other.length) return exact;
-  loose = true; return look(); // only when nothing fits as written: allow one slip of the finger
+  loose = true; const typo = look(); if (typo.list.length || typo.other.length || words.length < 3) return typo; // nothing fits as written: allow one typo
+  const hits = SETTINGS.map((x, i) => ({ s: x, i, n: words.filter((w) => score(bag(x), [w], false)).length })).filter((x) => x.n >= words.length / 2 && x.n > 1).sort((a, b) => b.n - a.n || a.i - b.i); // a whole sentence: most of its words are enough
+  return { words, list: hits.filter((x) => x.n === hits[0].n).map((x) => x.s), other: [] };
 }
 const mark = (text, words) => { const r = new RegExp(`(?<![a-z0-9])(${words.map((w) => w.replace(/[$%:]/g, '\\$&')).join('|')})`, 'ig'); return words.length ? text.split(r).map((t, i) => (i % 2 ? `<mark>${esc(t)}</mark>` : esc(t))).join('') : esc(text); };
 let all = false;
@@ -245,7 +248,7 @@ function results() {
   const { words, list, other } = search(q.value), show = all ? list : list.slice(0, 8), n = list.length, out = [];
   if (n) out.push(`<div class="ui-listbox__label">${n === 1 ? '1 setting' : `${n} settings`}</div>`, ...show.map((s) => `<div class="ui-option" role="option" id="o-${s.id}" data-go="${s.topic}/${s.id}"><span class="ui-two"><span>${mark(s.name, words)}</span><small>${mark(T(s.topic).name, words)}, ${mark(lower(s.group), words)}</small></span><span class="ui-option__end"><span>${s.kind === 'act' ? '' : mark(say(s, now[s.id]), words)}</span>${s.lock ? `${ui.icon('lock', 'sm')}<span class="ui-sr">, locked</span>` : ''}</span></div>`));
   if (n > show.length) out.push(`<div class="ui-option" role="option" id="o-more" data-more><span class="ui-option__text ui-muted">Show ${n - show.length} more</span></div>`);
-  if (other.length) out.push('<div class="ui-listbox__label">Not in settings</div>', ...other.map((e, i) => `<div class="ui-option" role="option" id="o-x${i}" data-else="${e.go}"><span class="ui-two"><span>${mark(e.name, words)}</span><small>${e.where}</small></span><span class="ui-option__end">${ui.icon('arrow-right', 'sm')}</span></div>`));
+  if (other.length) out.push('<div class="ui-listbox__label">Not in settings</div>', ...other.map((e, i) => `<div class="ui-option" role="option" id="o-x${i}" data-else="${e.go}"><span class="ui-two"><span>${mark(e.name, words)}</span><small>${e.where}</small></span><span class="ui-option__end go">${ui.icon('arrow-right', 'sm')}</span></div>`));
   $('#list').innerHTML = out.join(''); $('#list').hidden = !out.length; $('#none').hidden = !!out.length;
   if (!out.length) $('#none').innerHTML = `<h2>No settings match “${esc(q.value.trim())}”</h2><p>Try another word, or open a topic.</p><div class="ui-row ui-row--wrap">${TOPICS.map((t) => `<a class="ui-btn ui-btn--sm" href="#${t.id}">${t.name}</a>`).join('')}</div>`;
   nav.refresh(); clearTimeout(timer); timer = setTimeout(() => ui.say(out.length ? `${n} ${n === 1 ? 'setting' : 'settings'} found` : 'Nothing found'), 500);
@@ -275,7 +278,7 @@ function topic(id, setting) {
   $('#topic').innerHTML = `<a class="ui-btn ui-btn--ghost back" href="#${text ? `find/${encodeURIComponent(text)}` : 'settings'}">${ui.icon('chevron-left')}${text ? `Results for “${esc(text)}”` : 'All settings'}</a><h2 tabindex="-1">${t.name}</h2><p class="lead">${t.lead}</p>${sections(id).map((g) => `<h3>${esc(g.group)}</h3>${g.list.map(line).join('')}`).join('')}`;
   view('topic'); document.title = `${t.name}, settings`;
   const row = setting && $(`[data-line="${setting}"]`); if (!row) { scrollTo(0, 0); $('#topic h2').focus({ preventScroll: true, focusVisible: false }); return; }
-  row.hidden = false; row.scrollIntoView({ block: 'center' }); row.classList.add('is-here'); clearTimeout(timer); timer = setTimeout(() => row.classList.remove('is-here'), 2600);
+  row.hidden = false; row.scrollIntoView({ block: 'center' }); row.classList.add('is-here'); clearTimeout(timer); clearTimeout(tint); tint = setTimeout(() => row.classList.remove('is-here'), 2600);
   const f = $(`#s-${setting}`) ?? $('#topic h2'); setTimeout(() => f.focus({ preventScroll: true, focusVisible: false }), 30);
 }
 function route() {

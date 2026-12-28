@@ -212,7 +212,7 @@ One column: fields first, then "What will change". The bar at the bottom always 
 
 **The same job elsewhere**
 
-- phone: A sheet with one row per fact and its present value. A row opens, you choose, and it comes back marked as changed. See Rows that show their value (`settings-pages/rows-that-show-the-value`): Every topic and every setting says what it is set to now; a row opens to change that one thing in plain words. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
+- phone: A sheet with one row per fact and its present value. A row opens, you choose, and it comes back marked as changed. See Settings list with current values (`settings-pages/rows-that-show-the-value`): Each row shows what a setting is set to now. Press it to change that one thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/settings-pages.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/rows-that-show-the-value.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/settings-pages/previews/rows-that-show-the-value.jpg)
 - tablet: The form slides in beside the list, and the list itself shows the old and new values.
 - desktop: When the new values follow a pattern rather than being equal: type two, accept the rest. See Fill by Example Column (`fill-by-example-column`): Type one or two examples of the result you want and the rest of the column appears in grey; press Enter to accept. [Demo](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/), [notes](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/component.json), [picture](https://mj1618.github.io/handfeel-ui-library/components/desktop/fill-by-example-column/preview.jpg)
 - terminal: One command with the changes as options and a dry run that prints old and new per record before the real one.
@@ -221,7 +221,7 @@ One column: fields first, then "What will change". The bar at the bottom always 
 
 - Bulk action bar (`bulk-actions/bar-over-the-list`): Tick rows, and the table head turns into a bar with the count and the actions. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/bar-over-the-list.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/tables/bulk-actions/previews/bar-over-the-list.jpg)
 - editable-grids/change-now-apply-later (not in the index yet)
-- Say what will happen (`confirmations/say-what-it-does`): A short window counts what goes with it, who is affected and what stays, above a button that names the act. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
+- Confirm dialog with consequences (`confirmations/say-what-it-does`): A dialog lists what will be lost and who is affected before you confirm. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/say-what-it-does.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/overlays/confirmations/previews/say-what-it-does.jpg)
 
 ### 3. Bulk action with exceptions (`bulk-actions/some-cannot`)
 
@@ -529,10 +529,10 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - Toasts and undo messages (`toasts`): Tell someone that an action worked or failed, and let them undo it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/toasts.md)
-- Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
-- Checkboxes and switches (`checkboxes-switches`): Turn things on or off, or pick any number from a visible list. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md)
+- Confirmations and undo (`confirmations`): Delete something without losing the wrong thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations.md)
+- Checkboxes and switches (`checkboxes-switches`): Let someone turn things on or off, or tick any number of choices. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/checkboxes-switches.md)
 - long-jobs (not in the index yet)
 - Pagination and loading more (`pagination`): Let someone move through a long list and find their place again. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md)
 

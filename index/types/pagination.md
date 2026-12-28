@@ -117,7 +117,7 @@ The bar becomes two 52 px arrow buttons at the edges with "Page 121 of 250" and 
 - Load more button (`pagination/load-more`): A button at the end adds the next rows under the ones you have. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/load-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more.jpg)
 - Previous and next record (`pagination/previous-and-next-record`): From an open record, go straight to the next one, with "14 of 48" beside it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previous-and-next-record.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/previous-and-next-record.jpg)
 - Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 
 ### 2. Load more button (`pagination/load-more`)
 
@@ -198,7 +198,7 @@ The button is 48 px high and as wide as the screen. Rows have two lines. Everyth
 
 - Infinite scroll with position (`pagination/infinite-scroll`): Scrolling loads more by itself, and a rail shows the month you are at and lets you jump. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/infinite-scroll.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/infinite-scroll.jpg)
 - Numbered pages (`pagination/numbered-pages`): The list is cut into pages, and you press a number or Next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/numbered-pages.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/numbered-pages.jpg)
-- card-grids (not in the index yet)
+- Card grids (`card-grids`): Let people find and choose things they recognise by a picture or a few facts. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md)
 - product-listings (not in the index yet)
 
 ### 3. Previous and next only (`pagination/next-and-previous`)
@@ -451,7 +451,7 @@ The rail stays, 68 px wide, with a 44 px handle. While it is held, the month is 
 - Load more button (`pagination/load-more`): A button at the end adds the next rows under the ones you have. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/load-more.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/load-more.jpg)
 - Previous and next only (`pagination/next-and-previous`): Two buttons, Newer and Older, with the dates you are looking at between them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/pagination.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/next-and-previous.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/navigation/pagination/previews/next-and-previous.jpg)
 - A stream with an end (`stacked-lists/stream-with-an-end`): New posts wait behind a button until you ask for them, and the stream tells you when you have reached the end. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md), [demo](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/stream-with-an-end.html), [picture](https://mj1618.github.io/handfeel-ui-library/web/lists/stacked-lists/previews/stream-with-an-end.jpg)
-- card-grids (not in the index yet)
+- Card grids (`card-grids`): Let people find and choose things they recognise by a picture or a few facts. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md)
 
 ## Pitfalls
 
@@ -484,14 +484,14 @@ Not separate options. Vary these yourself.
 - Data tables (`data-tables`): Show many records of one kind so people can find, compare and act on them. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/data-tables.md)
 - product-listings (not in the index yet)
 - Search and results (`search-boxes`): Let someone type a few words and get to the right thing. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/search-boxes.md)
-- card-grids (not in the index yet)
+- Card grids (`card-grids`): Let people find and choose things they recognise by a picture or a few facts. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/card-grids.md)
 - log-explorers (not in the index yet)
 - Lists and feeds (`stacked-lists`): Scan a run of people, records or posts, recognise the right one, and open it or deal with it. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/stacked-lists.md)
 - Record pages and their headers (`record-pages`): Show one customer, order or case, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/record-pages.md)
 
 ## Goes with
 
-- table-filters (not in the index yet)
+- Filters (`table-filters`): Narrow a long list, and always see which filters are on. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/table-filters.md)
 - Bulk actions (`bulk-actions`): Change many records at once, without changing the wrong ones. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/bulk-actions.md)
 - Loading states (`loading`): Show that content is on its way, and what to do when it is slow or fails. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/loading.md)
 - Empty states (`empty-states`): Tell people why nothing is here, and what to do next. [Page](https://mj1618.github.io/handfeel-ui-library/index/types/empty-states.md)

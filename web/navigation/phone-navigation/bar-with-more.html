@@ -92,7 +92,7 @@ a.row:hover { background: var(--wash-1); } a.row:active { background: var(--wash
 /* Bottom tab bar with More */
 .more { position: absolute; z-index: 11; left: 0; right: 0; bottom: calc(var(--bar) + var(--safe-b) + 1px); max-width: 640px; max-height: calc(100% - var(--bar) - var(--safe-b) - 24px); margin: 0 auto; overflow: hidden auto; padding: 0 0 var(--sp-2); border-radius: 20px 20px 0 0; background: var(--surface-float); box-shadow: 0 -8px 28px -8px rgb(10 15 17 / .28); }
 @container phone (max-height: 480px) { .more { bottom: calc(44px + var(--safe-b) + 1px); max-height: calc(100% - 44px - var(--safe-b) - 8px); } }
-.more .ui-sheet__grip { display: grid; height: 34px; background: var(--surface-float); } .more .ui-btn { height: 44px; } .more__head { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-2) var(--sp-1) var(--sp-4); } .more h2 { flex: 1; margin: 0; font-size: 18px; line-height: 24px; }
+.grip { position: sticky; top: 0; z-index: 1; display: grid; place-items: center; width: 100%; height: 34px; padding: 0; border: 0; background: var(--surface-float); touch-action: none; cursor: grab; } .grip::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--line-field); } .grip::after { content: ""; position: absolute; inset: 0 25% -10px; } .more .ui-btn { height: 44px; } .more__head { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-2) var(--sp-1) var(--sp-4); } .more h2 { flex: 1; margin: 0; font-size: 18px; line-height: 24px; }
 .more ul { list-style: none; margin: 0; padding: 0; } .more li + li { border-top: 1px solid var(--line); margin-left: 52px; } .more li + li .row { margin-left: -52px; width: calc(100% + 52px); }
 .more .row { min-height: 56px; font-size: 16px; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .more .row:hover { background: var(--wash-1); } .more .row .grow { flex: 1; font-weight: var(--fw-medium); } .more .row[aria-current] { color: var(--accent); } .more .row[aria-current] > .ui-icon { color: inherit; }
 .more .say { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; margin: 0; padding: 0 var(--sp-2) 0 var(--sp-4); color: var(--text-muted); } .more .say > span { flex: 1; }
@@ -158,7 +158,7 @@ const opt = {
 function mark() { drawMore(); opt.nav(); (chosen && $(`[data-row="${chosen}"], [data-slot="${chosen}"]`))?.focus({ preventScroll: true }); if (chosen) ui.say(`${place(chosen).name} chosen. ${sayWhat()}`); }
 const sayWhat = () => !chosen ? 'Press two places to swap them.' : inBar.includes(chosen) ? `Press what should be there instead of ${place(chosen).name}.` : `Press the place in the bar that ${place(chosen).name} should take.`;
 function drawMore() {
-  $('.more').innerHTML = `<button class="ui-sheet__grip" type="button" data-do="more" aria-label="Close"></button><div class="more__head"><h2 id="more-t">${swapping ? 'Change the bar' : 'More'}</h2>${swapping && inBar.join() !== FIRST.join() ? '<button class="ui-btn ui-btn--ghost" data-do="first">Reset</button>' : ''}<button class="ui-btn${swapping ? '' : ' ui-btn--ghost'}" data-do="swap">${swapping ? 'Done' : 'Change the bar'}</button></div>${done ? `<div class="say"><span>${done.text}</span><button class="ui-btn ui-btn--ghost" data-do="undo">Undo</button></div>` : swapping ? `<p class="say">${sayWhat()}</p>` : ''}
+  $('.more').innerHTML = `<button class="grip" type="button" data-do="more" aria-label="Close"></button><div class="more__head"><h2 id="more-t">${swapping ? 'Change the bar' : 'More'}</h2>${swapping && inBar.join() !== FIRST.join() ? '<button class="ui-btn ui-btn--ghost" data-do="first">Reset</button>' : ''}<button class="ui-btn${swapping ? '' : ' ui-btn--ghost'}" data-do="swap">${swapping ? 'Done' : 'Change the bar'}</button></div>${done ? `<div class="say"><span>${done.text}</span><button class="ui-btn ui-btn--ghost" data-do="undo">Undo</button></div>` : swapping ? `<p class="say">${sayWhat()}</p>` : ''}
     <ul>${rest().map((id) => { const p = place(id), n = p.count?.(), on = inPlace(cur.path) === id; return `<li>${swapping ? `<button class="row" data-do="choose" data-row="${id}" aria-pressed="${chosen === id}">${p.icon}<span class="grow">${p.name}</span></button>` : `<a class="row" href="#/${id}" data-go="${id}" data-row="${id}"${on ? ' aria-current="page"' : ''}>${p.icon}<span class="grow">${p.name}</span><span class="end">${p.now()}</span></a>`}</li>`; }).join('')}</ul>`;
 }
 function swap(a, b) {
@@ -381,7 +381,7 @@ phone.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || !cur.over) 
 let lift;
 $('.more').addEventListener('pointerdown', (e) => {
   const sheet = e.currentTarget, x0 = e.clientX, y0 = e.clientY; if (e.button) return;
-  if (e.target.closest('.ui-sheet__grip')) {
+  if (e.target.closest('.grip')) {
     let dy = 0; const move = (m) => { dy = Math.max(0, m.clientY - y0); sheet.style.translate = `0 ${dy}px`; }, end = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', end); if (dy > 5) addEventListener('click', stop, { once: true, capture: true }), setTimeout(() => removeEventListener('click', stop, true), 50); if (dy > 60) closeOver(); else sheet.style.translate = ''; };
     addEventListener('pointermove', move); addEventListener('pointerup', end); return;
   }

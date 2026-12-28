@@ -3,122 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doors for the New Year ceilidh</title>
+<title>Checkbox group with select all</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
 <script src="../../../kit/demo.js"></script>
 <script src="../../../kit/ui.js"></script>
 <style>
-  .doors { max-width: 920px; margin-inline: auto; width: 100%; }
-  .doors label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; user-select: none; } /* or Shift and a click selects text and ticks nothing */
-  .doors label > .ui-check { margin-top: 2px; }
-  .doors label:has(:disabled) { cursor: not-allowed; color: var(--text-muted); }
-  .doors__all { display: flex; align-items: center; gap: var(--sp-4); padding: 12px var(--sp-4); border-bottom: 1px solid var(--line); }
-  .doors__all > label { flex: 1; min-width: 0; }
-  .doors__two { display: grid; gap: 1px; min-width: 0; }
-  .doors__two > b { font-weight: var(--fw-strong); }
-  .doors__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .doors__group { margin: 0; padding: var(--sp-3) 0 var(--sp-3); border: 0; min-width: 0; }
-  .doors__group + .doors__group { border-left: 1px solid var(--line); }
-  .doors__group > label { padding: 5px var(--sp-4); }
-  @media (hover: hover) { .doors__group > label:hover:not(:has(:disabled)) { background: var(--wash-1); } }
-  .doors__group > .is-parent { padding-bottom: 9px; }
-  .doors__group > label:not(.is-parent) { padding-left: calc(var(--sp-4) + 26px); }
-  .doors__foot { min-height: 60px; }
-  .doors__foot > p { flex: 1; margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--sp-3); }
-  .doors__foot .is-done > .ui-icon { color: var(--good); }
-  .doors__foot .is-done { flex-wrap: nowrap; gap: 8px; }
-  @media (max-width: 760px) {
-    .doors__groups { grid-template-columns: minmax(0, 1fr); }
-    .doors__group + .doors__group { border-left: 0; border-top: 1px solid var(--line); }
-  }
+  /* The control is the picture: a step larger than the kit's working size */
+  body { background: var(--surface); }
+  .stage { margin-inline: auto; padding: var(--sp-10) var(--sp-6); font-size: var(--fs-16); line-height: 24px; }
+  @media (max-width: 640px) { .stage { padding: var(--sp-5) var(--sp-4); } }
+  .stage .ui-help { font-size: var(--fs-14); line-height: 20px; }
+  .stage .ui-error { font-size: var(--fs-14); line-height: 20px; } .stage .ui-error .ui-icon { margin-top: 2px; }
+  .stage .ui-check { width: 20px; height: 20px; margin-top: 2px; }
+  .stage { max-width: 860px; }
+  .pick label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; user-select: none; } /* or Shift and a click selects text and ticks nothing */
+  .pick label:has(:disabled) { cursor: not-allowed; color: var(--text-muted); }
+  .pick { overflow: clip; }
+  .pick__all { padding: 14px var(--sp-5); border-bottom: 1px solid var(--line); background: var(--wash-1); }
+  .pick__two { display: grid; min-width: 0; } .pick__two > b { font-weight: var(--fw-strong); }
+  .pick__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pick__group { margin: 0; padding: var(--sp-3) 0; border: 0; min-width: 0; }
+  .pick__group + .pick__group { border-left: 1px solid var(--line); }
+  .pick__group > label { padding: 6px var(--sp-5); }
+  @media (hover: hover) { .pick__group > label:hover:not(:has(:disabled)) { background: var(--wash-1); } }
+  .pick__group > label:not(.is-parent) { padding-left: calc(var(--sp-5) + 30px); }
+  .pick__foot { min-height: 60px; padding-inline: var(--sp-5); justify-content: flex-start; font-size: var(--fs-14); }
+  .pick__foot > p { margin: 0; display: flex; align-items: center; gap: 8px; } .pick__foot .ui-icon { color: var(--good); }
+  @media (max-width: 760px) { .pick__groups { grid-template-columns: minmax(0, 1fr); } .pick__group + .pick__group { border-left: 0; border-top: 1px solid var(--line); } }
   @media (pointer: coarse), (max-width: 640px) {
-    html { scroll-padding-bottom: 130px; } /* never hide a focused box under the foot */
-    .doors label > .ui-check { margin-top: 0; }
-    .doors__group > label { padding-block: 12px; }
-    .doors__foot { flex-wrap: wrap; position: sticky; bottom: 0; z-index: 2; border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px); }
-    .doors__foot > p { flex-basis: 100%; } .doors__foot > .ui-btn { flex: 1; }
+    html { scroll-padding-bottom: 90px; } /* never hide a focused box under the foot */
+    .pick { overflow: visible; } .pick__all { border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0; }
+    .pick__group > label { padding-block: 10px; }
+    .pick__foot { position: sticky; bottom: 0; z-index: 2; border-radius: 0 0 calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px); }
   }
 </style>
 </head>
 <body>
-<main class="ui-page doors">
-  <header class="ui-pagehead">
-    <h1>Doors for the New Year ceilidh</h1>
-    <p class="ui-pagehead__lead">Friday 1 January. The doors you tick unlock at 6:00 pm and lock again at 11:30 pm.</p>
-  </header>
-  <form class="ui-card" novalidate>
-    <div class="doors__all">
-      <label><input class="ui-check" type="checkbox" data-parent="all" aria-describedby="h-all"><span class="doors__two"><b>All doors</b><span class="ui-help" id="h-all"></span></span></label>
-      <button class="ui-btn ui-btn--ghost" type="button" id="clear">Clear</button>
-    </div>
-    <div class="doors__groups"></div>
-    <div class="ui-card__foot doors__foot"><p id="foot"></p><button class="ui-btn ui-btn--primary" id="save"></button></div>
+<main class="stage">
+  <h1 class="ui-sr">Email notifications</h1>
+  <form class="ui-card pick" novalidate>
+    <div class="pick__all"><label><input class="ui-check" type="checkbox" data-parent="all" aria-describedby="h-all" aria-labelledby="n-all"><span class="pick__two"><b id="n-all">All emails</b><span class="ui-help" id="h-all"></span></span></label></div>
+    <div class="pick__groups"></div>
+    <div class="ui-card__foot pick__foot"><button class="ui-btn ui-btn--primary" id="save"><span>Save</span></button><p id="foot"></p></div>
   </form>
 </main>
 <script>
   const GROUPS = [
-    { id: 'ground', name: 'Ground floor', doors: [['Main Hall', 1], ['Kitchen', 1], ['Foyer and toilets', 1], ['Cloakroom', 1]] },
-    { id: 'up', name: 'Upstairs', doors: [['Committee Room', 0, 'Parish council is in here until 7:00 pm'], ['Mabel Trewhella Reading Room and Parish Archive', 0], ['Green Room', 0], ['Balcony', 0, 'Shut until the rail is mended', true]] },
-    { id: 'out', name: 'Outside', doors: [['Car park gate', 1], ['Garden gate', 0], ['Bin store', 0], ['Bike shed', 0]] }];
+    { id: 'orders', name: 'Orders', items: [['New order', 1], ['Order cancelled', 1], ['Return requested', 1]] },
+    { id: 'pay', name: 'Payments', items: [['Payment received', 1], ['Payment failed', 0], ['Refund sent', 0]] },
+    { id: 'stock', name: 'Stock', items: [['Low stock', 0], ['Sold out', 0], ['Stock forecast', 0, 'Part of the Pro plan']] }];
 
   document.addEventListener('DOMContentLoaded', () => {
     const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-    const plural = (n) => `${n} door${n === 1 ? '' : 's'}`;
-    $('.doors__groups').innerHTML = GROUPS.map((g) => `<fieldset class="doors__group"><legend class="ui-sr">${g.name}</legend>
-      <label class="is-parent"><input class="ui-check" type="checkbox" data-parent="${g.id}" aria-describedby="h-${g.id}" aria-label="All of ${g.name}"><span class="doors__two"><b>${g.name}</b><span class="ui-help" id="h-${g.id}"></span></span></label>
-      ${g.doors.map(([name, on, note, shut], i) => `<label><input class="ui-check" type="checkbox" data-door="${g.id}"${on ? ' checked' : ''}${shut ? ' disabled' : ''}${note ? ` aria-labelledby="d-${g.id}${i}" aria-describedby="s-${g.id}${i}"` : ''}><span class="doors__two"><span id="d-${g.id}${i}">${name}</span>${note ? `<span class="ui-help" id="s-${g.id}${i}">${note}</span>` : ''}</span></label>`).join('')}</fieldset>`).join('');
+    $('.pick__groups').innerHTML = GROUPS.map((g) => `<fieldset class="pick__group"><legend class="ui-sr">${g.name}</legend>
+      <label class="is-parent"><input class="ui-check" type="checkbox" data-parent="${g.id}" aria-describedby="h-${g.id}" aria-label="All of ${g.name}"><span class="pick__two"><b>${g.name}</b><span class="ui-help" id="h-${g.id}"></span></span></label>
+      ${g.items.map(([name, on, why], i) => `<label><input class="ui-check" type="checkbox" data-item="${g.id}"${on ? ' checked' : ''}${why ? ` disabled aria-labelledby="d-${g.id}${i}" aria-describedby="s-${g.id}${i}"` : ''}><span class="pick__two"><span id="d-${g.id}${i}">${name}</span>${why ? `<span class="ui-help" id="s-${g.id}${i}">${why}</span>` : ''}</span></label>`).join('')}</fieldset>`).join('');
 
-    const doors = $$('[data-door]:not(:disabled)'), parents = $$('[data-parent]');
-    const under = (p) => p.dataset.parent === 'all' ? doors : doors.filter((d) => d.dataset.door === p.dataset.parent);
+    const items = $$('[data-item]:not(:disabled)'), parents = $$('[data-parent]');
+    const under = (p) => p.dataset.parent === 'all' ? items : items.filter((d) => d.dataset.item === p.dataset.parent);
+    const hint = (p) => document.getElementById(`h-${p.dataset.parent}`), now = () => items.map((d) => +d.checked).join('');
     let own = null;      // { parent, picks }: what a parent wrote over, until something else is pressed
-    let cleared = null, saved = null, last = null, wrong = false, back = null;
+    let saved = null, last = null;
 
     function draw() {
       for (const p of parents) {
         const list = under(p), n = list.filter((d) => d.checked).length, whole = n === list.length;
         p.checked = whole; p.indeterminate = n > 0 && !whole;
         const kept = own?.parent === p && whole ? own.picks.length : 0;
-        document.getElementById(`h-${p.dataset.parent}`).textContent = kept ? `All ${n}. Press again for your ${kept}.` : back === p ? `Back to your ${n} of ${list.length}` : whole ? `All ${n} chosen` : n ? `${n} of ${list.length} chosen` : `None of ${list.length} chosen`;
+        hint(p).textContent = `${n} of ${list.length}${p === parents[0] ? ' chosen' : ''}${kept ? `. Press again for your ${kept}` : ''}`;
       }
-      const n = doors.filter((d) => d.checked).length, now = doors.map((d) => +d.checked).join('');
-      $('#clear').hidden = !n;
-      $('#save').textContent = n ? `Set ${plural(n)} to unlock` : 'Set doors to unlock';
-      const same = saved === now; $('#save').hidden = same;
-      const foot = $('#foot'); foot.className = same ? 'is-done' : '';
-      foot.innerHTML = same ? `${ui.icon('check-circle')}<span>Saved. ${plural(n)} will unlock on Friday at 6:00&nbsp;pm.</span>`
-        : wrong && !n ? `<span class="ui-error">${ui.icon('alert', 'sm')}<span>Tick at least one door first.</span></span>` : '';
-      if (cleared && !n) foot.insertAdjacentHTML('beforeend', `<button class="ui-btn ui-btn--link" type="button" id="bring">Bring back your ${cleared.length}</button>`);
+      const n = items.filter((d) => d.checked).length;
+      $('#foot').innerHTML = saved === now() ? `${ui.icon('check-circle')}<span>Saved. ${n ? `You get ${n} kind${n === 1 ? '' : 's'} of email.` : 'You get no emails.'}</span>` : '';
     }
     const set = (list, picks) => list.forEach((d) => { d.checked = picks.includes(d); });
 
     function pressParent(p) {
-      const list = under(p), picks = list.filter((d) => d.checked); back = null; cleared = null; wrong = false;
-      if (picks.length === list.length) { const was = own?.parent === p ? own.picks : []; set(list, was); if (was.length) back = p; own = null; }
+      const list = under(p), picks = list.filter((d) => d.checked);
+      if (picks.length === list.length) { set(list, own?.parent === p ? own.picks : []); own = null; }
       else { own = picks.length ? { parent: p, picks } : null; set(list, list); }
-      draw(); hf.announce(document.getElementById(`h-${p.dataset.parent}`).textContent);
+      draw(); hf.announce(hint(p).textContent);
     }
     parents.forEach((p) => p.addEventListener('click', () => pressParent(p)));
-    doors.forEach((d) => d.addEventListener('click', (e) => {
-      if (e.shiftKey && last) { const [a, b] = [doors.indexOf(last), doors.indexOf(d)].sort((x, y) => x - y); doors.slice(a, b + 1).forEach((x) => { x.checked = d.checked; }); }
-      last = d; own = back = cleared = null; wrong = false; draw();
+    items.forEach((d) => d.addEventListener('click', (e) => {
+      if (e.shiftKey && last) { const [a, b] = [items.indexOf(last), items.indexOf(d)].sort((x, y) => x - y); items.slice(a, b + 1).forEach((x) => { x.checked = d.checked; }); }
+      last = d; own = null; draw();
     }));
-    $('#clear').addEventListener('click', () => { const picks = doors.filter((d) => d.checked); set(doors, []); own = back = null; cleared = picks; draw(); $('[data-parent="all"]').focus({ focusVisible: false }); hf.announce('No doors chosen.'); });
-    $('#foot').addEventListener('click', (e) => { if (!e.target.closest('#bring')) return; set(doors, cleared); cleared = null; wrong = false; draw(); $('[data-parent="all"]').focus({ focusVisible: false }); });
     $('form').addEventListener('submit', async (e) => {
-      e.preventDefault(); const btn = $('#save');
-      if (!doors.some((d) => d.checked)) { wrong = true; draw(); hf.announce('Tick at least one door first.'); return; }
-      btn.setAttribute('aria-busy', true); const now = doors.map((d) => +d.checked).join('');
-      await new Promise((r) => setTimeout(r, 700)); btn.removeAttribute('aria-busy');
-      saved = now; own = back = cleared = null; draw(); hf.announce($('#foot').textContent); if (document.activeElement === document.body) { $('#foot').tabIndex = -1; $('#foot').focus({ focusVisible: false, preventScroll: true }); }
+      e.preventDefault(); const btn = $('#save'); if (btn.ariaBusy === 'true') return;
+      btn.setAttribute('aria-busy', true); const sent = now();
+      await new Promise((r) => setTimeout(r, 600)); btn.removeAttribute('aria-busy');
+      saved = sent; own = null; draw(); hf.announce($('#foot').textContent);
     });
 
-    const top = parents[0];
-    if (['all', 'back'].includes(ui.state)) pressParent(top);
-    if (ui.state === 'back') pressParent(top);
-    if (ui.state === 'none') { $('#clear').click(); wrong = true; }
-    if (ui.state === 'saved') saved = doors.map((d) => +d.checked).join('');
+    if (ui.state === 'all') pressParent(parents[0]);
+    if (ui.state === 'none') set(items, []);
+    if (ui.state === 'saved') saved = now();
     draw();
   });
 </script>

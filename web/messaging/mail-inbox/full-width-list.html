@@ -276,9 +276,13 @@
     folder(f) { hooks.folder?.(f); },
     retry() { state = 'loading'; render(); setTimeout(() => { state = 'default'; render(); ui.say('Messages loaded'); }, 900); },
   };
+  /* The next message lands under the pointer, so for 400 ms another press to put away is ignored: a double click never takes two. */
+  let still = 0;
   document.addEventListener('click', (e) => {
     if (e.target.closest('.ui-navbar a')) e.preventDefault();
-    const b = e.target.closest('[data-act]'); if (b && H[b.dataset.act] && !b.disabled) H[b.dataset.act](b.dataset.id, b, e);
+    const b = e.target.closest('[data-act]'); if (!b || !H[b.dataset.act] || b.disabled) return;
+    const away = ['archive', 'bin', 'done'].includes(b.dataset.act); if (away && performance.now() < still) return;
+    H[b.dataset.act](b.dataset.id, b, e); if (away) still = performance.now() + 400;
   });
 
   /* ---- reply box ---- */
@@ -301,6 +305,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
     const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
     const k = e.key.toLowerCase();
+    if (e.repeat && !/^(arrow|j$|k$)/.test(k)) return e.preventDefault(); // holding E down archives one, not all
     if (k === 'z') { e.preventDefault(); return undo(); }
     if (k === '?') { e.preventDefault(); return ui.open('keys'); }
     if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }
@@ -386,7 +391,9 @@
   }
   document.addEventListener('click', (e) => { const c = e.target.closest('[data-pick]'); if (c) toggle(c.dataset.pick, e.shiftKey); });
   document.addEventListener('change', (e) => { if (e.target.id !== 'all') return; picked = new Set(e.target.checked ? shown.map((x) => x.id) : []); render(); });
-  $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); $('#list').scrollTop = 0; render(); });
+  /* Searching is a side trip: clearing the box brings back the place in the list. */
+  let spot = 0;
+  $('#q').addEventListener('input', (e) => { const was = q; q = e.target.value.trim(); if (q && !was) spot = $('#list').scrollTop; if (q) $('#list').scrollTop = 0; render(); if (!q && was) $('#list').scrollTop = spot; });
   const here = () => { const f = document.activeElement?.closest?.('.line')?.querySelector('.go')?.dataset.id; return f ?? null; };
   const step = (n) => { if (cur) return H.go(n); const at = shown.findIndex((x) => x.id === here()); rowOf(shown[Math.max(0, Math.min(shown.length - 1, at + n))]?.id)?.focus(); };
   const mine = (fn) => () => { const id = cur ?? here(); if (picked.size && !cur) return fn([...picked]); if (id) fn([id]); };

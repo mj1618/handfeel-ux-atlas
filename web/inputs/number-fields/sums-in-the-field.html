@@ -24,7 +24,7 @@
   /* A number pad has no signs, so a phone gets them as keys under the field in use */
   .keys { display: none; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
   .keys .ui-btn { padding: 0; font-size: var(--fs-16); }
-  @media (pointer: coarse), (max-width: 640px) { .ui-field:has(input:focus) .keys, .keys:focus-within { display: grid; } }
+  @media (pointer: coarse), (max-width: 640px) { .ui-field:has(input:focus) .keys, .is-focus + .keys, .keys:focus-within { display: grid; } }
 </style>
 </head>
 <body>
@@ -53,6 +53,13 @@
     return { on, flush };
   })();
 
+  /** The first press in a field selects the number, so typing replaces it. The next press puts the cursor where it lands. */
+  const pickAll = (el) => {
+    let fresh = false;
+    el.addEventListener('pointerdown', () => { fresh = document.activeElement !== el; });
+    el.addEventListener('click', () => { if (fresh && el.selectionStart === el.selectionEnd) el.select(); fresh = false; });
+  };
+
   /** The one line under a field: help, a doubt or what is wrong, with the ways out as buttons. */
   function put(id, kind, text, acts = []) {
     const box = $(id + '-m'), p = document.createElement('p'), had = [...box.querySelectorAll('button')];
@@ -61,7 +68,7 @@
     // A button that stays the same stays the same element, so a press on it still counts when leaving the field redraws this line.
     const buttons = acts.map(([label, fn]) => {
       const b = had.find((x) => x.textContent === label) ?? Object.assign(document.createElement('button'), { type: 'button', className: 'ui-btn ui-btn--link ui-btn--sm', textContent: label });
-      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); } }; return b;
+      b.act = fn; b.onclick = () => { leaving.flush(); if (b.isConnected) { b.act(); $(id).focus(); $(id).select(); } }; return b;
     });
     box.firstElementChild?.tagName === 'P' ? box.firstElementChild.replaceWith(p) : box.prepend(p);
     had.filter((b) => !buttons.includes(b)).forEach((b) => b.remove()); buttons.forEach((b, i) => { if (box.children[i + 1] !== b) box.insertBefore(b, box.children[i + 1] ?? null); });
@@ -139,8 +146,8 @@
     else {
       r.error = true; const s = soFar(text), acts = [];
       if (w.open) { const closed = text + ')'.repeat((text.match(/\(/g) ?? []).length - (text.match(/\)/g) ?? []).length); if ('n' in work(closed)) acts.push(['Close it', () => { el.value = closed; settle(r); }]); }
-      else if (s && !/zero/.test(w.error ?? '')) acts.push([`Use $${fmt(round(s.n))}`, () => { el.value = String(round(s.n)); settle(r); }]);
-      put(r.id, 'bad', w.error ?? 'That is too large.', acts); return;
+      else if (s && w.error && !/zero/.test(w.error) && Math.abs(s.n) < 1e9) acts.push([`Use $${fmt(round(s.n))}`, () => { el.value = String(round(s.n)); settle(r); }]);
+      put(r.id, 'bad', w.error ?? 'That is too large. It has to be under $1,000,000,000.', acts); return;
     }
     rest(r);
   }
@@ -150,10 +157,11 @@
     el.addEventListener('click', () => { if (el.selectionEnd === 0) el.setSelectionRange(el.value.length, el.value.length); });
     el.addEventListener('focus', (e) => { start = { n: r.n, sum: r.sum }; if (r.sum && !r.error) { el.value = r.sum; typing(r); setTimeout(() => { if (document.activeElement === el) el.select(); }); } });
     el.addEventListener('input', () => typing(r));
-    leaving.on(el, () => settle(r));
+    leaving.on(el, () => settle(r)); pickAll(el);
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { // Enter works out the sum. In a form, a second Enter sends it
-        const w = work(el.value); if (w.sum || (!w.empty && !('n' in w))) { e.preventDefault(); settle(r); if (!r.error) { el.select(); hf.announce(`${fmt(r.n)}, ${$(r.id + '-m').textContent}`); } }
+        const w = work(el.value); if (w.sum || (!w.empty && !('n' in w))) e.preventDefault();
+        settle(r); el.select(); if (w.sum && !r.error) hf.announce(`${fmt(r.n)}, ${$(r.id + '-m').textContent}`);
       } else if (e.key === 'Escape') { e.preventDefault(); r.n = start.n; r.sum = start.sum; r.error = false; el.value = r.n === null ? '' : fmt(r.n); rest(r); el.select(); }
     });
   }
@@ -166,7 +174,7 @@
     type(second, '3*28.5'); settle(second);
     type(first, { unfinished: '12*45+', invalid: '(12*45+20', rounded: '100/3' }[ui.state] ?? '12*45+20');
     if (ui.state === 'invalid' || ui.state === 'rounded') { document.querySelector('.cap').textContent = 'After you leave'; settle(first); }
-    else { typing(first); box.classList.add('is-focus'); addEventListener('focusin', (e) => { box.classList.remove('is-focus'); if (e.target !== $(first.id)) settle(first); }, { once: true }); }
+    else { const text = $(first.id).value; if (ui.state !== 'unfinished') settle(first); $(first.id).value = text; typing(first); box.classList.add('is-focus'); addEventListener('focusin', (e) => { box.classList.remove('is-focus'); if (e.target !== $(first.id)) settle(first); }, { once: true }); }
   });
 </script>
 </body>

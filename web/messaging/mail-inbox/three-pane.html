@@ -89,6 +89,7 @@
     .three[data-show="list"] .readpane, .three[data-show="msg"] .listpane { display: none; }
     .row { padding-block: 11px 12px; } .readscroll { padding: var(--sp-4); } .readfoot { padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); }
   }
+  .rows { scroll-padding-bottom: 96px; }
 </style>
 </head>
 <body>
@@ -285,9 +286,13 @@
     folder(f) { hooks.folder?.(f); },
     retry() { state = 'loading'; render(); setTimeout(() => { state = 'default'; render(); ui.say('Messages loaded'); }, 900); },
   };
+  /* The next message lands under the pointer, so for 400 ms another press to put away is ignored: a double click never takes two. */
+  let still = 0;
   document.addEventListener('click', (e) => {
     if (e.target.closest('.ui-navbar a')) e.preventDefault();
-    const b = e.target.closest('[data-act]'); if (b && H[b.dataset.act] && !b.disabled) H[b.dataset.act](b.dataset.id, b, e);
+    const b = e.target.closest('[data-act]'); if (!b || !H[b.dataset.act] || b.disabled) return;
+    const away = ['archive', 'bin', 'done'].includes(b.dataset.act); if (away && performance.now() < still) return;
+    H[b.dataset.act](b.dataset.id, b, e); if (away) still = performance.now() + 400;
   });
 
   /* ---- reply box ---- */
@@ -310,6 +315,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey || $('[popover]:popover-open:not(.ui-toasts, .ui-tooltip)')) return;
     const top = $$('dialog:modal').at(-1); if (top && top.id !== 'reader') return;
     const k = e.key.toLowerCase();
+    if (e.repeat && !/^(arrow|j$|k$)/.test(k)) return e.preventDefault(); // holding E down archives one, not all
     if (k === 'z') { e.preventDefault(); return undo(); }
     if (k === '?') { e.preventDefault(); return ui.open('keys'); }
     if (top) { const id = top.dataset.id, b = { e: '[data-act="archive"]', h: '[data-later]', u: '[data-act="unread"]' }[k]; if (b) { e.preventDefault(); $(b, top)?.click(); } else if (k === 'r') { e.preventDefault(); $('textarea', top)?.focus(); } return id; }
@@ -377,19 +383,27 @@
     if (refocus) { refocus = false; setTimeout(() => { if (document.activeElement === document.body || $('#rows').contains(document.activeElement)) rowOf(cur)?.focus({ focusVisible: false }); rowOf(cur)?.scrollIntoView({ block: 'nearest' }); }); }
   };
 
+  const seenSoon = (id) => { clearTimeout(timer); timer = setTimeout(() => { if (cur === id && get(id).unread) { get(id).unread = false; render(); } }, 1000); };
   /* A press marks as read at once. Moving past with the keys only does so after a second. */
   function pick(id, { now = false } = {}) {
-    cur = id; clearTimeout(timer); const i = get(id), seen = () => { if (cur === id && i.unread) { i.unread = false; render(); } };
-    if (now) i.unread = false; else timer = setTimeout(seen, 1000);
+    cur = id; clearTimeout(timer); if (now) get(id).unread = false; else seenSoon(id);
     render(); rowOf(id)?.scrollIntoView({ block: 'nearest' });
   }
   H.pick = (id) => { if (phone.matches) { $('#three').dataset.show = 'msg'; pick(id, { now: true }); $('.subject').focus({ preventScroll: true }); } else pick(id, { now: true }); };
   H.back = () => { $('#three').dataset.show = 'list'; render(); rowOf(cur)?.scrollIntoView({ block: 'center' }); rowOf(cur)?.focus({ preventScroll: true, focusVisible: false }); };
   H.folder = (f) => { folder = f; q = $('#q').value = ''; only = 'all'; $$('.ui-segment button').forEach((b, n) => b.setAttribute('aria-pressed', !n)); cur = null; $('#three').dataset.show = 'list'; $('#rows').scrollTop = 0; render(); };
-  hooks.gone = (ids) => { if (ids.includes(cur)) { const at = shown.findIndex((i) => i.id === cur); cur = [...shown.slice(at + 1), ...shown.slice(0, at).reverse()].find((i) => !ids.includes(i.id))?.id ?? null; if (phone.matches) $('#three').dataset.show = 'list'; } refocus = true; };
-  hooks.undone = (ids) => { if (get(ids[0]).folder === folder) cur = ids[0]; refocus = true; };
+  /* Putting away the open message opens the next one. Putting away another row leaves the page as it is and closes the gap. */
+  let wasOpen = true;
+  hooks.gone = (ids) => {
+    const at = shown.findIndex((i) => ids.includes(i.id)), next = [...shown.slice(at + 1), ...shown.slice(0, at).reverse()].find((i) => !ids.includes(i.id))?.id ?? null;
+    wasOpen = ids.includes(cur); if (wasOpen) { cur = next; refocus = true; if (phone.matches) $('#three').dataset.show = 'list'; else if (next) seenSoon(next); }
+    else setTimeout(() => { if (document.activeElement === document.body) rowOf(next)?.focus({ preventScroll: true, focusVisible: false }); });
+  };
+  hooks.undone = (ids) => { if (get(ids[0]).folder !== folder) return; if (wasOpen || ids[0] === cur) { cur = ids[0]; refocus = true; clearTimeout(timer); } else setTimeout(() => rowOf(ids[0])?.scrollIntoView({ block: 'nearest' })); };
   hooks.unread = (id) => { clearTimeout(timer); if (phone.matches) $('#three').dataset.show = 'list'; };
-  $('#q').addEventListener('input', (e) => { q = e.target.value.trim(); $('#rows').scrollTop = 0; render(); });
+  /* Searching is a side trip: clearing the box brings back the place in the list and the message that was open. */
+  let spot = null;
+  $('#q').addEventListener('input', (e) => { const was = q; q = e.target.value.trim(); if (q && !was) spot = { cur, top: $('#rows').scrollTop }; const home = !q && was && spot; if (home && get(spot.cur)?.folder === folder) cur = spot.cur; if (!home) $('#rows').scrollTop = 0; render(); if (home) $('#rows').scrollTop = spot.top; });
   $('.ui-segment').addEventListener('ui:change', (e) => { only = e.detail.value; stay = new Set(items.filter((i) => i.unread).map((i) => i.id)); render(); });
   const step = (n) => { const at = shown.findIndex((i) => i.id === cur), to = shown[at + n]; if (to) { pick(to.id); rowOf(to.id)?.focus(); } };
   const inList = () => $('#rows').contains(document.activeElement);

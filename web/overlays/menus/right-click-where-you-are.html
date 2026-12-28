@@ -28,6 +28,7 @@
   .tick { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line-field); color: var(--on-primary); } .tick .ui-icon { width: 14px; height: 14px; stroke-width: 2.25; visibility: hidden; }
   [aria-selected="true"] > .tick { background: var(--primary); border-color: var(--primary); } [aria-selected="true"] > .tick .ui-icon { visibility: visible; }
   @media (min-width: 640.02px) { #here { width: 232px; } }
+  .for { display: none; } @media (max-width: 640px) { .for { display: block; padding-block: 8px 6px; } } /* the sheet is far from its row: say what it is about */
   @media (max-width: 640px) { main { padding: 16px; } .tile { grid-template-columns: 20px minmax(0, 1fr) auto; padding: 10px 4px; } .tile .who { white-space: normal; } .tile .no, .tile .sum { display: none; } }
 </style>
 </head>
@@ -78,7 +79,7 @@
     if (kind === 'pdf') ui.toast(many ? `${list.length} PDFs are downloading` : `${one.no}.pdf is downloading`);
     if (kind === 'send') change(list, set({ status: 'sent' }), many ? `${name} sent` : `${name} sent to ${one.who}`);
     if (kind === 'paid') change(list, set({ status: 'paid' }), `${name} marked as paid`);
-    if (kind === 'copy') change(list, () => { let n = Math.max(...INVOICES.map((i) => +i.no.slice(4))); list.forEach((i) => INVOICES.push({ ...i, no: `INV-${++n}`, status: 'draft', due: '2027-01-27' })); }, many ? `${name} copied as drafts` : `Copied to a new draft, INV-${Math.max(...INVOICES.map((i) => +i.no.slice(4))) + 1}`);
+    if (kind === 'copy') change(list, () => { let n = Math.max(...INVOICES.map((i) => +i.no.slice(4))); list.forEach((i) => INVOICES.push({ ...i, no: `INV-${++n}`, status: 'draft', due: '2027-01-27' })); }, many ? `${name} copied as drafts` : `Copied to INV-${Math.max(...INVOICES.map((i) => +i.no.slice(4))) + 1}`);
     if (kind === 'remove') change(list, () => { INVOICES = INVOICES.filter((i) => !list.includes(i)); }, many ? `${name} deleted` : `Draft ${name} deleted`);
     if (kind === 'edit') {
       const a = await ask({ title: `Edit ${name}`, ok: 'Save', body: `<div class="ui-field"><label class="ui-label" for="f-due">Due date</label><span class="ui-select"><select id="f-due" name="due">${[one.due, '2027-01-04', '2027-01-11', '2027-01-27', '2027-02-26'].map((d) => `<option value="${d}">${day(d)}</option>`).join('')}</select></span></div>` });
@@ -129,7 +130,7 @@
     const low = [owed.length && ['void', 'x-circle', `Void${of(owed)}…`, owed], draft.length && ['remove', 'trash', `Delete ${n > 1 ? `${draft.length} ` : ''}draft${draft.length > 1 ? 's' : ''}`, draft]].filter(Boolean);
     const rows = space ? [['all', 'check', 'Select all'], ['pdf-all', 'download', 'Download all as PDF']] : [...top.filter(Boolean), ...(low.length ? [0, ...low] : [])];
     menu.setAttribute('aria-label', space ? 'All invoices' : `Actions for ${n > 1 ? `${n} invoices` : list[0].no}`);
-    menu.innerHTML = (space || n < 2 ? '' : `<div class="ui-menu__label" role="presentation">${n} invoices</div>`) + rows.map((r) => (r ? `<button type="button" class="ui-menu__item${/void|remove/.test(r[0]) ? ' ui-menu__item--danger' : ''}" role="menuitem">${ui.icon(r[1])}<span>${r[2]}</span></button>` : '<div class="ui-menu__sep" role="separator"></div>')).join('');
+    menu.innerHTML = (space ? '' : n < 2 ? `<div class="ui-menu__label for" role="presentation">${list[0].no}, ${ui.escape(list[0].who)}</div>` : `<div class="ui-menu__label" role="presentation">${n} invoices</div>`) + rows.map((r) => (r ? `<button type="button" class="ui-menu__item${/void|remove/.test(r[0]) ? ' ui-menu__item--danger' : ''}" role="menuitem">${ui.icon(r[1])}<span>${r[2]}</span></button>` : '<div class="ui-menu__sep" role="separator"></div>')).join('');
     $$('.ui-menu__item', menu).forEach((b, i) => { const r = rows.filter(Boolean)[i]; b.onclick = () => setTimeout(() => {
       if (r[0] === 'all') { INVOICES.forEach((o) => chosen.add(o.no)); render(); } else if (r[0] === 'pdf-all') act('pdf', INVOICES); else act(r[0], r[3]);
     }); });
@@ -159,7 +160,7 @@
   menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
 
   /* ---- Choosing ---- */
-  tray.addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (!t) { if (e.target === tray) { chosen.clear(); render(); } return; } const i = tiles().indexOf(t); go(i); pick(i, { add: e.ctrlKey || e.metaKey || touching, range: e.shiftKey }); });
+  tray.addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (!t) { if (e.target === tray) { chosen.clear(); render(); } return; } const i = tiles().indexOf(t); const box = e.clientX < $('.tick', t).getBoundingClientRect().right + 8; go(i); pick(i, { add: e.ctrlKey || e.metaKey || touching || box, range: e.shiftKey }); /* the checkbox adds, the rest of the row replaces */ });
   tray.addEventListener('pointerdown', (e) => {
     touching = e.pointerType !== 'mouse'; const t = e.target.closest('.tile'); if (!touching || !t) return;
     const x = e.clientX, y = e.clientY, timer = setTimeout(() => { stop(); swallowTap(); navigator.vibrate?.(10); openAt(t, { x, y }); }, 450);

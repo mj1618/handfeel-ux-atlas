@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planned maintenance banner, invoices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* A banner: one row across the window, above everything else */
+  .note { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; min-height: 52px; padding: 8px 32px; }
+  .note > .ui-icon { grid-column: 1; } .note__text { grid-column: 2; margin: 0; text-wrap: pretty; } .note__text b { font-weight: var(--fw-strong); }
+  .note__acts { grid-column: 3; display: flex; align-items: center; gap: 8px; } .note .note__x { grid-column: 4; margin: 0 -8px 0 0; }
+  @media (min-width: 641px) { .note__acts:last-child { grid-column: 3 / -1; } }
+  .note.ui-alert--info { background: color-mix(in oklab, var(--info) 7%, var(--surface)); border-color: color-mix(in oklab, var(--info) 28%, var(--surface)); }
+  .note.ui-alert--good { background: color-mix(in oklab, var(--good) 7%, var(--surface)); border-color: color-mix(in oklab, var(--good) 28%, var(--surface)); }
+  .note:focus { outline: 0; } .note:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  @media (max-width: 640px) {
+    .note { align-items: start; gap: 10px; padding: 12px 16px; } .note__text { padding-top: 0; }
+    .note__acts { grid-column: 2 / -1; grid-row: 2; } .note .note__x { grid-row: 1; margin: -10px -10px -10px 0; min-width: 44px; min-height: 44px; }
+  }
+  /* A small, quiet app around it */
+  body { margin: 0; background: var(--surface); }
+  .app { display: flex; align-items: center; gap: 20px; height: 52px; padding: 0 32px; border-bottom: 1px solid var(--line); }
+  .app__name { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-strong); white-space: nowrap; } .app .ui-tabs { align-self: stretch; margin: 0 0 -1px; box-shadow: none; border: 0; } .app .ui-tab { height: 100%; } .app__end { margin-left: auto; }
+  main { padding: 24px 32px 48px; } main h1:focus { outline: 0; } main h1 { margin: 0 0 8px; font-size: var(--fs-24); line-height: var(--lh-24); }
+  .rows { margin: 0; padding: 0; list-style: none; } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) 160px 110px 84px; align-items: center; gap: 16px; min-height: 52px; border-bottom: 1px solid var(--line); }
+  .rows__n { text-align: right; } .rows__b { text-align: right; }
+  @media (max-width: 640px) {
+    .app { gap: 12px; padding: 0 16px; } .app__name span:last-child { display: none; } main { padding: 20px 16px 48px; } main h1 { font-size: 22px; }
+    .rows li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; } .rows__s { grid-column: 1; grid-row: 2; font-size: var(--fs-13); } .rows__n { grid-column: 2; grid-row: 1; } .rows__b { grid-column: 2; grid-row: 2; } .rows__b:empty { display: none; }
+  }
+  /* The date, or the minutes left, before any words */
+  .tile { display: grid; grid-column: 1; justify-items: center; align-content: center; width: 52px; height: 52px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); line-height: 1.1; } .tile small { color: var(--text-muted); font-size: var(--fs-12); } .tile b { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .note { min-height: 72px; padding-block: 10px; } .note__text b { display: block; font-size: var(--fs-16); line-height: var(--lh-16); }
+  #slot.is-stuck { position: sticky; top: 0; z-index: 5; } html { scroll-padding-top: 88px; }
+  .more { padding: 20px 32px 24px 96px; border-bottom: 1px solid var(--line); background: var(--surface); } .more[hidden] { display: none; }
+  .more dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin: 0; } .more dt { font-weight: var(--fw-strong); } .more dd { margin: 4px 0 0; text-wrap: pretty; }
+  .more__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; }
+  @media (max-width: 860px) { .more dl { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .more { padding: 16px 16px 20px; } #slot.is-stuck { position: static; } }
+  @media (max-height: 440px) { #slot.is-stuck { position: static; } }
+  /* On a phone the whole text scrolls away and one short line stays */
+  .mini { position: fixed; inset: 0 0 auto; z-index: 6; gap: 10px; min-height: 56px; padding: 6px 16px; } .mini b { flex: 1; } .mini[hidden] { display: none; }
+</style>
+</head>
+<body>
+<section id="slot" aria-label="Planned maintenance"></section>
+<div class="mini ui-alert ui-alert--banner ui-alert--warn" id="mini" hidden></div>
+<div class="more" id="more" hidden>
+  <dl><div><dt>What stops</dt><dd>Creating, changing and sending invoices, and taking card payments.</dd></div>
+    <div><dt>What keeps working</dt><dd>Reading, searching and printing everything. Customers can open invoices you have sent.</dd></div>
+    <div><dt>What happens to your work</dt><dd>It is all kept. 3 invoices set to go out at 3:00 am leave at about 5:00 am instead.</dd></div></dl>
+  <div class="more__foot"><button class="ui-btn ui-btn--sm" type="button" id="cal"><i data-ui-icon="calendar"></i>Add to calendar</button><span class="ui-small ui-muted">Times are for Sydney. In Perth: Saturday 11:00 pm to Sunday 2:00 am.</span></div>
+</div>
+<header class="app"><span class="app__name"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">N</span><span>Northlight Supplies</span></span>
+  <nav class="ui-tabs" aria-label="Main"><a class="ui-tab" href="#invoices">Invoices</a><a class="ui-tab" href="#customers">Customers</a><a class="ui-tab" href="#products">Products</a></nav></header>
+<main><h1 id="title" tabindex="-1">Invoices</h1><ul class="rows" id="rows"></ul></main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const ICON = { info: 'info', good: 'check-circle', warn: 'alert', bad: 'x-circle' };
+const btn = (a) => `<button type="button" class="ui-btn ui-btn--sm${a.main ? ' ui-btn--primary' : ''}" data-act="${a.act}"${a.more || ''}><span>${a.label}</span></button>`;
+/** One banner. Title and text are ours, never typed by a person. */
+const note = (n) => `<div class="ui-alert ui-alert--banner ui-alert--${n.kind} note" data-note="${n.id || ''}" tabindex="-1">${n.lead || ui.icon(n.icon || ICON[n.kind] || 'info')}
+  <p class="note__text"><b>${n.title}</b> ${n.text || ''}</p>${n.actions?.length ? `<div class="note__acts">${n.actions.map(btn).join('')}</div>` : ''}${n.close ? `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm note__x" data-act="close" aria-label="${n.close}">${ui.icon('x', 'sm')}</button>` : ''}</div>`;
+/* ---------- The app around it ---------- */
+const st = (t, c = '') => `<span class="ui-status ${c}">${t}</span>`;
+const PAGES = {
+  invoices: [['Harbour Bakery', 'INV-2046, due 27 January', st('Draft'), 1377.6, 'INV-2046'], ['Lakeside Property Management and Maintenance Services', 'INV-2045, due 25 January', st('Draft'), 4290, 'INV-2045'], ['Okafor and Daughters', 'INV-2044, due 20 January', st('Sent', 'ui-status--part'), 318.4], ['Bellbird Primary School', 'INV-2043, due 18 January', st('Sent', 'ui-status--part'), 2850], ['Priya Raghunathan', 'INV-2042, paid 21 December', st('Paid', 'ui-status--done'), 412.5], ['Westgate Dental', 'INV-2041, paid 18 December', st('Paid', 'ui-status--done'), 966], ['Malik Osei', 'INV-2040, paid 17 December', st('Paid', 'ui-status--done'), 142], ['Corner Street Physiotherapy', 'INV-2039, paid 15 December', st('Paid', 'ui-status--done'), 738.2], ['Harbour Bakery', 'INV-2038, paid 11 December', st('Paid', 'ui-status--done'), 1240], ['Bellbird Primary School', 'INV-2037, paid 9 December', st('Paid', 'ui-status--done'), 3105.5]],
+  customers: [['Bellbird Primary School', 'office@bellbird.example', '1 open invoice', 2850], ['Harbour Bakery', 'accounts@harbourbakery.example', '1 draft', 1377.6], ['Lakeside Property Management and Maintenance Services', 'payables@lakeside.example', '1 draft', 4290], ['Okafor and Daughters', 'hello@okafor.example', '1 open invoice', 318.4]],
+  products: [['Copy paper, A4, box of 5', 'PAP-05', '214 in stock', 42], ['Desk lamp', 'LMP-11', '38 in stock', 89], ['Monitor arm', 'ARM-02', '12 in stock', 164], ['Whiteboard, 120 by 90 cm', 'BRD-90', '6 in stock', 138]] };
+const sent = {}; let page = 'invoices';
+function drawPage() {
+  $$('.app .ui-tab').forEach((a) => a.hash === `#${page}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('#title').textContent = page[0].toUpperCase() + page.slice(1);
+  $('#rows').innerHTML = PAGES[page].map(([name, sub, state, n, draft]) => `<li><span class="ui-two"><span title="${name}">${name}</span><small>${sub}</small></span><span class="rows__s">${draft && sent[draft] || state}</span><span class="rows__n ui-num">${ui.money(n)}</span><span class="rows__b">${draft && !sent[draft] ? `<button type="button" class="ui-btn ui-btn--sm" data-send="${draft}" aria-label="Send ${draft}"${sendOff() ? ' aria-disabled="true"' : ''}>Send</button>` : ''}</span></li>`).join('');
+}
+let sendOff = () => false, onSend = (id) => { sent[id] = st('Sent', 'ui-status--part'); drawPage(); ui.toast(`${id} sent`, { kind: 'good' }); }, onPage = () => {};
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.app .ui-tab'), s = e.target.closest('[data-send]');
+  if (a) { e.preventDefault(); if (a.hash === `#${page}`) return; page = a.hash.slice(1); drawPage(); onPage(); scrollTo(0, 0); }
+  if (s) { const id = s.dataset.send; onSend(id); $('#title').focus({ preventScroll: true }); }
+});
+/* ---------- This option: the words change as the time comes closer ---------- */
+const tile = (top, big) => `<span class="tile" aria-hidden="true"><small>${top}</small><b>${big}</b></span>`;
+const PHASES = ['default', 'soon', 'now', 'late', 'over'];
+let phase = PHASES.includes(ui.state) ? ui.state : 'default', left = 42, hidden = false, waiting = [];
+const words = (n) => `${n} ${n === 1 ? 'minute' : 'minutes'}`, some = () => waiting.length ? ` ${waiting.length === 1 ? '1 invoice is' : `${waiting.length} invoices are`} waiting to go out.` : '';
+const details = { label: 'Details', act: 'more', more: ' aria-expanded="false" aria-controls="more"' };
+const VIEW = {
+  default: () => ({ kind: 'info', lead: tile('Jan', 3), title: 'No invoicing on Sunday 3 January, 2:00 to 5:00 am', text: 'We are moving to faster servers. Everything you have saved is kept.', actions: [details], close: 'Hide until an hour before' }),
+  soon: () => ({ kind: 'warn', lead: tile('min', left), title: `Invoicing stops in ${words(left)}, at 2:00 am`, text: 'Save what you are working on. It works again at about 5:00 am.', actions: [details] }),
+  now: () => ({ kind: 'warn', icon: 'pause', title: 'Invoicing is off until about 5:00 am', text: `You can read and print. What you send now goes out afterwards.${some()}`, actions: [details] }),
+  late: () => ({ kind: 'warn', icon: 'clock', title: 'This takes longer: invoicing is back at about 6:30 am', text: `Nothing is lost. We update this line every 30 minutes, last at 4:50 am.${some()}`, actions: [details] }),
+  over: () => ({ kind: 'good', title: 'Invoicing works again', text: `${3 + waiting.length} invoices that were waiting went out at 5:02 am.`, close: 'Close' }) };
+function draw() {
+  const open = !$('#more').hidden && phase !== 'over'; $('#more').hidden = !open; $('#slot').innerHTML = hidden ? '' : note({ ...VIEW[phase](), id: phase });
+  $('#slot').classList.toggle('is-stuck', phase === 'soon'); $('[data-act=more]')?.setAttribute('aria-expanded', open); drawPage(); short();
+}
+const short = () => { const line = { soon: `Invoicing stops in ${words(left)}`, now: 'Invoicing is off until 5:00 am', late: 'Invoicing is off until 6:30 am' }[phase]; $('#mini').innerHTML = line ? `${ui.icon(phase === 'now' ? 'pause' : 'clock')}<b>${line}</b>` : ''; watch(); };
+const arrive = () => { if (phase === 'over') waiting.forEach((id) => { sent[id] = st('Sent', 'ui-status--part'); }); };
+function go(p) { phase = p; hidden = false; arrive(); draw(); ui.say($('#slot .note__text').textContent); }
+const send0 = onSend;
+onSend = (id) => { if (phase !== 'now' && phase !== 'late') return send0(id); waiting.push(id); sent[id] = st('Goes out later'); draw(); ui.say(`${id} is saved and goes out later.`); };
+onPage = () => { if (phase === 'over') hidden = true; draw(); };
+/* The minutes count down by themselves. Only every tenth minute, and the last five, are read out. */
+function tick(n = 1) { if (phase !== 'soon') return; left = Math.max(0, left - n); if (!left) return go('now'); $('#slot .tile b').textContent = left; $('#slot .note__text b').textContent = VIEW.soon().title; short(); if (left <= 5 || left % 10 === 0) ui.say(`Invoicing stops in ${words(left)}.`); }
+setInterval(() => { if (!hf.paused) tick(); }, 60000);
+document.addEventListener('click', (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act;
+  if (act === 'more') { const m = $('#more'); m.hidden = !m.hidden; e.target.closest('button').setAttribute('aria-expanded', !m.hidden); }
+  if (act === 'close') { hidden = true; $('#more').hidden = true; draw(); $('#title').focus({ preventScroll: true }); if (phase === 'default') ui.toast('Hidden. It comes back an hour before.', { action: 'Undo', onAction() { hidden = false; draw(); $('#slot .note').focus(); } }); }
+});
+$('#cal').addEventListener('click', () => {
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Northlight//Maintenance//EN', 'BEGIN:VEVENT', 'UID:maintenance-2027-01-03', 'DTSTAMP:20261228T000000Z', 'DTSTART:20270102T150000Z', 'DTEND:20270102T180000Z', 'SUMMARY:No invoicing (maintenance)', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'no-invoicing-3-january.ics' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast('Calendar file saved', { kind: 'good' });
+});
+/* On a phone, or in a low window, the full text scrolls away and one short line stays */
+const small = matchMedia('(max-width: 640px), (max-height: 440px)');
+function watch() { $('#mini').hidden = !(small.matches && $('#mini').innerHTML && $('#slot').getBoundingClientRect().bottom <= 0); }
+addEventListener('scroll', watch, { passive: true }); addEventListener('resize', watch);
+document.addEventListener('ui:state', () => { phase = PHASES.includes(ui.state) ? ui.state : 'default'; hidden = false; left = 42; arrive(); draw(); });
+arrive();
+draw();
+</script>
+</body>
+</html>

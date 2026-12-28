@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tooltip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  main { display: grid; grid-template-columns: repeat(3, 296px); justify-content: center; gap: 40px 48px; padding: 40px 24px 48px; }
+  .spec { min-width: 0; display: grid; grid-template: auto 132px / minmax(0, 1fr); }
+  .cap { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); }
+  .stage { min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; gap: 4px; }
+  /* The tooltip lives next to its control, so the pointer can move from one to the other */
+  .has-tip { position: relative; display: inline-flex; min-width: 0; }
+  .has-tip > .ui-tooltip { position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 6px); width: max-content; max-width: 240px; translate: calc(-50% + var(--shift, 0px)) 0; text-align: left; cursor: default; overflow-wrap: break-word; }
+  .has-tip > .ui-tooltip.is-below { bottom: auto; top: calc(100% + 6px); }
+  .has-tip > .ui-tooltip[hidden] { display: none; }
+  /* covers the 6 px gap, so the tooltip does not vanish on the way to it */
+  .has-tip > .ui-tooltip::before { content: ""; position: absolute; inset: -7px 0; z-index: -1; }
+  .ui-tooltip.is-two { display: block; } .ui-tooltip.is-two span { display: block; }
+  .ui-tooltip kbd { opacity: 1; color: color-mix(in oklab, var(--on-strong) 82%, var(--strong)); white-space: nowrap; }
+  .ui-btn[aria-disabled="true"] { background: var(--surface-2); border-color: var(--line); color: var(--text-muted); cursor: not-allowed; box-shadow: none; }
+  .cell { min-width: 0; display: flex; align-items: center; gap: 16px; width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-md); }
+  .cell .has-tip { flex: 1; } .cell a { display: block; line-height: 24px; } .cell a.ui-truncate { min-width: 0; }
+  .window { width: 100%; height: 100px; border: 1px solid var(--line-press); border-radius: var(--r-lg); display: flex; justify-content: space-between; align-items: flex-start; padding: 6px 6px 6px 14px; }
+  .window > b { font-weight: var(--fw-strong); line-height: 36px; }
+  @media (max-width: 1080px) { main { grid-template-columns: repeat(2, minmax(0, 296px)); } }
+  @media (max-width: 640px) { main { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 24px 16px 40px; } .has-tip { -webkit-touch-callout: none; } .has-tip > button { touch-action: manipulation; user-select: none; } }
+</style>
+</head>
+<body>
+<main id="all">
+  <section class="spec"><h2 class="cap">Name of an icon</h2><div class="stage"><div class="bar" role="toolbar" aria-label="Invoice" data-open="1" data-tips='[["edit","Edit"],["copy","Duplicate"],["download","Download PDF"],["printer","Print"],["archive","Archive"]]'></div></div></section>
+  <section class="spec"><h2 class="cap">With its keyboard shortcut</h2><div class="stage"><div class="bar" role="toolbar" aria-label="Text" data-open="2" data-tips='[["bold","Bold","mod+b"],["italic","Italic","mod+i"],["link","Add link","mod+k"],["list","Bullet list","mod+shift+8"],["undo","Undo","mod+z"]]'></div></div></section>
+  <section class="spec"><h2 class="cap">With a second line</h2><div class="stage"><div class="bar" role="toolbar" aria-label="Payment" data-open="1" data-tips='[["mail","Send reminder"],["pause","Pause reminders","","No emails until you turn them on again"],["lock","Lock invoice","","Nobody can change it after this"]]'></div></div></section>
+  <section class="spec"><h2 class="cap">On a disabled button: what is missing</h2><div class="stage">
+    <span class="has-tip"><button type="button" class="ui-btn" id="send" aria-disabled="true" aria-describedby="tip-send">Send invoice</button><span class="ui-tooltip" role="tooltip" id="tip-send">Add the customer’s email first</span></span></div></section>
+  <section class="spec"><h2 class="cap">On a cut-off name: all of it</h2><div class="stage">
+    <div class="cell"><span class="has-tip"><a class="ui-link ui-truncate" href="#customer" id="long">Kowalczyk, Brennan and Partners Architects</a><span class="ui-tooltip" role="tooltip" id="tip-long" aria-hidden="true">Kowalczyk, Brennan and Partners Architects</span></span><span class="ui-num">$12,480.00</span></div></div></section>
+  <section class="spec"><h2 class="cap">At the edge of the window: moves inwards</h2><div class="stage">
+    <div class="window" data-edge><b>Invoices</b><span class="has-tip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="Keyboard shortcuts"><i data-ui-icon="help"></i></button><span class="ui-tooltip" role="tooltip" aria-hidden="true">Keyboard shortcuts<kbd>?</kbd></span></span></div></div></section>
+</main>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const WARM = 400, COOL = 600, LEAVE = 120, HOLD = 500;
+  let n = 0;
+  $$('.bar').forEach((bar) => { bar.innerHTML = JSON.parse(bar.dataset.tips).map(([icon, name, key, more], i) => { const id = `tip-${n++}`;
+    return `<span class="has-tip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="${name}"${more ? ` aria-describedby="${id}"` : ''} tabindex="${i ? -1 : 0}">${ui.icon(icon)}</button><span class="ui-tooltip${more ? ' is-two' : ''}" role="tooltip"${i === +bar.dataset.open ? '' : ' hidden'}${more ? '' : ' aria-hidden="true"'}>${more ? `<b>${name}</b><span id="${id}">${more}</span>` : name}${key ? `<kbd>${ui.keyText(key)}</kbd>` : ''}</span></span>`; }).join(''); });
+
+  const wraps = $$('.has-tip'), tipOf = (w) => $('.ui-tooltip', w), ctl = (w) => $('button, a', w);
+  /* Above the control and centred. No room above: below. Too close to a side: move in until 8 px are left. */
+  function place(w) {
+    const t = tipOf(w), box = w.closest('[data-edge]')?.getBoundingClientRect() ?? { left: 0, right: document.documentElement.clientWidth, top: 0 };
+    t.classList.remove('is-below'); t.style.setProperty('--shift', '0px');
+    const r = t.getBoundingClientRect(); if (r.top < box.top + 4) t.classList.add('is-below');
+    const inset = 8, dx = r.left < box.left + inset ? box.left + inset - r.left : r.right > box.right - inset ? box.right - inset - r.right : 0;
+    t.style.setProperty('--shift', `${dx}px`);
+  }
+  const cut = (w) => { const a = $('.ui-truncate', w); return !a || a.scrollWidth > a.clientWidth; };
+  let now = null, timer = 0, bye = 0, lastHidden = -1e9, posed = true;
+  const unpose = () => { if (posed) { posed = false; wraps.forEach((w) => { tipOf(w).hidden = true; }); } };
+  function show(w) { clearTimeout(timer); clearTimeout(bye); if (now && now !== w) tipOf(now).hidden = true; if (!cut(w)) return; now = w; tipOf(w).hidden = false; place(w); }
+  function hide() { clearTimeout(timer); clearTimeout(bye); if (!now) return; tipOf(now).hidden = true; now = null; lastHidden = performance.now(); }
+
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType === 'touch') return;
+    const w = e.target.closest('.has-tip'); if (w && w.contains(e.relatedTarget)) return;
+    if (w) { unpose(); clearTimeout(bye); if (w === now) return; clearTimeout(timer);
+      if (now || performance.now() - lastHidden < COOL) show(w); else timer = setTimeout(show, WARM, w); }
+    else { clearTimeout(timer); if (now && !now.contains(document.activeElement?.closest(':focus-visible'))) { clearTimeout(bye); bye = setTimeout(hide, LEAVE); } }
+  });
+  document.addEventListener('focusin', (e) => { const w = e.target.closest('.has-tip'); if (w && e.target.matches(':focus-visible')) { unpose(); show(w); } });
+  document.addEventListener('focusout', (e) => { if (now?.contains(e.target)) hide(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && now) { e.preventDefault(); e.stopPropagation(); hide(); lastHidden = -1e9; return; }
+    const bar = e.target.closest?.('.bar'); if (!bar) return;
+    const all = $$('button', bar), i = all.indexOf(e.target), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key]; if (to === undefined) return;
+    e.preventDefault(); const b = all[(to + all.length) % all.length]; all.forEach((x) => { x.tabIndex = x === b ? 0 : -1; }); b.focus({ focusVisible: true });
+  });
+  /* A finger: a tap does the thing, holding shows the name and does nothing. */
+  let held = false, holdTimer = 0, start = null;
+  document.addEventListener('pointerdown', (e) => { const w = e.target.closest('.has-tip'); held = false;
+    if (!w) { unpose(); hide(); return; } unpose(); if (e.pointerType !== 'touch') return;
+    hide(); start = [e.clientX, e.clientY]; holdTimer = setTimeout(() => { held = true; show(w); }, HOLD); });
+  document.addEventListener('pointermove', (e) => { if (start && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10) { clearTimeout(holdTimer); start = null; } });
+  for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => { clearTimeout(holdTimer); start = null; if (held) bye = setTimeout(hide, 1500); });
+  document.addEventListener('contextmenu', (e) => { if (held || start) e.preventDefault(); });
+  document.addEventListener('click', (e) => {
+    const c = e.target.closest('.has-tip > button, .has-tip > a'); if (!c) return; if (c.matches('a')) e.preventDefault(); if (held) { held = false; return; }
+    if (c.getAttribute('aria-disabled') === 'true') { show(c.closest('.has-tip')); return; } // pressed all the same: say why at once
+    hide(); lastHidden = -1e9; const name = c.getAttribute('aria-label') ?? c.textContent;
+    ui.toast({ Edit: 'INV-2046 is open for editing', Duplicate: 'Copied to INV-2054', 'Download PDF': 'INV-2046.pdf is downloading', Print: 'INV-2046 sent to the printer', Archive: 'INV-2046 archived', 'Send reminder': 'Reminder emailed to Harbour Bakery', 'Pause reminders': 'Reminders paused', 'Lock invoice': 'INV-2046 locked', 'Keyboard shortcuts': 'The list of shortcuts opens' }[name] ?? `${name} pressed`);
+  });
+  const pose = () => { posed = true; wraps.forEach((w) => { if (!tipOf(w).hidden) place(w); }); };
+  pose(); addEventListener('resize', () => posed ? pose() : now && place(now));
+  document.addEventListener('ui:state', () => { if (ui.state === 'rest') unpose(); if (ui.state === 'keyboard') { unpose(); const b = $$('.bar')[1].children[0].firstChild; b.focus({ focusVisible: true }); show(b.parentNode); } });
+})();
+</script>
+</body>
+</html>
