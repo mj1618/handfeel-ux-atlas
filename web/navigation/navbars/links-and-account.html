@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Links and account</title>
+<title>Simple navbar</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -25,13 +25,13 @@
   .gear b { font-weight: var(--fw-medium); } .gear small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .gear .ui-num { margin-top: 4px; }
   .c2 { --a-main: color-mix(in oklab, var(--c2) 80%, var(--surface)) !important; } .c4 { --a-main: color-mix(in oklab, var(--c4) 70%, var(--surface)) !important; } .c6 { --a-main: color-mix(in oklab, var(--c6) 78%, var(--surface)) !important; }
   .one { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 40px; margin-top: 16px; } .one .tile { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: var(--bg); } .one .ui-art { width: 60%; height: auto; } .one .ui-dl { margin-top: 24px; }
-  .trips { margin-top: 12px; border-top: 1px solid var(--line); } .trips .ui-two { gap: 2px; } .trips .ui-list__row { min-height: 72px; padding-inline: 0; } .trips .ui-art { width: 64px; height: 48px; }
+  .trips { margin-top: 16px; border-top: 1px solid var(--line); } .trips .ui-two { gap: 2px; } .trips .ui-list__row { min-height: 72px; padding-inline: 0; } .trips .ui-art { width: 64px; height: 48px; }
   .brand { display: flex; align-items: center; gap: 10px; flex: none; color: var(--text); font-weight: var(--fw-strong); text-decoration: none; white-space: nowrap; border-radius: var(--r-sm); }
   .brand svg { width: 28px; height: 28px; flex: none; color: var(--primary); }
-  .phone-stage { display: none; }
-  .is-framed body { background: var(--bg); } .is-framed body > :not(.phone-stage, .ui-toasts, [data-hf-live]) { display: none !important; }
-  .is-framed .phone-stage { display: grid; place-items: center; min-height: 100dvh; padding: 24px 0; }
-  .phone-stage iframe { width: 392px; height: min(760px, calc(100dvh - 48px)); min-height: 520px; border: 1px solid var(--line-press); border-radius: 28px; background: var(--surface); }
+  .is-framed body { background: var(--bg); } .is-framed body > :not(.parts, .ui-toasts, [data-hf-live]) { display: none !important; }
+  .parts { display: grid; gap: 24px; justify-items: center; padding: 24px; }
+  .part { width: var(--w); max-width: 100%; margin: 0; } .part figcaption { margin-bottom: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .part iframe { display: block; width: 100%; height: var(--h); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .part--phone iframe { border-radius: 24px; }
   @media (max-width: 760px) {
     .wrap { padding-inline: 16px; } .page { padding-block: 20px 48px; }
     .gear { grid-template-columns: 1fr 1fr; gap: 20px 12px; margin-top: 16px; } .gear .ui-art { width: 78%; height: auto; }
@@ -60,10 +60,13 @@
   .bar > .wrap { display: flex; align-items: stretch; gap: 32px; height: calc(var(--bar) - 1px); }
   .end { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-left: auto; min-width: 72px; }
   .account { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; } .account:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); }
-  #menu-btn, .brand .short { display: none; }
+  #menu-btn, .brand .short { display: none; } .main-btn { margin-right: 8px; }
   /* Narrow: the most used link stays outside, everything else goes behind a button that says Menu */
+  /* The first view: the usual forms next to each other */
+  .parts--default { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px 24px; align-items: start; } .parts--default .part:last-child { grid-column: 2; grid-row: 1 / span 3; }
+  @media (max-width: 1172px) { .parts--default { grid-template-columns: minmax(0, 1fr); } .parts--default .part:last-child { grid-column: 1; grid-row: auto; } }
   @media (max-width: 760px) {
-    .bar > .wrap { gap: 8px; padding-right: 8px; } #menu-btn { display: inline-flex; } .account, .bar [data-sign] { display: none !important; }
+    .bar > .wrap { gap: 8px; padding-right: 8px; } #menu-btn { display: inline-flex; } .account, .bar [data-sign], .main-btn { display: none !important; }
     .brand .long { display: none; } .brand .short { display: inline; }
     .bar .links { margin: 0 0 0 auto; } .bar .links > li:not(.stays) { display: none; } .end { margin: 0; }
   }
@@ -71,53 +74,57 @@
 </head>
 <body>
 <svg hidden>
-  <symbol id="g-mark" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M5.5 17.500 14 6l8.500 11.500h-5.700L14 13.300l-2.800 4.200z" fill="var(--on-primary)"/><path d="M5.500 21.500c1.700 0 1.700-1 3.400-1s1.700 1 3.400 1 1.700-1 3.400-1 1.700 1 3.400 1 1.700-1 3.400-1" fill="none" stroke="var(--on-primary)" stroke-width="1.600" stroke-linecap="round"/></symbol>
-  <symbol id="g-tent" viewBox="0 0 160 120"><ellipse cx="80" cy="101" rx="66" ry="6" fill="var(--a-shade)"/><path d="M22 100 62 40h36l40 60z" fill="var(--a-main)"/><path d="M62 40 22 100h40L84 40z" fill="color-mix(in oklab, var(--a-main) 72%, var(--a-ink))"/><path d="M73 40 56 100h34z" fill="var(--a-soft)"/><path d="M73 40 66 100h14z" fill="var(--a-ink)"/><path d="M62 40h36M22 100l-12 5M138 100l12 5" stroke="var(--a-ink)" stroke-width="2.500" stroke-linecap="round"/></symbol>
-  <symbol id="g-dome" viewBox="0 0 160 120"><ellipse cx="80" cy="101" rx="62" ry="6" fill="var(--a-shade)"/><path d="M24 100c4-38 26-58 56-58s52 20 56 58z" fill="var(--a-main)"/><path d="M80 42c-30 0-52 20-56 58h34c0-30 8-50 22-58z" fill="color-mix(in oklab, var(--a-main) 72%, var(--a-ink))"/><path d="M80 42c18 8 30 30 32 58H66c0-28 4-48 14-58z" fill="var(--a-soft)"/><path d="M84 100c0-18 2-32 6-42 10 12 14 26 14 42z" fill="var(--a-ink)"/><path d="M80 42c-34 6-50 28-56 58M80 42c34 6 50 28 56 58" fill="none" stroke="var(--a-ink)" stroke-width="2.500"/></symbol>
-  <symbol id="g-house" viewBox="0 0 160 120"><ellipse cx="80" cy="101" rx="70" ry="6" fill="var(--a-shade)"/><path d="M14 100c2-34 16-60 34-60h64c18 0 32 26 34 60z" fill="var(--a-main)"/><path d="M48 40c-18 0-32 26-34 60h48c0-34-4-60-14-60z" fill="color-mix(in oklab, var(--a-main) 72%, var(--a-ink))"/><path d="M78 100V66a10 10 0 0 1 10-10h10a10 10 0 0 1 10 10v34z" fill="var(--a-soft)"/><path d="M93 56v44" stroke="var(--a-ink)" stroke-width="2"/><rect x="118" y="66" width="14" height="14" rx="3" fill="var(--a-soft)"/></symbol>
-  <symbol id="g-bell" viewBox="0 0 160 120"><ellipse cx="80" cy="103" rx="66" ry="6" fill="var(--a-shade)"/><path d="M24 78 80 22l56 56v24H24z" fill="var(--a-sun)"/><path d="M80 22 24 78v24h30V78z" fill="color-mix(in oklab, var(--a-sun) 78%, var(--a-ink))"/><path d="M80 22 62 102h36z" fill="var(--a-ink)"/><path d="M80 22 52 102h18zM80 22l10 80h18z" fill="var(--a-paper)"/><path d="M24 78h112" stroke="var(--a-warm)" stroke-width="3"/><path d="M80 22V12" stroke="var(--a-ink)" stroke-width="2.500" stroke-linecap="round"/></symbol>
-  <symbol id="g-canoe" viewBox="0 0 160 120"><path d="M10 92c10 0 10-5 20-5s10 5 20 5 10-5 20-5 10 5 20 5 10-5 20-5 10 5 20 5 10-5 20-5" fill="none" stroke="var(--a-soft)" stroke-width="4" stroke-linecap="round"/><path d="m56 70 46-50" stroke="var(--a-sun)" stroke-width="4.500" stroke-linecap="round"/><path d="M99 23c2-9 9-15 16-15 1 8-4 15-12 19z" fill="var(--a-sun)"/><path d="M10 46c8 12 34 18 70 18s62-6 70-18c2 24-10 40-32 40H42C20 86 8 70 10 46z" fill="var(--a-main)"/><path d="M10 46c8 12 34 18 70 18s62-6 70-18l-1 9c-9 11-35 16-69 16s-60-5-69-16z" fill="color-mix(in oklab, var(--a-main) 70%, var(--a-ink))"/></symbol>
-  <symbol id="g-kayak" viewBox="0 0 160 120"><path d="M20 98c10 0 10-5 20-5s10 5 20 5 10-5 20-5 10 5 20 5 10-5 20-5 10 5 20 5" fill="none" stroke="var(--a-soft)" stroke-width="4" stroke-linecap="round"/><path d="M4 66c34 2 44-8 76-8s42 10 76 8c-16 18-42 26-76 26S20 84 4 66z" fill="var(--a-main)"/><path d="M4 66c34 2 44-8 76-8s42 10 76 8l-6 6c-26 2-40-4-70-4s-44 6-70 4z" fill="color-mix(in oklab, var(--a-main) 70%, var(--a-ink))"/><path d="M62 60a18 7 0 0 1 36 0z" fill="var(--a-ink)"/><path d="m34 72 92-46" stroke="var(--a-ink)" stroke-width="3.500" stroke-linecap="round"/><path d="M36 71c-9 9-20 11-26 7 2-8 11-14 23-14zM124 27c9-9 20-11 26-7-2 8-11 14-23 14z" fill="var(--a-sun)"/></symbol>
-  <symbol id="g-board" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="50" ry="5" fill="var(--a-shade)"/><path d="M66 104c-12-26-12-66 4-92 16 26 16 66 4 92z" fill="var(--a-main)"/><path d="M69 104c-3-30-3-62 1-92 4 30 4 62 1 92z" fill="var(--a-paper)"/><path d="M104 104V30" stroke="var(--a-ink)" stroke-width="3.500" stroke-linecap="round"/><path d="M97 80h14v14c0 8-3 12-7 12s-7-4-7-12zM98 28h12" fill="var(--a-sun)" stroke="var(--a-ink)" stroke-width="0"/><path d="M98 28h12" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round"/></symbol>
-  <symbol id="g-bag" viewBox="0 0 160 120"><ellipse cx="80" cy="98" rx="60" ry="6" fill="var(--a-shade)"/><rect x="30" y="44" width="92" height="52" rx="26" fill="var(--a-main)"/><circle cx="54" cy="70" r="26" fill="color-mix(in oklab, var(--a-main) 72%, var(--a-ink))"/><path d="M54 54a16 16 0 1 0 16 16 11 11 0 0 0-22 0 6 6 0 0 0 11 2" fill="none" stroke="var(--a-soft)" stroke-width="3" stroke-linecap="round"/><path d="M92 44v52M106 44v52" stroke="var(--a-ink)" stroke-width="5"/></symbol>
-  <symbol id="g-pot" viewBox="0 0 160 120"><ellipse cx="80" cy="104" rx="54" ry="5" fill="var(--a-shade)"/><path d="M48 50h64v28a10 10 0 0 1-10 10H58a10 10 0 0 1-10-10z" fill="var(--a-main)"/><rect x="42" y="42" width="76" height="10" rx="5" fill="color-mix(in oklab, var(--a-main) 72%, var(--a-ink))"/><path d="M116 60h22" stroke="var(--a-ink)" stroke-width="6" stroke-linecap="round"/><path d="M58 102 64 88h32l6 14z" fill="var(--a-ink)"/><path d="M66 32c-5-6 5-9 0-16M80 32c-5-6 5-9 0-16M94 32c-5-6 5-9 0-16" fill="none" stroke="var(--a-line)" stroke-width="3" stroke-linecap="round"/></symbol>
-  <symbol id="g-pack" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="46" ry="5" fill="var(--a-shade)"/><path d="M66 24a14 14 0 0 1 28 0" fill="none" stroke="var(--a-ink)" stroke-width="4"/><path d="M50 44a22 22 0 0 1 22-22h16a22 22 0 0 1 22 22v52a8 8 0 0 1-8 8H58a8 8 0 0 1-8-8z" fill="var(--a-main)"/><rect x="58" y="68" width="44" height="28" rx="6" fill="color-mix(in oklab, var(--a-main) 72%, var(--a-ink))"/><path d="M50 50h60" stroke="var(--a-soft)" stroke-width="4"/><path d="M80 68v10" stroke="var(--a-sun)" stroke-width="4" stroke-linecap="round"/><rect x="40" y="60" width="10" height="34" rx="5" fill="var(--a-sun)"/><rect x="110" y="60" width="10" height="34" rx="5" fill="var(--a-sun)"/></symbol>
-  <symbol id="g-vest" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="44" ry="5" fill="var(--a-shade)"/><path d="M54 18h12c2 14 26 14 28 0h12c0 14 4 22 12 28v50a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8V46c8-6 12-14 12-28z" fill="var(--a-main)"/><path d="M80 30v74" stroke="var(--a-ink)" stroke-width="2.500"/><path d="M42 62h76M42 82h76" stroke="var(--a-ink)" stroke-width="5"/><rect x="73" y="57" width="14" height="10" rx="2" fill="var(--a-sun)"/><rect x="73" y="77" width="14" height="10" rx="2" fill="var(--a-sun)"/></symbol>
-  <symbol id="g-hills" viewBox="0 0 160 120"><circle cx="112" cy="34" r="13" fill="var(--a-sun)"/><path d="M8 104 54 44l24 30 14-16 60 46z" fill="var(--a-main)"/><path d="M8 104c34-22 66-20 90-10s40 8 54 10z" fill="var(--a-leaf)"/><path d="M70 104c4-8 16-8 14-14s-12-6-8-12" fill="none" stroke="var(--a-paper)" stroke-width="4" stroke-linecap="round"/></symbol>
-  <symbol id="g-scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice"><rect width="640" height="360" fill="var(--a-soft)"/><circle cx="470" cy="104" r="38" fill="var(--a-sun)"/><path d="M0 196 96 106l78 62 92-104 118 118 74-54 182 94v40H0z" fill="color-mix(in oklab, var(--a-main) 46%, var(--a-soft))"/><path d="M0 214c70-34 130-30 200-6s150 14 220-6 150-24 220 4v44H0z" fill="var(--a-main)"/><rect y="236" width="640" height="124" fill="color-mix(in oklab, var(--a-main) 62%, var(--a-soft))"/><path d="M430 250h84M448 262h48M454 274h32M60 268h70M180 300h90M520 318h70" stroke="var(--a-soft)" stroke-width="4" stroke-linecap="round"/><path d="M0 360v-64c60-26 150-24 214 6 40 20 66 40 78 58z" fill="var(--a-leaf)"/><path d="m64 314 46-66h34l44 66z" fill="var(--a-warm)"/><path d="m110 248-46 66h42l22-66z" fill="color-mix(in oklab, var(--a-warm) 74%, var(--a-ink))"/><path d="m122 248-14 66h30z" fill="var(--a-ink)"/><path d="M356 292c6 9 34 13 70 13s64-4 70-13c2 17-10 28-28 28h-84c-18 0-30-11-28-28z" fill="var(--a-ink)"/><path d="M412 304c0-22 4-34 13-34s13 12 13 34z" fill="var(--a-sun)"/><circle cx="425" cy="262" r="8" fill="var(--a-paper)"/><path d="m404 258 46 58" stroke="var(--a-paper)" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="g-mark" viewBox="0 0 28 28"><rect width="28" height="28" rx="7" fill="currentColor"/><path d="M9 20V8.500l10 11V8" fill="none" stroke="var(--on-primary)" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="g-chair" viewBox="0 0 160 120"><ellipse cx="80" cy="110" rx="40" ry="5" fill="var(--a-shade)"/><path d="M80 78v20M58 106l22-9 22 9" fill="none" stroke="var(--a-ink)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="107" r="3.500" fill="var(--a-ink)"/><circle cx="102" cy="107" r="3.500" fill="var(--a-ink)"/><circle cx="80" cy="107" r="3.500" fill="var(--a-ink)"/><rect x="59" y="12" width="42" height="48" rx="11" fill="var(--a-main)"/><rect x="66" y="20" width="28" height="32" rx="6" fill="var(--a-soft)"/><path d="M50 50v14h10M110 50v14h-10" fill="none" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="51" y="66" width="58" height="13" rx="6.500" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/></symbol>
+  <symbol id="g-desk" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="66" ry="5" fill="var(--a-shade)"/><path d="M34 52v52M126 52v52M24 104h20M116 104h20" stroke="var(--a-ink)" stroke-width="5" stroke-linecap="round"/><rect x="14" y="43" width="132" height="10" rx="3" fill="var(--a-main)"/><rect x="88" y="53" width="32" height="17" rx="2" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/><path d="M99 61h10" stroke="var(--a-soft)" stroke-width="2.500" stroke-linecap="round"/></symbol>
+  <symbol id="g-table" viewBox="0 0 160 120"><ellipse cx="80" cy="104" rx="64" ry="5" fill="var(--a-shade)"/><path d="M44 58l-8 44M116 58l8 44" stroke="var(--a-ink)" stroke-width="5" stroke-linecap="round"/><ellipse cx="80" cy="54" rx="68" ry="13" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/><ellipse cx="80" cy="49" rx="68" ry="13" fill="var(--a-main)"/></symbol>
+  <symbol id="g-cabinet" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="44" ry="5" fill="var(--a-shade)"/><rect x="50" y="16" width="60" height="90" rx="5" fill="var(--a-main)"/><path d="M50 45h60M50 75h60" stroke="color-mix(in oklab, var(--a-main) 70%, var(--a-ink))" stroke-width="2.500"/><path d="M72 29h16M72 59h16M72 89h16" stroke="var(--a-soft)" stroke-width="4.500" stroke-linecap="round"/></symbol>
+  <symbol id="g-lamp" viewBox="0 0 160 120"><ellipse cx="78" cy="106" rx="34" ry="5" fill="var(--a-shade)"/><path d="M88 46 118 92H74z" fill="var(--a-sun)" opacity=".45"/><path d="M64 100 56 56l30-28" fill="none" stroke="var(--a-ink)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="56" r="4.500" fill="var(--a-ink)"/><path d="m78 24 16-9 24 27-36 18z" fill="var(--a-main)"/><rect x="46" y="98" width="38" height="8" rx="4" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/></symbol>
+  <symbol id="g-screen" viewBox="0 0 160 120"><ellipse cx="80" cy="106" rx="42" ry="5" fill="var(--a-shade)"/><path d="M80 82v18M60 103h40" stroke="var(--a-ink)" stroke-width="6" stroke-linecap="round"/><rect x="24" y="18" width="112" height="66" rx="6" fill="var(--a-ink)"/><rect x="29" y="23" width="102" height="56" rx="2.500" fill="var(--a-main)"/><path d="M40 36h36M40 46h52M40 56h28" stroke="var(--a-soft)" stroke-width="4" stroke-linecap="round"/><rect x="100" y="52" width="22" height="18" rx="2" fill="var(--a-sun)"/></symbol>
+  <symbol id="g-keys" viewBox="0 0 160 120"><ellipse cx="80" cy="92" rx="66" ry="5" fill="var(--a-shade)"/><rect x="14" y="44" width="96" height="44" rx="7" fill="var(--a-main)"/><path d="M26 57h10M43 57h10M60 57h10M77 57h10M94 57h6M26 67h10M43 67h10M60 67h10M77 67h10M94 67h6M40 77h42" stroke="var(--a-soft)" stroke-width="5.500" stroke-linecap="round"/><rect x="120" y="44" width="28" height="44" rx="14" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/><path d="M134 52v9" stroke="var(--a-soft)" stroke-width="3.500" stroke-linecap="round"/></symbol>
+  <symbol id="g-headset" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="40" ry="5" fill="var(--a-shade)"/><path d="M46 68V56a34 34 0 0 1 68 0v12" fill="none" stroke="var(--a-ink)" stroke-width="6"/><rect x="36" y="58" width="19" height="36" rx="9" fill="var(--a-main)"/><rect x="105" y="58" width="19" height="36" rx="9" fill="var(--a-main)"/><path d="M114 94c0 7-8 10-20 10" fill="none" stroke="var(--a-ink)" stroke-width="3.500" stroke-linecap="round"/><rect x="80" y="99" width="17" height="9" rx="4.500" fill="var(--a-sun)"/></symbol>
+  <symbol id="g-printer" viewBox="0 0 160 120"><ellipse cx="80" cy="104" rx="56" ry="5" fill="var(--a-shade)"/><rect x="50" y="16" width="60" height="38" rx="3" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.500"/><rect x="28" y="44" width="104" height="44" rx="8" fill="var(--a-main)"/><circle cx="118" cy="56" r="3.500" fill="var(--a-sun)"/><path d="M44 70h72v32H44z" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.500"/><path d="M54 80h44M54 90h30" stroke="var(--a-line)" stroke-width="3.500" stroke-linecap="round"/><path d="M40 69h80" stroke="var(--a-ink)" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="g-paper" viewBox="0 0 160 120"><ellipse cx="80" cy="104" rx="58" ry="5" fill="var(--a-shade)"/><path d="M28 58h104v42a3 3 0 0 1-3 3H31a3 3 0 0 1-3-3z" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.500"/><path d="M29 70h102M29 80h102M29 90h102" stroke="var(--a-line)" stroke-width="1.500"/><path d="M28 58 46 34h68l18 24z" fill="var(--a-paper)" stroke="var(--a-line)" stroke-width="1.500"/><path d="M60 34h38l8 24v45H54V58z" fill="var(--a-main)"/><path d="M66 78h28" stroke="var(--a-soft)" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="g-ink" viewBox="0 0 160 120"><ellipse cx="80" cy="102" rx="50" ry="5" fill="var(--a-shade)"/><rect x="34" y="40" width="92" height="58" rx="7" fill="var(--a-ink)"/><path d="M46 40V28h30v12" fill="var(--a-ink)"/><rect x="44" y="52" width="72" height="32" rx="4" fill="var(--a-main)"/><path d="M80 57c7 8 9 11 9 14a9 9 0 0 1-18 0c0-3 2-6 9-14z" fill="var(--a-soft)"/></symbol>
+  <symbol id="g-pens" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="36" ry="5" fill="var(--a-shade)"/><path d="M66 60 54 18l8-3 15 45z" fill="var(--a-sun)"/><path d="M78 60V10h9v50z" fill="var(--a-warm)"/><path d="m90 60 14-42 8 3-12 39z" fill="var(--a-leaf)"/><path d="M54 52h52l-5 50a5 5 0 0 1-5 4H64a5 5 0 0 1-5-4z" fill="var(--a-main)"/><path d="M57 66h46" stroke="var(--a-soft)" stroke-width="4"/></symbol>
+  <symbol id="g-book" viewBox="0 0 160 120"><ellipse cx="82" cy="106" rx="44" ry="5" fill="var(--a-shade)"/><rect x="46" y="16" width="72" height="88" rx="6" fill="var(--a-main)"/><path d="M58 16v88" stroke="color-mix(in oklab, var(--a-main) 70%, var(--a-ink))" stroke-width="4"/><rect x="70" y="32" width="36" height="18" rx="3" fill="var(--a-soft)"/><path d="M100 16h8v54l-4-5-4 5z" fill="var(--a-sun)"/></symbol>
+  <symbol id="g-cup" viewBox="0 0 160 120"><ellipse cx="76" cy="104" rx="42" ry="5" fill="var(--a-shade)"/><path d="M66 30c-5-6 5-9 0-16M84 30c-5-6 5-9 0-16" fill="none" stroke="var(--a-line)" stroke-width="3.500" stroke-linecap="round"/><path d="M106 54h8a13 13 0 0 1 0 26h-10" fill="none" stroke="var(--a-main)" stroke-width="7"/><path d="M44 42h64v42a18 18 0 0 1-18 18H62a18 18 0 0 1-18-18z" fill="var(--a-main)"/><path d="M44 42h64v9H44z" fill="color-mix(in oklab, var(--a-main) 74%, var(--a-ink))"/></symbol>
+  <symbol id="g-spray" viewBox="0 0 160 120"><ellipse cx="80" cy="108" rx="32" ry="5" fill="var(--a-shade)"/><path d="M62 16h34v10l10 10H82v14H70V36h-8z" fill="var(--a-ink)"/><path d="M70 50h16c10 8 16 16 16 28v22a6 6 0 0 1-6 6H62a6 6 0 0 1-6-6V78c0-12 6-20 14-28z" fill="var(--a-main)"/><rect x="62" y="72" width="34" height="20" rx="3" fill="var(--a-soft)"/></symbol>
+  <symbol id="g-scene" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice"><rect width="640" height="320" fill="var(--a-soft)"/><rect y="268" width="640" height="52" fill="color-mix(in oklab, var(--a-sun) 50%, var(--a-soft))"/><rect x="70" y="42" width="150" height="124" rx="6" fill="var(--a-paper)"/><path d="M80 52h60v104H80zM150 52h60v104h-60z" fill="color-mix(in oklab, var(--a-main) 34%, var(--a-soft))"/><circle cx="184" cy="84" r="14" fill="var(--a-sun)"/><path d="M470 78h110M470 132h110" stroke="var(--a-ink)" stroke-width="6" stroke-linecap="round"/><path d="M480 75V42h13v33zM496 75V36h11v39zM510 75V48h14v27z" fill="var(--a-warm)"/><path d="M496 75V36h11v39z" fill="var(--a-main)"/><path d="M536 129v-22h28v22z" fill="var(--a-leaf)"/><path d="M484 129v-30h12v30zM500 129v-26h12v26z" fill="var(--a-sun)"/><rect x="196" y="188" width="260" height="13" rx="4" fill="var(--a-warm)"/><path d="M218 201v86M434 201v86" stroke="var(--a-ink)" stroke-width="8" stroke-linecap="round"/><rect x="262" y="104" width="120" height="70" rx="6" fill="var(--a-ink)"/><rect x="268" y="110" width="108" height="58" rx="2" fill="var(--a-main)"/><path d="M280 124h44M280 136h62M280 148h32" stroke="var(--a-soft)" stroke-width="5" stroke-linecap="round"/><path d="M322 174v13M304 187h36" stroke="var(--a-ink)" stroke-width="7" stroke-linecap="round"/><path d="m420 187-5-40 17-20" fill="none" stroke="var(--a-ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="m424 124 11-9 21 19-24 14z" fill="var(--a-sun)"/><path d="M224 187v-16h22v16z" fill="var(--a-leaf)"/><rect x="290" y="196" width="66" height="62" rx="14" fill="var(--a-paper)"/><rect x="280" y="252" width="86" height="15" rx="7" fill="var(--a-line)"/><path d="M323 267v22M296 300l27-11 27 11" fill="none" stroke="var(--a-ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M540 290c-6-40-22-50-34-54 22-2 32 8 36 22 0-26 8-42 26-52 4 22-6 44-18 58 10-8 20-10 30-8-8 14-20 24-34 34z" fill="var(--a-leaf)"/><path d="M522 282h42l-6 32h-30z" fill="var(--a-main)"/></symbol>
 </svg>
 <a class="ui-btn skip" href="#main">Skip to the page</a>
 <!-- handfeel:component:start -->
 <header class="bar"><div class="wrap">
-  <a class="brand" href="#hire"><svg aria-hidden="true"><use href="#g-mark"/></svg><span class="long">Hazelmere Outdoor Hire</span><span class="short">Hazelmere</span></a>
+  <a class="brand" href="#products"><svg aria-hidden="true"><use href="#g-mark"/></svg><span class="long">Northline Office Supplies</span><span class="short">Northline</span></a>
   <nav aria-label="Main" style="display:contents"><ul class="links">
-    <li><a class="ui-tab" href="#hire" data-place="hire"><span class="t" data-t="Hire">Hire</span></a></li>
-    <li><a class="ui-tab" href="#walks" data-place="walks"><span class="t" data-t="Walks">Walks</span></a></li>
-    <li class="stays"><a class="ui-tab" href="#bookings" data-place="bookings"><span class="t" data-t="Bookings">Bookings</span><span class="ui-count" data-when="in">2<span class="ui-sr"> coming up</span></span></a></li>
+    <li><a class="ui-tab" href="#products" data-place="products"><span class="t" data-t="Products">Products</span></a></li>
+    <li class="stays"><a class="ui-tab" href="#orders" data-place="orders"><span class="t" data-t="Orders">Orders</span><span class="ui-count" data-when="in">2<span class="ui-sr"> on their way</span></span></a></li>
+    <li><a class="ui-tab" href="#invoices" data-place="invoices"><span class="t" data-t="Invoices">Invoices</span></a></li>
     <li><a class="ui-tab" href="#help" data-place="help"><span class="t" data-t="Help">Help</span></a></li>
   </ul></nav>
   <div class="end">
-    <button type="button" class="account" data-ui-menu="me" data-ui-align="end" aria-label="Noor Castellanos, your account" data-when="in"><span class="ui-avatar ui-avatar--1" aria-hidden="true">NC</span></button>
+    <a class="ui-btn ui-btn--primary main-btn" href="#products" id="main-btn" hidden>New order</a>
+    <button type="button" class="account" data-ui-menu="me" data-ui-align="end" aria-label="Anna Keller, your account" data-when="in"><span class="ui-avatar ui-avatar--1" aria-hidden="true">AK</span></button>
     <button type="button" class="ui-btn" data-sign="in" data-when="out" hidden>Sign in</button>
     <button type="button" class="ui-btn ui-btn--ghost" id="menu-btn" aria-expanded="false" aria-controls="sheet"><i data-ui-icon="menu"></i><span>Menu</span></button>
   </div>
 </div></header>
 <nav class="sheet" id="sheet" aria-label="All places" hidden>
   <ul>
-    <li><a class="row" href="#hire" data-place="hire"><span>Hire</span></a></li>
-    <li><a class="row" href="#walks" data-place="walks"><span>Walks</span></a></li>
-    <li><a class="row" href="#bookings" data-place="bookings"><span>Bookings</span><span class="ui-count" data-when="in">2</span></a></li>
+    <li><a class="row" href="#products" data-place="products"><span>Products</span></a></li>
+    <li><a class="row" href="#orders" data-place="orders"><span>Orders</span><span class="ui-count" data-when="in">2</span></a></li>
+    <li><a class="row" href="#invoices" data-place="invoices"><span>Invoices</span></a></li>
     <li><a class="row" href="#help" data-place="help"><span>Help</span></a></li>
   </ul>
-  <div data-when="in"><div class="who"><span class="ui-avatar ui-avatar--1" aria-hidden="true">NC</span><span class="ui-two"><b class="ui-strong">Noor Castellanos</b><small>noor@castellanos.example</small></span></div>
-    <ul><li><a class="row" href="#details" data-address><span>Your details</span></a></li><li><a class="row" href="#receipts" data-address><span>Receipts</span></a></li><li><button type="button" class="row" data-sign="out"><span>Sign out</span></button></li></ul></div>
+  <div data-when="in"><div class="who"><span class="ui-avatar ui-avatar--1" aria-hidden="true">AK</span><span class="ui-two"><b class="ui-strong">Anna Keller</b><small>anna@keller.example</small></span></div>
+    <ul><li><a class="row" href="#details" data-address><span>Your details</span></a></li><li><a class="row" href="#team" data-address><span>Team</span></a></li><li><button type="button" class="row" data-sign="out"><span>Sign out</span></button></li></ul></div>
   <div class="in" data-when="out" hidden><button type="button" class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" data-sign="in">Sign in</button></div>
 </nav>
 <div class="ui-menu" id="me" popover aria-label="Your account">
-  <div class="ui-person" style="padding:8px"><span class="ui-avatar ui-avatar--1" aria-hidden="true">NC</span><span class="ui-two"><b class="ui-strong">Noor Castellanos</b><small>noor@castellanos.example</small></span></div>
+  <div class="ui-person" style="padding:8px"><span class="ui-avatar ui-avatar--1" aria-hidden="true">AK</span><span class="ui-two"><b class="ui-strong">Anna Keller</b><small>anna@keller.example</small></span></div>
   <div class="ui-menu__sep" role="separator"></div>
   <button type="button" class="ui-menu__item" onclick="location.hash = '#details'"><i data-ui-icon="user"></i><span>Your details</span></button>
-  <button type="button" class="ui-menu__item" onclick="location.hash = '#receipts'"><i data-ui-icon="receipt"></i><span>Receipts</span></button>
+  <button type="button" class="ui-menu__item" onclick="location.hash = '#team'"><i data-ui-icon="users"></i><span>Team</span></button>
   <div class="ui-menu__sep" role="separator"></div>
   <button type="button" class="ui-menu__item" data-sign="out"><i data-ui-icon="logout"></i><span>Sign out</span></button>
 </div>
@@ -125,62 +132,63 @@
 <main class="wrap page" id="main" tabindex="-1"></main>
 <script>
 (() => {
-  /* ---- Shared by every option of this type: the hire firm, its range and its pages ---- */
+  const OVERVIEW = { default: [['signed-in', 'Signed in', 0, 288], ['signed-out', 'Signed out', 0, 128], ['main-button', 'With a main button', 0, 128], ['phone', 'On a phone, menu open', 340, 600]] };
+  /* ---- Shared by every option of this type: the shop, its range and its pages ---- */
   const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
   const pic = (id, tone = '') => `<svg class="ui-art ${tone}" aria-hidden="true"><use href="#g-${id}"/></svg>`;
-  // name, group, how many it fits, seasons, dollars, per, picture, one line
+  // name, group, dollars, picture, one line
   const ITEMS = [
-    ['Fell 1', 'tent', 1, 'mid', 18, 'night', 'dome', 'One person, 1.4 kg'], ['Fell 1 Winter', 'tent', 1, 'winter', 27, 'night', 'dome c2', 'One person, stands up to snow'], ['Lark hammock tent', 'tent', 1, 'summer', 16, 'night', 'tent c6', 'One person and two trees'],
-    ['Ridge 2', 'tent', 2, 'mid', 26, 'night', 'tent c4', 'Two people, two doors'], ['Ridge 2 Winter', 'tent', 2, 'winter', 38, 'night', 'tent c2', 'Two people, for high ground'], ['Quickset 2', 'tent', 2, 'summer', 22, 'night', 'dome c6', 'Two people, up in two minutes'],
-    ['Ridge 3', 'tent', 3, 'mid', 32, 'night', 'tent', 'Three people, 2.9 kg'], ['Homestead 4', 'tent', 4, 'mid', 45, 'night', 'house', 'Four people, two rooms'], ['Homestead 4 Blackout', 'tent', 4, 'summer', 52, 'night', 'house c2', 'Four people, dark bedrooms'],
-    ['Homestead 6', 'tent', 6, 'mid', 58, 'night', 'house c6', 'Six people, stand up inside'], ['Homestead 8', 'tent', 8, 'summer', 74, 'night', 'house c4', 'Eight people, three rooms'], ['Bell tent, 5 metres', 'tent', 6, 'winter', 95, 'night', 'bell', 'Six people, with a wood stove'],
-    ['Open canoe', 'canoe', 2, '', 70, 'day', 'canoe c2', 'Two seats, paddles included'], ['Family canoe', 'canoe', 4, '', 85, 'day', 'canoe c6', 'Three seats and room for a dog'], ['Inflatable canoe', 'canoe', 2, '', 62, 'day', 'canoe', 'Two seats, fits in a car boot'],
-    ['Day kayak', 'kayak', 1, '', 48, 'day', 'kayak c2', 'One seat, steady for beginners'], ['Sea kayak', 'kayak', 1, '', 64, 'day', 'kayak', 'One seat, for some experience'], ['Tandem kayak', 'kayak', 2, '', 76, 'day', 'kayak c6', 'Two seats, one of them steers'], ['Kayak for children', 'kayak', 1, '', 30, 'day', 'kayak c4', 'Ages 6 to 12'],
-    ['Paddleboard', 'board', 1, '', 40, 'day', 'board', 'With pump and leash'], ['Family paddleboard', 'board', 4, '', 68, 'day', 'board c2', 'Carries four'],
-    ['Buoyancy vest', 'boatkit', 0, '', 6, 'day', 'vest c2', 'From 10 kg to 120 kg'], ['Dry bags, set of three', 'boatkit', 0, '', 5, 'day', 'pack c4', '8, 20 and 35 litres'], ['Roof rack and straps', 'boatkit', 0, '', 15, 'day', 'bag', 'Fits most cars with rails'],
-    ['Summer sleeping bag', 'bag', 0, '', 9, 'night', 'bag c6', 'Warm down to 8°C'], ['Winter sleeping bag', 'bag', 0, '', 16, 'night', 'bag c2', 'Warm down to −10°C'], ['Self-inflating mat', 'mat', 0, '', 7, 'night', 'bag', '5 cm thick'], ['Folding camp bed', 'mat', 0, '', 12, 'night', 'bag c4', 'Off the cold ground'],
-    ['Two-burner stove', 'cook', 0, '', 14, 'night', 'pot', 'Gas included'], ['Pan set for four', 'cook', 0, '', 8, 'night', 'pot c2', 'Pans, plates and mugs'], ['Lantern', 'light', 0, '', 5, 'night', 'pot c4', '40 hours on one charge'], ['Cool box, 45 litres', 'light', 0, '', 9, 'night', 'pot c6', 'Ice holds for three days'],
-    ['Backpack, 65 litres', 'pack', 0, '', 15, 'night', 'pack', 'Adjusts to your back'], ['Backpack with child seat', 'pack', 0, '', 18, 'night', 'pack c6', 'Up to 20 kg, with a sunshade'], ['Dog coat and long lead', 'dog', 0, '', 4, 'night', 'vest c4', 'Four sizes'],
-  ].map(([name, kind, fits, season, price, per, art, note]) => ({ name, kind, fits, season, price, per, art, note, id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }));
-  const tent = (test) => (i) => i.kind === 'tent' && test(i), kind = (...k) => (i) => k.includes(i.kind);
+    ['Mesh office chair', 'chairs', 189, 'chair', 'Adjustable back and arms'], ['Executive chair', 'chairs', 349, 'chair c2', 'Leather, high back'], ['Meeting chair', 'chairs', 79, 'chair c6', 'Stacks up to six'], ['Drafting stool', 'chairs', 119, 'chair c4', 'For high desks'],
+    ['Standing desk, 140 cm', 'desks', 499, 'desk c4', 'Goes up and down by motor'], ['Standing desk, 160 cm', 'desks', 579, 'desk', 'Goes up and down by motor'], ['Writing desk, 120 cm', 'desks', 219, 'desk c2', 'With one drawer'], ['Meeting table for eight', 'desks', 690, 'table c4', '240 by 110 cm'],
+    ['Filing cabinet', 'storage', 169, 'cabinet', 'Three drawers, lockable'], ['Tall cupboard', 'storage', 329, 'cabinet c6', 'Four shelves, lockable'], ['Drawer unit on wheels', 'storage', 139, 'cabinet c2', 'Fits under any desk'],
+    ['Desk lamp', 'lamps', 59, 'lamp c2', 'Dimmable LED'], ['Floor lamp', 'lamps', 119, 'lamp', 'Dimmable LED'],
+    ['27-inch monitor', 'monitors', 329, 'screen', '4K, one USB-C cable'], ['34-inch monitor', 'monitors', 599, 'screen c6', 'Wide, slightly curved'],
+    ['Wireless keyboard', 'keyboards', 89, 'keys', 'Quiet keys'], ['Keyboard and mouse set', 'keyboards', 119, 'keys c2', 'One USB receiver'],
+    ['Headset with microphone', 'audio', 129, 'headset', 'Blocks out noise'], ['Light headset', 'audio', 69, 'headset c2', 'USB cable'],
+    ['Laser printer', 'printers', 279, 'printer', 'Black and white, 30 pages a minute'], ['Colour printer', 'printers', 449, 'printer c2', 'Prints, scans and copies'],
+    ['Copy paper, 5 reams', 'paper', 39, 'paper', 'A4, 80 gsm'], ['Recycled paper, 5 reams', 'paper', 42, 'paper c6', 'A4, 80 gsm'], ['Black toner', 'ink', 84, 'ink', 'About 3,000 pages'], ['Colour toner, set of 3', 'ink', 219, 'ink c2', 'About 2,000 pages each'],
+    ['Ballpoint pens, 12', 'pens', 14, 'pens', 'Blue or black'], ['Whiteboard markers, 8', 'pens', 19, 'pens c2', 'Eight colours'], ['Notebook, A5', 'notebooks', 12, 'book', '192 ruled pages'], ['Notebook, A4', 'notebooks', 16, 'book c2', '192 ruled pages'],
+    ['Coffee beans, 1 kg', 'coffee', 32, 'cup c2', 'Medium roast'], ['Mugs, set of 6', 'coffee', 36, 'cup', 'Dishwasher safe'], ['Surface cleaner', 'cleaning', 7, 'spray', '750 ml'],
+  ].map(([name, kind, price, art, note]) => ({ name, kind, price, art, note, id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }));
+  const kind = (...k) => (i) => k.includes(i.kind), only = (...ids) => (i) => ids.includes(i.id);
   // The range as the menus name it: heading, then [address, name, what belongs to it]
   const RANGE = [
-    ['Tents by size', [['one', 'For one person', tent((i) => i.fits === 1), 'Tents for one person'], ['two', 'For two', tent((i) => i.fits === 2), 'Tents for two'], ['three-four', 'For three or four', tent((i) => i.fits === 3 || i.fits === 4), 'Tents for three or four'], ['five-up', 'For five or more', tent((i) => i.fits > 4), 'Tents for five or more']]],
-    ['Tents by season', [['summer', 'Summer nights', tent((i) => i.season === 'summer'), 'Tents for summer nights'], ['mid', 'Spring to autumn', tent((i) => i.season === 'mid'), 'Tents for spring to autumn'], ['winter', 'Winter and high ground', tent((i) => i.season === 'winter'), 'Tents for winter and high ground']]],
-    ['Tents by price', [['under-25', 'Under $25 a night', tent((i) => i.price < 25), 'Tents under $25 a night'], ['25-50', '$25 to $50', tent((i) => i.price >= 25 && i.price <= 50), 'Tents from $25 to $50 a night'], ['over-50', 'Over $50', tent((i) => i.price > 50), 'Tents over $50 a night']]],
-    ['On the water', [['canoes', 'Canoes', kind('canoe')], ['kayaks', 'Kayaks', kind('kayak')], ['boards', 'Paddleboards', kind('board')], ['boat-kit', 'Vests, bags and racks', kind('boatkit')]]],
-    ['At camp', [['bags', 'Sleeping bags', kind('bag')], ['beds', 'Mats and beds', kind('mat')], ['cooking', 'Cooking', kind('cook')], ['light-cold', 'Lights and cool boxes', kind('light')], ['packs', 'Backpacks', kind('pack')], ['dog', 'For the dog', kind('dog')]]],
+    ['Furniture', [['chairs', 'Office chairs', kind('chairs')], ['desks', 'Desks and tables', kind('desks')], ['storage', 'Storage', kind('storage')], ['lamps', 'Lamps', kind('lamps')]]],
+    ['Technology', [['monitors', 'Monitors', kind('monitors')], ['keyboards', 'Keyboards and mice', kind('keyboards')], ['headsets', 'Headsets', kind('audio')], ['printers', 'Printers', kind('printers')]]],
+    ['Paper and writing', [['paper', 'Copy paper', kind('paper')], ['ink', 'Ink and toner', kind('ink')], ['pens', 'Pens and markers', kind('pens')], ['notebooks', 'Notebooks', kind('notebooks')]]],
+    ['Kitchen', [['coffee', 'Coffee and mugs', kind('coffee')], ['cleaning', 'Cleaning', kind('cleaning')]]],
+    ['Shop by room', [['meeting-room', 'Meeting room', only('meeting-table-for-eight', 'meeting-chair', 'whiteboard-markers-8', '34-inch-monitor')], ['reception', 'Reception', only('meeting-chair', 'floor-lamp', 'tall-cupboard', 'mugs-set-of-6')]]],
   ];
-  const GROUPS = Object.fromEntries(RANGE.flatMap(([, l]) => l).map(([id, name, test, title]) => [id, { title: title ?? name, test }]));
-  GROUPS.weekend = { title: 'Canoe weekend for two', test: (i) => ['open-canoe', 'ridge-2', 'summer-sleeping-bag', 'self-inflating-mat', 'two-burner-stove', 'dry-bags-set-of-three'].includes(i.id) };
-  const WALKS = [['Corran Gorge at first light', 'Sat 9 Jan, 5:30 am', '3 hours with Imke', '4 places left', 45], ['Bats and owls after dark', 'Fri 15 Jan, 8:45 pm', '2 hours with Tobias', 'Full', 30], ['High tops and the old fire tower', 'Sun 17 Jan, 8:00 am', '6 hours with Imke', '7 places left', 70], ['First night out: camp with a guide', 'Sat 23 Jan, 2:00 pm', 'Two days with Rosalind', '2 places left', 190]];
-  const HELP = [['Where do I pick things up?', 'At 14 Lake Street, from 8 am to 6 pm every day. Boats wait at the jetty behind the shop.'], ['What if the weather turns?', 'Move your booking free of charge until 6 pm the day before.'], ['Can I bring a dog?', 'Yes. The family canoe has room for one, and we hire out coats and long leads.'], ['Something broke. What now?', 'Bring it back as it is. Wear and tear is on us, and we will talk about anything else.']];
+  const GROUPS = Object.fromEntries(RANGE.flatMap(([, l]) => l).map(([id, name, test]) => [id, { title: name, test }]));
+  GROUPS['home-office'] = { title: 'Home office', test: only('standing-desk-140-cm', 'mesh-office-chair', '27-inch-monitor', 'desk-lamp', 'keyboard-and-mouse-set') };
+  const HELP = [['Where is my order?', 'Open Orders and choose the order. You see the day it arrives and a link to the courier.'], ['Can I send something back?', 'Yes, within 30 days. We pick up furniture for free.'], ['How do I pay by invoice?', 'Companies can pay within 30 days. Ask for it once and it applies to every order.']];
   const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
-  const card = (i) => `<li><a href="#item/${i.id}"><span class="tile">${pic(...i.art.split(' '))}</span><b>${i.name}</b><small>${i.note}</small><span class="ui-num">$${i.price} a ${i.per}</span></a></li>`;
+  const card = (i) => `<li><a href="#item/${i.id}"><span class="tile">${pic(...i.art.split(' '))}</span><b>${i.name}</b><small>${i.note}</small><span class="ui-num">$${i.price}</span></a></li>`;
   const grid = (list) => `<ul class="gear">${list.map(card).join('')}</ul>`;
-  const walkRow = ([name, when, who, left, price]) => `<li class="ui-list__row">${pic('hills', left === 'Full' ? 'c4' : '')}<span class="ui-two"><b class="ui-strong">${name}</b><small>${when}, ${who}</small></span><span class="ui-list__end"><span class="ui-two"><span class="ui-num">$${price}</span><small>${left}</small></span></span></li>`;
-  const trip = (art, name, sub, end, note) => `<li class="ui-list__row">${pic(...art.split(' '))}<span class="ui-two"><b class="ui-strong">${name}</b><small>${sub}</small></span><span class="ui-list__end"><span class="ui-two"><span class="ui-num">${end}</span><small>${note}</small></span></span></li>`;
-  let signedIn = ui.state !== 'signed-out';
+  const line = (art, name, sub, end, note) => `<li class="ui-list__row">${pic(...art.split(' '))}<span class="ui-two"><b class="ui-strong">${name}</b><small>${sub}</small></span><span class="ui-list__end"><span class="ui-two"><span class="ui-num">${end}</span><small>${note}</small></span></span></li>`;
+  const bill = (no, date, sum, status) => `<li class="ui-list__row"><span class="ui-two"><b class="ui-strong">${no}</b><small>${date}</small></span><span class="ui-list__end"><span class="ui-two"><span class="ui-num">${sum}</span><small>${status}</small></span></span></li>`;
+  let signedIn = !['signed-out'].includes(ui.state);
+  const locked = (what) => `<p>Sign in to see your ${what}.</p><p style="margin:16px 0 0"><button type="button" class="ui-btn" data-sign="in">Sign in</button></p>`;
   const PAGES = {
-    hire: (id) => { const g = GROUPS[id], list = g ? ITEMS.filter(g.test) : ITEMS; return [g ? g.title : 'Hire gear', `<h1>${g ? g.title : 'Hire gear'}</h1><p>${plural(list.length, 'thing')} to hire. Pick up at Lake Street from 8 am.</p>${grid(list)}`]; },
-    item: (id) => { const i = ITEMS.find((x) => x.id === id) ?? ITEMS[0]; return [i.name, `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#hire">Hire gear</a></li><li aria-current="page">${i.name}</li></ol></nav><div class="one"><span class="tile">${pic(...i.art.split(' '))}</span><div><h1>${i.name}</h1><p>${i.note}</p><dl class="ui-dl ui-dl--start"><dt>Price</dt><dd class="ui-num">$${i.price} a ${i.per}</dd><dt>Pick up</dt><dd>14 Lake Street, from 8 am</dd><dt>Bring back</dt><dd>By 6 pm on the last day</dd></dl></div></div>`]; },
-    walks: () => ['Walks', `<h1>Guided walks</h1><p>Small groups, with somebody who knows the way.</p><ul class="ui-list trips">${WALKS.map(walkRow).join('')}</ul>`],
-    bookings: () => ['Bookings', signedIn ? `<h1>Your bookings</h1><p>Pick up your canoe on Friday from 2 pm, at the jetty behind the shop.</p><h2>Coming up</h2><ul class="ui-list trips">${trip('canoe c2', 'Open canoe and two vests', 'Fri 1 Jan, 2 pm to Sun 3 Jan, 6 pm', '$246.00', 'Paid')}${trip('hills', 'Corran Gorge at first light', 'Sat 9 Jan, 5:30 am, two people', '$90.00', 'Pay on the day')}</ul><h2>Earlier</h2><ul class="ui-list trips">${trip('house', 'Homestead 4 and four sleeping bags', '18 to 21 September', '$243.00', 'Returned')}${trip('kayak c4', 'Kayak for children', '4 April', '$30.00', 'Returned')}</ul>` : `<h1>Your bookings</h1><p>Sign in to see what you have booked, move a date or cancel.</p><p style="margin:16px 0 0"><button type="button" class="ui-btn ui-btn--primary" data-sign="in">Sign in</button></p>`],
-    details: () => ['Your details', `<h1>Your details</h1><p>We ring this number if the weather changes your plans.</p><dl class="ui-dl ui-dl--rows" style="max-width:560px;margin-top:16px"><div><dt>Name</dt><dd>Noor Castellanos</dd></div><div><dt>Email</dt><dd>noor@castellanos.example</dd></div><div><dt>Phone</dt><dd>5550 0187</dd></div></dl>`],
-    receipts: () => ['Receipts', `<h1>Receipts</h1><p>One for each booking you have paid.</p><ul class="ui-list trips">${trip('house', 'Homestead 4 and four sleeping bags', '18 September', '$243.00', 'Card ending 4417')}${trip('kayak c4', 'Kayak for children', '4 April', '$30.00', 'Card ending 4417')}</ul>`],
-    help: () => ['Help', `<h1>Help</h1><p>Or call the shop on 5550 0142, every day from 8 am to 6 pm.</p><div class="ui-accordion" style="max-width:720px;margin-top:16px">${HELP.map(([q, a], n) => `<details${n ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`],
+    products: (id) => { const g = GROUPS[id], list = g ? ITEMS.filter(g.test) : ITEMS; return [g ? g.title : 'Products', `<h1>${g ? g.title : 'All products'}</h1><p>${plural(list.length, 'product')}, delivered in two days.</p>${grid(list)}`]; },
+    item: (id) => { const i = ITEMS.find((x) => x.id === id) ?? ITEMS[0]; return [i.name, `<nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#products">Products</a></li><li aria-current="page">${i.name}</li></ol></nav><div class="one"><span class="tile">${pic(...i.art.split(' '))}</span><div><h1>${i.name}</h1><p>${i.note}</p><dl class="ui-dl ui-dl--start"><dt>Price</dt><dd class="ui-num">$${i.price}</dd><dt>Delivery</dt><dd>Wednesday 30 December</dd><dt>Returns</dt><dd>Within 30 days</dd></dl></div></div>`]; },
+    orders: () => ['Orders', signedIn ? `<h1>Orders</h1><p>Two are on their way.</p><ul class="ui-list trips">${line('desk c4', 'Standing desk, 140 cm', 'Order 4182, arrives Wed 30 Dec', '$499.00', 'On its way')}${line('paper', 'Copy paper, 5 reams', 'Order 4176, arrives Mon 4 Jan', '$39.00', 'Being packed')}${line('chair', 'Two mesh office chairs', 'Order 4129, 3 November', '$378.00', 'Delivered')}${line('ink', 'Black toner', 'Order 4098, 12 October', '$84.00', 'Delivered')}</ul>` : `<h1>Orders</h1>${locked('orders')}`],
+    invoices: () => ['Invoices', signedIn ? `<h1>Invoices</h1><p>One is due on 11 January.</p><ul class="ui-list trips">${bill('INV-2046', 'Issued 12 December', '$499.00', 'Due 11 January')}${bill('INV-1987', 'Issued 3 November', '$378.00', 'Paid')}${bill('INV-1931', 'Issued 12 October', '$84.00', 'Paid')}</ul>` : `<h1>Invoices</h1>${locked('invoices')}`],
+    details: () => ['Your details', `<h1>Your details</h1><p>We use these for deliveries and invoices.</p><dl class="ui-dl ui-dl--rows" style="max-width:560px;margin-top:16px"><div><dt>Name</dt><dd>Anna Keller</dd></div><div><dt>Company</dt><dd>Keller Architects</dd></div><div><dt>Email</dt><dd>anna@keller.example</dd></div><div><dt>Phone</dt><dd>5550 0187</dd></div></dl>`],
+    team: () => ['Team', `<h1>Team</h1><p>People who can order for Keller Architects.</p><ul class="ui-list trips">${bill('Anna Keller', 'anna@keller.example', 'Owner', 'You')}${bill('David Osei', 'david@keller.example', 'Can order', 'Up to $500')}</ul>`],
+    help: () => ['Help', `<h1>Help</h1><p>Or call 5550 0142, Monday to Friday, 8 am to 6 pm.</p><div class="ui-accordion" style="max-width:720px;margin-top:16px">${HELP.map(([q, a], n) => `<details${n ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`],
   };
-  /* Addresses are real: #hire/canoes. The browser's Back works, and the bar follows. A page inside a place marks that place too. */
+  /* Addresses are real: #products/chairs. The browser's Back works, and the bar follows. A page inside a place marks that place too. */
   const at = () => { const [page, ...rest] = decodeURIComponent(location.hash.slice(1)).split('/'); return PAGES[page] ? { page, arg: rest.join('/') } : null; };
   let here = null, onRoute = () => {};
   function route(first) {
     const to = at() ?? (first === true ? { page: START, arg: '' } : null); if (!to) return;
     here = to; const [title, html] = PAGES[to.page](to.arg);
-    $('#main').innerHTML = html; document.title = `${title}, Hazelmere Outdoor Hire`;
+    $('#main').innerHTML = html; document.title = `${title}, Northline Office Supplies`;
     mark(); onRoute(to); if (first !== true) { scrollTo(0, 0); hf.announce(title); }
   }
   function mark() {
-    const place = here.page === 'item' ? 'hire' : here.page, address = `#${here.page}${here.arg ? `/${here.arg}` : ''}`;
+    const place = here.page === 'item' ? 'products' : here.page, address = `#${here.page}${here.arg ? `/${here.arg}` : ''}`;
     $$('[data-place]').forEach((a) => { const is = a.dataset.place === place; if (is) a.setAttribute('aria-current', a.getAttribute('href') === address ? 'page' : 'true'); else a.removeAttribute('aria-current'); });
     $$('[data-address]').forEach((a) => { if (a.getAttribute('href') === address) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
@@ -193,16 +201,18 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-sign]'); if (!b) return; const is = b.dataset.sign === 'in';
     if (typeof shut === 'function') shut(false);
-    sign(is, is ? 'Signed in as Noor Castellanos' : 'You are signed out'); $$(is ? '.account' : '.bar [data-sign="in"]').find((x) => x.offsetParent)?.focus({ focusVisible: false });
+    sign(is, is ? 'Signed in as Anna Keller' : 'You are signed out'); $$(is ? '.account' : '.bar [data-sign="in"]').find((x) => x.offsetParent)?.focus({ focusVisible: false });
   });
-  /* On a wide screen the phone states show themselves in a phone-sized frame */
+  /* On a wide screen some states show the bar more than once, live, each in a frame of its own size with a caption */
   const small = matchMedia('(max-width: 760px)');
-  const framed = /phone/.test(ui.state) && !small.matches && window.name !== 'phone';
+  const PARTS_OF = { phone: [['phone', '', 392, 640]], ...(typeof OVERVIEW === 'object' ? OVERVIEW : {}) };
+  const framed = !!PARTS_OF[ui.state] && !small.matches && window.name !== 'part';
   if (framed) {
     document.documentElement.classList.add('is-framed');
-    const box = document.createElement('div'); box.className = 'phone-stage'; const src = new URL(location.href); src.searchParams.set('theme', hf.theme); src.hash = '';
-    box.innerHTML = `<iframe name="phone" title="The bar on a phone" src="${src.pathname}${src.search.replaceAll('&', '&amp;')}"></iframe>`; document.body.append(box);
-    hf.on('theme', (t) => $('iframe', box).contentWindow.hf?.setTheme(t));
+    const box = document.createElement('div'); box.className = `parts parts--${ui.state}`;
+    box.innerHTML = PARTS_OF[ui.state].map(([state, caption, w, h]) => `<figure class="part${w === 392 ? ' part--phone' : ''}" style="--w:${w ? `${w}px` : '100%'};--h:${h}px">${caption ? `<figcaption>${caption}</figcaption>` : ''}<iframe name="part" title="${caption || 'The bar on a phone'}" src="${location.pathname}?state=${state}&amp;theme=${hf.theme}"></iframe></figure>`).join('');
+    document.body.append(box);
+    hf.on('theme', (t) => $$('iframe', box).forEach((f) => f.contentWindow.hf?.setTheme(t)));
   }
   /* ---- The phone menu ---- */
   const sheet = $('#sheet'), menuBtn = $('#menu-btn');
@@ -212,8 +222,8 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { e.preventDefault(); shut(); } });
   sheet.addEventListener('click', (e) => { if (e.target.closest('a')) shut(false); });
   small.addEventListener('change', () => shut(false));
-  const START = signedIn ? 'bookings' : 'hire';
-  addEventListener('DOMContentLoaded', () => { if (framed) return; sign(signedIn); if (!here) route(true); if (ui.state === 'phone') openSheet(); });
+  const START = 'orders';
+  addEventListener('DOMContentLoaded', () => { if (framed) return; $('#main-btn').hidden = ui.state !== 'main-button'; sign(signedIn); if (!here) route(true); if (ui.state === 'phone') openSheet(); });
 })();
 </script>
 </body>

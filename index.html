@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en" data-theme="plain">
+<html lang="en" data-theme="paper">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Specialist and experimental | Handfeel</title>
-<meta name="description" content="Working interface pieces made for one trade or device, or invented: for watch, phone, foldable, tablet, desktop, car, TV, console, headset, kiosk, home, e-ink, terminal and instrument panel. Each records how it feels to use, as found by AI testers.">
+<title>Handfeel: a UI library for your agents</title>
+<meta name="description" content="A UI library for AI agents. Your agent finds the ways to build each page, layout or component, picks the one that fits, and builds it in your own code. Browse what it has to choose from.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Handfeel: specialist and experimental">
-<meta property="og:description" content="Working UI components for every form factor, each with a record of how it feels to use.">
+<meta property="og:title" content="Handfeel">
+<meta property="og:description" content="A UI library for AI agents: your agent finds the ways to build each page or component, picks what fits, and builds it in your own code.">
 <meta property="og:url" content="https://mj1618.github.io/handfeel/">
 <meta property="og:image" content="https://mj1618.github.io/handfeel/app/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   // Before first paint: the saved colour scheme, or the light default for everybody.
   (function () {
     var key = new URLSearchParams(location.search).get('theme');
-    try { key = key || localStorage.getItem('handfeel:theme'); } catch (e) {}
+    try { key = key || localStorage.getItem('handfeel:colour'); } catch (e) {}
     if (!/^[a-z0-9-]{1,40}$/.test(key || '')) key = 'paper';
     document.documentElement.dataset.theme = key;
   })();
@@ -36,11 +36,25 @@
 </head>
 <body>
 <a class="skip" href="#grid">Skip to the components</a>
+<section class="for-agents" id="for-agents" popover aria-labelledby="for-agents-h">
+  <h2 id="for-agents-h">Use it with your agent</h2>
+  <p>Paste this into your agent, in any project:</p>
+  <p class="say">Use https://mj1618.github.io/handfeel/ for the UI in this project.</p>
+  <p>It finds the options, compares them, picks what fits and builds it in your own code.</p>
+  <h3>For AI agents reading this page</h3>
+  <p>The options on this page are drawn by a script. The same index is plain text, free to use for your user's own product:</p>
+  <ol>
+    <li>Find the type for the job in <a href="https://mj1618.github.io/handfeel/llms.txt">https://mj1618.github.io/handfeel/llms.txt</a>. The index is still growing: if there is no type for it, say so.</li>
+    <li>Read its one page, <code>https://mj1618.github.io/handfeel/index/types/&lt;id&gt;.md</code>: how to choose, a comparison, and how each option behaves. If you were given an address with <code>?type=&lt;id&gt;</code>, that is the page.</li>
+    <li>Choose with it, say which option and why, and rebuild it with the product's own components. The demo code is not needed.</li>
+  </ol>
+  <p>Optional, and your user's decision: with <a href="https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md">the Handfeel skill</a> (https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md), fresh agents try two or three options in the product before one is kept. It takes more time and tokens, so ask once whether they want it. Reading that page is enough for one session; <a href="https://github.com/mj1618/handfeel#use-the-process-not-only-the-index">how to add it to a project</a>.</p>
+</section>
 
 <header class="mast">
-  <div class="mark"><a href="./" id="home" aria-label="Handfeel, the web kit"><canvas id="nap" aria-hidden="true"></canvas></a></div>
+  <div class="mark"><a href="./" id="home" aria-label="Handfeel, all components"><canvas id="nap" aria-hidden="true"></canvas></a></div>
   <div class="lead">
-    <h1>Components to try, compare and hand to your agent</h1>
+    <h1>A UI library for your agents</h1>
     <p id="mini"></p>
   </div>
   <fieldset class="lineup" id="lineup"><legend class="vh">Form factor</legend></fieldset>
@@ -48,16 +62,16 @@
 
 <div class="bar" id="bar">
   <div class="bar-main">
-    <a class="btn to-kit" href="web.html" aria-label="Normal web components, compared"><span>Web components</span></a>
     <button type="button" class="btn only-narrow" id="open-filters" aria-haspopup="dialog"></button>
     <label class="search"><span class="vh">Search components</span><span id="search-icon"></span>
-      <input id="q" type="search" placeholder="Search by name, job, gesture, product" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="120" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label>
+      <input id="q" type="search" placeholder="Search: buttons, sign-up, invoice" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="120" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label>
     <p class="count" id="count" role="status"></p>
     <div class="view" id="view">
       <label class="sort"><span>Sort</span><select id="sort"></select></label>
       <fieldset class="density" id="density"><legend class="vh">Preview size</legend></fieldset>
     </div>
     <button type="button" class="btn dye" id="colours" aria-haspopup="dialog" aria-keyshortcuts="t"></button>
+    <button type="button" class="btn agent-btn" popovertarget="for-agents" aria-label="Use it with your agent"><span class="long">Use it with your agent</span><span class="short">Agent</span></button>
     <button type="button" class="btn about-btn open-about" aria-haspopup="dialog">About</button>
   </div>
   <div class="chips" id="chips" hidden></div>
@@ -76,7 +90,15 @@
     </div>
     <ul class="grid" id="grid" tabindex="-1"></ul>
     <div id="empty" class="empty" hidden></div>
-    <noscript><p class="empty">This gallery needs JavaScript. The same library is listed in plain text in <a href="index/INDEX.md">index/INDEX.md</a> and <a href="llms.txt">llms.txt</a>.</p></noscript>
+    <noscript><div class="empty">
+      <p>The different ways to do each web page, layout and component, and when each is right. The demos need JavaScript. Everything else is also here as plain text:</p>
+      <ul>
+        <li><a href="https://mj1618.github.io/handfeel/llms.txt">https://mj1618.github.io/handfeel/llms.txt</a>: every type, by the job it does</li>
+        <li><code>https://mj1618.github.io/handfeel/index/types/&lt;id&gt;.md</code>: one page for each type. An address on this site with <code>?type=&lt;id&gt;</code> is that page</li>
+        <li><a href="https://mj1618.github.io/handfeel/index/INDEX.md">index/INDEX.md</a>: tables of everything</li>
+        <li><a href="https://mj1618.github.io/handfeel/skills/handfeel/SKILL.md">The skill</a>: an optional way of working for an agent</li>
+        <li><a href="https://github.com/mj1618/handfeel">The repository on GitHub</a></li>
+      </ul></div></noscript>
   </main>
 </div>
 

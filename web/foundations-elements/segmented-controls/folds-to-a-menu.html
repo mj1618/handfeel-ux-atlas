@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Segmented control that folds into a menu, Saltmarsh Weather Desk</title>
+<title>Segmented control that becomes a dropdown</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -11,69 +11,41 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .desk { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); }
-  .split { display: grid; grid-template-columns: var(--w, 480px) 41px minmax(0, 1fr); align-items: stretch; }
-  .report { min-width: 0; } .report h1, .rows h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .report > p { margin: 2px 0 var(--sp-4); color: var(--text-muted); }
-  .grip { position: relative; cursor: col-resize; touch-action: none; border-radius: var(--r-sm); }
-  .grip::before { content: ""; position: absolute; inset: 0 auto 0 20px; width: 1px; background: var(--line-press); } .grip::after { content: ""; position: absolute; left: 17px; top: 120px; width: 7px; height: 40px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line-field); }
-  .grip:is(:hover, :active)::before { background: var(--accent); } .grip:is(:hover, :active)::after { border-color: var(--accent); background: var(--accent); }
-  .grip:focus-visible { outline-offset: -8px; }
+  .demo { display: grid; gap: var(--sp-8); width: 100%; max-width: 824px; margin: 0 auto; padding: var(--sp-8); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--sp-6) var(--sp-10); }
+  .form { display: grid; gap: var(--sp-2); align-content: start; justify-items: start; min-width: 0; margin: 0; } .form > figcaption, .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
   /* The chosen part is a raised piece with a line around it, so it shows without colour */
-  .ui-segment > button { position: relative; white-space: nowrap; }
+  .ui-segment > button { position: relative; height: 34px; padding: 0 14px; font-size: var(--fs-14); white-space: nowrap; }
+  .ui-segment > button .ui-icon { width: 18px; height: 18px; } .ui-segment .n { font-weight: 400; font-variant-numeric: tabular-nums; }
   .ui-segment > button[aria-checked="true"] { background: var(--surface-raised); color: var(--text); box-shadow: 0 0 0 1px var(--line-field); }
+  .ui-segment > button:disabled { cursor: not-allowed; color: var(--text-muted); text-decoration: line-through; } .ui-segment > button.is-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .is-wide.ui-segment { display: flex; width: 100%; } .is-wide > button { flex: 1; }
   @media (forced-colors: active) { .ui-segment > button[aria-checked="true"] { outline: 2px solid; outline-offset: -2px; } }
-  @media (max-width: 640px) { .ui-segment > button { height: 44px; } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .ui-segment > button { height: 44px; } }
+  .demo { display: flex; align-items: flex-start; gap: var(--sp-8); max-width: 920px; }
+  .try { position: relative; width: var(--w, 100%); max-width: 100%; min-width: 240px; flex: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+  .panel { position: relative; min-width: 0; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); }
+  .grip { position: absolute; right: -13px; top: 0; bottom: 0; width: 25px; cursor: col-resize; touch-action: none; border-radius: var(--r-sm); }
+  .grip::after { content: ""; position: absolute; left: 8px; top: calc(50% - 22px); width: 9px; height: 44px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line-field); } .grip:is(:hover, :active)::after { background: var(--accent); border-color: var(--accent); }
   /* Same height and same place in both forms, so nothing below moves */
-  .by { position: relative; height: 36px; margin-bottom: var(--sp-4); display: flex; align-items: center; } .by > .ui-btn { max-width: 100%; }
-  .by > [hidden] { display: none; } .by .hold { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; } .by .hold > * { width: max-content; }
-  .bars { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; min-height: 396px; align-content: start; }
-  .bars li { display: grid; grid-template-columns: minmax(104px, 32%) minmax(0, 1fr) 28px; gap: var(--sp-3); align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); padding: 4px 0; }
-  .bars .bar { height: 12px; border-radius: 0 3px 3px 0; background: var(--c1); width: calc(var(--v) * 1%); min-width: 0; } .bars b { text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
-  .rows h2 { margin-bottom: var(--sp-3); } .rows { min-width: 0; }
-  @media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .grip { display: none; } .rows { padding-top: var(--sp-6); border-top: 1px solid var(--line); } }
-  @media (max-width: 640px) { .desk { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .by { height: 48px; } .by > .ui-btn { height: 44px; } .bars { min-height: 0; } }
+  .by { position: relative; display: flex; align-items: center; height: 38px; margin-bottom: var(--sp-3); } .by > [hidden] { display: none; } .by > .ui-btn { height: 38px; max-width: 100%; }
+  .hold { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none; } .hold > * { width: max-content; }
+  .rows { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; } .rows li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 9px 0; border-top: 1px solid var(--line); } .rows li > :last-child { font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) { .demo { flex-direction: column; } }
+  @media (max-width: 640px) { .grip, .try.is-second { display: none; } .try { width: 100%; } .panel { padding: var(--sp-4); } .by, .by > .ui-btn { height: 48px; } }
 </style>
 </head>
 <body>
-<main class="desk"><!-- handfeel:component:start --><div class="split" id="split">
-  <section class="report" aria-labelledby="title" id="report">
-    <h1 id="title"></h1><p id="lead"></p>
-    <div class="by" id="by">
-      <div class="hold" aria-hidden="true"><div class="ui-segment" id="probe"></div></div>
-      <div class="ui-segment" role="radiogroup" id="parts"></div>
-      <button class="ui-btn" type="button" id="fold" data-ui-menu="ways" hidden><span class="ui-truncate" data-ui-label></span><i data-ui-icon="chevron-down sm"></i></button>
-    </div>
-    <ul class="bars" id="bars" aria-live="off"></ul>
-  </section>
-  <div class="grip" id="grip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Width of the report" aria-valuemin="260" aria-valuemax="620"></div>
-  <section class="rows" aria-labelledby="t2"><h2 id="t2"></h2>
-    <div class="ui-tablewrap ui-tablewrap--scroll" style="--max:452px" tabindex="0" role="region" aria-labelledby="t2"><table class="ui-table ui-table--compact ui-table--sticky"><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div></section>
-</div>
-<div class="ui-menu ui-menu--sheet" id="ways" popover></div>
+<main class="demo"><!-- handfeel:component:start -->
+  <section class="try" id="one"></section>
+  <section class="try is-second" id="two" style="--w:270px"></section>
 <!-- handfeel:component:end --></main>
 <script>
-/* Saltmarsh Weather Desk: the same nine harbours in every option of this type. All times are kept as UTC so no time zone can move them. */
-const MIN = 6e4, HOUR = 36e5, DAY = 864e5, today = ui.date.today(), T0 = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()), NOW = T0 + 10 * HOUR + 40 * MIN;
-const HARBOURS = [ // name, minutes after Kettle Point, size of the tide, wind and gust in knots
-  ['Kettle Point', 0, 1.35, 12, 18], ['Little Samphire', 25, 1.2, 9, 14], ['Port Averill', 70, 1.3, 14, 21],
-  ['Gullwing Reach', 130, 1.05, 17, 26], ['Marram Head', 190, 1.25, 28, 41], ['Saint Orrin’s Quay', 240, 1.1, 11, 16],
-  ['Blackwater Steps', 300, .8, 6, 9], ['Old Ballast Wharf and Upper Slipway', 350, .9, 8, 13], ['Far Skerry', 95, 1.3, 33, 47],
-].map(([name, lag, size, wind, gust]) => ({ name, lag, size, wind, gust, offline: name === 'Far Skerry' }));
-const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), WEEK = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
-const at = (t) => new Date(Math.round(t / MIN) * MIN);
-const clock = (t) => { const d = at(t), h = d.getUTCHours(), m = d.getUTCMinutes(); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
-const dayMonth = (t) => `${at(t).getUTCDate()} ${MONTHS[at(t).getUTCMonth()]}`, dayText = (t) => `${WEEK[at(t).getUTCDay()]} ${dayMonth(t)}`;
-/* Height in metres: two tides a day, larger around the full moon */
-const height = (h, t) => { const u = t - T0 - 14.1 * HOUR - h.lag * MIN; return 1.9 + h.size * (1 + .26 * Math.cos(2 * Math.PI * (t - T0 + 2 * DAY) / (14.765 * DAY))) * Math.cos(2 * Math.PI * u / (12.4206 * HOUR)) + .1 * Math.cos(2 * Math.PI * (u - 3 * HOUR) / (24.8412 * HOUR)); };
-const rising = (h, t) => height(h, t + 3 * MIN) > height(h, t - 3 * MIN);
-/* The next high or low water after a moment */
-const next = (h, t, high) => { let a = t; const up = () => rising(h, a); while (up() !== high) a += 6 * MIN; while (up() === high) a += MIN; return { t: a, h: height(h, a) }; };
-const metres = (n) => `${n.toFixed(1)} m`;
-const svgEl = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${inner}</svg>`;
+/* The same online shop in every option of this type */
+const today = ui.date.today(), day = (d, year) => `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`, ago = (n) => ui.date.addDays(today, -n);
 /* One of a few: a radio group. Arrow keys move and choose at once, Tab enters at the chosen part. */
 function oneOf(group, onPick) {
-  const parts = () => [...group.querySelectorAll('[role="radio"]')];
+  const parts = () => [...group.querySelectorAll('[role="radio"]:not(:disabled)')];
   const set = (el) => parts().forEach((p) => { p.setAttribute('aria-checked', p === el); p.tabIndex = p === el ? 0 : -1; });
   const pick = (el) => { if (el.getAttribute('aria-checked') === 'true') return; set(el); onPick(el.dataset.value); };
   group.addEventListener('click', (e) => { const p = e.target.closest('[role="radio"]'); if (p) pick(p); });
@@ -85,60 +57,39 @@ function oneOf(group, onPick) {
   const api = { set: (value) => set(parts().find((p) => p.dataset.value === value)), pick: (value) => pick(parts().find((p) => p.dataset.value === value)) };
   return api;
 }
-const $ = (id) => document.getElementById(id);
 const TEXT = {
-  en: { title: 'Gusts over 25 knots', lead: '21 to 28 December, all nine harbours', group: 'Group gusts', parts: { harbour: 'By harbour', hour: 'By hour of day', direction: 'By wind direction', strength: 'By strength' }, hours: ['Midnight to 4 am', '4 to 8 am', '8 am to noon', 'Noon to 4 pm', '4 to 8 pm', '8 pm to midnight'], dirs: ['North', 'North-east', 'East', 'South-east', 'South', 'South-west', 'West', 'North-west'], knots: 'knots', over: '46 knots and over', rows: 'The 41 gusts', th: ['When', 'Harbour', 'Knots'] },
-  de: { title: 'Böen über 25 Knoten', lead: '21. bis 28. Dezember, alle neun Häfen', group: 'Böen gruppieren', parts: { harbour: 'Nach Hafen', hour: 'Nach Tageszeit', direction: 'Nach Windrichtung', strength: 'Nach Windgeschwindigkeit' }, hours: ['0 bis 4 Uhr', '4 bis 8 Uhr', '8 bis 12 Uhr', '12 bis 16 Uhr', '16 bis 20 Uhr', '20 bis 24 Uhr'], dirs: ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest'], knots: 'Knoten', over: '46 Knoten und mehr', rows: 'Die 41 Böen', th: ['Wann', 'Hafen', 'Knoten'] },
-};
-/* 41 invented gusts, the same every time */
-const GUSTS = (() => { let q = 7; const r = () => (q = (q * 16807) % 2147483647) / 2147483647, out = [], share = [8, 8, 8, 8, 8, 8, 4, 4, 4, 4, 4, 3, 3, 3, 2, 2, 0, 1, 5, 7]; for (let i = 0; i < 41; i++) { const h = share[Math.floor(r() * share.length)]; out.push({ h, t: T0 - 7 * DAY + Math.floor(r() * 7.4 * 24 * 60) * MIN, dir: [5, 5, 5, 6, 6, 4, 7, 3, 0][Math.floor(r() * 9)], kn: Math.round(26 + r() * r() * (h === 8 ? 32 : 24)) }); } return out.sort((a, b) => b.t - a.t); })();
-let lang = 'en', way = 'harbour';
-const tally = () => { const L = TEXT[lang], count = (f) => GUSTS.filter(f).length;
-  if (way === 'harbour') return HARBOURS.map((h, i) => [h.name, count((g) => g.h === i)]).sort((a, b) => b[1] - a[1]);
-  if (way === 'hour') return L.hours.map((n, i) => [n, count((g) => Math.floor(at(g.t).getUTCHours() / 4) === i)]);
-  if (way === 'direction') return L.dirs.map((n, i) => [n, count((g) => g.dir === i)]);
-  return [[26, 30], [31, 35], [36, 40], [41, 45], [46, 99]].map(([a, b]) => [b === 99 ? L.over : `${a} ${lang === 'de' ? 'bis' : 'to'} ${b} ${L.knots}`, count((g) => g.kn >= a && g.kn <= b)]); };
-function bars() { const rows = tally(), top = Math.max(...rows.map((r) => r[1])); $('bars').innerHTML = rows.map(([n, v]) => `<li><span>${n}</span><span>${v ? `<span class="bar" style="display:block;--v:${v / top * 100}"></span>` : ''}</span><b>${v}</b></li>`).join(''); }
-
-/* ---- one choice, two forms ---- */
-let parts;
-function choose(v, from) {
-  way = v; bars(); if (from !== 'parts') parts?.set(v);
-  document.querySelectorAll('#ways [data-value]').forEach((m) => m.setAttribute('aria-checked', m.dataset.value === v));
-  $('fold').querySelector('[data-ui-label]').textContent = TEXT[lang].parts[v]; $('fold').setAttribute('aria-label', `${TEXT[lang].group}: ${TEXT[lang].parts[v]}`);
+  en: { name: 'Group sales', fits: 'Enough room: all choices in a row', tight: 'Too narrow: the same choices in a dropdown', ways: { customer: 'By customer', product: 'By product', channel: 'By sales channel', country: 'By country' } },
+  de: { name: 'Umsatz gruppieren', fits: 'Genug Platz: alle Optionen nebeneinander', tight: 'Zu schmal: dieselben Optionen im Menü', ways: { customer: 'Nach Kundengruppe', product: 'Nach Produktkategorie', channel: 'Nach Vertriebskanal', country: 'Nach Lieferland' } } };
+const SALES = { customer: [['Northside Dental', 4280], ['Riverside Property Management Pty Ltd', 3650], ['Green & Co', 1920]], product: [['Office chair', 5140], ['Standing desk', 3890], ['Desk lamp', 820]], channel: [['Online shop', 6310], ['In store', 2470], ['Phone', 1070]], country: [['Australia', 8120], ['New Zealand', 1390], ['Singapore', 340]] };
+let lang = 'en', way = 'customer'; const all = [];
+/* One value behind every copy and both forms */
+function choose(v) { way = v; all.forEach((c) => c.paint()); }
+function control(root, n) {
+  root.innerHTML = `<p class="cap" style="margin:0"></p><div class="panel"><div class="by"><div class="hold" aria-hidden="true"><div class="ui-segment"></div></div><div class="ui-segment" role="radiogroup"></div><button class="ui-btn" type="button" data-ui-menu="ways${n}" hidden><span class="ui-truncate"></span>${ui.icon('chevron-down', 'sm')}</button></div><ul class="rows"></ul>${n === 1 ? '<div class="grip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Width of the panel" aria-valuemin="240" aria-valuemax="540"></div>' : ''}</div><div class="ui-menu ui-menu--sheet" id="ways${n}" popover></div>`;
+  const q = (s) => root.querySelector(s), row = q('[role=radiogroup]'), copy = q('.hold .ui-segment'), fold = q('.by > .ui-btn'), menu = document.getElementById(`ways${n}`), by = q('.by'), radios = oneOf(row, choose);
+  const words = () => {
+    const L = TEXT[lang], list = Object.entries(L.ways); root.lang = lang === 'de' ? 'de' : 'en-AU'; row.setAttribute('aria-label', L.name); menu.setAttribute('aria-label', L.name);
+    copy.innerHTML = list.map(([, w]) => `<button type="button" tabindex="-1" disabled>${w}</button>`).join(''); row.innerHTML = list.map(([k, w]) => `<button type="button" role="radio" data-value="${k}">${w}</button>`).join('');
+    menu.innerHTML = list.map(([k, w]) => `<button class="ui-menu__item" role="menuitemradio" data-value="${k}">${ui.icon('check')}<span>${w}</span></button>`).join(''); api.paint(); fit();
+  };
+  /* Fold when the parts do not all fit at their natural width, measured from a hidden copy: no fixed breakpoint, no flicker */
+  function fit() {
+    const small = copy.offsetWidth > by.clientWidth, held = by.contains(document.activeElement), was = !fold.hidden; if (!small) ui.hide(menu);
+    fold.hidden = !small; row.hidden = small; q('.cap').textContent = small ? TEXT[lang].tight : TEXT[lang].fits;
+    if (held && was !== small) (small ? fold : row.querySelector('[aria-checked="true"]')).focus({ focusVisible: false });
+  }
+  const api = { fold, fit, words, paint() { const w = TEXT[lang].ways[way]; radios.set(way); fold.firstChild.textContent = w; fold.setAttribute('aria-label', `${TEXT[lang].name}: ${w}`); menu.querySelectorAll('[data-value]').forEach((m) => m.setAttribute('aria-checked', m.dataset.value === way)); q('.rows').innerHTML = SALES[way].map(([k, v]) => `<li><span class="ui-truncate">${k}</span><span>$${v.toLocaleString('en-AU')}</span></li>`).join(''); } };
+  menu.addEventListener('click', (e) => { const m = e.target.closest('[data-value]'); if (m) choose(m.dataset.value); });
+  new ResizeObserver(fit).observe(by); all.push(api); words(); return api;
 }
-function words() {
-  const L = TEXT[lang], list = Object.entries(L.parts); $('split').lang = lang === 'de' ? 'de' : 'en-AU';
-  $('title').textContent = L.title; $('lead').textContent = L.lead; $('t2').textContent = L.rows; $('parts').setAttribute('aria-label', L.group);
-  $('probe').innerHTML = list.map(([, n]) => `<button type="button" tabindex="-1" disabled>${n}</button>`).join('');
-  $('parts').innerHTML = list.map(([k, n]) => `<button type="button" role="radio" aria-checked="false" data-value="${k}">${n}</button>`).join('');
-  $('ways').setAttribute('aria-label', L.group); $('ways').innerHTML = list.map(([k, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-value="${k}"><i data-ui-icon="check"></i><span>${n}</span></button>`).join('');
-  $('th').innerHTML = L.th.map((n, i) => `<th${i === 2 ? ' class="is-num"' : ''}>${n}</th>`).join('');
-  const when = (t) => lang === 'de' ? `${at(t).getUTCDate()}. Dez., ${at(t).getUTCHours()}:${String(at(t).getUTCMinutes()).padStart(2, '0')}` : `${dayText(t)}, ${clock(t)}`;
-  $('tb').innerHTML = GUSTS.map((g) => `<tr><td class="ui-num">${when(g.t)}</td><td>${HARBOURS[g.h].name}</td><td class="is-num">${g.kn}</td></tr>`).join('');
-  choose(way); fit();
-}
-/* Fold when the parts do not all fit at their natural width. Measured from a hidden copy, so it does not flicker at the edge. */
-function fit() {
-  const small = $('probe').offsetWidth > $('by').clientWidth, was = !$('fold').hidden; if (small === was && !$('parts').hidden !== was) return;
-  const held = $('by').contains(document.activeElement); if (!small) ui.hide($('ways'));
-  $('fold').hidden = !small; $('parts').hidden = small;
-  if (held) (small ? $('fold') : $('parts').querySelector('[aria-checked="true"]')).focus({ focusVisible: false });
-}
-parts = oneOf($('parts'), (v) => choose(v, 'parts'));
-$('ways').addEventListener('click', (e) => { const m = e.target.closest('[data-value]'); if (m) choose(m.dataset.value); });
-
-/* ---- the divider ---- */
-const grip = $('grip'), START = 480; let width = START;
-const setWidth = (w) => { const most = Math.min(620, $('split').clientWidth - 380); width = Math.max(260, Math.min(Math.max(most, 260), Math.round(w))); $('split').style.setProperty('--w', `${width}px`); grip.setAttribute('aria-valuenow', width); };
-grip.addEventListener('pointerdown', (e) => { grip.setPointerCapture(e.pointerId); const x0 = e.clientX, w0 = width; grip.onpointermove = (m) => setWidth(w0 + m.clientX - x0); });
-grip.addEventListener('lostpointercapture', () => { grip.onpointermove = null; }); grip.addEventListener('dblclick', () => setWidth(START));
-grip.addEventListener('keydown', (e) => { const d = { ArrowRight: 20, ArrowLeft: -20 }[e.key]; if (d) { e.preventDefault(); setWidth(width + d); } if (e.key === 'Enter') setWidth(START); });
-setWidth(START); words(); new ResizeObserver(fit).observe($('by'));
-document.addEventListener('ui:state', () => {
-  if (['narrow', 'open'].includes(ui.state)) { setWidth(320); choose('direction'); } if (ui.state === 'long-words') { lang = 'de'; words(); } fit();
-  if (ui.state === 'open') setTimeout(() => $('fold').click(), 60);
-});
+const one = document.getElementById('one'), first = control(one, 1); control(document.getElementById('two'), 2);
+/* ---- the edge to drag ---- */
+const grip = one.querySelector('.grip'), START = 540; let width = START;
+const setWidth = (w) => { width = Math.round(Math.max(240, Math.min(540, w))); one.style.setProperty('--w', `${width}px`); grip.setAttribute('aria-valuenow', width); };
+grip.addEventListener('pointerdown', (e) => { grip.setPointerCapture(e.pointerId); const x = e.clientX, w = width; grip.onpointermove = (m) => setWidth(w + m.clientX - x); }); grip.addEventListener('lostpointercapture', () => { grip.onpointermove = null; });
+grip.addEventListener('dblclick', () => setWidth(START)); grip.addEventListener('keydown', (e) => { const d = { ArrowRight: 20, ArrowLeft: -20 }[e.key]; if (d) { e.preventDefault(); setWidth(width + d); } if (e.key === 'Enter') setWidth(START); });
+setWidth(START);
+document.addEventListener('ui:state', () => { if (ui.state === 'long-words') { lang = 'de'; all.forEach((c) => c.words()); } if (ui.state === 'narrow' || ui.state === 'open') { setWidth(320); choose('product'); } if (ui.state === 'open') setTimeout(() => { first.fit(); first.fold.click(); }, 80); });
 </script>
 </body>
 </html>

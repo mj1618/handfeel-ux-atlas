@@ -289,7 +289,7 @@ The rules move above the fields in a tinted box, the fields stay two in a row, s
 
 - Beside each field, on leaving (`form-validation/beside-each-field`): Each field is checked when you leave it, and the message goes the moment it is right. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/beside-each-field.html)
 - Rules between fields (`form-validation/rules-between-fields`): When two answers disagree, the message hangs between them and offers a way out on either side. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md), [demo](https://mj1618.github.io/handfeel/web/forms/form-validation/rules-between-fields.html)
-- Sign-up and joining (`sign-up`): Get an account and reach the first useful thing, with as little asking as possible. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
+- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
 
 ### 4. Warn, but let it through (`form-validation/warn-but-allow`)
 
@@ -576,7 +576,7 @@ Not separate options. Vary these yourself.
 
 - form-layouts (not in the index yet)
 - multi-step-forms (not in the index yet)
-- Sign-up and joining (`sign-up`): Get an account and reach the first useful thing, with as little asking as possible. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
+- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
 - checkouts (not in the index yet)
 - invoice-editors (not in the index yet)
 - Settings pages (`settings-pages`): Find a setting, understand what it does and who it touches, change it, and know that it took effect. [Page](https://mj1618.github.io/handfeel/index/types/settings-pages.md)

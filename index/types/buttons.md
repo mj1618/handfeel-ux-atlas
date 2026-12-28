@@ -433,7 +433,7 @@ Same row and same button, 36 px high with a 44 px touch area. No "Stop", because
 **Also consider**
 
 - Switch that saves itself (`checkboxes-switches/switch-saves-itself`): Each switch takes effect at once, says so beside itself, and slides back with a reason if it could not be saved. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-saves-itself.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-saves-itself.jpg)
-- Toggle button group (`segmented-controls/many-on-at-once`): Each part is its own switch, so choices add up instead of replacing one another. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
+- Multi-select toggle group (`segmented-controls/many-on-at-once`): Each button turns on or off by itself, so several can be on together. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
 - notification-preferences/three-levels (not in the index yet)
 
 ### 6. Press again to confirm (`buttons/press-again-to-confirm`)
@@ -555,7 +555,7 @@ Not separate options. Vary these yourself.
 - Confirmations and undo (`confirmations`): Not lose something by accident, and not be asked for nothing. [Page](https://mj1618.github.io/handfeel/index/types/confirmations.md)
 - toasts (not in the index yet)
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
-- Segmented controls and toggles (`segmented-controls`): Flip one view between a few close alternatives, or switch several view options on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
+- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
 
 ## Sources
 

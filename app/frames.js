@@ -108,6 +108,7 @@ const FRAMES = {
 };
 
 export function frameKind(item, device) {
+  if (item.cropped && item.picture) return 'cut'; // the picture shows the component alone, without a screen around it
   const { w, h } = item.viewport, d = device.viewport;
   if (device.frame === 'watch' && Math.abs(w / h - 1) < 0.03 && /\bround\b/i.test([...item.tags, ...item.aka].join(' '))) return 'round';
   let off = (w / h) / (d.w / d.h);
@@ -115,7 +116,7 @@ export function frameKind(item, device) {
   return off > 0.86 && off < 1.16 && FRAMES[device.frame] ? device.frame : 'cut';
 }
 
-export const isWide = (item) => item.viewport.w / item.viewport.h > 1.12;
+export const isWide = (item) => !!item.web || item.viewport.w / item.viewport.h > 1.12;
 
 /** Builds the frame once. Call .fit(maxW, maxH, maxScale) whenever the space changes. */
 export function buildFrame(item, device) {

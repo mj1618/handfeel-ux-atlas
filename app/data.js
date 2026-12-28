@@ -1,5 +1,5 @@
 // Catalog loading, filtering, faceting, searching, ordering. No DOM in here.
-import { byUse } from './util.js';
+import { byUse, useful } from './util.js';
 
 export const REPO = 'https://github.com/mj1618/handfeel';
 export const RAW = 'https://raw.githubusercontent.com/mj1618/handfeel/main';
@@ -27,21 +27,28 @@ export const FACETS = [
 export const SORTS = { useful: 'Most useful', device: 'By device', score: 'Best feel', name: 'A to Z', new: 'Newest' };
 
 export async function loadData() {
-  const [catalog, themes, devices, taxonomy] = await Promise.all([
+  const [catalog, themes, devices, taxonomy, web, places] = await Promise.all([
     get('index/catalog.json'), get('kit/themes.json'), get('kit/devices.json'), get('schema/taxonomy.json').catch(() => ({})),
+    get('index/webkit.json').catch(() => ({})), get('schema/gallery.json').catch(() => ({ sections: {}, types: {}, levels: {}, categories: {} })),
   ]);
+  // Filters that only web types need, each after its nearest relative.
+  taxonomy.levels = { ...taxonomy.levels, ...places.levels };
+  for (const [key, { after, ...more }] of Object.entries(places.categories)) {
+    const list = Object.entries(taxonomy.categories ?? {}); list.splice(list.findIndex(([k]) => k === after) + 1, 0, [key, more]);
+    taxonomy.categories = Object.fromEntries(list);
+  }
   const label = (group, key) => taxonomy[group]?.[key]?.label ?? titled(key);
   const hint = (group, key) => taxonomy[group]?.[key]?.description ?? '';
   const forms = Object.keys(devices);
 
-  const items = (catalog.components ?? []).filter((c) => devices[c.formFactors?.[0]]).map((c) => {
+  const words = (group, keys) => keys.map((k) => `${k} ${label(group, k)}`).join(' ');
+  const pieces = (catalog.components ?? []).filter((c) => devices[c.formFactors?.[0]]).map((c) => {
     const form = c.formFactors[0];
     const item = {
       ...c, form,
       domains: c.domains ?? [], styles: c.styles ?? [], interactions: c.interactions ?? [], aka: c.aka ?? [], tags: c.tags ?? [],
       viewport: c.viewport ?? devices[form].viewport,
     };
-    const words = (group, keys) => keys.map((k) => `${k} ${label(group, k)}`).join(' ');
     // Searched field by field, strongest first.
     item.hay = [
       [12, c.name], [9, item.aka.join(' | ')], [6, item.tags.join(' ')],
@@ -54,15 +61,35 @@ export async function loadData() {
   });
 
   // Between equally useful pieces: spread every device evenly, best-scoring first within each device.
-  const groups = forms.map((f) => items.filter((c) => c.form === f)
+  const groups = forms.map((f) => pieces.filter((c) => c.form === f)
     .sort((a, b) => (b.review?.score ?? 0) - (a.review?.score ?? 0) || (a.id < b.id ? -1 : 1)));
-  groups.forEach((g, gi) => g.forEach((c, i) => { c.mix = (i + 0.5 + ((gi * 5) % 14) / 60) / g.length; }));
+  groups.forEach((g, gi) => g.forEach((c, i) => { c.mix = (i + 0.5 + ((gi * 5) % 14) / 60) / g.length; c.rank = useful(c); }));
+  const items = [...webItems(web, places, words), ...pieces];
 
   const facets = FACETS.map((f) => ({
     ...f, options: Object.keys(taxonomy[f.group] ?? {}).map((k) => ({ key: k, label: label(f.group, k), hint: hint(f.group, k) })),
   }));
   facets[0].options = forms.map((k) => ({ key: k, label: devices[k].label, hint: devices[k].description }));
-  return { items, hasLevels: items.some((c) => c.level), byId: new Map(items.map((c) => [c.id, c])), themes, devices, forms, facets, label, hint, taxonomy };
+  return { items, hasLevels: items.some((c) => c.level), byId: new Map(items.map((c) => [c.id, c])), places, themes, devices, forms, facets, label, hint, taxonomy };
+}
+
+/** Every option of every web type as a card of its own. Options of one type stand together, as useful as their type. */
+function webItems(web, places, words) {
+  return (web.sections ?? []).flatMap((s) => {
+    const place = places.sections[s.id] ?? { category: 'layout', level: 'component' };
+    return (s.types ?? []).flatMap((t) => [...(t.variants ?? [])].sort(byUse).map((v, i, all) => {
+      const level = t.level ?? places.types[t.id] ?? place.level, formFactors = ['desktop', 'tablet', 'phone'];
+      const [w, h] = v.previewSize ?? [1200, 750];
+      return {
+        web: t, option: v, nth: i + 1, of: all.length, id: `${t.id}/${v.id}`, name: v.name, summary: v.idea ?? '', demo: v.path, path: v.path, preview: v.preview, tested: t.tested,
+        form: 'desktop', formFactors, level, tier: 'everyday', origin: 'sourced', category: place.category, usefulness: v.usefulness, rank: useful(t), mix: 0, created: t.created,
+        domains: [], styles: [], interactions: [], aka: t.aka ?? [], tags: t.tags ?? [], related: [], sources: [],
+        viewport: { w: 1200, h: Math.max(320, Math.min(v.height ?? 750, 1000)) }, picture: { w, h }, cropped: v.width !== 'full',
+        hay: [[12, v.name], [11, t.name], [9, (t.aka ?? []).join(' | ')], [6, (t.tags ?? []).join(' ')], [5, `${s.name} ${words('categories', [place.category])} ${words('formFactors', formFactors)}`],
+          [4, `${words('levels', [level])} ${t.job ?? ''} ${t.summary ?? ''}`], [3, v.idea ?? ''], [2, `${v.bestFor ?? ''} ${(v.seenIn ?? []).join(' ')}`]].map(([x, y]) => [x, y.toLowerCase()]),
+      };
+    }));
+  });
 }
 
 const terms = (q) => q.toLowerCase().split(/[^\p{L}\p{N}+#.-]+/u).filter(Boolean);
@@ -103,7 +130,8 @@ export function query(data, state) {
 
   // With devices chosen, pieces made for them come before pieces that merely also work there.
   const guest = (c) => (state.form.length && !state.form.includes(c.form) ? 1 : 0);
-  const byMix = (a, b) => guest(a) - guest(b) || byUse(a, b) || a.mix - b.mix;
+  const group = (c) => c.web?.id ?? '';
+  const byMix = (a, b) => guest(a) - guest(b) || b.rank - a.rank || (group(a) < group(b) ? -1 : group(a) > group(b) ? 1 : 0) || byUse(a, b) || a.mix - b.mix;
   const score = (c) => c.review?.score ?? -1;
   const order = {
     useful: words.length ? (a, b) => rel.get(b) - rel.get(a) || byMix(a, b) : byMix,
@@ -134,6 +162,8 @@ export function readUrl(data) {
   s.level = data.hasLevels ? s.level.slice(0, 1) : [];
   const id = p.get('c') || (location.hash.match(/^#\/c\/([a-z0-9-]+)$/) ?? [])[1];
   if (data.byId.has(id)) s.c = id;
+  const place = data.places.sections[p.get('section')]; // addresses of the first web index
+  if (place && !s.cat.length) s.cat = [place.category];
   return s;
 }
 

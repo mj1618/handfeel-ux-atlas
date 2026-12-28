@@ -1,11 +1,11 @@
 import { loadData, query, readUrl, toUrl, emptyState, activeCount, FACETS, SORTS } from './data.js';
 import { deviceIcon, icon } from './icons.js';
 import { buildFrame, isWide } from './frames.js';
-import { createPreviews } from './previews.js';
+import { createHover } from './previews.js';
 import { createThemes } from './themes.js';
 import { createNap } from './nap.js';
 import { createDetail, fringe } from './detail.js';
-import { esc, toast } from './util.js';
+import { esc, toast, copyText } from './util.js';
 
 const $ = (id) => document.getElementById(id);
 const el = { grid: $('grid'), empty: $('empty'), q: $('q'), chips: $('chips'), count: $('count'), sort: $('sort'), density: $('density'), facets: $('facets'), lineup: $('lineup'), sheet: $('sheet'), levels: $('levels'), about: $('about') };
@@ -27,7 +27,7 @@ const themes = createThemes({
   themes: data.themes, button: $('colours'), popover: $('dyes'),
   onChange: (key) => { previews.setTheme(key); detail.setTheme(key); nap.recolour(); },
 });
-const previews = createPreviews({ theme: () => themes.key });
+const previews = createHover({ theme: () => themes.key });
 const detail = createDetail({
   dialog: $('detail'), data, themes,
   list: () => shown,
@@ -37,10 +37,8 @@ const detail = createDetail({
 
 /* ---- Static furniture ---- */
 
-const total = data.items.length, tested = data.items.filter((c) => c.review).length;
-const some = total === 1 ? '1 working component' : `${total} working components`;
-const testing = !tested ? 'AI testers have not been through them yet.' : `${tested === total ? 'Each one was' : `${tested} so far ${tested === 1 ? 'was' : 'were'}`} tried by AI testers who wrote down how it feels.`;
-$('mini').textContent = `${some} for ${data.forms.length} kinds of device. ${testing}`;
+const total = data.items.length;
+$('mini').textContent = `Your agent picks what fits and builds it in your own code. These are the ${total} components it can choose from.`;
 if (innerWidth < 960) el.q.placeholder = 'Search';
 
 const formFacet = data.facets[0];
@@ -75,6 +73,7 @@ function cardFor(item) {
   li = document.createElement('li');
   li.className = `card ${item.origin === 'original' ? 'twill' : 'plain'}`;
   const r = item.review, more = item.formFactors.length - 2;
+  if (item.web) return webCard(li, item);
   const forms = item.formFactors.slice(0, 2).map((f, i) => (i ? data.label('formFactors', f).replace(/^([A-Z])(?=[a-z])/, (x) => x.toLowerCase()) : data.label('formFactors', f))).join(', ') + (more > 0 ? ` +${more}` : '');
   li.innerHTML = `
     <div class="stage"></div>
@@ -98,6 +97,29 @@ function cardFor(item) {
   return li;
 }
 
+/** An option of a web type: its picture whole, and a way to all the options of that type. */
+function webCard(li, item) {
+  li.innerHTML = `
+    <div class="stage"></div>
+    <div class="cap">
+      <h3><a href="?c=${item.id}">${esc(item.name)}</a></h3>
+      <p class="kind"><a class="of" href="web.html?type=${item.web.id}" title="Compare all ${item.of} ways">${esc(item.web.name)}, ${item.nth} of ${item.of}</a></p>
+      <p class="sum">${esc(item.summary)}</p>
+      ${item.tested ? '' : '<p class="feel untested">Not tested yet.</p>'}
+    </div>`;
+  const frame = buildFrame({ ...item, viewport: item.picture }, data.devices.desktop);
+  if (item.preview) {
+    const img = new Image(item.picture.w, item.picture.h);
+    img.loading = 'lazy'; img.decoding = 'async'; img.alt = ''; img.src = item.preview;
+    img.onerror = () => { img.remove(); frame.el.classList.add('bare'); };
+    frame.screen.prepend(img);
+  } else { frame.el.classList.add('bare'); frame.screen.insertAdjacentHTML('afterbegin', `<span class="soon">${esc(item.name)}<small>Picture on its way</small></span>`); }
+  li.firstElementChild.append(frame.el);
+  li._hf = { item: { ...item, viewport: item.picture }, frame, wide: true };
+  cards.set(item.id, li);
+  return li;
+}
+
 /* Portrait pieces take one column and landscape pieces two, all with the same stage height, so rows stay level.
    The packing is done here rather than by CSS "dense" so that reading order, tab order and prev/next all agree. */
 const MIN = { s: 118, m: 164, l: 270 };
@@ -109,6 +131,8 @@ function layout(force) {
   const screens = results.length > 0 && results.every((c) => c.level === 'layout'); // whole screens need more room to be read
   let N = Math.max(2, Math.floor((W + gap) / (MIN[state.size] * (screens ? 1.45 : 1) + gap)));
   if (phone) N = { s: 3, m: 2, l: 1 }[state.size];
+  const mostlyWide = !allWide && results.slice(0, 60).filter(isWide).length > 40; // pairs of columns, so that rows fill up in order
+  if (mostlyWide && N % 2 && N > 1) N += N > 4 ? -1 : 1;
   if (allWide && N % 2 && N > 1) N += state.size === 'l' || screens ? 1 : -1;
   const key = `${W}|${N}|${state.size}|${allWide}|${screens}`;
   if (!force && key === layoutKey) return;
@@ -246,6 +270,11 @@ function syncDetail() {
   }
 }
 
+/* The text for agents is in the page itself. The button to copy its first line needs a script, so it is made here. */
+const say = document.querySelector('.for-agents .say');
+say.insertAdjacentHTML('afterend', `<button type="button" class="btn">${icon('copy')}Copy</button>`);
+say.nextElementSibling.addEventListener('click', () => { $('for-agents').hidePopover(); copyText(`${say.textContent.trim()} `, 'Copied. Paste it to your agent and finish the sentence.'); });
+
 addEventListener('popstate', () => {
   const was = toUrl({ ...state, c: '' });
   state = readUrl(data);
@@ -289,7 +318,7 @@ document.addEventListener('click', (e) => {
     (el.chips.querySelector('button') ?? el.q).focus({ preventScroll: true });
     return;
   }
-  const a = t.closest('.card a, a[data-c]');
+  const a = t.closest('.card a:not(.of), a[data-c]');
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
     e.preventDefault();
     commit({ c: new URLSearchParams(a.search).get('c') }, a.dataset.c ? 'replace' : 'push');

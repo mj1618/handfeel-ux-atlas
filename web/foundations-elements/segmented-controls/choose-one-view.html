@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Segmented control, Saltmarsh Weather Desk</title>
+<title>Single-select segmented control</title>
 <link rel="stylesheet" href="../../../kit/tokens.css">
 <link rel="stylesheet" href="../../../kit/themes.css">
 <link rel="stylesheet" href="../../../kit/ui.css">
@@ -11,84 +11,37 @@
 <script src="../../../kit/ui.js"></script>
 <style>
   body { background: var(--surface); }
-  .desk { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-10); container: desk / inline-size; }
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0 var(--sp-8); align-items: start; }
-  .side { padding-left: var(--sp-8); border-left: 1px solid var(--line); box-sizing: content-box; }
-  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3) var(--sp-6); margin-bottom: var(--sp-5); }
-  .head h1, .side h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); letter-spacing: -.012em; }
-  .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.018em; } .head p { margin: 2px 0 0; color: var(--text-muted); }
-  .head > div:first-child { flex: 1 1 260px; min-width: 0; }
+  .demo { display: grid; gap: var(--sp-8); width: 100%; max-width: 824px; margin: 0 auto; padding: var(--sp-8); }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--sp-6) var(--sp-10); }
+  .form { display: grid; gap: var(--sp-2); align-content: start; justify-items: start; min-width: 0; margin: 0; } .form > figcaption, .cap { color: var(--text-muted); font-size: var(--fs-13); line-height: var(--lh-13); }
   /* The chosen part is a raised piece with a line around it, so it shows without colour */
-  .ui-segment > button { position: relative; white-space: nowrap; }
+  .ui-segment > button { position: relative; height: 34px; padding: 0 14px; font-size: var(--fs-14); white-space: nowrap; }
+  .ui-segment > button .ui-icon { width: 18px; height: 18px; } .ui-segment .n { font-weight: 400; font-variant-numeric: tabular-nums; }
   .ui-segment > button[aria-checked="true"] { background: var(--surface-raised); color: var(--text); box-shadow: 0 0 0 1px var(--line-field); }
+  .ui-segment > button:disabled { cursor: not-allowed; color: var(--text-muted); text-decoration: line-through; } .ui-segment > button.is-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .is-wide.ui-segment { display: flex; width: 100%; } .is-wide > button { flex: 1; }
   @media (forced-colors: active) { .ui-segment > button[aria-checked="true"] { outline: 2px solid; outline-offset: -2px; } }
-  @media (max-width: 640px) { .ui-segment > button { height: 44px; } }
-  .span { display: flex; align-items: center; gap: var(--sp-3); height: var(--h-md); margin-bottom: var(--sp-2); font-weight: var(--fw-medium); }
-  .span .ui-btn { margin-left: auto; } .span [data-busy] { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; color: var(--text-muted); }
-  .plot { position: relative; height: 264px; border-radius: var(--r-md); touch-action: pan-y; cursor: crosshair; user-select: none; }
-  .plot svg { display: block; overflow: visible; }
-  .plot .tide { fill: none; stroke: var(--c1); stroke-width: 2; stroke-linejoin: round; } .plot .bar { fill: var(--c1); }
-  .plot .mark { stroke: var(--text); stroke-width: 1.5; } .plot .knob { fill: var(--text); stroke: var(--surface); stroke-width: 2; }
-  .plot .now { stroke: var(--text-muted); stroke-dasharray: 2 3; }
-  .broken { display: grid; place-content: center; justify-items: center; gap: var(--sp-3); height: 264px; border: 1px solid var(--line); border-radius: var(--r-lg); text-align: center; } .broken p { margin: 0; }
-  .read { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: var(--sp-4); margin: var(--sp-5) 0 0; padding-top: var(--sp-4); border-top: 1px solid var(--line); }
-  .read dt { color: var(--text-muted); font-size: var(--fs-13); } .read dd { margin: 2px 0 0; font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .read dd small { display: block; font-size: var(--fs-13); font-weight: 400; color: var(--text-muted); }
-  .side .ui-segment { display: flex; margin: var(--sp-3) 0 var(--sp-2); } .side .ui-segment > button { flex: 1 1 auto; padding: 0 6px; }
-  .n { font-variant-numeric: tabular-nums; font-weight: 400; }
-  .side .ui-list { margin-inline: -12px; } .side .ui-list__row { width: 100%; padding-inline: 12px; border-inline: 0; border-top: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
-  .side .ui-list__row:hover { background: var(--wash-1); } .side .ui-list__row[aria-current="true"] { background: var(--wash-accent); }
-  .nothing { padding: var(--sp-6) var(--sp-2); text-align: center; } .nothing p { margin: 0 0 var(--sp-1); } .nothing .ui-btn { margin-top: var(--sp-3); }
-  @container desk (max-width: 860px) {
-    .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .side { padding: var(--sp-6) 0 0; border-left: 0; border-top: 1px solid var(--line); box-sizing: border-box; min-width: 0; }
-  }
-  @container desk (max-width: 520px) {
-    .head .ui-segment { display: flex; width: 100%; } .head .ui-segment > button { flex: 1; } .read { grid-template-columns: 1fr 1fr; } .plot, .broken { height: 224px; }
-  }
-  @media (max-width: 640px) { .desk { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .ui-segment > button { height: 44px; } }
+  .main { display: grid; gap: var(--sp-4); justify-items: center; padding-bottom: var(--sp-8); border-bottom: 1px solid var(--line); } .main > .ui-segment > button { height: 38px; padding: 0 28px; }
+  .result { width: 100%; height: 216px; position: relative; } .result .top { display: flex; align-items: baseline; gap: var(--sp-2); height: 28px; } .top b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .top .ui-spinner { align-self: center; margin-left: auto; }
+  .middle { display: grid; place-content: center; justify-items: center; gap: var(--sp-2); height: 216px; text-align: center; } .middle p { margin: 0; }
+  @media (max-width: 640px) { .main > .ui-segment { display: flex; width: 100%; } .main > .ui-segment > button { flex: 1; height: 44px; padding: 0; } }
 </style>
 </head>
 <body>
-<main class="desk"><!-- handfeel:component:start --><div class="cols">
-  <section aria-labelledby="place">
-    <header class="head">
-      <div><h1 id="place"></h1><p>Predicted tide, metres above chart datum</p></div>
-      <div class="ui-segment" role="radiogroup" aria-label="Time shown" id="scale">
-        <button type="button" role="radio" aria-checked="true" data-value="day">Day</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="week">Week</button><button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="month">Month</button>
-      </div>
-    </header>
-    <div class="span"><span id="span"></span><span data-busy id="busy" hidden><span class="ui-spinner" aria-hidden="true"></span><span id="busyText"></span></span><button class="ui-btn ui-btn--sm" id="back" type="button" hidden>Back to now</button></div>
-    <div class="plot" id="plot" role="slider" tabindex="0" aria-label="Moment"></div>
-    <div class="broken" id="broken" hidden><p id="why"></p><button class="ui-btn" type="button" id="again">Try again</button></div>
-    <dl class="read" id="read"></dl>
+<main class="demo"><!-- handfeel:component:start -->
+  <section class="main" aria-label="Sales">
+    <div class="ui-segment" role="radiogroup" aria-label="Period" id="period"></div>
+    <div class="result" id="result"></div>
   </section>
-  <section class="side" aria-labelledby="all">
-    <h2 id="all">Harbours now</h2>
-    <div class="ui-segment" role="radiogroup" aria-label="Harbours shown" id="which"></div>
-    <div id="list"></div>
-  </section>
-</div><!-- handfeel:component:end --></main>
+  <div class="forms" id="forms"></div>
+<!-- handfeel:component:end --></main>
 <script>
-/* Saltmarsh Weather Desk: the same nine harbours in every option of this type. All times are kept as UTC so no time zone can move them. */
-const MIN = 6e4, HOUR = 36e5, DAY = 864e5, today = ui.date.today(), T0 = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()), NOW = T0 + 10 * HOUR + 40 * MIN;
-const HARBOURS = [ // name, minutes after Kettle Point, size of the tide, wind and gust in knots
-  ['Kettle Point', 0, 1.35, 12, 18], ['Little Samphire', 25, 1.2, 9, 14], ['Port Averill', 70, 1.3, 14, 21],
-  ['Gullwing Reach', 130, 1.05, 17, 26], ['Marram Head', 190, 1.25, 28, 41], ['Saint Orrin’s Quay', 240, 1.1, 11, 16],
-  ['Blackwater Steps', 300, .8, 6, 9], ['Old Ballast Wharf and Upper Slipway', 350, .9, 8, 13], ['Far Skerry', 95, 1.3, 33, 47],
-].map(([name, lag, size, wind, gust]) => ({ name, lag, size, wind, gust, offline: name === 'Far Skerry' }));
-const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), WEEK = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
-const at = (t) => new Date(Math.round(t / MIN) * MIN);
-const clock = (t) => { const d = at(t), h = d.getUTCHours(), m = d.getUTCMinutes(); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
-const dayMonth = (t) => `${at(t).getUTCDate()} ${MONTHS[at(t).getUTCMonth()]}`, dayText = (t) => `${WEEK[at(t).getUTCDay()]} ${dayMonth(t)}`;
-/* Height in metres: two tides a day, larger around the full moon */
-const height = (h, t) => { const u = t - T0 - 14.1 * HOUR - h.lag * MIN; return 1.9 + h.size * (1 + .26 * Math.cos(2 * Math.PI * (t - T0 + 2 * DAY) / (14.765 * DAY))) * Math.cos(2 * Math.PI * u / (12.4206 * HOUR)) + .1 * Math.cos(2 * Math.PI * (u - 3 * HOUR) / (24.8412 * HOUR)); };
-const rising = (h, t) => height(h, t + 3 * MIN) > height(h, t - 3 * MIN);
-/* The next high or low water after a moment */
-const next = (h, t, high) => { let a = t; const up = () => rising(h, a); while (up() !== high) a += 6 * MIN; while (up() === high) a += MIN; return { t: a, h: height(h, a) }; };
-const metres = (n) => `${n.toFixed(1)} m`;
-const svgEl = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${inner}</svg>`;
+/* The same online shop in every option of this type */
+const today = ui.date.today(), day = (d, year) => `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${year ? ` ${d.getFullYear()}` : ''}`, ago = (n) => ui.date.addDays(today, -n);
 /* One of a few: a radio group. Arrow keys move and choose at once, Tab enters at the chosen part. */
 function oneOf(group, onPick) {
-  const parts = () => [...group.querySelectorAll('[role="radio"]')];
+  const parts = () => [...group.querySelectorAll('[role="radio"]:not(:disabled)')];
   const set = (el) => parts().forEach((p) => { p.setAttribute('aria-checked', p === el); p.tabIndex = p === el ? 0 : -1; });
   const pick = (el) => { if (el.getAttribute('aria-checked') === 'true') return; set(el); onPick(el.dataset.value); };
   group.addEventListener('click', (e) => { const p = e.target.closest('[role="radio"]'); if (p) pick(p); });
@@ -100,80 +53,41 @@ function oneOf(group, onPick) {
   const api = { set: (value) => set(parts().find((p) => p.dataset.value === value)), pick: (value) => pick(parts().find((p) => p.dataset.value === value)) };
   return api;
 }
-const $ = (id) => document.getElementById(id), SPAN = { day: DAY, week: 7 * DAY, month: 30 * DAY };
-let place = HARBOURS[0], moment = NOW, view = 'day', from = T0, span = DAY, which = 'all', turn = 0, slow = 0, failNext = false;
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = (id) => document.getElementById(id);
+/* value, words, icon, count, disabled */
+const parts = (list, chosen, o = {}) => list.map(([v, word, icon, n, off]) => `<button type="button" role="radio" data-value="${v}" aria-checked="${v === chosen}" tabindex="${v === chosen ? 0 : -1}" ${off ? 'disabled' : ''} ${o.focus && v === chosen ? 'class="is-focus"' : ''} ${o.bare ? `aria-label="${word}" data-ui-tip="${word}"` : ''}>${icon ? ui.icon(icon) : ''}${o.bare ? '' : word}${n === undefined ? '' : ` <span class="n">${n}</span>`}</button>`).join('');
 
-/* ---- the chart: a line up to about ten days, then one bar a day from the lowest to the highest water ---- */
-function draw() {
-  const box = $('plot'), W = box.clientWidth, H = box.clientHeight; if (!W) return;
-  const L = 34, R = 8, T = 10, B = 26, x = (t) => L + (t - from) / span * (W - L - R), y = (m) => T + (4 - m) / 4 * (H - T - B), to = from + span, days = span / DAY;
-  let s = [0, 1, 2, 3, 4].map((m) => `<line class="${m ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(m)}" y2="${y(m)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(m) + 4}" text-anchor="end">${m}${m === 4 ? ' m' : ''}</text>`).join('');
-  const room = (W - L - R) / (W < 480 ? 58 : 76), step = [3 * HOUR, 6 * HOUR, 12 * HOUR, DAY, 2 * DAY, 4 * DAY, 7 * DAY, 14 * DAY].find((q) => span / q <= room) ?? 14 * DAY;
-  const name = (t) => step < DAY && (t - T0) % DAY ? clock(t).replace(':00', '') : step < DAY || days > 9 ? dayMonth(t) : dayText(t);
-  for (let t = T0 + Math.ceil((from - T0) / step) * step; t <= to; t += step) { const px = x(t); if (px < L + 14 || px > W - R - 16) continue; s += `<line class="ui-chart__grid" x1="${px}" x2="${px}" y1="${y(0)}" y2="${y(0) + 4}"/><text class="ui-chart__tick" x="${px}" y="${H - 6}" text-anchor="middle">${name(t)}</text>`; }
-  const line = Math.max(0, Math.min(1, (22 - days) / 12));
-  if (line > 0) { const n = Math.min(1600, Math.round((W - L - R) * (days > 5 ? 2 : 1))), p = []; for (let i = 0; i <= n; i++) { const t = from + span * i / n; p.push(`${x(t).toFixed(1)} ${y(height(place, t)).toFixed(1)}`); } s += `<path class="tide" style="opacity:${line}" d="M${p.join('L')}"/>`; }
-  if (line < 1) { const slot = (W - L - R) / days, bw = Math.max(3, Math.min(14, slot * .56)); let bars = ''; for (let d = T0 + Math.floor((from - T0) / DAY) * DAY; d < to; d += DAY) { const c = x(d + DAY / 2); if (c < L + bw / 2 || c > W - R - bw / 2) continue; let lo = 9, hi = -9; for (let q = 0; q < 24.9; q += .5) { const v = height(place, d + q * HOUR); lo = Math.min(lo, v); hi = Math.max(hi, v); } bars += `<rect class="bar" x="${c - bw / 2}" width="${bw}" y="${y(hi)}" height="${y(lo) - y(hi)}" rx="2"/>`; } s += `<g style="opacity:${1 - line}">${bars}</g>`; }
-  if (Math.abs(moment - NOW) > 5 * MIN && NOW > from && NOW < to) s += `<line class="now" x1="${x(NOW)}" x2="${x(NOW)}" y1="${T}" y2="${y(0)}"/>${Math.abs(x(NOW) - x(moment)) > 34 ? `<text class="ui-chart__tick" x="${x(NOW)}" y="${T - 2}" text-anchor="middle">Now</text>` : ''}`;
-  s += `<line class="mark" x1="${x(moment)}" x2="${x(moment)}" y1="${T}" y2="${y(0)}"/><circle class="knob" cx="${x(moment)}" cy="${y(height(place, moment))}" r="6"/>`;
-  box.innerHTML = svgEl(W, H, s); box.uiAt = (px) => from + Math.max(0, Math.min(1, (px - L) / (W - L - R))) * span;
+/* ---- the live one ---- */
+const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], VIEWS = {
+  day: { word: 'day', total: 1840, orders: 23, when: day(today), labels: ['8 am', '9 am', '10 am', '11 am', '12 pm', '1 pm', '2 pm', '3 pm'], values: [90, 160, 240, 310, 420, 280, 190, 150] },
+  week: { word: 'week', total: 12460, orders: 156, when: `${day(ago(6))} to ${day(today)}`, labels: [6, 5, 4, 3, 2, 1, 0].map((n) => names[ago(n).getDay()]), values: [2140, 1980, 2310, 640, 1220, 2330, 1840] },
+  month: { word: 'month', total: 48920, orders: 612, when: `${day(ago(29))} to ${day(today)}`, labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'], values: [10850, 12240, 13370, 12460] } };
+let shown = 'week', slow = 0, fail = false, empty = false, turn = 0;
+function draw(v) {
+  shown = v; const d = VIEWS[v];
+  if (empty) { $('result').innerHTML = `<div class="middle"><p class="ui-strong">No sales ${v === 'day' ? 'today' : `this ${v}`} yet</p><p class="ui-muted">New orders show up here as they come in.</p></div>`; return; }
+  $('result').innerHTML = `<div class="top"><b>$${d.total.toLocaleString('en-AU')}</b><span class="ui-muted">${d.orders} orders, ${d.when}</span></div><figure class="ui-chart"></figure>`;
+  ui.chart($('result').querySelector('figure'), { type: 'bar', title: `Sales, ${d.when}`, format: 'money', height: 176, labels: d.labels, series: [{ name: 'Sales', values: d.values }] });
 }
-function words() {
-  const to = from + span, h = height(place, moment), up = rising(place, moment), a = next(place, moment, up), b = next(place, a.t, !up);
-  $('place').textContent = place.name;
-  $('span').textContent = span <= DAY ? ((from - T0) % DAY ? `${dayText(from)} to ${dayText(to)}` : dayText(from)) : `${dayMonth(from)} to ${dayMonth(to)}`;
-  $('back').hidden = Math.abs(moment - NOW) < 5 * MIN;
-  const cell = (k, v, sub) => `<div><dt>${k}</dt><dd>${v}<small>${sub}</small></dd></div>`, when = (t) => at(t).getUTCDate() === at(moment).getUTCDate() ? clock(t) : `${clock(t)}, ${WEEK[at(t).getUTCDay()]}`;
-  const turnOf = (q, high) => cell(high ? 'Next high' : 'Next low', metres(q.h), when(q.t));
-  $('read').innerHTML = cell(Math.abs(moment - NOW) < 5 * MIN ? 'Now' : 'At this moment', clock(moment), dayText(moment)) + cell('Height', metres(h), up ? 'Rising' : 'Falling') + turnOf(a, up) + turnOf(b, !up);
-  const s = $('plot'); s.setAttribute('aria-valuemin', 0); s.setAttribute('aria-valuemax', 100); s.setAttribute('aria-valuenow', Math.round((moment - from) / span * 100)); s.setAttribute('aria-valuetext', `${dayText(moment)}, ${clock(moment)}, ${metres(h)}, ${up ? 'rising' : 'falling'}`);
+function pick(v) {
+  const mine = ++turn; clearTimeout(pick.wait); $('result').querySelector('.ui-spinner')?.remove(); if (!slow && !fail) return draw(v);
+  const word = VIEWS[v].word; pick.wait = setTimeout(() => $('result').querySelector('.top')?.insertAdjacentHTML('beforeend', `<span class="ui-spinner" role="img" aria-label="Loading the ${word}"></span>`), 300);
+  setTimeout(() => { if (mine !== turn) return; clearTimeout(pick.wait); if (!fail) return draw(v); fail = false; $('result').innerHTML = `<div class="middle"><p class="ui-strong">The ${word} did not load</p><button type="button" class="ui-btn" id="again">Try again</button></div>`; $('again').onclick = () => { draw(v); $('period').querySelector('[aria-checked="true"]').focus(); }; ui.say(`The ${word} did not load`); }, slow || 400);
 }
-const render = () => { draw(); words(); };
+$('period').innerHTML = parts([['day', 'Day'], ['week', 'Week'], ['month', 'Month']], 'week'); const period = oneOf($('period'), pick); draw('week');
 
-/* ---- the switch: the part moves at once, and the moment keeps its place on the screen while the scale changes around it ---- */
-function zoomTo(name) {
-  view = name; const spot = (moment - from) / span, a = span, b = SPAN[name], t0 = performance.now(), ms = calm.matches ? 0 : 320, mine = turn;
-  const size = (p) => a * (b / a) ** p, frame = (now) => { if (mine !== turn) return; const p = ms ? Math.min(1, (now - t0) / ms) : 1, e = 1 - (1 - p) ** 3; span = p === 1 ? b : size(e); from = moment - spot * span; draw(); p < 1 ? requestAnimationFrame(frame) : render(); };
-  $('plot').hidden = false; $('broken').hidden = true; frame(t0);
-}
-function change(name) {
-  const mine = ++turn; $('busy').hidden = true; clearTimeout(change.wait); clearTimeout(change.done);
-  if (!slow && !failNext) return zoomTo(name);
-  change.wait = setTimeout(() => { $('busy').hidden = false; $('busyText').textContent = `Loading the ${name}`; }, 300);
-  change.done = setTimeout(() => { if (mine !== turn) return; clearTimeout(change.wait); $('busy').hidden = true; if (failNext) { failNext = false; fail(name); } else zoomTo(name); }, slow || 400);
-}
-function fail(name) { const h = $('plot').clientHeight; $('plot').hidden = true; $('broken').hidden = false; if (h) $('broken').style.height = `${h}px`; $('why').textContent = `The ${name} did not load.`; $('again').onclick = () => { zoomTo(name); $('plot').focus(); }; ui.say(`The ${name} did not load.`); }
-const scale = oneOf($('scale'), change);
-
-/* ---- choosing the moment ---- */
-const move = (t) => { moment = Math.round(t / (5 * MIN)) * 5 * MIN; if (moment < from) from = moment; if (moment > from + span) from = moment - span; render(); };
-const plot = $('plot');
-plot.addEventListener('pointerdown', (e) => { plot.setPointerCapture(e.pointerId); move(plot.uiAt(e.clientX - plot.getBoundingClientRect().left)); });
-plot.addEventListener('pointermove', (e) => { if (plot.hasPointerCapture(e.pointerId)) move(plot.uiAt(e.clientX - plot.getBoundingClientRect().left)); });
-plot.addEventListener('keydown', (e) => { const step = { day: 15 * MIN, week: 3 * HOUR, month: DAY }[view], d = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step }[e.key]; if (!d) return; e.preventDefault(); move(moment + d); });
-$('back').onclick = () => { const spot = (moment - from) / span; moment = NOW; from = view === 'day' ? T0 : NOW - spot * span; render(); plot.focus({ focusVisible: false }); };
-
-/* ---- the second switch: the same control as a filter, with counts ---- */
-const GROUPS = { all: ['All', () => true], rising: ['Rising', (h) => !h.offline && rising(h, NOW)], falling: ['Falling', (h) => !h.offline && !rising(h, NOW)], flood: ['Flood', (h) => !h.offline && height(h, NOW) > 3.6] };
-$('which').innerHTML = Object.entries(GROUPS).map(([k, [name, test]], i) => `<button type="button" role="radio" aria-checked="${!i}" tabindex="${i ? -1 : 0}" data-value="${k}">${name} <span class="n">${HARBOURS.filter(test).length}</span></button>`).join('');
-function list() {
-  const rows = HARBOURS.filter(GROUPS[which][1]), top = Math.min(...HARBOURS.filter((h) => !h.offline).map((h) => 3.6 - height(h, NOW)));
-  $('list').innerHTML = rows.length ? `<ul class="ui-list">${rows.map((h) => { const up = rising(h, NOW), q = next(h, NOW, up); return `<li><button type="button" class="ui-list__row" ${h === place ? 'aria-current="true"' : ''} data-i="${HARBOURS.indexOf(h)}"><span class="ui-two"><span>${h.name}</span><small>${h.offline ? 'No reading since 6:20 am' : `${up ? 'Rising, high' : 'Falling, low'} at ${clock(q.t)}`}</small></span><span class="ui-list__end ui-num">${h.offline ? '–' : metres(height(h, NOW))}</span></button></li>`; }).join('')}</ul>`
-    : `<div class="nothing"><p class="ui-strong">No harbour is near its flood mark</p><p class="ui-small ui-muted">The closest is ${metres(top)} below it.</p><button type="button" class="ui-btn ui-btn--sm" id="showAll">Show all 9</button></div>`;
-}
-const filter = oneOf($('which'), (v) => { which = v; list(); const n = $('list').querySelectorAll('li').length; ui.say(n ? `${n} harbours` : 'No harbour is near its flood mark'); });
-$('list').addEventListener('click', (e) => {
-  if (e.target.closest('#showAll')) { filter.pick('all'); $('which').querySelector('[aria-checked="true"]').focus(); return; }
-  const b = e.target.closest('[data-i]'); if (!b) return; place = HARBOURS[b.dataset.i]; $('list').querySelectorAll('[data-i]').forEach((x) => x === b ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); render();
-});
-list(); render();
-let was = 0; new ResizeObserver(() => { const w = plot.clientWidth; if (w && w !== was) { was = w; draw(); } }).observe(plot);
+/* ---- the usual forms, all live ---- */
+$('forms').innerHTML = [
+  ['With icons', [['list', 'List', 'list'], ['board', 'Board', 'board'], ['cal', 'Calendar', 'calendar']], 'board'],
+  ['Icons only, each with a tooltip', [['list', 'List', 'list'], ['grid', 'Grid', 'grid'], ['map', 'Map', 'map-pin']], 'list', { bare: 1 }],
+  ['With counts', [['all', 'All', '', 48], ['open', 'Open', '', 12], ['ref', 'Refunded', '', 0]], 'all'],
+  ['Two choices', [['m', 'Monthly'], ['y', 'Yearly']], 'm'],
+  ['One choice not available', [['pdf', 'PDF'], ['csv', 'CSV'], ['xls', 'Excel', '', undefined, 1]], 'csv'],
+  ['Keyboard focus', [['s', 'Small'], ['md', 'Medium'], ['l', 'Large']], 'md', { focus: 1 }],
+].map(([cap, list, on, o]) => `<figure class="form"><figcaption>${cap}</figcaption><div class="ui-segment" role="radiogroup" aria-label="${cap}">${parts(list, on, o)}</div></figure>`).join('') + `<figure class="form" style="grid-column:1/-1"><figcaption>Full width, equal parts</figcaption><div class="ui-segment is-wide" role="radiogroup" aria-label="Full width, equal parts">${parts([['p', 'Personal'], ['b', 'Business'], ['n', 'Non-profit']], 'b')}</div></figure>`;
+document.querySelectorAll('#forms .ui-segment').forEach((g) => oneOf(g, () => g.querySelector('.is-focus')?.classList.remove('is-focus')));
 document.addEventListener('ui:state', () => {
-  if (ui.state === 'month') { scale.set('month'); view = 'month'; span = SPAN.month; from = moment - (moment - T0) / DAY * span; render(); }
-  if (ui.state === 'nothing-in-it') filter.pick('flood');
-  if (ui.state === 'slow') { slow = 2500; scale.pick('week'); }
-  if (ui.state === 'failed') { failNext = true; scale.pick('month'); }
+  if (ui.state === 'loading') { slow = 2500; period.pick('month'); } if (ui.state === 'error') { fail = true; period.pick('month'); } if (ui.state === 'empty') { empty = true; period.set('day'); draw('day'); }
 });
 </script>
 </body>

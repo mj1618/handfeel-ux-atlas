@@ -113,7 +113,7 @@ One column with the group text above its rows. The save message shrinks to its i
 - Ticks with select all (`checkboxes-switches/ticks-with-select-all`): A parent tick shows none, some or all, takes everything in one press, and gives back your own picks on the next. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/ticks-with-select-all.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/ticks-with-select-all.jpg)
 - Switch that opens its settings (`checkboxes-switches/switch-opens-its-settings`): Turning it on works at once with sensible answers and unfolds them to adjust. Turning it off keeps them for next time. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/switch-opens-its-settings.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/switch-opens-its-settings.jpg)
 - On for a while (`checkboxes-switches/on-for-a-while`): Switching on asks until when, so it goes back by itself and nobody has to remember it. [Page](https://mj1618.github.io/handfeel/index/types/checkboxes-switches.md), [demo](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/on-for-a-while.html), [picture](https://mj1618.github.io/handfeel/web/inputs/checkboxes-switches/previews/on-for-a-while.jpg)
-- Toggle button group (`segmented-controls/many-on-at-once`): Each part is its own switch, so choices add up instead of replacing one another. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
+- Multi-select toggle group (`segmented-controls/many-on-at-once`): Each button turns on or off by itself, so several can be on together. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/many-on-at-once.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/many-on-at-once.jpg)
 - saving-changes/saves-itself (not in the index yet)
 - saving-changes/bar-when-changed (not in the index yet)
 
@@ -503,7 +503,7 @@ Not separate options. Vary these yourself.
 - Validation and errors (`form-validation`): Find out what is wrong, where, and how to put it right, without losing anything typed. [Page](https://mj1618.github.io/handfeel/index/types/form-validation.md)
 - Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md)
 - multi-selects (not in the index yet)
-- Segmented controls and toggles (`segmented-controls`): Flip one view between a few close alternatives, or switch several view options on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
+- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
 - bulk-actions (not in the index yet)
 - form-layouts (not in the index yet)
 

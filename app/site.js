@@ -177,7 +177,7 @@ addEventListener('popstate', (e) => {
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a');
   if (!a || a.target || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-  if (a.origin !== location.origin || a.pathname !== new URL('./', document.baseURI).pathname) return;
+  if (a.origin !== location.origin || a.pathname !== new URL('web.html', document.baseURI).pathname) return;
   if (a.classList.contains('skip')) return;
   e.preventDefault();
   if (drawer.open) drawer.close();

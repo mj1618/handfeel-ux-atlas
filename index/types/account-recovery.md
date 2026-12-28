@@ -494,7 +494,7 @@ Not separate options. Vary these yourself.
 ## Goes with
 
 - sign-in (not in the index yet)
-- Sign-up and joining (`sign-up`): Get an account and reach the first useful thing, with as little asking as possible. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
+- Sign-up and joining (`sign-up`): Let someone create an account and start using the product quickly. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md)
 - Second factor and extra checks (`extra-checks`): Prove it is really you, with something besides a password. [Page](https://mj1618.github.io/handfeel/index/types/extra-checks.md)
 - profile-security (not in the index yet)
 - saving-changes (not in the index yet)

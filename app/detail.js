@@ -2,6 +2,7 @@
 import { buildFrame } from './frames.js';
 import { deviceGlyph, icon } from './icons.js';
 import { RAW, REPO } from './data.js';
+import { agentPrompt } from './prompt.js';
 import { esc, byUse, usedBy, safeUrl, toast, copyText as copy } from './util.js';
 
 /** Six threads, one per quality, longer is better. */
@@ -21,7 +22,7 @@ const webLinks = async (id) => {
 };
 
 export function createDetail({ dialog, data, themes, list: siblings, go, close }) {
-  let item = null, frame = null, iframe = null, fitMode = true, stage = null, token = 0;
+  let item = null, as = null, frame = null, iframe = null, fitMode = true, stage = null, token = 0;
   const post = (msg) => iframe?.contentWindow?.postMessage(msg, location.origin === 'null' ? '*' : location.origin);
   const send = (control, value, phase) => post({ type: 'hf:input', control, value, ...(phase && { phase }) });
 
@@ -109,6 +110,34 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     ].filter((l) => l !== false && l != null && l !== undefined).join('\n');
   }
 
+  /** An option of a web type. The longer notes are in a file per type, so they arrive a moment later. */
+  const notes = new Map();
+  const loadNotes = (id) => { if (!notes.has(id)) notes.set(id, fetch(`index/types/${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => { notes.delete(id); return null; })); return notes.get(id); };
+  function webHtml(c) {
+    const others = data.items.filter((x) => x.web === c.web && x !== c);
+    return `<p class="d-kind"><span><a href="web.html?type=${c.web.id}">${esc(c.web.name)}, ${c.nth} of ${c.of}</a></span>${c.tested ? '' : '<span>Not tested yet</span>'}</p>
+      <h2 id="d-name" tabindex="-1">${esc(c.name)}</h2>
+      <p class="d-sum">${esc(c.summary)}</p>
+      <div class="pair use"><div><h4>Good for</h4><p>${esc(c.option.bestFor ?? '')}</p></div><div><h4>Not so good when</h4><p data-note="avoid"></p></div></div>
+      <div class="pair use" data-note="trade" hidden></div>
+      ${others.length ? `<section><h3>Other ways to do it</h3><p class="related">${others.map((o) => `<a href="?c=${o.id}" data-c="1">${esc(o.name)}</a>`).join('')}</p><p class="d-all"><a class="btn" href="web.html?type=${c.web.id}">Compare all ${c.of}</a></p></section>` : ''}
+      <div data-note="more"></div>
+      ${c.option.seenIn?.length ? `<p class="fine">Seen in ${c.option.seenIn.map(esc).join(', ')}</p>` : ''}`;
+  }
+  function fillNotes(c, full) {
+    const v = full?.variants?.find((x) => x.id === c.option.id); if (!v) return;
+    const at = (k) => dialog.querySelector(`[data-note=${k}]`), { gains = [], costs = [] } = v.tradeoffs ?? {};
+    at('avoid').textContent = v.avoidWhen ?? '';
+    if (gains.length || costs.length) { at('trade').innerHTML = `<div><h4>You gain</h4>${list(gains)}</div><div><h4>It costs</h4>${list(costs)}</div>`; at('trade').hidden = false; }
+    at('more').innerHTML = section('How it behaves', Object.entries(v.spec ?? {}).map(([k, x]) => `<h4>${esc(k.replace(/([A-Z])/g, ' $1').replace(/^./, (l) => l.toUpperCase()))}</h4>${Array.isArray(x) ? list(x.map((y) => (typeof y === 'string' ? y : Object.values(y).join(': ')))) : para(typeof x === 'string' ? x : JSON.stringify(x))}`).join(''));
+  }
+  const VIEWS = [['desktop', 1200], ['tablet', 768], ['phone', 390]];
+  function look(k) { // the same demo on another device
+    const w = VIEWS.find((v) => v[0] === k)[1], h = k === 'desktop' ? item.viewport.h : data.devices[k].viewport[k === 'phone' ? 'h' : 'w'];
+    as = { ...item, cropped: false, viewport: { w, h } };
+    frame = buildFrame(as, data.devices[k]); stage.replaceChildren(frame.el);
+  }
+
   /** The colour picker and toast visit this dialog. Send them home before its contents are replaced. */
   function evacuate() {
     const t = document.getElementById('toast');
@@ -125,7 +154,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     const c = item, device = data.devices[c.form], mine = ++token;
     let run = siblings(); if (!run.includes(c)) run = [...data.items].sort((a, b) => byUse(a, b) || a.mix - b.mix);
     const at = run.indexOf(c), prev = run[at - 1], after = run[at + 1];
-    const hw = hardwareHtml(c), narrow = c.viewport.w / c.viewport.h < 1.12;
+    const hw = hardwareHtml(c), narrow = !c.web && c.viewport.w / c.viewport.h < 1.12;
     dialog.dataset.shape = narrow ? 'narrow' : c.viewport.w >= 1000 && !hw ? 'screen' : 'wide'; // a whole desktop screen gets the most room
     dialog.style.setProperty('--ar', c.viewport.w / c.viewport.h);
     dialog.innerHTML = `<span class="vh" tabindex="0" data-edge="start"></span>
@@ -141,6 +170,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
           <div class="d-stage ${c.origin === 'original' ? 'twill' : 'plain'}"></div>
           ${hw ? `<div class="d-hw">${hw}</div>` : ''}
           <div class="d-tools">
+            ${c.web ? `<fieldset class="d-views"><legend class="vh">Show it on</legend>${VIEWS.map(([k], i) => `<label><input class="vh" type="radio" name="d-view" value="${k}"${i ? '' : ' checked'}><span>${data.label('formFactors', k)}</span></label>`).join('')}</fieldset>` : ''}
             <button type="button" class="link" data-scale></button>
             <button type="button" class="link" data-reload>${icon('reload')}Start over</button>
             <a class="link" href="${esc(c.demo ?? '')}?theme=${themes.key}" target="_blank" rel="noopener" data-alone>${icon('out')}Open alone</a>
@@ -148,7 +178,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
             <span class="d-hint" role="status"></span>
           </div>
         </div>
-        <div class="d-info"><div class="d-read">
+        <div class="d-info"><div class="d-read">${c.web ? webHtml(c) : `
           <p class="d-kind">${c.formFactors.map((f) => `<span>${deviceGlyph(f)}${data.label('formFactors', f)}</span>`).join('')}<span>${c.origin === 'original' ? 'Original' : 'Sourced'}</span>${usedBy(c) ? `<span>${usedBy(c)}</span>` : ''}</p>
           <h2 id="d-name" tabindex="-1">${esc(c.name)}</h2>
           <p class="d-sum">${esc(c.summary)}</p>
@@ -162,18 +192,18 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
           ${section('Building it natively', para(c.portingNotes))}
           ${section('Filed under', `<p class="tags">${[...(c.level ? [data.label('levels', c.level)] : []), data.label('categories', c.category), ...c.domains.map((d) => data.label('domains', d)), ...c.styles.map((s) => data.label('styles', s)), ...c.interactions.map((s) => data.label('interactions', s)), ...c.tags].map((t) => `<span>${esc(t)}</span>`).join('')}</p>${c.aka.length ? `<p>Also called ${c.aka.map(esc).join(', ')}.</p>` : ''}`)}
           <section id="d-web" hidden></section>
-          ${(c.related ?? []).some((id) => data.byId.has(id)) ? `<section><h3>Related</h3><p class="related">${c.related.filter((id) => data.byId.has(id)).map((id) => { const o = data.byId.get(id); return `<a href="?c=${id}" data-c="1">${deviceGlyph(o.form)}${esc(o.name)}</a>`; }).join('')}</p></section>` : ''}
+          ${(c.related ?? []).some((id) => data.byId.has(id)) ? `<section><h3>Related</h3><p class="related">${c.related.filter((id) => data.byId.has(id)).map((id) => { const o = data.byId.get(id); return `<a href="?c=${id}" data-c="1">${deviceGlyph(o.form)}${esc(o.name)}</a>`; }).join('')}</p></section>` : ''}`}
         </div>
           <div class="d-take">
-            <button type="button" class="btn primary" data-copy="prompt">${icon('copy')}Copy prompt for my agent</button>
-            <button type="button" class="btn" data-copy="path" title="${esc(c.path)}">Copy path</button>
+            <button type="button" class="btn primary" data-copy="prompt">${icon('copy')}Copy ${c.web ? '' : 'prompt '}for my agent</button>
+            ${c.web ? '' : `<button type="button" class="btn" data-copy="path" title="${esc(c.path)}">Copy path</button>`}
           </div></div>
       </div><span class="vh" tabindex="0" data-edge="end"></span>`;
     themes.mirror(dialog.querySelector('.dye'));
 
     stage = dialog.querySelector('.d-stage');
-    frame = buildFrame(c, device);
-    stage.append(frame.el);
+    as = c;
+    if (c.web) look('desktop'); else { frame = buildFrame(c, device); stage.append(frame.el); }
     if (c.demo) mount(); else frame.inner.innerHTML = '<p class="nodemo">This demo is not built yet.</p>';
     if (!dialog.open) { dialog.showModal(); document.documentElement.classList.add('locked'); }
     watch.disconnect(); watch.observe(stage);
@@ -183,9 +213,10 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     dialog.querySelector('.d-scroll').scrollTop = 0; // showModal() may have scrolled to whatever it focused first
     document.title = `${c.name} | Handfeel`;
 
+    if (c.web) { loadNotes(c.web.id).then((full) => { if (mine === token) fillNotes(c, full); }); return; }
     webLinks(c.id).then((links) => {
       const box = dialog.querySelector('#d-web'); if (mine !== token || !box || !links.length) return;
-      box.innerHTML = `<h3>In the web index</h3><p class="related">${links.map(({ t, v }) => `<a href="./?type=${t.id}#${v.id}">${esc(t.name)}: ${esc(v.name)}</a>`).join('')}</p>`; box.hidden = false;
+      box.innerHTML = `<h3>In the web index</h3><p class="related">${links.map(({ t, v }) => `<a href="?c=${t.id}/${v.id}" data-c="1">${esc(t.name)}: ${esc(v.name)}</a>`).join('')}</p>`; box.hidden = false;
     });
     if (c.reviewFile) fetch(c.reviewFile).then((r) => (r.ok ? r.json() : null)).then((full) => {
       if (full && mine === token) {
@@ -199,7 +230,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     iframe?.remove();
     iframe = document.createElement('iframe');
     iframe.title = `${item.name}, working demo`;
-    iframe.width = item.viewport.w; iframe.height = item.viewport.h;
+    iframe.width = as.viewport.w; iframe.height = as.viewport.h;
     iframe.src = `${item.demo}?theme=${themes.key}`;
     const self = iframe;
     iframe.addEventListener('load', () => {
@@ -219,7 +250,7 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     if (!stage || !dialog.open) return;
     const cs = getComputedStyle(stage), w = stage.clientWidth - parseFloat(cs.paddingLeft) * 2, h = stage.clientHeight - parseFloat(cs.paddingTop) * 2;
     if (w <= 0) return;
-    const { w: vw, h: vh } = item.viewport, small = Math.max(vw, vh) <= 520;
+    const { w: vw, h: vh } = as.viewport, small = Math.max(vw, vh) <= 520;
     frame.fit(fitMode ? w : 1e5, fitMode ? h : 1e5, fitMode && small ? 1.75 : 1);
     stage.classList.toggle('actual', !fitMode);
     const pct = Math.round(frame.scale * 100), b = dialog.querySelector('[data-scale]');
@@ -240,10 +271,11 @@ export function createDetail({ dialog, data, themes, list: siblings, go, close }
     else if ('scale' in t.dataset) { fitMode = !fitMode; fit(); }
     else if ('reload' in t.dataset) mount();
     else if (t.dataset.copy === 'path') copy(item.path, 'Path copied');
-    else if (t.dataset.copy === 'prompt') copy(prompt(item), 'Prompt copied. Paste it to your agent.');
+    else if (t.dataset.copy === 'prompt') copy(item.web ? agentPrompt(item.web, item.option) : prompt(item), 'Copied. Paste it to your agent.');
     else if (t.dataset.say) send('voice', t.dataset.say);
     else if (t.dataset.control && e.detail === 0) send(t.dataset.control, t.dataset.value); // pressed with a keyboard
   });
+  dialog.addEventListener('change', (e) => { if (e.target.name === 'd-view') { look(e.target.value); mount(); fit(); } });
   dialog.addEventListener('submit', (e) => {
     if (!e.target.matches('.voice')) return;
     e.preventDefault();

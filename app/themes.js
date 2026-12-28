@@ -2,7 +2,7 @@
 import { icon } from './icons.js';
 
 const root = document.documentElement;
-const STORE = 'handfeel:theme';
+const STORE = 'handfeel:colour'; // written only when somebody picks one. The older "handfeel:theme" could hold a dark one nobody chose
 
 export function createThemes({ themes, button, popover, onChange }) {
   const keys = themes.map((t) => t.key);

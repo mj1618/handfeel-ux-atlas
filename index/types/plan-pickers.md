@@ -547,7 +547,7 @@ The line stands upright with the text to its right. Form below it in one column.
 
 **Also consider**
 
-- One short form (`sign-up/one-short-form`): Email and password, one press, and you are inside. Everything else is asked when it is used. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/one-short-form.jpg)
+- Single-page sign-up (`sign-up/one-short-form`): Email, password and one button. Everything else is asked later. [Page](https://mj1618.github.io/handfeel/index/types/sign-up.md), [demo](https://mj1618.github.io/handfeel/web/auth/sign-up/one-short-form.html), [picture](https://mj1618.github.io/handfeel/web/auth/sign-up/previews/one-short-form.jpg)
 - billing-pages/next-charge-on-top (not in the index yet)
 - Pricing cards (`plan-pickers/three-cards`): Two to four plans side by side, each with price, limits and a button. [Page](https://mj1618.github.io/handfeel/index/types/plan-pickers.md), [demo](https://mj1618.github.io/handfeel/web/billing/plan-pickers/three-cards.html), [picture](https://mj1618.github.io/handfeel/web/billing/plan-pickers/previews/three-cards.jpg)
 

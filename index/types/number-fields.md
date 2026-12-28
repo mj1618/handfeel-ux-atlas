@@ -522,7 +522,7 @@ Each half of the switch is 44 px wide. The decimal keypad has no $ or %, so the 
 
 - Currency input (`number-fields/typed-money`): Type or paste an amount any way; it is formatted as money when you leave. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/typed-money.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/typed-money.jpg)
 - Preset amounts (`number-fields/common-amounts`): A few ready amounts to press, and Other to type your own. [Page](https://mj1618.github.io/handfeel/index/types/number-fields.md), [demo](https://mj1618.github.io/handfeel/web/inputs/number-fields/common-amounts.html), [picture](https://mj1618.github.io/handfeel/web/inputs/number-fields/previews/common-amounts.jpg)
-- Presets with a custom value (`segmented-controls/with-own-value`): The usual values are one press away, and the last part turns into a field for any other. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/with-own-value.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/with-own-value.jpg)
+- Preset values with custom option (`segmented-controls/with-own-value`): Usual values are one click; “Custom” turns into a field for any other. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md), [demo](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/with-own-value.html), [picture](https://mj1618.github.io/handfeel/web/foundations-elements/segmented-controls/previews/with-own-value.jpg)
 
 ### 7. Range slider with histogram (`number-fields/range-over-stock`)
 
@@ -730,7 +730,7 @@ Not separate options. Vary these yourself.
 - Repeating rows and line items (`line-items`): Let someone add several lines to a quote, invoice or order, with correct totals. [Page](https://mj1618.github.io/handfeel/index/types/line-items.md)
 - table-filters (not in the index yet)
 - Radio groups and choice cards (`choice-lists`): Choose one of a few options with everything needed to decide in view. [Page](https://mj1618.github.io/handfeel/index/types/choice-lists.md)
-- Segmented controls and toggles (`segmented-controls`): Flip one view between a few close alternatives, or switch several view options on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
+- Segmented controls and toggles (`segmented-controls`): Switch between a few close choices, or turn several on and off. [Page](https://mj1618.github.io/handfeel/index/types/segmented-controls.md)
 
 ## Sources
 

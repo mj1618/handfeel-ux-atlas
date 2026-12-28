@@ -1,6 +1,7 @@
 // The page for one type: every option at a glance, how to choose, the comparison, then each option in full.
 import { createStage, widthButtons } from './stage.js';
-import { loadDetails, loadSpecialist, tested, toUrl, SITE } from './webdata.js';
+import { loadDetails, loadSpecialist, tested, toUrl } from './webdata.js';
+import { agentPrompt } from './prompt.js';
 import { deviceIcon, icon } from './icons.js';
 import { esc, safeUrl, copyText, usedBy } from './util.js';
 
@@ -10,18 +11,6 @@ const words = (key) => key.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase
 const fold = (title, body, open) => (body ? `<details class="fold"${open ? ' open' : ''}><summary>${title}</summary><div>${body}</div></details>` : '');
 // Enough columns to see every option without scrolling, never so many that a picture says nothing.
 const columns = (n) => (n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : 5);
-
-/** What gets pasted to an agent. The page it points to has every option, when to use each, and exact behaviour. */
-export function agentPrompt(t, v) {
-  return [
-    v ? `Build this in my project: ${t.name}, done the "${v.name}" way.` : `I need this in my project: ${t.name}.`,
-    '', `Read this first. It is one page with every way to do it, when each is right, and how each behaves:`, `${SITE}/index/types/${t.id}.md`, '',
-    v ? `The option I want is "${v.id}": ${v.idea}` : 'Pick the option that suits my case with its "how to choose" lines. Tell me which one and why, in a sentence or two, before you build.',
-    '', 'Rebuild the experience in my own stack, with my components and design tokens. Do not copy the demo code.',
-    'Keep the flow, the order of information, every state, the keyboard and focus behaviour, and what it does on a phone.',
-    v ? `To see it working: ${SITE}/${toUrl({ type: t.id, option: v.id }).slice(2)}` : '',
-  ].join('\n').trim();
-}
 
 export function createTypePage({ main, kit, type: t, thumbs, theme, onSpy, onCompare }) {
   const small = innerWidth < 640, phoneFirst = small && t.variants.some((v) => v.width === 'full');

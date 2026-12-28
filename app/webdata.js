@@ -1,7 +1,6 @@
 import { byUse } from './util.js';
 
 // The web index's data: loading, links in both directions, search, and the address bar. No DOM in here.
-export const SITE = 'https://mj1618.github.io/handfeel';
 const ok = (res) => { if (!res.ok) throw new Error(`${res.url}: ${res.status}`); return res; };
 const get = (url) => fetch(url).then(ok).then((r) => r.json());
 const titled = (key) => key.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
@@ -136,5 +135,5 @@ export function toUrl(s) {
   const p = s.type ? [`type=${s.type}`, s.compare?.length === 2 && `compare=${s.compare}`]
     : [s.section && `section=${s.section}`, s.app && `app=${s.app}`, s.screen && `screen=${s.screen}`, s.q && `q=${encodeURIComponent(s.q)}`];
   const query = p.filter(Boolean).join('&');
-  return `./${query ? `?${query}` : ''}${s.type && s.option ? `#${s.option}` : ''}`;
+  return `${s.type || s.app || s.screen || s.q ? 'web.html' : './'}${query ? `?${query}` : ''}${s.type && s.option ? `#${s.option}` : ''}`;
 }
