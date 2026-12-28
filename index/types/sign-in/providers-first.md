@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Consumer products, trials and communities, where joining has to cost nothing.
 - Avoid when: Workplaces that forbid it, or people without one of these accounts.
 - Gains: Joining and signing in are the same press; The address arrives already proven; No password with you
-- Costs: On a new device nothing shows which one they used, so a wrong press or a second account is likely; Another company can close the door, or be down; Some do not want the connection, so an email way must stay
+- Costs: On a new device nothing shows which one they used, so a wrong press is likely; Signing out here does not sign out there, which matters on a shared computer; Another company can close the door, or be down; Some do not want the connection, so an email way must stay
 - Seen in: Slack, Ready-made login blocks, usually above or below an email form
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/providers-first.html (add `?state=last-used`, `?state=refused`, `?state=join`, `?state=other-way`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/providers-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/providers-first-phone.jpg)
@@ -43,6 +43,8 @@ Rebuild it with the product's own components.
 - If a provider does not answer, only its own message says so, and the other ways stay in place.
 - It opens in the same tab. A pop-up window is blocked too often.
 - Back in the browser, also from the provider page, returns to the buttons.
+- Signing out here leaves people signed in at the provider. Its page therefore names the account and has Use another account, for the next person at this computer.
+- When a provider is linked to nobody, All ways to sign in leads back to the buttons.
 
 ## States
 
@@ -51,7 +53,7 @@ Rebuild it with the product's own components.
 - refused: message with what was pressed and what that means, in grey, not red
 - not answering: message naming the provider
 - join: the address, a password, two other ways out
-- other-way: the last used account first, a new account second
+- other-way: the last used account first, a new account second, all ways to sign in third
 - email: one field, and a link comes
 
 ## Keyboard
@@ -90,9 +92,9 @@ The same buttons over the full width. The provider often has its app on the phon
 
 ## Tested by agents, not by people
 
-- Feel: Two presses when you know your button. On a new device you have to remember which it was.
-- Reached 8 of 8 goals, 3.3 presses on average, ease 5 of 7
-- Easy: Nothing is typed; A cancelled trip is explained calmly; It stops before making an empty second account
-- Hard: On a new device no button is marked, so the first press is a guess; A cancelled trip costs four presses in all
+- Feel: Two presses when you know your button. When you do not, it stops you before you make an empty second account.
+- Reached 8 of 8 goals, 4 presses on average, ease 5.3 of 7
+- Easy: Nothing is typed; The last used button is marked and has the focus; A provider that is down says so and leaves the other ways in place
+- Hard: On a new device the first press is a guess; The provider stays signed in after signing out here, so a colleague has to change account there
 - Still open: The mark for the last used account cannot help on a new device.
 - Verdict: ship-with-caveats

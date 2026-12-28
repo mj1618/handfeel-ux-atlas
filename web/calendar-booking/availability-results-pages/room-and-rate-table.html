@@ -104,6 +104,7 @@ body { background: var(--surface); }
   .filters .is-end { margin-left: 0; }
   .wait { flex-wrap: wrap; }
 }
+#more-f fieldset + fieldset { margin-top: var(--sp-4); }
 
 /* this layout */
 .rates { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
@@ -131,7 +132,7 @@ body { background: var(--surface); }
 .fare__n { display: none; }
 .no { display: block; padding: var(--sp-2) var(--sp-3); color: var(--text-muted); }
 .pick { position: sticky; bottom: 0; z-index: 5; margin: 0 calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); background: var(--surface-float); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow); }
-.pick .ui-alert { margin-bottom: var(--sp-3); }
+.pick .ui-alert { margin-bottom: var(--sp-3); } .pick .sum:empty { display: none; } #note { outline: none; }
 .pick .sum__p { text-align: right; }
 .pick .sum__w { flex: 1; min-width: 0; } .pick .sum__w b, .pick .sum__w small { display: block; } .pick .sum__w small { color: var(--text-muted); font-size: var(--fs-13); }
 .pick .sum__p b { display: block; font-size: var(--fs-20); line-height: var(--lh-20); font-variant-numeric: tabular-nums; } .pick .sum__p small { color: var(--text-muted); font-size: var(--fs-13); }
@@ -153,7 +154,7 @@ body { background: var(--surface); }
 }
 .rates thead th:first-child { padding-left: 0; }
 #f-bag { display: none; }
-@media (max-width: 859px) { .rates tbody td { display: grid; } }
+@media (max-width: 859px) { .rates tbody td { display: grid; } .search.is-rooms.is-open > .ui-field:nth-of-type(1) { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -198,7 +199,7 @@ body { background: var(--surface); }
     <div id="body">
 <div class="ui-accordion whats"><details><summary>What each fare includes</summary><dl id="whats"></dl></details></div>
       <table class="rates" aria-labelledby="h1"><colgroup><col><col><col><col></colgroup><thead id="head"></thead><tbody id="cells"></tbody></table>
-      <div class="pick" id="pick" role="region" aria-label="Your choice" hidden><div id="note"></div><div class="sum"></div></div>
+      <div class="pick" id="pick" role="region" aria-label="Your choice" hidden><div id="note" tabindex="-1"></div><div class="sum"></div></div>
     </div>
   </div>
   <section id="done" class="done" hidden aria-label="Your flight"></section>
@@ -379,6 +380,7 @@ function start() {
     S.waiting.add('S'); $('#wait').innerHTML = '<span class="ui-spinner" role="img" aria-label="Loading"></span><span>2 of 3 airlines have answered. Waiting for Southline.</span>';
     setTimeout(() => { const w = $('#wait'); const late = flights(S.date).filter((f) => f.air === 'S'); w.innerHTML = `<i data-ui-icon="check-circle"></i><span>Southline has answered with ${plural(late.length, 'flight')}, from ${cash(Math.min(...late.map((f) => f.price.basic)) * S.pax)}.</span><button class="ui-btn ui-btn--sm" type="button" id="show-late">Show them</button>`; $('#show-late').onclick = () => { S.waiting.clear(); refresh(); $('#h1').focus({ preventScroll: true }); ui.say(plural(shown().length, 'flight')); }; }, 6000);
   }
+  byId('flight').addEventListener('close', () => setTimeout(() => { if ($('#done').hidden && (document.activeElement === document.body || !document.activeElement)) ($(`[data-no="${open?.f.no}"]`) ?? $('#h1')).focus({ preventScroll: true }); }, 30));
   const d = $('#date'); if (d) d.dataset.value = S.date;
   wire(); if (typeof init === 'function') init(); refresh();
   if (ui.state === 'price-changed') { const f = flights(DAY).find((x) => x.no === 'SL 1411'); f.asked = true; const was = f.price.basic * S.pax; for (const k in f.price) f.price[k] += 22; refresh(); changed(f, alertHtml('warn', 'The price went up while you were choosing', `It was ${cash(was)}. It is now ${cash(f.price.basic * S.pax)} for ${people()}.`)); }
@@ -428,7 +430,7 @@ function drawPick(note = '') {
   const go = byId('go2'); if (!go) { sel = null; return; }
   go.onclick = async () => {
     if (rooms) return holdRoom(go, what, price);
-    const f = flights(S.date).find((x) => x.no === sel.row); hold(f, sel.id, go, (...a) => { refresh(); const keep = f.left[id] >= S.pax; if (!keep) sel = { row: f.no, id }; drawPick(alertHtml(...a)); byId('go2')?.focus(); });
+    const f = flights(S.date).find((x) => x.no === sel.row); hold(f, sel.id, go, (...a) => { refresh(); const keep = f.left[id] >= S.pax; if (!keep) sel = { row: f.no, id }; drawPick(alertHtml(...a)); (byId('go2') ?? byId('note')).focus({ preventScroll: true }); });
   };
 }
 async function holdRoom(go, what, price) {
@@ -445,7 +447,7 @@ function init() {
   if (ui.state === 'chosen') sel = { row: 'SL 1411', id: 'standard' };
   if (rooms) {
     if (ui.state === 'too-small') S.pax = 4;
-    $('.filters').remove(); $$('.top nav a').forEach((a) => (a.textContent === 'Hotels' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    $('.filters').remove(); $('#search').classList.add('is-rooms'); $$('.top nav a').forEach((a) => (a.textContent === 'Hotels' ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     $('[for=pax]').textContent = 'Guests'; $('#pax').innerHTML = [1, 2, 3, 4, 5].map((n) => `<option${n === S.pax ? ' selected' : ''}>${n}</option>`).join('');
     $('#from').closest('.ui-field').remove(); $('.swap').remove(); $('#to').closest('.ui-field').innerHTML = '<label class="ui-label" for="where">Hotel</label><input class="ui-input" id="where" value="Harbour Street Hotel, Hobart" readonly>';
     $('#date').closest('.ui-field').innerHTML = '<label class="ui-label" for="stay">Nights</label><input class="ui-input" id="stay" value="18 to 20 Feb 2027" readonly>'; $('#search').style.gridTemplateColumns = innerWidth < 860 ? '' : '2fr 1fr 1fr'; $('.search__go').textContent = 'Show rooms'; $('.whats summary').textContent = 'What each rate includes';

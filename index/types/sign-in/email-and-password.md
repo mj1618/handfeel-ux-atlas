@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Products where most people have a password and one kind of account.
 - Avoid when: Company or provider accounts are common: people type a password they do not have. Ask for the email first.
 - Gains: The fastest for anyone with a password manager; Needs no explanation; Works without mail, phone or another site
-- Costs: Forgotten passwords are your most common support question; You have to store and guard passwords; Does not say when somebody joined another way
+- Costs: Forgotten passwords are your most common support question; You have to store and guard passwords; Does not say when somebody joined another way, so they guess at a password they never had
 - Seen in: Most ready-made login blocks, such as those of shadcn/ui, GOV.UK guidance for public services
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/email-and-password.html (add `?state=wrong`, `?state=locked`, `?state=working`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/email-and-password.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/email-and-password-phone.jpg)
@@ -42,12 +42,13 @@ Rebuild it with the product's own components.
 - The Sign in button is never disabled for missing input; pressing it puts the cursor in the first field that needs something.
 - The message for a wrong password is the same whether or not the address has an account. So is the page after asking for a link, but only an address with an account gets a mail.
 - The line under the password keeps its height, so a one-line error does not move the button.
-- From the third wrong try it says how many are left. After the fifth, passwords pause for one minute: the field is off, the button counts down, and the email link becomes the main button and gets the focus.
-- After the pause everything comes back by itself, and the count starts again.
+- The first wrong answer says only that the two do not match. From the second it says how many tries are left. After the fifth, that address pauses for one minute: the field is off, the button counts down, and the email link becomes the main button and gets the focus.
+- The pause belongs to the address. Going back does not end it, another address can sign in at once, and typing the paused one again shows it again. After the minute the count starts afresh.
 - No answer for 4 seconds: "Still trying. The connection looks slow." with Stop.
 - Spaces around the address are cut and capitals do not matter. Spaces in the password count.
 - Keep me signed in is ticked at first; the choice is kept after an error.
 - Back in the browser returns from Forgot password? or Check your mail to the form, with the address kept.
+- After signing out the address stays and the cursor is in Password. Whenever a remembered address gets the cursor it is selected, so typing puts another one in its place.
 
 ## States
 
@@ -98,8 +99,8 @@ One column over the whole width, without the card. Fields and buttons are 44 px 
 
 ## Tested by agents, not by people
 
-- Feel: No surprises. One Enter when both fields are filled in, and an error costs only the password.
-- Reached 8 of 8 goals, 2 presses on average, ease 6 of 7
-- Easy: Both fields on one page, one Enter; The address stays after an error and the cursor is already in the empty password; After five wrong tries the emailed link becomes the main button
-- Hard: Nothing tells a person who joined through another account that they have no password here
+- Feel: The one nobody has to think about. Mistakes cost only the password, and the way out by email is always in sight.
+- Reached 8 of 8 goals, 4.8 presses on average, ease 5.8 of 7
+- Easy: Both fields on one page, one Enter; After signing out, a colleague types over the old address; The pause counts down, belongs to one address, and the email link takes over as main button
+- Hard: Somebody who joined through another account guesses at a password that does not exist, up to five times
 - Verdict: ship

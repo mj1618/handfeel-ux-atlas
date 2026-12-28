@@ -4,12 +4,12 @@
 Each line has its name and value at its end; press one to turn the others grey.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Two to six named things in one unit: channels, shops, products, teams, plans.
 - Avoid when: There are more than six that matter equally, or one is ten times the rest: use small multiples.
 - Gains: No looking back and forth to a legend; Names, values and order in one place; One line can be followed without losing the others
-- Costs: The names take a fifth of the width; Lines that lie close together need the press to be told apart; Small series look flat next to a large one
+- Costs: The names take a fifth of the width; Lines that lie close together need the press to be told apart; Small series look flat next to a large one; The sum of all lines is only written, not drawn
 - Seen in: Datawrapper, Grafana
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/several-named-lines.html (add `?state=point-read`, `?state=one-in-focus`, `?state=too-many`, `?state=table`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/several-named-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/several-named-lines-phone.jpg)
@@ -18,7 +18,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Title with the finding, a grey line with unit and period, Chart or Table at the right
 2. Split by menu (Channel, Product type). When there are more things than names: Choose lines
-3. At the right of that row: which month the values belong to
+3. At the right of that row: which month the values belong to, and what all lines add up to in it
 4. Plot, 360 px high, with one line per thing
 5. To the right of the plot, 160 px: the names as buttons, each with a coloured dot and its value, at the height where the line ends. A thin lead joins name and line when the name had to move
 
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - A line that is out is drawn last and thicker, so it lies on top
 - One scale for all. It does not change when a line is brought out
 - Values without a pointer are those of the latest month, marked so far when it is not over
-- Chart and Table are a two-way switch. The table has the same height as the chart and scrolls inside, so nothing below moves. It has one column per thing
+- Chart and Table are a two-way switch. Up to about 13 rows the table shows all of them. A longer one scrolls, and its lower edge cuts through a row, so nobody takes the last visible row for the last one. It has a Total column first, then one column per thing
 
 ## States
 
@@ -63,8 +63,9 @@ The names stay beside the plot in a 126 px column, 46 px high each and in two li
 ## Accessibility
 
 - Names are toggle buttons in a list
-- The chart reads the month and then every named line, highest first, or only the one brought out
+- The chart reads the month and then every named line, highest first, then the sum, or only the one brought out
 - Because each name stands at its line, colour is never the only link
+- The name buttons are updated, never replaced, so Tab goes from the chart to the first name and a press keeps its focus
 
 ## Wording
 
@@ -85,3 +86,12 @@ The names stay beside the plot in a 126 px column, 46 px high each and in two li
 - [Small multiples](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/small-multiples.md): One small chart for each thing, in a grid; pointing at one reads the same week in all.
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+
+## Tested by agents, not by people
+
+- Feel: No legend to look up. Names turn into a readout while you point, and nothing covers the lines.
+- Reached 6 of 10 goals, 1 presses on average, ease 4.1 of 7
+- Easy: A press on a name turns the rest grey; Two lines on the same height still have separate names
+- Hard: Marketplaces and Fitzroy shop lie on top of each other until one is pressed; Phone orders looks flat beside the online store; Names keep the order of the last month, so in July $20,500 stands above $23,482
+- Still open: The link to the small charts only shows a message in the demo
+- Verdict: ship

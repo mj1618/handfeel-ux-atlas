@@ -23,7 +23,9 @@ jobs:
       - run: node scripts/check-themes.mjs
       #: links to things that do not exist, and half-written folders, fail here and nowhere else.
       - run: node scripts/check.mjs --static
-      - run: node scripts/build-index.mjs --check
+      #: pull requests leave the generated index out, it is rebuilt after the merge
+      - if: github.event_name != 'pull_request'
+        run: node scripts/build-index.mjs --check
 
   browser:
     name: browser ${{ matrix.shard }}/${{ strategy.job-total }}

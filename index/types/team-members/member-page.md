@@ -4,7 +4,7 @@
 Open one person, set what they may do in each location, then save.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Shops, clinics, agencies and accountants, where a person works in some places or for some clients only.
 - Avoid when: Everybody has the same access everywhere: a role in a table row is enough.
@@ -16,7 +16,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Anatomy
 
-1. Left: search, and the list of people with a line that sums up their access
+1. Left: search, and the list of people with a line that names where each can change things, or "Viewer everywhere"
 2. Right, head: picture, name, job, email, and a menu with password reset, suspend, remove
 3. "Access by location": a first row for everywhere, one row for each location with a line on what happens there, and one for locations added later. Each has a list: No access, Viewer, Member, Admin
 4. "Copy from" beside that heading
@@ -41,7 +41,9 @@ Rebuild it with the product's own components. Not tested yet.
 - Owners are shown with everything locked, and why
 - Rights that only an owner may give stay visible, switched off, with "Only owners"
 - Sign out everywhere, suspend and password reset work at once and are not part of Save
-- Remove asks first and can be undone for 30 days
+- Remove asks first, says that open orders and customers stay in the name, and can be undone for 30 days
+- After a removal nobody is chosen. The page says who was removed and offers to bring the person back
+- Extra rights stay ticked for somebody who only looks, with a line that they count once the person is a member somewhere
 
 ## States
 
@@ -54,13 +56,13 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Keyboard
 
-- Arrow up and down in the list: move between people. Enter opens
+- Tab reaches the list once. Arrow up and down move between people, Enter opens
 - Tab: through the rows from top to bottom, then the bar
 - Space: tick a box, or open a list
 
 ## On a phone
 
-The list first, then the person as a page of its own with a way back. The bar stays at the bottom with two wide buttons, and the menus come up as sheets.
+The list first, with the search always in view, then the person as a page of its own with a way back. The bar stays at the bottom with two wide buttons, and the menus come up as sheets. After a removal the list comes back with a message and Undo.
 
 ## Accessibility
 
@@ -85,3 +87,12 @@ The list first, then the person as a page of its own with a way back. The bar st
 - [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Master-detail](https://mj1618.github.io/handfeel-ui-library/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
+
+## Tested by agents, not by people
+
+- Feel: Thorough and clear about one person. It feels slow when the question is about the whole team.
+- Reached 4 of 10 goals, 1.7 presses on average, ease 3.4 of 7
+- Easy: Answering what one person may do, and where; Seeing what each field was before saving
+- Hard: Handing over work: not possible here; Comparing two people; The line in the list names only the places where somebody can change things
+- Still open: Bringing new people in has to come from another page.
+- Verdict: ship

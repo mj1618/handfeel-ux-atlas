@@ -84,5 +84,6 @@ Trade above the tabs. Initials go, place and vote button stay at the left and ri
 ## Also consider
 
 - [Curated collections directory](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/curated-collections-directory.md): An editor's themed picks come first, each with a reason. Categories follow.
+- [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
 - [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
 - [Filterable directory list](https://mj1618.github.io/handfeel-ui-library/index/types/directory-pages/filterable-directory-list.md): Every entry in one table, with filters at the side to make it short.

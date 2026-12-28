@@ -43,6 +43,8 @@ Rebuild it with the product's own components.
 - Each step is an entry in the browser history.
 - If having an account is private in your field (health, money, dating), show the password step for unknown addresses too and send the invitation to join by mail.
 - A new person never types the address twice. The confirmation mail is sent after joining and does not hold them up.
+- Wrong passwords work as in email-and-password: tries left from the second one, a minute's pause for that address after the fifth, and the email link becomes the main button.
+- Going back to the address selects it, so a colleague types over it.
 
 ## States
 
@@ -52,7 +54,7 @@ Rebuild it with the product's own components.
 - company: address line and one button with the name of the company
 - provider: address line and one button with the name of the account
 - new-here: address line, name, password with its rule, Create account
-- wrong password: same message place as in email-and-password
+- wrong password, paused: under the password; when paused, Try again in 0:59 and the email link is the main button
 
 ## Keyboard
 
@@ -91,9 +93,9 @@ The same steps, one per screen. The address line may wrap to two lines instead o
 
 ## Tested by agents, not by people
 
-- Feel: One step more, but step two is always the right one, and it says why.
-- Reached 8 of 8 goals, 3 presses on average, ease 6 of 7
-- Easy: Company, other account, password and new person each get a page with one clear act; A typing slip in the address is asked about before it does harm; Change sits next to the address
-- Hard: A second step even for people who only ever use a password; It shows whether an address has an account
-- Still open: Shows whether an address has an account. The spec says how to avoid it where that is private.
+- Feel: One step more, but the second page is always the right one and says why.
+- Reached 8 of 8 goals, 5 presses on average, ease 5.5 of 7
+- Easy: Company, other account, password and new person each get one clear act; A slip in the address is asked about first; The address stays in sight with Change beside it
+- Hard: The second step is only a delay for people who all use a password; It shows whether an address has an account, and of which kind
+- Still open: Shows whether an address has an account. The behaviour says how to avoid it where that is private.
 - Verdict: ship

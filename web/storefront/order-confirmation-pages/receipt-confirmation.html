@@ -30,6 +30,7 @@
   .sum .ui-totals__sum { margin-top: 2px; border-bottom: 0; padding-bottom: 0; border-top-color: var(--line-press); } .sum .ui-totals__sum dd { font-size: var(--fs-16); line-height: 24px; }
   .foot { display: flex; flex-wrap: wrap; gap: 4px var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   address { font-style: normal; }
+  .ui-toast > p, [data-mail] { min-width: 0; overflow-wrap: anywhere; }
   @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; } .acts > .ui-btn { flex: 1 1 100%; } }
 
   body { background: var(--bg); }
@@ -94,14 +95,15 @@
   const pic = (name) => `<svg class="ui-art pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-${name}"/></svg>`;
   const totalOf = (keys = order.items, post = order.post) => keys.reduce((n, k) => n + ITEMS[k].qty * ITEMS[k].each, 0) + post;
   const lines = (keys = order.items, priced = true) => `<ul class="lines">${keys.map((k) => { const i = ITEMS[k]; return `<li>${pic(i.pic)}<div><b>${i.name}</b><small>${i.note}</small>${i.qty > 1 ? `<small>${i.qty} ${i.unit}${priced ? ' at ' + money(i.each) : ''}</small>` : ''}</div>${priced ? '<span class="ui-num">' + money(i.qty * i.each) + '</span>' : ''}</li>`; }).join('')}</ul>`;
-  const sums = (label = 'Paid', keys = order.items) => { const all = totalOf(keys); return `<dl class="ui-totals sum"><dt>Items</dt><dd>${money(all - order.post)}</dd>${order.post ? `<dt>Standard delivery</dt><dd>${money(order.post)}</dd>` : ''}<div class="ui-totals__sum"><dt>${label}</dt><dd>${money(all)}</dd></div></dl><p class="fine" style="margin-top:4px">Includes GST of ${money(all / 11)}</p>`; };
+  /* order.back = { text, sum }: a refund is a line of its own, and the total is what the person really pays */
+  const sums = (label = 'Paid', keys = order.items) => { const all = totalOf(keys), back = order.back, net = all - (back ? back.sum : 0); return `<dl class="ui-totals sum"><dt>Items</dt><dd>${money(all - order.post)}</dd>${order.post ? `<dt>Standard delivery</dt><dd>${money(order.post)}</dd>` : ''}${back ? `<dt>${back.text}</dt><dd>${money(-back.sum)}</dd>` : ''}<div class="ui-totals__sum"><dt>${back ? 'You pay' : label}</dt><dd>${money(net)}</dd></div></dl><p class="fine" style="margin-top:4px">Includes GST of ${money(net / 11)}</p>`; };
   const mailText = (before = 'We sent the confirmation to') => `${before} <b data-mail>${ui.escape(order.mail)}</b>. <button class="link" type="button" data-ui-dialog="mail">Not right? Change it</button>`;
   const contact = '<p>Questions? Our team answers on <span class="ui-num">(03) 5550 0142</span> or hello@northgate.example, Tuesday to Saturday, 9 to 4.</p>';
   const tell = (title) => { document.title = title + ', Northgate Kitchen'; };
   const toTop = () => { const h = $('h1'); h.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'instant' }); };
   /* A wrong address is the most common reason for a call, so it can be put right on every one of these pages. */
-  const mailProblem = (v) => !v ? 'Type the address the confirmation should go to' : !/^[^\s@]+@[^\s@]+$/.test(v) ? 'An email address needs one @ and no spaces' : !/@[^.\s]+(\.[^.\s]+)+$/.test(v) ? 'Add the ending, such as .com' : '';
-  const setMail = (v) => { order.mail = v; document.querySelectorAll('[data-mail]').forEach((n) => { n.textContent = v; }); ui.toast('Sent again to ' + v); };
+  const mailProblem = (v) => !v ? 'Type an email address' : !/^[^\s@]+@[^\s@]+$/.test(v) ? 'An email address needs one @ and no spaces' : !/@[^.\s]+(\.[^.\s]+)+$/.test(v) ? 'Add the ending, such as .com' : '';
+  const setMail = (v) => { order.mail = v; document.querySelectorAll('[data-mail]').forEach((n) => { n.textContent = v; }); ui.toast('Saved. Sent to ' + v); };
   addEventListener('DOMContentLoaded', () => {
     byId('mail').addEventListener('ui:open', () => { byId('mail-in').value = order.mail; showMail(''); });
     const showMail = (t) => { byId('mail-e').hidden = !t; $('#mail-e span').textContent = t; byId('mail-in').toggleAttribute('aria-invalid', !!t); if (t) byId('mail-in').setAttribute('aria-invalid', 'true'); };
@@ -113,6 +115,8 @@
 
   /* ---- The receipt: one sheet that is also what gets printed ---- */
   let mode = ['guest', 'mail-wrong', 'reopened', 'part-failed'].includes(ui.state) ? ui.state : 'default';
+  if (mode === 'default' && history.state?.seen) mode = 'reopened';   // a reload reads the order, and says so
+  history.replaceState({ seen: true }, '');
   const lost = () => mode === 'part-failed';                       // the class filled up while the card was charged
   if (mode === 'mail-wrong') order.mail = 'noor@abernaty.exmaple';
   const row = (k) => { const i = ITEMS[k], off = k === 'class' && lost(), each = i.qty > 1 ? i.qty + ' at ' + money(i.each) : '';

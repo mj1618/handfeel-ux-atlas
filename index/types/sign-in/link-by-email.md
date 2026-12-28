@@ -35,7 +35,7 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - Link and code belong together: they work once, for 15 minutes, and a new mail ends the old ones.
-- Send again rests for 30 seconds with the seconds shown. After sending: "Sent again at 10:42. Only the newest mail works."
+- Send again rests for 30 seconds with the seconds shown. After sending: "Sent again at 10:42. Only the newest mail works." A first mail to another address is not called sent again.
 - The code takes spaces and pasting. A wrong one is selected, ready to type over. A code from an older mail is named as that.
 - After five wrong codes the code stops working, and the page offers a new mail.
 - The waiting page writes the address in full, so a slip is seen. Pages opened from a link show only a•••@keller.example, because anybody may hold that link.
@@ -92,9 +92,9 @@ The same. The mail app is on the phone, so the link is the main way and the code
 
 ## Tested by agents, not by people
 
-- Feel: Nothing to remember, but every visit goes through the mailbox.
-- Reached 8 of 8 goals, 3.5 presses on average, ease 5.5 of 7
-- Easy: One field; An expired link is one press from a new one; The code works when the mail is on another device
-- Hard: Slowest for a regular: three presses and a wait; With no access to the mailbox there is no other way in
+- Feel: Nothing to remember and nothing to get wrong, but every visit goes through the mailbox.
+- Reached 8 of 8 goals, 3.3 presses on average, ease 5.5 of 7
+- Easy: One field; The six digits work when the mail is on another device: one press into the field, and the last digit sends; An expired link is one press from a new one
+- Hard: The slowest for every morning: three presses and a mail; Without the mailbox there is no way in
 - Still open: No way in without the mailbox. Products that need one should add a password or passkey.
 - Verdict: ship

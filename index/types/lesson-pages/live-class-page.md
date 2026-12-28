@@ -95,3 +95,4 @@ The stage runs edge to edge with the captions below it. The four controls fit in
 - [Webinar registration page](https://mj1618.github.io/handfeel-ui-library/index/types/event-pages/webinar-registration-page.md) in Event pages: Sign up with name and email; the same page later plays the stream and the recording.
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ui-library/index/types/lesson-pages/video-lesson-with-outline.md): The film on top, its transcript, practice and notes in tabs, all lessons beside it.
 - [Recording split into chapters](https://mj1618.github.io/handfeel-ui-library/index/types/video-pages/chaptered-recording-page.md) in Video and audio pages: The recording is a list of named parts with pictures. Press one to play only that.
+- [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.

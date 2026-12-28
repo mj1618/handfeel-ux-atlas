@@ -93,9 +93,9 @@ The best place for it: the finger is already on the sensor. The code to scan is 
 
 ## Tested by agents, not by people
 
-- Feel: The shortest for the person it knows: a press and a touch. Slow for anybody else.
-- Reached 8 of 8 goals, 3.8 presses on average, ease 5.8 of 7
-- Easy: The main button has the focus, so Enter starts it; After Cancel the other ways are open under Try again
-- Hard: Six presses for a person this device does not know; Nobody sees the sensor window in advance, and it cannot be worded by the product
+- Feel: The shortest for the person it knows: one press and a touch. The longest for anybody else.
+- Reached 8 of 8 goals, 4.8 presses on average, ease 5.5 of 7
+- Easy: The main button has the focus, so Enter starts it; Cancel is no error, and opens the other ways; The offer to add a passkey comes after getting in, not before
+- Hard: Eight presses to hand the screen to a colleague without a passkey here; The device window cannot be worded by the product
 - Still open: The device window is drawn for the demo; the real one differs per device.
 - Verdict: ship

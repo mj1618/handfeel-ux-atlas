@@ -4,12 +4,12 @@
 The line goes on past today as a dashed line inside a band that gets wider.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Planning stock, staff and cash from figures with a yearly pattern.
 - Avoid when: There is less than a year of data, or nobody can say how the forecast is made.
 - Gains: Shows how uncertain the plan is; Plans can be tried before they are decided; Past forecasts show how far to trust it
-- Costs: People read the middle line as a promise; Needs a year or more of data and a method somebody owns; Blind to anything new unless it is added
+- Costs: People read the middle line as a promise; Needs a year or more of data and a method somebody owns; Blind to anything new unless it is added; Little room for the past, least on a phone
 - Seen in: Power BI
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/what-may-come.html (add `?state=scenario`, `?state=wrong-before`, `?state=too-short`, `?state=table`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/what-may-come.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/what-may-come-phone.jpg)
@@ -41,10 +41,11 @@ Rebuild it with the product's own components. Not tested yet.
 - Several plans can be on together. Nothing is saved until somebody makes it the plan
 - In past forecasts, weeks outside the range get a red ring; the forecast is grey and the real line strong
 - The unfinished week belongs to the forecast, not to the known part
+- The table has two parts under their own headings: the 13 weeks ahead with their likely range, then the 26 weeks sold, latest first. Past forecasts put sold, forecast and range in one row and mark a week outside with above or below
 
 ## States
 
-- Default, with a plan, past forecasts, table (week, forecast, likely from, likely to)
+- Default, with a plan, past forecasts, table
 - Too little data: the known line, an empty space ahead, and the month in which the forecast starts
 - Data late: the forecast starts at the last complete week and says which
 - Forecast poor: fewer than half the past weeks inside. Say it in the title and take the sum away
@@ -57,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-13 weeks behind and 13 ahead, so today is in the middle. The plans become full rows of 44 px below the chart, and the difference stands under them.
+13 weeks behind and 13 ahead, so today is in the middle. The older 13 weeks are only in the table. The plans become full rows of 44 px below the chart, and the difference stands under them.
 
 ## Accessibility
 
@@ -83,3 +84,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Stat with goal progress](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-on-the-way.md) in Figures and stat tiles: A number with a progress bar to its goal, and a mark for where it should be today.
+
+## Tested by agents, not by people
+
+- Feel: The band keeps you from trusting one number. Ticking a plan and seeing the line move is the best moment.
+- Reached 8 of 10 goals, 0.9 presses on average, ease 4.2 of 7
+- Easy: The range is in the title in plain dollars; A plan shows its effect as a sum; Past forecasts can be checked
+- Hard: You have to think of Past forecasts to judge the last weeks; Little of the past fits on a phone
+- Verdict: ship

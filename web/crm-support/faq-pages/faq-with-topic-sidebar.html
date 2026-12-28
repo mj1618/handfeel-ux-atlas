@@ -162,6 +162,9 @@ const reveal = (id, quiet) => {
 };
 /* the address follows what a person opens, so that it can be copied from the bar */
 document.addEventListener('click', (e) => { const s = e.target.closest('.q > summary'); if (!s) return; const q = s.parentElement; $$('.is-linked').forEach((x) => x.classList.remove('is-linked')); if (!q.open) address(q.id); else if (here() === q.id) address(''); });
+/* an answer that opens under the edge of the window is brought into view; the question itself never leaves it */
+const intoView = (q) => { const r = q.getBoundingClientRect(), stop = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--stop')) || 24, by = Math.min(r.bottom - innerHeight + 16, r.top - stop); if (by > 0) scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' }); };
+document.addEventListener('click', (e) => { const s = e.target.closest('.q > summary'); if (s) setTimeout(() => { if (s.parentElement.open) intoView(s.parentElement); }); });
 /* paper has no way to open anything */
 let shut = []; addEventListener('beforeprint', () => { shut = items.filter((q) => !q.open); shut.forEach((q) => { q.open = true; }); }); addEventListener('afterprint', () => shut.forEach((q) => { q.open = false; }));
 /* ---- this option ---- */

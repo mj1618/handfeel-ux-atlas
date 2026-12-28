@@ -4,7 +4,7 @@
 One page with the end date, what changes, a pause as the other choice, and the button.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Every subscription that is sold online. In many countries leaving must be as easy as joining.
 - Avoid when: Contracts with a notice period or a named account manager. Show the date and the contact instead.
@@ -86,3 +86,12 @@ One column: choices, what changes, amounts with both buttons, export last.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
 - [Confirm dialog with consequences](https://mj1618.github.io/handfeel-ui-library/index/types/confirmations/say-what-it-does.md) in Confirmations and undo: A dialog lists what will be lost and who is affected before you confirm.
 - [Subscription management page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
+
+## Tested by agents, not by people
+
+- Feel: Fair. It is over in one press, and what stops, what stays and until when was all read before.
+- Reached 4 of 10 goals, 0.2 presses on average, ease 2.7 of 7
+- Easy: One press, no survey before it; End date and the fate of projects, automations and invoices in one short list; It can be taken back from the result page
+- Hard: On a phone the amounts and the button are on the second screen
+- Still open: The line about invoices does not link to them
+- Verdict: ship

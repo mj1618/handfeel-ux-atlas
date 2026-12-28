@@ -25,8 +25,8 @@ body { background: var(--surface); }
   .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
   .ui-chart__tip { min-width: 184px; z-index: 3; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
   .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
-  .numbers { --max: 300px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
-  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 340px; } }
+  .numbers { --max: 520px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 520px; } }
 
   /* this option */
   .plot .ui-skel { position: absolute; left: 48px; right: 0; bottom: 28px; height: 150px; width: auto; } .plot.is-off { display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--r-lg); height: 300px; } .plot.is-off .ui-empty { padding: 0 var(--sp-4); }
@@ -92,7 +92,7 @@ body { background: var(--surface); }
     el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointermove', (e) => { if (!e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
-    document.addEventListener('pointerdown', (e) => { if (i !== null && !el.contains(e.target)) go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); }); // the path: drawing again has already replaced the line that was touched
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? start?.() ?? count() - 1); });
     el.addEventListener('blur', () => go(null));
     el.addEventListener('keydown', (e) => {

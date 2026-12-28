@@ -3,71 +3,72 @@
 
 See how a number changes over time, and read any point exactly.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
 7 options, most useful first. Usefulness 78 of 100, which is how likely a normal product needs this. Also called: line chart, line graph, area chart, time series, trend chart, multi-line chart, year over year chart, small multiples, annotated chart, forecast chart, chart with range slider.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
 - If you show one number over time: **Line chart** (`single-line`). One line with a readable scale answers it. Add more only when somebody asks a second question.
-- If people ask whether this is better than last year: **Period comparison line chart** (`this-and-last`). Business figures have seasons. The same month last year is a fairer yardstick than last month.
+- If people ask whether this is better than last year: **Period comparison line chart** (`this-and-last`). Business figures have seasons. In the test it took the same days last year to see that the drop in December was normal.
 - If two to six named things share one unit: **Multi-line chart with direct labels** (`several-named-lines`). Names at the line ends are read faster than a legend, and the lines can be compared directly.
-- If there are seven or more things, or one is far bigger than the rest: **Small multiples** (`small-multiples`). Each gets its own small chart, so none hides behind another and the odd one stands out.
+- If there are seven or more things, or one is far bigger than the rest: **Small multiples** (`small-multiples`). Each gets its own small chart, so none hides behind another and the odd one stands out. The sum is written above.
 - If the next question is always why it jumped: **Annotated line chart** (`with-what-happened`). The reason stands at the point itself, for everybody, instead of in one person’s memory.
 - If somebody has to plan stock, staff or cash: **Forecast chart with range** (`what-may-come`). A likely range shows how far off the plan may be. For years of daily data, use the chart with range zoom instead.
 
 ## Compare
 
-| Option | Question it answers | How many lines | Reading a value | Data it needs | On a phone |
-|---|---|---|---|---|---|
-| Line chart | How did it go? | One | Point, in a small box | One number per period | Very good |
-| Period comparison line chart | Better than last year? | Two | Point: both and the difference | Two years | Very good |
-| Multi-line chart with direct labels | Which one grows, which shrinks? | Two to six, rest grey | Point: values beside the names | One series per name | Good up to five |
-| Annotated line chart | Why did it jump? | One | Point, or press a note | Somebody who writes notes | Good, with a list below |
-| Small multiples | Which one behaves differently? | Seven to forty | Point once, read all | One series per name | Good, but long |
-| Forecast chart with range | What comes next? | One, and a range | Point: forecast and range | A full year or more | Good, shorter past |
-| Line chart with range zoom | What happened that week? | One, or two stretches | Zoom in, then point | Long, daily or finer | Works, handles are fiddly |
+| Option | Question it answers | How many lines | Reading a value | Is the last drop real? | Data it needs | On a phone |
+|---|---|---|---|---|---|---|
+| Line chart | How did it go? | One | Point, in a small box | Only says it is unfinished | One number per period | Very good |
+| Period comparison line chart | Better than last year? | Two | Point: both and the difference | Yes: same days last year | Two years | Very good |
+| Multi-line chart with direct labels | Which one grows, which shrinks? | Two to six, rest grey | Point: values beside the names | Only says it is unfinished | One series per name | Good up to five |
+| Annotated line chart | Why did it jump? | One | Point, or press a note | Only if somebody wrote a note | Somebody who writes notes | Good, with a list below |
+| Small multiples | Which one behaves differently? | Seven to forty | Point once: all, and the sum | Open one: year before in grey | One series per name | Good, but long |
+| Forecast chart with range | What comes next? | One, and a range | Point: forecast and range | Yes: inside the range or not | A full year or more | Good, but only 13 past weeks |
+| Line chart with range zoom | What happened that week? | One, or two stretches | Choose a stretch, then point | Yes, after choosing a year earlier | Long, daily or finer | Works, exact dates are typed |
 
 ## Options
 
 ### 1. Line chart (`single-line`)
 
-One line over time. Point at it, or use the arrow keys, to read a value. Best for: One number over time on a dashboard, a report or a record: sales, visits, tickets, weight, balance. Avoid when: There are fewer than four points: write the numbers. Or the periods are separate amounts to compare: use bars.
+One line over time. Point at it, or use the arrow keys, to read a value. Best for: One number over time on a dashboard, a report or a record: sales, visits, tickets, weight, balance. Avoid when: There are fewer than four points: write the numbers. Or the periods are separate amounts to compare: use bars. In the test: You read the title and are done. Pointing anywhere above a month is enough, and the box is where you look.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/single-line.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/single-line-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/single-line.html)
 
 ### 2. Period comparison line chart (`this-and-last`)
 
-This year as a strong line, last year in grey; pointing gives both and the difference. Best for: Figures with seasons: sales, bookings, visits, energy, donations. Avoid when: There is no earlier period, or it was so odd that comparing misleads.
+This year as a strong line, last year in grey; pointing gives both and the difference. Best for: Figures with seasons: sales, bookings, visits, energy, donations. Avoid when: There is no earlier period, or it was so odd that comparing misleads. In the test: The only one where every question had an answer within one press. The grey line stays quiet until you need it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/this-and-last.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/this-and-last-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/this-and-last.html)
 
 ### 3. Multi-line chart with direct labels (`several-named-lines`)
 
-Each line has its name and value at its end; press one to turn the others grey. Best for: Two to six named things in one unit: channels, shops, products, teams, plans. Avoid when: There are more than six that matter equally, or one is ten times the rest: use small multiples.
+Each line has its name and value at its end; press one to turn the others grey. Best for: Two to six named things in one unit: channels, shops, products, teams, plans. Avoid when: There are more than six that matter equally, or one is ten times the rest: use small multiples. In the test: No legend to look up. Names turn into a readout while you point, and nothing covers the lines.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/several-named-lines.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/several-named-lines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/several-named-lines.html)
 
 ### 4. Annotated line chart (`with-what-happened`)
 
-Notes above the line mark what happened; press one to compare before and after. Best for: Explaining jumps to people who were not there: launches, price changes, outages, campaigns. Avoid when: Nobody will write the notes, or the chart is a small tile.
+Notes above the line mark what happened; press one to compare before and after. Best for: Explaining jumps to people who were not there: launches, price changes, outages, campaigns. Avoid when: Nobody will write the notes, or the chart is a small tile. In the test: The names above the line are read first. Every jump with a note is explained, and one without it bothers you.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/with-what-happened.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/with-what-happened-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/with-what-happened.html)
 
 ### 5. Small multiples (`small-multiples`)
 
-One small chart for each thing, in a grid; pointing at one reads the same week in all. Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff. Avoid when: There are only two to six: one chart with named lines compares them better.
+One small chart for each thing, in a grid; pointing at one reads the same week in all. Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff. Avoid when: There are only two to six: one chart with named lines compares them better. In the test: You look for the odd shape and find it. One total for everything has to be looked for.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/small-multiples.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/small-multiples.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/small-multiples-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/small-multiples.html)
 
 ### 6. Forecast chart with range (`what-may-come`)
 
-The line goes on past today as a dashed line inside a band that gets wider. Best for: Planning stock, staff and cash from figures with a yearly pattern. Avoid when: There is less than a year of data, or nobody can say how the forecast is made.
+The line goes on past today as a dashed line inside a band that gets wider. Best for: Planning stock, staff and cash from figures with a yearly pattern. Avoid when: There is less than a year of data, or nobody can say how the forecast is made. In the test: The band keeps you from trusting one number. Ticking a plan and seeing the line move is the best moment.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/what-may-come.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/what-may-come.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/what-may-come-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/what-may-come.html)
 
 ### 7. Line chart with range zoom (`zoom-into-a-stretch`)
 
-A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in. Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements. Avoid when: There are fewer than about 60 points. A period menu is enough then.
+A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in. Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements. Avoid when: There are fewer than about 60 points. A period menu is enough then. In the test: Slower to start, but it answers what the others cannot: any stretch, to the day, against another year.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/zoom-into-a-stretch.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/zoom-into-a-stretch.html)
 
 ## Pitfalls
 
 - Drawing the unfinished week or month like the others: every chart then ends in a crash. Dash it when more than half is over, otherwise leave it out and say so
+- Comparing in words with the same days but drawing the whole month: the line and the box then show two different amounts for one point
 - Joining the line across missing days, or dropping it to zero. A gap stays a gap
 - A legend in a corner for four similar colours. Put the names at the lines
 - Two scales, left and right. Where the lines cross means nothing; use two charts
@@ -76,6 +77,37 @@ A slim chart of all the data below; drag its handles, or drag on the chart, to z
 - Comparing 28 days with a whole month, or a Saturday with a Sunday
 - Green and red lines. Series colours are names; good and bad are said in words
 - A title that only names the data. Say what it shows: Sales are 18% ahead of 2025
+- Drawing the chart again under a finger or the focus. If the pressed line or name is replaced, the box closes at once or the focus is lost: update parts, do not replace them
+- A table of twelve months that is cut off neatly after July. It reads as complete
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for One number on a dashboard or a record: **Line chart**. Direction, peak, one exact month and the full list took no press or one, ease 6 to 7. It could not say whether the drop at the end was normal.
+- Best for Business figures with seasons: **Period comparison line chart**. All five goals reached at both widths with one press at most. It showed at once that December, down on November, is 21% up on the same days last year.
+- Best for Two to six channels, shops or plans in one unit: **Multi-line chart with direct labels**. One point gives every amount beside its name and the sum, without a box over the lines. No answer for an earlier year.
+- Best for Explaining jumps to people who were not there: **Annotated line chart**. The peak was explained without a press. The last drop had no note, and then this chart was no help.
+- Best for Finding the odd one among seven or more: **Small multiples**. The two types that fell are visible at once. The whole of the weekly numbers took 13 presses.
+- Best for Planning the coming weeks: **Forecast chart with range**. Gives a range in dollars, and Past forecasts showed that the last drop was expected. Weak for the past: July is not on the phone chart.
+- Best for Any stretch of dates in long daily data: **Line chart with range zoom**. All five goals reached, and the only one that gave winter as one sum against the year before. It took two to four presses where the period comparison took one.
+
+Goals:
+1. Tell whether we are taking more money than earlier on, and when it peaked.
+2. Get the exact dollars taken in the middle of winter.
+3. Work out if the fall at the very end is real trouble.
+4. Say how winter went against the same time twelve months earlier.
+5. Get every figure as a list, to check against the books.
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Line chart | 3/5 | 0.8 | 3/5 | 5 | 3/5 | 0.8 | 3/5 | 4.8 | 2 |
+| Period comparison line chart | 5/5 | 0.8 | 5/5 | 6.6 | 5/5 | 0.8 | 5/5 | 6.2 | 0 |
+| Multi-line chart with direct labels | 3/5 | 1 | 3/5 | 4.2 | 3/5 | 1 | 3/5 | 4 | 2 |
+| Annotated line chart | 3/5 | 0.8 | 3/5 | 4.4 | 3/5 | 0.8 | 3/5 | 4 | 2 |
+| Small multiples | 4/5 | 3.4 | 4/5 | 3.8 | 4/5 | 3.4 | 4/5 | 3.6 | 2 |
+| Forecast chart with range | 4/5 | 0.8 | 4/5 | 4.6 | 4/5 | 1 | 3/5 | 3.8 | 3 |
+| Line chart with range zoom | 5/5 | 2.2 | 5/5 | 6 | 5/5 | 2.2 | 5/5 | 5.6 | 0 |
 
 ## Often used with it
 

@@ -21,11 +21,12 @@
   .wrap { max-width: 1040px; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-6) 64px; align-items: start; }
   .top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4) var(--sp-6); padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); }
   .who { display: flex; align-items: center; gap: var(--sp-4); flex: 1 1 420px; min-width: 0; } .who > div { display: grid; gap: 2px; min-width: 0; } .who .ui-avatar { width: 56px; height: 56px; font-size: 18px; flex: none; }
+  .by { margin-top: 4px !important; line-height: 20px; } .by:empty { display: none; }
   .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
   .chain { margin: 0; padding: 0; list-style: none; } .chain > li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: 0 0 var(--sp-6); } .chain > li:last-child { padding-bottom: 0; }
   .chain > li::before { content: ""; position: absolute; left: 19px; top: 46px; bottom: 6px; width: 2px; border-radius: 1px; background: var(--line); } .chain > li:last-child::before { display: none; } .chain > .is-ok::before { background: var(--primary); }
   .face { position: relative; width: 40px; height: 40px; } .face .ui-avatar { width: 40px; height: 40px; font-size: 14px; } .is-next .ui-avatar { background: var(--surface); color: var(--text-muted); box-shadow: 0 0 0 2px var(--line-press) inset; }
-  .is-now .face { border-radius: 50%; box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--primary); }
+  .is-now .face { display: grid; place-items: center; border-radius: 50%; box-shadow: 0 0 0 2px var(--primary) inset; } .is-now .face .ui-avatar { width: 32px; height: 32px; font-size: 12px; }
   .face > i { position: absolute; right: -8px; bottom: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 2px var(--surface); background: var(--primary); color: var(--on-primary); } .face > i .ui-icon { width: 14px; height: 14px; stroke-width: 2.2; } .is-no .face > i { background: var(--bad); color: var(--surface); } .is-passed .face > i { background: var(--surface); color: var(--text-muted); box-shadow: 0 0 0 1.5px var(--line-press); }
   .chain b { font-weight: var(--fw-medium); } .is-now .name b, .is-no .name b { font-weight: var(--fw-strong); } .name { min-width: 0; line-height: 20px; } .name small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   .did { text-align: right; line-height: 20px; font-variant-numeric: tabular-nums; } .did small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .is-now .did span { font-weight: var(--fw-strong); } .is-no .did span { color: var(--bad); font-weight: var(--fw-strong); } .is-next .did span { color: var(--text-muted); }
@@ -39,7 +40,7 @@
 <body>
 <!-- handfeel:component:start -->
 <main class="wrap">
-  <header class="top"><div class="who"><span id="big" aria-hidden="true"></span><div><h1 id="title" tabindex="-1"></h1><p class="lead" id="lead"></p></div></div><div class="acts" id="acts"></div></header>
+  <header class="top"><div class="who"><span id="big" aria-hidden="true"></span><div><h1 id="title" tabindex="-1"></h1><p class="lead" id="lead"></p><p class="by" id="by"></p></div></div><div class="acts" id="acts"></div></header>
   <section aria-label="Approvals"><ol class="chain" id="chain"></ol></section>
   <aside aria-label="The purchase order"><h2>Purchase order PO-7731</h2>
     <dl class="ui-dl"><dt>Amount</dt><dd class="ui-num" id="sum">$7,164.00</dd><dt>Supplier</dt><dd>Harrow Street</dd><dt>For</dt><dd>Second room</dd><dt>Order by</dt><dd>Mon 4 January</dd></dl>
@@ -61,15 +62,15 @@
   const asked = { p: 'theo', s: 'ok', did: 'Asked for it', at: 'Wed 23 Dec, 4:05 pm' }, grace = { p: 'grace', s: 'ok', did: 'Approved', at: 'Thu 24 Dec, 9:20 am', says: 'Fits the budget for the second room.' };
   const last = [{ p: 'daniel', s: 'next', did: 'Next', at: 'Usually takes 1 day' }, { p: 'buy', s: 'next', did: 'Last step', at: 'Same day' }];
   const S = {
-    default: { chain: [asked, grace, { p: 'nina', s: 'now', did: 'Has it now', at: 'For 2 working days' }, ...last], title: 'Waiting for Nina Castellano', lead: 'Finance manager. Since Thursday 24 December. She usually answers within a day.' },
-    away: { chain: [asked, grace, { p: 'nina', s: 'now', did: 'Away until Mon 4 Jan', at: 'Has had it 2 working days' }, ...last], title: 'Nina Castellano is away until Monday 4 January', lead: 'That is the last day to order. Lucy Tran can approve for her.', away: true },
+    default: { chain: [asked, grace, { p: 'nina', s: 'now', did: 'Has it now', at: 'For 2 working days' }, ...last], title: 'Waiting for Nina Castellano', lead: 'Finance manager. Since Thursday 24 December. She usually answers within a day.', by: 'Likely ordered by Wednesday 30 December, in time for this price.' },
+    away: { chain: [asked, grace, { p: 'nina', s: 'now', did: 'Away until Mon 4 Jan', at: 'Has had it 2 working days' }, ...last], title: 'Nina Castellano is away until Monday 4 January', lead: 'That is the last day to order. Lucy Tran can approve for her.', by: 'With Lucy it is likely ordered by Wednesday 30 December. If you wait for Nina, the price changes first.', away: true },
     refused: { chain: [asked, grace, { p: 'nina', s: 'no', did: 'Said no', at: 'Today, 1:15 pm', says: 'We are $900 over for this quarter. Can the cushions wait until February?' }, ...last], title: 'Nina Castellano said no', lead: 'It is back with you since 1:15 pm today. Change it and send it again, or withdraw it.', refused: true },
     approved: { chain: [asked, grace, { p: 'nina', s: 'ok', did: 'Approved', at: 'Today, 10:05 am' }, { p: 'daniel', s: 'ok', did: 'Approved', at: 'Today, 1:30 pm' }, { p: 'buy', s: 'ok', did: 'Order sent by Ravi Menon', at: 'Today, 2:10 pm' }], title: 'Approved and ordered', lead: 'Ravi Menon sent the order to Harrow Street today at 2:10 pm.', done: true } };
   let st, reminded, before;
   const face = (p, s) => P[p][3] ? `<span class="ui-avatar ui-avatar--${P[p][3]}" aria-hidden="true">${P[p][2]}</span>` : `<span class="ui-avatar" aria-hidden="true">${ui.icon('users')}</span>`;
   const BADGE = { ok: 'check', no: 'x', passed: 'arrow-right' }, WORD = { ok: 'Done', now: 'Now', no: 'Stopped here', next: 'Not yet', passed: 'Passed on' };
   const draw = () => { const holder = st.chain.find((x) => x.s === 'now' || x.s === 'no') || st.chain[st.chain.length - 1];
-    $('#big').innerHTML = st.done ? `<span class="ui-avatar" style="background:var(--primary);color:var(--on-primary)">${ui.icon('check')}</span>` : face(holder.p); $('#title').textContent = st.title; $('#lead').textContent = st.lead;
+    $('#big').innerHTML = st.done ? `<span class="ui-avatar" style="background:var(--primary);color:var(--on-primary)">${ui.icon('check')}</span>` : face(holder.p); $('#title').textContent = st.title; $('#lead').textContent = st.lead; $('#by').textContent = st.by || '';
     const first = P[holder.p][0].split(' ')[0];
     $('#acts').innerHTML = st.done ? '<button class="ui-btn" id="view">Open the order</button>' : st.refused ? '<button class="ui-btn ui-btn--primary" data-ui-dialog="edit">Change and send again</button><button class="ui-btn" id="drop">Withdraw</button>'
       : st.away ? '<button class="ui-btn ui-btn--primary" id="lucy">Ask Lucy Tran</button><button class="ui-btn" data-ui-menu="else" data-ui-align="end">Ask somebody else</button>'
@@ -78,15 +79,15 @@
   const load = () => { st = S[ui.state] || S.default; reminded = false; $('#sum').textContent = '$7,164.00'; draw(); };
   const pass = (to) => { before = { st, reminded }; const c = st.chain.map((x) => ({ ...x })), i = c.findIndex((x) => x.s === 'now'); c[i] = { p: 'nina', s: 'passed', did: 'Passed on by you', at: 'Today, 2:52 pm' };
     if (to === 'lucy') c.splice(i + 1, 0, { p: 'lucy', s: 'now', did: 'Has it now', at: 'Since just now' }); else c[i + 1] = { p: 'daniel', s: 'now', did: 'Has it now', at: 'Since just now' };
-    const n = P[to][0]; st = { chain: c, title: `Waiting for ${n}`, lead: to === 'lucy' ? 'Standing in for Nina Castellano. Since just now.' : 'Director. He decides for Nina and for himself. Since just now.' }; reminded = false; draw(); $('#title').focus({ preventScroll: true });
+    const n = P[to][0]; st = { chain: c, title: `Waiting for ${n}`, lead: to === 'lucy' ? 'Standing in for Nina Castellano. Since just now.' : 'Director. He decides for Nina and for himself. Since just now.', by: `Likely ordered by ${to === 'lucy' ? 'Wednesday 30' : 'Tuesday 29'} December, in time for this price.` }; reminded = false; draw(); $('#title').focus({ preventScroll: true });
     ui.toast(`${n} has it now. Nina was told.`, { action: 'Undo', onAction() { ({ st, reminded } = before); draw(); $('#title').focus({ preventScroll: true }); } }); };
   $('#acts').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
     if (b.id === 'nudge' && !reminded) { reminded = true; st = { ...st, chain: st.chain.map((x) => x.s === 'now' ? { ...x, rem: 'Reminded today at 2:52 pm. You can do it again tomorrow.' } : x) }; draw(); ui.say('Reminder sent. You can send another one tomorrow.'); $('#title').focus({ preventScroll: true }); }
     if (b.id === 'lucy') pass('lucy'); if (b.id === 'view') ui.toast('Order #1048 opens here.');
-    if (b.id === 'drop') { before = st; st = { ...st, refused: false, done: true, title: 'You withdrew it', lead: 'Nobody has to do anything. PO-7731 is kept as a draft.', chain: st.chain.slice(0, 3) }; draw(); $('#acts').innerHTML = ''; ui.toast('PO-7731 withdrawn', { action: 'Undo', onAction() { st = before; draw(); } }); $('#title').focus({ preventScroll: true }); } });
+    if (b.id === 'drop') { before = st; st = { ...st, refused: false, done: true, title: 'You withdrew it', lead: 'Nobody has to do anything. PO-7731 is kept as a draft.', by: '', chain: st.chain.slice(0, 3) }; draw(); $('#acts').innerHTML = ''; ui.toast('PO-7731 withdrawn', { action: 'Undo', onAction() { st = before; draw(); } }); $('#title').focus({ preventScroll: true }); } });
   $('#else').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) pass(b.dataset.to); });
   $('#edit').addEventListener('close', (e) => { if (e.target.returnValue !== 'send') return; const v = +$('[name=cut]:checked').value, text = $('#reply').value.trim(); $('#sum').textContent = ui.money(v); e.target.returnValue = '';
-    st = { title: 'Waiting for Nina Castellano', lead: `Finance manager. You sent it again just now, for ${ui.money(v)}.`, chain: [asked, grace, { p: 'nina', s: 'no', did: 'Said no', at: 'Today, 1:15 pm', says: 'We are $900 over for this quarter. Can the cushions wait until February?' }, { p: 'theo', s: 'ok', did: 'Changed it', at: 'Today, 2:52 pm', says: text || (v < 7164 ? 'Cushions left out.' : '') }, { p: 'nina', s: 'now', did: 'Has it now', at: 'Since just now' }, ...last] }; reminded = false; draw(); setTimeout(() => $('#title').focus({ preventScroll: true })); });
+    st = { title: 'Waiting for Nina Castellano', lead: `Finance manager. You sent it again just now, for ${ui.money(v)}.`, by: 'Likely ordered by Wednesday 30 December, in time for this price.', chain: [asked, grace, { p: 'nina', s: 'no', did: 'Said no', at: 'Today, 1:15 pm', says: 'We are $900 over for this quarter. Can the cushions wait until February?' }, { p: 'theo', s: 'ok', did: 'Changed it', at: 'Today, 2:52 pm', says: text || (v < 7164 ? 'Cushions left out.' : '') }, { p: 'nina', s: 'now', did: 'Has it now', at: 'Since just now' }, ...last] }; reminded = false; draw(); setTimeout(() => $('#title').focus({ preventScroll: true })); });
   load(); document.addEventListener('ui:state', load);
 }
 </script>

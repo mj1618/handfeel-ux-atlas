@@ -25,7 +25,7 @@ Rebuild it with the product's own components. Not tested yet.
 7. Our history: five dates, each a year and one sentence, and the button “See the full history”.
 8. In figures: three figures, each with last year’s value under it, the month of the count, and “How we count this”.
 9. Working here: the open jobs by name with one sentence and “Read about the job”.
-10. Contact block: who answers and when at the left; email, phone and office at the right, each of the first two with a Copy button; under them one line when the office is closed, with the date it opens again.
+10. Contact block: who answers and when at the left; email, address for bills, phone and office at the right, each of the first three with a Copy button; under them one line when the office is closed, with the date it opens again.
 
 ## Flow
 
@@ -45,6 +45,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Order: what we do, team, history, figures, jobs, contact. Contact is always last, and always one press away from the top.
 - One filled button on the page.
 - Figures carry the month of the count and last year’s value.
+- Every link inside the page puts its target in the address (#contact), so Back returns to where you were and a part can be sent to somebody.
 
 ## States
 

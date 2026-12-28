@@ -30,6 +30,11 @@
   .sum .ui-totals__sum { margin-top: 2px; border-bottom: 0; padding-bottom: 0; border-top-color: var(--line-press); } .sum .ui-totals__sum dd { font-size: var(--fs-16); line-height: 24px; }
   .foot { display: flex; flex-wrap: wrap; gap: 4px var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line); font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
   address { font-style: normal; }
+  .slip { display: none; } .slip-b { margin-top: var(--sp-4); }
+  @media print { .link, .ui-btn { display: none !important; } body.is-slip > :not(.slip) { display: none !important; } body.is-slip > .slip { display: grid; gap: 28px; }
+    .slip__top { display: flex; justify-content: space-between; gap: 24px; } .slip__top div:last-child { text-align: right; } .slip dl.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0; } .slip .facts dt, .slip small { display: block; font-size: 13px; color: var(--text-muted); } .slip .facts dd { margin: 0; }
+    .slip table { width: 100%; border-collapse: collapse; } .slip th { font-weight: var(--fw-regular); font-size: 13px; text-align: left; border-bottom: 1px solid var(--text); } .slip :is(th, td) { padding: 8px 0; vertical-align: top; } .slip td { border-bottom: 1px solid var(--line); } .slip :is(th, td):not(:first-child) { text-align: right; padding-left: 16px; white-space: nowrap; } }
+  .ui-toast > p, [data-mail] { min-width: 0; overflow-wrap: anywhere; }
   @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .link { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; } .acts > .ui-btn { flex: 1 1 100%; } }
 
   .page { width: min(1040px, 100% - 64px); margin: 0 auto; padding: var(--sp-10) 0 var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8) 64px; align-items: start; }
@@ -73,6 +78,7 @@
   <aside aria-labelledby="sum-t"><h2 id="sum-t" style="margin-bottom:16px">Order 4471</h2><div id="sum"></div></aside>
   <footer class="foot" id="foot"></footer>
 </main>
+<article class="ui-paper slip" id="slip" aria-label="Receipt for order 4471"></article>
 <dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="move" aria-labelledby="move-t"><button class="ui-sheet__grip" type="button"></button><form id="move-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="move-t">Move the class</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
   <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Which Saturday">
     <label class="ui-choice"><input class="ui-radio" type="radio" name="sat" value="9" checked><span class="ui-choice__text"><span>Sat 9 January, 10 am</span><span class="ui-small ui-muted">Where you are booked now</span></span></label>
@@ -94,14 +100,23 @@
   const pic = (name) => `<svg class="ui-art pic" viewBox="0 0 64 64" aria-hidden="true"><use href="#p-${name}"/></svg>`;
   const totalOf = (keys = order.items, post = order.post) => keys.reduce((n, k) => n + ITEMS[k].qty * ITEMS[k].each, 0) + post;
   const lines = (keys = order.items, priced = true) => `<ul class="lines">${keys.map((k) => { const i = ITEMS[k]; return `<li>${pic(i.pic)}<div><b>${i.name}</b><small>${i.note}</small>${i.qty > 1 ? `<small>${i.qty} ${i.unit}${priced ? ' at ' + money(i.each) : ''}</small>` : ''}</div>${priced ? '<span class="ui-num">' + money(i.qty * i.each) + '</span>' : ''}</li>`; }).join('')}</ul>`;
-  const sums = (label = 'Paid', keys = order.items) => { const all = totalOf(keys); return `<dl class="ui-totals sum"><dt>Items</dt><dd>${money(all - order.post)}</dd>${order.post ? `<dt>Standard delivery</dt><dd>${money(order.post)}</dd>` : ''}<div class="ui-totals__sum"><dt>${label}</dt><dd>${money(all)}</dd></div></dl><p class="fine" style="margin-top:4px">Includes GST of ${money(all / 11)}</p>`; };
+  /* order.back = { text, sum }: a refund is a line of its own, and the total is what the person really pays */
+  const sums = (label = 'Paid', keys = order.items) => { const all = totalOf(keys), back = order.back, net = all - (back ? back.sum : 0); return `<dl class="ui-totals sum"><dt>Items</dt><dd>${money(all - order.post)}</dd>${order.post ? `<dt>Standard delivery</dt><dd>${money(order.post)}</dd>` : ''}${back ? `<dt>${back.text}</dt><dd>${money(-back.sum)}</dd>` : ''}<div class="ui-totals__sum"><dt>${back ? 'You pay' : label}</dt><dd>${money(net)}</dd></div></dl><p class="fine" style="margin-top:4px">Includes GST of ${money(net / 11)}</p>`; };
+  /* The receipt on paper: the same sheet from every page, with nothing of the page around it. */
+  const slipButton = '<button class="ui-btn ui-btn--sm slip-b" type="button" data-slip>Print or save receipt</button>';
+  const printReceipt = () => { byId('slip').innerHTML = `<div class="slip__top"><b>Northgate Kitchen</b><div><h2>Receipt ${order.no}</h2><small>Tax invoice</small></div></div>
+      <dl class="facts"><div><dt>Placed</dt><dd>Mon 28 December 2026, 2:14 pm</dd></div><div><dt>Paid with</dt><dd>${order.how || order.card}</dd></div><div><dt>Email</dt><dd data-mail>${ui.escape(order.mail)}</dd></div></dl>
+      <table><thead><tr><th scope="col">What you bought</th><th scope="col">Quantity</th><th scope="col">Each</th><th scope="col">Amount</th></tr></thead><tbody>${order.items.map((k) => { const i = ITEMS[k]; return `<tr><td>${i.name}<small>${i.note}</small></td><td>${i.qty}</td><td>${money(i.each)}</td><td>${money(i.qty * i.each)}</td></tr>`; }).join('')}</tbody></table>${sums()}
+      <small>Northgate Kitchen, 2 Mill Yard, Castlemaine VIC 3450. ABN 00 417 208 555.</small>`; document.body.classList.add('is-slip'); print(); };
+  addEventListener('afterprint', () => document.body.classList.remove('is-slip'));
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-slip]')) printReceipt(); });
   const mailText = (before = 'We sent the confirmation to') => `${before} <b data-mail>${ui.escape(order.mail)}</b>. <button class="link" type="button" data-ui-dialog="mail">Not right? Change it</button>`;
   const contact = '<p>Questions? Our team answers on <span class="ui-num">(03) 5550 0142</span> or hello@northgate.example, Tuesday to Saturday, 9 to 4.</p>';
   const tell = (title) => { document.title = title + ', Northgate Kitchen'; };
   const toTop = () => { const h = $('h1'); h.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: 'instant' }); };
   /* A wrong address is the most common reason for a call, so it can be put right on every one of these pages. */
-  const mailProblem = (v) => !v ? 'Type the address the confirmation should go to' : !/^[^\s@]+@[^\s@]+$/.test(v) ? 'An email address needs one @ and no spaces' : !/@[^.\s]+(\.[^.\s]+)+$/.test(v) ? 'Add the ending, such as .com' : '';
-  const setMail = (v) => { order.mail = v; document.querySelectorAll('[data-mail]').forEach((n) => { n.textContent = v; }); ui.toast('Sent again to ' + v); };
+  const mailProblem = (v) => !v ? 'Type an email address' : !/^[^\s@]+@[^\s@]+$/.test(v) ? 'An email address needs one @ and no spaces' : !/@[^.\s]+(\.[^.\s]+)+$/.test(v) ? 'Add the ending, such as .com' : '';
+  const setMail = (v) => { order.mail = v; document.querySelectorAll('[data-mail]').forEach((n) => { n.textContent = v; }); ui.toast('Saved. Sent to ' + v); };
   addEventListener('DOMContentLoaded', () => {
     byId('mail').addEventListener('ui:open', () => { byId('mail-in').value = order.mail; showMail(''); });
     const showMail = (t) => { byId('mail-e').hidden = !t; $('#mail-e span').textContent = t; byId('mail-in').toggleAttribute('aria-invalid', !!t); if (t) byId('mail-in').setAttribute('aria-invalid', 'true'); };
@@ -118,26 +133,26 @@
   const step = (day, sub, title, text, or = '', acts = '', cls = '') => ({ day, sub, title, text, or, acts, cls });
   function steps() {
     const later = mode === 'later', [d, , until, ready] = SATS[sat], list = [];
-    list.push(step('Mon 28 Dec', later || slip ? '' : 'Today, 2:14 pm', later || slip ? 'We sent the confirmation' : 'We send the confirmation', `To <span data-mail>${ui.escape(order.mail)}</span>. It has a link back to this page.`, slip ? '' : resent ? 'Sent again at 2:16 pm. Look in the spam folder too.' : 'Not there by 2:30 pm? Look in the spam folder, then have it sent again.', later || slip || resent ? '' : '<button class="ui-btn ui-btn--sm" id="again">Send it again</button><button class="ui-btn ui-btn--sm" data-ui-dialog="mail">Change the address</button>', later || slip ? 'is-done' : 'is-now'));
+    list.push(step('Mon 28 Dec', later || slip ? '' : 'Today, 2:14 pm', later || slip ? 'We sent the confirmation' : 'We send the confirmation', `To <span data-mail>${ui.escape(order.mail)}</span>. It has a link back to this page.`, slip || later ? '' : resent ? 'Sent again at 2:16 pm. Look in the spam folder too.' : 'Not there by 2:30 pm? Look in the spam folder, then have it sent again.', later || slip ? '' : (resent ? '' : '<button class="ui-btn ui-btn--sm" id="again">Send it again</button>') + '<button class="ui-btn ui-btn--sm" data-ui-dialog="mail">Change the address</button>', later || slip ? 'is-done' : 'is-now'));
     if (!cancelled) {
       list.push(step('Wed 30 Dec', slip ? 'Today, 6:20 pm' : later ? '' : 'From 8 am', slip ? 'Your mugs were damaged in our warehouse' : later ? 'We packed your mugs' : 'We pack your mugs', slip ? 'It was the last set. A new one is ordered for you already.' : 'Everything ordered this week is packed on this day.', slip || later ? '' : 'Until 8 am that day you can still cancel the mugs for a full refund.', slip || later ? '' : '<button class="ui-btn ui-btn--sm" id="cancel">Cancel the mugs</button>', slip ? 'is-now' : later ? 'is-done' : ''));
       if (slip) list.push(step('Thu 7 Jan', '', 'The new set reaches us', 'We pack it the same day.', 'Would you rather not wait? You can have the money for the mugs back until then.', '<button class="ui-btn ui-btn--sm" id="cancel">Cancel the mugs</button>'));
-      list.push(step(slip ? 'Mon 11 Jan' : 'Mon 4 Jan', later ? 'Today, 9:40 am' : 'By 6 pm', later ? 'The courier collected the parcel' : 'The courier collects the parcel', later ? 'Number DP 5520 8814. It moves for the first time in the evening, so tracking may say nothing until then.' : 'You get an email with the tracking number.', later ? '' : 'No email that evening? Write to us, then something is stuck.', later ? '<button class="ui-btn ui-btn--sm" data-away="the page of the courier">Follow the parcel</button>' : '', later ? 'is-now' : ''));
+      list.push(step(slip ? 'Mon 11 Jan' : 'Mon 4 Jan', later ? 'Today, 9:40 am' : 'By 6 pm', later ? 'The courier collected the parcel' : 'The courier collects the parcel', later ? 'Number DP 5520 8814. It moves for the first time in the evening, so tracking may say nothing until then.' : 'You get an email with the tracking number.', later ? '' : 'No email that evening? Something is stuck, so write to us.', later ? '<button class="ui-btn ui-btn--sm" data-away="the page of the courier">Follow the parcel</button>' : '', later ? 'is-now' : ''));
       list.push(step(slip ? '13 to 15 Jan' : '6 to 8 Jan', slip ? 'Wed to Fri' : 'Wed to Fri', 'The mugs arrive', 'At Unit 3, 14 Tannery Lane. If nobody is home they go to number 16, as you asked.', `Not there by Mon ${slip ? 18 : 11} January? Tell us and we send a new set, free.`));
     }
     const cls = step('Sat ' + d.replace('January', 'Jan').replace('uary', ''), '10:00 am', 'You come to the class', `2 places, until 12:30 pm, at 2 Mill Yard. Aprons, ingredients and lunch are included.${need ? ' Tell us above what somebody cannot eat.' : diet ? ' We cook without ' + diet + '.' : ''}`, `Cannot make it? You can move it until ${until}, 10 am.`, '<button class="ui-btn ui-btn--sm" id="cal">Add to calendar</button><button class="ui-btn ui-btn--sm" data-ui-dialog="move">Move the class</button>', 'is-you');
     list.push(cls);
     list.push(step(ready, '', 'We email you the recipes', 'Everything you cooked, for four people.'));
-    if (slip && sat === '9') { const two = list.splice(-2); list.splice(3, 0, ...two); }   // always in the order of the dates
+    if (slip && !cancelled && sat === '9') { const two = list.splice(-2); list.splice(3, 0, ...two); }   // always in the order of the dates
     return list;
   }
   const row = (s) => `<li class="${s.cls}"><div class="plan__day"><b>${s.day}</b>${s.sub ? `<span>${s.sub}</span>` : ''}</div><span class="plan__dot" aria-hidden="true"></span><div class="plan__body"><h3>${s.title}${s.cls === 'is-done' ? '<span class="ui-sr">, done</span>' : ''}</h3><p>${s.text}</p>${s.or ? `<p class="if">${s.or}</p>` : ''}${s.acts ? `<div class="acts">${s.acts}</div>` : ''}</div></li>`;
   function draw() {
     const day = 'Saturday ' + SATS[sat][0];
-    byId('title').textContent = need ? 'Order 4471 is in. One thing from you by Thursday 7 January.' : slip ? 'Your mugs come a week later: 13 to 15 January' : mode === 'later' ? 'Your mugs are on the way. They arrive this week.' : 'Order 4471 is in. Nothing to do until ' + day + '.';
-    byId('lead').textContent = need ? 'Everything is paid. Tell us about allergies, and we do the rest.' : slip ? 'We are sorry. The first set was damaged in our warehouse. Your class on ' + day + ' stays as it is.' : mode === 'later' ? 'Next thing for you: the class on ' + day + '.' : cancelled ? 'The mugs are cancelled. ' + money(47.5) + ' goes back to ' + order.card + ' by Tue 5 January.' : 'Thank you, Noor. Everything is paid. Here is what happens until then, and what to do if it does not.';
+    byId('title').textContent = need ? 'Order 4471 is in. One thing from you by ' + SATS[sat][2].replace('Thu', 'Thursday') + '.' : slip && !cancelled ? 'Your mugs come a week later: 13 to 15 January' : mode === 'later' ? 'Your mugs are on the way. They arrive this week.' : 'Order 4471 is in. Nothing to do until ' + day + '.';
+    byId('lead').textContent = need ? money(totalOf()) + ' is paid. Tell us about allergies, and we do the rest.' : slip && !cancelled ? 'We are sorry. The first set was damaged in our warehouse. Your class on ' + day + ' stays as it is.' : mode === 'later' ? 'Next thing for you: the class on ' + day + '.' : cancelled ? 'The mugs are cancelled. ' + money(47.5) + ' goes back to ' + order.card + ' by Tue 5 January.' : 'Thank you, Noor. ' + money(totalOf()) + ' is paid. Here is what happens until then, and what to do if it does not.';
     tell(need ? 'Tell us about allergies, order 4471' : 'Order 4471, what happens next');
-    byId('ask').innerHTML = need ? `<form class="ask" id="food"><h2>Can everybody in the class eat everything?</h2><p class="ui-muted">We go shopping on Thu 7 January. Without an answer we cook the normal menu.</p><fieldset><legend>We cook without</legend><div class="ui-choices">
+    byId('ask').innerHTML = need ? `<form class="ask" id="food"><h2>Can everybody in the class eat everything?</h2><p class="ui-muted">We go shopping on ${SATS[sat][2]}. Without an answer we cook the normal menu.</p><fieldset><legend>We cook without</legend><div class="ui-choices">
       ${[['gluten', 'Wheat, rye, barley'], ['dairy', 'Milk, butter, cheese'], ['nuts', 'All kinds'], ['meat', 'And fish']].map(([n, t]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" name="d" value="${n}"><span class="ui-choice__text"><span>${n[0].toUpperCase() + n.slice(1)}</span><span class="ui-small ui-muted">${t}</span></span></label>`).join('')}</div></fieldset><button class="ui-btn ui-btn--primary" id="food-b">We eat everything</button></form>` : '';
     let list = steps();
     const done = list.filter((s) => s.cls === 'is-done');
@@ -146,7 +161,7 @@
     byId('plan').innerHTML = list.map(row).join('');
     ITEMS.class.note = 'Sat ' + SATS[sat][0] + ', 10:00 am to 12:30 pm, for beginners';
     if (cancelled) { order.items = ['class']; order.post = 0; }
-    byId('sum').innerHTML = lines() + sums('Paid');
+    byId('sum').innerHTML = lines() + sums('Paid') + slipButton;
     byId('foot').innerHTML = `<p>Keep the address of this page. The dates here are always the latest ones.</p>${contact}`;
   }
   draw();
@@ -157,10 +172,10 @@
   document.addEventListener('change', (e) => { const f = e.target.closest('#food'); if (f) byId('food-b').textContent = f.querySelector(':checked') ? 'Send to the kitchen' : 'We eat everything'; });
   byId('move').addEventListener('ui:open', () => { $('#move [value="' + sat + '"]').checked = true; });
   document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'again') { resent = true; draw(); toTop(); ui.toast('Sent again to ' + order.mail); }
+    if (b.id === 'again') { resent = true; draw(); $('#plan [data-ui-dialog="mail"]').focus(); ui.toast('Sent again to ' + order.mail); }
     if (b.id === 'cal') classToCalendar(SATS[sat][1]);
     if (b.id === 'past-b') { showPast = !showPast; draw(); byId('past-b').focus(); }
-    if (b.id === 'cancel') { const wasSlip = slip; cancelled = true; slip = false; draw(); toTop(); ui.toast('Mugs cancelled', { action: 'Undo', onAction() { cancelled = false; slip = wasSlip; order.items = ['mugs', 'class']; order.post = 9.5; draw(); toTop(); } }); } });
+    if (b.id === 'cancel') { cancelled = true; draw(); toTop(); ui.toast('Mugs cancelled', { action: 'Undo', onAction() { cancelled = false; order.items = ['mugs', 'class']; order.post = 9.5; draw(); toTop(); } }); } });
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 Give each company directory group a role. People come, change and go with the group.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products sold to companies with a few hundred staff and an IT team that runs a directory.
 - Avoid when: Small teams, or customers without a staff directory.
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title, when the directory was last checked, and "Check now"
-2. Table: directory group with a line about it, number of people, and a list with the role: Owner, Admin, Member, Viewer, No access
+2. Table: directory group with a line about it, number of people, which opens their names, and a list with the role: Owner, Admin, Member, Viewer, No access
 3. Line below: somebody in several groups gets the highest role
 4. Side: "Why does somebody have this role?" with a search. It shows the role, then every group of that person, the one that decides first
 5. Side: people who are not from the directory
@@ -26,7 +26,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Flow
 
 1. Choose a role for a group. Nothing happens yet
-2. The bar works out what it means: "5 change role, 3 lose access"
+2. The bar works out what it means: "5 people change role, 3 people lose access"
 3. "See who" lists the people by name with the old and the new role
 4. Apply. A message offers Undo
 5. From then on the directory is checked by itself, and people come and go with their groups
@@ -41,6 +41,7 @@ Rebuild it with the product's own components. Not tested yet.
 - While a check is held, or the directory does not answer, everybody keeps access and the roles cannot be changed
 - In the members table roles from the directory are plain text with the group that gives them
 - People who were invited by email stay outside these rules
+- The names in a group show the role each person really has, and the group it comes from when that is another one
 
 ## States
 
@@ -57,7 +58,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each group is a row with its number below the name and the role at the right. The search follows the groups, and the bar stays at the bottom. Set-up is a desk job; a phone is for looking and for answering a held check.
+Each group is a row with its number of people below the name, which opens their names, and the role at the right. The search follows the groups, and the bar stays at the bottom. Set-up is a desk job; a phone is for looking and for answering a held check.
 
 ## Accessibility
 
@@ -67,7 +68,7 @@ Each group is a row with its number below the name and the role at the right. Th
 
 ## Wording
 
-- Numbers of people, not of groups: "5 change role, 3 lose access"
+- Numbers of people, not of groups: "5 people change role, 3 people lose access"
 - "Nothing happens until you apply it."
 - Held: "8 people would lose access, so nothing was removed yet"
 - Say "company directory", and add the name of the service the customer uses
@@ -82,3 +83,12 @@ Each group is a row with its number below the name and the role at the right. Th
 - [Members table with roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/list-with-roles.md): Everyone in one table. Change a role in the row, and see open invitations on top.
 - [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
 - [Single sign-on (SSO)](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md) in Sign-in: Type your work email and sign in on your company’s own page.
+
+## Tested by agents, not by people
+
+- Feel: Sober and safe. Nothing happens before Apply, and it says how many people a change reaches.
+- Reached 2 of 10 goals, 0.4 presses on average, ease 1.9 of 7
+- Easy: Asking why somebody has a role; Seeing who is behind a number before applying
+- Hard: Treating one person differently; Trying a change without knowing the directory
+- Still open: Every single-person task happens in the directory. Say so where people look for "Invite".; Slow typing in a closed role list can stop at another role with the same first letter. Nothing counts until Apply.
+- Verdict: ship-with-caveats

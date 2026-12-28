@@ -80,4 +80,5 @@ The next lesson with its button comes first, then due date and class side by sid
 
 - [Week-by-week course plan](https://mj1618.github.io/handfeel-ui-library/index/types/course-home-pages/week-by-week-course-plan.md): Pick a week and see what to do before class, in class and after. It opens on this week.
 - [Feed pages](https://mj1618.github.io/handfeel-ui-library/index/types/social-feeds.md): See what the people and groups I follow have posted, answer, and know when I am up to date.
+- [Discussion and question pages](https://mj1618.github.io/handfeel-ui-library/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
 - [Latest status update first](https://mj1618.github.io/handfeel-ui-library/index/types/project-home-pages/status-update-first.md) in Project home pages: The newest signed update is the page: On track or At risk, one sentence, the reasons.

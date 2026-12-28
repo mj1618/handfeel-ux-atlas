@@ -17,7 +17,10 @@
     "customer portal",
     "billing history",
     "usage billing",
-    "statement of account"
+    "statement of account",
+    "update payment method",
+    "invoice history",
+    "usage-based billing"
   ],
   "tags": [
     "subscription",
@@ -82,7 +85,7 @@
         "Which card is charged?",
         "A card is new or expires",
         "Add or switch",
-        "It is where they live",
+        "Yes, it manages them",
         "Good: actions move into menus",
         "Medium: bank checks, refusals"
       ],
@@ -272,7 +275,7 @@
         "costs": [
           "Too much on one page once there are several plans or many cards",
           "An amount that depends on use needs its own page",
-          "Says little about problems, apart from a notice on top"
+          "Problems are only a notice on top. The dates of what happens next need the failed payment page"
         ]
       },
       "seenIn": [
@@ -282,7 +285,7 @@
       "spec": {
         "anatomy": [
           "Breadcrumb and the title \"Billing\"",
-          "Only when something is wrong: a notice with what failed, until when everything works, and a button that pays",
+          "Only when something is wrong: a notice with what failed, until when everything works, and a \"Pay $48.00\" button that asks with which card",
           "One box, left half: \"Next payment\", the amount in 32 px, \"on 9 January\", then plan, members, rhythm and tax in one line",
           "Under it \"Change plan\" and, right beside it, \"Cancel plan\"",
           "Right half, three rows with a Change button each: paid with (card and expiry), invoices go to (email, purchase order), made out to (company, tax number, address)",
@@ -292,10 +295,11 @@
         "flow": [
           "Open Billing. Read amount, date and card",
           "Change on the card row opens a menu of saved cards with expiry dates. Picking one counts at once, with Undo",
-          "\"Add a card\" in that menu opens a dialog with one joined card field",
+          "\"Add a card\" in that menu opens a dialog with one joined card field. If the bank wants proof, the dialog turns into \"Your bank wants to be sure it is you\" and waits",
           "Press an invoice number: the invoice opens as a sheet with Send and Download PDF",
           "\"Send all 14\" asks only for an email address, already filled with the invoice address",
-          "\"Made out to\" has a tick for also correcting the last invoice"
+          "\"Made out to\" has a tick for also correcting the last invoice",
+          "After a failed payment: \"Pay $48.00\" lists the other saved card first, the refused one with its reason, then \"Another card\". The card that pays is used from then on, and the message says so"
         ],
         "behaviour": [
           "Newest invoice first. Six rows, then \"Show all 14\"",
@@ -311,15 +315,15 @@
           "Trial without a card: \"First payment $48.00 on 9 January, when the free trial ends\", that nothing can be charged yet, and \"Add a card\". No table, only when the first invoice comes",
           "Paused: \"$0.00 until 9 March\", what happens then, \"Resume now\"",
           "Ended: nothing more is charged, how long projects are kept, \"Start Pro again\". Invoices stay",
-          "Payment failed: notice on top, and \"Not paid\" on that invoice",
+          "Payment failed: notice on top, and \"Not paid\" on that invoice. If the same card is refused again, the notice says so and that nothing was charged",
           "Not allowed: everything can be read, no Change buttons, and the names of those who can",
-          "Card refused in the dialog: the number is marked, nothing is lost"
+          "Card refused in the dialog: the number is marked, nothing is lost. Bank check: waiting, with \"I have approved it\""
         ],
         "keyboard": [
           "Tab: plan buttons, the three Change buttons, filter, send, download, then row by row",
           "Enter on a number: open the invoice",
-          "Up, Down, Enter in the card menu",
-          "Escape: close menu or dialog, focus goes back to the button"
+          "Up, Down, Enter in the card and pay menus",
+          "Escape: close menu or dialog. After any change the focus is on the button of that row"
         ],
         "phone": "One column: payment, the three rows, invoices as cards with number and amount on the first line. Send and Download share a row. The invoice fills the screen.",
         "a11y": [
@@ -388,7 +392,8 @@
         "costs": [
           "Default and backup are two ideas to explain",
           "Bank checks and refusals need their own steps",
-          "The card fields usually sit in the payment provider’s frame, which limits the design"
+          "The card fields usually sit in the payment provider’s frame, which limits the design",
+          "Switching the card does not settle an invoice that already failed. That needs its own button"
         ]
       },
       "seenIn": [
@@ -521,12 +526,12 @@
           "One line with the reason, and the date until which nothing changes, in bold",
           "Left, \"If you do nothing\": refused on, next try on, read only from",
           "Right: a box with amount and invoice, the ways to pay, a tick to use this card from now on, and \"Pay $48.00 now\"",
-          "Below the button: \"Ask somebody else to pay\" and when the next payment is"
+          "Below the button: \"Ask somebody else to pay\", and when the next $48.00 is due"
         ],
         "flow": [
           "Arrive from the email or the bar",
           "The backup card is chosen already. Press Pay",
-          "Or choose Another card: the joined field opens inside the choice",
+          "Or choose Another card: the joined field opens inside the choice, ready to type",
           "Refused again: a notice says nothing was charged, the choices stay",
           "Bank asks for proof: the box waits for the approval",
           "Paid: the title says so, the dates change to the next payment, the receipt can be downloaded",
@@ -553,8 +558,8 @@
         ],
         "keyboard": [
           "Tab: the group of cards, the tick, Pay, Ask somebody",
-          "Up and Down: choose a card. Another card opens the field but focus stays on the choice",
-          "Enter in the card field does not pay: press the button, because it moves money"
+          "Up and Down: choose a card. With arrows the focus stays on the choice, a press goes on into the number",
+          "Enter in the card field: pay, the same as the button that names the amount"
         ],
         "phone": "Title and reason, then the pay box, then the dates. The button is on the first screen.",
         "a11y": [
@@ -753,7 +758,7 @@
         "flow": [
           "Read the three figures",
           "Look down the amounts for the one that grew",
-          "Press the arrow of an item: the projects behind it, with use and amount",
+          "Press an item, anywhere on its line: the projects behind it, with use and amount",
           "Pause what runs away, or go to the limits",
           "Switch the month to compare, and download that invoice"
         ],
@@ -761,7 +766,7 @@
           "The running month is compared with the same number of days of the month before, a finished month with the whole one",
           "Estimate = fixed part + use so far ÷ days so far × days in the month. Storage is not multiplied. Rounded to whole dollars and called \"about\"",
           "Says until when it was counted: \"Counted until yesterday, 27 December\"",
-          "An item that costs more than twice as much as before, and at least $10 more, has its earlier amount in the warning colour",
+          "An item that costs more than twice as much as before, and at least $10 more, has its amount in the warning colour",
           "What is included is shown before the price, and shared out by use between projects",
           "One item open at a time",
           "Credits are lines in the table with a minus sign",
@@ -846,7 +851,8 @@
         "costs": [
           "Credits, part payments and transfers must be matched on your side",
           "Words such as balance and credit need care for people outside accounting",
-          "A long table on a phone"
+          "A long table on a phone",
+          "It does not say that a card was refused, only that an invoice is late"
         ]
       },
       "seenIn": [
@@ -867,12 +873,13 @@
           "All open invoices are ticked. Untick what is not to be paid now",
           "Press \"Pay $496.00\". The rows go, the title changes, the payment is the first line of the statement",
           "To pay less: \"Pay a different amount\". Each invoice shows what it gets",
-          "Bank transfer: amount, account and reference, each with Copy"
+          "Bank transfer: amount, account and reference, each with Copy",
+          "Press an invoice number, in either list: the invoice opens with what is left to pay and \"Download PDF\""
         ],
         "behaviour": [
           "Open invoices: the oldest due date first. Statement: newest first",
-          "Credit is used by default and can be left out. It never exceeds what is ticked",
-          "A smaller amount goes to the oldest invoice first. More than what is due is refused, with the sum",
+          "Credit is used by default and can be left out. It never exceeds what is ticked. If it covers everything, the button is \"Settle with credit\" and no card is asked for",
+          "A smaller amount goes to the oldest invoice first. More than what is due is marked while it is typed, with the sum",
           "The balance on each line is the one after it. The last line is the balance before the period",
           "90 days at first, then 30 days or everything",
           "Changing the ticks clears a typed amount",
@@ -896,7 +903,7 @@
         "phone": "Invoices as cards with ticks, then the pay box, then the statement as cards: amount on the first line, balance under it.",
         "a11y": [
           "Each tick is named with number and amount",
-          "A changed selection reads out \"To pay $96.00\"",
+          "A changed selection reads out the new sum: \"To pay $448.00\"",
           "Late is written as days, not only red",
           "The select all box shows \"some\" when some are ticked"
         ],

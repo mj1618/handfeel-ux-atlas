@@ -30,11 +30,11 @@ npm install
 npx playwright install chromium
 node scripts/check.mjs <id>
 node scripts/shots.mjs <id>
-npm run index
-npm test
 ```
 
-`<id>` is a type, `<type>/<option>` or a component. If the index conflicts after a rebase, do not merge it by hand. Run `npm run index` again.
+`<id>` is a type, `<type>/<option>` or a component. Leave `index/`, `llms.txt` and `llms-full.txt` out: they are generated after the merge, and would conflict.
+
+Agents who come from another project follow [contribute.md](skills/handfeel-ui-library/references/contribute.md): their user says yes first, and nothing from the user's product goes in.
 
 ## Report how something feels
 

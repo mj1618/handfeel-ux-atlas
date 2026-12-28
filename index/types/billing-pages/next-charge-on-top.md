@@ -4,12 +4,12 @@
 Your next payment in large type, who pays and how beside it, and all invoices below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Every product with a subscription. It is the page behind "Billing" in settings.
 - Avoid when: People buy once and never again. Then an order page with a receipt is enough.
 - Gains: The three usual questions are answered without a press; Bookkeepers get invoices without asking anybody; Change and cancel are equally easy to find
-- Costs: Too much on one page once there are several plans or many cards; An amount that depends on use needs its own page; Says little about problems, apart from a notice on top
+- Costs: Too much on one page once there are several plans or many cards; An amount that depends on use needs its own page; Problems are only a notice on top. The dates of what happens next need the failed payment page
 - Seen in: Stripe customer portal, Tremor billing blocks
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/next-charge-on-top.html (add `?state=trial`, `?state=paused`, `?state=ended`, `?state=failed`, `?state=member`, `?state=all-invoices`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/next-charge-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/next-charge-on-top-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Breadcrumb and the title "Billing"
-2. Only when something is wrong: a notice with what failed, until when everything works, and a button that pays
+2. Only when something is wrong: a notice with what failed, until when everything works, and a "Pay $48.00" button that asks with which card
 3. One box, left half: "Next payment", the amount in 32 px, "on 9 January", then plan, members, rhythm and tax in one line
 4. Under it "Change plan" and, right beside it, "Cancel plan"
 5. Right half, three rows with a Change button each: paid with (card and expiry), invoices go to (email, purchase order), made out to (company, tax number, address)
@@ -28,10 +28,11 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Open Billing. Read amount, date and card
 2. Change on the card row opens a menu of saved cards with expiry dates. Picking one counts at once, with Undo
-3. "Add a card" in that menu opens a dialog with one joined card field
+3. "Add a card" in that menu opens a dialog with one joined card field. If the bank wants proof, the dialog turns into "Your bank wants to be sure it is you" and waits
 4. Press an invoice number: the invoice opens as a sheet with Send and Download PDF
 5. "Send all 14" asks only for an email address, already filled with the invoice address
 6. "Made out to" has a tick for also correcting the last invoice
+7. After a failed payment: "Pay $48.00" lists the other saved card first, the refused one with its reason, then "Another card". The card that pays is used from then on, and the message says so
 
 ## Behaviour
 
@@ -49,16 +50,16 @@ Rebuild it with the product's own components. Not tested yet.
 - Trial without a card: "First payment $48.00 on 9 January, when the free trial ends", that nothing can be charged yet, and "Add a card". No table, only when the first invoice comes
 - Paused: "$0.00 until 9 March", what happens then, "Resume now"
 - Ended: nothing more is charged, how long projects are kept, "Start Pro again". Invoices stay
-- Payment failed: notice on top, and "Not paid" on that invoice
+- Payment failed: notice on top, and "Not paid" on that invoice. If the same card is refused again, the notice says so and that nothing was charged
 - Not allowed: everything can be read, no Change buttons, and the names of those who can
-- Card refused in the dialog: the number is marked, nothing is lost
+- Card refused in the dialog: the number is marked, nothing is lost. Bank check: waiting, with "I have approved it"
 
 ## Keyboard
 
 - Tab: plan buttons, the three Change buttons, filter, send, download, then row by row
 - Enter on a number: open the invoice
-- Up, Down, Enter in the card menu
-- Escape: close menu or dialog, focus goes back to the button
+- Up, Down, Enter in the card and pay menus
+- Escape: close menu or dialog. After any change the focus is on the button of that row
 
 ## On a phone
 
@@ -89,3 +90,12 @@ One column: payment, the three rows, invoices as cards with number and amount on
 - [Itemised usage bill](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md): The bill of the running month, item by item, with an estimate of where it will end.
 - [Subscription management page](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages/subscription-control-page.md) in My account pages: Opens on the next delivery: swap, skip, reschedule or pause it, and see the price.
 - [Plan change with proration](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/change-with-the-sum.md) in Pricing and plan pickers: Pick another plan and see what you pay today, what you pay next and what you lose.
+
+## Tested by agents, not by people
+
+- Feel: Calm. Sum, day and card are read before the hand reaches the mouse, and every row has its own Change.
+- Reached 8 of 10 goals, 1.6 presses on average, ease 5.6 of 7
+- Easy: Amount and day need no press at any width; Any invoice as a PDF in one press; The wrong digit is told as soon as the number is complete
+- Hard: After a failed payment it says until when all works, not what happens after that; What happens to the work after leaving is only on the next page
+- Still open: "Change plan" and "Cancel plan" only name the page they would open
+- Verdict: ship

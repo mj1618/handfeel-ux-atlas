@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Charities, public bodies and companies that publish what they achieve each year.
 - Avoid when: You have no honest figures, or the only one is your own turnover.
 - Gains: Claims can be checked, so they are believed; Showing missed goals makes the met ones credible; Gives people a reason to come back next year
-- Costs: Somebody has to count properly every year; A bad year is public; Slow to say what you sell; Weak and even harmful with vague figures
+- Costs: Somebody has to count properly every year; A bad year is public; Says what went wrong in a year, but what was done about it stands elsewhere on the page; Slow to say what you sell; Weak and even harmful with vague figures
 - Seen in: Against Malaria Foundation (totals that link to their make-up), GiveDirectly (figures with their method, and a page per year)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/mission-and-impact-page.html (add `?state=source-open`, `?state=year-chosen`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/mission-and-impact-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/mission-and-impact-page-phone.jpg)
@@ -20,10 +20,10 @@ Rebuild it with the product's own components. Not tested yet.
 2. The main figure: a heading with the total and the period (“1,200,000 invoices sent in the year to June 2026”), a choice of years at the right, one bar divided into parts, and under it each part as a large number with words.
 3. One sentence on what changed since the year before, and why.
 4. “How we count this”: what counts, what is left out, who counted, and the full report as a file.
-5. Our goals: one row each with the figure, a short sentence, “Goal 90%, met” or a “Missed” label, and “How we count”.
+5. Our goals, headed with the chosen year (“Our goals, year to June 2024”): one row each with the figure, a short sentence, “Goal 90%, met” or a “Missed” label, and “How we count”.
 6. What comes next: three promises with a date and how far each one is.
 7. In short: the team, what we do, five dates, open jobs.
-8. Contact block: who answers and when at the left; email, phone and office at the right, each of the first two with a Copy button; under them one line when the office is closed, with the date it opens again.
+8. Contact block: who answers and when at the left; email, address for bills, phone and office at the right, each of the first three with a Copy button; under them one line when the office is closed, with the date it opens again.
 
 ## Flow
 
@@ -36,12 +36,14 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The latest full year is chosen at first. Never show an unfinished year as if it were complete.
 - The part that is not reached is in the bar as well, as an empty piece with an outline. The aim is the full width of the bar.
-- Open explanations stay open when the year changes, so the same figure can be compared over the years.
+- Open explanations stay open when the year changes, so the same figure can be compared over the years. The heading of the goals repeats the year, because on a phone the choice of years has scrolled away by then.
 - Only a missed goal has a coloured label. Met goals are plain text.
 - A goal keeps its wording over the years. If the way of counting changes, say so and count the old years again.
 - The first year says that there is nothing to compare it with.
 - Next promises have a date and a state: “2 of 5 done”, “Not started”. Overdue ones stay in the list with a new date and a reason.
 - A charity adds what each part of a gift paid for, and links to its audited accounts.
+- Every link inside the page puts its target in the address (#contact), so Back returns to where you were and a part can be sent to somebody.
+- The latest year may have no missed goal. Then the bad years are one press away in the choice of years, and nothing on the first screen says so: add a line such as “We missed three goals in 2024” when that matters.
 
 ## States
 

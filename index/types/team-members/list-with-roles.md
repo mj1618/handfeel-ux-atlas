@@ -4,12 +4,12 @@
 Everyone in one table. Change a role in the row, and see open invitations on top.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Teams of any size where each person has one role for the whole product.
 - Avoid when: Access differs per project or location, or roles come from a company directory.
-- Gains: One look answers who is in, as what, and who never came; A role changes in two presses, with undo; Works for 3 people and for 600
-- Costs: One role per person, so exceptions have no place; A quick change can be a wrong change: undo and a question for owners are needed; Says little about what a person owns
+- Gains: One look answers who is in, as what, and who never came; A role changes in two presses once the person is found, with undo; Works for 3 people and for 600
+- Costs: One role per person, so exceptions have no place; A quick change can be a wrong change: undo and a question for owners are needed; Removing somebody ends the access, but their work stays in their name
 - Seen in: Vercel, Cloudflare, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/list-with-roles.html (add `?state=last-owner`, `?state=many`, `?state=just-you`, `?state=no-permission`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/list-with-roles.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/list-with-roles-phone.jpg)
@@ -17,7 +17,7 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title "Members", and one filled button, "Invite people"
-2. Line below: seats used of the total, that an open invitation holds a seat, and which role is free
+2. Line below: seats used of the total, or how many are over the plan and what they cost; that an open invitation holds a seat; and which role is free
 3. Search by name or email, and a role filter with the number in each role, "Invited" included
 4. Table with five columns: person (picture, name, email), role, last active, two-step sign-in, a menu with more
 5. Two groups in the table: Invited with its number, then Members with its number
@@ -37,12 +37,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Order: yourself, then owners, admins, members, viewers, each by name
 - Making somebody an owner, or giving up your own ownership, asks first. All other role changes happen at once with undo
 - The only owner cannot be changed, removed or leave. The menu stays open to read and says to make somebody else an owner first
-- Suspend signs a person out everywhere and keeps everything. Remove asks, then keeps the account for 30 days
+- Suspend signs a person out everywhere and keeps everything. Remove asks, says how many orders and customers stay in the name, and keeps the account for 30 days
 - An invitation works for 7 days. After that the row stays, marked as expired, until it is sent again or cancelled
-- A bounced invitation says "Not delivered". Fix address opens the dialog with the address in it
-- The invite field takes several addresses with commas. It refuses incomplete ones, members and people already invited, and names the one it means
+- A bounced invitation says "Not delivered". Fix address opens the dialog with the address and the role in it
+- The invite field takes several addresses, with commas or pasted as "Name <address>". It refuses incomplete ones, members and people already invited, and names the one it means
+- A domain one letter away from your own, or with letters swapped, is held back, with a button that puts it right
 - Over the plan: the dialog says how many more seats and the price a month before sending
-- 25 rows a page. Search and filter go over everybody, not just the page
+- 25 rows a page. Search looks at name and email only, and goes over everybody, not just the page. When a removal empties the search, it is cleared
 - Two-step sign-in is only marked when it is off
 
 ## States
@@ -63,7 +64,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Each row becomes a card: person on top with the menu at the right, below it last active at the left and the role at the right. Two-step sign-in is left out. Menus and the invite dialog come up from the bottom.
+Each row becomes a card: person on top with the menu at the right, below it last active at the left and the role at the right. Two-step sign-in is mentioned only when it is off. Menus and the invite dialog come up from the bottom.
 
 ## Accessibility
 
@@ -77,7 +78,7 @@ Each row becomes a card: person on top with the menu at the right, below it last
 
 - Roles say what they do: "Everything except billing"
 - "Remove from team", never "Delete user"
-- Remove Tom Abara? "Tom is signed out everywhere at once. What Tom made stays. You can bring Tom back for 30 days."
+- Remove Tom Abara? "Tom is signed out everywhere at once. 12 open orders and 31 customers stay in Tom's name until you move them. You can bring Tom back for 30 days."
 - "Not delivered" and "Ends 2 Jan", never "Pending" alone
 
 ## The same job elsewhere
@@ -91,3 +92,12 @@ Each row becomes a card: person on top with the menu at the right, below it last
 - [Member page with access by location](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/member-page.md): Open one person, set what they may do in each location, then save.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/people-and-roles.md) in Sharing and access: Add names, choose view, comment or edit, and see everyone who has access.
+
+## Tested by agents, not by people
+
+- Feel: Quick and calm. Nearly every daily question is answered in the row, and a wrong press can be undone.
+- Reached 8 of 10 goals, 2.8 presses on average, ease 5.4 of 7
+- Easy: Finding one person and changing the role; Seeing which invitations bounced or expired; Knowing the price of a seat before sending
+- Hard: Handing over the work of somebody who leaves: not possible here; Checking a long pasted list in a one-line field
+- Still open: Removing somebody leaves the work in the old name. Link to the offboarding page when members own things.
+- Verdict: ship

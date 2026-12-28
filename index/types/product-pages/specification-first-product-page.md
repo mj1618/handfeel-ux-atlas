@@ -82,7 +82,7 @@ Name with a small picture, version, item number, prices and button, then the fit
 
 - phone: One column with the verdict under each figure and a fixed buy bar.
 - tablet: Beside the shelf or the machine: scan the code, see the fit check with the needs still filled in.
-- desktop: Two versions next to each other, only the rows that differ.
+- desktop: Two versions next to each other, only the rows that differ. See [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
 - print: The data sheet: one side with drawing, figures, item number and date.
 - kiosk: At a trade counter: type the machine and see what fits, with the shelf number.
 - voice: Answers one question with one figure: "How much does it carry?" "120 kilos".
@@ -93,3 +93,4 @@ Name with a small picture, version, item number, prices and button, then the fit
 - [Variant order table](https://mj1618.github.io/handfeel-ui-library/index/types/product-pages/variant-order-table.md): Every size and colour is a row. Type how many of each, then add all at once.
 - [Grouped description list](https://mj1618.github.io/handfeel-ui-library/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
 - [Key facts first listing](https://mj1618.github.io/handfeel-ui-library/index/types/listing-detail-pages/key-facts-first-listing.md) in Property and rental listing pages: A table of costs, size, rules and gaps comes first; pictures stand beside it.
+- [Shortlist comparison page](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.

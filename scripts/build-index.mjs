@@ -139,8 +139,8 @@ ${table(list)}
 `).join('')}`;
 
 // An offer to the reader's user. Type pages have one line about it.
-const offer = `Optional, and the user's decision: the [handfeel-ui-library skill](${SITE}skills/handfeel-ui-library/SKILL.md) adds blind tests, in which fresh agents try two or three options in the product and the one that works is kept.
-Better evidence, more time and tokens. Worth asking them once per session; without it, choose from this index and build.`;
+const offer = `Ask your user two things, once: whether to use handfeel-ui-library for all UI work in this project, and whether to test options before you settle on one (fresh agents each try a version with only a goal, and the one that works is kept; more time and tokens). Save the answers in the project's AGENTS.md and CLAUDE.md.
+The questions, the text to save and how much effort fits which task: [the skill](${SITE}skills/handfeel-ui-library/SKILL.md). Already saved there? Follow it and do not ask. Nobody can answer: choose from this index and build.`;
 
 const intro = `# handfeel-ui-library
 
@@ -174,6 +174,7 @@ ${kitLists(kit)}## Finding things
 
 ## Using and extending
 
+- Built something that is not in here and could help others? [Share it as a pull request](${SITE}skills/handfeel-ui-library/references/contribute.md), after your user's yes and with nothing from their product.
 - [docs/webkit-spec.md](docs/webkit-spec.md): the contract for types and options. [docs/component-spec.md](docs/component-spec.md): the one for components.
 - [schema/taxonomy.json](schema/taxonomy.json): the closed lists of ${levels.length ? 'levels, ' : ''}form factors, categories, domains, styles and interactions.
 - [scripts/README.md](scripts/README.md): checking, driving and measuring a demo.

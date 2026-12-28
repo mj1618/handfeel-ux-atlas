@@ -42,7 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - In any other order the cheapest and the fastest flight carry a tag, so they are not lost
 - A row shows the lowest fare that can be bought, with its name. If Basic is gone it says “Standard, $203 each”
 - Seats are shown only when four or fewer are left: “3 left”. A fare with fewer seats than travellers counts as sold out
-- Up to 15 rows at first, then “Show 15 more” with “15 of 122”. Focus goes to the first new row
+- Up to 15 rows at first, then “Show 15 more” with “15 of 156”. Focus goes to the first new row
 - Filters, order and place in the list are kept when somebody comes back
 
 ## States

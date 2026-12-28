@@ -1,0 +1,129 @@
+{
+  "method": "agent-driven browser session",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-12-28",
+      "tester": "shop developer checking the month between two deploys, keyboard only",
+      "tasks": [
+        {
+          "task": "Find out on which of the last 7 days there were the most orders",
+          "completed": true,
+          "steps": 2,
+          "note": "stats orders, Enter. Tuesday 22 with 27 is the longest bar"
+        },
+        {
+          "task": "Compare all figures with a usual December",
+          "completed": true,
+          "steps": 2,
+          "note": "stats --usual, Enter. The hint under the first list names it"
+        },
+        {
+          "task": "Watch the figures live, then stop",
+          "completed": true,
+          "steps": 3,
+          "note": "stats --watch, Enter, q. Ctrl+C stopped it too"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "major",
+          "what": "Ctrl+C at the prompt did nothing, so the next command was typed onto the old line and failed as \"stats orders help\"",
+          "fixed": true,
+          "fix": "Ctrl+C now drops the line, as in a real shell, and leaves it on the screen with ^C"
+        },
+        {
+          "severity": "major",
+          "what": "The names printed in the list were refused: \"stats sign-ups\" and \"stats Time to dispatch\" gave an error",
+          "fixed": true,
+          "fix": "A figure is found by its short id or by its printed name, whatever the capitals, spaces and hyphens"
+        },
+        {
+          "severity": "major",
+          "what": "The whole output was replaced after every command, so the live region held everything as new and a screen reader would hear it all again",
+          "fixed": true,
+          "fix": "Only the new part is added to the log. The live figures have their own region, which is not announced"
+        },
+        {
+          "severity": "minor",
+          "what": "\"stats orders\" showed 612 for the month above bars for 7 days, without saying which period either one covers",
+          "fixed": true,
+          "fix": "A line with the period and the comparison, a \"Last 7 days\" heading, and \"The 612 is made up of\""
+        },
+        {
+          "severity": "minor",
+          "what": "The columns of --plain did not line up on the screen",
+          "fixed": true,
+          "fix": "Wider tab stops"
+        },
+        {
+          "severity": "minor",
+          "what": "Up and then Down lost a half-typed command",
+          "fixed": true,
+          "fix": "The draft comes back after the last past command"
+        },
+        {
+          "severity": "minor",
+          "what": "Stopping the live figures while the connection was down left \"Trying again\" on the screen for good",
+          "fixed": true,
+          "fix": "The words are taken out when it stops"
+        }
+      ]
+    }
+  ],
+  "final": {
+    "date": "2026-12-28",
+    "tester": "shop owner who checks the month from a shell, keyboard only",
+    "feel": "One word gives five lines I can read top to bottom, and the word better or worse saves me working out whether a rise is good.",
+    "easy": [
+      "The hint under the first list names the next three commands, so no task needed help",
+      "A misspelled figure or option gets the right suggestion (\"oders\", \"--usaul\")",
+      "When the live connection drops, the line says so and gives the time the figures are from, also after stopping",
+      "Up and Down give back a half-typed command, and Tab completes figures"
+    ],
+    "hard": [
+      "\"orders\" alone gives only \"not a command. Try help.\", although stats orders is the obvious guess to offer",
+      "Some rows compare in percent and others in plain numbers (10% more, 9 more), so rows cannot be compared with each other",
+      "Tab on an empty prompt moves the focus off the prompt, and what is typed next is lost until Tab or a click brings it back"
+    ],
+    "scores": {
+      "learnability": 4,
+      "efficiency": 4,
+      "comfort": 3,
+      "feedback": 4,
+      "forgiveness": 4,
+      "delight": 3
+    },
+    "tasks": [
+      {
+        "task": "Find out on which of the last 7 days there were the most orders",
+        "completed": true,
+        "steps": 2,
+        "note": "stats orders, Enter. Tue 22 with 27, the longest bar"
+      },
+      {
+        "task": "Compare all figures with a usual December",
+        "completed": true,
+        "steps": 2,
+        "note": "stats --usual, Enter. Orders changes from worse to same"
+      },
+      {
+        "task": "Watch the figures live, then stop",
+        "completed": true,
+        "steps": 3,
+        "note": "stats --watch, Enter, q. The last figures stay on the screen. Ctrl+C worked too"
+      }
+    ],
+    "measured": {
+      "minTargetPx": 24,
+      "keyboardOnly": true,
+      "consoleErrors": 0,
+      "minContrast": 5.19
+    },
+    "openIssues": [
+      "minor: a figure typed without \"stats\" gets no suggestion",
+      "minor: Tab on an empty prompt takes the focus away, which a real shell never does"
+    ],
+    "verdict": "ship"
+  }
+}

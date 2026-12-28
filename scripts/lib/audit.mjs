@@ -45,6 +45,15 @@ function source() {
   const interactive = () => [...document.querySelectorAll(INTERACTIVE)].filter((el) => visible(el) && !el.closest('[aria-hidden=true]'));
   const disabled = (el) => el.matches(':disabled') || !!el.closest('[aria-disabled=true]');
 
+  function cutOff(el, x, y) {
+    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return true;
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      if (getComputedStyle(p).overflow === 'visible') continue;
+      const q = p.getBoundingClientRect(); if (x < q.left || x >= q.right || y < q.top || y >= q.bottom) return true;
+    }
+    for (let p = document.elementFromPoint(x, y); p && p !== document.body && !p.contains(el); p = p.parentElement) if (/fixed|sticky/.test(getComputedStyle(p).position)) return true;
+    return false;
+  }
   // Walks outwards from the centre, so hit areas enlarged with padding, labels or pseudo-elements count.
   function hitSize(el) {
     const r = el.getBoundingClientRect();
@@ -54,9 +63,14 @@ function source() {
       return !!hit && (el.contains(hit) || [...(el.labels ?? [])].some((l) => l.contains(hit)));
     };
     if (!owns(cx, cy)) return { w: Math.round(r.width), h: Math.round(r.height), covered: true };
-    const reach = (dx, dy) => { let n = 0; while (n < 400 && owns(cx + dx * (n + 1), cy + dy * (n + 1))) n++; return n; };
-    const w = Math.max(r.width, reach(1, 0) + reach(-1, 0) + 1), h = Math.max(r.height, reach(0, 1) + reach(0, -1) + 1);
-    return { w: Math.round(w), h: Math.round(h) };
+    const reach = (dx, dy) => { let n = 0; while (n < 400 && owns(cx + dx * (n + 1), cy + dy * (n + 1))) n++; return { n, cut: cutOff(el, cx + dx * (n + 1), cy + dy * (n + 1)) }; };
+    // Where the window, a scrolling box or a bar on top cuts the control off, that side counts as much as the other one: scrolling shows it.
+    const span = (a, b, shift, size) => {
+      let near = a.n - shift, far = b.n + shift;
+      if (a.cut && !b.cut) near = Math.max(near, far); else if (b.cut && !a.cut) far = Math.max(near, far);
+      return Math.round(Math.max(size, near + far + 1));
+    };
+    return { w: span(reach(-1, 0), reach(1, 0), cx - (r.left + r.width / 2), r.width), h: span(reach(0, -1), reach(0, 1), cy - (r.top + r.height / 2), r.height) };
   }
   // Kept for screen readers only: clipped away, or a 1px box. Nobody aims a pointer at it.
   const srOnly = (el) => {
@@ -247,10 +261,11 @@ function source() {
       const st = getComputedStyle(el), bg = rgba(st.backgroundColor);
       const drawn = el.matches('svg, img, canvas, video, input, select, textarea, progress, meter') || st.backgroundImage !== 'none' || st.boxShadow !== 'none' || (bg[3] > 0 && !page.includes(String(bg))) ||
         ['Top', 'Right', 'Bottom', 'Left'].some((s) => parseFloat(st[`border${s}Width`]) > 0 && st[`border${s}Style`] !== 'none' && rgba(st[`border${s}Color`])[3] > 0);
-      if (drawn) add(el.getBoundingClientRect());
+      const q = el.getBoundingClientRect(), floats = st.boxShadow !== 'none' && el.matches('dialog[open], [popover]:popover-open');
+      if (drawn) add(floats ? { left: q.left - 8, right: q.right + 8, top: q.top, bottom: q.bottom + 16, width: q.width, height: q.height } : q); // room for its shadow
       for (const n of el.childNodes) if (n.nodeType === 3 && n.data.trim()) { const range = document.createRange(); range.selectNodeContents(n); [...range.getClientRects()].forEach(add); }
     }
-    return box.r > box.l ? { x: Math.max(0, box.l), y: Math.max(0, box.t), w: Math.min(innerWidth, box.r) - Math.max(0, box.l), h: Math.min(innerHeight, box.b) - Math.max(0, box.t) } : null;
+    return box.r > box.l ? { x: Math.max(0, box.l), y: Math.max(0, box.t), w: Math.min(innerWidth, box.r) - Math.max(0, box.l), h: Math.min(innerHeight, box.b) - Math.max(0, box.t), backdrop: !!document.querySelector('dialog:modal') || [...document.querySelectorAll('[popover]:popover-open')].some((p) => rgba(getComputedStyle(p, '::backdrop').backgroundColor)[3] > 0) } : null;
   }
   /** Overflow and missing names, seen twice before they count: a demo that is slow to start may still be filling itself in. */
   async function structure(gap = 600) {

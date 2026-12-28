@@ -4,12 +4,12 @@
 Paste a list of addresses, check who it found, and send all invitations at once.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: The first day of a new team, a new season or class, or moving over from another tool.
 - Avoid when: People come one at a time: a small dialog with one field is faster.
 - Gains: Takes text as it is, from an email or a spreadsheet; Shows typing errors, repeats and members before sending; Cost and count are next to the button
-- Costs: Needs a wide screen to see text and result together; One wrong role goes to everybody, so the result must be easy to read; Reading free text needs careful rules
+- Costs: On a phone the text and the result do not fit on one screen; One wrong role goes to everybody, so the result must be easy to read; Reading free text needs careful rules
 - Seen in: Linear, Cloudflare, Shopify
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/invite-many.html (add `?state=empty`, `?state=many`, `?state=result`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/invite-many.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/invite-many-phone.jpg)
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- Reads one person per line in any of these forms: Name <address>, name comma address, name tab address, address alone. Several addresses in one line work too
+- Reads one person per line in any of these forms: Name <address>, name comma address, name tab address, address alone. A list on one line, as a mail program gives it, is split into lines when pasted
 - A role word in the line (admin, member, viewer) sets that person's role. Owner cannot be given this way
 - Without a name only the address is shown. A name is never guessed from the address
 - The text box stays the source: a fix or a cross changes the text as well, and a cross can be undone
@@ -44,6 +44,9 @@ Rebuild it with the product's own components. Not tested yet.
 - People who need fixing do not block the rest: they are kept and listed as not sent
 - Free seats are used first, and only seats above the plan are priced. Viewers cost nothing
 - 200 ms after the last key the list is read again
+- An address that is still incomplete gets its reason below the field, and the field keeps the focus
+- Messages with Undo stand above the bar and never cover the send button
+- A double press on the cross leaves out one person, not two
 
 ## States
 
@@ -74,7 +77,7 @@ One column: text box, role, then the groups. The bar with the cost and a full-wi
 
 - Button with the number: "Send 5 invitations"
 - Problems in plain words: "No email address", "larkfeild.example looks like a typing error"
-- "1 more seat, $14 a month. 4 need a seat and 3 are free."
+- "1 more seat, $14 a month. 4 people need a seat and you have 3 left."
 - "Sent", never "delivered"
 
 ## The same job elsewhere
@@ -88,3 +91,12 @@ One column: text box, role, then the groups. The bar with the cost and a full-wi
 - [Invite link and domain join](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/link-or-domain.md): Share one link, or let anybody with your company email join, within limits you set.
 - [Directory groups mapped to roles](https://mj1618.github.io/handfeel-ui-library/index/types/team-members/directory-groups.md): Give each company directory group a role. People come, change and go with the group.
 - [Invitation sign-up](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/by-invitation.md) in Sign-up and joining: Shows who invited you and to what. You only choose a password.
+
+## Tested by agents, not by people
+
+- Feel: Trustworthy: it shows what it understood, person by person, before anything goes out.
+- Reached 4 of 10 goals, 1 presses on average, ease 2.9 of 7
+- Easy: Pasting a list as it comes; Correcting a mistyped address with one press; Leaving somebody out, with undo
+- Hard: Seeing the text and the result together on a phone; Noticing that a new role for everyone resets single choices
+- Still open: Only for inviting. It needs a members page beside it.
+- Verdict: ship

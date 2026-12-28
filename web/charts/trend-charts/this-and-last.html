@@ -25,14 +25,15 @@ body { background: var(--surface); }
   .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
   .ui-chart__tip { min-width: 184px; z-index: 3; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
   .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
-  .numbers { --max: 300px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
-  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 340px; } }
+  .numbers { --max: 520px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 520px; } }
 
   /* this option */
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-6); }
   .with { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); } .with .ui-select { width: 148px; }
   .ui-legend { font-size: var(--fs-14); } .ui-legend b { font-weight: var(--fw-strong); }
   .plot { height: 320px; }
+  @media (max-width: 640px) { .numbers .ui-table :is(th, td) { padding-inline: 8px; } .numbers .ui-table tbody th { white-space: normal; } }
   .ui-chart__tip hr { width: 100%; margin: 4px 0; border: 0; border-top: 1px solid var(--line); } .ui-chart__tip .diff { font-weight: var(--fw-strong); color: var(--text); margin: 0; } .ui-chart__tip .diff + p { max-width: 210px; }
   @media (max-width: 640px) { .plot { height: 280px; } .tools { width: 100%; } .tools > .ui-segment { flex: 1 1 auto; } .tools > .ui-segment button { flex: 1 1 auto; padding-inline: 8px; } .with { width: 100%; } .with .ui-select { flex: 1; } }
 </style>
@@ -93,7 +94,7 @@ body { background: var(--surface); }
     el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointermove', (e) => { if (!e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
-    document.addEventListener('pointerdown', (e) => { if (i !== null && !el.contains(e.target)) go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); }); // the path: drawing again has already replaced the line that was touched
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? start?.() ?? count() - 1); });
     el.addEventListener('blur', () => go(null));
     el.addEventListener('keydown', (e) => {
@@ -127,19 +128,19 @@ body { background: var(--surface); }
     $('#t').textContent = was ? (pct(a, b) ? `Sales are ${pct(a, b)}% ${a > b ? 'ahead of' : 'behind'} ${was}` : `Sales are level with ${was}`) : 'Sales in 2026';
     $('#sub').textContent = `Net sales ${how === 'month' ? 'per month' : 'added up since 1 January'}, up to 28 December${was ? ' in both years' : ''}`;
     $('#legend').innerHTML = `<li class="ui-s1">2026 <b>${dollars(a)}</b></li>${was ? `<li class="ui-s0">${was} <b>${dollars(b)}</b></li>` : ''}`;
-    $('#foot').textContent = ui.state === 'first-year' ? 'Your shop opened here in January 2026. From January 2027 you can lay this year beside the next.' : how === 'month' ? `December is not over${was ? `, so the difference counts 1 to 28 December in both years` : ' and counts up to today'}.` : was ? `The grey line shows where ${was} went on to finish.` : 'The line ends today.';
+    $('#foot').textContent = ui.state === 'first-year' ? 'Your shop opened here in January 2026. From January 2027 you can lay this year beside the next.' : how === 'month' ? `December is not over${was ? `, so both lines count 1 to 28 December` : ' and counts up to today'}.` : was ? `The grey line shows where ${was} went on to finish.` : 'The line ends today.';
     $('#foot').hidden = view === 'table' && how === 'total';
     table($('#numbers'), ['Month', '2026', ...(was ? [was, 'Difference'] : [])], MON.map((m, i) => { const c = how === 'month' ? now.month[i] : now.total[i === 11 ? TODAY : DAYS.findLastIndex(([k]) => k === i + 1)], d = was && (how === 'month' ? (i === 11 ? YEAR[was].same : YEAR[was].month[i]) : YEAR[was].total[i === 11 ? TODAY : DAYS.findLastIndex(([k]) => k === i + 1)]); return [`${m}${i === 11 ? ' to the 28th' : ''}`, dollars(c), ...(was ? [dollars(d), `${c >= d ? '+' : '−'}${dollars(Math.abs(c - d))}`] : [])]; }), 'Net sales, both years');
   }
   function draw() {
     const W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
-    const n = count(), a = now[how], b = was ? YEAR[was][how] : null, { step, top } = scale(Math.max(...a, ...(b ?? []))), L = 48, B = 28, T = 14, R = how === 'month' ? 0 : W < 560 ? 40 : 48, slot = (W - L - R) / n, x = (i) => L + slot * (i + .5), y = (v) => T + (H - T - B) * (1 - v / top);
+    const n = count(), a = now[how], b = !was ? null : how === 'month' ? [...YEAR[was].month.slice(0, 11), YEAR[was].same] : YEAR[was].total, { step, top } = scale(Math.max(...a, ...(b ?? []))), L = 48, B = 28, T = 14, R = how === 'month' ? 0 : W < 560 ? 40 : 48, slot = (W - L - R) / n, x = (i) => L + slot * (i + .5), y = (v) => T + (H - T - B) * (1 - v / top);
     geo = { L, slot }; let s = '';
     for (let v = 0; v <= top; v += step) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${tick(v)}</text>`;
     s += MON.map((m, i) => (W < 560 && i % 2 === 0 ? '' : `<text class="ui-chart__tick" x="${L + (W - L - R) * (i + .5) / 12}" y="${H - 6}" text-anchor="middle">${m.slice(0, 3)}</text>`)).join('');
     const end = how === 'month' ? 11 : TODAY, p = a.map((v, i) => [x(i), v === null ? null : y(v)]).slice(0, end + 1), q = b?.map((v, i) => [x(i), y(v)]);
     if (seen !== null) s += `<line class="cross" x1="${x(seen)}" x2="${x(seen)}" y1="${T}" y2="${H - B}"/>`;
-    if (q) s += `<path class="ui-chart__line ui-s0" d="${line(q)}"/>`;
+    if (q) s += how === 'month' ? `<path class="ui-chart__line ui-s0" d="${line(q.slice(0, 11))}"/><path class="ui-chart__line ui-s0 is-open" d="${line(q.slice(10))}"/>` : `<path class="ui-chart__line ui-s0" d="${line(q)}"/>`;
     s += how === 'month' ? `<path class="ui-chart__line ui-s1" style="stroke-width:2.5" d="${line(p.slice(0, 11))}"/><path class="ui-chart__line ui-s1 is-open" style="stroke-width:2.5" d="${line(p.slice(10))}"/>` : `<path class="ui-chart__line ui-s1" style="stroke-width:2.5" d="${line(p)}"/>`;
     s += `<circle class="ui-chart__dot ui-s1 is-open" cx="${p[end][0]}" cy="${p[end][1]}" r="4.5"/>`;
     if (seen !== null) s += `${q ? `<circle class="ui-chart__dot ui-s0" cx="${x(seen)}" cy="${q[seen][1]}" r="5"/>` : ''}${seen < end ? `<circle class="ui-chart__dot ui-s1" cx="${x(seen)}" cy="${p[seen][1]}" r="5.5"/>` : ''}`;
@@ -147,11 +148,11 @@ body { background: var(--surface); }
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
 
     const i = seen ?? end, open = how === 'month' && i === 11, later = i > end, name = how === 'month' ? `${MON[i]}${open ? ' 1 to 28' : ''}` : `${how === 'total' ? 'By ' : ''}${DAYS[i][1]} ${MON[DAYS[i][0] - 1]}`;
-    const c = later ? null : a[i], d = b ? (open ? YEAR[was].same : b[i]) : null;
+    const c = later ? null : a[i], d = b ? b[i] : null;
     plot.setAttribute('aria-label', `Net sales ${how === 'month' ? 'per month' : 'added up'}`); plot.setAttribute('aria-valuemax', n); plot.setAttribute('aria-valuenow', i + 1);
     plot.setAttribute('aria-valuetext', `${name}: ${c === null ? 'not yet known' : `2026 ${dollars(c)}`}${b ? `, ${was} ${dollars(d)}${c === null ? '' : `, ${than(c, d)}`}` : ''}`);
     if (seen === null) { tip.hidden = true; return; }
-    placeTip(tip, x(seen), W, `<b>${name}</b><div class="ui-s1">2026<b>${c === null ? 'Not yet' : dollars(c)}</b></div>${b ? `<div class="ui-s0">${was}<b>${dollars(d)}</b></div>${c === null ? '' : `<hr><p class="diff">${than(c, d)}</p>`}` : ''}${open && b ? `<p>All of December ${was}: ${dollars(b[11])}</p>` : ''}`);
+    placeTip(tip, x(seen), W, `<b>${name}</b><div class="ui-s1">2026<b>${c === null ? 'Not yet' : dollars(c)}</b></div>${b ? `<div class="ui-s0">${was}<b>${dollars(d)}</b></div>${c === null ? '' : `<hr><p class="diff">${than(c, d)}</p>`}` : ''}${open && b ? `<p>All of December ${was}: ${dollars(YEAR[was].month[11])}</p>` : ''}`);
   }
   const all = () => { words(); draw(); };
   const point = reader(plot, { count, at: (px) => Math.floor((px - geo.L) / geo.slot), page: 3, start: () => (how === 'month' ? 11 : TODAY), read: (i) => { seen = i; draw(); } });

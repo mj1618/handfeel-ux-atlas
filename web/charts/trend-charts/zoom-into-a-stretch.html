@@ -25,20 +25,21 @@ body { background: var(--surface); }
   .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
   .ui-chart__tip { min-width: 184px; z-index: 3; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
   .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
-  .numbers { --max: 300px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
+  .numbers { --max: 308px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
   @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 340px; } }
 
   /* this option */
-  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
-  .dates { width: 264px; } .with { color: var(--text-muted); } .with .ui-select { width: 172px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .bar > div { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-3); }
+  .dates { width: 264px; } .with { color: var(--text-muted); } .with label { line-height: var(--h-md); } .bar { align-items: flex-start; } .with .ui-select { width: 172px; }
   .ui-popover:has(> .ui-cal) { max-width: calc(100vw - 16px); } /* two months side by side */
   .plot { height: 300px; cursor: crosshair; } .pull { fill: var(--c1); opacity: .16; } .pull-edge { stroke: var(--c1); }
   .wide { position: relative; height: 72px; margin-left: 48px; touch-action: none; user-select: none; -webkit-user-select: none; } .wide > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .wide .ui-chart__line { stroke-width: 1.25; } .off { fill: var(--surface); opacity: .72; } .frame { position: absolute; top: 0; height: 52px; border: 1px solid var(--line-field); border-radius: 4px; background: color-mix(in oklab, var(--accent) 8%, transparent); cursor: grab; } .frame:active { cursor: grabbing; } .frame:focus-visible, .grab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .grab { position: absolute; top: 0; width: 24px; height: 52px; margin-left: -17px; cursor: ew-resize; border-radius: 4px; } .grab::before { content: ""; position: absolute; left: 12px; top: 11px; width: 10px; height: 30px; border: 1px solid var(--line-field); border-radius: 5px; background: var(--surface); } .grab::after { content: ""; position: absolute; left: 16px; top: 20px; width: 1px; height: 12px; border-inline: 1px solid var(--text-muted); }
-  #g1 { margin-left: -7px; } #g1::before { left: 2px; } #g1::after { left: 6px; }
+  .grab { position: absolute; top: 0; width: 24px; height: 52px; margin-left: -24px; cursor: ew-resize; border-radius: 4px; } .grab::before { content: ""; position: absolute; left: 14px; top: 11px; width: 10px; height: 30px; border: 1px solid var(--line-field); border-radius: 5px; background: var(--surface); } .grab::after { content: ""; position: absolute; left: 18px; top: 20px; width: 1px; height: 12px; border-inline: 1px solid var(--text-muted); }
+  /* each handle lies outside its own end, so they never cover each other, however short the stretch */
+  #g1 { margin-left: 0; } #g1::before { left: 0; } #g1::after { left: 4px; }
   .grab:hover::before { border-color: var(--text); }
-  @media (max-width: 640px) { .plot { height: 240px; } .wide { margin-left: 20px; margin-right: 20px; height: 76px; } .grab { width: 44px; margin-left: -36px; } .grab::before { left: 29px; width: 14px; } .grab::after { left: 35px; } #g1 { margin-left: -8px; } #g1::before { left: 1px; } #g1::after { left: 7px; } .bar > div { width: 100%; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; padding-inline: 0; } .dates { flex: 1; width: auto; } .with .ui-select { flex: 1; } .tools { width: 100%; } .tools .ui-segment { flex: 1; } .tools .ui-segment button { flex: 1; } }
+  @media (max-width: 640px) { .plot { height: 240px; } .wide { margin-left: 28px; margin-right: 28px; height: 76px; } .grab { width: 44px; margin-left: -44px; } .grab::before { left: 30px; width: 14px; } .grab::after { left: 36px; } #g1 { margin-left: 0; } #g1::before { left: 0; } #g1::after { left: 6px; } .bar > div { width: 100%; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; padding-inline: 0; } .dates { flex: 1; width: auto; } .with .ui-select { flex: 1; } .tools { width: 100%; } .tools .ui-segment { flex: 1; } .tools .ui-segment button { flex: 1; } }
 </style>
 </head>
 <body>
@@ -100,7 +101,7 @@ body { background: var(--surface); }
     el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointermove', (e) => { if (!e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
-    document.addEventListener('pointerdown', (e) => { if (i !== null && !el.contains(e.target)) go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); }); // the path: drawing again has already replaced the line that was touched
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? start?.() ?? count() - 1); });
     el.addEventListener('blur', () => go(null));
     el.addEventListener('keydown', (e) => {
@@ -134,6 +135,7 @@ body { background: var(--surface); }
     $('#sub').textContent = `Net sales per ${k === 1 ? 'day' : 'week'}${before === null ? '' : `. ${Math.round(Math.abs(t / before - 1) * 100)}% ${t >= before ? 'more' : 'less'} than ${withWhat === 'year' ? 'the same days a year earlier' : 'the days before'}`}`;
     const L = $('#legend'); L.hidden = !s; if (s) L.innerHTML = `<li class="ui-s1">${range(a, b)}</li><li class="ui-s0">${b - s < 0 ? 'Nothing earlier than 1 January 2024' : range(Math.max(0, a - s), b - s)}</li>`;
     $('#foot').innerHTML = matchMedia('(hover: none)').matches ? 'Drag the two handles to choose a stretch.' : a > 0 || b < END ? 'Drag across the chart to zoom in further. Double-click it to see everything.' : 'Drag across the chart to zoom in, or drag the handles below it.';
+    if (view === 'table') $('#foot').textContent = 'Latest first.';
     if (withWhat === 'year') $('#foot').innerHTML += ' A year earlier is 52 weeks back, so weekdays line up.';
     $$('#quick button').forEach((q) => q.setAttribute('aria-pressed', String(b === END && (+q.dataset.d ? b - a + 1 === +q.dataset.d : a === 0))));
     dates.uiSet?.(`${ui.date.iso(dateOf(a))}/${ui.date.iso(dateOf(b))}`);

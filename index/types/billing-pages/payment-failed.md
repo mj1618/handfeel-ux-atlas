@@ -4,7 +4,7 @@
 Says what failed and until when all works, with a box beside it to pay right there.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Every product that charges a card by itself. The email and the banner in the product both lead here.
 - Avoid when: Customers pay before each use, or pay invoices by themselves. Then an unpaid invoice is enough.
@@ -21,13 +21,13 @@ Rebuild it with the product's own components. Not tested yet.
 3. One line with the reason, and the date until which nothing changes, in bold
 4. Left, "If you do nothing": refused on, next try on, read only from
 5. Right: a box with amount and invoice, the ways to pay, a tick to use this card from now on, and "Pay $48.00 now"
-6. Below the button: "Ask somebody else to pay" and when the next payment is
+6. Below the button: "Ask somebody else to pay", and when the next $48.00 is due
 
 ## Flow
 
 1. Arrive from the email or the bar
 2. The backup card is chosen already. Press Pay
-3. Or choose Another card: the joined field opens inside the choice
+3. Or choose Another card: the joined field opens inside the choice, ready to type
 4. Refused again: a notice says nothing was charged, the choices stay
 5. Bank asks for proof: the box waits for the approval
 6. Paid: the title says so, the dates change to the next payment, the receipt can be downloaded
@@ -57,8 +57,8 @@ Rebuild it with the product's own components. Not tested yet.
 ## Keyboard
 
 - Tab: the group of cards, the tick, Pay, Ask somebody
-- Up and Down: choose a card. Another card opens the field but focus stays on the choice
-- Enter in the card field does not pay: press the button, because it moves money
+- Up and Down: choose a card. With arrows the focus stays on the choice, a press goes on into the number
+- Enter in the card field: pay, the same as the button that names the amount
 
 ## On a phone
 
@@ -88,3 +88,11 @@ Title and reason, then the pay box, then the dates. The button is on the first s
 
 - [Payment method manager](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md): A list of saved cards that says which one is charged next and which one is the backup.
 - [Payment pending page](https://mj1618.github.io/handfeel-ui-library/index/types/order-confirmation-pages/payment-pending-page.md) in Order confirmation and thank-you pages: Says it is not paid yet, how to pay or what we wait for, and until when.
+
+## Tested by agents, not by people
+
+- Feel: Takes the fright away. The date until which all works is in bold, and the fix is one press beside it.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.1 of 7
+- Easy: One press settles it with the other card; What happens on which day if nothing is done; A refused card says that nothing was charged and keeps what was typed
+- Hard: Six situations need their own words: refused, expired, read only, bank check, paid, member
+- Verdict: ship

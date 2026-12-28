@@ -17,7 +17,11 @@
   "users and permissions",
   "offboarding",
   "SCIM",
-  "access management"
+  "access management",
+  "add user",
+  "remove user",
+  "invite people",
+  "team management"
  ],
  "tags": [
   "roles",
@@ -37,22 +41,22 @@
   {
    "if": "What a person may do differs per location, project or client",
    "use": "member-page",
-   "because": "One role in a table row cannot say that. A page per person can, and one Save covers it."
+   "because": "One role in a table row cannot say that. A page per person can, and it answers \"what may she do here?\" at a glance."
   },
   {
    "if": "Ten or more people start together",
    "use": "invite-many",
-   "because": "One paste replaces ten forms, and mistakes and cost show before anything is sent."
+   "because": "One paste replaces ten forms. Mistakes, repeats and the cost show before anything is sent."
   },
   {
    "if": "You do not have the addresses, or the group is large and open",
    "use": "link-or-domain",
-   "because": "People let themselves in. Give them the lowest role and set an end."
+   "because": "People let themselves in, so a wrongly typed address does not matter. Give the lowest role and set an end."
   },
   {
-   "if": "Members own customers, orders or connections",
+   "if": "Members own customers, orders or connections, and one of them leaves",
    "use": "someone-is-leaving",
-   "because": "Otherwise their work is left without an owner and connections stop without warning."
+   "because": "A plain remove button ends the access but leaves the work in the old name."
   },
   {
    "if": "Your customers are companies with their own staff directory",
@@ -111,7 +115,7 @@
     "Good: one long page"
    ],
    "directory-groups": [
-    "Groups and their roles",
+    "Groups, not single persons",
     "Large companies",
     "Hundreds",
     "After Apply, then by itself",
@@ -141,7 +145,9 @@
   "An invite link that never ends and gives a powerful role.",
   "Calling an invitation delivered when it was only sent.",
   "Hiding the page from people without rights. Show it read only, and name who can change it.",
-  "Allowing a public mail domain such as gmail.com to join by itself."
+  "Allowing a public mail domain such as gmail.com to join by itself.",
+  "Reading a pasted \"Name <address>\" list wrongly, so that names count as people and the price is wrong.",
+  "Searching a field that is not shown. \"tom\" then finds everybody in \"customer service\"."
  ],
  "usedIn": [
   "settings-pages",
@@ -273,13 +279,13 @@
    "tradeoffs": {
     "gains": [
      "One look answers who is in, as what, and who never came",
-     "A role changes in two presses, with undo",
+     "A role changes in two presses once the person is found, with undo",
      "Works for 3 people and for 600"
     ],
     "costs": [
      "One role per person, so exceptions have no place",
      "A quick change can be a wrong change: undo and a question for owners are needed",
-     "Says little about what a person owns"
+     "Removing somebody ends the access, but their work stays in their name"
     ]
    },
    "seenIn": [
@@ -290,7 +296,7 @@
    "spec": {
     "anatomy": [
      "Title \"Members\", and one filled button, \"Invite people\"",
-     "Line below: seats used of the total, that an open invitation holds a seat, and which role is free",
+     "Line below: seats used of the total, or how many are over the plan and what they cost; that an open invitation holds a seat; and which role is free",
      "Search by name or email, and a role filter with the number in each role, \"Invited\" included",
      "Table with five columns: person (picture, name, email), role, last active, two-step sign-in, a menu with more",
      "Two groups in the table: Invited with its number, then Members with its number",
@@ -308,12 +314,13 @@
      "Order: yourself, then owners, admins, members, viewers, each by name",
      "Making somebody an owner, or giving up your own ownership, asks first. All other role changes happen at once with undo",
      "The only owner cannot be changed, removed or leave. The menu stays open to read and says to make somebody else an owner first",
-     "Suspend signs a person out everywhere and keeps everything. Remove asks, then keeps the account for 30 days",
+     "Suspend signs a person out everywhere and keeps everything. Remove asks, says how many orders and customers stay in the name, and keeps the account for 30 days",
      "An invitation works for 7 days. After that the row stays, marked as expired, until it is sent again or cancelled",
-     "A bounced invitation says \"Not delivered\". Fix address opens the dialog with the address in it",
-     "The invite field takes several addresses with commas. It refuses incomplete ones, members and people already invited, and names the one it means",
+     "A bounced invitation says \"Not delivered\". Fix address opens the dialog with the address and the role in it",
+     "The invite field takes several addresses, with commas or pasted as \"Name <address>\". It refuses incomplete ones, members and people already invited, and names the one it means",
+     "A domain one letter away from your own, or with letters swapped, is held back, with a button that puts it right",
      "Over the plan: the dialog says how many more seats and the price a month before sending",
-     "25 rows a page. Search and filter go over everybody, not just the page",
+     "25 rows a page. Search looks at name and email only, and goes over everybody, not just the page. When a removal empties the search, it is cleared",
      "Two-step sign-in is only marked when it is off"
     ],
     "states": [
@@ -330,7 +337,7 @@
      "Enter or Space on a role: open the menu. Arrow keys move, Enter chooses, Escape closes and returns to the role",
      "Enter in the invite dialog: send"
     ],
-    "phone": "Each row becomes a card: person on top with the menu at the right, below it last active at the left and the role at the right. Two-step sign-in is left out. Menus and the invite dialog come up from the bottom.",
+    "phone": "Each row becomes a card: person on top with the menu at the right, below it last active at the left and the role at the right. Two-step sign-in is mentioned only when it is off. Menus and the invite dialog come up from the bottom.",
     "a11y": [
      "A real table with a caption and column heads",
      "The role button is named in full: \"Role of Tom Abara: Member\"",
@@ -341,7 +348,7 @@
     "copy": [
      "Roles say what they do: \"Everything except billing\"",
      "\"Remove from team\", never \"Delete user\"",
-     "Remove Tom Abara? \"Tom is signed out everywhere at once. What Tom made stays. You can bring Tom back for 30 days.\"",
+     "Remove Tom Abara? \"Tom is signed out everywhere at once. 12 open orders and 31 customers stay in Tom's name until you move them. You can bring Tom back for 30 days.\"",
      "\"Not delivered\" and \"Ends 2 Jan\", never \"Pending\" alone"
     ]
    },
@@ -410,7 +417,7 @@
      "Cost and count are next to the button"
     ],
     "costs": [
-     "Needs a wide screen to see text and result together",
+     "On a phone the text and the result do not fit on one screen",
      "One wrong role goes to everybody, so the result must be easy to read",
      "Reading free text needs careful rules"
     ]
@@ -438,7 +445,7 @@
      "The result says who was sent an invitation and who was refused. Refused ones can be corrected and sent from there"
     ],
     "behaviour": [
-     "Reads one person per line in any of these forms: Name <address>, name comma address, name tab address, address alone. Several addresses in one line work too",
+     "Reads one person per line in any of these forms: Name <address>, name comma address, name tab address, address alone. A list on one line, as a mail program gives it, is split into lines when pasted",
      "A role word in the line (admin, member, viewer) sets that person's role. Owner cannot be given this way",
      "Without a name only the address is shown. A name is never guessed from the address",
      "The text box stays the source: a fix or a cross changes the text as well, and a cross can be undone",
@@ -447,7 +454,10 @@
      "Changing the role for everyone resets single choices",
      "People who need fixing do not block the rest: they are kept and listed as not sent",
      "Free seats are used first, and only seats above the plan are priced. Viewers cost nothing",
-     "200 ms after the last key the list is read again"
+     "200 ms after the last key the list is read again",
+     "An address that is still incomplete gets its reason below the field, and the field keeps the focus",
+     "Messages with Undo stand above the bar and never cover the send button",
+     "A double press on the cross leaves out one person, not two"
     ],
     "states": [
      "Default: ten lines with a typing error, a missing address, a repeat and two people who are here already",
@@ -471,7 +481,7 @@
     "copy": [
      "Button with the number: \"Send 5 invitations\"",
      "Problems in plain words: \"No email address\", \"larkfeild.example looks like a typing error\"",
-     "\"1 more seat, $14 a month. 4 need a seat and 3 are free.\"",
+     "\"1 more seat, $14 a month. 4 people need a seat and you have 3 left.\"",
      "\"Sent\", never \"delivered\""
     ]
    },
@@ -545,7 +555,7 @@
    ],
    "spec": {
     "anatomy": [
-     "Left: search, and the list of people with a line that sums up their access",
+     "Left: search, and the list of people with a line that names where each can change things, or \"Viewer everywhere\"",
      "Right, head: picture, name, job, email, and a menu with password reset, suspend, remove",
      "\"Access by location\": a first row for everywhere, one row for each location with a line on what happens there, and one for locations added later. Each has a list: No access, Viewer, Member, Admin",
      "\"Copy from\" beside that heading",
@@ -568,7 +578,9 @@
      "Owners are shown with everything locked, and why",
      "Rights that only an owner may give stay visible, switched off, with \"Only owners\"",
      "Sign out everywhere, suspend and password reset work at once and are not part of Save",
-     "Remove asks first and can be undone for 30 days"
+     "Remove asks first, says that open orders and customers stay in the name, and can be undone for 30 days",
+     "After a removal nobody is chosen. The page says who was removed and offers to bring the person back",
+     "Extra rights stay ticked for somebody who only looks, with a line that they count once the person is a member somewhere"
     ],
     "states": [
      "Default: a person with different access per location",
@@ -579,11 +591,11 @@
      "Suspended: a notice with a button to let the person back in"
     ],
     "keyboard": [
-     "Arrow up and down in the list: move between people. Enter opens",
+     "Tab reaches the list once. Arrow up and down move between people, Enter opens",
      "Tab: through the rows from top to bottom, then the bar",
      "Space: tick a box, or open a list"
     ],
-    "phone": "The list first, then the person as a page of its own with a way back. The bar stays at the bottom with two wide buttons, and the menus come up as sheets.",
+    "phone": "The list first, with the search always in view, then the person as a page of its own with a way back. The bar stays at the bottom with two wide buttons, and the menus come up as sheets. After a removal the list comes back with a message and Undo.",
     "a11y": [
      "Each list is labelled with its location",
      "The number of changes is announced",
@@ -667,14 +679,14 @@
    "spec": {
     "anatomy": [
      "Head: picture, \"Remove Tom Abara\", job, role and last active",
-     "\"Who takes over from Tom\": a first row for all work, then one row for each kind with its number and a detail, each with a list of people",
+     "\"Who takes over from Tom\": a first row for orders, customers and quotes together, then one row for each kind with its number and a detail, each with a list of people",
      "The row for what stops with the login, such as a connected mailbox, with a warning until somebody is chosen",
      "\"When access ends\": now, today at 6:00 pm, or on the last day of work with a date",
      "Side: what happens at that moment, and what stays",
      "Bar: what is still missing, Cancel, and a red button that names the person and the time"
     ],
     "flow": [
-     "Choose Remove in the members list. The page opens with the head of the team already chosen for all work",
+     "Choose Remove in the members list. The page opens with the head of the team already chosen for all the work",
      "Change single rows, and choose who reconnects what stops",
      "Choose when access ends",
      "Press \"Remove Tom today at 6:00 pm\"",
@@ -713,7 +725,7 @@
     ],
     "copy": [
      "Name the person and the time in the button: \"Remove Tom today at 6:00 pm\"",
-     "Say what stops: \"Sent through Tom's mailbox. They stop until somebody else connects theirs.\"",
+     "Say what stops: \"Sent from Tom's mailbox. They stop until a colleague connects theirs.\"",
      "Say what stays: \"Tom's name on past orders, notes and messages\"",
      "No blame and no drama: people leave"
     ]
@@ -771,14 +783,15 @@
    "avoidWhen": "The data is sensitive, or each new person costs money without anybody checking.",
    "tradeoffs": {
     "gains": [
-     "No addresses to collect or type",
+     "No addresses to collect, type or correct",
      "Works in a chat, an email or on a poster",
      "People at your domain stop starting a second team by accident"
     ],
     "costs": [
      "A link can travel further than you meant",
      "Costs can grow without anybody deciding",
-     "Everybody comes in with the same role"
+     "Everybody comes in with the same role",
+     "Somebody still has to send the link"
     ]
    },
    "seenIn": [
@@ -808,10 +821,11 @@
      "The link ends at whichever limit comes first. The next person sees that it has ended and whom to ask",
      "\"New link\" asks first, then the old one stops at once. People who joined stay",
      "Changing the role counts for people who join from then on",
-     "Public mail domains are refused. A new domain opens the team only once a link sent to an address there is confirmed",
+     "Public mail domains are refused. A pasted web address is cut down to its domain. A new domain opens the team only once a link sent to an address there is confirmed",
      "Removing somebody who came by link reminds you that the link still works",
      "Letting in, declining and removing can be undone",
-     "Switching off keeps the settings for next time"
+     "Switching off keeps the settings for next time",
+     "With a role that costs money, the line under the lists says how many seats are left and the price after that"
     ],
     "states": [
      "Default: both ways on, with the latest people",
@@ -825,7 +839,7 @@
      "Focus in the link marks all of it for copying",
      "Escape: close the field for a new domain"
     ],
-    "phone": "The link gets the full width with two buttons below. The lists stand two in a row. \"Let in\" and \"Decline\" move below the name. \"Copy link\" may open the share sheet of the phone.",
+    "phone": "The link gets the full width with two buttons below. The role gets a full line, the two limits stand side by side. \"Let in\" and \"Decline\" move below the name. \"Copy link\" may open the share sheet of the phone.",
     "a11y": [
      "Both switches have role switch and their explanation in the name",
      "Buttons in lists carry the name: \"Let Emma Larkin in\"",
@@ -905,7 +919,7 @@
    "spec": {
     "anatomy": [
      "Title, when the directory was last checked, and \"Check now\"",
-     "Table: directory group with a line about it, number of people, and a list with the role: Owner, Admin, Member, Viewer, No access",
+     "Table: directory group with a line about it, number of people, which opens their names, and a list with the role: Owner, Admin, Member, Viewer, No access",
      "Line below: somebody in several groups gets the highest role",
      "Side: \"Why does somebody have this role?\" with a search. It shows the role, then every group of that person, the one that decides first",
      "Side: people who are not from the directory",
@@ -913,7 +927,7 @@
     ],
     "flow": [
      "Choose a role for a group. Nothing happens yet",
-     "The bar works out what it means: \"5 change role, 3 lose access\"",
+     "The bar works out what it means: \"5 people change role, 3 people lose access\"",
      "\"See who\" lists the people by name with the old and the new role",
      "Apply. A message offers Undo",
      "From then on the directory is checked by itself, and people come and go with their groups"
@@ -926,7 +940,8 @@
      "A check that would remove more than 5 people at once is held until an admin answers. Set the number to about a tenth of the team",
      "While a check is held, or the directory does not answer, everybody keeps access and the roles cannot be changed",
      "In the members table roles from the directory are plain text with the group that gives them",
-     "People who were invited by email stay outside these rules"
+     "People who were invited by email stay outside these rules",
+     "The names in a group show the role each person really has, and the group it comes from when that is another one"
     ],
     "states": [
      "Default: eight groups",
@@ -939,14 +954,14 @@
      "Arrow keys: change a role in place",
      "In the search: type part of a name, arrow keys, Enter"
     ],
-    "phone": "Each group is a row with its number below the name and the role at the right. The search follows the groups, and the bar stays at the bottom. Set-up is a desk job; a phone is for looking and for answering a held check.",
+    "phone": "Each group is a row with its number of people below the name, which opens their names, and the role at the right. The search follows the groups, and the bar stays at the bottom. Set-up is a desk job; a phone is for looking and for answering a held check.",
     "a11y": [
      "Each list is named after its group",
      "The effect in the bar is a status and is read out after each change",
      "The groups of a person are a list, with the one that decides first"
     ],
     "copy": [
-     "Numbers of people, not of groups: \"5 change role, 3 lose access\"",
+     "Numbers of people, not of groups: \"5 people change role, 3 people lose access\"",
      "\"Nothing happens until you apply it.\"",
      "Held: \"8 people would lose access, so nothing was removed yet\"",
      "Say \"company directory\", and add the name of the service the customer uses"
@@ -1000,5 +1015,423 @@
  "path": "web/settings/team-members",
  "doc": "index/types/team-members.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option",
+  "date": "2026-12-28",
+  "tester": "Testing agent, not the builder. It used every option before reading the code. A press is a click, a tap or Enter; typing, pasting and scrolling are not counted. Goals an option does not offer have 0 presses.",
+  "goals": [
+   "Rosie Tran starts on Monday. Get her in, so she can do normal work.",
+   "Hard: eight more people need to get in. Their addresses came in one message, and one is typed wrong.",
+   "Tom may read everything from now on, but touch nothing.",
+   "Hard: Tom quits today. Shut him out, and make sure nobody drops what he was working on.",
+   "Can Suresh get in, and what may he do?"
+  ],
+  "options": {
+   "list-with-roles": {
+    "feel": "Quick and calm. Nearly every daily question is answered in the row, and a wrong press can be undone.",
+    "easy": [
+     "Finding one person and changing the role",
+     "Seeing which invitations bounced or expired",
+     "Knowing the price of a seat before sending"
+    ],
+    "hard": [
+     "Handing over the work of somebody who leaves: not possible here",
+     "Checking a long pasted list in a one-line field"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Removing somebody leaves the work in the old name. Link to the offboarding page when members own things."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 2.8,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 2.8,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.6
+      }
+     }
+    }
+   },
+   "invite-many": {
+    "feel": "Trustworthy: it shows what it understood, person by person, before anything goes out.",
+    "easy": [
+     "Pasting a list as it comes",
+     "Correcting a mistyped address with one press",
+     "Leaving somebody out, with undo"
+    ],
+    "hard": [
+     "Seeing the text and the result together on a phone",
+     "Noticing that a new role for everyone resets single choices"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Only for inviting. It needs a members page beside it."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 2.9,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3
+      }
+     }
+    }
+   },
+   "member-page": {
+    "feel": "Thorough and clear about one person. It feels slow when the question is about the whole team.",
+    "easy": [
+     "Answering what one person may do, and where",
+     "Seeing what each field was before saving"
+    ],
+    "hard": [
+     "Handing over work: not possible here",
+     "Comparing two people",
+     "The line in the list names only the places where somebody can change things"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "Bringing new people in has to come from another page."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 1.7,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 3.4,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 2,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 3.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 1.4,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 3.6
+      }
+     }
+    }
+   },
+   "someone-is-leaving": {
+    "feel": "Reassuring. It says who gets what, what stops, and what can be taken back.",
+    "easy": [
+     "Handing everything to one person",
+     "Reading afterwards what was done and what still waits"
+    ],
+    "hard": [
+     "Understanding the mailbox row on first sight",
+     "Seeing the time choices on a phone: they are below five lists"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The default is 6:00 pm today, not now. Somebody in a hurry must notice the red button says so."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 2,
+     "presses": 0.7,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2
+      }
+     }
+    }
+   },
+   "link-or-domain": {
+    "feel": "Very little work, and a slight worry about who else gets the link. The limits help.",
+    "easy": [
+     "Copying the link",
+     "Setting an end and a number",
+     "Letting people in who ask"
+    ],
+    "hard": [
+     "Noticing that the link gives Viewer until it is changed",
+     "Telling the two \"They join as\" lists apart"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "One link means one role for everybody who uses it."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 1.2,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 2.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 1.2,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.8
+      }
+     }
+    }
+   },
+   "directory-groups": {
+    "feel": "Sober and safe. Nothing happens before Apply, and it says how many people a change reaches.",
+    "easy": [
+     "Asking why somebody has a role",
+     "Seeing who is behind a number before applying"
+    ],
+    "hard": [
+     "Treating one person differently",
+     "Trying a change without knowing the directory"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "Every single-person task happens in the directory. Say so where people look for \"Invite\".",
+     "Slow typing in a closed role list can stop at another role with the same first letter. Nothing counts until Apply."
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 2,
+     "presses": 0.4,
+     "wrongTurns": 0,
+     "firstPressRight": 2,
+     "ease": 1.9,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 1.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 1,
+       "presses": 0.4,
+       "wrongTurns": 0,
+       "firstPressRight": 1,
+       "ease": 2
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "The one members page of a normal product",
+    "option": "list-with-roles",
+    "why": "The only option that reached four of the five goals, at both widths, with 1 to 4 presses. Only handing over work is missing."
+   },
+   {
+    "for": "Many people at once, from an email or a spreadsheet",
+    "option": "invite-many",
+    "why": "Eight people, one of them mistyped, took 3 presses, and each was listed by name before sending."
+   },
+   {
+    "for": "Somebody leaves who has customers, orders or a connected mailbox",
+    "option": "someone-is-leaving",
+    "why": "The only option that reached that goal. The table and the member page end the access but leave the work in the old name."
+   },
+   {
+    "for": "A role that differs by shop, project or client",
+    "option": "member-page",
+    "why": "It gave the fullest answer to what Suresh may do, in one press on a wide screen, and one Save covers all places."
+   },
+   {
+    "for": "A class, an event or a company, without a list of addresses",
+    "option": "link-or-domain",
+    "why": "One link served one person or eight in the same 3 presses. Keep the limits on, because nobody checks who uses it."
+   },
+   {
+    "for": "Companies with an IT team and a staff directory",
+    "option": "directory-groups",
+    "why": "It says why somebody has a role in 2 presses. Joining and leaving were not possible here and belong in the directory, so do not offer it as the only page."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "list-with-roles",
+    "severity": "blocker",
+    "what": "A pasted list of \"Name <address>\" was read as 24 invitations for $308 and could not be sent.",
+    "fix": "Addresses are taken out of the text, and names no longer count."
+   },
+   {
+    "option": "list-with-roles",
+    "severity": "major",
+    "what": "A misspelled company domain could be invited without a word.",
+    "fix": "It is held back with an error and a button that puts it right."
+   },
+   {
+    "option": "list-with-roles",
+    "severity": "major",
+    "what": "Searching \"tom\" also found people through their job, which is not shown.",
+    "fix": "Search looks at name and email only."
+   },
+   {
+    "option": "list-with-roles",
+    "severity": "major",
+    "what": "The question before removing did not say what happens to open work.",
+    "fix": "It names the orders and customers that stay in the name until they are moved."
+   },
+   {
+    "option": "list-with-roles",
+    "severity": "minor",
+    "what": "After removing the person searched for, the page said \"Nobody called tom\", with the clear cross left in an empty field.",
+    "fix": "The search and its cross are cleared."
+   },
+   {
+    "option": "list-with-roles",
+    "severity": "minor",
+    "what": "Over the plan the page said \"30 of 25 seats used\".",
+    "fix": "It says how many seats are extra and what they cost."
+   },
+   {
+    "option": "list-with-roles",
+    "severity": "minor",
+    "what": "Fix address forgot the role, and phone cards hid that two-step sign-in is off.",
+    "fix": "The role is kept, and the card says it."
+   },
+   {
+    "option": "invite-many",
+    "severity": "minor",
+    "what": "A list on one line, as a mail program copies it, was hard to read in the box.",
+    "fix": "It is split into one person per line when pasted."
+   },
+   {
+    "option": "invite-many",
+    "severity": "major",
+    "what": "Messages covered the send button.",
+    "fix": "They stand above the bar."
+   },
+   {
+    "option": "invite-many",
+    "severity": "minor",
+    "what": "A double press on the cross could leave out two people.",
+    "fix": "The second press is ignored."
+   },
+   {
+    "option": "invite-many",
+    "severity": "minor",
+    "what": "An incomplete address turned red without a reason in sight.",
+    "fix": "The reason stands below the field."
+   },
+   {
+    "option": "member-page",
+    "severity": "major",
+    "what": "After a removal the next person opened by itself, with the same buttons in the same place.",
+    "fix": "Nobody is chosen. The page says who was removed and offers to bring the person back."
+   },
+   {
+    "option": "member-page",
+    "severity": "minor",
+    "what": "Extra rights stayed ticked for a viewer without a word.",
+    "fix": "A line says when they count."
+   },
+   {
+    "option": "member-page",
+    "severity": "minor",
+    "what": "Tab went through every person in the list, and the search scrolled away on a phone.",
+    "fix": "The list is one stop with arrow keys, and the search stays in view."
+   },
+   {
+    "option": "someone-is-leaving",
+    "severity": "major",
+    "what": "The summary named the same person twice: \"Priya Raghunathan and Priya Raghunathan\".",
+    "fix": "Each person is named once."
+   },
+   {
+    "option": "someone-is-leaving",
+    "severity": "minor",
+    "what": "\"All work\" did not cover the mailbox row, and that row was hard to understand.",
+    "fix": "The first row is called \"Orders, customers and quotes\", and the mailbox row says what stops and until when."
+   },
+   {
+    "option": "link-or-domain",
+    "severity": "major",
+    "what": "A double press on Remove could take out the next person as well.",
+    "fix": "The second press is ignored."
+   },
+   {
+    "option": "link-or-domain",
+    "severity": "minor",
+    "what": "A pasted web address was refused as a domain.",
+    "fix": "It is cut down to its domain."
+   },
+   {
+    "option": "directory-groups",
+    "severity": "major",
+    "what": "A group showed a number but not who is in it.",
+    "fix": "The number opens the names, with the role each person really has."
+   },
+   {
+    "option": "directory-groups",
+    "severity": "minor",
+    "what": "The bar said \"3 change role\", and on a phone the lines about the groups were cut off.",
+    "fix": "The bar counts people, and the lines wrap."
+   }
+  ]
+ }
 }

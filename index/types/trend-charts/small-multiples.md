@@ -4,7 +4,7 @@
 One small chart for each thing, in a grid; pointing at one reads the same week in all.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Seven to forty things of one kind: product types, shops, regions, servers, staff.
 - Avoid when: There are only two to six: one chart with named lines compares them better.
@@ -17,15 +17,15 @@ Rebuild it with the product's own components. Not tested yet.
 ## Anatomy
 
 1. Title that counts: 10 of 12 product types grew. Rugs and stationery fell
-2. Top right: Own scale or Same scale, then Charts or Table. Below: Sort by, and which week is being read
+2. Top right: Own scale or Same scale, then Charts or Table. Below: Sort by, and which week is being read with the sum of all charts in it
 3. A grid of four across with thin lines between, no boxes
 4. In each: name, total (semibold), change on the year before, then the line, 84 px high, with its highest value at the top, zero at the bottom, Jan and Dec below
-5. Pressed: a dialog with the large chart, a full scale and the year before in grey, with buttons to the chart before and the next
+5. Pressed: a dialog with the large chart, a full scale and the year before in grey, its own Chart or Table switch for the weekly numbers, and buttons to the chart before and the next
 
 ## Flow
 
 1. Look for a shape that differs from its neighbours
-2. Point at any chart: the same week is marked in all twelve, and the totals change to the amounts of that week
+2. Point at any chart: the same week is marked in all twelve, the totals change to the amounts of that week, and the line above the grid gives their sum
 3. Sort by Fell most to bring the problems to the front
 4. Press a chart to see it large, and move on to the next from there
 
@@ -35,13 +35,13 @@ Rebuild it with the product's own components. Not tested yet.
 - Same scale gives every chart the height of the largest value. It answers which one is big, and flattens the small ones
 - Every chart has the same period and the same width, so a vertical glance compares one moment
 - All lines have one colour. Only a fall is written in red, in words
-- Sort by: Most sales, Grew most, Fell most, Name. The choice is remembered
-- More than 20: show the first 20 after sorting, and Show all
-- The table has a row per thing: total, year before, change, highest week
+- Sort by: Most sales, Grew most, Fell most, Name. In a product, remember the choice
+- In a product with more than 20: show the first 20 after sorting, and Show all. The demo has twelve
+- The table has a row per thing (total, year before, change, highest week) and a last row for all of them. The weekly numbers are in the table of the opened chart
 
 ## States
 
-- Default, a week being read, same scale, opened large, table
+- Default, a week being read, same scale, opened large as a chart or a table, table of all
 - One thing without a year before: New this year instead of a percentage
 - One thing without data: its place stays, with No sales
 - Loading: names stay, grey blocks for the lines
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Two across, lines 64 px high. The week being read sticks to the top while scrolling. The large chart comes up as a sheet.
+Two across, lines 64 px high. The week being read sticks to the top while scrolling. A tap on a line reads, a tap on a name opens the large chart as a sheet. The table leaves out the highest week.
 
 ## Accessibility
 
@@ -81,3 +81,11 @@ Two across, lines 64 px high. The week being read sticks to the top while scroll
 
 - [Multi-line chart with direct labels](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/several-named-lines.md): Each line has its name and value at its end; press one to turn the others grey.
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
+
+## Tested by agents, not by people
+
+- Feel: You look for the odd shape and find it. One total for everything has to be looked for.
+- Reached 8 of 10 goals, 3.4 presses on average, ease 3.7 of 7
+- Easy: One pointer reads all twelve and their sum; The two that fell are named in the title and written in red; The opened chart has the year before in grey
+- Hard: On a phone the last two rows are below the fold; Own scale makes stationery look as big as kitchenware until the sentence below is read
+- Verdict: ship

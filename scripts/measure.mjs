@@ -68,11 +68,13 @@ async function measure(c, { browser, base }) {
     window.__reach = new Set();
     document.addEventListener('focusin', (e) => __reach.add(e.target), true);
     if (document.activeElement !== document.body) __reach.add(document.activeElement);
+    window.__started = document.activeElement !== document.body;
     window.__all = __hfAudit.interactive().filter((el) => !el.matches(':disabled') && !__hfAudit.behindModal(el));
   });
   const tabOrder = [];
-  let wrapped = !after.length; // after steps, focus starts somewhere in the middle: go round once
-  for (let i = 0; i < 80; i++) {
+  const { started, count } = await keys.page.evaluate(() => ({ started: __started, count: __all.length }));
+  let wrapped = !after.length && !started; // after steps, or when the demo takes the focus itself, it starts somewhere in the middle: go round once
+  for (let i = 0; i < Math.min(300, Math.max(80, count + 20)); i++) {
     await keys.page.keyboard.press('Tab');
     const at = await keys.page.evaluate(() => { const el = document.activeElement; const again = el.__tabbed; el.__tabbed = true; return { el: __hfAudit.describe(el), again: !!again }; });
     if (at.el === 'body' && !wrapped) { wrapped = true; continue; }
@@ -84,7 +86,11 @@ async function measure(c, { browser, base }) {
     const COMPOSITE = '[role=radiogroup],[role=tablist],[role=listbox],[role=grid],[role=menu],[role=menubar],[role=toolbar],[role=tree],[role=treegrid],[role=application],[aria-activedescendant],fieldset';
     return __all.filter((el) => el.isConnected && !__reach.has(el) && !el.matches('input[type=radio]')).filter((el) => {
       const group = el.closest(COMPOSITE);
-      return !(group && [...__reach].some((r) => group.contains(r)));
+      // Options are often reached from a text box that keeps the focus and points at its list.
+      const points = (r) => group.id && `${r.getAttribute('aria-controls') ?? ''} ${r.getAttribute('aria-owns') ?? ''}`.split(' ').includes(group.id);
+      // One of a set that shares a single Tab stop: the arrow keys go to the others.
+      const kin = (r) => r !== el && el.getAttribute('tabindex') === '-1' && r.tagName === el.tagName && r.classList[0] === el.classList[0] && r.getAttribute('role') === el.getAttribute('role');
+      return ![...__reach].some((r) => kin(r) || (group && (group.contains(r) || points(r))));
     }).map(__hfAudit.describe);
   });
   await keys.done();

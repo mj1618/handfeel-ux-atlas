@@ -4,7 +4,7 @@
 The bill of the running month, item by item, with an estimate of where it will end.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Prices by use: messages, storage, runs, orders, seats that come and go.
 - Avoid when: The amount is the same every month. A list of three unchanging lines only raises questions.
@@ -27,7 +27,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 1. Read the three figures
 2. Look down the amounts for the one that grew
-3. Press the arrow of an item: the projects behind it, with use and amount
+3. Press an item, anywhere on its line: the projects behind it, with use and amount
 4. Pause what runs away, or go to the limits
 5. Switch the month to compare, and download that invoice
 
@@ -36,7 +36,7 @@ Rebuild it with the product's own components. Not tested yet.
 - The running month is compared with the same number of days of the month before, a finished month with the whole one
 - Estimate = fixed part + use so far ÷ days so far × days in the month. Storage is not multiplied. Rounded to whole dollars and called "about"
 - Says until when it was counted: "Counted until yesterday, 27 December"
-- An item that costs more than twice as much as before, and at least $10 more, has its earlier amount in the warning colour
+- An item that costs more than twice as much as before, and at least $10 more, has its amount in the warning colour
 - What is included is shown before the price, and shared out by use between projects
 - One item open at a time
 - Credits are lines in the table with a minus sign
@@ -83,3 +83,11 @@ Each item is a block: name and amount, then what is included, used and what it w
 
 - [Pricing calculator](https://mj1618.github.io/handfeel-ui-library/index/types/plan-pickers/say-how-much-you-use.md) in Pricing and plan pickers: Enter your team size and see the cheapest plan and its full price.
 - [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
+
+## Tested by agents, not by people
+
+- Feel: Like reading a good receipt. The three figures on top are enough on most days, the lines below explain the rest.
+- Reached 4 of 10 goals, 0.6 presses on average, ease 2.8 of 7
+- Easy: Where the month will end, and what is behind each amount; A jump names its cause and can be stopped from the notice
+- Hard: Months that run from the 9th to the 8th; On a phone each item is a block of five facts
+- Verdict: ship

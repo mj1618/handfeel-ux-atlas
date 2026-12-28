@@ -188,7 +188,8 @@ export async function inspectVariant({ c: v }, { base, open, timeout }, found) {
   await load(undefined, 400);
   const start = await page.evaluate(() => __hfAudit.signature());
   const states = arr(v.meta?.states).filter((s, i) => i > 0 && s !== 'default');
-  const picture = states.length ? await page.screenshot() : null;
+  const first = arr(v.meta?.states)[0], opens = first && first !== 'default';
+  const picture = states.length || opens ? await page.screenshot() : null;
   await structure('1280px');
   if (!(await page.evaluate(() => typeof window.hf?.setTheme === 'function'))) fail('kit/demo.js did not run');
   else {
@@ -212,7 +213,13 @@ export async function inspectVariant({ c: v }, { base, open, timeout }, found) {
     }
     listen(`${width}px`);
   }
-  if (states.length) await page.setViewportSize({ width: 1280, height: 800 });
+  if (states.length || opens) await page.setViewportSize({ width: 1280, height: 800 });
+  if (opens) {
+    // The first state in the list is the default view under its own name.
+    const differs = async (state) => { await load(state, 400); return (await page.evaluate(() => __hfAudit.signature())) !== start && !(await page.screenshot()).equals(picture); };
+    if (await differs(first) && !(await differs(undefined))) warn(`?state=${first} is listed first, but it does not look like the default view`);
+    listen(`?state=${first}`);
+  }
   for (const s of states) {
     await load(s, 200);
     const now = await page.evaluate(() => __hfAudit.signature());

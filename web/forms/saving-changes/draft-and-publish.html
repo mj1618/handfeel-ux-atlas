@@ -44,6 +44,8 @@
   @media (max-width: 860px) { .ui-toasts { bottom: 84px; } }
   /* A second press while it saves lands on the button and does nothing: without this it lands on the page and takes the focus away. */
   .ui-btn[aria-busy="true"] { pointer-events: auto; }
+  /* Leaving shows the list of products, with the state of this one in its row. */
+  #list { display: none; } .is-out > :not(.ui-navbar, .ui-topbar, #list, .ui-toasts), .is-out .ui-topbar .ui-btn { display: none !important; } .is-out > #list { display: grid; }
 </style>
 </head>
 <body>
@@ -64,6 +66,8 @@
     <fieldset class="ui-choices" style="border:0;padding:0;margin:0"><legend class="ui-label" style="padding:0;margin-bottom:8px">When</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="now" checked><span>Now</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="later"><span>Later, at a set time</span></label></fieldset>
     <div class="when ui-fields" id="when" hidden><div class="ui-field is-half is-keep"><label class="ui-label" for="wd">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="wd" autocomplete="off" data-value="2027-01-01" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="wt">Time</label><div class="ui-combo" data-ui-time="30" data-min="6am" data-max="10pm"><div class="ui-control"><input class="ui-input" id="wt" autocomplete="off" data-value="9:00 am"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show times"><i data-ui-icon="chevron-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div></div></div>
   <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="drop">Discard draft</button><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div></dialog>
+
+<main class="ui-page" id="list"><div class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="list-h" style="outline:0">Products</h1></div></div><ul class="ui-list ui-list--flush" id="products"></ul></main>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -158,7 +162,15 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   function touched(e) { const id = e?.target.closest?.('.ui-field, .ui-choice')?.querySelector('input, textarea')?.id; delete errors[id]; saved = '...'; clearTimeout(timer); timer = setTimeout(() => { saved = net ? clock() : 'late'; paint(); }, 900); paint(); }
   for (const k of ['input', 'ui:change']) by('form').addEventListener(k, touched);
   by('form').addEventListener('focusout', (e) => { const f = field(e.target.id); if (f?.kind === 'money' && /^\d+\.\d\d$/.test(read(f))) by(f.id).value = read(f); setTimeout(paint); }); by('form').addEventListener('submit', (e) => e.preventDefault());
-  $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast(diff().length ? (saved === 'late' ? 'You can leave: the draft is kept on this device until you are connected' : 'You can leave: the draft is saved and the live page is as it was') : 'You can leave: no changes are waiting', { kind: 'info' }); }));
+
+  /* ---- leaving: the list of products. This one opens again from its row ---- */
+  function out(v, end) {
+    const bar = $('.ui-topbar .ui-truncate'), was = bar.textContent, row = (t, sku, price, right, open) => `<li>${open ? '<button class="ui-list__row" type="button" id="again-in" style="width:100%;text-align:left">' : '<div class="ui-list__row">'}<span class="ui-two"><span>${esc(t)}</span><small>${esc(sku)}, $${price}</small></span><span class="ui-list__end"><span class="ui-num ui-muted">${right}</span>${open ? ui.icon('chevron-right', 'sm') : ''}</span>${open ? '</button>' : '</div>'}</li>`;
+    by('products').innerHTML = row(v.title, v.sku, v.price, end, true) + row('Linen tea towel, set of 2', 'TWL-002', '22.00', 'Live') + row('Adjustable aluminium laptop stand', 'STAND-ALU-17', '64.00', 'Live');
+    document.body.classList.add('is-out'); bar.textContent = 'Northfield Goods'; scrollTo(0, 0); by('list-h').focus({ focusVisible: false });
+    by('again-in').onclick = () => { document.body.classList.remove('is-out'); bar.textContent = was; scrollTo(0, 0); by('h1').focus({ focusVisible: false }); };
+  }
+  $$('[data-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); if (document.body.classList.contains('is-out')) return; const k = diff().length; out(live || readAll(), !live ? 'Not published yet' : due ? `Goes live ${dueText(due)}` : k ? `${n(k, 'change')} not live yet` : 'Live'); }));
 
   /* ---- publish: what changes, for whom, and when ---- */
   const later = () => $('[name="w"]:checked').value === 'later';

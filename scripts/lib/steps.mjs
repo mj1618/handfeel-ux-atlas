@@ -5,7 +5,7 @@ export const FIELDS = {
   tap: '', click: 'button', dblclick: '', longpress: 'ms cancel', hover: '',
   drag: 'to by path duration hold cancel', swipe: 'dir distance duration cancel', pinch: 'scale rotate duration',
   touch: 'fingers points spacing stagger hold by spread rotate duration lift cancel',
-  wheel: 'dx dy repeat gap', key: 'key repeat gap hold', keydown: 'key hold', keyup: 'key', type: 'text gap',
+  wheel: 'dx dy repeat gap', key: 'key repeat gap hold', keydown: 'key hold', keyup: 'key', type: 'text gap', paste: 'text html',
   wait: 'ms', shot: '', eval: 'js', voice: 'text', input: 'control value phase repeat gap',
 };
 const COMMON = 'do selector role name text exact x y nth burst note settle'.split(' ');
@@ -63,7 +63,7 @@ export function createHands({ page, cdp, viewport, wheelScale = 1, touch: wantTo
   const warn = (entry, msg) => { entry.warning = entry.warning ? `${entry.warning} ${msg}` : msg; };
 
   /* ---- targets ---- */
-  const wants = (s) => s.selector || s.role || (s.text !== undefined && !['type', 'voice'].includes(s.do));
+  const wants = (s) => s.selector || s.role || (s.text !== undefined && !['type', 'paste', 'voice'].includes(s.do));
   const label = (s) => JSON.stringify({ selector: s.selector, role: s.role, name: s.name, text: s.text, exact: s.exact });
   async function candidates(s, entry) {
     if (s.selector) return page.locator(s.selector);
@@ -264,6 +264,14 @@ export function createHands({ page, cdp, viewport, wheelScale = 1, touch: wantTo
         return async () => { for (const k of keys.reverse()) { await page.keyboard.up(k); held.splice(held.indexOf(k), 1); } };
       }
       case 'type': await focusOn(s, entry); return () => page.keyboard.type(String(s.text ?? ''), { delay: s.gap ?? 40 });
+      // Sent to the page as a paste event, without the clipboard of the computer, which others are using too.
+      case 'paste': await focusOn(s, entry); return () => page.evaluate(({ text, html }) => {
+        const data = new DataTransfer(); data.setData('text/plain', text); if (html) data.setData('text/html', html);
+        const e = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: data });
+        if (!e.clipboardData?.types.length) Object.defineProperty(e, 'clipboardData', { value: data }); // Firefox and Safari drop it
+        if (!document.activeElement.dispatchEvent(e)) return;
+        if (html && document.activeElement.isContentEditable) document.execCommand('insertHTML', false, html); else document.execCommand('insertText', false, text);
+      }, { text: String(s.text ?? ''), html: s.html });
       case 'voice': return () => sendInput('voice', s.text);
       case 'input': return () => times(s, () => sendInput(s.control, s.value, s.phase));
       case 'eval': return async () => { entry.result = await page.evaluate(runnable(s.js)); };

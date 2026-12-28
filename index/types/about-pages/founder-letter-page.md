@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Young or small companies with a clear reason to exist and a founder who can write.
 - Avoid when: The company is large, the founder has left, or a committee would write it.
 - Gains: Remembered, and passed on; Sounds like a person, and invites an answer; Quick to publish: no photos, no figures needed; Works the same on every screen
-- Costs: Only as good as the writing; Nothing to skim, so many read only the first lines; Ages, and has to be written anew; Hangs on one person
+- Costs: Only as good as the writing; Nothing to skim: how old the company is stands in the third paragraph, so many never see it; Ages, and has to be written anew; Hangs on one person
 - Seen in: Basecamp (its about page is a letter from a co-founder), HEY (a signed letter on the product page)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/founder-letter-page.html (add `?state=signed`, `?state=earlier-letter`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/founder-letter-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/founder-letter-page-phone.jpg)
@@ -21,7 +21,7 @@ Rebuild it with the product's own components. Not tested yet.
 3. The letter: 300 to 400 words in six to eight short paragraphs. The first says what the company makes and for whom. One tells how it started, one gives an opinion others do not share, one admits a mistake, one has this year’s figures, the last says how to answer.
 4. Photo of the writer, signature, printed name and role.
 5. Two buttons: “Reply to Helen”, filled, which opens an email to that person, and “Contact support”.
-6. The plain facts under a firm line: what we do, contact us, office, open job, our team with titles, history in five dates, figures with “How we count this”.
+6. The plain facts under a firm line: what we do, contact us (help, bills, phone, who answers), office, open job, our team with titles, history in five dates, figures with “How we count this”.
 7. Earlier letters: title and date, newest first.
 
 ## Flow
@@ -39,6 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Everything other about pages show is in the facts, so nobody has to read the letter to get an address.
 - No pictures, quotes or buttons inside the letter. At most three links, all in the last paragraph.
 - If the writer leaves, the letter goes to the earlier ones that day.
+- Each letter has its own address (#letter-2024). Back returns to the letter before, at the place you left it.
 
 ## States
 
@@ -54,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The same page, 17 px text with 28 px line height and 16 px at the sides. Names of facts stand above their values, the two buttons fill the width. The site menu moves into a drawer behind a menu button in a 56 px top bar that stays.
+The same page, 17 px text with 28 px line height and 16 px at the sides. Names of facts stand above their values, email addresses and the phone number are lines 44 px high, the two buttons fill the width. The site menu moves into a drawer behind a menu button in a 56 px top bar that stays.
 
 ## Accessibility
 

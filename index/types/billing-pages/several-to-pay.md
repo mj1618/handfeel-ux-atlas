@@ -4,12 +4,12 @@
 All open invoices to tick and pay together, and a running balance of everything below.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Business customers who pay by invoice: wholesale, agencies, schools, property.
 - Avoid when: A card is charged by itself each month. There is never anything open, and the overview is shorter.
 - Gains: Several invoices in one payment, less the credit; Part payments work, and show where the money goes; The running balance can be checked against the customer’s own books
-- Costs: Credits, part payments and transfers must be matched on your side; Words such as balance and credit need care for people outside accounting; A long table on a phone
+- Costs: Credits, part payments and transfers must be matched on your side; Words such as balance and credit need care for people outside accounting; A long table on a phone; It does not say that a card was refused, only that an invoice is late
 - Seen in: AWS Payments, Google payments center, Kaseya billing portal
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/several-to-pay.html (add `?state=choose`, `?state=part-payment`, `?state=nothing-open`, `?state=credit`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/several-to-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/several-to-pay-phone.jpg)
@@ -29,12 +29,13 @@ Rebuild it with the product's own components. Not tested yet.
 3. Press "Pay $496.00". The rows go, the title changes, the payment is the first line of the statement
 4. To pay less: "Pay a different amount". Each invoice shows what it gets
 5. Bank transfer: amount, account and reference, each with Copy
+6. Press an invoice number, in either list: the invoice opens with what is left to pay and "Download PDF"
 
 ## Behaviour
 
 - Open invoices: the oldest due date first. Statement: newest first
-- Credit is used by default and can be left out. It never exceeds what is ticked
-- A smaller amount goes to the oldest invoice first. More than what is due is refused, with the sum
+- Credit is used by default and can be left out. It never exceeds what is ticked. If it covers everything, the button is "Settle with credit" and no card is asked for
+- A smaller amount goes to the oldest invoice first. More than what is due is marked while it is typed, with the sum
 - The balance on each line is the one after it. The last line is the balance before the period
 - 90 days at first, then 30 days or everything
 - Changing the ticks clears a typed amount
@@ -64,7 +65,7 @@ Invoices as cards with ticks, then the pay box, then the statement as cards: amo
 ## Accessibility
 
 - Each tick is named with number and amount
-- A changed selection reads out "To pay $96.00"
+- A changed selection reads out the new sum: "To pay $448.00"
 - Late is written as days, not only red
 - The select all box shows "some" when some are ticked
 
@@ -84,3 +85,12 @@ Invoices as cards with ticks, then the pay box, then the statement as cards: amo
 
 - [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
 - [Transaction history pages](https://mj1618.github.io/handfeel-ui-library/index/types/transaction-history-pages.md): Find a payment, understand what it was, and sort or prove it.
+
+## Tested by agents, not by people
+
+- Feel: A tidy ledger. The title is the answer, and the pay box recounts with every tick.
+- Reached 6 of 10 goals, 1 presses on average, ease 3.3 of 7
+- Easy: Paying three invoices less a credit in one press; Paying a part shows which invoice gets how much; The running balance adds up line by line
+- Hard: A new card has to be added on another page first; A long page on a phone
+- Still open: "Pay with" has no way to add a new card
+- Verdict: ship-with-caveats

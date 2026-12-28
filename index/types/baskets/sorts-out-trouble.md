@@ -82,4 +82,5 @@ The box comes first and the buttons stack at full width. The bar at the bottom s
 
 - [Full cart page](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/page-to-check.md): All lines on one page, with delivery, discount code and total beside them.
 - [Cart with a need-by date](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/by-arrival-day.md): Say when you need it. The cart shows what comes too late and what fixes it.
+- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [Alerts and inline messages](https://mj1618.github.io/handfeel-ui-library/index/types/inline-messages.md): Tell someone what happened or what needs attention, inside the page.

@@ -73,7 +73,7 @@ A list of tasks with a status each; do them in any order and come back later. Be
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
 - Best for A form of 4 to 7 parts in a set order, done in one sitting: **Stepper wizard**. The only one that shows step, total and minutes left on every screen: 0 presses and ease 7 to see what is left, at both widths.
-- Best for 3 to 5 short parts, such as a checkout or a booking: **Accordion form**. 11 presses to the end against 13 in the wizard, and 6 for the hard case, with every earlier answer still in sight.
+- Best for 3 or 4 short parts, such as a checkout or a booking: **Accordion form**. 11 presses to the end against 13 in the wizard, and 6 for the hard case, with every earlier answer still in sight.
 - Best for Catching and fixing one wrong answer before something binding goes out: **Review and submit step**. 2 presses to fix a phone number at both widths, and the old answer stays beside the new one. Put it at the end of any other option.
 - Best for First-timers who are unsure, with many questions that only apply to some: **One question per page**. No wrong turns and each new question explained, also when an early answer was changed. The price is 17 presses on a desktop and 21 on a phone.
 - Best for Papers or other people that take days: **Task list form**. The only one that can wait for somebody: “Asked, waiting”, the rest goes on, and the waiting task opened when they answered. In one sitting it is slow, 18 presses.

@@ -11848,7 +11848,7 @@
    "origin": "sourced",
    "equivalentOf": "stat-tiles",
    "summary": "Type one word for all figures, one line each, or name a figure to see its days and its parts.",
-   "description": "The command \"stats\" prints one line per figure: name, number, a word, and the comparison. Naming a figure prints its last 7 days as bars and what it is made up of. Options compare with something else, keep the figures up to date, or print them for scripts. A wrong word gets a suggestion instead of a manual.",
+   "description": "The command \"stats\" prints one line per figure: name, number, a word, and the comparison. Naming a figure, by its short id or by the name in the list, prints its last 7 days as bars and what it is made up of. Options compare with something else, keep the figures up to date, or print them for scripts. A wrong word gets a suggestion instead of a manual.",
    "level": "component",
    "tier": "specialist",
    "usefulness": 34,
@@ -11900,7 +11900,7 @@
     "Colleagues who do not use a terminal: send them the page",
     "Looking for patterns over months: open a chart"
    ],
-   "a11y": "The output is a log region of plain text, and the verdict is a word before it is a colour. The live mode is not announced on every change. Tab completes only when there is one match, so it still leaves the field otherwise. Known gaps: the bars are read as block characters by a screen reader; --plain leaves them out.",
+   "a11y": "The output is a log region of plain text where each answer is added at the end, so only the new part is announced, and the verdict is a word before it is a colour. The live mode is not announced on every change. Tab completes only when there is one match, so it still leaves the field otherwise. Known gaps: the bars are read as block characters by a screen reader; --plain leaves them out.",
    "controls": [
     {
      "input": "stats",
@@ -11908,7 +11908,7 @@
     },
     {
      "input": "stats orders",
-     "does": "One figure, day by day, with its parts"
+     "does": "One figure, day by day, with its parts. \"stats sign-ups\" and \"stats time to dispatch\" work too"
     },
     {
      "input": "stats --usual",
@@ -11924,7 +11924,11 @@
     },
     {
      "input": "Tab, Up / Down",
-     "does": "Completes a word, goes through past commands"
+     "does": "Completes a word, goes through past commands and back to what you were typing"
+    },
+    {
+     "input": "Ctrl+C",
+     "does": "Drops the line you are typing, or stops the live figures"
     },
     {
      "input": "stats oders",
@@ -11951,8 +11955,46 @@
    "demo": "components/terminal/stat-tiles-on-terminal/index.html",
    "preview": "components/terminal/stat-tiles-on-terminal/preview.jpg",
    "meta": "components/terminal/stat-tiles-on-terminal/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/terminal/stat-tiles-on-terminal/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship",
+    "feel": "One word gives five lines I can read top to bottom, and the word better or worse saves me working out whether a rise is good.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "The hint under the first list names the next three commands, so no task needed help",
+     "A misspelled figure or option gets the right suggestion (\"oders\", \"--usaul\")",
+     "When the live connection drops, the line says so and gives the time the figures are from, also after stopping",
+     "Up and Down give back a half-typed command, and Tab completes figures"
+    ],
+    "hard": [
+     "\"orders\" alone gives only \"not a command. Try help.\", although stats orders is the obvious guess to offer",
+     "Some rows compare in percent and others in plain numbers (10% more, 9 more), so rows cannot be compared with each other",
+     "Tab on an empty prompt moves the focus off the prompt, and what is typed next is lost until Tab or a click brings it back"
+    ],
+    "openIssues": [
+     "minor: a figure typed without \"stats\" gets no suggestion",
+     "minor: Tab on an empty prompt takes the focus away, which a real shell never does"
+    ],
+    "measured": {
+     "minTargetPx": 24,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.19
+    },
+    "tester": "shop owner who checks the month from a shell, keyboard only",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 7
+   }
   },
   {
    "id": "stacked-lists-on-tv",
@@ -13255,7 +13297,7 @@
    "origin": "sourced",
    "equivalentOf": "stat-tiles",
    "summary": "See from across the kitchen what power costs now, today and this month, and if that is usual.",
-   "description": "One figure fills the display, in money. The whole screen and a bar of light at its edge turn from green to amber to red as use goes above what is usual for this home. The dial turns between now, today and the month. Touching the figure switches to kilowatt hours, and a question gets a spoken-style answer.",
+   "description": "One figure fills the display, in money. The whole screen and a bar of light at its edge turn from green to amber to red as use goes above what is usual for this home. The dial turns between now, today and the month. A mark on the bar shows the usual level. Touching the figure, which carries a \"Show kWh\" label, switches to kilowatt hours, and a question gets a spoken-style answer.",
    "level": "component",
    "tier": "specialist",
    "usefulness": 31,
@@ -13309,7 +13351,7 @@
     "Figures that people cannot influence",
     "Detail by device or hour: open that on the phone"
    ],
-   "a11y": "The colour always comes with words such as \"Much more than usual\". The three periods are radio buttons, 60 px high. Answers are shown and announced. Known gaps: the figure for now changes by itself and is not announced, and the answer goes away after 7 seconds.",
+   "a11y": "The colour always comes with words such as \"Much more than usual\". The three periods are radio buttons, 60 px high. A change of period or unit announces the whole figure. Answers are shown and announced. Known gaps: the figure for now changes by itself and is not announced, and the answer goes away after 7 seconds.",
    "controls": [
     {
      "input": "Dial (wheel), arrow keys, Now / Today / December",
@@ -13317,14 +13359,14 @@
     },
     {
      "input": "Touch the figure, Enter",
-     "does": "Switches between dollars and kilowatt hours"
+     "does": "Switches between dollars and kilowatt hours (kilowatts for Now)"
     },
     {
      "input": "Microphone",
-     "does": "Listens. The voice button of the gallery stands for speech"
+     "does": "Listens. The voice button of the gallery stands for speech. Touch anywhere, Escape or the dial to close the answer"
     },
     {
-     "input": "Voice: \"how much this month\", \"how much did we use yesterday\", \"what uses the most\"",
+     "input": "Voice: \"how much this month\", \"is that normal\", \"how much did we use yesterday\", \"what uses the most\"",
      "does": "Answers"
     },
     {
@@ -13352,8 +13394,49 @@
    "demo": "components/home/stat-tiles-on-home/index.html",
    "preview": "components/home/stat-tiles-on-home/preview.jpg",
    "meta": "components/home/stat-tiles-on-home/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/home/stat-tiles-on-home/review.json",
+   "review": {
+    "score": 3.7,
+    "verdict": "ship-with-caveats",
+    "feel": "The colour and the one word Less answer me before I read the number. Asking aloud is less sure: some questions get the answer to another one.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 3,
+     "delight": 3
+    },
+    "easy": [
+     "Colour, one large word and the usual amount say the same thing, so the verdict does not depend on colour",
+     "One press or one turn of the dial changes the period, and the dial stops at both ends",
+     "Show kWh names what a touch will do, and a hold of 4.6 seconds still counted as one touch",
+     "Now explains a jump: \"The kettle has just gone on\""
+    ],
+    "hard": [
+     "Asked for yesterday in kilowatt hours, it answers in dollars: \"Yesterday you used $5.10\"",
+     "Asked what it cost last year, it answers with today instead of saying it does not know",
+     "The voice answer covers the verdict line and the period buttons until it closes",
+     "The bar at the left edge has no words, so the black mark for the usual level has to be guessed"
+    ],
+    "openIssues": [
+     "minor: the answer about yesterday is always in dollars, also when kilowatt hours are asked for or shown. The first round lists this as fixed, and it is for the other periods only",
+     "minor: a question about a period it does not have (last year) is answered with today",
+     "minor: after a voice answer changes the period, the hidden status text still holds the old period",
+     "Reading distance, glare and real speech recognition cannot be tested in a browser"
+    ],
+    "measured": {
+     "minTargetPx": 56,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 6.39
+    },
+    "tester": "somebody cooking, who looks up from the counter and sometimes asks aloud",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 9
+   }
   },
   {
    "id": "sign-in-on-panel",
@@ -14617,7 +14700,7 @@
    "origin": "sourced",
    "equivalentOf": "stat-tiles",
    "summary": "See at a glance if every value is where it should be, how far off a bad one is, and what to do about it.",
-   "description": "Each value has an upright scale with a shaded band for where it should be, dashed lines for its alarm limits and an arrow for where it is now. Normal values stay plain, so the one that needs somebody stands out with a shape, a word and a colour. The encoder chooses a value to show its last hour and what to do. An alarm that was seen stays marked until the value is normal.",
+   "description": "Each value has an upright scale with a shaded band for where it should be, dashed lines for its alarm limits and an arrow for where it is now. Normal values stay plain, so the one that needs somebody stands out with a shape, a word and a colour. The encoder chooses a value to show its last hour, how far it is from normal and what to do. The alarm at the top leads to its value. An alarm that was seen stays marked until the value is normal.",
    "level": "component",
    "tier": "everyday",
    "usefulness": 28,
@@ -14680,7 +14763,7 @@
     "Business figures without a normal range: show a comparison instead",
     "As the only alarm: safety functions need their own system"
    ],
-   "a11y": "Each value is a button that reads name, number, unit and state. Alarms have a shape, words and a colour, and are announced once in a status region. Only the ring around an alarm blinks, never its words, and not with reduced motion. Known gaps: the trend is an image with a description of the range only.",
+   "a11y": "Each value is a button that reads name, number, unit and state. Alarms have a shape, words and a colour, and are announced once in a status region. Only the ring around an alarm blinks, never its words, and not with reduced motion. Enter marks an alarm as seen only when that alarm is chosen, never from another focused value. Known gaps: the trend is an image described by its range, how far off the value is and, for the cooler, since when.",
    "controls": [
     {
      "input": "Encoder (wheel), arrow keys, tap",
@@ -14688,7 +14771,11 @@
     },
     {
      "input": "I have seen it, or Enter on the alarm",
-     "does": "Stops the blinking. The value then goes back to normal in about half a minute"
+     "does": "Stops the blinking. The value then goes back to normal in about 20 seconds"
+    },
+    {
+     "input": "The red alarm at the top, or Enter on a normal value",
+     "does": "Goes to the alarm, without marking it as seen"
     },
     {
      "input": "Syrup tank",
@@ -14719,8 +14806,49 @@
    "demo": "components/panel/stat-tiles-on-panel/index.html",
    "preview": "components/panel/stat-tiles-on-panel/preview.jpg",
    "meta": "components/panel/stat-tiles-on-panel/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/panel/stat-tiles-on-panel/review.json",
+   "review": {
+    "score": 3.3,
+    "verdict": "ship-with-caveats",
+    "feel": "My eye lands on the one red pointer outside its band, and the box beside the chart tells me how far off it is and what to check.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 3,
+     "feedback": 4,
+     "forgiveness": 2,
+     "delight": 3
+    },
+    "easy": [
+     "Every scale has the same form, so the one bad value stands out without reading numbers",
+     "\"3.6 °C above normal. Rising since 2:24 pm.\" answers how much and since when in one line",
+     "A lost signal shows a dash and the last known value, not a zero",
+     "After \"I have seen it\" the red flag and the outlined alarm stay, also while another value is open"
+    ],
+    "hard": [
+     "Pressing Enter twice quickly on a normal value goes to the alarm and marks it as seen before it can be read, and there is no undo",
+     "\"Rising since 2:24 pm\" goes away once the alarm is marked as seen, just when somebody walks to the cooler",
+     "The chart has no numbers on its value axis, so earlier temperatures can only be guessed",
+     "The dotted lines on the scales are not explained"
+    ],
+    "openIssues": [
+     "major: two quick presses of Enter (150 ms apart) on a normal value mark the alarm as seen. The second press needs a short guard, or the mark needs an undo",
+     "minor: the start time of the alarm disappears after it is marked as seen",
+     "No blind test result was supplied, and an everyday component needs one before it can be ship",
+     "Gloves, glare and the feel of a real encoder cannot be tested in a browser"
+    ],
+    "measured": {
+     "minTargetPx": 48,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 5.38
+    },
+    "tester": "line operator on a late shift, one hand free, touch and encoder",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 7,
+    "fixed": 7
+   }
   },
   {
    "id": "month-duration-dial",
@@ -15870,7 +15998,7 @@
    "origin": "sourced",
    "equivalentOf": "stat-tiles",
    "summary": "After a match, see each figure lean right for better or left for worse, and switch who you compare with.",
-   "description": "Every figure of the match is a row with a centre line. The bar leans right when you did better and left when you did worse, whichever way the number went, so more fouls lean left. The shoulder buttons switch between your average, your last match and your opponent. The chosen row shows your last 10 matches beside it.",
+   "description": "Every figure of the match is a row with a centre line. The bar leans right when you did better and left when you did worse, whichever way the number went, so more fouls lean left. The shoulder buttons switch between your average, your last match and your opponent. A personal best is marked in its row. The chosen row shows your last 10 matches beside it.",
    "level": "component",
    "tier": "specialist",
    "usefulness": 27,
@@ -15923,7 +16051,7 @@
     "During play: show one or two figures in the game itself",
     "New players without a history: compare with a typical first match, or do not compare"
    ],
-   "a11y": "The rows are a list box: each reads figure, value, better or worse, and by how much. The comparisons are radio buttons. Worse is hatched and leans the other way, so colour is not needed. Known gaps: L and R in the tab row are pictures of the buttons and cannot be pressed.",
+   "a11y": "The rows are a list box: each reads figure, value, better or worse, and by how much. The comparisons are radio buttons. Worse is hatched and leans the other way, so colour is not needed. Known gaps: L and R on the screen are left out of the Tab order, because the arrow keys do the same.",
    "controls": [
     {
      "input": "D-pad up / down, or point",
@@ -15931,7 +16059,7 @@
     },
     {
      "input": "L / R (Q / E), left / right",
-     "does": "Switches what you compare with"
+     "does": "Switches what you compare with. L and R can also be pressed on the screen"
     },
     {
      "input": "A (Enter)",
@@ -15942,8 +16070,8 @@
      "does": "Cancels the search for an opponent"
     },
     {
-     "input": "Passes that arrived",
-     "does": "Has a personal best"
+     "input": "Pass accuracy",
+     "does": "Has a personal best, marked in the row"
     },
     {
      "input": "Saves with Your average",
@@ -15969,8 +16097,46 @@
    "demo": "components/console/stat-tiles-on-console/index.html",
    "preview": "components/console/stat-tiles-on-console/preview.jpg",
    "meta": "components/console/stat-tiles-on-console/component.json",
-   "reviewFile": null,
-   "review": null
+   "reviewFile": "components/console/stat-tiles-on-console/review.json",
+   "review": {
+    "score": 3.8,
+    "verdict": "ship",
+    "feel": "I see what went badly in one look: two striped bars lean left. Switching to my opponent keeps my row, so the answer changes in place.",
+    "scores": {
+     "learnability": 4,
+     "efficiency": 4,
+     "comfort": 4,
+     "feedback": 4,
+     "forgiveness": 4,
+     "delight": 3
+    },
+    "easy": [
+     "Left is always worse, also for fouls where more is bad, and stripes back up the colour",
+     "Best ever is marked in the row, so no searching",
+     "L and R keep the chosen row and say the new difference beside it",
+     "A pressed twice starts one search and does not cancel it, and B comes back to the same row"
+    ],
+    "hard": [
+     "Bar lengths cannot be compared between rows: 1.4 more goals is a longer bar than 2.6 more shots",
+     "The best pass accuracy ever has the shortest bar of all, so the biggest success looks the smallest",
+     "The other side's own figure (9 tackles) shows only after going down to that row"
+    ],
+    "openIssues": [
+     "minor: nothing says that the bars show the relative difference, so their length can mislead",
+     "Reading distance on a TV and a real controller cannot be tested in a browser"
+    ],
+    "measured": {
+     "minTargetPx": 40,
+     "keyboardOnly": true,
+     "consoleErrors": 0,
+     "minContrast": 6.8
+    },
+    "tester": "player on the sofa between two ranked matches, controller keys",
+    "date": "2026-12-28",
+    "rounds": 1,
+    "findings": 9,
+    "fixed": 9
+   }
   },
   {
    "id": "mail-inbox-on-panel",

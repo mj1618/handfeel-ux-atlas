@@ -25,7 +25,7 @@ body { background: var(--surface); }
   .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
   .ui-chart__tip { min-width: 184px; z-index: 3; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
   .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
-  .numbers { --max: 300px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
+  .numbers { --max: 308px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
   @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 340px; } }
 
   /* this option */
@@ -33,6 +33,7 @@ body { background: var(--surface); }
   .band { fill: var(--c1); opacity: .16; } .edge { fill: none; stroke: var(--c1); stroke-width: 1; opacity: .5; } .today { stroke: var(--text); shape-rendering: crispEdges; } .old { stroke-dasharray: 2 5; }
   .miss { fill: var(--surface); stroke: var(--bad); stroke-width: 2.5; }
   .key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); margin: 0; padding: 0; list-style: none; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: inline-flex; align-items: center; gap: 6px; } .key svg { flex: none; width: 22px; height: 12px; overflow: visible; }
+  .out { display: block; color: var(--bad); font-size: var(--fs-12); line-height: 14px; } @media (max-width: 640px) { .numbers .ui-table :is(th, td) { padding-inline: 8px; } }
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-6); }
   .made { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); } .made[hidden] { display: none; } .made .ui-select { width: 196px; }
   .what { margin: 0; padding: var(--sp-4) 0 0; border: 0; border-top: 1px solid var(--line); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-6); align-items: center; } .what[hidden] { display: none; }
@@ -97,7 +98,7 @@ body { background: var(--surface); }
     el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointermove', (e) => { if (!e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
-    document.addEventListener('pointerdown', (e) => { if (i !== null && !el.contains(e.target)) go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); }); // the path: drawing again has already replaced the line that was touched
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? start?.() ?? count() - 1); });
     el.addEventListener('blur', () => go(null));
     el.addEventListener('keydown', (e) => {
@@ -152,8 +153,14 @@ body { background: var(--surface); }
       $('#key').innerHTML = `<li>${KEYS.was}What was sold</li><li>${KEYS.old}Forecast</li><li>${KEYS.range}Likely range</li>${out.length ? `<li>${KEYS.miss}Outside the range</li>` : ''}`;
       $('#foot').textContent = 'About 8 weeks in 10 should fall inside. Many more means the range is too wide to be useful; many fewer means do not plan on it.';
     }
-    const rows = short0 ? weeks.slice(NOW - 9).map((v, i) => [name(NOW - 9 + i), dollars(v)]) : (mode === 'next' ? p : forecast(made)).map((x) => [name(x.w), near(x.mid), near(x.lo), near(x.hi), ...(mode === 'past' ? [`${dollars(weeks[x.w])}${missed(x) ? ' (outside)' : ''}`] : [])]);
-    table($('#numbers'), short0 ? ['Week', 'Net sales'] : ['Week', 'Forecast', 'Likely from', 'Likely to', ...(mode === 'past' ? ['Sold'] : [])], rows, 'Forecast per week');
+    /* The table holds what the chart shows: the weeks ahead first, then what was sold, latest first. */
+    const past = mode === 'past', f = past ? forecast(made) : p, k = (n) => tick(Math.round(n / 1000) * 1000), cols = short0 ? ['Week of', 'Sold'] : past ? ['Week of', 'Sold', 'Forecast', 'Likely'] : ['Week of', 'Net sales', 'Likely'];
+    const sold = (from, to) => weeks.slice(from, to).map((v, n) => [short((from + n) * 7, true), dollars(v), ...cols.slice(2).map(() => '')]).reverse(), parts = short0 ? [['Sold in 9 weeks', sold(NOW - 9, NOW)]] : past
+      ? [[`Forecast made ${short(made * 7, true)}, and what was sold`, f.map((x) => [short(x.w * 7, true), `${dollars(weeks[x.w])}${missed(x) ? `<small class="out">${weeks[x.w] > x.hi ? 'above' : 'below'}</small>` : ''}`, near(x.mid), `${k(x.lo)} to ${k(x.hi)}`])], ['Sold in the 13 weeks before', sold(made - 13, made)]]
+      : [['Forecast for the next 13 weeks', f.map((x) => [short(x.w * 7, true), near(x.mid), `${k(x.lo)} to ${k(x.hi)}`])], ['Sold in the last 26 weeks, latest first', sold(NOW - 26, NOW)]];
+    table($('#numbers'), cols, [], 'Net sales per week, with forecast');
+    $('#numbers tbody').innerHTML = parts.map(([head, rows]) => `<tr class="ui-table__group"><td colspan="${cols.length}"><b>${head}</b></td></tr>${rows.map((r) => `<tr>${r.map((c, n) => (n ? `<td class="is-num">${c}</td>` : `<th scope="row" style="font-weight:400">${c}</th>`)).join('')}</tr>`).join('')}`).join('');
+    $$('#numbers .is-pin').forEach((c) => c.classList.remove('is-pin')); // three or four narrow columns fit a phone
   }
   function draw() {
     const W = plot.clientWidth, H = plot.clientHeight; if (!W) return; const d = data(), n = d.last - d.first + 1, L = 48, B = 28, T = 30, slot = (W - L) / n, { step, top } = scale(Math.max(...d.known.map(([, v]) => v), ...d.plan.map((p) => p.hi), ...(d.ghost ?? []).map((p) => p.mid))), x = (w) => L + slot * (w - d.first + .5), y = (v) => T + (H - T - B) * (1 - v / top);
@@ -171,7 +178,7 @@ body { background: var(--surface); }
     if (seen !== null) s += `<line class="cross" x1="${x(d.first + seen)}" x2="${x(d.first + seen)}" y1="${T}" y2="${H - B}"/>`;
     s += `<path class="ui-chart__line ui-s1" style="stroke-width:2.5" d="${line(d.known.map(([w, v]) => [x(w), y(v)]))}"/>`;
     if (mode === 'past' && !short0) s += d.plan.filter(missed).map((p) => `<circle class="miss" cx="${x(p.w)}" cy="${y(weeks[p.w])}" r="5"/>`).join(''); else s += `<circle class="ui-chart__dot ui-s1" cx="${x(NOW - 1)}" cy="${y(weeks[NOW - 1])}" r="4.5"/>`;
-    if (short0) s += `<text class="ui-chart__tick" x="${(xc + W) / 2}" y="${y(top / 2)}" text-anchor="middle">Forecast from October 2027</text>`;
+    if (short0) s += `<text class="ui-chart__tick halo" x="${(xc + W) / 2}" y="${y(top / 2)}" text-anchor="middle">Forecast from October 2027</text>`;
     const w = d.first + (seen ?? cut - d.first), p = d.plan.find((q) => q.w === w), v = weeks[w];
     if (seen !== null) s += `${p ? `<circle class="ui-chart__dot ${mode === 'past' ? 'ui-s0' : 'ui-s1 is-open'}" cx="${x(w)}" cy="${y(p.mid)}" r="5"/>` : ''}${v !== undefined ? `<circle class="ui-chart__dot ui-s1" cx="${x(w)}" cy="${y(v)}" r="5"/>` : ''}`;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;

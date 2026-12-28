@@ -11,7 +11,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Gains: No forwarding: the message starts with the right team; Some questions are settled on the spot; The form asks the one detail that team always needs
 - Costs: One more choice, and people can pick the wrong topic; Answers and routing need an owner; Feels like a wall if the number is not beside it
 - Seen in: GOV.UK, HM Revenue and Customs, Stripe
-- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-by-topic.html (add `?state=answer-offered`, `?state=form`, `?state=sent`)
+- Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/contact-by-topic.html (add `?state=answer-offered`, `?state=form`, `?state=sent`, `?state=closed-now`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-by-topic.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/contact-pages/previews/contact-by-topic-phone.jpg)
 
 ## Anatomy

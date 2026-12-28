@@ -25,8 +25,8 @@ body { background: var(--surface); }
   .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
   .ui-chart__tip { min-width: 184px; z-index: 3; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
   .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
-  .numbers { --max: 300px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
-  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 340px; } }
+  .numbers { --max: 520px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 520px; } }
 
   /* this option */
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-6); } .bar p { margin: 0; color: var(--text-muted); } .bar p b { color: var(--text); font-weight: var(--fw-strong); }
@@ -38,6 +38,8 @@ body { background: var(--surface); }
   .f { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 8px; line-height: 20px; font-variant-numeric: tabular-nums; } .f b { font-weight: var(--fw-strong); } .f small { font-size: var(--fs-13); color: var(--text-muted); white-space: nowrap; } .f small.is-down { color: var(--bad); }
   .small { position: relative; height: 84px; margin-top: 6px; touch-action: pan-y; } .small svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .small .ui-chart__line { stroke-width: 1.75; } .small .ui-chart__dot { stroke-width: 1.5; }
+  .big-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } #big-n .numbers { --max: 308px; }
+  @media (max-width: 640px) { .numbers .ui-table :is(th, td) { padding-inline: 8px; } .numbers .ui-table tbody th { white-space: normal; } #numbers .ui-table :is(th, td):last-child { display: none; } #big-n .numbers { --max: 240px; } }
   .ui-dialog .plot { height: 300px; } .ui-dialog .ui-dialog__body { display: grid; gap: var(--sp-3); } .ui-dialog .ui-legend { font-size: var(--fs-14); }
   @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cell:nth-child(n) { padding: 12px 12px 10px; border-right: 1px solid var(--line); } .cell:nth-child(2n) { padding-right: 0; border-right: 0; } .cell:nth-child(2n + 1) { padding-left: 0; } }
   @media (max-width: 640px) { .small { height: 64px; } .tools { width: 100%; } .tools > .ui-segment { flex: 1 1 auto; } .tools > .ui-segment button { flex: 1 1 auto; padding-inline: 8px; } .by { width: 100%; } .by .ui-select { flex: 1; } .when { position: sticky; top: 0; z-index: 2; width: 100%; padding: 6px 0; background: var(--surface); } .bar { display: contents; } .ui-dialog .plot { height: 240px; } }
@@ -57,7 +59,7 @@ body { background: var(--surface); }
 </main>
 <dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="big" aria-labelledby="big-t"><button class="ui-sheet__grip" type="button" aria-label="Close"></button>
   <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="big-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="prev" aria-label="Chart before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="next" aria-label="Next chart"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
-  <div class="ui-dialog__body"><ul class="ui-legend" id="big-l"></ul><div class="plot" id="plot" role="slider" tabindex="0" autofocus aria-valuemin="1" aria-valuemax="52"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div></div>
+  <div class="ui-dialog__body"><div class="big-top"><ul class="ui-legend" id="big-l"></ul><span class="ui-segment" id="big-v" role="group" aria-label="Show as"><button type="button" data-value="chart" aria-pressed="true">Chart</button><button type="button" data-value="table" aria-pressed="false">Table</button></span></div><div class="plot" id="plot" role="slider" tabindex="0" autofocus aria-valuemin="1" aria-valuemax="52"><svg aria-hidden="true"></svg><div class="ui-chart__tip" hidden></div></div><div id="big-n" hidden></div></div>
 </dialog>
 
 <script>
@@ -109,7 +111,7 @@ body { background: var(--surface); }
     el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointermove', (e) => { if (!e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
-    document.addEventListener('pointerdown', (e) => { if (i !== null && !el.contains(e.target)) go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); }); // the path: drawing again has already replaced the line that was touched
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? start?.() ?? count() - 1); });
     el.addEventListener('blur', () => go(null));
     el.addEventListener('keydown', (e) => {
@@ -135,10 +137,11 @@ body { background: var(--surface); }
   const SORTS = { most: (a, b) => b.year - a.year, up: (a, b) => b.change - a.change, down: (a, b) => a.change - b.change, az: (a, b) => a.name.localeCompare(b.name) };
   const note = (s) => (s.change === 0 ? 'Same as last year' : `${Math.abs(s.change)}% ${s.change > 0 ? 'more' : 'less'}`), week = (i) => `Week of ${short(W0 + i * 7)}`;
 
+  const all12 = () => { const c = Math.round((sum(ALL.map((s) => s.year)) / sum(ALL.map((s) => sum(s.b))) - 1) * 100); return `${c > 0 ? '+' : c < 0 ? '−' : ''}${Math.abs(c)}%`; };
   function build() {
     order = [...ALL].sort(SORTS[sort]); $('#sort').value = sort;
     $('#grid').innerHTML = order.map((s, i) => `<li class="cell"><button type="button" class="open" data-i="${i}" aria-label="${ui.escape(s.name)}, ${dollars(s.year)}, ${note(s)} than last year. Open"><span class="t">${ui.escape(s.name)}</span><span class="f"><b></b><small></small></span></button><div class="small" data-i="${i}"><svg aria-hidden="true"></svg></div></li>`).join('');
-    table($('#numbers'), ['Product type', '52 weeks', 'Before', 'Change', 'Highest week'], order.map((s) => [s.name, dollars(s.year), dollars(sum(s.b)), `${s.change > 0 ? '+' : s.change < 0 ? '−' : ''}${Math.abs(s.change)}%`, dollars(Math.max(...s.v))]), 'Net sales by product type');
+    table($('#numbers'), ['Product type', '52 weeks', 'Before', 'Change', 'Highest week'], order.map((s) => [s.name, dollars(s.year), dollars(sum(s.b)), `${s.change > 0 ? '+' : s.change < 0 ? '−' : ''}${Math.abs(s.change)}%`, dollars(Math.max(...s.v))]).concat([['All twelve', dollars(sum(ALL.map((s) => s.year))), dollars(sum(ALL.map((s) => sum(s.b)))), all12(), dollars(Math.max(...ALL[0].v.map((_, w) => sum(ALL.map((s) => s.v[w])))))]]), 'Net sales by product type');
     draw();
   }
   function draw() {
@@ -155,14 +158,14 @@ body { background: var(--surface); }
       const f = $('.f', el.parentElement); $('b', f).textContent = dollars(seen === null ? s.year : s.v[seen]);
       const sm = $('small', f); sm.textContent = seen === null ? note(s) : 'this week'; sm.className = seen === null && s.change < 0 ? 'is-down' : '';
     });
-    $('#when').innerHTML = seen === null ? 'Whole year, compared with 2025' : `<b>${week(seen)}</b> in all twelve`;
+    $('#when').innerHTML = seen === null ? 'Whole year, compared with 2025' : `<b>${week(seen)}</b>: ${dollars(sum(ALL.map((s) => s.v[seen])))} in all`;
     $('#foot').textContent = own ? 'Each chart has its own scale, so compare the shapes, not the heights. The number at the top is its highest week.' : 'All charts share one scale, so the heights can be compared. Small types look flat.';
   }
   /* One pointer, twelve charts. */
   const grid = $('#grid'), read = (e) => { const el = e.target.closest?.('.small'); const i = el ? clamp(Math.round((e.clientX - el.getBoundingClientRect().left - 2) / (el.clientWidth - 6) * 51), 0, 51) : null; if (i !== seen && (el || e.pointerType === 'mouse')) { seen = i; draw(); } };
   grid.addEventListener('pointermove', read); grid.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') read(e); });
   grid.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { seen = null; draw(); } });
-  document.addEventListener('pointerdown', (e) => { if (seen !== null && !grid.contains(e.target)) { seen = null; draw(); } });
+  document.addEventListener('pointerdown', (e) => { if (seen !== null && !e.composedPath().includes(grid)) { seen = null; draw(); } });
   grid.addEventListener('keydown', (e) => {
     const b = e.target.closest('.open'); if (!b) return; const to = { ArrowLeft: (seen ?? 52) - 1, ArrowRight: (seen ?? -1) + 1, Home: 0, End: 51 }[e.key];
     if (to !== undefined) { e.preventDefault(); seen = clamp(to, 0, 51); draw(); ui.say(`${week(seen)}: ${dollars(order[b.dataset.i].v[seen])}`); } else if (e.key === 'Escape' && seen !== null) { seen = null; draw(); }
@@ -172,7 +175,7 @@ body { background: var(--surface); }
 
   /* The large one, with last year behind it. */
   const plot = $('#plot'), tip = $('.ui-chart__tip', plot);
-  function show(i, from) { big = (i + order.length) % order.length; const s = order[big]; $('#big-t').textContent = s.name; $('#big-l').innerHTML = `<li class="ui-s1">2026 <b>${dollars(s.year)}</b></li><li class="ui-s0">52 weeks before <b>${dollars(sum(s.b))}</b></li>`; if (!$('#big').open) ui.open('big', from); at2 = null; large(); }
+  function show(i, from) { big = (i + order.length) % order.length; const s = order[big]; $('#big-t').textContent = s.name; $('#big-l').innerHTML = `<li class="ui-s1">2026 <b>${dollars(s.year)}</b></li><li class="ui-s0">52 weeks before <b>${dollars(sum(s.b))}</b></li>`; if (!$('#big').open) ui.open('big', from); at2 = null; table($('#big-n'), ['Week of', '2026', 'Year before'], s.v.map((v, w) => [short(W0 + w * 7, true), dollars(v), dollars(s.b[w])]), `${s.name}, net sales per week`); large(); }
   function large() {
     const s = order[big], W = plot.clientWidth, H = plot.clientHeight; if (!W) return; const { step, top } = scale(Math.max(...s.v, ...s.b)), L = 48, B = 26, T = 10, slot = (W - L) / 52, x = (i) => L + slot * (i + .5), y = (v) => T + (H - T - B) * (1 - v / top); geo = { L, slot };
     let g = ''; for (let v = 0; v <= top; v += step) g += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${tick(v)}</text>`;
@@ -185,6 +188,7 @@ body { background: var(--surface); }
     if (at2 === null) { tip.hidden = true; return; } placeTip(tip, x(at2), W, `<b>${week(at2)}</b><div class="ui-s1">2026<b>${dollars(s.v[at2])}</b></div><div class="ui-s0">Year before<b>${dollars(s.b[at2])}</b></div>`);
   }
   reader(plot, { count: () => 52, at: (px) => Math.floor((px - geo.L) / geo.slot), page: 4, read: (i) => { at2 = i; large(); } });
+  $$('#big-v button').forEach((b) => b.addEventListener('click', () => { const t = b.dataset.value === 'table'; $$('#big-v button').forEach((c) => c.setAttribute('aria-pressed', String(c === b))); plot.hidden = t; $('#big-n').hidden = !t; large(); }));
   $('#prev').addEventListener('click', () => { show(big - 1); ui.say(order[big].name); }); $('#next').addEventListener('click', () => { show(big + 1); ui.say(order[big].name); });
   $$('#scale button').forEach((b) => { b.setAttribute('aria-pressed', String((b.dataset.value === 'own') === own)); b.addEventListener('click', () => { own = b.dataset.value === 'own'; draw(); ui.say($('#foot').textContent); }); });
   $('#sort').addEventListener('change', (e) => { sort = e.target.value; seen = null; build(); });

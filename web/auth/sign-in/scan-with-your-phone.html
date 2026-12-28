@@ -202,7 +202,7 @@
   const clock = (plus = 0) => { const t = new Date(Date.now() + plus * 60000); return `${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')}`; };
 
   views.sent = () => `${title('Check your mail', `If <b class="long">${esc(now.email)}</b> has an account, a link is on its way. It works once, for 15 minutes.`)}<p class="foot">Nothing after a minute? Look in junk mail, or check the address above.</p><button type="button" class="ui-btn ui-btn--lg ui-btn--block" data-do="back">${I('arrow-left')}Back</button>`;
-  function sendLink(back) { now.back = back; show('sent'); post({ subject: 'Your link to sign in', button: 'Sign in to Plainbook', act: () => (typeof linked === 'function' ? linked() : arrive()) }); }
+  function sendLink(back) { now.back = back; show('sent'); if (known[now.email]) post({ subject: 'Your link to sign in', button: 'Sign in to Plainbook', act: () => (typeof linked === 'function' ? linked() : arrive()) }); }
   acts.back = () => show(now.back);
   acts.link = (b) => { const i = $('#email'); if (i && i.type !== 'hidden' && !readEmail(i)) return; const back = now.view; work(b, () => sendLink(back), 500); };
   const START = 'code', LIVES = 120, CODES = ['RKTM-WDXB', 'HJPL-TQVC', 'NZGF-KDWR'];

@@ -4,7 +4,7 @@
 This year as a strong line, last year in grey; pointing gives both and the difference.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Figures with seasons: sales, bookings, visits, energy, donations.
 - Avoid when: There is no earlier period, or it was so odd that comparing misleads.
@@ -32,13 +32,13 @@ Rebuild it with the product's own components. Not tested yet.
 ## Behaviour
 
 - The title and the legend compare the same days: 1 January to 28 December in both years, never a part with a whole
-- The unfinished month is dashed. Its box compares 1 to 28 December with 1 to 28 December, and adds what the whole month brought last year
-- Match by month and date for monthly figures. For daily lines match the weekday: 364 days back
+- The unfinished month is dashed in both years, and both lines count the same days: 1 to 28 December. The box adds what the whole month brought last year
+- Match by month and date for monthly figures. A chart of single days matches the weekday instead: 364 days back
 - Running total: this year ends today, last year goes on to 31 December and shows where it finished. The years stand at the ends of their lines
 - Difference: amount first, then the percentage without decimals. Below half a percent: About the same
 - The earlier year is always grey, whatever is chosen. No green or red between the lines
 - The scale fits both lines, so the picture does not jump when the comparison is switched off
-- Chart and Table are a two-way switch. The table has the same height as the chart and scrolls inside, so nothing below moves
+- Chart and Table are a two-way switch. Up to about 13 rows the table shows all of them. A longer one scrolls, and its lower edge cuts through a row, so nobody takes the last visible row for the last one
 
 ## States
 
@@ -55,7 +55,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The two switches share a line, the legend and the menu follow, then the chart at 280 px. The menu takes the full width.
+The two switches share a line, the legend and the menu follow, then the chart at 280 px. The menu takes the full width. The table fits with its Difference column.
 
 ## Accessibility
 
@@ -84,3 +84,11 @@ The two switches share a line, the legend and the menu follow, then the chart at
 - [Stat with comparison](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-against-usual.md) in Figures and stat tiles: A number with one line that says better or worse than before, and by how much.
 - [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
 - [Period comparison picker](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/against-another-period.md) in Date ranges and periods: Two pickers side by side: the period, and the one it is compared with.
+
+## Tested by agents, not by people
+
+- Feel: The only one where every question had an answer within one press. The grey line stays quiet until you need it.
+- Reached 10 of 10 goals, 0.8 presses on average, ease 6.4 of 7
+- Easy: The difference is worked out in the box; Title, legend and lines count the same days; Running total is one press away
+- Hard: A season has to be added up month by month; The box is tall and hides two or three months beside the one being read
+- Verdict: ship

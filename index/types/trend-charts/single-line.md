@@ -4,7 +4,7 @@
 One line over time. Point at it, or use the arrow keys, to read a value.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: One number over time on a dashboard, a report or a record: sales, visits, tickets, weight, balance.
 - Avoid when: There are fewer than four points: write the numbers. Or the periods are separate amounts to compare: use bars.
@@ -31,7 +31,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## Behaviour
 
-- The whole column above a period belongs to its point. Nobody has to hit the dot
+- The whole column above a period belongs to its point. Nobody has to hit the dot, and a touch on the line itself counts the same
 - The box stands at the top, on the side with more room, and never covers its own upright line
 - The scale starts at zero and ends at the next round step (1, 2, 2.5 or 5 times a power of ten)
 - The finding in the title is worked out from the data. If nothing stands out, the title names the data
@@ -39,7 +39,7 @@ Rebuild it with the product's own components. Not tested yet.
 - More than about 20 points: no dots. More points than pixels: group into weeks or months and say so
 - Missing periods: the line stops and starts again, with a grey band marked No data
 - Values below zero: the zero line stays the darkest and the line crosses it. No fill
-- Chart and Table are a two-way switch. The table has the same height as the chart and scrolls inside, so nothing below moves
+- Chart and Table are a two-way switch. Up to about 13 rows the table shows all of them. A longer one scrolls, and its lower edge cuts through a row, so nobody takes the last visible row for the last one
 
 ## States
 
@@ -84,3 +84,11 @@ Full width, 260 px high, every second month named. Touch or slide sideways to re
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Stat with sparkline](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/figure-with-its-shape.md) in Figures and stat tiles: A number with a small line chart of how it changed. Point at it to read a day.
 - [Metric tabs over a chart](https://mj1618.github.io/handfeel-ui-library/index/types/stat-tiles/tiles-switch-the-chart.md) in Figures and stat tiles: Press a number and the large chart below switches to it.
+
+## Tested by agents, not by people
+
+- Feel: You read the title and are done. Pointing anywhere above a month is enough, and the box is where you look.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.9 of 7
+- Easy: The whole column reads, not only the dot; The arrow keys say each month and its amount; The unfinished month looks different from the others
+- Hard: It cannot say whether a drop is normal; The box covers the neighbouring months while you read one near the end
+- Verdict: ship

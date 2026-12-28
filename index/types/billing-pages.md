@@ -3,8 +3,8 @@
 
 See what you pay, fix a failed payment, get an invoice, or leave.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: subscription management, invoices, payment method, card on file, failed payment, dunning, past due, cancel subscription, customer portal, billing history, usage billing, statement of account.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
+6 options, most useful first. Usefulness 74 of 100, which is how likely a normal product needs this. Also called: subscription management, invoices, payment method, card on file, failed payment, dunning, past due, cancel subscription, customer portal, billing history, usage billing, statement of account, update payment method, invoice history, usage-based billing.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
@@ -21,7 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Option | Question it answers | Opened when | Main action | Needs a saved card | On a phone | Work to build |
 |---|---|---|---|---|---|---|
 | Billing overview | What do I pay, and when? | A few times a year | Get an invoice | Yes | Good: invoices become cards | Low |
-| Payment method manager | Which card is charged? | A card is new or expires | Add or switch | It is where they live | Good: actions move into menus | Medium: bank checks, refusals |
+| Payment method manager | Which card is charged? | A card is new or expires | Add or switch | Yes, it manages them | Good: actions move into menus | Medium: bank checks, refusals |
 | Failed payment recovery | What failed, and until when? | From the email or banner | Pay now | Takes a new one | Good: pay box comes first | High: retries, dates, access |
 | Cancel subscription flow | What ends, and when? | Once | Cancel or pause | No | Good: one short column | Medium: end dates, refunds |
 | Itemised usage bill | Why is it this much? | Monthly, or after a jump | Open an item | Usually | Fair: five facts per row | High: metering, estimates |
@@ -31,32 +31,32 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ### 1. Billing overview (`next-charge-on-top`)
 
-Your next payment in large type, who pays and how beside it, and all invoices below. Best for: Every product with a subscription. It is the page behind "Billing" in settings. Avoid when: People buy once and never again. Then an order page with a receipt is enough.
+Your next payment in large type, who pays and how beside it, and all invoices below. Best for: Every product with a subscription. It is the page behind "Billing" in settings. Avoid when: People buy once and never again. Then an order page with a receipt is enough. In the test: Calm. Sum, day and card are read before the hand reaches the mouse, and every row has its own Change.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/next-charge-on-top.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/next-charge-on-top-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/next-charge-on-top.html)
 
 ### 2. Payment method manager (`cards-on-file`)
 
-A list of saved cards that says which one is charged next and which one is the backup. Best for: Products that charge again and again, and customers with more than one card or a bank account. Avoid when: Customers pay each invoice by transfer. One card only: the Change menu in the overview is enough.
+A list of saved cards that says which one is charged next and which one is the backup. Best for: Products that charge again and again, and customers with more than one card or a bank account. Avoid when: Customers pay each invoice by transfer. One card only: the Change menu in the overview is enough. In the test: Tidy and safe. One sentence tells which card pays and what happens if it fails, and nothing leaves the page.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/cards-on-file.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/cards-on-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/cards-on-file-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/cards-on-file.html)
 
 ### 3. Failed payment recovery (`payment-failed`)
 
-Says what failed and until when all works, with a box beside it to pay right there. Best for: Every product that charges a card by itself. The email and the banner in the product both lead here. Avoid when: Customers pay before each use, or pay invoices by themselves. Then an unpaid invoice is enough.
+Says what failed and until when all works, with a box beside it to pay right there. Best for: Every product that charges a card by itself. The email and the banner in the product both lead here. Avoid when: Customers pay before each use, or pay invoices by themselves. Then an unpaid invoice is enough. In the test: Takes the fright away. The date until which all works is in bold, and the fix is one press beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/payment-failed.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/payment-failed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/payment-failed.html)
 
 ### 4. Cancel subscription flow (`leave-without-a-fight`)
 
-One page with the end date, what changes, a pause as the other choice, and the button. Best for: Every subscription that is sold online. In many countries leaving must be as easy as joining. Avoid when: Contracts with a notice period or a named account manager. Show the date and the contact instead.
+One page with the end date, what changes, a pause as the other choice, and the button. Best for: Every subscription that is sold online. In many countries leaving must be as easy as joining. Avoid when: Contracts with a notice period or a named account manager. Show the date and the contact instead. In the test: Fair. It is over in one press, and what stops, what stays and until when was all read before.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/leave-without-a-fight.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/leave-without-a-fight.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/leave-without-a-fight-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/leave-without-a-fight.html)
 
 ### 5. Itemised usage bill (`bill-so-far`)
 
-The bill of the running month, item by item, with an estimate of where it will end. Best for: Prices by use: messages, storage, runs, orders, seats that come and go. Avoid when: The amount is the same every month. A list of three unchanging lines only raises questions.
+The bill of the running month, item by item, with an estimate of where it will end. Best for: Prices by use: messages, storage, runs, orders, seats that come and go. Avoid when: The amount is the same every month. A list of three unchanging lines only raises questions. In the test: Like reading a good receipt. The three figures on top are enough on most days, the lines below explain the rest.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/bill-so-far.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/bill-so-far.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/bill-so-far-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/bill-so-far.html)
 
 ### 6. Account statement (`several-to-pay`)
 
-All open invoices to tick and pay together, and a running balance of everything below. Best for: Business customers who pay by invoice: wholesale, agencies, schools, property. Avoid when: A card is charged by itself each month. There is never anything open, and the overview is shorter.
+All open invoices to tick and pay together, and a running balance of everything below. Best for: Business customers who pay by invoice: wholesale, agencies, schools, property. Avoid when: A card is charged by itself each month. There is never anything open, and the overview is shorter. In the test: A tidy ledger. The title is the answer, and the pay box recounts with every tick.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/several-to-pay.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/several-to-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/several-to-pay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/several-to-pay.html)
 
 ## Pitfalls
@@ -72,6 +72,33 @@ All open invoices to tick and pay together, and a running balance of everything 
 - Invoices locked away after the plan ends. The tax office asks years later
 - Half a month compared with a whole one, so every bill looks as if it went down
 - Billing problems shown to members who can do nothing about them
+
+## Test results
+
+agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
+
+- Best for The one billing page to build first: **Billing overview**. Four of five goals were done here, more than on any other page: the next payment without a press, an invoice in one.
+- Best for A payment was refused: **Failed payment recovery**. One press against two on the overview and three on the statement, and the only page that says day by day what happens if nobody pays.
+- Best for Customers with several cards or a bank account: **Payment method manager**. The only page that says which card is tried if the first one fails, and that warns before a card expires. It does not settle a payment that already failed.
+- Best for Letting people go: **Cancel subscription flow**. The only page where leaving was finished: one press, with the end date and what is kept read before it.
+- Best for Prices that depend on use: **Itemised usage bill**. The only page that shows where the month will end and which project caused the amount. For a fixed price the overview is quicker: one press to an old invoice instead of three.
+- Best for Businesses that pay several invoices at once: **Account statement**. Three invoices less a credit were paid in one press, and part payments show where the money goes. For one monthly charge it is the longer way.
+
+Goals:
+1. How much will leave our bank soon, and on which day?
+2. The charge bounced. Settle it with the other one we have.
+3. The accountant wants the paperwork for October as a file.
+4. We are done with this product. Get us out, and find out what happens to what we made in it.
+5. Switch to a brand new piece of plastic. One digit is mistyped at first, and its issuer wants proof. (hard case)
+
+| Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
+|---|---|---|---|---|---|---|---|---|---|
+| Billing overview | 4/5 | 1.6 | 5/5 | 5.8 | 4/5 | 1.6 | 5/5 | 5.4 | 0 |
+| Payment method manager | 2/5 | 0.8 | 2/5 | 3.2 | 2/5 | 0.8 | 2/5 | 3.2 | 0 |
+| Failed payment recovery | 3/5 | 0.8 | 3/5 | 4.2 | 3/5 | 0.8 | 3/5 | 4 | 0 |
+| Cancel subscription flow | 2/5 | 0.2 | 2/5 | 2.8 | 2/5 | 0.2 | 2/5 | 2.6 | 0 |
+| Itemised usage bill | 2/5 | 0.6 | 2/5 | 2.8 | 2/5 | 0.6 | 2/5 | 2.8 | 0 |
+| Account statement | 3/5 | 1 | 3/5 | 3.4 | 3/5 | 1 | 3/5 | 3.2 | 0 |
 
 ## Often used with it
 

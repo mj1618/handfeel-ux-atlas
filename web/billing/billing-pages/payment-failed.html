@@ -43,7 +43,7 @@
 .fresh { padding: 4px 12px var(--sp-4); } .fresh:empty { display: none; }
 .act { display: grid; gap: var(--sp-3); } .act p { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-align: center; }
 .check { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-3); } .check p { color: var(--text-muted); }
-.apphead { display: flex; align-items: center; } .proj .ui-list__row { min-height: 52px; }
+#app .ui-pagehead__actions { flex: none; } .proj .ui-list__row { min-height: 52px; }
 @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .say { display: contents; } .say > header { order: 0; } .pay { order: 1; } .say > section { order: 2; } .pay > * { padding: var(--sp-4); } }
 </style>
 </head>
@@ -143,13 +143,16 @@ function pay() {
   el.innerHTML = `${due}<div class="ways">${refused ? `<div class="ui-alert ui-alert--bad" role="alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${refused} was refused</p><p>Nothing was charged. Use another card, or ask your bank.</p></div></div>` : ''}
     <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Pay with">${opt('mc', MC, 'Expires January 2027')}${S === 'expired' ? '' : opt('visa', VISA, w.tag, true)}${opt('new', 'Another card')}<div class="fresh" id="cf"></div></div>
     <label class="ui-choice"><input class="ui-check" type="checkbox" id="keep"${keep ? ' checked' : ''}><span>Use this card for the next payments too</span></label></div>
-    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-act="pay"><span>Pay $48.00 now</span></button><button class="ui-btn ui-btn--ghost ui-btn--block" data-ui-dialog="ask">Ask somebody else to pay</button><p>The next payment ${S === 'limited' ? 'is' : 'stays'} on ${day(NEXT)}.${S === 'limited' ? ' The weeks it was read only are free.' : ''}</p></div>`;
+    <div class="act"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-act="pay"><span>Pay $48.00 now</span></button><button class="ui-btn ui-btn--ghost ui-btn--block" data-ui-dialog="ask">Ask somebody else to pay</button><p>The next $48.00 ${S === 'limited' ? 'is' : 'stays'} due on ${day(NEXT)}.${S === 'limited' ? ' The weeks it was read only are free.' : ''}</p></div>`;
   if (pick === 'new') cf = cardField($('#cf'));
 }
 const draw = () => { const app = S === 'banner'; $('#app').hidden = !app; $('#page').hidden = app; if (!app) { head(); dates(); pay(); } };
 function done(card) { paid = card; bank = null; refused = ''; draw(); $('#head h1').focus({ preventScroll: true }); $('#head').scrollIntoView({ block: 'nearest' }); ui.say(`Paid $48.00 with ${card}`); }
 const fail = (card) => { refused = card; pay(); $('#pay [role=alert]').scrollIntoView({ block: 'nearest' }); };
-document.addEventListener('change', (e) => { if (e.target.name === 'way') { pick = e.target.value; refused = ''; pay(); $(`[value=${pick}]`).focus(); } if (e.target.id === 'keep') keep = e.target.checked; });
+// A press on "Another card" goes on into the number. With arrow keys the focus stays on the choice.
+let pointed = false; document.addEventListener('pointerdown', () => { pointed = true; }, true); document.addEventListener('keydown', () => { pointed = false; }, true);
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.closest('.cc')) { e.preventDefault(); $('[data-act=pay]').click(); } });
+document.addEventListener('change', (e) => { if (e.target.name === 'way') { pick = e.target.value; refused = ''; pay(); if (pick === 'new' && pointed) cf.focus(); else $(`[value=${pick}]`).focus(); } if (e.target.id === 'keep') keep = e.target.checked; });
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-tell]'), b = e.target.closest('[data-act]');
   if (t) { t.disabled = true; t.textContent = 'Told'; ui.toast(`${t.dataset.tell} got an email with a link to this page`, { kind: 'good' }); return; }

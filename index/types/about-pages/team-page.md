@@ -22,7 +22,7 @@ Rebuild it with the product's own components. Not tested yet.
 4. Card: photo 4 to 5, full name, job title, one short line about what this person does. Five in a row, all the same size.
 5. An open job is a card with a dashed edge in the group it belongs to: “This could be you”, the job, the last day to apply and a link.
 6. Then in short: what we do, five dates, three figures.
-7. Contact block: who answers and when at the left; email, phone and office at the right, each of the first two with a Copy button; under them one line when the office is closed, with the date it opens again.
+7. Contact block: who answers and when at the left; email, address for bills, phone and office at the right, each of the first three with a Copy button; under them one line when the office is closed, with the date it opens again.
 8. Window for one person: photo, name, job title and start year, the line, “Ask Tom about”, “Before Pennyfield”, “Worked on”, “Email”; at the foot “6 of 9”, Previous and Next.
 
 ## Flow
@@ -42,6 +42,7 @@ Rebuild it with the product's own components. Not tested yet.
 - From about 30 people: add a search box and links to the groups. From about 100: show only the leadership here and link to jobs.
 - Somebody who leaves is removed the same day. Give one person that task.
 - Photos in one crop, one background and one light.
+- Every link inside the page puts its target in the address (#contact), so Back returns to where you were and a part can be sent to somebody.
 
 ## States
 

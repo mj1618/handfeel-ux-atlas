@@ -16,7 +16,11 @@
     "social login",
     "account chooser",
     "QR code login",
-    "one-time code"
+    "one-time code",
+    "log in with Google button",
+    "PIN login",
+    "switch user",
+    "phone number login"
   ],
   "tags": [
     "password manager",
@@ -26,7 +30,7 @@
   ],
   "decide": [
     {
-      "if": "Most people already have a password with you",
+      "if": "Most people already have a password with you, or you are not sure",
       "use": "email-and-password",
       "because": "Everyone knows it, and browsers fill in both fields."
     },
@@ -61,6 +65,7 @@
       "Speed for regulars",
       "After a long break",
       "Leaves your page",
+      "When the usual way fails",
       "On a shared computer",
       "Most common problem",
       "Work to build"
@@ -70,7 +75,8 @@
         "1 press when filled in",
         "Password forgotten",
         "No",
-        "Fine",
+        "Email link, 3 presses",
+        "Good, type over the address",
         "Wrong password",
         "Low"
       ],
@@ -78,7 +84,8 @@
         "2 steps",
         "Good, shows the right way",
         "Only for company or social",
-        "Fine",
+        "Email link, 4 presses",
+        "Good, one step more",
         "Typo in the email",
         "Medium"
       ],
@@ -86,7 +93,8 @@
         "3 presses and a mail",
         "Best, nothing to remember",
         "Yes, to the inbox",
-        "Fine, use the code",
+        "New link or the code",
+        "Good, use the code",
         "Email is late or in junk",
         "Low"
       ],
@@ -94,6 +102,7 @@
         "2 presses",
         "Good if last used is marked",
         "Yes, to the provider",
+        "Another way, 5 presses",
         "Risky, provider stays signed in",
         "Picked a different provider",
         "Low per provider"
@@ -102,7 +111,8 @@
         "1 press and a finger",
         "Good on the same device",
         "No",
-        "Do not use",
+        "Password or link, 4 presses",
+        "Slow, and do not add one",
         "New device without passkey",
         "Medium"
       ],
@@ -110,7 +120,8 @@
         "2 presses, nothing to type",
         "Good, the work password",
         "Yes, to the company",
-        "Good",
+        "Password, if the company allows",
+        "Risky, company stays signed in",
         "Not added yet",
         "High, set up per company"
       ],
@@ -118,6 +129,7 @@
         "1 press, then password or PIN",
         "Good while remembered",
         "No",
+        "Email link, 4 presses",
         "Made for it",
         "Account not on this device",
         "Low"
@@ -126,6 +138,7 @@
         "Scan, then say yes",
         "Good if phone is signed in",
         "No",
+        "New code or email link",
         "Best, nothing is typed",
         "Code ran out",
         "High, needs an app"
@@ -146,18 +159,20 @@
     "Blocking paste or autofill, or splitting the password over pages so that managers cannot fill it.",
     "Emptying the email after a wrong password. Keep it, empty only the password and put the cursor there.",
     "A disabled Sign in button until the form is right. People do not see what is missing; let them press and tell them.",
+    "Letting people guess without limit, or locking for hours. Five tries, then a minute's pause for that one address, with the email link open. A pause for the whole page punishes the next person, and one that Back removes is no pause.",
+    "Putting the cursor at the end of a remembered address. The next person types theirs onto it. Select it, so typing replaces it.",
+    "Sign out that signs out of less than people think: a name that still says Signed in, or a provider page that lets the next person straight in. Offer Use another account there.",
     "Landing on the home page. Go to the page that was asked for, and name it above the form.",
-    "Locking for hours after a few tries. Pause for a minute and keep the email link open.",
     "Two accounts for one person because they pressed another provider. Say which was used last time before you make a new one.",
     "Treating a cancelled passkey or provider window as an error in red. It was a choice.",
     "Links that sign in as soon as they are opened: mail scanners open them first. Let the page ask for one press, or accept only the browser that asked.",
     "Browser Back that leaves the whole page from a later step. Give the later steps a history entry, so Back returns to the first one."
   ],
   "usedIn": [
-    "accounting-screen",
-    "crm-screen",
-    "projects-screen",
-    "storefront-screen"
+    "customer-account-pages",
+    "client-portal-pages",
+    "my-bookings-pages",
+    "checkouts"
   ],
   "goesWith": [
     "sign-up",
@@ -273,7 +288,7 @@
         "costs": [
           "Forgotten passwords are your most common support question",
           "You have to store and guard passwords",
-          "Does not say when somebody joined another way"
+          "Does not say when somebody joined another way, so they guess at a password they never had"
         ]
       },
       "seenIn": [
@@ -306,12 +321,13 @@
           "The Sign in button is never disabled for missing input; pressing it puts the cursor in the first field that needs something.",
           "The message for a wrong password is the same whether or not the address has an account. So is the page after asking for a link, but only an address with an account gets a mail.",
           "The line under the password keeps its height, so a one-line error does not move the button.",
-          "From the third wrong try it says how many are left. After the fifth, passwords pause for one minute: the field is off, the button counts down, and the email link becomes the main button and gets the focus.",
-          "After the pause everything comes back by itself, and the count starts again.",
+          "The first wrong answer says only that the two do not match. From the second it says how many tries are left. After the fifth, that address pauses for one minute: the field is off, the button counts down, and the email link becomes the main button and gets the focus.",
+          "The pause belongs to the address. Going back does not end it, another address can sign in at once, and typing the paused one again shows it again. After the minute the count starts afresh.",
           "No answer for 4 seconds: \"Still trying. The connection looks slow.\" with Stop.",
           "Spaces around the address are cut and capitals do not matter. Spaces in the password count.",
           "Keep me signed in is ticked at first; the choice is kept after an error.",
-          "Back in the browser returns from Forgot password? or Check your mail to the form, with the address kept."
+          "Back in the browser returns from Forgot password? or Check your mail to the form, with the address kept.",
+          "After signing out the address stays and the cursor is in Password. Whenever a remembered address gets the cursor it is selected, so typing puts another one in its place."
         ],
         "states": [
           "empty: both fields blank, cursor in Email",
@@ -378,7 +394,8 @@
       "width": "container",
       "apps": [
         "any"
-      ]
+      ],
+      "origin": "sourced"
     },
     {
       "id": "email-first",
@@ -428,7 +445,9 @@
           "The first step holds a hidden password field, so a password manager can fill both at once and the second step arrives filled in.",
           "Each step is an entry in the browser history.",
           "If having an account is private in your field (health, money, dating), show the password step for unknown addresses too and send the invitation to join by mail.",
-          "A new person never types the address twice. The confirmation mail is sent after joining and does not hold them up."
+          "A new person never types the address twice. The confirmation mail is sent after joining and does not hold them up.",
+          "Wrong passwords work as in email-and-password: tries left from the second one, a minute's pause for that address after the fifth, and the email link becomes the main button.",
+          "Going back to the address selects it, so a colleague types over it."
         ],
         "states": [
           "email: one field",
@@ -437,7 +456,7 @@
           "company: address line and one button with the name of the company",
           "provider: address line and one button with the name of the account",
           "new-here: address line, name, password with its rule, Create account",
-          "wrong password: same message place as in email-and-password"
+          "wrong password, paused: under the password; when paused, Try again in 0:59 and the email link is the main button"
         ],
         "keyboard": [
           "Enter: Continue, then Sign in",
@@ -490,7 +509,8 @@
       "width": "container",
       "apps": [
         "any"
-      ]
+      ],
+      "origin": "sourced"
     },
     {
       "id": "link-by-email",
@@ -533,7 +553,7 @@
         ],
         "behaviour": [
           "Link and code belong together: they work once, for 15 minutes, and a new mail ends the old ones.",
-          "Send again rests for 30 seconds with the seconds shown. After sending: \"Sent again at 10:42. Only the newest mail works.\"",
+          "Send again rests for 30 seconds with the seconds shown. After sending: \"Sent again at 10:42. Only the newest mail works.\" A first mail to another address is not called sent again.",
           "The code takes spaces and pasting. A wrong one is selected, ready to type over. A code from an older mail is named as that.",
           "After five wrong codes the code stops working, and the page offers a new mail.",
           "The waiting page writes the address in full, so a slip is seen. Pages opened from a link show only a•••@keller.example, because anybody may hold that link.",
@@ -602,7 +622,8 @@
       "width": "container",
       "apps": [
         "any"
-      ]
+      ],
+      "origin": "sourced"
     },
     {
       "id": "providers-first",
@@ -618,7 +639,8 @@
           "No password with you"
         ],
         "costs": [
-          "On a new device nothing shows which one they used, so a wrong press or a second account is likely",
+          "On a new device nothing shows which one they used, so a wrong press is likely",
+          "Signing out here does not sign out there, which matters on a shared computer",
           "Another company can close the door, or be down",
           "Some do not want the connection, so an email way must stay"
         ]
@@ -653,7 +675,9 @@
           "Do not connect goes back without joining anything.",
           "If a provider does not answer, only its own message says so, and the other ways stay in place.",
           "It opens in the same tab. A pop-up window is blocked too often.",
-          "Back in the browser, also from the provider page, returns to the buttons."
+          "Back in the browser, also from the provider page, returns to the buttons.",
+          "Signing out here leaves people signed in at the provider. Its page therefore names the account and has Use another account, for the next person at this computer.",
+          "When a provider is linked to nobody, All ways to sign in leads back to the buttons."
         ],
         "states": [
           "default: all buttons alike",
@@ -661,7 +685,7 @@
           "refused: message with what was pressed and what that means, in grey, not red",
           "not answering: message naming the provider",
           "join: the address, a password, two other ways out",
-          "other-way: the last used account first, a new account second",
+          "other-way: the last used account first, a new account second, all ways to sign in third",
           "email: one field, and a link comes"
         ],
         "keyboard": [
@@ -714,7 +738,8 @@
       "width": "container",
       "apps": [
         "any"
-      ]
+      ],
+      "origin": "sourced"
     },
     {
       "id": "passkey-first",
@@ -837,7 +862,8 @@
       "width": "container",
       "apps": [
         "any"
-      ]
+      ],
+      "origin": "sourced"
     },
     {
       "id": "company-sign-in",
@@ -883,9 +909,9 @@
           "The company sent another account than the one typed: nobody is signed in. Both addresses are shown, with Switch account at Northfield Group as the main button.",
           "Known there but not added here: name the person who decides and offer Ask Laura to add you. After pressing: when she was asked, and that a mail comes.",
           "No company has this address: say so, let them type another, and point to the page for people with a password.",
-          "Their page does not answer within ten seconds: say it is theirs, with Try again, Use another email, and Sign in with a password if the company allows that.",
+          "Their page does not answer: say it is theirs, with Try again, Use another email, and Sign in with a password if the company allows that. A company that allows only SSO has no second way in, so let its administrator hand out one-time links.",
           "Changing the address turns the button back to Continue with SSO.",
-          "Signing out here does not sign out at the company, so on a shared computer the next person could go straight in. Ask the company page to check again there.",
+          "Signing out here does not sign out at the company. The company page names who is signed in there and offers Use another account; without that the next person could go straight in as somebody else.",
           "A password for an address whose company allows only SSO is refused at the email: \"Northfield Group uses SSO, not a password.\"",
           "Back in the browser, also from the company page, returns to the work email."
         ],
@@ -907,13 +933,13 @@
         "phone": "The same steps. If the company has an app for signing in, its page opens that app and comes back.",
         "a11y": [
           "The step on the way has a title that takes the focus, so the change of site is not a surprise",
-          "Problems are titles and sentences, never only a code",
+          "Problems are titles and sentences, never only a code. After asking to be added, the focus is on the sentence that says so",
           "Both addresses are text and can be copied for IT"
         ],
         "copy": [
           "People look for the letters SSO, so keep them in the title. After that name the company, and leave out SAML and tenant.",
           "\"Northfield Group knows you. Laura Chen manages Plainbook there, and she has not added you yet.\" Say whose turn it is.",
-          "\"Their sign-in page has not replied for ten seconds. Your Plainbook account is fine.\""
+          "\"Their sign-in page is not replying. Your Plainbook account is fine.\""
         ]
       },
       "equivalents": [
@@ -956,7 +982,8 @@
         "accounting",
         "support",
         "analytics"
-      ]
+      ],
+      "origin": "sourced"
     },
     {
       "id": "pick-your-account",
@@ -973,7 +1000,7 @@
         ],
         "costs": [
           "The names are visible to whoever stands there",
-          "Only helps from the second visit",
+          "Only helps from the second visit; a forgotten PIN means a trip to the mailbox",
           "Needs tidying up when people leave"
         ]
       },
@@ -996,7 +1023,7 @@
           "The fourth digit of a PIN sends it.",
           "Use another account: address and password, with Remember me on this device ticked.",
           "Edit: every row gets Remove. A removed row says so in its place with Undo. Done closes the gap.",
-          "Signing out comes back to this list."
+          "The menu inside has two ways out: Switch account goes to the list and stays signed in, Sign out ends it. Both come back to this list."
         ],
         "behaviour": [
           "The order is fixed: the shared account first, then people in the order they were added, so the hand learns the place.",
@@ -1005,9 +1032,10 @@
           "Nobody known: an ordinary form.",
           "Remove takes the name off this device and leaves the account alone. The sentence says both.",
           "If a password was changed elsewhere, that is written under the name, and the open row says when.",
-          "A PIN belongs to one device and one person. Forgot it? sends a link to their address.",
+          "A PIN belongs to one device and one person, and has only 10,000 possibilities. After three wrong ones it is off until its owner signs in with a link; passwords after five. Forgot it? sends that link before then.",
           "More than six names: let the list scroll and keep Use another account visible.",
-          "Back in the browser returns to the list."
+          "Back in the browser returns to the list.",
+          "After Sign out the row says Signed out and asks for the password, the shared account too. Only Switch account keeps a row open for one press."
         ],
         "states": [
           "several: the list",
@@ -1016,7 +1044,7 @@
           "removed: sentence and Undo where the row was",
           "one: no list, straight to the password",
           "nobody: ordinary form",
-          "wrong PIN or password: message under the field, field emptied"
+          "wrong PIN or password: message with the tries left under the field, field emptied; then no field, only Email me a link"
         ],
         "keyboard": [
           "Tab and Enter: choose a name; focus goes to the proof",
@@ -1074,7 +1102,8 @@
       "width": "container",
       "apps": [
         "any"
-      ]
+      ],
+      "origin": "sourced"
     },
     {
       "id": "scan-with-your-phone",
@@ -1085,7 +1114,7 @@
       "avoidWhen": "There is no app, or people use the product only on the computer.",
       "tradeoffs": {
         "gains": [
-          "Nothing is typed on a computer that may not be theirs",
+          "Nothing is typed on a computer that may not be theirs, and nothing stays on it",
           "Works on screens without a keyboard",
           "The phone shows what is being let in, and can say no"
         ],
@@ -1119,12 +1148,13 @@
         ],
         "behaviour": [
           "A code is good for two minutes, used once, and the time left is shown.",
-          "After that the code fades and waits for Show a new code, which brings other letters. It does not renew by itself, so an unattended screen has no working code.",
+          "After that the code fades and waits for Show a new code, which brings another QR code and other letters. It does not renew by itself, so an unattended screen has no working code. After signing out the code is a new one too.",
           "As soon as a phone has read it, no other phone can.",
           "The letters leave out vowels and digits, so they cannot be misread or spell something. Capitals and the dash do not matter.",
           "The phone never says yes by scanning alone; it asks, and No is as easy to reach as Yes.",
           "Cancel on the page stops a code that a phone has read.",
-          "On a phone the page shows no code: Continue in the app and Email me a link, with Show the code for people who sign in with a second phone."
+          "On a phone the page shows no code: Continue in the app and Email me a link, with Show the code for people who sign in with a second phone.",
+          "The page never knows an address, so the link by email starts empty. Who comes in is whoever owns the phone, and the page says the name."
         ],
         "states": [
           "code: working, with the time left",
@@ -1192,7 +1222,8 @@
       "width": "container",
       "apps": [
         "any"
-      ]
+      ],
+      "origin": "sourced"
     }
   ],
   "created": "2026-12-28"

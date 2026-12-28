@@ -35,6 +35,8 @@
   .ui-toasts { bottom: 84px; }
   /* A second press while it saves lands on the button and does nothing: without this it lands on the page and takes the focus away. */
   .ui-btn[aria-busy="true"] { pointer-events: auto; }
+  /* Leaving shows the list of products, with the state of this one in its row. */
+  #list { display: none; } .is-out > :not(.ui-navbar, .ui-topbar, #list, .ui-toasts), .is-out .ui-topbar .ui-btn { display: none !important; } .is-out > #list { display: grid; }
 </style>
 </head>
 <body>
@@ -48,6 +50,8 @@
     <div class="cmp" id="cmp"></div><section class="joined" id="joined" aria-labelledby="joined-h"></section></div>
 </main>
 <div class="bar" id="bar" role="region" aria-label="Save"><div><p id="say" role="status"></p><button class="ui-btn" type="button" id="no"></button><button class="ui-btn ui-btn--primary" type="button" id="save"><span>Save</span></button></div></div>
+
+<main class="ui-page" id="list"><div class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1" id="list-h" style="outline:0">Products</h1></div></div><ul class="ui-list ui-list--flush" id="products"></ul></main>
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -184,7 +188,15 @@ const toast = (...a) => { if (lastToast?.isConnected) $('[data-ui-dismiss]', las
   for (const k of ['input', 'ui:change']) by('form').addEventListener(k, (e) => { fault(e.target.id); lost = false; if (done && touched(readAll()).length) done = null; paint(); });
   by('form').addEventListener('focusout', (e) => { const f = field(e.target.id); if (f?.kind === 'money' && /^\d+\.\d\d$/.test(read(f))) by(f.id).value = read(f); setTimeout(paint); });
   document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+s')) { e.preventDefault(); if (!by('bar').hidden && !gone) save(); } });
-  const away = (e) => { e.preventDefault(); if (!by('settle').hidden && e.currentTarget === by('top-back')) return backToEdit(); const k = touched(readAll()).length; toast(k ? `Save or discard first: ${n(k, 'change')} would be lost` : 'You can leave: everything is saved', { kind: k ? 'warn' : 'info' }); };
+
+  /* ---- leaving: the list of products. This one opens again from its row ---- */
+  function out(v, end) {
+    const bar = $('.ui-topbar .ui-truncate'), was = bar.textContent, row = (t, sku, price, right, open) => `<li>${open ? '<button class="ui-list__row" type="button" id="again-in" style="width:100%;text-align:left">' : '<div class="ui-list__row">'}<span class="ui-two"><span>${esc(t)}</span><small>${esc(sku)}, $${price}</small></span><span class="ui-list__end"><span class="ui-num ui-muted">${right}</span>${open ? ui.icon('chevron-right', 'sm') : ''}</span>${open ? '</button>' : '</div>'}</li>`;
+    by('products').innerHTML = row(v.title, v.sku, v.price, end, true) + row('Linen tea towel, set of 2', 'TWL-002', '22.00', '0 in stock') + row('Adjustable aluminium laptop stand', 'STAND-ALU-17', '64.00', '1,280 in stock');
+    document.body.classList.add('is-out'); bar.textContent = 'Northfield Goods'; scrollTo(0, 0); by('list-h').focus({ focusVisible: false });
+    by('again-in').onclick = () => { document.body.classList.remove('is-out'); bar.textContent = was; scrollTo(0, 0); by('h1').focus({ focusVisible: false }); };
+  }
+  const away = (e) => { e.preventDefault(); if (document.body.classList.contains('is-out')) return; if (!by('settle').hidden && e.currentTarget === by('top-back')) return backToEdit(); const k = touched(readAll()).length; if (!k) return out(readAll(), `${esc(by('stock').value)} in stock`); toast(`Save or discard first: ${n(k, 'change')} would be lost`, { kind: 'warn' }); };
   $$('[data-go]').forEach((a) => a.addEventListener('click', away)); by('top-back').onclick = away;
   if (self === top) addEventListener('beforeunload', (e) => { if (touched(readAll()).length) e.preventDefault(); });
 

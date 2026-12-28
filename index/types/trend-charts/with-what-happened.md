@@ -4,12 +4,12 @@
 Notes above the line mark what happened; press one to compare before and after.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Explaining jumps to people who were not there: launches, price changes, outages, campaigns.
 - Avoid when: Nobody will write the notes, or the chart is a small tile.
 - Gains: Answers why at the place where people ask; The knowledge stays when a colleague leaves; Before and after are worked out with one press
-- Costs: Only as good as the notes; Takes two or three rows above the chart; Invites people to see a cause where there is none
+- Costs: Only as good as the notes: a drop nobody wrote about stays a riddle; Takes two or three rows above the chart; Invites people to see a cause where there is none
 - Seen in: Google Analytics, PostHog, Plausible Analytics, Grafana
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/with-what-happened.html (add `?state=event-open`, `?state=adding`, `?state=many`, `?state=no-notes`, `?state=table`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/with-what-happened.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/with-what-happened-phone.jpg)
@@ -34,7 +34,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 - The card stands beside the shaded weeks and never on them: right, else left, on a phone below the chart
 - The week or weeks of the event itself are left out of both averages and shown on their own line
-- Fewer than two full weeks on one side: no comparison, and the card says so
+- Fewer than two full weeks on one side: nothing is shaded or compared, and the card says so
 - Below 3%: About the same after as before
 - Always add: Other things may have changed too. Two dates next to each other prove nothing
 - Notes are numbered by date. A name without room to its right stands to the left of its number
@@ -49,7 +49,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Adding: a form at the chosen week; empty text is refused with Write a few words
 - No notes yet: the plain chart and one sentence that says how to add the first
 - Many notes: shared pins
-- Only allowed to read: Add a note and Remove are left out
+- In a product, for people who may only read: Add a note and Remove are left out
 - Table: the note stands in the row of its week
 
 ## Keyboard
@@ -88,3 +88,11 @@ Only numbers above the chart, as pins of 32 px. The notes follow as a list with 
 - [Line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/single-line.md): One line over time. Point at it, or use the arrow keys, to read a value.
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/zoom-into-a-stretch.md): A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 - [Activity and timelines](https://mj1618.github.io/handfeel-ui-library/index/types/timelines.md): Show what has happened to something, and what comes next.
+
+## Tested by agents, not by people
+
+- Feel: The names above the line are read first. Every jump with a note is explained, and one without it bothers you.
+- Reached 6 of 10 goals, 0.8 presses on average, ease 4.2 of 7
+- Easy: A press on a note gives before, during and after with the difference in words; Adding a note takes one form with two fields; On a phone the list below does the same as the numbers above
+- Hard: The one drop that mattered had no note; On a phone a finger is wider than several weeks; On a wide screen the open card covers later months
+- Verdict: ship

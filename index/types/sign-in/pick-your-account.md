@@ -9,7 +9,7 @@ Rebuild it with the product's own components.
 - Best for: Front desks, tills, families, and people with a work and a private account.
 - Avoid when: Public computers, or where the list of names is itself private.
 - Gains: No address to type, so no slips; Everyone keeps their own account on a shared device; Each person can have the proof that suits: PIN, password or none
-- Costs: The names are visible to whoever stands there; Only helps from the second visit; Needs tidying up when people leave
+- Costs: The names are visible to whoever stands there; Only helps from the second visit; a forgotten PIN means a trip to the mailbox; Needs tidying up when people leave
 - Seen in: Google accounts
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/pick-your-account.html (add `?state=one`, `?state=proof`, `?state=signed-out`, `?state=removed`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/pick-your-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/pick-your-account-phone.jpg)
@@ -31,7 +31,7 @@ Rebuild it with the product's own components.
 4. The fourth digit of a PIN sends it.
 5. Use another account: address and password, with Remember me on this device ticked.
 6. Edit: every row gets Remove. A removed row says so in its place with Undo. Done closes the gap.
-7. Signing out comes back to this list.
+7. The menu inside has two ways out: Switch account goes to the list and stays signed in, Sign out ends it. Both come back to this list.
 
 ## Behaviour
 
@@ -41,9 +41,10 @@ Rebuild it with the product's own components.
 - Nobody known: an ordinary form.
 - Remove takes the name off this device and leaves the account alone. The sentence says both.
 - If a password was changed elsewhere, that is written under the name, and the open row says when.
-- A PIN belongs to one device and one person. Forgot it? sends a link to their address.
+- A PIN belongs to one device and one person, and has only 10,000 possibilities. After three wrong ones it is off until its owner signs in with a link; passwords after five. Forgot it? sends that link before then.
 - More than six names: let the list scroll and keep Use another account visible.
 - Back in the browser returns to the list.
+- After Sign out the row says Signed out and asks for the password, the shared account too. Only Switch account keeps a row open for one press.
 
 ## States
 
@@ -53,7 +54,7 @@ Rebuild it with the product's own components.
 - removed: sentence and Undo where the row was
 - one: no list, straight to the password
 - nobody: ordinary form
-- wrong PIN or password: message under the field, field emptied
+- wrong PIN or password: message with the tries left under the field, field emptied; then no field, only Email me a link
 
 ## Keyboard
 
@@ -93,8 +94,8 @@ The same list over the full width. Rows are 68 px, the proof uses the whole row,
 
 ## Tested by agents, not by people
 
-- Feel: Fastest way to change person: one press on a name and four digits.
-- Reached 8 of 8 goals, 2.5 presses on average, ease 6.5 of 7
-- Easy: No address to type; The password opens under the name, the others stay in sight; Removing a name can be undone, and says the account itself stays
-- Hard: Everybody at the screen can read the names; Somebody new to the device needs the ordinary form behind the last row
+- Feel: The quickest change of person: press a name, four digits, in.
+- Reached 8 of 8 goals, 3.3 presses on average, ease 6.3 of 7
+- Easy: No address to type; The proof opens under the name, the others stay in sight; Switch account and Sign out are two different things and say so
+- Hard: Everybody at the screen can read the names; A PIN is off after three wrong ones, and then only a mail helps
 - Verdict: ship

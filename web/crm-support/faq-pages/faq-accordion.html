@@ -56,7 +56,7 @@ h1 { margin: 0; font-family: var(--font-display); font-size: var(--fs-32); line-
 <main class="page" id="main" tabindex="-1">
 <header><h1>Frequently asked questions</h1><p class="lead">Orders, delivery, returns and payment. Last updated 3&nbsp;December&nbsp;2026.</p></header>
 <div class="ui-alert ui-alert--info gone ui-noprint" id="gone" hidden><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">The question in your link is no longer here</p><p>It may have new words. Look for it below, or contact us.</p></div></div>
-<div class="tools"><span class="ui-muted">30 questions</span><button class="ui-btn ui-btn--sm" type="button" id="all" aria-pressed="false">Open all answers</button></div>
+<div class="tools"><span class="ui-muted">30 questions</span><button class="ui-btn ui-btn--sm" type="button" id="all">Open all answers</button></div>
 <section class="group" aria-labelledby="t-orders"><h2 class="topic-h" id="t-orders">Orders</h2><div class="qs">
 <details class="q" id="track" data-topic="orders"><summary><span>Where is my order?</span></summary><div class="answer"><p>Open the tracking link in your dispatch email, or sign in and open <b>Orders</b>. You see the last scan of the parcel and the expected day.</p><p>If nothing has changed for 5 working days, contact us and we will look for it.</p><div class="answer__foot"><div class="see"><span>See also</span><span><a class="ui-link" href="#delivery-time">How long does delivery take?</a><a class="ui-link" href="#missing">An item is missing from my parcel. What now?</a></span></div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-link="track"><i data-ui-icon="link sm"></i>Copy link</button></div></div></details>
 <details class="q" id="change-order" data-topic="orders"><summary><span>Can I change or cancel my order?</span></summary><div class="answer"><p>Yes, until we pack it, usually within 2 hours. Open the order under <b>Orders</b> and press <b>Change</b> or <b>Cancel order</b>. If you cancel, the full amount goes back to you.</p><p>When the buttons are gone, the order is packed. You can then return what you do not want.</p><div class="answer__foot"><div class="see"><span>See also</span><span><a class="ui-link" href="#return">How do I return an item?</a><a class="ui-link" href="#address">Can I change the delivery address?</a></span></div><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-link="change-order"><i data-ui-icon="link sm"></i>Copy link</button></div></div></details>
@@ -145,11 +145,14 @@ const reveal = (id, quiet) => {
 };
 /* the address follows what a person opens, so that it can be copied from the bar */
 document.addEventListener('click', (e) => { const s = e.target.closest('.q > summary'); if (!s) return; const q = s.parentElement; $$('.is-linked').forEach((x) => x.classList.remove('is-linked')); if (!q.open) address(q.id); else if (here() === q.id) address(''); });
+/* an answer that opens under the edge of the window is brought into view; the question itself never leaves it */
+const intoView = (q) => { const r = q.getBoundingClientRect(), stop = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--stop')) || 24, by = Math.min(r.bottom - innerHeight + 16, r.top - stop); if (by > 0) scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' }); };
+document.addEventListener('click', (e) => { const s = e.target.closest('.q > summary'); if (s) setTimeout(() => { if (s.parentElement.open) intoView(s.parentElement); }); });
 /* paper has no way to open anything */
 let shut = []; addEventListener('beforeprint', () => { shut = items.filter((q) => !q.open); shut.forEach((q) => { q.open = true; }); }); addEventListener('afterprint', () => shut.forEach((q) => { q.open = false; }));
 /* ---- this option ---- */
 const all = $('#all'), allOpen = () => items.every((q) => q.open);
-const label = () => { all.textContent = allOpen() ? 'Close all answers' : 'Open all answers'; all.setAttribute('aria-pressed', allOpen()); };
+const label = () => { all.textContent = allOpen() ? 'Close all answers' : 'Open all answers'; };
 all.addEventListener('click', () => { const to = !allOpen(); items.forEach((q) => { q.open = to; }); address(''); label(); ui.say(to ? 'All answers open' : 'All answers closed'); });
 items.forEach((q) => q.addEventListener('toggle', label));
 const route = (id, quiet) => { lost(''); if (!id) { scrollTo(0, 0); return; } if (!reveal(id, quiet)) lost(id); };

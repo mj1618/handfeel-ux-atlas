@@ -8,7 +8,7 @@ Rebuild it with the product's own components.
 
 - Best for: Products that live on the phone and are sometimes used on a computer, and any screen without a keyboard.
 - Avoid when: There is no app, or people use the product only on the computer.
-- Gains: Nothing is typed on a computer that may not be theirs; Works on screens without a keyboard; The phone shows what is being let in, and can say no
+- Gains: Nothing is typed on a computer that may not be theirs, and nothing stays on it; Works on screens without a keyboard; The phone shows what is being let in, and can say no
 - Costs: Needs the phone, charged and signed in; A stranger can send his code and hope for a yes, so the question must be clear; Two devices to build and keep in step
 - Seen in: WhatsApp Web, Slack (the other way round, from computer to phone), TV apps
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/scan-with-your-phone.html (add `?state=found`, `?state=expired`, `?state=refused`)
@@ -35,12 +35,13 @@ Rebuild it with the product's own components.
 ## Behaviour
 
 - A code is good for two minutes, used once, and the time left is shown.
-- After that the code fades and waits for Show a new code, which brings other letters. It does not renew by itself, so an unattended screen has no working code.
+- After that the code fades and waits for Show a new code, which brings another QR code and other letters. It does not renew by itself, so an unattended screen has no working code. After signing out the code is a new one too.
 - As soon as a phone has read it, no other phone can.
 - The letters leave out vowels and digits, so they cannot be misread or spell something. Capitals and the dash do not matter.
 - The phone never says yes by scanning alone; it asks, and No is as easy to reach as Yes.
 - Cancel on the page stops a code that a phone has read.
 - On a phone the page shows no code: Continue in the app and Email me a link, with Show the code for people who sign in with a second phone.
+- The page never knows an address, so the link by email starts empty. Who comes in is whoever owns the phone, and the page says the name.
 
 ## States
 
@@ -88,9 +89,9 @@ Nobody can scan the phone they hold. The page offers the app and a link by email
 
 ## Tested by agents, not by people
 
-- Feel: Good when the phone is in your hand. Without it, the page is a detour to an email link.
-- Reached 8 of 8 goals, 3.3 presses on average, ease 5 of 7
-- Easy: Nothing typed on the computer; The phone shows place, device and matching letters before yes; On a phone the page skips the code and offers the app
-- Hard: Two devices for one job; If the phone belongs to somebody else it takes five presses and a mail
-- Still open: The phone is drawn beside the page; scanning with a real camera was not tested.; A new code brings new letters, but the demo draws the same QR picture.
+- Feel: Good with the phone in your hand, also for a colleague with his own. Without the phone it is a detour to an email link.
+- Reached 8 of 8 goals, 3.4 presses on average, ease 5.5 of 7
+- Easy: Nothing typed on the computer and nothing left on it; The phone shows place, device and matching letters before yes; On a phone the page skips the code and offers the app
+- Hard: Two devices for one job; A phone that is flat or signed out turns it into a mail
+- Still open: The phone is drawn beside the page. The QR pictures were read back by software, but not with a phone camera.
 - Verdict: ship-with-caveats

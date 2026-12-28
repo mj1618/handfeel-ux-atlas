@@ -19,11 +19,11 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | What leads the page | Finding contact or jobs | What makes people trust you | Work to keep it true | Length on a phone | Needs from you |
 |---|---|---|---|---|---|---|
-| Company summary with sections | What you do, in two sentences | Links under the first screen | A little of everything | Low: a few figures and dates | About 4 screens | Two good sentences |
+| Company summary with sections | What you do, in two sentences | Both linked on the first screen | A little of everything | Low: a few figures and dates | About 4 screens | Two good sentences |
 | Team page | Faces, names and job titles | Who to ask, at the top | Real people you can reach | High: changes with every hire | About 5 screens | Photos and consent |
-| Company history timeline | Years, oldest first | Behind “Skip to today” | Age, and honesty about bad years | Low: one entry a year | About 8 screens | Six or more real dates |
-| Mission and impact page | One aim and one big figure | At the end of the page | Figures anybody can check | High: a full count every year | About 5 screens | Honest figures over several years |
-| Founder letter page | One voice, from the first line | In the last lines and facts | A person who signs their name | Medium: a new letter sometimes | About 4 screens, mostly reading | A founder who writes well |
+| Company history timeline | Years, oldest first | Contact on top, jobs last | Age, and honesty about bad years | Low: one entry a year | About 8 screens | Six or more real dates |
+| Mission and impact page | One aim and one big figure | Contact on top, jobs last | Figures with their method, missed goals | High: a full count every year | About 5 screens | Honest figures over several years |
+| Founder letter page | One voice, from the first line | Behind “Only want the facts?” | A signed name, and an apology | Medium: a new letter sometimes | About 4 screens, mostly reading | A founder who writes well |
 
 ## Options
 
@@ -62,6 +62,7 @@ A signed letter in one column says why the company exists; plain facts follow. B
 - No email address or phone number on the page. Many visitors came only for that.
 - Direct email addresses and life stories of people who did not agree to it.
 - Figures that differ between the about page, the home page and the footer.
+- In-page links and old letters without an address of their own: Back then leaves the page instead of going one step back.
 
 ## Often used with it
 

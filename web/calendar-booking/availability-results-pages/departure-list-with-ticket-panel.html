@@ -104,6 +104,7 @@ body { background: var(--surface); }
   .filters .is-end { margin-left: 0; }
   .wait { flex-wrap: wrap; }
 }
+#more-f fieldset + fieldset { margin-top: var(--sp-4); }
 
 /* this layout */
 .dual { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: var(--sp-8); align-items: start; }
@@ -363,6 +364,7 @@ function start() {
     S.waiting.add('S'); $('#wait').innerHTML = '<span class="ui-spinner" role="img" aria-label="Loading"></span><span>2 of 3 airlines have answered. Waiting for Southline.</span>';
     setTimeout(() => { const w = $('#wait'); const late = flights(S.date).filter((f) => f.air === 'S'); w.innerHTML = `<i data-ui-icon="check-circle"></i><span>Southline has answered with ${plural(late.length, 'flight')}, from ${cash(Math.min(...late.map((f) => f.price.basic)) * S.pax)}.</span><button class="ui-btn ui-btn--sm" type="button" id="show-late">Show them</button>`; $('#show-late').onclick = () => { S.waiting.clear(); refresh(); $('#h1').focus({ preventScroll: true }); ui.say(plural(shown().length, 'flight')); }; }, 6000);
   }
+  byId('flight').addEventListener('close', () => setTimeout(() => { if ($('#done').hidden && (document.activeElement === document.body || !document.activeElement)) ($(`[data-no="${open?.f.no}"]`) ?? $('#h1')).focus({ preventScroll: true }); }, 30));
   const d = $('#date'); if (d) d.dataset.value = S.date;
   wire(); if (typeof init === 'function') init(); refresh();
   if (ui.state === 'price-changed') { const f = flights(DAY).find((x) => x.no === 'SL 1411'); f.asked = true; const was = f.price.basic * S.pax; for (const k in f.price) f.price[k] += 22; refresh(); changed(f, alertHtml('warn', 'The price went up while you were choosing', `It was ${cash(was)}. It is now ${cash(f.price.basic * S.pax)} for ${people()}.`)); }

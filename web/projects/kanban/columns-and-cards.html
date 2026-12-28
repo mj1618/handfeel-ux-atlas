@@ -216,14 +216,26 @@ function glide(was) {
 function redraw({ from, focus } = {}) {
   const was = rects(); if (from) from.forEach((r, id) => was.set(id, r));
   const at = document.activeElement?.closest?.('.card__open, .card__more')?.closest('[data-card]'), more = document.activeElement?.matches?.('.card__more');
+  const home = focus && cardEl(focus)?.closest('[data-zone]');
   app.draw(); rove();
   const id = focus ?? at?.dataset.card, el = id && cardEl(id);
   if (el && (focus || !document.activeElement || document.activeElement === document.body)) { app.reveal(get(id)); $(more && !focus ? '.card__more' : '.card__open', el).focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  else if (focus && !el) ((home && $('.card__open[tabindex="0"], button', home)) ?? $('.card__open[tabindex="0"]'))?.focus({ preventScroll: true }); // it left the view: stay where it was
   glide(was);
 }
 
 /* One message at a time: Undo always means the last thing you did */
-function tell(text, o) { $$('.ui-toast').forEach((x) => x.remove()); return ui.toast(text, o); }
+let undo = null; // also on Ctrl or Cmd + Z, after the note has gone. A later change ends it, so Undo never takes that away too
+const forget = () => { undo = null; $$('.ui-toast').forEach((x) => x.remove()); };
+function tell(text, o = {}) {
+  $$('.ui-toast').forEach((x) => x.remove());
+  if (o.action === 'Undo') { const back = o.onAction; undo = o.onAction = () => { forget(); back(); }; } else if (o.action) undo = null;
+  return ui.toast(text, o);
+}
+document.addEventListener('keydown', (e) => {
+  if (!undo || drag || grab || e.shiftKey || !(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z' || e.target.closest('input, textarea, select, dialog')) return;
+  e.preventDefault(); undo(); ui.say('Undone');
+});
 
 /* ---- Moving. Everything (drag, keys, menu, details) ends here ---- */
 function put(id, to, { after, before, top } = {}) {
@@ -241,13 +253,14 @@ function move(ids, to, at = {}, { from, focus } = {}) {
   ids = [].concat(ids); const t = get(ids[0]), was = snapshot(), oldCol = t.col, oldLane = app.laneOf(t);
   const why = ids.some((id) => get(id).col !== to.col) && app.stops(to.col, ids.length);
   if (why) { tell(why, { kind: 'warn' }); redraw({ from }); return false; }
+  forget();
   ids.forEach((id, n) => put(id, to, n ? { after: ids[n - 1] } : at));
   redraw({ from, focus });
   const lane = to.lane !== undefined && to.lane !== oldLane;
   if (to.col !== oldCol || lane) {
     const many = ids.length > 1 ? `${ids.length} tasks moved` : 'Moved';
     tell(app.moved?.(t, oldCol, lane) ?? `${many} to ${colName(to.col)}`, { action: 'Undo', onAction() { tasks = was; redraw({ focus: ids[0] }); ui.say('Move undone'); } });
-  }
+  } else undo = () => { forget(); tasks = was; redraw({ focus: ids[0] }); }; // a new place in the same column: no note, but the keys work
   ui.say(`${t.title}: ${place(t.id)}`);
   app.after?.(ids, oldCol, was);
   return true;
@@ -339,7 +352,7 @@ function dropGrab(back) {
   const g = grab; grab = null; if (!g) return;
   const t = get(g.id), changed = t.col !== g.col || app.laneOf(t) !== g.lane;
   if (back) { tasks = g.was; redraw({ focus: g.id }); return ui.say('Put back'); }
-  redraw({ focus: g.id });
+  forget(); redraw({ focus: g.id });
   if (changed) tell(app.moved?.(t, g.col, app.laneOf(t) !== g.lane) ?? `Moved to ${colName(t.col)}`, { action: 'Undo', onAction() { tasks = g.was; redraw({ focus: g.id }); } });
   ui.say(`Put down. ${place(g.id)}`); if (changed) app.after?.([g.id], g.col, g.was);
 }
@@ -384,6 +397,10 @@ document.addEventListener('focusin', (e) => { const c = e.target.closest?.('[dat
 document.addEventListener('focusout', (e) => { if (grab) setTimeout(() => { if (grab && !document.activeElement?.closest?.('[data-card]')) dropGrab(); }, 80); });
 
 /* ---- The menu of a card ---- */
+// Resting on "Assign to" opens the list of people. The press that follows must not close it again.
+let sub = null;
+document.addEventListener('pointerdown', (e) => { const it = e.target.closest?.('#cardmenu [data-ui-menu]'); sub = it && $('#whomenu').matches(':popover-open') ? it : null; }, true);
+document.addEventListener('click', (e) => { if (!sub || !e.detail || e.target.closest?.('#cardmenu [data-ui-menu]') !== sub) return; e.stopImmediatePropagation(); const it = sub; sub = null; if (!$('#whomenu').matches(':popover-open')) it.click(); }, true);
 let menuFor = null;
 function fillMenu(e) {
   const by = e.target.closest?.('[data-card] [data-ui-menu="cardmenu"], [data-ui-context="cardmenu"]'); if (!by) return;
@@ -423,14 +440,14 @@ function openTask(id) {
     ${t.sub ? `<fieldset class="ui-choices"><legend>Steps</legend>${STEPS.slice(0, t.sub[1]).map((s, n) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-step${n < t.sub[0] ? ' checked' : ''}${off}><span>${s}</span></label>`).join('')}</fieldset>` : ''}
     <div class="ui-field"><label class="ui-label" for="tk-note">Notes</label><textarea class="ui-textarea" id="tk-note" rows="4"${off}>${ui.escape(t.note ?? '')}</textarea></div>`;
   $('#tk-body').onchange = (e) => {
-    const f = e.target;
+    const f = e.target; forget();
     if (f.id === 'tk-col') { if (!move(t.id, { col: f.value }, { top: true })) f.value = t.col; }
     if (f.id === 'tk-who') { t.who = f.value || null; redraw(); }
     if (f.id === 'tk-pri') { t.high = !!f.value; redraw(); }
     if (f.id === 'tk-note') t.note = f.value;
     if (f.matches('[data-step]')) { t.sub = [$$('[data-step]:checked').length, t.sub[1]]; redraw(); }
   };
-  $('#tk-body').querySelector('[data-ui-date]').addEventListener('ui:change', (e) => { t.due = e.detail.value || null; redraw(); });
+  $('#tk-body').querySelector('[data-ui-date]').addEventListener('ui:change', (e) => { t.due = e.detail.value || null; forget(); redraw(); });
   ui.open('task'); $('#task').dataset.of = id;
 }
 $('#task').addEventListener('close', () => { const id = $('#task').dataset.of; redraw(); setTimeout(() => { const el = get(id) && cardEl(id); if (el) $('.card__open', el).focus({ preventScroll: true }); }); });
@@ -447,7 +464,7 @@ function openAdd(foot, to) {
   form.onsubmit = (e) => {
     e.preventDefault(); const names = lines(); if (!names.length) return box.focus();
     const why = app.stops(to.col, names.length); if (why) return tell(why, { kind: 'warn' });
-    names.forEach((title) => { const t = T(to.col, title.slice(0, 200), '', null, null, { days: 0 }); tasks.push(t); if (to.lane !== undefined) app.setLane(t, to.lane); app.fresh?.(t); });
+    forget(); names.forEach((title) => { const t = T(to.col, title.slice(0, 200), '', null, null, { days: 0 }); tasks.push(t); if (to.lane !== undefined) app.setLane(t, to.lane); app.fresh?.(t); });
     box.value = ''; box.oninput(); redraw(); box.focus();
     const list = listAt(to.col, to.lane); if (list) list.scrollTop = list.scrollHeight;
     ui.say(names.length > 1 ? `${names.length} tasks added to ${colName(to.col)}` : `Added to ${colName(to.col)}`);

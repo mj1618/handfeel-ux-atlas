@@ -33,13 +33,16 @@ async function shootWeb(v, { base, open, timeout }) {
   const lab = await context.newPage();
   const data = await lab.evaluate(async ({ src, box, colour, pad, width, limit }) => {
     const img = new Image(); img.src = src; await img.decode();
-    const b = box ?? { x: 0, y: 0, w: img.width, h: img.height }, p = box ? pad : 0;
+    let b = box ?? { x: 0, y: 0, w: img.width, h: img.height }, p = box ? pad : 0;
+    // Behind a dialog or a sheet the whole window is shaded: take what is there, and paint no frame round it.
+    if (b.backdrop) { const x = Math.max(0, b.x - p), y = Math.max(0, b.y - p); b = { x, y, w: Math.min(img.width, b.x + b.w + p) - x, h: Math.min(img.height, b.y + b.h + p) - y }; p = 0; }
     const fit = Math.min(1, width / (b.w + 2 * p));
-    // The padding is painted, not cropped, so it is even when the content touches the edge of the window.
+    // The padding is even when the content touches the edge of the window: painted there, and the real picture, with its shadows, elsewhere.
+    const l = Math.min(p, b.x), t = Math.min(p, b.y), r = Math.min(p, img.width - b.x - b.w), u = Math.min(p, img.height - b.y - b.h);
     for (let scale = fit; ; scale *= 0.85) {
       const cv = Object.assign(document.createElement('canvas'), { width: Math.round((b.w + 2 * p) * scale), height: Math.round((b.h + 2 * p) * scale) });
       const cx = cv.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.fillStyle = colour; cx.fillRect(0, 0, cv.width, cv.height);
-      cx.drawImage(img, b.x, b.y, b.w, b.h, p * scale, p * scale, b.w * scale, b.h * scale);
+      cx.drawImage(img, b.x - l, b.y - t, b.w + l + r, b.h + t + u, (p - l) * scale, (p - t) * scale, (b.w + l + r) * scale, (b.h + t + u) * scale);
       for (const q of [0.82, 0.74, 0.66, 0.58]) { const out = cv.toDataURL('image/jpeg', q).split(',')[1]; if (out.length * 0.75 <= limit || scale < 0.4) return out; }
     }
   }, { src: `data:image/png;base64,${png.toString('base64')}`, box, colour, pad: v.phoneSize ? 16 : 24, width, limit: LIMIT });

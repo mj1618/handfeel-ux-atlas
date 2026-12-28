@@ -89,4 +89,5 @@ One column. The summary follows the lines, and a bar at the bottom keeps the tot
 - [Cart drawer](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/drawer-after-adding.md): Adding slides the whole cart in from the side, over the page you were on.
 - [Cart with issue resolution](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/sorts-out-trouble.md): What changed since last time stands on top, each with buttons that settle it.
 - [Cart grouped by seller](https://mj1618.github.io/handfeel-ui-library/index/types/baskets/split-by-seller.md): Lines are grouped by seller; tick what to buy now, and the rest stays in the cart.
+- [Saved items and wish list pages](https://mj1618.github.io/handfeel-ui-library/index/types/saved-items-pages.md): Keep things for later, choose between them, and buy when the time is right.
 - [One-page checkout](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts/one-page-checkout.md) in Checkouts: Contact, address, delivery and payment on one page, with one Pay button.

@@ -4,12 +4,12 @@
 Let someone get back into their account.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below.
-8 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: login, log in, signin form, login page, SSO, magic link, passkey login, social login, account chooser, QR code login, one-time code.
+8 options, most useful first. Usefulness 97 of 100, which is how likely a normal product needs this. Also called: login, log in, signin form, login page, SSO, magic link, passkey login, social login, account chooser, QR code login, one-time code, log in with Google button, PIN login, switch user, phone number login.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md).
 
 ## Choose
 
-- If most people already have a password with you: **Email and password sign-in** (`email-and-password`). Everyone knows it, and browsers fill in both fields.
+- If most people already have a password with you, or you are not sure: **Email and password sign-in** (`email-and-password`). Everyone knows it, and browsers fill in both fields.
 - If people sign in in different ways: password, company, social: **Email-first sign-in** (`email-first`). Nobody has to remember which way they chose. It also leaves room for new ways later.
 - If people come only a few times a year: **Magic link sign-in** (`link-by-email`). They have forgotten the password anyway.
 - If you want as many sign-ups as possible: **Social sign-in** (`providers-first`). Signing up and signing in are the same press.
@@ -18,57 +18,57 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Compare
 
-| Option | Speed for regulars | After a long break | Leaves your page | On a shared computer | Most common problem | Work to build |
-|---|---|---|---|---|---|---|
-| Email and password sign-in | 1 press when filled in | Password forgotten | No | Fine | Wrong password | Low |
-| Email-first sign-in | 2 steps | Good, shows the right way | Only for company or social | Fine | Typo in the email | Medium |
-| Magic link sign-in | 3 presses and a mail | Best, nothing to remember | Yes, to the inbox | Fine, use the code | Email is late or in junk | Low |
-| Social sign-in | 2 presses | Good if last used is marked | Yes, to the provider | Risky, provider stays signed in | Picked a different provider | Low per provider |
-| Passkey sign-in | 1 press and a finger | Good on the same device | No | Do not use | New device without passkey | Medium |
-| Single sign-on (SSO) | 2 presses, nothing to type | Good, the work password | Yes, to the company | Good | Not added yet | High, set up per company |
-| Account chooser | 1 press, then password or PIN | Good while remembered | No | Made for it | Account not on this device | Low |
-| QR code sign-in | Scan, then say yes | Good if phone is signed in | No | Best, nothing is typed | Code ran out | High, needs an app |
+| Option | Speed for regulars | After a long break | Leaves your page | When the usual way fails | On a shared computer | Most common problem | Work to build |
+|---|---|---|---|---|---|---|---|
+| Email and password sign-in | 1 press when filled in | Password forgotten | No | Email link, 3 presses | Good, type over the address | Wrong password | Low |
+| Email-first sign-in | 2 steps | Good, shows the right way | Only for company or social | Email link, 4 presses | Good, one step more | Typo in the email | Medium |
+| Magic link sign-in | 3 presses and a mail | Best, nothing to remember | Yes, to the inbox | New link or the code | Good, use the code | Email is late or in junk | Low |
+| Social sign-in | 2 presses | Good if last used is marked | Yes, to the provider | Another way, 5 presses | Risky, provider stays signed in | Picked a different provider | Low per provider |
+| Passkey sign-in | 1 press and a finger | Good on the same device | No | Password or link, 4 presses | Slow, and do not add one | New device without passkey | Medium |
+| Single sign-on (SSO) | 2 presses, nothing to type | Good, the work password | Yes, to the company | Password, if the company allows | Risky, company stays signed in | Not added yet | High, set up per company |
+| Account chooser | 1 press, then password or PIN | Good while remembered | No | Email link, 4 presses | Made for it | Account not on this device | Low |
+| QR code sign-in | Scan, then say yes | Good if phone is signed in | No | New code or email link | Best, nothing is typed | Code ran out | High, needs an app |
 
 ## Options
 
 ### 1. Email and password sign-in (`email-and-password`)
 
-Type email and password in one form, then sign in. Best for: Products where most people have a password and one kind of account. Avoid when: Company or provider accounts are common: people type a password they do not have. Ask for the email first. In the test: No surprises. One Enter when both fields are filled in, and an error costs only the password.
+Type email and password in one form, then sign in. Best for: Products where most people have a password and one kind of account. Avoid when: Company or provider accounts are common: people type a password they do not have. Ask for the email first. In the test: The one nobody has to think about. Mistakes cost only the password, and the way out by email is always in sight.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-and-password.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/email-and-password.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/email-and-password-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/email-and-password.html)
 
 ### 2. Email-first sign-in (`email-first`)
 
-Type your email first, then get the right next step: password, SSO or sign-up. Best for: Products with several kinds of account, and any product that will grow more ways to sign in. Avoid when: Everyone signs in the same way, so the second step is only a delay. In the test: One step more, but step two is always the right one, and it says why.
+Type your email first, then get the right next step: password, SSO or sign-up. Best for: Products with several kinds of account, and any product that will grow more ways to sign in. Avoid when: Everyone signs in the same way, so the second step is only a delay. In the test: One step more, but the second page is always the right one and says why.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/email-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/email-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/email-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/email-first.html)
 
 ### 3. Magic link sign-in (`link-by-email`)
 
-No password: we email a link and a code that sign you in. Best for: People who come now and then: bookings, invoices, newsletters, public services. Avoid when: People sign in several times a day, or their mail is slow, filtered or on another device. In the test: Nothing to remember, but every visit goes through the mailbox.
+No password: we email a link and a code that sign you in. Best for: People who come now and then: bookings, invoices, newsletters, public services. Avoid when: People sign in several times a day, or their mail is slow, filtered or on another device. In the test: Nothing to remember and nothing to get wrong, but every visit goes through the mailbox.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/link-by-email.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/link-by-email.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/link-by-email-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/link-by-email.html)
 
 ### 4. Social sign-in (`providers-first`)
 
-Buttons to continue with an account you already have, with the last used one marked. Best for: Consumer products, trials and communities, where joining has to cost nothing. Avoid when: Workplaces that forbid it, or people without one of these accounts. In the test: Two presses when you know your button. On a new device you have to remember which it was.
+Buttons to continue with an account you already have, with the last used one marked. Best for: Consumer products, trials and communities, where joining has to cost nothing. Avoid when: Workplaces that forbid it, or people without one of these accounts. In the test: Two presses when you know your button. When you do not, it stops you before you make an empty second account.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/providers-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/providers-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/providers-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/providers-first.html)
 
 ### 5. Passkey sign-in (`passkey-first`)
 
-One button, then your fingerprint, face or screen lock. Best for: People who return on their own phone or laptop: shops, banking, health. Avoid when: Shared computers, or an audience on old devices. In the test: The shortest for the person it knows: a press and a touch. Slow for anybody else.
+One button, then your fingerprint, face or screen lock. Best for: People who return on their own phone or laptop: shops, banking, health. Avoid when: Shared computers, or an audience on old devices. In the test: The shortest for the person it knows: one press and a touch. The longest for anybody else.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/passkey-first.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/passkey-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/passkey-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/passkey-first.html)
 
 ### 6. Single sign-on (SSO) (`company-sign-in`)
 
-Type your work email and sign in on your company’s own page. Best for: Business products sold to companies that manage access themselves. Avoid when: Consumer products, and small teams without an IT department. In the test: Clear about where you are going and whose turn it is when something is wrong.
+Type your work email and sign in on your company’s own page. Best for: Business products sold to companies that manage access themselves. Avoid when: Consumer products, and small teams without an IT department. In the test: Clear about where you are going and, when it fails, whose turn it is.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/company-sign-in.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/company-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/company-sign-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/company-sign-in.html)
 
 ### 7. Account chooser (`pick-your-account`)
 
-Pick your name from the accounts on this device, then enter your password or PIN. Best for: Front desks, tills, families, and people with a work and a private account. Avoid when: Public computers, or where the list of names is itself private. In the test: Fastest way to change person: one press on a name and four digits.
+Pick your name from the accounts on this device, then enter your password or PIN. Best for: Front desks, tills, families, and people with a work and a private account. Avoid when: Public computers, or where the list of names is itself private. In the test: The quickest change of person: press a name, four digits, in.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/pick-your-account.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/pick-your-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/pick-your-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/pick-your-account.html)
 
 ### 8. QR code sign-in (`scan-with-your-phone`)
 
-Scan a code with a phone that is already signed in, and confirm there. Best for: Products that live on the phone and are sometimes used on a computer, and any screen without a keyboard. Avoid when: There is no app, or people use the product only on the computer. In the test: Good when the phone is in your hand. Without it, the page is a detour to an email link.
+Scan a code with a phone that is already signed in, and confirm there. Best for: Products that live on the phone and are sometimes used on a computer, and any screen without a keyboard. Avoid when: There is no app, or people use the product only on the computer. In the test: Good with the phone in your hand, also for a colleague with his own. Without the phone it is a detour to an email link.
 [Full behaviour](https://mj1618.github.io/handfeel-ui-library/index/types/sign-in/scan-with-your-phone.md), [picture](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/scan-with-your-phone.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/previews/scan-with-your-phone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ui-library/web/auth/sign-in/scan-with-your-phone.html)
 
 ## Pitfalls
@@ -77,8 +77,10 @@ Scan a code with a phone that is already signed in, and confirm there. Best for:
 - Blocking paste or autofill, or splitting the password over pages so that managers cannot fill it.
 - Emptying the email after a wrong password. Keep it, empty only the password and put the cursor there.
 - A disabled Sign in button until the form is right. People do not see what is missing; let them press and tell them.
+- Letting people guess without limit, or locking for hours. Five tries, then a minute's pause for that one address, with the email link open. A pause for the whole page punishes the next person, and one that Back removes is no pause.
+- Putting the cursor at the end of a remembered address. The next person types theirs onto it. Select it, so typing replaces it.
+- Sign out that signs out of less than people think: a name that still says Signed in, or a provider page that lets the next person straight in. Offer Use another account there.
 - Landing on the home page. Go to the page that was asked for, and name it above the form.
-- Locking for hours after a few tries. Pause for a minute and keep the email link open.
 - Two accounts for one person because they pressed another provider. Say which was used last time before you make a new one.
 - Treating a cancelled passkey or provider window as an error in red. It was a choice.
 - Links that sign in as soon as they are opened: mail scanners open them first. Let the page ask for one press, or accept only the browser that asked.
@@ -88,31 +90,31 @@ Scan a code with a phone that is already signed in, and confirm there. Best for:
 
 agent-driven browser session, same goals on every option, 2026-12-28. Tests were done by agents, not by people.
 
-- Best for An ordinary product where most people have a password: **Email and password sign-in**. One press when both fields are filled in, the fewest of the ways that need no known device, and two after a wrong password.
-- Best for Several kinds of account in one product: passwords, companies, other accounts: **Email-first sign-in**. Every address led to one page with the right next act. It costs one press more than the single form.
-- Best for People who come a few times a year: **Magic link sign-in**. All four goals were reached without remembering anything, in three or four presses. The price is a wait for the mail.
-- Best for Regulars on their own phone or laptop: **Passkey sign-in**. A press and a touch with nothing typed. Keep the other ways close: a person the device did not know needed six presses.
-- Best for A device shared by several people: **Account chooser**. Changing to the right person took one press and four digits. In the other options the same goal took two to six presses.
-- Best for Getting new people in without a form: **Social sign-in**. Two presses and nothing typed. On a new device a wrong button cost three more presses, so mark the last used one.
-- Best for Companies that manage their own staff accounts: **Single sign-on (SSO)**. Two presses after the work email, and every problem page said who can solve it.
-- Best for A computer that is not yours, or a screen without a keyboard: **QR code sign-in**. Nothing was typed on the computer, and the phone showed where the request came from before the yes. It took two presses.
+- Best for An ordinary product, or when you are not sure: **Email and password sign-in**. Two presses every morning, one when the browser has filled it in. Three presses by email when the password was no use.
+- Best for Several kinds of account in one product: passwords, companies, other accounts: **Email-first sign-in**. Every address led to the page with its own way in. It cost one press more than the single form when things went wrong, and none for a regular.
+- Best for A device shared by several people: **Account chooser**. Handing over took three presses, signing out included, and four digits. The other ways took four to eight.
+- Best for Regulars on their own phone or laptop: **Passkey sign-in**. One press and a touch, nothing typed. Do not make it the only way: a colleague without a passkey on the device needed eight presses.
+- Best for People who come a few times a year: **Magic link sign-in**. Nothing to remember, and its failures were the cheapest: two presses with the code, three after an expired link. Regulars pay with a mail every time.
+- Best for Companies that manage their own staff accounts: **Single sign-on (SSO)**. Two presses after the work email, and each problem page said who can solve it. Agree on a second way in before their page is down.
+- Best for Getting new people in without a form: **Social sign-in**. Two presses and nothing typed. A wrong button cost two more, because the page named the account used last time.
+- Best for A computer that is not yours, or a screen without a keyboard: **QR code sign-in**. Two presses, nothing typed on the computer, and a colleague got in the same way with another phone.
 
 Goals:
-1. I have been here before. Take me to that bill.
-2. It did not work the first time. Get me there anyway.
-3. I cannot do it the usual way today. Let me in by some different route.
-4. Hard: this page has somebody else on it, not me. Let me in as myself.
+1. I do this every morning. Let me back in.
+2. What I normally use is not working for me today. Get me in regardless.
+3. I am done here; a colleague needs this screen now.
+4. Hard: it keeps refusing me. Find out what is wrong and get past it.
 
 | Option | 1280 px: reached | presses | first press right | ease /7 | 390 px: reached | presses | first press right | ease /7 | Wrong turns |
 |---|---|---|---|---|---|---|---|---|---|
-| Email and password sign-in | 4/4 | 2 | 4/4 | 6 | 4/4 | 2 | 4/4 | 6 | 0 |
-| Email-first sign-in | 4/4 | 3 | 4/4 | 6 | 4/4 | 3 | 4/4 | 6 | 0 |
-| Magic link sign-in | 4/4 | 3.5 | 4/4 | 5.5 | 4/4 | 3.5 | 4/4 | 5.5 | 0 |
-| Social sign-in | 4/4 | 3.3 | 3/4 | 5 | 4/4 | 3.3 | 3/4 | 5 | 2 |
-| Passkey sign-in | 4/4 | 3.8 | 4/4 | 5.8 | 4/4 | 3.8 | 4/4 | 5.8 | 0 |
-| Single sign-on (SSO) | 4/4 | 2.8 | 4/4 | 5.3 | 4/4 | 2.8 | 4/4 | 5.3 | 0 |
-| Account chooser | 4/4 | 2.5 | 4/4 | 6.5 | 4/4 | 2.5 | 4/4 | 6.5 | 0 |
-| QR code sign-in | 4/4 | 3.5 | 4/4 | 4.8 | 4/4 | 3 | 4/4 | 5.3 | 0 |
+| Email and password sign-in | 4/4 | 4.8 | 4/4 | 5.8 | 4/4 | 4.8 | 4/4 | 5.8 | 0 |
+| Email-first sign-in | 4/4 | 5 | 4/4 | 5.5 | 4/4 | 5 | 4/4 | 5.5 | 0 |
+| Magic link sign-in | 4/4 | 3.3 | 4/4 | 5.5 | 4/4 | 3.3 | 4/4 | 5.5 | 0 |
+| Social sign-in | 4/4 | 4 | 2/4 | 5.3 | 4/4 | 4 | 2/4 | 5.3 | 2 |
+| Passkey sign-in | 4/4 | 4.8 | 4/4 | 5.5 | 4/4 | 4.8 | 4/4 | 5.5 | 0 |
+| Single sign-on (SSO) | 4/4 | 3.5 | 4/4 | 5.5 | 4/4 | 3.5 | 4/4 | 5.5 | 0 |
+| Account chooser | 4/4 | 3.3 | 4/4 | 6.3 | 4/4 | 3.3 | 4/4 | 6.3 | 0 |
+| QR code sign-in | 4/4 | 3.3 | 4/4 | 5.8 | 4/4 | 3.5 | 4/4 | 5.3 | 0 |
 
 ## On other devices
 
@@ -120,6 +122,6 @@ Goals:
 
 ## Often used with it
 
-[Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md)
+[My account pages](https://mj1618.github.io/handfeel-ui-library/index/types/customer-account-pages.md), [Client portal pages](https://mj1618.github.io/handfeel-ui-library/index/types/client-portal-pages.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ui-library/index/types/my-bookings-pages.md), [Checkouts](https://mj1618.github.io/handfeel-ui-library/index/types/checkouts.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ui-library/index/types/extra-checks.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ui-library/index/types/account-recovery.md), [Profile and account security](https://mj1618.github.io/handfeel-ui-library/index/types/profile-security.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ui-library/index/types/switchers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ui-library/?type=sign-in. Small variations and sources: https://mj1618.github.io/handfeel-ui-library/index/types/sign-in.json

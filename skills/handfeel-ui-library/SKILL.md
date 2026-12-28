@@ -1,6 +1,6 @@
 ---
 name: handfeel-ui-library
-description: Get to a good web page, screen, layout or UI component faster by starting from researched, compared options and testing two or three of them blind with fresh agents. Use when building or redesigning any user interface, such as a page, dashboard, table, list, form, filter, navigation, dialog, settings, checkout or onboarding, when a screen is confusing or hard to use, or when choosing a UX pattern. Asks the user once before it starts. Not for backend work, copy edits or bug fixes that do not change how a screen works.
+description: Get to a good web page, screen, layout or UI component faster by starting from researched, compared options and testing two or three of them blind with fresh agents. Use when building or redesigning any user interface, such as a page, dashboard, table, list, form, filter, navigation, dialog, settings, checkout or onboarding, when a screen is confusing or hard to use, or when choosing a UX pattern. Fits the effort to the task, and asks the user once what to use and saves the answer. Not for backend work, copy edits or bug fixes that do not change how a screen works.
 license: MIT
 metadata:
   homepage: https://mj1618.github.io/handfeel-ui-library/
@@ -11,30 +11,55 @@ metadata:
 Two shortcuts to good UI. The [index](https://mj1618.github.io/handfeel-ui-library/llms.txt) has the real alternatives for each page, layout and component, already researched and compared. Blind tests by fresh agents then show which one works in this product. You choose; the user gets the result and the reason.
 
 Details, when a step needs them (from the web: `https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/` plus the path):
-[references/lookup.md](references/lookup.md), [references/testing.md](references/testing.md) with the tester prompt and a press-and-look script, [references/report.md](references/report.md).
+[references/lookup.md](references/lookup.md), [references/testing.md](references/testing.md) with the tester prompt and a press-and-look script, [references/report.md](references/report.md), [references/contribute.md](references/contribute.md).
 
-## Ask once
+## Ask two things, once, and save the answers
 
-Before the first UI task of the session that is more than a quick check:
+First look in the project's `AGENTS.md` and `CLAUDE.md` for a `handfeel-ui-library` block. If it is there, follow it and do not ask.
+If not, ask both in one message, before the first UI task that is more than a quick check:
 
-> Shall I use the handfeel-ui-library process for UI work this session? I build two or three researched alternatives, have fresh agents try them blind, and keep the one that works. It costs more time and tokens, mostly on new pages. Otherwise I choose from the index and build.
+> 1. **Shall I use handfeel-ui-library for all UI work in this project from now on?** I look up the researched options before I build a page, layout or component.
+> 2. **Shall I also test options before I settle on one?** Fresh agents each try a version with only a goal and no hints, and I keep the one that works. I do this where it matters and skip it for small changes. It takes longer, and each tester costs about 80,000 tokens.
+>
+> I save your answers in `AGENTS.md` and `CLAUDE.md`, so I ask only once.
 
-- **Yes** holds for every UI task this session. **No:** use the index as a lookup and do not bring it up again.
-- Starting this skill by name, or project instructions that say to use it, is already a yes. If nobody can answer, take it as a no.
-- Adding the skill, or a line about it, to the project needs its own yes. Ask it together with the first question, and only when it is useful there: "If yes, shall I also keep it in this project? That adds four small text files, and a line in the project instructions that counts as a yes in every later session, at about 80,000 tokens per tester."
+After a yes to the first, save both answers, with this block in both files:
 
-This is the only standing question. After it, choose yourself, and ask only when a real product decision is open, such as whether deleted records can be restored.
+```
+<!-- handfeel-ui-library:start -->
+## UI work
+- Library: yes. Before building or changing how a page, layout or component works, look up the options in https://mj1618.github.io/handfeel-ui-library/llms.txt
+- Blind tests of options: yes. Follow https://mj1618.github.io/handfeel-ui-library/skills/handfeel-ui-library/SKILL.md
+- Fit the effort to the task. What the user asks for in a task comes first.
+<!-- handfeel-ui-library:end -->
+```
 
-## Size it
+- **Tests: no** is saved too, as "Blind tests of options: no. Choose from the library and build, unless the user asks for tests."
+- Add the block at the end and leave the rest of the file alone. If the block exists, change it instead of adding another. If one file only points to the other (`@AGENTS.md`, or a link), write it once, in the file it points to. If neither exists, create `AGENTS.md` with the block and `CLAUDE.md` with the line `@AGENTS.md`. Tell the user which files changed.
+- **No to the first:** save nothing, and do not ask again this session. A yes to tests then holds for this session.
+- Started by name, or told to use it? That is a yes for the task at hand. Ask only what is still open.
+- Nobody can answer: use the index for this task, test nothing, save nothing.
+- The user changes their mind: change the block.
 
-| | When | Options | Goals | Testers |
-|---|---|---|---|---|
-| **Quick check** | The way it works stays the same: wording, spacing, one more field | none | none | none: look before and after, wide and narrow, and with the keyboard |
-| **Light round** | One component or part of a page works differently | 2, the current one may be one | 3 | 1 per option, then 1 new per round, at most 2 rounds |
-| **Full loop** | A new page, a redesign, a flow, or something used all day | 2 or 3 | 4 or 5 | 1 per option (2 if close), then 2 new per round, at most 3 rounds |
+After this, choose yourself. Ask only when a real product decision is open, such as whether deleted records can be restored.
 
-In doubt, the smaller one. A page is one loop, not one per component. If the design system already answers it, or only one approach makes sense, skip the comparison.
-Cost in our own trial: about 80,000 tokens and one to one and a half minutes per tester, for four goals on one page.
+## Fit the rigour to the task
+
+Two things decide: what the user asks for, and what a bad screen would cost.
+
+| | When | Look up | Options | Goals | Testers |
+|---|---|---|---|---|---|
+| **Quick check** | The way it works stays the same: wording, spacing, one more field | nothing | none | none | none: look before and after, wide and narrow, and with the keyboard |
+| **Light round** | One component or part of a page works differently | the type's short page | 2, the current one may be one | 3 | 1 per option, then 1 new per round, at most 2 rounds |
+| **Full loop** | A new page, a redesign, a flow, something used all day, or a mistake costs money, data or trust | the type's page, and real products of the trade | 2 or 3 | 4 or 5 | 1 per option (2 if close), then 2 new per round, at most 3 rounds |
+
+- **The user's words come first.** "Quick", "just" or "a prototype" means one level less. "Important", "get this right" or "customers see this" means one more. If they name the option they want, build that one.
+- **In doubt,** go by what the user wants and is asking for. Still unclear: take the smaller level, and say in one line what you did and what more care would add.
+- **Move while you work.** Harder or riskier than it looked: go one level up. The bar is met in the first round: stop.
+- **Tests: no** keeps the levels, without testers: look up, compare, choose, and do the goals yourself.
+- A page is one loop, not one per component. If the design system already answers it, or only one approach makes sense, skip the comparison.
+
+A tester took one to one and a half minutes in our own trial, for four goals on one page.
 
 ## The loop
 
@@ -52,6 +77,10 @@ Cost in our own trial: about 80,000 tokens and one to one and a half minutes per
 **The bar,** in one round of new testers: every goal reached, each tester's first press right on all goals but one or better, mean ease 6 of 7, and no note about something that would make a person fail, lose work or give up. Then fix what is small and clear without another round, and say that no tester saw it.
 
 The same failure in two rounds means the option is wrong, not the label: go back to the comparison. After the last round, keep the best version and say exactly what is still hard.
+
+## Give back
+
+Made something that the library does not have and that other products could use, or found that its advice is wrong? Offer to share it, once, at the end of the task: a public pull request from the user's GitHub account, rebuilt with invented content. **It needs its own yes every time,** and nothing from the user's product goes in: no code, names, data or screenshots. How: [references/contribute.md](references/contribute.md).
 
 ## Limits
 

@@ -25,8 +25,8 @@ body { background: var(--surface); }
   .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
   .ui-chart__tip { min-width: 184px; z-index: 3; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
   .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
-  .numbers { --max: 300px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
-  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 340px; } }
+  .numbers { --max: 520px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
+  @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 520px; } }
 
   /* this option */
   .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-6); min-height: var(--h-md); } .bar p { margin: 0; color: var(--text-muted); } .bar p b { color: var(--text); font-weight: var(--fw-strong); }
@@ -107,7 +107,7 @@ body { background: var(--surface); }
     el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointermove', (e) => { if (!e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
-    document.addEventListener('pointerdown', (e) => { if (i !== null && !el.contains(e.target)) go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); }); // the path: drawing again has already replaced the line that was touched
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? start?.() ?? count() - 1); });
     el.addEventListener('blur', () => go(null));
     el.addEventListener('keydown', (e) => {
@@ -138,7 +138,7 @@ body { background: var(--surface); }
     $('#sub').textContent = `Net sales per month by ${by === 'channel' ? 'channel' : 'product type'}, 1 January to 28 December 2026`;
     const rest = set.length - named().length; $('#choose').hidden = by !== 'type'; $('#by').value = by;
     $('#foot').innerHTML = `${rest ? `${rest} other product types are drawn in grey. Press one for its name. To see all ${set.length} equally well, use <a class="ui-link" href="#side-by-side">small charts side by side</a>. ` : ''}December is not over and counts up to today.`;
-    table($('#numbers'), ['Month', ...set.map((s) => s.name)], MON.map((m, i) => [`${m}${i === 11 ? ' to the 28th' : ''}`, ...set.map((s) => dollars(s.v[i]))]), 'Net sales per month');
+    table($('#numbers'), ['Month', 'Total', ...set.map((s) => s.name)], MON.map((m, i) => [`${m}${i === 11 ? ' to the 28th' : ''}`, dollars(sum(set.map((s) => s.v[i]))), ...set.map((s) => dollars(s.v[i]))]), 'Net sales per month');
   }
   function draw() {
     const W = plot.clientWidth, H = plot.clientHeight; if (!W) return;
@@ -160,12 +160,16 @@ body { background: var(--surface); }
     at.forEach((a) => { a.top = Math.max(a.want, low); low = a.top + tall; }); let high = H - B + 20; for (const a of [...at].reverse()) { a.top = Math.min(a.top, high - tall); high = a.top; }
     if (R > 8) s += at.map((a) => `<path class="lead" d="M${x(11) + 4} ${y(a.d.v[11])}L${W - R / 2} ${y(a.d.v[11])}L${W + 4} ${a.top + (tall / 2)}"/>`).join('');
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
-    const i = seen ?? 11, had = document.activeElement?.dataset?.n;
-    box.innerHTML = at.map((a) => `<li style="transform:translateY(${a.top.toFixed(1)}px)"><button type="button" class="name ui-s${a.d.c || 0}${focus && a.d !== focus ? ' is-quiet' : ''}" ${a.d === focus && !a.d.c ? 'style="--_s:var(--text)" ' : ''}data-n="${ui.escape(a.d.name)}" aria-pressed="${a.d === kept}"><span>${ui.escape(a.d.name)}</span><small>${dollars(a.d.v[i])}</small></button></li>`).join('');
-    if (had) $$('.name', box).find((b) => b.dataset.n === had)?.focus();
-    $('#when').innerHTML = `<b>${MON[i]}</b>${i === 11 ? ' so far, 1 to 28' : ''}${kept ? `. ${ui.escape(kept.name)} brought out` : ''}`;
+    /* The buttons are made once and then only updated: a button that is replaced loses its focus, and a press on it is lost. */
+    const i = seen ?? 11, had = document.activeElement?.dataset?.n, key = at.map((a) => a.d.name).join('|');
+    if (box.key !== key) { box.key = key; box.innerHTML = at.map((a) => `<li><button type="button" data-n="${ui.escape(a.d.name)}"><span>${ui.escape(a.d.name)}</span><small></small></button></li>`).join(''); if (had) $$('button', box).find((b) => b.dataset.n === had)?.focus(); }
+    $$('button', box).forEach((b, n) => {
+      const a = at[n], out = a.d === focus; b.parentElement.style.transform = `translateY(${a.top.toFixed(1)}px)`; b.className = `name ui-s${a.d.c || 0}${focus && !out ? ' is-quiet' : ''}`;
+      if (out && !a.d.c) b.style.setProperty('--_s', 'var(--text)'); else b.style.removeProperty('--_s'); b.setAttribute('aria-pressed', String(a.d === kept)); $('small', b).textContent = dollars(a.d.v[i]);
+    });
+    $('#when').innerHTML = `<b>${MON[i]}</b>${i === 11 ? ' so far, 1 to 28' : ''}${kept ? `. ${ui.escape(kept.name)} brought out` : `: ${dollars(sum(set.map((d) => d.v[i])))} in all`}`;
     plot.setAttribute('aria-label', `Net sales per month by ${by === 'channel' ? 'channel' : 'product type'}`); plot.setAttribute('aria-valuenow', i + 1);
-    plot.setAttribute('aria-valuetext', `${MON[i]}${i === 11 ? ' so far' : ''}: ${(focus ? [focus] : [...named()].sort((a, b) => b.v[i] - a.v[i])).map((d) => `${d.name} ${dollars(d.v[i])}`).join(', ')}`);
+    plot.setAttribute('aria-valuetext', `${MON[i]}${i === 11 ? ' so far' : ''}: ${(focus ? [focus] : [...named()].sort((a, b) => b.v[i] - a.v[i])).map((d) => `${d.name} ${dollars(d.v[i])}`).join(', ')}${focus ? '' : `. ${dollars(sum(set.map((d) => d.v[i])))} in all`}`);
   }
   function boxes() {
     const used = named().length, full = used >= MOST; $('#room').textContent = full ? `${MOST} of ${MOST} named. Untick one to name another.` : `${used} of ${MOST} named. The rest stay grey.`;

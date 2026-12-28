@@ -17,7 +17,10 @@
   "customer portal",
   "billing history",
   "usage billing",
-  "statement of account"
+  "statement of account",
+  "update payment method",
+  "invoice history",
+  "usage-based billing"
  ],
  "tags": [
   "subscription",
@@ -82,7 +85,7 @@
     "Which card is charged?",
     "A card is new or expires",
     "Add or switch",
-    "It is where they live",
+    "Yes, it manages them",
     "Good: actions move into menus",
     "Medium: bank checks, refusals"
    ],
@@ -272,7 +275,7 @@
     "costs": [
      "Too much on one page once there are several plans or many cards",
      "An amount that depends on use needs its own page",
-     "Says little about problems, apart from a notice on top"
+     "Problems are only a notice on top. The dates of what happens next need the failed payment page"
     ]
    },
    "seenIn": [
@@ -282,7 +285,7 @@
    "spec": {
     "anatomy": [
      "Breadcrumb and the title \"Billing\"",
-     "Only when something is wrong: a notice with what failed, until when everything works, and a button that pays",
+     "Only when something is wrong: a notice with what failed, until when everything works, and a \"Pay $48.00\" button that asks with which card",
      "One box, left half: \"Next payment\", the amount in 32 px, \"on 9 January\", then plan, members, rhythm and tax in one line",
      "Under it \"Change plan\" and, right beside it, \"Cancel plan\"",
      "Right half, three rows with a Change button each: paid with (card and expiry), invoices go to (email, purchase order), made out to (company, tax number, address)",
@@ -292,10 +295,11 @@
     "flow": [
      "Open Billing. Read amount, date and card",
      "Change on the card row opens a menu of saved cards with expiry dates. Picking one counts at once, with Undo",
-     "\"Add a card\" in that menu opens a dialog with one joined card field",
+     "\"Add a card\" in that menu opens a dialog with one joined card field. If the bank wants proof, the dialog turns into \"Your bank wants to be sure it is you\" and waits",
      "Press an invoice number: the invoice opens as a sheet with Send and Download PDF",
      "\"Send all 14\" asks only for an email address, already filled with the invoice address",
-     "\"Made out to\" has a tick for also correcting the last invoice"
+     "\"Made out to\" has a tick for also correcting the last invoice",
+     "After a failed payment: \"Pay $48.00\" lists the other saved card first, the refused one with its reason, then \"Another card\". The card that pays is used from then on, and the message says so"
     ],
     "behaviour": [
      "Newest invoice first. Six rows, then \"Show all 14\"",
@@ -311,15 +315,15 @@
      "Trial without a card: \"First payment $48.00 on 9 January, when the free trial ends\", that nothing can be charged yet, and \"Add a card\". No table, only when the first invoice comes",
      "Paused: \"$0.00 until 9 March\", what happens then, \"Resume now\"",
      "Ended: nothing more is charged, how long projects are kept, \"Start Pro again\". Invoices stay",
-     "Payment failed: notice on top, and \"Not paid\" on that invoice",
+     "Payment failed: notice on top, and \"Not paid\" on that invoice. If the same card is refused again, the notice says so and that nothing was charged",
      "Not allowed: everything can be read, no Change buttons, and the names of those who can",
-     "Card refused in the dialog: the number is marked, nothing is lost"
+     "Card refused in the dialog: the number is marked, nothing is lost. Bank check: waiting, with \"I have approved it\""
     ],
     "keyboard": [
      "Tab: plan buttons, the three Change buttons, filter, send, download, then row by row",
      "Enter on a number: open the invoice",
-     "Up, Down, Enter in the card menu",
-     "Escape: close menu or dialog, focus goes back to the button"
+     "Up, Down, Enter in the card and pay menus",
+     "Escape: close menu or dialog. After any change the focus is on the button of that row"
     ],
     "phone": "One column: payment, the three rows, invoices as cards with number and amount on the first line. Send and Download share a row. The invoice fills the screen.",
     "a11y": [
@@ -396,7 +400,8 @@
     "costs": [
      "Default and backup are two ideas to explain",
      "Bank checks and refusals need their own steps",
-     "The card fields usually sit in the payment provider’s frame, which limits the design"
+     "The card fields usually sit in the payment provider’s frame, which limits the design",
+     "Switching the card does not settle an invoice that already failed. That needs its own button"
     ]
    },
    "seenIn": [
@@ -537,12 +542,12 @@
      "One line with the reason, and the date until which nothing changes, in bold",
      "Left, \"If you do nothing\": refused on, next try on, read only from",
      "Right: a box with amount and invoice, the ways to pay, a tick to use this card from now on, and \"Pay $48.00 now\"",
-     "Below the button: \"Ask somebody else to pay\" and when the next payment is"
+     "Below the button: \"Ask somebody else to pay\", and when the next $48.00 is due"
     ],
     "flow": [
      "Arrive from the email or the bar",
      "The backup card is chosen already. Press Pay",
-     "Or choose Another card: the joined field opens inside the choice",
+     "Or choose Another card: the joined field opens inside the choice, ready to type",
      "Refused again: a notice says nothing was charged, the choices stay",
      "Bank asks for proof: the box waits for the approval",
      "Paid: the title says so, the dates change to the next payment, the receipt can be downloaded",
@@ -569,8 +574,8 @@
     ],
     "keyboard": [
      "Tab: the group of cards, the tick, Pay, Ask somebody",
-     "Up and Down: choose a card. Another card opens the field but focus stays on the choice",
-     "Enter in the card field does not pay: press the button, because it moves money"
+     "Up and Down: choose a card. With arrows the focus stays on the choice, a press goes on into the number",
+     "Enter in the card field: pay, the same as the button that names the amount"
     ],
     "phone": "Title and reason, then the pay box, then the dates. The button is on the first screen.",
     "a11y": [
@@ -785,7 +790,7 @@
     "flow": [
      "Read the three figures",
      "Look down the amounts for the one that grew",
-     "Press the arrow of an item: the projects behind it, with use and amount",
+     "Press an item, anywhere on its line: the projects behind it, with use and amount",
      "Pause what runs away, or go to the limits",
      "Switch the month to compare, and download that invoice"
     ],
@@ -793,7 +798,7 @@
      "The running month is compared with the same number of days of the month before, a finished month with the whole one",
      "Estimate = fixed part + use so far ÷ days so far × days in the month. Storage is not multiplied. Rounded to whole dollars and called \"about\"",
      "Says until when it was counted: \"Counted until yesterday, 27 December\"",
-     "An item that costs more than twice as much as before, and at least $10 more, has its earlier amount in the warning colour",
+     "An item that costs more than twice as much as before, and at least $10 more, has its amount in the warning colour",
      "What is included is shown before the price, and shared out by use between projects",
      "One item open at a time",
      "Credits are lines in the table with a minus sign",
@@ -886,7 +891,8 @@
     "costs": [
      "Credits, part payments and transfers must be matched on your side",
      "Words such as balance and credit need care for people outside accounting",
-     "A long table on a phone"
+     "A long table on a phone",
+     "It does not say that a card was refused, only that an invoice is late"
     ]
    },
    "seenIn": [
@@ -907,12 +913,13 @@
      "All open invoices are ticked. Untick what is not to be paid now",
      "Press \"Pay $496.00\". The rows go, the title changes, the payment is the first line of the statement",
      "To pay less: \"Pay a different amount\". Each invoice shows what it gets",
-     "Bank transfer: amount, account and reference, each with Copy"
+     "Bank transfer: amount, account and reference, each with Copy",
+     "Press an invoice number, in either list: the invoice opens with what is left to pay and \"Download PDF\""
     ],
     "behaviour": [
      "Open invoices: the oldest due date first. Statement: newest first",
-     "Credit is used by default and can be left out. It never exceeds what is ticked",
-     "A smaller amount goes to the oldest invoice first. More than what is due is refused, with the sum",
+     "Credit is used by default and can be left out. It never exceeds what is ticked. If it covers everything, the button is \"Settle with credit\" and no card is asked for",
+     "A smaller amount goes to the oldest invoice first. More than what is due is marked while it is typed, with the sum",
      "The balance on each line is the one after it. The last line is the balance before the period",
      "90 days at first, then 30 days or everything",
      "Changing the ticks clears a typed amount",
@@ -936,7 +943,7 @@
     "phone": "Invoices as cards with ticks, then the pay box, then the statement as cards: amount on the first line, balance under it.",
     "a11y": [
      "Each tick is named with number and amount",
-     "A changed selection reads out \"To pay $96.00\"",
+     "A changed selection reads out the new sum: \"To pay $448.00\"",
      "Late is written as days, not only red",
      "The select all box shows \"some\" when some are ticked"
     ],
@@ -998,5 +1005,373 @@
  "path": "web/billing/billing-pages",
  "doc": "index/types/billing-pages.md",
  "devices": [],
- "review": null
+ "review": {
+  "method": "agent-driven browser session, same goals on every option",
+  "date": "2026-12-28",
+  "tester": "Testing agent, not the builder. It used every option before reading the code. A press is a click, a tap or Enter; typing and scrolling are not counted. The numbers are for the final version. The second goal was done in the failed state where an option has one. These pages do different jobs, so \"not reached\" often means that the job belongs to another page.",
+  "goals": [
+   "How much will leave our bank soon, and on which day?",
+   "The charge bounced. Settle it with the other one we have.",
+   "The accountant wants the paperwork for October as a file.",
+   "We are done with this product. Get us out, and find out what happens to what we made in it.",
+   "Switch to a brand new piece of plastic. One digit is mistyped at first, and its issuer wants proof. (hard case)"
+  ],
+  "options": {
+   "next-charge-on-top": {
+    "feel": "Calm. Sum, day and card are read before the hand reaches the mouse, and every row has its own Change.",
+    "easy": [
+     "Amount and day need no press at any width",
+     "Any invoice as a PDF in one press",
+     "The wrong digit is told as soon as the number is complete"
+    ],
+    "hard": [
+     "After a failed payment it says until when all works, not what happens after that",
+     "What happens to the work after leaving is only on the next page"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "\"Change plan\" and \"Cancel plan\" only name the page they would open"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 8,
+     "presses": 1.6,
+     "wrongTurns": 0,
+     "firstPressRight": 10,
+     "ease": 5.6,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 4,
+       "presses": 1.6,
+       "wrongTurns": 0,
+       "firstPressRight": 5,
+       "ease": 5.8
+      }
+     }
+    }
+   },
+   "cards-on-file": {
+    "feel": "Tidy and safe. One sentence tells which card pays and what happens if it fails, and nothing leaves the page.",
+    "easy": [
+     "Which card pays, and which one is tried next",
+     "A new card, a wrong digit and the bank check all happen in one place in the list",
+     "A switch or a removal can be undone"
+    ],
+    "hard": [
+     "\"Use for payments\" of an expiring card is only in its menu, because Update takes the place",
+     "It does not settle an invoice that already failed"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.8,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 3.2,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 3.2
+      }
+     }
+    }
+   },
+   "payment-failed": {
+    "feel": "Takes the fright away. The date until which all works is in bold, and the fix is one press beside it.",
+    "easy": [
+     "One press settles it with the other card",
+     "What happens on which day if nothing is done",
+     "A refused card says that nothing was charged and keeps what was typed"
+    ],
+    "hard": [
+     "Six situations need their own words: refused, expired, read only, bank check, paid, member"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 0.8,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 4.1,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 0.8,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 4.2
+      }
+     }
+    }
+   },
+   "leave-without-a-fight": {
+    "feel": "Fair. It is over in one press, and what stops, what stays and until when was all read before.",
+    "easy": [
+     "One press, no survey before it",
+     "End date and the fate of projects, automations and invoices in one short list",
+     "It can be taken back from the result page"
+    ],
+    "hard": [
+     "On a phone the amounts and the button are on the second screen"
+    ],
+    "verdict": "ship",
+    "openIssues": [
+     "The line about invoices does not link to them"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.2,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 2.7,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.2,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.6
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.2,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.8
+      }
+     }
+    }
+   },
+   "bill-so-far": {
+    "feel": "Like reading a good receipt. The three figures on top are enough on most days, the lines below explain the rest.",
+    "easy": [
+     "Where the month will end, and what is behind each amount",
+     "A jump names its cause and can be stopped from the notice"
+    ],
+    "hard": [
+     "Months that run from the 9th to the 8th",
+     "On a phone each item is a block of five facts"
+    ],
+    "verdict": "ship",
+    "openIssues": [],
+    "tested": {
+     "goals": 10,
+     "reached": 4,
+     "presses": 0.6,
+     "wrongTurns": 0,
+     "firstPressRight": 4,
+     "ease": 2.8,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.8
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 2,
+       "presses": 0.6,
+       "wrongTurns": 0,
+       "firstPressRight": 2,
+       "ease": 2.8
+      }
+     }
+    }
+   },
+   "several-to-pay": {
+    "feel": "A tidy ledger. The title is the answer, and the pay box recounts with every tick.",
+    "easy": [
+     "Paying three invoices less a credit in one press",
+     "Paying a part shows which invoice gets how much",
+     "The running balance adds up line by line"
+    ],
+    "hard": [
+     "A new card has to be added on another page first",
+     "A long page on a phone"
+    ],
+    "verdict": "ship-with-caveats",
+    "openIssues": [
+     "\"Pay with\" has no way to add a new card"
+    ],
+    "tested": {
+     "goals": 10,
+     "reached": 6,
+     "presses": 1,
+     "wrongTurns": 0,
+     "firstPressRight": 6,
+     "ease": 3.3,
+     "byWidth": {
+      "390": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 3.2
+      },
+      "1280": {
+       "goals": 5,
+       "reached": 3,
+       "presses": 1,
+       "wrongTurns": 0,
+       "firstPressRight": 3,
+       "ease": 3.4
+      }
+     }
+    }
+   }
+  },
+  "best": [
+   {
+    "for": "The one billing page to build first",
+    "option": "next-charge-on-top",
+    "why": "Four of five goals were done here, more than on any other page: the next payment without a press, an invoice in one."
+   },
+   {
+    "for": "A payment was refused",
+    "option": "payment-failed",
+    "why": "One press against two on the overview and three on the statement, and the only page that says day by day what happens if nobody pays."
+   },
+   {
+    "for": "Customers with several cards or a bank account",
+    "option": "cards-on-file",
+    "why": "The only page that says which card is tried if the first one fails, and that warns before a card expires. It does not settle a payment that already failed."
+   },
+   {
+    "for": "Letting people go",
+    "option": "leave-without-a-fight",
+    "why": "The only page where leaving was finished: one press, with the end date and what is kept read before it."
+   },
+   {
+    "for": "Prices that depend on use",
+    "option": "bill-so-far",
+    "why": "The only page that shows where the month will end and which project caused the amount. For a fixed price the overview is quicker: one press to an old invoice instead of three."
+   },
+   {
+    "for": "Businesses that pay several invoices at once",
+    "option": "several-to-pay",
+    "why": "Three invoices less a credit were paid in one press, and part payments show where the money goes. For one monthly charge it is the longer way."
+   }
+  ],
+  "fixed": [
+   {
+    "option": "next-charge-on-top",
+    "severity": "major",
+    "what": "\"Pay $48.00\" after a refusal charged the same refused card again and said it was paid",
+    "fix": "The button asks with which card: the other saved one first, the refused one with its reason, or a new one. Trying the refused one is refused again and says nothing was charged"
+   },
+   {
+    "option": "next-charge-on-top",
+    "severity": "major",
+    "what": "A card for which the bank asks for proof was added without that step",
+    "fix": "The dialog now waits for the approval, for adding and for paying"
+   },
+   {
+    "option": "next-charge-on-top",
+    "severity": "minor",
+    "what": "After a change of card, email or company the keyboard focus was lost",
+    "fix": "It returns to the button of that row"
+   },
+   {
+    "option": "next-charge-on-top",
+    "severity": "minor",
+    "what": "Old invoices took over a new address and tax number, though the page says they stay as sent",
+    "fix": "Each invoice keeps the details it was sent with"
+   },
+   {
+    "option": "next-charge-on-top",
+    "severity": "minor",
+    "what": "After the plan ended the button said 13 invoices and the dialog 14",
+    "fix": "Both count the same list"
+   },
+   {
+    "option": "several-to-pay",
+    "severity": "major",
+    "what": "Invoice numbers looked like links and opened nothing, so no single invoice could be had",
+    "fix": "They open the invoice with what is left to pay and a PDF button"
+   },
+   {
+    "option": "several-to-pay",
+    "severity": "major",
+    "what": "When the credit covered everything, the button said \"Pay $0.00\" with a card",
+    "fix": "It says \"Settle with credit\", and no card is asked for"
+   },
+   {
+    "option": "several-to-pay",
+    "severity": "minor",
+    "what": "An amount above what is due was only refused on Pay, while the button repeated it",
+    "fix": "It is marked while typing"
+   },
+   {
+    "option": "bill-so-far",
+    "severity": "major",
+    "what": "The lines lit up under the pointer, but only the small arrow opened them",
+    "fix": "The whole line opens. Lines with nothing behind them no longer light up"
+   },
+   {
+    "option": "bill-so-far",
+    "severity": "minor",
+    "what": "After a jump the old amount was coloured, not the new one",
+    "fix": "The colour is on the amount that jumped"
+   },
+   {
+    "option": "payment-failed",
+    "severity": "minor",
+    "what": "Another card opened the field but typing went nowhere, and Enter did nothing",
+    "fix": "A press goes on into the number, and Enter pays"
+   },
+   {
+    "option": "payment-failed",
+    "severity": "minor",
+    "what": "The next payment was named without its amount, and \"New project\" sat in the middle of the line on a phone",
+    "fix": "\"The next $48.00 stays due on 9 January\", and the button is at the edge"
+   },
+   {
+    "option": "cards-on-file",
+    "severity": "minor",
+    "what": "A check mark beside \"Use for payments\" looked as if it was already chosen",
+    "fix": "A card icon instead"
+   }
+  ]
+ }
 }

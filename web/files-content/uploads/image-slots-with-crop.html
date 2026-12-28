@@ -170,11 +170,11 @@ function slotHtml(s, i) {
 const draw = () => paint($('#slots'), slots.map(slotHtml).join(''));
 /** Why a file cannot be used here, or nothing. */
 const wrong = (f) => { const wide = f.px ?? f.w; return !isPhoto(f) ? `${f.name} is not a photo. Choose a JPG or PNG.` : wide && wide < 1000 ? `${f.name} is ${wide} pixels wide. It needs 1,000 or more.` : ''; };
-/** Several at once: the first good one goes where it was meant, the rest into the free places in order. What was refused is said under the place that was asked. */
+/** Several at once: the first good one goes where it was meant, the rest into the free places in order. A refused one is named under the place, or in a message when other photos went through. */
 function putMany(s, all) {
   const no = all.map(wrong).filter(Boolean), good = all.filter((f) => !wrong(f)); let over = 0; slots.forEach((x) => { x.error = ''; });
   good.forEach((f, i) => { const to = i ? slots.find((x) => !x.f) : s; if (!to) { over++; return; } if (to.f) drop(to.f); to.f = f; upload(f); });
-  s.error = no.join(' '); if (no.length) ui.say(s.error); draw(); if (over) ui.toast(`${plural(over, 'photo')} left out. All places are used.`, { kind: 'warn' });
+  if (no.length && good.length) ui.toast(`Left out: ${no.join(' ')}`, { kind: 'bad', ms: 12000 }); else { s.error = no.join(' '); if (no.length) ui.say(s.error); } draw(); if (over) ui.toast(`${plural(over, 'photo')} left out. All places are used.`, { kind: 'warn' });
 }
 function swapWith(a, b) {
   if (a === b) return; const before = [a.f, b.f]; [a.f, b.f] = [b.f, a.f]; a.error = b.error = ''; draw(); $(`[data-key="${b.id}"]`)?.focus({ preventScroll: true });

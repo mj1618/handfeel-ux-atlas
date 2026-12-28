@@ -4,12 +4,12 @@
 A list of saved cards that says which one is charged next and which one is the backup.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Products that charge again and again, and customers with more than one card or a bank account.
 - Avoid when: Customers pay each invoice by transfer. One card only: the Change menu in the overview is enough.
 - Gains: A backup card saves many payments before anybody notices; A card that expires is seen weeks before it matters; Nothing leaves the page: adding and updating happen in the list
-- Costs: Default and backup are two ideas to explain; Bank checks and refusals need their own steps; The card fields usually sit in the payment provider’s frame, which limits the design
+- Costs: Default and backup are two ideas to explain; Bank checks and refusals need their own steps; The card fields usually sit in the payment provider’s frame, which limits the design; Switching the card does not settle an invoice that already failed. That needs its own button
 - Seen in: Stripe customer portal, Stripe retries, which follow an order of saved methods
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/cards-on-file.html (add `?state=one`, `?state=expiring`, `?state=adding`, `?state=refused`, `?state=bank-check`, `?state=none`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/cards-on-file.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/billing/billing-pages/previews/cards-on-file-phone.jpg)
@@ -90,3 +90,11 @@ Update goes under the text of its row and "Use for payments" lives in the menu, 
 - [Billing overview](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/next-charge-on-top.md): Your next payment in large type, who pays and how beside it, and all invoices below.
 - [Failed payment recovery](https://mj1618.github.io/handfeel-ui-library/index/types/billing-pages/payment-failed.md): Says what failed and until when all works, with a box beside it to pay right there.
 - [Radio with conditional fields](https://mj1618.github.io/handfeel-ui-library/index/types/choice-lists/opens-its-own-questions.md) in Radio groups and choice cards: Selecting an option opens the extra fields it needs, right under it.
+
+## Tested by agents, not by people
+
+- Feel: Tidy and safe. One sentence tells which card pays and what happens if it fails, and nothing leaves the page.
+- Reached 4 of 10 goals, 0.8 presses on average, ease 3.2 of 7
+- Easy: Which card pays, and which one is tried next; A new card, a wrong digit and the bank check all happen in one place in the list; A switch or a removal can be undone
+- Hard: "Use for payments" of an expiring card is only in its menu, because Update takes the place; It does not settle an invoice that already failed
+- Verdict: ship

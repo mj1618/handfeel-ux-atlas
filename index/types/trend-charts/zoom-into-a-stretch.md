@@ -4,12 +4,12 @@
 A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 
 One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements.
 - Avoid when: There are fewer than about 60 points. A period menu is enough then.
 - Gains: Overview and detail at the same time; Any stretch in one drag; Two stretches can be laid over each other
-- Costs: The drag across the chart has to be discovered; Handles are small on a phone; The amount per point changes with the zoom
+- Costs: The drag across the chart has to be discovered; On a phone the handles only find the rough place; exact dates are typed; The amount per point changes with the zoom
 - Seen in: Highcharts Stock, Grafana
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/zoom-into-a-stretch.html (add `?state=all`, `?state=compared`, `?state=point-read`, `?state=table`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/zoom-into-a-stretch.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/charts/trend-charts/previews/zoom-into-a-stretch-phone.jpg)
@@ -19,7 +19,7 @@ Rebuild it with the product's own components. Not tested yet.
 1. Title: the sum of the stretch and its dates. Below it: per day or per week, and the comparison if one is on
 2. Tools: 30 d, 90 d, 1 y, All; a date field with first and last day; Compare with at the right
 3. Main chart, 300 px high
-4. Slim chart of everything, 52 px high, on the same width. The shown stretch is framed, the rest is pale. A handle at each end of the frame
+4. Slim chart of everything, 52 px high, on the same width. The shown stretch is framed, the rest is pale. A handle at each end, just outside the frame
 5. One sentence that says how to zoom
 
 ## Flow
@@ -41,13 +41,13 @@ Rebuild it with the product's own components. Not tested yet.
 - The data end yesterday, the last whole day
 - A year earlier is 364 days back, so Mondays lie on Mondays. The days before is the stretch of the same length just before
 - A finger on the main chart reads values and does not zoom; zooming is done with the handles
-- Keep the stretch in the address of the page, so it can be shared
+- In a product, keep the stretch in the address of the page, so it can be shared
 
 ## States
 
 - Default: 90 days. All: three years by week. Compared: two lines and a legend with both dates
 - Nothing to compare with: the legend says since when there is data
-- Table: the days or weeks of the stretch, latest first
+- Table: the days or weeks of the stretch, latest first, with the slim chart still above it. The line about dragging goes
 - Loading finer data: the coarse line stays until it is there
 
 ## Keyboard
@@ -59,7 +59,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-Quick buttons over the full width, then the dates and the comparison. The handles have a 44 px target that reaches outwards, so they can be told apart when the frame is narrow.
+Quick buttons over the full width, then the dates and the comparison. The handles have a 44 px target and lie outside the frame, so they stay apart even at seven days. A pixel is about four days there, so exact dates are typed or picked in the calendar.
 
 ## Accessibility
 
@@ -86,3 +86,12 @@ Quick buttons over the full width, then the dates and the comparison. The handle
 - [Period comparison line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/this-and-last.md): This year as a strong line, last year in grey; pointing gives both and the difference.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ui-library/index/types/trend-charts/with-what-happened.md): Notes above the line mark what happened; press one to compare before and after.
 - [Relative date range](https://mj1618.github.io/handfeel-ui-library/index/types/date-ranges/moving-window.md) in Date ranges and periods: A rule, such as the last 14 days, that moves forward by itself every day.
+
+## Tested by agents, not by people
+
+- Feel: Slower to start, but it answers what the others cannot: any stretch, to the day, against another year.
+- Reached 10 of 10 goals, 2.2 presses on average, ease 5.8 of 7
+- Easy: Dates can be typed in many ways; The title adds up whatever is shown; Dragging across the chart shows days and sum before you let go
+- Hard: Nothing but one sentence tells you that you can drag; On a phone the handles are only rough; More controls above the chart than in any other option
+- Still open: A date that cannot be read is answered with "Write it like 28 Dec 2026", though the field wants two dates. The sentence comes from the kit
+- Verdict: ship-with-caveats

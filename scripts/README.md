@@ -76,6 +76,7 @@ Add `"nth": 2` to take the third match. It counts partial matches too, unless `"
 | `keydown`, `keyup` | `key`, `hold` (keydown) | The key stays down during the steps in between. `keyup` without `key` lets go of everything |
 | `type` | `text`, `gap` | Into the target, or whatever has focus |
 | `hover` | | Gaze, for spatial demos |
+| `paste` | `text`, `html` | Into the target, or whatever has focus, as a paste event. The computer's clipboard is not used |
 | `voice` | `text` | What the microphone "heard" |
 | `input` | `control`, `value`, `phase`, `repeat`, `gap` | A gallery hardware button, see below |
 | `eval` | `js` | The value of the last expression is logged as `result`. `await` works at the top level |

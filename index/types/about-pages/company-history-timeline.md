@@ -9,7 +9,7 @@ Rebuild it with the product's own components. Not tested yet.
 - Best for: Family firms, schools, clubs, councils and brands whose age is a reason to trust them.
 - Avoid when: You have fewer than six dates that mean something to an outsider.
 - Gains: Age becomes proof, with dates; Shows how you behaved when things went wrong; Easy to extend: one entry a year; Good material for journalists and new staff
-- Costs: It is about you, not about the visitor; Long, and what matters today comes last; Needs pictures from every period, or it turns into a list; Weak when every entry is an award or a funding round
+- Costs: It is about you, not about the visitor; Long, and what matters today comes last: figures, team and jobs are behind twelve years; Needs pictures from every period, or it turns into a list; Weak when every entry is an award or a funding round
 - Seen in: Dow (numbered periods, a year and a short text), GitLab (a short version inside its about page)
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/company-history-timeline.html (add `?state=year-jump`, `?state=today`, `?state=few-dates`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/company-history-timeline.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/marketing/about-pages/previews/company-history-timeline-phone.jpg)
@@ -20,7 +20,7 @@ Rebuild it with the product's own components. Not tested yet.
 2. List of years at the left (104 px), one link per entry and “Today” at the end. It stays in view while the entries scroll. The year you are at is bold with a short coloured line.
 3. Entries, oldest first: the year in large figures, a title, one to three sentences, and a picture at the right where there is one. A line between entries.
 4. Today, under a firm line: what we do, the team with names and titles, three figures with “How we count this”, open jobs.
-5. Contact block: who answers and when at the left; email, phone and office at the right, each of the first two with a Copy button; under them one line when the office is closed, with the date it opens again.
+5. Contact block: who answers and when at the left; email, address for bills, phone and office at the right, each of the first three with a Copy button; under them one line when the office is closed, with the date it opens again.
 
 ## Flow
 
@@ -38,6 +38,8 @@ Rebuild it with the product's own components. Not tested yet.
 - With more than about 20 entries the list holds decades or periods instead of years.
 - With fewer than six entries there is no list: the entries stand side by side in three columns, picture on top.
 - No animation on scroll, and nothing that has to be swiped sideways to be read.
+- Every link inside the page puts its target in the address (#contact), so Back returns to where you were and a part can be sent to somebody.
+- The list holds years only, so somebody who looks for an event and not a date has to scroll. Put a short title beside the year when there is room for it.
 
 ## States
 

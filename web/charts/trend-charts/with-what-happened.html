@@ -25,7 +25,7 @@ body { background: var(--surface); }
   .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
   .ui-chart__tip { min-width: 184px; z-index: 3; } .ui-chart__tip p { margin: 2px 0 0; color: var(--text-muted); }
   .foot { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
-  .numbers { --max: 300px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
+  .numbers { --max: 308px; } .numbers .ui-table td, .numbers .ui-table th { white-space: nowrap; }
   @media (max-width: 640px) { .demo { padding: var(--sp-5) var(--sp-4) var(--sp-6); } .plot { height: 260px; } .numbers { --max: 340px; } }
 
   /* this option */
@@ -104,7 +104,7 @@ body { background: var(--surface); }
     el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' && !e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointermove', (e) => { if (!e.target.closest('button')) go(from(e)); });
     el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') go(null); });
-    document.addEventListener('pointerdown', (e) => { if (i !== null && !el.contains(e.target)) go(null); });
+    document.addEventListener('pointerdown', (e) => { if (i !== null && !e.composedPath().includes(el)) go(null); }); // the path: drawing again has already replaced the line that was touched
     el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(i ?? start?.() ?? count() - 1); });
     el.addEventListener('blur', () => go(null));
     el.addEventListener('keydown', (e) => {
@@ -139,6 +139,7 @@ body { background: var(--surface); }
 
   /* Four full weeks on each side; the weeks of the event itself are left out. */
   function around(n) { const a = weekAt(dayNo(n.from)), b = weekAt(dayNo(n.to ?? n.from)), one = n.to || (dayNo(n.from) - W0) % 7 !== 0, first = one ? b + 1 : a, mean = (f, t) => (t - f + 1 >= 2 ? sum(weeks, f, t) / (t - f + 1) : null); const p = [Math.max(0, a - 4), a - 1], q = [first, Math.min(N - 1, first + 3)]; return { p, q, before: mean(...p), after: mean(...q), during: one ? mean(a, Math.max(a, b)) ?? weeks[a] : null }; }
+  const fair = (n) => { const r = around(n); return r.before !== null && r.after !== null; }; // two full weeks on each side, or no comparison
   function draw() {
     const W = plot.clientWidth, H = plot.clientHeight; if (!W) return; const wide = W >= 760, L = 48, B = 28, { step, top } = scale(Math.max(...weeks)), slot = (W - L) / N, x = (i) => L + slot * (i + .5);
     /* Names above the chart, in up to three rows; without room only the numbers. */
@@ -155,13 +156,13 @@ body { background: var(--surface); }
     $$('.pin', pins).forEach((b, k) => b.setAttribute('aria-expanded', String(on !== null && groups[k].notes.some(([m]) => m === on))));
     const rows = Math.max(0, ...groups.map((g) => g.row + 1)), T = rows * rowH + 14, y = (v) => T + (H - T - B) * (1 - v / top); geo = { L, slot, T, B, H, W, x, y };
     let s = '';
-    if (on) { const r = around(on), shade = ([a, b]) => (b >= a ? `<rect class="span" x="${L + slot * a}" y="${T}" width="${slot * (b - a + 1)}" height="${H - T - B}"/>` : ''); s += shade(r.p) + shade(r.q); }
+    if (on && fair(on)) { const r = around(on), shade = ([a, b]) => (b >= a ? `<rect class="span" x="${L + slot * a}" y="${T}" width="${slot * (b - a + 1)}" height="${H - T - B}"/>` : ''); s += shade(r.p) + shade(r.q); }
     for (let v = 0; v <= top; v += step) s += `<line class="${v ? 'ui-chart__grid' : 'ui-chart__base'}" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="ui-chart__tick" x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${tick(v)}</text>`;
     s += months.map((m, i) => (W < 560 && i % 2 ? '' : `<text class="ui-chart__tick" x="${L + slot * m.at}" y="${H - 6}"${i ? '' : ` dx="2"`}>${m.m}</text>`)).join('');
     s += groups.map((g) => { const lit = g.notes.some(([m]) => m === on), n = g.notes[0][0]; return `<line class="rule${lit ? ' is-on' : ''}" x1="${g.at}" x2="${g.at}" y1="${g.row * rowH + 28}" y2="${H - B}"/>`; }).join('');
     if (seen !== null) s += `<line class="cross" x1="${x(seen)}" x2="${x(seen)}" y1="${T}" y2="${H - B}"/>`;
     s += `<path class="ui-chart__line ui-s1" d="${line(weeks.map((v, i) => [x(i), y(v)]))}"/>`;
-    if (on) { const r = around(on), avg = (v, [a, b]) => (v === null ? '' : `<line class="avg" x1="${L + slot * a}" x2="${L + slot * (b + 1)}" y1="${y(v)}" y2="${y(v)}"/>`); s += avg(r.before, r.p) + avg(r.after, r.q); }
+    if (on && fair(on)) { const r = around(on), avg = (v, [a, b]) => (v === null ? '' : `<line class="avg" x1="${L + slot * a}" x2="${L + slot * (b + 1)}" y1="${y(v)}" y2="${y(v)}"/>`); s += avg(r.before, r.p) + avg(r.after, r.q); }
     s += groups.map((g) => { const w = weekAt(dayNo(g.notes[0][0].from)); return `<circle class="ui-chart__dot ui-s1" cx="${x(w)}" cy="${y(weeks[w])}" r="4"/>`; }).join('');
     if (seen !== null) s += `<circle class="ui-chart__dot ui-s1" cx="${x(seen)}" cy="${y(weeks[seen])}" r="5.5"/>`;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;

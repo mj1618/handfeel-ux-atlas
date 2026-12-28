@@ -4,12 +4,12 @@
 Share one link, or let anybody with your company email join, within limits you set.
 
 One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ui-library/index/types/team-members.md
-Rebuild it with the product's own components. Not tested yet.
+Rebuild it with the product's own components. 
 
 - Best for: Classes, communities and whole companies, where you do not know every address.
 - Avoid when: The data is sensitive, or each new person costs money without anybody checking.
-- Gains: No addresses to collect or type; Works in a chat, an email or on a poster; People at your domain stop starting a second team by accident
-- Costs: A link can travel further than you meant; Costs can grow without anybody deciding; Everybody comes in with the same role
+- Gains: No addresses to collect, type or correct; Works in a chat, an email or on a poster; People at your domain stop starting a second team by accident
+- Costs: A link can travel further than you meant; Costs can grow without anybody deciding; Everybody comes in with the same role; Somebody still has to send the link
 - Seen in: Slack, Linear, Notion
 - Live demo: https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/link-or-domain.html (add `?state=off`, `?state=requests`, `?state=link-full`)
 - See it: [picture](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain.jpg), [on a phone](https://mj1618.github.io/handfeel-ui-library/web/settings/team-members/previews/link-or-domain-phone.jpg)
@@ -38,10 +38,11 @@ Rebuild it with the product's own components. Not tested yet.
 - The link ends at whichever limit comes first. The next person sees that it has ended and whom to ask
 - "New link" asks first, then the old one stops at once. People who joined stay
 - Changing the role counts for people who join from then on
-- Public mail domains are refused. A new domain opens the team only once a link sent to an address there is confirmed
+- Public mail domains are refused. A pasted web address is cut down to its domain. A new domain opens the team only once a link sent to an address there is confirmed
 - Removing somebody who came by link reminds you that the link still works
 - Letting in, declining and removing can be undone
 - Switching off keeps the settings for next time
+- With a role that costs money, the line under the lists says how many seats are left and the price after that
 
 ## States
 
@@ -59,7 +60,7 @@ Rebuild it with the product's own components. Not tested yet.
 
 ## On a phone
 
-The link gets the full width with two buttons below. The lists stand two in a row. "Let in" and "Decline" move below the name. "Copy link" may open the share sheet of the phone.
+The link gets the full width with two buttons below. The role gets a full line, the two limits stand side by side. "Let in" and "Decline" move below the name. "Copy link" may open the share sheet of the phone.
 
 ## Accessibility
 
@@ -86,3 +87,12 @@ The link gets the full width with two buttons below. The lists stand two in a ro
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ui-library/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/link-with-limits.md) in Sharing and access: One link with an end date and a password. See how often it was opened, or turn it off.
 - [Request access](https://mj1618.github.io/handfeel-ui-library/index/types/share-dialogs/ask-to-get-in.md) in Sharing and access: Somebody without access asks for it. The owner lets them in or says no.
+
+## Tested by agents, not by people
+
+- Feel: Very little work, and a slight worry about who else gets the link. The limits help.
+- Reached 4 of 10 goals, 1.2 presses on average, ease 2.8 of 7
+- Easy: Copying the link; Setting an end and a number; Letting people in who ask
+- Hard: Noticing that the link gives Viewer until it is changed; Telling the two "They join as" lists apart
+- Still open: One link means one role for everybody who uses it.
+- Verdict: ship

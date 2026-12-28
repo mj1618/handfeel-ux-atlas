@@ -37,9 +37,9 @@ Rebuild it with the product's own components.
 - The company sent another account than the one typed: nobody is signed in. Both addresses are shown, with Switch account at Northfield Group as the main button.
 - Known there but not added here: name the person who decides and offer Ask Laura to add you. After pressing: when she was asked, and that a mail comes.
 - No company has this address: say so, let them type another, and point to the page for people with a password.
-- Their page does not answer within ten seconds: say it is theirs, with Try again, Use another email, and Sign in with a password if the company allows that.
+- Their page does not answer: say it is theirs, with Try again, Use another email, and Sign in with a password if the company allows that. A company that allows only SSO has no second way in, so let its administrator hand out one-time links.
 - Changing the address turns the button back to Continue with SSO.
-- Signing out here does not sign out at the company, so on a shared computer the next person could go straight in. Ask the company page to check again there.
+- Signing out here does not sign out at the company. The company page names who is signed in there and offers Use another account; without that the next person could go straight in as somebody else.
 - A password for an address whose company allows only SSO is refused at the email: "Northfield Group uses SSO, not a password."
 - Back in the browser, also from the company page, returns to the work email.
 
@@ -67,14 +67,14 @@ The same steps. If the company has an app for signing in, its page opens that ap
 ## Accessibility
 
 - The step on the way has a title that takes the focus, so the change of site is not a surprise
-- Problems are titles and sentences, never only a code
+- Problems are titles and sentences, never only a code. After asking to be added, the focus is on the sentence that says so
 - Both addresses are text and can be copied for IT
 
 ## Wording
 
 - People look for the letters SSO, so keep them in the title. After that name the company, and leave out SAML and tenant.
 - "Northfield Group knows you. Laura Chen manages Plainbook there, and she has not added you yet." Say whose turn it is.
-- "Their sign-in page has not replied for ten seconds. Your Plainbook account is fine."
+- "Their sign-in page is not replying. Your Plainbook account is fine."
 
 ## The same job elsewhere
 
@@ -91,9 +91,9 @@ The same steps. If the company has an app for signing in, its page opens that ap
 
 ## Tested by agents, not by people
 
-- Feel: Clear about where you are going and whose turn it is when something is wrong.
-- Reached 8 of 8 goals, 2.8 presses on average, ease 5.3 of 7
-- Easy: The page names the company and its site before it goes there; Each problem has its own page with one main act and who can help; Next time the address is filled in
-- Hard: Most of the ways it fails are out of your hands; With a company that allows only SSO there is no second way in
-- Still open: If the company page is down and passwords are not allowed, people can only wait.
+- Feel: Clear about where you are going and, when it fails, whose turn it is.
+- Reached 8 of 8 goals, 3.5 presses on average, ease 5.5 of 7
+- Easy: It names the company and its site before it goes there; Every problem has its own page with one main act and who can help; A wrong account at the company is shown with both addresses
+- Hard: Most ways it fails are out of your hands; The company stays signed in after signing out here
+- Still open: When a company allows only SSO and its page is down, people can only wait. The product needs a way for its administrator to let them in.
 - Verdict: ship

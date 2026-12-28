@@ -11,9 +11,10 @@
 <style>
   .foh { --tone: var(--good); position: relative; height: 100%; min-height: 460px; padding: 26px 36px 24px 60px; display: grid; grid-template-rows: auto 1fr auto auto; color: var(--text); overflow: hidden; background: color-mix(in srgb, var(--tone) 13%, var(--bg)); transition: background var(--dur-3); user-select: none; -webkit-user-select: none; }
   .foh.high { --tone: var(--bad); } .foh.mid { --tone: var(--warn); }
-  .foh-light { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; background: color-mix(in srgb, var(--tone) 25%, var(--bg)); } .foh-light i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--tone); transition: height var(--dur-3) var(--ease-out), background var(--dur-3); }
+  .foh-light { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; background: color-mix(in srgb, var(--tone) 25%, var(--bg)); } .foh-light i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--tone); transition: height var(--dur-3) var(--ease-out), background var(--dur-3); } .foh-light::after { content: ""; position: absolute; left: 0; right: 0; bottom: 62%; height: 4px; margin-bottom: -2px; background: var(--text); } /* the mark is the usual level */
   .foh-top { display: flex; align-items: center; justify-content: space-between; font-size: 22px; font-weight: 600; } .foh-top button { width: 56px; height: 56px; margin: -8px -8px -8px 0; border: 0; border-radius: 28px; background: var(--surface); display: grid; place-items: center; cursor: pointer; }
-  .foh-main { align-self: center; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; border-radius: 16px; display: block; width: 100%; }
+  .foh-main { align-self: center; border: 0; padding: 0; background: none; text-align: left; cursor: pointer; border-radius: 16px; display: block; width: 100%; position: relative; } .foh-main * { pointer-events: none; }
+  .foh-unit { position: absolute; right: 0; bottom: 0; min-width: 116px; height: 42px; padding: 0 18px; border: 2px solid var(--text); border-radius: 21px; font-size: 19px; line-height: 38px; font-weight: 650; text-align: center; }
   .foh-num { display: block; font-size: 142px; line-height: 134px; font-weight: 700; height: 134px; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; } .foh-num small { font-size: 34px; line-height: 1; letter-spacing: 0; font-weight: 600; margin-left: 12px; }
   .foh-word { display: block; margin-top: 10px; font-size: 36px; line-height: 42px; font-weight: 750; } .foh-word b { color: var(--tone); } .foh-word span { font-size: 24px; font-weight: 500; margin-left: 8px; }
   .foh-tip { margin: 0 0 18px; font-size: 20px; line-height: 27px; min-height: 27px; }
@@ -40,38 +41,41 @@
   const V = [
     { title: 'Power, right now', use: .6, usual: .9, dec: 2, per: ' an hour', kw: 'kW', tip: 'Fridge, lights and one computer.' },
     { title: 'Power, today so far', use: 10.7, usual: 13.4, dec: 2, per: '', kw: 'kWh', tip: 'Heating used the most: about half.' },
-    { title: 'Power, December so far', use: 402, usual: 381, dec: 0, per: '', kw: 'kWh', tip: 'On the way to $142 for the month. Usually $135.' }
+    { title: 'Power, December so far', use: 402, usual: 381, dec: 0, per: '', kw: 'kWh', tip: 'On the way to $142 for the month. Usually $135.', tipKw: 'On the way to 444 kWh for the month. Usually 422 kWh.' }
   ];
   let at = 1, money = true, timer;
   const judge = (v) => { const r = v.use / v.usual; return r < .9 ? ['low', 'Less', 'than usual'] : r <= 1.03 ? ['low', 'As usual', ''] : r < 1.35 ? ['mid', 'A bit more', 'than usual'] : ['high', 'Much more', 'than usual']; };
   function draw() {
     const v = V[at], [t, w, rest] = judge(v), d = money ? v.use * RATE : v.use;
     root.className = `foh ${t}`;
-    $('title').textContent = v.title; $('tip').textContent = v.tip;
-    $('main').innerHTML = `<span class="foh-num">${money ? '$' : ''}${N(d, money ? v.dec : v.use < 100 ? 1 : 0)}${money ? (v.per ? `<small>${v.per}</small>` : '') : `<small>${v.kw}</small>`}</span><span class="foh-word"><b>${w}</b><span>${rest}${rest ? '. ' : ''}Usually ${money ? '$' + N(v.usual * RATE, v.dec) : N(v.usual, v.usual < 100 ? 1 : 0) + ' ' + v.kw}</span></span>`;
-    $('main').setAttribute('aria-label', `${$('main').textContent}. Press to show ${money ? 'kilowatt hours' : 'dollars'}`);
+    $('title').textContent = v.title; $('tip').textContent = !money && v.tipKw || v.tip;
+    $('main').innerHTML = `<span class="foh-num">${money ? '$' : ''}${N(d, money ? v.dec : v.use < 100 ? 1 : 0)}${money ? (v.per ? `<small>${v.per}</small>` : '') : `<small>${v.kw}</small>`}</span><span class="foh-word"><b>${w}</b><span>${rest}${rest ? '. ' : ''}Usually ${money ? '$' + N(v.usual * RATE, v.dec) : N(v.usual, v.usual < 100 ? 1 : 0) + ' ' + v.kw}</span></span><span class="foh-unit">Show ${money ? v.kw : '$'}</span>`;
+    $('main').setAttribute('aria-label', `${told()}. Show ${money ? v.kw : '$'}`);
     $('fill').style.height = Math.min(100, v.use / v.usual * 62) + '%';
     [...$('tabs').children].forEach((b, i) => { b.setAttribute('aria-checked', i === at); b.tabIndex = i === at ? 0 : -1; });
   }
-  const go = (i, focus) => { i = Math.max(0, Math.min(2, i)); if (i === at) return; at = i; draw(); if (focus && $('tabs').contains(document.activeElement)) $('tabs').children[i].focus(); };
+  const amount = (n, v) => money ? `$${N(n * RATE, v.dec)}${v.per}` : `${N(n, n < 100 ? 1 : 0)} ${v.kw}`;
+  const told = () => { const v = V[at], j = judge(v); return `${v.title}: ${amount(v.use, v)}. ${j[1]}${j[2] ? ' ' + j[2] : ''}. Usually ${amount(v.usual, v)}`; };
+  const hush = () => { clearTimeout(timer); const on = !$('say').classList.contains('off'); $('say').classList.add('off'); return on; };
+  const go = (i, focus) => { hush(); i = Math.max(0, Math.min(2, i)); if (i === at) return; at = i; draw(); hf.announce(told()); if (focus && $('tabs').contains(document.activeElement)) $('tabs').children[i].focus(); };
   function say(q, a) { clearTimeout(timer); $('say').innerHTML = `<p></p> <b></b>`; $('say').firstChild.textContent = q; $('say').lastChild.textContent = a; $('say').classList.remove('off'); timer = setTimeout(() => $('say').classList.add('off'), 7000); }
-  $('main').addEventListener('click', () => { money = !money; draw(); });
-  $('tabs').addEventListener('click', (e) => { const i = [...$('tabs').children].indexOf(e.target); if (i >= 0) { at = i; draw(); $('tabs').children[i].focus(); } });
-  $('mic').addEventListener('click', () => { if (!$('say').classList.contains('off')) { clearTimeout(timer); $('say').classList.add('off'); return; } say('Listening…', 'Ask how much power you used, and when.'); });
-  $('say').addEventListener('click', () => { clearTimeout(timer); $('say').classList.add('off'); });
+  $('main').addEventListener('click', () => { if (hush()) return; money = !money; draw(); hf.announce(told()); });
+  $('tabs').addEventListener('click', (e) => { const i = [...$('tabs').children].indexOf(e.target); if (i >= 0) { go(i); $('tabs').children[i].focus(); } });
+  $('mic').addEventListener('click', () => { if (hush()) return; say('Listening…', 'Ask how much power you used, and when.'); });
+  $('say').addEventListener('click', hush);
   hf.on('voice', (t) => {
     const q = `“${t}”`; t = t.toLowerCase(); $('say').classList.add('off');
     if (/yesterday/.test(t)) return say(q, 'Yesterday you used $5.10. That is as usual for a Sunday.');
-    if (/most|why|what.*(using|on)/.test(t)) return say(q, 'Heating uses the most: about half of today.');
-    const i = /now|moment/.test(t) ? 0 : /month|december/.test(t) ? 2 : /today|day|much|power/.test(t) ? 1 : -1;
+    if (/\bmost\b|\bwhy\b|what.*(using|\bon\b)/.test(t)) return say(q, 'Heating uses the most: about half of today.');
+    const i = /now|moment/.test(t) ? 0 : /month|december/.test(t) ? 2 : /today/.test(t) ? 1 : /normal|usual|okay|\bok\b|too (much|high)|a lot/.test(t) ? at : /day|much|many|power/.test(t) ? 1 : -1;
     if (i < 0) return say(q, 'I can tell you about power now, today, yesterday or this month.');
-    at = i; money = !/kilowatt|kwh/.test(t); draw(); const v = V[i], j = judge(v);
-    say(q, `${i ? (i === 1 ? 'So far today' : 'So far in December') : 'Right now'} $${N(v.use * RATE, v.dec)}${v.per}. ${j[1]}${j[2] ? ' ' + j[2] : ''}.`);
+    at = i; if (/kilowatt|kwh/.test(t)) money = false; else if (/dollar|cost|spen[dt]|pay/.test(t)) money = true; draw(); const v = V[i], j = judge(v);
+    say(q, `${i ? (i === 1 ? 'So far today' : 'So far in December') : 'Right now'} ${amount(v.use, v)}. ${j[1]}${j[2] ? ' ' + j[2] : ''}.`);
   });
   /* The dial turns between now, today and the month. */
   let sum = 0, last = 0, rest;
   addEventListener('wheel', (e) => { if (e.ctrlKey) return; e.preventDefault(); clearTimeout(rest); rest = setTimeout(() => { sum = 0; }, 200); sum += e.deltaY; const n = performance.now(); if (Math.abs(sum) < 36 || n - last < 200) return; last = n; go(at + Math.sign(sum)); sum = 0; }, { passive: false });
-  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); go(at + d, true); } else if (e.key === 'Escape') $('say').classList.add('off'); else if (e.key === 'Enter' && !e.target.closest?.('button')) $('main').click(); });
+  addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); go(at + d, true); } else if (e.key === 'Escape') hush(); else if (e.key === 'Enter' && !e.target.closest?.('button')) $('main').click(); });
   draw();
   /* The kettle goes on for a while, so "now" is seen to change. */
   let t, k = 0; const script = [.6, .6, 2.8, 2.8, 2.8, 1, .6, .6];

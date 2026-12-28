@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'call', name: 'ID check', lead: 'The last thing we need before the account opens.', f: ['call', 'note'], min: 1 },
     { id: 'check', name: 'Review', title: 'Review and send', lead: 'Nothing has been sent yet.', f: [], min: 1 },
   ];
-  let a = {}, at = 'you', seen = new Set(['you']), tried = new Set(), fresh = '';
+  let a = {}, at = 'you', seen = new Set(['you']), tried = new Set(), asked = new Set(), fresh = '';
   const steps = () => STEPS.filter((s) => !s.when || s.when(a)), idx = (id) => steps().findIndex((s) => s.id === id), step = () => steps()[idx(at)];
   const wrong = (s) => faults(s.f, a);
   const needs = (s) => s.id !== 'check' && (!seen.has(s.id) || wrong(s).length > 0);
@@ -217,14 +217,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function draw(focus = true) {
     seen.add(at); const s = step();
     by('col').innerHTML = '<ol class="ui-steps" aria-label="Steps"></ol><div class="where"></div><form id="form" novalidate><p class="step-of"></p><h1 tabindex="-1">' + (s.title ?? s.name) + '</h1><p class="lead">' + s.lead + '</p>' + (at === 'check' ? check() : '<div class="qs">' + s.f.map((id) => field(id, a) + (id === 'others' || id === 'volume' ? '<div class="tell" role="status"></div>' : '')).join('') + '</div>') + '<div class="foot">' + (idx(at) ? '<button class="ui-btn ui-btn--lg" type="button" id="back">Back</button>' : '') + '<button class="ui-btn ui-btn--primary ui-btn--lg" id="next"></button></div></form>';
-    head(); tell(); if (tried.has(at) || (at === 'plan' && clash(a))) s.f.forEach((id) => (tried.has(at) || id === 'plan') && mark(id, fault(id, a)));
+    head(); tell(); if (tried.has(at) || (at === 'plan' && clash(a))) s.f.forEach((id) => (id === 'plan' || (tried.has(at) && (asked.has(at) || seen.has('check') || has(a[id])))) && mark(id, fault(id, a)));
     if (focus) land($('h1'));
   }
   function to(id, push = true) { by('allsteps').hidePopover?.(); tried.add(at); at = id; fresh = ''; if (push) past.go({ at }); draw(); }
   by('col').addEventListener('submit', (e) => {
     e.preventDefault();
     if (at === 'check') { if (steps().some(needs)) { const s = by('stop'); s.scrollIntoView({ block: 'center' }); s.focus({ preventScroll: true }); return; } return send(); }
-    tried.add(at); const bad = wrong(step()); step().f.forEach((id) => mark(id, fault(id, a)));
+    /* An empty question is an error only after Next: somebody who went back to fix another step has done nothing wrong. */
+    tried.add(at); asked.add(at); const bad = wrong(step()); step().f.forEach((id) => mark(id, fault(id, a)));
     if (bad.length) return goTo(bad[0]);
     to(nextOf().id);
   });
